@@ -22,6 +22,7 @@ import ResourcesPage from "./pages/Resources";
 import CrisisPage from "./pages/Crisis";
 import ContactPage from "./pages/Contact";
 import AboutPage from "./pages/About";
+import ListYourPracticePage from "./pages/ListYourPractice";
 
 function Router() {
   return (
@@ -42,6 +43,7 @@ function Router() {
       <Route path="/crisis" component={CrisisPage} />
       <Route path="/contact" component={ContactPage} />
       <Route path="/about" component={AboutPage} />
+      <Route path="/list-your-practice" component={ListYourPracticePage} />
       <Route path="/conditions/:slug" component={ConditionDetailPage} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />

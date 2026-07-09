@@ -46,11 +46,11 @@ function ListingCard({ listing }: { listing: Listing }) {
           {listing.description}
         </p>
         <div className="flex flex-wrap gap-1.5 mb-3">
-          {listing.services.slice(0, 4).map(s => (
+          {(listing.services ?? []).slice(0, 4).map(s => (
             <span key={s} className="text-xs px-2 py-0.5 rounded-full bg-gray-50 text-gray-600 border border-gray-100">{s}</span>
           ))}
-          {listing.services.length > 4 && (
-            <span className="text-xs px-2 py-0.5 rounded-full bg-gray-50 text-gray-400">+{listing.services.length - 4}</span>
+          {(listing.services ?? []).length > 4 && (
+            <span className="text-xs px-2 py-0.5 rounded-full bg-gray-50 text-gray-400">+{(listing.services ?? []).length - 4}</span>
           )}
         </div>
         <div className="flex flex-wrap gap-1.5 mb-4">
@@ -99,7 +99,7 @@ export default function DirectoryPage() {
         l.name.toLowerCase().includes(q) ||
         l.description.toLowerCase().includes(q) ||
         l.conditions.some(c => c.toLowerCase().includes(q)) ||
-        l.services.some(s => s.toLowerCase().includes(q)) ||
+        (l.services ?? []).some(s => s.toLowerCase().includes(q)) ||
         l.city.toLowerCase().includes(q) ||
         l.country.toLowerCase().includes(q);
       return matchRegion && matchCategory && matchSearch;
