@@ -26,7 +26,20 @@ const DirectoryMap = lazy(() => import("@/components/DirectoryMap"));
 
 type RegionKey = "all" | "usa" | "canada" | "uk" | "europe";
 
-function ListingCard({ listing }: { listing: Listing }) {
+// Format a distance in km to a human-readable string (miles for US/UK, km for CA/EU)
+function formatDistance(km: number, region: string): string {
+  if (region === "usa" || region === "uk") {
+    const miles = km * 0.621371;
+    if (miles < 1) return `${Math.round(miles * 10) / 10} mi away`;
+    if (miles < 10) return `${Math.round(miles * 10) / 10} mi away`;
+    return `${Math.round(miles)} mi away`;
+  }
+  if (km < 1) return `${Math.round(km * 1000)} m away`;
+  if (km < 10) return `${Math.round(km * 10) / 10} km away`;
+  return `${Math.round(km)} km away`;
+}
+
+function ListingCard({ listing, distanceKm }: { listing: Listing; distanceKm?: number }) {
   return (
     <div className="bg-white rounded-2xl border border-gray-100 hover:border-teal-200 hover:shadow-lg transition-all duration-200 overflow-hidden group flex flex-col">
       <div className="h-1.5 w-full" style={{ backgroundColor: "oklch(0.48 0.12 192)" }} />
@@ -42,6 +55,12 @@ function ListingCard({ listing }: { listing: Listing }) {
               {listing.featured && (
                 <span className="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full text-orange-700 bg-orange-50 border border-orange-100">
                   ★ Featured
+                </span>
+              )}
+              {distanceKm !== undefined && distanceKm !== Infinity && (
+                <span className="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full text-indigo-700 bg-indigo-50 border border-indigo-100">
+                  <Navigation className="h-3 w-3" />
+                  {formatDistance(distanceKm, listing.region)}
                 </span>
               )}
               <span className="text-xs text-gray-400">
@@ -148,6 +167,19 @@ export default function DirectoryPage() {
     }
     return base;
   }, [activeRegion, searchQuery, activeCategory, userLocation]);
+
+  // Pre-compute a distanceKm map for all filtered listings when userLocation is set
+  const distanceMap = useMemo<Record<string, number>>(() => {
+    if (!userLocation) return {};
+    const cache = (window as any).__abilityHubGeoCache as Record<string, { lat: number; lng: number } | null> | undefined;
+    if (!cache) return {};
+    const map: Record<string, number> = {};
+    for (const l of filtered) {
+      const pos = cache[`${l.city}, ${l.country}`];
+      map[l.id] = pos ? haversineKm(userLocation.lat, userLocation.lng, pos.lat, pos.lng) : Infinity;
+    }
+    return map;
+  }, [filtered, userLocation]);
 
   const featured = filtered.filter(l => l.featured);
   const rest = filtered.filter(l => !l.featured);
@@ -333,7 +365,7 @@ export default function DirectoryPage() {
               </span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {featured.map(l => <ListingCard key={l.id} listing={l} />)}
+              {featured.map(l => <ListingCard key={l.id} listing={l} distanceKm={distanceMap[l.id]} />)}
             </div>
           </div>
         )}
@@ -345,7 +377,7 @@ export default function DirectoryPage() {
               {featured.length > 0 ? "More Organizations" : "All Organizations"}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {rest.map(l => <ListingCard key={l.id} listing={l} />)}
+              {rest.map(l => <ListingCard key={l.id} listing={l} distanceKm={distanceMap[l.id]} />)}
             </div>
           </div>
         )}

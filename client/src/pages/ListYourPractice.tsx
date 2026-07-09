@@ -567,7 +567,7 @@ export default function ListYourPractice() {
                     <label className="block text-sm font-medium text-gray-700 mb-1.5">
                       Logo or Photo <span className="text-gray-400 font-normal">(optional)</span>
                     </label>
-                    <p className="text-xs text-gray-500 mb-3">Upload your clinic logo or a professional photo. JPG, PNG, or WebP — max 3 MB.</p>
+                    <p className="text-xs text-gray-500 mb-3">Upload your clinic logo or a professional photo. JPG, PNG, or WebP — max 5 MB.</p>
 
                     {imagePreview ? (
                       <div className="flex items-start gap-4">
@@ -616,7 +616,7 @@ export default function ListYourPractice() {
                         <div className="flex flex-col items-center gap-2 text-gray-400 group-hover:text-[oklch(0.48_0.12_192)] transition-colors">
                           <ImagePlus className="w-8 h-8" />
                           <span className="text-sm font-medium">Click to upload image</span>
-                          <span className="text-xs">JPG, PNG, WebP up to 3 MB</span>
+                          <span className="text-xs">JPG, PNG, WebP up to 5 MB</span>
                         </div>
                         <input
                           type="file"

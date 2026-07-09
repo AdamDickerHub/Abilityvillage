@@ -58,3 +58,8 @@
 - [x] File size and type validation on image upload in List Your Practice form
 - [x] Fallback section on blog posts when no related practices found (show top 3 featured listings)
 - [x] Fix missing cover image on veterans blog post (VA Disability Benefits article)
+
+## Sprint: Three Polish Items (Jul 2026)
+- [x] Distance badge on each listing card when sorted by distance (e.g. "5 miles away")
+- [x] Image preview thumbnail shown next to upload field after valid file is selected on List Your Practice form
+- [x] Loading spinner / "Locating..." state on Use My Location button while fetching coordinates
