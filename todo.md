@@ -81,3 +81,11 @@
 
 ## Sprint: Caregivers Full Build (Jul 2026)
 - [x] Caregivers page — full rebuild with 8 real sections: Who We Serve (6 caregiver types), Resource Guides (6 cards), Respite Care Options (6 types with examples), Support Groups & Organizations (6 real orgs with links), Financial Assistance (6 programs by country), Self-Care Strategies (6 cards), Crisis Resources (phone links), Find Support directory links, CTA section
+
+## Sprint: Community Pages Full Build (Jul 2026)
+- [x] Veterans page — full rebuild: VA Programs (6 cards), Disability Ratings table, PTSD & Mental Health (4 resources incl. crisis line), Adaptive Sports (4 programs), Veteran Organizations (6 orgs, USA/Canada/UK), Directory links, CTA
+- [x] Foster Care page — full rebuild: Key Facts stats, Challenges & Solutions (4 pairs), Programs & Laws (6 cards), Foster Parent Rights (6 items), Organizations (6 orgs), Directory links, CTA
+- [x] Advocates page — full rebuild: Types of Advocacy (6 types), Key Laws by Country (6 laws), IEP Advocacy Guide (4-step), Organizations (6 orgs), Directory links, CTA
+- [x] Parents & Families page — full rebuild: First Steps After Diagnosis (4-step), Guides by Condition (6 conditions), Education Rights (6 items), Financial Assistance (6 programs), Support Organizations (6 orgs), Directory links, CTA
+- [x] Volunteers page — full rebuild: Impact Stats (4), Volunteer Roles (6 types with time commitment), How to Start (4-step), Organizations (6 orgs), Directory links, CTA
+- [x] Self-Advocates page — full rebuild: 4 Pillars of Self-Advocacy, Legal Rights (6 items), Workplace Accommodations (6 types + JAN callout), Practical Tips (6), Organizations (6 orgs), Directory links, CTA
