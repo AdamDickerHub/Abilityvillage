@@ -1,0 +1,463 @@
+/* AbilityHub Header — Mega-menu navigation
+ * Design: Deep teal nav, orange CTAs, Playfair Display logo, DM Sans nav items
+ * Mega-menu panels: Conditions | Find Help | Community | Dentistry | Technology | Resources | About
+ */
+import { useState, useEffect, useRef } from "react";
+import { Link, useLocation } from "wouter";
+import {
+  Brain, Dna, Zap, Eye, HeartPulse, Shield, Activity, Stethoscope,
+  Users, Heart, HandHeart, Baby, UserCheck, Star, Medal, Cpu,
+  BookOpen, Calendar, LifeBuoy, Info, Mail, Globe, ChevronDown,
+  Menu, X, Phone, Search, Smile, Home, Building2, Accessibility
+} from "lucide-react";
+
+type MegaPanel = "conditions" | "findHelp" | "community" | "dentistry" | "technology" | "resources" | "about" | null;
+
+const conditionCategories = [
+  { title: "Neurodevelopmental", icon: Brain, items: [
+    ["Autism Spectrum Disorder", "/conditions#autism"], ["ADHD", "/conditions#adhd"],
+    ["Intellectual Disability", "/conditions#intellectual-disability"], ["Dyslexia", "/conditions#dyslexia"],
+    ["Speech & Language Disorder", "/conditions#speech-language"],
+  ]},
+  { title: "Genetic & Chromosomal", icon: Dna, items: [
+    ["Down Syndrome", "/conditions#down-syndrome"], ["Fragile X Syndrome", "/conditions#fragile-x"],
+    ["Rett Syndrome", "/conditions#rett-syndrome"], ["Prader-Willi Syndrome", "/conditions#prader-willi"],
+    ["Angelman Syndrome", "/conditions#angelman"],
+  ]},
+  { title: "Neurological & Physical", icon: Zap, items: [
+    ["Cerebral Palsy", "/conditions#cerebral-palsy"], ["Epilepsy", "/conditions#epilepsy"],
+    ["Spina Bifida", "/conditions#spina-bifida"], ["Muscular Dystrophy", "/conditions#muscular-dystrophy"],
+    ["Traumatic Brain Injury", "/conditions#tbi"],
+  ]},
+  { title: "Sensory Impairments", icon: Eye, items: [
+    ["Hearing Loss", "/conditions#hearing-loss"], ["Visual Impairment", "/conditions#visual-impairment"],
+    ["Sensory Processing Disorder", "/conditions#spd"], ["Deafblindness", "/conditions#deafblind"],
+    ["Blindness", "/conditions#blindness"],
+  ]},
+  { title: "Mental & Behavioral Health", icon: HeartPulse, items: [
+    ["Anxiety Disorder", "/conditions#anxiety"], ["OCD", "/conditions#ocd"],
+    ["PTSD", "/conditions#ptsd"], ["Bipolar Disorder", "/conditions#bipolar"],
+    ["Schizophrenia", "/conditions#schizophrenia"],
+  ]},
+  { title: "Chronic & Rare", icon: Shield, items: [
+    ["Sickle Cell Disease", "/conditions#sickle-cell"], ["Cystic Fibrosis", "/conditions#cystic-fibrosis"],
+    ["Spinal Muscular Atrophy", "/conditions#sma"], ["Rett Syndrome", "/conditions#rett"],
+    ["SYNGAP1", "/conditions#syngap1"],
+  ]},
+];
+
+export default function Header() {
+  const [activePanel, setActivePanel] = useState<MegaPanel>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [location] = useLocation();
+  const headerRef = useRef<HTMLDivElement>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    setActivePanel(null);
+    setMobileOpen(false);
+  }, [location]);
+
+  const openPanel = (panel: MegaPanel) => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    setActivePanel(panel);
+  };
+  const scheduleClose = () => {
+    closeTimer.current = setTimeout(() => setActivePanel(null), 150);
+  };
+  const cancelClose = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+  };
+
+  return (
+    <>
+      <header
+        ref={headerRef}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+          scrolled ? "bg-white/95 backdrop-blur-xl shadow-md" : "bg-white shadow-sm"
+        }`}
+      >
+        {/* Top bar — regions */}
+        <div style={{ backgroundColor: "oklch(0.48 0.12 192)" }} className="text-white text-xs py-1.5">
+          <div className="container flex items-center justify-between">
+            <span className="font-medium">🌍 Serving: 🇺🇸 USA · 🇨🇦 Canada · 🇬🇧 UK · 🇪🇺 Europe</span>
+            <div className="flex items-center gap-4">
+              <a href="tel:988" className="flex items-center gap-1 hover:text-orange-200 transition-colors">
+                <Phone className="h-3 w-3" />
+                <span>Crisis: 988</span>
+              </a>
+              <Link href="/contact" className="hover:text-orange-200 transition-colors">Contact Us</Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Main nav */}
+        <div className="container">
+          <div className="flex items-center justify-between h-16">
+            {/* Logo */}
+            <Link href="/" className="flex items-center gap-3 flex-shrink-0">
+              <div
+                className="w-10 h-10 rounded-xl flex items-center justify-center text-white font-bold text-lg"
+                style={{ background: "linear-gradient(135deg, oklch(0.48 0.12 192), oklch(0.40 0.12 192))" }}
+              >
+                <Accessibility className="h-6 w-6" />
+              </div>
+              <div>
+                <span className="font-bold text-xl" style={{ fontFamily: "'Playfair Display', serif" }}>
+                  <span style={{ color: "oklch(0.48 0.12 192)" }}>Ability</span>
+                  <span style={{ color: "oklch(0.72 0.15 55)" }}>Hub</span>
+                </span>
+                <div className="text-xs text-gray-500 leading-none -mt-0.5">Global Support Directory</div>
+              </div>
+            </Link>
+
+            {/* Desktop nav */}
+            <nav className="hidden lg:flex items-center gap-1">
+              {[
+                { key: "conditions", label: "Conditions" },
+                { key: "findHelp", label: "Find Help" },
+                { key: "community", label: "Community" },
+                { key: "dentistry", label: "Dentistry" },
+                { key: "technology", label: "Technology" },
+                { key: "resources", label: "Resources" },
+                { key: "about", label: "About" },
+              ].map(({ key, label }) => (
+                <button
+                  key={key}
+                  onMouseEnter={() => openPanel(key as MegaPanel)}
+                  onMouseLeave={scheduleClose}
+                  onClick={() => setActivePanel(activePanel === key ? null : key as MegaPanel)}
+                  className={`flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-150 ${
+                    activePanel === key
+                      ? "text-[oklch(0.48_0.12_192)] bg-[oklch(0.94_0.04_192)]"
+                      : "text-gray-700 hover:text-[oklch(0.48_0.12_192)] hover:bg-[oklch(0.96_0.02_192)]"
+                  }`}
+                >
+                  {label}
+                  <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-200 ${activePanel === key ? "rotate-180" : ""}`} />
+                </button>
+              ))}
+            </nav>
+
+            {/* CTA + mobile toggle */}
+            <div className="flex items-center gap-3">
+              <Link
+                href="/directory"
+                className="hidden md:flex items-center gap-2 text-sm font-semibold px-4 py-2 rounded-lg text-white transition-all duration-200 hover:-translate-y-0.5"
+                style={{ backgroundColor: "oklch(0.72 0.15 55)" }}
+              >
+                <Search className="h-4 w-4" />
+                Find Help
+              </Link>
+              <Link
+                href="/contact"
+                className="hidden md:flex items-center gap-2 text-sm font-semibold px-4 py-2 rounded-lg text-white transition-all duration-200 hover:-translate-y-0.5"
+                style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
+              >
+                <Mail className="h-4 w-4" />
+                Contact Us
+              </Link>
+              <button
+                className="lg:hidden p-2 rounded-lg text-gray-700 hover:bg-gray-100"
+                onClick={() => setMobileOpen(!mobileOpen)}
+              >
+                {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Mega-menu panels */}
+        {activePanel && (
+          <div
+            className="absolute left-0 right-0 top-full bg-white shadow-2xl border-t border-gray-100 z-40"
+            onMouseEnter={cancelClose}
+            onMouseLeave={scheduleClose}
+          >
+            <div className="container py-8">
+              {/* CONDITIONS PANEL */}
+              {activePanel === "conditions" && (
+                <div>
+                  <div className="flex items-center gap-2 mb-6">
+                    <Brain className="h-5 w-5" style={{ color: "oklch(0.48 0.12 192)" }} />
+                    <h3 className="font-bold text-lg" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>Browse by Condition</h3>
+                    <span className="ml-2 text-xs px-2 py-0.5 rounded-full text-white" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>111+ Conditions</span>
+                  </div>
+                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+                    {conditionCategories.map((cat) => (
+                      <div key={cat.title}>
+                        <div className="flex items-center gap-2 mb-3">
+                          <cat.icon className="h-4 w-4" style={{ color: "oklch(0.48 0.12 192)" }} />
+                          <span className="text-xs font-bold uppercase tracking-wide text-gray-500">{cat.title}</span>
+                        </div>
+                        <ul className="space-y-1.5">
+                          {cat.items.map(([name, href]) => (
+                            <li key={name}>
+                              <Link href={href} className="text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors">{name}</Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-6 pt-4 border-t border-gray-100">
+                    <Link href="/conditions" className="inline-flex items-center gap-2 text-sm font-semibold" style={{ color: "oklch(0.48 0.12 192)" }}>
+                      View all 111+ conditions →
+                    </Link>
+                  </div>
+                </div>
+              )}
+
+              {/* FIND HELP PANEL */}
+              {activePanel === "findHelp" && (
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+                  <div>
+                    <div className="flex items-center gap-2 mb-4">
+                      <Search className="h-4 w-4" style={{ color: "oklch(0.48 0.12 192)" }} />
+                      <span className="text-xs font-bold uppercase tracking-wide text-gray-500">Find Professionals</span>
+                    </div>
+                    <ul className="space-y-2">
+                      {[["Healthcare Professionals", "/directory?type=healthcare"], ["Therapists & Counselors", "/directory?type=therapy"], ["Educators & Tutors", "/directory?type=education"], ["Advocates & Legal", "/directory?type=advocates"], ["Caregivers", "/directory?type=caregivers"], ["Social Workers", "/directory?type=social-work"]].map(([label, href]) => (
+                        <li key={label}><Link href={href} className="text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors">{label}</Link></li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2 mb-4">
+                      <Building2 className="h-4 w-4" style={{ color: "oklch(0.48 0.12 192)" }} />
+                      <span className="text-xs font-bold uppercase tracking-wide text-gray-500">Organizations</span>
+                    </div>
+                    <ul className="space-y-2">
+                      {[["Non-Profits & Charities", "/directory?org=nonprofit"], ["Government Programs", "/directory?org=government"], ["Schools & Education", "/directory?org=education"], ["Support Groups", "/directory?org=support-groups"], ["Faith-Based Organizations", "/directory?org=faith"], ["Medical Centers", "/directory?org=medical"]].map(([label, href]) => (
+                        <li key={label}><Link href={href} className="text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors">{label}</Link></li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2 mb-4">
+                      <Globe className="h-4 w-4" style={{ color: "oklch(0.48 0.12 192)" }} />
+                      <span className="text-xs font-bold uppercase tracking-wide text-gray-500">By Region</span>
+                    </div>
+                    <ul className="space-y-2">
+                      {[["🇺🇸 United States", "/directory?region=usa"], ["🇨🇦 Canada", "/directory?region=canada"], ["🇬🇧 United Kingdom", "/directory?region=uk"], ["🇪🇺 Europe", "/directory?region=europe"], ["All Regions", "/directory"]].map(([label, href]) => (
+                        <li key={label}><Link href={href} className="text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors">{label}</Link></li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="bg-[oklch(0.96_0.04_192)] rounded-xl p-5">
+                    <Search className="h-8 w-8 mb-3" style={{ color: "oklch(0.48 0.12 192)" }} />
+                    <h4 className="font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Search the Directory</h4>
+                    <p className="text-sm text-gray-600 mb-4">29,000+ professionals · 10,300+ organizations across 4 countries</p>
+                    <Link href="/directory" className="btn-orange text-sm text-white px-4 py-2 rounded-lg font-semibold inline-block" style={{ backgroundColor: "oklch(0.72 0.15 55)" }}>
+                      Search Now →
+                    </Link>
+                  </div>
+                </div>
+              )}
+
+              {/* COMMUNITY PANEL */}
+              {activePanel === "community" && (
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+                  {[
+                    { icon: Baby, label: "Parents & Families", desc: "Guides, resources, and support for parents navigating disability", href: "/parents", color: "oklch(0.72 0.15 55)" },
+                    { icon: HandHeart, label: "Caregivers", desc: "Private and agency care options, caregiver support and resources", href: "/caregivers", color: "oklch(0.48 0.12 192)" },
+                    { icon: Star, label: "Volunteers", desc: "Find opportunities to support disability organizations near you", href: "/volunteers", color: "oklch(0.55 0.15 140)" },
+                    { icon: Medal, label: "Veterans", desc: "Disability benefits, VA resources, and veteran-specific support", href: "/veterans", color: "oklch(0.45 0.12 260)" },
+                    { icon: UserCheck, label: "Self-Advocates", desc: "Resources by and for people with disabilities speaking for themselves", href: "/self-advocates", color: "oklch(0.60 0.15 30)" },
+                    { icon: Heart, label: "Foster Care", desc: "Support for children with disabilities in the foster care system", href: "/foster-care", color: "oklch(0.65 0.15 10)" },
+                    { icon: Users, label: "Advocates", desc: "Legal advocates, disability rights organizations, and IEP support", href: "/advocates", color: "oklch(0.48 0.12 192)" },
+                    { icon: Globe, label: "Community Hub", desc: "Events, support groups, and community connections near you", href: "/resources", color: "oklch(0.72 0.15 55)" },
+                  ].map(({ icon: Icon, label, desc, href, color }) => (
+                    <Link key={label} href={href} className="group flex gap-3 p-4 rounded-xl hover:bg-gray-50 transition-all duration-200">
+                      <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style={{ backgroundColor: `${color}20` }}>
+                        <Icon className="h-5 w-5" style={{ color }} />
+                      </div>
+                      <div>
+                        <div className="font-semibold text-sm text-gray-900 group-hover:text-[oklch(0.48_0.12_192)] transition-colors">{label}</div>
+                        <div className="text-xs text-gray-500 mt-0.5 leading-relaxed">{desc}</div>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              )}
+
+              {/* DENTISTRY PANEL */}
+              {activePanel === "dentistry" && (
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                  <div>
+                    <div className="flex items-center gap-2 mb-4">
+                      <Smile className="h-4 w-4" style={{ color: "oklch(0.48 0.12 192)" }} />
+                      <span className="text-xs font-bold uppercase tracking-wide text-gray-500">Inclusive Dentistry</span>
+                    </div>
+                    <ul className="space-y-2">
+                      {[["Find a Special Needs Dentist", "/dentistry#find"], ["Pediatric Special Needs Dentistry", "/dentistry#pediatric"], ["Adult Disability Dentistry", "/dentistry#adult"], ["Sedation Dentistry", "/dentistry#sedation"], ["Sensory-Friendly Practices", "/dentistry#sensory-friendly"]].map(([label, href]) => (
+                        <li key={label}><Link href={href} className="text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors">{label}</Link></li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2 mb-4">
+                      <BookOpen className="h-4 w-4" style={{ color: "oklch(0.48 0.12 192)" }} />
+                      <span className="text-xs font-bold uppercase tracking-wide text-gray-500">Resources</span>
+                    </div>
+                    <ul className="space-y-2">
+                      {[["Preparing for a Dental Visit", "/dentistry#preparation"], ["Dental Anxiety Tips", "/dentistry#anxiety"], ["Insurance & Funding", "/dentistry#funding"], ["Oral Health Guides", "/dentistry#guides"], ["Dentist Training Programs", "/dentistry#training"]].map(([label, href]) => (
+                        <li key={label}><Link href={href} className="text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors">{label}</Link></li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="rounded-xl overflow-hidden relative" style={{ minHeight: 200 }}>
+                    <img src="/manus-storage/section-dentistry_f5baa58d.jpg" alt="Inclusive dentistry" className="w-full h-full object-cover" style={{ minHeight: 200 }} />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-4">
+                      <p className="text-white font-semibold text-sm">Every smile deserves expert, compassionate care</p>
+                      <Link href="/dentistry" className="mt-2 text-xs text-orange-300 font-semibold">Explore Dentistry →</Link>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* TECHNOLOGY PANEL */}
+              {activePanel === "technology" && (
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                  <div>
+                    <div className="flex items-center gap-2 mb-4">
+                      <Cpu className="h-4 w-4" style={{ color: "oklch(0.48 0.12 192)" }} />
+                      <span className="text-xs font-bold uppercase tracking-wide text-gray-500">Assistive Technology</span>
+                    </div>
+                    <ul className="space-y-2">
+                      {[["AAC Devices & Communication", "/technology#aac"], ["Hearing Aids & Cochlear Implants", "/technology#hearing"], ["Vision Aids & Screen Readers", "/technology#vision"], ["Mobility & Adaptive Devices", "/technology#mobility"], ["Smart Home Accessibility", "/technology#smart-home"]].map(([label, href]) => (
+                        <li key={label}><Link href={href} className="text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors">{label}</Link></li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2 mb-4">
+                      <Activity className="h-4 w-4" style={{ color: "oklch(0.48 0.12 192)" }} />
+                      <span className="text-xs font-bold uppercase tracking-wide text-gray-500">Apps & Software</span>
+                    </div>
+                    <ul className="space-y-2">
+                      {[["Communication Apps", "/technology#apps-communication"], ["Learning & Education Apps", "/technology#apps-education"], ["Behavior & Routine Apps", "/technology#apps-behavior"], ["Caregiver Management Tools", "/technology#apps-caregiver"], ["Telehealth Platforms", "/technology#telehealth"]].map(([label, href]) => (
+                        <li key={label}><Link href={href} className="text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors">{label}</Link></li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="rounded-xl overflow-hidden relative" style={{ minHeight: 200 }}>
+                    <img src="/manus-storage/section-technology_8c889e01.jpg" alt="Assistive technology" className="w-full h-full object-cover" style={{ minHeight: 200 }} />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-4">
+                      <p className="text-white font-semibold text-sm">Technology that empowers independence</p>
+                      <Link href="/technology" className="mt-2 text-xs text-orange-300 font-semibold">Explore Technology →</Link>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* RESOURCES PANEL */}
+              {activePanel === "resources" && (
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+                  {[
+                    { icon: LifeBuoy, label: "Crisis Support", desc: "988 Lifeline, crisis resources, emergency contacts", href: "/crisis", color: "oklch(0.577 0.245 27.325)" },
+                    { icon: BookOpen, label: "Guides & Playbooks", desc: "Step-by-step guides for navigating the system", href: "/resources#guides", color: "oklch(0.48 0.12 192)" },
+                    { icon: Calendar, label: "Events & Conferences", desc: "Disability events, conferences, and webinars", href: "/resources#events", color: "oklch(0.55 0.15 140)" },
+                    { icon: Shield, label: "Legal & Rights", desc: "ADA, AODA, Equality Act, disability rights by country", href: "/resources#legal", color: "oklch(0.45 0.12 260)" },
+                    { icon: Heart, label: "Spelling Communication", desc: "S2C, RPM, and spelling-to-type methods", href: "/resources#spelling", color: "oklch(0.60 0.15 30)" },
+                    { icon: Globe, label: "Benefits by Country", desc: "Government benefits and programs by region", href: "/resources#benefits", color: "oklch(0.48 0.12 192)" },
+                    { icon: Users, label: "Support Groups", desc: "Find local and online support communities", href: "/resources#support-groups", color: "oklch(0.72 0.15 55)" },
+                    { icon: Info, label: "Printable Resources", desc: "Flyers, guides, and printable reference sheets", href: "/resources#printables", color: "oklch(0.65 0.15 10)" },
+                  ].map(({ icon: Icon, label, desc, href, color }) => (
+                    <Link key={label} href={href} className="group flex gap-3 p-4 rounded-xl hover:bg-gray-50 transition-all duration-200">
+                      <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style={{ backgroundColor: `${color}20` }}>
+                        <Icon className="h-5 w-5" style={{ color }} />
+                      </div>
+                      <div>
+                        <div className="font-semibold text-sm text-gray-900 group-hover:text-[oklch(0.48_0.12_192)] transition-colors">{label}</div>
+                        <div className="text-xs text-gray-500 mt-0.5 leading-relaxed">{desc}</div>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              )}
+
+              {/* ABOUT PANEL */}
+              {activePanel === "about" && (
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+                  {[
+                    { icon: Info, label: "About AbilityHub", desc: "Our mission, story, and team", href: "/about" },
+                    { icon: Globe, label: "Our Coverage", desc: "USA, Canada, UK & Europe regions", href: "/about#coverage" },
+                    { icon: UserCheck, label: "Join the Directory", desc: "List your practice or organization", href: "/contact?type=join" },
+                    { icon: Mail, label: "Contact Us", desc: "Get in touch with our team", href: "/contact" },
+                    { icon: Heart, label: "Donate", desc: "Support our free community resource", href: "/contact?type=donate" },
+                    { icon: Users, label: "Partner With Us", desc: "Sponsorship and partnership opportunities", href: "/contact?type=partner" },
+                    { icon: BookOpen, label: "Press & Media", desc: "Media kit, press releases, and news", href: "/about#press" },
+                    { icon: Shield, label: "Privacy & Terms", desc: "Our privacy policy and terms of use", href: "/about#legal" },
+                  ].map(({ icon: Icon, label, desc, href }) => (
+                    <Link key={label} href={href} className="group flex gap-3 p-4 rounded-xl hover:bg-gray-50 transition-all duration-200">
+                      <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 bg-[oklch(0.94_0.04_192)]">
+                        <Icon className="h-5 w-5" style={{ color: "oklch(0.48 0.12 192)" }} />
+                      </div>
+                      <div>
+                        <div className="font-semibold text-sm text-gray-900 group-hover:text-[oklch(0.48_0.12_192)] transition-colors">{label}</div>
+                        <div className="text-xs text-gray-500 mt-0.5">{desc}</div>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+      </header>
+
+      {/* Mobile menu */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-40 bg-white overflow-y-auto pt-32 px-4 pb-8 lg:hidden">
+          <nav className="space-y-2">
+            {[
+              { href: "/", label: "Home", icon: Home },
+              { href: "/conditions", label: "Conditions", icon: Brain },
+              { href: "/directory", label: "Find Help / Directory", icon: Search },
+              { href: "/parents", label: "Parents & Families", icon: Baby },
+              { href: "/caregivers", label: "Caregivers", icon: HandHeart },
+              { href: "/volunteers", label: "Volunteers", icon: Star },
+              { href: "/veterans", label: "Veterans", icon: Medal },
+              { href: "/self-advocates", label: "Self-Advocates", icon: UserCheck },
+              { href: "/foster-care", label: "Foster Care", icon: Heart },
+              { href: "/advocates", label: "Advocates", icon: Users },
+              { href: "/dentistry", label: "Dentistry", icon: Smile },
+              { href: "/technology", label: "Technology", icon: Cpu },
+              { href: "/resources", label: "Resources", icon: BookOpen },
+              { href: "/crisis", label: "Crisis Support", icon: LifeBuoy },
+              { href: "/about", label: "About Us", icon: Info },
+              { href: "/contact", label: "Contact Us", icon: Mail },
+            ].map(({ href, label, icon: Icon }) => (
+              <Link
+                key={href}
+                href={href}
+                className="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-700 hover:bg-[oklch(0.94_0.04_192)] hover:text-[oklch(0.48_0.12_192)] transition-colors font-medium"
+              >
+                <Icon className="h-5 w-5" />
+                {label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+      )}
+
+      {/* Overlay for mega-menu */}
+      {activePanel && (
+        <div
+          className="fixed inset-0 z-30 bg-black/20"
+          style={{ top: "calc(var(--header-height, 88px))" }}
+          onMouseEnter={scheduleClose}
+          onClick={() => setActivePanel(null)}
+        />
+      )}
+    </>
+  );
+}

@@ -5,31 +5,51 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
-
+import DirectoryPage from "./pages/Directory";
+import DentistryPage from "./pages/Dentistry";
+import FosterCarePage from "./pages/FosterCare";
+import AdvocatesPage from "./pages/Advocates";
+import CaregiversPage from "./pages/Caregivers";
+import ParentsPage from "./pages/Parents";
+import VolunteersPage from "./pages/Volunteers";
+import VeteransPage from "./pages/Veterans";
+import SelfAdvocatesPage from "./pages/SelfAdvocates";
+import TechnologyPage from "./pages/Technology";
+import ConditionsPage from "./pages/Conditions";
+import ResourcesPage from "./pages/Resources";
+import CrisisPage from "./pages/Crisis";
+import ContactPage from "./pages/Contact";
+import AboutPage from "./pages/About";
 
 function Router() {
   return (
     <Switch>
-      <Route path={"/"} component={Home} />
-      <Route path={"/404"} component={NotFound} />
-      {/* Final fallback route */}
+      <Route path="/" component={Home} />
+      <Route path="/directory" component={DirectoryPage} />
+      <Route path="/conditions" component={ConditionsPage} />
+      <Route path="/dentistry" component={DentistryPage} />
+      <Route path="/foster-care" component={FosterCarePage} />
+      <Route path="/advocates" component={AdvocatesPage} />
+      <Route path="/caregivers" component={CaregiversPage} />
+      <Route path="/parents" component={ParentsPage} />
+      <Route path="/volunteers" component={VolunteersPage} />
+      <Route path="/veterans" component={VeteransPage} />
+      <Route path="/self-advocates" component={SelfAdvocatesPage} />
+      <Route path="/technology" component={TechnologyPage} />
+      <Route path="/resources" component={ResourcesPage} />
+      <Route path="/crisis" component={CrisisPage} />
+      <Route path="/contact" component={ContactPage} />
+      <Route path="/about" component={AboutPage} />
+      <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>
   );
 }
 
-// NOTE: About Theme
-// - First choose a default theme according to your design style (dark or light bg), than change color palette in index.css
-//   to keep consistent foreground/background color across components
-// - If you want to make theme switchable, pass `switchable` ThemeProvider and use `useTheme` hook
-
 function App() {
   return (
     <ErrorBoundary>
-      <ThemeProvider
-        defaultTheme="light"
-        // switchable
-      >
+      <ThemeProvider defaultTheme="light">
         <TooltipProvider>
           <Toaster />
           <Router />

@@ -1,25 +1,615 @@
-import { Button } from "@/components/ui/button";
-import { Loader2 } from "lucide-react";
-import { Streamdown } from 'streamdown';
-
-/**
- * All content in this page are only for example, replace with your own feature implementation
- * When building pages, remember your instructions in Frontend Best Practices, Design Guide and Common Pitfalls
+/* AbilityHub Home Page
+ * Design: Grounded Warmth — Playfair Display headlines, DM Sans body, teal + orange palette
+ * Layout: Asymmetric hero, horizontal service strips, full-bleed image sections
  */
+import { Link } from "wouter";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import {
+  Search, Brain, Smile, Heart, HandHeart, Baby, UserCheck,
+  Star, Medal, Cpu, Users, Globe, ArrowRight, Shield,
+  CheckCircle, Building2, Accessibility, BookOpen, LifeBuoy,
+  ChevronRight, Phone
+} from "lucide-react";
+import { useState } from "react";
+
+const stats = [
+  { value: "29,000+", label: "Professionals Listed" },
+  { value: "10,300+", label: "Organizations" },
+  { value: "111+", label: "Conditions Covered" },
+  { value: "4", label: "Countries Served" },
+];
+
+const serviceAreas = [
+  {
+    icon: Search,
+    title: "Professional Directory",
+    desc: "Find verified therapists, specialists, educators, social workers, and more across the USA, Canada, UK, and Europe.",
+    href: "/directory",
+    image: "/manus-storage/hero-main_4305d6b6.jpg",
+    badge: "29,000+ Professionals",
+    color: "oklch(0.48 0.12 192)",
+  },
+  {
+    icon: Brain,
+    title: "Conditions A–Z",
+    desc: "Comprehensive guides for 111+ disabilities and special needs conditions — symptoms, resources, and support networks.",
+    href: "/conditions",
+    image: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=600&q=80",
+    badge: "111+ Conditions",
+    color: "oklch(0.55 0.15 260)",
+  },
+  {
+    icon: Smile,
+    title: "Inclusive Dentistry",
+    desc: "Sensory-friendly dental practices, sedation dentistry, and oral health resources for people with disabilities.",
+    href: "/dentistry",
+    image: "/manus-storage/section-dentistry_f5baa58d.jpg",
+    badge: "Find a Dentist",
+    color: "oklch(0.60 0.15 200)",
+  },
+  {
+    icon: Heart,
+    title: "Foster Care Support",
+    desc: "Resources for foster children with disabilities, foster parents, and agencies navigating special needs placements.",
+    href: "/foster-care",
+    image: "/manus-storage/section-foster-care_3706788a.jpg",
+    badge: "Family Support",
+    color: "oklch(0.65 0.15 10)",
+  },
+  {
+    icon: Users,
+    title: "Advocates & Legal",
+    desc: "Disability rights advocates, IEP specialists, legal aid, and organizations fighting for inclusion and equality.",
+    href: "/advocates",
+    image: "/manus-storage/section-advocates_a6dce518.jpg",
+    badge: "Know Your Rights",
+    color: "oklch(0.48 0.12 192)",
+  },
+  {
+    icon: HandHeart,
+    title: "Caregivers",
+    desc: "Support, training, and community for family and professional caregivers. You are not alone in this journey.",
+    href: "/caregivers",
+    image: "/manus-storage/section-caregivers_fd2e5261.jpg",
+    badge: "Caregiver Resources",
+    color: "oklch(0.55 0.15 140)",
+  },
+  {
+    icon: Baby,
+    title: "Parents & Families",
+    desc: "Guides, community, and expert resources for parents raising children with disabilities or special needs.",
+    href: "/parents",
+    image: "/manus-storage/section-parents_c076b6d3.jpg",
+    badge: "Family Guides",
+    color: "oklch(0.72 0.15 55)",
+  },
+  {
+    icon: Star,
+    title: "Volunteers",
+    desc: "Make a difference. Find volunteer opportunities with disability organizations in your community.",
+    href: "/volunteers",
+    image: "/manus-storage/section-volunteers_521c466e.jpg",
+    badge: "Get Involved",
+    color: "oklch(0.55 0.15 140)",
+  },
+  {
+    icon: Medal,
+    title: "Veterans",
+    desc: "VA disability benefits, veteran-specific support programs, and resources for service members with disabilities.",
+    href: "/veterans",
+    image: "/manus-storage/section-veterans_7db60993.jpg",
+    badge: "Veteran Support",
+    color: "oklch(0.45 0.12 260)",
+  },
+  {
+    icon: UserCheck,
+    title: "Self-Advocates",
+    desc: "Resources by and for people with disabilities. Your voice matters — find tools to advocate for yourself.",
+    href: "/self-advocates",
+    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80",
+    badge: "Your Voice Matters",
+    color: "oklch(0.60 0.15 30)",
+  },
+  {
+    icon: Cpu,
+    title: "Assistive Technology",
+    desc: "AAC devices, hearing aids, vision aids, apps, and smart home tools that empower independence.",
+    href: "/technology",
+    image: "/manus-storage/section-technology_8c889e01.jpg",
+    badge: "Tech for All",
+    color: "oklch(0.48 0.12 192)",
+  },
+];
+
+const conditions = [
+  "Autism Spectrum Disorder", "ADHD", "Down Syndrome", "Cerebral Palsy",
+  "Dyslexia", "Epilepsy", "Fragile X Syndrome", "Hearing Loss",
+  "Intellectual Disability", "Muscular Dystrophy", "Rett Syndrome",
+  "Spina Bifida", "Traumatic Brain Injury", "Visual Impairment",
+  "Anxiety Disorder", "Bipolar Disorder", "OCD", "PTSD",
+];
+
+const regions = [
+  { flag: "🇺🇸", name: "United States", desc: "All 50 states covered", href: "/directory?region=usa" },
+  { flag: "🇨🇦", name: "Canada", desc: "All provinces & territories", href: "/directory?region=canada" },
+  { flag: "🇬🇧", name: "United Kingdom", desc: "England, Scotland, Wales, NI", href: "/directory?region=uk" },
+  { flag: "🇪🇺", name: "Europe", desc: "27+ EU countries + more", href: "/directory?region=europe" },
+];
+
 export default function Home() {
-  // If theme is switchable in App.tsx, we can implement theme toggling like this:
-  // const { theme, toggleTheme } = useTheme();
+  const [searchQuery, setSearchQuery] = useState("");
 
   return (
     <div className="min-h-screen flex flex-col">
-      <main>
-        {/* Example: lucide-react for icons */}
-        <Loader2 className="animate-spin" />
-        Example Page
-        {/* Example: Streamdown for markdown rendering */}
-        <Streamdown>Any **markdown** content</Streamdown>
-        <Button variant="default">Example Button</Button>
+      <Header />
+
+      <main className="flex-1 pt-[88px]">
+        {/* ── HERO ── */}
+        <section className="relative min-h-[600px] lg:min-h-[680px] flex items-center overflow-hidden">
+          {/* Background image */}
+          <div className="absolute inset-0">
+            <img
+              src="/manus-storage/hero-main_4305d6b6.jpg"
+              alt="Diverse families and individuals with disabilities supported by AbilityHub"
+              className="w-full h-full object-cover object-center"
+            />
+            <div className="absolute inset-0" style={{ background: "linear-gradient(105deg, oklch(0.22 0.06 240 / 0.88) 0%, oklch(0.22 0.06 240 / 0.70) 50%, oklch(0.22 0.06 240 / 0.30) 100%)" }} />
+          </div>
+
+          <div className="relative container py-20">
+            <div className="max-w-2xl">
+              {/* Region badges */}
+              <div className="flex flex-wrap gap-2 mb-6">
+                {["🇺🇸 USA", "🇨🇦 Canada", "🇬🇧 UK", "🇪🇺 Europe"].map((r) => (
+                  <span key={r} className="text-xs font-semibold px-3 py-1 rounded-full text-white" style={{ backgroundColor: "oklch(0.48 0.12 192 / 0.7)", backdropFilter: "blur(4px)" }}>{r}</span>
+                ))}
+              </div>
+
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6" style={{ fontFamily: "'Playfair Display', serif" }}>
+                Your Global Hub for{" "}
+                <span style={{ color: "oklch(0.88 0.12 55)" }}>Disability & Special Needs</span>{" "}
+                Support
+              </h1>
+              <p className="text-lg text-gray-200 mb-8 leading-relaxed">
+                From finding the right professional to understanding your rights — AbilityHub connects families, caregivers, veterans, and self-advocates with the resources they need across four countries.
+              </p>
+
+              {/* Search bar */}
+              <div className="flex flex-col sm:flex-row gap-3 mb-8">
+                <div className="flex-1 relative">
+                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
+                  <input
+                    type="text"
+                    placeholder="Search conditions, professionals, resources..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="w-full pl-12 pr-4 py-4 rounded-xl text-gray-900 bg-white text-sm font-medium focus:outline-none focus:ring-2 shadow-lg"
+                    style={{ focusRingColor: "oklch(0.48 0.12 192)" } as React.CSSProperties}
+                  />
+                </div>
+                <Link
+                  href={`/directory${searchQuery ? `?q=${encodeURIComponent(searchQuery)}` : ""}`}
+                  className="flex items-center justify-center gap-2 px-6 py-4 rounded-xl text-white font-semibold text-sm transition-all duration-200 hover:-translate-y-0.5 shadow-lg"
+                  style={{ backgroundColor: "oklch(0.72 0.15 55)" }}
+                >
+                  <Search className="h-4 w-4" />
+                  Search Directory
+                </Link>
+              </div>
+
+              {/* Quick links */}
+              <div className="flex flex-wrap gap-2">
+                <span className="text-gray-300 text-sm">Popular:</span>
+                {["Autism", "ADHD", "Down Syndrome", "Cerebral Palsy", "Caregivers"].map((term) => (
+                  <Link
+                    key={term}
+                    href={`/directory?q=${encodeURIComponent(term)}`}
+                    className="text-sm px-3 py-1 rounded-full text-white border border-white/30 hover:bg-white/20 transition-colors"
+                  >
+                    {term}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ── STATS BAR ── */}
+        <div style={{ backgroundColor: "oklch(0.48 0.12 192)" }} className="py-6">
+          <div className="container">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center text-white">
+              {stats.map(({ value, label }) => (
+                <div key={label}>
+                  <div className="text-2xl md:text-3xl font-bold" style={{ fontFamily: "'Playfair Display', serif" }}>{value}</div>
+                  <div className="text-sm text-teal-100 mt-0.5">{label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* ── WHAT WE COVER ── */}
+        <section className="py-20" style={{ backgroundColor: "oklch(0.98 0.02 80)" }}>
+          <div className="container">
+            <div className="max-w-2xl mb-12">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="h-1 w-12 rounded-full" style={{ backgroundColor: "oklch(0.72 0.15 55)" }} />
+                <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: "oklch(0.72 0.15 55)" }}>Everything in One Place</span>
+              </div>
+              <h2 className="text-4xl font-bold mb-4" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
+                What AbilityHub Covers
+              </h2>
+              <p className="text-gray-600 text-lg leading-relaxed">
+                We're more than a directory. AbilityHub is a comprehensive hub for every aspect of the disability and special needs journey — from finding the right dentist to understanding your legal rights.
+              </p>
+            </div>
+
+            {/* Row 1: Featured wide + 2 stacked */}
+            <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 mb-6">
+              {/* Wide featured card */}
+              <Link href={serviceAreas[0].href} className="lg:col-span-3 group relative rounded-2xl overflow-hidden bg-white shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+                <div className="relative h-72 overflow-hidden">
+                  <img src={serviceAreas[0].image} alt={serviceAreas[0].title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
+                  <span className="absolute top-4 left-4 text-xs font-semibold px-3 py-1.5 rounded-full text-white" style={{ backgroundColor: serviceAreas[0].color }}>{serviceAreas[0].badge}</span>
+                  <div className="absolute bottom-0 left-0 right-0 p-6">
+                    <h3 className="text-2xl font-bold text-white mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>{serviceAreas[0].title}</h3>
+                    <p className="text-gray-200 text-sm leading-relaxed mb-3">{serviceAreas[0].desc}</p>
+                    <span className="inline-flex items-center gap-1 text-sm font-semibold text-white">
+                      Explore <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </div>
+                </div>
+              </Link>
+              {/* 2 stacked cards */}
+              <div className="lg:col-span-2 grid grid-rows-2 gap-6">
+                {[serviceAreas[1], serviceAreas[2]].map(({ icon: Icon, title, desc, href, image, badge, color }) => (
+                  <Link key={title} href={href} className="group relative rounded-2xl overflow-hidden bg-white shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+                    <div className="relative h-full min-h-[120px] overflow-hidden">
+                      <img src={image} alt={title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent" />
+                      <span className="absolute top-3 left-3 text-xs font-semibold px-2.5 py-1 rounded-full text-white" style={{ backgroundColor: color }}>{badge}</span>
+                      <div className="absolute bottom-0 left-0 right-0 p-4">
+                        <h3 className="font-bold text-white text-base mb-1" style={{ fontFamily: "'Playfair Display', serif" }}>{title}</h3>
+                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-white/80">
+                          Learn more <ArrowRight className="h-3 w-3" />
+                        </span>
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            {/* Row 2: 3 equal cards */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+              {[serviceAreas[3], serviceAreas[4], serviceAreas[5]].map(({ icon: Icon, title, desc, href, image, badge, color }) => (
+                <Link key={title} href={href} className="group relative rounded-2xl overflow-hidden bg-white shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+                  <div className="relative h-52 overflow-hidden">
+                    <img src={image} alt={title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                    <span className="absolute top-3 left-3 text-xs font-semibold px-2.5 py-1 rounded-full text-white" style={{ backgroundColor: color }}>{badge}</span>
+                  </div>
+                  <div className="p-5">
+                    <div className="flex items-start gap-3">
+                      <div className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" style={{ backgroundColor: `${color}15` }}>
+                        <Icon className="h-4 w-4" style={{ color }} />
+                      </div>
+                      <div>
+                        <h3 className="font-bold text-gray-900 mb-1 group-hover:text-[oklch(0.48_0.12_192)] transition-colors" style={{ fontFamily: "'Playfair Display', serif" }}>{title}</h3>
+                        <p className="text-xs text-gray-600 leading-relaxed">{desc}</p>
+                      </div>
+                    </div>
+                    <div className="mt-3 flex items-center gap-1 text-xs font-semibold" style={{ color }}>
+                      <span>Learn more</span>
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+
+            {/* Row 3: 2 wide + 2 compact */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {[serviceAreas[6], serviceAreas[7], serviceAreas[8], serviceAreas[9], serviceAreas[10]].slice(0,4).map(({ icon: Icon, title, desc, href, image, badge, color }) => (
+                <Link key={title} href={href} className="group relative rounded-2xl overflow-hidden bg-white shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+                  <div className="relative h-40 overflow-hidden">
+                    <img src={image} alt={title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+                    <span className="absolute top-3 left-3 text-xs font-semibold px-2 py-0.5 rounded-full text-white" style={{ backgroundColor: color }}>{badge}</span>
+                  </div>
+                  <div className="p-4">
+                    <h3 className="font-bold text-sm text-gray-900 mb-1 group-hover:text-[oklch(0.48_0.12_192)] transition-colors" style={{ fontFamily: "'Playfair Display', serif" }}>{title}</h3>
+                    <p className="text-xs text-gray-500 leading-relaxed line-clamp-2">{desc}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── REGIONS ── */}
+        <section className="py-20 bg-white">
+          <div className="container">
+            <div className="text-center mb-12">
+              <div className="flex items-center justify-center gap-3 mb-4">
+                <div className="h-1 w-12 rounded-full" style={{ backgroundColor: "oklch(0.48 0.12 192)" }} />
+                <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: "oklch(0.48 0.12 192)" }}>International Coverage</span>
+                <div className="h-1 w-12 rounded-full" style={{ backgroundColor: "oklch(0.48 0.12 192)" }} />
+              </div>
+              <h2 className="text-4xl font-bold mb-4" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
+                Supporting Four Countries
+              </h2>
+              <p className="text-gray-600 max-w-xl mx-auto">
+                Whether you're in New York, Toronto, London, or Berlin — AbilityHub has resources tailored to your country's systems, laws, and services.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {regions.map(({ flag, name, desc, href }) => (
+                <Link
+                  key={name}
+                  href={href}
+                  className="group p-6 rounded-2xl border-2 border-gray-100 hover:border-[oklch(0.48_0.12_192)] bg-white hover:bg-[oklch(0.97_0.02_192)] transition-all duration-300 text-center"
+                >
+                  <div className="text-5xl mb-3">{flag}</div>
+                  <h3 className="font-bold text-gray-900 text-lg mb-1 group-hover:text-[oklch(0.48_0.12_192)] transition-colors" style={{ fontFamily: "'Playfair Display', serif" }}>{name}</h3>
+                  <p className="text-sm text-gray-500 mb-4">{desc}</p>
+                  <span className="inline-flex items-center gap-1 text-sm font-semibold" style={{ color: "oklch(0.48 0.12 192)" }}>
+                    Browse resources <ChevronRight className="h-4 w-4" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── CONDITIONS QUICK ACCESS ── */}
+        <section className="py-20" style={{ backgroundColor: "oklch(0.98 0.02 80)" }}>
+          <div className="container">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+              <div>
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="h-1 w-12 rounded-full" style={{ backgroundColor: "oklch(0.72 0.15 55)" }} />
+                  <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: "oklch(0.72 0.15 55)" }}>Conditions Library</span>
+                </div>
+                <h2 className="text-4xl font-bold" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
+                  Browse 111+ Conditions
+                </h2>
+              </div>
+              <Link href="/conditions" className="inline-flex items-center gap-2 text-sm font-semibold" style={{ color: "oklch(0.48 0.12 192)" }}>
+                View all conditions <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+
+            <div className="flex flex-wrap gap-3">
+              {conditions.map((condition) => (
+                <Link
+                  key={condition}
+                  href={`/conditions#${condition.toLowerCase().replace(/\s+/g, "-")}`}
+                  className="px-4 py-2 rounded-full text-sm font-medium bg-white border border-gray-200 text-gray-700 hover:border-[oklch(0.48_0.12_192)] hover:text-[oklch(0.48_0.12_192)] hover:bg-[oklch(0.97_0.02_192)] transition-all duration-200"
+                >
+                  {condition}
+                </Link>
+              ))}
+              <Link
+                href="/conditions"
+                className="px-4 py-2 rounded-full text-sm font-semibold text-white transition-all duration-200"
+                style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
+              >
+                + 93 more →
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* ── COMMUNITY SPOTLIGHT ── */}
+        <section className="py-20 bg-white">
+          <div className="container">
+            <div className="text-center mb-12">
+              <div className="flex items-center justify-center gap-3 mb-4">
+                <div className="h-1 w-12 rounded-full" style={{ backgroundColor: "oklch(0.48 0.12 192)" }} />
+                <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: "oklch(0.48 0.12 192)" }}>Our Community</span>
+                <div className="h-1 w-12 rounded-full" style={{ backgroundColor: "oklch(0.48 0.12 192)" }} />
+              </div>
+              <h2 className="text-4xl font-bold mb-4" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
+                Built for Everyone in the Journey
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              {[
+                { icon: Baby, label: "Parents", sub: "Raising a child with special needs", href: "/parents", color: "oklch(0.72 0.15 55)" },
+                { icon: HandHeart, label: "Caregivers", sub: "Professional & family caregivers", href: "/caregivers", color: "oklch(0.48 0.12 192)" },
+                { icon: UserCheck, label: "Self-Advocates", sub: "People with disabilities speaking up", href: "/self-advocates", color: "oklch(0.60 0.15 30)" },
+                { icon: Users, label: "Advocates", sub: "Legal & disability rights advocates", href: "/advocates", color: "oklch(0.55 0.15 260)" },
+                { icon: Star, label: "Volunteers", sub: "Community supporters & helpers", href: "/volunteers", color: "oklch(0.55 0.15 140)" },
+                { icon: Medal, label: "Veterans", sub: "Service members with disabilities", href: "/veterans", color: "oklch(0.45 0.12 260)" },
+                { icon: Heart, label: "Foster Care", sub: "Children with disabilities in care", href: "/foster-care", color: "oklch(0.65 0.15 10)" },
+                { icon: Building2, label: "Organizations", sub: "Nonprofits & service providers", href: "/directory?type=orgs", color: "oklch(0.48 0.12 192)" },
+              ].map(({ icon: Icon, label, sub, href, color }) => (
+                <Link
+                  key={label}
+                  href={href}
+                  className="group p-5 rounded-2xl border border-gray-100 hover:shadow-md transition-all duration-300 hover:-translate-y-0.5"
+                >
+                  <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-3" style={{ backgroundColor: `${color}15` }}>
+                    <Icon className="h-6 w-6" style={{ color }} />
+                  </div>
+                  <div className="font-bold text-gray-900 group-hover:text-[oklch(0.48_0.12_192)] transition-colors" style={{ fontFamily: "'Playfair Display', serif" }}>{label}</div>
+                  <div className="text-xs text-gray-500 mt-1">{sub}</div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── FEATURED: DENTISTRY + TECHNOLOGY ── */}
+        <section className="py-20" style={{ backgroundColor: "oklch(0.22 0.06 240)" }}>
+          <div className="container">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              {/* Dentistry */}
+              <div className="relative rounded-2xl overflow-hidden group">
+                <img src="/manus-storage/section-dentistry_f5baa58d.jpg" alt="Inclusive dentistry" className="w-full h-72 object-cover transition-transform duration-500 group-hover:scale-105" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
+                <div className="absolute inset-0 p-8 flex flex-col justify-end">
+                  <div className="flex items-center gap-2 mb-3">
+                    <Smile className="h-5 w-5 text-orange-300" />
+                    <span className="text-orange-300 text-sm font-semibold uppercase tracking-wide">Inclusive Dentistry</span>
+                  </div>
+                  <h3 className="text-2xl font-bold text-white mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
+                    Every Smile Deserves Expert, Compassionate Care
+                  </h3>
+                  <p className="text-gray-300 text-sm mb-4">
+                    Find sensory-friendly dental practices, sedation dentistry specialists, and oral health resources designed for people with disabilities.
+                  </p>
+                  <Link href="/dentistry" className="inline-flex items-center gap-2 text-sm font-semibold text-white px-4 py-2 rounded-lg w-fit transition-all duration-200 hover:-translate-y-0.5" style={{ backgroundColor: "oklch(0.72 0.15 55)" }}>
+                    Find a Dentist <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              </div>
+
+              {/* Technology */}
+              <div className="relative rounded-2xl overflow-hidden group">
+                <img src="/manus-storage/section-technology_8c889e01.jpg" alt="Assistive technology" className="w-full h-72 object-cover transition-transform duration-500 group-hover:scale-105" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
+                <div className="absolute inset-0 p-8 flex flex-col justify-end">
+                  <div className="flex items-center gap-2 mb-3">
+                    <Cpu className="h-5 w-5 text-teal-300" />
+                    <span className="text-teal-300 text-sm font-semibold uppercase tracking-wide">Assistive Technology</span>
+                  </div>
+                  <h3 className="text-2xl font-bold text-white mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
+                    Technology That Empowers Independence
+                  </h3>
+                  <p className="text-gray-300 text-sm mb-4">
+                    AAC devices, hearing aids, vision aids, mobility tools, apps, and smart home solutions — curated for the disability community.
+                  </p>
+                  <Link href="/technology" className="inline-flex items-center gap-2 text-sm font-semibold text-white px-4 py-2 rounded-lg w-fit transition-all duration-200 hover:-translate-y-0.5" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
+                    Explore Technology <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ── VETERANS + FOSTER CARE ── */}
+        <section className="py-20 bg-white">
+          <div className="container">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+              <div>
+                <img src="/manus-storage/section-veterans_7db60993.jpg" alt="Veterans with disabilities" className="w-full rounded-2xl shadow-lg object-cover h-80" />
+              </div>
+              <div>
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="h-1 w-12 rounded-full" style={{ backgroundColor: "oklch(0.45 0.12 260)" }} />
+                  <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: "oklch(0.45 0.12 260)" }}>Veterans Support</span>
+                </div>
+                <h2 className="text-4xl font-bold mb-4" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
+                  Serving Those Who Served
+                </h2>
+                <p className="text-gray-600 mb-6 leading-relaxed">
+                  Veterans with disabilities deserve specialized support. AbilityHub connects veterans to VA benefits, disability compensation programs, adaptive sports, mental health resources, and veteran-specific disability organizations across the USA, Canada, and the UK.
+                </p>
+                <ul className="space-y-3 mb-8">
+                  {["VA Disability Benefits & Claims", "PTSD & Mental Health Support", "Adaptive Sports & Recreation", "Veteran Caregiver Programs", "Housing & Independent Living"].map((item) => (
+                    <li key={item} className="flex items-center gap-3 text-sm text-gray-700">
+                      <CheckCircle className="h-5 w-5 flex-shrink-0" style={{ color: "oklch(0.45 0.12 260)" }} />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <Link href="/veterans" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-white font-semibold text-sm transition-all duration-200 hover:-translate-y-0.5" style={{ backgroundColor: "oklch(0.45 0.12 260)" }}>
+                  Veterans Resources <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ── FOSTER CARE ── */}
+        <section className="py-20" style={{ backgroundColor: "oklch(0.98 0.02 80)" }}>
+          <div className="container">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+              <div>
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="h-1 w-12 rounded-full" style={{ backgroundColor: "oklch(0.65 0.15 10)" }} />
+                  <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: "oklch(0.65 0.15 10)" }}>Foster Care</span>
+                </div>
+                <h2 className="text-4xl font-bold mb-4" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
+                  Every Child Deserves a Champion
+                </h2>
+                <p className="text-gray-600 mb-6 leading-relaxed">
+                  Children with disabilities in the foster care system face unique challenges. AbilityHub provides resources for foster parents, agencies, social workers, and advocates to ensure these children receive the support, stability, and specialized care they deserve.
+                </p>
+                <ul className="space-y-3 mb-8">
+                  {["Finding Foster Families for Children with Disabilities", "Training & Support for Foster Parents", "IEP & Educational Advocacy in Foster Care", "Transition Planning for Aging Out", "Foster Care Agencies by Region"].map((item) => (
+                    <li key={item} className="flex items-center gap-3 text-sm text-gray-700">
+                      <CheckCircle className="h-5 w-5 flex-shrink-0" style={{ color: "oklch(0.65 0.15 10)" }} />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <Link href="/foster-care" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-white font-semibold text-sm transition-all duration-200 hover:-translate-y-0.5" style={{ backgroundColor: "oklch(0.65 0.15 10)" }}>
+                  Foster Care Resources <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+              <div>
+                <img src="/manus-storage/section-foster-care_3706788a.jpg" alt="Foster care support" className="w-full rounded-2xl shadow-lg object-cover h-80" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ── CRISIS BANNER ── */}
+        <section className="py-12" style={{ backgroundColor: "oklch(0.577 0.245 27.325)" }}>
+          <div className="container">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-6 text-white">
+              <div className="flex items-center gap-4">
+                <LifeBuoy className="h-10 w-10 flex-shrink-0" />
+                <div>
+                  <h3 className="font-bold text-xl" style={{ fontFamily: "'Playfair Display', serif" }}>In Crisis? Help Is Available Right Now</h3>
+                  <p className="text-red-100 text-sm">Free, confidential support 24/7 — you are not alone.</p>
+                </div>
+              </div>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <a href="tel:988" className="flex items-center gap-2 px-6 py-3 rounded-xl bg-white font-bold text-red-600 text-sm hover:-translate-y-0.5 transition-all duration-200">
+                  <Phone className="h-4 w-4" /> Call or Text 988
+                </a>
+                <Link href="/crisis" className="flex items-center gap-2 px-6 py-3 rounded-xl border-2 border-white text-white font-semibold text-sm hover:bg-white/10 transition-all duration-200">
+                  Crisis Resources <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ── JOIN CTA ── */}
+        <section className="py-20 bg-white">
+          <div className="container">
+            <div className="rounded-3xl p-10 md:p-16 text-center" style={{ background: "linear-gradient(135deg, oklch(0.48 0.12 192) 0%, oklch(0.40 0.12 192) 100%)" }}>
+              <Accessibility className="h-12 w-12 text-white/80 mx-auto mb-6" />
+              <h2 className="text-4xl font-bold text-white mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
+                Are You a Professional or Organization?
+              </h2>
+              <p className="text-teal-100 text-lg mb-8 max-w-xl mx-auto">
+                Join 29,000+ professionals and 10,300+ organizations in the world's most comprehensive disability support directory. Free to join, easy to manage.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <Link href="/contact?type=join" className="px-8 py-4 rounded-xl text-white font-bold text-sm transition-all duration-200 hover:-translate-y-0.5 shadow-lg" style={{ backgroundColor: "oklch(0.72 0.15 55)" }}>
+                  Join the Directory →
+                </Link>
+                <Link href="/about" className="px-8 py-4 rounded-xl border-2 border-white text-white font-semibold text-sm hover:bg-white/10 transition-all duration-200">
+                  Learn More
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
+
+      <Footer />
     </div>
   );
 }
