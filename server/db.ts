@@ -150,3 +150,9 @@ export async function getAllBlogPosts() {
   if (!db) return [];
   return db.select().from(blogPosts).orderBy(desc(blogPosts.createdAt));
 }
+
+export async function updateBlogPostCoverImage(slug: string, coverImage: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(blogPosts).set({ coverImage }).where(eq(blogPosts.slug, slug));
+}

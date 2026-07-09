@@ -8,6 +8,7 @@ import { registerStorageProxy } from "./storageProxy";
 import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
+import { updateBlogPostCoverImage } from "../db";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -61,6 +62,12 @@ async function startServer() {
   server.listen(port, () => {
     console.log(`Server running on http://localhost:${port}/`);
   });
+
+  // One-time data fix: ensure the veterans article has a valid cover image
+  updateBlogPostCoverImage(
+    "disability-benefits-veterans-guide",
+    "/manus-storage/blog-veterans-cover_d2448157.jpg"
+  ).catch(() => { /* silently skip if DB unavailable */ });
 }
 
 startServer().catch(console.error);

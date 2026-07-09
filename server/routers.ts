@@ -13,6 +13,7 @@ import {
   getBlogPostBySlug,
   getAllBlogPosts,
   createBlogPost,
+  updateBlogPostCoverImage,
 } from "./db";
 import { notifyOwner } from "./_core/notification";
 import { storagePut } from "./storage";
@@ -133,6 +134,16 @@ export const appRouter = router({
       }))
       .mutation(async ({ input }) => {
         await createBlogPost({ ...input, published: input.published ?? false, publishedAt: input.published ? new Date() : null });
+        return { success: true };
+      }),
+
+    updateCoverImage: adminProcedure
+      .input(z.object({
+        slug: z.string().min(1).max(256),
+        coverImage: z.string().min(1).max(512),
+      }))
+      .mutation(async ({ input }) => {
+        await updateBlogPostCoverImage(input.slug, input.coverImage);
         return { success: true };
       }),
   }),

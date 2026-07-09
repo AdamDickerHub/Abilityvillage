@@ -191,7 +191,24 @@ export default function BlogPost() {
             {post.coverImage && (
               <div className="max-w-4xl mx-auto px-4 -mt-8 mb-0 relative z-10">
                 <div className="rounded-2xl overflow-hidden shadow-xl h-72 md:h-96">
-                  <img src={post.coverImage} alt={post.title} className="w-full h-full object-cover" />
+                  <img
+                    src={post.coverImage}
+                    alt={post.title}
+                    className="w-full h-full object-cover"
+                    onError={(e) => {
+                      // Fallback images keyed by slug for known broken covers
+                      const fallbacks: Record<string, string> = {
+                        "disability-benefits-veterans-guide": "/manus-storage/blog-veterans-cover_d2448157.jpg",
+                      };
+                      const fb = fallbacks[post.slug];
+                      if (fb && e.currentTarget.src !== fb) {
+                        e.currentTarget.src = fb;
+                      } else {
+                        // Generic gradient placeholder
+                        e.currentTarget.style.display = "none";
+                      }
+                    }}
+                  />
                 </div>
               </div>
             )}
