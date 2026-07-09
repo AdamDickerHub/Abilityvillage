@@ -89,3 +89,11 @@
 - [x] Parents & Families page — full rebuild: First Steps After Diagnosis (4-step), Guides by Condition (6 conditions), Education Rights (6 items), Financial Assistance (6 programs), Support Organizations (6 orgs), Directory links, CTA
 - [x] Volunteers page — full rebuild: Impact Stats (4), Volunteer Roles (6 types with time commitment), How to Start (4-step), Organizations (6 orgs), Directory links, CTA
 - [x] Self-Advocates page — full rebuild: 4 Pillars of Self-Advocacy, Legal Rights (6 items), Workplace Accommodations (6 types + JAN callout), Practical Tips (6), Organizations (6 orgs), Directory links, CTA
+
+## Sprint: Community Pages UX Enhancements (Jul 2026)
+- [x] Shared AccordionList component — animated expand/collapse for legal rights and financial assistance lists on all Community pages
+- [x] Shared PrintShareBar component — Print Guide and Share (copy link + native share API) buttons for step-by-step guide sections
+- [x] Shared OrgFilterBar component — search by name/keyword + filter by country tag on all Organizations sections
+- [x] Apply AccordionList to: Advocates (Key Laws), Parents (Education Rights + Financial Assistance), Veterans (Disability Ratings rows), Foster Care (Foster Parent Rights), Self-Advocates (Key Rights + Workplace Accommodations)
+- [x] Apply PrintShareBar to: Advocates (IEP Advocacy Guide), Parents (First Steps After Diagnosis), Veterans (VA Programs), Foster Care (Challenges & Solutions), Volunteers (How to Start), Self-Advocates (4 Pillars)
+- [x] Apply OrgFilterBar to: all 6 Community pages Organizations sections

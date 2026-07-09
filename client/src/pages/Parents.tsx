@@ -1,10 +1,12 @@
-/* AbilityHub Parents & Families Page — Full Build */
+/* AbilityHub Parents & Families Page — Enhanced */
 import PageLayout from "@/components/PageLayout";
 import { Link } from "wouter";
+import AccordionList from "@/components/AccordionList";
+import PrintShareBar from "@/components/PrintShareBar";
+import OrgFilterBar, { OrgItem } from "@/components/OrgFilterBar";
 import {
-  Baby, Heart, BookOpen, GraduationCap, Shield, Users,
-  DollarSign, Home, Brain, ChevronRight, ExternalLink,
-  CheckCircle, Globe, ArrowRight, Star, Stethoscope,
+  Baby, Heart, GraduationCap, Users,
+  ChevronRight, ArrowRight, Star, Stethoscope, Brain,
 } from "lucide-react";
 
 const navy = "oklch(0.22 0.06 240)";
@@ -28,24 +30,24 @@ const conditionGuides = [
 ];
 
 const financialResources = [
-  { title: "Supplemental Security Income (SSI)", region: "🇺🇸 USA", desc: "Monthly payments for children with disabilities from low-income families. Apply at birth for children with severe disabilities — don't wait.", link: "https://ssa.gov/ssi" },
-  { title: "Medicaid Waiver Programs (HCBS)", region: "🇺🇸 USA", desc: "Home and Community-Based Services waivers fund therapies, respite care, assistive technology, and supported living. Waitlists can be long — apply early.", link: "https://medicaid.gov/medicaid/home-community-based-services" },
-  { title: "ABLE Accounts", region: "🇺🇸 USA", desc: "Tax-advantaged savings accounts for people with disabilities. Funds can be used for education, housing, transportation, and assistive technology without affecting SSI.", link: "https://ablenrc.org" },
-  { title: "Disability Tax Credit (DTC)", region: "🇨🇦 Canada", desc: "Non-refundable tax credit for Canadians with severe and prolonged disabilities. Also unlocks the Registered Disability Savings Plan (RDSP).", link: "https://canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities" },
-  { title: "Child Disability Benefit (CDB)", region: "🇨🇦 Canada", desc: "Monthly tax-free benefit for families caring for a child under 18 with a severe and prolonged disability. Part of the Canada Child Benefit.", link: "https://canada.ca/en/revenue-agency/services/child-family-benefits/child-disability-benefit.html" },
-  { title: "Disability Living Allowance (DLA) for Children", region: "🇬🇧 UK", desc: "Tax-free benefit for children under 16 with care or mobility needs due to a disability. Paid to the parent or guardian.", link: "https://gov.uk/disability-living-allowance-children" },
+  { label: "Supplemental Security Income (SSI)", badge: "🇺🇸 USA", desc: "Monthly payments for children with disabilities from low-income families. Apply at birth for children with severe disabilities — don't wait. Visit ssa.gov/ssi to apply online." },
+  { label: "Medicaid Waiver Programs (HCBS)", badge: "🇺🇸 USA", desc: "Home and Community-Based Services waivers fund therapies, respite care, assistive technology, and supported living. Waitlists can be long — apply early. Contact your state Medicaid office." },
+  { label: "ABLE Accounts", badge: "🇺🇸 USA", desc: "Tax-advantaged savings accounts for people with disabilities. Funds can be used for education, housing, transportation, and assistive technology without affecting SSI. Visit ablenrc.org." },
+  { label: "Disability Tax Credit (DTC)", badge: "🇨🇦 Canada", desc: "Non-refundable tax credit for Canadians with severe and prolonged disabilities. Also unlocks the Registered Disability Savings Plan (RDSP). Apply through the CRA using Form T2201." },
+  { label: "Child Disability Benefit (CDB)", badge: "🇨🇦 Canada", desc: "Monthly tax-free benefit for families caring for a child under 18 with a severe and prolonged disability. Part of the Canada Child Benefit — apply through the CRA." },
+  { label: "Disability Living Allowance (DLA) for Children", badge: "🇬🇧 UK", desc: "Tax-free benefit for children under 16 with care or mobility needs due to a disability. Paid to the parent or guardian. Apply at gov.uk/disability-living-allowance-children." },
 ];
 
 const educationRights = [
-  { label: "Free Appropriate Public Education (FAPE)", desc: "Every child with a disability is entitled to a free appropriate public education in the least restrictive environment." },
-  { label: "Individualized Education Program (IEP)", desc: "A legally binding document outlining your child's goals, services, accommodations, and placement. You must consent before it takes effect." },
-  { label: "Section 504 Plan", desc: "For children who need accommodations but don't qualify for special education — covers extended time, preferential seating, and more." },
-  { label: "Prior Written Notice (PWN)", desc: "Schools must notify you in writing before changing your child's placement or services. You have the right to disagree and request mediation." },
-  { label: "Independent Educational Evaluation (IEE)", desc: "If you disagree with the school's evaluation, you can request an IEE at the school's expense." },
-  { label: "Transition Planning (age 16+)", desc: "IEPs must include transition goals for post-secondary education, employment, and independent living starting at age 16." },
+  { label: "Free Appropriate Public Education (FAPE)", desc: "Every child with a disability is entitled to a free appropriate public education in the least restrictive environment. This is guaranteed under IDEA for ages 3–21." },
+  { label: "Individualized Education Program (IEP)", desc: "A legally binding document outlining your child's goals, services, accommodations, and placement. You must consent before it takes effect. You can request changes at any time." },
+  { label: "Section 504 Plan", desc: "For children who need accommodations but don't qualify for special education — covers extended time, preferential seating, reduced homework loads, and more. No diagnosis required for 504." },
+  { label: "Prior Written Notice (PWN)", desc: "Schools must notify you in writing before changing your child's placement or services. You have the right to disagree and request mediation or due process within 30 days." },
+  { label: "Independent Educational Evaluation (IEE)", desc: "If you disagree with the school's evaluation, you can request an IEE at the school's expense. The school must either fund the IEE or file for due process." },
+  { label: "Transition Planning (age 16+)", desc: "IEPs must include transition goals for post-secondary education, employment, and independent living starting at age 16. This is a legally required component of the IEP." },
 ];
 
-const supportOrgs = [
+const supportOrgs: OrgItem[] = [
   { name: "Parent Training & Information Centers (PTI)", region: "🇺🇸 USA", desc: "Federally funded centers in every state providing free training and information to parents of children with disabilities.", url: "https://parentcenterhub.org", tags: ["Training", "Free"] },
   { name: "Arc of the United States", region: "🇺🇸 USA", desc: "Advocacy, services, and community for people with intellectual and developmental disabilities and their families.", url: "https://thearc.org", tags: ["IDD", "National"] },
   { name: "Autism Society of America", region: "🇺🇸 USA", desc: "Education, advocacy, and community for individuals with autism and their families — local chapters nationwide.", url: "https://autismsociety.org", tags: ["Autism", "Community"] },
@@ -67,15 +69,18 @@ export default function ParentsPage() {
       <div className="py-16">
         <div className="container space-y-20">
 
-          {/* EARLY STEPS */}
+          {/* EARLY STEPS — with PrintShareBar */}
           <section>
             <div className="flex items-center gap-3 mb-3">
               <div className="h-1 w-10 rounded-full" style={{ backgroundColor: amber }} />
               <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: amber }}>Where to Start</span>
             </div>
-            <h2 className="text-3xl font-bold mb-3" style={{ fontFamily: "'Playfair Display', serif", color: navy }}>
-              First Steps After a Diagnosis
-            </h2>
+            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-3">
+              <h2 className="text-3xl font-bold" style={{ fontFamily: "'Playfair Display', serif", color: navy }}>
+                First Steps After a Diagnosis
+              </h2>
+              <PrintShareBar title="First Steps After a Diagnosis" accentColor={amber} />
+            </div>
             <p className="text-gray-600 text-lg leading-relaxed mb-8 max-w-2xl">
               A diagnosis can feel overwhelming. These four steps will help you move from shock to action — and connect your child with the support they need.
             </p>
@@ -100,7 +105,7 @@ export default function ParentsPage() {
               Guides by Condition
             </h2>
             <p className="text-gray-600 text-lg leading-relaxed mb-8 max-w-2xl">
-              Each condition has its own path. These guides cover diagnosis, therapies, education rights, and long-term planning for the most common conditions.
+              Each condition has its own path. These guides cover diagnosis, therapies, education rights, and long-term planning.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {conditionGuides.map(({ name, href, icon: Icon, desc }) => (
@@ -125,7 +130,7 @@ export default function ParentsPage() {
             </div>
           </section>
 
-          {/* EDUCATION RIGHTS */}
+          {/* EDUCATION RIGHTS — ACCORDION */}
           <section className="rounded-2xl p-8 md:p-10" style={{ backgroundColor: "oklch(0.97 0.02 55)" }}>
             <div className="flex items-center gap-3 mb-3">
               <div className="h-1 w-10 rounded-full" style={{ backgroundColor: amber }} />
@@ -134,20 +139,10 @@ export default function ParentsPage() {
             <h2 className="text-3xl font-bold mb-3" style={{ fontFamily: "'Playfair Display', serif", color: navy }}>
               Your Child's Education Rights
             </h2>
-            <p className="text-gray-600 text-lg leading-relaxed mb-8 max-w-2xl">
-              Under IDEA and Section 504, your child has legally protected rights to appropriate education. Know these rights — they are your most powerful advocacy tools.
+            <p className="text-gray-600 text-lg leading-relaxed mb-6 max-w-2xl">
+              Under IDEA and Section 504, your child has legally protected rights to appropriate education. Tap any right to expand its details.
             </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {educationRights.map(({ label, desc }) => (
-                <div key={label} className="p-5 rounded-xl bg-white border border-gray-100">
-                  <div className="flex items-start gap-2 mb-2">
-                    <CheckCircle className="h-4 w-4 flex-shrink-0 mt-0.5" style={{ color: amber }} />
-                    <div className="font-bold text-gray-900 text-sm" style={{ fontFamily: "'Playfair Display', serif" }}>{label}</div>
-                  </div>
-                  <p className="text-sm text-gray-600 leading-relaxed pl-6">{desc}</p>
-                </div>
-              ))}
-            </div>
+            <AccordionList items={educationRights} accentColor={amber} showCheck={true} />
             <div className="mt-6 flex flex-col sm:flex-row gap-3">
               <Link href="/directory?q=iep+advocate" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-white font-semibold text-sm" style={{ backgroundColor: amber }}>
                 Find an IEP Advocate <ArrowRight className="h-4 w-4" />
@@ -158,7 +153,7 @@ export default function ParentsPage() {
             </div>
           </section>
 
-          {/* FINANCIAL RESOURCES */}
+          {/* FINANCIAL RESOURCES — ACCORDION */}
           <section>
             <div className="flex items-center gap-3 mb-3">
               <div className="h-1 w-10 rounded-full" style={{ backgroundColor: teal }} />
@@ -167,28 +162,13 @@ export default function ParentsPage() {
             <h2 className="text-3xl font-bold mb-3" style={{ fontFamily: "'Playfair Display', serif", color: navy }}>
               Financial Assistance for Families
             </h2>
-            <p className="text-gray-600 text-lg leading-relaxed mb-8 max-w-2xl">
-              Raising a child with a disability has real financial costs. These programs can help — but many require early applications and long waitlists.
+            <p className="text-gray-600 text-lg leading-relaxed mb-6 max-w-2xl">
+              Raising a child with a disability has real financial costs. Tap any program to learn more — many require early applications and long waitlists.
             </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {financialResources.map(({ title, region, desc, link }) => (
-                <div key={title} className="flex flex-col p-6 rounded-xl border border-gray-100 bg-white hover:shadow-md transition-all duration-200">
-                  <div className="flex items-start justify-between gap-2 mb-3">
-                    <div>
-                      <div className="font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>{title}</div>
-                      <div className="text-xs text-gray-500 mt-0.5">{region}</div>
-                    </div>
-                    <a href={link} target="_blank" rel="noopener noreferrer" className="flex-shrink-0 p-1.5 rounded-lg hover:bg-gray-100 transition-colors">
-                      <ExternalLink className="h-3.5 w-3.5 text-gray-400" />
-                    </a>
-                  </div>
-                  <p className="text-sm text-gray-600 leading-relaxed flex-1">{desc}</p>
-                </div>
-              ))}
-            </div>
+            <AccordionList items={financialResources} accentColor={teal} showCheck={false} />
           </section>
 
-          {/* SUPPORT ORGANIZATIONS */}
+          {/* SUPPORT ORGANIZATIONS — OrgFilterBar */}
           <section>
             <div className="flex items-center gap-3 mb-3">
               <div className="h-1 w-10 rounded-full" style={{ backgroundColor: amber }} />
@@ -197,30 +177,10 @@ export default function ParentsPage() {
             <h2 className="text-3xl font-bold mb-3" style={{ fontFamily: "'Playfair Display', serif", color: navy }}>
               Parent Support Organizations
             </h2>
-            <p className="text-gray-600 text-lg leading-relaxed mb-8 max-w-2xl">
+            <p className="text-gray-600 text-lg leading-relaxed mb-6 max-w-2xl">
               These organizations provide training, advocacy, peer support, and direct services to families raising children with disabilities.
             </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {supportOrgs.map(({ name, region, desc, url, tags }) => (
-                <div key={name} className="flex flex-col p-6 rounded-xl border border-gray-100 bg-white hover:shadow-md transition-all duration-200">
-                  <div className="flex items-start justify-between gap-2 mb-3">
-                    <div>
-                      <div className="font-bold text-gray-900 leading-tight" style={{ fontFamily: "'Playfair Display', serif" }}>{name}</div>
-                      <div className="text-xs text-gray-500 mt-0.5">{region}</div>
-                    </div>
-                    <a href={url} target="_blank" rel="noopener noreferrer" className="flex-shrink-0 p-1.5 rounded-lg hover:bg-gray-100 transition-colors">
-                      <ExternalLink className="h-4 w-4 text-gray-400" />
-                    </a>
-                  </div>
-                  <p className="text-sm text-gray-600 leading-relaxed flex-1 mb-4">{desc}</p>
-                  <div className="flex flex-wrap gap-1.5 mt-auto">
-                    {tags.map(t => (
-                      <span key={t} className="text-xs px-2.5 py-1 rounded-full font-medium" style={{ backgroundColor: "oklch(0.72 0.15 55 / 0.1)", color: amber }}>{t}</span>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
+            <OrgFilterBar orgs={supportOrgs} accentColor={amber} />
           </section>
 
           {/* DIRECTORY LINKS */}

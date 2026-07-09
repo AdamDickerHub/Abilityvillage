@@ -1,6 +1,7 @@
 /* AbilityHub Caregivers Page — Full Build */
 import PageLayout from "@/components/PageLayout";
 import { Link } from "wouter";
+import OrgFilterBar, { OrgItem } from "@/components/OrgFilterBar";
 import {
   ArrowRight, Heart, Users, BookOpen, Home, Calendar,
   DollarSign, Shield, Phone, Globe, Star, CheckCircle,
@@ -104,11 +105,10 @@ const respiteCareTypes = [
   },
 ];
 
-const supportGroups = [
+const supportGroups: OrgItem[] = [
   {
     name: "ARCH National Respite Network",
     region: "🇺🇸 USA",
-    type: "National Network",
     desc: "The national voice for respite care — connects caregivers to local respite programs, training, and advocacy resources across all 50 states.",
     url: "https://archrespite.org",
     tags: ["Respite", "National"],
@@ -116,7 +116,6 @@ const supportGroups = [
   {
     name: "Caregiver Action Network",
     region: "🇺🇸 USA",
-    type: "Support & Advocacy",
     desc: "Peer support, education, and advocacy for family caregivers. Offers online communities, caregiver help desk, and national awareness campaigns.",
     url: "https://caregiveraction.org",
     tags: ["Peer Support", "Advocacy"],
@@ -124,7 +123,6 @@ const supportGroups = [
   {
     name: "Family Caregiver Alliance",
     region: "🇺🇸 USA",
-    type: "Information & Support",
     desc: "Comprehensive fact sheets, online support groups, and a national caregiver support program with state-by-state resource guides.",
     url: "https://caregiver.org",
     tags: ["Resources", "Support Groups"],
@@ -132,7 +130,6 @@ const supportGroups = [
   {
     name: "Carers Canada",
     region: "🇨🇦 Canada",
-    type: "National Organization",
     desc: "Canada's national voice for caregivers — policy advocacy, research, and connection to provincial caregiver support programs.",
     url: "https://carerscanada.ca",
     tags: ["National", "Policy"],
@@ -140,7 +137,6 @@ const supportGroups = [
   {
     name: "Carers UK",
     region: "🇬🇧 UK",
-    type: "Charity & Support",
     desc: "Advice, information, and support for unpaid carers in the UK. Includes Carers UK Forum, local carer groups, and benefits guidance.",
     url: "https://carersuk.org",
     tags: ["Benefits", "Community"],
@@ -148,7 +144,6 @@ const supportGroups = [
   {
     name: "Carers Australia",
     region: "🇦🇺 Australia",
-    type: "National Peak Body",
     desc: "National advocacy and support for Australian carers, with state-based carer associations providing local services and peer support.",
     url: "https://carersaustralia.com.au",
     tags: ["National", "Advocacy"],
@@ -379,27 +374,7 @@ export default function CaregiversPage() {
             <p className="text-gray-600 text-lg leading-relaxed mb-8 max-w-2xl">
               Connect with other caregivers who understand your experience. Peer support reduces isolation, improves mental health, and provides practical advice from those who have been there.
             </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {supportGroups.map(({ name, region, type, desc, url, tags }) => (
-                <div key={name} className="flex flex-col p-6 rounded-xl border border-gray-100 bg-white hover:shadow-md transition-all duration-200">
-                  <div className="flex items-start justify-between gap-2 mb-3">
-                    <div>
-                      <div className="font-bold text-gray-900 leading-tight" style={{ fontFamily: "'Playfair Display', serif" }}>{name}</div>
-                      <div className="text-xs text-gray-500 mt-0.5">{region} · {type}</div>
-                    </div>
-                    <a href={url} target="_blank" rel="noopener noreferrer" className="flex-shrink-0 p-1.5 rounded-lg hover:bg-gray-100 transition-colors">
-                      <ExternalLink className="h-4 w-4 text-gray-400" />
-                    </a>
-                  </div>
-                  <p className="text-sm text-gray-600 leading-relaxed flex-1 mb-4">{desc}</p>
-                  <div className="flex flex-wrap gap-1.5 mt-auto">
-                    {tags.map(t => (
-                      <span key={t} className="text-xs px-2.5 py-1 rounded-full font-medium" style={{ backgroundColor: "oklch(0.48 0.12 192 / 0.08)", color: teal }}>{t}</span>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
+            <OrgFilterBar orgs={supportGroups} accentColor={teal} />
           </section>
 
           {/* ── FINANCIAL ASSISTANCE ── */}
