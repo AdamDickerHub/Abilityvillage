@@ -22,6 +22,8 @@ const REGION_CENTERS: Record<string, { lat: number; lng: number; zoom: number }>
 interface DirectoryMapProps {
   listings: Listing[];
   activeRegion: string;
+  /** Called when the user's geolocation is resolved, with lat/lng in decimal degrees */
+  onUserLocation?: (lat: number, lng: number) => void;
 }
 
 interface GeoCache {
@@ -29,9 +31,12 @@ interface GeoCache {
 }
 
 // Module-level cache so geocoding persists across re-renders
+// Also exposed on window.__abilityHubGeoCache so the parent Directory page
+// can sort listings by distance without a prop-drilling or context dependency.
 const geoCache: GeoCache = {};
+(window as any).__abilityHubGeoCache = geoCache;
 
-export default function DirectoryMap({ listings, activeRegion }: DirectoryMapProps) {
+export default function DirectoryMap({ listings, activeRegion, onUserLocation }: DirectoryMapProps) {
   const mapRef = useRef<google.maps.Map | null>(null);
   const markersRef = useRef<google.maps.marker.AdvancedMarkerElement[]>([]);
   const infoWindowRef = useRef<google.maps.InfoWindow | null>(null);
@@ -292,6 +297,9 @@ export default function DirectoryMap({ listings, activeRegion }: DirectoryMapPro
           zIndex: 9999,
         });
         userMarkerRef.current = userMarker;
+
+        // Notify parent so the list view can sort by distance
+        onUserLocation?.(latitude, longitude);
       },
       (err) => {
         setIsLocating(false);

@@ -52,3 +52,9 @@
 - [x] Related Practices section on blog post detail page — match listing categories/conditions to article content, show 3 relevant listing cards
 - [x] Image upload field on List Your Practice form — S3 upload via tRPC, logo/photo preview, stored as URL in practice_submissions table
 - [x] Use My Location button on DirectoryMap — browser Geolocation API, centers map on user coords, places a "You are here" marker
+
+## Sprint: Three Improvements (Jul 2026)
+- [x] Sort directory list by distance when Use My Location is clicked
+- [x] File size and type validation on image upload in List Your Practice form
+- [x] Fallback section on blog posts when no related practices found (show top 3 featured listings)
+- [x] Fix missing cover image on veterans blog post (VA Disability Benefits article)

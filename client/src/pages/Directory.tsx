@@ -2,12 +2,25 @@
    Design: Grounded Warmth — Playfair Display + DM Sans, teal/orange palette
 */
 import PageLayout from "@/components/PageLayout";
-import { useState, useMemo, lazy, Suspense } from "react";
+import { useState, useMemo, lazy, Suspense, useCallback } from "react";
 import {
   Search, MapPin, Building2, Globe, Phone,
-  ExternalLink, Shield, ChevronRight, Filter, X, Map, List, Loader2
+  ExternalLink, Shield, ChevronRight, Filter, X, Map, List, Loader2, Navigation
 } from "lucide-react";
 import { listings, CATEGORIES, REGION_LABELS, type Listing } from "@/data/listings";
+
+// Haversine formula — returns distance in km between two lat/lng points
+function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): number {
+  const R = 6371;
+  const dLat = ((lat2 - lat1) * Math.PI) / 180;
+  const dLng = ((lng2 - lng1) * Math.PI) / 180;
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos((lat1 * Math.PI) / 180) *
+    Math.cos((lat2 * Math.PI) / 180) *
+    Math.sin(dLng / 2) ** 2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
 
 const DirectoryMap = lazy(() => import("@/components/DirectoryMap"));
 
@@ -92,9 +105,17 @@ export default function DirectoryPage() {
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [showFilters, setShowFilters] = useState(false);
   const [viewMode, setViewMode] = useState<"list" | "map">("list");
+  // User's resolved geolocation for distance sorting
+  const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
+
+  const handleUserLocation = useCallback((lat: number, lng: number) => {
+    setUserLocation({ lat, lng });
+    // Switch to list view so the user sees the sorted results
+    setViewMode("list");
+  }, []);
 
   const filtered = useMemo(() => {
-    return listings.filter(l => {
+    const base = listings.filter(l => {
       const matchRegion = activeRegion === "all" || l.region === activeRegion;
       const matchCategory = activeCategory === "all" || l.category === activeCategory;
       const q = searchQuery.toLowerCase();
@@ -107,7 +128,26 @@ export default function DirectoryPage() {
         l.country.toLowerCase().includes(q);
       return matchRegion && matchCategory && matchSearch;
     });
-  }, [activeRegion, searchQuery, activeCategory]);
+
+    // If user location is known, sort by distance using geocache from DirectoryMap
+    if (userLocation) {
+      // Import geoCache lazily — it lives in the DirectoryMap module-level scope.
+      // We approximate by using the listing's city geocode if available.
+      // Since geoCache is module-level in DirectoryMap, we access it via a shared
+      // window property that DirectoryMap writes to after geocoding.
+      const cache = (window as any).__abilityHubGeoCache as Record<string, { lat: number; lng: number } | null> | undefined;
+      if (cache) {
+        return [...base].sort((a, b) => {
+          const posA = cache[`${a.city}, ${a.country}`];
+          const posB = cache[`${b.city}, ${b.country}`];
+          const distA = posA ? haversineKm(userLocation.lat, userLocation.lng, posA.lat, posA.lng) : Infinity;
+          const distB = posB ? haversineKm(userLocation.lat, userLocation.lng, posB.lat, posB.lng) : Infinity;
+          return distA - distB;
+        });
+      }
+    }
+    return base;
+  }, [activeRegion, searchQuery, activeCategory, userLocation]);
 
   const featured = filtered.filter(l => l.featured);
   const rest = filtered.filter(l => !l.featured);
@@ -251,7 +291,7 @@ export default function DirectoryPage() {
                 </div>
               </div>
             }>
-              <DirectoryMap listings={filtered} activeRegion={activeRegion} />
+              <DirectoryMap listings={filtered} activeRegion={activeRegion} onUserLocation={handleUserLocation} />
             </Suspense>
           </div>
         )}
@@ -266,6 +306,18 @@ export default function DirectoryPage() {
               onClick={() => { setSearchQuery(""); setActiveCategory("all"); setActiveRegion("all"); }}
               className="text-sm text-teal-600 hover:underline"
             >Clear all filters</button>
+          </div>
+        )}
+
+        {/* Distance-sorted banner */}
+        {viewMode === "list" && userLocation && (
+          <div className="mb-5 flex items-center gap-2 px-4 py-3 rounded-xl bg-teal-50 border border-teal-200 text-sm text-teal-800">
+            <Navigation className="h-4 w-4 flex-shrink-0" style={{ color: "oklch(0.48 0.12 192)" }} />
+            <span><strong>Sorted by distance</strong> from your current location</span>
+            <button
+              onClick={() => setUserLocation(null)}
+              className="ml-auto text-xs text-teal-600 hover:text-teal-800 underline"
+            >Clear</button>
           </div>
         )}
 

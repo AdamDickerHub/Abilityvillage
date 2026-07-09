@@ -129,15 +129,38 @@ export default function ListYourPractice() {
     },
   });
 
+  const ALLOWED_MIME_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+  const MAX_FILE_SIZE_MB = 5;
+  const MAX_FILE_SIZE_BYTES = MAX_FILE_SIZE_MB * 1024 * 1024;
+
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    if (file.size > 3 * 1024 * 1024) {
-      setImageError("Image must be under 3 MB");
+
+    // Reset the input so the same file can be re-selected after an error
+    const resetInput = () => { e.target.value = ""; };
+
+    // Type validation — check both MIME type and file extension
+    const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
+    const allowedExts = ["jpg", "jpeg", "png", "webp", "gif"];
+    if (!ALLOWED_MIME_TYPES.includes(file.type) || !allowedExts.includes(ext)) {
+      setImageError(`Unsupported file type "${file.type || ext}". Please upload a JPG, PNG, WebP, or GIF image.`);
+      resetInput();
       return;
     }
-    if (!file.type.startsWith("image/")) {
-      setImageError("Please select an image file (JPG, PNG, GIF, WebP)");
+
+    // Size validation
+    if (file.size > MAX_FILE_SIZE_BYTES) {
+      const sizeMB = (file.size / (1024 * 1024)).toFixed(1);
+      setImageError(`File is too large (${sizeMB} MB). Maximum allowed size is ${MAX_FILE_SIZE_MB} MB.`);
+      resetInput();
+      return;
+    }
+
+    // Minimum size guard — reject suspiciously tiny files (< 1 KB)
+    if (file.size < 1024) {
+      setImageError("The selected file appears to be empty or corrupt. Please choose a different image.");
+      resetInput();
       return;
     }
     setImageError(null);

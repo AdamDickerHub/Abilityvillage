@@ -316,7 +316,14 @@ export default function BlogPost() {
 // ── RELATED PRACTICES COMPONENT ──────────────────────────────────────────────
 function RelatedPractices({ post }: { post: { category: string; tags?: string | null; title: string } }) {
   const practices = getRelatedPractices(post, 3);
-  if (practices.length === 0) return null;
+
+  // Fallback: show top 3 featured listings when no specific matches are found
+  const isFallback = practices.length === 0;
+  const displayListings = isFallback
+    ? listings.filter(l => l.featured).slice(0, 3)
+    : practices;
+
+  if (displayListings.length === 0) return null;
 
   return (
     <section className="py-16 px-4" style={{ backgroundColor: "oklch(0.97 0.02 192)" }}>
@@ -329,9 +336,13 @@ function RelatedPractices({ post }: { post: { category: string; tags?: string | 
               <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: "oklch(0.48 0.12 192)" }}>Related Services</span>
             </div>
             <h2 className="text-2xl font-bold" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
-              Find Support in Our Directory
+              {isFallback ? "Top Listings in Our Directory" : "Find Support in Our Directory"}
             </h2>
-            <p className="text-sm text-gray-500 mt-1">Organizations and professionals related to this article</p>
+            <p className="text-sm text-gray-500 mt-1">
+              {isFallback
+                ? "Explore our most popular verified organizations and professionals"
+                : "Organizations and professionals related to this article"}
+            </p>
           </div>
           <Link
             href="/directory"
@@ -344,7 +355,7 @@ function RelatedPractices({ post }: { post: { category: string; tags?: string | 
 
         {/* Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {practices.map(listing => (
+          {displayListings.map(listing => (
             <a
               key={listing.id}
               href={listing.website}
