@@ -153,6 +153,13 @@ export default function Header() {
             {/* CTA + mobile toggle */}
             <div className="flex items-center gap-3">
               <Link
+                href="/blog"
+                className="hidden lg:flex items-center gap-2 text-sm font-medium px-3 py-2 rounded-lg text-gray-700 hover:text-[oklch(0.48_0.12_192)] hover:bg-[oklch(0.96_0.02_192)] transition-all duration-150"
+              >
+                <BookOpen className="h-4 w-4" />
+                Blog
+              </Link>
+              <Link
                 href="/directory"
                 className="hidden md:flex items-center gap-2 text-sm font-semibold px-4 py-2 rounded-lg text-white transition-all duration-200 hover:-translate-y-0.5"
                 style={{ backgroundColor: "oklch(0.72 0.15 55)" }}
@@ -436,6 +443,7 @@ export default function Header() {
               { href: "/dentistry", label: "Dentistry", icon: Smile },
               { href: "/technology", label: "Technology", icon: Cpu },
               { href: "/resources", label: "Resources", icon: BookOpen },
+              { href: "/blog", label: "Blog & News", icon: BookOpen },
               { href: "/crisis", label: "Crisis Support", icon: LifeBuoy },
               { href: "/about", label: "About Us", icon: Info },
               { href: "/contact", label: "Contact Us", icon: Mail },

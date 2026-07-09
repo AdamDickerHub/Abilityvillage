@@ -2,12 +2,14 @@
    Design: Grounded Warmth — Playfair Display + DM Sans, teal/orange palette
 */
 import PageLayout from "@/components/PageLayout";
-import { useState, useMemo } from "react";
+import { useState, useMemo, lazy, Suspense } from "react";
 import {
   Search, MapPin, Building2, Globe, Phone,
-  ExternalLink, Shield, ChevronRight, Filter, X
+  ExternalLink, Shield, ChevronRight, Filter, X, Map, List, Loader2
 } from "lucide-react";
 import { listings, CATEGORIES, REGION_LABELS, type Listing } from "@/data/listings";
+
+const DirectoryMap = lazy(() => import("@/components/DirectoryMap"));
 
 type RegionKey = "all" | "usa" | "canada" | "uk" | "europe";
 
@@ -89,6 +91,7 @@ export default function DirectoryPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [showFilters, setShowFilters] = useState(false);
+  const [viewMode, setViewMode] = useState<"list" | "map">("list");
 
   const filtered = useMemo(() => {
     return listings.filter(l => {
@@ -149,7 +152,7 @@ export default function DirectoryPage() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 py-8">
-        {/* Search + filter bar */}
+        {/* View mode toggle + Search + filter bar */}
         <div className="flex gap-3 mb-6">
           <div className="flex-1 relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
@@ -166,6 +169,30 @@ export default function DirectoryPage() {
               </button>
             )}
           </div>
+          {/* Map / List toggle */}
+          <div className="flex rounded-xl border border-gray-200 overflow-hidden bg-white shadow-sm flex-shrink-0">
+            <button
+              onClick={() => setViewMode("list")}
+              className={`flex items-center gap-1.5 px-3 py-3 text-sm font-medium transition-colors ${
+                viewMode === "list" ? "bg-teal-600 text-white" : "text-gray-600 hover:bg-gray-50"
+              }`}
+              title="List view"
+            >
+              <List className="h-4 w-4" />
+              <span className="hidden sm:inline">List</span>
+            </button>
+            <button
+              onClick={() => setViewMode("map")}
+              className={`flex items-center gap-1.5 px-3 py-3 text-sm font-medium transition-colors ${
+                viewMode === "map" ? "bg-teal-600 text-white" : "text-gray-600 hover:bg-gray-50"
+              }`}
+              title="Map view"
+            >
+              <Map className="h-4 w-4" />
+              <span className="hidden sm:inline">Near Me</span>
+            </button>
+          </div>
+
           <button
             onClick={() => setShowFilters(!showFilters)}
             className={`flex items-center gap-2 px-4 py-3 rounded-xl border text-sm font-medium transition-colors ${
@@ -206,8 +233,31 @@ export default function DirectoryPage() {
           </div>
         )}
 
+        {/* Map view */}
+        {viewMode === "map" && (
+          <div className="mb-8">
+            <div className="flex items-center gap-2 mb-4">
+              <MapPin className="h-5 w-5" style={{ color: "oklch(0.48 0.12 192)" }} />
+              <h2 className="text-xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>
+                Near Me — {filtered.length} listings
+              </h2>
+              <span className="text-xs text-gray-500 ml-1">Click a pin to see details</span>
+            </div>
+            <Suspense fallback={
+              <div className="w-full h-[520px] rounded-2xl bg-gray-100 flex items-center justify-center">
+                <div className="flex items-center gap-2 text-gray-500">
+                  <Loader2 className="w-5 h-5 animate-spin" />
+                  <span className="text-sm">Loading map…</span>
+                </div>
+              </div>
+            }>
+              <DirectoryMap listings={filtered} activeRegion={activeRegion} />
+            </Suspense>
+          </div>
+        )}
+
         {/* No results */}
-        {filtered.length === 0 && (
+        {viewMode === "list" && filtered.length === 0 && (
           <div className="text-center py-16">
             <Globe className="h-12 w-12 text-gray-200 mx-auto mb-4" />
             <h3 className="text-lg font-semibold text-gray-700 mb-2">No listings found</h3>
@@ -219,8 +269,8 @@ export default function DirectoryPage() {
           </div>
         )}
 
-        {/* Featured listings */}
-        {featured.length > 0 && (
+        {/* Featured listings (list mode only) */}
+        {viewMode === "list" && featured.length > 0 && (
           <div className="mb-10">
             <div className="flex items-center gap-3 mb-4">
               <h2 className="text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>
@@ -236,8 +286,8 @@ export default function DirectoryPage() {
           </div>
         )}
 
-        {/* All other listings */}
-        {rest.length > 0 && (
+        {/* All other listings (list mode only) */}
+        {viewMode === "list" && rest.length > 0 && (
           <div>
             <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
               {featured.length > 0 ? "More Organizations" : "All Organizations"}
@@ -248,8 +298,8 @@ export default function DirectoryPage() {
           </div>
         )}
 
-        {/* Browse by region summary */}
-        {activeRegion === "all" && filtered.length > 0 && (
+        {/* Browse by region summary (list mode only) */}
+        {viewMode === "list" && activeRegion === "all" && filtered.length > 0 && (
           <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4">
             {(["usa", "canada", "uk", "europe"] as const).map(r => (
               <button

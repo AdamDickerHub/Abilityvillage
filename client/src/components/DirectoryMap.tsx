@@ -1,0 +1,326 @@
+/**
+ * DirectoryMap — Near Me map view for the AbilityHub Directory
+ *
+ * Geocodes listings by city+country (batched, deduped), places AdvancedMarkerElements,
+ * and shows an info window on click with listing details.
+ * Uses the built-in MapView component which proxies Google Maps through Manus Forge.
+ */
+import { useRef, useCallback, useState, useEffect } from "react";
+import { MapView } from "@/components/Map";
+import { type Listing } from "@/data/listings";
+import { MapPin, ExternalLink, Shield, X, Loader2, AlertCircle } from "lucide-react";
+
+// Region → default map center
+const REGION_CENTERS: Record<string, { lat: number; lng: number; zoom: number }> = {
+  usa:    { lat: 39.5, lng: -98.35, zoom: 4 },
+  canada: { lat: 56.1, lng: -106.3, zoom: 4 },
+  uk:     { lat: 54.0, lng: -2.5,   zoom: 6 },
+  europe: { lat: 50.8, lng: 10.0,   zoom: 4 },
+  all:    { lat: 30.0, lng: -20.0,  zoom: 2 },
+};
+
+interface DirectoryMapProps {
+  listings: Listing[];
+  activeRegion: string;
+}
+
+interface GeoCache {
+  [cityCountry: string]: { lat: number; lng: number } | null;
+}
+
+// Module-level cache so geocoding persists across re-renders
+const geoCache: GeoCache = {};
+
+export default function DirectoryMap({ listings, activeRegion }: DirectoryMapProps) {
+  const mapRef = useRef<google.maps.Map | null>(null);
+  const markersRef = useRef<google.maps.marker.AdvancedMarkerElement[]>([]);
+  const infoWindowRef = useRef<google.maps.InfoWindow | null>(null);
+  const geocoderRef = useRef<google.maps.Geocoder | null>(null);
+
+  const [geocodingProgress, setGeocodingProgress] = useState(0);
+  const [geocodingTotal, setGeocodingTotal] = useState(0);
+  const [isGeocoding, setIsGeocoding] = useState(false);
+  const [geocodingError, setGeocodingError] = useState(false);
+  const [selectedListing, setSelectedListing] = useState<Listing | null>(null);
+
+  // Clear all markers
+  const clearMarkers = useCallback(() => {
+    markersRef.current.forEach(m => { m.map = null; });
+    markersRef.current = [];
+    if (infoWindowRef.current) {
+      infoWindowRef.current.close();
+    }
+    setSelectedListing(null);
+  }, []);
+
+  // Build an HTML info window content for a listing
+  const buildInfoWindowContent = (listing: Listing): string => {
+    const verifiedBadge = listing.verified
+      ? `<span style="display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px;color:#0d7377;background:#e0f7f7;border:1px solid #b2e8e8;">✓ Verified</span>`
+      : "";
+    const featuredBadge = listing.featured
+      ? `<span style="font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px;color:#c05621;background:#fff3e0;border:1px solid #fcd9a0;">★ Featured</span>`
+      : "";
+    const conditions = listing.conditions.slice(0, 3).map(c =>
+      `<span style="font-size:11px;padding:2px 7px;border-radius:999px;background:#e0f7f7;color:#0d7377;border:1px solid #b2e8e8;">${c}</span>`
+    ).join(" ");
+
+    return `
+      <div style="font-family:'DM Sans',sans-serif;max-width:280px;padding:4px 0;">
+        <div style="display:flex;gap:4px;margin-bottom:6px;flex-wrap:wrap;">
+          ${verifiedBadge}${featuredBadge}
+        </div>
+        <h3 style="margin:0 0 4px;font-size:15px;font-weight:700;color:#1a2340;font-family:'Playfair Display',serif;line-height:1.3;">${listing.name}</h3>
+        <p style="margin:0 0 4px;font-size:12px;color:#6b7280;">${listing.category} · ${listing.city}, ${listing.country}</p>
+        <p style="margin:0 0 8px;font-size:12px;color:#374151;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">${listing.description}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px;">${conditions}</div>
+        <a href="${listing.website}" target="_blank" rel="noopener noreferrer"
+          style="display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:6px 14px;border-radius:8px;background:oklch(0.48 0.12 192);color:white;text-decoration:none;">
+          Visit Website ↗
+        </a>
+      </div>
+    `;
+  };
+
+  // Geocode a batch of unique city+country keys with rate limiting
+  const geocodeBatch = useCallback(async (
+    keys: string[],
+    map: google.maps.Map
+  ) => {
+    const uncached = keys.filter(k => !(k in geoCache));
+    if (uncached.length === 0) return;
+
+    setGeocodingTotal(uncached.length);
+    setGeocodingProgress(0);
+    setIsGeocoding(true);
+    setGeocodingError(false);
+
+    const geocoder = geocoderRef.current ?? new window.google.maps.Geocoder();
+    geocoderRef.current = geocoder;
+
+    let done = 0;
+    for (const key of uncached) {
+      try {
+        await new Promise<void>((resolve) => {
+          geocoder.geocode({ address: key }, (results, status) => {
+            if (status === "OK" && results && results[0]) {
+              const loc = results[0].geometry.location;
+              geoCache[key] = { lat: loc.lat(), lng: loc.lng() };
+            } else {
+              geoCache[key] = null; // Mark as failed so we don't retry
+            }
+            resolve();
+          });
+        });
+      } catch {
+        geoCache[key] = null;
+      }
+      done++;
+      setGeocodingProgress(done);
+      // Rate-limit: ~10 req/s to stay within Google's geocoding quota
+      await new Promise(r => setTimeout(r, 110));
+    }
+
+    setIsGeocoding(false);
+  }, []);
+
+  // Place markers for all listings that have geocoded positions
+  const placeMarkers = useCallback((
+    map: google.maps.Map,
+    listingsToShow: Listing[]
+  ) => {
+    clearMarkers();
+
+    if (!infoWindowRef.current) {
+      infoWindowRef.current = new window.google.maps.InfoWindow();
+    }
+    const infoWindow = infoWindowRef.current;
+
+    listingsToShow.forEach(listing => {
+      const key = `${listing.city}, ${listing.country}`;
+      const pos = geoCache[key];
+      if (!pos) return;
+
+      // Add slight jitter to prevent stacking on exact same city
+      const jitter = () => (Math.random() - 0.5) * 0.04;
+      const position = { lat: pos.lat + jitter(), lng: pos.lng + jitter() };
+
+      // Custom marker pin element
+      const pin = document.createElement("div");
+      pin.style.cssText = `
+        width: 32px; height: 32px; border-radius: 50% 50% 50% 0;
+        transform: rotate(-45deg); cursor: pointer;
+        background: ${listing.featured ? "oklch(0.72 0.15 55)" : "oklch(0.48 0.12 192)"};
+        border: 2px solid white;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        transition: transform 0.15s ease;
+      `;
+      pin.addEventListener("mouseenter", () => {
+        pin.style.transform = "rotate(-45deg) scale(1.2)";
+      });
+      pin.addEventListener("mouseleave", () => {
+        pin.style.transform = "rotate(-45deg) scale(1)";
+      });
+
+      const marker = new window.google.maps.marker.AdvancedMarkerElement({
+        map,
+        position,
+        title: listing.name,
+        content: pin,
+      });
+
+      marker.addListener("click", () => {
+        infoWindow.setContent(buildInfoWindowContent(listing));
+        infoWindow.open({ map, anchor: marker });
+        setSelectedListing(listing);
+      });
+
+      markersRef.current.push(marker);
+    });
+  }, [clearMarkers]);
+
+  // Main effect: geocode + place markers whenever listings or map changes
+  const handleMapReady = useCallback(async (map: google.maps.Map) => {
+    mapRef.current = map;
+
+    // Collect unique city+country keys
+    const keys = Array.from(new Set(listings.map(l => `${l.city}, ${l.country}`)));
+
+    // Geocode any uncached keys
+    await geocodeBatch(keys, map);
+
+    // Place markers for all listings with resolved positions
+    placeMarkers(map, listings);
+
+    // Fit bounds to visible markers
+    const bounds = new window.google.maps.LatLngBounds();
+    let hasPoints = false;
+    listings.forEach(l => {
+      const pos = geoCache[`${l.city}, ${l.country}`];
+      if (pos) { bounds.extend(pos); hasPoints = true; }
+    });
+    if (hasPoints) {
+      map.fitBounds(bounds, { top: 60, right: 40, bottom: 40, left: 40 });
+    }
+  }, [listings, geocodeBatch, placeMarkers]);
+
+  // When listings change (filter applied), re-place markers without re-geocoding
+  useEffect(() => {
+    if (!mapRef.current) return;
+    const map = mapRef.current;
+
+    // Check if all keys are already cached
+    const allCached = listings.every(l => `${l.city}, ${l.country}` in geoCache);
+    if (!allCached) return; // handleMapReady will handle it
+
+    placeMarkers(map, listings);
+
+    // Fit bounds
+    const bounds = new window.google.maps.LatLngBounds();
+    let hasPoints = false;
+    listings.forEach(l => {
+      const pos = geoCache[`${l.city}, ${l.country}`];
+      if (pos) { bounds.extend(pos); hasPoints = true; }
+    });
+    if (hasPoints) {
+      map.fitBounds(bounds, { top: 60, right: 40, bottom: 40, left: 40 });
+    }
+  }, [listings, placeMarkers]);
+
+  const center = REGION_CENTERS[activeRegion] ?? REGION_CENTERS.all;
+
+  return (
+    <div className="relative">
+      {/* Geocoding progress overlay */}
+      {isGeocoding && (
+        <div className="absolute top-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 bg-white/95 backdrop-blur-sm px-4 py-2 rounded-full shadow-lg border border-gray-200 text-sm">
+          <Loader2 className="w-4 h-4 animate-spin" style={{ color: "oklch(0.48 0.12 192)" }} />
+          <span className="text-gray-700">
+            Locating listings… {geocodingProgress}/{geocodingTotal}
+          </span>
+        </div>
+      )}
+
+      {/* Error notice */}
+      {geocodingError && (
+        <div className="absolute top-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 bg-red-50 border border-red-200 px-4 py-2 rounded-full shadow text-sm text-red-700">
+          <AlertCircle className="w-4 h-4" />
+          Some locations could not be found
+        </div>
+      )}
+
+      {/* Selected listing sidebar (mobile-friendly) */}
+      {selectedListing && (
+        <div className="absolute bottom-4 left-4 right-4 md:left-auto md:right-4 md:w-80 z-20 bg-white rounded-2xl shadow-xl border border-gray-200 p-4">
+          <div className="flex items-start justify-between gap-2 mb-2">
+            <div className="flex gap-1.5 flex-wrap">
+              {selectedListing.verified && (
+                <span className="text-xs font-semibold px-2 py-0.5 rounded-full text-teal-700 bg-teal-50 border border-teal-100">
+                  ✓ Verified
+                </span>
+              )}
+              {selectedListing.featured && (
+                <span className="text-xs font-semibold px-2 py-0.5 rounded-full text-orange-700 bg-orange-50 border border-orange-100">
+                  ★ Featured
+                </span>
+              )}
+            </div>
+            <button
+              onClick={() => { setSelectedListing(null); infoWindowRef.current?.close(); }}
+              className="text-gray-400 hover:text-gray-600 flex-shrink-0"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+          <h3 className="font-bold text-gray-900 text-base mb-1 leading-snug"
+            style={{ fontFamily: "'Playfair Display', serif" }}>
+            {selectedListing.name}
+          </h3>
+          <p className="text-xs text-gray-500 mb-2 flex items-center gap-1">
+            <MapPin className="w-3.5 h-3.5" />
+            {selectedListing.city}, {selectedListing.country}
+          </p>
+          <p className="text-xs text-gray-600 leading-relaxed mb-3 line-clamp-3">
+            {selectedListing.description}
+          </p>
+          <div className="flex flex-wrap gap-1 mb-3">
+            {selectedListing.conditions.slice(0, 3).map(c => (
+              <span key={c} className="text-xs px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-100">
+                {c}
+              </span>
+            ))}
+          </div>
+          <a
+            href={selectedListing.website}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-lg text-white w-full justify-center"
+            style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
+          >
+            <ExternalLink className="w-3.5 h-3.5" /> Visit Website
+          </a>
+        </div>
+      )}
+
+      <MapView
+        className="w-full h-[520px] rounded-2xl overflow-hidden shadow-md"
+        initialCenter={{ lat: center.lat, lng: center.lng }}
+        initialZoom={center.zoom}
+        onMapReady={handleMapReady}
+      />
+
+      {/* Legend */}
+      <div className="flex items-center gap-4 mt-3 text-xs text-gray-500 px-1">
+        <div className="flex items-center gap-1.5">
+          <div className="w-3 h-3 rounded-full" style={{ backgroundColor: "oklch(0.48 0.12 192)" }} />
+          <span>Standard listing</span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <div className="w-3 h-3 rounded-full" style={{ backgroundColor: "oklch(0.72 0.15 55)" }} />
+          <span>Featured listing</span>
+        </div>
+        <span className="ml-auto">{listings.length} listings shown</span>
+      </div>
+    </div>
+  );
+}

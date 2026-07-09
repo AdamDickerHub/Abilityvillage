@@ -23,8 +23,10 @@ import CrisisPage from "./pages/Crisis";
 import ContactPage from "./pages/Contact";
 import AboutPage from "./pages/About";
 import ListYourPracticePage from "./pages/ListYourPractice";
-
+import BlogPage from "./pages/Blog";
+import BlogPostPage from "./pages/BlogPost";
 function Router() {
+  // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
       <Route path="/" component={Home} />
@@ -44,6 +46,8 @@ function Router() {
       <Route path="/contact" component={ContactPage} />
       <Route path="/about" component={AboutPage} />
       <Route path="/list-your-practice" component={ListYourPracticePage} />
+      <Route path="/blog" component={BlogPage} />
+      <Route path="/blog/:slug" component={BlogPostPage} />
       <Route path="/conditions/:slug" component={ConditionDetailPage} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />

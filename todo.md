@@ -1,0 +1,49 @@
+# AbilityHub TODO
+
+## Core Features
+- [x] Homepage with hero, stats bar, service area cards, regions, conditions, community, veterans/foster care sections
+- [x] Global Header with mega-menu (Conditions, Find Help, Community, Dentistry, Technology, Resources, About)
+- [x] Footer with links and contact info
+- [x] Directory page with 100 real listings, region tabs, search, category filter
+- [x] Near Me map view in Directory (Google Maps with geocoded pins, info windows, region-aware center)
+- [x] Conditions A-Z page with 111+ conditions
+- [x] Condition detail pages (/conditions/:slug)
+- [x] Dentistry page
+- [x] Foster Care page
+- [x] Advocates page
+- [x] Caregivers page
+- [x] Parents page
+- [x] Volunteers page
+- [x] Veterans page
+- [x] Self-Advocates page
+- [x] Technology / Assistive Tech page
+- [x] Resources page
+- [x] Crisis page
+- [x] Contact page
+- [x] About page
+
+## Backend / Full-Stack
+- [x] Drizzle schema: users, practice_submissions, blog_posts tables
+- [x] DB helpers: createPracticeSubmission, getPracticeSubmissions, updateSubmissionStatus, getApprovedListings, getPublishedBlogPosts, getBlogPostBySlug, getAllBlogPosts, createBlogPost
+- [x] tRPC procedures: practice.submit, practice.list (admin), practice.updateStatus (admin), blog.list, blog.getBySlug, blog.listAll (admin), blog.create (admin)
+- [x] List Your Practice form wired to tRPC backend with 4-step wizard, email confirmation flow, admin approval queue
+
+## Blog / News Section
+- [x] Blog index page (/blog) with category tabs, featured article, article grid, search
+- [x] Blog post detail page (/blog/:slug) with rich typography, share button, related articles
+- [x] 10 SEO-optimized articles seeded in database (ADA, AODA, Equality Act, ADHD, Autism, caregiving, assistive tech, etc.)
+- [x] Blog link added to Header navigation (desktop + mobile)
+
+## Geo / Map
+- [x] GeoContext provider with ipapi.co auto-detection
+- [x] CountrySelector component in header top bar
+- [x] DirectoryMap component with Google Maps geocoding, AdvancedMarkerElement pins, info windows
+- [x] Map view toggle (List / Near Me) in Directory page
+
+## Pending / Future
+- [ ] Admin dashboard for reviewing practice submissions and managing blog posts
+- [ ] Email confirmation system (SendGrid or similar) for practice submissions
+- [ ] SEO meta tags / Open Graph for blog posts
+- [ ] Blog post creation UI for admins
+- [ ] Pagination for blog and directory
+- [ ] User accounts / saved listings

@@ -1,15 +1,14 @@
 /**
  * AbilityHub — List Your Practice / Organization
  * Design: Grounded Warmth — Playfair Display headlines, DM Sans body
- * Teal primary (#0d7377), warm orange accent (#e8834a), cream bg (#faf8f4)
- * Full self-registration form with verification workflow
+ * Teal primary, warm orange accent, cream bg
+ * Multi-step form wired to trpc.practice.submit backend
  */
 import { useState } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Badge } from "@/components/ui/badge";
 import {
   CheckCircle2,
   Building2,
@@ -25,46 +24,55 @@ import {
   ChevronRight,
   ArrowLeft,
   AlertCircle,
+  Loader2,
 } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { trpc } from "@/lib/trpc";
 
 type Step = 1 | 2 | 3 | 4;
 
 interface FormData {
-  // Step 1 — Account Type
   listingType: "individual" | "organization" | "";
-  // Step 2 — Basic Info
-  name: string;
+  firstName: string;
+  lastName: string;
   title: string;
   organization: string;
   phone: string;
   email: string;
   website: string;
-  // Step 3 — Location & Details
-  country: string;
-  region: string;
+  country: "usa" | "canada" | "uk" | "europe" | "";
+  state: string;
   city: string;
   address: string;
   postalCode: string;
-  description: string;
-  specializations: string[];
+  bio: string;
+  specialties: string[];
   conditions: string[];
-  languages: string[];
-  // Step 4 — Verification
-  licenseNumber: string;
-  licenseBody: string;
-  yearsExperience: string;
+  practiceType: "therapist" | "psychologist" | "physician" | "dentist" | "social_worker" | "educator" | "advocate" | "organization" | "foster_agency" | "other" | "";
   acceptTerms: boolean;
   acceptPrivacy: boolean;
   newsletter: boolean;
 }
 
-const COUNTRIES = [
-  "United States", "Canada", "United Kingdom", "Germany", "France",
-  "Netherlands", "Belgium", "Ireland", "Australia", "New Zealand",
-  "Sweden", "Norway", "Denmark", "Finland", "Switzerland", "Austria",
-  "Spain", "Italy", "Portugal", "Other"
+const COUNTRIES: { label: string; value: "usa" | "canada" | "uk" | "europe" }[] = [
+  { label: "United States", value: "usa" },
+  { label: "Canada", value: "canada" },
+  { label: "United Kingdom", value: "uk" },
+  { label: "Europe (EU & more)", value: "europe" },
+];
+
+const PRACTICE_TYPES: { label: string; value: FormData["practiceType"] }[] = [
+  { label: "Therapist", value: "therapist" },
+  { label: "Psychologist", value: "psychologist" },
+  { label: "Physician / Doctor", value: "physician" },
+  { label: "Dentist", value: "dentist" },
+  { label: "Social Worker", value: "social_worker" },
+  { label: "Educator / Teacher", value: "educator" },
+  { label: "Advocate / Legal", value: "advocate" },
+  { label: "Organization / Clinic", value: "organization" },
+  { label: "Foster Care Agency", value: "foster_agency" },
+  { label: "Other", value: "other" },
 ];
 
 const SPECIALIZATIONS = [
@@ -73,7 +81,7 @@ const SPECIALIZATIONS = [
   "Social Work", "Inclusive Dentistry", "Adaptive Recreation", "Assistive Technology",
   "Legal Advocacy / Special Needs Law", "Financial Planning / Special Needs Trusts",
   "Foster Care Support", "Caregiver Support", "Respite Care", "Early Intervention",
-  "Transition Services", "Vocational Rehabilitation", "Case Management"
+  "Transition Services", "Vocational Rehabilitation", "Case Management",
 ];
 
 const CONDITIONS_LIST = [
@@ -84,33 +92,38 @@ const CONDITIONS_LIST = [
   "Anxiety Disorders", "Depression", "Bipolar Disorder", "Schizophrenia",
   "Traumatic Brain Injury", "Fragile X Syndrome", "Rett Syndrome",
   "Angelman Syndrome", "Williams Syndrome", "Prader-Willi Syndrome",
-  "Deafblindness", "All Disabilities"
-];
-
-const LANGUAGES = [
-  "English", "French", "Spanish", "German", "Dutch", "Italian",
-  "Portuguese", "Polish", "Swedish", "Norwegian", "Danish", "Finnish",
-  "Welsh", "Irish Gaelic", "Scottish Gaelic", "Sign Language (ASL)",
-  "Sign Language (BSL)", "Sign Language (LSF)", "Other"
+  "Deafblindness", "All Disabilities",
 ];
 
 export default function ListYourPractice() {
   const [step, setStep] = useState<Step>(1);
   const [submitted, setSubmitted] = useState(false);
+  const [serverError, setServerError] = useState<string | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [form, setForm] = useState<FormData>({
     listingType: "",
-    name: "", title: "", organization: "", phone: "", email: "", website: "",
-    country: "", region: "", city: "", address: "", postalCode: "",
-    description: "", specializations: [], conditions: [], languages: [],
-    licenseNumber: "", licenseBody: "", yearsExperience: "",
+    firstName: "", lastName: "", title: "", organization: "",
+    phone: "", email: "", website: "",
+    country: "", state: "", city: "", address: "", postalCode: "",
+    bio: "", specialties: [], conditions: [],
+    practiceType: "",
     acceptTerms: false, acceptPrivacy: false, newsletter: false,
+  });
+
+  const submitMutation = trpc.practice.submit.useMutation({
+    onSuccess: () => {
+      setSubmitted(true);
+      setServerError(null);
+    },
+    onError: (err) => {
+      setServerError(err.message || "Submission failed. Please try again.");
+    },
   });
 
   const update = (field: keyof FormData, value: unknown) =>
     setForm(prev => ({ ...prev, [field]: value }));
 
-  const toggleArray = (field: "specializations" | "conditions" | "languages", val: string) => {
+  const toggleArray = (field: "specialties" | "conditions", val: string) => {
     setForm(prev => {
       const arr = prev[field] as string[];
       return { ...prev, [field]: arr.includes(val) ? arr.filter(x => x !== val) : [...arr, val] };
@@ -119,18 +132,22 @@ export default function ListYourPractice() {
 
   const validate = (): boolean => {
     const e: Record<string, string> = {};
-    if (step === 1 && !form.listingType) e.listingType = "Please select a listing type";
+    if (step === 1) {
+      if (!form.listingType) e.listingType = "Please select a listing type";
+      if (!form.practiceType) e.practiceType = "Please select a practice type";
+    }
     if (step === 2) {
-      if (!form.name.trim()) e.name = "Name is required";
+      if (!form.firstName.trim()) e.firstName = "First name is required";
+      if (!form.lastName.trim()) e.lastName = "Last name is required";
       if (!form.email.trim()) e.email = "Email is required";
+      if (form.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) e.email = "Enter a valid email address";
       if (!form.phone.trim()) e.phone = "Phone is required";
-      if (form.listingType === "individual" && !form.title.trim()) e.title = "Professional title is required";
     }
     if (step === 3) {
       if (!form.country) e.country = "Country is required";
       if (!form.city.trim()) e.city = "City is required";
-      if (!form.description.trim()) e.description = "Description is required";
-      if (form.specializations.length === 0) e.specializations = "Select at least one specialization";
+      if (!form.bio.trim()) e.bio = "Description is required";
+      if (form.specialties.length === 0) e.specialties = "Select at least one specialization";
       if (form.conditions.length === 0) e.conditions = "Select at least one condition";
     }
     if (step === 4) {
@@ -147,30 +164,50 @@ export default function ListYourPractice() {
 
   const back = () => setStep(s => (s > 1 ? (s - 1) as Step : s));
 
-  const submit = () => {
-    if (validate()) setSubmitted(true);
+  const handleSubmit = () => {
+    if (!validate()) return;
+    if (!form.country || !form.practiceType) return;
+    setServerError(null);
+    submitMutation.mutate({
+      firstName: form.firstName,
+      lastName: form.lastName,
+      email: form.email,
+      phone: form.phone || undefined,
+      organization: form.organization || undefined,
+      title: form.title || undefined,
+      practiceType: form.practiceType as Exclude<FormData["practiceType"], "">,
+      specialties: form.specialties.join(", ") || undefined,
+      conditions: form.conditions.join(", ") || undefined,
+      address: form.address || undefined,
+      city: form.city || undefined,
+      state: form.state || undefined,
+      country: form.country as Exclude<FormData["country"], "">,
+      postalCode: form.postalCode || undefined,
+      website: form.website || undefined,
+      bio: form.bio || undefined,
+    });
   };
 
   const stepLabels = ["Listing Type", "Basic Info", "Location & Details", "Verification"];
 
   if (submitted) {
     return (
-      <div className="min-h-screen bg-[#faf8f4]">
+      <div className="min-h-screen" style={{ backgroundColor: "oklch(0.98 0.02 80)" }}>
         <Header />
-        <main className="py-24 px-4">
+        <main className="py-24 px-4 pt-[120px]">
           <div className="max-w-2xl mx-auto text-center">
-            <div className="w-20 h-20 rounded-full bg-teal-100 flex items-center justify-center mx-auto mb-6">
-              <CheckCircle2 className="w-10 h-10 text-teal-600" />
+            <div className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6" style={{ backgroundColor: "oklch(0.90 0.08 192)" }}>
+              <CheckCircle2 className="w-10 h-10" style={{ color: "oklch(0.48 0.12 192)" }} />
             </div>
-            <h1 className="font-playfair text-4xl font-bold text-slate-800 mb-4">
+            <h1 className="text-4xl font-bold mb-4" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
               Application Submitted!
             </h1>
-            <p className="text-slate-600 text-lg mb-8">
+            <p className="text-gray-600 text-lg mb-8 leading-relaxed">
               Thank you for applying to list your {form.listingType === "organization" ? "organization" : "practice"} on AbilityHub.
               Our verification team will review your application within <strong>2–3 business days</strong>.
             </p>
-            <div className="bg-white rounded-2xl border border-slate-200 p-6 text-left mb-8 space-y-4">
-              <h3 className="font-semibold text-slate-800 text-lg">What happens next?</h3>
+            <div className="bg-white rounded-2xl border border-gray-200 p-6 text-left mb-8 space-y-4">
+              <h3 className="font-semibold text-gray-800 text-lg" style={{ fontFamily: "'Playfair Display', serif" }}>What happens next?</h3>
               {[
                 { icon: Mail, title: "Confirmation email sent", desc: `We've sent a confirmation to ${form.email}` },
                 { icon: Shield, title: "Verification review", desc: "Our team verifies credentials and information (2–3 business days)" },
@@ -178,18 +215,18 @@ export default function ListYourPractice() {
                 { icon: Star, title: "Go live on AbilityHub", desc: "Your listing will be visible to thousands of families and professionals" },
               ].map(({ icon: Icon, title, desc }) => (
                 <div key={title} className="flex gap-3">
-                  <div className="w-8 h-8 rounded-full bg-teal-50 flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <Icon className="w-4 h-4 text-teal-600" />
+                  <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5" style={{ backgroundColor: "oklch(0.93 0.05 192)" }}>
+                    <Icon className="w-4 h-4" style={{ color: "oklch(0.48 0.12 192)" }} />
                   </div>
                   <div>
-                    <p className="font-medium text-slate-800 text-sm">{title}</p>
-                    <p className="text-slate-500 text-sm">{desc}</p>
+                    <p className="font-medium text-gray-800 text-sm">{title}</p>
+                    <p className="text-gray-500 text-sm">{desc}</p>
                   </div>
                 </div>
               ))}
             </div>
             <Link href="/directory">
-              <Button className="bg-teal-700 hover:bg-teal-800 text-white px-8">
+              <Button className="text-white px-8" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
                 Browse the Directory
               </Button>
             </Link>
@@ -201,34 +238,33 @@ export default function ListYourPractice() {
   }
 
   return (
-    <div className="min-h-screen bg-[#faf8f4]">
+    <div className="min-h-screen" style={{ backgroundColor: "oklch(0.98 0.02 80)" }}>
       <Header />
-      <main>
+      <main className="pt-[88px]">
         {/* Hero */}
-        <section className="bg-teal-800 text-white py-16 px-4">
+        <section className="text-white py-16 px-4" style={{ backgroundColor: "oklch(0.30 0.08 192)" }}>
           <div className="max-w-4xl mx-auto">
-            <div className="flex items-center gap-2 text-teal-300 text-sm mb-4">
+            <div className="flex items-center gap-2 text-sm mb-4" style={{ color: "oklch(0.80 0.08 192)" }}>
               <Link href="/" className="hover:text-white transition-colors">Home</Link>
               <ChevronRight className="w-4 h-4" />
               <span>List Your Practice</span>
             </div>
-            <h1 className="font-playfair text-4xl md:text-5xl font-bold mb-4">
+            <h1 className="text-4xl md:text-5xl font-bold mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
               List Your Practice or Organization
             </h1>
-            <p className="text-teal-100 text-lg max-w-2xl">
+            <p className="text-lg max-w-2xl mb-8" style={{ color: "oklch(0.88 0.06 192)" }}>
               Join thousands of verified professionals and organizations helping families navigate
               disability and special needs support across the USA, Canada, UK, and Europe.
             </p>
-            {/* Benefits */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {[
                 { icon: Globe, label: "International reach" },
                 { icon: Shield, label: "Verified badge" },
                 { icon: Star, label: "Free basic listing" },
                 { icon: Clock, label: "Live in 2–3 days" },
               ].map(({ icon: Icon, label }) => (
-                <div key={label} className="flex items-center gap-2 text-teal-100">
-                  <Icon className="w-4 h-4 text-teal-300 flex-shrink-0" />
+                <div key={label} className="flex items-center gap-2" style={{ color: "oklch(0.88 0.06 192)" }}>
+                  <Icon className="w-4 h-4 flex-shrink-0" style={{ color: "oklch(0.72 0.15 55)" }} />
                   <span className="text-sm">{label}</span>
                 </div>
               ))}
@@ -237,7 +273,7 @@ export default function ListYourPractice() {
         </section>
 
         {/* Progress Steps */}
-        <section className="bg-white border-b border-slate-200 py-4 px-4 sticky top-0 z-10">
+        <section className="bg-white border-b border-gray-200 py-4 px-4 sticky top-[88px] z-10">
           <div className="max-w-4xl mx-auto">
             <div className="flex items-center justify-between">
               {stepLabels.map((label, i) => {
@@ -246,14 +282,18 @@ export default function ListYourPractice() {
                 const isDone = n < step;
                 return (
                   <div key={label} className="flex items-center gap-2 flex-1">
-                    <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold flex-shrink-0 transition-colors
-                      ${isDone ? "bg-teal-600 text-white" : isActive ? "bg-teal-700 text-white" : "bg-slate-200 text-slate-500"}`}>
+                    <div className="w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold flex-shrink-0 transition-colors"
+                      style={{
+                        backgroundColor: isDone || isActive ? "oklch(0.48 0.12 192)" : "oklch(0.92 0.01 240)",
+                        color: isDone || isActive ? "white" : "oklch(0.55 0.02 240)",
+                      }}>
                       {isDone ? <CheckCircle2 className="w-4 h-4" /> : n}
                     </div>
-                    <span className={`text-sm hidden sm:block ${isActive ? "font-semibold text-teal-700" : isDone ? "text-teal-600" : "text-slate-400"}`}>
+                    <span className="text-sm hidden sm:block font-medium"
+                      style={{ color: isActive ? "oklch(0.48 0.12 192)" : isDone ? "oklch(0.48 0.12 192)" : "oklch(0.65 0.02 240)" }}>
                       {label}
                     </span>
-                    {i < 3 && <div className={`flex-1 h-0.5 mx-2 ${isDone ? "bg-teal-500" : "bg-slate-200"}`} />}
+                    {i < 3 && <div className="flex-1 h-0.5 mx-2" style={{ backgroundColor: isDone ? "oklch(0.48 0.12 192)" : "oklch(0.90 0.01 240)" }} />}
                   </div>
                 );
               })}
@@ -268,44 +308,49 @@ export default function ListYourPractice() {
             {/* Step 1 — Listing Type */}
             {step === 1 && (
               <div>
-                <h2 className="font-playfair text-3xl font-bold text-slate-800 mb-2">What are you listing?</h2>
-                <p className="text-slate-500 mb-8">Choose the type that best describes your listing.</p>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                <h2 className="text-3xl font-bold mb-2" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
+                  What are you listing?
+                </h2>
+                <p className="text-gray-500 mb-8">Choose the type that best describes your listing.</p>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                   {[
                     {
                       value: "individual" as const,
                       icon: User,
                       title: "Individual Professional",
                       desc: "Therapist, psychologist, dentist, social worker, advocate, or other professional",
-                      examples: ["Speech Therapist", "ABA Therapist", "Special Ed Teacher", "Disability Lawyer"]
+                      examples: ["Speech Therapist", "ABA Therapist", "Special Ed Teacher", "Disability Lawyer"],
                     },
                     {
                       value: "organization" as const,
                       icon: Building2,
                       title: "Organization or Clinic",
                       desc: "Nonprofit, clinic, school, support group, or service provider",
-                      examples: ["Autism Center", "Dental Clinic", "Support Group", "Advocacy Org"]
-                    }
+                      examples: ["Autism Center", "Dental Clinic", "Support Group", "Advocacy Org"],
+                    },
                   ].map(({ value, icon: Icon, title, desc, examples }) => (
                     <button
                       key={value}
                       onClick={() => update("listingType", value)}
-                      className={`p-6 rounded-2xl border-2 text-left transition-all ${
-                        form.listingType === value
-                          ? "border-teal-600 bg-teal-50"
-                          : "border-slate-200 bg-white hover:border-teal-300"
-                      }`}
+                      className="p-6 rounded-2xl border-2 text-left transition-all"
+                      style={{
+                        borderColor: form.listingType === value ? "oklch(0.48 0.12 192)" : "oklch(0.88 0.01 240)",
+                        backgroundColor: form.listingType === value ? "oklch(0.95 0.04 192)" : "white",
+                      }}
                     >
-                      <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 ${
-                        form.listingType === value ? "bg-teal-600 text-white" : "bg-slate-100 text-slate-500"
-                      }`}>
+                      <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-4"
+                        style={{
+                          backgroundColor: form.listingType === value ? "oklch(0.48 0.12 192)" : "oklch(0.93 0.01 240)",
+                          color: form.listingType === value ? "white" : "oklch(0.55 0.02 240)",
+                        }}>
                         <Icon className="w-6 h-6" />
                       </div>
-                      <h3 className="font-semibold text-slate-800 text-lg mb-2">{title}</h3>
-                      <p className="text-slate-500 text-sm mb-3">{desc}</p>
+                      <h3 className="font-semibold text-gray-800 text-lg mb-2">{title}</h3>
+                      <p className="text-gray-500 text-sm mb-3">{desc}</p>
                       <div className="flex flex-wrap gap-1">
                         {examples.map(ex => (
-                          <span key={ex} className="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">{ex}</span>
+                          <span key={ex} className="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">{ex}</span>
                         ))}
                       </div>
                     </button>
@@ -316,57 +361,87 @@ export default function ListYourPractice() {
                     <AlertCircle className="w-4 h-4" /> {errors.listingType}
                   </p>
                 )}
+
+                {/* Practice Type */}
+                <div className="mt-6">
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Practice / Service Type *</label>
+                  <select
+                    value={form.practiceType}
+                    onChange={e => update("practiceType", e.target.value)}
+                    className="w-full rounded-xl border px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2"
+                    style={{
+                      borderColor: errors.practiceType ? "oklch(0.55 0.20 25)" : "oklch(0.85 0.01 240)",
+                      outlineColor: "oklch(0.48 0.12 192)",
+                    }}
+                  >
+                    <option value="">Select practice type...</option>
+                    {PRACTICE_TYPES.map(pt => (
+                      <option key={pt.value} value={pt.value}>{pt.label}</option>
+                    ))}
+                  </select>
+                  {errors.practiceType && <p className="text-red-500 text-xs mt-1">{errors.practiceType}</p>}
+                </div>
               </div>
             )}
 
             {/* Step 2 — Basic Info */}
             {step === 2 && (
               <div>
-                <h2 className="font-playfair text-3xl font-bold text-slate-800 mb-2">Basic Information</h2>
-                <p className="text-slate-500 mb-8">Tell us about yourself or your organization.</p>
+                <h2 className="text-3xl font-bold mb-2" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
+                  Basic Information
+                </h2>
+                <p className="text-gray-500 mb-8">Tell us about yourself or your organization.</p>
                 <div className="space-y-5">
-                  <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-1.5">
-                      {form.listingType === "organization" ? "Organization Name" : "Full Name"} *
-                    </label>
-                    <Input
-                      value={form.name}
-                      onChange={e => update("name", e.target.value)}
-                      placeholder={form.listingType === "organization" ? "e.g. Sunshine Autism Center" : "e.g. Dr. Sarah Johnson"}
-                      className={errors.name ? "border-red-400" : ""}
-                    />
-                    {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1.5">First Name *</label>
+                      <Input
+                        value={form.firstName}
+                        onChange={e => update("firstName", e.target.value)}
+                        placeholder="e.g. Sarah"
+                        className={errors.firstName ? "border-red-400" : ""}
+                      />
+                      {errors.firstName && <p className="text-red-500 text-xs mt-1">{errors.firstName}</p>}
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1.5">Last Name *</label>
+                      <Input
+                        value={form.lastName}
+                        onChange={e => update("lastName", e.target.value)}
+                        placeholder="e.g. Johnson"
+                        className={errors.lastName ? "border-red-400" : ""}
+                      />
+                      {errors.lastName && <p className="text-red-500 text-xs mt-1">{errors.lastName}</p>}
+                    </div>
                   </div>
 
                   {form.listingType === "individual" && (
                     <div>
-                      <label className="block text-sm font-medium text-slate-700 mb-1.5">Professional Title *</label>
+                      <label className="block text-sm font-medium text-gray-700 mb-1.5">Professional Title</label>
                       <Input
                         value={form.title}
                         onChange={e => update("title", e.target.value)}
                         placeholder="e.g. Board Certified Behavior Analyst (BCBA)"
-                        className={errors.title ? "border-red-400" : ""}
                       />
-                      {errors.title && <p className="text-red-500 text-xs mt-1">{errors.title}</p>}
                     </div>
                   )}
 
-                  {form.listingType === "individual" && (
-                    <div>
-                      <label className="block text-sm font-medium text-slate-700 mb-1.5">Practice / Organization Name</label>
-                      <Input
-                        value={form.organization}
-                        onChange={e => update("organization", e.target.value)}
-                        placeholder="e.g. Bright Futures Therapy Center (optional)"
-                      />
-                    </div>
-                  )}
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                      {form.listingType === "organization" ? "Organization Name" : "Practice / Organization Name"}
+                    </label>
+                    <Input
+                      value={form.organization}
+                      onChange={e => update("organization", e.target.value)}
+                      placeholder="e.g. Bright Futures Therapy Center (optional)"
+                    />
+                  </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-slate-700 mb-1.5">Email Address *</label>
+                      <label className="block text-sm font-medium text-gray-700 mb-1.5">Email Address *</label>
                       <div className="relative">
-                        <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                        <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                         <Input
                           type="email"
                           value={form.email}
@@ -378,9 +453,9 @@ export default function ListYourPractice() {
                       {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-slate-700 mb-1.5">Phone Number *</label>
+                      <label className="block text-sm font-medium text-gray-700 mb-1.5">Phone Number *</label>
                       <div className="relative">
-                        <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                        <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                         <Input
                           type="tel"
                           value={form.phone}
@@ -394,9 +469,9 @@ export default function ListYourPractice() {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-1.5">Website</label>
+                    <label className="block text-sm font-medium text-gray-700 mb-1.5">Website</label>
                     <div className="relative">
-                      <Globe className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                      <Globe className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                       <Input
                         type="url"
                         value={form.website}
@@ -413,37 +488,40 @@ export default function ListYourPractice() {
             {/* Step 3 — Location & Details */}
             {step === 3 && (
               <div>
-                <h2 className="font-playfair text-3xl font-bold text-slate-800 mb-2">Location & Details</h2>
-                <p className="text-slate-500 mb-8">Help families find you by location and specialization.</p>
+                <h2 className="text-3xl font-bold mb-2" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
+                  Location & Details
+                </h2>
+                <p className="text-gray-500 mb-8">Help families find you by location and specialization.</p>
                 <div className="space-y-6">
                   {/* Location */}
                   <div>
-                    <h3 className="font-semibold text-slate-700 mb-3 flex items-center gap-2">
-                      <MapPin className="w-4 h-4 text-teal-600" /> Location
+                    <h3 className="font-semibold text-gray-700 mb-3 flex items-center gap-2">
+                      <MapPin className="w-4 h-4" style={{ color: "oklch(0.48 0.12 192)" }} /> Location
                     </h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-sm font-medium text-slate-700 mb-1.5">Country *</label>
+                        <label className="block text-sm font-medium text-gray-700 mb-1.5">Country *</label>
                         <select
                           value={form.country}
                           onChange={e => update("country", e.target.value)}
-                          className={`w-full rounded-md border px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500 ${errors.country ? "border-red-400" : "border-slate-300"}`}
+                          className="w-full rounded-xl border px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2"
+                          style={{ borderColor: errors.country ? "oklch(0.55 0.20 25)" : "oklch(0.85 0.01 240)" }}
                         >
                           <option value="">Select country...</option>
-                          {COUNTRIES.map(c => <option key={c} value={c}>{c}</option>)}
+                          {COUNTRIES.map(c => <option key={c.value} value={c.value}>{c.label}</option>)}
                         </select>
                         {errors.country && <p className="text-red-500 text-xs mt-1">{errors.country}</p>}
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-slate-700 mb-1.5">State / Province / Region</label>
+                        <label className="block text-sm font-medium text-gray-700 mb-1.5">State / Province / Region</label>
                         <Input
-                          value={form.region}
-                          onChange={e => update("region", e.target.value)}
+                          value={form.state}
+                          onChange={e => update("state", e.target.value)}
                           placeholder="e.g. Ontario, California, England"
                         />
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-slate-700 mb-1.5">City *</label>
+                        <label className="block text-sm font-medium text-gray-700 mb-1.5">City *</label>
                         <Input
                           value={form.city}
                           onChange={e => update("city", e.target.value)}
@@ -453,7 +531,7 @@ export default function ListYourPractice() {
                         {errors.city && <p className="text-red-500 text-xs mt-1">{errors.city}</p>}
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-slate-700 mb-1.5">Postal / ZIP Code</label>
+                        <label className="block text-sm font-medium text-gray-700 mb-1.5">Postal / ZIP Code</label>
                         <Input
                           value={form.postalCode}
                           onChange={e => update("postalCode", e.target.value)}
@@ -461,52 +539,59 @@ export default function ListYourPractice() {
                         />
                       </div>
                     </div>
+                    <div className="mt-4">
+                      <label className="block text-sm font-medium text-gray-700 mb-1.5">Street Address</label>
+                      <Input
+                        value={form.address}
+                        onChange={e => update("address", e.target.value)}
+                        placeholder="e.g. 123 Main Street, Suite 200"
+                      />
+                    </div>
                   </div>
 
                   {/* Description */}
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-1.5">
-                      Description *
-                    </label>
+                    <label className="block text-sm font-medium text-gray-700 mb-1.5">Description *</label>
                     <Textarea
-                      value={form.description}
-                      onChange={e => update("description", e.target.value)}
+                      value={form.bio}
+                      onChange={e => update("bio", e.target.value)}
                       placeholder="Describe your practice, services, approach, and what makes you unique. This is what families will read first."
                       rows={4}
-                      className={errors.description ? "border-red-400" : ""}
+                      className={errors.bio ? "border-red-400" : ""}
                     />
-                    <p className="text-xs text-slate-400 mt-1">{form.description.length}/500 characters</p>
-                    {errors.description && <p className="text-red-500 text-xs mt-1">{errors.description}</p>}
+                    <p className="text-xs text-gray-400 mt-1">{form.bio.length}/3000 characters</p>
+                    {errors.bio && <p className="text-red-500 text-xs mt-1">{errors.bio}</p>}
                   </div>
 
                   {/* Specializations */}
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-1.5">
-                      Specializations * <span className="text-slate-400 font-normal">(select all that apply)</span>
+                    <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                      Specializations * <span className="text-gray-400 font-normal">(select all that apply)</span>
                     </label>
                     <div className="flex flex-wrap gap-2">
                       {SPECIALIZATIONS.map(s => (
                         <button
                           key={s}
                           type="button"
-                          onClick={() => toggleArray("specializations", s)}
-                          className={`px-3 py-1.5 rounded-full text-sm border transition-colors ${
-                            form.specializations.includes(s)
-                              ? "bg-teal-600 border-teal-600 text-white"
-                              : "bg-white border-slate-300 text-slate-600 hover:border-teal-400"
-                          }`}
+                          onClick={() => toggleArray("specialties", s)}
+                          className="px-3 py-1.5 rounded-full text-sm border transition-colors"
+                          style={{
+                            backgroundColor: form.specialties.includes(s) ? "oklch(0.48 0.12 192)" : "white",
+                            borderColor: form.specialties.includes(s) ? "oklch(0.48 0.12 192)" : "oklch(0.85 0.01 240)",
+                            color: form.specialties.includes(s) ? "white" : "oklch(0.40 0.02 240)",
+                          }}
                         >
                           {s}
                         </button>
                       ))}
                     </div>
-                    {errors.specializations && <p className="text-red-500 text-xs mt-1">{errors.specializations}</p>}
+                    {errors.specialties && <p className="text-red-500 text-xs mt-1">{errors.specialties}</p>}
                   </div>
 
                   {/* Conditions */}
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-1.5">
-                      Conditions Served * <span className="text-slate-400 font-normal">(select all that apply)</span>
+                    <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                      Conditions Served * <span className="text-gray-400 font-normal">(select all that apply)</span>
                     </label>
                     <div className="flex flex-wrap gap-2">
                       {CONDITIONS_LIST.map(c => (
@@ -514,40 +599,18 @@ export default function ListYourPractice() {
                           key={c}
                           type="button"
                           onClick={() => toggleArray("conditions", c)}
-                          className={`px-3 py-1.5 rounded-full text-sm border transition-colors ${
-                            form.conditions.includes(c)
-                              ? "bg-orange-500 border-orange-500 text-white"
-                              : "bg-white border-slate-300 text-slate-600 hover:border-orange-400"
-                          }`}
+                          className="px-3 py-1.5 rounded-full text-sm border transition-colors"
+                          style={{
+                            backgroundColor: form.conditions.includes(c) ? "oklch(0.72 0.15 55)" : "white",
+                            borderColor: form.conditions.includes(c) ? "oklch(0.72 0.15 55)" : "oklch(0.85 0.01 240)",
+                            color: form.conditions.includes(c) ? "white" : "oklch(0.40 0.02 240)",
+                          }}
                         >
                           {c}
                         </button>
                       ))}
                     </div>
                     {errors.conditions && <p className="text-red-500 text-xs mt-1">{errors.conditions}</p>}
-                  </div>
-
-                  {/* Languages */}
-                  <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-1.5">
-                      Languages Spoken <span className="text-slate-400 font-normal">(select all that apply)</span>
-                    </label>
-                    <div className="flex flex-wrap gap-2">
-                      {LANGUAGES.map(l => (
-                        <button
-                          key={l}
-                          type="button"
-                          onClick={() => toggleArray("languages", l)}
-                          className={`px-3 py-1.5 rounded-full text-sm border transition-colors ${
-                            form.languages.includes(l)
-                              ? "bg-slate-700 border-slate-700 text-white"
-                              : "bg-white border-slate-300 text-slate-600 hover:border-slate-500"
-                          }`}
-                        >
-                          {l}
-                        </button>
-                      ))}
-                    </div>
                   </div>
                 </div>
               </div>
@@ -556,80 +619,33 @@ export default function ListYourPractice() {
             {/* Step 4 — Verification */}
             {step === 4 && (
               <div>
-                <h2 className="font-playfair text-3xl font-bold text-slate-800 mb-2">Verification & Terms</h2>
-                <p className="text-slate-500 mb-8">
-                  Provide your credentials to receive a verified badge. All listings are reviewed before going live.
+                <h2 className="text-3xl font-bold mb-2" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
+                  Review & Submit
+                </h2>
+                <p className="text-gray-500 mb-8">
+                  Review your listing details and accept our terms to submit your application.
                 </p>
                 <div className="space-y-6">
-                  {/* Credentials */}
-                  <div className="bg-teal-50 rounded-2xl p-5 border border-teal-100">
-                    <h3 className="font-semibold text-teal-800 mb-1 flex items-center gap-2">
-                      <Shield className="w-4 h-4" /> Professional Credentials
-                    </h3>
-                    <p className="text-teal-700 text-sm mb-4">
-                      Providing credentials helps us verify your listing faster and earns you a Verified badge.
-                    </p>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <div>
-                        <label className="block text-sm font-medium text-slate-700 mb-1.5">License / Registration Number</label>
-                        <Input
-                          value={form.licenseNumber}
-                          onChange={e => update("licenseNumber", e.target.value)}
-                          placeholder="e.g. BCBA-12345"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-sm font-medium text-slate-700 mb-1.5">Licensing Body / Association</label>
-                        <Input
-                          value={form.licenseBody}
-                          onChange={e => update("licenseBody", e.target.value)}
-                          placeholder="e.g. BACB, HCPC, College of Psychologists"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-sm font-medium text-slate-700 mb-1.5">Years of Experience</label>
-                        <select
-                          value={form.yearsExperience}
-                          onChange={e => update("yearsExperience", e.target.value)}
-                          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"
-                        >
-                          <option value="">Select...</option>
-                          <option value="0-2">0–2 years</option>
-                          <option value="3-5">3–5 years</option>
-                          <option value="6-10">6–10 years</option>
-                          <option value="11-20">11–20 years</option>
-                          <option value="20+">20+ years</option>
-                        </select>
-                      </div>
-                    </div>
-                  </div>
-
                   {/* Summary */}
-                  <div className="bg-white rounded-2xl border border-slate-200 p-5">
-                    <h3 className="font-semibold text-slate-800 mb-3 flex items-center gap-2">
-                      <FileText className="w-4 h-4 text-teal-600" /> Listing Summary
+                  <div className="bg-white rounded-2xl border border-gray-200 p-5">
+                    <h3 className="font-semibold text-gray-800 mb-3 flex items-center gap-2" style={{ fontFamily: "'Playfair Display', serif" }}>
+                      <FileText className="w-4 h-4" style={{ color: "oklch(0.48 0.12 192)" }} /> Listing Summary
                     </h3>
                     <div className="space-y-2 text-sm">
-                      <div className="flex justify-between">
-                        <span className="text-slate-500">Type</span>
-                        <span className="font-medium text-slate-800 capitalize">{form.listingType}</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-slate-500">Name</span>
-                        <span className="font-medium text-slate-800">{form.name || "—"}</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-slate-500">Location</span>
-                        <span className="font-medium text-slate-800">{[form.city, form.country].filter(Boolean).join(", ") || "—"}</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-slate-500">Specializations</span>
-                        <span className="font-medium text-slate-800">{form.specializations.length} selected</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-slate-500">Conditions</span>
-                        <span className="font-medium text-slate-800">{form.conditions.length} selected</span>
-                      </div>
+                      {[
+                        { label: "Name", value: `${form.firstName} ${form.lastName}` },
+                        { label: "Type", value: form.listingType },
+                        { label: "Practice Type", value: PRACTICE_TYPES.find(p => p.value === form.practiceType)?.label },
+                        { label: "Email", value: form.email },
+                        { label: "Location", value: [form.city, COUNTRIES.find(c => c.value === form.country)?.label].filter(Boolean).join(", ") || "—" },
+                        { label: "Specializations", value: `${form.specialties.length} selected` },
+                        { label: "Conditions", value: `${form.conditions.length} selected` },
+                      ].map(({ label, value }) => (
+                        <div key={label} className="flex justify-between py-1 border-b border-gray-100 last:border-0">
+                          <span className="text-gray-500">{label}</span>
+                          <span className="font-medium text-gray-800 capitalize">{value || "—"}</span>
+                        </div>
+                      ))}
                     </div>
                   </div>
 
@@ -645,9 +661,10 @@ export default function ListYourPractice() {
                           type="checkbox"
                           checked={form[field] as boolean}
                           onChange={e => update(field, e.target.checked)}
-                          className="mt-0.5 w-4 h-4 rounded border-slate-300 text-teal-600 focus:ring-teal-500"
+                          className="mt-0.5 w-4 h-4 rounded border-gray-300 focus:ring-2"
+                          style={{ accentColor: "oklch(0.48 0.12 192)" }}
                         />
-                        <span className="text-sm text-slate-600">
+                        <span className="text-sm text-gray-600">
                           {label} {required && <span className="text-red-500">*</span>}
                         </span>
                       </label>
@@ -655,14 +672,22 @@ export default function ListYourPractice() {
                     {errors.acceptTerms && <p className="text-red-500 text-xs">{errors.acceptTerms}</p>}
                     {errors.acceptPrivacy && <p className="text-red-500 text-xs">{errors.acceptPrivacy}</p>}
                   </div>
+
+                  {/* Server error */}
+                  {serverError && (
+                    <div className="flex items-start gap-3 p-4 rounded-xl bg-red-50 border border-red-200">
+                      <AlertCircle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
+                      <p className="text-sm text-red-700">{serverError}</p>
+                    </div>
+                  )}
                 </div>
               </div>
             )}
 
             {/* Navigation Buttons */}
-            <div className="flex items-center justify-between mt-10 pt-6 border-t border-slate-200">
+            <div className="flex items-center justify-between mt-10 pt-6 border-t border-gray-200">
               {step > 1 ? (
-                <Button variant="outline" onClick={back} className="flex items-center gap-2">
+                <Button variant="outline" onClick={back} className="flex items-center gap-2" disabled={submitMutation.isPending}>
                   <ArrowLeft className="w-4 h-4" /> Back
                 </Button>
               ) : (
@@ -673,12 +698,26 @@ export default function ListYourPractice() {
                 </Link>
               )}
               {step < 4 ? (
-                <Button onClick={next} className="bg-teal-700 hover:bg-teal-800 text-white px-8">
+                <Button onClick={next} className="text-white px-8" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
                   Continue <ChevronRight className="w-4 h-4 ml-1" />
                 </Button>
               ) : (
-                <Button onClick={submit} className="bg-orange-500 hover:bg-orange-600 text-white px-8">
-                  Submit Application <CheckCircle2 className="w-4 h-4 ml-2" />
+                <Button
+                  onClick={handleSubmit}
+                  disabled={submitMutation.isPending}
+                  className="text-white px-8 flex items-center gap-2"
+                  style={{ backgroundColor: "oklch(0.72 0.15 55)" }}
+                >
+                  {submitMutation.isPending ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      Submitting...
+                    </>
+                  ) : (
+                    <>
+                      Submit Application <CheckCircle2 className="w-4 h-4" />
+                    </>
+                  )}
                 </Button>
               )}
             </div>
