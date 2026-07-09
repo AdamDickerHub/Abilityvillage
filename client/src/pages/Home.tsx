@@ -12,6 +12,7 @@ import {
   ChevronRight, Phone
 } from "lucide-react";
 import { useState } from "react";
+import AISearchAssistant from "@/components/AISearchAssistant";
 
 const stats = [
   { value: "29,000+", label: "Professionals Listed" },
@@ -139,6 +140,8 @@ const regions = [
 
 export default function Home() {
   const [searchQuery, setSearchQuery] = useState("");
+  const [aiSearchOpen, setAiSearchOpen] = useState(false);
+  const [aiInitialQuery, setAiInitialQuery] = useState("");
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -175,8 +178,11 @@ export default function Home() {
                 From finding the right professional to understanding your rights — AbilityHub connects families, caregivers, veterans, and self-advocates with the resources they need across four countries.
               </p>
 
-              {/* Search bar */}
-              <div className="flex flex-col sm:flex-row gap-3 mb-8">
+              {/* AI-powered search bar */}
+              <form
+                onSubmit={(e) => { e.preventDefault(); if (searchQuery.trim()) { setAiInitialQuery(searchQuery); setAiSearchOpen(true); } }}
+                className="flex flex-col sm:flex-row gap-3 mb-8"
+              >
                 <div className="flex-1 relative">
                   <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
                   <input
@@ -184,19 +190,19 @@ export default function Home() {
                     placeholder="Search conditions, professionals, resources..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-12 pr-4 py-4 rounded-xl text-gray-900 bg-white text-sm font-medium focus:outline-none focus:ring-2 shadow-lg"
-                    style={{ focusRingColor: "oklch(0.48 0.12 192)" } as React.CSSProperties}
+                    onFocus={() => { if (!searchQuery) { setAiInitialQuery(""); setAiSearchOpen(true); } }}
+                    className="w-full pl-12 pr-4 py-4 rounded-xl text-gray-900 bg-white text-sm font-medium focus:outline-none focus:ring-2 shadow-lg cursor-pointer"
                   />
                 </div>
-                <Link
-                  href={`/directory${searchQuery ? `?q=${encodeURIComponent(searchQuery)}` : ""}`}
+                <button
+                  type="submit"
                   className="flex items-center justify-center gap-2 px-6 py-4 rounded-xl text-white font-semibold text-sm transition-all duration-200 hover:-translate-y-0.5 shadow-lg"
                   style={{ backgroundColor: "oklch(0.72 0.15 55)" }}
                 >
                   <Search className="h-4 w-4" />
                   Search Directory
-                </Link>
-              </div>
+                </button>
+              </form>
 
               {/* Quick links */}
               <div className="flex flex-wrap gap-2">
@@ -247,16 +253,18 @@ export default function Home() {
 
             {/* Row 1: Featured wide + 2 stacked */}
             <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 mb-6">
-              {/* Wide featured card */}
-              <Link href={serviceAreas[0].href} className="lg:col-span-3 group relative rounded-2xl overflow-hidden bg-white shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-                <div className="relative h-72 overflow-hidden">
+              {/* Wide featured card — full height image fill */}
+              <Link href={serviceAreas[0].href} className="lg:col-span-3 group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1" style={{ minHeight: "300px" }}>
+                <div className="absolute inset-0">
                   <img src={serviceAreas[0].image} alt={serviceAreas[0].title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
-                  <span className="absolute top-4 left-4 text-xs font-semibold px-3 py-1.5 rounded-full text-white" style={{ backgroundColor: serviceAreas[0].color }}>{serviceAreas[0].badge}</span>
-                  <div className="absolute bottom-0 left-0 right-0 p-6">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10" />
+                </div>
+                <div className="relative h-full flex flex-col justify-between p-6" style={{ minHeight: "300px" }}>
+                  <span className="self-start text-xs font-semibold px-3 py-1.5 rounded-full text-white" style={{ backgroundColor: serviceAreas[0].color }}>{serviceAreas[0].badge}</span>
+                  <div>
                     <h3 className="text-2xl font-bold text-white mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>{serviceAreas[0].title}</h3>
-                    <p className="text-gray-200 text-sm leading-relaxed mb-3">{serviceAreas[0].desc}</p>
-                    <span className="inline-flex items-center gap-1 text-sm font-semibold text-white">
+                    <p className="text-gray-200 text-sm leading-relaxed mb-4">{serviceAreas[0].desc}</p>
+                    <span className="inline-flex items-center gap-2 text-sm font-semibold text-white bg-white/20 backdrop-blur-sm px-4 py-2 rounded-lg hover:bg-white/30 transition-colors">
                       Explore <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                     </span>
                   </div>
@@ -610,6 +618,13 @@ export default function Home() {
       </main>
 
       <Footer />
+      {/* AI Search Assistant Modal */}
+      {aiSearchOpen && (
+        <AISearchAssistant
+          initialQuery={aiInitialQuery}
+          onClose={() => { setAiSearchOpen(false); setSearchQuery(""); }}
+        />
+      )}
     </div>
   );
 }

@@ -10,6 +10,7 @@ import {
   BookOpen, Calendar, LifeBuoy, Info, Mail, Globe, ChevronDown,
   Menu, X, Phone, Search, Smile, Home, Building2, Accessibility
 } from "lucide-react";
+import CountrySelector from "./CountrySelector";
 
 type MegaPanel = "conditions" | "findHelp" | "community" | "dentistry" | "technology" | "resources" | "about" | null;
 
@@ -87,7 +88,10 @@ export default function Header() {
         {/* Top bar — regions */}
         <div style={{ backgroundColor: "oklch(0.48 0.12 192)" }} className="text-white text-xs py-1.5">
           <div className="container flex items-center justify-between">
-            <span className="font-medium">🌍 Serving: 🇺🇸 USA · 🇨🇦 Canada · 🇬🇧 UK · 🇪🇺 Europe</span>
+            <div className="flex items-center gap-2">
+              <span className="font-medium hidden sm:inline">AbilityHub — Global Support</span>
+              <CountrySelector />
+            </div>
             <div className="flex items-center gap-4">
               <a href="tel:988" className="flex items-center gap-1 hover:text-orange-200 transition-colors">
                 <Phone className="h-3 w-3" />

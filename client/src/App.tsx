@@ -4,6 +4,8 @@ import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import { GeoProvider } from "./contexts/GeoContext";
+import ConditionDetailPage from "./pages/ConditionDetail";
 import Home from "./pages/Home";
 import DirectoryPage from "./pages/Directory";
 import DentistryPage from "./pages/Dentistry";
@@ -40,6 +42,7 @@ function Router() {
       <Route path="/crisis" component={CrisisPage} />
       <Route path="/contact" component={ContactPage} />
       <Route path="/about" component={AboutPage} />
+      <Route path="/conditions/:slug" component={ConditionDetailPage} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>
@@ -50,10 +53,12 @@ function App() {
   return (
     <ErrorBoundary>
       <ThemeProvider defaultTheme="light">
-        <TooltipProvider>
-          <Toaster />
-          <Router />
-        </TooltipProvider>
+        <GeoProvider>
+          <TooltipProvider>
+            <Toaster />
+            <Router />
+          </TooltipProvider>
+        </GeoProvider>
       </ThemeProvider>
     </ErrorBoundary>
   );

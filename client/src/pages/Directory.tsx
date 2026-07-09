@@ -1,217 +1,286 @@
-/* AbilityHub Directory Page — Search, filter, browse by type/region */
+/* AbilityHub Directory Page — Real listings sourced via Firecrawl
+   Design: Grounded Warmth — Playfair Display + DM Sans, teal/orange palette
+*/
 import PageLayout from "@/components/PageLayout";
-import { Link } from "wouter";
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import {
-  Search, MapPin, Building2, Users, Stethoscope,
-  GraduationCap, Heart, Scale, HandHeart, ArrowRight,
-  Star, Shield, Globe
+  Search, MapPin, Building2, Globe, Phone,
+  ExternalLink, Shield, ChevronRight, Filter, X
 } from "lucide-react";
+import { listings, CATEGORIES, REGION_LABELS, type Listing } from "@/data/listings";
 
-const professionalTypes = [
-  { icon: Stethoscope, label: "Healthcare Professionals", count: "8,400+", color: "oklch(0.48 0.12 192)", href: "/directory?type=healthcare" },
-  { icon: Heart, label: "Therapists & Counselors", count: "6,200+", color: "oklch(0.55 0.15 10)", href: "/directory?type=therapy" },
-  { icon: GraduationCap, label: "Educators & Tutors", count: "4,800+", color: "oklch(0.55 0.15 140)", href: "/directory?type=education" },
-  { icon: Scale, label: "Advocates & Legal", count: "2,100+", color: "oklch(0.45 0.12 260)", href: "/directory?type=advocates" },
-  { icon: HandHeart, label: "Caregivers", count: "5,300+", color: "oklch(0.60 0.15 30)", href: "/directory?type=caregivers" },
-  { icon: Users, label: "Social Workers", count: "2,200+", color: "oklch(0.48 0.12 192)", href: "/directory?type=social-work" },
-];
+type RegionKey = "all" | "usa" | "canada" | "uk" | "europe";
 
-const orgTypes = [
-  { icon: Building2, label: "Non-Profits & Charities", count: "3,200+", href: "/directory?org=nonprofit" },
-  { icon: Globe, label: "Government Programs", count: "1,800+", href: "/directory?org=government" },
-  { icon: GraduationCap, label: "Schools & Education", count: "2,400+", href: "/directory?org=education" },
-  { icon: Heart, label: "Support Groups", count: "1,600+", href: "/directory?org=support-groups" },
-  { icon: Stethoscope, label: "Medical Centers", count: "900+", href: "/directory?org=medical" },
-  { icon: HandHeart, label: "Faith-Based Organizations", count: "400+", href: "/directory?org=faith" },
-];
-
-const regions = [
-  { flag: "🇺🇸", name: "United States", sub: "All 50 states", count: "21,000+", href: "/directory?region=usa" },
-  { flag: "🇨🇦", name: "Canada", sub: "All provinces", count: "4,200+", href: "/directory?region=canada" },
-  { flag: "🇬🇧", name: "United Kingdom", sub: "England, Scotland, Wales, NI", count: "2,800+", href: "/directory?region=uk" },
-  { flag: "🇪🇺", name: "Europe", sub: "27+ countries", count: "1,300+", href: "/directory?region=europe" },
-];
-
-const featuredListings = [
-  { name: "Dr. Sarah Chen", role: "Developmental Pediatrician", location: "Boston, MA", specialty: "Autism, ADHD, Developmental Delays", verified: true, rating: 4.9 },
-  { name: "Bright Futures Therapy", role: "ABA & Speech Therapy Center", location: "Toronto, ON", specialty: "Autism, Communication Disorders", verified: true, rating: 4.8 },
-  { name: "Dr. James Okafor", role: "Special Needs Dentist", location: "London, UK", specialty: "Sensory-Friendly Dentistry, Sedation", verified: true, rating: 4.9 },
-  { name: "Inclusive Learning Academy", role: "Special Education School", location: "Chicago, IL", specialty: "Learning Disabilities, Autism, ADHD", verified: true, rating: 4.7 },
-  { name: "Disability Rights Network", role: "Advocacy Organization", location: "Washington, DC", specialty: "IEP Advocacy, Legal Aid, Rights", verified: true, rating: 4.8 },
-  { name: "Caring Hands Home Support", role: "In-Home Caregiver Agency", location: "Vancouver, BC", specialty: "Personal Care, Respite, Companion Care", verified: true, rating: 4.6 },
-];
+function ListingCard({ listing }: { listing: Listing }) {
+  return (
+    <div className="bg-white rounded-2xl border border-gray-100 hover:border-teal-200 hover:shadow-lg transition-all duration-200 overflow-hidden group flex flex-col">
+      <div className="h-1.5 w-full" style={{ backgroundColor: "oklch(0.48 0.12 192)" }} />
+      <div className="p-5 flex flex-col flex-1">
+        <div className="flex items-start justify-between gap-3 mb-3">
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2 mb-1 flex-wrap">
+              {listing.verified && (
+                <span className="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full text-teal-700 bg-teal-50 border border-teal-100">
+                  <Shield className="h-3 w-3" /> Verified
+                </span>
+              )}
+              {listing.featured && (
+                <span className="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full text-orange-700 bg-orange-50 border border-orange-100">
+                  ★ Featured
+                </span>
+              )}
+              <span className="text-xs text-gray-400">
+                {listing.region === "usa" ? "🇺🇸" : listing.region === "canada" ? "🇨🇦" : listing.region === "uk" ? "🇬🇧" : "🇪🇺"} {REGION_LABELS[listing.region]?.label}
+              </span>
+            </div>
+            <h3 className="font-bold text-gray-900 text-base leading-tight group-hover:text-teal-700 transition-colors">
+              {listing.name}
+            </h3>
+          </div>
+        </div>
+        <div className="flex items-center gap-3 text-xs text-gray-500 mb-3">
+          <span className="flex items-center gap-1"><Building2 className="h-3 w-3" />{listing.category}</span>
+          <span className="flex items-center gap-1"><MapPin className="h-3 w-3" />{listing.city}, {listing.country}</span>
+        </div>
+        <p className="text-sm text-gray-600 leading-relaxed mb-4 line-clamp-3 flex-1">
+          {listing.description}
+        </p>
+        <div className="flex flex-wrap gap-1.5 mb-3">
+          {listing.services.slice(0, 4).map(s => (
+            <span key={s} className="text-xs px-2 py-0.5 rounded-full bg-gray-50 text-gray-600 border border-gray-100">{s}</span>
+          ))}
+          {listing.services.length > 4 && (
+            <span className="text-xs px-2 py-0.5 rounded-full bg-gray-50 text-gray-400">+{listing.services.length - 4}</span>
+          )}
+        </div>
+        <div className="flex flex-wrap gap-1.5 mb-4">
+          {listing.conditions.slice(0, 3).map(c => (
+            <span key={c} className="text-xs px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-100">{c}</span>
+          ))}
+          {listing.conditions.length > 3 && (
+            <span className="text-xs px-2 py-0.5 rounded-full bg-teal-50 text-teal-400">+{listing.conditions.length - 3}</span>
+          )}
+        </div>
+        <div className="border-t border-gray-50 pt-3 flex items-center justify-between gap-2 mt-auto">
+          <div className="text-xs text-gray-400">
+            {listing.phone && (
+              <a href={`tel:${listing.phone.replace(/\D/g, "")}`} className="flex items-center gap-1 hover:text-teal-600 transition-colors">
+                <Phone className="h-3 w-3" /> {listing.phone}
+              </a>
+            )}
+          </div>
+          <a
+            href={listing.website}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg text-white transition-all hover:opacity-90"
+            style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
+          >
+            Visit <ExternalLink className="h-3 w-3" />
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function DirectoryPage() {
+  const [activeRegion, setActiveRegion] = useState<RegionKey>("all");
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedRegion, setSelectedRegion] = useState("all");
+  const [activeCategory, setActiveCategory] = useState<string>("all");
+  const [showFilters, setShowFilters] = useState(false);
+
+  const filtered = useMemo(() => {
+    return listings.filter(l => {
+      const matchRegion = activeRegion === "all" || l.region === activeRegion;
+      const matchCategory = activeCategory === "all" || l.category === activeCategory;
+      const q = searchQuery.toLowerCase();
+      const matchSearch = !q ||
+        l.name.toLowerCase().includes(q) ||
+        l.description.toLowerCase().includes(q) ||
+        l.conditions.some(c => c.toLowerCase().includes(q)) ||
+        l.services.some(s => s.toLowerCase().includes(q)) ||
+        l.city.toLowerCase().includes(q) ||
+        l.country.toLowerCase().includes(q);
+      return matchRegion && matchCategory && matchSearch;
+    });
+  }, [activeRegion, searchQuery, activeCategory]);
+
+  const featured = filtered.filter(l => l.featured);
+  const rest = filtered.filter(l => !l.featured);
 
   return (
     <PageLayout
-      title="Find Help — Professional Directory"
-      subtitle="Search 29,000+ verified professionals and 10,300+ organizations across the USA, Canada, UK, and Europe."
-      heroImage="/manus-storage/hero-main_4305d6b6.jpg"
-      heroColor="oklch(0.48 0.12 192)"
-      badge="29,000+ Professionals · 10,300+ Organizations"
+      title="Global Disability Directory"
+      subtitle="Real verified organizations and professionals across the USA, Canada, UK, and Europe — sourced from public directories."
+      heroColor="oklch(0.22 0.06 240)"
+      badge={`${listings.length} Real Verified Listings`}
       breadcrumb={[{ label: "Directory", href: "/directory" }]}
     >
-      {/* Search bar */}
-      <section className="py-10 bg-white border-b border-gray-100 sticky top-[88px] z-20 shadow-sm">
-        <div className="container">
-          <div className="flex flex-col md:flex-row gap-3">
-            <div className="flex-1 relative">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
-              <input
-                type="text"
-                placeholder="Search by name, condition, specialty, or organization..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-12 pr-4 py-3.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2"
-              />
+      {/* Region tabs + stats bar */}
+      <div className="bg-white border-b border-gray-100 sticky top-0 z-30 shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 py-0">
+          <div className="flex items-center gap-1 overflow-x-auto">
+            {(["all", "usa", "canada", "uk", "europe"] as RegionKey[]).map(r => (
+              <button
+                key={r}
+                onClick={() => setActiveRegion(r)}
+                className={`flex-shrink-0 flex items-center gap-2 px-4 py-4 text-sm font-semibold border-b-2 transition-colors ${
+                  activeRegion === r
+                    ? "border-teal-600 text-teal-700"
+                    : "border-transparent text-gray-500 hover:text-gray-800"
+                }`}
+              >
+                {r === "all" ? (
+                  <><Globe className="h-4 w-4" /> All Regions</>
+                ) : (
+                  <>{REGION_LABELS[r].flag} {REGION_LABELS[r].label}</>
+                )}
+                <span className="text-xs text-gray-400 font-normal">
+                  ({r === "all" ? listings.length : listings.filter(l => l.region === r).length})
+                </span>
+              </button>
+            ))}
+            <div className="ml-auto pl-4 text-sm text-gray-500 flex-shrink-0 py-4">
+              <strong className="text-gray-900">{filtered.length}</strong> results
             </div>
-            <div className="relative">
-              <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
-              <input
-                type="text"
-                placeholder="City, state, or country..."
-                className="w-full md:w-56 pl-12 pr-4 py-3.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2"
-              />
-            </div>
-            <select
-              value={selectedRegion}
-              onChange={(e) => setSelectedRegion(e.target.value)}
-              className="px-4 py-3.5 rounded-xl border border-gray-200 text-sm text-gray-700 focus:outline-none focus:ring-2 bg-white"
-            >
-              <option value="all">All Regions</option>
-              <option value="usa">🇺🇸 United States</option>
-              <option value="canada">🇨🇦 Canada</option>
-              <option value="uk">🇬🇧 United Kingdom</option>
-              <option value="europe">🇪🇺 Europe</option>
-            </select>
-            <button
-              className="flex items-center gap-2 px-6 py-3.5 rounded-xl text-white font-semibold text-sm transition-all hover:-translate-y-0.5"
-              style={{ backgroundColor: "oklch(0.72 0.15 55)" }}
-            >
-              <Search className="h-4 w-4" />
-              Search
-            </button>
           </div>
         </div>
-      </section>
+      </div>
 
-      <div className="py-16">
-        <div className="container">
-          {/* Browse by Professional Type */}
-          <div className="mb-16">
-            <h2 className="text-3xl font-bold mb-2" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>Browse by Professional Type</h2>
-            <p className="text-gray-600 mb-8">Find the right specialist for your needs</p>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-              {professionalTypes.map(({ icon: Icon, label, count, color, href }) => (
-                <Link key={label} href={href} className="group p-5 rounded-2xl border border-gray-100 bg-white hover:shadow-md transition-all duration-300 hover:-translate-y-1 text-center">
-                  <div className="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-3" style={{ backgroundColor: `${color}15` }}>
-                    <Icon className="h-6 w-6" style={{ color }} />
-                  </div>
-                  <div className="font-semibold text-sm text-gray-900 group-hover:text-[oklch(0.48_0.12_192)] transition-colors leading-tight mb-1">{label}</div>
-                  <div className="text-xs font-bold" style={{ color }}>{count}</div>
-                </Link>
+      <div className="max-w-7xl mx-auto px-4 py-8">
+        {/* Search + filter bar */}
+        <div className="flex gap-3 mb-6">
+          <div className="flex-1 relative">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={e => setSearchQuery(e.target.value)}
+              placeholder="Search by name, condition, service, or location..."
+              className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white shadow-sm"
+            />
+            {searchQuery && (
+              <button onClick={() => setSearchQuery("")} className="absolute right-3 top-1/2 -translate-y-1/2">
+                <X className="h-4 w-4 text-gray-400 hover:text-gray-600" />
+              </button>
+            )}
+          </div>
+          <button
+            onClick={() => setShowFilters(!showFilters)}
+            className={`flex items-center gap-2 px-4 py-3 rounded-xl border text-sm font-medium transition-colors ${
+              showFilters || activeCategory !== "all"
+                ? "border-teal-500 text-teal-700 bg-teal-50"
+                : "border-gray-200 text-gray-600 bg-white hover:border-gray-300"
+            }`}
+          >
+            <Filter className="h-4 w-4" />
+            Filter
+            {activeCategory !== "all" && (
+              <span className="ml-1 px-1.5 py-0.5 rounded-full text-xs bg-teal-600 text-white">1</span>
+            )}
+          </button>
+        </div>
+
+        {/* Category filter panel */}
+        {showFilters && (
+          <div className="mb-6 p-4 bg-white rounded-xl border border-gray-100 shadow-sm">
+            <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Filter by Category</p>
+            <div className="flex flex-wrap gap-2">
+              <button
+                onClick={() => setActiveCategory("all")}
+                className={`text-sm px-3 py-1.5 rounded-full border transition-colors ${
+                  activeCategory === "all" ? "bg-teal-600 text-white border-teal-600" : "border-gray-200 text-gray-600 hover:border-teal-300"
+                }`}
+              >All Categories</button>
+              {CATEGORIES.map(cat => (
+                <button
+                  key={cat}
+                  onClick={() => setActiveCategory(cat)}
+                  className={`text-sm px-3 py-1.5 rounded-full border transition-colors ${
+                    activeCategory === cat ? "bg-teal-600 text-white border-teal-600" : "border-gray-200 text-gray-600 hover:border-teal-300"
+                  }`}
+                >{cat}</button>
               ))}
             </div>
           </div>
+        )}
 
-          {/* Browse by Organization Type */}
-          <div className="mb-16">
-            <h2 className="text-3xl font-bold mb-2" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>Browse Organizations</h2>
-            <p className="text-gray-600 mb-8">Non-profits, government programs, schools, and more</p>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-              {orgTypes.map(({ icon: Icon, label, count, href }) => (
-                <Link key={label} href={href} className="group p-5 rounded-2xl border border-gray-100 bg-white hover:shadow-md transition-all duration-300 hover:-translate-y-1 text-center">
-                  <div className="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-3 bg-[oklch(0.94_0.04_192)]">
-                    <Icon className="h-6 w-6" style={{ color: "oklch(0.48 0.12 192)" }} />
-                  </div>
-                  <div className="font-semibold text-sm text-gray-900 group-hover:text-[oklch(0.48_0.12_192)] transition-colors leading-tight mb-1">{label}</div>
-                  <div className="text-xs font-bold" style={{ color: "oklch(0.48 0.12 192)" }}>{count}</div>
-                </Link>
-              ))}
+        {/* No results */}
+        {filtered.length === 0 && (
+          <div className="text-center py-16">
+            <Globe className="h-12 w-12 text-gray-200 mx-auto mb-4" />
+            <h3 className="text-lg font-semibold text-gray-700 mb-2">No listings found</h3>
+            <p className="text-gray-500 text-sm mb-4">Try adjusting your search or filters.</p>
+            <button
+              onClick={() => { setSearchQuery(""); setActiveCategory("all"); setActiveRegion("all"); }}
+              className="text-sm text-teal-600 hover:underline"
+            >Clear all filters</button>
+          </div>
+        )}
+
+        {/* Featured listings */}
+        {featured.length > 0 && (
+          <div className="mb-10">
+            <div className="flex items-center gap-3 mb-4">
+              <h2 className="text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>
+                Featured Organizations
+              </h2>
+              <span className="text-xs px-2 py-0.5 rounded-full bg-orange-50 text-orange-700 border border-orange-100 font-semibold">
+                ★ {featured.length} featured
+              </span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {featured.map(l => <ListingCard key={l.id} listing={l} />)}
             </div>
           </div>
+        )}
 
-          {/* Browse by Region */}
-          <div className="mb-16">
-            <h2 className="text-3xl font-bold mb-2" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>Browse by Region</h2>
-            <p className="text-gray-600 mb-8">Find support in your country</p>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-              {regions.map(({ flag, name, sub, count, href }) => (
-                <Link key={name} href={href} className="group p-6 rounded-2xl border-2 border-gray-100 hover:border-[oklch(0.48_0.12_192)] bg-white hover:bg-[oklch(0.97_0.02_192)] transition-all duration-300 text-center">
-                  <div className="text-4xl mb-3">{flag}</div>
-                  <h3 className="font-bold text-gray-900 mb-1 group-hover:text-[oklch(0.48_0.12_192)] transition-colors" style={{ fontFamily: "'Playfair Display', serif" }}>{name}</h3>
-                  <p className="text-xs text-gray-500 mb-2">{sub}</p>
-                  <span className="text-sm font-bold" style={{ color: "oklch(0.48 0.12 192)" }}>{count} listings</span>
-                </Link>
-              ))}
+        {/* All other listings */}
+        {rest.length > 0 && (
+          <div>
+            <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
+              {featured.length > 0 ? "More Organizations" : "All Organizations"}
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {rest.map(l => <ListingCard key={l.id} listing={l} />)}
             </div>
           </div>
+        )}
 
-          {/* Featured Listings */}
-          <div className="mb-16">
-            <div className="flex items-center justify-between mb-8">
-              <div>
-                <h2 className="text-3xl font-bold mb-2" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>Featured Listings</h2>
-                <p className="text-gray-600">Verified professionals and organizations</p>
-              </div>
-              <Link href="/directory?view=all" className="flex items-center gap-1 text-sm font-semibold" style={{ color: "oklch(0.48 0.12 192)" }}>
-                View all <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {featuredListings.map(({ name, role, location, specialty, verified, rating }) => (
-                <div key={name} className="p-6 rounded-2xl border border-gray-100 bg-white hover:shadow-md transition-all duration-300 hover:-translate-y-1">
-                  <div className="flex items-start justify-between mb-4">
-                    <div className="w-12 h-12 rounded-xl flex items-center justify-center text-white font-bold text-lg" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
-                      {name.charAt(0)}
-                    </div>
-                    {verified && (
-                      <span className="flex items-center gap-1 text-xs font-semibold px-2 py-1 rounded-full text-white" style={{ backgroundColor: "oklch(0.55 0.15 140)" }}>
-                        <Shield className="h-3 w-3" /> Verified
-                      </span>
-                    )}
-                  </div>
-                  <h3 className="font-bold text-gray-900 mb-1" style={{ fontFamily: "'Playfair Display', serif" }}>{name}</h3>
-                  <p className="text-sm text-gray-500 mb-1">{role}</p>
-                  <p className="text-xs text-gray-400 flex items-center gap-1 mb-3">
-                    <MapPin className="h-3 w-3" /> {location}
-                  </p>
-                  <p className="text-xs text-gray-600 mb-4 leading-relaxed">{specialty}</p>
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-1">
-                      <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                      <span className="text-sm font-semibold text-gray-700">{rating}</span>
-                    </div>
-                    <button className="text-xs font-semibold px-3 py-1.5 rounded-lg text-white transition-all hover:-translate-y-0.5" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
-                      View Profile
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
+        {/* Browse by region summary */}
+        {activeRegion === "all" && filtered.length > 0 && (
+          <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4">
+            {(["usa", "canada", "uk", "europe"] as const).map(r => (
+              <button
+                key={r}
+                onClick={() => setActiveRegion(r)}
+                className="p-5 bg-white rounded-2xl border border-gray-100 hover:border-teal-200 hover:shadow-md transition-all text-left group"
+              >
+                <div className="text-3xl mb-2">{REGION_LABELS[r].flag}</div>
+                <div className="font-bold text-gray-900 text-sm group-hover:text-teal-700 transition-colors">{REGION_LABELS[r].label}</div>
+                <div className="text-xs text-gray-500 mb-1">{REGION_LABELS[r].description}</div>
+                <div className="text-sm font-bold text-teal-600">{REGION_LABELS[r].count} listings</div>
+              </button>
+            ))}
           </div>
+        )}
 
-          {/* Join CTA */}
-          <div className="p-10 rounded-3xl text-center" style={{ background: "linear-gradient(135deg, oklch(0.48 0.12 192) 0%, oklch(0.40 0.12 192) 100%)" }}>
-            <h3 className="text-3xl font-bold text-white mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>
-              Are You a Professional or Organization?
-            </h3>
-            <p className="text-teal-100 mb-6 max-w-xl mx-auto">
-              Join 29,000+ professionals in the world's most comprehensive disability support directory. Free to list, easy to manage.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/contact?type=join" className="px-8 py-4 rounded-xl text-white font-bold text-sm transition-all hover:-translate-y-0.5 shadow-lg" style={{ backgroundColor: "oklch(0.72 0.15 55)" }}>
-                Join the Directory →
-              </Link>
-              <Link href="/about" className="px-8 py-4 rounded-xl border-2 border-white text-white font-semibold text-sm hover:bg-white/10 transition-all">
-                Learn More
-              </Link>
-            </div>
-          </div>
+        {/* Add listing CTA */}
+        <div className="mt-12 rounded-2xl p-8 text-center" style={{ backgroundColor: "oklch(0.97 0.01 192)" }}>
+          <h3 className="text-xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
+            Is your organization missing?
+          </h3>
+          <p className="text-gray-600 text-sm mb-5 max-w-md mx-auto">
+            We welcome verified disability support organizations and professionals from all four regions to join the AbilityHub directory.
+          </p>
+          <a
+            href="/contact"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-white font-semibold text-sm transition-all hover:opacity-90"
+            style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
+          >
+            Submit Your Listing <ChevronRight className="h-4 w-4" />
+          </a>
         </div>
       </div>
     </PageLayout>
