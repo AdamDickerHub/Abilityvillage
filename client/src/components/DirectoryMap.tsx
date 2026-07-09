@@ -534,21 +534,37 @@ export default function DirectoryMap({ listings, activeRegion, onUserLocation, r
             <form onSubmit={handleAddressSearch} className="mt-1">
               <p className="text-xs font-semibold text-gray-600 mb-1.5">Search by address instead</p>
               <div className="flex gap-1.5">
-                <input
-                  ref={el => {
-                    addressInputRef.current = el;
-                    // Wire autocomplete as soon as the input mounts and Google Maps is ready
-                    if (el && window.google?.maps?.places?.Autocomplete) {
-                      initAutocomplete(el);
-                    }
-                  }}
-                  type="text"
-                  value={addressQuery}
-                  onChange={e => setAddressQuery(e.target.value)}
-                  placeholder="City, postcode, or address"
-                  className="flex-1 text-xs px-2.5 py-1.5 rounded-lg border border-gray-300 focus:outline-none focus:border-teal-400 text-gray-800 placeholder-gray-400"
-                  autoFocus
-                />
+                <div className="relative flex-1">
+                  <input
+                    ref={el => {
+                      addressInputRef.current = el;
+                      // Wire autocomplete as soon as the input mounts and Google Maps is ready
+                      if (el && window.google?.maps?.places?.Autocomplete) {
+                        initAutocomplete(el);
+                      }
+                    }}
+                    type="text"
+                    value={addressQuery}
+                    onChange={e => setAddressQuery(e.target.value)}
+                    placeholder="City, postcode, or address"
+                    className="w-full text-xs px-2.5 py-1.5 pr-7 rounded-lg border border-gray-300 focus:outline-none focus:border-teal-400 text-gray-800 placeholder-gray-400"
+                    autoFocus
+                  />
+                  {addressQuery && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAddressQuery("");
+                        addressInputRef.current?.focus();
+                      }}
+                      className="absolute right-1.5 top-1/2 -translate-y-1/2 w-4 h-4 flex items-center justify-center rounded-full bg-gray-200 hover:bg-gray-300 transition-colors"
+                      title="Clear search"
+                      aria-label="Clear address search"
+                    >
+                      <X className="w-2.5 h-2.5 text-gray-600" />
+                    </button>
+                  )}
+                </div>
                 <button
                   type="submit"
                   disabled={isGeocodingAddress || !addressQuery.trim()}

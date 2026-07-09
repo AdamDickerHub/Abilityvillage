@@ -312,13 +312,24 @@ export default function DirectoryPage() {
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Distance Radius</p>
-                  <span className="text-xs font-medium text-teal-700">
-                    {radiusKm === null
-                      ? "Any distance"
-                      : activeRegion === "usa" || activeRegion === "uk"
-                        ? `Within ${Math.round(radiusKm * 0.621371)} miles`
-                        : `Within ${radiusKm} km`}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-medium text-teal-700">
+                      {radiusKm === null
+                        ? "Any distance"
+                        : activeRegion === "usa" || activeRegion === "uk"
+                          ? `Within ${Math.round(radiusKm * 0.621371)} miles`
+                          : `Within ${radiusKm} km`}
+                    </span>
+                    {radiusKm !== null && (
+                      <button
+                        onClick={() => setRadiusKm(null)}
+                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-teal-50 text-teal-700 border border-teal-200 hover:bg-teal-100 transition-colors"
+                        title="Clear radius filter"
+                      >
+                        <X className="h-3 w-3" /> Clear
+                      </button>
+                    )}
+                  </div>
                 </div>
                 <input
                   type="range"
@@ -337,12 +348,7 @@ export default function DirectoryPage() {
                   <span className="text-gray-400">Drag to filter</span>
                   <span>Any distance</span>
                 </div>
-                {radiusKm !== null && (
-                  <button
-                    onClick={() => setRadiusKm(null)}
-                    className="mt-2 text-xs text-teal-600 hover:underline"
-                  >Clear radius filter</button>
-                )}
+
               </div>
             )}
           </div>

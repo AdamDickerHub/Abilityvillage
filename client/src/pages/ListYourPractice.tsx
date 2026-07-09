@@ -4,7 +4,7 @@
  * Teal primary, warm orange accent, cream bg
  * Multi-step form wired to trpc.practice.submit backend
  */
-import { useState, useRef, useCallback } from "react";
+import { useState, useRef, useCallback, useEffect } from "react";
 import ReactCrop, { type Crop, type PixelCrop, centerCrop, makeAspectCrop } from "react-image-crop";
 import "react-image-crop/dist/ReactCrop.css";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
@@ -130,6 +130,16 @@ export default function ListYourPractice() {
   const [crop, setCrop] = useState<Crop>();
   const [completedCrop, setCompletedCrop] = useState<PixelCrop | null>(null);
   const imgRef = useRef<HTMLImageElement | null>(null);
+  const [cropZoom, setCropZoom] = useState(1);
+  const [cropRotate, setCropRotate] = useState(0);
+
+  // Reset zoom/rotate when a new image is loaded
+  useEffect(() => {
+    if (cropModalOpen) {
+      setCropZoom(1);
+      setCropRotate(0);
+    }
+  }, [cropModalOpen]);
 
   const onImageLoad = useCallback((e: React.SyntheticEvent<HTMLImageElement>) => {
     const { naturalWidth: width, naturalHeight: height } = e.currentTarget;
@@ -157,20 +167,38 @@ export default function ListYourPractice() {
     if (!completedCrop || !imgRef.current) return;
     const image = imgRef.current;
     const canvas = document.createElement("canvas");
-    const scaleX = image.naturalWidth / image.width;
-    const scaleY = image.naturalHeight / image.height;
-    canvas.width = completedCrop.width * scaleX;
-    canvas.height = completedCrop.height * scaleY;
+    // When the user zooms in (cropZoom > 1), the CSS transform scales the rendered image
+    // but the DOM element size stays the same. The crop pixel coords are in the unscaled
+    // rendered space, so we must divide by cropZoom to get the correct natural-image region.
+    const scaleX = (image.naturalWidth / image.width) / cropZoom;
+    const scaleY = (image.naturalHeight / image.height) / cropZoom;
+    // The crop origin also shifts because the zoom is centered — adjust the offset
+    const offsetX = (image.width * (cropZoom - 1)) / 2;
+    const offsetY = (image.height * (cropZoom - 1)) / 2;
+    const srcX = (completedCrop.x + offsetX) * scaleX;
+    const srcY = (completedCrop.y + offsetY) * scaleY;
+    const cropW = completedCrop.width * scaleX;
+    const cropH = completedCrop.height * scaleY;
+    // Account for rotation: output canvas must be large enough to hold the rotated crop
+    const rad = (cropRotate * Math.PI) / 180;
+    const rotW = Math.abs(cropW * Math.cos(rad)) + Math.abs(cropH * Math.sin(rad));
+    const rotH = Math.abs(cropW * Math.sin(rad)) + Math.abs(cropH * Math.cos(rad));
+    canvas.width = Math.max(1, Math.round(rotW));
+    canvas.height = Math.max(1, Math.round(rotH));
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+    ctx.translate(rotW / 2, rotH / 2);
+    ctx.rotate(rad);
     ctx.drawImage(
       image,
-      completedCrop.x * scaleX,
-      completedCrop.y * scaleY,
-      completedCrop.width * scaleX,
-      completedCrop.height * scaleY,
-      0, 0,
-      canvas.width, canvas.height
+      srcX,
+      srcY,
+      cropW,
+      cropH,
+      -cropW / 2,
+      -cropH / 2,
+      cropW,
+      cropH
     );
     const mimeType = rawMimeType === "image/gif" ? "image/png" : rawMimeType;
     const dataUrl = canvas.toDataURL(mimeType, 0.92);
@@ -185,7 +213,7 @@ export default function ListYourPractice() {
       mimeType,
       base64Data: base64,
     });
-  }, [completedCrop, rawMimeType, rawFileName, uploadImageMutation]);
+  }, [completedCrop, rawMimeType, rawFileName, uploadImageMutation, cropRotate, cropZoom]);
 
   const ALLOWED_MIME_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
   const MAX_FILE_SIZE_MB = 5;
@@ -962,7 +990,7 @@ export default function ListYourPractice() {
             <p className="text-sm text-gray-500 mt-1">Drag the handles to adjust the crop area. The cropped image will be uploaded after you click Apply.</p>
           </DialogHeader>
 
-          <div className="flex justify-center my-4 max-h-[400px] overflow-auto">
+          <div className="flex justify-center my-4 max-h-[360px] overflow-auto">
             {rawImageSrc && (
               <ReactCrop
                 crop={crop}
@@ -978,13 +1006,71 @@ export default function ListYourPractice() {
                   src={rawImageSrc}
                   alt="Crop preview"
                   onLoad={onImageLoad}
-                  style={{ maxHeight: "360px", maxWidth: "100%", objectFit: "contain" }}
+                  style={{
+                    maxHeight: "320px",
+                    maxWidth: "100%",
+                    objectFit: "contain",
+                    transform: `scale(${cropZoom}) rotate(${cropRotate}deg)`,
+                    transformOrigin: "center",
+                    transition: "transform 0.15s ease-out",
+                  }}
                 />
               </ReactCrop>
             )}
           </div>
 
-          <p className="text-xs text-center text-gray-400 -mt-2 mb-2">
+          {/* Zoom & Rotate controls */}
+          <div className="grid grid-cols-2 gap-4 px-1 mb-3">
+            {/* Zoom */}
+            <div>
+              <div className="flex items-center justify-between mb-1">
+                <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Zoom</label>
+                <span className="text-xs text-teal-700 font-medium">{Math.round(cropZoom * 100)}%</span>
+              </div>
+              <input
+                type="range"
+                min={0.5}
+                max={3}
+                step={0.05}
+                value={cropZoom}
+                onChange={e => setCropZoom(Number(e.target.value))}
+                className="w-full h-1.5 rounded-full accent-teal-600 cursor-pointer"
+              />
+              <div className="flex justify-between text-xs text-gray-400 mt-0.5">
+                <span>50%</span><span>300%</span>
+              </div>
+            </div>
+            {/* Rotate */}
+            <div>
+              <div className="flex items-center justify-between mb-1">
+                <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Rotate</label>
+                <div className="flex items-center gap-1">
+                  <span className="text-xs text-teal-700 font-medium">{cropRotate}°</span>
+                  {cropRotate !== 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setCropRotate(0)}
+                      className="text-xs text-gray-400 hover:text-gray-600 underline"
+                    >Reset</button>
+                  )}
+                </div>
+              </div>
+              <input
+                type="range"
+                min={-180}
+                max={180}
+                step={1}
+                value={cropRotate}
+                onChange={e => setCropRotate(Number(e.target.value))}
+                className="w-full h-1.5 rounded-full accent-teal-600 cursor-pointer"
+              />
+              <div className="flex justify-between text-xs text-gray-400 mt-0.5">
+                <span>-180°</span><span>+180°</span>
+              </div>
+            </div>
+          </div>
+
+          <p className="text-xs text-center text-gray-400 mb-2">
             Tip: The crop defaults to a 1:1 square, ideal for logos. Drag to resize or reposition.
           </p>
 

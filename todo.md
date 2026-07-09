@@ -73,3 +73,8 @@
 - [x] Auto-zoom map to fit all filtered listings when radius slider changes
 - [x] Google Places autocomplete on the manual address search fallback input
 - [x] Image cropping tool on the List Your Practice upload field
+
+## Sprint: Three Polish Items II (Jul 2026)
+- [x] Clear Filter button next to distance slider to reset radius and zoom back out
+- [x] Zoom and rotate controls in the image cropping modal
+- [x] Clear X icon inside the address autocomplete input to reset manual location search
