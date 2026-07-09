@@ -49,6 +49,9 @@ export const practiceSubmissions = mysqlTable("practice_submissions", {
   // Online presence
   website: varchar("website", { length: 512 }),
   bio: text("bio"),
+  // Logo / photo upload
+  imageUrl: varchar("imageUrl", { length: 512 }),
+  imageKey: varchar("imageKey", { length: 512 }),
   // Verification
   status: mysqlEnum("status", ["pending", "approved", "rejected"]).default("pending").notNull(),
   verifiedAt: timestamp("verifiedAt"),

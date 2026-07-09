@@ -15,6 +15,7 @@ import {
   createBlogPost,
 } from "./db";
 import { notifyOwner } from "./_core/notification";
+import { storagePut } from "./storage";
 
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
   if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN", message: "Admin only" });
@@ -54,6 +55,8 @@ export const appRouter = router({
         lng: z.string().max(32).optional(),
         website: z.string().max(512).optional(),
         bio: z.string().max(3000).optional(),
+        imageUrl: z.string().max(512).optional(),
+        imageKey: z.string().max(512).optional(),
       }))
       .mutation(async ({ input }) => {
         await createPracticeSubmission({ ...input, status: "pending" });
@@ -62,6 +65,24 @@ export const appRouter = router({
           content: `${input.firstName} ${input.lastName} (${input.email}) submitted a ${input.practiceType} listing from ${input.city ?? "unknown"}, ${input.country.toUpperCase()}.`,
         });
         return { success: true };
+      }),
+
+    // Upload a logo/photo for a practice submission — returns the storage URL
+    uploadImage: publicProcedure
+      .input(z.object({
+        filename: z.string().max(256),
+        mimeType: z.string().max(64),
+        base64Data: z.string().max(5_000_000), // ~3.75 MB raw file
+      }))
+      .mutation(async ({ input }) => {
+        const buffer = Buffer.from(input.base64Data, "base64");
+        const ext = input.filename.split(".").pop() ?? "jpg";
+        const { key, url } = await storagePut(
+          `practice-logos/${Date.now()}.${ext}`,
+          buffer,
+          input.mimeType,
+        );
+        return { key, url };
       }),
 
     getApproved: publicProcedure.query(async () => getApprovedListings()),

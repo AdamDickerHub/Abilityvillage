@@ -25,6 +25,8 @@ import {
   ArrowLeft,
   AlertCircle,
   Loader2,
+  ImagePlus,
+  X,
 } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -110,6 +112,59 @@ export default function ListYourPractice() {
     acceptTerms: false, acceptPrivacy: false, newsletter: false,
   });
 
+  // Image upload state
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [imageUrl, setImageUrl] = useState<string | null>(null);
+  const [imageKey, setImageKey] = useState<string | null>(null);
+  const [imageError, setImageError] = useState<string | null>(null);
+
+  const uploadImageMutation = trpc.practice.uploadImage.useMutation({
+    onSuccess: (data) => {
+      setImageUrl(data.url);
+      setImageKey(data.key);
+      setImageError(null);
+    },
+    onError: (err) => {
+      setImageError(err.message || "Upload failed. Please try again.");
+    },
+  });
+
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.size > 3 * 1024 * 1024) {
+      setImageError("Image must be under 3 MB");
+      return;
+    }
+    if (!file.type.startsWith("image/")) {
+      setImageError("Please select an image file (JPG, PNG, GIF, WebP)");
+      return;
+    }
+    setImageError(null);
+    // Show local preview immediately
+    const reader = new FileReader();
+    reader.onload = (ev) => setImagePreview(ev.target?.result as string);
+    reader.readAsDataURL(file);
+    // Upload to S3 via base64
+    const uploadReader = new FileReader();
+    uploadReader.onload = (ev) => {
+      const base64 = (ev.target?.result as string).split(",")[1];
+      uploadImageMutation.mutate({
+        filename: file.name,
+        mimeType: file.type,
+        base64Data: base64,
+      });
+    };
+    uploadReader.readAsDataURL(file);
+  };
+
+  const removeImage = () => {
+    setImagePreview(null);
+    setImageUrl(null);
+    setImageKey(null);
+    setImageError(null);
+  };
+
   const submitMutation = trpc.practice.submit.useMutation({
     onSuccess: () => {
       setSubmitted(true);
@@ -185,6 +240,8 @@ export default function ListYourPractice() {
       postalCode: form.postalCode || undefined,
       website: form.website || undefined,
       bio: form.bio || undefined,
+      imageUrl: imageUrl || undefined,
+      imageKey: imageKey || undefined,
     });
   };
 
@@ -480,6 +537,77 @@ export default function ListYourPractice() {
                         className="pl-9"
                       />
                     </div>
+                  </div>
+
+                  {/* Logo / Photo Upload */}
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                      Logo or Photo <span className="text-gray-400 font-normal">(optional)</span>
+                    </label>
+                    <p className="text-xs text-gray-500 mb-3">Upload your clinic logo or a professional photo. JPG, PNG, or WebP — max 3 MB.</p>
+
+                    {imagePreview ? (
+                      <div className="flex items-start gap-4">
+                        <div className="relative w-24 h-24 rounded-xl overflow-hidden border-2 border-gray-200 flex-shrink-0">
+                          <img src={imagePreview} alt="Preview" className="w-full h-full object-cover" />
+                          {uploadImageMutation.isPending && (
+                            <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
+                              <Loader2 className="w-5 h-5 text-white animate-spin" />
+                            </div>
+                          )}
+                          {imageUrl && (
+                            <div className="absolute bottom-1 right-1 w-5 h-5 rounded-full bg-green-500 flex items-center justify-center">
+                              <CheckCircle2 className="w-3 h-3 text-white" />
+                            </div>
+                          )}
+                        </div>
+                        <div className="flex-1">
+                          {uploadImageMutation.isPending && (
+                            <p className="text-sm text-gray-500 flex items-center gap-1.5">
+                              <Loader2 className="w-3.5 h-3.5 animate-spin" /> Uploading...
+                            </p>
+                          )}
+                          {imageUrl && (
+                            <p className="text-sm text-green-600 flex items-center gap-1.5">
+                              <CheckCircle2 className="w-3.5 h-3.5" /> Uploaded successfully
+                            </p>
+                          )}
+                          {imageError && (
+                            <p className="text-sm text-red-500 flex items-center gap-1.5">
+                              <AlertCircle className="w-3.5 h-3.5" /> {imageError}
+                            </p>
+                          )}
+                          <button
+                            type="button"
+                            onClick={removeImage}
+                            className="mt-2 flex items-center gap-1.5 text-xs text-gray-500 hover:text-red-500 transition-colors"
+                          >
+                            <X className="w-3.5 h-3.5" /> Remove image
+                          </button>
+                        </div>
+                      </div>
+                    ) : (
+                      <label
+                        className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-gray-300 rounded-xl cursor-pointer hover:border-[oklch(0.48_0.12_192)] hover:bg-[oklch(0.97_0.02_192)] transition-all duration-200 group"
+                      >
+                        <div className="flex flex-col items-center gap-2 text-gray-400 group-hover:text-[oklch(0.48_0.12_192)] transition-colors">
+                          <ImagePlus className="w-8 h-8" />
+                          <span className="text-sm font-medium">Click to upload image</span>
+                          <span className="text-xs">JPG, PNG, WebP up to 3 MB</span>
+                        </div>
+                        <input
+                          type="file"
+                          accept="image/jpeg,image/png,image/gif,image/webp"
+                          className="hidden"
+                          onChange={handleImageChange}
+                        />
+                      </label>
+                    )}
+                    {imageError && !imagePreview && (
+                      <p className="text-red-500 text-xs mt-1 flex items-center gap-1">
+                        <AlertCircle className="w-3.5 h-3.5" /> {imageError}
+                      </p>
+                    )}
                   </div>
                 </div>
               </div>

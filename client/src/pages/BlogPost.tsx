@@ -17,7 +17,55 @@ import {
   Calendar,
   User,
   Tag,
+  MapPin,
+  ExternalLink,
+  Building2,
 } from "lucide-react";
+import { listings, type Listing } from "@/data/listings";
+
+// Map blog categories → listing condition/category keywords for matching
+const CATEGORY_TO_KEYWORDS: Record<string, string[]> = {
+  advocacy: ["advocacy", "rights", "legal", "IEP", "disability"],
+  legislation: ["advocacy", "rights", "legal", "disability"],
+  research: ["research", "autism", "ADHD", "disability"],
+  technology: ["assistive", "technology", "AAC", "hearing", "vision"],
+  caregiving: ["caregiver", "respite", "support", "family"],
+  education: ["education", "school", "IEP", "learning", "special ed"],
+  health: ["therapy", "health", "medical", "mental health"],
+  community: ["support", "community", "social", "family"],
+  veterans: ["veteran", "military", "PTSD", "VA"],
+  foster_care: ["foster", "family", "child", "social worker"],
+};
+
+function getRelatedPractices(post: { category: string; tags?: string | null; title: string }, count = 3): Listing[] {
+  const keywords = [
+    ...(CATEGORY_TO_KEYWORDS[post.category] ?? []),
+    ...(post.tags ? post.tags.split(",").map(t => t.trim().toLowerCase()) : []),
+    ...post.title.toLowerCase().split(/\s+/).filter(w => w.length > 4),
+  ].map(k => k.toLowerCase());
+
+  const scored = listings.map(l => {
+    const haystack = [
+      l.name,
+      l.category,
+      l.description,
+      ...(l.conditions ?? []),
+      ...(l.services ?? []),
+    ].join(" ").toLowerCase();
+    const score = keywords.reduce((acc, kw) => acc + (haystack.includes(kw) ? 1 : 0), 0);
+    return { listing: l, score };
+  });
+
+  return scored
+    .filter(s => s.score > 0)
+    .sort((a, b) => {
+      // Featured first, then by score
+      if (b.listing.featured !== a.listing.featured) return b.listing.featured ? 1 : -1;
+      return b.score - a.score;
+    })
+    .slice(0, count)
+    .map(s => s.listing);
+}
 
 const CATEGORY_COLORS: Record<string, string> = {
   advocacy: "oklch(0.48 0.12 192)",
@@ -193,6 +241,9 @@ export default function BlogPost() {
               </div>
             </article>
 
+            {/* ── RELATED PRACTICES ── */}
+            <RelatedPractices post={post} />
+
             {/* ── RELATED ARTICLES ── */}
             {related.length > 0 && (
               <section className="py-16 px-4 bg-white">
@@ -242,6 +293,109 @@ export default function BlogPost() {
       </main>
       <Footer />
     </div>
+  );
+}
+
+// ── RELATED PRACTICES COMPONENT ──────────────────────────────────────────────
+function RelatedPractices({ post }: { post: { category: string; tags?: string | null; title: string } }) {
+  const practices = getRelatedPractices(post, 3);
+  if (practices.length === 0) return null;
+
+  return (
+    <section className="py-16 px-4" style={{ backgroundColor: "oklch(0.97 0.02 192)" }}>
+      <div className="max-w-5xl mx-auto">
+        {/* Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <div className="flex items-center gap-3 mb-2">
+              <div className="h-1 w-10 rounded-full" style={{ backgroundColor: "oklch(0.48 0.12 192)" }} />
+              <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: "oklch(0.48 0.12 192)" }}>Related Services</span>
+            </div>
+            <h2 className="text-2xl font-bold" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
+              Find Support in Our Directory
+            </h2>
+            <p className="text-sm text-gray-500 mt-1">Organizations and professionals related to this article</p>
+          </div>
+          <Link
+            href="/directory"
+            className="inline-flex items-center gap-2 text-sm font-semibold shrink-0"
+            style={{ color: "oklch(0.48 0.12 192)" }}
+          >
+            Browse all listings <ExternalLink className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+
+        {/* Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {practices.map(listing => (
+            <a
+              key={listing.id}
+              href={listing.website}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group bg-white rounded-2xl p-5 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 flex flex-col gap-3"
+            >
+              {/* Top row: icon + verified badge */}
+              <div className="flex items-start justify-between gap-2">
+                <div
+                  className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
+                  style={{ backgroundColor: "oklch(0.94 0.04 192)" }}
+                >
+                  {listing.logo ? (
+                    <img src={listing.logo} alt={listing.name} className="w-8 h-8 object-contain rounded" />
+                  ) : (
+                    <Building2 className="w-5 h-5" style={{ color: "oklch(0.48 0.12 192)" }} />
+                  )}
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {listing.verified && (
+                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full text-white" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>Verified</span>
+                  )}
+                  {listing.featured && (
+                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full text-white" style={{ backgroundColor: "oklch(0.72 0.15 55)" }}>Featured</span>
+                  )}
+                </div>
+              </div>
+
+              {/* Name + category */}
+              <div>
+                <h3 className="font-bold text-gray-900 group-hover:text-[oklch(0.48_0.12_192)] transition-colors leading-snug"
+                  style={{ fontFamily: "'Playfair Display', serif" }}>
+                  {listing.name}
+                </h3>
+                <p className="text-xs font-medium mt-0.5" style={{ color: "oklch(0.48 0.12 192)" }}>{listing.category}</p>
+              </div>
+
+              {/* Description */}
+              <p className="text-sm text-gray-600 leading-relaxed line-clamp-2 flex-1">{listing.description}</p>
+
+              {/* Location + conditions */}
+              <div className="space-y-2 pt-1 border-t border-gray-100">
+                <div className="flex items-center gap-1.5 text-xs text-gray-500">
+                  <MapPin className="w-3.5 h-3.5 flex-shrink-0" />
+                  <span>{listing.city}{listing.state ? `, ${listing.state}` : ""}, {listing.country}</span>
+                </div>
+                {listing.conditions.length > 0 && (
+                  <div className="flex flex-wrap gap-1">
+                    {listing.conditions.slice(0, 3).map(c => (
+                      <span key={c} className="text-[10px] px-2 py-0.5 rounded-full bg-gray-100 text-gray-600">{c}</span>
+                    ))}
+                    {listing.conditions.length > 3 && (
+                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-gray-100 text-gray-500">+{listing.conditions.length - 3} more</span>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              {/* CTA */}
+              <div className="flex items-center gap-1 text-xs font-semibold mt-auto pt-1" style={{ color: "oklch(0.48 0.12 192)" }}>
+                Visit website <ExternalLink className="w-3 h-3" />
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 

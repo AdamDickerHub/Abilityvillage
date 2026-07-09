@@ -8,7 +8,7 @@
 import { useRef, useCallback, useState, useEffect } from "react";
 import { MapView } from "@/components/Map";
 import { type Listing } from "@/data/listings";
-import { MapPin, ExternalLink, Shield, X, Loader2, AlertCircle } from "lucide-react";
+import { MapPin, ExternalLink, X, Loader2, AlertCircle, Navigation } from "lucide-react";
 
 // Region → default map center
 const REGION_CENTERS: Record<string, { lat: number; lng: number; zoom: number }> = {
@@ -42,6 +42,11 @@ export default function DirectoryMap({ listings, activeRegion }: DirectoryMapPro
   const [isGeocoding, setIsGeocoding] = useState(false);
   const [geocodingError, setGeocodingError] = useState(false);
   const [selectedListing, setSelectedListing] = useState<Listing | null>(null);
+
+  // "Use My Location" state
+  const [isLocating, setIsLocating] = useState(false);
+  const [locationError, setLocationError] = useState<string | null>(null);
+  const userMarkerRef = useRef<google.maps.marker.AdvancedMarkerElement | null>(null);
 
   // Clear all markers
   const clearMarkers = useCallback(() => {
@@ -227,6 +232,81 @@ export default function DirectoryMap({ listings, activeRegion }: DirectoryMapPro
     }
   }, [listings, placeMarkers]);
 
+  // Handle "Use My Location" button
+  const handleUseMyLocation = useCallback(() => {
+    if (!mapRef.current) return;
+    if (!navigator.geolocation) {
+      setLocationError("Geolocation is not supported by your browser.");
+      return;
+    }
+    setIsLocating(true);
+    setLocationError(null);
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        setIsLocating(false);
+        const { latitude, longitude } = position.coords;
+        const map = mapRef.current!;
+
+        // Pan and zoom to user position
+        map.panTo({ lat: latitude, lng: longitude });
+        map.setZoom(11);
+
+        // Remove previous user marker
+        if (userMarkerRef.current) {
+          userMarkerRef.current.map = null;
+        }
+
+        // Create a pulsing "You are here" marker
+        const pin = document.createElement("div");
+        pin.innerHTML = `
+          <div style="
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: oklch(0.72 0.15 55);
+            border: 3px solid white;
+            box-shadow: 0 0 0 4px oklch(0.72 0.15 55 / 0.35), 0 2px 8px rgba(0,0,0,0.3);
+            animation: pulse-ring 1.8s ease-out infinite;
+          "></div>
+        `;
+
+        // Inject keyframes once
+        if (!document.getElementById("user-location-pulse")) {
+          const style = document.createElement("style");
+          style.id = "user-location-pulse";
+          style.textContent = `
+            @keyframes pulse-ring {
+              0%   { box-shadow: 0 0 0 0px oklch(0.72 0.15 55 / 0.5), 0 2px 8px rgba(0,0,0,0.3); }
+              70%  { box-shadow: 0 0 0 12px oklch(0.72 0.15 55 / 0), 0 2px 8px rgba(0,0,0,0.3); }
+              100% { box-shadow: 0 0 0 0px oklch(0.72 0.15 55 / 0), 0 2px 8px rgba(0,0,0,0.3); }
+            }
+          `;
+          document.head.appendChild(style);
+        }
+
+        const userMarker = new window.google.maps.marker.AdvancedMarkerElement({
+          map,
+          position: { lat: latitude, lng: longitude },
+          content: pin,
+          title: "Your location",
+          zIndex: 9999,
+        });
+        userMarkerRef.current = userMarker;
+      },
+      (err) => {
+        setIsLocating(false);
+        if (err.code === err.PERMISSION_DENIED) {
+          setLocationError("Location access denied. Please allow location access in your browser.");
+        } else if (err.code === err.POSITION_UNAVAILABLE) {
+          setLocationError("Your location could not be determined.");
+        } else {
+          setLocationError("Location request timed out. Please try again.");
+        }
+      },
+      { timeout: 10_000, maximumAge: 60_000 },
+    );
+  }, []);
+
   const center = REGION_CENTERS[activeRegion] ?? REGION_CENTERS.all;
 
   return (
@@ -308,6 +388,35 @@ export default function DirectoryMap({ listings, activeRegion }: DirectoryMapPro
         initialZoom={center.zoom}
         onMapReady={handleMapReady}
       />
+
+      {/* Use My Location button */}
+      <button
+        onClick={handleUseMyLocation}
+        disabled={isLocating}
+        className="absolute top-3 right-3 z-20 flex items-center gap-2 bg-white/95 backdrop-blur-sm px-3 py-2 rounded-full shadow-lg border border-gray-200 text-sm font-medium text-gray-700 hover:bg-white hover:border-[oklch(0.48_0.12_192)] hover:text-[oklch(0.48_0.12_192)] transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
+        title="Center map on your current location"
+      >
+        {isLocating
+          ? <Loader2 className="w-4 h-4 animate-spin" />
+          : <Navigation className="w-4 h-4" />}
+        {isLocating ? "Locating…" : "Use My Location"}
+      </button>
+
+      {/* Location error toast */}
+      {locationError && (
+        <div className="absolute top-14 right-3 z-20 flex items-start gap-2 bg-white border border-red-200 rounded-xl shadow-lg px-4 py-3 max-w-xs text-sm text-red-700">
+          <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
+          <div className="flex-1">
+            {locationError}
+            <button
+              onClick={() => setLocationError(null)}
+              className="block text-xs text-gray-400 hover:text-gray-600 mt-1"
+            >
+              Dismiss
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Legend */}
       <div className="flex items-center gap-4 mt-3 text-xs text-gray-500 px-1">

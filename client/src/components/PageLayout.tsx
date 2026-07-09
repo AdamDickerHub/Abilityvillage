@@ -33,11 +33,12 @@ export default function PageLayout({
           {heroImage && (
             <div className="absolute inset-0">
               <img src={heroImage} alt={title} className="w-full h-full object-cover" />
-              <div className="absolute inset-0" style={{ background: `linear-gradient(105deg, ${heroColor}ee 0%, ${heroColor}99 60%, ${heroColor}55 100%)` }} />
+              {/* Overlay: use a solid color fallback + opacity layer so oklch works */}
+              <div className="absolute inset-0" style={{ backgroundColor: heroColor, opacity: 0.88 }} />
             </div>
           )}
           {!heroImage && (
-            <div className="absolute inset-0" style={{ background: `linear-gradient(135deg, ${heroColor} 0%, ${heroColor}cc 100%)` }} />
+            <div className="absolute inset-0" style={{ backgroundColor: heroColor }} />
           )}
           <div className="relative container">
             {breadcrumb && (

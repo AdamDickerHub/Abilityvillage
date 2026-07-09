@@ -47,3 +47,8 @@
 - [ ] Blog post creation UI for admins
 - [ ] Pagination for blog and directory
 - [ ] User accounts / saved listings
+
+## Sprint: Three Enhancements (Jul 2026)
+- [x] Related Practices section on blog post detail page — match listing categories/conditions to article content, show 3 relevant listing cards
+- [x] Image upload field on List Your Practice form — S3 upload via tRPC, logo/photo preview, stored as URL in practice_submissions table
+- [x] Use My Location button on DirectoryMap — browser Geolocation API, centers map on user coords, places a "You are here" marker
