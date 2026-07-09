@@ -452,9 +452,9 @@ export default function ConditionDetailPage() {
                       </Link>
                     )}
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
                     {featuredListings.map(l => (
-                      <div key={l.id} className="flex flex-col gap-2 p-4 rounded-xl border border-gray-100 hover:shadow-sm transition-shadow bg-gray-50">
+                      <div key={l.id} className="flex flex-col p-4 rounded-xl border border-gray-100 hover:shadow-sm transition-shadow bg-gray-50 h-full">
                         <div className="flex items-start justify-between gap-2">
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-1.5 flex-wrap">
@@ -476,15 +476,15 @@ export default function ConditionDetailPage() {
                             </div>
                           )}
                         </div>
-                        <p className="text-xs text-gray-600 line-clamp-2 leading-relaxed">{l.description}</p>
+                        <p className="text-xs text-gray-600 line-clamp-2 leading-relaxed mt-2">{l.description}</p>
                         {l.services && l.services.length > 0 && (
-                          <div className="flex flex-wrap gap-1">
+                          <div className="flex flex-wrap gap-1 mt-1">
                             {l.services.slice(0, 3).map((s: string) => (
                               <span key={s} className="text-xs px-2 py-0.5 rounded-full font-medium" style={{ backgroundColor: colors.bg, color: colors.text }}>{s}</span>
                             ))}
                           </div>
                         )}
-                        <div className="flex gap-2 mt-1">
+                        <div className="flex gap-2 mt-auto pt-3">
                           {l.website && (
                             <a href={l.website} target="_blank" rel="noopener noreferrer"
                               className="flex-1 text-center text-xs font-semibold py-1.5 rounded-lg border transition-all hover:opacity-80"
