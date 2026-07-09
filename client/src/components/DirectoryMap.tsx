@@ -51,6 +51,9 @@ export default function DirectoryMap({ listings, activeRegion, onUserLocation }:
   // "Use My Location" state
   const [isLocating, setIsLocating] = useState(false);
   const [locationError, setLocationError] = useState<string | null>(null);
+  const [locationDenied, setLocationDenied] = useState(false);
+  const [addressQuery, setAddressQuery] = useState("");
+  const [isGeocodingAddress, setIsGeocodingAddress] = useState(false);
   const userMarkerRef = useRef<google.maps.marker.AdvancedMarkerElement | null>(null);
 
   // Clear all markers
@@ -304,16 +307,56 @@ export default function DirectoryMap({ listings, activeRegion, onUserLocation }:
       (err) => {
         setIsLocating(false);
         if (err.code === err.PERMISSION_DENIED) {
-          setLocationError("Location access denied. Please allow location access in your browser.");
+          setLocationDenied(true);
+          setLocationError("Location access was denied. Enter an address below to search near a specific location.");
         } else if (err.code === err.POSITION_UNAVAILABLE) {
-          setLocationError("Your location could not be determined.");
+          setLocationError("Your location could not be determined. Try entering an address instead.");
         } else {
-          setLocationError("Location request timed out. Please try again.");
+          setLocationError("Location request timed out. Try entering an address instead.");
         }
       },
       { timeout: 10_000, maximumAge: 60_000 },
     );
   }, []);
+
+  // Geocode a manually entered address and pan the map to it
+  const handleAddressSearch = useCallback((e: React.FormEvent) => {
+    e.preventDefault();
+    if (!addressQuery.trim() || !geocoderRef.current || !mapRef.current) return;
+    setIsGeocodingAddress(true);
+    geocoderRef.current.geocode({ address: addressQuery }, (results, status) => {
+      setIsGeocodingAddress(false);
+      if (status !== "OK" || !results || results.length === 0) {
+        setLocationError(`Could not find "${addressQuery}". Try a city name, postcode, or full address.`);
+        return;
+      }
+      const { lat, lng } = results[0].geometry.location;
+      const latitude = typeof lat === "function" ? lat() : lat;
+      const longitude = typeof lng === "function" ? lng() : lng;
+      mapRef.current!.panTo({ lat: latitude, lng: longitude });
+      mapRef.current!.setZoom(11);
+
+      // Remove previous user marker
+      if (userMarkerRef.current) userMarkerRef.current.map = null;
+
+      // Place a marker at the searched address
+      const pin = document.createElement("div");
+      pin.innerHTML = `<div style="width:20px;height:20px;border-radius:50%;background:oklch(0.72 0.15 55);border:3px solid white;box-shadow:0 2px 8px rgba(0,0,0,0.3)"></div>`;
+      userMarkerRef.current = new window.google.maps.marker.AdvancedMarkerElement({
+        map: mapRef.current!,
+        position: { lat: latitude, lng: longitude },
+        content: pin,
+        title: addressQuery,
+        zIndex: 9999,
+      });
+
+      // Notify parent for distance sorting
+      onUserLocation?.(latitude, longitude);
+      setLocationError(null);
+      setLocationDenied(false);
+      setAddressQuery("");
+    });
+  }, [addressQuery, onUserLocation]);
 
   const center = REGION_CENTERS[activeRegion] ?? REGION_CENTERS.all;
 
@@ -410,19 +453,45 @@ export default function DirectoryMap({ listings, activeRegion, onUserLocation }:
         {isLocating ? "Locating…" : "Use My Location"}
       </button>
 
-      {/* Location error toast */}
+      {/* Location error toast — with manual address search fallback when denied */}
       {locationError && (
-        <div className="absolute top-14 right-3 z-20 flex items-start gap-2 bg-white border border-red-200 rounded-xl shadow-lg px-4 py-3 max-w-xs text-sm text-red-700">
-          <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
-          <div className="flex-1">
-            {locationError}
-            <button
-              onClick={() => setLocationError(null)}
-              className="block text-xs text-gray-400 hover:text-gray-600 mt-1"
-            >
-              Dismiss
-            </button>
+        <div className="absolute top-14 right-3 z-20 bg-white border border-red-200 rounded-2xl shadow-xl px-4 py-4 max-w-xs text-sm">
+          <div className="flex items-start gap-2 mb-3">
+            <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5 text-red-500" />
+            <p className="text-red-700 leading-snug">{locationError}</p>
           </div>
+
+          {/* Manual address search — shown when location is denied or unavailable */}
+          {(locationDenied || locationError.includes("address")) && (
+            <form onSubmit={handleAddressSearch} className="mt-1">
+              <p className="text-xs font-semibold text-gray-600 mb-1.5">Search by address instead</p>
+              <div className="flex gap-1.5">
+                <input
+                  type="text"
+                  value={addressQuery}
+                  onChange={e => setAddressQuery(e.target.value)}
+                  placeholder="City, postcode, or address"
+                  className="flex-1 text-xs px-2.5 py-1.5 rounded-lg border border-gray-300 focus:outline-none focus:border-teal-400 text-gray-800 placeholder-gray-400"
+                  autoFocus
+                />
+                <button
+                  type="submit"
+                  disabled={isGeocodingAddress || !addressQuery.trim()}
+                  className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-white disabled:opacity-50 transition-opacity"
+                  style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
+                >
+                  {isGeocodingAddress ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : "Go"}
+                </button>
+              </div>
+            </form>
+          )}
+
+          <button
+            onClick={() => { setLocationError(null); setLocationDenied(false); }}
+            className="mt-2 text-xs text-gray-400 hover:text-gray-600"
+          >
+            Dismiss
+          </button>
         </div>
       )}
 

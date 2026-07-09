@@ -27,6 +27,7 @@ import {
   Loader2,
   ImagePlus,
   X,
+  Trash2,
 } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -571,7 +572,8 @@ export default function ListYourPractice() {
 
                     {imagePreview ? (
                       <div className="flex items-start gap-4">
-                        <div className="relative w-24 h-24 rounded-xl overflow-hidden border-2 border-gray-200 flex-shrink-0">
+                        {/* Thumbnail with upload/success overlay */}
+                        <div className="relative w-24 h-24 rounded-xl overflow-hidden border-2 border-gray-200 flex-shrink-0 group">
                           <img src={imagePreview} alt="Preview" className="w-full h-full object-cover" />
                           {uploadImageMutation.isPending && (
                             <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
@@ -584,29 +586,49 @@ export default function ListYourPractice() {
                             </div>
                           )}
                         </div>
-                        <div className="flex-1">
+
+                        {/* Status + action buttons */}
+                        <div className="flex-1 min-w-0">
                           {uploadImageMutation.isPending && (
-                            <p className="text-sm text-gray-500 flex items-center gap-1.5">
-                              <Loader2 className="w-3.5 h-3.5 animate-spin" /> Uploading...
+                            <p className="text-sm text-gray-500 flex items-center gap-1.5 mb-2">
+                              <Loader2 className="w-3.5 h-3.5 animate-spin flex-shrink-0" /> Uploading image…
                             </p>
                           )}
-                          {imageUrl && (
-                            <p className="text-sm text-green-600 flex items-center gap-1.5">
-                              <CheckCircle2 className="w-3.5 h-3.5" /> Uploaded successfully
+                          {imageUrl && !uploadImageMutation.isPending && (
+                            <p className="text-sm text-green-600 flex items-center gap-1.5 mb-2">
+                              <CheckCircle2 className="w-3.5 h-3.5 flex-shrink-0" /> Image uploaded successfully
                             </p>
                           )}
                           {imageError && (
-                            <p className="text-sm text-red-500 flex items-center gap-1.5">
-                              <AlertCircle className="w-3.5 h-3.5" /> {imageError}
+                            <p className="text-sm text-red-500 flex items-center gap-1.5 mb-2">
+                              <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" /> {imageError}
                             </p>
                           )}
-                          <button
-                            type="button"
-                            onClick={removeImage}
-                            className="mt-2 flex items-center gap-1.5 text-xs text-gray-500 hover:text-red-500 transition-colors"
-                          >
-                            <X className="w-3.5 h-3.5" /> Remove image
-                          </button>
+
+                          {/* Prominent action buttons */}
+                          <div className="flex flex-wrap gap-2 mt-1">
+                            {/* Change image — re-opens file picker */}
+                            <label className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-300 bg-white text-xs font-medium text-gray-700 hover:border-[oklch(0.48_0.12_192)] hover:text-[oklch(0.48_0.12_192)] cursor-pointer transition-all duration-150">
+                              <ImagePlus className="w-3.5 h-3.5" />
+                              Change image
+                              <input
+                                type="file"
+                                accept="image/jpeg,image/png,image/gif,image/webp"
+                                className="hidden"
+                                onChange={handleImageChange}
+                              />
+                            </label>
+
+                            {/* Remove image — clears selection */}
+                            <button
+                              type="button"
+                              onClick={removeImage}
+                              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-red-200 bg-red-50 text-xs font-medium text-red-600 hover:bg-red-100 hover:border-red-300 transition-all duration-150"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                              Remove image
+                            </button>
+                          </div>
                         </div>
                       </div>
                     ) : (

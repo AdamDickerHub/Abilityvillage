@@ -63,3 +63,8 @@
 - [x] Distance badge on each listing card when sorted by distance (e.g. "5 miles away")
 - [x] Image preview thumbnail shown next to upload field after valid file is selected on List Your Practice form
 - [x] Loading spinner / "Locating..." state on Use My Location button while fetching coordinates
+
+## Sprint: Three UX Improvements (Jul 2026)
+- [x] Remove Image button next to preview thumbnail on List Your Practice form
+- [x] Distance radius filter slider on Directory list view (e.g. within 10 miles)
+- [x] Clear error message and manual address search fallback when user denies location access

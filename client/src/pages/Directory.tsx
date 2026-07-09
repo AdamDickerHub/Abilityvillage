@@ -126,6 +126,8 @@ export default function DirectoryPage() {
   const [viewMode, setViewMode] = useState<"list" | "map">("list");
   // User's resolved geolocation for distance sorting
   const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
+  // Radius filter in km (null = no limit). Only active when userLocation is set.
+  const [radiusKm, setRadiusKm] = useState<number | null>(null);
 
   const handleUserLocation = useCallback((lat: number, lng: number) => {
     setUserLocation({ lat, lng });
@@ -148,25 +150,24 @@ export default function DirectoryPage() {
       return matchRegion && matchCategory && matchSearch;
     });
 
-    // If user location is known, sort by distance using geocache from DirectoryMap
+    // If user location is known, sort by distance and optionally filter by radius
     if (userLocation) {
-      // Import geoCache lazily — it lives in the DirectoryMap module-level scope.
-      // We approximate by using the listing's city geocode if available.
-      // Since geoCache is module-level in DirectoryMap, we access it via a shared
-      // window property that DirectoryMap writes to after geocoding.
       const cache = (window as any).__abilityHubGeoCache as Record<string, { lat: number; lng: number } | null> | undefined;
       if (cache) {
-        return [...base].sort((a, b) => {
-          const posA = cache[`${a.city}, ${a.country}`];
-          const posB = cache[`${b.city}, ${b.country}`];
-          const distA = posA ? haversineKm(userLocation.lat, userLocation.lng, posA.lat, posA.lng) : Infinity;
-          const distB = posB ? haversineKm(userLocation.lat, userLocation.lng, posB.lat, posB.lng) : Infinity;
-          return distA - distB;
+        const withDist = base.map(l => {
+          const pos = cache[`${l.city}, ${l.country}`];
+          const dist = pos ? haversineKm(userLocation.lat, userLocation.lng, pos.lat, pos.lng) : Infinity;
+          return { l, dist };
         });
+        // Apply radius filter if set
+        const inRadius = radiusKm !== null
+          ? withDist.filter(({ dist }) => dist <= radiusKm)
+          : withDist;
+        return inRadius.sort((a, b) => a.dist - b.dist).map(({ l }) => l);
       }
     }
     return base;
-  }, [activeRegion, searchQuery, activeCategory, userLocation]);
+  }, [activeRegion, searchQuery, activeCategory, userLocation, radiusKm]);
 
   // Pre-compute a distanceKm map for all filtered listings when userLocation is set
   const distanceMap = useMemo<Record<string, number>>(() => {
@@ -283,25 +284,67 @@ export default function DirectoryPage() {
 
         {/* Category filter panel */}
         {showFilters && (
-          <div className="mb-6 p-4 bg-white rounded-xl border border-gray-100 shadow-sm">
-            <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Filter by Category</p>
-            <div className="flex flex-wrap gap-2">
-              <button
-                onClick={() => setActiveCategory("all")}
-                className={`text-sm px-3 py-1.5 rounded-full border transition-colors ${
-                  activeCategory === "all" ? "bg-teal-600 text-white border-teal-600" : "border-gray-200 text-gray-600 hover:border-teal-300"
-                }`}
-              >All Categories</button>
-              {CATEGORIES.map(cat => (
+          <div className="mb-6 p-4 bg-white rounded-xl border border-gray-100 shadow-sm space-y-5">
+            {/* Category filter */}
+            <div>
+              <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Filter by Category</p>
+              <div className="flex flex-wrap gap-2">
                 <button
-                  key={cat}
-                  onClick={() => setActiveCategory(cat)}
+                  onClick={() => setActiveCategory("all")}
                   className={`text-sm px-3 py-1.5 rounded-full border transition-colors ${
-                    activeCategory === cat ? "bg-teal-600 text-white border-teal-600" : "border-gray-200 text-gray-600 hover:border-teal-300"
+                    activeCategory === "all" ? "bg-teal-600 text-white border-teal-600" : "border-gray-200 text-gray-600 hover:border-teal-300"
                   }`}
-                >{cat}</button>
-              ))}
+                >All Categories</button>
+                {CATEGORIES.map(cat => (
+                  <button
+                    key={cat}
+                    onClick={() => setActiveCategory(cat)}
+                    className={`text-sm px-3 py-1.5 rounded-full border transition-colors ${
+                      activeCategory === cat ? "bg-teal-600 text-white border-teal-600" : "border-gray-200 text-gray-600 hover:border-teal-300"
+                    }`}
+                  >{cat}</button>
+                ))}
+              </div>
             </div>
+
+            {/* Distance radius filter — only shown when user location is known */}
+            {userLocation && (
+              <div>
+                <div className="flex items-center justify-between mb-2">
+                  <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Distance Radius</p>
+                  <span className="text-xs font-medium text-teal-700">
+                    {radiusKm === null
+                      ? "Any distance"
+                      : activeRegion === "usa" || activeRegion === "uk"
+                        ? `Within ${Math.round(radiusKm * 0.621371)} miles`
+                        : `Within ${radiusKm} km`}
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min={10}
+                  max={500}
+                  step={10}
+                  value={radiusKm ?? 500}
+                  onChange={e => {
+                    const val = Number(e.target.value);
+                    setRadiusKm(val >= 500 ? null : val);
+                  }}
+                  className="w-full h-2 rounded-full accent-teal-600 cursor-pointer"
+                />
+                <div className="flex justify-between text-xs text-gray-400 mt-1">
+                  <span>{activeRegion === "usa" || activeRegion === "uk" ? "6 mi" : "10 km"}</span>
+                  <span className="text-gray-400">Drag to filter</span>
+                  <span>Any distance</span>
+                </div>
+                {radiusKm !== null && (
+                  <button
+                    onClick={() => setRadiusKm(null)}
+                    className="mt-2 text-xs text-teal-600 hover:underline"
+                  >Clear radius filter</button>
+                )}
+              </div>
+            )}
           </div>
         )}
 
