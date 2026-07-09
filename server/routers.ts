@@ -17,6 +17,7 @@ import {
 } from "./db";
 import { notifyOwner } from "./_core/notification";
 import { storagePut } from "./storage";
+import { invokeLLM } from "./_core/llm";
 
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
   if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN", message: "Admin only" });
@@ -100,6 +101,70 @@ export const appRouter = router({
       .mutation(async ({ input }) => {
         await updateSubmissionStatus(input.id, input.status, input.adminNotes);
         return { success: true };
+      }),
+  }),
+
+  // AI-powered natural language search for organization cards
+  search: router({
+    orgSearch: publicProcedure
+      .input(z.object({
+        query: z.string().min(1).max(500),
+        orgs: z.array(z.object({
+          name: z.string(),
+          region: z.string(),
+          desc: z.string(),
+          tags: z.array(z.string()),
+          url: z.string(),
+        })).max(50),
+      }))
+      .mutation(async ({ input }) => {
+        const orgList = input.orgs
+          .map((o, i) => `${i}: ${o.name} (${o.region}) — ${o.desc} [tags: ${o.tags.join(", ")}]`)
+          .join("\n");
+
+        const response = await invokeLLM({
+          messages: [
+            {
+              role: "system",
+              content: `You are a disability resource search assistant for AbilityHub. Given a user's natural language query about their situation or needs, identify which organizations from the provided list are most relevant. Return ONLY a JSON object with a "matches" array of indices (0-based integers from the list) of the most relevant organizations, and a brief "summary" string (1-2 sentences) explaining why those organizations were selected. Be inclusive — if multiple orgs could help, include them all. If none match, return an empty matches array.`,
+            },
+            {
+              role: "user",
+              content: `User query: "${input.query}"\n\nAvailable organizations:\n${orgList}`,
+            },
+          ],
+          response_format: {
+            type: "json_schema",
+            json_schema: {
+              name: "org_search_result",
+              strict: true,
+              schema: {
+                type: "object",
+                properties: {
+                  matches: { type: "array", items: { type: "integer" } },
+                  summary: { type: "string" },
+                },
+                required: ["matches", "summary"],
+                additionalProperties: false,
+              },
+            },
+          },
+        });
+
+        const rawContent = response.choices[0]?.message?.content;
+        const content = typeof rawContent === "string" ? rawContent : null;
+        if (!content) return { matches: [], summary: "No results found." };
+
+        try {
+          const parsed = JSON.parse(content) as { matches: number[]; summary: string };
+          // Validate indices are in range
+          const validMatches = parsed.matches.filter(
+            (i) => Number.isInteger(i) && i >= 0 && i < input.orgs.length
+          );
+          return { matches: validMatches, summary: parsed.summary };
+        } catch {
+          return { matches: [], summary: "Could not parse AI response." };
+        }
       }),
   }),
 

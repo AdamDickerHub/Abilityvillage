@@ -38,7 +38,7 @@ const volunteerOrgs: OrgItem[] = [
 
 export default function VolunteersPage() {
   return (
-    <PageLayout
+    <PageLayout section="community"
       title="Volunteer with Disability Organizations"
       subtitle="Make a meaningful difference. Find volunteer opportunities with disability organizations in your community — sports coaching, buddy programs, respite care, and more."
       heroImage="/manus-storage/section-volunteers_521c466e.jpg"

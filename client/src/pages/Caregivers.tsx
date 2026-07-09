@@ -2,6 +2,7 @@
 import PageLayout from "@/components/PageLayout";
 import { Link } from "wouter";
 import OrgFilterBar, { OrgItem } from "@/components/OrgFilterBar";
+import PrintShareBar from "@/components/PrintShareBar";
 import {
   ArrowRight, Heart, Users, BookOpen, Home, Calendar,
   DollarSign, Shield, Phone, Globe, Star, CheckCircle,
@@ -248,7 +249,7 @@ const caregiverTypes = [
 
 export default function CaregiversPage() {
   return (
-    <PageLayout
+    <PageLayout section="community"
       title="Caregiver Support"
       subtitle="You are not alone. AbilityHub provides resources, community, and support for family and professional caregivers of people with disabilities."
       heroImage="/manus-storage/section-caregivers_fd2e5261.jpg"
@@ -292,9 +293,12 @@ export default function CaregiversPage() {
               <div className="h-1 w-10 rounded-full" style={{ backgroundColor: teal }} />
               <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: teal }}>Guides & Education</span>
             </div>
-            <h2 className="text-3xl font-bold mb-3" style={{ fontFamily: "'Playfair Display', serif", color: navy }}>
-              Caregiver Resources & Guides
-            </h2>
+            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-3">
+              <h2 className="text-3xl font-bold" style={{ fontFamily: "'Playfair Display', serif", color: navy }}>
+                Caregiver Resources & Guides
+              </h2>
+              <PrintShareBar title="Caregiver Resources & Guides" accentColor={teal} pageName="Caregivers" />
+            </div>
             <p className="text-gray-600 text-lg leading-relaxed mb-8 max-w-2xl">
               Practical guides for managing daily care, navigating systems, and planning for the future — written for real caregivers, not professionals.
             </p>

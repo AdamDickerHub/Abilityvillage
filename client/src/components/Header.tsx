@@ -8,9 +8,11 @@ import {
   Brain, Dna, Zap, Eye, HeartPulse, Shield, Activity, Stethoscope,
   Users, Heart, HandHeart, Baby, UserCheck, Star, Medal, Cpu,
   BookOpen, Calendar, LifeBuoy, Info, Mail, Globe, ChevronDown,
-  Menu, X, Phone, Search, Smile, Home, Building2, Accessibility
+  Menu, X, Phone, Search, Smile, Home, Building2, Accessibility, Bookmark
 } from "lucide-react";
 import CountrySelector from "./CountrySelector";
+import SavedResourcesPanel from "./SavedResourcesPanel";
+import { useBookmarksContext } from "@/contexts/BookmarksContext";
 
 type MegaPanel = "conditions" | "findHelp" | "community" | "dentistry" | "technology" | "resources" | "about" | null;
 
@@ -63,9 +65,11 @@ export default function Header() {
   const [activePanel, setActivePanel] = useState<MegaPanel>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [savedPanelOpen, setSavedPanelOpen] = useState(false);
   const [location] = useLocation();
   const headerRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const { bookmarks } = useBookmarksContext();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -187,6 +191,23 @@ export default function Header() {
                 <Mail className="h-4 w-4" />
                 Contact Us
               </Link>
+              {/* Bookmarks button */}
+              <button
+                onClick={() => setSavedPanelOpen(true)}
+                className="relative p-2 rounded-lg text-gray-700 hover:text-[oklch(0.48_0.12_192)] hover:bg-[oklch(0.96_0.02_192)] transition-all duration-150"
+                title="Saved Resources"
+                aria-label="Open saved resources"
+              >
+                <Bookmark className="h-5 w-5" />
+                {bookmarks.length > 0 && (
+                  <span
+                    className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full text-white text-[10px] font-bold flex items-center justify-center"
+                    style={{ backgroundColor: "oklch(0.72 0.15 55)" }}
+                  >
+                    {bookmarks.length > 9 ? "9+" : bookmarks.length}
+                  </span>
+                )}
+              </button>
               <button
                 className="lg:hidden p-2 rounded-lg text-gray-700 hover:bg-gray-100"
                 onClick={() => setMobileOpen(!mobileOpen)}
@@ -469,6 +490,23 @@ export default function Header() {
                 {label}
               </Link>
             ))}
+            {/* Saved Resources button in mobile menu */}
+            <button
+              onClick={() => { setMobileOpen(false); setSavedPanelOpen(true); }}
+              className="w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-colors"
+              style={{ color: "oklch(0.48 0.12 192)", backgroundColor: "oklch(0.94 0.04 192)" }}
+            >
+              <Bookmark className="h-5 w-5" />
+              Saved Resources
+              {bookmarks.length > 0 && (
+                <span
+                  className="ml-auto w-5 h-5 rounded-full text-white text-xs font-bold flex items-center justify-center"
+                  style={{ backgroundColor: "oklch(0.72 0.15 55)" }}
+                >
+                  {bookmarks.length > 9 ? "9+" : bookmarks.length}
+                </span>
+              )}
+            </button>
           </nav>
         </div>
       )}
@@ -482,6 +520,9 @@ export default function Header() {
           onClick={() => setActivePanel(null)}
         />
       )}
+
+      {/* Saved Resources Panel */}
+      <SavedResourcesPanel open={savedPanelOpen} onClose={() => setSavedPanelOpen(false)} />
     </>
   );
 }

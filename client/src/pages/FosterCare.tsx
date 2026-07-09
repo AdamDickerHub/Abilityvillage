@@ -39,7 +39,7 @@ const fosterOrgs: OrgItem[] = [
 
 export default function FosterCarePage() {
   return (
-    <PageLayout
+    <PageLayout section="community"
       title="Foster Care & Disabilities"
       subtitle="Resources for foster children with disabilities, foster parents, and agencies navigating special needs placements — USA, Canada, and UK."
       heroImage="/manus-storage/section-foster-care_3706788a.jpg"

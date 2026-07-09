@@ -97,3 +97,14 @@
 - [x] Apply AccordionList to: Advocates (Key Laws), Parents (Education Rights + Financial Assistance), Veterans (Disability Ratings rows), Foster Care (Foster Parent Rights), Self-Advocates (Key Rights + Workplace Accommodations)
 - [x] Apply PrintShareBar to: Advocates (IEP Advocacy Guide), Parents (First Steps After Diagnosis), Veterans (VA Programs), Foster Care (Challenges & Solutions), Volunteers (How to Start), Self-Advocates (4 Pillars)
 - [x] Apply OrgFilterBar to: all 6 Community pages Organizations sections
+
+## Sprint: Community UX — Back-to-Top, Breadcrumbs, AI Search, Bookmarks (Jul 2026)
+- [x] BackToTop floating button — appears after 400px scroll, smooth scroll to top, CSS transition in/out
+- [x] Breadcrumb enhancement — add "Community" link as parent crumb on all 7 Community pages via PageLayout
+- [x] AI-powered org search — tRPC procedure + OrgFilterBar AI mode toggle with natural language query
+- [x] useBookmarks hook — localStorage-backed bookmark store (add/remove/list, keyed by id+type)
+- [x] BookmarkButton component — heart/bookmark icon toggle for org cards and guide sections
+- [x] SavedResourcesPanel — slide-in drawer showing all bookmarked items, accessible from nav
+- [x] Header: add Bookmarks icon button in desktop nav CTA area + mobile menu entry
+- [x] Wire BookmarkButton onto all org cards across all 7 Community pages
+- [x] Wire BookmarkButton onto all guide sections across all 7 Community pages

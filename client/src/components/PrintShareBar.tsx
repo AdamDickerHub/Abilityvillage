@@ -1,23 +1,31 @@
 /**
- * PrintShareBar — "Print Guide" and "Share" buttons for step-by-step guide sections.
+ * PrintShareBar — "Print Guide", "Share", and "Bookmark" buttons for step-by-step guide sections.
  * Used on all Community pages next to numbered guide sections.
  */
 import { useState } from "react";
-import { Printer, Share2, Check, Link } from "lucide-react";
+import { Printer, Share2, Check, Bookmark } from "lucide-react";
+import { useBookmarksContext } from "@/contexts/BookmarksContext";
 
 interface PrintShareBarProps {
   title: string;
   accentColor?: string;
   /** Optional custom URL to share; defaults to current page */
   shareUrl?: string;
+  /** Page name for bookmark subtitle, e.g. "Advocates" */
+  pageName?: string;
 }
 
 export default function PrintShareBar({
   title,
   accentColor = "oklch(0.48 0.12 192)",
   shareUrl,
+  pageName,
 }: PrintShareBarProps) {
   const [copied, setCopied] = useState(false);
+  const { isBookmarked, toggleBookmark } = useBookmarksContext();
+
+  const bookmarkId = `guide-${title}`;
+  const saved = isBookmarked(bookmarkId);
 
   const handlePrint = () => {
     const url = shareUrl ?? window.location.href;
@@ -39,7 +47,6 @@ export default function PrintShareBar({
       url,
     };
 
-    // Try native Web Share API first (mobile)
     if (navigator.share && navigator.canShare?.(shareData)) {
       try {
         await navigator.share(shareData);
@@ -49,7 +56,6 @@ export default function PrintShareBar({
       }
     }
 
-    // Fallback: copy link to clipboard
     try {
       await navigator.clipboard.writeText(url);
       setCopied(true);
@@ -57,6 +63,16 @@ export default function PrintShareBar({
     } catch {
       // Clipboard not available
     }
+  };
+
+  const handleBookmark = () => {
+    toggleBookmark({
+      id: bookmarkId,
+      type: "guide",
+      title,
+      subtitle: pageName ? `Guide — ${pageName}` : "Guide",
+      href: shareUrl ?? window.location.pathname,
+    });
   };
 
   const btnBase =
@@ -98,6 +114,24 @@ export default function PrintShareBar({
             Share
           </>
         )}
+      </button>
+      <button
+        onClick={handleBookmark}
+        className={btnBase}
+        style={{
+          borderColor: saved ? `${accentColor}50` : `${accentColor}30`,
+          color: saved ? accentColor : accentColor,
+          backgroundColor: saved ? `${accentColor}15` : `${accentColor}08`,
+        }}
+        title={saved ? "Remove from saved resources" : "Save this guide"}
+      >
+        <Bookmark
+          className="h-3.5 w-3.5 transition-all duration-200"
+          fill={saved ? accentColor : "none"}
+          stroke={accentColor}
+          strokeWidth={2}
+        />
+        {saved ? "Saved" : "Save Guide"}
       </button>
     </div>
   );

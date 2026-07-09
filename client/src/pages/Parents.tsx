@@ -58,7 +58,7 @@ const supportOrgs: OrgItem[] = [
 
 export default function ParentsPage() {
   return (
-    <PageLayout
+    <PageLayout section="community"
       title="Parents & Families"
       subtitle="Guides, community, and expert resources for parents raising children with disabilities or special needs — from early intervention through adulthood."
       heroImage="/manus-storage/section-parents_c076b6d3.jpg"

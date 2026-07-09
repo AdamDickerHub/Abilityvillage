@@ -1,6 +1,7 @@
 /* Shared page layout with header, hero banner, and footer */
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import BackToTop from "@/components/BackToTop";
 import { Link } from "wouter";
 import { ChevronRight } from "lucide-react";
 import { ReactNode } from "react";
@@ -10,8 +11,13 @@ interface PageLayoutProps {
   subtitle?: string;
   heroImage?: string;
   heroColor?: string;
+  /** Pass breadcrumb items AFTER the implicit Home link.
+   *  A 'Community' parent is auto-inserted when section === 'community'. */
   breadcrumb?: { label: string; href: string }[];
+  /** When true, inserts a 'Community' breadcrumb segment before the page title */
+  section?: "community" | "conditions" | "resources";
   badge?: string;
+  accentColor?: string;
   children: ReactNode;
 }
 
@@ -21,9 +27,23 @@ export default function PageLayout({
   heroImage,
   heroColor = "oklch(0.48 0.12 192)",
   breadcrumb,
+  section,
   badge,
+  accentColor,
   children,
 }: PageLayoutProps) {
+  // Build the full breadcrumb trail: Home > [section parent?] > [custom crumbs] > current page
+  const sectionParent =
+    section === "community" ? { label: "Community", href: "/community" } :
+    section === "conditions" ? { label: "Conditions", href: "/conditions" } :
+    section === "resources"  ? { label: "Resources",  href: "/resources"  } :
+    null;
+
+  const allCrumbs: { label: string; href: string }[] = [
+    ...(sectionParent ? [sectionParent] : []),
+    ...(breadcrumb ?? []),
+  ];
+
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
@@ -41,15 +61,26 @@ export default function PageLayout({
             <div className="absolute inset-0" style={{ backgroundColor: heroColor }} />
           )}
           <div className="relative container">
-            {breadcrumb && (
-              <nav className="flex items-center gap-2 text-sm text-white/70 mb-4">
+            {/* Breadcrumb nav — always shown when there are crumbs */}
+            {allCrumbs.length > 0 && (
+              <nav aria-label="Breadcrumb" className="flex items-center flex-wrap gap-1.5 text-sm text-white/70 mb-4">
                 <Link href="/" className="hover:text-white transition-colors">Home</Link>
-                {breadcrumb.map(({ label, href }) => (
-                  <span key={label} className="flex items-center gap-2">
-                    <ChevronRight className="h-3.5 w-3.5" />
-                    <Link href={href} className="hover:text-white transition-colors">{label}</Link>
+                {allCrumbs.map(({ label, href }, i) => (
+                  <span key={label} className="flex items-center gap-1.5">
+                    <ChevronRight className="h-3.5 w-3.5 opacity-60" />
+                    {/* Last crumb is the current page — render as plain text */}
+                    {i === allCrumbs.length - 1 && !breadcrumb?.length ? (
+                      <span className="text-white font-medium">{label}</span>
+                    ) : (
+                      <Link href={href} className="hover:text-white transition-colors">{label}</Link>
+                    )}
                   </span>
                 ))}
+                {/* Current page title as final non-linked segment */}
+                <span className="flex items-center gap-1.5">
+                  <ChevronRight className="h-3.5 w-3.5 opacity-60" />
+                  <span className="text-white font-medium">{title}</span>
+                </span>
               </nav>
             )}
             {badge && (
@@ -62,6 +93,7 @@ export default function PageLayout({
         {children}
       </main>
       <Footer />
+      <BackToTop accentColor={accentColor ?? heroColor} />
     </div>
   );
 }

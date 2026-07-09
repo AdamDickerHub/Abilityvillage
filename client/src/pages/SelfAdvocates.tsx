@@ -48,7 +48,7 @@ const selfAdvocateOrgs: OrgItem[] = [
 
 export default function SelfAdvocatesPage() {
   return (
-    <PageLayout
+    <PageLayout section="community"
       title="Self-Advocates"
       subtitle="Resources by and for people with disabilities. Your voice matters — find tools, rights information, and community to advocate for yourself and others."
       heroImage="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=1200&q=80"

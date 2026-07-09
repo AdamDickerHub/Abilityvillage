@@ -5,6 +5,7 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { GeoProvider } from "./contexts/GeoContext";
+import { BookmarksProvider } from "./contexts/BookmarksContext";
 import ConditionDetailPage from "./pages/ConditionDetail";
 import Home from "./pages/Home";
 import DirectoryPage from "./pages/Directory";
@@ -60,10 +61,12 @@ function App() {
     <ErrorBoundary>
       <ThemeProvider defaultTheme="light">
         <GeoProvider>
-          <TooltipProvider>
-            <Toaster />
-            <Router />
-          </TooltipProvider>
+          <BookmarksProvider>
+            <TooltipProvider>
+              <Toaster />
+              <Router />
+            </TooltipProvider>
+          </BookmarksProvider>
         </GeoProvider>
       </ThemeProvider>
     </ErrorBoundary>

@@ -49,7 +49,7 @@ const advocacyOrganizations: OrgItem[] = [
 
 export default function AdvocatesPage() {
   return (
-    <PageLayout
+    <PageLayout section="community"
       title="Advocates & Legal Rights"
       subtitle="Disability rights advocates, IEP specialists, legal aid, and organizations fighting for inclusion and equality across the USA, Canada, UK, and Europe."
       heroImage="/manus-storage/section-advocates_a6dce518.jpg"

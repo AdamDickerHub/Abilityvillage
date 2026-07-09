@@ -39,7 +39,7 @@ const veteranOrgs: OrgItem[] = [
 
 export default function VeteransPage() {
   return (
-    <PageLayout
+    <PageLayout section="community"
       title="Veterans with Disabilities"
       subtitle="VA disability benefits, veteran-specific support programs, adaptive sports, and resources for service members with disabilities — USA, Canada, and UK."
       heroImage="/manus-storage/section-veterans_7db60993.jpg"
