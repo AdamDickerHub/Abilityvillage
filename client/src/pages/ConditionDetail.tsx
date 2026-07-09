@@ -1,694 +1,686 @@
-/* AbilityHub Condition Detail Page — SEO-optimized individual condition pages
+/* AbilityHub — Condition Detail Page
    Design: Grounded Warmth — Playfair Display + DM Sans, teal/orange palette
-   Each condition page includes: overview, symptoms, diagnosis, resources, linked professionals
+   Superior editorial layout: magazine-style, color-coded categories, tabbed content,
+   related professionals panel, full SEO (OG + JSON-LD), breadcrumbs, A–Z nav
 */
-import PageLayout from "@/components/PageLayout";
+import { useEffect, useState } from "react";
 import { Link, useParams } from "wouter";
 import {
   AlertCircle, BookOpen, Heart, Users, ExternalLink,
   ChevronRight, Brain, Stethoscope, Shield, Globe,
-  CheckCircle2, ArrowLeft, Phone
+  CheckCircle2, ArrowLeft, Phone, Info, Activity,
+  Pill, BookMarked, ArrowRight, Star, MapPin, Tag
 } from "lucide-react";
+import { conditions, CATEGORY_LABELS, type Condition } from "@/data/conditions";
 import { listings } from "@/data/listings";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 
-// Comprehensive condition data for SEO-optimized pages
-const CONDITIONS: Record<string, {
-  name: string;
-  category: string;
-  prevalence: string;
-  overview: string;
-  symptoms: string[];
-  causes: string[];
-  diagnosis: string[];
-  treatments: string[];
-  resources: { name: string; url: string; type: string }[];
-  relatedConditions: string[];
-  icd10: string;
-  color: string;
-}> = {
-  "autism": {
-    name: "Autism Spectrum Disorder (ASD)",
-    category: "Neurodevelopmental",
-    prevalence: "1 in 36 children (CDC, 2023)",
-    icd10: "F84.0",
-    color: "oklch(0.48 0.12 192)",
-    overview: "Autism Spectrum Disorder (ASD) is a complex neurodevelopmental condition characterized by differences in social communication, sensory processing, and patterns of behavior. ASD is a spectrum, meaning it affects individuals in widely varying ways and degrees. Many autistic people have unique strengths and abilities alongside their challenges.",
-    symptoms: [
-      "Differences in social communication and interaction",
-      "Repetitive behaviors or restricted interests",
-      "Sensory sensitivities (over- or under-responsive)",
-      "Challenges with changes in routine",
-      "Delayed or atypical language development",
-      "Difficulty understanding social cues and nonverbal communication",
-      "Strong focus on specific topics or interests",
-      "Stimming (self-stimulatory behaviors)"
-    ],
-    causes: [
-      "Genetic factors (multiple genes involved)",
-      "Advanced parental age",
-      "Prenatal environmental factors",
-      "Neurological differences in brain development",
-      "No single cause — complex interaction of genetic and environmental factors"
-    ],
-    diagnosis: [
-      "Developmental screening at 18 and 24 months (AAP recommendation)",
-      "Comprehensive evaluation by multidisciplinary team",
-      "ADOS-2 (Autism Diagnostic Observation Schedule)",
-      "ADI-R (Autism Diagnostic Interview-Revised)",
-      "Cognitive and language assessments",
-      "Occupational therapy evaluation for sensory processing"
-    ],
-    treatments: [
-      "Applied Behavior Analysis (ABA) therapy",
-      "Speech-Language Therapy",
-      "Occupational Therapy (OT)",
-      "Social Skills Training",
-      "Augmentative and Alternative Communication (AAC)",
-      "Sensory Integration Therapy",
-      "Educational support and IEP/EHCP planning",
-      "Medication for co-occurring conditions (anxiety, ADHD)"
-    ],
-    resources: [
-      { name: "Autism Society of America", url: "https://autismsociety.org", type: "USA" },
-      { name: "National Autistic Society (UK)", url: "https://www.autism.org.uk", type: "UK" },
-      { name: "Autism Canada", url: "https://www.autismcanada.org", type: "Canada" },
-      { name: "Autism Europe", url: "https://www.autismeurope.org", type: "Europe" },
-      { name: "Autism Speaks Resource Guide", url: "https://www.autismspeaks.org", type: "USA" },
-    ],
-    relatedConditions: ["ADHD", "Sensory Processing Disorder", "Intellectual Disability", "Anxiety Disorder"]
-  },
-  "adhd": {
-    name: "Attention-Deficit/Hyperactivity Disorder (ADHD)",
-    category: "Neurodevelopmental",
-    prevalence: "Affects 5–10% of children and 2–5% of adults worldwide",
-    icd10: "F90",
-    color: "oklch(0.55 0.15 55)",
-    overview: "ADHD is a neurodevelopmental disorder characterized by persistent patterns of inattention, hyperactivity, and impulsivity that interfere with daily functioning. ADHD is one of the most common childhood conditions and often continues into adulthood. It exists in three presentations: predominantly inattentive, predominantly hyperactive-impulsive, and combined.",
-    symptoms: [
-      "Difficulty sustaining attention on tasks",
-      "Easily distracted by external stimuli",
-      "Forgetfulness in daily activities",
-      "Hyperactivity — fidgeting, restlessness",
-      "Impulsivity — acting without thinking",
-      "Difficulty organizing tasks and activities",
-      "Talking excessively or interrupting others",
-      "Difficulty waiting for one's turn"
-    ],
-    causes: [
-      "Strong genetic component (heritability ~75%)",
-      "Differences in brain structure and dopamine regulation",
-      "Premature birth or low birth weight",
-      "Prenatal exposure to alcohol or tobacco",
-      "Environmental factors"
-    ],
-    diagnosis: [
-      "Clinical interview with DSM-5 criteria",
-      "Behavioral rating scales (Conners, Vanderbilt)",
-      "Parent and teacher questionnaires",
-      "Neuropsychological testing",
-      "Rule out other conditions (anxiety, learning disabilities)",
-      "Evaluation by pediatrician, psychiatrist, or psychologist"
-    ],
-    treatments: [
-      "Stimulant medications (methylphenidate, amphetamines)",
-      "Non-stimulant medications (atomoxetine, guanfacine)",
-      "Behavioral therapy and parent training",
-      "Cognitive Behavioral Therapy (CBT)",
-      "Educational accommodations (IEP, 504 Plan)",
-      "Executive function coaching",
-      "Mindfulness and organizational skills training"
-    ],
-    resources: [
-      { name: "CHADD (Children and Adults with ADHD)", url: "https://chadd.org", type: "USA" },
-      { name: "ADHD Foundation (UK)", url: "https://www.adhdfoundation.org.uk", type: "UK" },
-      { name: "CADDAC (Canada)", url: "https://www.caddac.ca", type: "Canada" },
-      { name: "ADHD Europe", url: "https://www.adhdeurope.eu", type: "Europe" },
-    ],
-    relatedConditions: ["Autism Spectrum Disorder", "Dyslexia", "Anxiety Disorder", "Learning Disability"]
-  },
-  "down-syndrome": {
-    name: "Down Syndrome (Trisomy 21)",
-    category: "Genetic & Chromosomal",
-    prevalence: "1 in 700 births worldwide",
-    icd10: "Q90",
-    color: "oklch(0.55 0.15 10)",
-    overview: "Down syndrome is a chromosomal condition caused by the presence of an extra copy of chromosome 21 (trisomy 21). It is the most common chromosomal disorder, associated with intellectual disability, characteristic physical features, and increased risk of certain health conditions. People with Down syndrome have a wide range of abilities and lead fulfilling lives with appropriate support.",
-    symptoms: [
-      "Intellectual disability (mild to moderate)",
-      "Characteristic facial features",
-      "Low muscle tone (hypotonia)",
-      "Short stature",
-      "Congenital heart defects (in ~50%)",
-      "Hearing and vision differences",
-      "Thyroid conditions",
-      "Increased risk of early-onset Alzheimer's"
-    ],
-    causes: [
-      "Extra copy of chromosome 21 (Trisomy 21) — 95% of cases",
-      "Translocation Down syndrome — 4% of cases",
-      "Mosaic Down syndrome — 1% of cases",
-      "Advanced maternal age increases risk",
-      "Not caused by anything parents did or did not do"
-    ],
-    diagnosis: [
-      "Prenatal screening (NIPT, nuchal translucency ultrasound)",
-      "Diagnostic testing (amniocentesis, CVS)",
-      "Postnatal karyotype chromosome analysis",
-      "Clinical diagnosis based on physical features",
-      "Genetic counseling"
-    ],
-    treatments: [
-      "Early intervention programs (birth to age 3)",
-      "Speech-Language Therapy",
-      "Physical Therapy",
-      "Occupational Therapy",
-      "Special education and inclusive schooling",
-      "Cardiac care for heart conditions",
-      "Regular health monitoring (thyroid, hearing, vision)",
-      "Supported employment and independent living programs"
-    ],
-    resources: [
-      { name: "National Down Syndrome Society (NDSS)", url: "https://www.ndss.org", type: "USA" },
-      { name: "Down's Syndrome Association (UK)", url: "https://www.downs-syndrome.org.uk", type: "UK" },
-      { name: "Canadian Down Syndrome Society", url: "https://cdss.ca", type: "Canada" },
-      { name: "Down Syndrome International", url: "https://www.ds-int.org", type: "Europe" },
-    ],
-    relatedConditions: ["Intellectual Disability", "Congenital Heart Disease", "Hearing Loss", "Visual Impairment"]
-  },
-  "cerebral-palsy": {
-    name: "Cerebral Palsy (CP)",
-    category: "Neurological & Physical",
-    prevalence: "Affects 1 in 345 children (CDC)",
-    icd10: "G80",
-    color: "oklch(0.45 0.12 260)",
-    overview: "Cerebral palsy is a group of permanent movement disorders caused by damage to the developing brain, typically before or during birth, or in early childhood. It is the most common childhood physical disability. CP affects movement, muscle tone, and posture, and can range from mild to severe. Many people with CP live independent lives with appropriate support.",
-    symptoms: [
-      "Spasticity (stiff or tight muscles)",
-      "Poor coordination and balance",
-      "Tremors or involuntary movements",
-      "Difficulty walking or abnormal gait",
-      "Fine motor skill challenges",
-      "Speech and communication difficulties",
-      "Intellectual disability (in some cases)",
-      "Seizures (in ~50% of cases)"
-    ],
-    causes: [
-      "Brain damage before, during, or after birth",
-      "Premature birth (major risk factor)",
-      "Infections during pregnancy",
-      "Lack of oxygen during birth (asphyxia)",
-      "Brain injury in early childhood",
-      "Genetic mutations (in some cases)"
-    ],
-    diagnosis: [
-      "Clinical observation of motor development",
-      "MRI or CT scan of the brain",
-      "Developmental assessment",
-      "Genetic testing (to rule out other conditions)",
-      "Hearing and vision evaluation",
-      "General Movement Assessment (GMA) in infants"
-    ],
-    treatments: [
-      "Physical Therapy",
-      "Occupational Therapy",
-      "Speech-Language Therapy",
-      "Botulinum toxin (Botox) injections for spasticity",
-      "Orthopedic surgery",
-      "Assistive technology (wheelchairs, communication devices)",
-      "Selective Dorsal Rhizotomy (SDR) surgery",
-      "Baclofen pump for severe spasticity"
-    ],
-    resources: [
-      { name: "United Cerebral Palsy (UCP)", url: "https://ucp.org", type: "USA" },
-      { name: "Scope (UK)", url: "https://www.scope.org.uk", type: "UK" },
-      { name: "Cerebral Palsy Canada Network", url: "https://cpcanada.org", type: "Canada" },
-      { name: "Cerebral Palsy Europe", url: "https://www.cpeurope.eu", type: "Europe" },
-    ],
-    relatedConditions: ["Epilepsy", "Intellectual Disability", "Visual Impairment", "Communication Disorder"]
-  },
-  "hearing-loss": {
-    name: "Hearing Loss & Deafness",
-    category: "Sensory Impairments",
-    prevalence: "466 million people worldwide (WHO)",
-    icd10: "H90",
-    color: "oklch(0.48 0.12 192)",
-    overview: "Hearing loss refers to a partial or total inability to hear. It can range from mild to profound and may affect one or both ears. Deafness typically refers to profound hearing loss. Hearing loss can be congenital (present at birth) or acquired. Many deaf and hard-of-hearing individuals are part of a rich Deaf culture with its own language (sign language) and community.",
-    symptoms: [
-      "Difficulty understanding speech, especially in noise",
-      "Asking people to repeat themselves frequently",
-      "Turning up the volume on TV or devices",
-      "Ringing in the ears (tinnitus)",
-      "Delayed speech development in children",
-      "Not responding to sounds",
-      "Social withdrawal due to communication difficulties"
-    ],
-    causes: [
-      "Congenital — genetic or prenatal infections",
-      "Noise-induced hearing loss",
-      "Age-related hearing loss (presbycusis)",
-      "Otitis media (middle ear infections)",
-      "Ototoxic medications",
-      "Head trauma",
-      "Meningitis"
-    ],
-    diagnosis: [
-      "Newborn hearing screening",
-      "Pure-tone audiometry",
-      "Speech audiometry",
-      "Tympanometry",
-      "Auditory Brainstem Response (ABR) test",
-      "Otoacoustic Emissions (OAE) test"
-    ],
-    treatments: [
-      "Hearing aids",
-      "Cochlear implants",
-      "Bone-anchored hearing aids (BAHA)",
-      "Sign language (ASL, BSL, LSF, etc.)",
-      "Speech-Language Therapy",
-      "Auditory training",
-      "Assistive listening devices",
-      "Communication strategies and lip reading"
-    ],
-    resources: [
-      { name: "National Association of the Deaf (NAD)", url: "https://www.nad.org", type: "USA" },
-      { name: "RNID (UK)", url: "https://rnid.org.uk", type: "UK" },
-      { name: "Canadian Hearing Services", url: "https://www.chs.ca", type: "Canada" },
-      { name: "European Union of the Deaf", url: "https://www.eud.eu", type: "Europe" },
-    ],
-    relatedConditions: ["Tinnitus", "Auditory Processing Disorder", "Deafblindness", "Speech Disorder"]
-  },
-  "visual-impairment": {
-    name: "Visual Impairment & Blindness",
-    category: "Sensory Impairments",
-    prevalence: "2.2 billion people with vision impairment worldwide (WHO)",
-    icd10: "H54",
-    color: "oklch(0.55 0.15 140)",
-    overview: "Visual impairment refers to a loss of vision that cannot be fully corrected with glasses or contact lenses. Blindness is the most severe form. Visual impairment ranges from low vision to total blindness and can be congenital or acquired. With appropriate support, assistive technology, and adaptations, people with visual impairments can lead fully independent and productive lives.",
-    symptoms: [
-      "Blurred or reduced central vision",
-      "Loss of peripheral (side) vision",
-      "Difficulty seeing in low light",
-      "Sensitivity to light and glare",
-      "Double vision",
-      "Difficulty reading or recognizing faces",
-      "Bumping into objects"
-    ],
-    causes: [
-      "Refractive errors (uncorrected)",
-      "Cataracts",
-      "Glaucoma",
-      "Age-related macular degeneration",
-      "Diabetic retinopathy",
-      "Congenital conditions (retinopathy of prematurity)",
-      "Traumatic eye injury",
-      "Retinitis pigmentosa"
-    ],
-    diagnosis: [
-      "Visual acuity testing (Snellen chart)",
-      "Visual field testing",
-      "Slit-lamp examination",
-      "Tonometry (eye pressure)",
-      "Optical coherence tomography (OCT)",
-      "Electroretinography (ERG)"
-    ],
-    treatments: [
-      "Corrective lenses (glasses, contacts)",
-      "Magnification devices",
-      "Screen readers and assistive technology",
-      "Braille literacy training",
-      "Orientation and mobility training",
-      "Low vision rehabilitation",
-      "Guide dogs",
-      "Surgical interventions (cataracts, glaucoma)"
-    ],
-    resources: [
-      { name: "National Federation of the Blind", url: "https://www.nfb.org", type: "USA" },
-      { name: "RNIB (UK)", url: "https://www.rnib.org.uk", type: "UK" },
-      { name: "CNIB Foundation (Canada)", url: "https://www.cnib.ca", type: "Canada" },
-      { name: "European Blind Union", url: "https://www.euroblind.org", type: "Europe" },
-    ],
-    relatedConditions: ["Deafblindness", "Glaucoma", "Diabetic Retinopathy", "Retinitis Pigmentosa"]
-  },
-  "intellectual-disability": {
-    name: "Intellectual Disability (ID)",
-    category: "Neurodevelopmental",
-    prevalence: "Affects approximately 1–3% of the global population",
-    icd10: "F70–F79",
-    color: "oklch(0.48 0.12 192)",
-    overview: "Intellectual disability is characterized by significant limitations in both intellectual functioning (reasoning, learning, problem solving) and adaptive behavior (everyday social and practical skills), originating before age 18. ID ranges from mild to profound. People with intellectual disabilities can live meaningful, fulfilling lives with appropriate support and inclusion.",
-    symptoms: [
-      "Below-average intellectual functioning (IQ typically below 70)",
-      "Delays in reaching developmental milestones",
-      "Difficulty with reasoning and problem-solving",
-      "Challenges with communication",
-      "Difficulty with self-care and daily living skills",
-      "Social skill challenges",
-      "Memory difficulties",
-      "Difficulty understanding consequences"
-    ],
-    causes: [
-      "Genetic conditions (Down syndrome, Fragile X)",
-      "Prenatal infections or substance exposure",
-      "Birth complications (oxygen deprivation)",
-      "Traumatic brain injury",
-      "Severe malnutrition",
-      "Environmental toxins (lead exposure)",
-      "Unknown in many cases"
-    ],
-    diagnosis: [
-      "Comprehensive psychological evaluation",
-      "IQ testing (Wechsler scales, Stanford-Binet)",
-      "Adaptive behavior assessment (Vineland, ABAS)",
-      "Medical evaluation to identify underlying causes",
-      "Developmental history review",
-      "Genetic testing when indicated"
-    ],
-    treatments: [
-      "Early intervention services",
-      "Special education and individualized learning plans",
-      "Speech-Language Therapy",
-      "Occupational Therapy",
-      "Behavioral support",
-      "Life skills training",
-      "Supported employment",
-      "Community inclusion programs"
-    ],
-    resources: [
-      { name: "The Arc of the United States", url: "https://www.thearc.org", type: "USA" },
-      { name: "Mencap (UK)", url: "https://www.mencap.org.uk", type: "UK" },
-      { name: "Inclusion Canada", url: "https://inclusioncanada.ca", type: "Canada" },
-      { name: "Inclusion Europe", url: "https://www.inclusion-europe.eu", type: "Europe" },
-    ],
-    relatedConditions: ["Down Syndrome", "Fragile X Syndrome", "Autism Spectrum Disorder", "Cerebral Palsy"]
-  },
-  "anxiety": {
-    name: "Anxiety Disorder",
-    category: "Mental & Behavioral Health",
-    prevalence: "Affects 284 million people worldwide (WHO)",
-    icd10: "F40–F41",
-    color: "oklch(0.55 0.15 10)",
-    overview: "Anxiety disorders are the most common mental health conditions, characterized by excessive fear, worry, or nervousness that interferes with daily life. They include generalized anxiety disorder (GAD), social anxiety, panic disorder, specific phobias, and separation anxiety. Anxiety is highly treatable, and most people see significant improvement with appropriate care.",
-    symptoms: [
-      "Excessive worry or fear",
-      "Restlessness or feeling on edge",
-      "Fatigue and difficulty concentrating",
-      "Muscle tension",
-      "Sleep disturbances",
-      "Panic attacks (racing heart, shortness of breath)",
-      "Avoidance of anxiety-provoking situations",
-      "Physical symptoms (headaches, stomach aches)"
-    ],
-    causes: [
-      "Genetic predisposition",
-      "Brain chemistry imbalances",
-      "Traumatic or stressful life events",
-      "Chronic medical conditions",
-      "Substance use",
-      "Personality factors",
-      "Other mental health conditions"
-    ],
-    diagnosis: [
-      "Clinical interview with DSM-5 criteria",
-      "Anxiety screening tools (GAD-7, SCARED)",
-      "Physical examination to rule out medical causes",
-      "Psychological assessment",
-      "Evaluation by psychiatrist or psychologist"
-    ],
-    treatments: [
-      "Cognitive Behavioral Therapy (CBT)",
-      "Exposure therapy",
-      "Acceptance and Commitment Therapy (ACT)",
-      "SSRI/SNRI medications",
-      "Benzodiazepines (short-term)",
-      "Mindfulness and relaxation techniques",
-      "Exercise and lifestyle modifications",
-      "Support groups"
-    ],
-    resources: [
-      { name: "Anxiety and Depression Association of America", url: "https://adaa.org", type: "USA" },
-      { name: "Anxiety UK", url: "https://www.anxietyuk.org.uk", type: "UK" },
-      { name: "Anxiety Canada", url: "https://www.anxietycanada.com", type: "Canada" },
-      { name: "CAMH (Canada)", url: "https://www.camh.ca", type: "Canada" },
-    ],
-    relatedConditions: ["Depression", "PTSD", "OCD", "Panic Disorder", "ADHD"]
-  },
+// Category color palette
+const CATEGORY_COLORS: Record<Condition["category"], { bg: string; text: string; border: string; badge: string; icon: string }> = {
+  "neurological":  { bg: "oklch(0.97 0.02 260)", text: "oklch(0.35 0.15 260)", border: "oklch(0.85 0.06 260)", badge: "oklch(0.55 0.18 260)", icon: "🧠" },
+  "developmental": { bg: "oklch(0.97 0.02 192)", text: "oklch(0.35 0.12 192)", border: "oklch(0.85 0.06 192)", badge: "oklch(0.48 0.12 192)", icon: "🌱" },
+  "physical":      { bg: "oklch(0.97 0.02 140)", text: "oklch(0.35 0.12 140)", border: "oklch(0.85 0.06 140)", badge: "oklch(0.50 0.14 140)", icon: "💪" },
+  "sensory":       { bg: "oklch(0.97 0.02 55)",  text: "oklch(0.40 0.14 55)",  border: "oklch(0.85 0.06 55)",  badge: "oklch(0.60 0.16 55)",  icon: "👁" },
+  "mental-health": { bg: "oklch(0.97 0.02 310)", text: "oklch(0.38 0.14 310)", border: "oklch(0.85 0.06 310)", badge: "oklch(0.52 0.16 310)", icon: "💙" },
+  "genetic":       { bg: "oklch(0.97 0.02 25)",  text: "oklch(0.40 0.14 25)",  border: "oklch(0.85 0.06 25)",  badge: "oklch(0.55 0.18 25)",  icon: "🧬" },
+  "learning":      { bg: "oklch(0.97 0.02 80)",  text: "oklch(0.38 0.14 80)",  border: "oklch(0.85 0.06 80)",  badge: "oklch(0.55 0.16 80)",  icon: "📚" },
 };
 
-// List of all conditions for the A-Z listing
-export const ALL_CONDITIONS = [
-  { slug: "autism", name: "Autism Spectrum Disorder", category: "Neurodevelopmental" },
-  { slug: "adhd", name: "ADHD", category: "Neurodevelopmental" },
-  { slug: "down-syndrome", name: "Down Syndrome", category: "Genetic & Chromosomal" },
-  { slug: "cerebral-palsy", name: "Cerebral Palsy", category: "Neurological & Physical" },
-  { slug: "hearing-loss", name: "Hearing Loss & Deafness", category: "Sensory Impairments" },
-  { slug: "visual-impairment", name: "Visual Impairment & Blindness", category: "Sensory Impairments" },
-  { slug: "intellectual-disability", name: "Intellectual Disability", category: "Neurodevelopmental" },
-  { slug: "anxiety", name: "Anxiety Disorder", category: "Mental & Behavioral Health" },
-];
+// SEO head manager
+function ConditionSEO({ condition }: { condition: Condition }) {
+  useEffect(() => {
+    const title = `${condition.name} — Symptoms, Causes, Treatment | AbilityHub`;
+    const desc = condition.overview.slice(0, 160);
+    const url = `https://the-abilityhub.com/conditions/${condition.slug}`;
+
+    document.title = title;
+    const setMeta = (name: string, content: string, prop = false) => {
+      const attr = prop ? "property" : "name";
+      let el = document.querySelector(`meta[${attr}="${name}"]`);
+      if (!el) { el = document.createElement("meta"); el.setAttribute(attr, name); document.head.appendChild(el); }
+      el.setAttribute("content", content);
+    };
+    setMeta("description", desc);
+    setMeta("og:title", title, true);
+    setMeta("og:description", desc, true);
+    setMeta("og:url", url, true);
+    setMeta("og:type", "article", true);
+    setMeta("og:site_name", "AbilityHub", true);
+    setMeta("twitter:card", "summary_large_image");
+    setMeta("twitter:title", title);
+    setMeta("twitter:description", desc);
+
+    // JSON-LD structured data
+    const jsonLd = {
+      "@context": "https://schema.org",
+      "@type": "MedicalCondition",
+      "name": condition.name,
+      "alternateName": condition.alsoKnownAs ?? [],
+      "description": condition.overview,
+      "code": condition.icdCode ? { "@type": "MedicalCode", "code": condition.icdCode, "codingSystem": "ICD-10" } : undefined,
+      "signOrSymptom": condition.symptoms.map(s => ({ "@type": "MedicalSymptom", "name": s })),
+      "possibleTreatment": condition.treatments.map(t => ({ "@type": "MedicalTherapy", "name": t })),
+      "url": url,
+      "publisher": { "@type": "Organization", "name": "AbilityHub", "url": "https://the-abilityhub.com" }
+    };
+    let scriptEl = document.querySelector('script[data-condition-ld]');
+    if (!scriptEl) { scriptEl = document.createElement("script"); scriptEl.setAttribute("type", "application/ld+json"); scriptEl.setAttribute("data-condition-ld", "true"); document.head.appendChild(scriptEl); }
+    scriptEl.textContent = JSON.stringify(jsonLd);
+
+    return () => { document.title = "AbilityHub — Global Disability & Special Needs Support"; };
+  }, [condition]);
+  return null;
+}
+
+type Tab = "overview" | "symptoms" | "diagnosis" | "treatment";
 
 export default function ConditionDetailPage() {
   const params = useParams<{ slug: string }>();
   const slug = params.slug || "";
-  const condition = CONDITIONS[slug];
+  const [activeTab, setActiveTab] = useState<Tab>("overview");
+  const [scrolled, setScrolled] = useState(false);
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 60);
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Find condition from data file
+  const condition = conditions.find(c => c.slug === slug);
+
+  // Not found state
   if (!condition) {
     return (
-      <PageLayout title="Condition Not Found" subtitle="We couldn't find that condition." heroColor="oklch(0.22 0.06 240)">
-        <div className="max-w-3xl mx-auto px-4 py-16 text-center">
-          <Brain className="h-16 w-16 text-gray-200 mx-auto mb-4" />
-          <h2 className="text-2xl font-bold text-gray-800 mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>
-            Condition page coming soon
-          </h2>
-          <p className="text-gray-600 mb-6">We're building out detailed pages for all 111+ conditions. Check back soon.</p>
-          <Link href="/conditions" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-white font-semibold text-sm" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
-            <ArrowLeft className="h-4 w-4" /> Back to All Conditions
-          </Link>
-        </div>
-      </PageLayout>
+      <div className="min-h-screen flex flex-col">
+        <Header />
+        <main className="flex-1 flex items-center justify-center py-20 px-4">
+          <div className="text-center max-w-md">
+            <Brain className="h-16 w-16 mx-auto mb-4" style={{ color: "oklch(0.48 0.12 192)" }} />
+            <h1 className="text-2xl font-bold text-gray-900 mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>
+              Condition Page Coming Soon
+            </h1>
+            <p className="text-gray-600 mb-6">We're building detailed pages for all 118+ conditions. Check back soon or search our directory for support.</p>
+            <div className="flex gap-3 justify-center flex-wrap">
+              <Link href="/conditions" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-white font-semibold text-sm" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
+                <ArrowLeft className="h-4 w-4" /> All Conditions
+              </Link>
+              <Link href="/directory" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border-2 font-semibold text-sm" style={{ borderColor: "oklch(0.48 0.12 192)", color: "oklch(0.48 0.12 192)" }}>
+                Find Support →
+              </Link>
+            </div>
+          </div>
+        </main>
+        <Footer />
+      </div>
     );
   }
 
-  // Find related listings from the directory
-  const relatedListings = listings.filter(l =>
-    l.conditions.some(c =>
-      c.toLowerCase().includes(slug.replace("-", " ")) ||
-      condition.name.toLowerCase().includes(c.toLowerCase().split(" ")[0])
-    )
-  ).slice(0, 6);
+  const colors = CATEGORY_COLORS[condition.category];
+  const categoryLabel = CATEGORY_LABELS[condition.category];
+
+  // Smart listing matching
+  const conditionKeywords = [
+    ...slug.split("-").filter(w => w.length > 3),
+    ...condition.name.toLowerCase().split(" ").filter(w => w.length > 3),
+    ...(condition.alsoKnownAs ?? []).map(a => a.toLowerCase()),
+  ];
+  const relatedListings = listings.filter(l => {
+    const lText = (l.name + " " + l.description + " " + l.conditions.join(" ") + " " + l.category).toLowerCase();
+    return conditionKeywords.some(kw => lText.includes(kw));
+  }).sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (b.verified ? 1 : 0) - (a.verified ? 1 : 0));
+  const featuredListings = relatedListings.slice(0, 6);
+
+  // Sibling conditions (same category)
+  const siblingConditions = conditions
+    .filter(c => c.category === condition.category && c.slug !== condition.slug)
+    .slice(0, 6);
+
+  // Related conditions by slug
+  const relatedConditionObjects = condition.relatedConditions
+    .map(slug => conditions.find(c => c.slug === slug))
+    .filter(Boolean) as Condition[];
+
+  const tabs: { id: Tab; label: string; icon: React.ReactNode }[] = [
+    { id: "overview",   label: "Overview",   icon: <BookOpen className="h-4 w-4" /> },
+    { id: "symptoms",   label: "Symptoms",   icon: <AlertCircle className="h-4 w-4" /> },
+    { id: "diagnosis",  label: "Diagnosis",  icon: <Stethoscope className="h-4 w-4" /> },
+    { id: "treatment",  label: "Treatment",  icon: <Heart className="h-4 w-4" /> },
+  ];
 
   return (
-    <PageLayout
-      title={condition.name}
-      subtitle={`${condition.category} · ICD-10: ${condition.icd10} · ${condition.prevalence}`}
-      heroColor={condition.color}
-      badge={condition.category}
-      breadcrumb={[
-        { label: "Conditions", href: "/conditions" },
-        { label: condition.name, href: `/conditions/${slug}` }
-      ]}
-    >
-      {/* JSON-LD structured data for SEO */}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "MedicalCondition",
-        "name": condition.name,
-        "code": { "@type": "MedicalCode", "code": condition.icd10, "codingSystem": "ICD-10" },
-        "description": condition.overview,
-        "signOrSymptom": condition.symptoms.map(s => ({ "@type": "MedicalSymptom", "name": s })),
-        "possibleTreatment": condition.treatments.map(t => ({ "@type": "MedicalTherapy", "name": t })),
-      })}} />
+    <div className="min-h-screen flex flex-col bg-gray-50">
+      <ConditionSEO condition={condition} />
+      <Header />
 
-      <div className="max-w-5xl mx-auto px-4 py-10">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Main content */}
-          <div className="lg:col-span-2 space-y-8">
-            {/* Overview */}
-            <section>
-              <h2 className="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-2" style={{ fontFamily: "'Playfair Display', serif" }}>
-                <BookOpen className="h-5 w-5" style={{ color: condition.color }} />
-                Overview
-              </h2>
-              <p className="text-gray-700 leading-relaxed text-base">{condition.overview}</p>
-            </section>
+      {/* Hero Banner */}
+      <div className="relative overflow-hidden" style={{ background: `linear-gradient(135deg, ${colors.badge} 0%, oklch(0.22 0.06 240) 100%)` }}>
+        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")" }} />
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+          {/* Breadcrumb */}
+          <nav className="flex items-center gap-2 text-sm text-white/70 mb-6">
+            <Link href="/" className="hover:text-white transition-colors">Home</Link>
+            <ChevronRight className="h-3.5 w-3.5" />
+            <Link href="/conditions" className="hover:text-white transition-colors">Conditions A–Z</Link>
+            <ChevronRight className="h-3.5 w-3.5" />
+            <span className="text-white font-medium truncate">{condition.name}</span>
+          </nav>
 
-            {/* Symptoms */}
-            <section className="bg-white rounded-2xl border border-gray-100 p-6">
-              <h2 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2" style={{ fontFamily: "'Playfair Display', serif" }}>
-                <AlertCircle className="h-5 w-5" style={{ color: condition.color }} />
-                Signs & Symptoms
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {condition.symptoms.map(s => (
-                  <div key={s} className="flex items-start gap-2 text-sm text-gray-700">
-                    <CheckCircle2 className="h-4 w-4 mt-0.5 flex-shrink-0" style={{ color: condition.color }} />
-                    {s}
+          <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
+            <div className="flex-1">
+              {/* Category badge */}
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-4 text-white/90 border border-white/20 backdrop-blur-sm bg-white/10">
+                <span>{colors.icon}</span>
+                {categoryLabel}
+              </div>
+
+              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
+                {condition.name}
+              </h1>
+
+              {condition.alsoKnownAs && condition.alsoKnownAs.length > 0 && (
+                <p className="text-white/70 text-sm mb-4">
+                  Also known as: <span className="text-white/90">{condition.alsoKnownAs.join(" · ")}</span>
+                </p>
+              )}
+
+              <p className="text-white/85 text-base md:text-lg leading-relaxed max-w-2xl">
+                {condition.overview.slice(0, 200)}…
+              </p>
+            </div>
+
+            {/* Quick stats card */}
+            <div className="flex-shrink-0 bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-5 min-w-[200px]">
+              <div className="space-y-4">
+                <div>
+                  <div className="text-white/60 text-xs uppercase tracking-wider mb-1">Prevalence</div>
+                  <div className="text-white font-semibold text-sm leading-snug">{condition.prevalence}</div>
+                </div>
+                {condition.icdCode && (
+                  <div>
+                    <div className="text-white/60 text-xs uppercase tracking-wider mb-1">ICD-10 Code</div>
+                    <div className="text-white font-mono font-bold text-sm">{condition.icdCode}</div>
                   </div>
-                ))}
-              </div>
-            </section>
-
-            {/* Causes */}
-            <section className="bg-white rounded-2xl border border-gray-100 p-6">
-              <h2 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2" style={{ fontFamily: "'Playfair Display', serif" }}>
-                <Brain className="h-5 w-5" style={{ color: condition.color }} />
-                Causes & Risk Factors
-              </h2>
-              <ul className="space-y-2">
-                {condition.causes.map(c => (
-                  <li key={c} className="flex items-start gap-2 text-sm text-gray-700">
-                    <ChevronRight className="h-4 w-4 mt-0.5 flex-shrink-0 text-gray-400" />
-                    {c}
-                  </li>
-                ))}
-              </ul>
-            </section>
-
-            {/* Diagnosis */}
-            <section className="bg-white rounded-2xl border border-gray-100 p-6">
-              <h2 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2" style={{ fontFamily: "'Playfair Display', serif" }}>
-                <Stethoscope className="h-5 w-5" style={{ color: condition.color }} />
-                Diagnosis
-              </h2>
-              <ul className="space-y-2">
-                {condition.diagnosis.map(d => (
-                  <li key={d} className="flex items-start gap-2 text-sm text-gray-700">
-                    <CheckCircle2 className="h-4 w-4 mt-0.5 flex-shrink-0" style={{ color: condition.color }} />
-                    {d}
-                  </li>
-                ))}
-              </ul>
-            </section>
-
-            {/* Treatments */}
-            <section className="bg-white rounded-2xl border border-gray-100 p-6">
-              <h2 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2" style={{ fontFamily: "'Playfair Display', serif" }}>
-                <Heart className="h-5 w-5" style={{ color: condition.color }} />
-                Treatment & Support
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {condition.treatments.map(t => (
-                  <div key={t} className="flex items-start gap-2 text-sm text-gray-700">
-                    <CheckCircle2 className="h-4 w-4 mt-0.5 flex-shrink-0" style={{ color: condition.color }} />
-                    {t}
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            {/* Related conditions */}
-            <section>
-              <h2 className="text-xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
-                Related Conditions
-              </h2>
-              <div className="flex flex-wrap gap-2">
-                {condition.relatedConditions.map(rc => {
-                  const relSlug = rc.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-                  return (
-                    <Link
-                      key={rc}
-                      href={`/conditions/${relSlug}`}
-                      className="px-3 py-1.5 rounded-full text-sm border border-gray-200 text-gray-700 hover:border-teal-300 hover:text-teal-700 transition-colors"
-                    >
-                      {rc}
-                    </Link>
-                  );
-                })}
-              </div>
-            </section>
-          </div>
-
-          {/* Sidebar */}
-          <div className="space-y-6">
-            {/* Quick facts */}
-            <div className="bg-white rounded-2xl border border-gray-100 p-5">
-              <h3 className="font-bold text-gray-900 mb-4 text-sm uppercase tracking-wider">Quick Facts</h3>
-              <div className="space-y-3 text-sm">
+                )}
                 <div>
-                  <span className="text-gray-500 block">Prevalence</span>
-                  <span className="font-semibold text-gray-900">{condition.prevalence}</span>
+                  <div className="text-white/60 text-xs uppercase tracking-wider mb-1">Category</div>
+                  <div className="text-white font-semibold text-sm">{categoryLabel}</div>
                 </div>
                 <div>
-                  <span className="text-gray-500 block">Category</span>
-                  <span className="font-semibold text-gray-900">{condition.category}</span>
-                </div>
-                <div>
-                  <span className="text-gray-500 block">ICD-10 Code</span>
-                  <span className="font-mono font-semibold text-gray-900">{condition.icd10}</span>
+                  <div className="text-white/60 text-xs uppercase tracking-wider mb-1">Support Available</div>
+                  <div className="text-white font-semibold text-sm">{relatedListings.length > 0 ? `${relatedListings.length} organizations` : "See directory"}</div>
                 </div>
               </div>
             </div>
-
-            {/* Crisis support */}
-            <div className="rounded-2xl p-5" style={{ backgroundColor: "oklch(0.97 0.02 10)" }}>
-              <h3 className="font-bold text-gray-900 mb-2 flex items-center gap-2">
-                <Phone className="h-4 w-4 text-red-500" />
-                Crisis Support
-              </h3>
-              <p className="text-sm text-gray-600 mb-3">If you or someone you know is in crisis, please reach out immediately.</p>
-              <a href="tel:988" className="block w-full text-center py-2.5 rounded-xl text-white font-bold text-sm" style={{ backgroundColor: "oklch(0.55 0.20 25)" }}>
-                Call 988 (USA)
-              </a>
-              <Link href="/crisis" className="block w-full text-center py-2.5 rounded-xl border border-gray-200 text-gray-700 font-semibold text-sm mt-2 hover:bg-gray-50 transition-colors">
-                All Crisis Lines →
-              </Link>
-            </div>
-
-            {/* International resources */}
-            <div className="bg-white rounded-2xl border border-gray-100 p-5">
-              <h3 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
-                <Globe className="h-4 w-4" style={{ color: condition.color }} />
-                Key Resources
-              </h3>
-              <div className="space-y-3">
-                {condition.resources.map(r => (
-                  <a
-                    key={r.name}
-                    href={r.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-between group"
-                  >
-                    <div>
-                      <div className="text-sm font-semibold text-gray-900 group-hover:text-teal-700 transition-colors">{r.name}</div>
-                      <div className="text-xs text-gray-400">{r.type}</div>
-                    </div>
-                    <ExternalLink className="h-3.5 w-3.5 text-gray-300 group-hover:text-teal-500 transition-colors" />
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            {/* Find professionals */}
-            {relatedListings.length > 0 && (
-              <div className="bg-white rounded-2xl border border-gray-100 p-5">
-                <h3 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
-                  <Users className="h-4 w-4" style={{ color: condition.color }} />
-                  Organizations That Help
-                </h3>
-                <div className="space-y-3">
-                  {relatedListings.slice(0, 4).map(l => (
-                    <div key={l.id} className="text-sm">
-                      <div className="font-semibold text-gray-900 flex items-center gap-1">
-                        {l.region === "usa" ? "🇺🇸" : l.region === "canada" ? "🇨🇦" : l.region === "uk" ? "🇬🇧" : "🇪🇺"}
-                        {l.name}
-                        {l.verified && <Shield className="h-3 w-3 text-teal-500" />}
-                      </div>
-                      <div className="text-xs text-gray-500">{l.city}, {l.country}</div>
-                    </div>
-                  ))}
-                </div>
-                <Link
-                  href="/directory"
-                  className="mt-4 flex items-center gap-1 text-sm font-semibold"
-                  style={{ color: condition.color }}
-                >
-                  View all in directory <ChevronRight className="h-4 w-4" />
-                </Link>
-              </div>
-            )}
           </div>
         </div>
       </div>
-    </PageLayout>
+
+      {/* Sticky Tab Bar */}
+      <div className={`sticky top-0 z-30 transition-all duration-200 ${scrolled ? "shadow-md" : ""}`} style={{ backgroundColor: "white", borderBottom: "1px solid oklch(0.92 0.004 286)" }}>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-1 overflow-x-auto scrollbar-hide py-1">
+            {tabs.map(tab => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                className={`flex items-center gap-2 px-4 py-3 text-sm font-semibold whitespace-nowrap transition-all border-b-2 ${
+                  activeTab === tab.id
+                    ? "border-current"
+                    : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-200"
+                }`}
+                style={activeTab === tab.id ? { color: colors.badge, borderColor: colors.badge } : {}}
+              >
+                {tab.icon}
+                {tab.label}
+              </button>
+            ))}
+            <div className="flex-1" />
+            <Link href="/directory" className="hidden sm:flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold text-white ml-2 my-1 transition-all hover:opacity-90" style={{ backgroundColor: colors.badge }}>
+              <Users className="h-3.5 w-3.5" />
+              Find Support
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <main className="flex-1">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+            {/* Left: Main Content */}
+            <div className="lg:col-span-2 space-y-8">
+
+              {/* Overview Tab */}
+              {activeTab === "overview" && (
+                <div className="space-y-6">
+                  <div className="bg-white rounded-2xl border border-gray-100 p-7 shadow-sm">
+                    <h2 className="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3" style={{ fontFamily: "'Playfair Display', serif" }}>
+                      <span className="w-8 h-8 rounded-lg flex items-center justify-center text-white text-sm" style={{ backgroundColor: colors.badge }}>
+                        <BookOpen className="h-4 w-4" />
+                      </span>
+                      About {condition.name}
+                    </h2>
+                    <p className="text-gray-700 leading-relaxed text-base">{condition.overview}</p>
+                  </div>
+
+                  {/* Key Facts Grid */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    {[
+                      { label: "Symptoms", count: condition.symptoms.length, icon: <AlertCircle className="h-5 w-5" />, tab: "symptoms" as Tab },
+                      { label: "Diagnostic Methods", count: condition.diagnosis.length, icon: <Stethoscope className="h-5 w-5" />, tab: "diagnosis" as Tab },
+                      { label: "Treatment Options", count: condition.treatments.length, icon: <Heart className="h-5 w-5" />, tab: "treatment" as Tab },
+                    ].map(item => (
+                      <button
+                        key={item.label}
+                        onClick={() => setActiveTab(item.tab)}
+                        className="bg-white rounded-2xl border border-gray-100 p-5 text-left hover:shadow-md transition-all group"
+                        style={{ borderTopColor: colors.badge, borderTopWidth: "3px" }}
+                      >
+                        <div className="flex items-center gap-2 mb-2" style={{ color: colors.badge }}>
+                          {item.icon}
+                          <span className="text-2xl font-bold">{item.count}</span>
+                        </div>
+                        <div className="text-sm font-semibold text-gray-700 group-hover:text-gray-900">{item.label}</div>
+                        <div className="text-xs text-gray-400 mt-1 flex items-center gap-1">View all <ArrowRight className="h-3 w-3" /></div>
+                      </button>
+                    ))}
+                  </div>
+
+                  {/* Also Known As */}
+                  {condition.alsoKnownAs && condition.alsoKnownAs.length > 0 && (
+                    <div className="bg-white rounded-2xl border border-gray-100 p-6">
+                      <h3 className="font-bold text-gray-900 mb-3 flex items-center gap-2">
+                        <Tag className="h-4 w-4" style={{ color: colors.badge }} />
+                        Also Known As
+                      </h3>
+                      <div className="flex flex-wrap gap-2">
+                        {condition.alsoKnownAs.map(alias => (
+                          <span key={alias} className="px-3 py-1.5 rounded-full text-sm font-medium border" style={{ backgroundColor: colors.bg, color: colors.text, borderColor: colors.border }}>
+                            {alias}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Top Symptoms Preview */}
+                  <div className="bg-white rounded-2xl border border-gray-100 p-6">
+                    <div className="flex items-center justify-between mb-4">
+                      <h3 className="font-bold text-gray-900 flex items-center gap-2">
+                        <AlertCircle className="h-4 w-4" style={{ color: colors.badge }} />
+                        Common Signs & Symptoms
+                      </h3>
+                      <button onClick={() => setActiveTab("symptoms")} className="text-xs font-semibold hover:underline" style={{ color: colors.badge }}>
+                        View all →
+                      </button>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      {condition.symptoms.slice(0, 6).map(s => (
+                        <div key={s} className="flex items-start gap-2 text-sm text-gray-700 p-2 rounded-lg" style={{ backgroundColor: colors.bg }}>
+                          <CheckCircle2 className="h-4 w-4 mt-0.5 flex-shrink-0" style={{ color: colors.badge }} />
+                          {s}
+                        </div>
+                      ))}
+                    </div>
+                    {condition.symptoms.length > 6 && (
+                      <button onClick={() => setActiveTab("symptoms")} className="mt-3 text-sm font-semibold hover:underline" style={{ color: colors.badge }}>
+                        + {condition.symptoms.length - 6} more symptoms →
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* Symptoms Tab */}
+              {activeTab === "symptoms" && (
+                <div className="bg-white rounded-2xl border border-gray-100 p-7 shadow-sm">
+                  <h2 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-3" style={{ fontFamily: "'Playfair Display', serif" }}>
+                    <span className="w-8 h-8 rounded-lg flex items-center justify-center text-white" style={{ backgroundColor: colors.badge }}>
+                      <AlertCircle className="h-4 w-4" />
+                    </span>
+                    Signs & Symptoms
+                  </h2>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {condition.symptoms.map((s, i) => (
+                      <div key={s} className="flex items-start gap-3 p-3 rounded-xl border" style={{ backgroundColor: colors.bg, borderColor: colors.border }}>
+                        <span className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold text-white flex-shrink-0 mt-0.5" style={{ backgroundColor: colors.badge }}>
+                          {i + 1}
+                        </span>
+                        <span className="text-sm text-gray-700 leading-relaxed">{s}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-6 p-4 rounded-xl border-l-4 text-sm text-gray-600" style={{ backgroundColor: "oklch(0.98 0.01 55)", borderLeftColor: "oklch(0.65 0.16 55)" }}>
+                    <strong>Important:</strong> Symptoms vary widely between individuals. A formal diagnosis from a qualified healthcare professional is always required.
+                  </div>
+                </div>
+              )}
+
+              {/* Diagnosis Tab */}
+              {activeTab === "diagnosis" && (
+                <div className="bg-white rounded-2xl border border-gray-100 p-7 shadow-sm">
+                  <h2 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-3" style={{ fontFamily: "'Playfair Display', serif" }}>
+                    <span className="w-8 h-8 rounded-lg flex items-center justify-center text-white" style={{ backgroundColor: colors.badge }}>
+                      <Stethoscope className="h-4 w-4" />
+                    </span>
+                    Diagnosis & Assessment
+                  </h2>
+                  <div className="space-y-3">
+                    {condition.diagnosis.map((d, i) => (
+                      <div key={d} className="flex items-start gap-4 p-4 rounded-xl bg-gray-50 border border-gray-100">
+                        <div className="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0" style={{ backgroundColor: colors.bg, color: colors.badge }}>
+                          {i + 1}
+                        </div>
+                        <div>
+                          <p className="text-sm text-gray-700 leading-relaxed font-medium">{d}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-6 p-4 rounded-xl bg-blue-50 border border-blue-100 text-sm text-blue-800">
+                    <strong>Finding a Specialist:</strong> Use our <Link href="/directory" className="underline font-semibold">professional directory</Link> to find qualified diagnosticians in your region.
+                  </div>
+                </div>
+              )}
+
+              {/* Treatment Tab */}
+              {activeTab === "treatment" && (
+                <div className="space-y-6">
+                  <div className="bg-white rounded-2xl border border-gray-100 p-7 shadow-sm">
+                    <h2 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-3" style={{ fontFamily: "'Playfair Display', serif" }}>
+                      <span className="w-8 h-8 rounded-lg flex items-center justify-center text-white" style={{ backgroundColor: colors.badge }}>
+                        <Heart className="h-4 w-4" />
+                      </span>
+                      Treatment & Support Options
+                    </h2>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {condition.treatments.map(t => (
+                        <div key={t} className="flex items-start gap-3 p-3 rounded-xl border" style={{ backgroundColor: colors.bg, borderColor: colors.border }}>
+                          <CheckCircle2 className="h-4 w-4 mt-0.5 flex-shrink-0" style={{ color: colors.badge }} />
+                          <span className="text-sm text-gray-700">{t}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Regional Resources */}
+                  {condition.resources.length > 0 && (
+                    <div className="bg-white rounded-2xl border border-gray-100 p-6">
+                      <h3 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
+                        <Globe className="h-4 w-4" style={{ color: colors.badge }} />
+                        Regional Support Organizations
+                      </h3>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {condition.resources.map(r => (
+                          <a
+                            key={r.name}
+                            href={r.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center justify-between p-3 rounded-xl border hover:shadow-sm transition-all group"
+                            style={{ borderColor: colors.border }}
+                          >
+                            <div>
+                              <div className="text-sm font-semibold text-gray-900 group-hover:text-teal-700 transition-colors">{r.name}</div>
+                              <div className="text-xs text-gray-400 mt-0.5">
+                                {r.region === "USA" ? "🇺🇸" : r.region === "Canada" ? "🇨🇦" : r.region === "UK" ? "🇬🇧" : "🇪🇺"} {r.region}
+                              </div>
+                            </div>
+                            <ExternalLink className="h-3.5 w-3.5 text-gray-300 group-hover:text-teal-500 flex-shrink-0" />
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Related Professionals Panel (always visible below tabs) */}
+              {featuredListings.length > 0 && (
+                <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+                  <div className="flex items-center justify-between mb-5">
+                    <h2 className="text-xl font-bold text-gray-900 flex items-center gap-2" style={{ fontFamily: "'Playfair Display', serif" }}>
+                      <Users className="h-5 w-5" style={{ color: colors.badge }} />
+                      Organizations & Professionals
+                    </h2>
+                    {relatedListings.length > 6 && (
+                      <Link href="/directory" className="text-xs font-semibold hover:underline" style={{ color: colors.badge }}>
+                        View all {relatedListings.length} →
+                      </Link>
+                    )}
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {featuredListings.map(l => (
+                      <div key={l.id} className="flex flex-col gap-2 p-4 rounded-xl border border-gray-100 hover:shadow-sm transition-shadow bg-gray-50">
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center gap-1.5 flex-wrap">
+                              <span className="text-sm font-bold text-gray-900 leading-tight">{l.name}</span>
+                              {l.verified && (
+                                <span className="inline-flex items-center gap-0.5 text-xs font-semibold px-1.5 py-0.5 rounded-full bg-teal-50 text-teal-700">
+                                  <Shield className="h-3 w-3" /> Verified
+                                </span>
+                              )}
+                            </div>
+                            <div className="text-xs text-gray-500 mt-0.5 flex items-center gap-1">
+                              <MapPin className="h-3 w-3" />
+                              {l.region === "usa" ? "🇺🇸" : l.region === "canada" ? "🇨🇦" : l.region === "uk" ? "🇬🇧" : "🇪🇺"} {l.city}{l.state ? `, ${l.state}` : ""} · {l.type}
+                            </div>
+                          </div>
+                          {l.rating > 0 && (
+                            <div className="text-xs font-bold text-amber-500 flex-shrink-0 flex items-center gap-0.5">
+                              <Star className="h-3 w-3 fill-current" /> {l.rating.toFixed(1)}
+                            </div>
+                          )}
+                        </div>
+                        <p className="text-xs text-gray-600 line-clamp-2 leading-relaxed">{l.description}</p>
+                        {l.services && l.services.length > 0 && (
+                          <div className="flex flex-wrap gap-1">
+                            {l.services.slice(0, 3).map((s: string) => (
+                              <span key={s} className="text-xs px-2 py-0.5 rounded-full font-medium" style={{ backgroundColor: colors.bg, color: colors.text }}>{s}</span>
+                            ))}
+                          </div>
+                        )}
+                        <div className="flex gap-2 mt-1">
+                          {l.website && (
+                            <a href={l.website} target="_blank" rel="noopener noreferrer"
+                              className="flex-1 text-center text-xs font-semibold py-1.5 rounded-lg border transition-all hover:opacity-80"
+                              style={{ borderColor: colors.badge, color: colors.badge }}>
+                              Visit Website
+                            </a>
+                          )}
+                          {l.phone && (
+                            <a href={`tel:${l.phone.replace(/[^0-9+]/g, "")}`}
+                              className="flex-1 text-center text-xs font-semibold py-1.5 rounded-lg text-white transition-all hover:opacity-80"
+                              style={{ backgroundColor: colors.badge }}>
+                              Call Now
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  <Link
+                    href="/directory"
+                    className="mt-5 flex items-center justify-center gap-2 w-full py-3 rounded-xl border-2 text-sm font-semibold transition-all hover:opacity-80"
+                    style={{ borderColor: colors.badge, color: colors.badge }}
+                  >
+                    <Users className="h-4 w-4" />
+                    Search Full Directory for {condition.name} Specialists
+                  </Link>
+                </div>
+              )}
+
+              {/* Related Conditions */}
+              {relatedConditionObjects.length > 0 && (
+                <div className="bg-white rounded-2xl border border-gray-100 p-6">
+                  <h3 className="font-bold text-gray-900 mb-4 flex items-center gap-2" style={{ fontFamily: "'Playfair Display', serif" }}>
+                    Related Conditions
+                  </h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {relatedConditionObjects.map(rc => {
+                      const rcColors = CATEGORY_COLORS[rc.category];
+                      return (
+                        <Link
+                          key={rc.slug}
+                          href={`/conditions/${rc.slug}`}
+                          className="flex items-center gap-3 p-3 rounded-xl border hover:shadow-sm transition-all group"
+                          style={{ borderColor: rcColors.border, backgroundColor: rcColors.bg }}
+                        >
+                          <span className="text-lg">{rcColors.icon}</span>
+                          <div className="flex-1 min-w-0">
+                            <div className="text-sm font-semibold text-gray-900 group-hover:text-gray-700 truncate">{rc.name}</div>
+                            <div className="text-xs text-gray-500">{CATEGORY_LABELS[rc.category]}</div>
+                          </div>
+                          <ChevronRight className="h-4 w-4 text-gray-300 group-hover:text-gray-500 flex-shrink-0" />
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Right Sidebar */}
+            <div className="space-y-6">
+
+              {/* Quick Facts */}
+              <div className="bg-white rounded-2xl border border-gray-100 p-5 shadow-sm sticky top-20">
+                <h3 className="font-bold text-gray-900 mb-4 text-sm uppercase tracking-wider">Quick Facts</h3>
+                <div className="space-y-4">
+                  <div className="p-3 rounded-xl" style={{ backgroundColor: colors.bg }}>
+                    <div className="text-xs text-gray-500 mb-1">Prevalence</div>
+                    <div className="font-semibold text-gray-900 text-sm leading-snug">{condition.prevalence}</div>
+                  </div>
+                  <div className="p-3 rounded-xl bg-gray-50">
+                    <div className="text-xs text-gray-500 mb-1">Category</div>
+                    <div className="font-semibold text-sm flex items-center gap-1.5" style={{ color: colors.badge }}>
+                      <span>{colors.icon}</span> {categoryLabel}
+                    </div>
+                  </div>
+                  {condition.icdCode && (
+                    <div className="p-3 rounded-xl bg-gray-50">
+                      <div className="text-xs text-gray-500 mb-1">ICD-10 Code</div>
+                      <div className="font-mono font-bold text-gray-900 text-sm">{condition.icdCode}</div>
+                    </div>
+                  )}
+                  <div className="p-3 rounded-xl bg-gray-50">
+                    <div className="text-xs text-gray-500 mb-1">Support Organizations</div>
+                    <div className="font-semibold text-gray-900 text-sm">{relatedListings.length > 0 ? `${relatedListings.length} found` : "Search directory"}</div>
+                  </div>
+                </div>
+
+                {/* CTA Buttons */}
+                <div className="mt-5 space-y-2">
+                  <Link href="/directory" className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-white text-sm font-semibold transition-all hover:opacity-90" style={{ backgroundColor: colors.badge }}>
+                    <Users className="h-4 w-4" /> Find Support Near You
+                  </Link>
+                  <Link href="/list-your-practice" className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border text-sm font-semibold transition-all hover:bg-gray-50" style={{ borderColor: colors.border, color: colors.text }}>
+                    <Pill className="h-4 w-4" /> List Your Practice
+                  </Link>
+                </div>
+              </div>
+
+              {/* Crisis Support */}
+              <div className="rounded-2xl p-5 border" style={{ backgroundColor: "oklch(0.98 0.02 10)", borderColor: "oklch(0.90 0.05 10)" }}>
+                <h3 className="font-bold text-gray-900 mb-2 flex items-center gap-2">
+                  <Phone className="h-4 w-4 text-red-500" />
+                  Crisis Support
+                </h3>
+                <p className="text-sm text-gray-600 mb-3">If you or someone you know is in crisis, please reach out immediately.</p>
+                <a href="tel:988" className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-white font-bold text-sm mb-2" style={{ backgroundColor: "oklch(0.55 0.20 25)" }}>
+                  📞 Call 988 (USA/Canada)
+                </a>
+                <a href="tel:116123" className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-white font-bold text-sm mb-2" style={{ backgroundColor: "oklch(0.45 0.15 25)" }}>
+                  📞 116 123 (UK Samaritans)
+                </a>
+                <Link href="/crisis" className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border border-gray-200 text-gray-700 font-semibold text-sm hover:bg-gray-50 transition-colors">
+                  All International Crisis Lines →
+                </Link>
+              </div>
+
+              {/* More in this Category */}
+              {siblingConditions.length > 0 && (
+                <div className="bg-white rounded-2xl border border-gray-100 p-5">
+                  <h3 className="font-bold text-gray-900 mb-4 text-sm flex items-center gap-2">
+                    <span>{colors.icon}</span>
+                    More {categoryLabel} Conditions
+                  </h3>
+                  <div className="space-y-2">
+                    {siblingConditions.map(c => (
+                      <Link
+                        key={c.slug}
+                        href={`/conditions/${c.slug}`}
+                        className="flex items-center justify-between p-2.5 rounded-lg hover:bg-gray-50 transition-colors group"
+                      >
+                        <span className="text-sm text-gray-700 group-hover:text-gray-900 font-medium">{c.name}</span>
+                        <ChevronRight className="h-3.5 w-3.5 text-gray-300 group-hover:text-gray-500 flex-shrink-0" />
+                      </Link>
+                    ))}
+                  </div>
+                  <Link href="/conditions" className="mt-3 flex items-center gap-1 text-xs font-semibold hover:underline" style={{ color: colors.badge }}>
+                    Browse all conditions →
+                  </Link>
+                </div>
+              )}
+
+              {/* Key Resources */}
+              {condition.resources.length > 0 && (
+                <div className="bg-white rounded-2xl border border-gray-100 p-5">
+                  <h3 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
+                    <BookMarked className="h-4 w-4" style={{ color: colors.badge }} />
+                    Key Resources
+                  </h3>
+                  <div className="space-y-3">
+                    {condition.resources.map(r => (
+                      <a
+                        key={r.name}
+                        href={r.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-between group"
+                      >
+                        <div>
+                          <div className="text-sm font-semibold text-gray-900 group-hover:text-teal-700 transition-colors">{r.name}</div>
+                          <div className="text-xs text-gray-400">
+                            {r.region === "USA" ? "🇺🇸" : r.region === "Canada" ? "🇨🇦" : r.region === "UK" ? "🇬🇧" : "🇪🇺"} {r.region}
+                          </div>
+                        </div>
+                        <ExternalLink className="h-3.5 w-3.5 text-gray-300 group-hover:text-teal-500 transition-colors" />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </main>
+
+      {/* Bottom CTA Banner */}
+      <div className="py-12 px-4" style={{ background: `linear-gradient(135deg, oklch(0.22 0.06 240) 0%, ${colors.badge} 100%)` }}>
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-2xl md:text-3xl font-bold text-white mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>
+            Find {condition.name} Support Near You
+          </h2>
+          <p className="text-white/80 mb-6 max-w-xl mx-auto">
+            Connect with verified professionals, organizations, and caregivers across the USA, Canada, UK, and Europe.
+          </p>
+          <div className="flex gap-3 justify-center flex-wrap">
+            <Link href="/directory" className="px-6 py-3 rounded-xl bg-white font-bold text-sm transition-all hover:shadow-lg" style={{ color: colors.badge }}>
+              Search Directory
+            </Link>
+            <Link href="/conditions" className="px-6 py-3 rounded-xl border-2 border-white/40 text-white font-bold text-sm hover:bg-white/10 transition-all">
+              ← Back to All Conditions
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      <Footer />
+    </div>
   );
 }

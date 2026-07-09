@@ -1,13 +1,13 @@
-/* AbilityHub Conditions A–Z Page
+/* AbilityHub — Conditions A–Z Index Page
    Design: Grounded Warmth — Playfair Display + DM Sans, teal/orange palette
-   Displays all 117 conditions from conditions.ts, grouped by category with anchor links
+   Superior editorial layout: A–Z index bar, category stats, rich condition cards,
+   live search, category filters, prevalence badges, ICD-10 codes
 */
-import PageLayout from "@/components/PageLayout";
+import { useState, useEffect, useRef } from "react";
 import { Link } from "wouter";
-import { useState, useEffect } from "react";
 import {
   Brain, Heart, Dna, Eye, BookOpen, Zap, Activity,
-  ArrowRight, Search, X, ChevronRight
+  Search, X, ChevronRight
 } from "lucide-react";
 import {
   conditions,
@@ -15,6 +15,25 @@ import {
   CATEGORY_LABELS,
   type Condition
 } from "@/data/conditions";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+
+function ConditionsSEO() {
+  useEffect(() => {
+    document.title = "Conditions A–Z — 118+ Disabilities & Special Needs | AbilityHub";
+    const setMeta = (name: string, content: string, prop = false) => {
+      const attr = prop ? "property" : "name";
+      let el = document.querySelector(`meta[${attr}="${name}"]`);
+      if (!el) { el = document.createElement("meta"); el.setAttribute(attr, name); document.head.appendChild(el); }
+      el.setAttribute("content", content);
+    };
+    setMeta("description", "Browse 118+ disabilities, special needs, and health conditions A–Z. Find symptoms, diagnosis, treatments, and support organizations across USA, Canada, UK, and Europe.");
+    setMeta("og:title", "Conditions A–Z | AbilityHub", true);
+    setMeta("og:description", "Browse 118+ conditions with symptoms, diagnosis, treatment options, and regional support resources.", true);
+    return () => { document.title = "AbilityHub — Global Disability & Special Needs Support"; };
+  }, []);
+  return null;
+}
 
 const CATEGORY_META: Record<Condition["category"], {
   icon: React.ReactNode;
@@ -24,130 +43,22 @@ const CATEGORY_META: Record<Condition["category"], {
   description: string;
   emoji: string;
 }> = {
-  neurological: {
-    icon: <Brain className="h-5 w-5" />,
-    color: "oklch(0.45 0.18 260)",
-    bg: "oklch(0.97 0.02 260)",
-    border: "oklch(0.88 0.06 260)",
-    description: "Conditions affecting the brain, spinal cord, and nervous system.",
-    emoji: "🧠"
-  },
-  developmental: {
-    icon: <Zap className="h-5 w-5" />,
-    color: "oklch(0.48 0.12 192)",
-    bg: "oklch(0.97 0.02 192)",
-    border: "oklch(0.88 0.06 192)",
-    description: "Conditions that affect development, learning, and daily functioning.",
-    emoji: "⚡"
-  },
-  physical: {
-    icon: <Activity className="h-5 w-5" />,
-    color: "oklch(0.52 0.14 145)",
-    bg: "oklch(0.97 0.02 145)",
-    border: "oklch(0.88 0.06 145)",
-    description: "Conditions affecting mobility, strength, and physical function.",
-    emoji: "🏃"
-  },
-  sensory: {
-    icon: <Eye className="h-5 w-5" />,
-    color: "oklch(0.55 0.16 55)",
-    bg: "oklch(0.97 0.02 55)",
-    border: "oklch(0.88 0.06 55)",
-    description: "Conditions affecting vision, hearing, and sensory processing.",
-    emoji: "👁️"
-  },
-  "mental-health": {
-    icon: <Heart className="h-5 w-5" />,
-    color: "oklch(0.52 0.18 350)",
-    bg: "oklch(0.97 0.02 350)",
-    border: "oklch(0.88 0.06 350)",
-    description: "Mental health conditions, mood disorders, and psychological wellbeing.",
-    emoji: "💙"
-  },
-  genetic: {
-    icon: <Dna className="h-5 w-5" />,
-    color: "oklch(0.50 0.16 300)",
-    bg: "oklch(0.97 0.02 300)",
-    border: "oklch(0.88 0.06 300)",
-    description: "Genetic, chromosomal, and inherited conditions.",
-    emoji: "🧬"
-  },
-  learning: {
-    icon: <BookOpen className="h-5 w-5" />,
-    color: "oklch(0.55 0.16 75)",
-    bg: "oklch(0.97 0.02 75)",
-    border: "oklch(0.88 0.06 75)",
-    description: "Learning differences, dyslexia, dyscalculia, and related conditions.",
-    emoji: "📚"
-  }
+  neurological: { icon: <Brain className="h-5 w-5" />, color: "oklch(0.45 0.18 260)", bg: "oklch(0.97 0.02 260)", border: "oklch(0.88 0.06 260)", description: "Conditions affecting the brain, spinal cord, and nervous system.", emoji: "🧠" },
+  developmental: { icon: <Zap className="h-5 w-5" />, color: "oklch(0.48 0.12 192)", bg: "oklch(0.97 0.02 192)", border: "oklch(0.88 0.06 192)", description: "Conditions that affect development, learning, and daily functioning.", emoji: "🌱" },
+  physical: { icon: <Activity className="h-5 w-5" />, color: "oklch(0.45 0.14 140)", bg: "oklch(0.97 0.02 140)", border: "oklch(0.88 0.06 140)", description: "Conditions affecting the body's physical structure and mobility.", emoji: "💪" },
+  sensory: { icon: <Eye className="h-5 w-5" />, color: "oklch(0.50 0.16 55)", bg: "oklch(0.97 0.02 55)", border: "oklch(0.88 0.06 55)", description: "Conditions affecting sight, hearing, and sensory processing.", emoji: "👁" },
+  "mental-health": { icon: <Heart className="h-5 w-5" />, color: "oklch(0.48 0.16 310)", bg: "oklch(0.97 0.02 310)", border: "oklch(0.88 0.06 310)", description: "Mental health conditions affecting mood, thinking, and behavior.", emoji: "💙" },
+  genetic: { icon: <Dna className="h-5 w-5" />, color: "oklch(0.50 0.18 25)", bg: "oklch(0.97 0.02 25)", border: "oklch(0.88 0.06 25)", description: "Conditions caused by chromosomal or genetic variations.", emoji: "🧬" },
+  learning: { icon: <BookOpen className="h-5 w-5" />, color: "oklch(0.50 0.16 80)", bg: "oklch(0.97 0.02 80)", border: "oklch(0.88 0.06 80)", description: "Conditions affecting how people learn, read, write, and process information.", emoji: "📚" }
 };
 
-function ConditionCard({ condition }: { condition: Condition }) {
-  const meta = CATEGORY_META[condition.category];
-  return (
-    <Link href={`/conditions/${condition.slug}`}>
-      <div
-        className="group p-5 rounded-xl border bg-white hover:shadow-md transition-all duration-200 cursor-pointer h-full flex flex-col"
-        style={{ borderColor: meta.border }}
-      >
-        <div className="flex items-center gap-2 mb-3 flex-wrap">
-          <span
-            className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full"
-            style={{ backgroundColor: meta.bg, color: meta.color }}
-          >
-            {meta.icon}
-            {CATEGORY_LABELS[condition.category]}
-          </span>
-          {condition.prevalence && (
-            <span className="text-xs text-gray-400 truncate max-w-[120px]">{condition.prevalence}</span>
-          )}
-        </div>
-
-        <h3
-          className="font-bold text-base leading-tight mb-2"
-          style={{ fontFamily: "'Playfair Display', serif", color: meta.color }}
-        >
-          {condition.name}
-        </h3>
-
-        {condition.alsoKnownAs && condition.alsoKnownAs.length > 0 && (
-          <p className="text-xs text-gray-400 mb-2 italic">
-            Also: {condition.alsoKnownAs.slice(0, 3).join(", ")}
-          </p>
-        )}
-
-        <p className="text-sm text-gray-600 leading-relaxed flex-1 line-clamp-3 mb-4">
-          {condition.overview}
-        </p>
-
-        {condition.symptoms && condition.symptoms.length > 0 && (
-          <div className="flex flex-wrap gap-1 mb-4">
-            {condition.symptoms.slice(0, 2).map((s, i) => (
-              <span
-                key={i}
-                className="text-xs px-2 py-0.5 rounded-full"
-                style={{ backgroundColor: meta.bg, color: meta.color }}
-              >
-                {s.length > 35 ? s.slice(0, 35) + "…" : s}
-              </span>
-            ))}
-          </div>
-        )}
-
-        <div
-          className="flex items-center gap-1 text-xs font-semibold mt-auto pt-3 border-t"
-          style={{ color: meta.color, borderColor: meta.border }}
-        >
-          Learn more <ArrowRight className="h-3 w-3 group-hover:translate-x-1 transition-transform" />
-        </div>
-      </div>
-    </Link>
-  );
-}
+const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
 export default function ConditionsPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<Condition["category"] | "all">("all");
+  const [activeLetter, setActiveLetter] = useState<string | null>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const hash = window.location.hash.replace("#", "");
@@ -161,212 +72,284 @@ export default function ConditionsPage() {
     }
   }, []);
 
-  const filteredConditions = conditions.filter(c => {
-    const matchCat = activeCategory === "all" || c.category === activeCategory;
-    const q = searchQuery.toLowerCase();
-    const matchSearch = !q ||
-      c.name.toLowerCase().includes(q) ||
-      c.overview.toLowerCase().includes(q) ||
-      (c.alsoKnownAs ?? []).some(a => a.toLowerCase().includes(q)) ||
-      c.symptoms.some(s => s.toLowerCase().includes(q));
-    return matchCat && matchSearch;
+  const letterMap = ALPHABET.reduce<Record<string, boolean>>((acc, letter) => {
+    acc[letter] = conditions.some(c => c.name.toUpperCase().startsWith(letter));
+    return acc;
+  }, {});
+
+  const filtered = conditions.filter(c => {
+    const matchSearch = !searchQuery ||
+      c.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (c.alsoKnownAs ?? []).some(a => a.toLowerCase().includes(searchQuery.toLowerCase())) ||
+      c.overview.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchCategory = activeCategory === "all" || c.category === activeCategory;
+    const matchLetter = !activeLetter || c.name.toUpperCase().startsWith(activeLetter);
+    return matchSearch && matchCategory && matchLetter;
   });
 
-  const groupedByCategory = CONDITION_CATEGORIES.map(cat => ({
-    cat,
-    items: filteredConditions.filter(c => c.category === cat)
-  })).filter(g => g.items.length > 0);
+  const groupedByCategory = CONDITION_CATEGORIES.reduce<Record<string, Condition[]>>((acc, cat) => {
+    const catConditions = filtered.filter(c => c.category === cat).sort((a, b) => a.name.localeCompare(b.name));
+    if (catConditions.length > 0) acc[cat] = catConditions;
+    return acc;
+  }, {});
+
+  const totalConditions = conditions.length;
+  const categoryCounts = CONDITION_CATEGORIES.reduce<Record<string, number>>((acc, cat) => {
+    acc[cat] = conditions.filter(c => c.category === cat).length;
+    return acc;
+  }, {});
+
+  const clearFilters = () => { setSearchQuery(""); setActiveCategory("all"); setActiveLetter(null); };
+  const hasFilters = searchQuery || activeCategory !== "all" || activeLetter;
 
   return (
-    <PageLayout
-      title="Conditions A–Z"
-      subtitle={`Comprehensive guides for ${conditions.length}+ disabilities and special needs conditions — symptoms, causes, treatments, and support resources across the USA, Canada, UK, and Europe.`}
-      heroImage="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=1200&q=80"
-      heroColor="oklch(0.55 0.15 260)"
-      badge={`${conditions.length} Conditions Covered`}
-      breadcrumb={[{ label: "Conditions", href: "/conditions" }]}
-    >
-      <div className="py-10">
-        <div className="container">
+    <div className="min-h-screen flex flex-col bg-gray-50">
+      <ConditionsSEO />
+      <Header />
 
-          {/* Sticky search + category filter */}
-          <div className="sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b border-gray-100 -mx-4 px-4 py-4 mb-8 shadow-sm">
-            <div className="flex flex-col gap-3 max-w-5xl">
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={e => setSearchQuery(e.target.value)}
-                  placeholder={`Search ${conditions.length} conditions — name, symptom, or keyword…`}
-                  className="w-full pl-10 pr-10 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400 bg-white shadow-sm"
-                />
-                {searchQuery && (
-                  <button onClick={() => setSearchQuery("")} className="absolute right-3 top-1/2 -translate-y-1/2">
-                    <X className="h-4 w-4 text-gray-400 hover:text-gray-600" />
-                  </button>
-                )}
-              </div>
-              <div className="flex gap-2 flex-wrap">
-                <button
-                  onClick={() => setActiveCategory("all")}
-                  className={`text-xs font-semibold px-3 py-1.5 rounded-full border transition-all ${
-                    activeCategory === "all"
-                      ? "bg-gray-900 text-white border-gray-900"
-                      : "border-gray-200 text-gray-600 hover:border-gray-400 bg-white"
-                  }`}
-                >
-                  All ({conditions.length})
-                </button>
-                {CONDITION_CATEGORIES.map(cat => {
-                  const meta = CATEGORY_META[cat];
-                  const count = conditions.filter(c => c.category === cat).length;
-                  return (
-                    <button
-                      key={cat}
-                      onClick={() => setActiveCategory(cat === activeCategory ? "all" : cat)}
-                      className="text-xs font-semibold px-3 py-1.5 rounded-full border transition-all"
-                      style={
-                        activeCategory === cat
-                          ? { backgroundColor: meta.color, color: "white", borderColor: meta.color }
-                          : { backgroundColor: meta.bg, color: meta.color, borderColor: meta.border }
-                      }
-                    >
-                      {meta.emoji} {CATEGORY_LABELS[cat]} ({count})
-                    </button>
-                  );
-                })}
-              </div>
+      {/* Hero */}
+      <div className="relative overflow-hidden" style={{ background: "linear-gradient(135deg, oklch(0.22 0.06 240) 0%, oklch(0.35 0.12 192) 100%)" }}>
+        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")" }} />
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+          <nav className="flex items-center gap-2 text-sm text-white/60 mb-5">
+            <Link href="/" className="hover:text-white transition-colors">Home</Link>
+            <ChevronRight className="h-3.5 w-3.5" />
+            <span className="text-white">Conditions A–Z</span>
+          </nav>
+          <div className="flex flex-col md:flex-row md:items-end gap-8">
+            <div className="flex-1">
+              <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 leading-tight" style={{ fontFamily: "'Playfair Display', serif" }}>
+                Conditions A–Z
+              </h1>
+              <p className="text-white/80 text-lg max-w-xl leading-relaxed">
+                Comprehensive information on {totalConditions}+ disabilities and special needs — symptoms, diagnosis, treatment options, and support organizations across four countries.
+              </p>
+            </div>
+            <div className="grid grid-cols-3 gap-3 flex-shrink-0">
+              {[{ value: `${totalConditions}+`, label: "Conditions" }, { value: "7", label: "Categories" }, { value: "4", label: "Countries" }].map(s => (
+                <div key={s.label} className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-4 text-center">
+                  <div className="text-2xl font-bold text-white">{s.value}</div>
+                  <div className="text-white/60 text-xs mt-0.5">{s.label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Sticky Search + Filter Bar */}
+      <div className="sticky top-0 z-30 bg-white border-b border-gray-200 shadow-sm">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+          <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
+            <div className="relative flex-1 max-w-md">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+              <input
+                ref={searchRef}
+                type="text"
+                placeholder="Search conditions, symptoms, or aliases..."
+                value={searchQuery}
+                onChange={e => { setSearchQuery(e.target.value); setActiveLetter(null); }}
+                className="w-full pl-9 pr-8 py-2.5 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-400 bg-gray-50"
+              />
               {searchQuery && (
-                <p className="text-xs text-gray-500">
-                  {filteredConditions.length} result{filteredConditions.length !== 1 ? "s" : ""} for &ldquo;{searchQuery}&rdquo;
-                </p>
+                <button onClick={() => setSearchQuery("")} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              )}
+            </div>
+            <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-hide pb-0.5">
+              <button onClick={() => setActiveCategory("all")} className={`flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${activeCategory === "all" ? "text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`} style={activeCategory === "all" ? { backgroundColor: "oklch(0.22 0.06 240)" } : {}}>
+                All ({totalConditions})
+              </button>
+              {CONDITION_CATEGORIES.map(cat => {
+                const meta = CATEGORY_META[cat];
+                return (
+                  <button key={cat} onClick={() => { setActiveCategory(cat); setActiveLetter(null); }} className={`flex-shrink-0 flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${activeCategory === cat ? "text-white" : "text-gray-600 hover:bg-gray-100"}`} style={activeCategory === cat ? { backgroundColor: meta.color } : { backgroundColor: "oklch(0.96 0.002 286)" }}>
+                    <span>{meta.emoji}</span>
+                    {CATEGORY_LABELS[cat]} ({categoryCounts[cat]})
+                  </button>
+                );
+              })}
+              {hasFilters && (
+                <button onClick={clearFilters} className="flex-shrink-0 flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-red-50 text-red-600 hover:bg-red-100 transition-all">
+                  <X className="h-3 w-3" /> Clear
+                </button>
               )}
             </div>
           </div>
+        </div>
+      </div>
 
-          {/* No results */}
-          {filteredConditions.length === 0 && (
-            <div className="text-center py-20">
-              <Brain className="h-12 w-12 text-gray-200 mx-auto mb-4" />
-              <h3 className="text-lg font-semibold text-gray-700 mb-2">No conditions found</h3>
-              <p className="text-gray-500 text-sm mb-4">Try a different search term or clear the filter.</p>
-              <button
-                onClick={() => { setSearchQuery(""); setActiveCategory("all"); }}
-                className="text-sm text-teal-600 hover:underline"
-              >Clear filters</button>
+      <main className="flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+
+        {/* A–Z Index Bar */}
+        {!searchQuery && activeCategory === "all" && (
+          <div className="bg-white rounded-2xl border border-gray-100 p-5 mb-8 shadow-sm">
+            <div className="flex items-center gap-2 mb-3">
+              <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">Jump to letter</span>
+              {activeLetter && (
+                <button onClick={() => setActiveLetter(null)} className="text-xs text-teal-600 font-semibold hover:underline ml-auto">
+                  Show all →
+                </button>
+              )}
             </div>
-          )}
-
-          {/* Category sections */}
-          {groupedByCategory.map(({ cat, items }) => {
-            const meta = CATEGORY_META[cat];
-            return (
-              <section key={cat} id={cat} className="mb-14 scroll-mt-32">
-                <div
-                  className="flex items-center gap-4 mb-6 p-5 rounded-2xl"
-                  style={{ backgroundColor: meta.bg, borderLeft: `4px solid ${meta.color}` }}
+            <div className="flex flex-wrap gap-1.5">
+              {ALPHABET.map(letter => (
+                <button
+                  key={letter}
+                  onClick={() => setActiveLetter(activeLetter === letter ? null : letter)}
+                  disabled={!letterMap[letter]}
+                  className={`w-9 h-9 rounded-xl text-sm font-bold transition-all ${
+                    activeLetter === letter ? "text-white shadow-sm" :
+                    letterMap[letter] ? "bg-gray-100 text-gray-700 hover:bg-teal-50 hover:text-teal-700" :
+                    "bg-gray-50 text-gray-300 cursor-not-allowed"
+                  }`}
+                  style={activeLetter === letter ? { backgroundColor: "oklch(0.48 0.12 192)" } : {}}
                 >
-                  <div
-                    className="flex-shrink-0 w-10 h-10 rounded-xl flex items-center justify-center text-white"
-                    style={{ backgroundColor: meta.color }}
-                  >
+                  {letter}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Category Overview Cards (when no filters) */}
+        {!hasFilters && (
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 mb-10">
+            {CONDITION_CATEGORIES.map(cat => {
+              const meta = CATEGORY_META[cat];
+              return (
+                <button key={cat} onClick={() => setActiveCategory(cat)} className="flex flex-col items-center gap-2 p-4 rounded-2xl border-2 hover:shadow-md transition-all text-center" style={{ backgroundColor: meta.bg, borderColor: meta.border }}>
+                  <span className="text-2xl">{meta.emoji}</span>
+                  <div className="font-bold text-xs leading-tight" style={{ color: meta.color }}>{CATEGORY_LABELS[cat]}</div>
+                  <div className="text-2xl font-bold" style={{ color: meta.color }}>{categoryCounts[cat]}</div>
+                  <div className="text-xs text-gray-500">conditions</div>
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {/* Results count when filtering */}
+        {hasFilters && (
+          <div className="mb-6">
+            <p className="text-sm text-gray-600">
+              Showing <strong>{filtered.length}</strong> of {totalConditions} conditions
+              {searchQuery && <> matching "<em>{searchQuery}</em>"</>}
+              {activeCategory !== "all" && <> in <em>{CATEGORY_LABELS[activeCategory]}</em></>}
+              {activeLetter && <> starting with <em>{activeLetter}</em></>}
+            </p>
+          </div>
+        )}
+
+        {/* No results */}
+        {filtered.length === 0 && (
+          <div className="text-center py-20">
+            <Search className="h-12 w-12 mx-auto mb-4 text-gray-300" />
+            <h3 className="text-lg font-bold text-gray-700 mb-2">No conditions found</h3>
+            <p className="text-gray-500 mb-4">Try a different search term or clear the filters.</p>
+            <button onClick={clearFilters} className="px-5 py-2.5 rounded-xl text-white font-semibold text-sm" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
+              Clear Filters
+            </button>
+          </div>
+        )}
+
+        {/* Condition Cards — grouped by category */}
+        <div className="space-y-12">
+          {Object.entries(groupedByCategory).map(([cat, catConditions]) => {
+            const category = cat as Condition["category"];
+            const meta = CATEGORY_META[category];
+
+            const byLetter = catConditions.reduce<Record<string, Condition[]>>((acc, c) => {
+              const letter = c.name[0].toUpperCase();
+              if (!acc[letter]) acc[letter] = [];
+              acc[letter].push(c);
+              return acc;
+            }, {});
+
+            return (
+              <section key={cat} id={cat} className="scroll-mt-24">
+                <div className="flex items-center gap-4 mb-6">
+                  <div className="w-10 h-10 rounded-xl flex items-center justify-center text-white flex-shrink-0" style={{ backgroundColor: meta.color }}>
                     {meta.icon}
                   </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-3 flex-wrap">
-                      <h2
-                        className="text-2xl font-bold"
-                        style={{ fontFamily: "'Playfair Display', serif", color: meta.color }}
-                      >
-                        {meta.emoji} {CATEGORY_LABELS[cat]} Conditions
-                      </h2>
-                      <span
-                        className="text-xs font-bold px-2.5 py-1 rounded-full text-white"
-                        style={{ backgroundColor: meta.color }}
-                      >
-                        {items.length} conditions
-                      </span>
-                    </div>
-                    <p className="text-sm mt-1" style={{ color: meta.color }}>
-                      {meta.description}
-                    </p>
+                  <div className="flex-1">
+                    <h2 className="text-xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>
+                      {CATEGORY_LABELS[category]}
+                      <span className="ml-2 text-sm font-normal text-gray-400">({catConditions.length} conditions)</span>
+                    </h2>
+                    <p className="text-sm text-gray-500">{meta.description}</p>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-                  {items.map(condition => (
-                    <ConditionCard key={condition.slug} condition={condition} />
-                  ))}
-                </div>
+                {Object.entries(byLetter).sort(([a], [b]) => a.localeCompare(b)).map(([letter, letterConditions]) => (
+                  <div key={letter} id={`letter-${letter}`} className="mb-6">
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold text-white flex-shrink-0" style={{ backgroundColor: meta.color }}>
+                        {letter}
+                      </div>
+                      <div className="flex-1 h-px bg-gray-100" />
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                      {letterConditions.map(condition => (
+                        <Link key={condition.slug} href={`/conditions/${condition.slug}`} className="group flex flex-col bg-white rounded-xl border border-gray-100 p-4 hover:shadow-md hover:border-gray-200 transition-all">
+                          <div className="flex items-start justify-between gap-2 mb-2">
+                            <h3 className="font-bold text-gray-900 text-sm leading-tight group-hover:text-gray-700 transition-colors">
+                              {condition.name}
+                            </h3>
+                            <ChevronRight className="h-4 w-4 text-gray-300 group-hover:text-gray-500 flex-shrink-0 mt-0.5 transition-colors" />
+                          </div>
+                          {condition.alsoKnownAs && condition.alsoKnownAs.length > 0 && (
+                            <p className="text-xs text-gray-400 mb-2 truncate">{condition.alsoKnownAs.slice(0, 2).join(" · ")}</p>
+                          )}
+                          <p className="text-xs text-gray-600 leading-relaxed line-clamp-2 flex-1 mb-3">
+                            {condition.overview.slice(0, 120)}…
+                          </p>
+                          <div className="flex items-center justify-between gap-2 mt-auto pt-2 border-t border-gray-50">
+                            <span className="text-xs text-gray-400 truncate flex-1">{condition.prevalence}</span>
+                            {condition.icdCode && (
+                              <span className="text-xs font-mono font-semibold px-1.5 py-0.5 rounded flex-shrink-0" style={{ backgroundColor: meta.bg, color: meta.color }}>
+                                {condition.icdCode}
+                              </span>
+                            )}
+                          </div>
+                          <div className="flex flex-wrap gap-1 mt-2">
+                            {condition.symptoms.slice(0, 2).map(s => (
+                              <span key={s} className="text-xs px-2 py-0.5 rounded-full truncate max-w-[140px]" style={{ backgroundColor: meta.bg, color: meta.color }}>
+                                {s.length > 28 ? s.slice(0, 28) + "…" : s}
+                              </span>
+                            ))}
+                          </div>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                ))}
               </section>
             );
           })}
-
-          {/* Jump nav */}
-          {activeCategory === "all" && !searchQuery && (
-            <div className="mt-8 p-6 bg-gray-50 rounded-2xl border border-gray-100">
-              <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">
-                Jump to Category
-              </h3>
-              <div className="flex flex-wrap gap-3">
-                {CONDITION_CATEGORIES.map(cat => {
-                  const meta = CATEGORY_META[cat];
-                  const count = conditions.filter(c => c.category === cat).length;
-                  return (
-                    <a
-                      key={cat}
-                      href={`#${cat}`}
-                      onClick={e => {
-                        e.preventDefault();
-                        document.getElementById(cat)?.scrollIntoView({ behavior: "smooth", block: "start" });
-                      }}
-                      className="flex items-center gap-2 px-4 py-2.5 rounded-xl border font-medium text-sm transition-all hover:-translate-y-0.5 hover:shadow-sm"
-                      style={{ backgroundColor: meta.bg, color: meta.color, borderColor: meta.border }}
-                    >
-                      {meta.emoji} {CATEGORY_LABELS[cat]}
-                      <span className="text-xs opacity-70">({count})</span>
-                      <ChevronRight className="h-3.5 w-3.5 opacity-50" />
-                    </a>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-
-          {/* CTA */}
-          <div
-            className="mt-14 p-8 rounded-2xl text-center text-white"
-            style={{ background: "linear-gradient(135deg, oklch(0.48 0.12 192) 0%, oklch(0.45 0.18 260) 100%)" }}
-          >
-            <h3
-              className="text-2xl font-bold mb-3"
-              style={{ fontFamily: "'Playfair Display', serif" }}
-            >
-              Can&rsquo;t find what you&rsquo;re looking for?
-            </h3>
-            <p className="text-white/85 mb-6 max-w-lg mx-auto">
-              Our directory connects you with verified professionals and organizations specializing in any condition — across the USA, Canada, UK, and Europe.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Link
-                href="/directory"
-                className="px-6 py-3 rounded-xl bg-white font-semibold text-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
-                style={{ color: "oklch(0.48 0.12 192)" }}
-              >
-                Search the Directory
-              </Link>
-              <Link
-                href="/contact"
-                className="px-6 py-3 rounded-xl border-2 border-white text-white font-semibold text-sm hover:bg-white/10 transition-all"
-              >
-                Contact Us
-              </Link>
-            </div>
-          </div>
-
         </div>
-      </div>
-    </PageLayout>
+
+        {/* Bottom CTA */}
+        <div className="mt-16 rounded-2xl p-8 text-center" style={{ background: "linear-gradient(135deg, oklch(0.22 0.06 240) 0%, oklch(0.35 0.12 192) 100%)" }}>
+          <h2 className="text-2xl font-bold text-white mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>
+            Can't find what you're looking for?
+          </h2>
+          <p className="text-white/80 mb-6 max-w-lg mx-auto">
+            Search our directory of 29,000+ verified professionals and organizations across the USA, Canada, UK, and Europe.
+          </p>
+          <div className="flex gap-3 justify-center flex-wrap">
+            <Link href="/directory" className="px-6 py-3 rounded-xl bg-white font-bold text-sm hover:shadow-lg transition-all" style={{ color: "oklch(0.35 0.12 192)" }}>
+              Search Directory
+            </Link>
+            <Link href="/crisis" className="px-6 py-3 rounded-xl border-2 border-white/40 text-white font-bold text-sm hover:bg-white/10 transition-all">
+              Crisis Support
+            </Link>
+          </div>
+        </div>
+      </main>
+
+      <Footer />
+    </div>
   );
 }
