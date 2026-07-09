@@ -78,3 +78,6 @@
 - [x] Clear Filter button next to distance slider to reset radius and zoom back out
 - [x] Zoom and rotate controls in the image cropping modal
 - [x] Clear X icon inside the address autocomplete input to reset manual location search
+
+## Sprint: Caregivers Full Build (Jul 2026)
+- [x] Caregivers page — full rebuild with 8 real sections: Who We Serve (6 caregiver types), Resource Guides (6 cards), Respite Care Options (6 types with examples), Support Groups & Organizations (6 real orgs with links), Financial Assistance (6 programs by country), Self-Care Strategies (6 cards), Crisis Resources (phone links), Find Support directory links, CTA section
