@@ -366,7 +366,13 @@ export default function DirectoryPage() {
                 </div>
               </div>
             }>
-              <DirectoryMap listings={filtered} activeRegion={activeRegion} onUserLocation={handleUserLocation} />
+              <DirectoryMap
+                listings={filtered}
+                activeRegion={activeRegion}
+                onUserLocation={handleUserLocation}
+                radiusKm={radiusKm}
+                userLocation={userLocation}
+              />
             </Suspense>
           </div>
         )}

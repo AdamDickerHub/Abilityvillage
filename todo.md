@@ -68,3 +68,8 @@
 - [x] Remove Image button next to preview thumbnail on List Your Practice form
 - [x] Distance radius filter slider on Directory list view (e.g. within 10 miles)
 - [x] Clear error message and manual address search fallback when user denies location access
+
+## Sprint: Map, Autocomplete & Crop (Jul 2026)
+- [x] Auto-zoom map to fit all filtered listings when radius slider changes
+- [x] Google Places autocomplete on the manual address search fallback input
+- [x] Image cropping tool on the List Your Practice upload field

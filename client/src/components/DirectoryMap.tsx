@@ -24,6 +24,10 @@ interface DirectoryMapProps {
   activeRegion: string;
   /** Called when the user's geolocation is resolved, with lat/lng in decimal degrees */
   onUserLocation?: (lat: number, lng: number) => void;
+  /** Current radius filter in km — when set, map fits to this circle */
+  radiusKm?: number | null;
+  /** User's resolved position — used to draw the radius circle */
+  userLocation?: { lat: number; lng: number } | null;
 }
 
 interface GeoCache {
@@ -36,7 +40,7 @@ interface GeoCache {
 const geoCache: GeoCache = {};
 (window as any).__abilityHubGeoCache = geoCache;
 
-export default function DirectoryMap({ listings, activeRegion, onUserLocation }: DirectoryMapProps) {
+export default function DirectoryMap({ listings, activeRegion, onUserLocation, radiusKm, userLocation }: DirectoryMapProps) {
   const mapRef = useRef<google.maps.Map | null>(null);
   const markersRef = useRef<google.maps.marker.AdvancedMarkerElement[]>([]);
   const infoWindowRef = useRef<google.maps.InfoWindow | null>(null);
@@ -55,6 +59,9 @@ export default function DirectoryMap({ listings, activeRegion, onUserLocation }:
   const [addressQuery, setAddressQuery] = useState("");
   const [isGeocodingAddress, setIsGeocodingAddress] = useState(false);
   const userMarkerRef = useRef<google.maps.marker.AdvancedMarkerElement | null>(null);
+  const radiusCircleRef = useRef<google.maps.Circle | null>(null);
+  const addressInputRef = useRef<HTMLInputElement | null>(null);
+  const autocompleteRef = useRef<google.maps.places.Autocomplete | null>(null);
 
   // Clear all markers
   const clearMarkers = useCallback(() => {
@@ -228,7 +235,32 @@ export default function DirectoryMap({ listings, activeRegion, onUserLocation }:
 
     placeMarkers(map, listings);
 
-    // Fit bounds
+    // If a radius filter is active and we have a user position, fit to the circle
+    if (radiusKm != null && userLocation) {
+      // Draw / update the radius circle
+      if (radiusCircleRef.current) {
+        radiusCircleRef.current.setMap(null);
+      }
+      radiusCircleRef.current = new window.google.maps.Circle({
+        map,
+        center: userLocation,
+        radius: radiusKm * 1000, // metres
+        strokeColor: "oklch(0.48 0.12 192)",
+        strokeOpacity: 0.6,
+        strokeWeight: 2,
+        fillColor: "oklch(0.48 0.12 192)",
+        fillOpacity: 0.07,
+      });
+      // Fit the map to the circle bounds
+      map.fitBounds(radiusCircleRef.current.getBounds()!, { top: 60, right: 40, bottom: 40, left: 40 });
+      return;
+    }
+
+    // No radius — remove any existing circle and fit to visible markers
+    if (radiusCircleRef.current) {
+      radiusCircleRef.current.setMap(null);
+      radiusCircleRef.current = null;
+    }
     const bounds = new window.google.maps.LatLngBounds();
     let hasPoints = false;
     listings.forEach(l => {
@@ -238,7 +270,7 @@ export default function DirectoryMap({ listings, activeRegion, onUserLocation }:
     if (hasPoints) {
       map.fitBounds(bounds, { top: 60, right: 40, bottom: 40, left: 40 });
     }
-  }, [listings, placeMarkers]);
+  }, [listings, placeMarkers, radiusKm, userLocation]);
 
   // Handle "Use My Location" button
   const handleUseMyLocation = useCallback(() => {
@@ -318,6 +350,42 @@ export default function DirectoryMap({ listings, activeRegion, onUserLocation }:
       { timeout: 10_000, maximumAge: 60_000 },
     );
   }, []);
+
+  // Wire up Google Places Autocomplete on the address input once the map (and google SDK) is ready
+  const initAutocomplete = useCallback((inputEl: HTMLInputElement) => {
+    if (!window.google?.maps?.places?.Autocomplete) return;
+    if (autocompleteRef.current) return; // already initialized
+    const ac = new window.google.maps.places.Autocomplete(inputEl, {
+      types: ["geocode"],
+      fields: ["geometry", "formatted_address"],
+    });
+    autocompleteRef.current = ac;
+    ac.addListener("place_changed", () => {
+      const place = ac.getPlace();
+      if (!place.geometry?.location || !mapRef.current) return;
+      const lat = place.geometry.location.lat();
+      const lng = place.geometry.location.lng();
+      mapRef.current.panTo({ lat, lng });
+      mapRef.current.setZoom(11);
+
+      // Remove previous user marker
+      if (userMarkerRef.current) userMarkerRef.current.map = null;
+      const pin = document.createElement("div");
+      pin.innerHTML = `<div style="width:20px;height:20px;border-radius:50%;background:oklch(0.72 0.15 55);border:3px solid white;box-shadow:0 2px 8px rgba(0,0,0,0.3)"></div>`;
+      userMarkerRef.current = new window.google.maps.marker.AdvancedMarkerElement({
+        map: mapRef.current,
+        position: { lat, lng },
+        content: pin,
+        title: place.formatted_address ?? "Searched location",
+        zIndex: 9999,
+      });
+
+      onUserLocation?.(lat, lng);
+      setAddressQuery(place.formatted_address ?? "");
+      setLocationError(null);
+      setLocationDenied(false);
+    });
+  }, [onUserLocation]);
 
   // Geocode a manually entered address and pan the map to it
   const handleAddressSearch = useCallback((e: React.FormEvent) => {
@@ -467,6 +535,13 @@ export default function DirectoryMap({ listings, activeRegion, onUserLocation }:
               <p className="text-xs font-semibold text-gray-600 mb-1.5">Search by address instead</p>
               <div className="flex gap-1.5">
                 <input
+                  ref={el => {
+                    addressInputRef.current = el;
+                    // Wire autocomplete as soon as the input mounts and Google Maps is ready
+                    if (el && window.google?.maps?.places?.Autocomplete) {
+                      initAutocomplete(el);
+                    }
+                  }}
                   type="text"
                   value={addressQuery}
                   onChange={e => setAddressQuery(e.target.value)}
@@ -483,6 +558,7 @@ export default function DirectoryMap({ listings, activeRegion, onUserLocation }:
                   {isGeocodingAddress ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : "Go"}
                 </button>
               </div>
+              <p className="text-xs text-gray-400 mt-1.5">Suggestions will appear as you type</p>
             </form>
           )}
 

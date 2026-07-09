@@ -4,7 +4,10 @@
  * Teal primary, warm orange accent, cream bg
  * Multi-step form wired to trpc.practice.submit backend
  */
-import { useState } from "react";
+import { useState, useRef, useCallback } from "react";
+import ReactCrop, { type Crop, type PixelCrop, centerCrop, makeAspectCrop } from "react-image-crop";
+import "react-image-crop/dist/ReactCrop.css";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -119,6 +122,26 @@ export default function ListYourPractice() {
   const [imageKey, setImageKey] = useState<string | null>(null);
   const [imageError, setImageError] = useState<string | null>(null);
 
+  // Image crop state
+  const [cropModalOpen, setCropModalOpen] = useState(false);
+  const [rawImageSrc, setRawImageSrc] = useState<string | null>(null);
+  const [rawFileName, setRawFileName] = useState<string>("");
+  const [rawMimeType, setRawMimeType] = useState<string>("image/jpeg");
+  const [crop, setCrop] = useState<Crop>();
+  const [completedCrop, setCompletedCrop] = useState<PixelCrop | null>(null);
+  const imgRef = useRef<HTMLImageElement | null>(null);
+
+  const onImageLoad = useCallback((e: React.SyntheticEvent<HTMLImageElement>) => {
+    const { naturalWidth: width, naturalHeight: height } = e.currentTarget;
+    // Default to a centered 1:1 square crop
+    const c = centerCrop(
+      makeAspectCrop({ unit: "%", width: 80 }, 1, width, height),
+      width,
+      height
+    );
+    setCrop(c);
+  }, []);
+
   const uploadImageMutation = trpc.practice.uploadImage.useMutation({
     onSuccess: (data) => {
       setImageUrl(data.url);
@@ -129,6 +152,40 @@ export default function ListYourPractice() {
       setImageError(err.message || "Upload failed. Please try again.");
     },
   });
+
+  const applyCrop = useCallback(() => {
+    if (!completedCrop || !imgRef.current) return;
+    const image = imgRef.current;
+    const canvas = document.createElement("canvas");
+    const scaleX = image.naturalWidth / image.width;
+    const scaleY = image.naturalHeight / image.height;
+    canvas.width = completedCrop.width * scaleX;
+    canvas.height = completedCrop.height * scaleY;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    ctx.drawImage(
+      image,
+      completedCrop.x * scaleX,
+      completedCrop.y * scaleY,
+      completedCrop.width * scaleX,
+      completedCrop.height * scaleY,
+      0, 0,
+      canvas.width, canvas.height
+    );
+    const mimeType = rawMimeType === "image/gif" ? "image/png" : rawMimeType;
+    const dataUrl = canvas.toDataURL(mimeType, 0.92);
+    setImagePreview(dataUrl);
+    setCropModalOpen(false);
+    // Upload the cropped image
+    const base64 = dataUrl.split(",")[1];
+    const ext = mimeType.split("/")[1];
+    const croppedFilename = rawFileName.replace(/\.[^.]+$/, `_cropped.${ext}`);
+    uploadImageMutation.mutate({
+      filename: croppedFilename,
+      mimeType,
+      base64Data: base64,
+    });
+  }, [completedCrop, rawMimeType, rawFileName, uploadImageMutation]);
 
   const ALLOWED_MIME_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
   const MAX_FILE_SIZE_MB = 5;
@@ -165,21 +222,17 @@ export default function ListYourPractice() {
       return;
     }
     setImageError(null);
-    // Show local preview immediately
+    // Open crop modal instead of uploading immediately
     const reader = new FileReader();
-    reader.onload = (ev) => setImagePreview(ev.target?.result as string);
-    reader.readAsDataURL(file);
-    // Upload to S3 via base64
-    const uploadReader = new FileReader();
-    uploadReader.onload = (ev) => {
-      const base64 = (ev.target?.result as string).split(",")[1];
-      uploadImageMutation.mutate({
-        filename: file.name,
-        mimeType: file.type,
-        base64Data: base64,
-      });
+    reader.onload = (ev) => {
+      setRawImageSrc(ev.target?.result as string);
+      setRawFileName(file.name);
+      setRawMimeType(file.type);
+      setCrop(undefined);
+      setCompletedCrop(null);
+      setCropModalOpen(true);
     };
-    uploadReader.readAsDataURL(file);
+    reader.readAsDataURL(file);
   };
 
   const removeImage = () => {
@@ -187,6 +240,8 @@ export default function ListYourPractice() {
     setImageUrl(null);
     setImageKey(null);
     setImageError(null);
+    setRawImageSrc(null);
+    setCropModalOpen(false);
   };
 
   const submitMutation = trpc.practice.submit.useMutation({
@@ -898,6 +953,58 @@ export default function ListYourPractice() {
         </section>
       </main>
       <Footer />
+
+      {/* Image Crop Modal */}
+      <Dialog open={cropModalOpen} onOpenChange={(open) => { if (!open) setCropModalOpen(false); }}>
+        <DialogContent className="max-w-xl">
+          <DialogHeader>
+            <DialogTitle>Crop Your Image</DialogTitle>
+            <p className="text-sm text-gray-500 mt-1">Drag the handles to adjust the crop area. The cropped image will be uploaded after you click Apply.</p>
+          </DialogHeader>
+
+          <div className="flex justify-center my-4 max-h-[400px] overflow-auto">
+            {rawImageSrc && (
+              <ReactCrop
+                crop={crop}
+                onChange={(c) => setCrop(c)}
+                onComplete={(c) => setCompletedCrop(c)}
+                aspect={1}
+                minWidth={50}
+                minHeight={50}
+                circularCrop={false}
+              >
+                <img
+                  ref={imgRef}
+                  src={rawImageSrc}
+                  alt="Crop preview"
+                  onLoad={onImageLoad}
+                  style={{ maxHeight: "360px", maxWidth: "100%", objectFit: "contain" }}
+                />
+              </ReactCrop>
+            )}
+          </div>
+
+          <p className="text-xs text-center text-gray-400 -mt-2 mb-2">
+            Tip: The crop defaults to a 1:1 square, ideal for logos. Drag to resize or reposition.
+          </p>
+
+          <DialogFooter className="gap-2">
+            <Button
+              variant="outline"
+              onClick={() => setCropModalOpen(false)}
+            >
+              Cancel
+            </Button>
+            <Button
+              onClick={applyCrop}
+              disabled={!completedCrop}
+              style={{ backgroundColor: "oklch(0.48 0.12 192)", color: "white" }}
+            >
+              Apply Crop & Upload
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
