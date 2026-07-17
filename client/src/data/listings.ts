@@ -1,4 +1,4 @@
-// AbilityHub Full Listings — Real organizations and professionals
+// Special Needs Directory Full Listings — Real organizations and professionals
 // Sources: Firecrawl scraping + curated from official directories
 // Last updated: 2026-07-09
 

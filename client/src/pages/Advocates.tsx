@@ -1,4 +1,4 @@
-/* AbilityHub Advocates Page — Enhanced with Accordion, PrintShare, OrgFilter */
+/* Special Needs Directory Advocates Page — Enhanced with Accordion, PrintShare, OrgFilter */
 import PageLayout from "@/components/PageLayout";
 import { Link } from "wouter";
 import AccordionList from "@/components/AccordionList";
@@ -8,6 +8,7 @@ import {
   Shield, Users, Scale, ChevronRight,
   GraduationCap, Building2, ArrowRight, Heart,
 } from "lucide-react";
+import RelatedResources from "@/components/RelatedResources";
 
 const navy = "oklch(0.22 0.06 240)";
 const purple = "oklch(0.48 0.12 192)";
@@ -134,6 +135,11 @@ export default function AdvocatesPage() {
             </div>
           </section>
 
+                    <RelatedResources
+            currentPage="advocates"
+            topicTags={["legal", "iep", "rights", "advocacy", "disability", "education", "policy"]}
+            accentColor="oklch(0.48 0.12 192)"
+          />
           {/* ORGANIZATIONS — with OrgFilterBar */}
           <section>
             <div className="flex items-center gap-3 mb-3">
@@ -183,7 +189,7 @@ export default function AdvocatesPage() {
               Know Your Rights. Fight for Them.
             </h3>
             <p className="text-teal-100 text-lg mb-8 max-w-xl mx-auto">
-              Disability rights are civil rights. AbilityHub connects you with the advocates, attorneys, and organizations who will stand in your corner.
+              Disability rights are civil rights. Special Needs Directory connects you with the advocates, attorneys, and organizations who will stand in your corner.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/directory?q=disability+advocate" className="px-8 py-4 rounded-xl text-white font-bold text-sm transition-all hover:-translate-y-0.5 shadow-lg" style={{ backgroundColor: orange }}>

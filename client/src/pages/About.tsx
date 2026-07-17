@@ -1,4 +1,4 @@
-/* AbilityHub About Page */
+/* Special Needs Directory About Page */
 import PageLayout from "@/components/PageLayout";
 import { Link } from "wouter";
 import { Globe, Heart, Users, Shield, CheckCircle, Accessibility } from "lucide-react";
@@ -8,7 +8,7 @@ const values = [
   { icon: Globe, title: "Truly International", desc: "We cover the USA, Canada, UK, and Europe — because disability knows no borders, and neither should support." },
   { icon: Shield, title: "Verified & Trustworthy", desc: "Our verified badge program ensures families can trust the professionals and organizations they find here." },
   { icon: Users, title: "Community-Driven", desc: "Built with input from parents, self-advocates, caregivers, and professionals who live this every day." },
-  { icon: Accessibility, title: "Accessible by Design", desc: "We practice what we preach — AbilityHub is built to WCAG 2.1 AA accessibility standards." },
+  { icon: Accessibility, title: "Accessible by Design", desc: "We practice what we preach — Special Needs Directory is built to WCAG 2.1 AA accessibility standards." },
   { icon: CheckCircle, title: "Always Free", desc: "Core directory access and resources are always free for families and individuals. No paywalls for the people who need us most." },
 ];
 
@@ -22,8 +22,8 @@ const coverage = [
 export default function AboutPage() {
   return (
     <PageLayout
-      title="About AbilityHub"
-      subtitle="AbilityHub is the world's most comprehensive disability and special needs support hub — built by and for the disability community across four countries."
+      title="About Special Needs Directory"
+      subtitle="Special Needs Directory is the world's most comprehensive disability and special needs support hub — built by and for the disability community across four countries."
       heroImage="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1200&q=80"
       heroColor="oklch(0.48 0.12 192)"
       badge="Our Mission · Our Story"
@@ -42,7 +42,7 @@ export default function AboutPage() {
                 Connecting Every Person to the Support They Deserve
               </h2>
               <p className="text-gray-600 leading-relaxed mb-4">
-                AbilityHub was born from a simple but powerful belief: that every person with a disability or special need — and every family, caregiver, and professional who supports them — deserves access to the best possible resources, regardless of where they live.
+                Special Needs Directory was born from a simple but powerful belief: that every person with a disability or special need — and every family, caregiver, and professional who supports them — deserves access to the best possible resources, regardless of where they live.
               </p>
               <p className="text-gray-600 leading-relaxed mb-6">
                 We started as a US-focused directory and have grown into a truly international hub covering the USA, Canada, UK, and Europe — with plans to expand further. We cover not just the directory, but dentistry, foster care, advocacy, caregiving, veterans support, assistive technology, and much more.
@@ -93,7 +93,7 @@ export default function AboutPage() {
           {/* Coverage */}
           <div className="mb-20">
             <h2 className="text-4xl font-bold mb-4 text-center" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>Our Coverage</h2>
-            <p className="text-gray-600 text-center mb-10 max-w-xl mx-auto">AbilityHub serves four countries with country-specific resources, laws, and programs.</p>
+            <p className="text-gray-600 text-center mb-10 max-w-xl mx-auto">Special Needs Directory serves four countries with country-specific resources, laws, and programs.</p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {coverage.map(({ flag, country, detail }) => (
                 <div key={country} className="flex items-start gap-4 p-6 rounded-2xl border border-gray-100 bg-white">
@@ -111,10 +111,10 @@ export default function AboutPage() {
           <div id="legal" className="p-8 rounded-2xl" style={{ backgroundColor: "oklch(0.97 0.02 80)" }}>
             <h3 className="font-bold text-xl mb-4" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>Legal & Disclaimer</h3>
             <p className="text-sm text-gray-600 leading-relaxed mb-3">
-              <strong>Disclaimer:</strong> AbilityHub is an informational directory and resource hub. We do not provide medical, legal, financial, or therapeutic advice. Always consult qualified professionals for medical, therapeutic, or legal decisions. In an emergency, call 911 (USA/Canada), 999 (UK), or 112 (Europe).
+              <strong>Disclaimer:</strong> Special Needs Directory is an informational directory and resource hub. We do not provide medical, legal, financial, or therapeutic advice. Always consult qualified professionals for medical, therapeutic, or legal decisions. In an emergency, call 911 (USA/Canada), 999 (UK), or 112 (Europe).
             </p>
             <p className="text-sm text-gray-600 leading-relaxed">
-              <strong>Accuracy:</strong> While we strive to keep all listings and information accurate and up to date, AbilityHub cannot guarantee the accuracy, completeness, or currency of all information. Users should verify information directly with listed professionals and organizations.
+              <strong>Accuracy:</strong> While we strive to keep all listings and information accurate and up to date, Special Needs Directory cannot guarantee the accuracy, completeness, or currency of all information. Users should verify information directly with listed professionals and organizations.
             </p>
           </div>
         </div>

@@ -42,8 +42,8 @@ export default function PrintShareBar({
   const handleShare = async () => {
     const url = shareUrl ?? window.location.href;
     const shareData = {
-      title: `AbilityHub — ${title}`,
-      text: `Check out this guide on AbilityHub: ${title}`,
+      title: `Special Needs Directory — ${title}`,
+      text: `Check out this guide on Special Needs Directory: ${title}`,
       url,
     };
 

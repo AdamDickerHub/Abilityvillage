@@ -1,5 +1,5 @@
 /**
- * AbilityHub — List Your Practice / Organization
+ * Special Needs Directory — List Your Practice / Organization
  * Design: Grounded Warmth — Playfair Display headlines, DM Sans body
  * Teal primary, warm orange accent, cream bg
  * Multi-step form wired to trpc.practice.submit backend
@@ -367,7 +367,7 @@ export default function ListYourPractice() {
               Application Submitted!
             </h1>
             <p className="text-gray-600 text-lg mb-8 leading-relaxed">
-              Thank you for applying to list your {form.listingType === "organization" ? "organization" : "practice"} on AbilityHub.
+              Thank you for applying to list your {form.listingType === "organization" ? "organization" : "practice"} on Special Needs Directory.
               Our verification team will review your application within <strong>2–3 business days</strong>.
             </p>
             <div className="bg-white rounded-2xl border border-gray-200 p-6 text-left mb-8 space-y-4">
@@ -376,7 +376,7 @@ export default function ListYourPractice() {
                 { icon: Mail, title: "Confirmation email sent", desc: `We've sent a confirmation to ${form.email}` },
                 { icon: Shield, title: "Verification review", desc: "Our team verifies credentials and information (2–3 business days)" },
                 { icon: CheckCircle2, title: "Approval notification", desc: "You'll receive an email when your listing is approved" },
-                { icon: Star, title: "Go live on AbilityHub", desc: "Your listing will be visible to thousands of families and professionals" },
+                { icon: Star, title: "Go live on Special Needs Directory", desc: "Your listing will be visible to thousands of families and professionals" },
               ].map(({ icon: Icon, title, desc }) => (
                 <div key={title} className="flex gap-3">
                   <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5" style={{ backgroundColor: "oklch(0.93 0.05 192)" }}>
@@ -908,9 +908,9 @@ export default function ListYourPractice() {
                   {/* Terms */}
                   <div className="space-y-3">
                     {[
-                      { field: "acceptTerms" as const, label: "I agree to the AbilityHub Terms of Service and understand my listing will be reviewed before going live.", required: true },
-                      { field: "acceptPrivacy" as const, label: "I agree to the AbilityHub Privacy Policy and consent to my information being displayed in the directory.", required: true },
-                      { field: "newsletter" as const, label: "I'd like to receive updates about AbilityHub features, resources, and community news.", required: false },
+                      { field: "acceptTerms" as const, label: "I agree to the Special Needs Directory Terms of Service and understand my listing will be reviewed before going live.", required: true },
+                      { field: "acceptPrivacy" as const, label: "I agree to the Special Needs Directory Privacy Policy and consent to my information being displayed in the directory.", required: true },
+                      { field: "newsletter" as const, label: "I'd like to receive updates about Special Needs Directory features, resources, and community news.", required: false },
                     ].map(({ field, label, required }) => (
                       <label key={field} className="flex items-start gap-3 cursor-pointer">
                         <input

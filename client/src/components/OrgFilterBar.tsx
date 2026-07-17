@@ -2,8 +2,8 @@
  * OrgFilterBar — search + country/tag filter + AI natural language search.
  * Used on all Community pages to filter org cards by name/keyword and country.
  */
-import { useState, useMemo } from "react";
-import { Search, X, ExternalLink, Sparkles, Loader2 } from "lucide-react";
+import { useState, useMemo, useEffect } from "react";
+import { Search, X, ExternalLink, Sparkles, Brain } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import BookmarkButton from "@/components/BookmarkButton";
 
@@ -23,6 +23,90 @@ interface OrgFilterBarProps {
 // Extract the country label from a region string like "🇺🇸 USA" → "USA"
 function regionLabel(region: string): string {
   return region.replace(/[\uD83C][\uDDE0-\uDDFF]/g, "").trim();
+}
+
+/* ── Skeleton card for loading state ── */
+function OrgCardSkeleton({ accentColor }: { accentColor: string }) {
+  return (
+    <div className="flex flex-col p-6 rounded-xl border border-gray-100 bg-white animate-pulse">
+      <div className="flex items-start justify-between gap-2 mb-3">
+        <div className="flex-1">
+          <div className="h-4 rounded-md mb-2" style={{ backgroundColor: `${accentColor}18`, width: "70%" }} />
+          <div className="h-3 rounded-md" style={{ backgroundColor: `${accentColor}10`, width: "40%" }} />
+        </div>
+        <div className="w-8 h-8 rounded-lg" style={{ backgroundColor: `${accentColor}10` }} />
+      </div>
+      <div className="space-y-2 flex-1 mb-4">
+        <div className="h-3 rounded-md bg-gray-100 w-full" />
+        <div className="h-3 rounded-md bg-gray-100 w-5/6" />
+        <div className="h-3 rounded-md bg-gray-100 w-4/6" />
+      </div>
+      <div className="flex gap-2 mt-auto">
+        <div className="h-6 w-16 rounded-full" style={{ backgroundColor: `${accentColor}10` }} />
+        <div className="h-6 w-20 rounded-full" style={{ backgroundColor: `${accentColor}08` }} />
+      </div>
+    </div>
+  );
+}
+
+/* ── Thinking status with animated dots ── */
+function ThinkingStatus({ accentColor }: { accentColor: string }) {
+  const [dots, setDots] = useState(1);
+  const steps = [
+    "Reading your description",
+    "Identifying key needs",
+    "Matching organizations",
+    "Ranking results",
+  ];
+  const [stepIdx, setStepIdx] = useState(0);
+
+  useEffect(() => {
+    const dotTimer = setInterval(() => setDots((d) => (d % 3) + 1), 500);
+    const stepTimer = setInterval(() => setStepIdx((s) => (s + 1) % steps.length), 1800);
+    return () => { clearInterval(dotTimer); clearInterval(stepTimer); };
+  }, []);
+
+  return (
+    <div
+      className="flex flex-col items-center justify-center py-10 gap-4 rounded-2xl border-2"
+      style={{ borderColor: `${accentColor}20`, backgroundColor: `${accentColor}05` }}
+    >
+      {/* Animated brain icon */}
+      <div
+        className="w-14 h-14 rounded-2xl flex items-center justify-center"
+        style={{ backgroundColor: `${accentColor}15` }}
+      >
+        <Brain
+          className="h-7 w-7"
+          style={{ color: accentColor, animation: "pulse 1.5s ease-in-out infinite" }}
+        />
+      </div>
+
+      {/* Thinking label */}
+      <div className="text-center">
+        <p className="font-semibold text-base" style={{ color: accentColor }}>
+          Thinking{".".repeat(dots)}
+        </p>
+        <p className="text-sm text-gray-500 mt-1 transition-all duration-500">
+          {steps[stepIdx]}
+        </p>
+      </div>
+
+      {/* Progress bar */}
+      <div className="w-48 h-1.5 rounded-full bg-gray-100 overflow-hidden">
+        <div
+          className="h-full rounded-full"
+          style={{
+            backgroundColor: accentColor,
+            width: `${((stepIdx + 1) / steps.length) * 100}%`,
+            transition: "width 1.8s ease-in-out",
+          }}
+        />
+      </div>
+
+      <p className="text-xs text-gray-400">Powered by AI — usually takes 3–5 seconds</p>
+    </div>
+  );
 }
 
 export default function OrgFilterBar({ orgs, accentColor = "oklch(0.48 0.12 192)" }: OrgFilterBarProps) {
@@ -75,12 +159,10 @@ export default function OrgFilterBar({ orgs, accentColor = "oklch(0.48 0.12 192)
 
   // Determine which orgs to show
   const filtered = useMemo(() => {
-    // AI mode with results: show only AI-matched orgs
     if (aiMode && aiResult) {
       return aiResult.matches.map((i) => orgs[i]).filter(Boolean);
     }
 
-    // Standard keyword + country + tag filter
     const q = query.toLowerCase();
     return orgs.filter((o) => {
       const matchesQuery =
@@ -159,12 +241,8 @@ export default function OrgFilterBar({ orgs, accentColor = "oklch(0.48 0.12 192)
                 className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-white text-sm font-semibold transition-all disabled:opacity-50"
                 style={{ backgroundColor: accentColor }}
               >
-                {aiSearch.isPending ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                ) : (
-                  <Sparkles className="h-4 w-4" />
-                )}
-                {aiSearch.isPending ? "Searching..." : "Find Resources"}
+                <Sparkles className="h-4 w-4" />
+                {aiSearch.isPending ? "Thinking..." : "Find Resources"}
               </button>
             </div>
 
@@ -195,7 +273,9 @@ export default function OrgFilterBar({ orgs, accentColor = "oklch(0.48 0.12 192)
             <div className="flex items-start gap-2 px-4 py-3 rounded-xl mb-4 text-sm" style={{ backgroundColor: `${accentColor}10` }}>
               <Sparkles className="h-4 w-4 mt-0.5 flex-shrink-0" style={{ color: accentColor }} />
               <div>
-                <span className="font-semibold" style={{ color: accentColor }}>AI found {aiResult.matches.length} match{aiResult.matches.length !== 1 ? "es" : ""}: </span>
+                <span className="font-semibold" style={{ color: accentColor }}>
+                  AI found {aiResult.matches.length} match{aiResult.matches.length !== 1 ? "es" : ""}:{" "}
+                </span>
                 <span className="text-gray-700">{aiResult.summary}</span>
               </div>
             </div>
@@ -208,7 +288,7 @@ export default function OrgFilterBar({ orgs, accentColor = "oklch(0.48 0.12 192)
           )}
 
           {/* Clear AI search */}
-          {aiQuery && (
+          {aiQuery && !aiSearch.isPending && (
             <button
               onClick={clearAi}
               className="text-xs underline mb-4"
@@ -221,7 +301,6 @@ export default function OrgFilterBar({ orgs, accentColor = "oklch(0.48 0.12 192)
       ) : (
         /* Standard keyword + filter mode */
         <div className="flex flex-col gap-3 mb-5">
-          {/* Search input */}
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
             <input
@@ -242,7 +321,6 @@ export default function OrgFilterBar({ orgs, accentColor = "oklch(0.48 0.12 192)
             )}
           </div>
 
-          {/* Country filter pills */}
           <div className="flex flex-wrap gap-2 items-center">
             <span className="text-xs text-gray-500 font-semibold mr-1">Country:</span>
             {countries.map((c) => (
@@ -261,7 +339,6 @@ export default function OrgFilterBar({ orgs, accentColor = "oklch(0.48 0.12 192)
             ))}
           </div>
 
-          {/* Support-type filter pills */}
           {supportTypes.length > 2 && (
             <div className="flex flex-wrap gap-2 items-center">
               <span className="text-xs text-gray-500 font-semibold mr-1">Type:</span>
@@ -284,11 +361,15 @@ export default function OrgFilterBar({ orgs, accentColor = "oklch(0.48 0.12 192)
         </div>
       )}
 
-      {/* Results grid */}
+      {/* Results grid — skeleton while AI is loading, cards when done */}
       {aiSearch.isPending ? (
-        <div className="flex flex-col items-center justify-center py-16 gap-3">
-          <Loader2 className="h-8 w-8 animate-spin" style={{ color: accentColor }} />
-          <p className="text-sm text-gray-500">AI is analyzing your query and matching organizations…</p>
+        <div className="space-y-6">
+          <ThinkingStatus accentColor={accentColor} />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <OrgCardSkeleton key={i} accentColor={accentColor} />
+            ))}
+          </div>
         </div>
       ) : filtered.length === 0 ? (
         <div className="text-center py-10 text-gray-500 text-sm">
@@ -304,7 +385,7 @@ export default function OrgFilterBar({ orgs, accentColor = "oklch(0.48 0.12 192)
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {filtered.map(({ name, region, desc, url, tags }) => (
-              <div key={name} className="flex flex-col p-6 rounded-xl border border-gray-100 bg-white hover:shadow-md transition-all duration-200">
+            <div key={name} className="flex flex-col p-6 rounded-xl border border-gray-100 bg-white hover:shadow-md transition-all duration-200">
               <div className="flex items-start justify-between gap-2 mb-3">
                 <div>
                   <div className="font-bold text-gray-900 leading-tight" style={{ fontFamily: "'Playfair Display', serif" }}>{name}</div>

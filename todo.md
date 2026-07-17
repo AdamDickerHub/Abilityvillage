@@ -108,3 +108,12 @@
 - [x] Header: add Bookmarks icon button in desktop nav CTA area + mobile menu entry
 - [x] Wire BookmarkButton onto all org cards across all 7 Community pages
 - [x] Wire BookmarkButton onto all guide sections across all 7 Community pages
+
+## Sprint: AI Search UX, Related Resources, Site Rename (Jul 2026)
+- [x] AI search loading skeleton — animated card placeholders while AI query is in-flight
+- [x] AI search "Thinking..." status message with animated dots during loading
+- [x] RelatedResources component — dynamically suggests guides/orgs based on page topic
+- [x] Wire RelatedResources into all 7 Community pages after guide sections
+- [x] Rename site: "AbilityHub" → "Special Needs Directory" in Header logo
+- [x] Rename site: update VITE_APP_TITLE and all meta/OG tags
+- [x] Rename site: update Footer, page titles, and all content references

@@ -1,4 +1,4 @@
-/* AbilityHub Dentistry Page */
+/* Special Needs Directory Dentistry Page */
 import PageLayout from "@/components/PageLayout";
 import { Link } from "wouter";
 import { ArrowRight, CheckCircle, Phone } from "lucide-react";

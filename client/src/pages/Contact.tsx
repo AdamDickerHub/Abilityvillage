@@ -1,4 +1,4 @@
-/* AbilityHub Contact Page */
+/* Special Needs Directory Contact Page */
 import PageLayout from "@/components/PageLayout";
 import { useState } from "react";
 import { Mail, Phone, Building2, Heart, Users, Send, CheckCircle } from "lucide-react";
@@ -23,7 +23,7 @@ export default function ContactPage() {
 
   return (
     <PageLayout
-      title="Contact AbilityHub"
+      title="Contact Special Needs Directory"
       subtitle="Get in touch with our team. Whether you want to join the directory, partner with us, or ask a question — we're here to help."
       heroImage="https://images.unsplash.com/photo-1423666639041-f56000c27a9a?w=1200&q=80"
       heroColor="oklch(0.48 0.12 192)"

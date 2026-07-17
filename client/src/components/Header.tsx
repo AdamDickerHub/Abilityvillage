@@ -1,4 +1,4 @@
-/* AbilityHub Header — Mega-menu navigation
+/* Special Needs Directory Header — Mega-menu navigation
  * Design: Deep teal nav, orange CTAs, Playfair Display logo, DM Sans nav items
  * Mega-menu panels: Conditions | Find Help | Community | Dentistry | Technology | Resources | About
  */
@@ -105,7 +105,7 @@ export default function Header() {
         <div style={{ backgroundColor: "oklch(0.48 0.12 192)" }} className="text-white text-xs py-1.5">
           <div className="container flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="font-medium hidden sm:inline">AbilityHub — Global Support</span>
+              <span className="font-medium hidden sm:inline">Special Needs Directory — Global Support</span>
               <CountrySelector />
             </div>
             <div className="flex items-center gap-4">
@@ -432,7 +432,7 @@ export default function Header() {
               {activePanel === "about" && (
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                   {[
-                    { icon: Info, label: "About AbilityHub", desc: "Our mission, story, and team", href: "/about" },
+                    { icon: Info, label: "About Special Needs Directory", desc: "Our mission, story, and team", href: "/about" },
                     { icon: Globe, label: "Our Coverage", desc: "USA, Canada, UK & Europe regions", href: "/about#coverage" },
                     { icon: UserCheck, label: "Join the Directory", desc: "List your practice or organization", href: "/contact?type=join" },
                     { icon: Mail, label: "Contact Us", desc: "Get in touch with our team", href: "/contact" },

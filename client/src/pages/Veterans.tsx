@@ -1,4 +1,4 @@
-/* AbilityHub Veterans Page — Enhanced */
+/* Special Needs Directory Veterans Page — Enhanced */
 import PageLayout from "@/components/PageLayout";
 import { Link } from "wouter";
 import AccordionList from "@/components/AccordionList";
@@ -7,6 +7,7 @@ import OrgFilterBar, { OrgItem } from "@/components/OrgFilterBar";
 import {
   Shield, Star, Heart, Users, ChevronRight, ArrowRight, Phone,
 } from "lucide-react";
+import RelatedResources from "@/components/RelatedResources";
 
 const navy = "oklch(0.22 0.06 240)";
 const blue = "oklch(0.45 0.12 260)";
@@ -151,6 +152,11 @@ export default function VeteransPage() {
             </div>
           </section>
 
+                    <RelatedResources
+            currentPage="veterans"
+            topicTags={["veterans", "va", "ptsd", "benefits", "military", "disability", "mental health"]}
+            accentColor="oklch(0.22 0.06 240)"
+          />
           {/* ORGANIZATIONS — OrgFilterBar */}
           <section>
             <div className="flex items-center gap-3 mb-3">
@@ -198,7 +204,7 @@ export default function VeteransPage() {
               You Served. Now Let Us Serve You.
             </h3>
             <p className="text-blue-100 text-lg mb-8 max-w-xl mx-auto">
-              AbilityHub connects veterans with the benefits, mental health support, and community they've earned through their service.
+              Special Needs Directory connects veterans with the benefits, mental health support, and community they've earned through their service.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/directory?q=veteran+disability" className="px-8 py-4 rounded-xl text-white font-bold text-sm transition-all hover:-translate-y-0.5 shadow-lg" style={{ backgroundColor: orange }}>

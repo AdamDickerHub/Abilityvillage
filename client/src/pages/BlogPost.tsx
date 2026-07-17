@@ -1,5 +1,5 @@
 /**
- * AbilityHub — Blog Post Detail Page
+ * Special Needs Directory — Blog Post Detail Page
  * Design: Grounded Warmth — Playfair Display headlines, DM Sans body
  */
 import { Link, useParams } from "wouter";
@@ -166,7 +166,7 @@ export default function BlogPost() {
                 <div className="flex flex-wrap items-center gap-4 text-sm" style={{ color: "oklch(0.72 0.04 240)" }}>
                   <span className="flex items-center gap-1.5">
                     <User className="w-4 h-4" />
-                    {post.author ?? "AbilityHub Team"}
+                    {post.author ?? "Special Needs Directory Team"}
                   </span>
                   <span className="flex items-center gap-1.5">
                     <Calendar className="w-4 h-4" />

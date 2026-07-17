@@ -1,4 +1,4 @@
-/* AbilityHub Self-Advocates Page — Enhanced */
+/* Special Needs Directory Self-Advocates Page — Enhanced */
 import PageLayout from "@/components/PageLayout";
 import { Link } from "wouter";
 import AccordionList from "@/components/AccordionList";
@@ -7,6 +7,7 @@ import OrgFilterBar, { OrgItem } from "@/components/OrgFilterBar";
 import {
   Users, Shield, Star, ChevronRight, ArrowRight, Mic, Briefcase, Heart,
 } from "lucide-react";
+import RelatedResources from "@/components/RelatedResources";
 
 const navy = "oklch(0.22 0.06 240)";
 const coral = "oklch(0.60 0.15 30)";
@@ -153,6 +154,11 @@ export default function SelfAdvocatesPage() {
             </div>
           </section>
 
+                    <RelatedResources
+            currentPage="self-advocates"
+            topicTags={["self-advocates", "rights", "workplace", "accommodations", "independence", "legal"]}
+            accentColor="oklch(0.55 0.15 300)"
+          />
           {/* ORGANIZATIONS — OrgFilterBar */}
           <section>
             <div className="flex items-center gap-3 mb-3">
@@ -200,7 +206,7 @@ export default function SelfAdvocatesPage() {
               Your Voice Is Your Superpower
             </h3>
             <p className="text-orange-100 text-lg mb-8 max-w-xl mx-auto">
-              Self-advocacy changes individual lives and transforms systems. AbilityHub is here to give you the knowledge, tools, and community to speak up with confidence.
+              Self-advocacy changes individual lives and transforms systems. Special Needs Directory is here to give you the knowledge, tools, and community to speak up with confidence.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/directory?q=self+advocacy+disability" className="px-8 py-4 rounded-xl text-white font-bold text-sm transition-all hover:-translate-y-0.5 shadow-lg" style={{ backgroundColor: teal }}>

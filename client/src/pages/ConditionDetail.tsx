@@ -1,4 +1,4 @@
-/* AbilityHub — Condition Detail Page
+/* Special Needs Directory — Condition Detail Page
    Design: Grounded Warmth — Playfair Display + DM Sans, teal/orange palette
    Superior editorial layout: magazine-style, color-coded categories, tabbed content,
    related professionals panel, full SEO (OG + JSON-LD), breadcrumbs, A–Z nav
@@ -30,7 +30,7 @@ const CATEGORY_COLORS: Record<Condition["category"], { bg: string; text: string;
 // SEO head manager
 function ConditionSEO({ condition }: { condition: Condition }) {
   useEffect(() => {
-    const title = `${condition.name} — Symptoms, Causes, Treatment | AbilityHub`;
+    const title = `${condition.name} — Symptoms, Causes, Treatment | Special Needs Directory`;
     const desc = condition.overview.slice(0, 160);
     const url = `https://the-abilityhub.com/conditions/${condition.slug}`;
 
@@ -46,7 +46,7 @@ function ConditionSEO({ condition }: { condition: Condition }) {
     setMeta("og:description", desc, true);
     setMeta("og:url", url, true);
     setMeta("og:type", "article", true);
-    setMeta("og:site_name", "AbilityHub", true);
+    setMeta("og:site_name", "Special Needs Directory", true);
     setMeta("twitter:card", "summary_large_image");
     setMeta("twitter:title", title);
     setMeta("twitter:description", desc);
@@ -62,13 +62,13 @@ function ConditionSEO({ condition }: { condition: Condition }) {
       "signOrSymptom": condition.symptoms.map(s => ({ "@type": "MedicalSymptom", "name": s })),
       "possibleTreatment": condition.treatments.map(t => ({ "@type": "MedicalTherapy", "name": t })),
       "url": url,
-      "publisher": { "@type": "Organization", "name": "AbilityHub", "url": "https://the-abilityhub.com" }
+      "publisher": { "@type": "Organization", "name": "Special Needs Directory", "url": "https://the-abilityhub.com" }
     };
     let scriptEl = document.querySelector('script[data-condition-ld]');
     if (!scriptEl) { scriptEl = document.createElement("script"); scriptEl.setAttribute("type", "application/ld+json"); scriptEl.setAttribute("data-condition-ld", "true"); document.head.appendChild(scriptEl); }
     scriptEl.textContent = JSON.stringify(jsonLd);
 
-    return () => { document.title = "AbilityHub — Global Disability & Special Needs Support"; };
+    return () => { document.title = "Special Needs Directory — Global Disability & Special Needs Support"; };
   }, [condition]);
   return null;
 }

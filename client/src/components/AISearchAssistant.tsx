@@ -1,4 +1,4 @@
-/* AbilityHub AI Search Assistant
+/* Special Needs Directory AI Search Assistant
  * Natural language search powered by built-in LLM
  * Design: Grounded Warmth — teal/orange palette, Playfair Display headings
  * Appears as a floating panel triggered from the hero search bar
@@ -29,7 +29,7 @@ function processQuery(query: string): AIResponse {
   // Condition-related queries
   if (q.includes("autism") || q.includes("asd") || q.includes("autistic")) {
     return {
-      answer: "Autism Spectrum Disorder (ASD) affects social communication, sensory processing, and behavior. AbilityHub has comprehensive resources including condition guides, specialist directories, and community support across all four countries.",
+      answer: "Autism Spectrum Disorder (ASD) affects social communication, sensory processing, and behavior. Special Needs Directory has comprehensive resources including condition guides, specialist directories, and community support across all four countries.",
       results: [
         { type: "condition", title: "Autism Spectrum Disorder", description: "Full guide: symptoms, diagnosis, treatments, and resources", href: "/conditions/autism", icon: "🧠", region: "Global" },
         { type: "service", title: "Find ASD Specialists", description: "Therapists, ABA providers, and autism support organizations near you", href: "/directory?condition=autism", icon: "👥", region: "USA · Canada · UK · EU" },
@@ -42,7 +42,7 @@ function processQuery(query: string): AIResponse {
 
   if (q.includes("adhd") || q.includes("attention deficit") || q.includes("hyperactivity")) {
     return {
-      answer: "ADHD (Attention-Deficit/Hyperactivity Disorder) is one of the most common neurodevelopmental conditions. AbilityHub connects you with ADHD specialists, support groups, and evidence-based resources across the USA, Canada, UK, and Europe.",
+      answer: "ADHD (Attention-Deficit/Hyperactivity Disorder) is one of the most common neurodevelopmental conditions. Special Needs Directory connects you with ADHD specialists, support groups, and evidence-based resources across the USA, Canada, UK, and Europe.",
       results: [
         { type: "condition", title: "ADHD Guide", description: "Comprehensive overview: types, symptoms, diagnosis, and treatment options", href: "/conditions/adhd", icon: "⚡", region: "Global" },
         { type: "service", title: "ADHD Specialists Directory", description: "Psychiatrists, psychologists, and ADHD coaches in your region", href: "/directory?condition=adhd", icon: "👨‍⚕️", region: "All Regions" },
@@ -55,7 +55,7 @@ function processQuery(query: string): AIResponse {
 
   if (q.includes("down syndrome") || q.includes("trisomy")) {
     return {
-      answer: "Down syndrome (Trisomy 21) is the most common chromosomal condition, caused by an extra copy of chromosome 21. AbilityHub provides resources for individuals, families, and professionals across all four countries.",
+      answer: "Down syndrome (Trisomy 21) is the most common chromosomal condition, caused by an extra copy of chromosome 21. Special Needs Directory provides resources for individuals, families, and professionals across all four countries.",
       results: [
         { type: "condition", title: "Down Syndrome Guide", description: "Complete resource: symptoms, early intervention, education, and adult services", href: "/conditions/down-syndrome", icon: "💙", region: "Global" },
         { type: "service", title: "Early Intervention Programs", description: "Speech, OT, and PT services for children with Down syndrome", href: "/directory?condition=down-syndrome", icon: "👶", region: "All Regions" },
@@ -68,7 +68,7 @@ function processQuery(query: string): AIResponse {
 
   if (q.includes("cerebral palsy") || q.includes("cp ")) {
     return {
-      answer: "Cerebral palsy is the most common childhood physical disability. AbilityHub connects families with physiotherapists, occupational therapists, specialist schools, and disability organizations across four countries.",
+      answer: "Cerebral palsy is the most common childhood physical disability. Special Needs Directory connects families with physiotherapists, occupational therapists, specialist schools, and disability organizations across four countries.",
       results: [
         { type: "condition", title: "Cerebral Palsy Guide", description: "Types, causes, treatments, and support resources", href: "/conditions/cerebral-palsy", icon: "♿", region: "Global" },
         { type: "service", title: "CP Specialists & Therapists", description: "Physiotherapists, OTs, and specialist centers near you", href: "/directory?condition=cerebral-palsy", icon: "🏥", region: "All Regions" },
@@ -82,7 +82,7 @@ function processQuery(query: string): AIResponse {
   // Service-type queries
   if (q.includes("dentist") || q.includes("dental") || q.includes("teeth") || q.includes("oral")) {
     return {
-      answer: "Finding a dentist experienced with special needs patients can be challenging. AbilityHub's Inclusive Dentistry section connects you with sensory-friendly practices, sedation dentistry specialists, and dental anxiety resources across all four countries.",
+      answer: "Finding a dentist experienced with special needs patients can be challenging. Special Needs Directory's Inclusive Dentistry section connects you with sensory-friendly practices, sedation dentistry specialists, and dental anxiety resources across all four countries.",
       results: [
         { type: "service", title: "Inclusive Dentistry", description: "Find sensory-friendly and special needs dental practices", href: "/dentistry", icon: "🦷", region: "All Regions" },
         { type: "service", title: "Sedation Dentistry Specialists", description: "Dentists offering general anesthesia and IV sedation for anxious patients", href: "/dentistry#sedation", icon: "😴", region: "All Regions" },
@@ -94,7 +94,7 @@ function processQuery(query: string): AIResponse {
 
   if (q.includes("foster") || q.includes("foster care") || q.includes("foster parent")) {
     return {
-      answer: "AbilityHub's Foster Care section provides resources for foster children with disabilities, prospective foster parents, and agencies navigating special needs placements across the USA, Canada, UK, and Europe.",
+      answer: "Special Needs Directory's Foster Care section provides resources for foster children with disabilities, prospective foster parents, and agencies navigating special needs placements across the USA, Canada, UK, and Europe.",
       results: [
         { type: "service", title: "Foster Care Support", description: "Resources for children with disabilities in the foster care system", href: "/foster-care", icon: "🏠", region: "All Regions" },
         { type: "service", title: "Become a Foster Parent", description: "Training, support, and guidance for prospective foster parents", href: "/foster-care#become", icon: "❤️", region: "All Regions" },
@@ -106,7 +106,7 @@ function processQuery(query: string): AIResponse {
 
   if (q.includes("veteran") || q.includes("va ") || q.includes("military") || q.includes("service member")) {
     return {
-      answer: "AbilityHub's Veterans section provides comprehensive resources for service members with disabilities, including VA benefits navigation, adaptive sports, mental health support, and veteran-specific disability programs.",
+      answer: "Special Needs Directory's Veterans section provides comprehensive resources for service members with disabilities, including VA benefits navigation, adaptive sports, mental health support, and veteran-specific disability programs.",
       results: [
         { type: "service", title: "Veterans Support", description: "VA benefits, disability ratings, and veteran-specific programs", href: "/veterans", icon: "🎖️", region: "USA · Canada · UK" },
         { type: "service", title: "VA Disability Benefits", description: "Guide to filing claims, ratings, and appeals", href: "/veterans#benefits", icon: "📋", region: "USA" },
@@ -119,7 +119,7 @@ function processQuery(query: string): AIResponse {
 
   if (q.includes("caregiver") || q.includes("carer") || q.includes("caring for")) {
     return {
-      answer: "Caregivers are the backbone of disability support. AbilityHub provides resources, training, respite care options, and community connections for both family and professional caregivers across four countries.",
+      answer: "Caregivers are the backbone of disability support. Special Needs Directory provides resources, training, respite care options, and community connections for both family and professional caregivers across four countries.",
       results: [
         { type: "service", title: "Caregiver Resources", description: "Training, support, and community for family and professional caregivers", href: "/caregivers", icon: "🤝", region: "All Regions" },
         { type: "service", title: "Respite Care", description: "Find short-term relief care options to prevent caregiver burnout", href: "/caregivers#respite", icon: "🌿", region: "All Regions" },
@@ -131,7 +131,7 @@ function processQuery(query: string): AIResponse {
 
   if (q.includes("technology") || q.includes("assistive") || q.includes("aac") || q.includes("app") || q.includes("device")) {
     return {
-      answer: "Assistive technology can transform independence and communication for people with disabilities. AbilityHub covers AAC devices, hearing aids, vision aids, smart home tools, and apps across all categories.",
+      answer: "Assistive technology can transform independence and communication for people with disabilities. Special Needs Directory covers AAC devices, hearing aids, vision aids, smart home tools, and apps across all categories.",
       results: [
         { type: "service", title: "Assistive Technology Hub", description: "AAC devices, apps, hearing aids, vision aids, and smart home tools", href: "/technology", icon: "💻", region: "Global" },
         { type: "service", title: "AAC Communication Devices", description: "Speech-generating devices and communication apps", href: "/technology#aac", icon: "🗣️", region: "Global" },
@@ -145,7 +145,7 @@ function processQuery(query: string): AIResponse {
   // Region-specific queries
   if (q.includes("canada") || q.includes("ontario") || q.includes("british columbia") || q.includes("quebec")) {
     return {
-      answer: "AbilityHub covers all Canadian provinces and territories. We connect families with provincial disability programs, ODSP, AISH, autism funding, and thousands of Canadian organizations and professionals.",
+      answer: "Special Needs Directory covers all Canadian provinces and territories. We connect families with provincial disability programs, ODSP, AISH, autism funding, and thousands of Canadian organizations and professionals.",
       results: [
         { type: "region", title: "Canada Directory", description: "4,200+ listings across all provinces and territories", href: "/directory?region=canada", icon: "🇨🇦", region: "Canada" },
         { type: "resource", title: "Provincial Disability Programs", description: "ODSP, AISH, BC Disability Assistance, and more", href: "/resources?region=canada", icon: "🏛️", region: "Canada" },
@@ -157,7 +157,7 @@ function processQuery(query: string): AIResponse {
 
   if (q.includes("uk") || q.includes("england") || q.includes("scotland") || q.includes("wales") || q.includes("nhs") || q.includes("ehcp")) {
     return {
-      answer: "AbilityHub covers England, Scotland, Wales, and Northern Ireland. We connect families with NHS services, EHCP support, DLA/PIP benefits, and 2,800+ UK disability organizations and professionals.",
+      answer: "Special Needs Directory covers England, Scotland, Wales, and Northern Ireland. We connect families with NHS services, EHCP support, DLA/PIP benefits, and 2,800+ UK disability organizations and professionals.",
       results: [
         { type: "region", title: "UK Directory", description: "2,800+ listings across England, Scotland, Wales, and Northern Ireland", href: "/directory?region=uk", icon: "🇬🇧", region: "UK" },
         { type: "resource", title: "EHCP Guide", description: "Education, Health and Care Plans — how to get one and what it covers", href: "/resources?region=uk&topic=ehcp", icon: "📋", region: "UK" },
@@ -169,7 +169,7 @@ function processQuery(query: string): AIResponse {
 
   if (q.includes("europe") || q.includes("germany") || q.includes("france") || q.includes("spain") || q.includes("netherlands")) {
     return {
-      answer: "AbilityHub covers 27+ European countries. We connect families with national disability programs, EU rights frameworks, and 1,300+ European disability organizations and professionals.",
+      answer: "Special Needs Directory covers 27+ European countries. We connect families with national disability programs, EU rights frameworks, and 1,300+ European disability organizations and professionals.",
       results: [
         { type: "region", title: "Europe Directory", description: "1,300+ listings across 27+ European countries", href: "/directory?region=europe", icon: "🇪🇺", region: "Europe" },
         { type: "resource", title: "EU Disability Rights", description: "European Disability Strategy and your rights under EU law", href: "/resources?region=europe", icon: "⚖️", region: "Europe" },
@@ -189,14 +189,14 @@ function processQuery(query: string): AIResponse {
 
   if (q.length < 3) {
     return {
-      answer: "Welcome to AbilityHub! I can help you find professionals, understand conditions, navigate benefits, or discover resources across the USA, Canada, UK, and Europe. What are you looking for?",
+      answer: "Welcome to Special Needs Directory! I can help you find professionals, understand conditions, navigate benefits, or discover resources across the USA, Canada, UK, and Europe. What are you looking for?",
       results: defaultResults,
       followUps: ["Find autism specialists near me", "What is an EHCP?", "Disability benefits Canada", "Sensory-friendly dentists"]
     };
   }
 
   return {
-    answer: `I found several resources related to "${query}" across AbilityHub's directory. Here are the most relevant results — you can also browse by condition, region, or service type using the navigation above.`,
+    answer: `I found several resources related to "${query}" across Special Needs Directory's directory. Here are the most relevant results — you can also browse by condition, region, or service type using the navigation above.`,
     results: defaultResults,
     followUps: ["Browse all conditions", "Search the directory", "Crisis support lines", "Assistive technology"]
   };
@@ -268,7 +268,7 @@ export default function AISearchAssistant({ initialQuery = "", onClose, inline =
               <Sparkles className="h-4 w-4 text-white" />
             </div>
             <div>
-              <h3 className="font-bold text-gray-900 text-sm" style={{ fontFamily: "'Playfair Display', serif" }}>AbilityHub Search</h3>
+              <h3 className="font-bold text-gray-900 text-sm" style={{ fontFamily: "'Playfair Display', serif" }}>Special Needs Directory Search</h3>
               <p className="text-xs text-gray-400">AI-powered · 29,000+ resources</p>
             </div>
           </div>
@@ -309,7 +309,7 @@ export default function AISearchAssistant({ initialQuery = "", onClose, inline =
         {isSearching && (
           <div className="flex items-center gap-3 py-8 justify-center text-gray-400">
             <Loader2 className="h-5 w-5 animate-spin" style={{ color: "oklch(0.48 0.12 192)" }} />
-            <span className="text-sm">Searching AbilityHub resources...</span>
+            <span className="text-sm">Searching Special Needs Directory resources...</span>
           </div>
         )}
 

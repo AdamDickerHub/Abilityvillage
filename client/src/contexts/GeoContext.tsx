@@ -1,4 +1,4 @@
-/* AbilityHub GeoContext — Auto-detect visitor country and provide region preference
+/* Special Needs Directory GeoContext — Auto-detect visitor country and provide region preference
  * Uses ipapi.co free tier for geo-detection (no API key required)
  * Falls back to "all" if detection fails
  */
@@ -22,7 +22,7 @@ const GeoContext = createContext<GeoContextValue>({
   country: null,
 });
 
-// Map ISO country codes to AbilityHub regions
+// Map ISO country codes to Special Needs Directory regions
 function mapCountryToRegion(countryCode: string): Region {
   const cc = countryCode.toUpperCase();
   if (cc === "US") return "usa";

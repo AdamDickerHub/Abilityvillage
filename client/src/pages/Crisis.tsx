@@ -1,4 +1,4 @@
-/* AbilityHub Crisis Support Page */
+/* Special Needs Directory Crisis Support Page */
 import PageLayout from "@/components/PageLayout";
 import { Phone, MessageCircle, Globe, Heart, AlertTriangle, ExternalLink } from "lucide-react";
 
@@ -116,7 +116,7 @@ export default function CrisisPage() {
           <div className="p-8 rounded-2xl border-2 border-orange-200 bg-orange-50">
             <h3 className="font-bold text-orange-900 mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>Important Disclaimer</h3>
             <p className="text-sm text-orange-800 leading-relaxed">
-              AbilityHub is an informational resource only. We are not a crisis service and cannot provide direct crisis support. If you or someone you know is in immediate danger, please call your local emergency services (911, 999, or 112) immediately. The crisis lines listed above are operated by independent organizations — please contact them directly for support.
+              Special Needs Directory is an informational resource only. We are not a crisis service and cannot provide direct crisis support. If you or someone you know is in immediate danger, please call your local emergency services (911, 999, or 112) immediately. The crisis lines listed above are operated by independent organizations — please contact them directly for support.
             </p>
           </div>
         </div>

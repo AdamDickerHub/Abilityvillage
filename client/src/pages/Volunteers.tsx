@@ -1,4 +1,4 @@
-/* AbilityHub Volunteers Page — Enhanced */
+/* Special Needs Directory Volunteers Page — Enhanced */
 import PageLayout from "@/components/PageLayout";
 import { Link } from "wouter";
 import PrintShareBar from "@/components/PrintShareBar";
@@ -6,6 +6,7 @@ import OrgFilterBar, { OrgItem } from "@/components/OrgFilterBar";
 import {
   Star, Heart, Users, ChevronRight, ArrowRight, Handshake, Globe, Clock,
 } from "lucide-react";
+import RelatedResources from "@/components/RelatedResources";
 
 const navy = "oklch(0.22 0.06 240)";
 const green = "oklch(0.55 0.15 140)";
@@ -129,6 +130,11 @@ export default function VolunteersPage() {
             </div>
           </section>
 
+                    <RelatedResources
+            currentPage="volunteers"
+            topicTags={["volunteers", "community", "support", "organizations", "disability"]}
+            accentColor="oklch(0.55 0.15 140)"
+          />
           {/* ORGANIZATIONS — OrgFilterBar */}
           <section>
             <div className="flex items-center gap-3 mb-3">

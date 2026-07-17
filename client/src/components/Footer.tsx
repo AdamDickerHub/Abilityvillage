@@ -1,4 +1,4 @@
-/* AbilityHub Footer — Deep navy background, organized links, social icons */
+/* Special Needs Directory Footer — Deep navy background, organized links, social icons */
 import { Link } from "wouter";
 import { Accessibility, Mail, Phone, Heart, Facebook, Twitter, Instagram, Linkedin, Youtube } from "lucide-react";
 
@@ -98,7 +98,7 @@ export default function Footer() {
                 ["Technology", "/technology"],
                 ["Crisis Support", "/crisis"],
                 ["Guides & Resources", "/resources"],
-                ["About AbilityHub", "/about"],
+                ["About Special Needs Directory", "/about"],
                 ["Contact Us", "/contact"],
               ].map(([label, href]) => (
                 <li key={label}><Link href={href} className="text-sm text-gray-400 hover:text-white transition-colors">{label}</Link></li>
@@ -112,7 +112,7 @@ export default function Footer() {
       <div style={{ borderTop: "1px solid oklch(0.32 0.06 240)" }} className="py-6">
         <div className="container flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-500">
           <div className="flex items-center gap-1">
-            <span>© 2025 AbilityHub. Made with</span>
+            <span>© 2025 Special Needs Directory. Made with</span>
             <Heart className="h-3.5 w-3.5 text-red-400 mx-0.5" />
             <span>for the disability community.</span>
           </div>
@@ -125,7 +125,7 @@ export default function Footer() {
         </div>
         <div className="container mt-3">
           <p className="text-xs text-gray-600 text-center">
-            <strong>Disclaimer:</strong> AbilityHub is an informational directory and resource hub. We do not provide medical, legal, or financial advice. Always consult qualified professionals for medical, therapeutic, or legal decisions. In an emergency, call 911 (USA/Canada) or 999 (UK) or your local emergency number.
+            <strong>Disclaimer:</strong> Special Needs Directory is an informational directory and resource hub. We do not provide medical, legal, or financial advice. Always consult qualified professionals for medical, therapeutic, or legal decisions. In an emergency, call 911 (USA/Canada) or 999 (UK) or your local emergency number.
           </p>
         </div>
       </div>

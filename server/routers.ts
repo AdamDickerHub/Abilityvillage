@@ -126,7 +126,7 @@ export const appRouter = router({
           messages: [
             {
               role: "system",
-              content: `You are a disability resource search assistant for AbilityHub. Given a user's natural language query about their situation or needs, identify which organizations from the provided list are most relevant. Return ONLY a JSON object with a "matches" array of indices (0-based integers from the list) of the most relevant organizations, and a brief "summary" string (1-2 sentences) explaining why those organizations were selected. Be inclusive — if multiple orgs could help, include them all. If none match, return an empty matches array.`,
+              content: `You are a disability resource search assistant for Special Needs Directory. Given a user's natural language query about their situation or needs, identify which organizations from the provided list are most relevant. Return ONLY a JSON object with a "matches" array of indices (0-based integers from the list) of the most relevant organizations, and a brief "summary" string (1-2 sentences) explaining why those organizations were selected. Be inclusive — if multiple orgs could help, include them all. If none match, return an empty matches array.`,
             },
             {
               role: "user",

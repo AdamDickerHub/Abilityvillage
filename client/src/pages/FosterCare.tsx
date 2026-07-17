@@ -1,4 +1,4 @@
-/* AbilityHub Foster Care Page — Enhanced */
+/* Special Needs Directory Foster Care Page — Enhanced */
 import PageLayout from "@/components/PageLayout";
 import { Link } from "wouter";
 import AccordionList from "@/components/AccordionList";
@@ -7,6 +7,7 @@ import OrgFilterBar, { OrgItem } from "@/components/OrgFilterBar";
 import {
   Heart, Shield, Users, ChevronRight, ArrowRight, Home, BookOpen,
 } from "lucide-react";
+import RelatedResources from "@/components/RelatedResources";
 
 const navy = "oklch(0.22 0.06 240)";
 const rose = "oklch(0.65 0.15 10)";
@@ -115,6 +116,11 @@ export default function FosterCarePage() {
             <AccordionList items={fosterRights} accentColor={rose} showCheck={true} />
           </section>
 
+                    <RelatedResources
+            currentPage="foster-care"
+            topicTags={["foster", "children", "family", "placement", "disability", "support", "legal"]}
+            accentColor="oklch(0.72 0.15 55)"
+          />
           {/* ORGANIZATIONS — OrgFilterBar */}
           <section>
             <div className="flex items-center gap-3 mb-3">
@@ -164,7 +170,7 @@ export default function FosterCarePage() {
               Every Child Deserves a Champion
             </h3>
             <p className="text-red-100 text-lg mb-8 max-w-xl mx-auto">
-              Whether you're a foster parent, caseworker, or advocate — AbilityHub connects you with the resources to support children with disabilities in foster care.
+              Whether you're a foster parent, caseworker, or advocate — Special Needs Directory connects you with the resources to support children with disabilities in foster care.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/directory?q=foster+care+disability" className="px-8 py-4 rounded-xl text-white font-bold text-sm transition-all hover:-translate-y-0.5 shadow-lg" style={{ backgroundColor: teal }}>

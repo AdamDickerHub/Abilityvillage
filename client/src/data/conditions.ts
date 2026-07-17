@@ -1,4 +1,4 @@
-// AbilityHub — All 111 Conditions Data
+// Special Needs Directory — All 111 Conditions Data
 // Each condition has: slug, name, category, overview, symptoms, diagnosis, treatments, resources, relatedConditions
 
 export interface Condition {

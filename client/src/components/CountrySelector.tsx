@@ -1,4 +1,4 @@
-/* AbilityHub CountrySelector — Geo-detected region picker
+/* Special Needs Directory CountrySelector — Geo-detected region picker
    Shows in the header top bar, auto-detects visitor country via ipapi.co
    Allows manual override with persistent localStorage preference
 */

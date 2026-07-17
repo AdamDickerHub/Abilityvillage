@@ -1,4 +1,4 @@
-/* AbilityHub Technology Page */
+/* Special Needs Directory Technology Page */
 import PageLayout from "@/components/PageLayout";
 import { Link } from "wouter";
 import { ArrowRight, CheckCircle, Phone } from "lucide-react";

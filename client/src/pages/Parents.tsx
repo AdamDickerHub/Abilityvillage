@@ -1,4 +1,4 @@
-/* AbilityHub Parents & Families Page — Enhanced */
+/* Special Needs Directory Parents & Families Page — Enhanced */
 import PageLayout from "@/components/PageLayout";
 import { Link } from "wouter";
 import AccordionList from "@/components/AccordionList";
@@ -8,6 +8,7 @@ import {
   Baby, Heart, GraduationCap, Users,
   ChevronRight, ArrowRight, Star, Stethoscope, Brain,
 } from "lucide-react";
+import RelatedResources from "@/components/RelatedResources";
 
 const navy = "oklch(0.22 0.06 240)";
 const amber = "oklch(0.72 0.15 55)";
@@ -168,6 +169,11 @@ export default function ParentsPage() {
             <AccordionList items={financialResources} accentColor={teal} showCheck={false} />
           </section>
 
+                    <RelatedResources
+            currentPage="parents"
+            topicTags={["parents", "family", "children", "iep", "education", "diagnosis", "financial"]}
+            accentColor="oklch(0.48 0.12 192)"
+          />
           {/* SUPPORT ORGANIZATIONS — OrgFilterBar */}
           <section>
             <div className="flex items-center gap-3 mb-3">
@@ -217,7 +223,7 @@ export default function ParentsPage() {
               You Are Not Alone in This Journey
             </h3>
             <p className="text-amber-100 text-lg mb-8 max-w-xl mx-auto">
-              AbilityHub connects parents with the professionals, programs, and community they need to help their children thrive — at every stage of life.
+              Special Needs Directory connects parents with the professionals, programs, and community they need to help their children thrive — at every stage of life.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/directory?q=pediatric+disability" className="px-8 py-4 rounded-xl text-white font-bold text-sm transition-all hover:-translate-y-0.5 shadow-lg" style={{ backgroundColor: teal }}>
