@@ -5,9 +5,10 @@ import PageLayout from "@/components/PageLayout";
 import { useState, useMemo, lazy, Suspense, useCallback } from "react";
 import {
   Search, MapPin, Building2, Globe, Phone,
-  ExternalLink, Shield, ChevronRight, Filter, X, Map, List, Loader2, Navigation
+  ExternalLink, Shield, ChevronRight, Filter, X, Map, List, Loader2, Navigation, Bookmark
 } from "lucide-react";
 import { listings, CATEGORIES, REGION_LABELS, type Listing } from "@/data/listings";
+import { useBookmarksContext } from "@/contexts/BookmarksContext";
 
 // Haversine formula — returns distance in km between two lat/lng points
 function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): number {
@@ -40,6 +41,16 @@ function formatDistance(km: number, region: string): string {
 }
 
 function ListingCard({ listing, distanceKm }: { listing: Listing; distanceKm?: number }) {
+  const { bookmarks, addBookmark, removeBookmark } = useBookmarksContext();
+  const bookmarkId = `listing-${listing.id}`;
+  const isBookmarked = bookmarks.some(b => b.id === bookmarkId);
+  const toggleBookmark = () => {
+    if (isBookmarked) {
+      removeBookmark(bookmarkId);
+    } else {
+      addBookmark({ id: bookmarkId, type: "listing", title: listing.name, subtitle: listing.description.slice(0, 120), url: listing.website });
+    }
+  };
   return (
     <div className="bg-white rounded-2xl border border-gray-100 hover:border-teal-200 hover:shadow-lg transition-all duration-200 overflow-hidden group flex flex-col">
       <div className="h-1.5 w-full" style={{ backgroundColor: "oklch(0.48 0.12 192)" }} />
@@ -103,15 +114,28 @@ function ListingCard({ listing, distanceKm }: { listing: Listing; distanceKm?: n
               </a>
             )}
           </div>
-          <a
-            href={listing.website}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg text-white transition-all hover:opacity-90"
-            style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
-          >
-            Visit <ExternalLink className="h-3 w-3" />
-          </a>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={toggleBookmark}
+              title={isBookmarked ? "Remove bookmark" : "Save listing"}
+              className={`p-1.5 rounded-lg transition-all duration-150 ${
+                isBookmarked
+                  ? "text-orange-500 bg-orange-50 hover:bg-orange-100"
+                  : "text-gray-400 hover:text-orange-500 hover:bg-orange-50"
+              }`}
+            >
+              <Bookmark className={`h-3.5 w-3.5 ${isBookmarked ? "fill-current" : ""}`} />
+            </button>
+            <a
+              href={listing.website}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg text-white transition-all hover:opacity-90"
+              style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
+            >
+              Visit <ExternalLink className="h-3 w-3" />
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -193,8 +217,24 @@ export default function DirectoryPage() {
     return map;
   }, [filtered, userLocation]);
 
+  const PAGE_SIZE = 18;
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+
+  // Reset pagination when filters change
+  const prevFilterKey = useMemo(() => `${activeRegion}-${activeState}-${activeCategory}-${searchQuery}`, [activeRegion, activeState, activeCategory, searchQuery]);
+  const [lastFilterKey, setLastFilterKey] = useState(prevFilterKey);
+  if (prevFilterKey !== lastFilterKey) {
+    setLastFilterKey(prevFilterKey);
+    setVisibleCount(PAGE_SIZE);
+  }
+
   const featured = filtered.filter(l => l.featured);
   const rest = filtered.filter(l => !l.featured);
+  const visibleFeatured = featured.slice(0, Math.min(visibleCount, featured.length));
+  const restBudget = Math.max(0, visibleCount - featured.length);
+  const visibleRest = rest.slice(0, restBudget);
+  const totalVisible = visibleFeatured.length + visibleRest.length;
+  const hasMore = totalVisible < filtered.length;
 
   return (
     <PageLayout
@@ -445,7 +485,7 @@ export default function DirectoryPage() {
         )}
 
         {/* Featured listings (list mode only) */}
-        {viewMode === "list" && featured.length > 0 && (
+        {viewMode === "list" && visibleFeatured.length > 0 && (
           <div className="mb-10">
             <div className="flex items-center gap-3 mb-4">
               <h2 className="text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>
@@ -456,20 +496,41 @@ export default function DirectoryPage() {
               </span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {featured.map(l => <ListingCard key={l.id} listing={l} distanceKm={distanceMap[l.id]} />)}
+              {visibleFeatured.map(l => <ListingCard key={l.id} listing={l} distanceKm={distanceMap[l.id]} />)}
             </div>
           </div>
         )}
 
         {/* All other listings (list mode only) */}
-        {viewMode === "list" && rest.length > 0 && (
+        {viewMode === "list" && visibleRest.length > 0 && (
           <div>
             <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
               {featured.length > 0 ? "More Organizations" : "All Organizations"}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {rest.map(l => <ListingCard key={l.id} listing={l} distanceKm={distanceMap[l.id]} />)}
+              {visibleRest.map(l => <ListingCard key={l.id} listing={l} distanceKm={distanceMap[l.id]} />)}
             </div>
+          </div>
+        )}
+
+        {/* Load More pagination */}
+        {viewMode === "list" && hasMore && (
+          <div className="mt-8 text-center">
+            <p className="text-sm text-gray-500 mb-3">
+              Showing <strong>{totalVisible}</strong> of <strong>{filtered.length}</strong> listings
+            </p>
+            <button
+              onClick={() => setVisibleCount(c => c + PAGE_SIZE)}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm text-white transition-all hover:-translate-y-0.5 shadow-sm"
+              style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
+            >
+              Load More Listings
+            </button>
+          </div>
+        )}
+        {viewMode === "list" && !hasMore && filtered.length > PAGE_SIZE && (
+          <div className="mt-6 text-center text-sm text-gray-400">
+            All {filtered.length} listings shown
           </div>
         )}
 

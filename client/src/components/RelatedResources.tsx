@@ -140,7 +140,7 @@ function scoreItem(item: RelatedItem, topicTags: string[]): number {
   return item.tags.filter((tag) => lower.some((t) => tag.includes(t) || t.includes(tag))).length;
 }
 
-/* ── Individual card with hover tooltip ── */
+/* -- Individual card with hover tooltip -- */
 function RelatedCard({ item, accentColor }: { item: RelatedItem & { score: number }; accentColor: string }) {
   const [hovered, setHovered] = useState(false);
   const { title, desc, longDesc, href, icon: Icon, type } = item;

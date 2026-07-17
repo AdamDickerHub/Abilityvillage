@@ -1,6 +1,11 @@
-import { eq, desc, and } from "drizzle-orm";
+import { eq, desc, and, count } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users, practiceSubmissions, InsertPracticeSubmission, blogPosts, InsertBlogPost } from "../drizzle/schema";
+import {
+  InsertUser, users,
+  practiceSubmissions, InsertPracticeSubmission,
+  blogPosts, InsertBlogPost,
+  savedListings, InsertSavedListing,
+} from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -89,7 +94,13 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// ── PRACTICE SUBMISSION HELPERS ─────────────────────────────────────────────
+export async function getAllUsers() {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(users).orderBy(desc(users.createdAt));
+}
+
+// -- PRACTICE SUBMISSION HELPERS ---------------------------------------------
 
 export async function createPracticeSubmission(data: InsertPracticeSubmission) {
   const db = await getDb();
@@ -120,7 +131,7 @@ export async function getApprovedListings() {
   return db.select().from(practiceSubmissions).where(eq(practiceSubmissions.status, "approved")).orderBy(desc(practiceSubmissions.createdAt));
 }
 
-// ── BLOG POST HELPERS ─────────────────────────────────────────────────────────
+// -- BLOG POST HELPERS ---------------------------------------------------------
 
 export async function createBlogPost(data: InsertBlogPost) {
   const db = await getDb();
@@ -128,20 +139,44 @@ export async function createBlogPost(data: InsertBlogPost) {
   await db.insert(blogPosts).values(data);
 }
 
-export async function getPublishedBlogPosts(category?: string) {
+export async function updateBlogPost(id: number, data: Partial<InsertBlogPost>) {
   const db = await getDb();
-  if (!db) return [];
+  if (!db) throw new Error("Database not available");
+  await db.update(blogPosts).set({ ...data, updatedAt: new Date() }).where(eq(blogPosts.id, id));
+}
+
+export async function deleteBlogPost(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.delete(blogPosts).where(eq(blogPosts.id, id));
+}
+
+export async function getPublishedBlogPosts(category?: string, page = 1, pageSize = 12) {
+  const db = await getDb();
+  if (!db) return { posts: [], total: 0 };
   const conditions: any[] = [eq(blogPosts.published, true)];
   if (category && category !== "all") {
     conditions.push(eq(blogPosts.category, category as any));
   }
-  return db.select().from(blogPosts).where(and(...conditions)).orderBy(desc(blogPosts.publishedAt));
+  const offset = (page - 1) * pageSize;
+  const [posts, totalResult] = await Promise.all([
+    db.select().from(blogPosts).where(and(...conditions)).orderBy(desc(blogPosts.publishedAt)).limit(pageSize).offset(offset),
+    db.select({ total: count() }).from(blogPosts).where(and(...conditions)),
+  ]);
+  return { posts, total: totalResult[0]?.total ?? 0 };
 }
 
 export async function getBlogPostBySlug(slug: string) {
   const db = await getDb();
   if (!db) return undefined;
   const result = await db.select().from(blogPosts).where(and(eq(blogPosts.slug, slug), eq(blogPosts.published, true))).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function getBlogPostBySlugAdmin(slug: string) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(blogPosts).where(eq(blogPosts.slug, slug)).limit(1);
   return result.length > 0 ? result[0] : undefined;
 }
 
@@ -155,4 +190,35 @@ export async function updateBlogPostCoverImage(slug: string, coverImage: string)
   const db = await getDb();
   if (!db) throw new Error("Database not available");
   await db.update(blogPosts).set({ coverImage }).where(eq(blogPosts.slug, slug));
+}
+
+// -- SAVED LISTINGS HELPERS ----------------------------------------------------
+
+export async function getSavedListings(userId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(savedListings).where(eq(savedListings.userId, userId)).orderBy(desc(savedListings.createdAt));
+}
+
+export async function saveListing(data: InsertSavedListing) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  // Prevent duplicates
+  const listingType = data.listingType ?? "directory";
+  const existing = await db.select().from(savedListings)
+    .where(and(eq(savedListings.userId, data.userId), eq(savedListings.listingId, data.listingId), eq(savedListings.listingType, listingType)))
+    .limit(1);
+  if (existing.length > 0) return existing[0];
+  await db.insert(savedListings).values(data);
+  const result = await db.select().from(savedListings)
+    .where(and(eq(savedListings.userId, data.userId), eq(savedListings.listingId, data.listingId)))
+    .limit(1);
+  return result[0];
+}
+
+export async function removeSavedListing(userId: number, listingId: string, listingType: "directory" | "blog" | "organization") {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.delete(savedListings)
+    .where(and(eq(savedListings.userId, userId), eq(savedListings.listingId, listingId), eq(savedListings.listingType, listingType)));
 }

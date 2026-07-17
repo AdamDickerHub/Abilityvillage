@@ -4,7 +4,7 @@
  */
 import { useState, useCallback, useEffect } from "react";
 
-export type BookmarkType = "org" | "guide";
+export type BookmarkType = "org" | "guide" | "listing";
 
 export interface Bookmark {
   id: string;           // unique key (org name or guide title)

@@ -25,7 +25,7 @@ interface OrgFilterBarProps {
   accentColor?: string;
 }
 
-/* ── Skeleton card ── */
+/* -- Skeleton card -- */
 function OrgCardSkeleton({ accentColor }: { accentColor: string }) {
   return (
     <div className="flex flex-col p-6 rounded-xl border border-gray-100 bg-white animate-pulse">
@@ -49,7 +49,7 @@ function OrgCardSkeleton({ accentColor }: { accentColor: string }) {
   );
 }
 
-/* ── Thinking status ── */
+/* -- Thinking status -- */
 function ThinkingStatus({ accentColor }: { accentColor: string }) {
   const [dots, setDots] = useState(1);
   const steps = ["Reading your description", "Identifying key needs", "Matching organizations", "Ranking results"];
@@ -84,7 +84,7 @@ function ThinkingStatus({ accentColor }: { accentColor: string }) {
   );
 }
 
-/* ── AI Empty State ── */
+/* -- AI Empty State -- */
 function AiEmptyState({ accentColor, query, onRetry, onTryExample, onClear }: {
   accentColor: string; query: string;
   onRetry: () => void; onTryExample: (ex: string) => void; onClear: () => void;
@@ -176,7 +176,7 @@ function AiEmptyState({ accentColor, query, onRetry, onTryExample, onClear }: {
   );
 }
 
-/* ── Keyword empty state ── */
+/* -- Keyword empty state -- */
 function KeywordEmptyState({ accentColor, query, activeCountry, activeState, activeTag, onClear }: {
   accentColor: string; query: string; activeCountry: string; activeState: string; activeTag: string; onClear: () => void;
 }) {
@@ -206,7 +206,7 @@ function KeywordEmptyState({ accentColor, query, activeCountry, activeState, act
   );
 }
 
-/* ── Active filter chip ── */
+/* -- Active filter chip -- */
 function FilterChip({ label, onRemove, accentColor }: { label: string; onRemove: () => void; accentColor: string }) {
   return (
     <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold border"
@@ -357,7 +357,7 @@ export default function OrgFilterBar({ orgs, accentColor = "oklch(0.48 0.12 192)
 
   return (
     <div>
-      {/* ── Mode toggle ── */}
+      {/* -- Mode toggle -- */}
       <div className="flex items-center gap-3 mb-4">
         <button
           onClick={() => { setAiMode(false); clearAi(); }}
@@ -377,7 +377,7 @@ export default function OrgFilterBar({ orgs, accentColor = "oklch(0.48 0.12 192)
         </button>
       </div>
 
-      {/* ── AI Search mode ── */}
+      {/* -- AI Search mode -- */}
       {aiMode ? (
         <div className="mb-5">
           <div className="rounded-xl border-2 p-4 mb-3"
@@ -448,7 +448,7 @@ export default function OrgFilterBar({ orgs, accentColor = "oklch(0.48 0.12 192)
           )}
         </div>
       ) : (
-        /* ── Keyword + cascading filter mode ── */
+        /* -- Keyword + cascading filter mode -- */
         <div className="mb-5">
           {/* Search bar + filter toggle */}
           <div className="flex gap-2 mb-3">
@@ -578,7 +578,7 @@ export default function OrgFilterBar({ orgs, accentColor = "oklch(0.48 0.12 192)
         </div>
       )}
 
-      {/* ── Results ── */}
+      {/* -- Results -- */}
       {aiSearch.isPending ? (
         <div className="space-y-6">
           <ThinkingStatus accentColor={accentColor} />

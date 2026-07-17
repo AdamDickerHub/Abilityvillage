@@ -11,13 +11,15 @@ import Footer from "@/components/Footer";
 import {
   BookOpen,
   Clock,
-  Tag,
   ChevronRight,
+  ChevronLeft,
   Search,
   ArrowRight,
   Loader2,
   AlertCircle,
 } from "lucide-react";
+
+const PAGE_SIZE = 12;
 
 const CATEGORIES = [
   { value: "all", label: "All Articles" },
@@ -54,13 +56,18 @@ function formatDate(date: Date | string | null | undefined): string {
 export default function Blog() {
   const [activeCategory, setActiveCategory] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
+  const [page, setPage] = useState(1);
 
-  const { data: posts, isLoading, error } = trpc.blog.getPosts.useQuery(
-    { category: activeCategory === "all" ? undefined : activeCategory },
+  const { data, isLoading, error } = trpc.blog.getPosts.useQuery(
+    { category: activeCategory === "all" ? undefined : activeCategory, page, pageSize: PAGE_SIZE },
     { staleTime: 60_000 }
   );
 
-  const filtered = posts?.filter(post => {
+  const posts = data?.posts ?? [];
+  const totalPosts = data?.total ?? 0;
+  const totalPages = Math.max(1, Math.ceil(totalPosts / PAGE_SIZE));
+
+  const filtered = posts.filter(post => {
     if (!searchQuery.trim()) return true;
     const q = searchQuery.toLowerCase();
     return (
@@ -68,17 +75,22 @@ export default function Blog() {
       (post.excerpt ?? "").toLowerCase().includes(q) ||
       (post.tags ?? "").toLowerCase().includes(q)
     );
-  }) ?? [];
+  });
 
-  const featured = filtered[0];
-  const rest = filtered.slice(1);
+  const featured = page === 1 && !searchQuery.trim() ? filtered[0] : undefined;
+  const rest = featured ? filtered.slice(1) : filtered;
+
+  const handleCategoryChange = (cat: string) => {
+    setActiveCategory(cat);
+    setPage(1);
+  };
 
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.02 80)" }}>
       <Header />
       <main className="flex-1 pt-[88px]">
 
-        {/* ── HERO ── */}
+        {/* -- HERO -- */}
         <section className="py-16 px-4" style={{ backgroundColor: "oklch(0.22 0.06 240)" }}>
           <div className="max-w-5xl mx-auto">
             <div className="flex items-center gap-2 text-sm mb-4" style={{ color: "oklch(0.65 0.06 192)" }}>
@@ -108,7 +120,7 @@ export default function Blog() {
                   type="text"
                   placeholder="Search articles..."
                   value={searchQuery}
-                  onChange={e => setSearchQuery(e.target.value)}
+                  onChange={e => { setSearchQuery(e.target.value); setPage(1); }}
                   className="w-full pl-9 pr-4 py-3 rounded-xl bg-white text-sm text-gray-800 focus:outline-none focus:ring-2 shadow-md"
                   style={{ outlineColor: "oklch(0.48 0.12 192)" }}
                 />
@@ -117,14 +129,14 @@ export default function Blog() {
           </div>
         </section>
 
-        {/* ── CATEGORY FILTER ── */}
+        {/* -- CATEGORY FILTER -- */}
         <div className="bg-white border-b border-gray-200 sticky top-[88px] z-10">
           <div className="max-w-5xl mx-auto px-4">
             <div className="flex gap-1 overflow-x-auto py-3 scrollbar-hide">
               {CATEGORIES.map(cat => (
                 <button
                   key={cat.value}
-                  onClick={() => setActiveCategory(cat.value)}
+                  onClick={() => handleCategoryChange(cat.value)}
                   className="px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200 flex-shrink-0"
                   style={{
                     backgroundColor: activeCategory === cat.value ? "oklch(0.48 0.12 192)" : "transparent",
@@ -139,7 +151,7 @@ export default function Blog() {
           </div>
         </div>
 
-        {/* ── CONTENT ── */}
+        {/* -- CONTENT -- */}
         <div className="max-w-5xl mx-auto px-4 py-12">
 
           {isLoading && (
@@ -169,7 +181,14 @@ export default function Blog() {
 
           {!isLoading && !error && filtered.length > 0 && (
             <>
-              {/* Featured article */}
+              {/* Result count */}
+              {totalPosts > 0 && (
+                <p className="text-sm text-gray-500 mb-6">
+                  Showing {(page - 1) * PAGE_SIZE + 1}–{Math.min(page * PAGE_SIZE, totalPosts)} of {totalPosts} articles
+                </p>
+              )}
+
+              {/* Featured article — only on page 1 without search */}
               {featured && (
                 <Link href={`/blog/${featured.slug}`} className="block group mb-10">
                   <div className="rounded-3xl overflow-hidden bg-white shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
@@ -278,18 +297,69 @@ export default function Blog() {
                   ))}
                 </div>
               )}
+
+              {/* -- PAGINATION -- */}
+              {totalPages > 1 && (
+                <div className="flex items-center justify-center gap-2 mt-12">
+                  <button
+                    onClick={() => setPage(p => Math.max(1, p - 1))}
+                    disabled={page === 1}
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium border transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed hover:enabled:bg-gray-100"
+                    style={{ borderColor: "oklch(0.88 0.01 240)" }}
+                  >
+                    <ChevronLeft className="w-4 h-4" /> Previous
+                  </button>
+
+                  <div className="flex items-center gap-1">
+                    {Array.from({ length: totalPages }, (_, i) => i + 1)
+                      .filter(p => p === 1 || p === totalPages || Math.abs(p - page) <= 1)
+                      .reduce<(number | "...")[]>((acc, p, idx, arr) => {
+                        if (idx > 0 && p - (arr[idx - 1] as number) > 1) acc.push("...");
+                        acc.push(p);
+                        return acc;
+                      }, [])
+                      .map((item, idx) =>
+                        item === "..." ? (
+                          <span key={`ellipsis-${idx}`} className="px-2 text-gray-400">…</span>
+                        ) : (
+                          <button
+                            key={item}
+                            onClick={() => setPage(item as number)}
+                            className="w-9 h-9 rounded-lg text-sm font-medium transition-all duration-200"
+                            style={{
+                              backgroundColor: page === item ? "oklch(0.48 0.12 192)" : "transparent",
+                              color: page === item ? "white" : "oklch(0.45 0.02 240)",
+                              border: page === item ? "none" : "1px solid oklch(0.88 0.01 240)",
+                            }}
+                          >
+                            {item}
+                          </button>
+                        )
+                      )}
+                  </div>
+
+                  <button
+                    onClick={() => setPage(p => Math.min(totalPages, p + 1))}
+                    disabled={page === totalPages}
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium border transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed hover:enabled:bg-gray-100"
+                    style={{ borderColor: "oklch(0.88 0.01 240)" }}
+                  >
+                    Next <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+              )}
             </>
           )}
         </div>
 
-        {/* ── CTA ── */}
+        {/* -- CTA -- */}
         <section className="py-16 px-4 bg-white">
           <div className="max-w-3xl mx-auto text-center">
             <h2 className="text-3xl font-bold mb-4" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
               Are You a Professional or Organization?
             </h2>
             <p className="text-gray-600 mb-8">
-              Join the Special Needs Directory directory and connect with thousands of families seeking support across the USA, Canada, UK, and Europe.
+              Join the Special Needs Directory and connect with thousands of families seeking support across the USA, Canada, UK, and Europe.
             </p>
             <Link href="/list-your-practice">
               <button className="px-8 py-4 rounded-xl text-white font-semibold text-sm transition-all duration-200 hover:-translate-y-0.5 shadow-md"
@@ -299,6 +369,7 @@ export default function Blog() {
             </Link>
           </div>
         </section>
+
       </main>
       <Footer />
     </div>

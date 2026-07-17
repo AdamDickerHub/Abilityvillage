@@ -1,0 +1,479 @@
+/**
+ * Special Needs Directory -- Admin Dashboard
+ * Review practice submissions, manage users, and view site stats
+ * Admin-only page
+ */
+import React, { useState } from "react";
+import { Link } from "wouter";
+import { trpc } from "@/lib/trpc";
+import { useAuth } from "@/_core/hooks/useAuth";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import {
+  Shield,
+  Users,
+  FileText,
+  BookOpen,
+  ChevronRight,
+  Loader2,
+  AlertCircle,
+  CheckCircle,
+  XCircle,
+  Clock,
+  Eye,
+  ChevronDown,
+  ChevronUp,
+  Building2,
+  Mail,
+  MapPin,
+  Phone,
+  Globe,
+  UserCheck,
+  UserX,
+  Edit2,
+} from "lucide-react";
+
+type AdminTab = "submissions" | "users" | "blog";
+
+const STATUS_COLORS: Record<string, string> = {
+  pending: "oklch(0.72 0.15 55)",
+  approved: "oklch(0.55 0.15 140)",
+  rejected: "oklch(0.65 0.15 10)",
+};
+
+const STATUS_BG: Record<string, string> = {
+  pending: "oklch(0.97 0.04 80)",
+  approved: "oklch(0.97 0.04 140)",
+  rejected: "oklch(0.97 0.04 10)",
+};
+
+export default function AdminDashboard() {
+  const { user, loading, isAuthenticated } = useAuth();
+  const [activeTab, setActiveTab] = useState<AdminTab>("submissions");
+  const [expandedSubmission, setExpandedSubmission] = useState<number | null>(null);
+  const [adminNotes, setAdminNotes] = useState<Record<number, string>>({});
+  const [roleChangeConfirm, setRoleChangeConfirm] = useState<number | null>(null);
+
+  const { data: submissions, isLoading: subLoading, refetch: refetchSubs } = trpc.practice.getAll.useQuery({}, {
+    enabled: isAuthenticated && user?.role === "admin",
+  });
+
+  const { data: users, isLoading: usersLoading, refetch: refetchUsers } = trpc.admin.getUsers.useQuery(undefined, {
+    enabled: isAuthenticated && user?.role === "admin" && activeTab === "users",
+  });
+
+  const { data: posts, isLoading: postsLoading } = trpc.blog.getAll.useQuery(undefined, {
+    enabled: isAuthenticated && user?.role === "admin" && activeTab === "blog",
+  });
+
+  const updateStatusMutation = trpc.practice.updateStatus.useMutation({
+    onSuccess: () => refetchSubs(),
+  });
+
+  const updateRoleMutation = trpc.admin.updateUserRole.useMutation({
+    onSuccess: () => { setRoleChangeConfirm(null); refetchUsers(); },
+  });
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.02 80)" }}>
+        <Header />
+        <main className="flex-1 pt-[88px] flex items-center justify-center">
+          <Loader2 className="w-8 h-8 animate-spin" style={{ color: "oklch(0.48 0.12 192)" }} />
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
+  if (!isAuthenticated || user?.role !== "admin") {
+    return (
+      <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.02 80)" }}>
+        <Header />
+        <main className="flex-1 pt-[88px] flex items-center justify-center px-4">
+          <div className="text-center">
+            <AlertCircle className="w-12 h-12 mx-auto mb-4 text-red-400" />
+            <h2 className="text-xl font-bold text-gray-700 mb-2">Admin Access Required</h2>
+            <p className="text-gray-500 mb-6">You need admin privileges to access this page.</p>
+            <Link href="/" className="text-sm font-semibold" style={{ color: "oklch(0.48 0.12 192)" }}>
+              Return to Home
+            </Link>
+          </div>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
+  const pendingCount = submissions?.filter(s => s.status === "pending").length ?? 0;
+  const approvedCount = submissions?.filter(s => s.status === "approved").length ?? 0;
+  const rejectedCount = submissions?.filter(s => s.status === "rejected").length ?? 0;
+  const publishedPosts = posts?.filter(p => p.published).length ?? 0;
+  const draftPosts = posts?.filter(p => !p.published).length ?? 0;
+
+  return (
+    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.02 80)" }}>
+      <Header />
+      <main className="flex-1 pt-[88px]">
+
+        {/* -- HERO -- */}
+        <section className="py-10 px-4" style={{ backgroundColor: "oklch(0.22 0.06 240)" }}>
+          <div className="max-w-5xl mx-auto">
+            <div className="flex items-center gap-2 text-sm mb-4" style={{ color: "oklch(0.65 0.06 192)" }}>
+              <Link href="/" className="hover:text-white transition-colors">Home</Link>
+              <ChevronRight className="w-4 h-4" />
+              <span className="text-white">Admin Dashboard</span>
+            </div>
+            <div className="flex items-center gap-3 mb-6">
+              <Shield className="w-8 h-8" style={{ color: "oklch(0.72 0.15 55)" }} />
+              <div>
+                <h1 className="text-3xl font-bold text-white" style={{ fontFamily: "'Playfair Display', serif" }}>
+                  Admin Dashboard
+                </h1>
+                <p className="text-sm mt-0.5" style={{ color: "oklch(0.72 0.04 240)" }}>
+                  Manage submissions, users, and content for Special Needs Directory
+                </p>
+              </div>
+            </div>
+
+            {/* Stats row */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              {[
+                { label: "Pending Review", value: pendingCount, color: "oklch(0.72 0.15 55)", icon: Clock },
+                { label: "Approved", value: approvedCount, color: "oklch(0.55 0.15 140)", icon: CheckCircle },
+                { label: "Rejected", value: rejectedCount, color: "oklch(0.65 0.15 10)", icon: XCircle },
+                { label: "Total Users", value: users?.length ?? "—", color: "oklch(0.48 0.12 192)", icon: Users },
+              ].map(({ label, value, color, icon: Icon }) => (
+                <div key={label} className="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-white">
+                  <div className="flex items-center gap-2 mb-1">
+                    <Icon className="w-4 h-4" style={{ color }} />
+                    <span className="text-xs font-medium" style={{ color: "oklch(0.80 0.04 240)" }}>{label}</span>
+                  </div>
+                  <div className="text-2xl font-bold">{value}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* -- TABS -- */}
+        <div className="bg-white border-b border-gray-200 sticky top-[88px] z-10">
+          <div className="max-w-5xl mx-auto px-4">
+            <div className="flex gap-1 py-2">
+              {([
+                { id: "submissions" as AdminTab, label: "Practice Submissions", icon: Building2, badge: pendingCount },
+                { id: "users" as AdminTab, label: "Users", icon: Users, badge: 0 },
+                { id: "blog" as AdminTab, label: "Blog Posts", icon: BookOpen, badge: 0 },
+              ]).map(tab => (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200"
+                  style={{
+                    backgroundColor: activeTab === tab.id ? "oklch(0.48 0.12 192 / 0.1)" : "transparent",
+                    color: activeTab === tab.id ? "oklch(0.48 0.12 192)" : "oklch(0.45 0.02 240)",
+                  }}
+                >
+                  <tab.icon className="w-4 h-4" />
+                  {tab.label}
+                  {tab.badge > 0 && (
+                    <span className="px-1.5 py-0.5 rounded-full text-xs font-bold text-white"
+                      style={{ backgroundColor: "oklch(0.72 0.15 55)" }}>
+                      {tab.badge}
+                    </span>
+                  )}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="max-w-5xl mx-auto px-4 py-10">
+
+          {/* -- SUBMISSIONS TAB -- */}
+          {activeTab === "submissions" && (
+            <div>
+              {subLoading && (
+                <div className="flex items-center justify-center py-16">
+                  <Loader2 className="w-6 h-6 animate-spin" style={{ color: "oklch(0.48 0.12 192)" }} />
+                </div>
+              )}
+              {!subLoading && (!submissions || submissions.length === 0) && (
+                <div className="text-center py-20">
+                  <FileText className="w-12 h-12 mx-auto mb-4 text-gray-200" />
+                  <h3 className="text-xl font-semibold text-gray-500" style={{ fontFamily: "'Playfair Display', serif" }}>
+                    No submissions yet
+                  </h3>
+                </div>
+              )}
+              {!subLoading && submissions && submissions.length > 0 && (
+                <div className="space-y-3">
+                  {/* Filter pills */}
+                  <div className="flex items-center gap-2 mb-5 flex-wrap">
+                    <span className="text-sm text-gray-500">{submissions.length} total</span>
+                    <div className="flex gap-2 ml-auto">
+                      {["pending", "approved", "rejected"].map(s => {
+                        const count = submissions.filter(sub => sub.status === s).length;
+                        return (
+                          <span key={s} className="px-3 py-1 rounded-full text-xs font-semibold capitalize"
+                            style={{ backgroundColor: STATUS_BG[s], color: STATUS_COLORS[s] }}>
+                            {s}: {count}
+                          </span>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {submissions.map(sub => (
+                    <div key={sub.id} className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                      {/* Row header */}
+                      <div
+                        className="flex items-center gap-4 p-5 cursor-pointer hover:bg-gray-50 transition-colors"
+                        onClick={() => setExpandedSubmission(expandedSubmission === sub.id ? null : sub.id)}
+                      >
+                        <div className="w-2 h-2 rounded-full flex-shrink-0"
+                          style={{ backgroundColor: STATUS_COLORS[sub.status ?? "pending"] }} />
+                        <div className="flex-1 min-w-0">
+                          <h3 className="font-semibold text-gray-900 text-sm">
+                            {sub.organization ?? `${sub.firstName} ${sub.lastName}`}
+                          </h3>
+                          <div className="flex items-center gap-3 mt-0.5 text-xs text-gray-400">
+                            <span className="capitalize">{sub.practiceType?.replace("_", " ")}</span>
+                            <span>·</span>
+                            <span>{sub.city ?? "Unknown"}, {sub.country?.toUpperCase()}</span>
+                            <span>·</span>
+                            <span className="capitalize font-medium" style={{ color: STATUS_COLORS[sub.status ?? "pending"] }}>
+                              {sub.status ?? "pending"}
+                            </span>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2 flex-shrink-0">
+                          {sub.status === "pending" && (
+                            <>
+                              <button
+                                onClick={e => { e.stopPropagation(); updateStatusMutation.mutate({ id: sub.id, status: "approved", adminNotes: adminNotes[sub.id] }); }}
+                                disabled={updateStatusMutation.isPending}
+                                className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold text-white transition-colors"
+                                style={{ backgroundColor: "oklch(0.55 0.15 140)" }}
+                                title="Approve"
+                              >
+                                <CheckCircle className="w-3.5 h-3.5" /> Approve
+                              </button>
+                              <button
+                                onClick={e => { e.stopPropagation(); updateStatusMutation.mutate({ id: sub.id, status: "rejected", adminNotes: adminNotes[sub.id] }); }}
+                                disabled={updateStatusMutation.isPending}
+                                className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold text-white transition-colors"
+                                style={{ backgroundColor: "oklch(0.65 0.15 10)" }}
+                                title="Reject"
+                              >
+                                <XCircle className="w-3.5 h-3.5" /> Reject
+                              </button>
+                            </>
+                          )}
+                          {expandedSubmission === sub.id
+                            ? <ChevronUp className="w-4 h-4 text-gray-400" />
+                            : <ChevronDown className="w-4 h-4 text-gray-400" />
+                          }
+                        </div>
+                      </div>
+
+                      {/* Expanded details */}
+                      {expandedSubmission === sub.id && (
+                        <div className="border-t border-gray-100 p-5 bg-gray-50">
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            {[
+                              { icon: Users, label: "Contact", value: `${sub.firstName} ${sub.lastName}` },
+                              { icon: Mail, label: "Email", value: sub.email },
+                              { icon: Phone, label: "Phone", value: sub.phone ?? "—" },
+                              { icon: Globe, label: "Website", value: sub.website ?? "—" },
+                              { icon: MapPin, label: "Address", value: [sub.address, sub.city, sub.state, sub.country?.toUpperCase()].filter(Boolean).join(", ") || "—" },
+                              { icon: Building2, label: "Practice Type", value: sub.practiceType?.replace("_", " ") ?? "—" },
+                            ].map(({ icon: Icon, label, value }) => (
+                              <div key={label} className="flex items-start gap-2">
+                                <Icon className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: "oklch(0.48 0.12 192)" }} />
+                                <div>
+                                  <p className="text-xs font-medium text-gray-500">{label}</p>
+                                  <p className="text-sm text-gray-900">{value}</p>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                          {sub.bio && (
+                            <div className="mb-4">
+                              <p className="text-xs font-medium text-gray-500 mb-1">Bio / Description</p>
+                              <p className="text-sm text-gray-700 leading-relaxed">{sub.bio}</p>
+                            </div>
+                          )}
+                          {/* Admin notes */}
+                          <div>
+                            <label className="block text-xs font-medium text-gray-500 mb-1.5">Admin Notes (optional)</label>
+                            <textarea
+                              value={adminNotes[sub.id] ?? sub.adminNotes ?? ""}
+                              onChange={e => setAdminNotes(n => ({ ...n, [sub.id]: e.target.value }))}
+                              rows={2}
+                              placeholder="Add notes about this submission..."
+                              className="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm focus:outline-none resize-none"
+                            />
+                          </div>
+                          {sub.adminNotes && (
+                            <p className="text-xs text-gray-400 mt-1">Previous note: {sub.adminNotes}</p>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* -- USERS TAB -- */}
+          {activeTab === "users" && (
+            <div>
+              {usersLoading && (
+                <div className="flex items-center justify-center py-16">
+                  <Loader2 className="w-6 h-6 animate-spin" style={{ color: "oklch(0.48 0.12 192)" }} />
+                </div>
+              )}
+              {!usersLoading && users && (
+                <div>
+                  <p className="text-sm text-gray-500 mb-5">{users.length} registered user{users.length !== 1 ? "s" : ""}</p>
+                  <div className="space-y-3">
+                    {users.map(u => (
+                      <div key={u.id} className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 flex items-center gap-4">
+                        <div className="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold text-white flex-shrink-0"
+                          style={{ backgroundColor: u.role === "admin" ? "oklch(0.72 0.15 55)" : "oklch(0.48 0.12 192)" }}>
+                          {(u.name ?? u.email ?? "U")[0].toUpperCase()}
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <h3 className="font-semibold text-gray-900 text-sm">{u.name ?? "—"}</h3>
+                          <p className="text-xs text-gray-400 mt-0.5">{u.email}</p>
+                        </div>
+                        <div className="flex items-center gap-3 flex-shrink-0">
+                          <span className="px-2.5 py-1 rounded-full text-xs font-semibold capitalize"
+                            style={{
+                              backgroundColor: u.role === "admin" ? "oklch(0.97 0.04 55)" : "oklch(0.97 0.02 240)",
+                              color: u.role === "admin" ? "oklch(0.72 0.15 55)" : "oklch(0.45 0.02 240)",
+                            }}>
+                            {u.role}
+                          </span>
+                          {u.id !== user?.id && (
+                            roleChangeConfirm === u.id ? (
+                              <div className="flex items-center gap-1">
+                                <button
+                                  onClick={() => updateRoleMutation.mutate({ userId: u.id, role: u.role === "admin" ? "user" : "admin" })}
+                                  className="px-2 py-1 rounded text-xs font-medium bg-orange-600 text-white hover:bg-orange-700"
+                                >
+                                  Confirm
+                                </button>
+                                <button
+                                  onClick={() => setRoleChangeConfirm(null)}
+                                  className="px-2 py-1 rounded text-xs font-medium bg-gray-200 text-gray-600"
+                                >
+                                  Cancel
+                                </button>
+                              </div>
+                            ) : (
+                              <button
+                                onClick={() => setRoleChangeConfirm(u.id)}
+                                className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium border border-gray-200 text-gray-600 hover:bg-gray-50 transition-colors"
+                                title={u.role === "admin" ? "Demote to User" : "Promote to Admin"}
+                              >
+                                {u.role === "admin" ? <UserX className="w-3.5 h-3.5" /> : <UserCheck className="w-3.5 h-3.5" />}
+                                {u.role === "admin" ? "Demote" : "Promote"}
+                              </button>
+                            )
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* -- BLOG TAB -- */}
+          {activeTab === "blog" && (
+            <div>
+              <div className="flex items-center justify-between mb-6">
+                <div className="flex items-center gap-4">
+                  <span className="text-sm text-gray-500">{posts?.length ?? 0} total posts</span>
+                  <span className="px-2.5 py-1 rounded-full text-xs font-semibold"
+                    style={{ backgroundColor: "oklch(0.97 0.04 140)", color: "oklch(0.55 0.15 140)" }}>
+                    {publishedPosts} published
+                  </span>
+                  <span className="px-2.5 py-1 rounded-full text-xs font-semibold"
+                    style={{ backgroundColor: "oklch(0.97 0.02 240)", color: "oklch(0.45 0.02 240)" }}>
+                    {draftPosts} drafts
+                  </span>
+                </div>
+                <Link href="/admin/blog">
+                  <button className="flex items-center gap-2 px-4 py-2 rounded-xl text-white text-sm font-medium"
+                    style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
+                    <Edit2 className="w-4 h-4" /> Manage Posts
+                  </button>
+                </Link>
+              </div>
+              {postsLoading && (
+                <div className="flex items-center justify-center py-16">
+                  <Loader2 className="w-6 h-6 animate-spin" style={{ color: "oklch(0.48 0.12 192)" }} />
+                </div>
+              )}
+              {!postsLoading && posts && posts.length > 0 && (
+                <div className="space-y-3">
+                  {posts.slice(0, 10).map(post => (
+                    <div key={post.id} className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 flex items-center gap-4">
+                      <div className={`w-2 h-2 rounded-full flex-shrink-0 ${post.published ? "bg-green-500" : "bg-gray-300"}`} />
+                      <div className="flex-1 min-w-0">
+                        <h3 className="font-semibold text-gray-900 text-sm truncate">{post.title}</h3>
+                        <div className="flex items-center gap-3 mt-0.5 text-xs text-gray-400">
+                          <span className="capitalize">{post.category.replace("_", " ")}</span>
+                          <span>·</span>
+                          <span className={post.published ? "text-green-600 font-medium" : "text-gray-400"}>
+                            {post.published ? "Published" : "Draft"}
+                          </span>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2 flex-shrink-0">
+                        <a href={`/blog/${post.slug}`} target="_blank" rel="noopener noreferrer"
+                          className="p-2 rounded-lg text-gray-400 hover:text-teal-600 hover:bg-teal-50 transition-colors">
+                          <Eye className="w-4 h-4" />
+                        </a>
+                        <Link href="/admin/blog">
+                          <button className="p-2 rounded-lg text-gray-400 hover:text-blue-600 hover:bg-blue-50 transition-colors">
+                            <Edit2 className="w-4 h-4" />
+                          </button>
+                        </Link>
+                      </div>
+                    </div>
+                  ))}
+                  {posts.length > 10 && (
+                    <Link href="/admin/blog">
+                      <p className="text-center text-sm py-4" style={{ color: "oklch(0.48 0.12 192)" }}>
+                        View all {posts.length} posts in Blog Manager
+                      </p>
+                    </Link>
+                  )}
+                </div>
+              )}
+              {!postsLoading && (!posts || posts.length === 0) && (
+                <div className="text-center py-16">
+                  <BookOpen className="w-12 h-12 mx-auto mb-4 text-gray-200" />
+                  <p className="text-gray-500 mb-4">No blog posts yet.</p>
+                  <Link href="/admin/blog">
+                    <button className="px-5 py-2.5 rounded-xl text-white text-sm font-medium"
+                      style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
+                      Create First Post
+                    </button>
+                  </Link>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      </main>
+      <Footer />
+    </div>
+  );
+}

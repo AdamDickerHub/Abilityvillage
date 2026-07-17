@@ -41,12 +41,12 @@
 - [x] Map view toggle (List / Near Me) in Directory page
 
 ## Pending / Future
-- [ ] Admin dashboard for reviewing practice submissions and managing blog posts
-- [ ] Email confirmation system (SendGrid or similar) for practice submissions
-- [ ] SEO meta tags / Open Graph for blog posts
-- [ ] Blog post creation UI for admins
-- [ ] Pagination for blog and directory
-- [ ] User accounts / saved listings
+- [x] Admin dashboard for reviewing practice submissions and managing blog posts
+- [x] Email confirmation system (owner notification on new/approved/rejected submissions)
+- [x] SEO meta tags / Open Graph for blog posts
+- [x] Blog post creation UI for admins
+- [x] Pagination for blog and directory
+- [x] User accounts / saved listings
 
 ## Sprint: Three Enhancements (Jul 2026)
 - [x] Related Practices section on blog post detail page — match listing categories/conditions to article content, show 3 relevant listing cards

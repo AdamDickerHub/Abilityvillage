@@ -156,7 +156,7 @@ export default function Home() {
       <Header />
 
       <main className="flex-1 pt-[88px]">
-        {/* ── HERO ── */}
+        {/* -- HERO -- */}
         <section className="relative min-h-[600px] lg:min-h-[680px] flex items-center overflow-hidden">
           {/* Background image */}
           <div className="absolute inset-0">
@@ -229,7 +229,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── STATS BAR ── */}
+        {/* -- STATS BAR -- */}
         <div style={{ backgroundColor: "oklch(0.48 0.12 192)" }} className="py-6">
           <div className="container">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center text-white">
@@ -243,7 +243,7 @@ export default function Home() {
           </div>
         </div>
 
-        {/* ── WHAT WE COVER ── */}
+        {/* -- WHAT WE COVER -- */}
         <section className="py-20" style={{ backgroundColor: "oklch(0.98 0.02 80)" }}>
           <div className="container">
             <div className="max-w-2xl mb-12">
@@ -345,7 +345,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── REGIONS ── */}
+        {/* -- REGIONS -- */}
         <section className="py-20 bg-white">
           <div className="container">
             <div className="text-center mb-12">
@@ -381,7 +381,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── CONDITIONS QUICK ACCESS ── */}
+        {/* -- CONDITIONS QUICK ACCESS -- */}
         <section className="py-20" style={{ backgroundColor: "oklch(0.98 0.02 80)" }}>
           <div className="container">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
@@ -420,7 +420,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── COMMUNITY SPOTLIGHT ── */}
+        {/* -- COMMUNITY SPOTLIGHT -- */}
         <section className="py-20 bg-white">
           <div className="container">
             <div className="text-center mb-12">
@@ -461,7 +461,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── FEATURED: DENTISTRY + TECHNOLOGY ── */}
+        {/* -- FEATURED: DENTISTRY + TECHNOLOGY -- */}
         <section className="py-20" style={{ backgroundColor: "oklch(0.22 0.06 240)" }}>
           <div className="container">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -510,7 +510,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── VETERANS + FOSTER CARE ── */}
+        {/* -- VETERANS + FOSTER CARE -- */}
         <section className="py-20 bg-white">
           <div className="container">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -544,7 +544,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── FOSTER CARE ── */}
+        {/* -- FOSTER CARE -- */}
         <section className="py-20" style={{ backgroundColor: "oklch(0.98 0.02 80)" }}>
           <div className="container">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -578,7 +578,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── CRISIS BANNER ── */}
+        {/* -- CRISIS BANNER -- */}
         <section className="py-12" style={{ backgroundColor: "oklch(0.577 0.245 27.325)" }}>
           <div className="container">
             <div className="flex flex-col md:flex-row items-center justify-between gap-6 text-white">
@@ -601,7 +601,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── JOIN CTA ── */}
+        {/* -- JOIN CTA -- */}
         <section className="py-20 bg-white">
           <div className="container">
             <div className="rounded-3xl p-10 md:p-16 text-center" style={{ background: "linear-gradient(135deg, oklch(0.48 0.12 192) 0%, oklch(0.40 0.12 192) 100%)" }}>

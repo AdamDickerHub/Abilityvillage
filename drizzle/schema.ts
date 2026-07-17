@@ -78,7 +78,7 @@ export const blogPosts = mysqlTable("blog_posts", {
     "education", "health", "community", "veterans", "foster_care"
   ]).notNull(),
   tags: text("tags"), // comma-separated
-  author: varchar("author", { length: 128 }).default("AbilityHub Team"),
+  author: varchar("author", { length: 128 }).default("Special Needs Directory Team"),
   coverImage: varchar("coverImage", { length: 512 }),
   published: boolean("published").default(false).notNull(),
   publishedAt: timestamp("publishedAt"),
@@ -90,3 +90,20 @@ export const blogPosts = mysqlTable("blog_posts", {
 
 export type BlogPost = typeof blogPosts.$inferSelect;
 export type InsertBlogPost = typeof blogPosts.$inferInsert;
+
+/**
+ * Saved listings — authenticated users can bookmark directory entries, blog posts, or organizations.
+ */
+export const savedListings = mysqlTable("saved_listings", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  listingId: varchar("listingId", { length: 256 }).notNull(),
+  listingType: mysqlEnum("listingType", ["directory", "blog", "organization"]).default("directory").notNull(),
+  listingName: varchar("listingName", { length: 512 }),
+  listingUrl: varchar("listingUrl", { length: 512 }),
+  notes: text("notes"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type SavedListing = typeof savedListings.$inferSelect;
+export type InsertSavedListing = typeof savedListings.$inferInsert;

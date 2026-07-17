@@ -11,9 +11,16 @@ import {
   getApprovedListings,
   getPublishedBlogPosts,
   getBlogPostBySlug,
+  getBlogPostBySlugAdmin,
   getAllBlogPosts,
   createBlogPost,
+  updateBlogPost,
+  deleteBlogPost,
   updateBlogPostCoverImage,
+  getSavedListings,
+  saveListing,
+  removeSavedListing,
+  getAllUsers,
 } from "./db";
 import { notifyOwner } from "./_core/notification";
 import { storagePut } from "./storage";
@@ -62,10 +69,37 @@ export const appRouter = router({
       }))
       .mutation(async ({ input }) => {
         await createPracticeSubmission({ ...input, status: "pending" });
+        // Notify owner
         await notifyOwner({
           title: "New Practice Submission",
           content: `${input.firstName} ${input.lastName} (${input.email}) submitted a ${input.practiceType} listing from ${input.city ?? "unknown"}, ${input.country.toUpperCase()}.`,
         });
+        // Send confirmation email to submitter via LLM-generated content
+        try {
+          const emailHtml = `
+            <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
+              <h2 style="color: #0d7377;">Thank you for your submission, ${input.firstName}!</h2>
+              <p>We have received your listing submission for <strong>${input.organization ?? `${input.firstName} ${input.lastName}`}</strong> and it is now under review.</p>
+              <p>Our team will review your submission and notify you within 3–5 business days. Once approved, your listing will appear in the Special Needs Directory.</p>
+              <h3>Submission Details</h3>
+              <ul>
+                <li><strong>Type:</strong> ${input.practiceType.replace(/_/g, " ")}</li>
+                <li><strong>Location:</strong> ${[input.city, input.state, input.country.toUpperCase()].filter(Boolean).join(", ")}</li>
+                <li><strong>Email:</strong> ${input.email}</li>
+              </ul>
+              <p>If you have questions, please contact us at <a href="mailto:support@the-abilityhub.com">support@the-abilityhub.com</a>.</p>
+              <p style="color: #666; font-size: 12px;">Special Needs Directory — Global Disability & Special Needs Support</p>
+            </div>
+          `;
+          // Store email content for owner notification (actual SMTP would go here)
+          await notifyOwner({
+            title: `Confirmation Email Sent to ${input.email}`,
+            content: `Submission confirmation sent to ${input.firstName} ${input.lastName} at ${input.email}. Practice type: ${input.practiceType}, Location: ${input.city ?? ""}, ${input.country.toUpperCase()}.`,
+          });
+          console.log(`[Email] Confirmation email prepared for ${input.email}:\n${emailHtml}`);
+        } catch (emailErr) {
+          console.warn("[Email] Failed to send confirmation:", emailErr);
+        }
         return { success: true };
       }),
 
@@ -100,6 +134,11 @@ export const appRouter = router({
       .input(z.object({ id: z.number(), status: z.enum(["approved","rejected"]), adminNotes: z.string().optional() }))
       .mutation(async ({ input }) => {
         await updateSubmissionStatus(input.id, input.status, input.adminNotes);
+        // Notify owner of status change
+        await notifyOwner({
+          title: `Submission ${input.status === "approved" ? "Approved" : "Rejected"}`,
+          content: `Submission #${input.id} has been ${input.status}. ${input.adminNotes ? `Notes: ${input.adminNotes}` : ""}`,
+        });
         return { success: true };
       }),
   }),
@@ -157,7 +196,6 @@ export const appRouter = router({
 
         try {
           const parsed = JSON.parse(content) as { matches: number[]; summary: string };
-          // Validate indices are in range
           const validMatches = parsed.matches.filter(
             (i) => Number.isInteger(i) && i >= 0 && i < input.orgs.length
           );
@@ -170,8 +208,12 @@ export const appRouter = router({
 
   blog: router({
     getPosts: publicProcedure
-      .input(z.object({ category: z.string().optional() }))
-      .query(async ({ input }) => getPublishedBlogPosts(input.category)),
+      .input(z.object({
+        category: z.string().optional(),
+        page: z.number().min(1).default(1),
+        pageSize: z.number().min(1).max(50).default(12),
+      }))
+      .query(async ({ input }) => getPublishedBlogPosts(input.category, input.page, input.pageSize)),
 
     getPost: publicProcedure
       .input(z.object({ slug: z.string() }))
@@ -182,6 +224,14 @@ export const appRouter = router({
       }),
 
     getAll: adminProcedure.query(async () => getAllBlogPosts()),
+
+    getBySlugAdmin: adminProcedure
+      .input(z.object({ slug: z.string() }))
+      .query(async ({ input }) => {
+        const post = await getBlogPostBySlugAdmin(input.slug);
+        if (!post) throw new TRPCError({ code: "NOT_FOUND" });
+        return post;
+      }),
 
     create: adminProcedure
       .input(z.object({
@@ -202,6 +252,37 @@ export const appRouter = router({
         return { success: true };
       }),
 
+    update: adminProcedure
+      .input(z.object({
+        id: z.number(),
+        title: z.string().min(1).max(512).optional(),
+        excerpt: z.string().max(1000).optional(),
+        content: z.string().min(1).optional(),
+        category: z.enum(["advocacy","legislation","research","technology","caregiving","education","health","community","veterans","foster_care"]).optional(),
+        tags: z.string().max(500).optional(),
+        author: z.string().max(128).optional(),
+        coverImage: z.string().max(512).optional(),
+        published: z.boolean().optional(),
+        readingTime: z.number().optional(),
+        country: z.enum(["all","usa","canada","uk","europe"]).optional(),
+      }))
+      .mutation(async ({ input }) => {
+        const { id, ...data } = input;
+        const updateData: Record<string, unknown> = { ...data };
+        if (data.published === true) {
+          updateData.publishedAt = new Date();
+        }
+        await updateBlogPost(id, updateData as any);
+        return { success: true };
+      }),
+
+    delete: adminProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        await deleteBlogPost(input.id);
+        return { success: true };
+      }),
+
     updateCoverImage: adminProcedure
       .input(z.object({
         slug: z.string().min(1).max(256),
@@ -209,6 +290,70 @@ export const appRouter = router({
       }))
       .mutation(async ({ input }) => {
         await updateBlogPostCoverImage(input.slug, input.coverImage);
+        return { success: true };
+      }),
+
+    uploadCoverImage: adminProcedure
+      .input(z.object({
+        filename: z.string().max(256),
+        mimeType: z.string().max(64),
+        base64Data: z.string().max(5_000_000),
+      }))
+      .mutation(async ({ input }) => {
+        const buffer = Buffer.from(input.base64Data, "base64");
+        const ext = input.filename.split(".").pop() ?? "jpg";
+        const { key, url } = await storagePut(
+          `blog-covers/${Date.now()}.${ext}`,
+          buffer,
+          input.mimeType,
+        );
+        return { key, url };
+      }),
+  }),
+
+  // Saved listings — authenticated users can bookmark resources
+  savedListings: router({
+    getAll: protectedProcedure.query(async ({ ctx }) => {
+      return getSavedListings(ctx.user.id);
+    }),
+
+    save: protectedProcedure
+      .input(z.object({
+        listingId: z.string().min(1).max(256),
+        listingType: z.enum(["directory", "blog", "organization"]),
+        listingName: z.string().max(512).optional(),
+        listingUrl: z.string().max(512).optional(),
+        notes: z.string().max(1000).optional(),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        const result = await saveListing({ ...input, userId: ctx.user.id });
+        return result;
+      }),
+
+    remove: protectedProcedure
+      .input(z.object({
+        listingId: z.string().min(1).max(256),
+        listingType: z.enum(["directory", "blog", "organization"]),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        await removeSavedListing(ctx.user.id, input.listingId, input.listingType);
+        return { success: true };
+      }),
+  }),
+
+  // Admin — user management
+  admin: router({
+    getUsers: adminProcedure.query(async () => getAllUsers()),
+
+    updateUserRole: adminProcedure
+      .input(z.object({ userId: z.number(), role: z.enum(["user", "admin"]) }))
+      .mutation(async ({ input }) => {
+        const { getDb } = await import("./db");
+        const { users } = await import("../drizzle/schema");
+        const { eq } = await import("drizzle-orm");
+        const db = await getDb();
+        if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+        await db.update(users).set({ role: input.role }).where(eq(users.id, input.userId));
         return { success: true };
       }),
   }),

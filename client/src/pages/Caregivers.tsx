@@ -15,7 +15,7 @@ const teal = "oklch(0.48 0.12 192)";
 const orange = "oklch(0.72 0.15 55)";
 const navy = "oklch(0.22 0.06 240)";
 
-/* ─── DATA ─────────────────────────────────────────────── */
+/* --- DATA ----------------------------------------------- */
 
 const resourceGuides = [
   {
@@ -246,7 +246,7 @@ const caregiverTypes = [
   { icon: Globe, label: "Long-Distance Caregivers", desc: "Family members coordinating care from a distance across cities or countries" },
 ];
 
-/* ─── COMPONENT ─────────────────────────────────────────── */
+/* --- COMPONENT ------------------------------------------- */
 
 export default function CaregiversPage() {
   return (
@@ -261,7 +261,7 @@ export default function CaregiversPage() {
       <div className="py-16">
         <div className="container space-y-20">
 
-          {/* ── WHO THIS IS FOR ── */}
+          {/* -- WHO THIS IS FOR -- */}
           <section>
             <div className="flex items-center gap-3 mb-3">
               <div className="h-1 w-10 rounded-full" style={{ backgroundColor: orange }} />
@@ -288,7 +288,7 @@ export default function CaregiversPage() {
             </div>
           </section>
 
-          {/* ── RESOURCE GUIDES ── */}
+          {/* -- RESOURCE GUIDES -- */}
           <section>
             <div className="flex items-center gap-3 mb-3">
               <div className="h-1 w-10 rounded-full" style={{ backgroundColor: teal }} />
@@ -321,7 +321,7 @@ export default function CaregiversPage() {
             </div>
           </section>
 
-          {/* ── RESPITE CARE ── */}
+          {/* -- RESPITE CARE -- */}
           <section>
             <div className="flex items-center gap-3 mb-3">
               <div className="h-1 w-10 rounded-full" style={{ backgroundColor: orange }} />
@@ -367,7 +367,7 @@ export default function CaregiversPage() {
             </div>
           </section>
 
-          {/* ── SUPPORT GROUPS & ORGANIZATIONS ── */}
+          {/* -- SUPPORT GROUPS & ORGANIZATIONS -- */}
           <section>
             <div className="flex items-center gap-3 mb-3">
               <div className="h-1 w-10 rounded-full" style={{ backgroundColor: teal }} />
@@ -382,7 +382,7 @@ export default function CaregiversPage() {
             <OrgFilterBar orgs={supportGroups} accentColor={teal} />
           </section>
 
-          {/* ── FINANCIAL ASSISTANCE ── */}
+          {/* -- FINANCIAL ASSISTANCE -- */}
           <section>
             <div className="flex items-center gap-3 mb-3">
               <div className="h-1 w-10 rounded-full" style={{ backgroundColor: orange }} />
@@ -417,7 +417,7 @@ export default function CaregiversPage() {
             </div>
           </section>
 
-          {/* ── SELF-CARE ── */}
+          {/* -- SELF-CARE -- */}
           <section>
             <div className="flex items-center gap-3 mb-3">
               <div className="h-1 w-10 rounded-full" style={{ backgroundColor: teal }} />
@@ -442,7 +442,7 @@ export default function CaregiversPage() {
             </div>
           </section>
 
-          {/* ── CRISIS RESOURCES ── */}
+          {/* -- CRISIS RESOURCES -- */}
           <section className="rounded-2xl p-8" style={{ backgroundColor: "oklch(0.22 0.06 240)" }}>
             <div className="flex items-center gap-3 mb-3">
               <LifeBuoy className="h-6 w-6 text-red-400" />
@@ -474,7 +474,7 @@ export default function CaregiversPage() {
             accentColor="oklch(0.48 0.12 192)"
           />
 
-          {/* ── FIND SUPPORT IN DIRECTORY ── */}
+          {/* -- FIND SUPPORT IN DIRECTORY -- */}
           <section>
             <div className="flex items-center gap-3 mb-3">
               <div className="h-1 w-10 rounded-full" style={{ backgroundColor: teal }} />
@@ -504,7 +504,7 @@ export default function CaregiversPage() {
             </div>
           </section>
 
-          {/* ── CTA ── */}
+          {/* -- CTA -- */}
           <section className="rounded-2xl p-10 md:p-14 text-center" style={{ background: `linear-gradient(135deg, ${teal} 0%, oklch(0.40 0.12 192) 100%)` }}>
             <HandHeart className="h-12 w-12 text-white/80 mx-auto mb-5" />
             <h3 className="text-3xl font-bold text-white mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>

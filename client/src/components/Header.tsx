@@ -13,6 +13,8 @@ import {
 import CountrySelector from "./CountrySelector";
 import SavedResourcesPanel from "./SavedResourcesPanel";
 import { useBookmarksContext } from "@/contexts/BookmarksContext";
+import { useAuth } from "@/_core/hooks/useAuth";
+import { startLogin } from "@/const";
 
 type MegaPanel = "conditions" | "findHelp" | "community" | "dentistry" | "technology" | "resources" | "about" | null;
 
@@ -70,6 +72,7 @@ export default function Header() {
   const headerRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { bookmarks } = useBookmarksContext();
+  const { user, isAuthenticated, logout } = useAuth();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -191,6 +194,43 @@ export default function Header() {
                 <Mail className="h-4 w-4" />
                 Contact Us
               </Link>
+              {/* Account / Auth buttons */}
+              {isAuthenticated ? (
+                <div className="hidden lg:flex items-center gap-1">
+                  <Link
+                    href="/account"
+                    className="flex items-center gap-1.5 text-sm font-medium px-3 py-2 rounded-lg text-gray-700 hover:text-[oklch(0.48_0.12_192)] hover:bg-[oklch(0.96_0.02_192)] transition-all duration-150"
+                    title="My Account"
+                  >
+                    <Users className="h-4 w-4" />
+                    Account
+                  </Link>
+                  {user?.role === "admin" && (
+                    <Link
+                      href="/admin"
+                      className="flex items-center gap-1.5 text-sm font-medium px-3 py-2 rounded-lg text-gray-700 hover:text-[oklch(0.48_0.12_192)] hover:bg-[oklch(0.96_0.02_192)] transition-all duration-150"
+                      title="Admin Dashboard"
+                    >
+                      <Shield className="h-4 w-4" />
+                      Admin
+                    </Link>
+                  )}
+                  <button
+                    onClick={() => logout()}
+                    className="text-sm font-medium px-3 py-2 rounded-lg text-gray-500 hover:text-red-600 hover:bg-red-50 transition-all duration-150"
+                  >
+                    Sign Out
+                  </button>
+                </div>
+              ) : (
+                <button
+                  onClick={() => startLogin()}
+                  className="hidden lg:flex items-center gap-1.5 text-sm font-medium px-3 py-2 rounded-lg text-gray-700 hover:text-[oklch(0.48_0.12_192)] hover:bg-[oklch(0.96_0.02_192)] transition-all duration-150"
+                >
+                  <Users className="h-4 w-4" />
+                  Sign In
+                </button>
+              )}
               {/* Bookmarks button */}
               <button
                 onClick={() => setSavedPanelOpen(true)}

@@ -3,6 +3,7 @@
  * Design: Grounded Warmth — Playfair Display headlines, DM Sans body
  */
 import { Link, useParams } from "wouter";
+import { useEffect } from "react";
 import { trpc } from "@/lib/trpc";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -98,7 +99,75 @@ export default function BlogPost() {
     { category: post?.category },
     { enabled: !!post?.category, staleTime: 60_000 }
   );
-  const related = allPosts?.filter(p => p.slug !== slug).slice(0, 3) ?? [];
+  const relatedPosts = allPosts?.posts ?? [];
+  const related = relatedPosts.filter((p: { slug: string }) => p.slug !== slug).slice(0, 3);
+
+  // SEO meta tag injection
+  useEffect(() => {
+    if (!post) return;
+    const siteUrl = window.location.origin;
+    const postUrl = `${siteUrl}/blog/${post.slug}`;
+    const description = post.excerpt ?? post.content.slice(0, 160).replace(/[#*`]/g, "");
+    const image = post.coverImage ?? `${siteUrl}/og-default.jpg`;
+
+    // Title
+    document.title = `${post.title} | Special Needs Directory`;
+
+    const setMeta = (selector: string, attr: string, value: string) => {
+      let el = document.querySelector(selector) as HTMLMetaElement | null;
+      if (!el) {
+        el = document.createElement("meta");
+        const [attrName, attrVal] = selector.replace('[', '').replace(']', '').split('="');
+        el.setAttribute(attrName, attrVal?.replace('"', '') ?? '');
+        document.head.appendChild(el);
+      }
+      el.setAttribute(attr, value);
+    };
+
+    setMeta('meta[name="description"]', 'content', description);
+    setMeta('meta[property="og:title"]', 'content', post.title);
+    setMeta('meta[property="og:description"]', 'content', description);
+    setMeta('meta[property="og:url"]', 'content', postUrl);
+    setMeta('meta[property="og:image"]', 'content', image);
+    setMeta('meta[property="og:type"]', 'content', 'article');
+    setMeta('meta[name="twitter:card"]', 'content', 'summary_large_image');
+    setMeta('meta[name="twitter:title"]', 'content', post.title);
+    setMeta('meta[name="twitter:description"]', 'content', description);
+    setMeta('meta[name="twitter:image"]', 'content', image);
+
+    // Canonical link
+    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
+    canonical.href = postUrl;
+
+    // JSON-LD structured data
+    const existingLd = document.getElementById('blog-post-ld');
+    if (existingLd) existingLd.remove();
+    const ld = document.createElement('script');
+    ld.id = 'blog-post-ld';
+    ld.type = 'application/ld+json';
+    ld.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: post.title,
+      description,
+      image,
+      author: { '@type': 'Organization', name: post.author ?? 'Special Needs Directory' },
+      publisher: { '@type': 'Organization', name: 'Special Needs Directory', url: siteUrl },
+      datePublished: post.publishedAt ? new Date(post.publishedAt).toISOString() : undefined,
+      url: postUrl,
+    });
+    document.head.appendChild(ld);
+
+    return () => {
+      document.title = 'Special Needs Directory';
+      document.getElementById('blog-post-ld')?.remove();
+    };
+  }, [post]);
 
   const handleShare = async () => {
     if (navigator.share && post) {
@@ -138,7 +207,7 @@ export default function BlogPost() {
 
         {post && (
           <>
-            {/* ── HERO ── */}
+            {/* -- HERO -- */}
             <section className="py-12 px-4" style={{ backgroundColor: "oklch(0.22 0.06 240)" }}>
               <div className="max-w-3xl mx-auto">
                 {/* Breadcrumb */}
@@ -187,7 +256,7 @@ export default function BlogPost() {
               </div>
             </section>
 
-            {/* ── COVER IMAGE ── */}
+            {/* -- COVER IMAGE -- */}
             {post.coverImage && (
               <div className="max-w-4xl mx-auto px-4 -mt-8 mb-0 relative z-10">
                 <div className="rounded-2xl overflow-hidden shadow-xl h-72 md:h-96">
@@ -213,7 +282,7 @@ export default function BlogPost() {
               </div>
             )}
 
-            {/* ── ARTICLE BODY ── */}
+            {/* -- ARTICLE BODY -- */}
             <article className="max-w-3xl mx-auto px-4 py-12">
               {post.excerpt && (
                 <p className="text-xl text-gray-600 leading-relaxed mb-8 font-medium border-l-4 pl-6"
@@ -258,10 +327,10 @@ export default function BlogPost() {
               </div>
             </article>
 
-            {/* ── RELATED PRACTICES ── */}
+            {/* -- RELATED PRACTICES -- */}
             <RelatedPractices post={post} />
 
-            {/* ── RELATED ARTICLES ── */}
+            {/* -- RELATED ARTICLES -- */}
             {related.length > 0 && (
               <section className="py-16 px-4 bg-white">
                 <div className="max-w-5xl mx-auto">
@@ -313,7 +382,7 @@ export default function BlogPost() {
   );
 }
 
-// ── RELATED PRACTICES COMPONENT ──────────────────────────────────────────────
+// -- RELATED PRACTICES COMPONENT ----------------------------------------------
 function RelatedPractices({ post }: { post: { category: string; tags?: string | null; title: string } }) {
   const practices = getRelatedPractices(post, 3);
 

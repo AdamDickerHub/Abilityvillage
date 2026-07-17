@@ -26,6 +26,9 @@ import AboutPage from "./pages/About";
 import ListYourPracticePage from "./pages/ListYourPractice";
 import BlogPage from "./pages/Blog";
 import BlogPostPage from "./pages/BlogPost";
+import AccountPage from "./pages/Account";
+import AdminDashboardPage from "./pages/AdminDashboard";
+import AdminBlogPage from "./pages/AdminBlog";
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
@@ -49,6 +52,9 @@ function Router() {
       <Route path="/list-your-practice" component={ListYourPracticePage} />
       <Route path="/blog" component={BlogPage} />
       <Route path="/blog/:slug" component={BlogPostPage} />
+      <Route path="/account" component={AccountPage} />
+      <Route path="/admin" component={AdminDashboardPage} />
+      <Route path="/admin/blog" component={AdminBlogPage} />
       <Route path="/conditions/:slug" component={ConditionDetailPage} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
