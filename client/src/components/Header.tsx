@@ -130,11 +130,11 @@ export default function Header() {
                 <Accessibility className="h-6 w-6" />
               </div>
               <div>
-                <span className="font-bold text-xl" style={{ fontFamily: "'Playfair Display', serif" }}>
-                  <span style={{ color: "oklch(0.48 0.12 192)" }}>Ability</span>
-                  <span style={{ color: "oklch(0.72 0.15 55)" }}>Hub</span>
+                <span className="font-bold text-lg leading-tight" style={{ fontFamily: "'Playfair Display', serif" }}>
+                  <span style={{ color: "oklch(0.48 0.12 192)" }}>Special Needs</span>
+                  <span style={{ color: "oklch(0.72 0.15 55)" }}> Directory</span>
                 </span>
-                <div className="text-xs text-gray-500 leading-none -mt-0.5">Global Support Directory</div>
+                <div className="text-xs text-gray-500 leading-none -mt-0.5">Global Support Hub</div>
               </div>
             </Link>
 
