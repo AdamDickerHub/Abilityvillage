@@ -110,42 +110,42 @@ const respiteCareTypes = [
 const supportGroups: OrgItem[] = [
   {
     name: "ARCH National Respite Network",
-    region: "🇺🇸 USA",
+    region: "🇺🇸 USA — North Carolina",
     desc: "The national voice for respite care — connects caregivers to local respite programs, training, and advocacy resources across all 50 states.",
     url: "https://archrespite.org",
     tags: ["Respite", "National"],
   },
   {
     name: "Caregiver Action Network",
-    region: "🇺🇸 USA",
+    region: "🇺🇸 USA — DC",
     desc: "Peer support, education, and advocacy for family caregivers. Offers online communities, caregiver help desk, and national awareness campaigns.",
     url: "https://caregiveraction.org",
     tags: ["Peer Support", "Advocacy"],
   },
   {
     name: "Family Caregiver Alliance",
-    region: "🇺🇸 USA",
+    region: "🇺🇸 USA — California",
     desc: "Comprehensive fact sheets, online support groups, and a national caregiver support program with state-by-state resource guides.",
     url: "https://caregiver.org",
     tags: ["Resources", "Support Groups"],
   },
   {
     name: "Carers Canada",
-    region: "🇨🇦 Canada",
+    region: "🇨🇦 Canada — Ontario",
     desc: "Canada's national voice for caregivers — policy advocacy, research, and connection to provincial caregiver support programs.",
     url: "https://carerscanada.ca",
     tags: ["National", "Policy"],
   },
   {
     name: "Carers UK",
-    region: "🇬🇧 UK",
+    region: "🇬🇧 UK — England",
     desc: "Advice, information, and support for unpaid carers in the UK. Includes Carers UK Forum, local carer groups, and benefits guidance.",
     url: "https://carersuk.org",
     tags: ["Benefits", "Community"],
   },
   {
     name: "Carers Australia",
-    region: "🇦🇺 Australia",
+    region: "🇦🇺 Australia — Australian Capital Territory",
     desc: "National advocacy and support for Australian carers, with state-based carer associations providing local services and peer support.",
     url: "https://carersaustralia.com.au",
     tags: ["National", "Advocacy"],
@@ -473,7 +473,7 @@ export default function CaregiversPage() {
             topicTags={["caregivers", "respite", "burnout", "family", "support", "financial", "legal"]}
             accentColor="oklch(0.48 0.12 192)"
           />
-
+
           {/* ── FIND SUPPORT IN DIRECTORY ── */}
           <section>
             <div className="flex items-center gap-3 mb-3">

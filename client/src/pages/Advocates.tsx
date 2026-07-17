@@ -40,10 +40,10 @@ const iepGuide = [
 ];
 
 const advocacyOrganizations: OrgItem[] = [
-  { name: "Disability Rights Advocates (DRA)", region: "🇺🇸 USA", desc: "National nonprofit law firm fighting for the rights of people with all types of disabilities through impact litigation.", url: "https://dralegal.org", tags: ["Legal", "Litigation"] },
-  { name: "National Disability Rights Network (NDRN)", region: "🇺🇸 USA", desc: "Largest voluntary membership organization of disability rights agencies in the US — Protection & Advocacy systems in every state.", url: "https://ndrn.org", tags: ["P&A", "National"] },
-  { name: "Council of Parent Attorneys and Advocates (COPAA)", region: "🇺🇸 USA", desc: "National organization of attorneys, advocates, and parents protecting the legal and civil rights of students with disabilities.", url: "https://copaa.org", tags: ["IEP", "Education"] },
-  { name: "Disability Rights UK", region: "🇬🇧 UK", desc: "UK's leading disability charity run by and for disabled people — policy, legal rights, and individual advocacy support.", url: "https://disabilityrightsuk.org", tags: ["Rights", "Policy"] },
+  { name: "Disability Rights Advocates (DRA)", region: "🇺🇸 USA — California", desc: "National nonprofit law firm fighting for the rights of people with all types of disabilities through impact litigation.", url: "https://dralegal.org", tags: ["Legal", "Litigation"] },
+  { name: "National Disability Rights Network (NDRN)", region: "🇺🇸 USA — DC", desc: "Largest voluntary membership organization of disability rights agencies in the US — Protection & Advocacy systems in every state.", url: "https://ndrn.org", tags: ["P&A", "National"] },
+  { name: "Council of Parent Attorneys and Advocates (COPAA)", region: "🇺🇸 USA — DC", desc: "National organization of attorneys, advocates, and parents protecting the legal and civil rights of students with disabilities.", url: "https://copaa.org", tags: ["IEP", "Education"] },
+  { name: "Disability Rights UK", region: "🇬🇧 UK — England", desc: "UK's leading disability charity run by and for disabled people — policy, legal rights, and individual advocacy support.", url: "https://disabilityrightsuk.org", tags: ["Rights", "Policy"] },
   { name: "ARCH Disability Law Centre", region: "🇨🇦 Canada", desc: "Ontario-based legal clinic providing legal services, advocacy, and education to people with disabilities.", url: "https://archdisabilitylaw.ca", tags: ["Legal", "Ontario"] },
   { name: "European Disability Forum (EDF)", region: "🇪🇺 Europe", desc: "European umbrella organization representing 100+ million people with disabilities — EU policy advocacy and CRPD implementation.", url: "https://edf-feph.org", tags: ["EU", "Policy"] },
 ];

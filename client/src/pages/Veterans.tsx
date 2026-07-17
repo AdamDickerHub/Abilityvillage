@@ -30,11 +30,11 @@ const disabilityRatings = [
 ];
 
 const veteranOrgs: OrgItem[] = [
-  { name: "Disabled American Veterans (DAV)", region: "🇺🇸 USA", desc: "Free claims assistance, transportation to VA appointments, and employment support for disabled veterans and their families.", url: "https://dav.org", tags: ["Claims", "Benefits"] },
-  { name: "Veterans of Foreign Wars (VFW)", region: "🇺🇸 USA", desc: "VSO providing free VA claims assistance, legislative advocacy, and community programs for combat veterans.", url: "https://vfw.org", tags: ["VSO", "Advocacy"] },
+  { name: "Disabled American Veterans (DAV)", region: "🇺🇸 USA — Kentucky", desc: "Free claims assistance, transportation to VA appointments, and employment support for disabled veterans and their families.", url: "https://dav.org", tags: ["Claims", "Benefits"] },
+  { name: "Veterans of Foreign Wars (VFW)", region: "🇺🇸 USA — Missouri", desc: "VSO providing free VA claims assistance, legislative advocacy, and community programs for combat veterans.", url: "https://vfw.org", tags: ["VSO", "Advocacy"] },
   { name: "Wounded Warrior Project (WWP)", region: "🇺🇸 USA", desc: "Programs for post-9/11 veterans with physical and mental health injuries — mental health, career counseling, and peer support.", url: "https://woundedwarriorproject.org", tags: ["Mental Health", "Employment"] },
   { name: "Veterans Affairs Canada", region: "🇨🇦 Canada", desc: "Federal department providing disability benefits, rehabilitation, mental health services, and transition support for Canadian veterans.", url: "https://veterans.gc.ca", tags: ["Benefits", "Government"] },
-  { name: "Royal British Legion", region: "🇬🇧 UK", desc: "UK's largest armed forces charity — welfare support, Poppy Appeal, and advocacy for veterans and their families.", url: "https://britishlegion.org.uk", tags: ["Welfare", "UK"] },
+  { name: "Royal British Legion", region: "🇬🇧 UK — England", desc: "UK's largest armed forces charity — welfare support, Poppy Appeal, and advocacy for veterans and their families.", url: "https://britishlegion.org.uk", tags: ["Welfare", "UK"] },
   { name: "Soldier On (Canada)", region: "🇨🇦 Canada", desc: "Adaptive sports and recreation programs for Canadian Armed Forces members and veterans with physical or mental health disabilities.", url: "https://soldieron.ca", tags: ["Adaptive Sports", "Recreation"] },
 ];
 

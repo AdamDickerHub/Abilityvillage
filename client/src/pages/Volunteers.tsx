@@ -31,10 +31,10 @@ const volunteerRoles = [
 const volunteerOrgs: OrgItem[] = [
   { name: "Special Olympics", region: "🌍 International", desc: "Year-round sports training and competition for people with intellectual disabilities — volunteer as coaches, officials, and event staff.", url: "https://specialolympics.org", tags: ["Sports", "IDD"] },
   { name: "Best Buddies International", region: "🌍 International", desc: "One-to-one friendships, integrated employment, and leadership development for people with intellectual and developmental disabilities.", url: "https://bestbuddies.org", tags: ["Friendship", "IDD"] },
-  { name: "Volunteers of America", region: "🇺🇸 USA", desc: "Provides housing, healthcare, and support services for people with disabilities — volunteers needed for direct care, advocacy, and events.", url: "https://voa.org", tags: ["Housing", "Care"] },
-  { name: "Mencap", region: "🇬🇧 UK", desc: "UK's leading learning disability charity — volunteers support people with learning disabilities in their communities and through advocacy.", url: "https://mencap.org.uk", tags: ["Learning Disability", "UK"] },
+  { name: "Volunteers of America", region: "🇺🇸 USA — DC", desc: "Provides housing, healthcare, and support services for people with disabilities — volunteers needed for direct care, advocacy, and events.", url: "https://voa.org", tags: ["Housing", "Care"] },
+  { name: "Mencap", region: "🇬🇧 UK — England", desc: "UK's leading learning disability charity — volunteers support people with learning disabilities in their communities and through advocacy.", url: "https://mencap.org.uk", tags: ["Learning Disability", "UK"] },
   { name: "L'Arche International", region: "🌍 International", desc: "Communities where people with and without intellectual disabilities live and work together — volunteer assistants welcomed worldwide.", url: "https://larche.org", tags: ["Community", "IDD"] },
-  { name: "Disability Rights Advocates (Volunteer)", region: "🇺🇸 USA", desc: "Law students and attorneys volunteer with DRA on disability rights impact litigation — pro bono legal work with national impact.", url: "https://dralegal.org/get-involved/", tags: ["Legal", "Pro Bono"] },
+  { name: "Disability Rights Advocates (Volunteer)", region: "🇺🇸 USA — California", desc: "Law students and attorneys volunteer with DRA on disability rights impact litigation — pro bono legal work with national impact.", url: "https://dralegal.org/get-involved/", tags: ["Legal", "Pro Bono"] },
 ];
 
 export default function VolunteersPage() {

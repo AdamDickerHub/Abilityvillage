@@ -50,8 +50,8 @@ const educationRights = [
 
 const supportOrgs: OrgItem[] = [
   { name: "Parent Training & Information Centers (PTI)", region: "🇺🇸 USA", desc: "Federally funded centers in every state providing free training and information to parents of children with disabilities.", url: "https://parentcenterhub.org", tags: ["Training", "Free"] },
-  { name: "Arc of the United States", region: "🇺🇸 USA", desc: "Advocacy, services, and community for people with intellectual and developmental disabilities and their families.", url: "https://thearc.org", tags: ["IDD", "National"] },
-  { name: "Autism Society of America", region: "🇺🇸 USA", desc: "Education, advocacy, and community for individuals with autism and their families — local chapters nationwide.", url: "https://autismsociety.org", tags: ["Autism", "Community"] },
+  { name: "Arc of the United States", region: "🇺🇸 USA — DC", desc: "Advocacy, services, and community for people with intellectual and developmental disabilities and their families.", url: "https://thearc.org", tags: ["IDD", "National"] },
+  { name: "Autism Society of America", region: "🇺🇸 USA — Maryland", desc: "Education, advocacy, and community for individuals with autism and their families — local chapters nationwide.", url: "https://autismsociety.org", tags: ["Autism", "Community"] },
   { name: "Contact (UK)", region: "🇬🇧 UK", desc: "UK charity for families with disabled children — benefits advice, peer support, and family connections.", url: "https://contact.org.uk", tags: ["Families", "Benefits"] },
   { name: "Autism Canada", region: "🇨🇦 Canada", desc: "National organization supporting autistic individuals and their families with resources, research, and advocacy.", url: "https://autismcanada.org", tags: ["Autism", "National"] },
   { name: "Down Syndrome International", region: "🌍 International", desc: "Global network connecting Down syndrome organizations and families worldwide — resources in multiple languages.", url: "https://ds-int.org", tags: ["Down Syndrome", "Global"] },

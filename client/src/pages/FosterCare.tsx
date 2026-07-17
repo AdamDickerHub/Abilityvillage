@@ -30,12 +30,12 @@ const fosterRights = [
 ];
 
 const fosterOrgs: OrgItem[] = [
-  { name: "National Foster Parent Association (NFPA)", region: "🇺🇸 USA", desc: "Advocacy, training, and support for foster, adoptive, and kinship families across the United States.", url: "https://nfpaonline.org", tags: ["Foster Parents", "Training"] },
-  { name: "Dave Thomas Foundation for Adoption", region: "🇺🇸 USA", desc: "Focused on finding permanent families for children in foster care — especially older youth and sibling groups.", url: "https://davethomasfoundation.org", tags: ["Adoption", "Youth"] },
-  { name: "Child Welfare Information Gateway", region: "🇺🇸 USA", desc: "Federal resource for child welfare professionals and families — research, policy, and practice guides.", url: "https://childwelfare.gov", tags: ["Research", "Policy"] },
-  { name: "Fostering Network (UK)", region: "🇬🇧 UK", desc: "UK's leading fostering charity — training, support, and advocacy for foster carers and the children in their care.", url: "https://thefosteringnetwork.org.uk", tags: ["UK", "Training"] },
-  { name: "Foster Care Canada", region: "🇨🇦 Canada", desc: "National organization supporting foster families across Canada with resources, training, and advocacy.", url: "https://fostercare.ca", tags: ["Canada", "National"] },
-  { name: "CASA (Court Appointed Special Advocates)", region: "🇺🇸 USA", desc: "Volunteer advocates appointed by judges to represent the best interests of abused and neglected children in court.", url: "https://casaforchildren.org", tags: ["Advocacy", "Courts"] },
+  { name: "National Foster Parent Association (NFPA)", region: "🇺🇸 USA — DC", desc: "Advocacy, training, and support for foster, adoptive, and kinship families across the United States.", url: "https://nfpaonline.org", tags: ["Foster Parents", "Training"] },
+  { name: "Dave Thomas Foundation for Adoption", region: "🇺🇸 USA — Ohio", desc: "Focused on finding permanent families for children in foster care — especially older youth and sibling groups.", url: "https://davethomasfoundation.org", tags: ["Adoption", "Youth"] },
+  { name: "Child Welfare Information Gateway", region: "🇺🇸 USA — DC", desc: "Federal resource for child welfare professionals and families — research, policy, and practice guides.", url: "https://childwelfare.gov", tags: ["Research", "Policy"] },
+  { name: "Fostering Network (UK)", region: "🇬🇧 UK — England", desc: "UK's leading fostering charity — training, support, and advocacy for foster carers and the children in their care.", url: "https://thefosteringnetwork.org.uk", tags: ["UK", "Training"] },
+  { name: "Foster Care Canada", region: "🇨🇦 Canada — Ontario", desc: "National organization supporting foster families across Canada with resources, training, and advocacy.", url: "https://fostercare.ca", tags: ["Canada", "National"] },
+  { name: "CASA (Court Appointed Special Advocates)", region: "🇺🇸 USA — DC", desc: "Volunteer advocates appointed by judges to represent the best interests of abused and neglected children in court.", url: "https://casaforchildren.org", tags: ["Advocacy", "Courts"] },
 ];
 
 export default function FosterCarePage() {

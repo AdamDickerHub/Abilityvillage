@@ -122,3 +122,10 @@
 - [x] RelatedResources cards — hover tooltip with page description preview
 - [x] AI org search — friendly empty state message when no results found
 - [x] AI org search — search tips panel in empty state (example queries, suggestions)
+
+## Sprint: State/Province Sub-Filters & Filter Optimization (Jul 2026)
+- [x] Build shared geo-data module (shared/geoData.ts) with all US states, CA provinces, UK regions, AU states, EU countries
+- [x] Upgrade OrgFilterBar with cascading country → state/province filter (state pills appear after country selected)
+- [x] Optimize filter UX: collapsible filter panel, active filter chips with remove buttons, result count badge
+- [x] Update org region data on all 7 Community pages to include state/province where applicable
+- [x] Update Directory page filter if it has its own filter bar

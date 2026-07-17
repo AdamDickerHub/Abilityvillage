@@ -39,12 +39,12 @@ const workplaceAccommodations = [
 ];
 
 const selfAdvocateOrgs: OrgItem[] = [
-  { name: "Autistic Self Advocacy Network (ASAN)", region: "🇺🇸 USA", desc: "Run by and for autistic people — policy advocacy, resources, and community for autistic self-advocates.", url: "https://autisticadvocacy.org", tags: ["Autism", "Self-Advocacy"] },
-  { name: "Self Advocates Becoming Empowered (SABE)", region: "🇺🇸 USA", desc: "National self-advocacy organization run by people with intellectual and developmental disabilities.", url: "https://sabeusa.org", tags: ["IDD", "National"] },
-  { name: "National Association of the Deaf (NAD)", region: "🇺🇸 USA", desc: "Civil rights organization for deaf and hard of hearing individuals — advocacy, legal resources, and community.", url: "https://nad.org", tags: ["Deaf", "Civil Rights"] },
-  { name: "National Federation of the Blind (NFB)", region: "🇺🇸 USA", desc: "Membership organization of blind Americans — advocacy, scholarship, and assistive technology resources.", url: "https://nfb.org", tags: ["Blind", "AT"] },
+  { name: "Autistic Self Advocacy Network (ASAN)", region: "🇺🇸 USA — DC", desc: "Run by and for autistic people — policy advocacy, resources, and community for autistic self-advocates.", url: "https://autisticadvocacy.org", tags: ["Autism", "Self-Advocacy"] },
+  { name: "Self Advocates Becoming Empowered (SABE)", region: "🇺🇸 USA — DC", desc: "National self-advocacy organization run by people with intellectual and developmental disabilities.", url: "https://sabeusa.org", tags: ["IDD", "National"] },
+  { name: "National Association of the Deaf (NAD)", region: "🇺🇸 USA — Maryland", desc: "Civil rights organization for deaf and hard of hearing individuals — advocacy, legal resources, and community.", url: "https://nad.org", tags: ["Deaf", "Civil Rights"] },
+  { name: "National Federation of the Blind (NFB)", region: "🇺🇸 USA — Maryland", desc: "Membership organization of blind Americans — advocacy, scholarship, and assistive technology resources.", url: "https://nfb.org", tags: ["Blind", "AT"] },
   { name: "Inclusion Europe", region: "🇪🇺 Europe", desc: "European advocacy organization for people with intellectual disabilities and their families — Easy Read resources and policy work.", url: "https://inclusion-europe.eu", tags: ["IDD", "EU"] },
-  { name: "People First Canada", region: "🇨🇦 Canada", desc: "National self-advocacy organization led by people with intellectual disabilities — rights, inclusion, and community.", url: "https://peoplefirstofcanada.ca", tags: ["IDD", "Canada"] },
+  { name: "People First Canada", region: "🇨🇦 Canada — Ontario", desc: "National self-advocacy organization led by people with intellectual disabilities — rights, inclusion, and community.", url: "https://peoplefirstofcanada.ca", tags: ["IDD", "Canada"] },
 ];
 
 export default function SelfAdvocatesPage() {

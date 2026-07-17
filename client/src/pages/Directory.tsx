@@ -120,6 +120,7 @@ function ListingCard({ listing, distanceKm }: { listing: Listing; distanceKm?: n
 
 export default function DirectoryPage() {
   const [activeRegion, setActiveRegion] = useState<RegionKey>("all");
+  const [activeState, setActiveState] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [showFilters, setShowFilters] = useState(false);
@@ -135,9 +136,18 @@ export default function DirectoryPage() {
     setViewMode("list");
   }, []);
 
+  // Derive available states/provinces for the selected region
+  const availableStates = useMemo(() => {
+    if (activeRegion === "all") return [];
+    const seen = new Set<string>();
+    listings.filter(l => l.region === activeRegion).forEach(l => { if (l.state) seen.add(l.state); });
+    return Array.from(seen).sort();
+  }, [activeRegion]);
+
   const filtered = useMemo(() => {
     const base = listings.filter(l => {
       const matchRegion = activeRegion === "all" || l.region === activeRegion;
+      const matchState = activeState === "all" || !l.state || l.state === activeState;
       const matchCategory = activeCategory === "all" || l.category === activeCategory;
       const q = searchQuery.toLowerCase();
       const matchSearch = !q ||
@@ -146,8 +156,9 @@ export default function DirectoryPage() {
         l.conditions.some(c => c.toLowerCase().includes(q)) ||
         (l.services ?? []).some(s => s.toLowerCase().includes(q)) ||
         l.city.toLowerCase().includes(q) ||
-        l.country.toLowerCase().includes(q);
-      return matchRegion && matchCategory && matchSearch;
+        l.country.toLowerCase().includes(q) ||
+        (l.state ?? "").toLowerCase().includes(q);
+      return matchRegion && matchState && matchCategory && matchSearch;
     });
 
     // If user location is known, sort by distance and optionally filter by radius
@@ -167,7 +178,7 @@ export default function DirectoryPage() {
       }
     }
     return base;
-  }, [activeRegion, searchQuery, activeCategory, userLocation, radiusKm]);
+  }, [activeRegion, activeState, searchQuery, activeCategory, userLocation, radiusKm]);
 
   // Pre-compute a distanceKm map for all filtered listings when userLocation is set
   const distanceMap = useMemo<Record<string, number>>(() => {
@@ -200,7 +211,7 @@ export default function DirectoryPage() {
             {(["all", "usa", "canada", "uk", "europe"] as RegionKey[]).map(r => (
               <button
                 key={r}
-                onClick={() => setActiveRegion(r)}
+                onClick={() => { setActiveRegion(r); setActiveState("all"); }}
                 className={`flex-shrink-0 flex items-center gap-2 px-4 py-4 text-sm font-semibold border-b-2 transition-colors ${
                   activeRegion === r
                     ? "border-teal-600 text-teal-700"
@@ -282,6 +293,31 @@ export default function DirectoryPage() {
           </button>
         </div>
 
+        {/* State/Province sub-filter — shown when a region is selected and has states */}
+        {activeRegion !== "all" && availableStates.length > 0 && (
+          <div className="mb-4 p-3 bg-white rounded-xl border border-gray-100 shadow-sm">
+            <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+              {activeRegion === "uk" ? "Region" : activeRegion === "europe" ? "Country" : "State / Province"}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <button
+                onClick={() => setActiveState("all")}
+                className={`text-xs px-3 py-1.5 rounded-full border-2 transition-colors font-semibold ${
+                  activeState === "all" ? "bg-teal-600 text-white border-teal-600" : "border-gray-200 text-gray-600 hover:border-teal-300"
+                }`}
+              >All</button>
+              {availableStates.map(s => (
+                <button
+                  key={s}
+                  onClick={() => setActiveState(s)}
+                  className={`text-xs px-3 py-1.5 rounded-full border-2 transition-colors font-semibold ${
+                    activeState === s ? "bg-teal-600 text-white border-teal-600" : "border-gray-200 text-gray-600 hover:border-teal-300"
+                  }`}
+                >{s}</button>
+              ))}
+            </div>
+          </div>
+        )}
         {/* Category filter panel */}
         {showFilters && (
           <div className="mb-6 p-4 bg-white rounded-xl border border-gray-100 shadow-sm space-y-5">
@@ -390,7 +426,7 @@ export default function DirectoryPage() {
             <h3 className="text-lg font-semibold text-gray-700 mb-2">No listings found</h3>
             <p className="text-gray-500 text-sm mb-4">Try adjusting your search or filters.</p>
             <button
-              onClick={() => { setSearchQuery(""); setActiveCategory("all"); setActiveRegion("all"); }}
+              onClick={() => { setSearchQuery(""); setActiveCategory("all"); setActiveRegion("all"); setActiveState("all"); }}
               className="text-sm text-teal-600 hover:underline"
             >Clear all filters</button>
           </div>
