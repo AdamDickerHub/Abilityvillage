@@ -117,3 +117,8 @@
 - [x] Rename site: "AbilityHub" → "Special Needs Directory" in Header logo
 - [x] Rename site: update VITE_APP_TITLE and all meta/OG tags
 - [x] Rename site: update Footer, page titles, and all content references
+
+## Sprint: Related Resources Tooltips & AI Empty State (Jul 2026)
+- [x] RelatedResources cards — hover tooltip with page description preview
+- [x] AI org search — friendly empty state message when no results found
+- [x] AI org search — search tips panel in empty state (example queries, suggestions)

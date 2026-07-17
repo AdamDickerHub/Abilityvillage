@@ -3,7 +3,7 @@
  * Used on all Community pages to filter org cards by name/keyword and country.
  */
 import { useState, useMemo, useEffect } from "react";
-import { Search, X, ExternalLink, Sparkles, Brain } from "lucide-react";
+import { Search, X, ExternalLink, Sparkles, Brain, Lightbulb, RefreshCw, ArrowRight } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import BookmarkButton from "@/components/BookmarkButton";
 
@@ -109,6 +109,184 @@ function ThinkingStatus({ accentColor }: { accentColor: string }) {
   );
 }
 
+/* ── AI Empty State with search tips ── */
+function AiEmptyState({
+  accentColor,
+  query,
+  onRetry,
+  onTryExample,
+  onClear,
+}: {
+  accentColor: string;
+  query: string;
+  onRetry: () => void;
+  onTryExample: (ex: string) => void;
+  onClear: () => void;
+}) {
+  const tips = [
+    { icon: "🎯", tip: "Be specific about the type of support you need", example: "I need respite care for my child with autism in California" },
+    { icon: "🌍", tip: "Include your country or region", example: "Looking for caregiver support groups in the UK" },
+    { icon: "👤", tip: "Describe who you are (parent, caregiver, veteran, etc.)", example: "I'm a veteran with PTSD looking for peer support" },
+    { icon: "📋", tip: "Mention the condition or disability if relevant", example: "Resources for families of children with Down syndrome" },
+  ];
+
+  const exampleQueries = [
+    "I'm a parent of a child with autism looking for IEP help",
+    "Caregiver burnout support groups in Canada",
+    "Legal aid for disability rights in the UK",
+    "Respite care for elderly parent with dementia",
+    "Self-advocacy resources for adults with intellectual disabilities",
+  ];
+
+  return (
+    <div className="rounded-2xl border-2 overflow-hidden" style={{ borderColor: `${accentColor}20` }}>
+      {/* Header */}
+      <div
+        className="px-6 py-5 flex items-start gap-4"
+        style={{ backgroundColor: `${accentColor}08` }}
+      >
+        <div
+          className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5"
+          style={{ backgroundColor: `${accentColor}15` }}
+        >
+          <Sparkles className="h-6 w-6" style={{ color: accentColor }} />
+        </div>
+        <div className="flex-1">
+          <h4 className="font-bold text-gray-900 text-base mb-1" style={{ fontFamily: "'Playfair Display', serif" }}>
+            No matching organizations found
+          </h4>
+          <p className="text-sm text-gray-600 leading-relaxed">
+            The AI searched for organizations matching{" "}
+            <span className="font-semibold" style={{ color: accentColor }}>
+              &ldquo;{query}&rdquo;
+            </span>{" "}
+            but didn&apos;t find a strong match. Try rephrasing your description using the tips below.
+          </p>
+        </div>
+      </div>
+
+      <div className="p-6 space-y-6">
+        {/* Search tips */}
+        <div>
+          <div className="flex items-center gap-2 mb-3">
+            <Lightbulb className="h-4 w-4" style={{ color: accentColor }} />
+            <span className="text-sm font-semibold text-gray-800">Tips for better results</span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {tips.map(({ icon, tip, example }) => (
+              <div
+                key={tip}
+                className="p-3 rounded-xl border border-gray-100 bg-white"
+              >
+                <div className="flex items-start gap-2">
+                  <span className="text-base leading-none mt-0.5">{icon}</span>
+                  <div>
+                    <p className="text-xs font-semibold text-gray-700 mb-1">{tip}</p>
+                    <p
+                      className="text-xs italic cursor-pointer hover:underline"
+                      style={{ color: accentColor }}
+                      onClick={() => onTryExample(example)}
+                      title="Click to use this example"
+                    >
+                      e.g. &ldquo;{example}&rdquo;
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Example queries */}
+        <div>
+          <div className="flex items-center gap-2 mb-3">
+            <ArrowRight className="h-4 w-4" style={{ color: accentColor }} />
+            <span className="text-sm font-semibold text-gray-800">Try one of these searches</span>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {exampleQueries.map((ex) => (
+              <button
+                key={ex}
+                onClick={() => onTryExample(ex)}
+                className="text-xs px-3 py-1.5 rounded-full border-2 transition-all duration-150 hover:shadow-sm text-left"
+                style={{ borderColor: `${accentColor}30`, color: accentColor, backgroundColor: `${accentColor}05` }}
+              >
+                {ex}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Actions */}
+        <div className="flex flex-wrap gap-3 pt-1 border-t border-gray-100">
+          <button
+            onClick={onRetry}
+            className="flex items-center gap-2 px-4 py-2 rounded-xl text-white text-sm font-semibold transition-all hover:-translate-y-0.5 shadow-sm"
+            style={{ backgroundColor: accentColor }}
+          >
+            <RefreshCw className="h-3.5 w-3.5" />
+            Try Again
+          </button>
+          <button
+            onClick={onClear}
+            className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border-2 transition-all"
+            style={{ borderColor: `${accentColor}30`, color: accentColor }}
+          >
+            <X className="h-3.5 w-3.5" />
+            Switch to Keyword Search
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ── Standard empty state for keyword/filter mode ── */
+function KeywordEmptyState({
+  accentColor,
+  query,
+  activeCountry,
+  activeTag,
+  onClear,
+}: {
+  accentColor: string;
+  query: string;
+  activeCountry: string;
+  activeTag: string;
+  onClear: () => void;
+}) {
+  return (
+    <div
+      className="flex flex-col items-center justify-center py-12 px-6 text-center rounded-2xl border-2"
+      style={{ borderColor: `${accentColor}15`, backgroundColor: `${accentColor}04` }}
+    >
+      <div
+        className="w-12 h-12 rounded-xl flex items-center justify-center mb-4"
+        style={{ backgroundColor: `${accentColor}12` }}
+      >
+        <Search className="h-6 w-6" style={{ color: accentColor }} />
+      </div>
+      <h4 className="font-bold text-gray-800 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
+        No organizations found
+      </h4>
+      <p className="text-sm text-gray-500 mb-5 max-w-xs leading-relaxed">
+        {query
+          ? `No results for "${query}"${activeCountry !== "All" ? ` in ${activeCountry}` : ""}${activeTag !== "All" ? ` tagged "${activeTag}"` : ""}.`
+          : `No organizations match the selected filters.`}
+        {" "}Try adjusting your search or clearing the filters.
+      </p>
+      <button
+        onClick={onClear}
+        className="flex items-center gap-2 px-4 py-2 rounded-xl text-white text-sm font-semibold transition-all hover:-translate-y-0.5 shadow-sm"
+        style={{ backgroundColor: accentColor }}
+      >
+        <X className="h-3.5 w-3.5" />
+        Clear All Filters
+      </button>
+    </div>
+  );
+}
+
 export default function OrgFilterBar({ orgs, accentColor = "oklch(0.48 0.12 192)" }: OrgFilterBarProps) {
   const [query, setQuery] = useState("");
   const [activeCountry, setActiveCountry] = useState<string>("All");
@@ -136,6 +314,13 @@ export default function OrgFilterBar({ orgs, accentColor = "oklch(0.48 0.12 192)
     setAiQuery("");
     setAiDraftQuery("");
     setAiResult(null);
+  };
+
+  const handleTryExample = (ex: string) => {
+    setAiDraftQuery(ex);
+    setAiResult(null);
+    setAiQuery(ex);
+    aiSearch.mutate({ query: ex, orgs });
   };
 
   // Derive unique country options
@@ -246,7 +431,7 @@ export default function OrgFilterBar({ orgs, accentColor = "oklch(0.48 0.12 192)
               </button>
             </div>
 
-            {/* Example prompts */}
+            {/* Example prompts — only shown before first search */}
             {!aiQuery && (
               <div className="mt-3 flex flex-wrap gap-2">
                 <span className="text-xs text-gray-400">Try:</span>
@@ -269,7 +454,7 @@ export default function OrgFilterBar({ orgs, accentColor = "oklch(0.48 0.12 192)
           </div>
 
           {/* AI result summary */}
-          {aiResult && (
+          {aiResult && aiResult.matches.length > 0 && (
             <div className="flex items-start gap-2 px-4 py-3 rounded-xl mb-4 text-sm" style={{ backgroundColor: `${accentColor}10` }}>
               <Sparkles className="h-4 w-4 mt-0.5 flex-shrink-0" style={{ color: accentColor }} />
               <div>
@@ -288,7 +473,7 @@ export default function OrgFilterBar({ orgs, accentColor = "oklch(0.48 0.12 192)
           )}
 
           {/* Clear AI search */}
-          {aiQuery && !aiSearch.isPending && (
+          {aiQuery && !aiSearch.isPending && aiResult && aiResult.matches.length > 0 && (
             <button
               onClick={clearAi}
               className="text-xs underline mb-4"
@@ -361,7 +546,7 @@ export default function OrgFilterBar({ orgs, accentColor = "oklch(0.48 0.12 192)
         </div>
       )}
 
-      {/* Results grid — skeleton while AI is loading, cards when done */}
+      {/* Results grid — skeleton while AI is loading, empty state or cards when done */}
       {aiSearch.isPending ? (
         <div className="space-y-6">
           <ThinkingStatus accentColor={accentColor} />
@@ -372,16 +557,23 @@ export default function OrgFilterBar({ orgs, accentColor = "oklch(0.48 0.12 192)
           </div>
         </div>
       ) : filtered.length === 0 ? (
-        <div className="text-center py-10 text-gray-500 text-sm">
-          No organizations match your search.{" "}
-          <button
-            onClick={() => { setQuery(""); setActiveCountry("All"); setActiveTag("All"); setAiResult(null); setAiQuery(""); }}
-            className="underline"
-            style={{ color: accentColor }}
-          >
-            Clear filters
-          </button>
-        </div>
+        aiMode && aiQuery ? (
+          <AiEmptyState
+            accentColor={accentColor}
+            query={aiQuery}
+            onRetry={handleAiSearch}
+            onTryExample={handleTryExample}
+            onClear={clearAi}
+          />
+        ) : (
+          <KeywordEmptyState
+            accentColor={accentColor}
+            query={query}
+            activeCountry={activeCountry}
+            activeTag={activeTag}
+            onClear={() => { setQuery(""); setActiveCountry("All"); setActiveTag("All"); }}
+          />
+        )
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {filtered.map(({ name, region, desc, url, tags }) => (
@@ -422,7 +614,7 @@ export default function OrgFilterBar({ orgs, accentColor = "oklch(0.48 0.12 192)
       )}
 
       {/* Result count for standard mode */}
-      {!aiMode && hasActiveFilters && (
+      {!aiMode && hasActiveFilters && filtered.length > 0 && (
         <div className="mt-4 text-xs text-gray-500">
           Showing {filtered.length} of {orgs.length} organizations
           <button
