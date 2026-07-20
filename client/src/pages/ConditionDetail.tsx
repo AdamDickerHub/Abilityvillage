@@ -3,7 +3,7 @@
    Superior editorial layout: magazine-style, color-coded categories, tabbed content,
    related professionals panel, full SEO (OG + JSON-LD), breadcrumbs, A–Z nav
 */
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { Link, useParams } from "wouter";
 import {
   AlertCircle, BookOpen, Heart, Users, ExternalLink,
@@ -15,6 +15,7 @@ import { conditions, CATEGORY_LABELS, type Condition } from "@/data/conditions";
 import { listings } from "@/data/listings";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { trpc } from "@/lib/trpc";
 
 // Category color palette
 const CATEGORY_COLORS: Record<Condition["category"], { bg: string; text: string; border: string; badge: string; icon: string }> = {
@@ -80,6 +81,10 @@ export default function ConditionDetailPage() {
   const slug = params.slug || "";
   const [activeTab, setActiveTab] = useState<Tab>("overview");
   const [scrolled, setScrolled] = useState(false);
+
+  // Fetch claim-verified listing IDs so the badge appears on approved-claim listings
+  const { data: claimVerifiedIds } = trpc.profile.getVerifiedListingIds.useQuery();
+  const claimVerifiedSet = useMemo(() => new Set(claimVerifiedIds ?? []), [claimVerifiedIds]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60);
@@ -459,7 +464,7 @@ export default function ConditionDetailPage() {
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-1.5 flex-wrap">
                               <span className="text-sm font-bold text-gray-900 leading-tight">{l.name}</span>
-                              {l.verified && (
+                              {(l.verified || claimVerifiedSet.has(l.id)) && (
                                 <span className="inline-flex items-center gap-0.5 text-xs font-semibold px-1.5 py-0.5 rounded-full bg-teal-50 text-teal-700">
                                   <Shield className="h-3 w-3" /> Verified
                                 </span>
@@ -500,7 +505,7 @@ export default function ConditionDetailPage() {
                             </a>
                           )}
                         </div>
-                        {!l.verified && (
+                        {!l.verified && !claimVerifiedSet.has(l.id) && (
                           <Link
                             href={`/claim-listing/${l.id}`}
                             className="mt-2 flex items-center justify-center gap-1 w-full text-xs font-medium py-1.5 rounded-lg border border-dashed transition-all hover:bg-amber-50"

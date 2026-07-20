@@ -173,3 +173,10 @@
 - [x] Add "My Listing" link to Header nav for authenticated users
 - [x] NewsletterSignup: inline success state (replaces form with thank-you message + confetti)
 - [x] NewsletterSignup: CSS keyframe confetti burst animation with teal + orange palette particles
+
+## Sprint: userId on Claims, ConditionDetail Badges, Account Shortcut (Jul 2026)
+
+- [x] claim.submit tRPC procedure: save ctx.user.id into claimRequests.userId when user is authenticated
+- [x] ClaimListing.tsx: no client-side change needed (userId saved server-side from ctx.user)
+- [x] Verified badge on ConditionDetail professional cards (fetch claimVerifiedSet same as Directory)
+- [x] Account page: prominent "Manage My Listing" card for users with an approved claim

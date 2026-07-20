@@ -23,6 +23,9 @@ import {
   Loader2,
   AlertCircle,
   Shield,
+  CheckCircle,
+  ArrowRight,
+  Pencil,
 } from "lucide-react";
 
 type Tab = "saved" | "settings";
@@ -41,6 +44,11 @@ export default function Account() {
 
   const removeMutation = trpc.savedListings.remove.useMutation({
     onSuccess: () => refetchSaved(),
+  });
+
+  // Check if this user has an approved claim (to show the Manage My Listing card)
+  const { data: myClaim } = trpc.profile.getMyClaim.useQuery(undefined, {
+    enabled: isAuthenticated,
   });
 
   if (loading) {
@@ -163,6 +171,54 @@ export default function Account() {
 
         {/* -- CONTENT -- */}
         <div className="max-w-4xl mx-auto px-4 py-10">
+
+          {/* MANAGE MY LISTING CARD — only shown to users with an approved claim */}
+          {myClaim && (
+            <div
+              className="mb-8 rounded-2xl overflow-hidden shadow-sm border border-teal-100"
+              style={{ background: "linear-gradient(135deg, oklch(0.22 0.06 240) 0%, oklch(0.35 0.10 210) 100%)" }}
+            >
+              <div className="p-6 flex flex-col sm:flex-row items-start sm:items-center gap-5">
+                {/* Icon */}
+                <div
+                  className="w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-md"
+                  style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
+                >
+                  <Shield className="w-7 h-7 text-white" />
+                </div>
+
+                {/* Text */}
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 mb-1">
+                    <span
+                      className="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full text-white"
+                      style={{ backgroundColor: "oklch(0.55 0.14 140 / 0.6)" }}
+                    >
+                      <CheckCircle className="w-3 h-3" /> Verified Professional
+                    </span>
+                  </div>
+                  <h3
+                    className="text-lg font-bold text-white mb-1"
+                    style={{ fontFamily: "'Playfair Display', serif" }}
+                  >
+                    {myClaim.listingName}
+                  </h3>
+                  <p className="text-sm text-gray-300 leading-relaxed">
+                    Your listing claim is approved. Edit your bio, upload a photo, and manage your professional profile.
+                  </p>
+                </div>
+
+                {/* CTA */}
+                <Link
+                  href="/my-listing"
+                  className="flex-shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm text-white transition-all hover:-translate-y-0.5 shadow-md whitespace-nowrap"
+                  style={{ backgroundColor: "oklch(0.72 0.15 55)" }}
+                >
+                  <Pencil className="w-4 h-4" /> Manage My Listing <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+          )}
 
           {/* SAVED RESOURCES TAB */}
           {activeTab === "saved" && (

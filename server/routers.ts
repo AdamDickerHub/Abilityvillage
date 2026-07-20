@@ -368,8 +368,10 @@ export const appRouter = router({
         proofDocKey: z.string().max(512).optional(),
         message: z.string().max(2000).optional(),
       }))
-      .mutation(async ({ input }) => {
-        await createClaimRequest({ ...input, status: "pending" });
+      .mutation(async ({ ctx, input }) => {
+        // Attach the logged-in user's numeric ID so getMyClaim can find this record after approval
+        const userId = ctx.user?.id ?? undefined;
+        await createClaimRequest({ ...input, status: "pending", ...(userId !== undefined ? { userId } : {}) });
         await notifyOwner({
           title: "New Listing Claim Request",
           content: `${input.name} (${input.email}) has submitted a claim for listing "${input.listingName}" (ID: ${input.listingId}). Proof type: ${input.proofType}.`,
