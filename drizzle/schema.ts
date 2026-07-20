@@ -121,6 +121,16 @@ export const claimRequests = mysqlTable("claim_requests", {
   proofDocUrl: varchar("proofDocUrl", { length: 512 }),
   proofDocKey: varchar("proofDocKey", { length: 512 }),
   message: text("message"),
+  // Linked user account (set when claimant is logged in at time of claim)
+  userId: int("userId"),
+  // Profile photo uploaded after claim approved
+  photoUrl: varchar("photoUrl", { length: 1024 }),
+  photoKey: varchar("photoKey", { length: 512 }),
+  // Professional profile fields (editable after approval)
+  bio: text("bio"),
+  specialties: text("specialties"),
+  profilePhone: varchar("profilePhone", { length: 32 }),
+  profileWebsite: varchar("profileWebsite", { length: 512 }),
   // Admin review
   status: mysqlEnum("status", ["pending", "approved", "rejected"]).default("pending").notNull(),
   adminNotes: text("adminNotes"),

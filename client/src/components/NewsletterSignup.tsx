@@ -1,8 +1,9 @@
-/* NewsletterSignup — reusable component for homepage and blog sidebar
+/* NewsletterSignup -- reusable component for homepage and blog sidebar
    Variants: "hero" (full-width, homepage), "sidebar" (compact, blog sidebar), "inline" (mid-page)
+   On success: shows inline success panel with CSS confetti burst animation.
 */
-import { useState } from "react";
-import { Mail, CheckCircle2, Loader2, Bell } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { Mail, CheckCircle2, Loader2, Bell, Sparkles } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 
@@ -18,6 +19,72 @@ const REGION_OPTIONS: { value: Region; label: string }[] = [
   { value: "australia", label: "Australia" },
 ];
 
+// Confetti particle colors matching the teal + orange palette
+const CONFETTI_COLORS = [
+  "oklch(0.48 0.12 192)",
+  "oklch(0.72 0.15 55)",
+  "oklch(0.60 0.15 200)",
+  "oklch(0.65 0.15 10)",
+  "oklch(0.88 0.12 55)",
+  "oklch(0.55 0.15 140)",
+];
+
+// Generate random confetti particles
+function generateParticles(count: number) {
+  return Array.from({ length: count }, (_, i) => ({
+    id: i,
+    x: Math.random() * 100,
+    delay: Math.random() * 0.6,
+    duration: 0.8 + Math.random() * 0.8,
+    color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+    size: 6 + Math.random() * 8,
+    rotation: Math.random() * 360,
+    shape: Math.random() > 0.5 ? "rect" : "circle",
+    drift: (Math.random() - 0.5) * 60,
+  }));
+}
+
+interface ConfettiProps {
+  active: boolean;
+}
+
+function ConfettiBurst({ active }: ConfettiProps) {
+  const [particles] = useState(() => generateParticles(40));
+
+  if (!active) return null;
+
+  return (
+    <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+      <style>{`
+        @keyframes confetti-fall {
+          0% { transform: translateY(-20px) rotate(0deg) translateX(0); opacity: 1; }
+          100% { transform: translateY(160px) rotate(var(--rot)) translateX(var(--drift)); opacity: 0; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .confetti-particle { animation: none !important; opacity: 0; }
+        }
+      `}</style>
+      {particles.map(p => (
+        <div
+          key={p.id}
+          className="confetti-particle absolute"
+          style={{
+            left: `${p.x}%`,
+            top: 0,
+            width: p.shape === "rect" ? `${p.size}px` : `${p.size * 0.8}px`,
+            height: p.shape === "rect" ? `${p.size * 0.5}px` : `${p.size * 0.8}px`,
+            borderRadius: p.shape === "circle" ? "50%" : "2px",
+            backgroundColor: p.color,
+            animation: `confetti-fall ${p.duration}s ease-in ${p.delay}s forwards`,
+            "--rot": `${p.rotation}deg`,
+            "--drift": `${p.drift}px`,
+          } as React.CSSProperties}
+        />
+      ))}
+    </div>
+  );
+}
+
 interface Props {
   variant?: Variant;
   className?: string;
@@ -29,6 +96,7 @@ export default function NewsletterSignup({ variant = "inline", className = "" }:
   const [region, setRegion] = useState<Region>("all");
   const [submitted, setSubmitted] = useState(false);
   const [alreadySubscribed, setAlreadySubscribed] = useState(false);
+  const [showConfetti, setShowConfetti] = useState(false);
 
   const subscribe = trpc.newsletter.subscribe.useMutation({
     onSuccess: (data) => {
@@ -37,6 +105,9 @@ export default function NewsletterSignup({ variant = "inline", className = "" }:
         toast.info("You're already subscribed to our newsletter.");
       } else {
         setSubmitted(true);
+        setShowConfetti(true);
+        // Confetti runs for ~1.5s then stops
+        setTimeout(() => setShowConfetti(false), 1800);
         toast.success("Check your email to confirm your subscription!");
       }
     },
@@ -51,22 +122,7 @@ export default function NewsletterSignup({ variant = "inline", className = "" }:
     subscribe.mutate({ email: email.trim(), name: name.trim() || undefined, region });
   };
 
-  // Success state
-  if (submitted) {
-    return (
-      <div className={`rounded-2xl p-6 text-center ${variant === "sidebar" ? "p-5" : "p-8"} ${className}`}
-        style={{ backgroundColor: "oklch(0.97 0.02 192)" }}>
-        <CheckCircle2 className="h-10 w-10 mx-auto mb-3" style={{ color: "oklch(0.48 0.12 192)" }} />
-        <h3 className="font-bold text-gray-800 mb-1" style={{ fontFamily: "'Playfair Display', serif" }}>
-          {variant === "sidebar" ? "Almost there!" : "You're almost in!"}
-        </h3>
-        <p className="text-sm text-gray-600">
-          We sent a confirmation link to <strong>{email}</strong>. Click it to complete your signup.
-        </p>
-      </div>
-    );
-  }
-
+  // -- Already subscribed state --
   if (alreadySubscribed) {
     return (
       <div className={`rounded-2xl p-6 text-center ${className}`} style={{ backgroundColor: "oklch(0.97 0.02 55)" }}>
@@ -77,7 +133,44 @@ export default function NewsletterSignup({ variant = "inline", className = "" }:
     );
   }
 
-  // SIDEBAR variant — compact
+  // -- Success state with confetti --
+  if (submitted) {
+    return (
+      <div
+        className={`relative rounded-2xl overflow-hidden ${variant === "sidebar" ? "p-5" : "p-8"} ${className}`}
+        style={{ backgroundColor: "oklch(0.97 0.02 192)" }}
+      >
+        <ConfettiBurst active={showConfetti} />
+        <div className="relative z-10 text-center">
+          <div
+            className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 shadow-md"
+            style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
+          >
+            <CheckCircle2 className="h-8 w-8 text-white" />
+          </div>
+          <h3
+            className="text-xl font-bold text-gray-800 mb-2"
+            style={{ fontFamily: "'Playfair Display', serif" }}
+          >
+            {variant === "sidebar" ? "Almost there!" : "You're almost in!"}
+          </h3>
+          <p className="text-sm text-gray-600 mb-3 leading-relaxed">
+            We sent a confirmation link to{" "}
+            <strong className="text-gray-800">{email}</strong>.
+            <br />
+            Click it to complete your signup.
+          </p>
+          <div className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full text-white"
+            style={{ backgroundColor: "oklch(0.48 0.12 192 / 0.7)" }}>
+            <Sparkles className="h-3.5 w-3.5" />
+            Welcome to Special Needs Directory!
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // SIDEBAR variant -- compact
   if (variant === "sidebar") {
     return (
       <div className={`rounded-2xl border border-gray-100 bg-white p-5 ${className}`}>
@@ -125,7 +218,7 @@ export default function NewsletterSignup({ variant = "inline", className = "" }:
     );
   }
 
-  // HERO variant — full width for homepage
+  // HERO variant -- full width for homepage
   if (variant === "hero") {
     return (
       <section className={`py-16 ${className}`} style={{ background: "linear-gradient(135deg, oklch(0.22 0.06 240) 0%, oklch(0.30 0.08 220) 100%)" }}>
@@ -138,7 +231,7 @@ export default function NewsletterSignup({ variant = "inline", className = "" }:
               Stay Connected to What Matters
             </h2>
             <p className="text-gray-300 text-lg mb-8 leading-relaxed">
-              Join 12,000+ families, professionals, and advocates receiving the latest disability news, legislation updates, and resources — tailored to your region.
+              Join 12,000+ families, professionals, and advocates receiving the latest disability news, legislation updates, and resources -- tailored to your region.
             </p>
             <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto mb-4">
               <input
@@ -187,7 +280,7 @@ export default function NewsletterSignup({ variant = "inline", className = "" }:
     );
   }
 
-  // INLINE variant — mid-page card
+  // INLINE variant -- mid-page card
   return (
     <div className={`rounded-2xl p-8 ${className}`} style={{ background: "linear-gradient(135deg, oklch(0.97 0.02 192) 0%, oklch(0.97 0.02 55) 100%)", border: "1px solid oklch(0.90 0.04 192)" }}>
       <div className="flex flex-col md:flex-row gap-6 items-center">
@@ -199,7 +292,7 @@ export default function NewsletterSignup({ variant = "inline", className = "" }:
             </h3>
           </div>
           <p className="text-gray-600 text-sm leading-relaxed">
-            Disability news, new resources, legislation changes, and community stories — delivered weekly.
+            Disability news, new resources, legislation changes, and community stories -- delivered weekly.
           </p>
         </div>
         <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2 w-full md:w-auto">

@@ -30,6 +30,7 @@ import AccountPage from "./pages/Account";
 import AdminDashboardPage from "./pages/AdminDashboard";
 import AdminBlogPage from "./pages/AdminBlog";
 import ClaimListingPage from "./pages/ClaimListing";
+import MyListingPage from "./pages/MyListing";
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
@@ -58,6 +59,7 @@ function Router() {
       <Route path="/admin/blog" component={AdminBlogPage} />
       <Route path="/claim-listing" component={ClaimListingPage} />
       <Route path="/claim-listing/:id" component={ClaimListingPage} />
+      <Route path="/my-listing" component={MyListingPage} />
       <Route path="/conditions/:slug" component={ConditionDetailPage} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />

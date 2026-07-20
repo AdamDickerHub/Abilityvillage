@@ -24,6 +24,8 @@ import {
   createClaimRequest,
   getClaimRequests,
   updateClaimStatus,
+  getApprovedClaimListingIds,
+  getApprovedClaimByUserId,
   createNewsletterSubscriber,
   confirmNewsletterSubscriber,
   unsubscribeNewsletter,
@@ -463,6 +465,67 @@ export const appRouter = router({
     getAll: adminProcedure.query(async () => getAllNewsletterSubscribers()),
 
     getCount: adminProcedure.query(async () => getNewsletterSubscriberCount()),
+  }),
+
+  // Professional profile — edit listing after claim approved
+  profile: router({
+    getMyClaim: protectedProcedure.query(async ({ ctx }) => {
+      return getApprovedClaimByUserId(ctx.user.id);
+    }),
+    update: protectedProcedure
+      .input(z.object({
+        claimId: z.number(),
+        bio: z.string().max(2000).optional(),
+        specialties: z.string().max(1000).optional(),
+        profilePhone: z.string().max(32).optional(),
+        profileWebsite: z.string().max(512).optional(),
+        photoUrl: z.string().max(1024).optional(),
+        photoKey: z.string().max(512).optional(),
+      }))
+      .mutation(async ({ input, ctx }) => {
+        // Verify the claim belongs to this user
+        const claim = await getApprovedClaimByUserId(ctx.user.id);
+        if (!claim || claim.id !== input.claimId) {
+          throw new TRPCError({ code: "FORBIDDEN", message: "Claim not found or not yours" });
+        }
+        const { getDb } = await import("./db");
+        const { claimRequests } = await import("../drizzle/schema");
+        const { eq } = await import("drizzle-orm");
+        const db = await getDb();
+        if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+        const updateSet: Record<string, unknown> = {};
+        if (input.bio !== undefined) updateSet.bio = input.bio;
+        if (input.specialties !== undefined) updateSet.specialties = input.specialties;
+        if (input.profilePhone !== undefined) updateSet.profilePhone = input.profilePhone;
+        if (input.profileWebsite !== undefined) updateSet.profileWebsite = input.profileWebsite;
+        if (input.photoUrl !== undefined) updateSet.photoUrl = input.photoUrl;
+        if (input.photoKey !== undefined) updateSet.photoKey = input.photoKey;
+        await db.update(claimRequests)
+          .set(updateSet as any)
+          .where(eq(claimRequests.id, input.claimId));
+        return { success: true };
+      }),
+    uploadPhoto: protectedProcedure
+      .input(z.object({
+        filename: z.string().max(256),
+        mimeType: z.string().max(64),
+        base64Data: z.string().max(5_000_000),
+      }))
+      .mutation(async ({ input, ctx }) => {
+        const claim = await getApprovedClaimByUserId(ctx.user.id);
+        if (!claim) throw new TRPCError({ code: "FORBIDDEN", message: "No approved claim found" });
+        const buffer = Buffer.from(input.base64Data, "base64");
+        const ext = input.filename.split(".").pop() ?? "jpg";
+        const { key, url } = await storagePut(
+          `profile-photos/${ctx.user.id}-${Date.now()}.${ext}`,
+          buffer,
+          input.mimeType,
+        );
+        return { key, url };
+      }),
+    getVerifiedListingIds: publicProcedure.query(async () => {
+      return getApprovedClaimListingIds();
+    }),
   }),
 
   // Admin — user management

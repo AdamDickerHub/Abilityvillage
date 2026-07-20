@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { listings, CATEGORIES, REGION_LABELS, type Listing } from "@/data/listings";
 import { useBookmarksContext } from "@/contexts/BookmarksContext";
+import { trpc } from "@/lib/trpc";
 
 // Haversine formula — returns distance in km between two lat/lng points
 function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): number {
@@ -41,7 +42,7 @@ function formatDistance(km: number, region: string): string {
   return `${Math.round(km)} km away`;
 }
 
-function ListingCard({ listing, distanceKm }: { listing: Listing; distanceKm?: number }) {
+function ListingCard({ listing, distanceKm, isVerified }: { listing: Listing; distanceKm?: number; isVerified?: boolean }) {
   const { bookmarks, addBookmark, removeBookmark } = useBookmarksContext();
   const bookmarkId = `listing-${listing.id}`;
   const isBookmarked = bookmarks.some(b => b.id === bookmarkId);
@@ -52,6 +53,7 @@ function ListingCard({ listing, distanceKm }: { listing: Listing; distanceKm?: n
       addBookmark({ id: bookmarkId, type: "listing", title: listing.name, subtitle: listing.description.slice(0, 120), url: listing.website });
     }
   };
+  const showVerified = listing.verified || isVerified;
   return (
     <div className="bg-white rounded-2xl border border-gray-100 hover:border-teal-200 hover:shadow-lg transition-all duration-200 overflow-hidden group flex flex-col">
       <div className="h-1.5 w-full" style={{ backgroundColor: "oklch(0.48 0.12 192)" }} />
@@ -59,7 +61,7 @@ function ListingCard({ listing, distanceKm }: { listing: Listing; distanceKm?: n
         <div className="flex items-start justify-between gap-3 mb-3">
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-1 flex-wrap">
-              {listing.verified && (
+              {showVerified && (
                 <span className="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full text-teal-700 bg-teal-50 border border-teal-100">
                   <Shield className="h-3 w-3" /> Verified
                 </span>
@@ -116,7 +118,7 @@ function ListingCard({ listing, distanceKm }: { listing: Listing; distanceKm?: n
             )}
           </div>
           <div className="flex items-center gap-2">
-            {!listing.verified && (
+            {!showVerified && (
               <Link
                 href={`/claim-listing/${listing.id}`}
                 className="inline-flex items-center gap-1 text-xs font-medium px-2 py-1.5 rounded-lg border border-dashed transition-all hover:bg-amber-50"
@@ -227,6 +229,10 @@ export default function DirectoryPage() {
     }
     return map;
   }, [filtered, userLocation]);
+
+  // Fetch claim-verified listing IDs from the DB (approved claims)
+  const { data: claimVerifiedIds } = trpc.profile.getVerifiedListingIds.useQuery();
+  const claimVerifiedSet = useMemo(() => new Set(claimVerifiedIds ?? []), [claimVerifiedIds]);
 
   const PAGE_SIZE = 18;
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
@@ -507,7 +513,7 @@ export default function DirectoryPage() {
               </span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {visibleFeatured.map(l => <ListingCard key={l.id} listing={l} distanceKm={distanceMap[l.id]} />)}
+              {visibleFeatured.map(l => <ListingCard key={l.id} listing={l} distanceKm={distanceMap[l.id]} isVerified={claimVerifiedSet.has(l.id)} />)}
             </div>
           </div>
         )}
@@ -519,7 +525,7 @@ export default function DirectoryPage() {
               {featured.length > 0 ? "More Organizations" : "All Organizations"}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {visibleRest.map(l => <ListingCard key={l.id} listing={l} distanceKm={distanceMap[l.id]} />)}
+              {visibleRest.map(l => <ListingCard key={l.id} listing={l} distanceKm={distanceMap[l.id]} isVerified={claimVerifiedSet.has(l.id)} />)}
             </div>
           </div>
         )}

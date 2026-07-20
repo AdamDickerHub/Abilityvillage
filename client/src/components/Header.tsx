@@ -205,6 +205,14 @@ export default function Header() {
                     <Users className="h-4 w-4" />
                     Account
                   </Link>
+                  <Link
+                    href="/my-listing"
+                    className="flex items-center gap-1.5 text-sm font-medium px-3 py-2 rounded-lg text-gray-700 hover:text-[oklch(0.48_0.12_192)] hover:bg-[oklch(0.96_0.02_192)] transition-all duration-150"
+                    title="My Listing"
+                  >
+                    <Shield className="h-4 w-4" />
+                    My Listing
+                  </Link>
                   {user?.role === "admin" && (
                     <Link
                       href="/admin"

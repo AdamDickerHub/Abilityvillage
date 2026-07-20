@@ -157,3 +157,19 @@
 - [x] Blog: add newsletter signup inline section
 - [x] Owner notification on new subscriber
 - [x] Admin: newsletter subscribers count in dashboard
+
+## Sprint: Verified Badge, Pro Dashboard, Newsletter Confetti (Jul 2026)
+
+- [x] Backend: tRPC procedure to get verified listing IDs (listings with approved claims)
+- [x] Verified badge on Directory listing cards (teal checkmark when claim is approved)
+- [x] DB: claimRequests extended with userId, photoUrl, photoKey, bio, specialties, profilePhone, profileWebsite fields
+- [x] DB migration: pnpm db:push (0005_strange_microchip.sql applied)
+- [x] tRPC: profile.getMyClaim, profile.update, profile.uploadPhoto, profile.getVerifiedListingIds
+- [x] Professional dashboard /my-listing: auth-gated, only accessible to users with approved claim
+- [x] /my-listing: edit form (bio, specialties, phone, website)
+- [x] /my-listing: photo upload to S3 via storagePut
+- [x] /my-listing: live preview of listing card
+- [x] Wire /my-listing route into App.tsx
+- [x] Add "My Listing" link to Header nav for authenticated users
+- [x] NewsletterSignup: inline success state (replaces form with thank-you message + confetti)
+- [x] NewsletterSignup: CSS keyframe confetti burst animation with teal + orange palette particles

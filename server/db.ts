@@ -253,6 +253,25 @@ export async function updateClaimStatus(id: number, status: "approved" | "reject
     .where(eq(claimRequests.id, id));
 }
 
+export async function getApprovedClaimListingIds(): Promise<string[]> {
+  const db = await getDb();
+  if (!db) return [];
+  const rows = await db
+    .select({ listingId: claimRequests.listingId })
+    .from(claimRequests)
+    .where(eq(claimRequests.status, "approved"));
+  return rows.map(r => r.listingId);
+}
+
+export async function getApprovedClaimByUserId(userId: number) {
+  const db = await getDb();
+  if (!db) return null;
+  const result = await db.select().from(claimRequests)
+    .where(and(eq(claimRequests.userId, userId), eq(claimRequests.status, "approved")))
+    .limit(1);
+  return result.length > 0 ? result[0] : null;
+}
+
 // -- NEWSLETTER HELPERS ----------------------------------------------------------
 
 export async function createNewsletterSubscriber(data: InsertNewsletterSubscriber) {
