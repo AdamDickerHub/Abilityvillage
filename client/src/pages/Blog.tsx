@@ -8,6 +8,7 @@ import { Link } from "wouter";
 import { trpc } from "@/lib/trpc";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import NewsletterSignup from "@/components/NewsletterSignup";
 import {
   BookOpen,
   Clock,
@@ -350,6 +351,11 @@ export default function Blog() {
               )}
             </>
           )}
+        </div>
+
+        {/* -- NEWSLETTER -- */}
+        <div className="max-w-5xl mx-auto px-4 mb-10">
+          <NewsletterSignup variant="inline" />
         </div>
 
         {/* -- CTA -- */}

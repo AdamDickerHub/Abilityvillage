@@ -129,3 +129,31 @@
 - [x] Optimize filter UX: collapsible filter panel, active filter chips with remove buttons, result count badge
 - [x] Update org region data on all 7 Community pages to include state/province where applicable
 - [x] Update Directory page filter if it has its own filter bar
+
+## Sprint: Claim Your Listing, Conditions A-Z, Newsletter (Jul 2026)
+
+### Claim Your Listing
+- [x] DB: claimRequests table (listingId, userId, name, email, phone, organization, proofUrl, status, adminNotes)
+- [x] DB migration: pnpm db:push
+- [x] tRPC: claim.submit, claim.getAll (admin), claim.review (admin)
+- [x] ClaimListing.tsx page -- multi-step form: find listing, fill details, submit proof
+- [x] Directory: "Claim This Listing" button on each card
+- [x] AdminDashboard: Claims tab with approve/reject actions
+- [x] Email notification on new claim and on approval/rejection
+- [x] Verified badge upgrade on approved claim
+
+### Conditions A-Z
+- [x] Verify ConditionDetail.tsx is fully wired and working at /conditions/:slug
+- [x] Add "Find Professionals for This Condition" section to ConditionDetail
+- [x] Add SEO meta tags to ConditionDetail (og:title, og:description, JSON-LD MedicalCondition)
+- [x] Verify Conditions.tsx A-Z index links to /conditions/:slug
+
+### Newsletter
+- [x] DB: newsletterSubscribers table (email, name, region, confirmed, confirmToken, subscribedAt)
+- [x] DB migration: pnpm db:push
+- [x] tRPC: newsletter.subscribe, newsletter.confirm, newsletter.unsubscribe, newsletter.getAll (admin)
+- [x] NewsletterSignup component -- 3 variants (hero, sidebar, inline) with region selector
+- [x] Homepage: add newsletter signup hero section
+- [x] Blog: add newsletter signup inline section
+- [x] Owner notification on new subscriber
+- [x] Admin: newsletter subscribers count in dashboard

@@ -33,7 +33,7 @@ import {
   Edit2,
 } from "lucide-react";
 
-type AdminTab = "submissions" | "users" | "blog";
+type AdminTab = "submissions" | "users" | "blog" | "claims" | "newsletter";
 
 const STATUS_COLORS: Record<string, string> = {
   pending: "oklch(0.72 0.15 55)",
@@ -64,6 +64,18 @@ export default function AdminDashboard() {
 
   const { data: posts, isLoading: postsLoading } = trpc.blog.getAll.useQuery(undefined, {
     enabled: isAuthenticated && user?.role === "admin" && activeTab === "blog",
+  });
+  const { data: claims, isLoading: claimsLoading, refetch: refetchClaims } = trpc.claim.getAll.useQuery({ status: "all" }, {
+    enabled: isAuthenticated && user?.role === "admin" && activeTab === "claims",
+  });
+  const { data: subscribers, isLoading: subsLoading } = trpc.newsletter.getAll.useQuery(undefined, {
+    enabled: isAuthenticated && user?.role === "admin" && activeTab === "newsletter",
+  });
+  const { data: subCount } = trpc.newsletter.getCount.useQuery(undefined, {
+    enabled: isAuthenticated && user?.role === "admin",
+  });
+  const reviewClaimMutation = trpc.claim.review.useMutation({
+    onSuccess: () => refetchClaims(),
   });
 
   const updateStatusMutation = trpc.practice.updateStatus.useMutation({
@@ -164,6 +176,8 @@ export default function AdminDashboard() {
                 { id: "submissions" as AdminTab, label: "Practice Submissions", icon: Building2, badge: pendingCount },
                 { id: "users" as AdminTab, label: "Users", icon: Users, badge: 0 },
                 { id: "blog" as AdminTab, label: "Blog Posts", icon: BookOpen, badge: 0 },
+                { id: "claims" as AdminTab, label: "Claim Requests", icon: Shield, badge: claims?.filter((c: any) => c.status === "pending").length ?? 0 },
+                { id: "newsletter" as AdminTab, label: "Newsletter", icon: Mail, badge: subCount ?? 0 },
               ]).map(tab => (
                 <button
                   key={tab.id}
@@ -467,6 +481,123 @@ export default function AdminDashboard() {
                       Create First Post
                     </button>
                   </Link>
+                </div>
+              )}
+            </div>
+          )}
+          {/* -- CLAIMS TAB -- */}
+          {activeTab === "claims" && (
+            <div>
+              <div className="flex items-center gap-4 mb-6">
+                <span className="text-sm text-gray-500">{claims?.length ?? 0} total claims</span>
+                <span className="px-2.5 py-1 rounded-full text-xs font-semibold"
+                  style={{ backgroundColor: "oklch(0.97 0.04 80)", color: "oklch(0.55 0.14 55)" }}>
+                  {claims?.filter((c: any) => c.status === "pending").length ?? 0} pending
+                </span>
+              </div>
+              {claimsLoading && <div className="flex items-center justify-center py-16"><Loader2 className="w-6 h-6 animate-spin" style={{ color: "oklch(0.48 0.12 192)" }} /></div>}
+              {!claimsLoading && claims && claims.length > 0 && (
+                <div className="space-y-4">
+                  {claims.map((claim: any) => (
+                    <div key={claim.id} className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
+                      <div className="flex items-start justify-between gap-4 mb-3">
+                        <div>
+                          <div className="flex items-center gap-2 mb-1">
+                            <span className="font-semibold text-gray-900 text-sm">{claim.name}</span>
+                            <span className="px-2 py-0.5 rounded-full text-xs font-semibold capitalize"
+                              style={{ backgroundColor: STATUS_BG[claim.status] ?? STATUS_BG.pending, color: STATUS_COLORS[claim.status] ?? STATUS_COLORS.pending }}>
+                              {claim.status}
+                            </span>
+                          </div>
+                          <div className="text-xs text-gray-500 space-y-0.5">
+                            <div className="flex items-center gap-1"><Mail className="h-3 w-3" /> {claim.email}</div>
+                            {claim.phone && <div className="flex items-center gap-1"><Phone className="h-3 w-3" /> {claim.phone}</div>}
+                            <div className="flex items-center gap-1"><Building2 className="h-3 w-3" /> Listing: {claim.listingName} (ID: {claim.listingId})</div>
+                            <div className="flex items-center gap-1"><FileText className="h-3 w-3" /> Proof type: {claim.proofType}</div>
+                          </div>
+                        </div>
+                        {claim.status === "pending" && (
+                          <div className="flex gap-2 flex-shrink-0">
+                            <button onClick={() => reviewClaimMutation.mutate({ id: claim.id, status: "approved" })}
+                              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-white text-xs font-semibold"
+                              style={{ backgroundColor: "oklch(0.55 0.15 140)" }}>
+                              <CheckCircle className="w-3.5 h-3.5" /> Approve
+                            </button>
+                            <button onClick={() => reviewClaimMutation.mutate({ id: claim.id, status: "rejected" })}
+                              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-white text-xs font-semibold"
+                              style={{ backgroundColor: "oklch(0.65 0.15 10)" }}>
+                              <XCircle className="w-3.5 h-3.5" /> Reject
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                      {claim.adminNotes && (
+                        <div className="mt-2 p-3 rounded-lg text-xs text-gray-600" style={{ backgroundColor: "oklch(0.97 0.02 240)" }}>
+                          <strong>Admin notes:</strong> {claim.adminNotes}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+              {!claimsLoading && (!claims || claims.length === 0) && (
+                <div className="text-center py-16">
+                  <Shield className="w-12 h-12 mx-auto mb-4 text-gray-200" />
+                  <p className="text-gray-500">No claim requests yet.</p>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* -- NEWSLETTER TAB -- */}
+          {activeTab === "newsletter" && (
+            <div>
+              <div className="flex items-center gap-4 mb-6">
+                <span className="text-sm text-gray-500">{subscribers?.length ?? 0} total subscribers</span>
+                <span className="px-2.5 py-1 rounded-full text-xs font-semibold"
+                  style={{ backgroundColor: "oklch(0.97 0.04 140)", color: "oklch(0.55 0.15 140)" }}>
+                  {(subscribers as any[])?.filter((s: any) => s.confirmed).length ?? 0} confirmed
+                </span>
+                <span className="px-2.5 py-1 rounded-full text-xs font-semibold"
+                  style={{ backgroundColor: "oklch(0.97 0.02 240)", color: "oklch(0.45 0.02 240)" }}>
+                  {(subscribers as any[])?.filter((s: any) => !s.confirmed).length ?? 0} unconfirmed
+                </span>
+              </div>
+              {subsLoading && <div className="flex items-center justify-center py-16"><Loader2 className="w-6 h-6 animate-spin" style={{ color: "oklch(0.48 0.12 192)" }} /></div>}
+              {!subsLoading && subscribers && (subscribers as any[]).length > 0 && (
+                <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                  <table className="w-full text-sm">
+                    <thead>
+                      <tr className="border-b border-gray-100">
+                        {["Email", "Name", "Region", "Status", "Subscribed"].map(h => (
+                          <th key={h} className="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">{h}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-gray-50">
+                      {(subscribers as any[]).map((sub: any) => (
+                        <tr key={sub.id} className="hover:bg-gray-50 transition-colors">
+                          <td className="px-5 py-3 text-gray-900 font-medium">{sub.email}</td>
+                          <td className="px-5 py-3 text-gray-600">{sub.name ?? "—"}</td>
+                          <td className="px-5 py-3 text-gray-600 capitalize">{sub.region ?? "all"}</td>
+                          <td className="px-5 py-3">
+                            <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold ${sub.confirmed ? "text-green-700 bg-green-50" : "text-gray-500 bg-gray-100"}`}>
+                              {sub.confirmed ? <><CheckCircle className="h-3 w-3" /> Confirmed</> : <><Clock className="h-3 w-3" /> Pending</>}
+                            </span>
+                          </td>
+                          <td className="px-5 py-3 text-gray-400 text-xs">
+                            {sub.subscribedAt ? new Date(sub.subscribedAt).toLocaleDateString() : "—"}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+              {!subsLoading && (!subscribers || (subscribers as any[]).length === 0) && (
+                <div className="text-center py-16">
+                  <Mail className="w-12 h-12 mx-auto mb-4 text-gray-200" />
+                  <p className="text-gray-500">No newsletter subscribers yet.</p>
                 </div>
               )}
             </div>

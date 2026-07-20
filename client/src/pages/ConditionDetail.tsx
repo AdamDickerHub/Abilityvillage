@@ -500,6 +500,16 @@ export default function ConditionDetailPage() {
                             </a>
                           )}
                         </div>
+                        {!l.verified && (
+                          <Link
+                            href={`/claim-listing/${l.id}`}
+                            className="mt-2 flex items-center justify-center gap-1 w-full text-xs font-medium py-1.5 rounded-lg border border-dashed transition-all hover:bg-amber-50"
+                            style={{ borderColor: "oklch(0.72 0.15 55)", color: "oklch(0.55 0.14 55)" }}
+                          >
+                            <Shield className="h-3 w-3" />
+                            Claim &amp; Verify This Listing
+                          </Link>
+                        )}
                       </div>
                     ))}
                   </div>

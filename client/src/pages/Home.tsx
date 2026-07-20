@@ -14,6 +14,7 @@ import {
 import { useState } from "react";
 import AISearchAssistant from "@/components/AISearchAssistant";
 import { useAuth } from "@/_core/hooks/useAuth";
+import NewsletterSignup from "@/components/NewsletterSignup";
 
 const stats = [
   { value: "29,000+", label: "Professionals Listed" },
@@ -600,6 +601,9 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        {/* -- NEWSLETTER -- */}
+        <NewsletterSignup variant="hero" />
 
         {/* -- JOIN CTA -- */}
         <section className="py-20 bg-white">

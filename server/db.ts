@@ -222,3 +222,86 @@ export async function removeSavedListing(userId: number, listingId: string, list
   await db.delete(savedListings)
     .where(and(eq(savedListings.userId, userId), eq(savedListings.listingId, listingId), eq(savedListings.listingType, listingType)));
 }
+
+// -- CLAIM REQUEST HELPERS -------------------------------------------------------
+
+import {
+  claimRequests, InsertClaimRequest,
+  newsletterSubscribers, InsertNewsletterSubscriber,
+} from "../drizzle/schema";
+
+export async function createClaimRequest(data: InsertClaimRequest) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.insert(claimRequests).values(data);
+}
+
+export async function getClaimRequests(status?: "pending" | "approved" | "rejected") {
+  const db = await getDb();
+  if (!db) return [];
+  if (status) {
+    return db.select().from(claimRequests).where(eq(claimRequests.status, status)).orderBy(desc(claimRequests.createdAt));
+  }
+  return db.select().from(claimRequests).orderBy(desc(claimRequests.createdAt));
+}
+
+export async function updateClaimStatus(id: number, status: "approved" | "rejected", adminNotes?: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(claimRequests)
+    .set({ status, adminNotes: adminNotes ?? null, reviewedAt: new Date() })
+    .where(eq(claimRequests.id, id));
+}
+
+// -- NEWSLETTER HELPERS ----------------------------------------------------------
+
+export async function createNewsletterSubscriber(data: InsertNewsletterSubscriber) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  // Check for existing subscriber
+  const existing = await db.select().from(newsletterSubscribers)
+    .where(eq(newsletterSubscribers.email, data.email)).limit(1);
+  if (existing.length > 0) return { exists: true, subscriber: existing[0] };
+  await db.insert(newsletterSubscribers).values(data);
+  const result = await db.select().from(newsletterSubscribers)
+    .where(eq(newsletterSubscribers.email, data.email)).limit(1);
+  return { exists: false, subscriber: result[0] };
+}
+
+export async function confirmNewsletterSubscriber(token: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.select().from(newsletterSubscribers)
+    .where(eq(newsletterSubscribers.confirmToken, token)).limit(1);
+  if (result.length === 0) return false;
+  await db.update(newsletterSubscribers)
+    .set({ confirmed: true, confirmedAt: new Date(), confirmToken: null })
+    .where(eq(newsletterSubscribers.confirmToken, token));
+  return true;
+}
+
+export async function unsubscribeNewsletter(token: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.select().from(newsletterSubscribers)
+    .where(eq(newsletterSubscribers.unsubscribeToken, token)).limit(1);
+  if (result.length === 0) return false;
+  await db.update(newsletterSubscribers)
+    .set({ unsubscribedAt: new Date() })
+    .where(eq(newsletterSubscribers.unsubscribeToken, token));
+  return true;
+}
+
+export async function getAllNewsletterSubscribers() {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(newsletterSubscribers).orderBy(desc(newsletterSubscribers.subscribedAt));
+}
+
+export async function getNewsletterSubscriberCount() {
+  const db = await getDb();
+  if (!db) return 0;
+  const result = await db.select({ total: count() }).from(newsletterSubscribers)
+    .where(eq(newsletterSubscribers.confirmed, true));
+  return result[0]?.total ?? 0;
+}

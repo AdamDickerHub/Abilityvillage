@@ -21,6 +21,14 @@ import {
   saveListing,
   removeSavedListing,
   getAllUsers,
+  createClaimRequest,
+  getClaimRequests,
+  updateClaimStatus,
+  createNewsletterSubscriber,
+  confirmNewsletterSubscriber,
+  unsubscribeNewsletter,
+  getAllNewsletterSubscribers,
+  getNewsletterSubscriberCount,
 } from "./db";
 import { notifyOwner } from "./_core/notification";
 import { storagePut } from "./storage";
@@ -339,6 +347,122 @@ export const appRouter = router({
         await removeSavedListing(ctx.user.id, input.listingId, input.listingType);
         return { success: true };
       }),
+  }),
+
+  // Claim Your Listing — professionals claim existing directory listings
+  claim: router({
+    submit: publicProcedure
+      .input(z.object({
+        listingId: z.string().min(1).max(256),
+        listingName: z.string().min(1).max(512),
+        name: z.string().min(1).max(256),
+        email: z.string().email().max(320),
+        phone: z.string().max(32).optional(),
+        title: z.string().max(128).optional(),
+        organization: z.string().max(256).optional(),
+        proofType: z.enum(["website", "license", "document", "other"]),
+        proofValue: z.string().min(1).max(2000),
+        proofDocUrl: z.string().max(512).optional(),
+        proofDocKey: z.string().max(512).optional(),
+        message: z.string().max(2000).optional(),
+      }))
+      .mutation(async ({ input }) => {
+        await createClaimRequest({ ...input, status: "pending" });
+        await notifyOwner({
+          title: "New Listing Claim Request",
+          content: `${input.name} (${input.email}) has submitted a claim for listing "${input.listingName}" (ID: ${input.listingId}). Proof type: ${input.proofType}.`,
+        });
+        return { success: true };
+      }),
+
+    uploadProof: publicProcedure
+      .input(z.object({
+        filename: z.string().max(256),
+        mimeType: z.string().max(64),
+        base64Data: z.string().max(5_000_000),
+      }))
+      .mutation(async ({ input }) => {
+        const buffer = Buffer.from(input.base64Data, "base64");
+        const ext = input.filename.split(".").pop() ?? "pdf";
+        const { key, url } = await storagePut(
+          `claim-proofs/${Date.now()}.${ext}`,
+          buffer,
+          input.mimeType,
+        );
+        return { key, url };
+      }),
+
+    getAll: adminProcedure
+      .input(z.object({ status: z.enum(["pending", "approved", "rejected", "all"]).optional() }))
+      .query(async ({ input }) => {
+        const status = input.status === "all" || !input.status ? undefined : input.status;
+        return getClaimRequests(status);
+      }),
+
+    review: adminProcedure
+      .input(z.object({ id: z.number(), status: z.enum(["approved", "rejected"]), adminNotes: z.string().optional() }))
+      .mutation(async ({ input }) => {
+        await updateClaimStatus(input.id, input.status, input.adminNotes);
+        await notifyOwner({
+          title: `Claim ${input.status === "approved" ? "Approved" : "Rejected"}`,
+          content: `Claim request #${input.id} has been ${input.status}. ${input.adminNotes ? `Notes: ${input.adminNotes}` : ""}`,
+        });
+        return { success: true };
+      }),
+  }),
+
+  // Newsletter — email capture with double opt-in
+  newsletter: router({
+    subscribe: publicProcedure
+      .input(z.object({
+        email: z.string().email().max(320),
+        name: z.string().max(256).optional(),
+        region: z.enum(["all", "usa", "canada", "uk", "europe", "australia"]).optional(),
+      }))
+      .mutation(async ({ input }) => {
+        const confirmToken = crypto.randomUUID();
+        const unsubscribeToken = crypto.randomUUID();
+        const { exists, subscriber } = await createNewsletterSubscriber({
+          email: input.email,
+          name: input.name ?? null,
+          region: input.region ?? "all",
+          confirmed: false,
+          confirmToken,
+          unsubscribeToken,
+        });
+        if (exists) {
+          return { success: true, alreadySubscribed: true };
+        }
+        // Notify owner
+        await notifyOwner({
+          title: "New Newsletter Subscriber",
+          content: `${input.email}${input.name ? ` (${input.name})` : ""} subscribed to the newsletter. Region: ${input.region ?? "all"}.`,
+        });
+        // Log confirmation email (SMTP would go here)
+        const confirmUrl = `https://the-abilityhub.com/newsletter/confirm?token=${confirmToken}`;
+        const unsubUrl = `https://the-abilityhub.com/newsletter/unsubscribe?token=${unsubscribeToken}`;
+        console.log(`[Newsletter] Confirmation email for ${input.email}: ${confirmUrl}`);
+        console.log(`[Newsletter] Unsubscribe link: ${unsubUrl}`);
+        return { success: true, alreadySubscribed: false };
+      }),
+
+    confirm: publicProcedure
+      .input(z.object({ token: z.string().min(1) }))
+      .mutation(async ({ input }) => {
+        const ok = await confirmNewsletterSubscriber(input.token);
+        return { success: ok };
+      }),
+
+    unsubscribe: publicProcedure
+      .input(z.object({ token: z.string().min(1) }))
+      .mutation(async ({ input }) => {
+        const ok = await unsubscribeNewsletter(input.token);
+        return { success: ok };
+      }),
+
+    getAll: adminProcedure.query(async () => getAllNewsletterSubscribers()),
+
+    getCount: adminProcedure.query(async () => getNewsletterSubscriberCount()),
   }),
 
   // Admin — user management

@@ -24,21 +24,18 @@ export type InsertUser = typeof users.$inferInsert;
  */
 export const practiceSubmissions = mysqlTable("practice_submissions", {
   id: int("id").autoincrement().primaryKey(),
-  // Professional info
   firstName: varchar("firstName", { length: 128 }).notNull(),
   lastName: varchar("lastName", { length: 128 }).notNull(),
   email: varchar("email", { length: 320 }).notNull(),
   phone: varchar("phone", { length: 32 }),
   organization: varchar("organization", { length: 256 }),
   title: varchar("title", { length: 128 }),
-  // Practice details
   practiceType: mysqlEnum("practiceType", [
     "therapist", "psychologist", "physician", "dentist", "social_worker",
     "educator", "advocate", "organization", "foster_agency", "other"
   ]).notNull(),
-  specialties: text("specialties"), // comma-separated
-  conditions: text("conditions"), // comma-separated condition slugs
-  // Location
+  specialties: text("specialties"),
+  conditions: text("conditions"),
   address: text("address"),
   city: varchar("city", { length: 128 }),
   state: varchar("state", { length: 64 }),
@@ -46,17 +43,13 @@ export const practiceSubmissions = mysqlTable("practice_submissions", {
   postalCode: varchar("postalCode", { length: 20 }),
   lat: varchar("lat", { length: 32 }),
   lng: varchar("lng", { length: 32 }),
-  // Online presence
   website: varchar("website", { length: 512 }),
   bio: text("bio"),
-  // Logo / photo upload
   imageUrl: varchar("imageUrl", { length: 512 }),
   imageKey: varchar("imageKey", { length: 512 }),
-  // Verification
   status: mysqlEnum("status", ["pending", "approved", "rejected"]).default("pending").notNull(),
   verifiedAt: timestamp("verifiedAt"),
   adminNotes: text("adminNotes"),
-  // Timestamps
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
@@ -77,12 +70,12 @@ export const blogPosts = mysqlTable("blog_posts", {
     "advocacy", "legislation", "research", "technology", "caregiving",
     "education", "health", "community", "veterans", "foster_care"
   ]).notNull(),
-  tags: text("tags"), // comma-separated
+  tags: text("tags"),
   author: varchar("author", { length: 128 }).default("Special Needs Directory Team"),
   coverImage: varchar("coverImage", { length: 512 }),
   published: boolean("published").default(false).notNull(),
   publishedAt: timestamp("publishedAt"),
-  readingTime: int("readingTime"), // minutes
+  readingTime: int("readingTime"),
   country: mysqlEnum("country", ["all", "usa", "canada", "uk", "europe"]).default("all"),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
@@ -107,3 +100,54 @@ export const savedListings = mysqlTable("saved_listings", {
 
 export type SavedListing = typeof savedListings.$inferSelect;
 export type InsertSavedListing = typeof savedListings.$inferInsert;
+
+/**
+ * Claim requests — professionals claiming an existing directory listing to manage it.
+ */
+export const claimRequests = mysqlTable("claim_requests", {
+  id: int("id").autoincrement().primaryKey(),
+  // The static listing ID from listings.ts data file
+  listingId: varchar("listingId", { length: 256 }).notNull(),
+  listingName: varchar("listingName", { length: 512 }).notNull(),
+  // Claimant info (does not require auth — public form)
+  name: varchar("name", { length: 256 }).notNull(),
+  email: varchar("email", { length: 320 }).notNull(),
+  phone: varchar("phone", { length: 32 }),
+  title: varchar("title", { length: 128 }),
+  organization: varchar("organization", { length: 256 }),
+  // Proof of ownership (website, license number, or uploaded document URL)
+  proofType: mysqlEnum("proofType", ["website", "license", "document", "other"]).notNull(),
+  proofValue: text("proofValue").notNull(),
+  proofDocUrl: varchar("proofDocUrl", { length: 512 }),
+  proofDocKey: varchar("proofDocKey", { length: 512 }),
+  message: text("message"),
+  // Admin review
+  status: mysqlEnum("status", ["pending", "approved", "rejected"]).default("pending").notNull(),
+  adminNotes: text("adminNotes"),
+  reviewedAt: timestamp("reviewedAt"),
+  // Timestamps
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type ClaimRequest = typeof claimRequests.$inferSelect;
+export type InsertClaimRequest = typeof claimRequests.$inferInsert;
+
+/**
+ * Newsletter subscribers — email capture with double opt-in confirmation.
+ */
+export const newsletterSubscribers = mysqlTable("newsletter_subscribers", {
+  id: int("id").autoincrement().primaryKey(),
+  email: varchar("email", { length: 320 }).notNull().unique(),
+  name: varchar("name", { length: 256 }),
+  region: mysqlEnum("region", ["all", "usa", "canada", "uk", "europe", "australia"]).default("all"),
+  confirmed: boolean("confirmed").default(false).notNull(),
+  confirmToken: varchar("confirmToken", { length: 128 }),
+  unsubscribeToken: varchar("unsubscribeToken", { length: 128 }),
+  subscribedAt: timestamp("subscribedAt").defaultNow().notNull(),
+  confirmedAt: timestamp("confirmedAt"),
+  unsubscribedAt: timestamp("unsubscribedAt"),
+});
+
+export type NewsletterSubscriber = typeof newsletterSubscribers.$inferSelect;
+export type InsertNewsletterSubscriber = typeof newsletterSubscribers.$inferInsert;

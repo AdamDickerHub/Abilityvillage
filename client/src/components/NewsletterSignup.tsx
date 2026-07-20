@@ -1,0 +1,226 @@
+/* NewsletterSignup — reusable component for homepage and blog sidebar
+   Variants: "hero" (full-width, homepage), "sidebar" (compact, blog sidebar), "inline" (mid-page)
+*/
+import { useState } from "react";
+import { Mail, CheckCircle2, Loader2, Bell } from "lucide-react";
+import { trpc } from "@/lib/trpc";
+import { toast } from "sonner";
+
+type Variant = "hero" | "sidebar" | "inline";
+type Region = "all" | "usa" | "canada" | "uk" | "europe" | "australia";
+
+const REGION_OPTIONS: { value: Region; label: string }[] = [
+  { value: "all", label: "All Regions" },
+  { value: "usa", label: "United States" },
+  { value: "canada", label: "Canada" },
+  { value: "uk", label: "United Kingdom" },
+  { value: "europe", label: "Europe" },
+  { value: "australia", label: "Australia" },
+];
+
+interface Props {
+  variant?: Variant;
+  className?: string;
+}
+
+export default function NewsletterSignup({ variant = "inline", className = "" }: Props) {
+  const [email, setEmail] = useState("");
+  const [name, setName] = useState("");
+  const [region, setRegion] = useState<Region>("all");
+  const [submitted, setSubmitted] = useState(false);
+  const [alreadySubscribed, setAlreadySubscribed] = useState(false);
+
+  const subscribe = trpc.newsletter.subscribe.useMutation({
+    onSuccess: (data) => {
+      if (data.alreadySubscribed) {
+        setAlreadySubscribed(true);
+        toast.info("You're already subscribed to our newsletter.");
+      } else {
+        setSubmitted(true);
+        toast.success("Check your email to confirm your subscription!");
+      }
+    },
+    onError: () => {
+      toast.error("Something went wrong. Please try again.");
+    },
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email.trim() || !email.includes("@")) return;
+    subscribe.mutate({ email: email.trim(), name: name.trim() || undefined, region });
+  };
+
+  // Success state
+  if (submitted) {
+    return (
+      <div className={`rounded-2xl p-6 text-center ${variant === "sidebar" ? "p-5" : "p-8"} ${className}`}
+        style={{ backgroundColor: "oklch(0.97 0.02 192)" }}>
+        <CheckCircle2 className="h-10 w-10 mx-auto mb-3" style={{ color: "oklch(0.48 0.12 192)" }} />
+        <h3 className="font-bold text-gray-800 mb-1" style={{ fontFamily: "'Playfair Display', serif" }}>
+          {variant === "sidebar" ? "Almost there!" : "You're almost in!"}
+        </h3>
+        <p className="text-sm text-gray-600">
+          We sent a confirmation link to <strong>{email}</strong>. Click it to complete your signup.
+        </p>
+      </div>
+    );
+  }
+
+  if (alreadySubscribed) {
+    return (
+      <div className={`rounded-2xl p-6 text-center ${className}`} style={{ backgroundColor: "oklch(0.97 0.02 55)" }}>
+        <Bell className="h-8 w-8 mx-auto mb-2" style={{ color: "oklch(0.60 0.16 55)" }} />
+        <p className="text-sm font-medium text-gray-700">You're already subscribed!</p>
+        <p className="text-xs text-gray-500 mt-1">Check your inbox for our latest updates.</p>
+      </div>
+    );
+  }
+
+  // SIDEBAR variant — compact
+  if (variant === "sidebar") {
+    return (
+      <div className={`rounded-2xl border border-gray-100 bg-white p-5 ${className}`}>
+        <div className="flex items-center gap-2 mb-3">
+          <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: "oklch(0.92 0.06 192)" }}>
+            <Mail className="h-4 w-4" style={{ color: "oklch(0.48 0.12 192)" }} />
+          </div>
+          <h3 className="font-bold text-gray-800 text-sm" style={{ fontFamily: "'Playfair Display', serif" }}>
+            Stay Informed
+          </h3>
+        </div>
+        <p className="text-xs text-gray-500 mb-4 leading-relaxed">
+          Get the latest disability news, resources, and legislation updates delivered to your inbox.
+        </p>
+        <form onSubmit={handleSubmit} className="space-y-2">
+          <input
+            type="email"
+            value={email}
+            onChange={e => setEmail(e.target.value)}
+            placeholder="your@email.com"
+            required
+            className="w-full px-3 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2"
+            style={{ "--tw-ring-color": "oklch(0.48 0.12 192 / 0.3)" } as React.CSSProperties}
+          />
+          <select
+            value={region}
+            onChange={e => setRegion(e.target.value as Region)}
+            className="w-full px-3 py-2.5 rounded-lg border border-gray-200 text-sm text-gray-600 focus:outline-none focus:ring-2 bg-white"
+          >
+            {REGION_OPTIONS.map(r => (
+              <option key={r.value} value={r.value}>{r.label}</option>
+            ))}
+          </select>
+          <button
+            type="submit"
+            disabled={subscribe.isPending || !email.trim()}
+            className="w-full py-2.5 rounded-lg text-white text-sm font-semibold disabled:opacity-50 transition-all hover:opacity-90"
+            style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
+          >
+            {subscribe.isPending ? <Loader2 className="h-4 w-4 animate-spin mx-auto" /> : "Subscribe Free"}
+          </button>
+        </form>
+        <p className="text-xs text-gray-400 mt-2 text-center">No spam. Unsubscribe anytime.</p>
+      </div>
+    );
+  }
+
+  // HERO variant — full width for homepage
+  if (variant === "hero") {
+    return (
+      <section className={`py-16 ${className}`} style={{ background: "linear-gradient(135deg, oklch(0.22 0.06 240) 0%, oklch(0.30 0.08 220) 100%)" }}>
+        <div className="container">
+          <div className="max-w-2xl mx-auto text-center">
+            <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-5" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
+              <Mail className="h-7 w-7 text-white" />
+            </div>
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>
+              Stay Connected to What Matters
+            </h2>
+            <p className="text-gray-300 text-lg mb-8 leading-relaxed">
+              Join 12,000+ families, professionals, and advocates receiving the latest disability news, legislation updates, and resources — tailored to your region.
+            </p>
+            <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto mb-4">
+              <input
+                type="text"
+                value={name}
+                onChange={e => setName(e.target.value)}
+                placeholder="Your name (optional)"
+                className="flex-1 px-4 py-3.5 rounded-xl text-gray-800 text-sm focus:outline-none focus:ring-2 bg-white/95"
+              />
+              <input
+                type="email"
+                value={email}
+                onChange={e => setEmail(e.target.value)}
+                placeholder="your@email.com"
+                required
+                className="flex-1 px-4 py-3.5 rounded-xl text-gray-800 text-sm focus:outline-none focus:ring-2 bg-white/95"
+              />
+              <button
+                type="submit"
+                disabled={subscribe.isPending || !email.trim()}
+                className="px-6 py-3.5 rounded-xl text-white font-semibold text-sm disabled:opacity-50 transition-all hover:-translate-y-0.5 whitespace-nowrap"
+                style={{ backgroundColor: "oklch(0.72 0.15 55)" }}
+              >
+                {subscribe.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : "Subscribe Free"}
+              </button>
+            </form>
+            <div className="flex flex-wrap justify-center gap-2 mb-4">
+              {REGION_OPTIONS.filter(r => r.value !== "all").map(r => (
+                <button
+                  key={r.value}
+                  onClick={() => setRegion(r.value)}
+                  className={`text-xs px-3 py-1.5 rounded-full border transition-all ${
+                    region === r.value
+                      ? "text-white border-white/60 bg-white/20"
+                      : "text-gray-400 border-white/20 hover:border-white/40 hover:text-gray-200"
+                  }`}
+                >
+                  {r.label}
+                </button>
+              ))}
+            </div>
+            <p className="text-gray-400 text-xs">No spam, ever. Unsubscribe with one click.</p>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  // INLINE variant — mid-page card
+  return (
+    <div className={`rounded-2xl p-8 ${className}`} style={{ background: "linear-gradient(135deg, oklch(0.97 0.02 192) 0%, oklch(0.97 0.02 55) 100%)", border: "1px solid oklch(0.90 0.04 192)" }}>
+      <div className="flex flex-col md:flex-row gap-6 items-center">
+        <div className="flex-1">
+          <div className="flex items-center gap-3 mb-2">
+            <Mail className="h-6 w-6" style={{ color: "oklch(0.48 0.12 192)" }} />
+            <h3 className="text-xl font-bold text-gray-800" style={{ fontFamily: "'Playfair Display', serif" }}>
+              Get Updates in Your Inbox
+            </h3>
+          </div>
+          <p className="text-gray-600 text-sm leading-relaxed">
+            Disability news, new resources, legislation changes, and community stories — delivered weekly.
+          </p>
+        </div>
+        <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2 w-full md:w-auto">
+          <input
+            type="email"
+            value={email}
+            onChange={e => setEmail(e.target.value)}
+            placeholder="your@email.com"
+            required
+            className="px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 min-w-[220px] bg-white"
+          />
+          <button
+            type="submit"
+            disabled={subscribe.isPending || !email.trim()}
+            className="px-5 py-3 rounded-xl text-white font-semibold text-sm disabled:opacity-50 transition-all hover:-translate-y-0.5 whitespace-nowrap"
+            style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
+          >
+            {subscribe.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : "Subscribe"}
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+}

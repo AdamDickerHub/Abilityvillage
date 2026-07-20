@@ -3,6 +3,7 @@
 */
 import PageLayout from "@/components/PageLayout";
 import { useState, useMemo, lazy, Suspense, useCallback } from "react";
+import { Link } from "wouter";
 import {
   Search, MapPin, Building2, Globe, Phone,
   ExternalLink, Shield, ChevronRight, Filter, X, Map, List, Loader2, Navigation, Bookmark
@@ -115,6 +116,16 @@ function ListingCard({ listing, distanceKm }: { listing: Listing; distanceKm?: n
             )}
           </div>
           <div className="flex items-center gap-2">
+            {!listing.verified && (
+              <Link
+                href={`/claim-listing/${listing.id}`}
+                className="inline-flex items-center gap-1 text-xs font-medium px-2 py-1.5 rounded-lg border border-dashed transition-all hover:bg-amber-50"
+                style={{ borderColor: "oklch(0.72 0.15 55)", color: "oklch(0.55 0.14 55)" }}
+                title="Claim and verify this listing"
+              >
+                <Shield className="h-3 w-3" /> Claim
+              </Link>
+            )}
             <button
               onClick={toggleBookmark}
               title={isBookmarked ? "Remove bookmark" : "Save listing"}
