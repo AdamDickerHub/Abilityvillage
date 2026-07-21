@@ -268,3 +268,19 @@
 - [ ] Remove static JSON chunk files (listingsChunk7.json - listingsChunk26.json) to reduce bundle size
 - [ ] Keep listingsChunk1-6.ts as fallback for non-USA regions until those are also seeded
 - [ ] TypeScript check: 0 errors
+
+## Sprint: Dentistry Section & DB Migration
+- [ ] Build full Dentistry page: hero, sensory-friendly section, sedation dentistry, condition-specific guides (autism, Down syndrome, cerebral palsy, anxiety), find-a-dentist tool linked to directory, tips for caregivers, FAQ
+- [ ] Link "Find a Dentist" CTA to /directory?region=usa&category=Dentistry
+- [ ] Add tRPC listings.search procedure (paginated, filter by region/country/state/category/keyword)
+- [ ] Switch Directory.tsx from static JSON to trpc.listings.search with server-side pagination
+- [ ] Remove static JSON chunk files (listingsChunk7.json - listingsChunk26.json) to reduce bundle size
+
+## Sprint: Country Breakdown Map (Jul 2026)
+- [ ] Add tRPC listings.getCountryCounts procedure returning {country, region, count}[]
+- [ ] Update WorldMap.tsx: fetch live counts, show count on hover tooltip, colour intensity by count
+- [ ] Add sortable country breakdown panel below the map (rank, flag, country, region, count, link)
+
+## Current Sprint
+- [x] Fix Amazon product images in Technology page to use real product photos (replace broken/generic URLs)
+- [x] Build comprehensive Events & Conferences page with all 18 events from specialneeds.help (8 upcoming + 10 past), with improved design: filter by category/type, upcoming vs past tabs, event cards with tags/badges, conference tips section, suggest-an-event CTA

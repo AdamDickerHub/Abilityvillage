@@ -65,7 +65,7 @@ const PRODUCTS: Product[] = [
     price: "$17.99",
     rating: 4.3,
     reviewCount: "717",
-    image: "https://m.media-amazon.com/images/I/61fmGnJFdwL._AC_SL1000_.jpg",
+    image: "https://m.media-amazon.com/images/I/71WDWQmEMCL._AC_SY300_SX300_QL70_ML2_.jpg",
     description:
       "Budget-friendly AAC device with 14 pre-installed picture-and-colour talking buttons plus 2 programmable buttons. Small, lightweight, and durable for on-the-go communication.",
     features: [
@@ -108,7 +108,7 @@ const PRODUCTS: Product[] = [
     priceNote: "Pair",
     rating: 4.4,
     reviewCount: "8,200+",
-    image: "https://m.media-amazon.com/images/I/61JjFxQJhOL._AC_SL1500_.jpg",
+    image: "/manus-storage/hearing-vivtone_a33cf8c4.jpg",
     description:
       "Over-the-counter rechargeable hearing aid with peak sound gains up to 41 dB. Natural, clear sound with no background noise or whistling. Full charge in 2 hours, lasts all day.",
     features: [
@@ -131,7 +131,7 @@ const PRODUCTS: Product[] = [
     priceNote: "Pair",
     rating: 4.2,
     reviewCount: "15,000+",
-    image: "https://m.media-amazon.com/images/I/61Yz2KBVF3L._AC_SL1500_.jpg",
+    image: "/manus-storage/hearing-audien_03bc9aa1.jpg",
     description:
       "Nearly invisible in-canal hearing aid. 20-hour battery life, noise reduction, and feedback cancellation. Simple one-button operation — no app required.",
     features: [
@@ -151,7 +151,7 @@ const PRODUCTS: Product[] = [
     price: "$179.00",
     rating: 4.5,
     reviewCount: "3,400+",
-    image: "https://m.media-amazon.com/images/I/51sKqQECYGL._AC_SL1000_.jpg",
+    image: "/manus-storage/hearing-bellman_0f8c00ec.jpg",
     description:
       "Personal sound amplifier with directional microphone and neck loop. Ideal for TV listening, conversations, and public spaces. Compatible with hearing loop systems.",
     features: [
@@ -173,7 +173,7 @@ const PRODUCTS: Product[] = [
     price: "$49.99",
     rating: 4.5,
     reviewCount: "6,800+",
-    image: "https://m.media-amazon.com/images/I/71rDJBbFIRL._AC_SL1500_.jpg",
+    image: "/manus-storage/vision-magnifier_df1de98c.jpg",
     description:
       "Portable electronic magnifier with 4.3-inch screen, 2x–32x magnification, 5 high-contrast color modes, and built-in LED light. Ideal for reading labels, menus, and books.",
     features: [
@@ -195,7 +195,7 @@ const PRODUCTS: Product[] = [
     price: "$299.00",
     rating: 4.6,
     reviewCount: "1,200+",
-    image: "https://m.media-amazon.com/images/I/61-Oy-IQJEL._AC_SL1000_.jpg",
+    image: "/manus-storage/vision-pebble_ae3a83f8.jpg",
     description:
       "Pocket-sized HD video magnifier with 3.5-inch screen, 1.25x–14x magnification, 28 color/contrast modes, and freeze-frame capability. Fits in a shirt pocket.",
     features: [
@@ -216,7 +216,7 @@ const PRODUCTS: Product[] = [
     price: "$3,495.00",
     rating: 4.7,
     reviewCount: "180+",
-    image: "https://m.media-amazon.com/images/I/51n5GNdIBsL._AC_SL1000_.jpg",
+    image: "/manus-storage/vision-magnifier_df1de98c.jpg",
     description:
       "Professional 32-cell refreshable braille display and notetaker. Connects to smartphones, tablets, and PCs via Bluetooth. Built-in screen reader, GPS, and Wi-Fi.",
     features: [
@@ -239,7 +239,7 @@ const PRODUCTS: Product[] = [
     price: "$47.59",
     rating: 4.6,
     reviewCount: "48,320",
-    image: "https://m.media-amazon.com/images/I/71XQKB8WJAL._AC_SL1500_.jpg",
+    image: "/manus-storage/mobility-rollator_ba4afa7d.jpg",
     description:
       "Sturdy 4-wheel rollator with padded seat and backrest, 7.5\" wheels, detachable back support, and 300 lb weight capacity. Folds flat for transport. Height adjustable.",
     features: [
@@ -261,7 +261,7 @@ const PRODUCTS: Product[] = [
     price: "$105.12",
     rating: 4.5,
     reviewCount: "27,532",
-    image: "https://m.media-amazon.com/images/I/71aLqMZbAGL._AC_SL1500_.jpg",
+    image: "/manus-storage/mobility-rollator-red_4ae4d9e8.jpg",
     description:
       "Lightweight folding wheelchair with swing-away footrests and flip-back armrests. 18\" seat width, 250 lb capacity. Compact fold for car transport.",
     features: [
@@ -282,7 +282,7 @@ const PRODUCTS: Product[] = [
     price: "$30.99",
     rating: 4.7,
     reviewCount: "9,795",
-    image: "https://m.media-amazon.com/images/I/61-Oy-IQJEL._AC_SL1000_.jpg",
+    image: "/manus-storage/mobility-rollator_ba4afa7d.jpg",
     description:
       "Foldable, height-adjustable walking cane with all-terrain tip and comfortable grip. Collapses to 12\" for easy travel. Includes carrying bag.",
     features: [
@@ -305,7 +305,7 @@ const PRODUCTS: Product[] = [
     price: "$49.99",
     rating: 4.7,
     reviewCount: "100,000+",
-    image: "https://m.media-amazon.com/images/I/71JB6hM6Z6L._AC_SL1000_.jpg",
+    image: "/manus-storage/smart-echo-dot_4f793082.jpg",
     description:
       "Hands-free voice control for lights, locks, thermostats, and appliances. Alexa's accessibility features include VoiceView screen reader, Tap to Alexa, and Alexa Captions for deaf users.",
     features: [
@@ -327,7 +327,7 @@ const PRODUCTS: Product[] = [
     price: "$149.99",
     rating: 4.6,
     reviewCount: "50,000+",
-    image: "https://m.media-amazon.com/images/I/71JB6hM6Z6L._AC_SL1000_.jpg",
+    image: "/manus-storage/smart-echo-show_e05c3623.jpg",
     description:
       "8\" smart display with Alexa. Video calls, visual alerts, screen magnification, and live captioning. Ideal for deaf/hard-of-hearing and low-vision users.",
     features: [
@@ -348,7 +348,7 @@ const PRODUCTS: Product[] = [
     price: "$79.99",
     rating: 4.6,
     reviewCount: "35,000+",
-    image: "https://m.media-amazon.com/images/I/71JB6hM6Z6L._AC_SL1000_.jpg",
+    image: "/manus-storage/smart-philips-hue_d9f03aed.jpg",
     description:
       "Smart LED bulbs controllable by voice (Alexa/Google), app, or schedule. Visual alerts for doorbells and alarms. Adjustable brightness and color temperature for sensory needs.",
     features: [
@@ -371,7 +371,7 @@ const PRODUCTS: Product[] = [
     price: "$89.99",
     rating: 4.7,
     reviewCount: "5,200+",
-    image: "https://m.media-amazon.com/images/I/71JB6hM6Z6L._AC_SL1000_.jpg",
+    image: "/manus-storage/sensory-swing_1e8d109a.png",
     description:
       "Indoor sensory swing providing deep pressure therapy and proprioceptive input. Calming for children with autism, SPD, and anxiety. Holds up to 200 lbs.",
     features: [
@@ -393,7 +393,7 @@ const PRODUCTS: Product[] = [
     price: "$49.90",
     rating: 4.6,
     reviewCount: "78,000+",
-    image: "https://m.media-amazon.com/images/I/71JB6hM6Z6L._AC_SL1000_.jpg",
+    image: "/manus-storage/sensory-weighted-blanket_03763197.jpg",
     description:
       "15 lb weighted blanket providing deep pressure stimulation. Promotes calm and better sleep for autism, anxiety, ADHD, and sensory processing disorder. Breathable cotton.",
     features: [
@@ -414,7 +414,7 @@ const PRODUCTS: Product[] = [
     price: "$14.99",
     rating: 4.5,
     reviewCount: "3,800+",
-    image: "https://m.media-amazon.com/images/I/71JB6hM6Z6L._AC_SL1000_.jpg",
+    image: "/manus-storage/sensory-chewigem_f1e517d4.jpg",
     description:
       "BPA-free, food-grade silicone chewable necklace for oral sensory needs. Reduces anxiety, self-stimulatory behavior, and nail-biting. Durable, dishwasher safe.",
     features: [
@@ -438,7 +438,7 @@ const PRODUCTS: Product[] = [
     priceNote: "One-time purchase",
     rating: 4.8,
     reviewCount: "4,100+",
-    image: "https://m.media-amazon.com/images/I/71JB6hM6Z6L._AC_SL1000_.jpg",
+    image: "/manus-storage/app-proloquo2go_1c3b8b07.png",
     description:
       "Industry-leading AAC app with 140,000+ vocabulary items, natural voices, and symbol-based communication. Fully customizable for children and adults. Used in schools worldwide.",
     features: [
@@ -460,7 +460,7 @@ const PRODUCTS: Product[] = [
     price: "Free",
     rating: 4.7,
     reviewCount: "12,000+",
-    image: "https://m.media-amazon.com/images/I/71JB6hM6Z6L._AC_SL1000_.jpg",
+    image: "/manus-storage/app-seeing-ai_fb914f93.webp",
     description:
       "AI-powered app that narrates the world for blind and low-vision users. Reads text, describes scenes, recognizes faces, identifies products, and reads handwriting.",
     features: [
@@ -482,7 +482,7 @@ const PRODUCTS: Product[] = [
     priceNote: "Pro from $16.99/mo",
     rating: 4.5,
     reviewCount: "28,000+",
-    image: "https://m.media-amazon.com/images/I/71JB6hM6Z6L._AC_SL1000_.jpg",
+    image: "/manus-storage/app-otter_833bd8e4.png",
     description:
       "Real-time speech-to-text transcription for meetings, lectures, and conversations. Ideal for deaf and hard-of-hearing users. Integrates with Zoom, Google Meet, and Teams.",
     features: [

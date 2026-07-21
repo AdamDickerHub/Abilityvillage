@@ -122,11 +122,11 @@ export default function ConditionsPage() {
                 Conditions A–Z
               </h1>
               <p className="text-white/80 text-lg max-w-xl leading-relaxed">
-                Comprehensive information on {totalConditions}+ disabilities and special needs — symptoms, diagnosis, treatment options, and support organizations across four countries.
+                Comprehensive information on {totalConditions}+ disabilities and special needs — symptoms, diagnosis, treatment options, and support organizations across 100+ countries worldwide.
               </p>
             </div>
             <div className="grid grid-cols-3 gap-3 flex-shrink-0">
-              {[{ value: `${totalConditions}+`, label: "Conditions" }, { value: "7", label: "Categories" }, { value: "4", label: "Countries" }].map(s => (
+              {[{ value: `${totalConditions}+`, label: "Conditions" }, { value: "7", label: "Categories" }, { value: "100+", label: "Countries" }].map(s => (
                 <div key={s.label} className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-4 text-center">
                   <div className="text-2xl font-bold text-white">{s.value}</div>
                   <div className="text-white/60 text-xs mt-0.5">{s.label}</div>
@@ -336,7 +336,7 @@ export default function ConditionsPage() {
             Can't find what you're looking for?
           </h2>
           <p className="text-white/80 mb-6 max-w-lg mx-auto">
-            Search our directory of 29,000+ verified professionals and organizations across the USA, Canada, UK, and Europe.
+            Search our directory of 41,000+ verified professionals and organizations across 100+ countries worldwide.
           </p>
           <div className="flex gap-3 justify-center flex-wrap">
             <Link href="/directory" className="px-6 py-3 rounded-xl bg-white font-bold text-sm hover:shadow-lg transition-all" style={{ color: "oklch(0.35 0.12 192)" }}>

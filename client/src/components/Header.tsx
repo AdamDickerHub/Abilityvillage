@@ -456,7 +456,7 @@ export default function Header() {
                   {[
                     { icon: LifeBuoy, label: "Crisis Support", desc: "988 Lifeline, crisis resources, emergency contacts", href: "/crisis", color: "oklch(0.577 0.245 27.325)" },
                     { icon: BookOpen, label: "Guides & Playbooks", desc: "Step-by-step guides for navigating the system", href: "/resources#guides", color: "oklch(0.48 0.12 192)" },
-                    { icon: Calendar, label: "Events & Conferences", desc: "Disability events, conferences, and webinars", href: "/resources#events", color: "oklch(0.55 0.15 140)" },
+                    { icon: Calendar, label: "Events & Conferences", desc: "Disability events, conferences, and webinars", href: "/events", color: "oklch(0.55 0.15 140)" },
                     { icon: Shield, label: "Legal & Rights", desc: "ADA, AODA, Equality Act, disability rights by country", href: "/resources#legal", color: "oklch(0.45 0.12 260)" },
                     { icon: Heart, label: "Spelling Communication", desc: "S2C, RPM, and spelling-to-type methods", href: "/resources#spelling", color: "oklch(0.60 0.15 30)" },
                     { icon: Globe, label: "Benefits by Country", desc: "Government benefits and programs by region", href: "/resources#benefits", color: "oklch(0.48 0.12 192)" },
@@ -524,6 +524,7 @@ export default function Header() {
               { href: "/dentistry", label: "Dentistry", icon: Smile },
               { href: "/technology", label: "Technology", icon: Cpu },
               { href: "/resources", label: "Resources", icon: BookOpen },
+              { href: "/events", label: "Events & Conferences", icon: Calendar },
               { href: "/blog", label: "Blog & News", icon: BookOpen },
               { href: "/crisis", label: "Crisis Support", icon: LifeBuoy },
               { href: "/about", label: "About Us", icon: Info },
