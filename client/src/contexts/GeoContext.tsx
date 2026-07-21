@@ -3,9 +3,9 @@
  * Falls back to "all" if detection fails
  */
 import { createContext, useContext, useState, useEffect, ReactNode } from "react";
-import { AFRICA_ISO_CODES, SOUTH_AMERICA_ISO_CODES } from "@/data/regions";
+import { AFRICA_ISO_CODES, SOUTH_AMERICA_ISO_CODES, MIDDLE_EAST_ISO_CODES, ASIA_PACIFIC_ISO_CODES } from "@/data/regions";
 
-export type Region = "all" | "usa" | "canada" | "uk" | "europe" | "africa" | "south-america";
+export type Region = "all" | "usa" | "canada" | "uk" | "europe" | "africa" | "south-america" | "middle-east" | "asia-pacific";
 
 interface GeoContextValue {
   region: Region;
@@ -37,6 +37,8 @@ function mapCountryToRegion(countryCode: string): Region {
   if (europeCodes.includes(cc)) return "europe";
   if (AFRICA_ISO_CODES.has(cc)) return "africa";
   if (SOUTH_AMERICA_ISO_CODES.has(cc)) return "south-america";
+  if (MIDDLE_EAST_ISO_CODES.has(cc)) return "middle-east";
+  if (ASIA_PACIFIC_ISO_CODES.has(cc)) return "asia-pacific";
   return "all";
 }
 
@@ -101,4 +103,6 @@ export const REGION_INFO: Record<Region, { label: string; flag: string; short: s
   europe: { label: "Europe", flag: "🇪🇺", short: "Europe" },
   africa: { label: "Africa", flag: "🌍", short: "Africa" },
   "south-america": { label: "South America", flag: "🌎", short: "S. America" },
+  "middle-east": { label: "Middle East", flag: "🌙", short: "Middle East" },
+  "asia-pacific": { label: "Asia-Pacific", flag: "🌏", short: "Asia-Pacific" },
 };

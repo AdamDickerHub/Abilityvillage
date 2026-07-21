@@ -132,7 +132,7 @@ export default function ConditionDetailPage() {
     ...(condition.alsoKnownAs ?? []).map(a => a.toLowerCase()),
   ];
   const relatedListings = listings.filter(l => {
-    const lText = (l.name + " " + l.description + " " + l.conditions.join(" ") + " " + l.category).toLowerCase();
+    const lText = (l.name + " " + l.description + " " + (l.conditions ?? []).join(" ") + " " + l.category).toLowerCase();
     return conditionKeywords.some(kw => lText.includes(kw));
   }).sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (b.verified ? 1 : 0) - (a.verified ? 1 : 0));
   const featuredListings = relatedListings.slice(0, 6);
@@ -431,7 +431,7 @@ export default function ConditionDetailPage() {
                             <div>
                               <div className="text-sm font-semibold text-gray-900 group-hover:text-teal-700 transition-colors">{r.name}</div>
                               <div className="text-xs text-gray-400 mt-0.5">
-                                {r.region === "USA" ? "🇺🇸" : r.region === "Canada" ? "🇨🇦" : r.region === "UK" ? "🇬🇧" : "🇪🇺"} {r.region}
+                                {r.region === "USA" ? "🇺🇸" : r.region === "Canada" ? "🇨🇦" : r.region === "UK" ? "🇬🇧" : r.region === "Africa" ? "🌍" : r.region === "South America" ? "🌎" : r.region === "Middle East" ? "🌙" : r.region === "Asia-Pacific" ? "🌏" : "🇪🇺"} {r.region}
                               </div>
                             </div>
                             <ExternalLink className="h-3.5 w-3.5 text-gray-300 group-hover:text-teal-500 flex-shrink-0" />
@@ -661,7 +661,7 @@ export default function ConditionDetailPage() {
                         <div>
                           <div className="text-sm font-semibold text-gray-900 group-hover:text-teal-700 transition-colors">{r.name}</div>
                           <div className="text-xs text-gray-400">
-                            {r.region === "USA" ? "🇺🇸" : r.region === "Canada" ? "🇨🇦" : r.region === "UK" ? "🇬🇧" : "🇪🇺"} {r.region}
+                            {r.region === "USA" ? "🇺🇸" : r.region === "Canada" ? "🇨🇦" : r.region === "UK" ? "🇬🇧" : r.region === "Africa" ? "🌍" : r.region === "South America" ? "🌎" : r.region === "Middle East" ? "🌙" : r.region === "Asia-Pacific" ? "🌏" : "🇪🇺"} {r.region}
                           </div>
                         </div>
                         <ExternalLink className="h-3.5 w-3.5 text-gray-300 group-hover:text-teal-500 transition-colors" />

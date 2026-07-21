@@ -6,7 +6,7 @@ import { useState, useRef, useEffect } from "react";
 import { Globe, ChevronDown, Check, MapPin } from "lucide-react";
 import { useGeo, REGION_INFO, type Region } from "@/contexts/GeoContext";
 
-const REGIONS: Region[] = ["all", "usa", "canada", "uk", "europe", "africa", "south-america"];
+const REGIONS: Region[] = ["all", "usa", "canada", "uk", "europe", "africa", "south-america", "middle-east", "asia-pacific"];
 
 export default function CountrySelector() {
   const { region, setRegion, isDetecting, country } = useGeo();

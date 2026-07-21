@@ -601,3 +601,58 @@ export const AFRICA_ISO_CODES = new Set(AFRICA_COUNTRIES.map(c => c.code));
 
 /** All South American ISO codes for geo-detection */
 export const SOUTH_AMERICA_ISO_CODES = new Set(SOUTH_AMERICA_COUNTRIES.map(c => c.code));
+
+// ─── MIDDLE EAST ─────────────────────────────────────────────────────────────
+
+export const MIDDLE_EAST_COUNTRIES: CountryData[] = [
+  { code: "AE", name: "United Arab Emirates", flag: "🇦🇪", states: ["Abu Dhabi","Dubai","Sharjah","Ajman","Umm Al Quwain","Ras Al Khaimah","Fujairah"] },
+  { code: "SA", name: "Saudi Arabia", flag: "🇸🇦", states: ["Riyadh","Mecca","Medina","Eastern Province","Asir","Tabuk","Hail","Northern Borders","Jazan","Najran","Al Bahah","Al Jawf","Qassim"] },
+  { code: "IL", name: "Israel", flag: "🇮🇱", states: ["Jerusalem","Tel Aviv","Haifa","Northern","Southern","Central","Judea and Samaria"] },
+  { code: "JO", name: "Jordan", flag: "🇯🇴", states: ["Amman","Zarqa","Irbid","Aqaba","Mafraq","Karak","Balqa","Madaba","Ajloun","Jerash","Ma'an","Tafilah"] },
+  { code: "LB", name: "Lebanon", flag: "🇱🇧", states: ["Beirut","Mount Lebanon","North Lebanon","South Lebanon","Bekaa","Nabatieh","Baalbek-Hermel","Akkar"] },
+  { code: "KW", name: "Kuwait", flag: "🇰🇼", states: ["Al Asimah","Hawalli","Farwaniya","Mubarak Al-Kabeer","Ahmadi","Jahra"] },
+  { code: "QA", name: "Qatar", flag: "🇶🇦", states: ["Doha","Al Rayyan","Al Wakrah","Al Khor","Al Shamal","Al Shahaniya","Umm Salal","Al Daayen"] },
+  { code: "BH", name: "Bahrain", flag: "🇧🇭", states: ["Capital","Muharraq","Northern","Southern"] },
+  { code: "OM", name: "Oman", flag: "🇴🇲", states: ["Muscat","Dhofar","Musandam","Al Buraymi","Ad Dakhiliyah","North Al Batinah","South Al Batinah","North Ash Sharqiyah","South Ash Sharqiyah","Al Wusta","Adh Dhahirah"] },
+  { code: "YE", name: "Yemen", flag: "🇾🇪", states: ["Sana'a","Aden","Taiz","Al Hudaydah","Ibb","Dhamar","Hadramawt","Al Mahwit","Lahij","Abyan","Shabwah","Al Bayda","Al Jawf","Marib","Sa'dah","Hajjah","Al Mahrah","Socotra"] },
+  { code: "IQ", name: "Iraq", flag: "🇮🇶", states: ["Baghdad","Basra","Nineveh","Erbil","Sulaymaniyah","Dohuk","Kirkuk","Anbar","Diyala","Saladin","Wasit","Babylon","Karbala","Najaf","Qadisiyyah","Muthanna","Dhi Qar","Maysan"] },
+  { code: "SY", name: "Syria", flag: "🇸🇾", states: ["Damascus","Aleppo","Homs","Latakia","Hama","Deir ez-Zor","Daraa","Idlib","Raqqa","Hasakah","Tartus","Quneitra","Sweida","Rif Dimashq"] },
+  { code: "IR", name: "Iran", flag: "🇮🇷", states: ["Tehran","Isfahan","Fars","Khorasan Razavi","Khuzestan","East Azerbaijan","West Azerbaijan","Mazandaran","Gilan","Kermanshah","Alborz","Lorestan","Markazi","Golestan","Semnan","Qom","Zanjan","Ilam","Bushehr","Hormozgan","Sistan and Baluchestan","Kohgiluyeh and Boyer-Ahmad","Chaharmahal and Bakhtiari","North Khorasan","South Khorasan","Ardabil","Qazvin","Yazd","Kerman","Hamadan","Kurdestan"] },
+  { code: "PS", name: "Palestine", flag: "🇵🇸", states: ["West Bank","Gaza Strip"] },
+  { code: "TR", name: "Turkey", flag: "🇹🇷", states: ["Istanbul","Ankara","Izmir","Bursa","Antalya","Adana","Konya","Gaziantep","Mersin","Kayseri","Eskisehir","Diyarbakir","Samsun","Denizli","Sanliurfa","Adapazari","Malatya","Kahramanmaras","Erzurum","Van"] },
+  { code: "EG", name: "Egypt", flag: "🇪🇬", states: ["Cairo","Alexandria","Giza","Qalyubia","Sharqia","Dakahlia","Beheira","Kafr el-Sheikh","Gharbia","Monufia","Faiyum","Beni Suef","Minya","Asyut","Sohag","Qena","Luxor","Aswan","Red Sea","New Valley","Matruh","North Sinai","South Sinai","Ismailia","Suez","Port Said","Damietta"] },
+  { code: "AF", name: "Afghanistan", flag: "🇦🇫", states: ["Kabul","Kandahar","Herat","Mazar-i-Sharif","Kunduz","Jalalabad","Ghazni","Balkh","Nangarhar","Badakhshan","Bamyan","Farah","Faryab","Ghor","Helmand","Jawzjan","Khost","Kunar","Laghman","Logar","Nimroz","Nuristan","Paktia","Paktika","Panjshir","Parwan","Samangan","Sar-e Pol","Takhar","Urozgan","Wardak","Zabul"] },
+  { code: "PK", name: "Pakistan", flag: "🇵🇰", states: ["Punjab","Sindh","Khyber Pakhtunkhwa","Balochistan","Islamabad Capital Territory","Gilgit-Baltistan","Azad Kashmir"] },
+];
+
+// ─── ASIA-PACIFIC ─────────────────────────────────────────────────────────────
+
+export const ASIA_PACIFIC_COUNTRIES: CountryData[] = [
+  { code: "AU", name: "Australia", flag: "🇦🇺", states: ["New South Wales","Victoria","Queensland","Western Australia","South Australia","Tasmania","Australian Capital Territory","Northern Territory"] },
+  { code: "NZ", name: "New Zealand", flag: "🇳🇿", states: ["Auckland","Wellington","Canterbury","Waikato","Bay of Plenty","Manawatu-Whanganui","Hawke's Bay","Otago","Northland","Taranaki","Nelson","Southland","Gisborne","Marlborough","West Coast","Tasman"] },
+  { code: "IN", name: "India", flag: "🇮🇳", states: ["Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh","Goa","Gujarat","Haryana","Himachal Pradesh","Jharkhand","Karnataka","Kerala","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal","Delhi","Jammu and Kashmir","Ladakh"] },
+  { code: "CN", name: "China", flag: "🇨🇳", states: ["Beijing","Shanghai","Guangdong","Zhejiang","Jiangsu","Shandong","Henan","Sichuan","Hubei","Hunan","Fujian","Anhui","Liaoning","Hebei","Shaanxi","Jilin","Heilongjiang","Yunnan","Guangxi","Xinjiang","Inner Mongolia","Guizhou","Shanxi","Jiangxi","Gansu","Hainan","Ningxia","Tibet","Qinghai","Chongqing","Tianjin"] },
+  { code: "JP", name: "Japan", flag: "🇯🇵", states: ["Tokyo","Osaka","Kanagawa","Aichi","Saitama","Chiba","Hyogo","Hokkaido","Fukuoka","Shizuoka","Ibaraki","Hiroshima","Kyoto","Miyagi","Niigata","Nagano","Gifu","Tochigi","Okayama","Gunma","Mie","Fukushima","Kagoshima","Ehime","Okinawa","Nara","Kumamoto","Shiga","Aomori","Iwate","Yamaguchi","Nagasaki","Miyazaki","Akita","Yamagata","Ishikawa","Toyama","Wakayama","Tokushima","Kochi","Shimane","Saga","Fukui","Tottori","Yamanashi","Oita","Kagawa","Iwate"] },
+  { code: "KR", name: "South Korea", flag: "🇰🇷", states: ["Seoul","Busan","Incheon","Daegu","Daejeon","Gwangju","Ulsan","Sejong","Gyeonggi","Gangwon","North Chungcheong","South Chungcheong","North Jeolla","South Jeolla","North Gyeongsang","South Gyeongsang","Jeju"] },
+  { code: "SG", name: "Singapore", flag: "🇸🇬", states: ["Central Region","East Region","North Region","North-East Region","West Region"] },
+  { code: "MY", name: "Malaysia", flag: "🇲🇾", states: ["Johor","Kedah","Kelantan","Malacca","Negeri Sembilan","Pahang","Penang","Perak","Perlis","Sabah","Sarawak","Selangor","Terengganu","Kuala Lumpur","Labuan","Putrajaya"] },
+  { code: "TH", name: "Thailand", flag: "🇹🇭", states: ["Bangkok","Chiang Mai","Phuket","Chonburi","Nonthaburi","Pathum Thani","Samut Prakan","Nakhon Ratchasima","Udon Thani","Khon Kaen","Chiang Rai","Songkhla","Surat Thani","Nakhon Si Thammarat","Rayong","Lampang","Phitsanulok","Nakhon Sawan","Ubon Ratchathani","Sakon Nakhon"] },
+  { code: "ID", name: "Indonesia", flag: "🇮🇩", states: ["Jakarta","West Java","East Java","Central Java","North Sumatra","South Sulawesi","Banten","East Kalimantan","Riau","South Sumatra","West Kalimantan","Lampung","Bali","West Sumatra","South Kalimantan","Aceh","North Sulawesi","Yogyakarta","East Nusa Tenggara","West Nusa Tenggara","Maluku","North Maluku","West Papua","Papua"] },
+  { code: "PH", name: "Philippines", flag: "🇵🇭", states: ["Metro Manila","Cebu","Davao","Laguna","Cavite","Bulacan","Pampanga","Batangas","Rizal","Quezon","Iloilo","Negros Occidental","Pangasinan","Leyte","Nueva Ecija","Zamboanga del Sur","Misamis Oriental","Albay","Camarines Sur","Bukidnon","Isabela","Cagayan","Benguet","Bohol","Palawan"] },
+  { code: "VN", name: "Vietnam", flag: "🇻🇳", states: ["Hanoi","Ho Chi Minh City","Da Nang","Hai Phong","Can Tho","Binh Duong","Dong Nai","Ba Ria-Vung Tau","Long An","Tien Giang","Khanh Hoa","Lam Dong","Nghe An","Thanh Hoa","Quang Nam","Quang Ngai","Binh Dinh","Phu Yen","Ninh Thuan","Binh Thuan"] },
+  { code: "BD", name: "Bangladesh", flag: "🇧🇩", states: ["Dhaka","Chittagong","Rajshahi","Khulna","Barisal","Sylhet","Rangpur","Mymensingh"] },
+  { code: "LK", name: "Sri Lanka", flag: "🇱🇰", states: ["Western","Central","Southern","Northern","Eastern","North Western","North Central","Uva","Sabaragamuwa"] },
+  { code: "NP", name: "Nepal", flag: "🇳🇵", states: ["Bagmati","Gandaki","Lumbini","Koshi","Madhesh","Sudurpashchim","Karnali"] },
+  { code: "MM", name: "Myanmar", flag: "🇲🇲", states: ["Yangon","Mandalay","Naypyidaw","Sagaing","Bago","Magway","Tanintharyi","Ayeyarwady","Chin","Kachin","Kayah","Karen","Mon","Rakhine","Shan"] },
+  { code: "KH", name: "Cambodia", flag: "🇰🇭", states: ["Phnom Penh","Siem Reap","Sihanoukville","Battambang","Kampong Cham","Kandal","Kampong Speu","Takeo","Kampot","Pursat"] },
+  { code: "PG", name: "Papua New Guinea", flag: "🇵🇬", states: ["National Capital District","Morobe","Eastern Highlands","Western Highlands","Madang","East Sepik","West Sepik","Milne Bay","Oro","Central","Gulf","Western","Southern Highlands","Enga","Simbu","Manus","New Ireland","East New Britain","West New Britain","Bougainville"] },
+  { code: "FJ", name: "Fiji", flag: "🇫🇯", states: ["Central","Eastern","Northern","Western","Rotuma"] },
+  { code: "TW", name: "Taiwan", flag: "🇹🇼", states: ["Taipei","New Taipei","Taoyuan","Taichung","Tainan","Kaohsiung","Keelung","Hsinchu","Chiayi","Miaoli","Changhua","Nantou","Yunlin","Pingtung","Yilan","Hualien","Taitung","Penghu","Kinmen","Lienchiang"] },
+  { code: "HK", name: "Hong Kong", flag: "🇭🇰", states: ["Hong Kong Island","Kowloon","New Territories"] },
+];
+
+/** All Middle East ISO codes for geo-detection */
+export const MIDDLE_EAST_ISO_CODES = new Set(MIDDLE_EAST_COUNTRIES.map(c => c.code));
+
+/** All Asia-Pacific ISO codes for geo-detection */
+export const ASIA_PACIFIC_ISO_CODES = new Set(ASIA_PACIFIC_COUNTRIES.map(c => c.code));

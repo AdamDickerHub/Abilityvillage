@@ -472,13 +472,13 @@ function RelatedPractices({ post }: { post: { category: string; tags?: string | 
                   <MapPin className="w-3.5 h-3.5 flex-shrink-0" />
                   <span>{listing.city}{listing.state ? `, ${listing.state}` : ""}, {listing.country}</span>
                 </div>
-                {listing.conditions.length > 0 && (
+                {(listing.conditions ?? []).length > 0 && (
                   <div className="flex flex-wrap gap-1">
-                    {listing.conditions.slice(0, 3).map(c => (
+                    {(listing.conditions ?? []).slice(0, 3).map(c => (
                       <span key={c} className="text-[10px] px-2 py-0.5 rounded-full bg-gray-100 text-gray-600">{c}</span>
                     ))}
-                    {listing.conditions.length > 3 && (
-                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-gray-100 text-gray-500">+{listing.conditions.length - 3} more</span>
+                    {(listing.conditions ?? []).length > 3 && (
+                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-gray-100 text-gray-500">+{(listing.conditions ?? []).length - 3} more</span>
                     )}
                   </div>
                 )}

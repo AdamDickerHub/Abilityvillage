@@ -20,14 +20,14 @@ const stats = [
   { value: "29,000+", label: "Professionals Listed" },
   { value: "10,300+", label: "Organizations" },
   { value: "111+", label: "Conditions Covered" },
-  { value: "4", label: "Countries Served" },
+  { value: "100+", label: "Countries Served" },
 ];
 
 const serviceAreas = [
   {
     icon: Search,
     title: "Professional Directory",
-    desc: "Find verified therapists, specialists, educators, social workers, and more across the USA, Canada, UK, and Europe.",
+    desc: "Find verified therapists, specialists, educators, social workers, and more across the USA, Canada, UK, Europe, Africa, South America, Middle East, and Asia-Pacific.",
     href: "/directory",
     image: "/manus-storage/hero-main_4305d6b6.jpg",
     badge: "29,000+ Professionals",
@@ -140,6 +140,8 @@ const regions = [
   { flag: "🇪🇺", name: "Europe", desc: "27+ EU countries + more", href: "/directory?region=europe" },
   { flag: "🌍", name: "Africa", desc: "54 countries across Africa", href: "/directory?region=africa" },
   { flag: "🌎", name: "South America", desc: "12 countries across South America", href: "/directory?region=south-america" },
+  { flag: "🌙", name: "Middle East", desc: "18 countries across the Middle East", href: "/directory?region=middle-east" },
+  { flag: "🌏", name: "Asia-Pacific", desc: "21 countries across Asia-Pacific", href: "/directory?region=asia-pacific" },
 ];
 
 export default function Home() {
@@ -175,7 +177,7 @@ export default function Home() {
             <div className="max-w-2xl">
               {/* Region badges */}
               <div className="flex flex-wrap gap-2 mb-6">
-                {["🇺🇸 USA", "🇨🇦 Canada", "🇬🇧 UK", "🇪🇺 Europe", "🌍 Africa", "🌎 South America"].map((r) => (
+                {["🇺🇸 USA", "🇨🇦 Canada", "🇬🇧 UK", "🇪🇺 Europe", "🌍 Africa", "🌎 South America", "🌙 Middle East", "🌏 Asia-Pacific"].map((r) => (
                   <span key={r} className="text-xs font-semibold px-3 py-1 rounded-full text-white" style={{ backgroundColor: "oklch(0.48 0.12 192 / 0.7)", backdropFilter: "blur(4px)" }}>{r}</span>
                 ))}
               </div>
@@ -186,7 +188,7 @@ export default function Home() {
                 Support
               </h1>
               <p className="text-lg text-gray-200 mb-8 leading-relaxed">
-                From finding the right professional to understanding your rights — Special Needs Directory connects families, caregivers, veterans, and self-advocates with the resources they need across four countries.
+                From finding the right professional to understanding your rights — Special Needs Directory connects families, caregivers, veterans, and self-advocates with the resources they need across 100+ countries worldwide.
               </p>
 
               {/* AI-powered search bar */}
@@ -358,14 +360,14 @@ export default function Home() {
                 <div className="h-1 w-12 rounded-full" style={{ backgroundColor: "oklch(0.48 0.12 192)" }} />
               </div>
               <h2 className="text-4xl font-bold mb-4" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
-                Supporting Four Countries
+                Supporting 100+ Countries Worldwide
               </h2>
               <p className="text-gray-600 max-w-xl mx-auto">
-                Whether you're in New York, Toronto, London, or Berlin — Special Needs Directory has resources tailored to your country's systems, laws, and services.
+                Whether you're in New York, Toronto, London, Berlin, Nairobi, São Paulo, Dubai, or Sydney — Special Needs Directory has resources tailored to your country's systems, laws, and services.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="regions-grid">
               {regions.map(({ flag, name, desc, href }) => (
                 <Link
                   key={name}

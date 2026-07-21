@@ -338,7 +338,7 @@ export default function Header() {
                       <span className="text-xs font-bold uppercase tracking-wide text-gray-500">By Region</span>
                     </div>
                     <ul className="space-y-2">
-                      {[["🇺🇸 United States", "/directory?region=usa"], ["🇨🇦 Canada", "/directory?region=canada"], ["🇬🇧 United Kingdom", "/directory?region=uk"], ["🇪🇺 Europe", "/directory?region=europe"], ["🌍 Africa", "/directory?region=africa"], ["🌎 South America", "/directory?region=south-america"], ["All Regions", "/directory"]].map(([label, href]) => (
+                      {[["🇺🇸 United States", "/directory?region=usa"], ["🇨🇦 Canada", "/directory?region=canada"], ["🇬🇧 United Kingdom", "/directory?region=uk"], ["🇪🇺 Europe", "/directory?region=europe"], ["🌍 Africa", "/directory?region=africa"], ["🌎 South America", "/directory?region=south-america"], ["🌙 Middle East", "/directory?region=middle-east"], ["🌏 Asia-Pacific", "/directory?region=asia-pacific"], ["All Regions", "/directory"]].map(([label, href]) => (
                         <li key={label}><Link href={href} className="text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors">{label}</Link></li>
                       ))}
                     </ul>
@@ -346,7 +346,7 @@ export default function Header() {
                   <div className="bg-[oklch(0.96_0.04_192)] rounded-xl p-5">
                     <Search className="h-8 w-8 mb-3" style={{ color: "oklch(0.48 0.12 192)" }} />
                     <h4 className="font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Search the Directory</h4>
-                    <p className="text-sm text-gray-600 mb-4">29,000+ professionals · 10,300+ organizations across 6 regions worldwide</p>
+                    <p className="text-sm text-gray-600 mb-4">29,000+ professionals · 10,300+ organizations across 8 regions worldwide</p>
                     <Link href="/directory" className="btn-orange text-sm text-white px-4 py-2 rounded-lg font-semibold inline-block" style={{ backgroundColor: "oklch(0.72 0.15 55)" }}>
                       Search Now →
                     </Link>

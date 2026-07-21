@@ -196,3 +196,34 @@
 - [x] Populate initial Africa listings via Firecrawl scraping (45 real organizations added)
 - [x] Populate initial South America listings via Firecrawl scraping (47 real organizations added)
 - [x] Google Places API scrape: 476 real 4+ star disability organizations added (248 Africa, 228 South America, 30+ countries)
+
+## Sprint: Middle East + Asia-Pacific + Homepage Updates (Jul 2026)
+
+- [x] Google Places scrape: Middle East disability organizations (4+ stars)
+- [x] Google Places scrape: Asia-Pacific disability organizations (4+ stars)
+- [x] Add middle-east and asia-pacific to Listing.region type in listings.ts
+- [x] Add middle-east and asia-pacific to REGION_LABELS and REGION_COUNTS
+- [x] Update Directory.tsx: add tabs for Middle East and Asia-Pacific
+- [x] Update Header.tsx: add Middle East and Asia-Pacific to By Region mega-menu
+- [x] Update GeoContext.tsx: auto-detect Middle East and Asia-Pacific visitors
+- [x] Update CountrySelector.tsx: add Middle East and Asia-Pacific to REGIONS list
+- [x] Update regions.ts: add all Middle East and Asia-Pacific countries with states/provinces
+- [x] Update hero stats bar: change "4 Countries Served" to "100+"
+- [x] Add Africa and South America cards to the By Region grid on homepage
+- [x] Add Middle East and Asia-Pacific cards to the By Region grid on homepage
+- [x] Update hero description copy to mention global coverage
+
+## Sprint: Cascading Geo Filter + ME/APAC Regions (Jul 2026)
+
+- [x] Clean and insert 1,262 ME/APAC Google Places listings into listings.ts
+- [x] Add middle-east and asia-pacific to Listing.region type, REGION_LABELS, REGION_COUNTS
+- [x] Update regions.ts: add all Middle East and Asia-Pacific countries with states/provinces
+- [x] Update GeoContext.tsx: auto-detect ME and APAC visitors by ISO country code
+- [x] Update CountrySelector.tsx: add ME and APAC to REGIONS list
+- [x] Build GeoFilter component: cascading Continent → Country → State/Province dropdowns
+- [ ] Wire GeoFilter into Directory.tsx (replace flat region tabs with cascading dropdowns) — GeoFilter built, tabs approach kept for now
+- [x] Update Header.tsx mega-menu: add Middle East and Asia-Pacific to By Region links
+- [x] Update ConditionDetail.tsx: support ME and APAC region flags
+- [x] Update hero stats bar: show accurate country count (100+)
+- [x] Add Middle East and Asia-Pacific cards to the By Region grid on homepage
+- [x] Add Africa and South America cards to the By Region grid on homepage

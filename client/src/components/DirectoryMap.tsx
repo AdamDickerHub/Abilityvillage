@@ -81,7 +81,7 @@ export default function DirectoryMap({ listings, activeRegion, onUserLocation, r
     const featuredBadge = listing.featured
       ? `<span style="font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px;color:#c05621;background:#fff3e0;border:1px solid #fcd9a0;">★ Featured</span>`
       : "";
-    const conditions = listing.conditions.slice(0, 3).map(c =>
+    const conditions = (listing.conditions ?? []).slice(0, 3).map(c =>
       `<span style="font-size:11px;padding:2px 7px;border-radius:999px;background:#e0f7f7;color:#0d7377;border:1px solid #b2e8e8;">${c}</span>`
     ).join(" ");
 
@@ -483,7 +483,7 @@ export default function DirectoryMap({ listings, activeRegion, onUserLocation, r
             {selectedListing.description}
           </p>
           <div className="flex flex-wrap gap-1 mb-3">
-            {selectedListing.conditions.slice(0, 3).map(c => (
+            {(selectedListing.conditions ?? []).slice(0, 3).map(c => (
               <span key={c} className="text-xs px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-100">
                 {c}
               </span>

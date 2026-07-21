@@ -27,7 +27,7 @@ function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): nu
 
 const DirectoryMap = lazy(() => import("@/components/DirectoryMap"));
 
-type RegionKey = "all" | "usa" | "canada" | "uk" | "europe" | "africa" | "south-america";
+type RegionKey = "all" | "usa" | "canada" | "uk" | "europe" | "africa" | "south-america" | "middle-east" | "asia-pacific";
 
 // Format a distance in km to a human-readable string (miles for US/UK, km for CA/EU)
 function formatDistance(km: number, region: string): string {
@@ -102,11 +102,11 @@ function ListingCard({ listing, distanceKm, isVerified }: { listing: Listing; di
           )}
         </div>
         <div className="flex flex-wrap gap-1.5 mb-4">
-          {listing.conditions.slice(0, 3).map(c => (
+          {(listing.conditions ?? []).slice(0, 3).map(c => (
             <span key={c} className="text-xs px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-100">{c}</span>
           ))}
-          {listing.conditions.length > 3 && (
-            <span className="text-xs px-2 py-0.5 rounded-full bg-teal-50 text-teal-400">+{listing.conditions.length - 3}</span>
+          {(listing.conditions ?? []).length > 3 && (
+            <span className="text-xs px-2 py-0.5 rounded-full bg-teal-50 text-teal-400">+{(listing.conditions ?? []).length - 3}</span>
           )}
         </div>
         <div className="border-t border-gray-50 pt-3 flex items-center justify-between gap-2 mt-auto">
@@ -162,7 +162,7 @@ export default function DirectoryPage() {
   const urlQuery = params.get("q") ?? "";
 
   const [activeRegion, setActiveRegion] = useState<RegionKey>(
-    urlRegion && ["all","usa","canada","uk","europe","africa","south-america"].includes(urlRegion) ? urlRegion : "all"
+    urlRegion && ["all","usa","canada","uk","europe","africa","south-america","middle-east","asia-pacific"].includes(urlRegion) ? urlRegion : "all"
   );
   const [activeState, setActiveState] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState(urlQuery);
@@ -170,7 +170,7 @@ export default function DirectoryPage() {
 
   // Sync region/query if URL params change (e.g. user clicks a Header region link)
   useEffect(() => {
-    if (urlRegion && ["all","usa","canada","uk","europe","africa","south-america"].includes(urlRegion)) {
+    if (urlRegion && ["all","usa","canada","uk","europe","africa","south-america","middle-east","asia-pacific"].includes(urlRegion)) {
       setActiveRegion(urlRegion);
       setActiveState("all");
     }
@@ -206,7 +206,7 @@ export default function DirectoryPage() {
       const matchSearch = !q ||
         l.name.toLowerCase().includes(q) ||
         l.description.toLowerCase().includes(q) ||
-        l.conditions.some(c => c.toLowerCase().includes(q)) ||
+        (l.conditions ?? []).some(c => c.toLowerCase().includes(q)) ||
         (l.services ?? []).some(s => s.toLowerCase().includes(q)) ||
         l.city.toLowerCase().includes(q) ||
         l.country.toLowerCase().includes(q) ||
@@ -281,7 +281,7 @@ export default function DirectoryPage() {
       <div className="bg-white border-b border-gray-100 sticky top-0 z-30 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 py-0">
           <div className="flex items-center gap-1 overflow-x-auto">
-            {(["all", "usa", "canada", "uk", "europe", "africa", "south-america"] as RegionKey[]).map(r => (
+            {(["all", "usa", "canada", "uk", "europe", "africa", "south-america", "middle-east", "asia-pacific"] as RegionKey[]).map(r => (
               <button
                 key={r}
                 onClick={() => { setActiveRegion(r); setActiveState("all"); }}
@@ -370,7 +370,7 @@ export default function DirectoryPage() {
         {activeRegion !== "all" && availableStates.length > 0 && (
           <div className="mb-4 p-3 bg-white rounded-xl border border-gray-100 shadow-sm">
             <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
-              {activeRegion === "uk" ? "Region" : activeRegion === "europe" ? "Country" : (activeRegion === "africa" || activeRegion === "south-america") ? "Country / State" : "State / Province"}
+              {activeRegion === "uk" ? "Region" : activeRegion === "europe" ? "Country" : (activeRegion === "africa" || activeRegion === "south-america" || activeRegion === "middle-east" || activeRegion === "asia-pacific") ? "Country / State" : "State / Province"}
             </p>
             <div className="flex flex-wrap gap-2">
               <button
@@ -569,8 +569,8 @@ export default function DirectoryPage() {
 
         {/* Browse by region summary (list mode only) */}
         {viewMode === "list" && activeRegion === "all" && filtered.length > 0 && (
-          <div className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-            {(["usa", "canada", "uk", "europe", "africa", "south-america"] as const).map(r => (
+          <div className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            {(["usa", "canada", "uk", "europe", "africa", "south-america", "middle-east", "asia-pacific"] as const).map(r => (
               <button
                 key={r}
                 onClick={() => setActiveRegion(r)}
