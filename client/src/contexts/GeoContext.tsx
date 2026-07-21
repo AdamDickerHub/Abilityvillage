@@ -3,8 +3,9 @@
  * Falls back to "all" if detection fails
  */
 import { createContext, useContext, useState, useEffect, ReactNode } from "react";
+import { AFRICA_ISO_CODES, SOUTH_AMERICA_ISO_CODES } from "@/data/regions";
 
-export type Region = "all" | "usa" | "canada" | "uk" | "europe";
+export type Region = "all" | "usa" | "canada" | "uk" | "europe" | "africa" | "south-america";
 
 interface GeoContextValue {
   region: Region;
@@ -34,6 +35,8 @@ function mapCountryToRegion(countryCode: string): Region {
     "AL","BA","ME","MK","RS","XK","UA","MD","BY","AM","AZ","GE","TR"
   ];
   if (europeCodes.includes(cc)) return "europe";
+  if (AFRICA_ISO_CODES.has(cc)) return "africa";
+  if (SOUTH_AMERICA_ISO_CODES.has(cc)) return "south-america";
   return "all";
 }
 
@@ -96,4 +99,6 @@ export const REGION_INFO: Record<Region, { label: string; flag: string; short: s
   canada: { label: "Canada", flag: "🇨🇦", short: "Canada" },
   uk: { label: "United Kingdom", flag: "🇬🇧", short: "UK" },
   europe: { label: "Europe", flag: "🇪🇺", short: "Europe" },
+  africa: { label: "Africa", flag: "🌍", short: "Africa" },
+  "south-america": { label: "South America", flag: "🌎", short: "S. America" },
 };

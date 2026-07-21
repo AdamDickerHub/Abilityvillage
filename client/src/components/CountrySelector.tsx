@@ -6,7 +6,7 @@ import { useState, useRef, useEffect } from "react";
 import { Globe, ChevronDown, Check, MapPin } from "lucide-react";
 import { useGeo, REGION_INFO, type Region } from "@/contexts/GeoContext";
 
-const REGIONS: Region[] = ["all", "usa", "canada", "uk", "europe"];
+const REGIONS: Region[] = ["all", "usa", "canada", "uk", "europe", "africa", "south-america"];
 
 export default function CountrySelector() {
   const { region, setRegion, isDetecting, country } = useGeo();
@@ -43,7 +43,7 @@ export default function CountrySelector() {
       </button>
 
       {open && (
-        <div className="absolute top-full right-0 mt-2 w-52 bg-white rounded-xl shadow-xl border border-gray-100 overflow-hidden z-50">
+        <div className="absolute top-full right-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-gray-100 overflow-hidden z-50">
           <div className="px-3 py-2 border-b border-gray-50">
             <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Your Region</p>
             {country && (
@@ -52,7 +52,7 @@ export default function CountrySelector() {
               </p>
             )}
           </div>
-          <div className="py-1">
+          <div className="py-1 max-h-72 overflow-y-auto">
             {REGIONS.map(r => {
               const info = REGION_INFO[r];
               const isActive = region === r;

@@ -180,3 +180,18 @@
 - [x] ClaimListing.tsx: no client-side change needed (userId saved server-side from ctx.user)
 - [x] Verified badge on ConditionDetail professional cards (fetch claimVerifiedSet same as Directory)
 - [x] Account page: prominent "Manage My Listing" card for users with an approved claim
+
+## Sprint: Africa + South America Regions + Firecrawl Listings (Jul 2026)
+
+- [x] Create client/src/data/regions.ts with all 54 African countries + states and 12 South American countries + states
+- [x] Update GeoContext.tsx: add "africa" and "south-america" to Region type, update mapCountryToRegion
+- [x] Update CountrySelector.tsx: add africa and south-america to REGIONS list
+- [x] Update listings.ts: extend Listing.region type, add REGION_LABELS entries for africa and south-america, update REGION_COUNTS
+- [x] Update Directory.tsx: extend RegionKey type, add tabs, fix region flag display, update region summary grid
+- [x] Update ConditionDetail.tsx: fix region flag helper to support africa/south-america
+- [x] Update Header.tsx: add Africa and South America to By Region mega-menu links
+- [x] Update CountrySelector.tsx: add africa and south-america to REGIONS list
+- [x] Update GeoContext.tsx: auto-detect Africa/South America visitors by ISO country code
+- [ ] Research Firecrawl pricing and estimate scraping cost for Africa + South America disability directories
+- [ ] Populate initial Africa listings via Firecrawl scraping (pending budget approval)
+- [ ] Populate initial South America listings via Firecrawl scraping (pending budget approval)

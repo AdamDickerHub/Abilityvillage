@@ -7,7 +7,7 @@ export interface Listing {
   name: string;
   type: string;
   category: string;
-  region: 'usa' | 'canada' | 'uk' | 'europe';
+  region: 'usa' | 'canada' | 'uk' | 'europe' | 'africa' | 'south-america';
   country: string;
   city: string;
   state: string;
@@ -2163,6 +2163,8 @@ export const REGION_COUNTS = {
   canada: listings.filter(l => l.region === 'canada').length,
   uk: listings.filter(l => l.region === 'uk').length,
   europe: listings.filter(l => l.region === 'europe').length,
+  africa: listings.filter(l => l.region === 'africa').length,
+  'south-america': listings.filter(l => l.region === 'south-america').length,
 };
 
 export const REGION_LABELS: Record<string, { label: string; flag: string; description: string; count: number }> = {
@@ -2170,4 +2172,6 @@ export const REGION_LABELS: Record<string, { label: string; flag: string; descri
   canada: { label: "Canada", flag: "🇨🇦", description: "All provinces", count: listings.filter(l => l.region === "canada").length },
   uk: { label: "United Kingdom", flag: "🇬🇧", description: "England, Scotland, Wales, NI", count: listings.filter(l => l.region === "uk").length },
   europe: { label: "Europe", flag: "🇪🇺", description: "27+ countries", count: listings.filter(l => l.region === "europe").length },
+  africa: { label: "Africa", flag: "🌍", description: "54 countries", count: listings.filter(l => l.region === "africa").length },
+  "south-america": { label: "South America", flag: "🌎", description: "12 countries", count: listings.filter(l => l.region === "south-america").length },
 };

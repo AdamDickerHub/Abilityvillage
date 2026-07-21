@@ -12,7 +12,7 @@ import {
   Pill, BookMarked, ArrowRight, Star, MapPin, Tag
 } from "lucide-react";
 import { conditions, CATEGORY_LABELS, type Condition } from "@/data/conditions";
-import { listings } from "@/data/listings";
+import { listings, REGION_LABELS } from "@/data/listings";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { trpc } from "@/lib/trpc";
@@ -472,7 +472,7 @@ export default function ConditionDetailPage() {
                             </div>
                             <div className="text-xs text-gray-500 mt-0.5 flex items-center gap-1">
                               <MapPin className="h-3 w-3" />
-                              {l.region === "usa" ? "🇺🇸" : l.region === "canada" ? "🇨🇦" : l.region === "uk" ? "🇬🇧" : "🇪🇺"} {l.city}{l.state ? `, ${l.state}` : ""} · {l.type}
+                              {REGION_LABELS[l.region]?.flag ?? "🌍"} {l.city}{l.state ? `, ${l.state}` : ""} · {l.type}
                             </div>
                           </div>
                           {l.rating > 0 && (

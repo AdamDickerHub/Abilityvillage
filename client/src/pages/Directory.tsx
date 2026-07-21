@@ -2,8 +2,8 @@
    Design: Grounded Warmth — Playfair Display + DM Sans, teal/orange palette
 */
 import PageLayout from "@/components/PageLayout";
-import { useState, useMemo, lazy, Suspense, useCallback } from "react";
-import { Link } from "wouter";
+import { useState, useMemo, lazy, Suspense, useCallback, useEffect } from "react";
+import { Link, useSearch } from "wouter";
 import {
   Search, MapPin, Building2, Globe, Phone,
   ExternalLink, Shield, ChevronRight, Filter, X, Map, List, Loader2, Navigation, Bookmark
@@ -27,7 +27,7 @@ function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): nu
 
 const DirectoryMap = lazy(() => import("@/components/DirectoryMap"));
 
-type RegionKey = "all" | "usa" | "canada" | "uk" | "europe";
+type RegionKey = "all" | "usa" | "canada" | "uk" | "europe" | "africa" | "south-america";
 
 // Format a distance in km to a human-readable string (miles for US/UK, km for CA/EU)
 function formatDistance(km: number, region: string): string {
@@ -78,7 +78,7 @@ function ListingCard({ listing, distanceKm, isVerified }: { listing: Listing; di
                 </span>
               )}
               <span className="text-xs text-gray-400">
-                {listing.region === "usa" ? "🇺🇸" : listing.region === "canada" ? "🇨🇦" : listing.region === "uk" ? "🇬🇧" : "🇪🇺"} {REGION_LABELS[listing.region]?.label}
+                {REGION_LABELS[listing.region]?.flag ?? "🌍"} {REGION_LABELS[listing.region]?.label}
               </span>
             </div>
             <h3 className="font-bold text-gray-900 text-base leading-tight group-hover:text-teal-700 transition-colors">
@@ -156,10 +156,26 @@ function ListingCard({ listing, distanceKm, isVerified }: { listing: Listing; di
 }
 
 export default function DirectoryPage() {
-  const [activeRegion, setActiveRegion] = useState<RegionKey>("all");
+  const search = useSearch();
+  const params = useMemo(() => new URLSearchParams(search), [search]);
+  const urlRegion = params.get("region") as RegionKey | null;
+  const urlQuery = params.get("q") ?? "";
+
+  const [activeRegion, setActiveRegion] = useState<RegionKey>(
+    urlRegion && ["all","usa","canada","uk","europe","africa","south-america"].includes(urlRegion) ? urlRegion : "all"
+  );
   const [activeState, setActiveState] = useState<string>("all");
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState(urlQuery);
   const [activeCategory, setActiveCategory] = useState<string>("all");
+
+  // Sync region/query if URL params change (e.g. user clicks a Header region link)
+  useEffect(() => {
+    if (urlRegion && ["all","usa","canada","uk","europe","africa","south-america"].includes(urlRegion)) {
+      setActiveRegion(urlRegion);
+      setActiveState("all");
+    }
+    if (urlQuery) setSearchQuery(urlQuery);
+  }, [urlRegion, urlQuery]);
   const [showFilters, setShowFilters] = useState(false);
   const [viewMode, setViewMode] = useState<"list" | "map">("list");
   // User's resolved geolocation for distance sorting
@@ -265,7 +281,7 @@ export default function DirectoryPage() {
       <div className="bg-white border-b border-gray-100 sticky top-0 z-30 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 py-0">
           <div className="flex items-center gap-1 overflow-x-auto">
-            {(["all", "usa", "canada", "uk", "europe"] as RegionKey[]).map(r => (
+            {(["all", "usa", "canada", "uk", "europe", "africa", "south-america"] as RegionKey[]).map(r => (
               <button
                 key={r}
                 onClick={() => { setActiveRegion(r); setActiveState("all"); }}
@@ -354,7 +370,7 @@ export default function DirectoryPage() {
         {activeRegion !== "all" && availableStates.length > 0 && (
           <div className="mb-4 p-3 bg-white rounded-xl border border-gray-100 shadow-sm">
             <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
-              {activeRegion === "uk" ? "Region" : activeRegion === "europe" ? "Country" : "State / Province"}
+              {activeRegion === "uk" ? "Region" : activeRegion === "europe" ? "Country" : (activeRegion === "africa" || activeRegion === "south-america") ? "Country / State" : "State / Province"}
             </p>
             <div className="flex flex-wrap gap-2">
               <button
@@ -553,8 +569,8 @@ export default function DirectoryPage() {
 
         {/* Browse by region summary (list mode only) */}
         {viewMode === "list" && activeRegion === "all" && filtered.length > 0 && (
-          <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4">
-            {(["usa", "canada", "uk", "europe"] as const).map(r => (
+          <div className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+            {(["usa", "canada", "uk", "europe", "africa", "south-america"] as const).map(r => (
               <button
                 key={r}
                 onClick={() => setActiveRegion(r)}
@@ -575,7 +591,7 @@ export default function DirectoryPage() {
             Is your organization missing?
           </h3>
           <p className="text-gray-600 text-sm mb-5 max-w-md mx-auto">
-            We welcome verified disability support organizations and professionals from all four regions to join the Special Needs Directory directory.
+            We welcome verified disability support organizations and professionals from all regions worldwide to join the Special Needs Directory.
           </p>
           <a
             href="/contact"
