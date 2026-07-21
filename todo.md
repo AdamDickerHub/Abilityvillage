@@ -284,3 +284,6 @@
 ## Current Sprint
 - [x] Fix Amazon product images in Technology page to use real product photos (replace broken/generic URLs)
 - [x] Build comprehensive Events & Conferences page with all 18 events from specialneeds.help (8 upcoming + 10 past), with improved design: filter by category/type, upcoming vs past tabs, event cards with tags/badges, conference tips section, suggest-an-event CTA
+
+## Sprint: Eliminate Placeholder Pages (Jul 2026)
+- [x] Replace Resources.tsx skeleton placeholders with comprehensive real content (6 sections: Guides & Playbooks, Financial Benefits, Legal Resources, Spelling Communication, Support Groups, Printable Resources)
