@@ -192,6 +192,7 @@
 - [x] Update Header.tsx: add Africa and South America to By Region mega-menu links
 - [x] Update CountrySelector.tsx: add africa and south-america to REGIONS list
 - [x] Update GeoContext.tsx: auto-detect Africa/South America visitors by ISO country code
-- [ ] Research Firecrawl pricing and estimate scraping cost for Africa + South America disability directories
-- [ ] Populate initial Africa listings via Firecrawl scraping (pending budget approval)
-- [ ] Populate initial South America listings via Firecrawl scraping (pending budget approval)
+- [x] Research Firecrawl pricing and estimate scraping cost for Africa + South America disability directories
+- [x] Populate initial Africa listings via Firecrawl scraping (45 real organizations added)
+- [x] Populate initial South America listings via Firecrawl scraping (47 real organizations added)
+- [x] Google Places API scrape: 476 real 4+ star disability organizations added (248 Africa, 228 South America, 30+ countries)
