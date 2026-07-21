@@ -18,8 +18,8 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import NewsletterSignup from "@/components/NewsletterSignup";
 
 const stats = [
-  { value: "29,000+", label: "Professionals Listed" },
-  { value: "10,300+", label: "Organizations" },
+  { value: "39,500+", label: "Professionals Listed" },
+  { value: "10,500+", label: "Organizations" },
   { value: "111+", label: "Conditions Covered" },
   { value: "100+", label: "Countries Served" },
 ];
@@ -31,7 +31,7 @@ const serviceAreas = [
     desc: "Find verified therapists, specialists, educators, social workers, and more across the USA, Canada, UK, Europe, Africa, South America, Middle East, and Asia-Pacific.",
     href: "/directory",
     image: "/manus-storage/hero-main_4305d6b6.jpg",
-    badge: "29,000+ Professionals",
+    badge: "39,500+ Professionals",
     color: "oklch(0.48 0.12 192)",
   },
   {
@@ -632,7 +632,7 @@ export default function Home() {
                 Are You a Professional or Organization?
               </h2>
               <p className="text-teal-100 text-lg mb-8 max-w-xl mx-auto">
-                Join 29,000+ professionals and 10,300+ organizations in the world's most comprehensive disability support directory. Free to join, easy to manage.
+                Join 39,500+ professionals and 10,500+ organizations in the world's most comprehensive disability support directory. Free to join, easy to manage.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link href="/contact?type=join" className="px-8 py-4 rounded-xl text-white font-bold text-sm transition-all duration-200 hover:-translate-y-0.5 shadow-lg" style={{ backgroundColor: "oklch(0.72 0.15 55)" }}>

@@ -242,3 +242,16 @@
 - [x] Build CascadingNav component: Level 1 = region tabs, Level 2 = country/state pills, Level 3 = state/province pills
 - [x] Wire CascadingNav into Directory.tsx replacing the separate GeoFilter panel
 - [x] TypeScript: 0 errors confirmed
+
+## Sprint: Real Listing Data Import from specialneeds.help (Jul 2026)
+
+- [x] Connect to specialneeds.help Supabase database (uanpmtjijsizekvdawhj.supabase.co)
+- [x] Export 28,971 professionals + 10,533 organizations = 39,504 total USA listings
+- [x] Transform to AbilityHub Listing format with state/city/category mapping
+- [x] Write 20 JSON chunk files (listingsChunk7.json - listingsChunk26.json, 2000 rows each)
+- [x] Write thin TypeScript wrappers for each JSON chunk to bypass TS2590 union complexity limit
+- [x] Add resolveJsonModule to tsconfig.json to allow JSON imports
+- [x] Update listings.ts to import all 26 chunks (6 existing + 20 new USA chunks)
+- [x] Update Home.tsx stats: 39,500+ Professionals, 10,500+ Organizations
+- [x] TypeScript check: 0 errors
+- [ ] Migrate listings to MySQL database for production performance (currently static JSON bundles, 23MB)
