@@ -668,19 +668,40 @@ function EventCard({ event, index }: { event: ConferenceEvent; index: number }) 
 
   return (
     <div
-      className={`group relative rounded-2xl border overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5 ${
+      className={`group relative rounded-2xl border overflow-hidden cursor-pointer ${
         isPast ? "opacity-80 hover:opacity-100" : ""
       }`}
       style={{
         backgroundColor: "white",
         borderColor: isPast ? "oklch(0.90 0.02 240)" : "oklch(0.88 0.05 192)",
         animationDelay: `${index * 60}ms`,
+        transition: "transform 240ms cubic-bezier(0.23,1,0.32,1), box-shadow 240ms cubic-bezier(0.23,1,0.32,1), border-color 240ms ease",
+      }}
+      onMouseEnter={(e) => {
+        const el = e.currentTarget;
+        el.style.transform = "translateY(-5px)";
+        el.style.boxShadow = isPast
+          ? "0 16px 40px oklch(0.22 0.06 240 / 0.10)"
+          : "0 16px 40px oklch(0.48 0.12 192 / 0.18)";
+        el.style.borderColor = isPast ? "oklch(0.78 0.04 240)" : "oklch(0.60 0.12 192)";
+      }}
+      onMouseLeave={(e) => {
+        const el = e.currentTarget;
+        el.style.transform = "translateY(0)";
+        el.style.boxShadow = "none";
+        el.style.borderColor = isPast ? "oklch(0.90 0.02 240)" : "oklch(0.88 0.05 192)";
       }}
     >
-      {/* Left accent bar */}
+      {/* Left accent bar — expands width on hover via group */}
       <div
-        className="absolute left-0 top-0 bottom-0 w-1 rounded-l-2xl"
-        style={{ backgroundColor: isPast ? "oklch(0.75 0.05 240)" : "oklch(0.48 0.12 192)" }}
+        className="absolute left-0 top-0 bottom-0 rounded-l-2xl"
+        style={{
+          backgroundColor: isPast ? "oklch(0.75 0.05 240)" : "oklch(0.48 0.12 192)",
+          width: "4px",
+          transition: "width 240ms cubic-bezier(0.23,1,0.32,1)",
+        }}
+        onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.width = "6px"; }}
+        onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.width = "4px"; }}
       />
 
       <div className="pl-6 pr-6 py-6">
@@ -689,7 +710,23 @@ function EventCard({ event, index }: { event: ConferenceEvent; index: number }) 
           <div className="flex-shrink-0 lg:w-44">
             <div
               className="rounded-xl p-4 text-center"
-              style={{ backgroundColor: isPast ? "oklch(0.96 0.01 240)" : "oklch(0.96 0.04 192)" }}
+              style={{
+                backgroundColor: isPast ? "oklch(0.96 0.01 240)" : "oklch(0.96 0.04 192)",
+                transition: "background-color 240ms ease",
+              }}
+              ref={(el) => {
+                if (!el) return;
+                const card = el.closest(".group") as HTMLElement | null;
+                if (!card) return;
+                const enter = () => {
+                  el.style.backgroundColor = isPast ? "oklch(0.93 0.02 240)" : "oklch(0.92 0.07 192)";
+                };
+                const leave = () => {
+                  el.style.backgroundColor = isPast ? "oklch(0.96 0.01 240)" : "oklch(0.96 0.04 192)";
+                };
+                card.addEventListener("mouseenter", enter);
+                card.addEventListener("mouseleave", leave);
+              }}
             >
               <Calendar className="h-5 w-5 mx-auto mb-2" style={{ color: isPast ? "oklch(0.55 0.05 240)" : "oklch(0.48 0.12 192)" }} />
               <div className="text-xs font-semibold leading-tight" style={{ color: isPast ? "oklch(0.45 0.05 240)" : "oklch(0.35 0.10 220)" }}>
@@ -717,12 +754,45 @@ function EventCard({ event, index }: { event: ConferenceEvent; index: number }) 
               <div className="flex items-start gap-3">
                 <div
                   className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5"
-                  style={{ backgroundColor: isPast ? "oklch(0.94 0.02 240)" : "oklch(0.94 0.06 192)" }}
+                  style={{
+                    backgroundColor: isPast ? "oklch(0.94 0.02 240)" : "oklch(0.94 0.06 192)",
+                    transition: "background-color 200ms ease, transform 200ms ease",
+                  }}
+                  ref={(el) => {
+                    if (!el) return;
+                    const card = el.closest(".group") as HTMLElement | null;
+                    if (!card) return;
+                    const enter = () => {
+                      el.style.backgroundColor = isPast ? "oklch(0.88 0.04 240)" : "oklch(0.88 0.10 192)";
+                      el.style.transform = "scale(1.08) rotate(-3deg)";
+                    };
+                    const leave = () => {
+                      el.style.backgroundColor = isPast ? "oklch(0.94 0.02 240)" : "oklch(0.94 0.06 192)";
+                      el.style.transform = "scale(1) rotate(0deg)";
+                    };
+                    card.addEventListener("mouseenter", enter);
+                    card.addEventListener("mouseleave", leave);
+                  }}
                 >
                   <Icon className="h-4 w-4" style={{ color: isPast ? "oklch(0.55 0.05 240)" : "oklch(0.48 0.12 192)" }} />
                 </div>
                 <div>
-                  <h3 className="font-bold text-gray-900 text-lg leading-snug group-hover:text-teal-700 transition-colors">
+                  <h3
+                    className="font-bold text-lg leading-snug"
+                    style={{
+                      color: "oklch(0.22 0.06 240)",
+                      transition: "color 200ms ease",
+                    }}
+                    ref={(el) => {
+                      if (!el) return;
+                      const card = el.closest(".group") as HTMLElement | null;
+                      if (!card) return;
+                      const enter = () => { el.style.color = isPast ? "oklch(0.35 0.05 240)" : "oklch(0.38 0.14 192)"; };
+                      const leave = () => { el.style.color = "oklch(0.22 0.06 240)"; };
+                      card.addEventListener("mouseenter", enter);
+                      card.addEventListener("mouseleave", leave);
+                    }}
+                  >
                     {event.title}
                   </h3>
                   <p className="text-sm text-gray-500 mt-0.5">by {event.organizer}</p>
@@ -754,11 +824,31 @@ function EventCard({ event, index }: { event: ConferenceEvent; index: number }) 
               {event.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="text-xs px-2.5 py-1 rounded-full border"
+                  className="text-xs px-2.5 py-1 rounded-full border event-tag"
                   style={{
                     backgroundColor: "oklch(0.97 0.02 240)",
                     borderColor: "oklch(0.88 0.04 240)",
                     color: "oklch(0.40 0.06 240)",
+                    transition: "background-color 200ms ease, border-color 200ms ease, color 200ms ease, transform 200ms cubic-bezier(0.23,1,0.32,1)",
+                  }}
+                  ref={(el) => {
+                    if (!el) return;
+                    const card = el.closest(".group") as HTMLElement | null;
+                    if (!card) return;
+                    const enter = () => {
+                      el.style.backgroundColor = isPast ? "oklch(0.90 0.04 240)" : "oklch(0.92 0.08 192)";
+                      el.style.borderColor = isPast ? "oklch(0.75 0.05 240)" : "oklch(0.65 0.10 192)";
+                      el.style.color = isPast ? "oklch(0.30 0.06 240)" : "oklch(0.30 0.12 192)";
+                      el.style.transform = "translateY(-1px)";
+                    };
+                    const leave = () => {
+                      el.style.backgroundColor = "oklch(0.97 0.02 240)";
+                      el.style.borderColor = "oklch(0.88 0.04 240)";
+                      el.style.color = "oklch(0.40 0.06 240)";
+                      el.style.transform = "translateY(0)";
+                    };
+                    card.addEventListener("mouseenter", enter);
+                    card.addEventListener("mouseleave", leave);
                   }}
                 >
                   {tag}
@@ -769,10 +859,25 @@ function EventCard({ event, index }: { event: ConferenceEvent; index: number }) 
                   href={event.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-lg transition-all duration-200 hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-lg"
                   style={{
                     backgroundColor: isPast ? "oklch(0.94 0.02 240)" : "oklch(0.48 0.12 192)",
                     color: isPast ? "oklch(0.40 0.06 240)" : "white",
+                    transition: "background-color 180ms ease, transform 180ms cubic-bezier(0.23,1,0.32,1), box-shadow 180ms ease",
+                  }}
+                  onMouseEnter={(e) => {
+                    const el = e.currentTarget;
+                    el.style.transform = "translateY(-2px)";
+                    el.style.boxShadow = isPast
+                      ? "0 4px 12px oklch(0.22 0.06 240 / 0.15)"
+                      : "0 4px 12px oklch(0.48 0.12 192 / 0.35)";
+                    el.style.backgroundColor = isPast ? "oklch(0.90 0.03 240)" : "oklch(0.42 0.12 192)";
+                  }}
+                  onMouseLeave={(e) => {
+                    const el = e.currentTarget;
+                    el.style.transform = "translateY(0)";
+                    el.style.boxShadow = "none";
+                    el.style.backgroundColor = isPast ? "oklch(0.94 0.02 240)" : "oklch(0.48 0.12 192)";
                   }}
                 >
                   <ExternalLink className="h-3.5 w-3.5" />
