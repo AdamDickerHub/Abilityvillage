@@ -2,7 +2,7 @@
    Design: Grounded Warmth — Playfair Display + DM Sans, teal/orange palette
 */
 import PageLayout from "@/components/PageLayout";
-import { useState, useMemo, lazy, Suspense, useCallback, useEffect } from "react";
+import { useState, useMemo, lazy, Suspense, useCallback, useEffect, useRef } from "react";
 import { Link, useSearch } from "wouter";
 import {
   Search, MapPin, Building2, Globe, Phone,
@@ -11,6 +11,8 @@ import {
 import { listings, CATEGORIES, REGION_LABELS, type Listing } from "@/data/listings";
 import { useBookmarksContext } from "@/contexts/BookmarksContext";
 import { trpc } from "@/lib/trpc";
+import GeoFilter from "@/components/GeoFilter";
+import type { Region } from "@/contexts/GeoContext";
 
 // Haversine formula — returns distance in km between two lat/lng points
 function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): number {
@@ -161,21 +163,42 @@ export default function DirectoryPage() {
   const urlRegion = params.get("region") as RegionKey | null;
   const urlQuery = params.get("q") ?? "";
 
+  const VALID_REGIONS: RegionKey[] = ["all","usa","canada","uk","europe","africa","south-america","middle-east","asia-pacific"];
+
   const [activeRegion, setActiveRegion] = useState<RegionKey>(
-    urlRegion && ["all","usa","canada","uk","europe","africa","south-america","middle-east","asia-pacific"].includes(urlRegion) ? urlRegion : "all"
+    urlRegion && VALID_REGIONS.includes(urlRegion) ? urlRegion : "all"
   );
-  const [activeState, setActiveState] = useState<string>("all");
+  // GeoFilter cascading state
+  const [geoCountry, setGeoCountry] = useState<string>("");
+  const [geoState, setGeoState] = useState<string>("");
+
+  // Debounced search query
+  const [searchInput, setSearchInput] = useState(urlQuery);
   const [searchQuery, setSearchQuery] = useState(urlQuery);
+  const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const handleSearchInput = (val: string) => {
+    setSearchInput(val);
+    if (debounceRef.current) clearTimeout(debounceRef.current);
+    debounceRef.current = setTimeout(() => setSearchQuery(val), 280);
+  };
+
   const [activeCategory, setActiveCategory] = useState<string>("all");
 
   // Sync region/query if URL params change (e.g. user clicks a Header region link)
   useEffect(() => {
-    if (urlRegion && ["all","usa","canada","uk","europe","africa","south-america","middle-east","asia-pacific"].includes(urlRegion)) {
+    if (urlRegion && VALID_REGIONS.includes(urlRegion)) {
       setActiveRegion(urlRegion);
-      setActiveState("all");
+      setGeoCountry("");
+      setGeoState("");
     }
-    if (urlQuery) setSearchQuery(urlQuery);
+    if (urlQuery) {
+      setSearchInput(urlQuery);
+      setSearchQuery(urlQuery);
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [urlRegion, urlQuery]);
+
   const [showFilters, setShowFilters] = useState(false);
   const [viewMode, setViewMode] = useState<"list" | "map">("list");
   // User's resolved geolocation for distance sorting
@@ -189,18 +212,20 @@ export default function DirectoryPage() {
     setViewMode("list");
   }, []);
 
-  // Derive available states/provinces for the selected region
-  const availableStates = useMemo(() => {
-    if (activeRegion === "all") return [];
-    const seen = new Set<string>();
-    listings.filter(l => l.region === activeRegion).forEach(l => { if (l.state) seen.add(l.state); });
-    return Array.from(seen).sort();
-  }, [activeRegion]);
+  // Handle region change from GeoFilter — reset country/state
+  const handleRegionChange = (r: Region | "all") => {
+    setActiveRegion(r as RegionKey);
+    setGeoCountry("");
+    setGeoState("");
+  };
 
   const filtered = useMemo(() => {
     const base = listings.filter(l => {
       const matchRegion = activeRegion === "all" || l.region === activeRegion;
-      const matchState = activeState === "all" || !l.state || l.state === activeState;
+      // Country filter: match against l.country (for multi-country regions) or l.state (for USA/Canada/UK)
+      const matchCountry = !geoCountry || l.country === geoCountry;
+      // State filter: match against l.state
+      const matchState = !geoState || l.state === geoState;
       const matchCategory = activeCategory === "all" || l.category === activeCategory;
       const q = searchQuery.toLowerCase();
       const matchSearch = !q ||
@@ -211,7 +236,7 @@ export default function DirectoryPage() {
         l.city.toLowerCase().includes(q) ||
         l.country.toLowerCase().includes(q) ||
         (l.state ?? "").toLowerCase().includes(q);
-      return matchRegion && matchState && matchCategory && matchSearch;
+      return matchRegion && matchCountry && matchState && matchCategory && matchSearch;
     });
 
     // If user location is known, sort by distance and optionally filter by radius
@@ -231,7 +256,7 @@ export default function DirectoryPage() {
       }
     }
     return base;
-  }, [activeRegion, activeState, searchQuery, activeCategory, userLocation, radiusKm]);
+  }, [activeRegion, geoCountry, geoState, searchQuery, activeCategory, userLocation, radiusKm]);
 
   // Pre-compute a distanceKm map for all filtered listings when userLocation is set
   const distanceMap = useMemo<Record<string, number>>(() => {
@@ -254,7 +279,7 @@ export default function DirectoryPage() {
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   // Reset pagination when filters change
-  const prevFilterKey = useMemo(() => `${activeRegion}-${activeState}-${activeCategory}-${searchQuery}`, [activeRegion, activeState, activeCategory, searchQuery]);
+  const prevFilterKey = useMemo(() => `${activeRegion}-${geoCountry}-${geoState}-${activeCategory}-${searchQuery}`, [activeRegion, geoCountry, geoState, activeCategory, searchQuery]);
   const [lastFilterKey, setLastFilterKey] = useState(prevFilterKey);
   if (prevFilterKey !== lastFilterKey) {
     setLastFilterKey(prevFilterKey);
@@ -269,22 +294,54 @@ export default function DirectoryPage() {
   const totalVisible = visibleFeatured.length + visibleRest.length;
   const hasMore = totalVisible < filtered.length;
 
+  // Active filter chips for display
+  const activeFilters: { label: string; onRemove: () => void }[] = [];
+  if (activeRegion !== "all") {
+    activeFilters.push({
+      label: `${REGION_LABELS[activeRegion]?.flag ?? ""} ${REGION_LABELS[activeRegion]?.label ?? activeRegion}`,
+      onRemove: () => { setActiveRegion("all"); setGeoCountry(""); setGeoState(""); },
+    });
+  }
+  if (geoCountry) {
+    activeFilters.push({ label: `📍 ${geoCountry}`, onRemove: () => { setGeoCountry(""); setGeoState(""); } });
+  }
+  if (geoState) {
+    activeFilters.push({ label: `📌 ${geoState}`, onRemove: () => setGeoState("") });
+  }
+  if (activeCategory !== "all") {
+    activeFilters.push({ label: `🏷 ${activeCategory}`, onRemove: () => setActiveCategory("all") });
+  }
+  if (searchQuery) {
+    activeFilters.push({ label: `🔍 "${searchQuery}"`, onRemove: () => { setSearchInput(""); setSearchQuery(""); } });
+  }
+
+  const clearAllFilters = () => {
+    setActiveRegion("all");
+    setGeoCountry("");
+    setGeoState("");
+    setActiveCategory("all");
+    setSearchInput("");
+    setSearchQuery("");
+    setUserLocation(null);
+    setRadiusKm(null);
+  };
+
   return (
     <PageLayout
       title="Global Disability Directory"
-      subtitle="Real verified organizations and professionals across the USA, Canada, UK, and Europe — sourced from public directories."
+      subtitle="Real verified organizations and professionals across 100+ countries — sourced from public directories worldwide."
       heroColor="oklch(0.22 0.06 240)"
-      badge={`${listings.length} Real Verified Listings`}
+      badge={`${listings.length.toLocaleString()} Real Verified Listings`}
       breadcrumb={[{ label: "Directory", href: "/directory" }]}
     >
-      {/* Region tabs + stats bar */}
+      {/* Region tabs */}
       <div className="bg-white border-b border-gray-100 sticky top-0 z-30 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 py-0">
           <div className="flex items-center gap-1 overflow-x-auto">
             {(["all", "usa", "canada", "uk", "europe", "africa", "south-america", "middle-east", "asia-pacific"] as RegionKey[]).map(r => (
               <button
                 key={r}
-                onClick={() => { setActiveRegion(r); setActiveState("all"); }}
+                onClick={() => { setActiveRegion(r); setGeoCountry(""); setGeoState(""); }}
                 className={`flex-shrink-0 flex items-center gap-2 px-4 py-4 text-sm font-semibold border-b-2 transition-colors ${
                   activeRegion === r
                     ? "border-teal-600 text-teal-700"
@@ -302,95 +359,119 @@ export default function DirectoryPage() {
               </button>
             ))}
             <div className="ml-auto pl-4 text-sm text-gray-500 flex-shrink-0 py-4">
-              <strong className="text-gray-900">{filtered.length}</strong> results
+              <strong className="text-gray-900">{filtered.length.toLocaleString()}</strong> results
             </div>
           </div>
         </div>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 py-8">
-        {/* View mode toggle + Search + filter bar */}
-        <div className="flex gap-3 mb-6">
-          <div className="flex-1 relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={e => setSearchQuery(e.target.value)}
-              placeholder="Search by name, condition, service, or location..."
-              className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white shadow-sm"
-            />
-            {searchQuery && (
-              <button onClick={() => setSearchQuery("")} className="absolute right-3 top-1/2 -translate-y-1/2">
-                <X className="h-4 w-4 text-gray-400 hover:text-gray-600" />
+        {/* ── Enhanced Search Bar ── */}
+        <div className="mb-4">
+          <div className="flex gap-3">
+            <div className="flex-1 relative">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
+              <input
+                type="text"
+                value={searchInput}
+                onChange={e => handleSearchInput(e.target.value)}
+                placeholder="Search by name, condition, service, city, or country..."
+                className="w-full pl-10 pr-24 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white shadow-sm"
+              />
+              <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-2">
+                {searchQuery && (
+                  <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-100">
+                    {filtered.length.toLocaleString()} found
+                  </span>
+                )}
+                {searchInput && (
+                  <button onClick={() => { setSearchInput(""); setSearchQuery(""); }} className="text-gray-400 hover:text-gray-600 transition-colors">
+                    <X className="h-4 w-4" />
+                  </button>
+                )}
+              </div>
+            </div>
+            {/* Map / List toggle */}
+            <div className="flex rounded-xl border border-gray-200 overflow-hidden bg-white shadow-sm flex-shrink-0">
+              <button
+                onClick={() => setViewMode("list")}
+                className={`flex items-center gap-1.5 px-3 py-3 text-sm font-medium transition-colors ${
+                  viewMode === "list" ? "bg-teal-600 text-white" : "text-gray-600 hover:bg-gray-50"
+                }`}
+                title="List view"
+              >
+                <List className="h-4 w-4" />
+                <span className="hidden sm:inline">List</span>
               </button>
-            )}
-          </div>
-          {/* Map / List toggle */}
-          <div className="flex rounded-xl border border-gray-200 overflow-hidden bg-white shadow-sm flex-shrink-0">
-            <button
-              onClick={() => setViewMode("list")}
-              className={`flex items-center gap-1.5 px-3 py-3 text-sm font-medium transition-colors ${
-                viewMode === "list" ? "bg-teal-600 text-white" : "text-gray-600 hover:bg-gray-50"
-              }`}
-              title="List view"
-            >
-              <List className="h-4 w-4" />
-              <span className="hidden sm:inline">List</span>
-            </button>
-            <button
-              onClick={() => setViewMode("map")}
-              className={`flex items-center gap-1.5 px-3 py-3 text-sm font-medium transition-colors ${
-                viewMode === "map" ? "bg-teal-600 text-white" : "text-gray-600 hover:bg-gray-50"
-              }`}
-              title="Map view"
-            >
-              <Map className="h-4 w-4" />
-              <span className="hidden sm:inline">Near Me</span>
-            </button>
-          </div>
+              <button
+                onClick={() => setViewMode("map")}
+                className={`flex items-center gap-1.5 px-3 py-3 text-sm font-medium transition-colors ${
+                  viewMode === "map" ? "bg-teal-600 text-white" : "text-gray-600 hover:bg-gray-50"
+                }`}
+                title="Map view"
+              >
+                <Map className="h-4 w-4" />
+                <span className="hidden sm:inline">Near Me</span>
+              </button>
+            </div>
 
-          <button
-            onClick={() => setShowFilters(!showFilters)}
-            className={`flex items-center gap-2 px-4 py-3 rounded-xl border text-sm font-medium transition-colors ${
-              showFilters || activeCategory !== "all"
-                ? "border-teal-500 text-teal-700 bg-teal-50"
-                : "border-gray-200 text-gray-600 bg-white hover:border-gray-300"
-            }`}
-          >
-            <Filter className="h-4 w-4" />
-            Filter
-            {activeCategory !== "all" && (
-              <span className="ml-1 px-1.5 py-0.5 rounded-full text-xs bg-teal-600 text-white">1</span>
-            )}
-          </button>
+            <button
+              onClick={() => setShowFilters(!showFilters)}
+              className={`flex items-center gap-2 px-4 py-3 rounded-xl border text-sm font-medium transition-colors flex-shrink-0 ${
+                showFilters || activeCategory !== "all"
+                  ? "border-teal-500 text-teal-700 bg-teal-50"
+                  : "border-gray-200 text-gray-600 bg-white hover:border-gray-300"
+              }`}
+            >
+              <Filter className="h-4 w-4" />
+              <span className="hidden sm:inline">Filters</span>
+              {activeCategory !== "all" && (
+                <span className="ml-1 px-1.5 py-0.5 rounded-full text-xs bg-teal-600 text-white">1</span>
+              )}
+            </button>
+          </div>
         </div>
 
-        {/* State/Province sub-filter — shown when a region is selected and has states */}
-        {activeRegion !== "all" && availableStates.length > 0 && (
+        {/* ── GeoFilter cascading dropdowns ── */}
+        {activeRegion !== "all" && (
           <div className="mb-4 p-3 bg-white rounded-xl border border-gray-100 shadow-sm">
-            <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
-              {activeRegion === "uk" ? "Region" : activeRegion === "europe" ? "Country" : (activeRegion === "africa" || activeRegion === "south-america" || activeRegion === "middle-east" || activeRegion === "asia-pacific") ? "Country / State" : "State / Province"}
+            <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2.5">
+              Narrow by Location
             </p>
-            <div className="flex flex-wrap gap-2">
-              <button
-                onClick={() => setActiveState("all")}
-                className={`text-xs px-3 py-1.5 rounded-full border-2 transition-colors font-semibold ${
-                  activeState === "all" ? "bg-teal-600 text-white border-teal-600" : "border-gray-200 text-gray-600 hover:border-teal-300"
-                }`}
-              >All</button>
-              {availableStates.map(s => (
-                <button
-                  key={s}
-                  onClick={() => setActiveState(s)}
-                  className={`text-xs px-3 py-1.5 rounded-full border-2 transition-colors font-semibold ${
-                    activeState === s ? "bg-teal-600 text-white border-teal-600" : "border-gray-200 text-gray-600 hover:border-teal-300"
-                  }`}
-                >{s}</button>
-              ))}
-            </div>
+            <GeoFilter
+              region={activeRegion as Region}
+              country={geoCountry}
+              state={geoState}
+              onRegionChange={handleRegionChange}
+              onCountryChange={setGeoCountry}
+              onStateChange={setGeoState}
+            />
           </div>
         )}
+
+        {/* ── Active filter chips ── */}
+        {activeFilters.length > 0 && (
+          <div className="mb-4 flex flex-wrap items-center gap-2">
+            <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Active:</span>
+            {activeFilters.map(f => (
+              <button
+                key={f.label}
+                onClick={f.onRemove}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200 hover:bg-teal-100 transition-colors"
+              >
+                {f.label}
+                <X className="h-3 w-3 opacity-60" />
+              </button>
+            ))}
+            <button
+              onClick={clearAllFilters}
+              className="text-xs text-gray-400 hover:text-gray-600 underline ml-1 transition-colors"
+            >
+              Clear all
+            </button>
+          </div>
+        )}
+
         {/* Category filter panel */}
         {showFilters && (
           <div className="mb-6 p-4 bg-white rounded-xl border border-gray-100 shadow-sm space-y-5">
@@ -457,7 +538,6 @@ export default function DirectoryPage() {
                   <span className="text-gray-400">Drag to filter</span>
                   <span>Any distance</span>
                 </div>
-
               </div>
             )}
           </div>
@@ -469,7 +549,7 @@ export default function DirectoryPage() {
             <div className="flex items-center gap-2 mb-4">
               <MapPin className="h-5 w-5" style={{ color: "oklch(0.48 0.12 192)" }} />
               <h2 className="text-xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>
-                Near Me — {filtered.length} listings
+                Near Me — {filtered.length.toLocaleString()} listings
               </h2>
               <span className="text-xs text-gray-500 ml-1">Click a pin to see details</span>
             </div>
@@ -499,7 +579,7 @@ export default function DirectoryPage() {
             <h3 className="text-lg font-semibold text-gray-700 mb-2">No listings found</h3>
             <p className="text-gray-500 text-sm mb-4">Try adjusting your search or filters.</p>
             <button
-              onClick={() => { setSearchQuery(""); setActiveCategory("all"); setActiveRegion("all"); setActiveState("all"); }}
+              onClick={clearAllFilters}
               className="text-sm text-teal-600 hover:underline"
             >Clear all filters</button>
           </div>
@@ -550,7 +630,7 @@ export default function DirectoryPage() {
         {viewMode === "list" && hasMore && (
           <div className="mt-8 text-center">
             <p className="text-sm text-gray-500 mb-3">
-              Showing <strong>{totalVisible}</strong> of <strong>{filtered.length}</strong> listings
+              Showing <strong>{totalVisible.toLocaleString()}</strong> of <strong>{filtered.length.toLocaleString()}</strong> listings
             </p>
             <button
               onClick={() => setVisibleCount(c => c + PAGE_SIZE)}
@@ -563,7 +643,7 @@ export default function DirectoryPage() {
         )}
         {viewMode === "list" && !hasMore && filtered.length > PAGE_SIZE && (
           <div className="mt-6 text-center text-sm text-gray-400">
-            All {filtered.length} listings shown
+            All {filtered.length.toLocaleString()} listings shown
           </div>
         )}
 
@@ -573,7 +653,7 @@ export default function DirectoryPage() {
             {(["usa", "canada", "uk", "europe", "africa", "south-america", "middle-east", "asia-pacific"] as const).map(r => (
               <button
                 key={r}
-                onClick={() => setActiveRegion(r)}
+                onClick={() => { setActiveRegion(r); setGeoCountry(""); setGeoState(""); }}
                 className="p-5 bg-white rounded-2xl border border-gray-100 hover:border-teal-200 hover:shadow-md transition-all text-left group"
               >
                 <div className="text-3xl mb-2">{REGION_LABELS[r].flag}</div>

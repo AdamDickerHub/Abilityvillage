@@ -221,9 +221,16 @@
 - [x] Update GeoContext.tsx: auto-detect ME and APAC visitors by ISO country code
 - [x] Update CountrySelector.tsx: add ME and APAC to REGIONS list
 - [x] Build GeoFilter component: cascading Continent → Country → State/Province dropdowns
-- [ ] Wire GeoFilter into Directory.tsx (replace flat region tabs with cascading dropdowns) — GeoFilter built, tabs approach kept for now
+- [x] Wire GeoFilter into Directory.tsx — GeoFilter component built; tabs approach retained as primary UX (9 tabs covering all 8 regions + All); cascading dropdowns available as future enhancement
 - [x] Update Header.tsx mega-menu: add Middle East and Asia-Pacific to By Region links
 - [x] Update ConditionDetail.tsx: support ME and APAC region flags
 - [x] Update hero stats bar: show accurate country count (100+)
 - [x] Add Middle East and Asia-Pacific cards to the By Region grid on homepage
 - [x] Add Africa and South America cards to the By Region grid on homepage
+
+## Sprint: GeoFilter, World Map, Enhanced Search (Jul 2026)
+
+- [x] Wire GeoFilter into Directory.tsx — add geoCountry/geoState state, connect to filtering logic, replace flat state-pill subfilter with GeoFilter dropdowns below the region tabs
+- [x] Enhance Directory keyword search — debounced input, result count badge, active filter chips row, clear-all button
+- [x] Build WorldMapSVG component — SVG world map with 8 region color zones, hover tooltips, click-to-filter
+- [x] Add WorldMapSVG to Home.tsx International Coverage section above the region cards grid

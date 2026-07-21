@@ -11,8 +11,9 @@ import {
   CheckCircle, Building2, Accessibility, BookOpen, LifeBuoy,
   ChevronRight, Phone
 } from "lucide-react";
-import { useState } from "react";
+import { useState, lazy, Suspense } from "react";
 import AISearchAssistant from "@/components/AISearchAssistant";
+const WorldMap = lazy(() => import("@/components/WorldMap"));
 import { useAuth } from "@/_core/hooks/useAuth";
 import NewsletterSignup from "@/components/NewsletterSignup";
 
@@ -365,6 +366,19 @@ export default function Home() {
               <p className="text-gray-600 max-w-xl mx-auto">
                 Whether you're in New York, Toronto, London, Berlin, Nairobi, São Paulo, Dubai, or Sydney — Special Needs Directory has resources tailored to your country's systems, laws, and services.
               </p>
+            </div>
+
+            {/* Interactive world map */}
+            <div className="mb-12">
+              <Suspense fallback={
+                <div className="w-full h-64 rounded-2xl bg-gray-100 flex items-center justify-center">
+                  <div className="flex items-center gap-2 text-gray-400 text-sm">
+                    <span className="animate-pulse">🌍</span> Loading map…
+                  </div>
+                </div>
+              }>
+                <WorldMap />
+              </Suspense>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="regions-grid">
