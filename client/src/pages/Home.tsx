@@ -138,6 +138,8 @@ const regions = [
   { flag: "🇨🇦", name: "Canada", desc: "All provinces & territories", href: "/directory?region=canada" },
   { flag: "🇬🇧", name: "United Kingdom", desc: "England, Scotland, Wales, NI", href: "/directory?region=uk" },
   { flag: "🇪🇺", name: "Europe", desc: "27+ EU countries + more", href: "/directory?region=europe" },
+  { flag: "🌍", name: "Africa", desc: "54 countries across Africa", href: "/directory?region=africa" },
+  { flag: "🌎", name: "South America", desc: "12 countries across South America", href: "/directory?region=south-america" },
 ];
 
 export default function Home() {
@@ -173,7 +175,7 @@ export default function Home() {
             <div className="max-w-2xl">
               {/* Region badges */}
               <div className="flex flex-wrap gap-2 mb-6">
-                {["🇺🇸 USA", "🇨🇦 Canada", "🇬🇧 UK", "🇪🇺 Europe"].map((r) => (
+                {["🇺🇸 USA", "🇨🇦 Canada", "🇬🇧 UK", "🇪🇺 Europe", "🌍 Africa", "🌎 South America"].map((r) => (
                   <span key={r} className="text-xs font-semibold px-3 py-1 rounded-full text-white" style={{ backgroundColor: "oklch(0.48 0.12 192 / 0.7)", backdropFilter: "blur(4px)" }}>{r}</span>
                 ))}
               </div>
