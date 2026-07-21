@@ -18,8 +18,8 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import NewsletterSignup from "@/components/NewsletterSignup";
 
 const stats = [
-  { value: "39,500+", label: "Professionals Listed" },
-  { value: "10,500+", label: "Organizations" },
+  { value: "28,971", label: "Professionals Listed" },
+  { value: "10,533", label: "Organizations" },
   { value: "111+", label: "Conditions Covered" },
   { value: "100+", label: "Countries Served" },
 ];
@@ -31,7 +31,7 @@ const serviceAreas = [
     desc: "Find verified therapists, specialists, educators, social workers, and more across the USA, Canada, UK, Europe, Africa, South America, Middle East, and Asia-Pacific.",
     href: "/directory",
     image: "/manus-storage/hero-main_4305d6b6.jpg",
-    badge: "39,500+ Professionals",
+    badge: "28,971 Professionals",
     color: "oklch(0.48 0.12 192)",
   },
   {

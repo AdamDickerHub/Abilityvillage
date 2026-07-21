@@ -255,3 +255,16 @@
 - [x] Update Home.tsx stats: 39,500+ Professionals, 10,500+ Organizations
 - [x] TypeScript check: 0 errors
 - [ ] Migrate listings to MySQL database for production performance (currently static JSON bundles, 23MB)
+
+## Sprint: Migrate Listings to MySQL Database (Jul 2026)
+
+- [ ] Add listings table to drizzle/schema.ts (id, name, type, category, region, country, state, city, phone, website, description, services, specialties, insurance, languages, address, verified, featured, rating, reviews, sourceId)
+- [ ] Run pnpm db:push to create the table
+- [ ] Write seed script (seed-listings.mjs) to insert all 41,316 listings from JSON chunks + existing static data
+- [ ] Run seed script and verify row count in database
+- [ ] Add tRPC procedures: listings.search (paginated, filter by region/country/state/category/keyword), listings.getById
+- [ ] Update Directory.tsx: switch from static listings array to trpc.listings.search.useInfiniteQuery with pagination
+- [ ] Update ConditionDetail.tsx: switch related professionals to API call
+- [ ] Remove static JSON chunk files (listingsChunk7.json - listingsChunk26.json) to reduce bundle size
+- [ ] Keep listingsChunk1-6.ts as fallback for non-USA regions until those are also seeded
+- [ ] TypeScript check: 0 errors

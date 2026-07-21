@@ -161,3 +161,38 @@ export const newsletterSubscribers = mysqlTable("newsletter_subscribers", {
 
 export type NewsletterSubscriber = typeof newsletterSubscribers.$inferSelect;
 export type InsertNewsletterSubscriber = typeof newsletterSubscribers.$inferInsert;
+
+/**
+ * Directory listings — all professionals and organizations imported from specialneeds.help
+ * and scraped from Google Places. Replaces the static JSON chunk files.
+ */
+export const directoryListings = mysqlTable("directory_listings", {
+  id: int("id").autoincrement().primaryKey(),
+  // Original source ID (e.g. snh-p-abc12345, gp-africa-xyz789)
+  sourceId: varchar("sourceId", { length: 64 }).unique(),
+  name: varchar("name", { length: 512 }).notNull(),
+  type: mysqlEnum("type", ["Professional", "Organization"]).notNull().default("Organization"),
+  category: varchar("category", { length: 128 }).notNull().default("Disability Services"),
+  region: varchar("region", { length: 64 }).notNull(),
+  country: varchar("country", { length: 128 }),
+  state: varchar("state", { length: 64 }),
+  city: varchar("city", { length: 128 }),
+  phone: varchar("phone", { length: 64 }),
+  website: varchar("website", { length: 512 }),
+  description: text("description"),
+  address: text("address"),
+  services: text("services"),       // JSON array stored as text
+  specialties: text("specialties"), // JSON array stored as text
+  insurance: text("insurance"),     // JSON array stored as text
+  languages: text("languages"),     // JSON array stored as text
+  conditions: text("conditions"),   // JSON array stored as text
+  verified: boolean("verified").default(false).notNull(),
+  featured: boolean("featured").default(false).notNull(),
+  rating: varchar("rating", { length: 8 }),
+  reviews: int("reviews").default(0),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type DirectoryListing = typeof directoryListings.$inferSelect;
+export type InsertDirectoryListing = typeof directoryListings.$inferInsert;
