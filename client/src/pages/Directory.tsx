@@ -11,8 +11,219 @@ import {
 import { listings, CATEGORIES, REGION_LABELS, type Listing } from "@/data/listings";
 import { useBookmarksContext } from "@/contexts/BookmarksContext";
 import { trpc } from "@/lib/trpc";
-import GeoFilter from "@/components/GeoFilter";
 import type { Region } from "@/contexts/GeoContext";
+import {
+  AFRICA_COUNTRIES,
+  SOUTH_AMERICA_COUNTRIES,
+  MIDDLE_EAST_COUNTRIES,
+  ASIA_PACIFIC_COUNTRIES,
+  type CountryData,
+} from "@/data/regions";
+
+// ── USA states ──────────────────────────────────────────────────────────────
+const USA_STATES = [
+  "Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut",
+  "Delaware","Florida","Georgia","Hawaii","Idaho","Illinois","Indiana","Iowa",
+  "Kansas","Kentucky","Louisiana","Maine","Maryland","Massachusetts","Michigan",
+  "Minnesota","Mississippi","Missouri","Montana","Nebraska","Nevada","New Hampshire",
+  "New Jersey","New Mexico","New York","North Carolina","North Dakota","Ohio",
+  "Oklahoma","Oregon","Pennsylvania","Rhode Island","South Carolina","South Dakota",
+  "Tennessee","Texas","Utah","Vermont","Virginia","Washington","West Virginia",
+  "Wisconsin","Wyoming","District of Columbia",
+];
+const CANADA_PROVINCES = [
+  "Alberta","British Columbia","Manitoba","New Brunswick","Newfoundland and Labrador",
+  "Northwest Territories","Nova Scotia","Nunavut","Ontario","Prince Edward Island",
+  "Quebec","Saskatchewan","Yukon",
+];
+const UK_REGIONS = [
+  "England","Scotland","Wales","Northern Ireland",
+  "London","South East","South West","East of England","East Midlands",
+  "West Midlands","Yorkshire and the Humber","North West","North East",
+];
+const EUROPE_COUNTRIES: CountryData[] = [
+  { code: "AT", name: "Austria", flag: "\uD83C\uDDE6\uD83C\uDDF9", states: ["Vienna","Lower Austria","Upper Austria","Styria","Tyrol","Carinthia","Salzburg","Vorarlberg","Burgenland"] },
+  { code: "BE", name: "Belgium", flag: "\uD83C\uDDE7\uD83C\uDDEA", states: ["Brussels","Flanders","Wallonia"] },
+  { code: "FR", name: "France", flag: "\uD83C\uDDEB\uD83C\uDDF7", states: ["Île-de-France","Auvergne-Rhône-Alpes","Nouvelle-Aquitaine","Occitanie","Hauts-de-France","Grand Est","Pays de la Loire","Normandie","Bretagne","Bourgogne-Franche-Comté","Centre-Val de Loire","Provence-Alpes-Côte d'Azur","Corse"] },
+  { code: "DE", name: "Germany", flag: "\uD83C\uDDE9\uD83C\uDDEA", states: ["Bavaria","North Rhine-Westphalia","Baden-Württemberg","Lower Saxony","Hesse","Saxony","Rhineland-Palatinate","Berlin","Schleswig-Holstein","Brandenburg","Saxony-Anhalt","Thuringia","Hamburg","Mecklenburg-Vorpommern","Saarland","Bremen"] },
+  { code: "IT", name: "Italy", flag: "\uD83C\uDDEE\uD83C\uDDF9", states: ["Lombardy","Lazio","Campania","Sicily","Veneto","Emilia-Romagna","Piedmont","Apulia","Tuscany","Calabria","Sardinia","Liguria","Marche","Abruzzo","Friuli-Venezia Giulia","Trentino-Alto Adige","Umbria","Basilicata","Molise","Valle d'Aosta"] },
+  { code: "ES", name: "Spain", flag: "\uD83C\uDDEA\uD83C\uDDF8", states: ["Andalusia","Catalonia","Community of Madrid","Valencian Community","Galicia","Castile and León","Basque Country","Castilla-La Mancha","Canary Islands","Murcia","Aragon","Extremadura","Balearic Islands","Asturias","Navarre","Cantabria","La Rioja","Ceuta","Melilla"] },
+  { code: "NL", name: "Netherlands", flag: "\uD83C\uDDF3\uD83C\uDDF1", states: ["North Holland","South Holland","Utrecht","North Brabant","Gelderland","Overijssel","Groningen","Friesland","Drenthe","Zeeland","Limburg","Flevoland"] },
+  { code: "PL", name: "Poland", flag: "\uD83C\uDDF5\uD83C\uDDF1", states: ["Masovian","Silesian","Greater Poland","Lesser Poland","Łódź","Lower Silesian","Kuyavian-Pomeranian","Lublin","Pomeranian","West Pomeranian","Warmian-Masurian","Lubusz","Subcarpathian","Świętokrzyskie","Opole","Podlaskie"] },
+  { code: "SE", name: "Sweden", flag: "\uD83C\uDDF8\uD83C\uDDEA", states: ["Stockholm","Västra Götaland","Skåne","Östergötland","Jönköping","Uppsala","Örebro","Dalarna","Gävleborg","Norrbotten","Västernorrland","Halland","Södermanland","Värmland","Västmanland","Blekinge","Kronoberg","Kalmar","Jämtland","Gotland","Västerbotten"] },
+  { code: "CH", name: "Switzerland", flag: "\uD83C\uDDE8\uD83C\uDDED", states: ["Zurich","Bern","Vaud","Aargau","St. Gallen","Geneva","Lucerne","Ticino","Valais","Basel-Landschaft","Fribourg","Solothurn","Graubünden","Thurgau","Basel-Stadt","Neuchâtel","Schwyz","Zug","Jura","Obwalden","Nidwalden","Glarus","Schaffhausen","Appenzell Ausserrhoden","Appenzell Innerrhoden","Uri"] },
+];
+
+// Map region → country list (for multi-country regions)
+const REGION_COUNTRIES: Partial<Record<Region, CountryData[]>> = {
+  europe: EUROPE_COUNTRIES,
+  africa: AFRICA_COUNTRIES,
+  "south-america": SOUTH_AMERICA_COUNTRIES,
+  "middle-east": MIDDLE_EAST_COUNTRIES,
+  "asia-pacific": ASIA_PACIFIC_COUNTRIES,
+};
+// Map region → flat state list (single-country regions)
+const REGION_FLAT_STATES: Partial<Record<Region, string[]>> = {
+  usa: USA_STATES,
+  canada: CANADA_PROVINCES,
+  uk: UK_REGIONS,
+};
+
+// ── CascadingNav ─────────────────────────────────────────────────────────────
+// Three-level sticky nav: Region tabs → Country pills → State/Province pills
+interface CascadingNavProps {
+  activeRegion: RegionKey;
+  geoCountry: string;
+  geoState: string;
+  filteredCount: number;
+  onRegionChange: (r: RegionKey) => void;
+  onCountryChange: (c: string) => void;
+  onStateChange: (s: string) => void;
+}
+
+function CascadingNav({
+  activeRegion, geoCountry, geoState, filteredCount,
+  onRegionChange, onCountryChange, onStateChange,
+}: CascadingNavProps) {
+  // Derive available countries / states for the active region
+  const countries: CountryData[] | null = activeRegion !== "all"
+    ? (REGION_COUNTRIES[activeRegion as Region] ?? null)
+    : null;
+  const flatStates: string[] | null = activeRegion !== "all"
+    ? (REGION_FLAT_STATES[activeRegion as Region] ?? null)
+    : null;
+  // States for selected country (multi-country regions)
+  const countryStates: string[] | null = geoCountry && countries
+    ? (countries.find(c => c.name === geoCountry)?.states ?? null)
+    : null;
+  // Which state list to show
+  const stateList: string[] | null = flatStates ?? countryStates;
+
+  const REGION_TABS: RegionKey[] = ["all","usa","canada","uk","europe","africa","south-america","middle-east","asia-pacific"];
+
+  return (
+    <div className="bg-white border-b border-gray-100 sticky top-0 z-30 shadow-sm">
+      {/* Level 1 — Region tabs */}
+      <div className="max-w-7xl mx-auto px-4">
+        <div className="flex items-center gap-0.5 overflow-x-auto scrollbar-none">
+          {REGION_TABS.map(r => (
+            <button
+              key={r}
+              onClick={() => onRegionChange(r)}
+              className={`flex-shrink-0 flex items-center gap-1.5 px-3.5 py-3.5 text-sm font-semibold border-b-2 transition-colors ${
+                activeRegion === r
+                  ? "border-teal-600 text-teal-700"
+                  : "border-transparent text-gray-500 hover:text-gray-800"
+              }`}
+            >
+              {r === "all" ? (
+                <><Globe className="h-4 w-4" /><span className="hidden sm:inline">All</span></>
+              ) : (
+                <>{REGION_LABELS[r].flag}<span className="hidden md:inline ml-1">{REGION_LABELS[r].label}</span></>
+              )}
+              <span className="text-xs text-gray-400 font-normal hidden lg:inline">
+                ({r === "all" ? listings.length : listings.filter(l => l.region === r).length})
+              </span>
+            </button>
+          ))}
+          <div className="ml-auto pl-3 text-sm text-gray-500 flex-shrink-0 py-3.5 whitespace-nowrap">
+            <strong className="text-gray-900">{filteredCount.toLocaleString()}</strong> results
+          </div>
+        </div>
+      </div>
+
+      {/* Level 2 — Country pills (shown when region has countries, or flat states) */}
+      {activeRegion !== "all" && (countries || flatStates) && (
+        <div
+          className="border-t border-gray-50"
+          style={{ backgroundColor: "oklch(0.97 0.01 192)" }}
+        >
+          <div className="max-w-7xl mx-auto px-4 py-2 flex items-center gap-1.5 overflow-x-auto scrollbar-none">
+            <span className="text-xs font-semibold text-teal-700 uppercase tracking-wider flex-shrink-0 mr-1">
+              {countries ? "Country" : "State / Province"}
+            </span>
+            {/* "All" pill */}
+            <button
+              onClick={() => { onCountryChange(""); onStateChange(""); }}
+              className={`flex-shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full border transition-all ${
+                !geoCountry && !geoState
+                  ? "bg-teal-600 text-white border-teal-600"
+                  : "border-gray-200 text-gray-600 hover:border-teal-400 bg-white"
+              }`}
+            >
+              All
+            </button>
+            {/* Country pills */}
+            {countries && countries.map(c => (
+              <button
+                key={c.code}
+                onClick={() => onCountryChange(geoCountry === c.name ? "" : c.name)}
+                className={`flex-shrink-0 flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full border transition-all ${
+                  geoCountry === c.name
+                    ? "bg-teal-600 text-white border-teal-600"
+                    : "border-gray-200 text-gray-600 hover:border-teal-400 bg-white"
+                }`}
+              >
+                <span>{c.flag}</span><span>{c.name}</span>
+              </button>
+            ))}
+            {/* Flat state pills (USA / Canada / UK) */}
+            {flatStates && flatStates.map(s => (
+              <button
+                key={s}
+                onClick={() => onStateChange(geoState === s ? "" : s)}
+                className={`flex-shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full border transition-all ${
+                  geoState === s
+                    ? "bg-teal-600 text-white border-teal-600"
+                    : "border-gray-200 text-gray-600 hover:border-teal-400 bg-white"
+                }`}
+              >
+                {s}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Level 3 — State / Province pills (shown when a country is selected in a multi-country region) */}
+      {stateList && !flatStates && geoCountry && (
+        <div
+          className="border-t border-teal-50"
+          style={{ backgroundColor: "oklch(0.95 0.02 192)" }}
+        >
+          <div className="max-w-7xl mx-auto px-4 py-2 flex items-center gap-1.5 overflow-x-auto scrollbar-none">
+            <span className="text-xs font-semibold text-teal-700 uppercase tracking-wider flex-shrink-0 mr-1">
+              State / Region
+            </span>
+            <button
+              onClick={() => onStateChange("")}
+              className={`flex-shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full border transition-all ${
+                !geoState
+                  ? "bg-teal-700 text-white border-teal-700"
+                  : "border-gray-200 text-gray-600 hover:border-teal-400 bg-white"
+              }`}
+            >
+              All
+            </button>
+            {stateList.map(s => (
+              <button
+                key={s}
+                onClick={() => onStateChange(geoState === s ? "" : s)}
+                className={`flex-shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full border transition-all ${
+                  geoState === s
+                    ? "bg-teal-700 text-white border-teal-700"
+                    : "border-gray-200 text-gray-600 hover:border-teal-400 bg-white"
+                }`}
+              >
+                {s}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
 
 // Haversine formula — returns distance in km between two lat/lng points
 function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): number {
@@ -334,36 +545,16 @@ export default function DirectoryPage() {
       badge={`${listings.length.toLocaleString()} Real Verified Listings`}
       breadcrumb={[{ label: "Directory", href: "/directory" }]}
     >
-      {/* Region tabs */}
-      <div className="bg-white border-b border-gray-100 sticky top-0 z-30 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 py-0">
-          <div className="flex items-center gap-1 overflow-x-auto">
-            {(["all", "usa", "canada", "uk", "europe", "africa", "south-america", "middle-east", "asia-pacific"] as RegionKey[]).map(r => (
-              <button
-                key={r}
-                onClick={() => { setActiveRegion(r); setGeoCountry(""); setGeoState(""); }}
-                className={`flex-shrink-0 flex items-center gap-2 px-4 py-4 text-sm font-semibold border-b-2 transition-colors ${
-                  activeRegion === r
-                    ? "border-teal-600 text-teal-700"
-                    : "border-transparent text-gray-500 hover:text-gray-800"
-                }`}
-              >
-                {r === "all" ? (
-                  <><Globe className="h-4 w-4" /> All Regions</>
-                ) : (
-                  <>{REGION_LABELS[r].flag} {REGION_LABELS[r].label}</>
-                )}
-                <span className="text-xs text-gray-400 font-normal">
-                  ({r === "all" ? listings.length : listings.filter(l => l.region === r).length})
-                </span>
-              </button>
-            ))}
-            <div className="ml-auto pl-4 text-sm text-gray-500 flex-shrink-0 py-4">
-              <strong className="text-gray-900">{filtered.length.toLocaleString()}</strong> results
-            </div>
-          </div>
-        </div>
-      </div>
+      {/* ── Cascading 3-level sticky nav ── */}
+      <CascadingNav
+        activeRegion={activeRegion}
+        geoCountry={geoCountry}
+        geoState={geoState}
+        filteredCount={filtered.length}
+        onRegionChange={(r) => { setActiveRegion(r); setGeoCountry(""); setGeoState(""); }}
+        onCountryChange={(c) => { setGeoCountry(c); setGeoState(""); }}
+        onStateChange={setGeoState}
+      />
 
       <div className="max-w-7xl mx-auto px-4 py-8">
         {/* ── Enhanced Search Bar ── */}
@@ -431,23 +622,6 @@ export default function DirectoryPage() {
             </button>
           </div>
         </div>
-
-        {/* ── GeoFilter cascading dropdowns ── */}
-        {activeRegion !== "all" && (
-          <div className="mb-4 p-3 bg-white rounded-xl border border-gray-100 shadow-sm">
-            <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2.5">
-              Narrow by Location
-            </p>
-            <GeoFilter
-              region={activeRegion as Region}
-              country={geoCountry}
-              state={geoState}
-              onRegionChange={handleRegionChange}
-              onCountryChange={setGeoCountry}
-              onStateChange={setGeoState}
-            />
-          </div>
-        )}
 
         {/* ── Active filter chips ── */}
         {activeFilters.length > 0 && (

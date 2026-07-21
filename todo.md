@@ -234,3 +234,11 @@
 - [x] Enhance Directory keyword search — debounced input, result count badge, active filter chips row, clear-all button
 - [x] Build WorldMapSVG component — SVG world map with 8 region color zones, hover tooltips, click-to-filter
 - [x] Add WorldMapSVG to Home.tsx International Coverage section above the region cards grid
+
+## Sprint: Cascading Region Nav + Deployment Fix (Jul 2026)
+
+- [x] Fix pnpm lockfile mismatch (react-simple-maps/d3-geo removed from package.json, lockfile regenerated)
+- [x] Replace WorldMap with pure inline SVG (zero new npm dependencies, no lockfile drift)
+- [x] Build CascadingNav component: Level 1 = region tabs, Level 2 = country/state pills, Level 3 = state/province pills
+- [x] Wire CascadingNav into Directory.tsx replacing the separate GeoFilter panel
+- [x] TypeScript: 0 errors confirmed
