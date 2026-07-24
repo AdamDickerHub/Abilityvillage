@@ -489,12 +489,13 @@ export default function Header() {
                       <p className="text-xs text-gray-500">Document your loved one's care needs and build a lasting support plan</p>
                     </div>
                   </div>
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
                     {[
                       { icon: Activity, label: "Readiness Assessment", desc: "20-question assessment to gauge where you stand", href: "/future-care-plan/assessment", color: "oklch(0.48 0.12 192)" },
                       { icon: BookOpen, label: "Build Your Plan", desc: "8-section care plan builder with autosave", href: "/future-care-plan/start", color: "oklch(0.55 0.15 140)" },
                       { icon: Users, label: "Circle of Support", desc: "Manage your care team and support network", href: "/future-care-plan/circle", color: "oklch(0.60 0.15 30)" },
                       { icon: UserCheck, label: "Request a Navigator", desc: "Get matched with a care planning expert", href: "/future-care-plan/navigator", color: "oklch(0.72 0.15 55)" },
+                      { icon: Search, label: "Track Your Request", desc: "Check the status of your Navigator request", href: "/future-care-plan/track", color: "oklch(0.55 0.12 30)" },
                     ].map(({ icon: Icon, label, desc, href, color }) => (
                       <Link key={label} href={href} className="group flex gap-3 p-4 rounded-xl hover:bg-gray-50 transition-all duration-200">
                         <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style={{ backgroundColor: `${color}20` }}>
@@ -565,6 +566,7 @@ export default function Header() {
               { href: "/technology", label: "Technology", icon: Cpu },
               { href: "/resources", label: "Resources", icon: BookOpen },
               { href: "/future-care-plan", label: "Future Care Plan", icon: Heart },
+              { href: "/future-care-plan/track", label: "Track Navigator Request", icon: Search },
               { href: "/blog", label: "Blog & News", icon: BookOpen },
               { href: "/crisis", label: "Crisis Support", icon: LifeBuoy },
               { href: "/about", label: "About Us", icon: Info },

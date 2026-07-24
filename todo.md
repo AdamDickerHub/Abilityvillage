@@ -271,12 +271,12 @@
 - [x] Extend directory matching to be condition-aware: filter listings by supported individual's primary condition from family profile
 
 ## Sprint: Navigator Timeline & Status Tracker (Jul 2026)
-- [ ] Add visual progress timeline to FutureCareNavigator.tsx — 5-step timeline (Submitted → Under Review → Matched → In Progress → Completed) with current status highlighted, animated connector lines, next-steps callout
-- [ ] Build tRPC procedure fcp.getNavigatorRequestByCode — public lookup by request ID/code, returns status + timestamps + notes (no auth required)
-- [ ] Build FutureCareTracker.tsx — public status tracking page at /future-care-plan/track with request ID input, results card showing timeline, status badge, last-updated, admin notes
-- [ ] Wire /future-care-plan/track route in App.tsx
-- [ ] Add "Track Your Request" link on FutureCareNavigator success state and in FCP nav
-- [ ] Mark "Email notification to family when Navigator request status changes" as superseded by status tracker
+- [x] Add visual progress timeline to FutureCareNavigator.tsx — 5-step timeline (Submitted → Under Review → Matched → In Progress → Completed) with current status highlighted, animated connector lines, next-steps callout
+- [x] Build tRPC procedure fcp.getNavigatorRequestStatus — public lookup by request ID, returns status + timestamps + notes (no auth required)
+- [x] Build FutureCareTracker.tsx — public status tracking page at /future-care-plan/track with request ID input, results card showing timeline, status badge, last-updated, admin notes
+- [x] Wire /future-care-plan/track route in App.tsx
+- [x] Add "Track Your Request" link on FutureCareNavigator success state and in FCP nav (mega-menu + mobile nav)
+- [x] Email notification to family superseded by self-serve status tracker at /future-care-plan/track
 
 ## Sprint: Cascading Location Selector in Top Bar
 - [x] Build location data (regions → sub-regions → counties/states/provinces)
