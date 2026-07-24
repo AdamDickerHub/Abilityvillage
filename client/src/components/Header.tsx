@@ -16,7 +16,7 @@ import { useBookmarksContext } from "@/contexts/BookmarksContext";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { startLogin } from "@/const";
 
-type MegaPanel = "conditions" | "findHelp" | "community" | "dentistry" | "technology" | "resources" | "about" | null;
+type MegaPanel = "conditions" | "findHelp" | "community" | "dentistry" | "technology" | "resources" | "futureCare" | "about" | null;
 
 const conditionCategories = [
   { title: "Neurodevelopmental", icon: Brain, items: [
@@ -150,6 +150,7 @@ export default function Header() {
                 { key: "dentistry", label: "Dentistry" },
                 { key: "technology", label: "Technology" },
                 { key: "resources", label: "Resources" },
+                { key: "futureCare", label: "Future Care Plan" },
                 { key: "about", label: "About" },
               ].map(({ key, label }) => (
                 <button
@@ -456,7 +457,7 @@ export default function Header() {
                   {[
                     { icon: LifeBuoy, label: "Crisis Support", desc: "988 Lifeline, crisis resources, emergency contacts", href: "/crisis", color: "oklch(0.577 0.245 27.325)" },
                     { icon: BookOpen, label: "Guides & Playbooks", desc: "Step-by-step guides for navigating the system", href: "/resources#guides", color: "oklch(0.48 0.12 192)" },
-                    { icon: Calendar, label: "Events & Conferences", desc: "Disability events, conferences, and webinars", href: "/events", color: "oklch(0.55 0.15 140)" },
+                    { icon: Calendar, label: "Events & Conferences", desc: "Disability events, conferences, and webinars", href: "/resources#events", color: "oklch(0.55 0.15 140)" },
                     { icon: Shield, label: "Legal & Rights", desc: "ADA, AODA, Equality Act, disability rights by country", href: "/resources#legal", color: "oklch(0.45 0.12 260)" },
                     { icon: Heart, label: "Spelling Communication", desc: "S2C, RPM, and spelling-to-type methods", href: "/resources#spelling", color: "oklch(0.60 0.15 30)" },
                     { icon: Globe, label: "Benefits by Country", desc: "Government benefits and programs by region", href: "/resources#benefits", color: "oklch(0.48 0.12 192)" },
@@ -473,6 +474,45 @@ export default function Header() {
                       </div>
                     </Link>
                   ))}
+                </div>
+              )}
+
+              {/* FUTURE CARE PLAN PANEL */}
+              {activePanel === "futureCare" && (
+                <div>
+                  <div className="flex items-center gap-3 mb-6">
+                    <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: "oklch(0.94 0.04 192)" }}>
+                      <Heart className="h-5 w-5" style={{ color: "oklch(0.48 0.12 192)" }} />
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-lg" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>Future Care Plan</h3>
+                      <p className="text-xs text-gray-500">Document your loved one's care needs and build a lasting support plan</p>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    {[
+                      { icon: Activity, label: "Readiness Assessment", desc: "20-question assessment to gauge where you stand", href: "/future-care-plan/assessment", color: "oklch(0.48 0.12 192)" },
+                      { icon: BookOpen, label: "Build Your Plan", desc: "8-section care plan builder with autosave", href: "/future-care-plan/start", color: "oklch(0.55 0.15 140)" },
+                      { icon: Users, label: "Circle of Support", desc: "Manage your care team and support network", href: "/future-care-plan/circle", color: "oklch(0.60 0.15 30)" },
+                      { icon: UserCheck, label: "Request a Navigator", desc: "Get matched with a care planning expert", href: "/future-care-plan/navigator", color: "oklch(0.72 0.15 55)" },
+                    ].map(({ icon: Icon, label, desc, href, color }) => (
+                      <Link key={label} href={href} className="group flex gap-3 p-4 rounded-xl hover:bg-gray-50 transition-all duration-200">
+                        <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style={{ backgroundColor: `${color}20` }}>
+                          <Icon className="h-5 w-5" style={{ color }} />
+                        </div>
+                        <div>
+                          <div className="font-semibold text-sm text-gray-900 group-hover:text-[oklch(0.48_0.12_192)] transition-colors">{label}</div>
+                          <div className="text-xs text-gray-500 mt-0.5 leading-relaxed">{desc}</div>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                  <div className="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between">
+                    <Link href="/future-care-plan" className="inline-flex items-center gap-2 text-sm font-semibold" style={{ color: "oklch(0.48 0.12 192)" }}>
+                      Learn about Future Care Planning →
+                    </Link>
+                    <span className="text-xs text-gray-400">Free for all families</span>
+                  </div>
                 </div>
               )}
 
@@ -524,7 +564,7 @@ export default function Header() {
               { href: "/dentistry", label: "Dentistry", icon: Smile },
               { href: "/technology", label: "Technology", icon: Cpu },
               { href: "/resources", label: "Resources", icon: BookOpen },
-              { href: "/events", label: "Events & Conferences", icon: Calendar },
+              { href: "/future-care-plan", label: "Future Care Plan", icon: Heart },
               { href: "/blog", label: "Blog & News", icon: BookOpen },
               { href: "/crisis", label: "Crisis Support", icon: LifeBuoy },
               { href: "/about", label: "About Us", icon: Info },

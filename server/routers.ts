@@ -31,12 +31,9 @@ import {
   unsubscribeNewsletter,
   getAllNewsletterSubscribers,
   getNewsletterSubscriberCount,
-  searchDirectoryListings,
-  getDirectoryListingById,
-  getDirectoryListingCounts,
-  getDirectoryListingCountsByCountry,
 } from "./db";
 import { notifyOwner } from "./_core/notification";
+import { fcpRouter } from "./routers/fcp";
 import { storagePut } from "./storage";
 import { invokeLLM } from "./_core/llm";
 
@@ -47,6 +44,7 @@ const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
 
 export const appRouter = router({
   system: systemRouter,
+  fcp: fcpRouter,
 
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),
@@ -549,38 +547,6 @@ export const appRouter = router({
         await db.update(users).set({ role: input.role }).where(eq(users.id, input.userId));
         return { success: true };
       }),
-  }),
-
-  listings: router({
-    search: publicProcedure
-      .input(z.object({
-        region: z.string().optional(),
-        country: z.string().optional(),
-        state: z.string().optional(),
-        category: z.string().optional(),
-        keyword: z.string().optional(),
-        page: z.number().min(1).default(1),
-        pageSize: z.number().min(1).max(100).default(24),
-      }))
-      .query(async ({ input }) => {
-        return searchDirectoryListings(input);
-      }),
-
-    getById: publicProcedure
-      .input(z.object({ id: z.number() }))
-      .query(async ({ input }) => {
-        const listing = await getDirectoryListingById(input.id);
-        if (!listing) throw new TRPCError({ code: "NOT_FOUND" });
-        return listing;
-      }),
-
-    counts: publicProcedure.query(async () => {
-      return getDirectoryListingCounts();
-    }),
-
-    countryCounts: publicProcedure.query(async () => {
-      return getDirectoryListingCountsByCountry();
-    }),
   }),
 });
 

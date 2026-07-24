@@ -1,11 +1,10 @@
-import { eq, desc, and, count, like, or, sql } from "drizzle-orm";
+import { eq, desc, and, count } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import {
   InsertUser, users,
   practiceSubmissions, InsertPracticeSubmission,
   blogPosts, InsertBlogPost,
   savedListings, InsertSavedListing,
-  directoryListings,
 } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
@@ -324,122 +323,4 @@ export async function getNewsletterSubscriberCount() {
   const result = await db.select({ total: count() }).from(newsletterSubscribers)
     .where(eq(newsletterSubscribers.confirmed, true));
   return result[0]?.total ?? 0;
-}
-
-// ── Directory Listings ─────────────────────────────────────────────────────────
-
-export interface ListingSearchParams {
-  region?: string;
-  country?: string;
-  state?: string;
-  category?: string;
-  keyword?: string;
-  page?: number;
-  pageSize?: number;
-}
-
-export async function searchDirectoryListings(params: ListingSearchParams) {
-  const db = await getDb();
-  if (!db) return { listings: [], total: 0 };
-
-  const {
-    region,
-    country,
-    state,
-    category,
-    keyword,
-    page = 1,
-    pageSize = 24,
-  } = params;
-
-  const conditions = [];
-
-  if (region && region !== "all") {
-    conditions.push(eq(directoryListings.region, region));
-  }
-  if (country) {
-    conditions.push(eq(directoryListings.country, country));
-  }
-  if (state) {
-    conditions.push(eq(directoryListings.state, state));
-  }
-  if (category) {
-    conditions.push(like(directoryListings.category, `%${category}%`));
-  }
-  if (keyword) {
-    conditions.push(
-      or(
-        like(directoryListings.name, `%${keyword}%`),
-        like(directoryListings.description, `%${keyword}%`),
-        like(directoryListings.address, `%${keyword}%`),
-        like(directoryListings.category, `%${keyword}%`),
-      )!
-    );
-  }
-
-  const where = conditions.length > 0 ? and(...conditions) : undefined;
-  const offset = (page - 1) * pageSize;
-
-  const [listings, countResult] = await Promise.all([
-    db.select().from(directoryListings)
-      .where(where)
-      .orderBy(desc(directoryListings.rating), desc(directoryListings.reviews))
-      .limit(pageSize)
-      .offset(offset),
-    db.select({ total: count() }).from(directoryListings).where(where),
-  ]);
-
-  return {
-    listings,
-    total: countResult[0]?.total ?? 0,
-    page,
-    pageSize,
-    totalPages: Math.ceil((countResult[0]?.total ?? 0) / pageSize),
-  };
-}
-
-export async function getDirectoryListingById(id: number) {
-  const db = await getDb();
-  if (!db) return null;
-  const result = await db.select().from(directoryListings).where(eq(directoryListings.id, id)).limit(1);
-  return result[0] ?? null;
-}
-
-export async function getDirectoryListingCounts() {
-  const db = await getDb();
-  if (!db) return { total: 0, byRegion: {} as Record<string, number> };
-
-  const [totalResult, byRegionResult] = await Promise.all([
-    db.select({ total: count() }).from(directoryListings),
-    db.select({ region: directoryListings.region, total: count() })
-      .from(directoryListings)
-      .groupBy(directoryListings.region),
-  ]);
-
-  const byRegion: Record<string, number> = {};
-  for (const row of byRegionResult) {
-    if (row.region) byRegion[row.region] = row.total;
-  }
-
-  return { total: totalResult[0]?.total ?? 0, byRegion };
-}
-
-export async function getDirectoryListingCountsByCountry() {
-  const db = await getDb();
-  if (!db) return [] as { country: string; region: string; count: number }[];
-  const rows = await db
-    .select({
-      country: directoryListings.country,
-      region: directoryListings.region,
-      count: count(),
-    })
-    .from(directoryListings)
-    .where(sql`${directoryListings.country} IS NOT NULL AND ${directoryListings.country} != ''`)
-    .groupBy(directoryListings.country, directoryListings.region)
-    .orderBy(desc(count()));
-  return rows.map(r => ({
-    country: r.country ?? "",
-    region: r.region ?? "",
-    count: r.count,
-  }));
 }

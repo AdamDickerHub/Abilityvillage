@@ -162,37 +162,235 @@ export const newsletterSubscribers = mysqlTable("newsletter_subscribers", {
 export type NewsletterSubscriber = typeof newsletterSubscribers.$inferSelect;
 export type InsertNewsletterSubscriber = typeof newsletterSubscribers.$inferInsert;
 
+// ─────────────────────────────────────────────────────────────────────────────
+// FUTURE CARE PLAN
+// ─────────────────────────────────────────────────────────────────────────────
+
 /**
- * Directory listings — all professionals and organizations imported from specialneeds.help
- * and scraped from Google Places. Replaces the static JSON chunk files.
+ * A family profile — one user may have multiple (e.g. two children with disabilities).
  */
-export const directoryListings = mysqlTable("directory_listings", {
+export const familyProfiles = mysqlTable("family_profiles", {
   id: int("id").autoincrement().primaryKey(),
-  // Original source ID (e.g. snh-p-abc12345, gp-africa-xyz789)
-  sourceId: varchar("sourceId", { length: 64 }).unique(),
-  name: varchar("name", { length: 512 }).notNull(),
-  type: mysqlEnum("type", ["Professional", "Organization"]).notNull().default("Organization"),
-  category: varchar("category", { length: 128 }).notNull().default("Disability Services"),
-  region: varchar("region", { length: 64 }).notNull(),
-  country: varchar("country", { length: 128 }),
-  state: varchar("state", { length: 64 }),
+  userId: int("userId").notNull(),
+  // The person being planned for
+  personName: varchar("personName", { length: 256 }).notNull(),
+  personDob: varchar("personDob", { length: 32 }),
+  personPronouns: varchar("personPronouns", { length: 64 }),
+  personPhoto: varchar("personPhoto", { length: 512 }),
+  personPhotoKey: varchar("personPhotoKey", { length: 512 }),
+  // Location for directory matching
+  country: varchar("country", { length: 64 }),
+  stateProvince: varchar("stateProvince", { length: 128 }),
   city: varchar("city", { length: 128 }),
-  phone: varchar("phone", { length: 64 }),
-  website: varchar("website", { length: 512 }),
-  description: text("description"),
-  address: text("address"),
-  services: text("services"),       // JSON array stored as text
-  specialties: text("specialties"), // JSON array stored as text
-  insurance: text("insurance"),     // JSON array stored as text
-  languages: text("languages"),     // JSON array stored as text
-  conditions: text("conditions"),   // JSON array stored as text
-  verified: boolean("verified").default(false).notNull(),
-  featured: boolean("featured").default(false).notNull(),
-  rating: varchar("rating", { length: 8 }),
-  reviews: int("reviews").default(0),
+  // Plan metadata
+  planTitle: varchar("planTitle", { length: 256 }).default("My Future Care Plan"),
+  lastReviewedAt: timestamp("lastReviewedAt"),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
 
-export type DirectoryListing = typeof directoryListings.$inferSelect;
-export type InsertDirectoryListing = typeof directoryListings.$inferInsert;
+export type FamilyProfile = typeof familyProfiles.$inferSelect;
+export type InsertFamilyProfile = typeof familyProfiles.$inferInsert;
+
+/**
+ * Readiness assessments — one per family profile, re-takeable.
+ */
+export const fcpAssessments = mysqlTable("fcp_assessments", {
+  id: int("id").autoincrement().primaryKey(),
+  familyProfileId: int("familyProfileId").notNull(),
+  userId: int("userId").notNull(),
+  status: mysqlEnum("status", ["in_progress", "completed"]).default("in_progress").notNull(),
+  // Readiness score 0-100
+  score: int("score"),
+  // Tier: immediate_attention | important_gaps | building_strong | well_developed
+  tier: mysqlEnum("tier", ["immediate_attention", "important_gaps", "building_strong", "well_developed"]),
+  // JSON blob of per-category scores
+  categoryScores: text("categoryScores"),
+  completedAt: timestamp("completedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type FcpAssessment = typeof fcpAssessments.$inferSelect;
+export type InsertFcpAssessment = typeof fcpAssessments.$inferInsert;
+
+/**
+ * Individual assessment answers (one row per question per assessment).
+ */
+export const fcpAssessmentAnswers = mysqlTable("fcp_assessment_answers", {
+  id: int("id").autoincrement().primaryKey(),
+  assessmentId: int("assessmentId").notNull(),
+  questionId: varchar("questionId", { length: 64 }).notNull(),
+  category: varchar("category", { length: 64 }).notNull(),
+  // answer: yes | no | partial | dont_know
+  answer: mysqlEnum("answer", ["yes", "no", "partial", "dont_know"]).notNull(),
+  notes: text("notes"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type FcpAssessmentAnswer = typeof fcpAssessmentAnswers.$inferSelect;
+export type InsertFcpAssessmentAnswer = typeof fcpAssessmentAnswers.$inferInsert;
+
+/**
+ * The Future Care Plan — one per family profile.
+ * Each section is stored as a JSON blob in fcp_plan_sections.
+ */
+export const fcpPlans = mysqlTable("fcp_plans", {
+  id: int("id").autoincrement().primaryKey(),
+  familyProfileId: int("familyProfileId").notNull().unique(),
+  userId: int("userId").notNull(),
+  // Overall completion 0-100
+  completionPct: int("completionPct").default(0).notNull(),
+  lastReviewedAt: timestamp("lastReviewedAt"),
+  nextReviewDue: timestamp("nextReviewDue"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type FcpPlan = typeof fcpPlans.$inferSelect;
+export type InsertFcpPlan = typeof fcpPlans.$inferInsert;
+
+/**
+ * Individual plan sections (identity, communication, daily_life, health,
+ * sensory_behavioural, legal, finances, housing).
+ */
+export const fcpPlanSections = mysqlTable("fcp_plan_sections", {
+  id: int("id").autoincrement().primaryKey(),
+  planId: int("planId").notNull(),
+  sectionKey: mysqlEnum("sectionKey", [
+    "identity", "communication", "daily_life", "health",
+    "sensory_behavioural", "legal", "finances", "housing"
+  ]).notNull(),
+  // JSON blob of all fields for this section
+  data: text("data").notNull().default("{}"),
+  // 0-100 completion for this section
+  completionPct: int("completionPct").default(0).notNull(),
+  lastEditedAt: timestamp("lastEditedAt").defaultNow(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type FcpPlanSection = typeof fcpPlanSections.$inferSelect;
+export type InsertFcpPlanSection = typeof fcpPlanSections.$inferInsert;
+
+/**
+ * Documents uploaded to a plan (photos, PDFs, videos, etc.).
+ */
+export const fcpDocuments = mysqlTable("fcp_documents", {
+  id: int("id").autoincrement().primaryKey(),
+  planId: int("planId").notNull(),
+  userId: int("userId").notNull(),
+  sectionKey: varchar("sectionKey", { length: 64 }),
+  filename: varchar("filename", { length: 512 }).notNull(),
+  fileKey: varchar("fileKey", { length: 512 }).notNull(),
+  fileUrl: varchar("fileUrl", { length: 1024 }).notNull(),
+  mimeType: varchar("mimeType", { length: 128 }),
+  fileSizeBytes: int("fileSizeBytes"),
+  description: text("description"),
+  reviewDate: timestamp("reviewDate"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type FcpDocument = typeof fcpDocuments.$inferSelect;
+export type InsertFcpDocument = typeof fcpDocuments.$inferInsert;
+
+/**
+ * Circle of Support — trusted people linked to a family plan.
+ */
+export const fcpTeamMembers = mysqlTable("fcp_team_members", {
+  id: int("id").autoincrement().primaryKey(),
+  planId: int("planId").notNull(),
+  // The user who owns the plan
+  ownerId: int("ownerId").notNull(),
+  // The invited person (null until they accept)
+  memberId: int("memberId"),
+  name: varchar("name", { length: 256 }).notNull(),
+  email: varchar("email", { length: 320 }).notNull(),
+  phone: varchar("phone", { length: 32 }),
+  relationship: varchar("relationship", { length: 128 }),
+  role: mysqlEnum("role", [
+    "emergency_contact", "future_guardian", "backup_guardian",
+    "daily_support", "sibling", "medical_coordinator",
+    "financial_contact", "housing_coordinator", "communication_supporter",
+    "advocate", "friend", "attorney", "financial_planner",
+    "case_manager", "navigator", "other"
+  ]).notNull(),
+  responsibilities: text("responsibilities"),
+  // JSON array of section keys this person can view
+  allowedSections: text("allowedSections").default("[]"),
+  // invitation status
+  inviteStatus: mysqlEnum("inviteStatus", ["pending", "accepted", "declined", "revoked"]).default("pending").notNull(),
+  inviteToken: varchar("inviteToken", { length: 128 }),
+  inviteTokenExpiry: timestamp("inviteTokenExpiry"),
+  acceptedAt: timestamp("acceptedAt"),
+  lastConfirmedAt: timestamp("lastConfirmedAt"),
+  notes: text("notes"),
+  isBackup: boolean("isBackup").default(false).notNull(),
+  backupForRole: varchar("backupForRole", { length: 64 }),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type FcpTeamMember = typeof fcpTeamMembers.$inferSelect;
+export type InsertFcpTeamMember = typeof fcpTeamMembers.$inferInsert;
+
+/**
+ * Navigator requests — families requesting human planning assistance.
+ */
+export const fcpNavigatorRequests = mysqlTable("fcp_navigator_requests", {
+  id: int("id").autoincrement().primaryKey(),
+  // Optional — may be submitted without an account
+  userId: int("userId"),
+  familyProfileId: int("familyProfileId"),
+  // Contact info
+  name: varchar("name", { length: 256 }).notNull(),
+  email: varchar("email", { length: 320 }).notNull(),
+  phone: varchar("phone", { length: 32 }),
+  preferredContact: mysqlEnum("preferredContact", ["email", "phone", "either"]).default("email").notNull(),
+  bestTime: varchar("bestTime", { length: 128 }),
+  location: varchar("location", { length: 256 }),
+  // Request details
+  helpType: mysqlEnum("helpType", [
+    "assessment", "plan_building", "legal", "financial",
+    "housing", "crisis", "general", "other"
+  ]).notNull(),
+  urgency: mysqlEnum("urgency", ["urgent", "soon", "planning_ahead"]).default("planning_ahead").notNull(),
+  accessibilityNeeds: text("accessibilityNeeds"),
+  languageNeeds: varchar("languageNeeds", { length: 128 }),
+  message: text("message"),
+  consentToContact: boolean("consentToContact").default(true).notNull(),
+  // Admin queue
+  status: mysqlEnum("status", [
+    "new", "contact_attempted", "appointment_scheduled",
+    "in_progress", "waiting_for_family", "referred", "completed", "closed"
+  ]).default("new").notNull(),
+  assignedTo: varchar("assignedTo", { length: 256 }),
+  adminNotes: text("adminNotes"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type FcpNavigatorRequest = typeof fcpNavigatorRequests.$inferSelect;
+export type InsertFcpNavigatorRequest = typeof fcpNavigatorRequests.$inferInsert;
+
+/**
+ * Sponsor inquiries for the Future Care Plan sponsorship program.
+ */
+export const fcpSponsorInquiries = mysqlTable("fcp_sponsor_inquiries", {
+  id: int("id").autoincrement().primaryKey(),
+  organizationName: varchar("organizationName", { length: 256 }).notNull(),
+  contactName: varchar("contactName", { length: 256 }).notNull(),
+  email: varchar("email", { length: 320 }).notNull(),
+  phone: varchar("phone", { length: 32 }),
+  website: varchar("website", { length: 512 }),
+  sponsorshipInterest: text("sponsorshipInterest"),
+  budget: mysqlEnum("budget", ["under_5k", "5k_25k", "25k_100k", "over_100k", "unknown"]),
+  status: mysqlEnum("status", ["new", "contacted", "in_discussion", "active", "closed"]).default("new").notNull(),
+  adminNotes: text("adminNotes"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type FcpSponsorInquiry = typeof fcpSponsorInquiries.$inferSelect;
+export type InsertFcpSponsorInquiry = typeof fcpSponsorInquiries.$inferInsert;

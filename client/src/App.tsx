@@ -32,6 +32,11 @@ import AdminBlogPage from "./pages/AdminBlog";
 import ClaimListingPage from "./pages/ClaimListing";
 import MyListingPage from "./pages/MyListing";
 import EventsPage from "./pages/Events";
+import FutureCarePage from "./pages/FutureCare";
+import FutureCareAssessmentPage from "./pages/FutureCareAssessment";
+import FutureCareStartPage from "./pages/FutureCareStart";
+import FutureCareCirclePage from "./pages/FutureCareCircle";
+import FutureCareNavigatorPage from "./pages/FutureCareNavigator";
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
@@ -62,6 +67,11 @@ function Router() {
       <Route path="/claim-listing/:id" component={ClaimListingPage} />
       <Route path="/my-listing" component={MyListingPage} />
       <Route path="/events" component={EventsPage} />
+      <Route path="/future-care-plan" component={FutureCarePage} />
+      <Route path="/future-care-plan/assessment" component={FutureCareAssessmentPage} />
+      <Route path="/future-care-plan/start" component={FutureCareStartPage} />
+      <Route path="/future-care-plan/circle" component={FutureCareCirclePage} />
+      <Route path="/future-care-plan/navigator" component={FutureCareNavigatorPage} />
       <Route path="/conditions/:slug" component={ConditionDetailPage} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />

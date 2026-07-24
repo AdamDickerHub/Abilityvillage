@@ -243,47 +243,22 @@
 - [x] Wire CascadingNav into Directory.tsx replacing the separate GeoFilter panel
 - [x] TypeScript: 0 errors confirmed
 
-## Sprint: Real Listing Data Import from specialneeds.help (Jul 2026)
-
-- [x] Connect to specialneeds.help Supabase database (uanpmtjijsizekvdawhj.supabase.co)
-- [x] Export 28,971 professionals + 10,533 organizations = 39,504 total USA listings
-- [x] Transform to AbilityHub Listing format with state/city/category mapping
-- [x] Write 20 JSON chunk files (listingsChunk7.json - listingsChunk26.json, 2000 rows each)
-- [x] Write thin TypeScript wrappers for each JSON chunk to bypass TS2590 union complexity limit
-- [x] Add resolveJsonModule to tsconfig.json to allow JSON imports
-- [x] Update listings.ts to import all 26 chunks (6 existing + 20 new USA chunks)
-- [x] Update Home.tsx stats: 39,500+ Professionals, 10,500+ Organizations
-- [x] TypeScript check: 0 errors
-- [ ] Migrate listings to MySQL database for production performance (currently static JSON bundles, 23MB)
-
-## Sprint: Migrate Listings to MySQL Database (Jul 2026)
-
-- [ ] Add listings table to drizzle/schema.ts (id, name, type, category, region, country, state, city, phone, website, description, services, specialties, insurance, languages, address, verified, featured, rating, reviews, sourceId)
-- [ ] Run pnpm db:push to create the table
-- [ ] Write seed script (seed-listings.mjs) to insert all 41,316 listings from JSON chunks + existing static data
-- [ ] Run seed script and verify row count in database
-- [ ] Add tRPC procedures: listings.search (paginated, filter by region/country/state/category/keyword), listings.getById
-- [ ] Update Directory.tsx: switch from static listings array to trpc.listings.search.useInfiniteQuery with pagination
-- [ ] Update ConditionDetail.tsx: switch related professionals to API call
-- [ ] Remove static JSON chunk files (listingsChunk7.json - listingsChunk26.json) to reduce bundle size
-- [ ] Keep listingsChunk1-6.ts as fallback for non-USA regions until those are also seeded
-- [ ] TypeScript check: 0 errors
-
-## Sprint: Dentistry Section & DB Migration
-- [ ] Build full Dentistry page: hero, sensory-friendly section, sedation dentistry, condition-specific guides (autism, Down syndrome, cerebral palsy, anxiety), find-a-dentist tool linked to directory, tips for caregivers, FAQ
-- [ ] Link "Find a Dentist" CTA to /directory?region=usa&category=Dentistry
-- [ ] Add tRPC listings.search procedure (paginated, filter by region/country/state/category/keyword)
-- [ ] Switch Directory.tsx from static JSON to trpc.listings.search with server-side pagination
-- [ ] Remove static JSON chunk files (listingsChunk7.json - listingsChunk26.json) to reduce bundle size
-
-## Sprint: Country Breakdown Map (Jul 2026)
-- [ ] Add tRPC listings.getCountryCounts procedure returning {country, region, count}[]
-- [ ] Update WorldMap.tsx: fetch live counts, show count on hover tooltip, colour intensity by count
-- [ ] Add sortable country breakdown panel below the map (rank, flag, country, region, count, link)
-
-## Current Sprint
-- [x] Fix Amazon product images in Technology page to use real product photos (replace broken/generic URLs)
-- [x] Build comprehensive Events & Conferences page with all 18 events from specialneeds.help (8 upcoming + 10 past), with improved design: filter by category/type, upcoming vs past tabs, event cards with tags/badges, conference tips section, suggest-an-event CTA
-
-## Sprint: Eliminate Placeholder Pages (Jul 2026)
-- [x] Replace Resources.tsx skeleton placeholders with comprehensive real content (6 sections: Guides & Playbooks, Financial Benefits, Legal Resources, Spelling Communication, Support Groups, Printable Resources)
+## Future Care Plan MVP (Phase 1)
+- [x] Extend DB schema: family_profiles, supported_individuals, assessments, assessment_answers, care_plans, care_plan_sections, care_team_members, team_invitations, navigator_requests, fcp_documents
+- [x] Extend user roles to include: parent, self_advocate, support_circle, navigator, professional, org_admin, sponsor
+- [x] Run DB migration with pnpm db:push
+- [x] Build tRPC router: fcp.createFamily, fcp.getFamily, fcp.saveAssessment, fcp.getAssessmentResults
+- [x] Build tRPC router: fcp.savePlanSection, fcp.getPlan, fcp.inviteTeamMember, fcp.acceptInvitation
+- [x] Build tRPC router: fcp.getGapAnalysis, fcp.getDirectoryMatches, fcp.submitNavigatorRequest
+- [x] Build public landing page at /future-care-plan with hero, how-it-works, what's included, FAQ, sponsor section
+- [x] Build readiness assessment flow: 20 questions across 10 categories, progress bar, autosave, I-don't-know option
+- [x] Build assessment results page: readiness score (4 tiers), per-category breakdown, gap cards with next actions
+- [x] Build Future Care Plan builder: 8 sections (Identity, Communication, Daily Life, Health, Sensory/Behavioural, Legal, Finances, Housing)
+- [x] Build Circle of Support page: add/invite team members, assign roles, set section permissions
+- [x] Build Gap Analysis dashboard: visual completion tracker per category, missing roles, actionable checklist (included in assessment results)
+- [ ] Build Directory Matching: pull from existing listings filtered by location + service type + assessment gaps
+- [ ] Build PDF plan generation: section-selectable, server-side rendering, download + print
+- [x] Build Navigator Request form with admin queue (statuses: New, In Progress, Completed, etc.)
+- [x] Add Future Care Plan to Header nav (main nav item + mobile nav)
+- [x] Add legal disclaimer notices throughout the FCP section
+- [x] Wire all routes in App.tsx

@@ -10,26 +10,6 @@ import { listingsChunk3 } from './listingsChunk3';
 import { listingsChunk4 } from './listingsChunk4';
 import { listingsChunk5 } from './listingsChunk5';
 import { listingsChunk6 } from './listingsChunk6';
-import { listingsChunk7 } from './listingsChunk7';
-import { listingsChunk8 } from './listingsChunk8';
-import { listingsChunk9 } from './listingsChunk9';
-import { listingsChunk10 } from './listingsChunk10';
-import { listingsChunk11 } from './listingsChunk11';
-import { listingsChunk12 } from './listingsChunk12';
-import { listingsChunk13 } from './listingsChunk13';
-import { listingsChunk14 } from './listingsChunk14';
-import { listingsChunk15 } from './listingsChunk15';
-import { listingsChunk16 } from './listingsChunk16';
-import { listingsChunk17 } from './listingsChunk17';
-import { listingsChunk18 } from './listingsChunk18';
-import { listingsChunk19 } from './listingsChunk19';
-import { listingsChunk20 } from './listingsChunk20';
-import { listingsChunk21 } from './listingsChunk21';
-import { listingsChunk22 } from './listingsChunk22';
-import { listingsChunk23 } from './listingsChunk23';
-import { listingsChunk24 } from './listingsChunk24';
-import { listingsChunk25 } from './listingsChunk25';
-import { listingsChunk26 } from './listingsChunk26';
 import type { Listing } from './listingTypes';
 
 export const listings: Listing[] = [
@@ -39,26 +19,6 @@ export const listings: Listing[] = [
   ...listingsChunk4,
   ...listingsChunk5,
   ...listingsChunk6,
-  ...listingsChunk7,
-  ...listingsChunk8,
-  ...listingsChunk9,
-  ...listingsChunk10,
-  ...listingsChunk11,
-  ...listingsChunk12,
-  ...listingsChunk13,
-  ...listingsChunk14,
-  ...listingsChunk15,
-  ...listingsChunk16,
-  ...listingsChunk17,
-  ...listingsChunk18,
-  ...listingsChunk19,
-  ...listingsChunk20,
-  ...listingsChunk21,
-  ...listingsChunk22,
-  ...listingsChunk23,
-  ...listingsChunk24,
-  ...listingsChunk25,
-  ...listingsChunk26,
 ];
 
 export const CATEGORIES = [
