@@ -13,12 +13,210 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { startLogin } from "@/const";
 import {
   HeartHandshake, CheckCircle, ChevronLeft, Loader2,
-  Phone, Mail, Clock, Shield, Users, Star,
+  Clock, Shield, Users, Star, Search,
+  ClipboardCheck, UserCheck, CalendarCheck, PlayCircle, PartyPopper,
 } from "lucide-react";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// NAVIGATOR STATUS TIMELINE
+// ─────────────────────────────────────────────────────────────────────────────
+
+const TIMELINE_STEPS = [
+  {
+    key: "new",
+    label: "Request Submitted",
+    desc: "Your request has been received and is in our queue.",
+    icon: ClipboardCheck,
+    color: "oklch(0.48 0.12 192)",
+  },
+  {
+    key: "contact_attempted",
+    label: "Contact Attempted",
+    desc: "A Navigator has reached out via your preferred contact method.",
+    icon: UserCheck,
+    color: "oklch(0.55 0.15 260)",
+  },
+  {
+    key: "appointment_scheduled",
+    label: "Appointment Scheduled",
+    desc: "Your first session with a Navigator is booked.",
+    icon: CalendarCheck,
+    color: "oklch(0.72 0.15 55)",
+  },
+  {
+    key: "in_progress",
+    label: "In Progress",
+    desc: "You are actively working with your Navigator on your plan.",
+    icon: PlayCircle,
+    color: "oklch(0.60 0.18 145)",
+  },
+  {
+    key: "completed",
+    label: "Completed",
+    desc: "Your Navigator sessions are complete. Your plan is ready.",
+    icon: PartyPopper,
+    color: "oklch(0.55 0.18 30)",
+  },
+];
+
+// Map all 8 DB statuses to a timeline step index (0–4)
+const STATUS_TO_STEP: Record<string, number> = {
+  new: 0,
+  contact_attempted: 1,
+  appointment_scheduled: 2,
+  in_progress: 3,
+  waiting_for_family: 3,
+  referred: 3,
+  completed: 4,
+  closed: 4,
+};
+
+function NavigatorTimeline({ currentStatus = "new", requestId }: { currentStatus?: string; requestId?: number }) {
+  const currentStep = STATUS_TO_STEP[currentStatus] ?? 0;
+
+  return (
+    <div className="mt-8 p-6 rounded-2xl border border-gray-100 bg-white shadow-sm">
+      <div className="flex items-center justify-between mb-6">
+        <div>
+          <h3 className="font-bold text-sm" style={{ color: "oklch(0.22 0.06 240)", fontFamily: "'Playfair Display', serif" }}>
+            Your Request Journey
+          </h3>
+          {requestId && (
+            <p className="text-xs text-gray-400 mt-0.5">Request ID: <span className="font-mono font-semibold text-gray-600">#{requestId}</span></p>
+          )}
+        </div>
+        <a
+          href="/future-care-plan/track"
+          className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg border transition-colors hover:bg-gray-50"
+          style={{ color: "oklch(0.48 0.12 192)", borderColor: "oklch(0.48 0.12 192 / 0.3)" }}
+        >
+          <Search className="h-3 w-3" /> Track anytime
+        </a>
+      </div>
+
+      {/* Desktop: horizontal stepper */}
+      <div className="hidden sm:block">
+        <div className="relative">
+          {/* Connector line */}
+          <div className="absolute top-5 left-5 right-5 h-0.5 bg-gray-100" />
+          <div
+            className="absolute top-5 left-5 h-0.5 transition-all duration-700 ease-out"
+            style={{
+              width: currentStep === 0 ? "0%" : `${(currentStep / (TIMELINE_STEPS.length - 1)) * 100}%`,
+              backgroundColor: TIMELINE_STEPS[currentStep].color,
+            }}
+          />
+          {/* Steps */}
+          <div className="relative flex justify-between">
+            {TIMELINE_STEPS.map((step, idx) => {
+              const Icon = step.icon;
+              const done = idx < currentStep;
+              const active = idx === currentStep;
+              const future = idx > currentStep;
+              return (
+                <div key={step.key} className="flex flex-col items-center" style={{ width: `${100 / TIMELINE_STEPS.length}%` }}>
+                  {/* Circle */}
+                  <div
+                    className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-300 z-10"
+                    style={{
+                      backgroundColor: done ? step.color : active ? step.color : "oklch(0.95 0.01 240)",
+                      boxShadow: active ? `0 0 0 4px ${step.color}30` : "none",
+                      border: future ? "2px solid oklch(0.88 0.01 240)" : "none",
+                    }}
+                  >
+                    {done ? (
+                      <CheckCircle className="h-5 w-5 text-white" />
+                    ) : (
+                      <Icon className="h-5 w-5" style={{ color: active ? "white" : "oklch(0.65 0.03 240)" }} />
+                    )}
+                  </div>
+                  {/* Label */}
+                  <div className="mt-3 text-center px-1">
+                    <p
+                      className="text-xs font-semibold leading-tight"
+                      style={{ color: future ? "oklch(0.70 0.03 240)" : active ? step.color : "oklch(0.40 0.05 240)" }}
+                    >
+                      {step.label}
+                    </p>
+                    {active && (
+                      <p className="text-xs text-gray-400 mt-0.5 leading-tight">{step.desc}</p>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile: vertical stepper */}
+      <div className="sm:hidden space-y-0">
+        {TIMELINE_STEPS.map((step, idx) => {
+          const Icon = step.icon;
+          const done = idx < currentStep;
+          const active = idx === currentStep;
+          const future = idx > currentStep;
+          const isLast = idx === TIMELINE_STEPS.length - 1;
+          return (
+            <div key={step.key} className="flex gap-3">
+              {/* Left: circle + connector */}
+              <div className="flex flex-col items-center">
+                <div
+                  className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-300"
+                  style={{
+                    backgroundColor: done ? step.color : active ? step.color : "oklch(0.95 0.01 240)",
+                    boxShadow: active ? `0 0 0 3px ${step.color}30` : "none",
+                    border: future ? "2px solid oklch(0.88 0.01 240)" : "none",
+                  }}
+                >
+                  {done ? (
+                    <CheckCircle className="h-4 w-4 text-white" />
+                  ) : (
+                    <Icon className="h-4 w-4" style={{ color: active ? "white" : "oklch(0.65 0.03 240)" }} />
+                  )}
+                </div>
+                {!isLast && (
+                  <div
+                    className="w-0.5 flex-1 mt-1 mb-1 min-h-[20px]"
+                    style={{ backgroundColor: done ? step.color : "oklch(0.90 0.01 240)" }}
+                  />
+                )}
+              </div>
+              {/* Right: text */}
+              <div className="pb-4">
+                <p
+                  className="text-xs font-semibold"
+                  style={{ color: future ? "oklch(0.70 0.03 240)" : active ? step.color : "oklch(0.40 0.05 240)" }}
+                >
+                  {step.label}
+                </p>
+                {active && (
+                  <p className="text-xs text-gray-400 mt-0.5">{step.desc}</p>
+                )}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Next step callout */}
+      {currentStep < TIMELINE_STEPS.length - 1 && (
+        <div
+          className="mt-5 p-3 rounded-xl text-xs"
+          style={{ backgroundColor: `${TIMELINE_STEPS[currentStep + 1].color}10`, border: `1px solid ${TIMELINE_STEPS[currentStep + 1].color}30` }}
+        >
+          <span className="font-semibold" style={{ color: TIMELINE_STEPS[currentStep + 1].color }}>Next: </span>
+          <span className="text-gray-600">{TIMELINE_STEPS[currentStep + 1].desc}</span>
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function FutureCareNavigator() {
   const { isAuthenticated, user } = useAuth();
   const [submitted, setSubmitted] = useState(false);
+  const [submittedRequestId, setSubmittedRequestId] = useState<number | undefined>();
 
   const [form, setForm] = useState({
     name: "",
@@ -33,7 +231,10 @@ export default function FutureCareNavigator() {
   });
 
   const requestNavigator = trpc.fcp.submitNavigatorRequest.useMutation({
-    onSuccess: () => setSubmitted(true),
+    onSuccess: (data) => {
+      setSubmittedRequestId(data.requestId);
+      setSubmitted(true);
+    },
   });
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -56,23 +257,47 @@ export default function FutureCareNavigator() {
     return (
       <div className="min-h-screen flex flex-col bg-white">
         <Header />
-        <main className="flex-1 pt-[88px] flex items-center justify-center">
-          <div className="text-center max-w-md px-4">
-            <div className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6" style={{ backgroundColor: "oklch(0.96 0.03 145)" }}>
-              <CheckCircle className="h-10 w-10" style={{ color: "oklch(0.48 0.15 145)" }} />
+        <main className="flex-1 pt-[88px]">
+          <div className="container max-w-2xl py-12">
+            {/* Success header */}
+            <div className="text-center mb-2">
+              <div className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-5" style={{ backgroundColor: "oklch(0.96 0.03 145)" }}>
+                <CheckCircle className="h-10 w-10" style={{ color: "oklch(0.48 0.15 145)" }} />
+              </div>
+              <h2 className="text-2xl font-bold mb-2" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
+                Request Received!
+              </h2>
+              <p className="text-gray-600 text-sm mb-1">Thank you. A Navigator will be in touch within 3–5 business days.</p>
+              <p className="text-xs text-gray-400">
+                We'll reach out via {form.preferredContact === "email" ? "email" : form.preferredContact === "phone" ? "phone" : "email or phone"} to {form.email || form.phone}.
+              </p>
+              {submittedRequestId && (
+                <div className="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium" style={{ backgroundColor: "oklch(0.96 0.03 192)", color: "oklch(0.48 0.12 192)" }}>
+                  <ClipboardCheck className="h-4 w-4" />
+                  Save your Request ID: <span className="font-mono font-bold">#{submittedRequestId}</span>
+                </div>
+              )}
             </div>
-            <h2 className="text-2xl font-bold mb-3" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
-              Request Received
-            </h2>
-            <p className="text-gray-600 mb-2">Thank you. A member of our Navigator team will be in touch within 3–5 business days.</p>
-                  <p className="text-sm text-gray-400 mb-8">We'll reach out via {form.preferredContact === "email" ? "email" : form.preferredContact === "phone" ? "phone" : "email or phone"} to {form.email || form.phone}.</p>
-            <div className="flex flex-col gap-3">
-              <Link href="/future-care-plan/start" className="px-6 py-3 rounded-xl text-white font-semibold text-sm text-center transition-all hover:-translate-y-0.5" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
+
+            {/* Live timeline showing current status */}
+            <NavigatorTimeline currentStatus="new" requestId={submittedRequestId} />
+
+            {/* Actions */}
+            <div className="flex flex-col sm:flex-row gap-3 mt-6">
+              <Link
+                href="/future-care-plan/start"
+                className="flex-1 px-6 py-3 rounded-xl text-white font-semibold text-sm text-center transition-all hover:-translate-y-0.5"
+                style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
+              >
                 Continue Building Your Plan
               </Link>
-              <Link href="/future-care-plan" className="px-6 py-3 rounded-xl border border-gray-200 text-sm font-medium text-center hover:bg-gray-50 transition-colors" style={{ color: "oklch(0.22 0.06 240)" }}>
-                Back to Future Care Plan
-              </Link>
+              <a
+                href={`/future-care-plan/track${submittedRequestId ? `?id=${submittedRequestId}` : ""}`}
+                className="flex-1 px-6 py-3 rounded-xl border border-gray-200 text-sm font-medium text-center hover:bg-gray-50 transition-colors flex items-center justify-center gap-2"
+                style={{ color: "oklch(0.22 0.06 240)" }}
+              >
+                <Search className="h-4 w-4" /> Track Request Status
+              </a>
             </div>
           </div>
         </main>

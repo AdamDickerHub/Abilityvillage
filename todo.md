@@ -269,3 +269,18 @@
 - [x] Email notification to owner when Navigator request is submitted
 - [ ] Email notification to family when Navigator request status changes (In Progress / Completed) — requires email sending capability
 - [x] Extend directory matching to be condition-aware: filter listings by supported individual's primary condition from family profile
+
+## Sprint: Navigator Timeline & Status Tracker (Jul 2026)
+- [ ] Add visual progress timeline to FutureCareNavigator.tsx — 5-step timeline (Submitted → Under Review → Matched → In Progress → Completed) with current status highlighted, animated connector lines, next-steps callout
+- [ ] Build tRPC procedure fcp.getNavigatorRequestByCode — public lookup by request ID/code, returns status + timestamps + notes (no auth required)
+- [ ] Build FutureCareTracker.tsx — public status tracking page at /future-care-plan/track with request ID input, results card showing timeline, status badge, last-updated, admin notes
+- [ ] Wire /future-care-plan/track route in App.tsx
+- [ ] Add "Track Your Request" link on FutureCareNavigator success state and in FCP nav
+- [ ] Mark "Email notification to family when Navigator request status changes" as superseded by status tracker
+
+## Sprint: Cascading Location Selector in Top Bar
+- [x] Build location data (regions → sub-regions → counties/states/provinces)
+- [x] Build LocationSelector component with cascading dropdowns
+- [x] Integrate into Header.tsx top announcement bar replacing simple Global dropdown (CountrySelector.tsx rewritten)
+- [x] Persist selection in localStorage and LocationContext
+- [ ] Wire selected location to Directory search pre-filter (future enhancement)

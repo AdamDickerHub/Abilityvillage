@@ -653,4 +653,36 @@ export const fcpRouter = router({
         hasFinancialPlan: (sectionMap.finances ?? 0) > 30,
       };
     }),
+
+  // ── Public Navigator Request Status Lookup ───────────────────────────────
+  // No auth required — families look up their request by ID.
+  // We return only safe, non-sensitive fields (no email/phone).
+
+  getNavigatorRequestStatus: publicProcedure
+    .input(z.object({ requestId: z.number().int().positive() }))
+    .query(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
+
+      const [request] = await db
+        .select({
+          id: fcpNavigatorRequests.id,
+          status: fcpNavigatorRequests.status,
+          helpType: fcpNavigatorRequests.helpType,
+          urgency: fcpNavigatorRequests.urgency,
+          location: fcpNavigatorRequests.location,
+          assignedTo: fcpNavigatorRequests.assignedTo,
+          adminNotes: fcpNavigatorRequests.adminNotes,
+          createdAt: fcpNavigatorRequests.createdAt,
+          updatedAt: fcpNavigatorRequests.updatedAt,
+        })
+        .from(fcpNavigatorRequests)
+        .where(eq(fcpNavigatorRequests.id, input.requestId));
+
+      if (!request) {
+        throw new TRPCError({ code: "NOT_FOUND", message: "Request not found. Please check your Request ID." });
+      }
+
+      return request;
+    }),
 });
