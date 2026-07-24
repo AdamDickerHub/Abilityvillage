@@ -7,6 +7,7 @@
 import { z } from "zod";
 import { protectedProcedure, publicProcedure, router } from "../_core/trpc";
 import { getDb } from "../db";
+import { notifyOwner } from "../_core/notification";
 import {
   familyProfiles,
   fcpAssessments,
@@ -139,6 +140,8 @@ export const fcpRouter = router({
       country: z.string().optional(),
       stateProvince: z.string().optional(),
       city: z.string().optional(),
+      primaryCondition: z.string().optional(),
+      additionalConditions: z.string().optional(), // JSON array string
       planTitle: z.string().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -167,6 +170,8 @@ export const fcpRouter = router({
       country: z.string().optional(),
       stateProvince: z.string().optional(),
       city: z.string().optional(),
+      primaryCondition: z.string().optional(),
+      additionalConditions: z.string().optional(), // JSON array string
       planTitle: z.string().optional(),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -536,7 +541,30 @@ export const fcpRouter = router({
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
       const [result] = await db.insert(fcpNavigatorRequests).values(input);
-      return { requestId: (result as any).insertId as number };
+      const requestId = (result as any).insertId as number;
+
+      // Notify owner of new navigator request
+      const urgencyLabel = input.urgency === "urgent" ? "🚨 URGENT" : input.urgency === "soon" ? "⚡ Soon" : "📅 Planning Ahead";
+      const helpTypeLabel = input.helpType.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+      await notifyOwner({
+        title: `New Navigator Request — ${urgencyLabel}`,
+        content: [
+          `Name: ${input.name}`,
+          `Email: ${input.email}`,
+          input.phone ? `Phone: ${input.phone}` : null,
+          `Help needed: ${helpTypeLabel}`,
+          `Urgency: ${urgencyLabel}`,
+          input.location ? `Location: ${input.location}` : null,
+          input.preferredContact ? `Preferred contact: ${input.preferredContact}` : null,
+          input.bestTime ? `Best time: ${input.bestTime}` : null,
+          input.message ? `\nMessage:\n${input.message}` : null,
+          input.accessibilityNeeds ? `Accessibility needs: ${input.accessibilityNeeds}` : null,
+          input.languageNeeds ? `Language needs: ${input.languageNeeds}` : null,
+          `\nRequest ID: #${requestId}`,
+        ].filter(Boolean).join("\n"),
+      }).catch(() => { /* non-blocking — don't fail the request if notification fails */ });
+
+      return { requestId };
     }),
 
   // ── Sponsor Inquiries ────────────────────────────────────────────────────

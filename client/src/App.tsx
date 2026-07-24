@@ -37,6 +37,7 @@ import FutureCareAssessmentPage from "./pages/FutureCareAssessment";
 import FutureCareStartPage from "./pages/FutureCareStart";
 import FutureCareCirclePage from "./pages/FutureCareCircle";
 import FutureCareNavigatorPage from "./pages/FutureCareNavigator";
+import FutureCareDashboardPage from "./pages/FutureCareDashboard";
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
@@ -72,6 +73,7 @@ function Router() {
       <Route path="/future-care-plan/start" component={FutureCareStartPage} />
       <Route path="/future-care-plan/circle" component={FutureCareCirclePage} />
       <Route path="/future-care-plan/navigator" component={FutureCareNavigatorPage} />
+      <Route path="/future-care-plan/dashboard" component={FutureCareDashboardPage} />
       <Route path="/conditions/:slug" component={ConditionDetailPage} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />

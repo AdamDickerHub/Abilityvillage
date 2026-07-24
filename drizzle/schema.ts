@@ -182,6 +182,9 @@ export const familyProfiles = mysqlTable("family_profiles", {
   country: varchar("country", { length: 64 }),
   stateProvince: varchar("stateProvince", { length: 128 }),
   city: varchar("city", { length: 128 }),
+  // Condition info for condition-aware directory matching
+  primaryCondition: varchar("primaryCondition", { length: 128 }),
+  additionalConditions: text("additionalConditions"), // JSON array of strings
   // Plan metadata
   planTitle: varchar("planTitle", { length: 256 }).default("My Future Care Plan"),
   lastReviewedAt: timestamp("lastReviewedAt"),

@@ -262,3 +262,10 @@
 - [x] Add Future Care Plan to Header nav (main nav item + mobile nav)
 - [x] Add legal disclaimer notices throughout the FCP section
 - [x] Wire all routes in App.tsx
+
+## Sprint: FCP Next Steps (Jul 2026)
+- [x] Build My Plans dashboard at /future-care-plan/dashboard — logged-in landing page showing all family profiles, each plan's completion %, last-updated date, quick-access buttons to each section
+- [x] Redirect logged-in users from /future-care-plan to /future-care-plan/dashboard (dashboard handles auth redirect)
+- [x] Email notification to owner when Navigator request is submitted
+- [ ] Email notification to family when Navigator request status changes (In Progress / Completed) — requires email sending capability
+- [x] Extend directory matching to be condition-aware: filter listings by supported individual's primary condition from family profile

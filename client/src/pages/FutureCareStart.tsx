@@ -511,7 +511,7 @@ export default function FutureCareStart() {
           </div>
 
           {/* Directory Matching */}
-          <DirectoryMatchingSection planData={planData} />
+          <DirectoryMatchingSection planData={planData} profile={currentProfile} />
 
           {/* Bottom actions */}
           <div className="flex flex-col sm:flex-row gap-3 mt-8">
@@ -559,7 +559,31 @@ const SECTION_TO_CATEGORIES: Record<string, string[]> = {
   identity: ["Autism Support", "Mental Health", "Disability Services"],
 };
 
-function DirectoryMatchingSection({ planData }: { planData: any }) {
+// Condition → listing categories/specialties mapping for condition-aware matching
+const CONDITION_TO_CATEGORIES: Record<string, string[]> = {
+  "Autism Spectrum Disorder": ["Autism Support", "Speech Therapy", "Behavioral Therapy", "Occupational Therapy"],
+  "ADHD": ["Behavioral Therapy", "Mental Health", "Education Support"],
+  "Down Syndrome": ["Early Intervention", "Speech Therapy", "Occupational Therapy", "Disability Services"],
+  "Cerebral Palsy": ["Physical Therapy", "Occupational Therapy", "Speech Therapy", "Assistive Technology"],
+  "Dyslexia": ["Education Support", "Speech Therapy"],
+  "Epilepsy": ["Neurology", "Disability Services", "Mental Health"],
+  "Fragile X Syndrome": ["Behavioral Therapy", "Speech Therapy", "Occupational Therapy"],
+  "Hearing Loss": ["Audiology", "Speech Therapy", "Assistive Technology"],
+  "Intellectual Disability": ["Disability Services", "Early Intervention", "Behavioral Therapy", "Caregiver Support"],
+  "Muscular Dystrophy": ["Physical Therapy", "Assistive Technology", "Disability Services"],
+  "Rett Syndrome": ["Occupational Therapy", "Speech Therapy", "Physical Therapy"],
+  "Spina Bifida": ["Physical Therapy", "Occupational Therapy", "Disability Services"],
+  "Traumatic Brain Injury": ["Physical Therapy", "Occupational Therapy", "Mental Health", "Speech Therapy"],
+  "Visual Impairment": ["Assistive Technology", "Disability Services", "Orientation & Mobility"],
+  "Anxiety Disorder": ["Mental Health", "Behavioral Therapy"],
+  "Bipolar Disorder": ["Mental Health", "Behavioral Therapy"],
+  "OCD": ["Mental Health", "Behavioral Therapy"],
+  "PTSD": ["Mental Health", "Behavioral Therapy"],
+  "Multiple Sclerosis": ["Physical Therapy", "Occupational Therapy", "Disability Services"],
+  "Tourette Syndrome": ["Behavioral Therapy", "Mental Health"],
+};
+
+function DirectoryMatchingSection({ planData, profile }: { planData: any; profile?: any }) {
   const [showAll, setShowAll] = useState(false);
 
   // Find sections with low completion — these are the gaps
@@ -572,20 +596,55 @@ function DirectoryMatchingSection({ planData }: { planData: any }) {
   // If no gaps yet, suggest based on all sections
   const targetSections = gapSections.length > 0 ? gapSections : Object.keys(SECTION_TO_CATEGORIES);
 
-  // Collect relevant categories
+  // Collect relevant categories from plan gaps
   const relevantCategories = new Set<string>();
   targetSections.forEach((sec) => {
     (SECTION_TO_CATEGORIES[sec] ?? []).forEach((cat) => relevantCategories.add(cat));
   });
 
-  // Filter listings by relevant categories, prefer featured/verified, limit to 6
+  // Add condition-specific categories if a primary condition is set on the profile
+  const primaryCondition = profile?.primaryCondition;
+  const conditionCategories = primaryCondition ? (CONDITION_TO_CATEGORIES[primaryCondition] ?? []) : [];
+  conditionCategories.forEach((cat) => relevantCategories.add(cat));
+
+  // Also consider additional conditions stored as JSON array
+  if (profile?.additionalConditions) {
+    try {
+      const additionals: string[] = JSON.parse(profile.additionalConditions);
+      additionals.forEach((cond) => {
+        (CONDITION_TO_CATEGORIES[cond] ?? []).forEach((cat) => relevantCategories.add(cat));
+      });
+    } catch { /* ignore parse errors */ }
+  }
+
+  // Location-aware: prefer listings in same country/state
+  const profileCountry = profile?.country?.toLowerCase();
+  const profileState = profile?.stateProvince?.toLowerCase();
+
+  // Filter listings by relevant categories, score by condition match + location + featured/verified
   const allMatched = listings
     .filter((l) => relevantCategories.has(l.category))
-    .sort((a, b) => {
-      const scoreA = (a.featured ? 3 : 0) + (a.verified ? 2 : 0) + (a.rating ?? 0);
-      const scoreB = (b.featured ? 3 : 0) + (b.verified ? 2 : 0) + (b.rating ?? 0);
-      return scoreB - scoreA;
-    });
+    .map((l) => {
+      let score = 0;
+      // Featured/verified boost
+      if (l.featured) score += 3;
+      if (l.verified) score += 2;
+      score += (l.rating ?? 0);
+      // Condition-specific boost: if this listing's conditions field mentions the primary condition
+      if (primaryCondition && l.conditions) {
+        const condLower = primaryCondition.toLowerCase();
+        const conditionsStr = Array.isArray(l.conditions) ? l.conditions.join(" ") : String(l.conditions);
+        if (conditionsStr.toLowerCase().includes(condLower)) score += 5;
+      }
+      // Location boost
+      if (profileCountry && l.country?.toLowerCase().includes(profileCountry)) score += 2;
+      if (profileState && l.state?.toLowerCase().includes(profileState)) score += 3;
+      if (profile?.city && l.city?.toLowerCase().includes(profile.city.toLowerCase())) score += 4;
+      return { listing: l, score };
+    })
+    .sort((a, b) => b.score - a.score)
+    .map((x) => x.listing);
+
   const matched = allMatched.slice(0, showAll ? 12 : 6);
 
   if (matched.length === 0) return null;
