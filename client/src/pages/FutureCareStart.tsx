@@ -16,7 +16,10 @@ import {
   Star, MessageCircle, ClipboardList, Stethoscope, Brain,
   Scale, DollarSign, Home, ChevronRight, CheckCircle,
   Loader2, ArrowLeft, Save, Users, BarChart3, FileText,
+  Search, MapPin, Phone, Globe, Printer,
 } from "lucide-react";
+import { listings } from "@/data/listings";
+import type { Listing } from "@/data/listings";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // SECTION CONFIG
@@ -507,6 +510,9 @@ export default function FutureCareStart() {
             })}
           </div>
 
+          {/* Directory Matching */}
+          <DirectoryMatchingSection planData={planData} />
+
           {/* Bottom actions */}
           <div className="flex flex-col sm:flex-row gap-3 mt-8">
             <Link
@@ -523,10 +529,142 @@ export default function FutureCareStart() {
             >
               Back to Future Care Plan home
             </Link>
+            <button
+              onClick={() => window.print()}
+              className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-white font-semibold text-sm transition-all duration-200 hover:-translate-y-0.5 shadow-sm no-print"
+              style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
+            >
+              <Printer className="h-4 w-4" /> Print / Save as PDF
+            </button>
           </div>
         </div>
       </main>
       <Footer />
+    </div>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// DIRECTORY MATCHING COMPONENT
+// ─────────────────────────────────────────────────────────────────────────────
+
+const SECTION_TO_CATEGORIES: Record<string, string[]> = {
+  communication: ["Speech Therapy", "Autism Support", "Assistive Technology"],
+  health: ["Physical Therapy", "Occupational Therapy", "Behavioral Therapy", "Mental Health"],
+  sensory_behavioural: ["Occupational Therapy", "Behavioral Therapy", "Autism Support"],
+  legal: ["Legal Advocate", "Disability Services"],
+  finances: ["Disability Services", "Caregiver Support"],
+  housing: ["Disability Services", "Caregiver Support"],
+  daily_life: ["Caregiver Support", "Early Intervention"],
+  identity: ["Autism Support", "Mental Health", "Disability Services"],
+};
+
+function DirectoryMatchingSection({ planData }: { planData: any }) {
+  const [showAll, setShowAll] = useState(false);
+
+  // Find sections with low completion — these are the gaps
+  const gapSections: string[] = planData?.sections
+    ? planData.sections
+        .filter((s: any) => (s.completionPct ?? 0) < 30)
+        .map((s: any) => s.sectionKey)
+    : [];
+
+  // If no gaps yet, suggest based on all sections
+  const targetSections = gapSections.length > 0 ? gapSections : Object.keys(SECTION_TO_CATEGORIES);
+
+  // Collect relevant categories
+  const relevantCategories = new Set<string>();
+  targetSections.forEach((sec) => {
+    (SECTION_TO_CATEGORIES[sec] ?? []).forEach((cat) => relevantCategories.add(cat));
+  });
+
+  // Filter listings by relevant categories, prefer featured/verified, limit to 6
+  const allMatched = listings
+    .filter((l) => relevantCategories.has(l.category))
+    .sort((a, b) => {
+      const scoreA = (a.featured ? 3 : 0) + (a.verified ? 2 : 0) + (a.rating ?? 0);
+      const scoreB = (b.featured ? 3 : 0) + (b.verified ? 2 : 0) + (b.rating ?? 0);
+      return scoreB - scoreA;
+    });
+  const matched = allMatched.slice(0, showAll ? 12 : 6);
+
+  if (matched.length === 0) return null;
+
+  return (
+    <div className="mt-10">
+      <div className="flex items-center justify-between mb-4">
+        <div>
+          <h2 className="text-lg font-bold" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
+            Suggested Professionals &amp; Services
+          </h2>
+          <p className="text-sm text-gray-500 mt-0.5">
+            {gapSections.length > 0
+              ? `Based on your plan gaps — these professionals may help fill them.`
+              : `Professionals relevant to your care planning needs.`}
+          </p>
+        </div>
+        <Link
+          href="/directory"
+          className="inline-flex items-center gap-1.5 text-sm font-medium"
+          style={{ color: "oklch(0.48 0.12 192)" }}
+        >
+          <Search className="h-4 w-4" /> Full Directory
+        </Link>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {matched.map((listing: Listing) => (
+          <div
+            key={listing.id}
+            className="flex gap-3 p-4 rounded-xl border border-gray-100 bg-white hover:shadow-md hover:-translate-y-0.5 transition-all duration-200"
+          >
+            <div
+              className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 text-white text-sm font-bold"
+              style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
+            >
+              {listing.name.charAt(0)}
+            </div>
+            <div className="flex-1 min-w-0">
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <p className="font-semibold text-sm text-gray-900 leading-tight">{listing.name}</p>
+                  <p className="text-xs text-gray-500 mt-0.5">{listing.category}</p>
+                </div>
+                {listing.verified && (
+                  <span className="text-xs px-2 py-0.5 rounded-full text-white flex-shrink-0" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>✓ Verified</span>
+                )}
+              </div>
+              <div className="flex items-center gap-3 mt-2">
+                {listing.city && (
+                  <span className="flex items-center gap-1 text-xs text-gray-400">
+                    <MapPin className="h-3 w-3" /> {listing.city}{listing.state ? `, ${listing.state}` : ""}
+                  </span>
+                )}
+                {listing.phone && (
+                  <a href={`tel:${listing.phone}`} className="flex items-center gap-1 text-xs" style={{ color: "oklch(0.48 0.12 192)" }}>
+                    <Phone className="h-3 w-3" /> Call
+                  </a>
+                )}
+                {listing.website && (
+                  <a href={listing.website} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-xs" style={{ color: "oklch(0.48 0.12 192)" }}>
+                    <Globe className="h-3 w-3" /> Website
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {allMatched.length > 6 && (
+        <button
+          onClick={() => setShowAll((p) => !p)}
+          className="mt-4 w-full py-2.5 rounded-xl border border-gray-200 text-sm font-medium hover:bg-gray-50 transition-colors"
+          style={{ color: "oklch(0.48 0.12 192)" }}
+        >
+          {showAll ? "Show fewer" : `Show more professionals`}
+        </button>
+      )}
     </div>
   );
 }

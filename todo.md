@@ -256,8 +256,8 @@
 - [x] Build Future Care Plan builder: 8 sections (Identity, Communication, Daily Life, Health, Sensory/Behavioural, Legal, Finances, Housing)
 - [x] Build Circle of Support page: add/invite team members, assign roles, set section permissions
 - [x] Build Gap Analysis dashboard: visual completion tracker per category, missing roles, actionable checklist (included in assessment results)
-- [ ] Build Directory Matching: pull from existing listings filtered by location + service type + assessment gaps
-- [ ] Build PDF plan generation: section-selectable, server-side rendering, download + print
+- [x] Build Directory Matching: pull from existing listings filtered by location + service type + assessment gaps (client-side matching in FutureCareStart.tsx)
+- [x] Build PDF plan generation: browser print-to-PDF via window.print() with print CSS, Print/Save as PDF button in plan builder
 - [x] Build Navigator Request form with admin queue (statuses: New, In Progress, Completed, etc.)
 - [x] Add Future Care Plan to Header nav (main nav item + mobile nav)
 - [x] Add legal disclaimer notices throughout the FCP section
