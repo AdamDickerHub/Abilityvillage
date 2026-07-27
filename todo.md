@@ -284,3 +284,25 @@
 - [x] Integrate into Header.tsx top announcement bar replacing simple Global dropdown (CountrySelector.tsx rewritten)
 - [x] Persist selection in localStorage and LocationContext
 - [ ] Wire selected location to Directory search pre-filter (future enhancement)
+
+## Sprint: Best-in-Class Events Platform (Jul 27, 2026)
+- [x] Add events DB tables: events, event_rsvps, event_series
+- [x] Build tRPC procedures: events.list, events.getById, events.search, events.rsvp, events.submit
+- [x] Build main Events hub page: search bar, type/date/location filters, list + calendar toggle, recurring series grouping
+- [x] Build event detail page /events/:id with full info, RSVP button (not on webinars), share, add-to-calendar
+- [x] Build event submission form for community-submitted events (pending admin review)
+- [x] Seed all 104 scraped future events into DB (deduplicated recurring series)
+- [x] Wire /events and /events/:id routes in App.tsx
+- [x] Add Events to Header nav under Resources mega-menu
+
+## Sprint: Events Calendar Platform (Jul 27, 2026)
+- [x] Build /events page with full monthly calendar showing ALL event types (conferences, webinars, support groups, workshops, expos, adaptive sports, community, hybrid)
+- [x] Calendar: current month view, prev/next navigation, colored event dots on dates, click date to see day's events
+- [x] List view toggle alongside calendar view
+- [x] Search bar + type filter chips (All, Conference, Webinar, Support Group, Workshop, Expo, Adaptive Sports, Hybrid, Virtual)
+- [x] Event cards with type badge, date, organizer, location/virtual tag, free badge, register/RSVP button (not on webinars)
+- [x] Build /events/:id detail page with full info, RSVP form for in-person events
+- [x] Build /events/submit form for community event submissions
+- [x] Wire /events, /events/:id, /events/submit routes in App.tsx
+- [x] Update Header nav to link to /events
+- [x] Mark 6 featured events in DB

@@ -32,6 +32,9 @@ import AdminBlogPage from "./pages/AdminBlog";
 import ClaimListingPage from "./pages/ClaimListing";
 import MyListingPage from "./pages/MyListing";
 import EventsPage from "./pages/Events";
+import EventsCalendarPage from "./pages/EventsCalendar";
+import EventDetailPage from "./pages/EventDetail";
+import EventSubmitPage from "./pages/EventSubmit";
 import FutureCarePage from "./pages/FutureCare";
 import FutureCareAssessmentPage from "./pages/FutureCareAssessment";
 import FutureCareStartPage from "./pages/FutureCareStart";
@@ -68,7 +71,9 @@ function Router() {
       <Route path="/claim-listing" component={ClaimListingPage} />
       <Route path="/claim-listing/:id" component={ClaimListingPage} />
       <Route path="/my-listing" component={MyListingPage} />
-      <Route path="/events" component={EventsPage} />
+      <Route path="/events" component={EventsCalendarPage} />
+      <Route path="/events/submit" component={EventSubmitPage} />
+      <Route path="/events/:id" component={EventDetailPage} />
       <Route path="/future-care-plan" component={FutureCarePage} />
       <Route path="/future-care-plan/assessment" component={FutureCareAssessmentPage} />
       <Route path="/future-care-plan/start" component={FutureCareStartPage} />

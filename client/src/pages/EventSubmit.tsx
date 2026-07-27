@@ -1,0 +1,426 @@
+/**
+ * Event Submission Form — /events/submit
+ * Public form for community members to submit disability-related events
+ */
+import { useState } from "react";
+import { Link } from "wouter";
+import { trpc } from "@/lib/trpc";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import {
+  Calendar, CheckCircle, AlertCircle, ArrowLeft,
+  Info, Globe, MapPin, Ticket, ChevronRight
+} from "lucide-react";
+
+const EVENT_TYPES = [
+  { value: "conference",      label: "Conference" },
+  { value: "expo",            label: "Expo / Trade Show" },
+  { value: "workshop",        label: "Workshop / Training" },
+  { value: "webinar",         label: "Webinar / Online Session" },
+  { value: "support_group",   label: "Support Group" },
+  { value: "adaptive_sports", label: "Adaptive Sports" },
+  { value: "community",       label: "Community Event" },
+  { value: "hybrid",          label: "Hybrid (In-Person + Virtual)" },
+  { value: "other",           label: "Other" },
+];
+
+export default function EventSubmit() {
+  const [form, setForm] = useState({
+    title: "",
+    organizer: "",
+    description: "",
+    dateStart: "",
+    dateEnd: "",
+    timeDisplay: "",
+    location: "",
+    city: "",
+    state: "",
+    country: "",
+    isVirtual: false,
+    isHybrid: false,
+    eventType: "conference",
+    isFree: true,
+    priceDisplay: "",
+    website: "",
+    registrationUrl: "",
+    tags: "",
+  });
+  const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState("");
+
+  const submitMutation = trpc.events.submit.useMutation({
+    onSuccess: () => setSubmitted(true),
+    onError: (err) => setError(err.message || "Something went wrong. Please try again."),
+  });
+
+  const update = (field: string, value: string | boolean) =>
+    setForm(prev => ({ ...prev, [field]: value }));
+
+  if (submitted) {
+    return (
+      <div className="min-h-screen flex flex-col bg-gray-50">
+        <Header />
+        <main className="flex-1 pt-[88px] flex items-center justify-center">
+          <div className="max-w-lg w-full mx-auto px-4 text-center">
+            <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-12">
+              <CheckCircle className="h-16 w-16 text-emerald-500 mx-auto mb-6" />
+              <h2 className="text-2xl font-bold text-gray-900 mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>
+                Event Submitted!
+              </h2>
+              <p className="text-gray-600 mb-2">
+                Thank you for submitting your event. Our team will review it and add it to the calendar shortly.
+              </p>
+              <p className="text-sm text-gray-500 mb-8">
+                Events are typically reviewed within 1–2 business days.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                <Link href="/events" className="flex items-center justify-center gap-2 bg-teal-600 hover:bg-teal-700 text-white font-semibold px-6 py-3 rounded-xl transition-colors">
+                  <Calendar className="h-4 w-4" /> View Events Calendar
+                </Link>
+                <button
+                  onClick={() => { setSubmitted(false); setForm({ title: "", organizer: "", description: "", dateStart: "", dateEnd: "", timeDisplay: "", location: "", city: "", state: "", country: "", isVirtual: false, isHybrid: false, eventType: "conference", isFree: true, priceDisplay: "", website: "", registrationUrl: "", tags: "" }); }}
+                  className="flex items-center justify-center gap-2 border border-gray-200 text-gray-700 font-semibold px-6 py-3 rounded-xl hover:border-gray-300 transition-colors"
+                >
+                  Submit Another Event
+                </button>
+              </div>
+            </div>
+          </div>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen flex flex-col bg-gray-50">
+      <Header />
+
+      <main className="flex-1 pt-[88px]">
+        {/* Breadcrumb */}
+        <div className="bg-white border-b border-gray-100">
+          <div className="container py-3">
+            <nav className="flex items-center gap-2 text-sm text-gray-500">
+              <Link href="/" className="hover:text-teal-600 transition-colors">Home</Link>
+              <ChevronRight className="h-3.5 w-3.5" />
+              <Link href="/events" className="hover:text-teal-600 transition-colors">Events</Link>
+              <ChevronRight className="h-3.5 w-3.5" />
+              <span className="text-gray-700">Submit an Event</span>
+            </nav>
+          </div>
+        </div>
+
+        <div className="container py-10">
+          <div className="max-w-2xl mx-auto">
+            {/* Header */}
+            <Link href="/events" className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-teal-700 transition-colors mb-6">
+              <ArrowLeft className="h-4 w-4" /> Back to Events Calendar
+            </Link>
+
+            <div className="mb-8">
+              <h1 className="text-3xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
+                Submit an Event
+              </h1>
+              <p className="text-gray-600">
+                Help the disability and special needs community by sharing conferences, workshops, support groups, webinars, and more.
+              </p>
+            </div>
+
+            {/* Info banner */}
+            <div className="flex items-start gap-3 bg-teal-50 border border-teal-200 rounded-xl p-4 mb-8">
+              <Info className="h-5 w-5 text-teal-600 shrink-0 mt-0.5" />
+              <div className="text-sm text-teal-800">
+                <strong>Review process:</strong> All submitted events are reviewed by our team before appearing on the calendar. We'll add it within 1–2 business days if it meets our community guidelines.
+              </div>
+            </div>
+
+            {/* Form */}
+            <form
+              onSubmit={e => {
+                e.preventDefault();
+                setError("");
+                submitMutation.mutate({
+                  title: form.title,
+                  organizer: form.organizer || "Community Submission",
+                  description: form.description || "No description provided.",
+                  dateStart: form.dateStart,
+                  timeDisplay: form.timeDisplay || undefined,
+                  location: form.location || undefined,
+                  city: form.city || undefined,
+                  state: form.state || undefined,
+                  country: form.country || undefined,
+                  isVirtual: form.isVirtual,
+                  isHybrid: form.isHybrid,
+                  eventType: form.eventType as "conference" | "expo" | "workshop" | "webinar" | "support_group" | "adaptive_sports" | "community" | "virtual" | "hybrid" | "other",
+                  isFree: form.isFree,
+                  priceDisplay: form.priceDisplay || undefined,
+                  website: form.website || undefined,
+                  registrationUrl: form.registrationUrl || undefined,
+                  tags: form.tags ? form.tags.split(",").map(t => t.trim()).filter(Boolean) : undefined,
+                });
+              }}
+              className="space-y-6"
+            >
+              {error && (
+                <div className="flex items-center gap-2 bg-red-50 border border-red-200 rounded-lg p-4 text-sm text-red-700">
+                  <AlertCircle className="h-4 w-4 shrink-0" />
+                  {error}
+                </div>
+              )}
+
+              {/* Basic Info */}
+              <div className="bg-white rounded-2xl border border-gray-200 p-6 space-y-5">
+                <h2 className="text-lg font-bold text-gray-900 border-b border-gray-100 pb-3">Basic Information</h2>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1.5">Event Title *</label>
+                  <input
+                    type="text"
+                    required
+                    value={form.title}
+                    onChange={e => update("title", e.target.value)}
+                    placeholder="e.g. Annual Autism Family Conference 2026"
+                    className="w-full px-3 py-2.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1.5">Organizer / Organization</label>
+                  <input
+                    type="text"
+                    value={form.organizer}
+                    onChange={e => update("organizer", e.target.value)}
+                    placeholder="e.g. Autism Society of America"
+                    className="w-full px-3 py-2.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1.5">Event Type *</label>
+                  <select
+                    required
+                    value={form.eventType}
+                    onChange={e => update("eventType", e.target.value)}
+                    className="w-full px-3 py-2.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  >
+                    {EVENT_TYPES.map(t => (
+                      <option key={t.value} value={t.value}>{t.label}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1.5">Description</label>
+                  <textarea
+                    rows={4}
+                    value={form.description}
+                    onChange={e => update("description", e.target.value)}
+                    placeholder="Describe the event, who it's for, what attendees can expect..."
+                    className="w-full px-3 py-2.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 resize-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1.5">Tags (comma-separated)</label>
+                  <input
+                    type="text"
+                    value={form.tags}
+                    onChange={e => update("tags", e.target.value)}
+                    placeholder="e.g. autism, family, IEP, sensory"
+                    className="w-full px-3 py-2.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  />
+                </div>
+              </div>
+
+              {/* Date & Time */}
+              <div className="bg-white rounded-2xl border border-gray-200 p-6 space-y-5">
+                <h2 className="text-lg font-bold text-gray-900 border-b border-gray-100 pb-3 flex items-center gap-2">
+                  <Calendar className="h-5 w-5 text-teal-500" /> Date & Time
+                </h2>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1.5">Start Date *</label>
+                    <input
+                      type="date"
+                      required
+                      value={form.dateStart}
+                      onChange={e => update("dateStart", e.target.value)}
+                      className="w-full px-3 py-2.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1.5">End Date</label>
+                    <input
+                      type="date"
+                      value={form.dateEnd}
+                      onChange={e => update("dateEnd", e.target.value)}
+                      className="w-full px-3 py-2.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1.5">Time (optional)</label>
+                  <input
+                    type="text"
+                    value={form.timeDisplay}
+                    onChange={e => update("timeDisplay", e.target.value)}
+                    placeholder="e.g. 9:00 AM – 5:00 PM EST"
+                    className="w-full px-3 py-2.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  />
+                </div>
+              </div>
+
+              {/* Location */}
+              <div className="bg-white rounded-2xl border border-gray-200 p-6 space-y-5">
+                <h2 className="text-lg font-bold text-gray-900 border-b border-gray-100 pb-3 flex items-center gap-2">
+                  <MapPin className="h-5 w-5 text-teal-500" /> Location
+                </h2>
+
+                <div className="flex gap-4">
+                  <label className="flex items-center gap-2 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={form.isVirtual}
+                      onChange={e => update("isVirtual", e.target.checked)}
+                      className="rounded border-gray-300 text-teal-600 focus:ring-teal-500"
+                    />
+                    <span className="flex items-center gap-1.5 text-sm font-medium text-gray-700">
+                      <Globe className="h-4 w-4 text-sky-500" /> Virtual / Online
+                    </span>
+                  </label>
+                  <label className="flex items-center gap-2 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={form.isHybrid}
+                      onChange={e => update("isHybrid", e.target.checked)}
+                      className="rounded border-gray-300 text-teal-600 focus:ring-teal-500"
+                    />
+                    <span className="flex items-center gap-1.5 text-sm font-medium text-gray-700">
+                      <Globe className="h-4 w-4 text-indigo-500" /> Hybrid
+                    </span>
+                  </label>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1.5">Venue / Location Name</label>
+                  <input
+                    type="text"
+                    value={form.location}
+                    onChange={e => update("location", e.target.value)}
+                    placeholder="e.g. Marriott Marquis, Online via Zoom"
+                    className="w-full px-3 py-2.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  />
+                </div>
+
+                <div className="grid grid-cols-3 gap-3">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1.5">City</label>
+                    <input
+                      type="text"
+                      value={form.city}
+                      onChange={e => update("city", e.target.value)}
+                      placeholder="City"
+                      className="w-full px-3 py-2.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1.5">State / Province</label>
+                    <input
+                      type="text"
+                      value={form.state}
+                      onChange={e => update("state", e.target.value)}
+                      placeholder="State"
+                      className="w-full px-3 py-2.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1.5">Country</label>
+                    <input
+                      type="text"
+                      value={form.country}
+                      onChange={e => update("country", e.target.value)}
+                      placeholder="Country"
+                      className="w-full px-3 py-2.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Pricing & Links */}
+              <div className="bg-white rounded-2xl border border-gray-200 p-6 space-y-5">
+                <h2 className="text-lg font-bold text-gray-900 border-b border-gray-100 pb-3 flex items-center gap-2">
+                  <Ticket className="h-5 w-5 text-teal-500" /> Pricing & Links
+                </h2>
+
+                <div className="flex items-center gap-3">
+                  <label className="flex items-center gap-2 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={form.isFree}
+                      onChange={e => update("isFree", e.target.checked)}
+                      className="rounded border-gray-300 text-teal-600 focus:ring-teal-500"
+                    />
+                    <span className="text-sm font-medium text-gray-700">This event is free</span>
+                  </label>
+                </div>
+
+                {!form.isFree && (
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1.5">Price / Cost</label>
+                    <input
+                      type="text"
+                      value={form.priceDisplay}
+                      onChange={e => update("priceDisplay", e.target.value)}
+                      placeholder="e.g. $299, From $99, Free for members"
+                      className="w-full px-3 py-2.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    />
+                  </div>
+                )}
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1.5">Event Website</label>
+                  <input
+                    type="url"
+                    value={form.website}
+                    onChange={e => update("website", e.target.value)}
+                    placeholder="https://example.com/event"
+                    className="w-full px-3 py-2.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1.5">Registration URL</label>
+                  <input
+                    type="url"
+                    value={form.registrationUrl}
+                    onChange={e => update("registrationUrl", e.target.value)}
+                    placeholder="https://eventbrite.com/... (if different from website)"
+                    className="w-full px-3 py-2.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  />
+                </div>
+              </div>
+
+              {/* Submit */}
+              <div className="flex flex-col sm:flex-row gap-3">
+                <button
+                  type="submit"
+                  disabled={submitMutation.isPending}
+                  className="flex-1 bg-teal-600 hover:bg-teal-700 disabled:opacity-60 text-white font-semibold py-3.5 rounded-xl transition-colors shadow-sm text-sm"
+                >
+                  {submitMutation.isPending ? "Submitting..." : "Submit Event for Review"}
+                </button>
+                <Link href="/events" className="flex items-center justify-center gap-2 border border-gray-200 text-gray-700 font-semibold px-6 py-3.5 rounded-xl hover:border-gray-300 transition-colors text-sm">
+                  Cancel
+                </Link>
+              </div>
+            </form>
+          </div>
+        </div>
+      </main>
+
+      <Footer />
+    </div>
+  );
+}

@@ -34,6 +34,7 @@ import {
 } from "./db";
 import { notifyOwner } from "./_core/notification";
 import { fcpRouter } from "./routers/fcp";
+import { eventsRouter } from "./routers/events";
 import { storagePut } from "./storage";
 import { invokeLLM } from "./_core/llm";
 
@@ -45,6 +46,7 @@ const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
 export const appRouter = router({
   system: systemRouter,
   fcp: fcpRouter,
+  events: eventsRouter,
 
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),

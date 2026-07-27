@@ -397,3 +397,76 @@ export const fcpSponsorInquiries = mysqlTable("fcp_sponsor_inquiries", {
 
 export type FcpSponsorInquiry = typeof fcpSponsorInquiries.$inferSelect;
 export type InsertFcpSponsorInquiry = typeof fcpSponsorInquiries.$inferInsert;
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Events Platform
+// ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * events — stores all disability/special-needs events (conferences, webinars,
+ * support groups, expos, workshops, adaptive sports, etc.)
+ */
+export const events = mysqlTable("events", {
+  id: int("id").autoincrement().primaryKey(),
+  // Grouping: recurring events share a seriesId
+  seriesId: varchar("seriesId", { length: 64 }),
+  title: varchar("title", { length: 512 }).notNull(),
+  organizer: varchar("organizer", { length: 256 }),
+  description: text("description"),
+  // Date / time
+  dateStart: varchar("dateStart", { length: 128 }).notNull(), // ISO date string or "TBA"
+  dateEnd: varchar("dateEnd", { length: 128 }),
+  timeDisplay: varchar("timeDisplay", { length: 128 }), // e.g. "7:00 PM EST"
+  dateDisplay: varchar("dateDisplay", { length: 256 }), // human-readable e.g. "August 4, 2026"
+  // Location
+  location: varchar("location", { length: 512 }),
+  city: varchar("city", { length: 128 }),
+  state: varchar("state", { length: 64 }),
+  country: varchar("country", { length: 64 }),
+  isVirtual: boolean("isVirtual").default(false).notNull(),
+  isHybrid: boolean("isHybrid").default(false).notNull(),
+  // Classification
+  eventType: mysqlEnum("eventType", [
+    "conference", "expo", "workshop", "webinar", "support_group",
+    "adaptive_sports", "community", "virtual", "hybrid", "other"
+  ]).default("other").notNull(),
+  tags: text("tags"), // JSON array stored as text
+  conditions: text("conditions"), // JSON array of related conditions
+  // Pricing
+  isFree: boolean("isFree").default(false).notNull(),
+  priceDisplay: varchar("priceDisplay", { length: 128 }), // e.g. "$299" or "Free"
+  // Links
+  website: varchar("website", { length: 512 }),
+  registrationUrl: varchar("registrationUrl", { length: 512 }),
+  // Capacity
+  attendeesExpected: varchar("attendeesExpected", { length: 64 }), // e.g. "2,000+"
+  // Status
+  status: mysqlEnum("status", ["upcoming", "ongoing", "past", "cancelled", "pending_review"])
+    .default("upcoming").notNull(),
+  source: mysqlEnum("source", ["scraped", "submitted", "admin"]).default("admin").notNull(),
+  featured: boolean("featured").default(false).notNull(),
+  // Metadata
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+  submittedBy: int("submittedBy"), // userId if community-submitted
+});
+
+export type Event = typeof events.$inferSelect;
+export type InsertEvent = typeof events.$inferInsert;
+
+/**
+ * event_rsvps — tracks RSVPs for in-person/hybrid events (not webinars)
+ */
+export const eventRsvps = mysqlTable("event_rsvps", {
+  id: int("id").autoincrement().primaryKey(),
+  eventId: int("eventId").notNull(),
+  userId: int("userId"), // null for anonymous RSVPs
+  name: varchar("name", { length: 256 }).notNull(),
+  email: varchar("email", { length: 320 }).notNull(),
+  attendeeCount: int("attendeeCount").default(1).notNull(),
+  notes: text("notes"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type EventRsvp = typeof eventRsvps.$inferSelect;
+export type InsertEventRsvp = typeof eventRsvps.$inferInsert;
