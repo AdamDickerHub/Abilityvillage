@@ -24,7 +24,8 @@ interface ConferenceEvent {
   website: string;
   description: string;
   tags: string[];
-  type: "conference" | "expo" | "adaptive_sports" | "virtual" | "workshop" | "community";
+  type: "conference" | "expo" | "adaptive_sports" | "virtual" | "hybrid" | "workshop" | "community";
+  isHybrid?: boolean;
   status: "upcoming" | "past";
 }
 
@@ -55,6 +56,7 @@ const TYPE_FILTERS = [
   { value: "expo", label: "Expos & Tech" },
   { value: "adaptive_sports", label: "Adaptive Sports" },
   { value: "virtual", label: "Virtual" },
+  { value: "hybrid", label: "Hybrid" },
   { value: "community", label: "Community" },
 ];
 
@@ -63,6 +65,7 @@ const TYPE_COLORS: Record<string, { bg: string; text: string; border: string }> 
   expo: { bg: "oklch(0.95 0.03 260)", text: "oklch(0.35 0.10 260)", border: "oklch(0.85 0.06 260)" },
   adaptive_sports: { bg: "oklch(0.95 0.03 140)", text: "oklch(0.35 0.10 140)", border: "oklch(0.85 0.06 140)" },
   virtual: { bg: "oklch(0.95 0.03 55)", text: "oklch(0.40 0.12 55)", border: "oklch(0.85 0.06 55)" },
+  hybrid: { bg: "oklch(0.95 0.03 170)", text: "oklch(0.35 0.10 170)", border: "oklch(0.85 0.06 170)" },
   workshop: { bg: "oklch(0.95 0.03 30)", text: "oklch(0.40 0.12 30)", border: "oklch(0.85 0.06 30)" },
   community: { bg: "oklch(0.95 0.03 300)", text: "oklch(0.35 0.10 300)", border: "oklch(0.85 0.06 300)" },
 };
@@ -72,6 +75,7 @@ const TYPE_LABELS: Record<string, string> = {
   expo: "Expo / Tech",
   adaptive_sports: "Adaptive Sports",
   virtual: "Virtual",
+  hybrid: "Hybrid",
   workshop: "Workshop",
   community: "Community",
 };
@@ -103,6 +107,7 @@ function EventCard({ event }: { event: ConferenceEvent }) {
           <span className="text-xs font-semibold px-2 py-0.5 rounded-full border transition-all duration-[240ms]" style={{ backgroundColor: typeColor.bg, color: typeColor.text, borderColor: typeColor.border }}>{TYPE_LABELS[event.type]}</span>
           {event.isFree && <span className="text-xs font-bold px-2 py-0.5 rounded-full" style={{ backgroundColor: "oklch(0.95 0.05 145)", color: "oklch(0.35 0.12 145)" }}>FREE</span>}
           {event.isVirtual && <span className="text-xs font-medium px-2 py-0.5 rounded-full flex items-center gap-1" style={{ backgroundColor: "oklch(0.95 0.02 240)", color: "oklch(0.40 0.06 240)" }}><Globe className="h-3 w-3" /> Virtual</span>}
+          {event.isHybrid && <span className="text-xs font-medium px-2 py-0.5 rounded-full flex items-center gap-1" style={{ backgroundColor: "oklch(0.95 0.03 170)", color: "oklch(0.35 0.10 170)" }}><Globe className="h-3 w-3" /> Hybrid</span>}
         </div>
         <h3 className="font-bold text-base leading-snug mb-0.5 transition-colors duration-[240ms] group-hover:text-[oklch(0.48_0.12_192)]" style={{ color: "oklch(0.22 0.06 240)" }}>{event.title}</h3>
         <p className="text-xs text-gray-400 mb-2">{event.organizer}</p>
