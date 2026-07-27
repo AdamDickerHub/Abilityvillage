@@ -311,3 +311,9 @@
 - [x] Clickable calendar dates open a modal showing full event details for that day (title, type badge, time, organizer, location, RSVP/Register button, link to full detail page)
 - [x] Interactive color legend at bottom of calendar — clicking a type toggles its visibility on the calendar (dots disappear/reappear, active types highlighted)
 - [x] Search bar above the calendar that instantly filters events and updates dots in real-time based on text input
+
+## Sprint: Grants & Financial Assistance Page (Jul 27, 2026)
+- [x] Build /grants page with 16 private foundations + government programs for autism families
+- [x] Wire /grants route in App.tsx
+- [x] Add "Grants & Financial Aid" to Resources mega-menu in Header
+- [x] Link from Conditions/Autism page and Resources page
