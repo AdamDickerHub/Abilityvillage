@@ -1,11 +1,9 @@
 /**
  * Events Calendar Page — /events
- * Best-in-class event platform with:
- * - Full monthly calendar showing all event types
- * - List view toggle
- * - Search + type filter chips
- * - Event cards with type badges, RSVP buttons
- * - Submit an event CTA
+ * Enhancements:
+ * - Clickable calendar dates open a modal with full event details for that day
+ * - Interactive color legend toggles event-type visibility on the calendar
+ * - Search bar above the calendar filters events and updates dots in real-time
  */
 import { useState, useMemo } from "react";
 import { Link } from "wouter";
@@ -13,9 +11,15 @@ import { trpc } from "@/lib/trpc";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
   Calendar, List, Search, ChevronLeft, ChevronRight,
   MapPin, Globe, Ticket, Users, Clock, ExternalLink,
-  Plus, Filter, X, Star, Wifi, Building2
+  Plus, Filter, X, Star, Wifi, Building2, ArrowRight
 } from "lucide-react";
 
 // ── Types ────────────────────────────────────────────────────────────────────
@@ -46,18 +50,18 @@ type EventRow = {
 };
 
 // ── Constants ─────────────────────────────────────────────────────────────────
-const TYPE_CONFIG: Record<string, { label: string; color: string; bg: string; dot: string }> = {
-  all:            { label: "All Events",     color: "text-gray-700",  bg: "bg-gray-100",   dot: "bg-gray-400" },
-  conference:     { label: "Conference",     color: "text-blue-700",  bg: "bg-blue-100",   dot: "bg-blue-500" },
-  expo:           { label: "Expo",           color: "text-purple-700",bg: "bg-purple-100", dot: "bg-purple-500" },
-  workshop:       { label: "Workshop",       color: "text-orange-700",bg: "bg-orange-100", dot: "bg-orange-500" },
-  webinar:        { label: "Webinar",        color: "text-amber-700", bg: "bg-amber-100",  dot: "bg-amber-500" },
-  support_group:  { label: "Support Group",  color: "text-green-700", bg: "bg-green-100",  dot: "bg-green-500" },
-  adaptive_sports:{ label: "Adaptive Sports",color: "text-red-700",   bg: "bg-red-100",    dot: "bg-red-500" },
-  community:      { label: "Community",      color: "text-teal-700",  bg: "bg-teal-100",   dot: "bg-teal-500" },
-  virtual:        { label: "Virtual",        color: "text-sky-700",   bg: "bg-sky-100",    dot: "bg-sky-500" },
-  hybrid:         { label: "Hybrid",         color: "text-indigo-700",bg: "bg-indigo-100", dot: "bg-indigo-500" },
-  other:          { label: "Other",          color: "text-gray-600",  bg: "bg-gray-100",   dot: "bg-gray-400" },
+const TYPE_CONFIG: Record<string, { label: string; color: string; bg: string; dot: string; activeBorder: string }> = {
+  all:            { label: "All Events",     color: "text-gray-700",  bg: "bg-gray-100",   dot: "bg-gray-400",    activeBorder: "border-gray-400" },
+  conference:     { label: "Conference",     color: "text-blue-700",  bg: "bg-blue-100",   dot: "bg-blue-500",    activeBorder: "border-blue-500" },
+  expo:           { label: "Expo",           color: "text-purple-700",bg: "bg-purple-100", dot: "bg-purple-500",  activeBorder: "border-purple-500" },
+  workshop:       { label: "Workshop",       color: "text-orange-700",bg: "bg-orange-100", dot: "bg-orange-500",  activeBorder: "border-orange-500" },
+  webinar:        { label: "Webinar",        color: "text-amber-700", bg: "bg-amber-100",  dot: "bg-amber-500",   activeBorder: "border-amber-500" },
+  support_group:  { label: "Support Group",  color: "text-green-700", bg: "bg-green-100",  dot: "bg-green-500",   activeBorder: "border-green-500" },
+  adaptive_sports:{ label: "Adaptive Sports",color: "text-red-700",   bg: "bg-red-100",    dot: "bg-red-500",     activeBorder: "border-red-500" },
+  community:      { label: "Community",      color: "text-teal-700",  bg: "bg-teal-100",   dot: "bg-teal-500",    activeBorder: "border-teal-500" },
+  virtual:        { label: "Virtual",        color: "text-sky-700",   bg: "bg-sky-100",    dot: "bg-sky-500",     activeBorder: "border-sky-500" },
+  hybrid:         { label: "Hybrid",         color: "text-indigo-700",bg: "bg-indigo-100", dot: "bg-indigo-500",  activeBorder: "border-indigo-500" },
+  other:          { label: "Other",          color: "text-gray-600",  bg: "bg-gray-100",   dot: "bg-gray-400",    activeBorder: "border-gray-400" },
 };
 
 const DAYS_OF_WEEK = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -83,6 +87,11 @@ function formatShortDate(dateStr: string): string {
   return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 }
 
+function formatLongDate(day: number, month: number, year: number): string {
+  const d = new Date(year, month, day);
+  return d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+}
+
 // ── Calendar Grid ─────────────────────────────────────────────────────────────
 function buildCalendarGrid(year: number, month: number) {
   const firstDay = new Date(year, month, 1).getDay();
@@ -104,8 +113,8 @@ function TypeBadge({ type }: { type: string }) {
   );
 }
 
-// ── Event Card ────────────────────────────────────────────────────────────────
-function EventCard({ event }: { event: EventRow }) {
+// ── Event Card (used in list view & modal) ────────────────────────────────────
+function EventCard({ event, compact = false }: { event: EventRow; compact?: boolean }) {
   const isWebinar = event.eventType === "webinar";
   const showRsvp = !isWebinar && (event.registrationUrl || event.website);
 
@@ -114,7 +123,7 @@ function EventCard({ event }: { event: EventRow }) {
       {/* Color accent bar */}
       <div className={`h-1 w-full ${getTypeConfig(event.eventType).dot}`} />
 
-      <div className="p-5 flex flex-col flex-1 gap-3">
+      <div className={`${compact ? "p-4" : "p-5"} flex flex-col flex-1 gap-3`}>
         {/* Header row */}
         <div className="flex items-start justify-between gap-2">
           <div className="flex flex-wrap gap-1.5">
@@ -144,7 +153,7 @@ function EventCard({ event }: { event: EventRow }) {
 
         {/* Title */}
         <Link href={`/events/${event.id}`}>
-          <h3 className="font-bold text-gray-900 group-hover:text-teal-700 transition-colors leading-snug cursor-pointer line-clamp-2">
+          <h3 className={`font-bold text-gray-900 group-hover:text-teal-700 transition-colors leading-snug cursor-pointer ${compact ? "line-clamp-2 text-sm" : "line-clamp-2"}`}>
             {event.title}
           </h3>
         </Link>
@@ -180,7 +189,7 @@ function EventCard({ event }: { event: EventRow }) {
         </div>
 
         {/* Description */}
-        {event.description && (
+        {!compact && event.description && (
           <p className="text-sm text-gray-500 line-clamp-2 leading-relaxed">{event.description}</p>
         )}
 
@@ -215,26 +224,212 @@ function EventCard({ event }: { event: EventRow }) {
   );
 }
 
+// ── Day Modal ─────────────────────────────────────────────────────────────────
+function DayModal({
+  open,
+  onClose,
+  day,
+  month,
+  year,
+  events,
+}: {
+  open: boolean;
+  onClose: () => void;
+  day: number | null;
+  month: number;
+  year: number;
+  events: EventRow[];
+}) {
+  if (!day) return null;
+  const dateLabel = formatLongDate(day, month, year);
+
+  return (
+    <Dialog open={open} onOpenChange={v => { if (!v) onClose(); }}>
+      <DialogContent className="max-w-2xl max-h-[85vh] overflow-hidden flex flex-col p-0">
+        <DialogHeader className="px-6 pt-6 pb-4 border-b border-gray-100 shrink-0">
+          <DialogTitle className="text-xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>
+            {dateLabel}
+          </DialogTitle>
+          <p className="text-sm text-gray-500 mt-0.5">
+            {events.length === 0
+              ? "No events scheduled for this day."
+              : `${events.length} event${events.length !== 1 ? "s" : ""} scheduled`}
+          </p>
+        </DialogHeader>
+
+        <div className="flex-1 overflow-y-auto px-6 py-4">
+          {events.length === 0 ? (
+            <div className="text-center py-12">
+              <Calendar className="h-12 w-12 text-gray-200 mx-auto mb-3" />
+              <p className="text-gray-500 mb-4">No events on this day.</p>
+              <Link
+                href="/events/submit"
+                onClick={onClose}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-600 hover:text-teal-800"
+              >
+                Submit an event <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {events.map(ev => (
+                <div
+                  key={ev.id}
+                  className="bg-white rounded-xl border border-gray-200 overflow-hidden hover:border-teal-300 hover:shadow-md transition-all duration-200"
+                >
+                  {/* Type color bar */}
+                  <div className={`h-1.5 w-full ${getTypeConfig(ev.eventType).dot}`} />
+                  <div className="p-4">
+                    {/* Badges */}
+                    <div className="flex flex-wrap gap-1.5 mb-3">
+                      <TypeBadge type={ev.eventType} />
+                      {ev.isFree && (
+                        <span className="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">
+                          <Ticket className="h-3 w-3" /> Free
+                        </span>
+                      )}
+                      {ev.isVirtual && !ev.isHybrid && (
+                        <span className="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full bg-sky-100 text-sky-700">
+                          <Wifi className="h-3 w-3" /> Virtual
+                        </span>
+                      )}
+                      {ev.isHybrid && (
+                        <span className="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700">
+                          <Globe className="h-3 w-3" /> Hybrid
+                        </span>
+                      )}
+                      {ev.featured && (
+                        <span className="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full bg-yellow-100 text-yellow-700">
+                          <Star className="h-3 w-3" /> Featured
+                        </span>
+                      )}
+                    </div>
+
+                    {/* Title */}
+                    <h3 className="font-bold text-gray-900 text-base leading-snug mb-3">{ev.title}</h3>
+
+                    {/* Meta grid */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-gray-600 mb-3">
+                      {ev.timeDisplay && (
+                        <div className="flex items-center gap-2">
+                          <Clock className="h-3.5 w-3.5 text-teal-500 shrink-0" />
+                          <span>{ev.timeDisplay}</span>
+                        </div>
+                      )}
+                      {ev.organizer && (
+                        <div className="flex items-center gap-2">
+                          <Users className="h-3.5 w-3.5 text-teal-500 shrink-0" />
+                          <span className="truncate">{ev.organizer}</span>
+                        </div>
+                      )}
+                      {(ev.location || ev.isVirtual) && (
+                        <div className="flex items-center gap-2 sm:col-span-2">
+                          {ev.isVirtual ? (
+                            <Globe className="h-3.5 w-3.5 text-teal-500 shrink-0" />
+                          ) : (
+                            <MapPin className="h-3.5 w-3.5 text-teal-500 shrink-0" />
+                          )}
+                          <span>{ev.isVirtual ? (ev.location || "Online — Virtual Event") : ev.location}</span>
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Description */}
+                    {ev.description && (
+                      <p className="text-sm text-gray-500 leading-relaxed mb-3 line-clamp-3">{ev.description}</p>
+                    )}
+
+                    {/* Actions */}
+                    <div className="flex gap-2 pt-3 border-t border-gray-100">
+                      <Link
+                        href={`/events/${ev.id}`}
+                        onClick={onClose}
+                        className="flex-1 text-center text-sm font-semibold text-teal-700 hover:text-teal-900 py-2 rounded-lg hover:bg-teal-50 transition-colors border border-teal-200"
+                      >
+                        Full Details
+                      </Link>
+                      {ev.eventType !== "webinar" && (ev.registrationUrl || ev.website) && (
+                        <a
+                          href={ev.registrationUrl || ev.website || "#"}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-1.5 text-sm font-semibold text-white bg-teal-600 hover:bg-teal-700 px-4 py-2 rounded-lg transition-colors"
+                        >
+                          Register <ExternalLink className="h-3 w-3" />
+                        </a>
+                      )}
+                      {ev.eventType === "webinar" && ev.website && (
+                        <a
+                          href={ev.website}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-1.5 text-sm font-semibold text-sky-700 bg-sky-50 hover:bg-sky-100 px-4 py-2 rounded-lg transition-colors"
+                        >
+                          Join Webinar <ExternalLink className="h-3 w-3" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {events.length > 0 && (
+          <div className="px-6 py-4 border-t border-gray-100 shrink-0 bg-gray-50">
+            <Link
+              href="/events/submit"
+              onClick={onClose}
+              className="text-sm text-gray-500 hover:text-teal-700 transition-colors"
+            >
+              Know of another event on this day? <span className="text-teal-600 font-medium">Submit it →</span>
+            </Link>
+          </div>
+        )}
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 // ── Main Page ─────────────────────────────────────────────────────────────────
 export default function EventsCalendar() {
   const today = new Date();
   const [viewMode, setViewMode] = useState<"calendar" | "list">("calendar");
   const [calYear, setCalYear] = useState(today.getFullYear());
   const [calMonth, setCalMonth] = useState(today.getMonth());
-  const [selectedDay, setSelectedDay] = useState<number | null>(today.getDate());
+  const [selectedDay, setSelectedDay] = useState<number | null>(null);
+  const [modalOpen, setModalOpen] = useState(false);
+
+  // Top-level search (above calendar)
+  const [calendarSearch, setCalendarSearch] = useState("");
+
+  // Sticky filter bar state
   const [search, setSearch] = useState("");
   const [typeFilter, setTypeFilter] = useState("all");
   const [freeOnly, setFreeOnly] = useState(false);
   const [virtualOnly, setVirtualOnly] = useState(false);
 
-  // Fetch all upcoming events (up to 500)
+  // Interactive legend: set of hidden types (empty = all visible)
+  const [hiddenTypes, setHiddenTypes] = useState<Set<string>>(new Set());
+
+  const toggleHiddenType = (type: string) => {
+    setHiddenTypes(prev => {
+      const next = new Set(prev);
+      if (next.has(type)) next.delete(type);
+      else next.add(type);
+      return next;
+    });
+  };
+
+  // Fetch all events
   const { data: allEvents = [], isLoading } = trpc.events.list.useQuery({
     status: "all",
     limit: 500,
     offset: 0,
   });
 
-  // Filter events
+  // Filter events for list view / day panel (uses sticky bar filters)
   const filteredEvents = useMemo(() => {
     return allEvents.filter(ev => {
       if (typeFilter !== "all" && ev.eventType !== typeFilter) return false;
@@ -249,19 +444,32 @@ export default function EventsCalendar() {
     });
   }, [allEvents, typeFilter, freeOnly, virtualOnly, search]);
 
-  // Group events by date for calendar
+  // Calendar events: apply calendar search + hidden types filter
+  const calendarEvents = useMemo(() => {
+    return allEvents.filter(ev => {
+      if (hiddenTypes.has(ev.eventType)) return false;
+      if (calendarSearch) {
+        const q = calendarSearch.toLowerCase();
+        const haystack = [ev.title, ev.organizer, ev.description, ev.location, ev.tags].join(" ").toLowerCase();
+        if (!haystack.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [allEvents, hiddenTypes, calendarSearch]);
+
+  // Group calendar events by date
   const eventsByDate = useMemo(() => {
     const map: Record<string, EventRow[]> = {};
-    for (const ev of filteredEvents) {
+    for (const ev of calendarEvents) {
       if (!ev.dateStart || ev.dateStart === "TBA") continue;
-      const key = ev.dateStart.slice(0, 10); // YYYY-MM-DD
+      const key = ev.dateStart.slice(0, 10);
       if (!map[key]) map[key] = [];
       map[key].push(ev);
     }
     return map;
-  }, [filteredEvents]);
+  }, [calendarEvents]);
 
-  // Events for selected day
+  // Selected day events (for modal)
   const selectedDateStr = selectedDay
     ? `${calYear}-${String(calMonth + 1).padStart(2, "0")}-${String(selectedDay).padStart(2, "0")}`
     : null;
@@ -282,15 +490,35 @@ export default function EventsCalendar() {
     setSelectedDay(null);
   };
 
+  // Open modal when a date is clicked
+  const handleDayClick = (day: number) => {
+    setSelectedDay(day);
+    setModalOpen(true);
+  };
+
   // Stats
   const upcomingCount = allEvents.filter(e => e.status === "upcoming").length;
   const freeCount = allEvents.filter(e => e.isFree).length;
   const virtualCount = allEvents.filter(e => e.isVirtual || e.isHybrid).length;
   const typeCount = new Set(allEvents.map(e => e.eventType)).size;
 
+  // How many calendar events are currently visible (after search + hidden types)
+  const calendarVisibleCount = calendarEvents.length;
+  const isCalendarFiltered = calendarSearch !== "" || hiddenTypes.size > 0;
+
   return (
     <div className="min-h-screen flex flex-col bg-gray-50">
       <Header />
+
+      {/* Day Modal */}
+      <DayModal
+        open={modalOpen}
+        onClose={() => setModalOpen(false)}
+        day={selectedDay}
+        month={calMonth}
+        year={calYear}
+        events={selectedDayEvents}
+      />
 
       <main className="flex-1 pt-[88px]">
         {/* ── Hero ── */}
@@ -326,7 +554,7 @@ export default function EventsCalendar() {
           </div>
         </section>
 
-        {/* ── Filters ── */}
+        {/* ── Sticky Filter Bar ── */}
         <div className="bg-white border-b border-gray-200 sticky top-[88px] z-30 shadow-sm">
           <div className="container py-3">
             <div className="flex flex-col md:flex-row gap-3 items-start md:items-center">
@@ -433,143 +661,184 @@ export default function EventsCalendar() {
               <div className="animate-spin h-8 w-8 border-4 border-teal-500 border-t-transparent rounded-full" />
             </div>
           ) : viewMode === "calendar" ? (
-            <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
-              {/* Calendar */}
-              <div className="xl:col-span-2">
-                <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-                  {/* Month header */}
-                  <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
-                    <button
-                      onClick={prevMonth}
-                      className="p-2 rounded-lg hover:bg-gray-100 transition-colors text-gray-600"
-                    >
-                      <ChevronLeft className="h-5 w-5" />
-                    </button>
-                    <h2 className="text-xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>
-                      {MONTHS[calMonth]} {calYear}
-                    </h2>
-                    <button
-                      onClick={nextMonth}
-                      className="p-2 rounded-lg hover:bg-gray-100 transition-colors text-gray-600"
-                    >
-                      <ChevronRight className="h-5 w-5" />
-                    </button>
-                  </div>
-
-                  {/* Day of week headers */}
-                  <div className="grid grid-cols-7 border-b border-gray-100">
-                    {DAYS_OF_WEEK.map(d => (
-                      <div key={d} className="py-2 text-center text-xs font-semibold text-gray-500 uppercase tracking-wide">
-                        {d}
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Calendar grid */}
-                  <div className="grid grid-cols-7">
-                    {calGrid.map((day, idx) => {
-                      if (day === null) {
-                        return <div key={`empty-${idx}`} className="min-h-[80px] bg-gray-50/50 border-b border-r border-gray-100" />;
-                      }
-                      const dateKey = `${calYear}-${String(calMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-                      const dayEvents = eventsByDate[dateKey] ?? [];
-                      const isToday = day === today.getDate() && calMonth === today.getMonth() && calYear === today.getFullYear();
-                      const isSelected = day === selectedDay;
-                      const hasEvents = dayEvents.length > 0;
-
-                      return (
-                        <div
-                          key={day}
-                          onClick={() => setSelectedDay(day === selectedDay ? null : day)}
-                          className={`min-h-[90px] p-2 border-b border-r border-gray-100 cursor-pointer transition-all ${
-                            isSelected ? "bg-teal-50" :
-                            hasEvents ? "bg-white hover:bg-gray-50" :
-                            "bg-white hover:bg-gray-50/50"
-                          }`}
-                        >
-                          <div className={`w-7 h-7 flex items-center justify-center rounded-full text-sm font-semibold ${
-                            isToday ? "bg-teal-600 text-white" :
-                            isSelected ? "bg-teal-100 text-teal-800" :
-                            hasEvents ? "text-gray-900 font-bold" :
-                            "text-gray-400"
-                          }`}>
-                            {day}
-                          </div>
-                          {/* Event dots — one per unique event type */}
-                          {dayEvents.length > 0 && (
-                            <div className="flex flex-wrap gap-0.5 mt-1.5">
-                              {Array.from(new Set(dayEvents.map(ev => ev.eventType))).slice(0, 4).map((type, i) => (
-                                <div
-                                  key={i}
-                                  title={`${getTypeConfig(type).label} (${dayEvents.filter(e => e.eventType === type).length})`}
-                                  className={`h-3 w-3 rounded-full flex-shrink-0 ${getTypeConfig(type).dot}`}
-                                />
-                              ))}
-                              {dayEvents.length > 1 && (
-                                <span className="text-[9px] leading-3 text-gray-500 font-bold self-center ml-0.5">{dayEvents.length}</span>
-                              )}
-                            </div>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Legend */}
-                <div className="mt-4 bg-white rounded-xl border border-gray-200 p-4">
-                  <h3 className="text-sm font-semibold text-gray-700 mb-3">Event Types</h3>
-                  <div className="flex flex-wrap gap-3">
-                    {Object.entries(TYPE_CONFIG).filter(([k]) => k !== "all").map(([key, cfg]) => (
+            <div className="space-y-4">
+              {/* ── Calendar Search Bar (above calendar) ── */}
+              <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-4">
+                <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
+                  <div className="relative flex-1">
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+                    <input
+                      type="text"
+                      placeholder="Filter calendar events by name, organizer, or location..."
+                      value={calendarSearch}
+                      onChange={e => setCalendarSearch(e.target.value)}
+                      className="w-full pl-9 pr-10 py-2.5 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500 bg-gray-50 focus:bg-white transition-colors"
+                    />
+                    {calendarSearch && (
                       <button
-                        key={key}
-                        onClick={() => setTypeFilter(typeFilter === key ? "all" : key)}
-                        className="flex items-center gap-1.5 text-xs text-gray-600 hover:text-gray-900 transition-colors"
+                        onClick={() => setCalendarSearch("")}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
                       >
-                        <div className={`h-2.5 w-2.5 rounded-full ${cfg.dot}`} />
-                        {cfg.label}
+                        <X className="h-4 w-4" />
                       </button>
-                    ))}
+                    )}
                   </div>
+                  {isCalendarFiltered && (
+                    <div className="flex items-center gap-2 text-sm text-gray-500 shrink-0">
+                      <Filter className="h-3.5 w-3.5" />
+                      <span className="font-medium text-teal-700">{calendarVisibleCount}</span>
+                      <span>events shown on calendar</span>
+                      {hiddenTypes.size > 0 && (
+                        <button
+                          onClick={() => { setCalendarSearch(""); setHiddenTypes(new Set()); }}
+                          className="text-xs text-teal-600 hover:text-teal-800 font-medium ml-1"
+                        >
+                          Reset
+                        </button>
+                      )}
+                    </div>
+                  )}
                 </div>
               </div>
 
-              {/* Day panel */}
-              <div className="xl:col-span-1">
-                {selectedDay && selectedDateStr ? (
-                  <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <h3 className="text-lg font-bold text-gray-900">
-                        {MONTHS[calMonth]} {selectedDay}, {calYear}
-                      </h3>
-                      <span className="text-sm text-gray-500">
-                        {selectedDayEvents.length} event{selectedDayEvents.length !== 1 ? "s" : ""}
-                      </span>
+              {/* ── Calendar + Day Panel ── */}
+              <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
+                {/* Calendar */}
+                <div className="xl:col-span-2">
+                  <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+                    {/* Month header */}
+                    <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
+                      <button
+                        onClick={prevMonth}
+                        className="p-2 rounded-lg hover:bg-gray-100 transition-colors text-gray-600"
+                      >
+                        <ChevronLeft className="h-5 w-5" />
+                      </button>
+                      <h2 className="text-xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>
+                        {MONTHS[calMonth]} {calYear}
+                      </h2>
+                      <button
+                        onClick={nextMonth}
+                        className="p-2 rounded-lg hover:bg-gray-100 transition-colors text-gray-600"
+                      >
+                        <ChevronRight className="h-5 w-5" />
+                      </button>
                     </div>
-                    {selectedDayEvents.length === 0 ? (
-                      <div className="bg-white rounded-xl border border-gray-200 p-8 text-center">
-                        <Calendar className="h-10 w-10 text-gray-300 mx-auto mb-3" />
-                        <p className="text-gray-500 text-sm">No events on this day.</p>
-                        <Link href="/events/submit" className="mt-3 inline-block text-sm text-teal-600 hover:text-teal-800 font-medium">
-                          Submit an event →
-                        </Link>
+
+                    {/* Day of week headers */}
+                    <div className="grid grid-cols-7 border-b border-gray-100">
+                      {DAYS_OF_WEEK.map(d => (
+                        <div key={d} className="py-2 text-center text-xs font-semibold text-gray-500 uppercase tracking-wide">
+                          {d}
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Calendar grid */}
+                    <div className="grid grid-cols-7">
+                      {calGrid.map((day, idx) => {
+                        if (day === null) {
+                          return <div key={`empty-${idx}`} className="min-h-[90px] bg-gray-50/50 border-b border-r border-gray-100" />;
+                        }
+                        const dateKey = `${calYear}-${String(calMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+                        const dayEvents = eventsByDate[dateKey] ?? [];
+                        const isToday = day === today.getDate() && calMonth === today.getMonth() && calYear === today.getFullYear();
+                        const hasEvents = dayEvents.length > 0;
+
+                        return (
+                          <div
+                            key={day}
+                            onClick={() => handleDayClick(day)}
+                            className={`min-h-[90px] p-2 border-b border-r border-gray-100 cursor-pointer transition-all group ${
+                              hasEvents
+                                ? "bg-white hover:bg-teal-50/40 hover:border-teal-200"
+                                : "bg-white hover:bg-gray-50/50"
+                            }`}
+                            title={hasEvents ? `${dayEvents.length} event${dayEvents.length !== 1 ? "s" : ""} — click to view` : "No events — click to see"}
+                          >
+                            <div className={`w-7 h-7 flex items-center justify-center rounded-full text-sm font-semibold transition-all ${
+                              isToday
+                                ? "bg-teal-600 text-white"
+                                : hasEvents
+                                  ? "text-gray-900 font-bold group-hover:bg-teal-100 group-hover:text-teal-800"
+                                  : "text-gray-400 group-hover:text-gray-600"
+                            }`}>
+                              {day}
+                            </div>
+                            {/* Event dots — one per unique event type */}
+                            {dayEvents.length > 0 && (
+                              <div className="flex flex-wrap gap-0.5 mt-1.5">
+                                {Array.from(new Set(dayEvents.map(ev => ev.eventType))).slice(0, 4).map((type, i) => (
+                                  <div
+                                    key={i}
+                                    title={`${getTypeConfig(type).label} (${dayEvents.filter(e => e.eventType === type).length})`}
+                                    className={`h-3 w-3 rounded-full flex-shrink-0 ${getTypeConfig(type).dot}`}
+                                  />
+                                ))}
+                                {dayEvents.length > 1 && (
+                                  <span className="text-[9px] leading-3 text-gray-500 font-bold self-center ml-0.5">{dayEvents.length}</span>
+                                )}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* ── Interactive Legend ── */}
+                  <div className="mt-4 bg-white rounded-xl border border-gray-200 p-4">
+                    <div className="flex items-center justify-between mb-3">
+                      <h3 className="text-sm font-semibold text-gray-700">Event Types</h3>
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs text-gray-400">Click to toggle visibility on calendar</span>
+                        {hiddenTypes.size > 0 && (
+                          <button
+                            onClick={() => setHiddenTypes(new Set())}
+                            className="text-xs text-teal-600 hover:text-teal-800 font-medium"
+                          >
+                            Show all
+                          </button>
+                        )}
                       </div>
-                    ) : (
-                      <div className="space-y-3">
-                        {selectedDayEvents.map(ev => (
-                          <EventCard key={ev.id} event={ev} />
-                        ))}
-                      </div>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {Object.entries(TYPE_CONFIG).filter(([k]) => k !== "all").map(([key, cfg]) => {
+                        const isHidden = hiddenTypes.has(key);
+                        return (
+                          <button
+                            key={key}
+                            onClick={() => toggleHiddenType(key)}
+                            className={`flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full border-2 transition-all duration-150 ${
+                              isHidden
+                                ? "bg-gray-100 text-gray-400 border-gray-200 opacity-60 line-through"
+                                : `${cfg.bg} ${cfg.color} ${cfg.activeBorder}`
+                            }`}
+                            title={isHidden ? `Show ${cfg.label} events` : `Hide ${cfg.label} events`}
+                          >
+                            <div className={`h-2.5 w-2.5 rounded-full flex-shrink-0 ${isHidden ? "bg-gray-300" : cfg.dot}`} />
+                            {cfg.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    {hiddenTypes.size > 0 && (
+                      <p className="text-xs text-gray-400 mt-2">
+                        {hiddenTypes.size} type{hiddenTypes.size !== 1 ? "s" : ""} hidden from calendar
+                      </p>
                     )}
                   </div>
-                ) : (
+                </div>
+
+                {/* Day panel / upcoming events */}
+                <div className="xl:col-span-1">
                   <div>
                     <h3 className="text-lg font-bold text-gray-900 mb-4">
                       All Upcoming Events
                     </h3>
                     <div className="space-y-3 max-h-[600px] overflow-y-auto pr-1">
                       {filteredEvents.slice(0, 20).map(ev => (
-                        <EventCard key={ev.id} event={ev} />
+                        <EventCard key={ev.id} event={ev} compact />
                       ))}
                       {filteredEvents.length > 20 && (
                         <p className="text-sm text-center text-gray-500 py-2">
@@ -577,9 +846,15 @@ export default function EventsCalendar() {
                           <button onClick={() => setViewMode("list")} className="text-teal-600 hover:underline">View all →</button>
                         </p>
                       )}
+                      {filteredEvents.length === 0 && (
+                        <div className="text-center py-8 text-gray-400">
+                          <Calendar className="h-8 w-8 mx-auto mb-2 opacity-50" />
+                          <p className="text-sm">No events match your filters.</p>
+                        </div>
+                      )}
                     </div>
                   </div>
-                )}
+                </div>
               </div>
             </div>
           ) : (

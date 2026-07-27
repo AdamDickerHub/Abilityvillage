@@ -306,3 +306,8 @@
 - [x] Wire /events, /events/:id, /events/submit routes in App.tsx
 - [x] Update Header nav to link to /events
 - [x] Mark 6 featured events in DB
+
+## Sprint: Calendar UX Enhancements (Jul 27, 2026)
+- [x] Clickable calendar dates open a modal showing full event details for that day (title, type badge, time, organizer, location, RSVP/Register button, link to full detail page)
+- [x] Interactive color legend at bottom of calendar — clicking a type toggles its visibility on the calendar (dots disappear/reappear, active types highlighted)
+- [x] Search bar above the calendar that instantly filters events and updates dots in real-time based on text input
