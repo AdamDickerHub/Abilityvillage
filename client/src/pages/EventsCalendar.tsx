@@ -481,31 +481,35 @@ export default function EventsCalendar() {
                         <div
                           key={day}
                           onClick={() => setSelectedDay(day === selectedDay ? null : day)}
-                          className={`min-h-[80px] p-1.5 border-b border-r border-gray-100 cursor-pointer transition-all ${
-                            isSelected ? "bg-teal-50 border-teal-200" : hasEvents ? "hover:bg-gray-50" : "hover:bg-gray-50/50"
+                          className={`min-h-[90px] p-2 border-b border-r border-gray-100 cursor-pointer transition-all ${
+                            isSelected ? "bg-teal-50" :
+                            hasEvents ? "bg-white hover:bg-gray-50" :
+                            "bg-white hover:bg-gray-50/50"
                           }`}
                         >
-                          <div className={`w-7 h-7 flex items-center justify-center rounded-full text-sm font-semibold mb-1 ${
+                          <div className={`w-7 h-7 flex items-center justify-center rounded-full text-sm font-semibold ${
                             isToday ? "bg-teal-600 text-white" :
                             isSelected ? "bg-teal-100 text-teal-800" :
-                            "text-gray-700"
+                            hasEvents ? "text-gray-900 font-bold" :
+                            "text-gray-400"
                           }`}>
                             {day}
                           </div>
-                          {/* Event dots */}
-                          <div className="flex flex-wrap gap-0.5">
-                            {dayEvents.slice(0, 4).map((ev, i) => (
-                              <div
-                                key={i}
-                                title={ev.title}
-                                className={`h-1.5 rounded-full ${getTypeConfig(ev.eventType).dot}`}
-                                style={{ width: dayEvents.length === 1 ? "100%" : "calc(50% - 1px)" }}
-                              />
-                            ))}
-                            {dayEvents.length > 4 && (
-                              <span className="text-xs text-gray-400 font-medium">+{dayEvents.length - 4}</span>
-                            )}
-                          </div>
+                          {/* Event dots — one per unique event type */}
+                          {dayEvents.length > 0 && (
+                            <div className="flex flex-wrap gap-0.5 mt-1.5">
+                              {Array.from(new Set(dayEvents.map(ev => ev.eventType))).slice(0, 4).map((type, i) => (
+                                <div
+                                  key={i}
+                                  title={`${getTypeConfig(type).label} (${dayEvents.filter(e => e.eventType === type).length})`}
+                                  className={`h-3 w-3 rounded-full flex-shrink-0 ${getTypeConfig(type).dot}`}
+                                />
+                              ))}
+                              {dayEvents.length > 1 && (
+                                <span className="text-[9px] leading-3 text-gray-500 font-bold self-center ml-0.5">{dayEvents.length}</span>
+                              )}
+                            </div>
+                          )}
                         </div>
                       );
                     })}
