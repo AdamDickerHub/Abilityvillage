@@ -317,3 +317,7 @@
 - [x] Wire /grants route in App.tsx
 - [x] Add "Grants & Financial Aid" to Resources mega-menu in Header
 - [x] Link from Conditions/Autism page and Resources page
+
+## Sprint: Grants Page UX Enhancements (Jul 28, 2026)
+- [x] Multi-select category filter chips — users can select multiple categories simultaneously (e.g. Therapy + Equipment), results update instantly, active chips highlighted, clear-all button appears when any active
+- [x] Save/Favorite button on each grant card — persisted in localStorage, saved grants accessible via a "Saved Grants" panel/drawer, count badge shown, easy to remove

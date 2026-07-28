@@ -2,15 +2,17 @@
  * Grants & Financial Assistance — /grants
  * Comprehensive national grants and financial assistance for autism families.
  * Includes 16 private foundations + government programs.
+ * Features: multi-select category filters, save/favorite per card (localStorage), saved drawer.
  */
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect, useCallback } from "react";
 import { Link } from "wouter";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import {
   DollarSign, Search, ExternalLink, Heart, Mic, Brain,
   Accessibility, Baby, Shield, Globe, BookOpen, ChevronRight,
-  Star, Filter, X, Info, Lightbulb, Building2, Users
+  Star, Filter, X, Info, Lightbulb, Building2, Users,
+  Bookmark, BookmarkCheck, ChevronDown, Trash2, Check
 } from "lucide-react";
 
 // ── Data ─────────────────────────────────────────────────────────────────────
@@ -145,7 +147,7 @@ const PRIVATE_GRANTS: Grant[] = [
     id: "variety",
     name: "Variety – The Children's Charity",
     website: "https://variety.org",
-    description: "Provides adaptive equipment and inclusive recreation opportunities for children with special needs. Contact your local Variety chapter for available programs.",
+    description: "Provides adaptive equipment and inclusive recreation opportunities for children with special needs.",
     covers: ["Adaptive bikes", "Wheelchairs", "Communication devices", "Medical equipment", "Inclusive recreation"],
     categories: ["equipment", "recreation", "technology"],
     notes: "Contact your local Variety chapter for available programs.",
@@ -227,16 +229,60 @@ const GOV_PROGRAMS: GovProgram[] = [
   },
 ];
 
-const CATEGORY_CONFIG: Record<GrantCategory, { label: string; color: string; bg: string }> = {
-  therapy:    { label: "Therapy",      color: "text-teal-700",   bg: "bg-teal-100" },
-  equipment:  { label: "Equipment",    color: "text-blue-700",   bg: "bg-blue-100" },
-  technology: { label: "Technology",   color: "text-purple-700", bg: "bg-purple-100" },
-  safety:     { label: "Safety",       color: "text-red-700",    bg: "bg-red-100" },
-  recreation: { label: "Recreation",   color: "text-green-700",  bg: "bg-green-100" },
-  medical:    { label: "Medical",      color: "text-orange-700", bg: "bg-orange-100" },
-  caregiver:  { label: "Caregiver",    color: "text-pink-700",   bg: "bg-pink-100" },
-  government: { label: "Government",   color: "text-indigo-700", bg: "bg-indigo-100" },
+const CATEGORY_CONFIG: Record<GrantCategory, { label: string; color: string; bg: string; activeBorder: string }> = {
+  therapy:    { label: "Therapy",    color: "text-teal-700",   bg: "bg-teal-100",   activeBorder: "border-teal-400" },
+  equipment:  { label: "Equipment",  color: "text-blue-700",   bg: "bg-blue-100",   activeBorder: "border-blue-400" },
+  technology: { label: "Technology", color: "text-purple-700", bg: "bg-purple-100", activeBorder: "border-purple-400" },
+  safety:     { label: "Safety",     color: "text-red-700",    bg: "bg-red-100",    activeBorder: "border-red-400" },
+  recreation: { label: "Recreation", color: "text-green-700",  bg: "bg-green-100",  activeBorder: "border-green-400" },
+  medical:    { label: "Medical",    color: "text-orange-700", bg: "bg-orange-100", activeBorder: "border-orange-400" },
+  caregiver:  { label: "Caregiver",  color: "text-pink-700",   bg: "bg-pink-100",   activeBorder: "border-pink-400" },
+  government: { label: "Government", color: "text-indigo-700", bg: "bg-indigo-100", activeBorder: "border-indigo-400" },
 };
+
+const STORAGE_KEY = "abilityhub_saved_grants";
+
+// ── Hooks ─────────────────────────────────────────────────────────────────────
+
+function useSavedGrants() {
+  const [savedIds, setSavedIds] = useState<Set<string>>(() => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? new Set(JSON.parse(raw) as string[]) : new Set<string>();
+    } catch {
+      return new Set<string>();
+    }
+  });
+
+  const persist = useCallback((next: Set<string>) => {
+    setSavedIds(next);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(next)));
+    } catch { /* quota exceeded — silently ignore */ }
+  }, []);
+
+  const toggle = useCallback((id: string) => {
+    setSavedIds(prev => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id); else next.add(id);
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(next))); } catch { /* ignore */ }
+      return next;
+    });
+  }, []);
+
+  const remove = useCallback((id: string) => {
+    setSavedIds(prev => {
+      const next = new Set(prev);
+      next.delete(id);
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(next))); } catch { /* ignore */ }
+      return next;
+    });
+  }, []);
+
+  const clearAll = useCallback(() => persist(new Set()), [persist]);
+
+  return { savedIds, toggle, remove, clearAll };
+}
 
 // ── Sub-components ────────────────────────────────────────────────────────────
 
@@ -249,16 +295,65 @@ function CategoryBadge({ cat }: { cat: GrantCategory }) {
   );
 }
 
-function GrantCard({ grant }: { grant: Grant }) {
+function SaveButton({
+  saved,
+  onToggle,
+}: {
+  saved: boolean;
+  onToggle: () => void;
+}) {
+  const [flash, setFlash] = useState(false);
+
+  const handleClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    onToggle();
+    if (!saved) {
+      setFlash(true);
+      setTimeout(() => setFlash(false), 1200);
+    }
+  };
+
   return (
-    <div className="group bg-white rounded-2xl border border-gray-200 hover:border-teal-300 hover:shadow-lg transition-all duration-200 hover:-translate-y-0.5 flex flex-col overflow-hidden">
+    <button
+      onClick={handleClick}
+      title={saved ? "Remove from saved grants" : "Save this grant"}
+      className={`relative flex items-center justify-center w-9 h-9 rounded-xl border transition-all duration-200 active:scale-95 ${
+        saved
+          ? "bg-teal-50 border-teal-300 text-teal-600 hover:bg-red-50 hover:border-red-300 hover:text-red-500"
+          : "bg-white border-gray-200 text-gray-400 hover:border-teal-300 hover:text-teal-600 hover:bg-teal-50"
+      }`}
+    >
+      {flash ? (
+        <Check className="h-4 w-4 text-teal-600 animate-bounce" />
+      ) : saved ? (
+        <BookmarkCheck className="h-4 w-4" />
+      ) : (
+        <Bookmark className="h-4 w-4" />
+      )}
+    </button>
+  );
+}
+
+function GrantCard({
+  grant,
+  saved,
+  onToggleSave,
+}: {
+  grant: Grant;
+  saved: boolean;
+  onToggleSave: () => void;
+}) {
+  return (
+    <div className={`group bg-white rounded-2xl border transition-all duration-200 hover:-translate-y-0.5 flex flex-col overflow-hidden ${
+      saved ? "border-teal-300 shadow-md shadow-teal-100" : "border-gray-200 hover:border-teal-300 hover:shadow-lg"
+    }`}>
       {/* Top accent */}
-      <div className="h-1 w-full bg-gradient-to-r from-teal-500 to-teal-400" />
+      <div className={`h-1 w-full bg-gradient-to-r ${saved ? "from-teal-500 to-emerald-400" : "from-teal-500 to-teal-400"}`} />
 
       <div className="p-5 flex flex-col flex-1 gap-3">
-        {/* Header */}
+        {/* Header row: badges + save button */}
         <div className="flex items-start justify-between gap-2">
-          <div className="flex-1">
+          <div className="flex-1 min-w-0">
             <div className="flex flex-wrap gap-1.5 mb-2">
               {grant.featured && (
                 <span className="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full bg-yellow-100 text-yellow-700">
@@ -270,11 +365,17 @@ function GrantCard({ grant }: { grant: Grant }) {
                   <DollarSign className="h-3 w-3" /> {grant.maxAmount}
                 </span>
               )}
+              {saved && (
+                <span className="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full bg-teal-100 text-teal-700">
+                  <BookmarkCheck className="h-3 w-3" /> Saved
+                </span>
+              )}
             </div>
             <h3 className="font-bold text-gray-900 text-base leading-snug group-hover:text-teal-700 transition-colors">
               {grant.name}
             </h3>
           </div>
+          <SaveButton saved={saved} onToggle={onToggleSave} />
         </div>
 
         {/* Description */}
@@ -308,16 +409,28 @@ function GrantCard({ grant }: { grant: Grant }) {
           </div>
         )}
 
-        {/* CTA */}
-        <div className="mt-auto pt-3 border-t border-gray-100">
+        {/* CTA row: Visit + Save */}
+        <div className="mt-auto pt-3 border-t border-gray-100 flex gap-2">
           <a
             href={grant.website}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 w-full text-sm font-semibold text-white bg-teal-600 hover:bg-teal-700 py-2.5 rounded-xl transition-colors"
+            className="flex-1 flex items-center justify-center gap-2 text-sm font-semibold text-white bg-teal-600 hover:bg-teal-700 py-2.5 rounded-xl transition-colors"
           >
             Visit Website <ExternalLink className="h-3.5 w-3.5" />
           </a>
+          <button
+            onClick={onToggleSave}
+            title={saved ? "Remove from saved" : "Save for later"}
+            className={`flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border text-sm font-semibold transition-all duration-200 active:scale-95 ${
+              saved
+                ? "bg-teal-50 border-teal-300 text-teal-700 hover:bg-red-50 hover:border-red-300 hover:text-red-600"
+                : "bg-white border-gray-200 text-gray-600 hover:border-teal-300 hover:text-teal-700 hover:bg-teal-50"
+            }`}
+          >
+            {saved ? <BookmarkCheck className="h-4 w-4" /> : <Bookmark className="h-4 w-4" />}
+            {saved ? "Saved" : "Save"}
+          </button>
         </div>
       </div>
     </div>
@@ -355,23 +468,164 @@ function GovProgramCard({ program }: { program: GovProgram }) {
   );
 }
 
+/** Saved Grants slide-over drawer */
+function SavedGrantsDrawer({
+  open,
+  onClose,
+  savedIds,
+  onRemove,
+  onClearAll,
+}: {
+  open: boolean;
+  onClose: () => void;
+  savedIds: Set<string>;
+  onRemove: (id: string) => void;
+  onClearAll: () => void;
+}) {
+  const savedGrants = PRIVATE_GRANTS.filter(g => savedIds.has(g.id));
+
+  // Close on Escape
+  useEffect(() => {
+    if (!open) return;
+    const handler = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", handler);
+    return () => window.removeEventListener("keydown", handler);
+  }, [open, onClose]);
+
+  return (
+    <>
+      {/* Backdrop */}
+      <div
+        className={`fixed inset-0 bg-black/40 z-40 transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0 pointer-events-none"}`}
+        onClick={onClose}
+      />
+      {/* Drawer */}
+      <div
+        className={`fixed top-0 right-0 h-full w-full max-w-sm bg-white shadow-2xl z-50 flex flex-col transition-transform duration-300 ease-out ${
+          open ? "translate-x-0" : "translate-x-full"
+        }`}
+      >
+        {/* Header */}
+        <div className="flex items-center justify-between p-5 border-b border-gray-100">
+          <div className="flex items-center gap-2">
+            <BookmarkCheck className="h-5 w-5 text-teal-600" />
+            <h2 className="font-bold text-gray-900 text-lg">Saved Grants</h2>
+            {savedGrants.length > 0 && (
+              <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-700">
+                {savedGrants.length}
+              </span>
+            )}
+          </div>
+          <button onClick={onClose} className="p-2 rounded-lg hover:bg-gray-100 text-gray-500 transition-colors">
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+
+        {/* Body */}
+        <div className="flex-1 overflow-y-auto p-4 space-y-3">
+          {savedGrants.length === 0 ? (
+            <div className="text-center py-16">
+              <Bookmark className="h-12 w-12 text-gray-200 mx-auto mb-3" />
+              <p className="text-gray-500 font-medium">No saved grants yet</p>
+              <p className="text-sm text-gray-400 mt-1">Click the bookmark icon on any grant card to save it here.</p>
+            </div>
+          ) : (
+            savedGrants.map(grant => (
+              <div key={grant.id} className="bg-gray-50 rounded-xl border border-gray-200 p-4">
+                <div className="flex items-start justify-between gap-2 mb-2">
+                  <div>
+                    {grant.featured && (
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full bg-yellow-100 text-yellow-700 mb-1">
+                        <Star className="h-3 w-3" /> Featured
+                      </span>
+                    )}
+                    <h3 className="font-semibold text-gray-900 text-sm leading-snug">{grant.name}</h3>
+                  </div>
+                  <button
+                    onClick={() => onRemove(grant.id)}
+                    className="p-1.5 rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-50 transition-colors shrink-0"
+                    title="Remove from saved"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </div>
+                {grant.maxAmount && (
+                  <p className="text-xs text-emerald-700 font-semibold mb-2">Up to {grant.maxAmount}</p>
+                )}
+                <div className="flex flex-wrap gap-1 mb-3">
+                  {grant.categories.map(cat => (
+                    <CategoryBadge key={cat} cat={cat} />
+                  ))}
+                </div>
+                <a
+                  href={grant.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 w-full text-sm font-semibold text-white bg-teal-600 hover:bg-teal-700 py-2 rounded-lg transition-colors"
+                >
+                  Visit Website <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            ))
+          )}
+        </div>
+
+        {/* Footer */}
+        {savedGrants.length > 0 && (
+          <div className="p-4 border-t border-gray-100">
+            <button
+              onClick={onClearAll}
+              className="w-full flex items-center justify-center gap-2 text-sm text-red-500 hover:text-red-700 font-medium py-2 rounded-lg hover:bg-red-50 transition-colors"
+            >
+              <Trash2 className="h-4 w-4" />
+              Clear all saved grants
+            </button>
+          </div>
+        )}
+      </div>
+    </>
+  );
+}
+
 // ── Main Page ─────────────────────────────────────────────────────────────────
 
 export default function GrantsPage() {
   const [search, setSearch] = useState("");
-  const [activeCategory, setActiveCategory] = useState<GrantCategory | "all">("all");
+  // Multi-select: Set of active categories. Empty set = show all.
+  const [activeCategories, setActiveCategories] = useState<Set<GrantCategory>>(new Set());
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const { savedIds, toggle: toggleSave, remove: removeSave, clearAll: clearSaved } = useSavedGrants();
+
+  const toggleCategory = useCallback((cat: GrantCategory) => {
+    setActiveCategories(prev => {
+      const next = new Set(prev);
+      if (next.has(cat)) next.delete(cat); else next.add(cat);
+      return next;
+    });
+  }, []);
+
+  const clearFilters = useCallback(() => {
+    setSearch("");
+    setActiveCategories(new Set());
+  }, []);
+
+  const hasFilters = search.trim() !== "" || activeCategories.size > 0;
 
   const filteredGrants = useMemo(() => {
     return PRIVATE_GRANTS.filter(grant => {
-      if (activeCategory !== "all" && !grant.categories.includes(activeCategory as GrantCategory)) return false;
-      if (search) {
+      // Multi-select: grant must match ALL selected categories (intersection)
+      if (activeCategories.size > 0) {
+        const matchesAll = Array.from(activeCategories).every(cat => grant.categories.includes(cat));
+        if (!matchesAll) return false;
+      }
+      if (search.trim()) {
         const q = search.toLowerCase();
         const hay = [grant.name, grant.description, ...grant.covers, grant.notes ?? ""].join(" ").toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
-  }, [search, activeCategory]);
+  }, [search, activeCategories]);
 
   const featuredGrants = filteredGrants.filter(g => g.featured);
   const otherGrants = filteredGrants.filter(g => !g.featured);
@@ -395,8 +649,6 @@ export default function GrantsPage() {
               <p className="text-teal-100 text-lg leading-relaxed mb-8">
                 A comprehensive guide to national grants, foundations, and government programs that can help cover therapy, equipment, technology, and daily living costs for individuals with autism and their families.
               </p>
-
-              {/* Stats */}
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 {[
                   { value: "16", label: "Private Foundations" },
@@ -431,11 +683,11 @@ export default function GrantsPage() {
           <div className="container py-3">
             <div className="flex flex-col md:flex-row gap-3 items-start md:items-center">
               {/* Search */}
-              <div className="relative flex-1 max-w-md">
+              <div className="relative flex-shrink-0 w-full md:w-72">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
                 <input
                   type="text"
-                  placeholder="Search grants, therapies, equipment..."
+                  placeholder="Search grants, therapies..."
                   value={search}
                   onChange={e => setSearch(e.target.value)}
                   className="w-full pl-9 pr-4 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
@@ -447,42 +699,58 @@ export default function GrantsPage() {
                 )}
               </div>
 
-              {/* Category chips */}
-              <div className="flex flex-wrap gap-1.5">
-                <button
-                  onClick={() => setActiveCategory("all")}
-                  className={`text-xs font-semibold px-3 py-1.5 rounded-full border transition-all ${
-                    activeCategory === "all"
-                      ? "bg-teal-100 text-teal-700 border-teal-200"
-                      : "bg-white text-gray-600 border-gray-200 hover:border-gray-300"
-                  }`}
-                >
-                  All
-                </button>
-                {(Object.entries(CATEGORY_CONFIG) as [GrantCategory, typeof CATEGORY_CONFIG[GrantCategory]][]).map(([key, cfg]) => (
-                  <button
-                    key={key}
-                    onClick={() => setActiveCategory(key)}
-                    className={`text-xs font-semibold px-3 py-1.5 rounded-full border transition-all ${
-                      activeCategory === key
-                        ? `${cfg.bg} ${cfg.color} border-transparent`
-                        : "bg-white text-gray-600 border-gray-200 hover:border-gray-300"
-                    }`}
-                  >
-                    {cfg.label}
-                  </button>
-                ))}
+              {/* Multi-select category chips */}
+              <div className="flex flex-wrap gap-1.5 flex-1">
+                {(Object.entries(CATEGORY_CONFIG) as [GrantCategory, typeof CATEGORY_CONFIG[GrantCategory]][]).map(([key, cfg]) => {
+                  const active = activeCategories.has(key);
+                  return (
+                    <button
+                      key={key}
+                      onClick={() => toggleCategory(key)}
+                      className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full border transition-all duration-150 active:scale-95 ${
+                        active
+                          ? `${cfg.bg} ${cfg.color} ${cfg.activeBorder} shadow-sm`
+                          : "bg-white text-gray-600 border-gray-200 hover:border-gray-300 hover:bg-gray-50"
+                      }`}
+                    >
+                      {active && <Check className="h-3 w-3" />}
+                      {cfg.label}
+                    </button>
+                  );
+                })}
               </div>
+
+              {/* Saved grants button */}
+              <button
+                onClick={() => setDrawerOpen(true)}
+                className="relative flex items-center gap-2 text-sm font-semibold px-4 py-2 rounded-xl border border-teal-200 bg-teal-50 text-teal-700 hover:bg-teal-100 transition-colors shrink-0"
+              >
+                <BookmarkCheck className="h-4 w-4" />
+                Saved
+                {savedIds.size > 0 && (
+                  <span className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-teal-600 text-white text-[10px] font-bold flex items-center justify-center">
+                    {savedIds.size}
+                  </span>
+                )}
+              </button>
             </div>
 
-            {(search || activeCategory !== "all") && (
-              <div className="flex items-center gap-2 mt-2 text-sm text-gray-500">
-                <Filter className="h-3.5 w-3.5" />
-                <span>{filteredGrants.length} grant{filteredGrants.length !== 1 ? "s" : ""} match your filters</span>
-                <button
-                  onClick={() => { setSearch(""); setActiveCategory("all"); }}
-                  className="text-teal-600 hover:text-teal-800 font-medium"
-                >
+            {/* Active filter summary */}
+            {hasFilters && (
+              <div className="flex items-center gap-2 mt-2 flex-wrap">
+                <Filter className="h-3.5 w-3.5 text-gray-400" />
+                <span className="text-sm text-gray-500">
+                  {filteredGrants.length} grant{filteredGrants.length !== 1 ? "s" : ""} match
+                  {activeCategories.size > 0 && (
+                    <span className="text-gray-700 font-medium">
+                      {" "}                  ({Array.from(activeCategories).map(c => CATEGORY_CONFIG[c as GrantCategory].label).join(" + ")})
+                    </span>
+                  )}
+                </span>
+                {activeCategories.size > 1 && (
+                  <span className="text-xs text-gray-400 italic">showing grants that cover all selected categories</span>
+                )}
+                <button onClick={clearFilters} className="text-teal-600 hover:text-teal-800 text-sm font-medium ml-1">
                   Clear all
                 </button>
               </div>
@@ -505,7 +773,12 @@ export default function GrantsPage() {
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
                 {featuredGrants.map(grant => (
-                  <GrantCard key={grant.id} grant={grant} />
+                  <GrantCard
+                    key={grant.id}
+                    grant={grant}
+                    saved={savedIds.has(grant.id)}
+                    onToggleSave={() => toggleSave(grant.id)}
+                  />
                 ))}
               </div>
             </section>
@@ -522,7 +795,12 @@ export default function GrantsPage() {
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
                 {otherGrants.map(grant => (
-                  <GrantCard key={grant.id} grant={grant} />
+                  <GrantCard
+                    key={grant.id}
+                    grant={grant}
+                    saved={savedIds.has(grant.id)}
+                    onToggleSave={() => toggleSave(grant.id)}
+                  />
                 ))}
               </div>
             </section>
@@ -532,11 +810,13 @@ export default function GrantsPage() {
             <div className="text-center py-24">
               <DollarSign className="h-16 w-16 text-gray-200 mx-auto mb-4" />
               <h3 className="text-xl font-semibold text-gray-700 mb-2">No grants found</h3>
-              <p className="text-gray-500 mb-6">Try adjusting your search or category filter.</p>
-              <button
-                onClick={() => { setSearch(""); setActiveCategory("all"); }}
-                className="text-teal-600 hover:text-teal-800 font-medium"
-              >
+              <p className="text-gray-500 mb-2">Try adjusting your search or category filters.</p>
+              {activeCategories.size > 1 && (
+                <p className="text-sm text-gray-400 mb-4">
+                  Showing grants that cover <em>all</em> selected categories simultaneously. Try selecting fewer categories.
+                </p>
+              )}
+              <button onClick={clearFilters} className="text-teal-600 hover:text-teal-800 font-medium">
                 Clear filters
               </button>
             </div>
@@ -605,7 +885,7 @@ export default function GrantsPage() {
               ].map(({ icon: Icon, title, desc }) => (
                 <div key={title} className="flex gap-4">
                   <div className="w-9 h-9 rounded-lg bg-teal-50 flex items-center justify-center shrink-0">
-                    <Icon className="h-4.5 w-4.5 text-teal-600" />
+                    <Icon className="h-4 w-4 text-teal-600" />
                   </div>
                   <div>
                     <h3 className="font-semibold text-gray-900 text-sm mb-1">{title}</h3>
@@ -648,6 +928,15 @@ export default function GrantsPage() {
       </main>
 
       <Footer />
+
+      {/* Saved Grants Drawer */}
+      <SavedGrantsDrawer
+        open={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+        savedIds={savedIds}
+        onRemove={removeSave}
+        onClearAll={clearSaved}
+      />
     </div>
   );
 }
