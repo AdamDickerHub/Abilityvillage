@@ -326,3 +326,8 @@
 - [x] Build /after-parent-dies page — comprehensive guide for families of individuals with disabilities
 - [x] Wire /after-parent-dies route in App.tsx
 - [x] Add to Resources mega-menu in Header and mobile nav
+
+## Sprint: Future Planning Guide Page (Jul 28, 2026)
+- [x] Build /future-planning page — comprehensive proactive planning guide for parents of individuals with disabilities
+- [x] Wire /future-planning route in App.tsx
+- [x] Add to Resources mega-menu in Header and link from /after-parent-dies page

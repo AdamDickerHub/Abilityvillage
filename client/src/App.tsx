@@ -44,6 +44,7 @@ import FutureCareDashboardPage from "./pages/FutureCareDashboard";
 import FutureCareTrackerPage from "./pages/FutureCareTracker";
 import GrantsPage from "./pages/Grants";
 import AfterParentDiesPage from "./pages/AfterParentDies";
+import FuturePlanningPage from "./pages/FuturePlanning";
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
@@ -85,6 +86,7 @@ function Router() {
       <Route path="/future-care-plan/track" component={FutureCareTrackerPage} />
       <Route path="/grants" component={GrantsPage} />
       <Route path="/after-parent-dies" component={AfterParentDiesPage} />
+      <Route path="/future-planning" component={FuturePlanningPage} />
       <Route path="/conditions/:slug" component={ConditionDetailPage} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
