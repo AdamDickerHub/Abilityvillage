@@ -1,0 +1,686 @@
+/**
+ * After a Parent Dies — /after-parent-dies
+ * Comprehensive guide for families of individuals with disabilities
+ * covering immediate steps, legal planning, guardianship, housing,
+ * financial continuity, and emotional support.
+ */
+import { useState } from "react";
+import { Link } from "wouter";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import {
+  AlertTriangle, FileText, Home, DollarSign, Heart, Users,
+  Shield, Phone, ChevronRight, ChevronDown, BookOpen,
+  Clipboard, Scale, Building2, Handshake, Baby, Globe,
+  Clock, CheckCircle, Info, ExternalLink, Lightbulb,
+  UserCheck, Accessibility, Brain
+} from "lucide-react";
+
+// ── Types ─────────────────────────────────────────────────────────────────────
+
+interface AccordionItem {
+  question: string;
+  answer: string;
+}
+
+interface Step {
+  number: number;
+  title: string;
+  desc: string;
+  urgent?: boolean;
+}
+
+// ── Data ─────────────────────────────────────────────────────────────────────
+
+const IMMEDIATE_STEPS: Step[] = [
+  {
+    number: 1,
+    title: "Notify the care team",
+    desc: "Contact all current service providers — therapists, group home staff, day program coordinators, and support workers — to inform them of the situation and ensure continuity of care.",
+    urgent: true,
+  },
+  {
+    number: 2,
+    title: "Locate the Special Needs Trust",
+    desc: "Find the Special Needs Trust (SNT) documents. If one exists, contact the trustee immediately. If no SNT was established, consult a disability attorney before distributing any inheritance, as direct assets can disqualify your loved one from Medicaid and SSI.",
+    urgent: true,
+  },
+  {
+    number: 3,
+    title: "Contact the Social Security Administration",
+    desc: "Report the death to the SSA. If your loved one receives SSI or SSDI, notify them promptly. A representative payee may need to be appointed or changed.",
+    urgent: true,
+  },
+  {
+    number: 4,
+    title: "Identify the legal guardian or conservator",
+    desc: "If guardianship was established, the named successor guardian should be activated. If no successor was named, the court will need to appoint one — contact a disability attorney immediately.",
+    urgent: true,
+  },
+  {
+    number: 5,
+    title: "Secure housing arrangements",
+    desc: "If your loved one lived with the deceased parent, identify immediate housing. Contact your state's developmental disability agency for emergency placement options if needed.",
+    urgent: true,
+  },
+  {
+    number: 6,
+    title: "Notify Medicaid and benefits agencies",
+    desc: "Report the change in household circumstances to Medicaid, your state's DD agency, and any waiver programs. Benefits may need to be transferred or re-evaluated.",
+    urgent: false,
+  },
+  {
+    number: 7,
+    title: "Locate the Letter of Intent",
+    desc: "Many families prepare a Letter of Intent — a non-legal document describing the person's daily routines, preferences, medical needs, and wishes. Find it and share with all caregivers.",
+    urgent: false,
+  },
+  {
+    number: 8,
+    title: "Review all financial accounts",
+    desc: "Identify bank accounts, ABLE accounts, pension benefits, life insurance policies, and any assets. Work with an estate attorney to ensure proper handling that preserves benefits eligibility.",
+    urgent: false,
+  },
+];
+
+const PLANNING_SECTIONS = [
+  {
+    id: "guardianship",
+    icon: Scale,
+    color: "text-blue-600",
+    bg: "bg-blue-50",
+    border: "border-blue-200",
+    title: "Guardianship & Decision-Making",
+    summary: "Who will make legal decisions for your loved one?",
+    content: [
+      {
+        heading: "Successor Guardian",
+        body: "If the deceased parent was the legal guardian, the successor guardian named in the guardianship order automatically steps in. If no successor was named, the probate court must appoint a new guardian — this process can take weeks or months, so act quickly.",
+      },
+      {
+        heading: "Supported Decision-Making Agreements",
+        body: "For adults with disabilities who have capacity to make some decisions, Supported Decision-Making (SDM) agreements allow them to choose trusted people to help — without full guardianship. These are recognized in most states and are less restrictive than guardianship.",
+      },
+      {
+        heading: "Power of Attorney vs. Guardianship",
+        body: "If your loved one has capacity, a Durable Power of Attorney for healthcare and finances may be sufficient. Guardianship is only appropriate when the person truly cannot make decisions independently.",
+      },
+      {
+        heading: "Emergency Guardianship",
+        body: "If there is no guardian and your loved one is in immediate danger or needs urgent medical decisions, courts can grant emergency temporary guardianship within 24–72 hours. Contact a disability attorney immediately.",
+      },
+    ],
+    resources: [
+      { label: "National Guardianship Association", url: "https://www.guardianship.org" },
+      { label: "Supported Decision-Making (ACLU)", url: "https://www.aclu.org/supported-decision-making" },
+      { label: "Disability Rights Advocates", url: "https://dralegal.org" },
+    ],
+  },
+  {
+    id: "financial",
+    icon: DollarSign,
+    color: "text-emerald-600",
+    bg: "bg-emerald-50",
+    border: "border-emerald-200",
+    title: "Financial & Benefits Continuity",
+    summary: "Protecting SSI, Medicaid, and inherited assets.",
+    content: [
+      {
+        heading: "Special Needs Trust (SNT)",
+        body: "Assets inherited directly by a person receiving SSI or Medicaid can disqualify them from benefits. A properly structured Special Needs Trust holds assets for the benefit of your loved one without counting toward benefit limits. If no SNT exists, consult an attorney before distributing any inheritance.",
+      },
+      {
+        heading: "ABLE Accounts",
+        body: "ABLE accounts allow individuals with disabilities to save up to $18,000/year (2024) without affecting SSI or Medicaid eligibility. Funds can be used for qualified disability expenses including housing, education, transportation, and health. The ABLE account remains active after a parent's death.",
+      },
+      {
+        heading: "SSI & SSDI After Parent's Death",
+        body: "If your loved one receives SSI, notify the SSA immediately. A change in household composition or income can affect the benefit amount. If the parent was receiving SSDI, your loved one may be eligible for Disabled Adult Child (DAC) benefits based on the parent's work record — often higher than SSI.",
+      },
+      {
+        heading: "Representative Payee",
+        body: "If the deceased parent was the SSA representative payee, a new payee must be appointed. Contact your local SSA office. The new payee manages Social Security funds on behalf of your loved one.",
+      },
+      {
+        heading: "Life Insurance & Inheritance",
+        body: "Life insurance proceeds paid directly to a person with disabilities can affect benefits. Proceeds should ideally be directed into a Special Needs Trust. Consult a disability-focused estate attorney before any funds are distributed.",
+      },
+    ],
+    resources: [
+      { label: "ABLE National Resource Center", url: "https://www.ablenrc.org" },
+      { label: "SSA Representative Payee", url: "https://www.ssa.gov/payee" },
+      { label: "Special Needs Alliance", url: "https://www.specialneedsalliance.org" },
+    ],
+  },
+  {
+    id: "housing",
+    icon: Home,
+    color: "text-orange-600",
+    bg: "bg-orange-50",
+    border: "border-orange-200",
+    title: "Housing & Living Arrangements",
+    summary: "Finding safe, appropriate housing after losing a caregiver.",
+    content: [
+      {
+        heading: "If Your Loved One Lived at Home",
+        body: "Contact your state's developmental disability (DD) agency immediately. Explain the situation and ask about emergency placement, crisis housing, and residential waiver programs. Waiting lists can be long — getting on them early is critical.",
+      },
+      {
+        heading: "Group Homes & Residential Programs",
+        body: "Group homes provide 24-hour support in a community setting. They are typically funded through Medicaid Home and Community-Based Services (HCBS) waivers. Your state DD agency manages placements. Ask specifically about 'crisis placement' or 'emergency residential' options.",
+      },
+      {
+        heading: "Supported Living",
+        body: "Supported living allows individuals to live in their own home or apartment with scheduled support visits. This model promotes independence and is often preferred by self-advocates. Funding varies by state.",
+      },
+      {
+        heading: "Family Caregiver Transition",
+        body: "A sibling, relative, or close family friend may take on the caregiving role. They may be eligible for compensation through Medicaid waiver programs as a paid family caregiver. Contact your state's Medicaid agency to learn about this option.",
+      },
+      {
+        heading: "The Family Home",
+        body: "If the family home is being inherited, it may be possible to transfer it into a Special Needs Trust so your loved one can continue living there without affecting benefits. Consult an estate attorney specializing in disability law.",
+      },
+    ],
+    resources: [
+      { label: "ANCOR (Community Providers)", url: "https://www.ancor.org" },
+      { label: "Housing for People with Disabilities (HUD)", url: "https://www.hud.gov/program_offices/fair_housing_equal_opp/disability_main" },
+      { label: "National Council on Disability", url: "https://ncd.gov" },
+    ],
+  },
+  {
+    id: "legal",
+    icon: FileText,
+    color: "text-purple-600",
+    bg: "bg-purple-50",
+    border: "border-purple-200",
+    title: "Legal Documents to Locate",
+    summary: "Critical paperwork every family should have in order.",
+    content: [
+      {
+        heading: "Will and Estate Documents",
+        body: "Locate the deceased parent's will. If a Special Needs Trust was established, it may be a standalone trust or a testamentary trust created within the will. An estate attorney should review all documents before any assets are distributed.",
+      },
+      {
+        heading: "Guardianship or Conservatorship Order",
+        body: "Find the court order establishing guardianship. It will name any successor guardians. Keep certified copies — you will need them to make medical, legal, and financial decisions on behalf of your loved one.",
+      },
+      {
+        heading: "Letter of Intent",
+        body: "A Letter of Intent (also called a 'road map' or 'memorandum of intent') is a non-legal document that describes your loved one's daily life, preferences, medical history, routines, and wishes. It is invaluable for new caregivers and service providers.",
+      },
+      {
+        heading: "ABLE Account Information",
+        body: "Locate ABLE account statements and login credentials. The account remains active and should continue to be used for qualified disability expenses.",
+      },
+      {
+        heading: "Benefits Records",
+        body: "Gather SSI/SSDI award letters, Medicaid cards, waiver program approvals, and any state benefit documentation. These will be needed to update records with each agency.",
+      },
+      {
+        heading: "Medical and Therapy Records",
+        body: "Collect current diagnoses, medication lists, therapy records, IEP or transition plans, and contact information for all current providers. Share with the new primary caregiver immediately.",
+      },
+    ],
+    resources: [
+      { label: "Special Needs Alliance — Find an Attorney", url: "https://www.specialneedsalliance.org/find-an-attorney" },
+      { label: "NAELA (Elder & Disability Law)", url: "https://www.naela.org" },
+      { label: "Letter of Intent Template (The Arc)", url: "https://thearc.org/resources/letter-of-intent" },
+    ],
+  },
+  {
+    id: "emotional",
+    icon: Heart,
+    color: "text-rose-600",
+    bg: "bg-rose-50",
+    border: "border-rose-200",
+    title: "Emotional Support & Grief",
+    summary: "Supporting your loved one through loss — and yourself.",
+    content: [
+      {
+        heading: "Your Loved One's Grief",
+        body: "People with intellectual and developmental disabilities grieve deeply, but may express it differently. They may not fully understand death, or may show grief through behavioral changes, regression, or physical symptoms. Be patient, use clear and honest language, and maintain routines as much as possible.",
+      },
+      {
+        heading: "Explaining Death",
+        body: "Use simple, concrete language. Avoid euphemisms like 'passed away' or 'went to sleep' — these can cause confusion and fear. Books and social stories designed for people with IDD can help explain death and grief in accessible ways.",
+      },
+      {
+        heading: "Grief Counseling",
+        body: "Look for therapists who specialize in grief counseling for people with intellectual and developmental disabilities. Many disability service providers also offer grief support groups. The Autism Society and The Arc can help connect you with local resources.",
+      },
+      {
+        heading: "Caregiver Grief",
+        body: "Siblings, relatives, and new caregivers are also grieving while managing enormous practical responsibilities. Seek your own support — grief counseling, sibling support groups, and respite care are all important for your wellbeing.",
+      },
+      {
+        heading: "Sibling Caregivers",
+        body: "Siblings who step into the caregiver role often experience a complex mix of love, grief, obligation, and fear. The Sibling Leadership Network and SELN offer resources specifically for adult siblings navigating this transition.",
+      },
+    ],
+    resources: [
+      { label: "The Compassionate Friends", url: "https://www.compassionatefriends.org" },
+      { label: "Sibling Leadership Network", url: "https://siblingleadership.org" },
+      { label: "The Arc — Grief Resources", url: "https://thearc.org" },
+    ],
+  },
+  {
+    id: "planning-ahead",
+    icon: Clipboard,
+    color: "text-teal-600",
+    bg: "bg-teal-50",
+    border: "border-teal-200",
+    title: "Planning Ahead (Before It Happens)",
+    summary: "The most important gift you can give your family.",
+    content: [
+      {
+        heading: "Create a Special Needs Trust Now",
+        body: "A Special Needs Trust (SNT) is the cornerstone of disability estate planning. It allows you to leave assets to your loved one without disqualifying them from government benefits. Work with a disability-focused estate attorney to establish one.",
+      },
+      {
+        heading: "Write a Letter of Intent",
+        body: "This non-legal document is often more valuable than any legal document. Describe your loved one's daily routines, food preferences, medical needs, communication style, fears, joys, and wishes. Update it annually. Share copies with all key people.",
+      },
+      {
+        heading: "Name a Successor Guardian",
+        body: "If you are the legal guardian, name a successor guardian in your guardianship documents and in your will. Discuss this with the person you are naming — make sure they are willing and prepared.",
+      },
+      {
+        heading: "Establish an ABLE Account",
+        body: "If your loved one is eligible, open an ABLE account now. It provides a tax-advantaged way to save for disability expenses and can hold up to $100,000 without affecting SSI eligibility.",
+      },
+      {
+        heading: "Get on Waiting Lists Early",
+        body: "Residential and waiver program waiting lists in many states are years long. Register your loved one now — even if you don't need services immediately. Being on the list does not obligate you to accept services.",
+      },
+      {
+        heading: "Build a Support Network",
+        body: "No single person should be the sole caregiver or decision-maker. Build a team of trusted family members, friends, and professionals who know your loved one and can step in. Consider a 'circle of support' facilitated by a disability service provider.",
+      },
+    ],
+    resources: [
+      { label: "Special Needs Alliance", url: "https://www.specialneedsalliance.org" },
+      { label: "ABLE National Resource Center", url: "https://www.ablenrc.org" },
+      { label: "Future Planning (The Arc)", url: "https://thearc.org/our-initiatives/future-planning" },
+    ],
+  },
+];
+
+const FAQ_ITEMS: AccordionItem[] = [
+  {
+    question: "Will my loved one lose SSI or Medicaid if they inherit money?",
+    answer: "Yes — if assets are inherited directly by a person receiving SSI or Medicaid, they can be disqualified from benefits once assets exceed $2,000 (SSI limit). This is why a Special Needs Trust is critical. Assets held in an SNT do not count toward this limit. If your loved one has already received an inheritance, consult a disability attorney immediately — there may still be options such as a 'self-settled' or 'd4A' trust.",
+  },
+  {
+    question: "What happens if there is no guardian when the parent dies?",
+    answer: "If no successor guardian was named and no guardianship order exists, the court must appoint a new guardian through a probate proceeding. This can take weeks. In an emergency — if your loved one needs immediate medical decisions — courts can grant emergency temporary guardianship within 24–72 hours. Contact a disability attorney or your local legal aid office immediately.",
+  },
+  {
+    question: "Can a sibling become the legal guardian?",
+    answer: "Yes. An adult sibling can petition the court to become the legal guardian of a person with a disability. The court will evaluate whether the sibling is willing, able, and in the best interests of the person with a disability. The process varies by state but typically involves filing a petition, a court hearing, and a background check.",
+  },
+  {
+    question: "What is a Disabled Adult Child (DAC) benefit?",
+    answer: "If the deceased parent paid into Social Security, their adult child with a disability may be eligible for Disabled Adult Child (DAC) benefits based on the parent's work record. DAC benefits are often significantly higher than SSI. To qualify, the disability must have begun before age 22. Contact the SSA to apply.",
+  },
+  {
+    question: "What if there is no Special Needs Trust and no estate plan?",
+    answer: "This is unfortunately common. If your loved one receives a direct inheritance and has no SNT, consult a disability attorney immediately. Options may include establishing a 'self-settled' Special Needs Trust (also called a d4A trust) using the inherited funds, or spending down assets on exempt items (like a home or vehicle). Acting quickly is essential — do not deposit inherited funds into your loved one's personal account without legal advice.",
+  },
+  {
+    question: "How do I find emergency housing if my loved one can no longer live at home?",
+    answer: "Contact your state's developmental disability (DD) agency immediately and explain it is an emergency. Ask specifically about 'crisis placement,' 'emergency residential,' or 'crisis stabilization' programs. Your state's Protection & Advocacy organization can also help advocate for emergency placement. The Arc and Easterseals may have local resources as well.",
+  },
+  {
+    question: "How do I talk to my loved one about the death of their parent?",
+    answer: "Use simple, honest, and concrete language. Avoid euphemisms like 'passed away,' 'went to sleep,' or 'is in a better place' — these can cause confusion or fear. Say clearly: '[Name] died. That means their body stopped working and they will not come back. It is okay to feel sad.' Maintain routines as much as possible. Social stories, picture books, and grief counselors who specialize in IDD can be very helpful.",
+  },
+  {
+    question: "What is a Letter of Intent and why does it matter?",
+    answer: "A Letter of Intent (LOI) is a non-legal document written by a parent or caregiver that describes everything important about their loved one — daily routines, food preferences, medical needs, communication style, fears, joys, relationships, and wishes for the future. It is not legally binding but is invaluable for new caregivers, guardians, and service providers who did not know the person before. Every family should have one, and it should be updated regularly.",
+  },
+];
+
+// ── Sub-components ────────────────────────────────────────────────────────────
+
+function AccordionSection({ item }: { item: AccordionItem }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className={`border rounded-xl overflow-hidden transition-all duration-200 ${open ? "border-teal-300 shadow-sm" : "border-gray-200"}`}>
+      <button
+        onClick={() => setOpen(o => !o)}
+        className="w-full flex items-center justify-between gap-4 p-5 text-left hover:bg-gray-50 transition-colors"
+      >
+        <span className="font-semibold text-gray-900 text-sm leading-snug">{item.question}</span>
+        <ChevronDown className={`h-5 w-5 text-gray-400 shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+      </button>
+      {open && (
+        <div className="px-5 pb-5 text-sm text-gray-700 leading-relaxed border-t border-gray-100 pt-4">
+          {item.answer}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function SectionCard({
+  section,
+  expanded,
+  onToggle,
+}: {
+  section: typeof PLANNING_SECTIONS[0];
+  expanded: boolean;
+  onToggle: () => void;
+}) {
+  const Icon = section.icon;
+  return (
+    <div className={`rounded-2xl border transition-all duration-200 overflow-hidden ${expanded ? `${section.border} shadow-md` : "border-gray-200 hover:border-gray-300"}`}>
+      {/* Header */}
+      <button
+        onClick={onToggle}
+        className={`w-full flex items-center gap-4 p-6 text-left transition-colors ${expanded ? section.bg : "bg-white hover:bg-gray-50"}`}
+      >
+        <div className={`w-12 h-12 rounded-xl ${section.bg} flex items-center justify-center shrink-0 ${expanded ? "bg-white/60" : ""}`}>
+          <Icon className={`h-6 w-6 ${section.color}`} />
+        </div>
+        <div className="flex-1 min-w-0">
+          <h3 className="font-bold text-gray-900 text-lg leading-snug">{section.title}</h3>
+          <p className="text-sm text-gray-500 mt-0.5">{section.summary}</p>
+        </div>
+        <ChevronDown className={`h-5 w-5 text-gray-400 shrink-0 transition-transform duration-200 ${expanded ? "rotate-180" : ""}`} />
+      </button>
+
+      {/* Expanded content */}
+      {expanded && (
+        <div className="bg-white border-t border-gray-100 p-6">
+          <div className="space-y-6">
+            {section.content.map(item => (
+              <div key={item.heading}>
+                <h4 className="font-semibold text-gray-900 mb-1.5 flex items-center gap-2">
+                  <CheckCircle className={`h-4 w-4 ${section.color} shrink-0`} />
+                  {item.heading}
+                </h4>
+                <p className="text-sm text-gray-600 leading-relaxed ml-6">{item.body}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* Resources */}
+          <div className="mt-6 pt-5 border-t border-gray-100">
+            <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">Helpful Resources</p>
+            <div className="flex flex-wrap gap-2">
+              {section.resources.map(r => (
+                <a
+                  key={r.label}
+                  href={r.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg ${section.bg} ${section.color} hover:opacity-80 transition-opacity`}
+                >
+                  {r.label} <ExternalLink className="h-3 w-3" />
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ── Main Page ─────────────────────────────────────────────────────────────────
+
+export default function AfterParentDiesPage() {
+  const [expandedSection, setExpandedSection] = useState<string | null>("guardianship");
+
+  const toggleSection = (id: string) => {
+    setExpandedSection(prev => prev === id ? null : id);
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col bg-gray-50">
+      <Header />
+
+      <main className="flex-1 pt-[88px]">
+
+        {/* ── Hero ── */}
+        <section className="bg-gradient-to-br from-slate-800 via-slate-700 to-slate-800 py-16 relative overflow-hidden">
+          <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(circle at 30% 50%, oklch(0.6 0.15 192), transparent 60%), radial-gradient(circle at 80% 20%, oklch(0.7 0.12 55), transparent 50%)" }} />
+          <div className="container relative">
+            <div className="max-w-3xl">
+              <div className="flex items-center gap-2 mb-4">
+                <div className="h-1 w-8 rounded-full bg-orange-400" />
+                <span className="text-sm font-semibold uppercase tracking-widest text-slate-300">Future Planning</span>
+              </div>
+              <h1 className="text-4xl md:text-5xl font-bold text-white mb-5 leading-tight" style={{ fontFamily: "'Playfair Display', serif" }}>
+                When a Parent Dies:<br />
+                <span style={{ color: "oklch(0.88 0.12 55)" }}>What Happens to Your Loved One?</span>
+              </h1>
+              <p className="text-slate-300 text-lg leading-relaxed mb-6">
+                Losing a parent is devastating. For families of individuals with disabilities, it also triggers an urgent set of legal, financial, and caregiving decisions. This guide walks you through what to do immediately, what to plan for, and how to protect your loved one's future.
+              </p>
+              <div className="flex items-start gap-3 bg-amber-500/20 border border-amber-400/40 rounded-xl p-4">
+                <AlertTriangle className="h-5 w-5 text-amber-400 shrink-0 mt-0.5" />
+                <p className="text-sm text-amber-200 leading-relaxed">
+                  <strong className="text-amber-300">Important:</strong> This guide provides general information only and is not legal advice. Every family's situation is unique. Consult a disability-focused estate attorney and your state's developmental disability agency for guidance specific to your circumstances.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ── Quick Navigation ── */}
+        <div className="bg-white border-b border-gray-200 sticky top-[88px] z-30 shadow-sm">
+          <div className="container py-3 overflow-x-auto">
+            <div className="flex gap-2 min-w-max">
+              {[
+                { label: "Immediate Steps", href: "#immediate" },
+                { label: "Guardianship", href: "#guardianship" },
+                { label: "Financial & Benefits", href: "#financial" },
+                { label: "Housing", href: "#housing" },
+                { label: "Legal Documents", href: "#legal" },
+                { label: "Grief Support", href: "#emotional" },
+                { label: "Plan Ahead", href: "#planning-ahead" },
+                { label: "FAQ", href: "#faq" },
+              ].map(item => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  className="text-xs font-semibold px-3 py-1.5 rounded-full bg-gray-100 text-gray-700 hover:bg-teal-100 hover:text-teal-700 transition-colors whitespace-nowrap"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="container py-12">
+
+          {/* ── Immediate Steps ── */}
+          <section id="immediate" className="mb-16 scroll-mt-32">
+            <div className="flex items-center gap-3 mb-3">
+              <div className="h-1 w-8 rounded-full bg-red-500" />
+              <h2 className="text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>
+                Immediate Steps (First 72 Hours)
+              </h2>
+            </div>
+            <p className="text-gray-600 mb-8 ml-11">
+              These actions are time-sensitive. The first few days after a parent's death are critical for protecting your loved one's care, benefits, and legal status.
+            </p>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {IMMEDIATE_STEPS.map(step => (
+                <div
+                  key={step.number}
+                  className={`bg-white rounded-xl border p-5 flex gap-4 ${step.urgent ? "border-red-200 hover:border-red-300" : "border-gray-200 hover:border-gray-300"} transition-colors`}
+                >
+                  <div className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold shrink-0 ${step.urgent ? "bg-red-100 text-red-700" : "bg-gray-100 text-gray-600"}`}>
+                    {step.number}
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2 mb-1">
+                      <h3 className="font-semibold text-gray-900 text-sm">{step.title}</h3>
+                      {step.urgent && (
+                        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-red-100 text-red-700 uppercase tracking-wide">Urgent</span>
+                      )}
+                    </div>
+                    <p className="text-sm text-gray-600 leading-relaxed">{step.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* ── Planning Sections (Accordion) ── */}
+          <section className="mb-16">
+            <div className="flex items-center gap-3 mb-3">
+              <div className="h-1 w-8 rounded-full bg-teal-500" />
+              <h2 className="text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>
+                Key Areas to Address
+              </h2>
+            </div>
+            <p className="text-gray-600 mb-8 ml-11">
+              Click each section to expand detailed guidance on the most important aspects of transitioning care after a parent's death.
+            </p>
+
+            <div className="space-y-4">
+              {PLANNING_SECTIONS.map(section => (
+                <div key={section.id} id={section.id} className="scroll-mt-32">
+                  <SectionCard
+                    section={section}
+                    expanded={expandedSection === section.id}
+                    onToggle={() => toggleSection(section.id)}
+                  />
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* ── FAQ ── */}
+          <section id="faq" className="mb-16 scroll-mt-32">
+            <div className="flex items-center gap-3 mb-3">
+              <div className="h-1 w-8 rounded-full bg-purple-500" />
+              <h2 className="text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>
+                Frequently Asked Questions
+              </h2>
+            </div>
+            <p className="text-gray-600 mb-8 ml-11">
+              Answers to the most common questions families face when a parent of an individual with a disability passes away.
+            </p>
+            <div className="space-y-3">
+              {FAQ_ITEMS.map(item => (
+                <AccordionSection key={item.question} item={item} />
+              ))}
+            </div>
+          </section>
+
+          {/* ── Get Help Now ── */}
+          <section className="mb-16">
+            <div className="bg-gradient-to-br from-teal-700 to-emerald-700 rounded-2xl p-8 text-white">
+              <div className="flex items-center gap-3 mb-4">
+                <Phone className="h-6 w-6 text-teal-200" />
+                <h2 className="text-2xl font-bold" style={{ fontFamily: "'Playfair Display', serif" }}>
+                  Get Help Right Now
+                </h2>
+              </div>
+              <p className="text-teal-100 mb-6 leading-relaxed">
+                If you are in crisis — your loved one has no housing, no guardian, or no immediate care — these organizations can help you navigate emergency resources.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {[
+                  {
+                    name: "The Arc",
+                    desc: "National network with local chapters. Call your local Arc for emergency planning support.",
+                    url: "https://thearc.org",
+                    phone: "1-800-433-5255",
+                  },
+                  {
+                    name: "Disability Rights Network",
+                    desc: "Every state has a Protection & Advocacy (P&A) organization that can help with emergency legal issues.",
+                    url: "https://www.ndrn.org",
+                    phone: "Find your state P&A",
+                  },
+                  {
+                    name: "Special Needs Alliance",
+                    desc: "Directory of disability-focused estate attorneys who can help with trusts, guardianship, and benefits.",
+                    url: "https://www.specialneedsalliance.org",
+                    phone: "Find an attorney",
+                  },
+                  {
+                    name: "NAELA",
+                    desc: "National Academy of Elder Law Attorneys — specialists in disability and elder law.",
+                    url: "https://www.naela.org",
+                    phone: "Find an attorney",
+                  },
+                  {
+                    name: "SSA (Social Security)",
+                    desc: "Report the death and ask about Disabled Adult Child (DAC) benefits and representative payee changes.",
+                    url: "https://www.ssa.gov",
+                    phone: "1-800-772-1213",
+                  },
+                  {
+                    name: "211 Helpline",
+                    desc: "Dial 2-1-1 for local social services, emergency housing, food, and crisis support in your community.",
+                    url: "https://www.211.org",
+                    phone: "Dial 2-1-1",
+                  },
+                ].map(org => (
+                  <div key={org.name} className="bg-white/10 backdrop-blur-sm rounded-xl p-4">
+                    <h3 className="font-bold text-white mb-1">{org.name}</h3>
+                    <p className="text-teal-100 text-xs leading-relaxed mb-3">{org.desc}</p>
+                    <div className="flex flex-col gap-1.5">
+                      <span className="text-xs font-semibold text-teal-200">{org.phone}</span>
+                      <a
+                        href={org.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-white bg-white/20 hover:bg-white/30 px-3 py-1.5 rounded-lg transition-colors"
+                      >
+                        Visit Website <ExternalLink className="h-3 w-3" />
+                      </a>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* ── Related Resources ── */}
+          <section>
+            <div className="bg-gradient-to-r from-slate-50 to-gray-50 rounded-2xl border border-gray-200 p-8">
+              <h2 className="text-xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
+                Related Resources on AbilityHub
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                {[
+                  { label: "Grants & Financial Assistance", href: "/grants", icon: DollarSign },
+                  { label: "Advocates & Legal Aid", href: "/advocates", icon: Scale },
+                  { label: "Parents & Families Resources", href: "/parents", icon: Baby },
+                  { label: "Caregivers Support", href: "/caregivers", icon: Heart },
+                  { label: "Assistive Technology", href: "/technology", icon: Accessibility },
+                  { label: "Find a Specialist", href: "/directory", icon: UserCheck },
+                ].map(({ label, href, icon: Icon }) => (
+                  <Link
+                    key={label}
+                    href={href}
+                    className="flex items-center gap-3 bg-white rounded-xl border border-gray-200 p-3 hover:border-teal-300 hover:shadow-sm transition-all group"
+                  >
+                    <div className="w-8 h-8 rounded-lg bg-teal-50 flex items-center justify-center shrink-0">
+                      <Icon className="h-4 w-4 text-teal-600" />
+                    </div>
+                    <span className="text-sm font-medium text-gray-800 group-hover:text-teal-700 transition-colors">{label}</span>
+                    <ChevronRight className="h-4 w-4 text-gray-400 ml-auto shrink-0 group-hover:text-teal-500 transition-colors" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </main>
+
+      <Footer />
+    </div>
+  );
+}
