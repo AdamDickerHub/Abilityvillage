@@ -445,9 +445,9 @@ export default function FuturePlanningPage() {
                   <DollarSign className="h-4 w-4" />
                   Special Needs Trust
                 </Link>
-                <Link href="/after-parent-dies" className="inline-flex items-center gap-2 text-slate-300 hover:text-white text-sm transition-colors">
+                <Link href="/planning-ahead" className="inline-flex items-center gap-2 text-slate-300 hover:text-white text-sm transition-colors">
                   <ArrowRight className="h-4 w-4" />
-                  What to do after a parent dies →
+                  Planning Ahead for Your Child →
                 </Link>
               </div>
             </div>
@@ -637,7 +637,7 @@ export default function FuturePlanningPage() {
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                 {[
-                  { label: "When a Parent Dies — What to Do", href: "/after-parent-dies", icon: Heart },
+                  { label: "Planning Ahead for Your Child", href: "/planning-ahead", icon: Heart },
                   { label: "Grants & Financial Assistance", href: "/grants", icon: DollarSign },
                   { label: "Advocates & Legal Aid", href: "/advocates", icon: Scale },
                   { label: "Parents & Families Resources", href: "/parents", icon: Baby },

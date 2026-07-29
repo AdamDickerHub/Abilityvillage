@@ -1,5 +1,5 @@
 /**
- * After a Parent Dies — /after-parent-dies
+ * Planning Ahead for Your Child With a Disability — /planning-ahead
  * Comprehensive guide for families of individuals with disabilities
  * covering immediate steps, legal planning, guardianship, housing,
  * financial continuity, and emotional support.
@@ -13,7 +13,7 @@ import {
   Shield, Phone, ChevronRight, ChevronDown, BookOpen,
   Clipboard, Scale, Building2, Handshake, Baby, Globe,
   Clock, CheckCircle, Info, ExternalLink, Lightbulb,
-  UserCheck, Accessibility, Brain
+  UserCheck, Accessibility, Brain, Download, Gavel, UserPlus
 } from "lucide-react";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
@@ -328,6 +328,55 @@ const PLANNING_SECTIONS = [
     ],
   },
   {
+    id: "sibling-planning",
+    icon: Users,
+    color: "text-violet-600",
+    bg: "bg-violet-50",
+    border: "border-violet-200",
+    title: "Sibling Planning — Preparing Your Other Children",
+    summary: "Helping siblings step into the successor caregiver role with confidence.",
+    content: [
+      {
+        heading: "Why Sibling Planning Is Different",
+        body: "Preparing a sibling to become a successor caregiver is not the same as general estate planning. It involves emotional preparation, role clarity, legal designation, and ongoing relationship-building — ideally starting years before it is needed. Siblings who are thrust into the caregiver role without preparation often experience grief, burnout, and resentment. Those who are prepared often find it deeply meaningful.",
+      },
+      {
+        heading: "Start the Conversation Early",
+        body: "Do not wait until a crisis. Have honest, ongoing conversations with your other children about your loved one's needs, your wishes, and what you hope for the future. Ask — do not assume — whether a sibling wants to take on this role. Some siblings will step up willingly; others may not be able to, and that is okay. The goal is clarity, not obligation.",
+      },
+      {
+        heading: "Separate the Roles: Guardian, Trustee, and Care Coordinator",
+        body: "One sibling does not need to do everything. Consider separating responsibilities: one sibling as the legal guardian (personal care decisions), another as the SNT trustee (financial decisions), and a third as the day-to-day care coordinator. This prevents any one person from being overwhelmed and creates a system of checks and balances. Document these role assignments clearly in your will and Letter of Intent.",
+      },
+      {
+        heading: "Legal Designation",
+        body: "Name the sibling(s) explicitly in your will as successor guardian and/or SNT trustee. If guardianship is already established, update the guardianship documents to name the sibling as successor. Ensure the sibling has a copy of the Letter of Intent, the SNT documents, and all key contacts. Consider a 'guardianship committee' structure if multiple siblings will share responsibility.",
+      },
+      {
+        heading: "Financial Fairness",
+        body: "Caregiving has real financial costs — time, travel, lost career opportunities. Consider whether the SNT or estate plan should compensate the sibling caregiver for their time and expenses. This is a legal and ethical question worth discussing with your attorney. Unaddressed financial inequity is one of the most common sources of sibling conflict after a parent dies.",
+      },
+      {
+        heading: "Emotional Preparation",
+        body: "Siblings often carry a complex emotional load: love for their brother or sister, grief for their parents, fear of the responsibility, and sometimes guilt about their own independence. Normalize these feelings. Sibling support groups, therapy, and respite care are not luxuries — they are essential tools for sustainable caregiving. The Sibling Leadership Network (siblingleadership.org) offers resources specifically for adult siblings of people with disabilities.",
+      },
+      {
+        heading: "Build a Circle of Support — Not a Single Point of Failure",
+        body: "Even the most dedicated sibling should not be the sole caregiver or decision-maker. Build a team: a care coordinator, a disability attorney, a financial advisor familiar with SNTs, trusted family friends, and professional support staff. The goal is a system that can function even if the sibling becomes ill, moves away, or needs a break. Document this circle of support in the Letter of Intent.",
+      },
+      {
+        heading: "What If No Sibling Can Take On the Role?",
+        body: "Not every family has a sibling who is willing or able to serve as successor caregiver. This is more common than people think, and it is not a failure. In this case, focus on: (1) a corporate or pooled SNT trustee, (2) a professional guardian or guardianship organization, (3) a strong circle of support with a paid care coordinator, and (4) a residential placement that provides continuity of care. The Arc, Easterseals, and your state's DD agency can help identify these resources.",
+      },
+    ],
+    resources: [
+      { label: "Sibling Leadership Network", url: "https://siblingleadership.org" },
+      { label: "SELN — Sibling Support Project", url: "https://www.siblingsupport.org" },
+      { label: "Special Needs Alliance — Find an Attorney", url: "https://www.specialneedsalliance.org/find-an-attorney" },
+      { label: "The Arc — Future Planning", url: "https://thearc.org/our-initiatives/future-planning" },
+    ],
+  },
+  {
     id: "planning-ahead",
     icon: Clipboard,
     color: "text-teal-600",
@@ -599,9 +648,43 @@ export default function AfterParentDiesPage() {
                 Part 1 — Plan Ahead: Protect Your Child Now
               </h2>
             </div>
-            <p className="text-gray-600 mb-8 ml-11">
-              The best time to plan is today — no matter how old your child is. Every step you take now prevents a crisis later. Click to expand each stage.
+            <p className="text-gray-600 mb-6 ml-11">
+              The best time to plan is today — no matter how old your child is. Every step you take now prevents a crisis later.
             </p>
+
+            {/* Attorney CTA + Download PDF */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+              <a
+                href="https://www.specialneedsalliance.org/find-an-attorney"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-4 bg-teal-700 hover:bg-teal-800 text-white rounded-xl p-5 transition-all duration-200 group shadow-md"
+              >
+                <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+                  <Gavel className="h-6 w-6 text-white" />
+                </div>
+                <div>
+                  <div className="font-bold text-base mb-0.5">Find a Disability Attorney</div>
+                  <p className="text-teal-100 text-sm leading-relaxed">Search the Special Needs Alliance directory for a disability-focused estate attorney near you.</p>
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-teal-200 mt-2 group-hover:gap-2 transition-all">specialneedsalliance.org <ExternalLink className="h-3 w-3" /></span>
+                </div>
+              </a>
+              <a
+                href="/manus-storage/planning-checklist_493caf67.pdf"
+                download="AbilityHub-Planning-Checklist.pdf"
+                className="flex items-center gap-4 bg-orange-600 hover:bg-orange-700 text-white rounded-xl p-5 transition-all duration-200 group shadow-md"
+              >
+                <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+                  <Download className="h-6 w-6 text-white" />
+                </div>
+                <div>
+                  <div className="font-bold text-base mb-0.5">Download Planning Checklist</div>
+                  <p className="text-orange-100 text-sm leading-relaxed">Free printable PDF — bring this to your attorney meeting. Covers SNT, Letter of Intent, guardianship, ABLE, housing waitlists.</p>
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-orange-200 mt-2 group-hover:gap-2 transition-all">Download PDF <Download className="h-3 w-3" /></span>
+                </div>
+              </a>
+            </div>
+
             <div className="space-y-4">
               {PLANNING_SECTIONS.filter(s => s.id === "planning-ahead").map(section => (
                 <div key={section.id} id={section.id} className="scroll-mt-32">

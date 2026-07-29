@@ -341,3 +341,15 @@
 ## Sprint: After-Parent-Dies Page Restructure (Jul 29, 2026)
 - [x] Restructure /after-parent-dies page content in correct logical order: Plan Ahead (proactive) → hero with two clear paths → Immediate Steps (crisis) → Guardianship → Financial → Housing → Legal Documents → Grief Support → FAQ
 - [x] Add a clear two-path hero: "Still Planning?" (links to Plan Ahead) vs "In Crisis Now?" (links to Immediate Steps)
+
+## Sprint: After-Parent-Dies Enhancements (Jul 29, 2026)
+- [x] Add "Find a Disability Attorney" CTA banner at the top of the Plan Ahead section (links to Special Needs Alliance attorney finder)
+- [x] Add Sibling Planning section to PLANNING_SECTIONS — preparing siblings as successor caregivers (legal, emotional, financial, communication)
+- [x] Generate downloadable planning checklist PDF and add a download button to the page
+
+## Sprint: URL Rename /after-parent-dies → /planning-ahead (Jul 29, 2026)
+- [x] Update route in App.tsx from /after-parent-dies to /planning-ahead
+- [x] Update all internal links in Header.tsx (desktop + mobile nav)
+- [x] Update all internal links in FuturePlanning.tsx, Grants.tsx, and any other pages that link to /after-parent-dies
+- [x] Update page title and browser tab title in AfterParentDies.tsx
+- [x] Add redirect from /after-parent-dies to /planning-ahead for old links

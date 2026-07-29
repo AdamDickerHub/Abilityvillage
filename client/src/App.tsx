@@ -85,7 +85,8 @@ function Router() {
       <Route path="/future-care-plan/dashboard" component={FutureCareDashboardPage} />
       <Route path="/future-care-plan/track" component={FutureCareTrackerPage} />
       <Route path="/grants" component={GrantsPage} />
-      <Route path="/after-parent-dies" component={AfterParentDiesPage} />
+      <Route path="/planning-ahead" component={AfterParentDiesPage} />
+      <Route path="/after-parent-dies">{() => { if (typeof window !== 'undefined') window.location.replace('/planning-ahead'); return null; }}</Route>
       <Route path="/future-planning" component={FuturePlanningPage} />
       <Route path="/conditions/:slug" component={ConditionDetailPage} />
       <Route path="/404" component={NotFound} />
