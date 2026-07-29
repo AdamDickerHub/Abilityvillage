@@ -331,3 +331,9 @@
 - [x] Build /future-planning page — comprehensive proactive planning guide for parents of individuals with disabilities
 - [x] Wire /future-planning route in App.tsx
 - [x] Add to Resources mega-menu in Header and link from /after-parent-dies page
+
+## Sprint: Plan Ahead Section Overhaul (Jul 29, 2026)
+- [x] Move "Plan Ahead" to first position in PLANNING_SECTIONS on /after-parent-dies
+- [x] Expand Plan Ahead into comprehensive life-stage guide (early childhood, school age, transition to adulthood, adult years, late-stage parent planning) with actionable steps at each stage
+- [x] Update sticky nav to show Plan Ahead first
+- [x] Set Plan Ahead as the default expanded section

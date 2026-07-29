@@ -85,6 +85,69 @@ const IMMEDIATE_STEPS: Step[] = [
 
 const PLANNING_SECTIONS = [
   {
+    id: "planning-ahead",
+    icon: Clipboard,
+    color: "text-teal-600",
+    bg: "bg-teal-50",
+    border: "border-teal-200",
+    title: "Plan Ahead — Before It's Too Late",
+    summary: "The most important gift you can give your child. Start at any age.",
+    content: [
+      {
+        heading: "Stage 1 — Early Childhood (Ages 0–5): Build the Foundation",
+        body: "As soon as your child receives a diagnosis, start the planning process. Apply for SSI (Supplemental Security Income) if your child qualifies — benefits can begin immediately and establish a record. Register with your state's developmental disability (DD) agency and ask to be placed on all relevant waitlists, even if services aren't needed yet. Waitlists for residential programs and Medicaid waivers can be 5–15 years long in many states. Open an ABLE account to begin tax-advantaged savings for disability expenses. Begin drafting your Letter of Intent — a living document describing your child's personality, preferences, medical needs, and daily routines. Start researching Special Needs Trusts with a disability-focused estate attorney.",
+      },
+      {
+        heading: "Stage 2 — School Age (Ages 6–12): Establish Legal and Financial Structures",
+        body: "Establish a Third-Party Special Needs Trust (SNT) with a disability-focused estate attorney. Update your will to direct all bequests through the trust — never leave assets directly to your child. Name the SNT as the beneficiary on all life insurance policies and retirement accounts. Review and update your will to name a successor guardian for your child. Educate family members (grandparents, aunts, uncles) about the SNT — gifts and inheritances should always go through the trust, never directly to your child. Continue building your Letter of Intent with school information, IEP details, therapy schedules, and emerging preferences. Contribute to the ABLE account regularly.",
+      },
+      {
+        heading: "Stage 3 — Transition to Adulthood (Ages 13–21): Prepare for the 18th Birthday",
+        body: "The 18th birthday is a legal turning point — your child becomes an adult in the eyes of the law, and your parental authority ends. Begin the guardianship process at least 6–12 months before your child turns 18. Work with a disability attorney to determine whether full guardianship, limited guardianship, or a Supported Decision-Making (SDM) agreement is most appropriate. If your child has any capacity to make decisions, explore SDM as a less restrictive alternative. Apply for adult Medicaid and transition your child off the CHIP/children's Medicaid program. Notify the SSA of the upcoming birthday — SSI eligibility rules change at 18. Begin the transition planning process through your child's school (IEP transition plan, vocational goals, post-secondary options). Explore adult day programs, supported employment, and college programs for students with disabilities.",
+      },
+      {
+        heading: "Stage 4 — Young Adulthood (Ages 21–35): Activate Services and Secure Housing",
+        body: "At 21, school-based services end. Ensure your child is enrolled in adult services before this transition — do not wait until the last minute. Activate Medicaid Home and Community-Based Services (HCBS) waiver services if your child is on the waitlist. Explore supported employment, vocational rehabilitation, and day program options. If your child will eventually live outside the family home, begin researching residential options now: group homes, supported living, intentional communities. Visit facilities, build relationships with providers, and understand the funding mechanisms. Review and update your Letter of Intent to reflect your child's adult life, preferences, and goals. Ensure your SNT is funded and the trustee is prepared. Consider whether your child should apply for Disabled Adult Child (DAC) benefits based on your Social Security record — this can be significantly higher than SSI.",
+      },
+      {
+        heading: "Stage 5 — Mid-Life Planning (Ages 35–55): Stress-Test Your Plan",
+        body: "Review your entire plan with a disability-focused estate attorney and financial planner every 3–5 years. Ensure your SNT is still properly funded — calculate the lifetime care cost for your child and compare it to current trust assets and life insurance coverage. Update all beneficiary designations. Review your will and guardianship succession plan — is your named successor guardian still willing and able? Have your circumstances changed (divorce, remarriage, death of named trustee)? Build a formal 'circle of support' — a group of 5–8 trusted people who know your child and can step in. Facilitate a meeting to discuss roles and responsibilities. If your child's housing situation is not yet secured, escalate this — residential options are limited and waitlists are long. Consider a disability-focused financial planner to coordinate SNT, ABLE, insurance, and government benefits holistically.",
+      },
+      {
+        heading: "Stage 6 — Late-Stage Planning (Ages 55+): Finalize and Communicate",
+        body: "Ensure your Letter of Intent is current, comprehensive, and accessible to all key people. Store copies with your attorney, the SNT trustee, your successor guardian, and all current service providers. Review your SNT trust document — is the trustee still appropriate? Consider naming a corporate trustee or a pooled trust as backup. Confirm your life insurance policies are in force and the SNT is named as beneficiary. Discuss your plans openly with your successor guardian — walk them through every aspect of your child's life, introduce them to the care team, and ensure they know where all documents are stored. Consider a 'transition rehearsal' — have the successor guardian spend time with your child and their care team while you are still alive and can guide the process. Prepare a comprehensive emergency contact binder with every provider, agency, benefit, and document your child's future caregivers will need.",
+      },
+      {
+        heading: "The Letter of Intent — Your Most Important Document",
+        body: "No legal document can capture who your child truly is. The Letter of Intent fills that gap. It should describe: daily routines (wake-up, meals, bedtime, hygiene), food preferences and allergies, communication style and AAC devices, sensory sensitivities and triggers, favorite activities, music, and comfort items, medical history, current medications, and providers, behavioral patterns and de-escalation strategies, social relationships and important people in your child's life, religious or cultural practices, and your child's dreams, preferences, and wishes for the future. Write it in plain language — imagine explaining your child to a kind stranger who has never met them. Include photos. Review and update it at least once a year and after any major change.",
+      },
+      {
+        heading: "Special Needs Trust — The Financial Cornerstone",
+        body: "A Special Needs Trust (SNT) is the single most important financial planning tool for your child's future. It holds assets on your child's behalf without counting toward the $2,000 SSI asset limit. Fund it through: your will (testamentary SNT), life insurance (name the trust as beneficiary), direct gifts, and retirement account beneficiary designations. Never leave assets directly to your child — always route through the SNT. If setting up an individual SNT is cost-prohibitive, a pooled trust managed by a nonprofit is an excellent alternative. Work with a Special Needs Alliance attorney to establish and maintain your trust.",
+      },
+      {
+        heading: "Guardianship and Decision-Making — Plan the Succession",
+        body: "Name a successor guardian in your will and in your guardianship documents. Name both a primary and at least one alternate. Discuss this with each person before naming them — guardianship is a profound commitment. Prepare your successor guardian: share the Letter of Intent, introduce them to the care team, walk them through the benefits system and the SNT. For adults with some capacity, consider Supported Decision-Making (SDM) agreements as a less restrictive alternative to full guardianship. SDM is recognized in most states and allows your child to choose trusted helpers without losing legal rights.",
+      },
+      {
+        heading: "Housing — Start Planning Decades Early",
+        body: "Register for your state's DD waiver waitlist as early as possible — the clock starts the day you register. Research all residential options: group homes (24-hour support), supported living (own apartment with scheduled visits), intentional communities, and family caregiver arrangements. Visit facilities and build relationships with providers before you need them. If you own your home and want your child to continue living there, work with an attorney to transfer it into the SNT. Explore HUD Section 811 vouchers and Section 8 Housing Choice Vouchers — both have long waitlists, apply early.",
+      },
+      {
+        heading: "Build Your Circle of Support — No Single Point of Failure",
+        body: "The most resilient care plans involve multiple people. Identify 5–8 people — family, friends, neighbors, faith community members, and professionals — who are committed to your child's wellbeing. Facilitate a planning meeting to discuss your child's future, share the Letter of Intent, and assign specific roles. Avoid making any single person the sole caregiver or decision-maker. Ensure multiple people know where all documents are stored. Consider a professional support coordinator (funded through Medicaid waivers in many states) who can navigate the system and advocate for your child independently of family.",
+      },
+    ],
+    resources: [
+      { label: "Special Needs Alliance — Find an Attorney", url: "https://www.specialneedsalliance.org/find-an-attorney" },
+      { label: "ABLE National Resource Center", url: "https://www.ablenrc.org" },
+      { label: "Future Planning (The Arc)", url: "https://thearc.org/our-initiatives/future-planning" },
+      { label: "Future Planning Guide (AbilityHub)", url: "/future-planning" },
+      { label: "Letter of Intent Template (The Arc)", url: "https://thearc.org/resources/letter-of-intent" },
+      { label: "HUD Disability Housing", url: "https://www.hud.gov/program_offices/fair_housing_equal_opp/disability_main" },
+    ],
+  },
+  {
     id: "guardianship",
     icon: Scale,
     color: "text-blue-600",
@@ -431,7 +494,7 @@ function SectionCard({
 // ── Main Page ─────────────────────────────────────────────────────────────────
 
 export default function AfterParentDiesPage() {
-  const [expandedSection, setExpandedSection] = useState<string | null>("guardianship");
+  const [expandedSection, setExpandedSection] = useState<string | null>("planning-ahead");
 
   const toggleSection = (id: string) => {
     setExpandedSection(prev => prev === id ? null : id);
@@ -474,13 +537,13 @@ export default function AfterParentDiesPage() {
           <div className="container py-3 overflow-x-auto">
             <div className="flex gap-2 min-w-max">
               {[
+                { label: "Plan Ahead", href: "#planning-ahead" },
                 { label: "Immediate Steps", href: "#immediate" },
                 { label: "Guardianship", href: "#guardianship" },
                 { label: "Financial & Benefits", href: "#financial" },
                 { label: "Housing", href: "#housing" },
                 { label: "Legal Documents", href: "#legal" },
                 { label: "Grief Support", href: "#emotional" },
-                { label: "Plan Ahead", href: "#planning-ahead" },
                 { label: "FAQ", href: "#faq" },
               ].map(item => (
                 <a
