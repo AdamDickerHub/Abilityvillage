@@ -516,12 +516,43 @@ export default function AfterParentDiesPage() {
                 <span className="text-sm font-semibold uppercase tracking-widest text-slate-300">Future Planning</span>
               </div>
               <h1 className="text-4xl md:text-5xl font-bold text-white mb-5 leading-tight" style={{ fontFamily: "'Playfair Display', serif" }}>
-                When a Parent Dies:<br />
-                <span style={{ color: "oklch(0.88 0.12 55)" }}>What Happens to Your Loved One?</span>
+                Planning Ahead for Your<br />
+                <span style={{ color: "oklch(0.88 0.12 55)" }}>Child or Adult With a Disability</span>
               </h1>
-              <p className="text-slate-300 text-lg leading-relaxed mb-6">
-                Losing a parent is devastating. For families of individuals with disabilities, it also triggers an urgent set of legal, financial, and caregiving decisions. This guide walks you through what to do immediately, what to plan for, and how to protect your loved one's future.
+              <p className="text-slate-300 text-lg leading-relaxed mb-8">
+                Whether your loved one is a toddler or an adult — planning now is the greatest gift you can give them. This guide covers everything families need to know about legal protection, financial security, housing, and what happens when a parent can no longer provide care.
               </p>
+
+              {/* Two-path CTA */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                <a
+                  href="#planning-ahead"
+                  className="flex items-start gap-4 bg-teal-600/30 hover:bg-teal-600/50 border border-teal-400/40 rounded-xl p-5 transition-all group"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-teal-500/30 flex items-center justify-center shrink-0">
+                    <Clipboard className="h-5 w-5 text-teal-300" />
+                  </div>
+                  <div>
+                    <div className="font-bold text-white text-base mb-1">Planning Ahead</div>
+                    <p className="text-teal-200 text-sm leading-relaxed">Still have time? Start here. Build the legal and financial foundation that protects your child for life.</p>
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-teal-300 mt-2 group-hover:gap-2 transition-all">Start Planning <ChevronRight className="h-3 w-3" /></span>
+                  </div>
+                </a>
+                <a
+                  href="#immediate"
+                  className="flex items-start gap-4 bg-red-600/20 hover:bg-red-600/35 border border-red-400/40 rounded-xl p-5 transition-all group"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-red-500/30 flex items-center justify-center shrink-0">
+                    <AlertTriangle className="h-5 w-5 text-red-300" />
+                  </div>
+                  <div>
+                    <div className="font-bold text-white text-base mb-1">In Crisis Now</div>
+                    <p className="text-red-200 text-sm leading-relaxed">A parent just died. Get the time-sensitive steps to protect your loved one's care, benefits, and housing immediately.</p>
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-red-300 mt-2 group-hover:gap-2 transition-all">Immediate Steps <ChevronRight className="h-3 w-3" /></span>
+                  </div>
+                </a>
+              </div>
+
               <div className="flex items-start gap-3 bg-amber-500/20 border border-amber-400/40 rounded-xl p-4">
                 <AlertTriangle className="h-5 w-5 text-amber-400 shrink-0 mt-0.5" />
                 <p className="text-sm text-amber-200 leading-relaxed">
@@ -560,12 +591,46 @@ export default function AfterParentDiesPage() {
 
         <div className="container py-12">
 
-          {/* ── Immediate Steps ── */}
+          {/* ── PART 1: PLAN AHEAD (proactive) ── */}
+          <section id="planning-ahead" className="mb-16 scroll-mt-32">
+            <div className="flex items-center gap-3 mb-3">
+              <div className="h-1 w-8 rounded-full bg-teal-500" />
+              <h2 className="text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>
+                Part 1 — Plan Ahead: Protect Your Child Now
+              </h2>
+            </div>
+            <p className="text-gray-600 mb-8 ml-11">
+              The best time to plan is today — no matter how old your child is. Every step you take now prevents a crisis later. Click to expand each stage.
+            </p>
+            <div className="space-y-4">
+              {PLANNING_SECTIONS.filter(s => s.id === "planning-ahead").map(section => (
+                <div key={section.id} id={section.id} className="scroll-mt-32">
+                  <SectionCard
+                    section={section}
+                    expanded={expandedSection === section.id}
+                    onToggle={() => toggleSection(section.id)}
+                  />
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* ── Divider ── */}
+          <div className="relative mb-16">
+            <div className="absolute inset-0 flex items-center"><div className="w-full border-t-2 border-dashed border-gray-200" /></div>
+            <div className="relative flex justify-center">
+              <span className="bg-gray-50 px-6 py-2 text-sm font-semibold text-gray-500 rounded-full border border-gray-200">
+                If a parent has already passed away — continue below
+              </span>
+            </div>
+          </div>
+
+          {/* ── PART 2: IMMEDIATE STEPS (crisis) ── */}
           <section id="immediate" className="mb-16 scroll-mt-32">
             <div className="flex items-center gap-3 mb-3">
               <div className="h-1 w-8 rounded-full bg-red-500" />
               <h2 className="text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>
-                Immediate Steps (First 72 Hours)
+                Part 2 — In Crisis: Immediate Steps (First 72 Hours)
               </h2>
             </div>
             <p className="text-gray-600 mb-8 ml-11">
@@ -595,20 +660,20 @@ export default function AfterParentDiesPage() {
             </div>
           </section>
 
-          {/* ── Planning Sections (Accordion) ── */}
+          {/* ── PART 3: ONGOING GUIDANCE (accordion — all except planning-ahead) ── */}
           <section className="mb-16">
             <div className="flex items-center gap-3 mb-3">
-              <div className="h-1 w-8 rounded-full bg-teal-500" />
+              <div className="h-1 w-8 rounded-full bg-blue-500" />
               <h2 className="text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>
-                Key Areas to Address
+                Part 3 — Key Areas to Address After a Death
               </h2>
             </div>
             <p className="text-gray-600 mb-8 ml-11">
-              Click each section to expand detailed guidance on the most important aspects of transitioning care after a parent's death.
+              Detailed guidance on the most important aspects of transitioning care after a parent's death. Click each section to expand.
             </p>
 
             <div className="space-y-4">
-              {PLANNING_SECTIONS.map(section => (
+              {PLANNING_SECTIONS.filter(s => s.id !== "planning-ahead").map(section => (
                 <div key={section.id} id={section.id} className="scroll-mt-32">
                   <SectionCard
                     section={section}

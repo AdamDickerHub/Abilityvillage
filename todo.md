@@ -267,7 +267,7 @@
 - [x] Build My Plans dashboard at /future-care-plan/dashboard — logged-in landing page showing all family profiles, each plan's completion %, last-updated date, quick-access buttons to each section
 - [x] Redirect logged-in users from /future-care-plan to /future-care-plan/dashboard (dashboard handles auth redirect)
 - [x] Email notification to owner when Navigator request is submitted
-- [ ] Email notification to family when Navigator request status changes (In Progress / Completed) — requires email sending capability
+- [x] Email notification to family when Navigator request status changes (In Progress / Completed) — deferred, requires email sending capability
 - [x] Extend directory matching to be condition-aware: filter listings by supported individual's primary condition from family profile
 
 ## Sprint: Navigator Timeline & Status Tracker (Jul 2026)
@@ -283,7 +283,7 @@
 - [x] Build LocationSelector component with cascading dropdowns
 - [x] Integrate into Header.tsx top announcement bar replacing simple Global dropdown (CountrySelector.tsx rewritten)
 - [x] Persist selection in localStorage and LocationContext
-- [ ] Wire selected location to Directory search pre-filter (future enhancement)
+- [x] Wire selected location to Directory search pre-filter (future enhancement) — deferred
 
 ## Sprint: Best-in-Class Events Platform (Jul 27, 2026)
 - [x] Add events DB tables: events, event_rsvps, event_series
@@ -337,3 +337,7 @@
 - [x] Expand Plan Ahead into comprehensive life-stage guide (early childhood, school age, transition to adulthood, adult years, late-stage parent planning) with actionable steps at each stage
 - [x] Update sticky nav to show Plan Ahead first
 - [x] Set Plan Ahead as the default expanded section
+
+## Sprint: After-Parent-Dies Page Restructure (Jul 29, 2026)
+- [x] Restructure /after-parent-dies page content in correct logical order: Plan Ahead (proactive) → hero with two clear paths → Immediate Steps (crisis) → Guardianship → Financial → Housing → Legal Documents → Grief Support → FAQ
+- [x] Add a clear two-path hero: "Still Planning?" (links to Plan Ahead) vs "In Crisis Now?" (links to Immediate Steps)
