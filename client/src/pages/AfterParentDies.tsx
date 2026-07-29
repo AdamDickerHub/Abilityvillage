@@ -559,7 +559,8 @@ export default function AfterParentDiesPage() {
         <section className="bg-gradient-to-br from-slate-800 via-slate-700 to-slate-800 py-16 relative overflow-hidden">
           <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(circle at 30% 50%, oklch(0.6 0.15 192), transparent 60%), radial-gradient(circle at 80% 20%, oklch(0.7 0.12 55), transparent 50%)" }} />
           <div className="container relative">
-            <div className="max-w-3xl">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+            <div>
               <div className="flex items-center gap-2 mb-4">
                 <div className="h-1 w-8 rounded-full bg-orange-400" />
                 <span className="text-sm font-semibold uppercase tracking-widest text-slate-300">Future Planning</span>
@@ -608,7 +609,25 @@ export default function AfterParentDiesPage() {
                   <strong className="text-amber-300">Important:</strong> This guide provides general information only and is not legal advice. Every family's situation is unique. Consult a disability-focused estate attorney and your state's developmental disability agency for guidance specific to your circumstances.
                 </p>
               </div>
+            </div>{/* end left column */}
+
+            {/* ── Right column: hero image ── */}
+            <div className="hidden lg:flex items-center justify-center">
+              <div className="relative w-full max-w-md">
+                <div className="absolute -inset-4 rounded-3xl opacity-20" style={{ background: "radial-gradient(circle, oklch(0.6 0.15 192), transparent 70%)" }} />
+                <img
+                  src="/manus-storage/planning-ahead-hero_0c377525.jpg"
+                  alt="Mother and daughter with Down syndrome embracing warmly — planning ahead for your child's future"
+                  className="relative w-full rounded-2xl shadow-2xl object-cover"
+                  style={{ aspectRatio: "4/3" }}
+                />
+                <div className="absolute bottom-4 left-4 right-4 bg-slate-900/70 backdrop-blur-sm rounded-xl px-4 py-3">
+                  <p className="text-white text-sm font-medium text-center">&ldquo;Planning now is the greatest gift you can give them.&rdquo;</p>
+                </div>
+              </div>
             </div>
+
+          </div>{/* end grid */}
           </div>
         </section>
 
