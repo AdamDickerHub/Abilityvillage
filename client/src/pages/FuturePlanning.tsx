@@ -424,7 +424,8 @@ export default function FuturePlanningPage() {
         <section className="relative overflow-hidden py-16" style={{ background: "linear-gradient(135deg, oklch(0.25 0.08 260) 0%, oklch(0.30 0.10 220) 50%, oklch(0.28 0.12 192) 100%)" }}>
           <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(circle at 20% 60%, oklch(0.7 0.15 55), transparent 50%), radial-gradient(circle at 80% 30%, oklch(0.6 0.15 140), transparent 50%)" }} />
           <div className="container relative">
-            <div className="max-w-3xl">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+            <div>
               <div className="flex items-center gap-2 mb-4">
                 <div className="h-1 w-8 rounded-full bg-teal-400" />
                 <span className="text-sm font-semibold uppercase tracking-widest text-slate-300">Future Planning</span>
@@ -450,7 +451,25 @@ export default function FuturePlanningPage() {
                   Planning Ahead for Your Child →
                 </Link>
               </div>
+            </div>{/* end left column */}
+
+            {/* ── Right column: hero image ── */}
+            <div className="hidden lg:flex items-center justify-center">
+              <div className="relative w-full max-w-md">
+                <div className="absolute -inset-4 rounded-3xl opacity-20" style={{ background: "radial-gradient(circle, oklch(0.6 0.15 192), transparent 70%)" }} />
+                <img
+                  src="/manus-storage/future-planning-hero_ca4714f4.webp"
+                  alt="Family reviewing financial planning documents with advisor — future planning for disability"
+                  className="relative w-full rounded-2xl shadow-2xl object-cover"
+                  style={{ aspectRatio: "4/3" }}
+                />
+                <div className="absolute bottom-4 left-4 right-4 bg-slate-900/70 backdrop-blur-sm rounded-xl px-4 py-3">
+                  <p className="text-white text-sm font-medium text-center">&ldquo;The best time to plan is now — before a crisis forces your hand.&rdquo;</p>
+                </div>
+              </div>
             </div>
+
+          </div>{/* end grid */}
           </div>
         </section>
 

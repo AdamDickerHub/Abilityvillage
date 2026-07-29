@@ -540,6 +540,113 @@ function SectionCard({
   );
 }
 
+
+// ── DD Waitlist Directory ──────────────────────────────────────────────────────
+
+const DD_WAITLIST_STATES = [
+  { state: "Alabama", abbr: "AL", agency: "Alabama Department of Mental Health", url: "https://mh.alabama.gov/divisions/developmental-disabilities/", waitlistYears: "5-8" },
+  { state: "Alaska", abbr: "AK", agency: "Alaska DHSS Developmental Disabilities", url: "https://health.alaska.gov/dsds/Pages/dd/default.aspx", waitlistYears: "3-5" },
+  { state: "Arizona", abbr: "AZ", agency: "Arizona Division of Developmental Disabilities", url: "https://des.az.gov/services/developmental-disabilities", waitlistYears: "2-4" },
+  { state: "Arkansas", abbr: "AR", agency: "Arkansas DDS", url: "https://humanservices.arkansas.gov/divisions-shared-services/developmental-disabilities-services/", waitlistYears: "5-10" },
+  { state: "California", abbr: "CA", agency: "California Department of Developmental Services", url: "https://www.dds.ca.gov", waitlistYears: "1-3" },
+  { state: "Colorado", abbr: "CO", agency: "Colorado HCBS Developmental Disabilities", url: "https://hcpf.colorado.gov/long-term-services-and-supports", waitlistYears: "3-7" },
+  { state: "Connecticut", abbr: "CT", agency: "CT Department of Developmental Services", url: "https://portal.ct.gov/DDS", waitlistYears: "5-10" },
+  { state: "Delaware", abbr: "DE", agency: "Delaware Division of Developmental Disabilities Services", url: "https://dhss.delaware.gov/dhss/ddds/", waitlistYears: "3-6" },
+  { state: "Florida", abbr: "FL", agency: "Agency for Persons with Disabilities", url: "https://apd.myflorida.com", waitlistYears: "10-15" },
+  { state: "Georgia", abbr: "GA", agency: "Georgia DBHDD Developmental Disabilities", url: "https://dbhdd.georgia.gov/individuals-families/developmental-disabilities", waitlistYears: "5-10" },
+  { state: "Hawaii", abbr: "HI", agency: "Hawaii DDD", url: "https://health.hawaii.gov/ddd/", waitlistYears: "3-5" },
+  { state: "Idaho", abbr: "ID", agency: "Idaho Division of Medicaid DD Waiver", url: "https://healthandwelfare.idaho.gov/services-programs/disabilities-aging/developmental-disabilities", waitlistYears: "5-8" },
+  { state: "Illinois", abbr: "IL", agency: "Illinois DHS Division of DD", url: "https://www.dhs.state.il.us/page.aspx?item=29764", waitlistYears: "5-10" },
+  { state: "Indiana", abbr: "IN", agency: "Indiana BDDS", url: "https://www.in.gov/fssa/bdds/", waitlistYears: "5-8" },
+  { state: "Iowa", abbr: "IA", agency: "Iowa Medicaid DD Waiver", url: "https://hhs.iowa.gov/programs/programs-and-services/disability-services", waitlistYears: "3-6" },
+  { state: "Kansas", abbr: "KS", agency: "Kansas DADS DD Services", url: "https://www.kdads.ks.gov/services-for-kansans/intellectual-and-developmental-disabilities", waitlistYears: "5-10" },
+  { state: "Kentucky", abbr: "KY", agency: "Kentucky DBHDID", url: "https://dbhdid.ky.gov/dd/", waitlistYears: "5-10" },
+  { state: "Louisiana", abbr: "LA", agency: "Louisiana OCDD", url: "https://ldh.la.gov/page/ocdd", waitlistYears: "5-10" },
+  { state: "Maine", abbr: "ME", agency: "Maine OADS Developmental Services", url: "https://www.maine.gov/dhhs/oads/disability-services/developmental-services", waitlistYears: "3-6" },
+  { state: "Maryland", abbr: "MD", agency: "Maryland DDA", url: "https://dda.health.maryland.gov", waitlistYears: "5-10" },
+  { state: "Massachusetts", abbr: "MA", agency: "Massachusetts DDS", url: "https://www.mass.gov/orgs/department-of-developmental-services", waitlistYears: "5-10" },
+  { state: "Michigan", abbr: "MI", agency: "Michigan MDHHS DD Services", url: "https://www.michigan.gov/mdhhs/adult-child-serv/disability-services/developmental-disabilities", waitlistYears: "5-8" },
+  { state: "Minnesota", abbr: "MN", agency: "Minnesota DHS DD Waiver", url: "https://mn.gov/dhs/people-we-serve/people-with-disabilities/services/home-community/programs-and-services/", waitlistYears: "3-7" },
+  { state: "Mississippi", abbr: "MS", agency: "Mississippi DMH DD Services", url: "https://www.dmh.ms.gov/service-options/intellectual-disabilities/", waitlistYears: "5-10" },
+  { state: "Missouri", abbr: "MO", agency: "Missouri DMH DD Services", url: "https://dmh.mo.gov/dev-disabilities", waitlistYears: "5-10" },
+  { state: "Montana", abbr: "MT", agency: "Montana DPHHS DD Services", url: "https://dphhs.mt.gov/dsd/DevelopmentalDisabilities", waitlistYears: "3-6" },
+  { state: "Nebraska", abbr: "NE", agency: "Nebraska DHHS DD Services", url: "https://dhhs.ne.gov/Pages/Developmental-Disabilities.aspx", waitlistYears: "3-6" },
+  { state: "Nevada", abbr: "NV", agency: "Nevada ADSD", url: "https://adsd.nv.gov/Programs/DD/DDHome/", waitlistYears: "5-8" },
+  { state: "New Hampshire", abbr: "NH", agency: "NH Bureau of DD Services", url: "https://www.dhhs.nh.gov/programs-services/developmental-disabilities", waitlistYears: "3-6" },
+  { state: "New Jersey", abbr: "NJ", agency: "NJ Division of Developmental Disabilities", url: "https://www.nj.gov/humanservices/ddd/home/", waitlistYears: "5-10" },
+  { state: "New Mexico", abbr: "NM", agency: "New Mexico DDSD", url: "https://www.nmhealth.org/about/ddsd/", waitlistYears: "5-8" },
+  { state: "New York", abbr: "NY", agency: "NYSOPWDD", url: "https://opwdd.ny.gov", waitlistYears: "5-10" },
+  { state: "North Carolina", abbr: "NC", agency: "NC DHHS DD Services", url: "https://www.ncdhhs.gov/divisions/mental-health-developmental-disabilities-and-substance-use-services/developmental-disabilities", waitlistYears: "5-10" },
+  { state: "North Dakota", abbr: "ND", agency: "ND DHS DD Division", url: "https://www.hhs.nd.gov/disability-services/developmental-disabilities", waitlistYears: "3-5" },
+  { state: "Ohio", abbr: "OH", agency: "Ohio DODD", url: "https://dodd.ohio.gov", waitlistYears: "5-10" },
+  { state: "Oklahoma", abbr: "OK", agency: "Oklahoma DDS", url: "https://oklahoma.gov/okdhs/services/developmental-disabilities.html", waitlistYears: "5-10" },
+  { state: "Oregon", abbr: "OR", agency: "Oregon DHS DD Services", url: "https://www.oregon.gov/dhs/SENIORS-DISABILITIES/DD/Pages/index.aspx", waitlistYears: "3-6" },
+  { state: "Pennsylvania", abbr: "PA", agency: "PA ODP", url: "https://www.dhs.pa.gov/Services/Disabilities-Aging/Pages/ODP.aspx", waitlistYears: "5-10" },
+  { state: "Rhode Island", abbr: "RI", agency: "RI BHDDH", url: "https://bhddh.ri.gov/developmental-disabilities", waitlistYears: "3-6" },
+  { state: "South Carolina", abbr: "SC", agency: "SC DDSN", url: "https://ddsn.sc.gov", waitlistYears: "5-10" },
+  { state: "South Dakota", abbr: "SD", agency: "SD DHS DD Services", url: "https://dhs.sd.gov/developmentaldisabilities/", waitlistYears: "3-5" },
+  { state: "Tennessee", abbr: "TN", agency: "Tennessee DIDD", url: "https://www.tn.gov/didd.html", waitlistYears: "5-10" },
+  { state: "Texas", abbr: "TX", agency: "Texas HHS IDD Services", url: "https://www.hhs.texas.gov/services/disability/intellectual-developmental-disability", waitlistYears: "10-15" },
+  { state: "Utah", abbr: "UT", agency: "Utah DSPD", url: "https://dspd.utah.gov", waitlistYears: "5-10" },
+  { state: "Vermont", abbr: "VT", agency: "Vermont DAIL DD Services", url: "https://dail.vermont.gov/developmental-services", waitlistYears: "3-5" },
+  { state: "Virginia", abbr: "VA", agency: "Virginia DBHDS DD Services", url: "https://dbhds.virginia.gov/developmental-services/", waitlistYears: "5-10" },
+  { state: "Washington", abbr: "WA", agency: "Washington DDA", url: "https://www.dshs.wa.gov/dda", waitlistYears: "3-7" },
+  { state: "West Virginia", abbr: "WV", agency: "WV DHHR DD Services", url: "https://dhhr.wv.gov/bhhf/Sections/programs/ProgramsSection/Pages/Developmental-Disabilities-Services.aspx", waitlistYears: "5-10" },
+  { state: "Wisconsin", abbr: "WI", agency: "Wisconsin DHS DD Services", url: "https://www.dhs.wisconsin.gov/disabilities/intellectual/index.htm", waitlistYears: "3-6" },
+  { state: "Wyoming", abbr: "WY", agency: "Wyoming DDD", url: "https://health.wyo.gov/healthcarefin/dd/", waitlistYears: "3-5" },
+  { state: "Washington D.C.", abbr: "DC", agency: "DC DDA", url: "https://dda.dc.gov", waitlistYears: "5-10" },
+];
+
+function DDWaitlistDirectory() {
+  const [search, setSearch] = useState("");
+  const filtered = DD_WAITLIST_STATES.filter(s =>
+    s.state.toLowerCase().includes(search.toLowerCase()) ||
+    s.abbr.toLowerCase().includes(search.toLowerCase())
+  );
+  return (
+    <div>
+      <div className="relative mb-4">
+        <input
+          type="text"
+          placeholder="Search by state name or abbreviation..."
+          value={search}
+          onChange={e => setSearch(e.target.value)}
+          className="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
+        />
+        <Globe className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        {filtered.map(s => (
+          <a
+            key={s.abbr}
+            href={s.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-start gap-3 bg-white border border-gray-200 rounded-xl p-4 hover:border-indigo-300 hover:shadow-sm transition-all group"
+          >
+            <div className="w-10 h-10 rounded-lg bg-indigo-100 flex items-center justify-center shrink-0 text-indigo-700 font-bold text-sm">
+              {s.abbr}
+            </div>
+            <div className="min-w-0">
+              <div className="font-semibold text-gray-900 text-sm group-hover:text-indigo-700 transition-colors">{s.state}</div>
+              <div className="text-xs text-gray-500 leading-tight mt-0.5 truncate">{s.agency}</div>
+              <div className="flex items-center gap-1 mt-1.5">
+                <Clock className="h-3 w-3 text-amber-500" />
+                <span className="text-xs text-amber-700 font-medium">Avg wait: {s.waitlistYears} yrs</span>
+                <ExternalLink className="h-3 w-3 text-gray-400 ml-auto" />
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+      {filtered.length === 0 && (
+        <p className="text-center text-gray-500 py-8">No states found matching "{search}"</p>
+      )}
+    </div>
+  );
+}
+
+
 // ── Main Page ─────────────────────────────────────────────────────────────────
 
 export default function AfterParentDiesPage() {
@@ -616,8 +723,8 @@ export default function AfterParentDiesPage() {
               <div className="relative w-full max-w-md">
                 <div className="absolute -inset-4 rounded-3xl opacity-20" style={{ background: "radial-gradient(circle, oklch(0.6 0.15 192), transparent 70%)" }} />
                 <img
-                  src="/manus-storage/planning-ahead-hero_0c377525.jpg"
-                  alt="Mother and daughter with Down syndrome embracing warmly — planning ahead for your child's future"
+                  src="/manus-storage/planning-ahead-autism-hero_b452a54e.webp"
+                  alt="Family with autistic child reviewing plans together — planning ahead for your child's future"
                   className="relative w-full rounded-2xl shadow-2xl object-cover"
                   style={{ aspectRatio: "4/3" }}
                 />
@@ -715,6 +822,24 @@ export default function AfterParentDiesPage() {
                 </div>
               ))}
             </div>
+          </section>
+
+          {/* ── DD WAITLIST DIRECTORY ── */}
+          <section id="dd-waitlist" className="mb-16 scroll-mt-32">
+            <div className="flex items-center gap-3 mb-3">
+              <div className="h-1 w-8 rounded-full bg-indigo-500" />
+              <h2 className="text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>
+                State-by-State DD Waitlist Directory
+              </h2>
+            </div>
+            <p className="text-gray-600 mb-2 ml-11">
+              Developmental Disability (DD) waiver waitlists can be 5–10+ years long. Register as early as possible — even if your child is young. Find your state's agency and waitlist registration link below.
+            </p>
+            <div className="ml-11 mb-6 flex items-start gap-2 bg-amber-50 border border-amber-200 rounded-xl p-4">
+              <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+              <p className="text-sm text-amber-800"><strong>Register now, even if you don't need services yet.</strong> Many states have waitlists of 5–15 years. Your child's place in line starts the day you register.</p>
+            </div>
+            <DDWaitlistDirectory />
           </section>
 
           {/* ── Divider ── */}

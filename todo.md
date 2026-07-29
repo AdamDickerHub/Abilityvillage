@@ -353,3 +353,11 @@
 - [x] Update all internal links in FuturePlanning.tsx, Grants.tsx, and any other pages that link to /after-parent-dies
 - [x] Update page title and browser tab title in AfterParentDies.tsx
 - [x] Add redirect from /after-parent-dies to /planning-ahead for old links
+
+## Sprint: Page Images, DD Waitlist Directory & LOI Builder (Jul 29, 2026)
+- [x] Add hero image to Grants page hero section
+- [x] Add hero image to Future Planning guide hero section
+- [x] Add state-by-state DD waitlist directory section to Planning Ahead page (/planning-ahead) with all 50 states + DC, agency name, phone, and waitlist registration link
+- [x] Build /letter-of-intent page — interactive multi-step form builder with sections: child info, daily routines, medical info, communication, behavioral, preferences, care team, wishes; download as PDF
+- [x] Wire /letter-of-intent route in App.tsx
+- [x] Add Letter of Intent Builder to Resources mega-menu in Header

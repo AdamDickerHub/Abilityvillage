@@ -638,7 +638,8 @@ export default function GrantsPage() {
         {/* ── Hero ── */}
         <section className="bg-gradient-to-br from-teal-700 via-teal-600 to-emerald-700 py-16">
           <div className="container">
-            <div className="max-w-3xl">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+            <div>
               <div className="flex items-center gap-2 mb-3">
                 <div className="h-1 w-8 rounded-full bg-orange-400" />
                 <span className="text-sm font-semibold uppercase tracking-widest text-teal-200">Financial Support</span>
@@ -662,7 +663,25 @@ export default function GrantsPage() {
                   </div>
                 ))}
               </div>
+            </div>{/* end left column */}
+
+            {/* ── Right column: hero image ── */}
+            <div className="hidden lg:flex items-center justify-center">
+              <div className="relative w-full max-w-md">
+                <div className="absolute -inset-4 rounded-3xl opacity-20" style={{ background: "radial-gradient(circle, oklch(0.7 0.15 160), transparent 70%)" }} />
+                <img
+                  src="/manus-storage/grants-hero_39edefb8.jpg"
+                  alt="Father playing basketball with daughter in wheelchair — disability grants and financial assistance"
+                  className="relative w-full rounded-2xl shadow-2xl object-cover"
+                  style={{ aspectRatio: "4/3" }}
+                />
+                <div className="absolute bottom-4 left-4 right-4 bg-teal-900/70 backdrop-blur-sm rounded-xl px-4 py-3">
+                  <p className="text-white text-sm font-medium text-center">&ldquo;Financial support exists — you just need to know where to look.&rdquo;</p>
+                </div>
+              </div>
             </div>
+
+          </div>{/* end grid */}
           </div>
         </section>
 
