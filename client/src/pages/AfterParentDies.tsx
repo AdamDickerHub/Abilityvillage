@@ -666,8 +666,8 @@ export default function AfterParentDiesPage() {
         <section className="bg-gradient-to-br from-slate-800 via-slate-700 to-slate-800 py-16 relative overflow-hidden">
           <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(circle at 30% 50%, oklch(0.6 0.15 192), transparent 60%), radial-gradient(circle at 80% 20%, oklch(0.7 0.12 55), transparent 50%)" }} />
           <div className="container relative">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-            <div>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-stretch">
+            <div className="flex flex-col justify-center">
               <div className="flex items-center gap-2 mb-4">
                 <div className="h-1 w-8 rounded-full bg-orange-400" />
                 <span className="text-sm font-semibold uppercase tracking-widest text-slate-300">Future Planning</span>
@@ -719,16 +719,15 @@ export default function AfterParentDiesPage() {
             </div>{/* end left column */}
 
             {/* ── Right column: hero image ── */}
-            <div className="hidden lg:flex items-center justify-center">
-              <div className="relative w-full max-w-md">
-                <div className="absolute -inset-4 rounded-3xl opacity-20" style={{ background: "radial-gradient(circle, oklch(0.6 0.15 192), transparent 70%)" }} />
+            <div className="hidden lg:flex items-stretch">
+              <div className="relative w-full rounded-2xl overflow-hidden shadow-2xl" style={{ minHeight: "320px" }}>
                 <img
                   src="/manus-storage/planning-ahead-autism-hero_b452a54e.webp"
                   alt="Family with autistic child reviewing plans together — planning ahead for your child's future"
-                  className="relative w-full rounded-2xl shadow-2xl object-cover"
-                  style={{ aspectRatio: "4/3" }}
+                  className="absolute inset-0 w-full h-full object-cover"
                 />
-                <div className="absolute bottom-4 left-4 right-4 bg-slate-900/70 backdrop-blur-sm rounded-xl px-4 py-3">
+                <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(15,23,42,0.75) 0%, transparent 50%)" }} />
+                <div className="absolute bottom-4 left-4 right-4 bg-slate-900/60 backdrop-blur-sm rounded-xl px-4 py-3">
                   <p className="text-white text-sm font-medium text-center">&ldquo;Planning now is the greatest gift you can give them.&rdquo;</p>
                 </div>
               </div>
