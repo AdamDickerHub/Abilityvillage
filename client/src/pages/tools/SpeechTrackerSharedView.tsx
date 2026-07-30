@@ -322,6 +322,96 @@ export default function SpeechTrackerSharedView() {
             </div>
           )}
 
+          {/* AI Sound Analysis from audio recordings */}
+          {(data as any).soundInsights && (
+            <div className="bg-white rounded-2xl border border-gray-100 shadow-sm mb-6 overflow-hidden">
+              <div className="px-6 py-4 border-b border-gray-100">
+                <h2 className="font-bold" style={{ color: "oklch(0.22 0.06 240)" }}>AI Sound Analysis</h2>
+                <p className="text-xs text-gray-500 mt-0.5">
+                  Aggregated from {(data as any).soundInsights.recordingCount} audio recording{(data as any).soundInsights.recordingCount !== 1 ? "s" : ""}.
+                  Transcription is exact — never corrected.
+                </p>
+              </div>
+              <div className="p-6 space-y-5">
+                {(data as any).soundInsights.solidSounds.length > 0 && (
+                  <div>
+                    <div className="text-sm font-semibold mb-2" style={{ color: "oklch(0.35 0.15 145)" }}>Solid sounds</div>
+                    <div className="flex flex-wrap gap-2">
+                      {(data as any).soundInsights.solidSounds.map((s: string) => (
+                        <span key={s} className="px-2.5 py-1 rounded-full text-xs font-medium"
+                          style={{ backgroundColor: "oklch(0.90 0.08 145)", color: "oklch(0.35 0.15 145)" }}>
+                          /{s}/
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {(data as any).soundInsights.emergingSounds.length > 0 && (
+                  <div>
+                    <div className="text-sm font-semibold mb-2" style={{ color: "oklch(0.50 0.15 55)" }}>Emerging sounds</div>
+                    <div className="flex flex-wrap gap-2">
+                      {(data as any).soundInsights.emergingSounds.map((s: string) => (
+                        <span key={s} className="px-2.5 py-1 rounded-full text-xs font-medium"
+                          style={{ backgroundColor: "oklch(0.94 0.08 55)", color: "oklch(0.50 0.15 55)" }}>
+                          /{s}/
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {(data as any).soundInsights.notYetSounds.length > 0 && (
+                  <div>
+                    <div className="text-sm font-semibold mb-2" style={{ color: "oklch(0.50 0.10 30)" }}>Not yet sounds</div>
+                    <div className="flex flex-wrap gap-2">
+                      {(data as any).soundInsights.notYetSounds.map((s: string) => (
+                        <span key={s} className="px-2.5 py-1 rounded-full text-xs font-medium"
+                          style={{ backgroundColor: "oklch(0.94 0.06 30)", color: "oklch(0.50 0.10 30)" }}>
+                          /{s}/
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {(data as any).soundInsights.activePatterns.length > 0 && (
+                  <div>
+                    <div className="text-sm font-semibold mb-2" style={{ color: "oklch(0.45 0.12 260)" }}>Substitution patterns</div>
+                    <div className="space-y-1.5">
+                      {(data as any).soundInsights.activePatterns.map((p: { pattern: string; description: string; count: number }) => (
+                        <div key={p.pattern} className="flex items-start gap-2 text-xs">
+                          <span className="font-mono font-semibold px-1.5 py-0.5 rounded"
+                            style={{ backgroundColor: "oklch(0.92 0.04 260)", color: "oklch(0.45 0.12 260)" }}>
+                            {p.pattern}
+                          </span>
+                          <span className="text-gray-600 pt-0.5">{p.description}</span>
+                          {p.count > 1 && (
+                            <span className="ml-auto text-gray-400 flex-shrink-0">×{p.count}</span>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {(data as any).soundInsights.suggestedNextWords.length > 0 && (
+                  <div>
+                    <div className="text-sm font-semibold mb-2" style={{ color: "oklch(0.48 0.12 192)" }}>Suggested next words</div>
+                    <div className="flex flex-wrap gap-2">
+                      {(data as any).soundInsights.suggestedNextWords.map((w: { word: string; reason: string }) => (
+                        <span key={w.word}
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium"
+                          style={{ backgroundColor: "oklch(0.94 0.04 192)", color: "oklch(0.35 0.10 192)" }}
+                          title={w.reason}
+                        >
+                          {w.word}
+                          <PlayWordButton word={w.word} size="sm" className="opacity-70 hover:opacity-100" />
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
           {/* Recent sessions */}
           {data.recentSessions.length > 0 && (
             <div className="bg-white rounded-2xl border border-gray-100 shadow-sm mb-6 overflow-hidden">

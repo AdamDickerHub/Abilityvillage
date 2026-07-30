@@ -19,7 +19,7 @@ import {
   BookOpen, BarChart2, Star, Settings, ArrowLeft,
   Loader2, Play, ChevronRight, MessageCircle, Download, Cpu,
   UserPlus, Users, Mail, Check, X, Clock, Shield, Eye, Briefcase,
-  Copy, CheckCheck, Share2, Link as LinkIcon, Trash2, RefreshCw
+  Copy, CheckCheck, Share2, Link as LinkIcon, Trash2, RefreshCw, Image
 } from "lucide-react";
 import { toast } from "sonner";
 import { useState } from "react";
@@ -598,6 +598,13 @@ export default function SpeechTrackerPersonHub() {
       label: "Export records",
       desc: "Download a plain-language summary",
       href: `/tools/speech-progress-tracker/person/${id}/export`,
+    },
+    {
+      icon: Image,
+      label: "Picture Naming Practice",
+      desc: "Show pictures, record attempts, get AI feedback",
+      href: `/tools/speech-progress-tracker/person/${id}/picture-naming`,
+      disabled: !canEdit,
     },
     {
       icon: Settings,

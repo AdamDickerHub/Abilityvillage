@@ -13,7 +13,8 @@ import { startLogin } from "@/const";
 import { useAuth } from "@/_core/hooks/useAuth";
 import {
   BookOpen, ShieldCheck, Users, BarChart2, ArrowRight,
-  CheckCircle, Heart, Lock, Download, Star, MessageCircle
+  CheckCircle, Heart, Lock, Download, Star, MessageCircle,
+  Image, Mic, Share2, FileText, PlayCircle, ChevronRight
 } from "lucide-react";
 
 const features = [
@@ -133,6 +134,195 @@ export default function SpeechTrackerLanding() {
                   See how it works
                 </a>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ── START HERE ── */}
+        <section className="py-20 bg-white" id="start-here">
+          <div className="container max-w-4xl mx-auto">
+            <div className="text-center mb-12">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold mb-5"
+                style={{ backgroundColor: "oklch(0.94 0.08 55)", color: "oklch(0.45 0.18 55)" }}>
+                <PlayCircle className="h-4 w-4" />
+                Start Here
+              </div>
+              <h2 className="text-3xl md:text-4xl font-bold mb-4"
+                style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
+                New to the tracker? Here's everything you need to know
+              </h2>
+              <p className="text-gray-600 text-lg max-w-2xl mx-auto">
+                The Speech Progress Tracker has several tools that work together. This guide explains each one and the order to use them.
+              </p>
+            </div>
+
+            {/* Step-by-step feature guide */}
+            <div className="space-y-4">
+
+              {/* Step 1 */}
+              <div className="rounded-2xl border-2 overflow-hidden" style={{ borderColor: "oklch(0.88 0.08 192)" }}>
+                <div className="flex items-center gap-4 px-6 py-4" style={{ backgroundColor: "oklch(0.95 0.04 192)" }}>
+                  <div className="w-9 h-9 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0"
+                    style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>1</div>
+                  <div className="flex items-center gap-3 flex-1">
+                    <Users className="h-5 w-5 flex-shrink-0" style={{ color: "oklch(0.48 0.12 192)" }} />
+                    <span className="font-bold text-base" style={{ color: "oklch(0.22 0.06 240)" }}>Create a profile for the person you support</span>
+                  </div>
+                  <span className="text-xs font-semibold px-2.5 py-1 rounded-full text-white flex-shrink-0"
+                    style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>Do this first</span>
+                </div>
+                <div className="px-6 py-5 bg-white">
+                  <p className="text-gray-700 leading-relaxed mb-3">
+                    From the <strong>My Profiles</strong> dashboard, click <strong>"New profile"</strong> and enter the person's name, pronouns, primary condition, and any notes about how they communicate (e.g. "uses an AAC device, occasionally says single words").
+                  </p>
+                  <p className="text-sm text-gray-500">
+                    You can create profiles for multiple people — for example if you support more than one individual.
+                  </p>
+                </div>
+              </div>
+
+              {/* Step 2 */}
+              <div className="rounded-2xl border-2 overflow-hidden" style={{ borderColor: "oklch(0.88 0.10 145)" }}>
+                <div className="flex items-center gap-4 px-6 py-4" style={{ backgroundColor: "oklch(0.95 0.05 145)" }}>
+                  <div className="w-9 h-9 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0"
+                    style={{ backgroundColor: "oklch(0.45 0.14 145)" }}>2</div>
+                  <div className="flex items-center gap-3 flex-1">
+                    <BookOpen className="h-5 w-5 flex-shrink-0" style={{ color: "oklch(0.45 0.14 145)" }} />
+                    <span className="font-bold text-base" style={{ color: "oklch(0.22 0.06 240)" }}>Track a session — record word attempts in real time</span>
+                  </div>
+                </div>
+                <div className="px-6 py-5 bg-white">
+                  <p className="text-gray-700 leading-relaxed mb-3">
+                    During a natural interaction (mealtime, activity, walk), open <strong>"Start a session"</strong> from the person's hub. For each word attempt, tap the word and rate it: <strong>Clear</strong>, <strong>Close</strong>, or <strong>Not yet</strong>. You can also mark whether it was spontaneous or imitated.
+                  </p>
+                  <p className="text-sm text-gray-500">
+                    After the session, you'll be taken to a <strong>review screen</strong> where you can confirm, edit, or discard each attempt before it updates the profile. Only confirmed observations are saved.
+                  </p>
+                </div>
+              </div>
+
+              {/* Step 3 */}
+              <div className="rounded-2xl border-2 overflow-hidden" style={{ borderColor: "oklch(0.88 0.10 55)" }}>
+                <div className="flex items-center gap-4 px-6 py-4" style={{ backgroundColor: "oklch(0.96 0.05 55)" }}>
+                  <div className="w-9 h-9 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0"
+                    style={{ backgroundColor: "oklch(0.60 0.18 55)" }}>3</div>
+                  <div className="flex items-center gap-3 flex-1">
+                    <Image className="h-5 w-5 flex-shrink-0" style={{ color: "oklch(0.60 0.18 55)" }} />
+                    <span className="font-bold text-base" style={{ color: "oklch(0.22 0.06 240)" }}>Picture Naming Practice — show a picture, record the attempt</span>
+                  </div>
+                  <span className="text-xs font-semibold px-2.5 py-1 rounded-full flex-shrink-0"
+                    style={{ backgroundColor: "oklch(0.94 0.08 55)", color: "oklch(0.45 0.18 55)" }}>AI-powered</span>
+                </div>
+                <div className="px-6 py-5 bg-white">
+                  <p className="text-gray-700 leading-relaxed mb-3">
+                    Open <strong>"Picture Naming Practice"</strong> from the person's hub. Choose categories (animals, food, household items…), difficulty level, and how many pictures to show. The tool displays one picture at a time — the person tries to name it, you record the audio, and the AI analyses the attempt knowing exactly what word they were trying to say.
+                  </p>
+                  <p className="text-sm text-gray-500">
+                    The transcription is always kept exactly as heard — never corrected. The AI tells you which sounds are solid, emerging, or not yet, and suggests words to try next.
+                  </p>
+                </div>
+              </div>
+
+              {/* Step 4 */}
+              <div className="rounded-2xl border-2 overflow-hidden" style={{ borderColor: "oklch(0.88 0.08 260)" }}>
+                <div className="flex items-center gap-4 px-6 py-4" style={{ backgroundColor: "oklch(0.96 0.04 260)" }}>
+                  <div className="w-9 h-9 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0"
+                    style={{ backgroundColor: "oklch(0.50 0.14 260)" }}>4</div>
+                  <div className="flex items-center gap-3 flex-1">
+                    <Mic className="h-5 w-5 flex-shrink-0" style={{ color: "oklch(0.50 0.14 260)" }} />
+                    <span className="font-bold text-base" style={{ color: "oklch(0.22 0.06 240)" }}>Upload audio recordings for AI analysis</span>
+                  </div>
+                  <span className="text-xs font-semibold px-2.5 py-1 rounded-full flex-shrink-0"
+                    style={{ backgroundColor: "oklch(0.92 0.06 260)", color: "oklch(0.35 0.12 260)" }}>AI-powered</span>
+                </div>
+                <div className="px-6 py-5 bg-white">
+                  <p className="text-gray-700 leading-relaxed mb-3">
+                    Inside any session review, you can <strong>upload an audio recording</strong> (MP3, WAV, M4A) of a specific word attempt. The AI transcribes it exactly as heard, then analyses the sound inventory — identifying solid sounds, emerging sounds, substitution patterns, and suggesting next words to try.
+                  </p>
+                  <p className="text-sm text-gray-500">
+                    Aggregate insights across all recordings appear on the <strong>Progress Dashboard</strong> under "AI Sound Analysis".
+                  </p>
+                </div>
+              </div>
+
+              {/* Step 5 */}
+              <div className="rounded-2xl border-2 overflow-hidden" style={{ borderColor: "oklch(0.88 0.06 200)" }}>
+                <div className="flex items-center gap-4 px-6 py-4" style={{ backgroundColor: "oklch(0.96 0.03 200)" }}>
+                  <div className="w-9 h-9 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0"
+                    style={{ backgroundColor: "oklch(0.48 0.12 200)" }}>5</div>
+                  <div className="flex items-center gap-3 flex-1">
+                    <BarChart2 className="h-5 w-5 flex-shrink-0" style={{ color: "oklch(0.48 0.12 200)" }} />
+                    <span className="font-bold text-base" style={{ color: "oklch(0.22 0.06 240)" }}>Review the Progress Dashboard</span>
+                  </div>
+                </div>
+                <div className="px-6 py-5 bg-white">
+                  <p className="text-gray-700 leading-relaxed mb-3">
+                    The <strong>Progress Dashboard</strong> shows your full word inventory (consistent, close, emerging, not yet), a sound profile built from caregiver observations, session history with attempt counts, and AI-aggregated sound insights from audio recordings.
+                  </p>
+                  <p className="text-sm text-gray-500">
+                    Use this page to spot trends — which words are becoming more consistent, which sounds are emerging, and what to focus on next.
+                  </p>
+                </div>
+              </div>
+
+              {/* Step 6 */}
+              <div className="rounded-2xl border-2 overflow-hidden" style={{ borderColor: "oklch(0.88 0.08 10)" }}>
+                <div className="flex items-center gap-4 px-6 py-4" style={{ backgroundColor: "oklch(0.96 0.04 10)" }}>
+                  <div className="w-9 h-9 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0"
+                    style={{ backgroundColor: "oklch(0.55 0.18 10)" }}>6</div>
+                  <div className="flex items-center gap-3 flex-1">
+                    <Share2 className="h-5 w-5 flex-shrink-0" style={{ color: "oklch(0.55 0.18 10)" }} />
+                    <span className="font-bold text-base" style={{ color: "oklch(0.22 0.06 240)" }}>Share with your SLP or support team</span>
+                  </div>
+                </div>
+                <div className="px-6 py-5 bg-white">
+                  <p className="text-gray-700 leading-relaxed mb-3">
+                    From the person's hub or progress dashboard, click <strong>"Share with SLP"</strong> to generate a secure, time-limited link. Your SLP or support professional can open it without creating an account — they'll see the word inventory, sound profile, session history, and AI sound analysis in a clean read-only view.
+                  </p>
+                  <p className="text-sm text-gray-500">
+                    Links expire after 30 days. You can renew or revoke them at any time. The panel shows when your SLP last opened the link so you know they've seen it.
+                  </p>
+                </div>
+              </div>
+
+              {/* Step 7 */}
+              <div className="rounded-2xl border-2 overflow-hidden" style={{ borderColor: "oklch(0.88 0.06 240)" }}>
+                <div className="flex items-center gap-4 px-6 py-4" style={{ backgroundColor: "oklch(0.96 0.03 240)" }}>
+                  <div className="w-9 h-9 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0"
+                    style={{ backgroundColor: "oklch(0.45 0.10 240)" }}>7</div>
+                  <div className="flex items-center gap-3 flex-1">
+                    <FileText className="h-5 w-5 flex-shrink-0" style={{ color: "oklch(0.45 0.10 240)" }} />
+                    <span className="font-bold text-base" style={{ color: "oklch(0.22 0.06 240)" }}>Export records for appointments</span>
+                  </div>
+                </div>
+                <div className="px-6 py-5 bg-white">
+                  <p className="text-gray-700 leading-relaxed mb-3">
+                    Use <strong>"Export records"</strong> from the person's hub to download a plain-language summary of all observations — clearly labelled as family-reported, non-clinical notes. Bring it to SLP appointments, IEP meetings, or support reviews.
+                  </p>
+                  <p className="text-sm text-gray-500">
+                    The shared SLP view also has a <strong>"Save as PDF"</strong> button so your SLP can save a copy directly to the client's file.
+                  </p>
+                </div>
+              </div>
+
+            </div>
+
+            {/* CTA */}
+            <div className="mt-10 text-center">
+              {isAuthenticated ? (
+                <Link href="/tools/speech-progress-tracker/dashboard"
+                  className="inline-flex items-center gap-2 px-8 py-4 rounded-xl text-white font-semibold text-base transition-all duration-200 hover:-translate-y-0.5 shadow-md"
+                  style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
+                  Go to My Tracker <ArrowRight className="h-5 w-5" />
+                </Link>
+              ) : (
+                <button
+                  onClick={() => startLogin()}
+                  className="inline-flex items-center gap-2 px-8 py-4 rounded-xl text-white font-semibold text-base transition-all duration-200 hover:-translate-y-0.5 shadow-md"
+                  style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
+                  Get started free <ArrowRight className="h-5 w-5" />
+                </button>
+              )}
             </div>
           </div>
         </section>

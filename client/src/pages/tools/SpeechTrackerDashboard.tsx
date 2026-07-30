@@ -21,7 +21,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import {
   Plus, User, BarChart2, BookOpen, ArrowRight,
-  Loader2, AlertCircle, Lock
+  Loader2, AlertCircle, Lock, PlayCircle, Image, Mic, Share2, ChevronRight, X
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -201,12 +201,78 @@ export default function SpeechTrackerDashboard() {
     ...(data?.invited ?? []),
   ];
 
+  const [guideOpen, setGuideOpen] = useState(() => {
+    try { return localStorage.getItem("spt-guide-dismissed") !== "1"; } catch { return true; }
+  });
+  const dismissGuide = () => {
+    setGuideOpen(false);
+    try { localStorage.setItem("spt-guide-dismissed", "1"); } catch { /* noop */ }
+  };
+
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.99 0.01 80)" }}>
       <Header />
 
       <main className="flex-1 pt-[88px]">
         <div className="container py-12 max-w-3xl mx-auto">
+
+          {/* ── START HERE GUIDE ── */}
+          {guideOpen && (
+            <div className="mb-8 rounded-2xl border-2 overflow-hidden" style={{ borderColor: "oklch(0.88 0.08 55)" }}>
+              <div className="flex items-center justify-between gap-4 px-5 py-4" style={{ backgroundColor: "oklch(0.96 0.05 55)" }}>
+                <div className="flex items-center gap-3">
+                  <PlayCircle className="h-5 w-5 flex-shrink-0" style={{ color: "oklch(0.55 0.18 55)" }} />
+                  <span className="font-bold text-base" style={{ color: "oklch(0.30 0.12 55)" }}>Start Here — How to use the Speech Progress Tracker</span>
+                </div>
+                <button
+                  onClick={dismissGuide}
+                  className="text-gray-400 hover:text-gray-600 transition-colors flex-shrink-0 p-1"
+                  aria-label="Dismiss guide"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <div className="bg-white px-5 py-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                  {[
+                    { num: "1", icon: User, color: "oklch(0.48 0.12 192)", bg: "oklch(0.94 0.04 192)", title: "Create a profile", desc: "Click \"New profile\" above to add the person you support." },
+                    { num: "2", icon: BookOpen, color: "oklch(0.45 0.14 145)", bg: "oklch(0.94 0.06 145)", title: "Track a session", desc: "Open a profile and tap \"Start a session\" to record word attempts in real time." },
+                    { num: "3", icon: Image, color: "oklch(0.60 0.18 55)", bg: "oklch(0.96 0.06 55)", title: "Picture Naming Practice", desc: "Show pictures, record attempts — AI analyses what sounds are solid or emerging." },
+                    { num: "4", icon: Mic, color: "oklch(0.50 0.14 260)", bg: "oklch(0.94 0.04 260)", title: "Upload audio recordings", desc: "Upload audio from any session. AI transcribes exactly as heard and identifies sound patterns." },
+                    { num: "5", icon: BarChart2, color: "oklch(0.48 0.12 200)", bg: "oklch(0.94 0.04 200)", title: "Review the Progress Dashboard", desc: "See word inventory, sound profile, session history, and AI insights in one place." },
+                    { num: "6", icon: Share2, color: "oklch(0.55 0.18 10)", bg: "oklch(0.96 0.04 10)", title: "Share with your SLP", desc: "Generate a secure 30-day link. Your SLP sees everything without needing an account." },
+                  ].map(({ num, icon: Icon, color, bg, title, desc }) => (
+                    <div key={num} className="flex items-start gap-3 p-3 rounded-xl" style={{ backgroundColor: bg }}>
+                      <div className="w-7 h-7 rounded-full flex items-center justify-center text-white font-bold text-xs flex-shrink-0"
+                        style={{ backgroundColor: color }}>{num}</div>
+                      <div>
+                        <div className="flex items-center gap-1.5 mb-0.5">
+                          <Icon className="h-3.5 w-3.5 flex-shrink-0" style={{ color }} />
+                          <span className="font-semibold text-sm" style={{ color: "oklch(0.22 0.06 240)" }}>{title}</span>
+                        </div>
+                        <p className="text-xs text-gray-600 leading-relaxed">{desc}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div className="flex items-center justify-between flex-wrap gap-3">
+                  <a
+                    href="/tools/speech-progress-tracker#start-here"
+                    className="inline-flex items-center gap-1.5 text-sm font-medium hover:underline"
+                    style={{ color: "oklch(0.48 0.12 192)" }}
+                  >
+                    Read the full guide <ChevronRight className="h-3.5 w-3.5" />
+                  </a>
+                  <button
+                    onClick={dismissGuide}
+                    className="text-xs text-gray-400 hover:text-gray-600 transition-colors"
+                  >
+                    Don't show again
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* Header */}
           <div className="flex items-center justify-between mb-8 flex-wrap gap-4">

@@ -24,8 +24,10 @@ import {
   speechShareLinks,
   speechAuditLog,
   speechCaregiverAccess,
+  speechAudioRecordings,
   type SpeechWordInventory,
 } from "../../drizzle/schema";
+import type { SpeechAnalysisResult } from "./speechAudio";
 import crypto from "crypto";
 
 // ─── DB helper ───────────────────────────────────────────────────────────────
@@ -1235,6 +1237,69 @@ export const speechRouter = router({
         .from(speechSoundProfile)
         .where(eq(speechSoundProfile.personId, link.personId))
         .orderBy(speechSoundProfile.sound);
+
+      // Aggregate AI sound insights from recent audio recordings
+      const audioRows = await db
+        .select()
+        .from(speechAudioRecordings)
+        .where(
+          and(
+            eq(speechAudioRecordings.personId, link.personId),
+            eq(speechAudioRecordings.analysisStatus, "done")
+          )
+        )
+        .orderBy(desc(speechAudioRecordings.createdAt))
+        .limit(10);
+
+      let soundInsights: {
+        solidSounds: string[];
+        emergingSounds: string[];
+        notYetSounds: string[];
+        activePatterns: Array<{ pattern: string; description: string; count: number }>;
+        suggestedNextWords: Array<{ word: string; reason: string }>;
+        recordingCount: number;
+      } | null = null;
+
+      if (audioRows.length > 0) {
+        const allSolid = new Set<string>();
+        const allEmerging = new Set<string>();
+        const allNotYet = new Set<string>();
+        const allPatterns = new Map<string, { description: string; count: number }>();
+        const allSuggestedWords = new Map<string, { reason: string; count: number }>();
+
+        for (const rec of audioRows) {
+          if (!rec.analysisJson) continue;
+          const a = JSON.parse(rec.analysisJson) as SpeechAnalysisResult;
+          a.soundInventory.solid.forEach((s) => allSolid.add(s));
+          a.soundInventory.emerging.forEach((s) => allEmerging.add(s));
+          a.soundInventory.notYet.forEach((s) => allNotYet.add(s));
+          for (const p of a.substitutionPatterns) {
+            const ex = allPatterns.get(p.pattern);
+            if (ex) ex.count++;
+            else allPatterns.set(p.pattern, { description: p.description, count: 1 });
+          }
+          for (const w of a.suggestedNextWords) {
+            const ex = allSuggestedWords.get(w.word);
+            if (ex) ex.count++;
+            else allSuggestedWords.set(w.word, { reason: w.reason, count: 1 });
+          }
+        }
+
+        soundInsights = {
+          solidSounds: Array.from(allSolid),
+          emergingSounds: Array.from(allEmerging),
+          notYetSounds: Array.from(allNotYet),
+          activePatterns: Array.from(allPatterns.entries())
+            .sort((a, b) => b[1].count - a[1].count)
+            .map(([pattern, { description, count }]) => ({ pattern, description, count })),
+          suggestedNextWords: Array.from(allSuggestedWords.entries())
+            .sort((a, b) => b[1].count - a[1].count)
+            .slice(0, 8)
+            .map(([word, { reason }]) => ({ word, reason })),
+          recordingCount: audioRows.length,
+        };
+      }
+
       const displayName = person.name.split(" ")[0];
       return {
         displayName,
@@ -1273,6 +1338,7 @@ export const speechRouter = router({
           status: r.status,
           confirmedSessionCount: r.confirmedSessionCount,
         })),
+        soundInsights,
       };
     }),
 });

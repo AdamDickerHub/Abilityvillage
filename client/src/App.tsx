@@ -57,6 +57,8 @@ import SpeechTrackerWords from "./pages/tools/SpeechTrackerWords";
 import SpeechTrackerExport from "./pages/tools/SpeechTrackerExport";
 import SpeechTrackerAcceptInvite from "./pages/tools/SpeechTrackerAcceptInvite";
 import SpeechTrackerSharedView from "./pages/tools/SpeechTrackerSharedView";
+import PictureNamingSetup from "./pages/tools/PictureNamingSetup";
+import PictureNamingSession from "./pages/tools/PictureNamingSession";
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
@@ -109,6 +111,8 @@ function Router() {
       <Route path="/tools/speech-progress-tracker/person/:personId/practice" component={SpeechTrackerPractice} />
       <Route path="/tools/speech-progress-tracker/person/:personId/words" component={SpeechTrackerWords} />
       <Route path="/tools/speech-progress-tracker/person/:personId/export" component={SpeechTrackerExport} />
+      <Route path="/tools/speech-progress-tracker/person/:personId/picture-naming/session" component={PictureNamingSession} />
+      <Route path="/tools/speech-progress-tracker/person/:personId/picture-naming" component={PictureNamingSetup} />
       <Route path="/tools/speech-progress-tracker/person/:personId" component={SpeechTrackerPersonHub} />
       <Route path="/tools/speech-progress-tracker/invite/:token" component={SpeechTrackerAcceptInvite} />
       <Route path="/tools/speech-progress-tracker/share/:token" component={SpeechTrackerSharedView} />

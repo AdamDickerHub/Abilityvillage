@@ -480,6 +480,46 @@ export const speechAudioRouter = router({
     }),
 
   /**
+   * Get all recordings for a person (for the Recordings history tab on PersonHub).
+   */
+  getPersonRecordings: protectedProcedure
+    .input(
+      z.object({
+        personId: z.number().int().positive(),
+        limit: z.number().int().min(1).max(100).default(50),
+      })
+    )
+    .query(async ({ ctx, input }) => {
+      const access = await getPersonAccess(input.personId, ctx.user.id);
+      if (!access) throw new TRPCError({ code: "FORBIDDEN" });
+
+      const db = await requireDb();
+      const rows = await db
+        .select()
+        .from(speechAudioRecordings)
+        .where(eq(speechAudioRecordings.personId, input.personId))
+        .orderBy(desc(speechAudioRecordings.createdAt))
+        .limit(input.limit);
+
+      return rows.map((rec) => {
+        const analysis: SpeechAnalysisResult | null = rec.analysisJson
+          ? JSON.parse(rec.analysisJson)
+          : null;
+        return {
+          id: rec.id,
+          sessionId: rec.sessionId,
+          targetWord: rec.targetWord,
+          transcribedText: rec.transcribedText,
+          analysisStatus: rec.analysisStatus,
+          wordAttemptQuality: analysis?.wordAttemptQuality ?? null,
+          solidSounds: analysis?.soundInventory?.solid ?? [],
+          emergingSounds: analysis?.soundInventory?.emerging ?? [],
+          createdAt: rec.createdAt,
+        };
+      });
+    }),
+
+  /**
    * Get the most recent analysis results for a person (across all sessions).
    * Used on the Progress Dashboard and PersonHub to show the latest insights.
    */

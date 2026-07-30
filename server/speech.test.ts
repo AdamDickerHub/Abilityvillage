@@ -630,6 +630,16 @@ describe("speech router — getSharedView", () => {
             ]),
           }),
         }),
+      }))
+      // audioRecordings query — AI sound insights
+      .mockImplementationOnce(() => ({
+        from: vi.fn().mockReturnValue({
+          where: vi.fn().mockReturnValue({
+            orderBy: vi.fn().mockReturnValue({
+              limit: vi.fn().mockResolvedValue([]),
+            }),
+          }),
+        }),
       }));
 
     const caller = appRouter.createCaller(createAnonContext());

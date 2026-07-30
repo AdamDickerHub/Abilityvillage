@@ -515,3 +515,28 @@
 - [x] Add "Renew (30 days)" button to SharePanel in SpeechTrackerProgress.tsx
 - [x] Add per-session word attempt summary to shared SLP view — "X words attempted, Y clear, Z close" per session row
 - [x] Add listing count badges on NorthAmericaMap — small count bubble on each state/province showing number of directory listings
+
+## Sprint: Voice Controls, Recordings Tab, SLP AI Insights (Jul 30, 2026)
+
+- [ ] Voice rate/pitch settings popover on PlayWordButton — gear icon opens a small popover with rate slider (0.5×–1.5×), pitch slider, and voice selector (prefer natural female voice); settings persisted in localStorage
+- [ ] Recordings history tab on PersonHub — dedicated "Recordings" tab listing all uploaded audio files with date, target word, transcription text, and collapsible analysis summary (solid/emerging/not-yet sounds, suggested next words)
+- [ ] Add getPersonRecordings tRPC procedure — returns all recordings for a person with analysis, ordered by date desc
+- [ ] Export AI insights to shared SLP view — include aggregate sound profile analysis (solid/emerging/not-yet sounds, substitution patterns, suggested next words) from getPersonInsights in getSharedView response and display in SpeechTrackerSharedView
+
+## Sprint: Picture Naming Practice Feature (Jul 30, 2026)
+
+- [ ] Build picture library data file — 100+ simple words with Unsplash image URLs, organized by category (animals, food, body parts, household, transport, nature, family/people, actions)
+- [ ] Build PictureNamingSetup page — caregiver selects categories, difficulty (1-syllable / 2-syllable / any), and number of cards; generates a shuffled practice set
+- [ ] Build PictureNamingSession page — full-screen picture card, target word hidden from person, "Record" button opens MediaRecorder, submits audio with known target word to uploadAudio + processAudioRecording pipeline
+- [ ] Build PictureNamingResult card — shows what was heard (transcription), what they were trying to say (target), AI quality rating, and encouragement
+- [ ] Build PictureNamingComplete page — end-of-set summary: all attempts, clear/close/not-yet breakdown, suggested words to practice next
+- [ ] Add "Picture Naming Practice" entry point on PersonHub (new card in the Practice section)
+- [ ] Wire all new routes in App.tsx
+- [ ] Add getPersonRecordings procedure to speechAudio router (for Recordings history tab)
+- [ ] Build Recordings history tab on PersonHub — lists all uploaded recordings with date, target word, transcription, and collapsible analysis
+
+## Sprint: Start Here Onboarding + AI Shared View (Jul 2026)
+- [x] Add "Start Here" onboarding section to Speech Tracker landing page (7-step feature guide with colour-coded accordion cards)
+- [x] Add dismissible "Start Here" guide banner to Speech Tracker dashboard (6-step grid, persisted via localStorage)
+- [x] Add AI Sound Analysis section to SLP Shared View (aggregated from audio recordings)
+- [x] Fix getSharedView test mock to include audioRecordings query chain
