@@ -199,17 +199,38 @@ function SharePanel({ personId }: { personId: number }) {
             const url = `${window.location.origin}/tools/speech-progress-tracker/share/${link.token}`;
             const expires = link.expiresAt ? new Date(link.expiresAt) : null;
             const isCopied = copied === link.token;
+            const lastAccessed = link.lastAccessedAt ? new Date(link.lastAccessedAt) : null;
+            const daysSinceAccess = lastAccessed
+              ? Math.floor((Date.now() - lastAccessed.getTime()) / 86400000)
+              : null;
+            const accessLabel = lastAccessed
+              ? daysSinceAccess === 0
+                ? "Viewed today"
+                : daysSinceAccess === 1
+                ? "Viewed yesterday"
+                : `Viewed ${daysSinceAccess} days ago`
+              : "Not yet viewed";
+            const accessCount = link.accessCount ?? 0;
             return (
               <div key={link.id} className="px-6 py-4 flex items-start gap-3">
                 <LinkIcon className="h-4 w-4 mt-0.5 flex-shrink-0 text-gray-400" aria-hidden="true" />
                 <div className="flex-1 min-w-0">
                   <div className="text-sm font-medium text-gray-700 truncate">{link.label}</div>
                   <div className="text-xs text-gray-400 mt-0.5 truncate">{url}</div>
-                  {expires && (
-                    <div className="text-xs text-gray-400 mt-0.5">
-                      Expires {expires.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}
-                    </div>
-                  )}
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 mt-1">
+                    {expires && (
+                      <span className="text-xs text-gray-400">
+                        Expires {expires.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}
+                      </span>
+                    )}
+                    <span
+                      className="text-xs font-medium"
+                      style={{ color: lastAccessed ? "oklch(0.48 0.12 192)" : "oklch(0.55 0.05 240)" }}
+                    >
+                      {accessLabel}
+                      {accessCount > 0 && ` · ${accessCount} view${accessCount === 1 ? "" : "s"}`}
+                    </span>
+                  </div>
                 </div>
                 <div className="flex items-center gap-2 flex-shrink-0">
                   <Button

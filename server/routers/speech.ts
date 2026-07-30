@@ -1178,6 +1178,16 @@ export const speechRouter = router({
         .where(eq(speechPersons.id, link.personId))
         .limit(1);
       if (!person) throw new TRPCError({ code: "NOT_FOUND" });
+
+      // Track access: update lastAccessedAt and increment accessCount (fire-and-forget)
+      db.update(speechShareLinks)
+        .set({
+          lastAccessedAt: new Date(),
+          accessCount: (link.accessCount ?? 0) + 1,
+        })
+        .where(eq(speechShareLinks.id, link.id))
+        .catch(() => { /* non-critical, ignore errors */ });
+
       const inventory = await db
         .select()
         .from(speechWordInventory)
@@ -1200,6 +1210,8 @@ export const speechRouter = router({
         accessLevel: link.accessLevel,
         label: link.label,
         expiresAt: link.expiresAt,
+        lastAccessedAt: link.lastAccessedAt,
+        accessCount: (link.accessCount ?? 0) + 1, // return the incremented value
         wordInventory: inventory.map((w: SpeechWordInventory) => ({
           word: w.word,
           status: w.status,

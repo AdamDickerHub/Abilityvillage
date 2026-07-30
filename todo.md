@@ -467,3 +467,10 @@
 - [x] Wire /tools/speech-progress-tracker/share/:token route in App.tsx
 - [x] Add "Manage Share Links" section to PersonHub — list active links with expiry, revoke button
 - [x] Write vitest tests for new procedures (getSharedView, createShareLink)
+
+## Sprint: Speech Tracker Enhancements (Jul 30, 2026)
+
+- [x] Link access tracking: update lastAccessedAt + accessCount in getSharedView procedure when a link is opened
+- [x] Surface "Last viewed X days ago" on ShareLinksPanel (PersonHub) and SharePanel (Progress Dashboard)
+- [x] PDF export button on shared view page — print-friendly summary using browser print API
+- [x] Expiry reminder banner on PersonHub — warn when any active share link expires within 3 days, with a "Renew" action

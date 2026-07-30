@@ -13,7 +13,7 @@ import { useParams, Link } from "wouter";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { trpc } from "@/lib/trpc";
-import { Loader2, Star, BookOpen, Calendar, Info, ExternalLink, Volume2 } from "lucide-react";
+import { Loader2, Star, BookOpen, Calendar, Info, ExternalLink, Volume2, Printer } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const STATUS_CONFIG: Record<string, { label: string; color: string; bg: string; desc: string }> = {
@@ -155,8 +155,14 @@ export default function SpeechTrackerSharedView() {
 
   const expiresAt = data.expiresAt ? new Date(data.expiresAt) : null;
 
+  const handlePrint = () => {
+    window.print();
+  };
+
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.99 0.01 80)" }}>
+      {/* Print styles for clean PDF export */}
+      <style dangerouslySetInnerHTML={{ __html: PRINT_STYLES }} />
       <Header />
 
       <main className="flex-1 pt-[88px]">
@@ -182,13 +188,23 @@ export default function SpeechTrackerSharedView() {
                   <p className="text-sm opacity-80 mt-1">{data.label}</p>
                 )}
               </div>
-              <div className="text-right text-xs opacity-70">
-                <div>Read-only view</div>
-                {expiresAt && (
-                  <div className="mt-1">
-                    Expires {expiresAt.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}
-                  </div>
-                )}
+              <div className="flex flex-col items-end gap-2">
+                <div className="text-right text-xs opacity-70">
+                  <div>Read-only view</div>
+                  {expiresAt && (
+                    <div className="mt-1">
+                      Expires {expiresAt.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}
+                    </div>
+                  )}
+                </div>
+                <button
+                  onClick={handlePrint}
+                  className="print:hidden flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-white/20 hover:bg-white/30 transition-colors text-white"
+                  aria-label="Download as PDF"
+                >
+                  <Printer className="h-3.5 w-3.5" aria-hidden="true" />
+                  Save as PDF
+                </button>
               </div>
             </div>
           </div>
@@ -386,3 +402,20 @@ export default function SpeechTrackerSharedView() {
     </div>
   );
 }
+
+// Print styles injected via a style tag so the shared view prints cleanly as PDF
+// without the site header, footer, or navigation chrome.
+const PRINT_STYLES = `
+@media print {
+  /* Hide site chrome */
+  header, footer, nav { display: none !important; }
+  /* Remove top padding that compensates for the fixed header */
+  main { padding-top: 0 !important; }
+  /* Ensure white background */
+  body, .min-h-screen { background: white !important; }
+  /* Remove shadows and borders that don't print well */
+  .shadow-sm { box-shadow: none !important; }
+  /* Keep color chips readable in B&W */
+  @page { margin: 1.5cm; }
+}
+`;

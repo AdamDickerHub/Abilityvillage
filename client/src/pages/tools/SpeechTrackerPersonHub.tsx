@@ -421,17 +421,38 @@ function ShareLinksPanel({ personId }: { personId: number }) {
             const url = `${window.location.origin}/tools/speech-progress-tracker/share/${link.token}`;
             const expires = link.expiresAt ? new Date(link.expiresAt) : null;
             const isCopied = copied === link.token;
+            const lastAccessed = link.lastAccessedAt ? new Date(link.lastAccessedAt) : null;
+            const daysSinceAccess = lastAccessed
+              ? Math.floor((Date.now() - lastAccessed.getTime()) / 86400000)
+              : null;
+            const accessLabel = lastAccessed
+              ? daysSinceAccess === 0
+                ? "Viewed today"
+                : daysSinceAccess === 1
+                ? "Viewed yesterday"
+                : `Viewed ${daysSinceAccess} days ago`
+              : "Not yet viewed";
+            const accessCount = link.accessCount ?? 0;
             return (
               <div key={link.id} className="px-5 py-3 flex items-start gap-3">
                 <LinkIcon className="h-3.5 w-3.5 mt-1 flex-shrink-0 text-gray-400" aria-hidden="true" />
                 <div className="flex-1 min-w-0">
                   <div className="text-xs font-medium text-gray-700 truncate">{link.label}</div>
                   <div className="text-xs text-gray-400 mt-0.5 truncate">{url}</div>
-                  {expires && (
-                    <div className="text-xs text-gray-400 mt-0.5">
-                      Expires {expires.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}
-                    </div>
-                  )}
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 mt-1">
+                    {expires && (
+                      <span className="text-xs text-gray-400">
+                        Expires {expires.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}
+                      </span>
+                    )}
+                    <span
+                      className="text-xs font-medium"
+                      style={{ color: lastAccessed ? "oklch(0.48 0.12 192)" : "oklch(0.55 0.05 240)" }}
+                    >
+                      {accessLabel}
+                      {accessCount > 0 && ` · ${accessCount} view${accessCount === 1 ? "" : "s"}`}
+                    </span>
+                  </div>
                 </div>
                 <div className="flex items-center gap-1.5 flex-shrink-0">
                   <Button
@@ -478,6 +499,12 @@ export default function SpeechTrackerPersonHub() {
   );
 
   const { data: dashboard, isLoading: dashLoading } = trpc.speech.getProgressDashboard.useQuery(
+    { personId: id },
+    { enabled: isAuthenticated && id > 0 }
+  );
+
+  // For expiry reminder: fetch share links only for primary caregivers
+  const { data: shareLinks } = trpc.speech.getShareLinks.useQuery(
     { personId: id },
     { enabled: isAuthenticated && id > 0 }
   );
@@ -563,6 +590,44 @@ export default function SpeechTrackerPersonHub() {
 
       <main className="flex-1 pt-[88px]">
         <div className="container py-12 max-w-3xl mx-auto">
+
+          {/* Expiry reminder banner — primary caregivers only */}
+          {(() => {
+            if (!isPrimary || !shareLinks) return null;
+            const now = Date.now();
+            const threeDaysMs = 3 * 24 * 60 * 60 * 1000;
+            const expiringSoon = shareLinks.filter((l: any) =>
+              !l.revokedAt &&
+              l.expiresAt &&
+              new Date(l.expiresAt).getTime() > now &&
+              new Date(l.expiresAt).getTime() - now <= threeDaysMs
+            );
+            if (expiringSoon.length === 0) return null;
+            const label = expiringSoon.length === 1
+              ? `1 share link expires within 3 days`
+              : `${expiringSoon.length} share links expire within 3 days`;
+            return (
+              <div
+                className="mb-6 flex items-start gap-3 rounded-xl px-4 py-3 border"
+                style={{ backgroundColor: "oklch(0.97 0.06 55)", borderColor: "oklch(0.85 0.12 55)" }}
+                role="alert"
+              >
+                <Clock
+                  className="h-4 w-4 flex-shrink-0 mt-0.5"
+                  style={{ color: "oklch(0.55 0.18 55)" }}
+                  aria-hidden="true"
+                />
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-semibold" style={{ color: "oklch(0.35 0.15 55)" }}>
+                    {label}
+                  </p>
+                  <p className="text-xs mt-0.5" style={{ color: "oklch(0.45 0.12 55)" }}>
+                    Your SLP may lose access soon. Revoke and create a new link from the "Share with SLP" panel below.
+                  </p>
+                </div>
+              </div>
+            );
+          })()}
 
           {/* Breadcrumb */}
           <div className="flex items-center gap-2 mb-6 text-sm text-gray-500">
