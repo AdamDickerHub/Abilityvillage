@@ -361,3 +361,60 @@
 - [x] Build /letter-of-intent page — interactive multi-step form builder with sections: child info, daily routines, medical info, communication, behavioral, preferences, care team, wishes; download as PDF
 - [x] Wire /letter-of-intent route in App.tsx
 - [x] Add Letter of Intent Builder to Resources mega-menu in Header
+
+## Sprint: Speech Progress Tracker — Phase 1 (Jul 30, 2026)
+
+### DB Schema
+- [x] Add speech_persons table (id, userId, name, pronouns, dateOfBirth, primaryCondition, communicationMethods, aacDevices, notes, createdAt, updatedAt)
+- [x] Add speech_caregiver_access table (id, personId, caregiverId, role: primary|caregiver|professional|view_only, invitedAt, acceptedAt, revokedAt)
+- [x] Add speech_sessions table (id, personId, caregiverId, sessionDate, sessionType: track|practice|both, notes, completedAt, createdAt)
+- [x] Add speech_attempts table (id, sessionId, personId, caregiverId, targetWord, attemptType: spontaneous|imitated, caregiverScore: clear|close|not_yet|not_sure|no_attempt, soundedLike, beginningHeard, middleHeard, endingHeard, syllablesHeard, context, notes, confirmationStatus: unreviewed|confirmed|edited|discarded|unable_to_determine, caregiverEdits, createdAt)
+- [x] Add speech_sound_profile table (id, personId, sound, position: initial|medial|final, status: reliable|emerging|inconsistent|not_observed, lastObservedAt, sessionCount, updatedAt)
+- [x] Add speech_word_inventory table (id, personId, word, status: consistent|close|emerging|not_yet, lastAttemptAt, attemptCount, clearCount, closeCount, updatedAt)
+- [x] Add speech_practice_targets table (id, personId, targetWord, targetSound, targetPosition, recommendedBy: system|caregiver, reason, status: active|completed|paused, createdAt)
+- [x] Add speech_share_links table (id, personId, createdBy, token, accessLevel: view_only|report_only, expiresAt, revokedAt, createdAt)
+- [x] Add speech_audit_log table (id, personId, actorId, action, details, ipAddress, createdAt)
+- [x] Run DB migration: pnpm db:push
+
+### Backend (tRPC router: speech)
+- [x] speech.createPerson — create a supported-person profile (protectedProcedure)
+- [x] speech.getPersons — list all persons for current user (protectedProcedure)
+- [x] speech.getPerson — get one person's full profile (protectedProcedure, access-checked)
+- [x] speech.updatePerson — update person profile (protectedProcedure, primary caregiver only)
+- [x] speech.deletePerson — soft-delete person and all records (protectedProcedure, primary caregiver only)
+- [x] speech.startSession — create a new tracking/practice session (protectedProcedure)
+- [x] speech.recordAttempt — record one speech attempt in a session (protectedProcedure)
+- [x] speech.confirmAttempt — caregiver confirms/edits/discards an attempt (protectedProcedure)
+- [x] speech.getSessions — list sessions for a person (protectedProcedure, access-checked)
+- [x] speech.getSession — get one session with all attempts (protectedProcedure, access-checked)
+- [x] speech.getSoundProfile — get current sound profile for a person (protectedProcedure, access-checked)
+- [x] speech.getWordInventory — get word inventory for a person (protectedProcedure, access-checked)
+- [x] speech.getPracticeTargets — get current recommended practice targets (protectedProcedure, access-checked)
+- [x] speech.acceptTarget — caregiver accepts or overrides a recommended target (protectedProcedure)
+- [x] speech.getProgressDashboard — aggregate progress stats for a person (protectedProcedure, access-checked)
+- [x] speech.inviteCaregiver — send invite link to a caregiver (protectedProcedure, primary caregiver only)
+- [x] speech.createShareLink — create time-limited view-only share link (protectedProcedure)
+- [x] speech.revokeShareLink — revoke a share link (protectedProcedure)
+- [x] speech.exportReport — generate export data (PDF/CSV) for a person (protectedProcedure, access-checked)
+
+### Frontend Pages
+- [x] Build public landing page at /tools/speech-progress-tracker — hero, how-it-works (5-step loop), who-it's-for, AAC safeguards, privacy promise, sign-in/create account CTA
+- [x] Build /tools/speech-progress-tracker/dashboard — auth-gated, list of supported persons, add new person CTA
+- [x] Build /tools/speech-progress-tracker/person/new — new person setup form (name, condition, communication methods, AAC devices)
+- [x] Build /tools/speech-progress-tracker/person/:id — person overview: sound profile, word inventory, recent sessions, practice targets
+- [x] Build /tools/speech-progress-tracker/person/:id/track — tracking session UI: word cards with caregiver score buttons (Clear/Close/Not Yet/Not Sure/No Attempt), context fields, session summary + confirm step
+- [x] Build /tools/speech-progress-tracker/person/:id/practice — practice card UI: large touch targets, image/word card, Clear/Close/Not Yet/Skip buttons, pause/end-session always visible, dignity-first feedback, no failure sounds
+- [x] Build /tools/speech-progress-tracker/person/:id/progress — progress dashboard: sessions count, emerging sounds, word inventory chart, beginning/middle/ending breakdown, timeline, caregiver notes
+- [x] Build /tools/speech-progress-tracker/person/:id/report — export report page: plain-language summary, professional SLP summary, CSV/PDF download, non-clinical disclaimer
+
+### Navigation & Integration
+- [x] Add "My Tools → Speech Progress Tracker" to Header nav (desktop mega-menu + mobile nav)
+- [x] Wire all /tools/speech-progress-tracker/* routes in App.tsx
+- [ ] Add directory links to SLP/AAC providers from AbilityHub directory at relevant moments in the tool
+- [ ] Add AAC safeguard notice on practice session start
+
+### Accessibility & Quality
+- [ ] Practice cards: large touch targets (min 44x44px), high contrast, screen-reader aria-labels, keyboard navigation, reduced-motion support
+- [ ] All dignity-first language: no failure sounds, no "disorder detected", conservative "may have sounded closer to..." phrasing
+- [ ] No developmental age comparisons, no severity scores, no percentile rankings
+- [x] Write vitest tests for speech router procedures (16 tests, all passing) (attempt recording, profile update rules, permission boundaries, export)

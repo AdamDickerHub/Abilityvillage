@@ -46,6 +46,15 @@ import GrantsPage from "./pages/Grants";
 import AfterParentDiesPage from "./pages/AfterParentDies";
 import FuturePlanningPage from "./pages/FuturePlanning";
 import LetterOfIntentPage from "./pages/LetterOfIntent";
+import SpeechTrackerLanding from "./pages/tools/SpeechTrackerLanding";
+import SpeechTrackerDashboard from "./pages/tools/SpeechTrackerDashboard";
+import SpeechTrackerPersonHub from "./pages/tools/SpeechTrackerPersonHub";
+import SpeechTrackerSession from "./pages/tools/SpeechTrackerSession";
+import SpeechTrackerReview from "./pages/tools/SpeechTrackerReview";
+import SpeechTrackerProgress from "./pages/tools/SpeechTrackerProgress";
+import SpeechTrackerPractice from "./pages/tools/SpeechTrackerPractice";
+import SpeechTrackerWords from "./pages/tools/SpeechTrackerWords";
+import SpeechTrackerExport from "./pages/tools/SpeechTrackerExport";
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
@@ -90,6 +99,15 @@ function Router() {
       <Route path="/after-parent-dies">{() => { if (typeof window !== 'undefined') window.location.replace('/planning-ahead'); return null; }}</Route>
       <Route path="/future-planning" component={FuturePlanningPage} />
       <Route path="/letter-of-intent" component={LetterOfIntentPage} />
+      <Route path="/tools/speech-progress-tracker" component={SpeechTrackerLanding} />
+      <Route path="/tools/speech-progress-tracker/dashboard" component={SpeechTrackerDashboard} />
+      <Route path="/tools/speech-progress-tracker/person/:personId/track" component={SpeechTrackerSession} />
+      <Route path="/tools/speech-progress-tracker/person/:personId/review/:sessionId" component={SpeechTrackerReview} />
+      <Route path="/tools/speech-progress-tracker/person/:personId/progress" component={SpeechTrackerProgress} />
+      <Route path="/tools/speech-progress-tracker/person/:personId/practice" component={SpeechTrackerPractice} />
+      <Route path="/tools/speech-progress-tracker/person/:personId/words" component={SpeechTrackerWords} />
+      <Route path="/tools/speech-progress-tracker/person/:personId/export" component={SpeechTrackerExport} />
+      <Route path="/tools/speech-progress-tracker/person/:personId" component={SpeechTrackerPersonHub} />
       <Route path="/conditions/:slug" component={ConditionDetailPage} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />

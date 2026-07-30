@@ -8,7 +8,7 @@ import {
   Brain, Dna, Zap, Eye, HeartPulse, Shield, Activity, Stethoscope,
   Users, Heart, HandHeart, Baby, UserCheck, Star, Medal, Cpu,
   BookOpen, Calendar, LifeBuoy, Info, Mail, Globe, ChevronDown,
-  Menu, X, Phone, Search, Smile, Home, Building2, Accessibility, Bookmark, DollarSign, ClipboardList, FileText
+  Menu, X, Phone, Search, Smile, Home, Building2, Accessibility, Bookmark, DollarSign, ClipboardList, FileText, MessageCircle
 } from "lucide-react";
 import CountrySelector from "./CountrySelector";
 import SavedResourcesPanel from "./SavedResourcesPanel";
@@ -462,6 +462,7 @@ export default function Header() {
                     { icon: Heart, label: "Planning Ahead for Your Child", desc: "Legal protection, financial security, housing, and what to do when a parent can no longer provide care", href: "/planning-ahead", color: "oklch(0.55 0.15 10)" },
                     { icon: ClipboardList, label: "Future Planning Guide", desc: "SNT, Letter of Intent, guardianship, ABLE accounts, housing waitlists", href: "/future-planning", color: "oklch(0.48 0.12 260)" },
                     { icon: FileText, label: "Letter of Intent Builder", desc: "Step-by-step tool to create a printable Letter of Intent for your child's future caregivers", href: "/letter-of-intent", color: "oklch(0.55 0.15 192)" },
+                    { icon: MessageCircle, label: "Speech Progress Tracker", desc: "Track word attempts and celebrate communication milestones for adults with profound autism", href: "/tools/speech-progress-tracker", color: "oklch(0.48 0.12 192)" },
                     { icon: Shield, label: "Legal & Rights", desc: "ADA, AODA, Equality Act, disability rights by country", href: "/resources#legal", color: "oklch(0.45 0.12 260)" },
                     { icon: Heart, label: "Spelling Communication", desc: "S2C, RPM, and spelling-to-type methods", href: "/resources#spelling", color: "oklch(0.60 0.15 30)" },
                     { icon: Globe, label: "Benefits by Country", desc: "Government benefits and programs by region", href: "/resources#benefits", color: "oklch(0.48 0.12 192)" },
@@ -574,6 +575,7 @@ export default function Header() {
               { href: "/planning-ahead", label: "Planning Ahead for Your Child", icon: ClipboardList },
               { href: "/future-planning", label: "Future Planning Guide", icon: ClipboardList },
               { href: "/letter-of-intent", label: "Letter of Intent Builder", icon: FileText },
+              { href: "/tools/speech-progress-tracker", label: "Speech Progress Tracker", icon: MessageCircle },
               { href: "/future-care-plan", label: "Future Care Plan", icon: Heart },
               { href: "/future-care-plan/track", label: "Track Navigator Request", icon: Search },
               { href: "/blog", label: "Blog & News", icon: BookOpen },

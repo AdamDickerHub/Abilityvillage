@@ -470,3 +470,284 @@ export const eventRsvps = mysqlTable("event_rsvps", {
 
 export type EventRsvp = typeof eventRsvps.$inferSelect;
 export type InsertEventRsvp = typeof eventRsvps.$inferInsert;
+
+// ─────────────────────────────────────────────────────────────────────────────
+// SPEECH PROGRESS TRACKER
+// Privacy-first, dignity-first caregiver tool for tracking speech development.
+// All records are private — never publicly indexed or accessible.
+// ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * speech_persons — the supported individual being tracked.
+ * One user (primary caregiver) may have multiple persons.
+ */
+export const speechPersons = mysqlTable("speech_persons", {
+  id: int("id").autoincrement().primaryKey(),
+  // Primary caregiver who created this profile
+  userId: int("userId").notNull(),
+  name: varchar("name", { length: 256 }).notNull(),
+  pronouns: varchar("pronouns", { length: 64 }),
+  dateOfBirth: varchar("dateOfBirth", { length: 32 }), // stored as YYYY-MM-DD string
+  primaryCondition: varchar("primaryCondition", { length: 128 }),
+  // JSON array of communication methods: ["speech", "aac_device", "sign_language", "picture_board", "typing"]
+  communicationMethods: text("communicationMethods").default("[]"),
+  // JSON array of AAC devices/systems used
+  aacDevices: text("aacDevices").default("[]"),
+  // General notes about the person's communication profile
+  notes: text("notes"),
+  // Soft delete
+  deletedAt: timestamp("deletedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type SpeechPerson = typeof speechPersons.$inferSelect;
+export type InsertSpeechPerson = typeof speechPersons.$inferInsert;
+
+/**
+ * speech_caregiver_access — role-based access for additional caregivers and professionals.
+ * Primary caregiver is the user in speech_persons.userId.
+ */
+export const speechCaregiverAccess = mysqlTable("speech_caregiver_access", {
+  id: int("id").autoincrement().primaryKey(),
+  personId: int("personId").notNull(),
+  // The invited caregiver's user ID (set after they accept)
+  caregiverId: int("caregiverId"),
+  // Invite email (before account linking)
+  inviteEmail: varchar("inviteEmail", { length: 320 }).notNull(),
+  inviteToken: varchar("inviteToken", { length: 128 }),
+  inviteTokenExpiry: timestamp("inviteTokenExpiry"),
+  role: mysqlEnum("role", ["caregiver", "professional", "view_only"]).default("caregiver").notNull(),
+  invitedAt: timestamp("invitedAt").defaultNow().notNull(),
+  acceptedAt: timestamp("acceptedAt"),
+  revokedAt: timestamp("revokedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type SpeechCaregiverAccess = typeof speechCaregiverAccess.$inferSelect;
+export type InsertSpeechCaregiverAccess = typeof speechCaregiverAccess.$inferInsert;
+
+/**
+ * speech_sessions — one tracking or practice session.
+ */
+export const speechSessions = mysqlTable("speech_sessions", {
+  id: int("id").autoincrement().primaryKey(),
+  personId: int("personId").notNull(),
+  caregiverId: int("caregiverId").notNull(),
+  sessionType: mysqlEnum("sessionType", ["track", "practice", "both"]).default("track").notNull(),
+  // General session notes (environment, mood, context)
+  notes: text("notes"),
+  // Session-level context (e.g. "tired", "engaged", "noisy environment")
+  context: varchar("context", { length: 256 }),
+  completedAt: timestamp("completedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type SpeechSession = typeof speechSessions.$inferSelect;
+export type InsertSpeechSession = typeof speechSessions.$inferInsert;
+
+/**
+ * speech_attempts — one word attempt within a session.
+ * Never treat "no_attempt" as incorrect. All attempts are preserved.
+ */
+export const speechAttempts = mysqlTable("speech_attempts", {
+  id: int("id").autoincrement().primaryKey(),
+  sessionId: int("sessionId").notNull(),
+  personId: int("personId").notNull(),
+  caregiverId: int("caregiverId").notNull(),
+  targetWord: varchar("targetWord", { length: 256 }).notNull(),
+  // spontaneous = person produced it unprompted; imitated = caregiver modeled it first
+  attemptType: mysqlEnum("attemptType", ["spontaneous", "imitated", "unknown"]).default("unknown").notNull(),
+  // Caregiver's holistic score for this attempt
+  caregiverScore: mysqlEnum("caregiverScore", [
+    "clear", "close", "not_yet", "not_sure", "no_attempt", "declined"
+  ]).notNull(),
+  // Optional: what did it sound like? (caregiver's phonetic description in plain language)
+  soundedLike: varchar("soundedLike", { length: 512 }),
+  // Which parts of the word were heard?
+  beginningHeard: boolean("beginningHeard"),
+  middleHeard: boolean("middleHeard"),
+  endingHeard: boolean("endingHeard"),
+  // How many syllables/beats did the caregiver hear?
+  syllablesHeard: int("syllablesHeard"),
+  // Environmental context for this attempt
+  context: varchar("context", { length: 256 }),
+  // Free-text notes from caregiver
+  notes: text("notes"),
+  // Review status — only confirmed/edited attempts update the profile
+  confirmationStatus: mysqlEnum("confirmationStatus", [
+    "unreviewed", "confirmed", "edited", "discarded", "unable_to_determine"
+  ]).default("unreviewed").notNull(),
+  // If caregiver edited the score after review, store the original
+  originalScore: mysqlEnum("originalScore", [
+    "clear", "close", "not_yet", "not_sure", "no_attempt", "declined"
+  ]),
+  caregiverEdits: text("caregiverEdits"), // JSON: what was changed and why
+  // Audio (Experimental Listening Assistance — Phase 3)
+  audioRecorded: boolean("audioRecorded").default(false).notNull(),
+  audioRetained: boolean("audioRetained").default(false).notNull(),
+  audioKey: varchar("audioKey", { length: 512 }), // S3 key if retained
+  // Consent flags
+  audioConsentGiven: boolean("audioConsentGiven").default(false).notNull(),
+  retentionConsentGiven: boolean("retentionConsentGiven").default(false).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type SpeechAttempt = typeof speechAttempts.$inferSelect;
+export type InsertSpeechAttempt = typeof speechAttempts.$inferInsert;
+
+/**
+ * speech_sound_profile — the person's current sound inventory by position.
+ * One row per (personId, sound, position) combination.
+ * Never deleted — only updated with new status.
+ */
+export const speechSoundProfile = mysqlTable("speech_sound_profile", {
+  id: int("id").autoincrement().primaryKey(),
+  personId: int("personId").notNull(),
+  // The sound (e.g. "b", "p", "m", "s", "sh", "ch", "th")
+  sound: varchar("sound", { length: 16 }).notNull(),
+  // Word position where this sound was observed
+  position: mysqlEnum("position", ["initial", "medial", "final", "any"]).notNull(),
+  // Current status based on confirmed observations
+  status: mysqlEnum("status", [
+    "reliable",      // consistently produced across multiple sessions
+    "emerging",      // beginning to appear, inconsistent
+    "inconsistent",  // was observed before but not recently
+    "not_observed"   // never confirmed in this position
+  ]).default("not_observed").notNull(),
+  // How many confirmed sessions showed this sound in this position
+  confirmedSessionCount: int("confirmedSessionCount").default(0).notNull(),
+  // How many confirmed clear/close attempts
+  confirmedAttemptCount: int("confirmedAttemptCount").default(0).notNull(),
+  lastObservedAt: timestamp("lastObservedAt"),
+  lastSessionId: int("lastSessionId"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type SpeechSoundProfile = typeof speechSoundProfile.$inferSelect;
+export type InsertSpeechSoundProfile = typeof speechSoundProfile.$inferInsert;
+
+/**
+ * speech_word_inventory — words the person has attempted, with current status.
+ * One row per (personId, word). Updated on confirmed attempts only.
+ */
+export const speechWordInventory = mysqlTable("speech_word_inventory", {
+  id: int("id").autoincrement().primaryKey(),
+  personId: int("personId").notNull(),
+  word: varchar("word", { length: 256 }).notNull(),
+  // Current production status
+  status: mysqlEnum("status", [
+    "consistent",  // produced clearly in multiple sessions
+    "close",       // close approximation produced consistently
+    "emerging",    // beginning to appear
+    "not_yet",     // attempted but not yet close
+    "not_observed" // never attempted
+  ]).default("not_observed").notNull(),
+  // Counts from confirmed attempts only
+  totalAttempts: int("totalAttempts").default(0).notNull(),
+  clearCount: int("clearCount").default(0).notNull(),
+  closeCount: int("closeCount").default(0).notNull(),
+  notYetCount: int("notYetCount").default(0).notNull(),
+  spontaneousCount: int("spontaneousCount").default(0).notNull(),
+  imitatedCount: int("imitatedCount").default(0).notNull(),
+  lastAttemptAt: timestamp("lastAttemptAt"),
+  // Is this a personally meaningful word (family-added)?
+  isMeaningful: boolean("isMeaningful").default(false).notNull(),
+  meaningfulCategory: varchar("meaningfulCategory", { length: 64 }), // e.g. "food", "person", "activity"
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type SpeechWordInventory = typeof speechWordInventory.$inferSelect;
+export type InsertSpeechWordInventory = typeof speechWordInventory.$inferInsert;
+
+/**
+ * speech_practice_targets — recommended or caregiver-selected practice targets.
+ */
+export const speechPracticeTargets = mysqlTable("speech_practice_targets", {
+  id: int("id").autoincrement().primaryKey(),
+  personId: int("personId").notNull(),
+  createdBy: int("createdBy").notNull(), // userId of caregiver who accepted/created this target
+  targetWord: varchar("targetWord", { length: 256 }).notNull(),
+  targetSound: varchar("targetSound", { length: 16 }),
+  targetPosition: mysqlEnum("targetPosition", ["initial", "medial", "final", "any"]),
+  // Who recommended this target?
+  recommendedBy: mysqlEnum("recommendedBy", ["system", "caregiver"]).default("system").notNull(),
+  // Plain-language explanation of why this target was chosen
+  reason: text("reason"),
+  status: mysqlEnum("status", ["active", "completed", "paused", "dismissed"]).default("active").notNull(),
+  // When was this target last practised?
+  lastPractisedAt: timestamp("lastPractisedAt"),
+  // How many practice sessions has this target had?
+  practiceSessionCount: int("practiceSessionCount").default(0).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type SpeechPracticeTarget = typeof speechPracticeTargets.$inferSelect;
+export type InsertSpeechPracticeTarget = typeof speechPracticeTargets.$inferInsert;
+
+/**
+ * speech_personal_words — family-added meaningful words for personalization.
+ */
+export const speechPersonalWords = mysqlTable("speech_personal_words", {
+  id: int("id").autoincrement().primaryKey(),
+  personId: int("personId").notNull(),
+  addedBy: int("addedBy").notNull(),
+  word: varchar("word", { length: 256 }).notNull(),
+  category: mysqlEnum("category", [
+    "person", "food", "activity", "place", "item",
+    "safety", "requesting", "work_program", "other"
+  ]).default("other").notNull(),
+  notes: text("notes"),
+  // Optional photo uploaded by caregiver
+  photoUrl: varchar("photoUrl", { length: 1024 }),
+  photoKey: varchar("photoKey", { length: 512 }),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type SpeechPersonalWord = typeof speechPersonalWords.$inferSelect;
+export type InsertSpeechPersonalWord = typeof speechPersonalWords.$inferInsert;
+
+/**
+ * speech_share_links — time-limited view-only access links for professionals.
+ */
+export const speechShareLinks = mysqlTable("speech_share_links", {
+  id: int("id").autoincrement().primaryKey(),
+  personId: int("personId").notNull(),
+  createdBy: int("createdBy").notNull(),
+  token: varchar("token", { length: 128 }).notNull().unique(),
+  accessLevel: mysqlEnum("accessLevel", ["view_only", "report_only"]).default("report_only").notNull(),
+  label: varchar("label", { length: 256 }), // e.g. "For Dr. Smith - SLP"
+  expiresAt: timestamp("expiresAt").notNull(),
+  revokedAt: timestamp("revokedAt"),
+  lastAccessedAt: timestamp("lastAccessedAt"),
+  accessCount: int("accessCount").default(0).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type SpeechShareLink = typeof speechShareLinks.$inferSelect;
+export type InsertSpeechShareLink = typeof speechShareLinks.$inferInsert;
+
+/**
+ * speech_audit_log — immutable audit trail for all access and changes.
+ * Required for privacy compliance and caregiver trust.
+ */
+export const speechAuditLog = mysqlTable("speech_audit_log", {
+  id: int("id").autoincrement().primaryKey(),
+  personId: int("personId").notNull(),
+  actorId: int("actorId"), // null for anonymous share link access
+  actorType: mysqlEnum("actorType", ["primary_caregiver", "caregiver", "professional", "view_only", "share_link", "system"]).notNull(),
+  action: varchar("action", { length: 128 }).notNull(), // e.g. "view_profile", "record_attempt", "export_report"
+  details: text("details"), // JSON with relevant context
+  ipAddress: varchar("ipAddress", { length: 64 }),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type SpeechAuditLog = typeof speechAuditLog.$inferSelect;
+export type InsertSpeechAuditLog = typeof speechAuditLog.$inferInsert;

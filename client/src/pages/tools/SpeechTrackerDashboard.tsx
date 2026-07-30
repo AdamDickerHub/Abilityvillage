@@ -1,0 +1,309 @@
+/**
+ * Speech Progress Tracker — Dashboard
+ * Route: /tools/speech-progress-tracker/dashboard
+ *
+ * Shows all persons the caregiver is tracking.
+ * Entry point to create a new person or open an existing one.
+ */
+
+import { useState } from "react";
+import { Link, useLocation } from "wouter";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import { useAuth } from "@/_core/hooks/useAuth";
+import { startLogin } from "@/const";
+import { trpc } from "@/lib/trpc";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Plus, User, BarChart2, BookOpen, ArrowRight,
+  Loader2, AlertCircle, Lock
+} from "lucide-react";
+import { toast } from "sonner";
+
+function PersonCard({ person, role }: { person: any; role?: string }) {
+  return (
+    <Link href={`/tools/speech-progress-tracker/person/${person.id}`}>
+      <Card className="group cursor-pointer hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 border border-gray-100">
+        <CardContent className="p-6">
+          <div className="flex items-start gap-4">
+            <div className="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0"
+              style={{ backgroundColor: "oklch(0.92 0.06 192)" }}>
+              <User className="h-6 w-6" style={{ color: "oklch(0.48 0.12 192)" }} />
+            </div>
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-2 flex-wrap">
+                <h3 className="font-bold text-lg" style={{ color: "oklch(0.22 0.06 240)" }}>
+                  {person.name}
+                </h3>
+                {person.pronouns && (
+                  <span className="text-xs text-gray-500">({person.pronouns})</span>
+                )}
+                {role && role !== "primary" && (
+                  <span className="text-xs px-2 py-0.5 rounded-full"
+                    style={{ backgroundColor: "oklch(0.94 0.04 55)", color: "oklch(0.55 0.12 55)" }}>
+                    {role === "caregiver" ? "Co-caregiver" : role === "professional" ? "Professional" : "View only"}
+                  </span>
+                )}
+              </div>
+              {person.primaryCondition && (
+                <p className="text-sm text-gray-500 mt-0.5">{person.primaryCondition}</p>
+              )}
+              {person.communicationMethods?.length > 0 && (
+                <div className="flex flex-wrap gap-1 mt-2">
+                  {person.communicationMethods.slice(0, 3).map((m: string) => (
+                    <span key={m} className="text-xs px-2 py-0.5 rounded-full bg-gray-100 text-gray-600">
+                      {m.replace(/_/g, " ")}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+            <ArrowRight className="h-5 w-5 text-gray-300 group-hover:text-gray-500 transition-colors flex-shrink-0 mt-1" />
+          </div>
+        </CardContent>
+      </Card>
+    </Link>
+  );
+}
+
+function CreatePersonDialog({ open, onClose, onCreated }: { open: boolean; onClose: () => void; onCreated: (id: number) => void }) {
+  const [name, setName] = useState("");
+  const [pronouns, setPronouns] = useState("");
+  const [primaryCondition, setPrimaryCondition] = useState("");
+  const [notes, setNotes] = useState("");
+
+  const createMutation = trpc.speech.createPerson.useMutation({
+    onSuccess: (data) => {
+      toast.success(`Profile created for ${name}`);
+      onCreated(data.id);
+    },
+    onError: (err) => {
+      toast.error("Could not create profile: " + err.message);
+    },
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name.trim()) return;
+    createMutation.mutate({ name: name.trim(), pronouns: pronouns.trim() || undefined, primaryCondition: primaryCondition.trim() || undefined, notes: notes.trim() || undefined });
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={(v) => !v && onClose()}>
+      <DialogContent className="max-w-md">
+        <DialogHeader>
+          <DialogTitle style={{ color: "oklch(0.22 0.06 240)" }}>Create a new profile</DialogTitle>
+        </DialogHeader>
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <Label htmlFor="name">Name <span className="text-red-500">*</span></Label>
+            <Input
+              id="name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="e.g. Alex"
+              className="mt-1"
+              required
+            />
+            <p className="text-xs text-gray-500 mt-1">Use the name you and your team use for this person.</p>
+          </div>
+          <div>
+            <Label htmlFor="pronouns">Pronouns</Label>
+            <Input
+              id="pronouns"
+              value={pronouns}
+              onChange={(e) => setPronouns(e.target.value)}
+              placeholder="e.g. he/him, she/her, they/them"
+              className="mt-1"
+            />
+          </div>
+          <div>
+            <Label htmlFor="condition">Primary condition or diagnosis</Label>
+            <Input
+              id="condition"
+              value={primaryCondition}
+              onChange={(e) => setPrimaryCondition(e.target.value)}
+              placeholder="e.g. Autism Spectrum Disorder"
+              className="mt-1"
+            />
+          </div>
+          <div>
+            <Label htmlFor="notes">Notes about communication</Label>
+            <Textarea
+              id="notes"
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+              placeholder="e.g. Uses a speech generating device for most communication. Occasionally produces single spoken words, especially when excited."
+              className="mt-1 resize-none"
+              rows={3}
+            />
+          </div>
+          <DialogFooter>
+            <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>
+            <Button
+              type="submit"
+              disabled={!name.trim() || createMutation.isPending}
+              style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
+              className="text-white"
+            >
+              {createMutation.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : "Create profile"}
+            </Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+export default function SpeechTrackerDashboard() {
+  const { isAuthenticated, loading: authLoading } = useAuth();
+  const [, navigate] = useLocation();
+  const [createOpen, setCreateOpen] = useState(false);
+
+  const { data, isLoading, refetch } = trpc.speech.getPersons.useQuery(undefined, {
+    enabled: isAuthenticated,
+  });
+
+  if (authLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <Loader2 className="h-8 w-8 animate-spin text-gray-400" />
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return (
+      <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.99 0.01 80)" }}>
+        <Header />
+        <main className="flex-1 pt-[88px] flex items-center justify-center">
+          <div className="text-center max-w-md px-4">
+            <Lock className="h-12 w-12 mx-auto mb-4" style={{ color: "oklch(0.48 0.12 192)" }} />
+            <h2 className="text-2xl font-bold mb-3" style={{ color: "oklch(0.22 0.06 240)" }}>Sign in to access your tracker</h2>
+            <p className="text-gray-600 mb-6">Your speech tracking records are private and require an account.</p>
+            <Button onClick={() => startLogin()} style={{ backgroundColor: "oklch(0.48 0.12 192)" }} className="text-white">
+              Sign in or create a free account
+            </Button>
+          </div>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
+  const allPersons = [
+    ...(data?.owned ?? []).map((p: any) => ({ ...p, accessRole: "primary" })),
+    ...(data?.invited ?? []),
+  ];
+
+  return (
+    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.99 0.01 80)" }}>
+      <Header />
+
+      <main className="flex-1 pt-[88px]">
+        <div className="container py-12 max-w-3xl mx-auto">
+
+          {/* Header */}
+          <div className="flex items-center justify-between mb-8 flex-wrap gap-4">
+            <div>
+              <div className="flex items-center gap-2 mb-1">
+                <Link href="/tools/speech-progress-tracker" className="text-sm text-gray-500 hover:text-gray-700">
+                  Speech Progress Tracker
+                </Link>
+                <span className="text-gray-300">/</span>
+                <span className="text-sm font-medium" style={{ color: "oklch(0.48 0.12 192)" }}>My Profiles</span>
+              </div>
+              <h1 className="text-3xl font-bold" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
+                My Tracking Profiles
+              </h1>
+            </div>
+            <Button
+              onClick={() => setCreateOpen(true)}
+              style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
+              className="text-white flex items-center gap-2"
+            >
+              <Plus className="h-4 w-4" />
+              New profile
+            </Button>
+          </div>
+
+          {/* Loading */}
+          {isLoading && (
+            <div className="flex items-center justify-center py-20">
+              <Loader2 className="h-8 w-8 animate-spin text-gray-400" />
+            </div>
+          )}
+
+          {/* Empty state */}
+          {!isLoading && allPersons.length === 0 && (
+            <div className="text-center py-20">
+              <div className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6"
+                style={{ backgroundColor: "oklch(0.92 0.06 192)" }}>
+                <User className="h-10 w-10" style={{ color: "oklch(0.48 0.12 192)" }} />
+              </div>
+              <h2 className="text-xl font-bold mb-3" style={{ color: "oklch(0.22 0.06 240)" }}>
+                No profiles yet
+              </h2>
+              <p className="text-gray-600 mb-6 max-w-sm mx-auto">
+                Create a profile for the person you support to start tracking their speech progress.
+              </p>
+              <Button
+                onClick={() => setCreateOpen(true)}
+                style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
+                className="text-white flex items-center gap-2 mx-auto"
+              >
+                <Plus className="h-4 w-4" />
+                Create first profile
+              </Button>
+            </div>
+          )}
+
+          {/* Person list */}
+          {!isLoading && allPersons.length > 0 && (
+            <div className="space-y-4">
+              {allPersons.map((person: any) => (
+                <PersonCard key={person.id} person={person} role={person.accessRole} />
+              ))}
+            </div>
+          )}
+
+          {/* Quick links */}
+          {!isLoading && allPersons.length > 0 && (
+            <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {[
+                { icon: BookOpen, label: "Track a session", desc: "Record word attempts", href: `/tools/speech-progress-tracker/person/${allPersons[0]?.id}/track` },
+                { icon: BarChart2, label: "View progress", desc: "See patterns over time", href: `/tools/speech-progress-tracker/person/${allPersons[0]?.id}/progress` },
+                { icon: Plus, label: "Add a word", desc: "Meaningful vocabulary", href: `/tools/speech-progress-tracker/person/${allPersons[0]?.id}/words` },
+              ].map(({ icon: Icon, label, desc, href }) => (
+                <Link key={label} href={href}>
+                  <div className="bg-white rounded-xl p-4 border border-gray-100 hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer">
+                    <Icon className="h-5 w-5 mb-2" style={{ color: "oklch(0.48 0.12 192)" }} />
+                    <div className="font-semibold text-sm" style={{ color: "oklch(0.22 0.06 240)" }}>{label}</div>
+                    <div className="text-xs text-gray-500">{desc}</div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
+      </main>
+
+      <Footer />
+
+      <CreatePersonDialog
+        open={createOpen}
+        onClose={() => setCreateOpen(false)}
+        onCreated={(id) => {
+          setCreateOpen(false);
+          refetch();
+          navigate(`/tools/speech-progress-tracker/person/${id}`);
+        }}
+      />
+    </div>
+  );
+}
