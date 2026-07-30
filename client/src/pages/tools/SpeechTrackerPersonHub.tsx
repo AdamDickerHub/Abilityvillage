@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
   BookOpen, BarChart2, Star, Settings, ArrowLeft,
-  Loader2, Play, ChevronRight, MessageCircle, Download
+  Loader2, Play, ChevronRight, MessageCircle, Download, Cpu
 } from "lucide-react";
 
 export default function SpeechTrackerPersonHub() {
@@ -221,6 +221,42 @@ export default function SpeechTrackerPersonHub() {
               </div>
             </div>
           )}
+
+          {/* Directory links — SLP & AAC */}
+          <div className="mt-6 rounded-xl border border-teal-100 p-5" style={{ backgroundColor: "oklch(0.97 0.02 192)" }}>
+            <div className="text-sm font-semibold mb-3" style={{ color: "oklch(0.30 0.08 192)" }}>
+              Looking for professional support?
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <Link
+                href="/directory?type=speech-language-pathologist"
+                className="group flex items-start gap-3 bg-white rounded-lg p-3 border border-teal-100 hover:border-teal-300 hover:shadow-sm transition-all"
+              >
+                <div className="w-8 h-8 rounded-md flex items-center justify-center flex-shrink-0" style={{ backgroundColor: "oklch(0.92 0.06 192)" }}>
+                  <MessageCircle className="h-4 w-4" style={{ color: "oklch(0.48 0.12 192)" }} />
+                </div>
+                <div>
+                  <div className="text-sm font-semibold group-hover:text-teal-700 transition-colors" style={{ color: "oklch(0.22 0.06 240)" }}>Find an SLP</div>
+                  <div className="text-xs text-gray-500 mt-0.5">Speech-language pathologists in our directory</div>
+                </div>
+              </Link>
+              <Link
+                href="/technology#aac"
+                className="group flex items-start gap-3 bg-white rounded-lg p-3 border border-teal-100 hover:border-teal-300 hover:shadow-sm transition-all"
+              >
+                <div className="w-8 h-8 rounded-md flex items-center justify-center flex-shrink-0" style={{ backgroundColor: "oklch(0.92 0.06 192)" }}>
+                  <Cpu className="h-4 w-4" style={{ color: "oklch(0.48 0.12 192)" }} />
+                </div>
+                <div>
+                  <div className="text-sm font-semibold group-hover:text-teal-700 transition-colors" style={{ color: "oklch(0.22 0.06 240)" }}>AAC devices & apps</div>
+                  <div className="text-xs text-gray-500 mt-0.5">Assistive technology resources and guides</div>
+                </div>
+              </Link>
+            </div>
+            <p className="text-xs text-gray-400 mt-3">
+              This tool supports your observations — it does not replace a speech-language pathologist.
+            </p>
+          </div>
 
         </div>
       </main>

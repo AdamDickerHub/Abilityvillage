@@ -100,8 +100,12 @@ function AttemptCard({
               <ChevronUp className="h-4 w-4" />
             </button>
           )}
-          <button onClick={() => onRemove(attempt.id)} className="text-gray-400 hover:text-red-500 transition-colors">
-            <XCircle className="h-4 w-4" />
+          <button
+            onClick={() => onRemove(attempt.id)}
+            className="text-gray-400 hover:text-red-500 transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
+            aria-label="Remove this attempt"
+          >
+            <XCircle className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -115,11 +119,13 @@ function AttemptCard({
               <button
                 key={opt.value}
                 onClick={() => onUpdate(attempt.id, { caregiverScore: opt.value })}
-                className="rounded-lg px-3 py-2 text-left border-2 transition-all duration-150"
+                className="rounded-lg px-3 py-2 text-left border-2 transition-all duration-150 min-h-[44px]"
                 style={{
                   borderColor: attempt.caregiverScore === opt.value ? opt.color : "transparent",
                   backgroundColor: attempt.caregiverScore === opt.value ? opt.bg : "oklch(0.97 0.01 240)",
                 }}
+                aria-pressed={attempt.caregiverScore === opt.value}
+                aria-label={`Score: ${opt.label} — ${opt.desc}`}
               >
                 <div className="text-xs font-semibold" style={{ color: opt.color }}>{opt.label}</div>
                 <div className="text-xs text-gray-500 mt-0.5 leading-tight">{opt.desc}</div>
@@ -136,12 +142,14 @@ function AttemptCard({
               <button
                 key={opt.value}
                 onClick={() => onUpdate(attempt.id, { attemptType: opt.value })}
-                className="rounded-lg px-3 py-2 border-2 text-xs font-semibold transition-all duration-150"
+                className="rounded-lg px-3 py-2 border-2 text-xs font-semibold transition-all duration-150 min-h-[44px]"
                 style={{
                   borderColor: attempt.attemptType === opt.value ? "oklch(0.48 0.12 192)" : "oklch(0.88 0.02 240)",
                   backgroundColor: attempt.attemptType === opt.value ? "oklch(0.92 0.06 192)" : "white",
                   color: attempt.attemptType === opt.value ? "oklch(0.35 0.10 192)" : "oklch(0.40 0.05 240)",
                 }}
+                aria-pressed={attempt.attemptType === opt.value}
+                aria-label={`${opt.label}: ${opt.desc}`}
               >
                 {opt.label}
               </button>
@@ -162,12 +170,14 @@ function AttemptCard({
                 <button
                   key={key}
                   onClick={() => onUpdate(attempt.id, { [key]: !attempt[key] })}
-                  className="rounded-lg px-3 py-1.5 border-2 text-xs font-semibold transition-all duration-150"
+                  className="rounded-lg px-3 py-2 border-2 text-xs font-semibold transition-all duration-150 min-h-[44px]"
                   style={{
                     borderColor: attempt[key] ? "oklch(0.48 0.12 192)" : "oklch(0.88 0.02 240)",
                     backgroundColor: attempt[key] ? "oklch(0.92 0.06 192)" : "white",
                     color: attempt[key] ? "oklch(0.35 0.10 192)" : "oklch(0.40 0.05 240)",
                   }}
+                  aria-pressed={!!attempt[key]}
+                  aria-label={`${label} sound heard: ${attempt[key] ? "yes" : "no"}`}
                 >
                   {label}
                 </button>
@@ -208,10 +218,11 @@ function AttemptCard({
         <Button
           onClick={() => onSave(attempt.id)}
           disabled={attempt.saving}
-          className="w-full text-white"
+          className="w-full text-white min-h-[44px]"
           style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
+          aria-label={attempt.saving ? "Saving attempt..." : attempt.saved ? "Update this attempt" : "Save this attempt"}
         >
-          {attempt.saving ? <Loader2 className="h-4 w-4 animate-spin" /> : attempt.saved ? "Update" : "Save attempt"}
+          {attempt.saving ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : attempt.saved ? "Update" : "Save attempt"}
         </Button>
       </div>
     </div>

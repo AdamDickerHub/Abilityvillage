@@ -410,11 +410,11 @@
 ### Navigation & Integration
 - [x] Add "My Tools → Speech Progress Tracker" to Header nav (desktop mega-menu + mobile nav)
 - [x] Wire all /tools/speech-progress-tracker/* routes in App.tsx
-- [ ] Add directory links to SLP/AAC providers from AbilityHub directory at relevant moments in the tool
-- [ ] Add AAC safeguard notice on practice session start
+- [x] Add directory links to SLP/AAC providers from AbilityHub directory at relevant moments in the tool
+- [x] Add AAC safeguard notice on practice session start
 
 ### Accessibility & Quality
-- [ ] Practice cards: large touch targets (min 44x44px), high contrast, screen-reader aria-labels, keyboard navigation, reduced-motion support
-- [ ] All dignity-first language: no failure sounds, no "disorder detected", conservative "may have sounded closer to..." phrasing
-- [ ] No developmental age comparisons, no severity scores, no percentile rankings
+- [x] Practice cards: large touch targets (min 44x44px), high contrast, screen-reader aria-labels, keyboard navigation, reduced-motion support
+- [x] All dignity-first language: no failure sounds, no "disorder detected", conservative "may have sounded closer to..." phrasing
+- [x] No developmental age comparisons, no severity scores, no percentile rankings
 - [x] Write vitest tests for speech router procedures (16 tests, all passing) (attempt recording, profile update rules, permission boundaries, export)

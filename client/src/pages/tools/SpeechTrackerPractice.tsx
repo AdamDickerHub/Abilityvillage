@@ -17,7 +17,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
   ArrowLeft, Loader2, Sparkles, Plus, Play, BookOpen,
-  Info, ChevronRight, RefreshCw
+  Info, ChevronRight, RefreshCw, AlertCircle, Cpu, MessageCircle
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -64,17 +64,20 @@ function PracticeCard({ target, onStartPractice }: { target: any; onStartPractic
         <div className="flex gap-2 mt-4">
           <Button
             onClick={() => onStartPractice(target.targetWord)}
-            className="flex-1 text-white flex items-center justify-center gap-2"
+            className="flex-1 text-white flex items-center justify-center gap-2 min-h-[44px]"
             style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
+            aria-label={`Start practice session for the word: ${target.targetWord}`}
           >
-            <Play className="h-4 w-4" /> Practice this word
+            <Play className="h-4 w-4" aria-hidden="true" /> Practice this word
           </Button>
           <Button
             variant="outline"
             onClick={() => setExpanded(!expanded)}
-            className="flex items-center gap-1 text-sm"
+            className="flex items-center gap-1 text-sm min-h-[44px] min-w-[44px]"
+            aria-expanded={expanded}
+            aria-label={expanded ? "Hide practice tips" : "Show practice tips"}
           >
-            <Info className="h-4 w-4" />
+            <Info className="h-4 w-4" aria-hidden="true" />
             Tips
           </Button>
         </div>
@@ -311,6 +314,54 @@ export default function SpeechTrackerPractice() {
               )}
             </div>
           )}
+
+          {/* AAC Safeguard Notice */}
+          <div className="mt-6 bg-amber-50 rounded-xl border border-amber-200 p-4">
+            <div className="flex items-start gap-3">
+              <AlertCircle className="h-5 w-5 flex-shrink-0 mt-0.5 text-amber-600" />
+              <div>
+                <div className="text-sm font-semibold text-amber-800 mb-1">AAC safeguard reminder</div>
+                <p className="text-xs text-amber-700 leading-relaxed">
+                  If the person you support uses an AAC device, picture board, or sign language — always make sure those
+                  communication tools are available and accessible during practice. Spoken-word practice should
+                  complement, never replace, their primary communication system.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Directory links — SLP & AAC */}
+          <div className="mt-4 rounded-xl border border-teal-100 p-4" style={{ backgroundColor: "oklch(0.97 0.02 192)" }}>
+            <div className="text-sm font-semibold mb-3" style={{ color: "oklch(0.30 0.08 192)" }}>
+              Looking for professional support?
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <Link
+                href="/directory?type=speech-language-pathologist"
+                className="group flex items-start gap-3 bg-white rounded-lg p-3 border border-teal-100 hover:border-teal-300 hover:shadow-sm transition-all"
+              >
+                <div className="w-8 h-8 rounded-md flex items-center justify-center flex-shrink-0" style={{ backgroundColor: "oklch(0.92 0.06 192)" }}>
+                  <MessageCircle className="h-4 w-4" style={{ color: "oklch(0.48 0.12 192)" }} />
+                </div>
+                <div>
+                  <div className="text-sm font-semibold group-hover:text-teal-700 transition-colors" style={{ color: "oklch(0.22 0.06 240)" }}>Find an SLP</div>
+                  <div className="text-xs text-gray-500 mt-0.5">Speech-language pathologists in our directory</div>
+                </div>
+              </Link>
+              <Link
+                href="/technology#aac"
+                className="group flex items-start gap-3 bg-white rounded-lg p-3 border border-teal-100 hover:border-teal-300 hover:shadow-sm transition-all"
+              >
+                <div className="w-8 h-8 rounded-md flex items-center justify-center flex-shrink-0" style={{ backgroundColor: "oklch(0.92 0.06 192)" }}>
+                  <Cpu className="h-4 w-4" style={{ color: "oklch(0.48 0.12 192)" }} />
+                </div>
+                <div>
+                  <div className="text-sm font-semibold group-hover:text-teal-700 transition-colors" style={{ color: "oklch(0.22 0.06 240)" }}>AAC devices & apps</div>
+                  <div className="text-xs text-gray-500 mt-0.5">Assistive technology resources and guides</div>
+                </div>
+              </Link>
+            </div>
+          </div>
 
         </div>
       </main>
