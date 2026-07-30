@@ -5,6 +5,9 @@
  * Shows word inventory, session history, summary stats, and
  * Recharts line charts for word inventory growth and session frequency.
  * Warm, non-clinical language throughout.
+ *
+ * Phase 2 addition: "Share with SLP" button — creates a 30-day read-only
+ * share link and copies it to the clipboard.
  */
 
 import { Link, useParams } from "wouter";
@@ -15,7 +18,8 @@ import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import {
   ArrowLeft, Loader2, BarChart2, Star, BookOpen,
-  TrendingUp, MessageCircle, Calendar, Download, Info
+  TrendingUp, MessageCircle, Calendar, Download, Info,
+  Share2, Copy, Check, Trash2, Link as LinkIcon,
 } from "lucide-react";
 import {
   ResponsiveContainer,
@@ -29,7 +33,8 @@ import {
   BarChart,
   Bar,
 } from "recharts";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
+import { toast } from "sonner";
 
 const STATUS_CONFIG: Record<string, { label: string; color: string; bg: string; desc: string }> = {
   consistent: { label: "Consistent", color: "oklch(0.35 0.15 145)", bg: "oklch(0.90 0.08 145)", desc: "Produced clearly 3+ times" },
@@ -95,6 +100,151 @@ function SessionTooltip({ active, payload, label }: any) {
   );
 }
 
+/** Share with SLP panel — create link, copy, revoke */
+function SharePanel({ personId }: { personId: number }) {
+  const [copied, setCopied] = useState<string | null>(null);
+  const utils = trpc.useUtils();
+
+  const { data: shareLinks, isLoading: linksLoading } = trpc.speech.getShareLinks.useQuery({ personId });
+
+  const createLink = trpc.speech.createShareLink.useMutation({
+    onSuccess: async (data) => {
+      const url = `${window.location.origin}/tools/speech-progress-tracker/share/${data.token}`;
+      try {
+        await navigator.clipboard.writeText(url);
+        setCopied(data.token);
+        setTimeout(() => setCopied(null), 3000);
+        toast.success("Share link copied to clipboard!", {
+          description: "Valid for 30 days. Send it to your SLP or support team.",
+        });
+      } catch {
+        toast.info("Link created", { description: url });
+      }
+      utils.speech.getShareLinks.invalidate({ personId });
+    },
+    onError: () => toast.error("Could not create share link. Please try again."),
+  });
+
+  const revokeLink = trpc.speech.revokeShareLink.useMutation({
+    onSuccess: () => {
+      toast.success("Share link revoked.");
+      utils.speech.getShareLinks.invalidate({ personId });
+    },
+    onError: () => toast.error("Could not revoke link. Please try again."),
+  });
+
+  const copyLink = async (token: string) => {
+    const url = `${window.location.origin}/tools/speech-progress-tracker/share/${token}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(token);
+      setTimeout(() => setCopied(null), 3000);
+      toast.success("Link copied to clipboard!");
+    } catch {
+      toast.info("Copy this link:", { description: url });
+    }
+  };
+
+  const activeLinks = (shareLinks ?? []).filter((l: any) => !l.revokedAt && (!l.expiresAt || new Date(l.expiresAt) > new Date()));
+
+  return (
+    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm mb-6 overflow-hidden">
+      <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between gap-3 flex-wrap">
+        <div>
+          <h2 className="font-bold flex items-center gap-2" style={{ color: "oklch(0.22 0.06 240)" }}>
+            <Share2 className="h-4 w-4" aria-hidden="true" />
+            Share with SLP or Support Team
+          </h2>
+          <p className="text-xs text-gray-500 mt-0.5">
+            Create a read-only link to share progress with a speech-language pathologist or support professional.
+            The link expires in 30 days and can be revoked at any time.
+          </p>
+        </div>
+        <Button
+          onClick={() =>
+            createLink.mutate({
+              personId,
+              label: `SLP Share — ${new Date().toLocaleDateString()}`,
+              accessLevel: "view_only",
+              expiresInDays: 30,
+            })
+          }
+          disabled={createLink.isPending}
+          className="text-white text-sm min-h-[44px] flex items-center gap-2 flex-shrink-0"
+          style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
+          aria-label="Create a new share link for SLP"
+        >
+          {createLink.isPending ? (
+            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+          ) : (
+            <LinkIcon className="h-4 w-4" aria-hidden="true" />
+          )}
+          Create share link
+        </Button>
+      </div>
+
+      {linksLoading ? (
+        <div className="px-6 py-4 flex justify-center">
+          <Loader2 className="h-5 w-5 animate-spin text-gray-300" />
+        </div>
+      ) : activeLinks.length === 0 ? (
+        <div className="px-6 py-6 text-center text-gray-400">
+          <Share2 className="h-8 w-8 mx-auto mb-2 opacity-30" aria-hidden="true" />
+          <p className="text-sm">No active share links.</p>
+          <p className="text-xs mt-1">Create one above to share progress with your SLP.</p>
+        </div>
+      ) : (
+        <div className="divide-y divide-gray-50">
+          {activeLinks.map((link: any) => {
+            const url = `${window.location.origin}/tools/speech-progress-tracker/share/${link.token}`;
+            const expires = link.expiresAt ? new Date(link.expiresAt) : null;
+            const isCopied = copied === link.token;
+            return (
+              <div key={link.id} className="px-6 py-4 flex items-start gap-3">
+                <LinkIcon className="h-4 w-4 mt-0.5 flex-shrink-0 text-gray-400" aria-hidden="true" />
+                <div className="flex-1 min-w-0">
+                  <div className="text-sm font-medium text-gray-700 truncate">{link.label}</div>
+                  <div className="text-xs text-gray-400 mt-0.5 truncate">{url}</div>
+                  {expires && (
+                    <div className="text-xs text-gray-400 mt-0.5">
+                      Expires {expires.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}
+                    </div>
+                  )}
+                </div>
+                <div className="flex items-center gap-2 flex-shrink-0">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => copyLink(link.token)}
+                    className="text-xs min-h-[36px] flex items-center gap-1"
+                    aria-label={`Copy share link: ${link.label}`}
+                  >
+                    {isCopied ? (
+                      <><Check className="h-3 w-3 text-green-600" aria-hidden="true" /> Copied</>
+                    ) : (
+                      <><Copy className="h-3 w-3" aria-hidden="true" /> Copy</>
+                    )}
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => revokeLink.mutate({ linkId: link.id })}
+                    disabled={revokeLink.isPending}
+                    className="text-xs min-h-[36px] text-red-600 hover:text-red-700 hover:border-red-300"
+                    aria-label={`Revoke share link: ${link.label}`}
+                  >
+                    <Trash2 className="h-3 w-3" aria-hidden="true" />
+                  </Button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function SpeechTrackerProgress() {
   const { personId } = useParams<{ personId: string }>();
   const id = parseInt(personId ?? "0", 10);
@@ -132,7 +282,6 @@ export default function SpeechTrackerProgress() {
     const weekMap: Record<string, { Sessions: number; Attempts: number }> = {};
     for (const point of timeline.sessionPoints) {
       const d = new Date(point.date);
-      // ISO week label: "Mon DD"
       const weekStart = new Date(d);
       weekStart.setDate(d.getDate() - d.getDay());
       const label = weekStart.toLocaleDateString(undefined, { month: "short", day: "numeric" });
@@ -224,6 +373,9 @@ export default function SpeechTrackerProgress() {
               ))}
             </div>
           )}
+
+          {/* ── SHARE WITH SLP ── */}
+          {isAuthenticated && id > 0 && <SharePanel personId={id} />}
 
           {/* ── CHARTS ── */}
           {timelineLoading ? (

@@ -11,7 +11,7 @@
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
 import { eq, and, desc, isNull, sql } from "drizzle-orm";
-import { router, protectedProcedure } from "../_core/trpc";
+import { router, protectedProcedure, publicProcedure } from "../_core/trpc";
 import { getDb } from "../db";
 import {
   speechPersons,
@@ -1153,6 +1153,74 @@ export const speechRouter = router({
           syllablesHeard: a.syllablesHeard,
           context: a.context,
           notes: a.notes,
+        })),
+      };
+    }),
+
+  // ── Public shared view (for SLPs / read-only recipients) ─────────────────
+  getSharedView: publicProcedure
+    .input(z.object({ token: z.string().min(1) }))
+    .query(async ({ input }) => {
+      const db = await requireDb();
+      const [link] = await db
+        .select()
+        .from(speechShareLinks)
+        .where(eq(speechShareLinks.token, input.token))
+        .limit(1);
+      if (!link) throw new TRPCError({ code: "NOT_FOUND", message: "Share link not found or has expired." });
+      if (link.revokedAt) throw new TRPCError({ code: "FORBIDDEN", message: "This share link has been revoked." });
+      if (link.expiresAt && new Date(link.expiresAt) < new Date()) {
+        throw new TRPCError({ code: "FORBIDDEN", message: "This share link has expired." });
+      }
+      const [person] = await db
+        .select({ id: speechPersons.id, name: speechPersons.name })
+        .from(speechPersons)
+        .where(eq(speechPersons.id, link.personId))
+        .limit(1);
+      if (!person) throw new TRPCError({ code: "NOT_FOUND" });
+      const inventory = await db
+        .select()
+        .from(speechWordInventory)
+        .where(eq(speechWordInventory.personId, link.personId));
+      const sessions = await db
+        .select()
+        .from(speechSessions)
+        .where(eq(speechSessions.personId, link.personId))
+        .orderBy(desc(speechSessions.createdAt))
+        .limit(10);
+      // Sound profile is a per-sound row model
+      const soundRows = await db
+        .select()
+        .from(speechSoundProfile)
+        .where(eq(speechSoundProfile.personId, link.personId))
+        .orderBy(speechSoundProfile.sound);
+      const displayName = person.name.split(" ")[0];
+      return {
+        displayName,
+        accessLevel: link.accessLevel,
+        label: link.label,
+        expiresAt: link.expiresAt,
+        wordInventory: inventory.map((w: SpeechWordInventory) => ({
+          word: w.word,
+          status: w.status,
+          totalAttempts: w.totalAttempts,
+          clearCount: w.clearCount,
+          closeCount: w.closeCount,
+          isMeaningful: w.isMeaningful,
+          category: w.meaningfulCategory,
+        })),
+        sessionCount: sessions.length,
+        recentSessions: sessions.map((s) => ({
+          date: s.createdAt,
+          context: s.context,
+          notes: s.notes,
+          completed: !!s.completedAt,
+        })),
+        soundProfile: soundRows.map((r) => ({
+          sound: r.sound,
+          position: r.position,
+          status: r.status,
+          confirmedSessionCount: r.confirmedSessionCount,
         })),
       };
     }),
