@@ -3,6 +3,7 @@
  * Route: /tools/speech-progress-tracker/person/:personId
  *
  * Overview for a single tracked person. Navigation hub to all sub-features.
+ * Primary caregivers can invite others and manage access from here.
  */
 
 import { Link, useParams } from "wouter";
@@ -11,11 +12,306 @@ import Footer from "@/components/Footer";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import {
   BookOpen, BarChart2, Star, Settings, ArrowLeft,
-  Loader2, Play, ChevronRight, MessageCircle, Download, Cpu
+  Loader2, Play, ChevronRight, MessageCircle, Download, Cpu,
+  UserPlus, Users, Mail, Check, X, Clock, Shield, Eye, Briefcase,
+  Copy, CheckCheck
 } from "lucide-react";
+import { toast } from "sonner";
+import { useState } from "react";
+
+const ROLE_INFO = {
+  caregiver: { label: "Caregiver", icon: Users, desc: "Can record sessions and view all records", color: "oklch(0.48 0.12 192)" },
+  professional: { label: "Professional", icon: Briefcase, desc: "Can view records and add observations", color: "oklch(0.55 0.15 260)" },
+  view_only: { label: "View only", icon: Eye, desc: "Can view records but cannot record", color: "oklch(0.55 0.05 240)" },
+} as const;
+
+type InviteRole = keyof typeof ROLE_INFO;
+
+function CaregiverAccessPanel({ personId }: { personId: number }) {
+  const [showInviteForm, setShowInviteForm] = useState(false);
+  const [email, setEmail] = useState("");
+  const [role, setRole] = useState<InviteRole>("caregiver");
+  const [message, setMessage] = useState("");
+  const [copiedToken, setCopiedToken] = useState<string | null>(null);
+
+  const utils = trpc.useUtils();
+
+  const { data: accessList, isLoading } = trpc.speech.getCaregiverAccess.useQuery({ personId });
+
+  const inviteMutation = trpc.speech.inviteCaregiver.useMutation({
+    onSuccess: (data) => {
+      toast.success(`Invite created for ${email}`);
+      // Copy invite URL to clipboard
+      const url = `${window.location.origin}/tools/speech-progress-tracker/invite/${data.token}`;
+      navigator.clipboard.writeText(url).catch(() => {});
+      setCopiedToken(data.token);
+      setEmail("");
+      setMessage("");
+      setShowInviteForm(false);
+      utils.speech.getCaregiverAccess.invalidate({ personId });
+    },
+    onError: (err) => toast.error("Could not send invite: " + err.message),
+  });
+
+  const revokeMutation = trpc.speech.revokeAccess.useMutation({
+    onSuccess: () => {
+      toast.success("Access revoked");
+      utils.speech.getCaregiverAccess.invalidate({ personId });
+    },
+    onError: (err) => toast.error("Could not revoke: " + err.message),
+  });
+
+  const handleInvite = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+    inviteMutation.mutate({ personId, inviteeEmail: email.trim(), role, message: message.trim() || undefined });
+  };
+
+  const copyInviteUrl = (token: string) => {
+    const url = `${window.location.origin}/tools/speech-progress-tracker/invite/${token}`;
+    navigator.clipboard.writeText(url).then(() => {
+      setCopiedToken(token);
+      toast.success("Invite link copied to clipboard");
+      setTimeout(() => setCopiedToken(null), 3000);
+    });
+  };
+
+  const activeAccess = (accessList ?? []).filter((a: any) => !a.revokedAt);
+  const pendingAccess = activeAccess.filter((a: any) => !a.acceptedAt);
+  const acceptedAccess = activeAccess.filter((a: any) => !!a.acceptedAt);
+
+  return (
+    <div className="mt-6 bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+      {/* Header */}
+      <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100">
+        <div className="flex items-center gap-2">
+          <Users className="h-4 w-4" style={{ color: "oklch(0.48 0.12 192)" }} aria-hidden="true" />
+          <span className="text-sm font-semibold" style={{ color: "oklch(0.22 0.06 240)" }}>
+            Shared access
+          </span>
+          {activeAccess.length > 0 && (
+            <span className="text-xs px-2 py-0.5 rounded-full font-medium"
+              style={{ backgroundColor: "oklch(0.92 0.06 192)", color: "oklch(0.35 0.10 192)" }}>
+              {activeAccess.length}
+            </span>
+          )}
+        </div>
+        <Button
+          size="sm"
+          onClick={() => setShowInviteForm(!showInviteForm)}
+          className="text-xs text-white min-h-[36px]"
+          style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
+          aria-expanded={showInviteForm}
+        >
+          <UserPlus className="h-3.5 w-3.5 mr-1" aria-hidden="true" />
+          Invite someone
+        </Button>
+      </div>
+
+      {/* Invite form */}
+      {showInviteForm && (
+        <form onSubmit={handleInvite} className="px-5 py-4 border-b border-gray-100 bg-gray-50/50">
+          <p className="text-xs text-gray-500 mb-4 leading-relaxed">
+            Send an invite link to a family member, support worker, or speech professional. They'll sign in with their
+            AbilityHub account to accept — no separate signup needed.
+          </p>
+
+          <div className="space-y-3">
+            <div>
+              <Label htmlFor="invite-email" className="text-xs font-semibold text-gray-600 uppercase tracking-wide">
+                Email address
+              </Label>
+              <div className="relative mt-1">
+                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" aria-hidden="true" />
+                <Input
+                  id="invite-email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="name@example.com"
+                  className="pl-9 text-sm"
+                  required
+                />
+              </div>
+            </div>
+
+            <div>
+              <Label className="text-xs font-semibold text-gray-600 uppercase tracking-wide block mb-2">
+                Access level
+              </Label>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                {(Object.entries(ROLE_INFO) as [InviteRole, typeof ROLE_INFO[InviteRole]][]).map(([key, info]) => (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setRole(key)}
+                    className="rounded-lg px-3 py-2.5 text-left border-2 transition-all duration-150 min-h-[44px]"
+                    style={{
+                      borderColor: role === key ? info.color : "oklch(0.88 0.02 240)",
+                      backgroundColor: role === key ? "oklch(0.95 0.03 192)" : "white",
+                    }}
+                    aria-pressed={role === key}
+                    aria-label={`${info.label}: ${info.desc}`}
+                  >
+                    <div className="text-xs font-semibold" style={{ color: info.color }}>{info.label}</div>
+                    <div className="text-xs text-gray-500 mt-0.5 leading-tight">{info.desc}</div>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <Label htmlFor="invite-message" className="text-xs font-semibold text-gray-600 uppercase tracking-wide">
+                Personal message (optional)
+              </Label>
+              <Textarea
+                id="invite-message"
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder="e.g. Hi Sarah — I'd love for you to be able to see Jamie's progress..."
+                className="mt-1 text-sm resize-none"
+                rows={2}
+                maxLength={500}
+              />
+            </div>
+
+            <div className="flex gap-2">
+              <Button
+                type="submit"
+                disabled={inviteMutation.isPending || !email.trim()}
+                className="flex-1 text-white min-h-[44px]"
+                style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
+              >
+                {inviteMutation.isPending ? (
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                ) : (
+                  <>
+                    <UserPlus className="h-4 w-4 mr-2" aria-hidden="true" />
+                    Create invite link
+                  </>
+                )}
+              </Button>
+              <Button type="button" variant="outline" onClick={() => setShowInviteForm(false)} className="min-h-[44px]">
+                Cancel
+              </Button>
+            </div>
+          </div>
+        </form>
+      )}
+
+      {/* Access list */}
+      <div className="px-5 py-4">
+        {isLoading ? (
+          <div className="flex justify-center py-4">
+            <Loader2 className="h-5 w-5 animate-spin text-gray-300" />
+          </div>
+        ) : activeAccess.length === 0 ? (
+          <p className="text-sm text-gray-400 text-center py-3">
+            No one else has access yet. Invite a caregiver or professional to share this profile.
+          </p>
+        ) : (
+          <div className="space-y-2">
+            {/* Accepted */}
+            {acceptedAccess.map((a: any) => {
+              const roleInfo = ROLE_INFO[a.role as InviteRole] ?? ROLE_INFO.view_only;
+              const RoleIcon = roleInfo.icon;
+              return (
+                <div key={a.id} className="flex items-center gap-3 py-2">
+                  <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0"
+                    style={{ backgroundColor: "oklch(0.92 0.06 192)" }}>
+                    <RoleIcon className="h-4 w-4" style={{ color: "oklch(0.48 0.12 192)" }} aria-hidden="true" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="text-sm font-medium truncate" style={{ color: "oklch(0.22 0.06 240)" }}>
+                      {a.inviteEmail}
+                    </div>
+                    <div className="flex items-center gap-2 mt-0.5">
+                      <span className="text-xs" style={{ color: roleInfo.color }}>{roleInfo.label}</span>
+                      <span className="text-xs text-gray-400 flex items-center gap-0.5">
+                        <Check className="h-3 w-3 text-green-500" aria-hidden="true" /> Accepted
+                      </span>
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => revokeMutation.mutate({ accessId: a.id })}
+                    disabled={revokeMutation.isPending}
+                    className="text-xs text-gray-400 hover:text-red-500 transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
+                    aria-label={`Revoke access for ${a.inviteEmail}`}
+                    title="Revoke access"
+                  >
+                    <X className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </div>
+              );
+            })}
+
+            {/* Pending invites */}
+            {pendingAccess.map((a: any) => {
+              const roleInfo = ROLE_INFO[a.role as InviteRole] ?? ROLE_INFO.view_only;
+              const isExpired = a.inviteTokenExpiry && new Date(a.inviteTokenExpiry) < new Date();
+              return (
+                <div key={a.id} className="flex items-center gap-3 py-2">
+                  <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 bg-gray-100">
+                    <Clock className="h-4 w-4 text-gray-400" aria-hidden="true" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="text-sm font-medium truncate text-gray-600">
+                      {a.inviteEmail}
+                    </div>
+                    <div className="flex items-center gap-2 mt-0.5">
+                      <span className="text-xs" style={{ color: roleInfo.color }}>{roleInfo.label}</span>
+                      <span className={`text-xs flex items-center gap-0.5 ${isExpired ? "text-red-400" : "text-amber-500"}`}>
+                        <Clock className="h-3 w-3" aria-hidden="true" />
+                        {isExpired ? "Expired" : "Pending"}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    {!isExpired && (
+                      <button
+                        onClick={() => copyInviteUrl(a.inviteToken ?? "")}
+                        className="text-xs text-gray-400 hover:text-teal-600 transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
+                        aria-label={`Copy invite link for ${a.inviteEmail}`}
+                        title="Copy invite link"
+                      >
+                        {copiedToken === a.inviteToken
+                          ? <CheckCheck className="h-4 w-4 text-green-500" aria-hidden="true" />
+                          : <Copy className="h-4 w-4" aria-hidden="true" />
+                        }
+                      </button>
+                    )}
+                    <button
+                      onClick={() => revokeMutation.mutate({ accessId: a.id })}
+                      disabled={revokeMutation.isPending}
+                      className="text-xs text-gray-400 hover:text-red-500 transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
+                      aria-label={`Cancel invite for ${a.inviteEmail}`}
+                      title="Cancel invite"
+                    >
+                      <X className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
+      {/* Privacy note */}
+      <div className="px-5 pb-4">
+        <p className="text-xs text-gray-400 flex items-start gap-1.5">
+          <Shield className="h-3.5 w-3.5 flex-shrink-0 mt-0.5" aria-hidden="true" />
+          Invite links expire after 14 days. You can revoke access at any time.
+        </p>
+      </div>
+    </div>
+  );
+}
 
 export default function SpeechTrackerPersonHub() {
   const { personId } = useParams<{ personId: string }>();
@@ -61,6 +357,7 @@ export default function SpeechTrackerPersonHub() {
 
   const summary = dashboard?.summary;
   const canEdit = person.accessRole === "primary" || person.accessRole === "caregiver";
+  const isPrimary = person.accessRole === "primary";
 
   const actions = [
     {
@@ -102,7 +399,7 @@ export default function SpeechTrackerPersonHub() {
       label: "Profile settings",
       desc: "Edit communication methods and notes",
       href: `/tools/speech-progress-tracker/person/${id}/settings`,
-      disabled: person.accessRole !== "primary",
+      disabled: !isPrimary,
     },
   ];
 
@@ -115,8 +412,8 @@ export default function SpeechTrackerPersonHub() {
 
           {/* Breadcrumb */}
           <div className="flex items-center gap-2 mb-6 text-sm text-gray-500">
-            <Link href="/tools/speech-progress-tracker/dashboard" className="hover:text-gray-700 flex items-center gap-1">
-              <ArrowLeft className="h-3 w-3" /> My Profiles
+            <Link href="/tools/speech-progress-tracker/dashboard" className="hover:text-gray-700 flex items-center gap-1 transition-colors">
+              <ArrowLeft className="h-3 w-3" aria-hidden="true" /> My Profiles
             </Link>
             <span className="text-gray-300">/</span>
             <span style={{ color: "oklch(0.48 0.12 192)" }}>{person.name}</span>
@@ -125,8 +422,11 @@ export default function SpeechTrackerPersonHub() {
           {/* Person header */}
           <div className="bg-white rounded-2xl p-6 md:p-8 border border-gray-100 shadow-sm mb-8">
             <div className="flex items-start gap-4">
-              <div className="w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0 text-2xl font-bold text-white"
-                style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
+              <div
+                className="w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0 text-2xl font-bold text-white"
+                style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
+                aria-hidden="true"
+              >
                 {person.name.charAt(0).toUpperCase()}
               </div>
               <div className="flex-1">
@@ -135,6 +435,11 @@ export default function SpeechTrackerPersonHub() {
                     {person.name}
                   </h1>
                   {person.pronouns && <span className="text-gray-500 text-sm">({person.pronouns})</span>}
+                  {!isPrimary && (
+                    <span className="text-xs px-2 py-0.5 rounded-full font-medium bg-gray-100 text-gray-500">
+                      {person.accessRole?.replace(/_/g, " ")}
+                    </span>
+                  )}
                 </div>
                 {person.primaryCondition && (
                   <p className="text-gray-600 mt-0.5">{person.primaryCondition}</p>
@@ -173,11 +478,15 @@ export default function SpeechTrackerPersonHub() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {actions.map(({ icon: Icon, label, desc, href, primary, disabled }) => (
               disabled ? (
-                <div key={label} className="bg-white rounded-xl p-5 border border-gray-100 opacity-50 cursor-not-allowed">
+                <div
+                  key={label}
+                  className="bg-white rounded-xl p-5 border border-gray-100 opacity-50 cursor-not-allowed"
+                  aria-disabled="true"
+                >
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
                       style={{ backgroundColor: "oklch(0.94 0.04 192)" }}>
-                      <Icon className="h-5 w-5" style={{ color: "oklch(0.48 0.12 192)" }} />
+                      <Icon className="h-5 w-5" style={{ color: "oklch(0.48 0.12 192)" }} aria-hidden="true" />
                     </div>
                     <div className="flex-1">
                       <div className="font-semibold text-sm" style={{ color: "oklch(0.22 0.06 240)" }}>{label}</div>
@@ -187,21 +496,30 @@ export default function SpeechTrackerPersonHub() {
                 </div>
               ) : (
                 <Link key={label} href={href}>
-                  <div className={`group rounded-xl p-5 border cursor-pointer hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 ${primary ? "text-white" : "bg-white border-gray-100"}`}
-                    style={primary ? { backgroundColor: "oklch(0.48 0.12 192)", borderColor: "oklch(0.48 0.12 192)" } : {}}>
+                  <div
+                    className={`group rounded-xl p-5 border cursor-pointer hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 ${primary ? "text-white" : "bg-white border-gray-100"}`}
+                    style={primary ? { backgroundColor: "oklch(0.48 0.12 192)", borderColor: "oklch(0.48 0.12 192)" } : {}}
+                  >
                     <div className="flex items-center gap-3">
-                      <div className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 ${primary ? "bg-white/20" : ""}`}
-                        style={!primary ? { backgroundColor: "oklch(0.94 0.04 192)" } : {}}>
-                        <Icon className="h-5 w-5" style={{ color: primary ? "white" : "oklch(0.48 0.12 192)" }} />
+                      <div
+                        className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 ${primary ? "bg-white/20" : ""}`}
+                        style={!primary ? { backgroundColor: "oklch(0.94 0.04 192)" } : {}}
+                      >
+                        <Icon className="h-5 w-5" style={{ color: primary ? "white" : "oklch(0.48 0.12 192)" }} aria-hidden="true" />
                       </div>
                       <div className="flex-1">
-                        <div className={`font-semibold text-sm ${primary ? "text-white" : ""}`}
-                          style={!primary ? { color: "oklch(0.22 0.06 240)" } : {}}>
+                        <div
+                          className={`font-semibold text-sm ${primary ? "text-white" : ""}`}
+                          style={!primary ? { color: "oklch(0.22 0.06 240)" } : {}}
+                        >
                           {label}
                         </div>
                         <div className={`text-xs ${primary ? "text-white/80" : "text-gray-500"}`}>{desc}</div>
                       </div>
-                      <ChevronRight className={`h-4 w-4 ${primary ? "text-white/60" : "text-gray-300 group-hover:text-gray-500"} transition-colors`} />
+                      <ChevronRight
+                        className={`h-4 w-4 ${primary ? "text-white/60" : "text-gray-300 group-hover:text-gray-500"} transition-colors`}
+                        aria-hidden="true"
+                      />
                     </div>
                   </div>
                 </Link>
@@ -209,11 +527,11 @@ export default function SpeechTrackerPersonHub() {
             ))}
           </div>
 
-          {/* Notes */}
+          {/* Communication notes */}
           {person.notes && (
             <div className="mt-6 bg-white rounded-xl p-5 border border-gray-100">
               <div className="flex items-start gap-3">
-                <MessageCircle className="h-5 w-5 flex-shrink-0 mt-0.5" style={{ color: "oklch(0.48 0.12 192)" }} />
+                <MessageCircle className="h-5 w-5 flex-shrink-0 mt-0.5" style={{ color: "oklch(0.48 0.12 192)" }} aria-hidden="true" />
                 <div>
                   <div className="text-sm font-semibold mb-1" style={{ color: "oklch(0.22 0.06 240)" }}>Communication notes</div>
                   <p className="text-sm text-gray-600 leading-relaxed">{person.notes}</p>
@@ -221,6 +539,9 @@ export default function SpeechTrackerPersonHub() {
               </div>
             </div>
           )}
+
+          {/* Caregiver access panel — primary caregivers only */}
+          {isPrimary && <CaregiverAccessPanel personId={id} />}
 
           {/* Directory links — SLP & AAC */}
           <div className="mt-6 rounded-xl border border-teal-100 p-5" style={{ backgroundColor: "oklch(0.97 0.02 192)" }}>
@@ -233,7 +554,7 @@ export default function SpeechTrackerPersonHub() {
                 className="group flex items-start gap-3 bg-white rounded-lg p-3 border border-teal-100 hover:border-teal-300 hover:shadow-sm transition-all"
               >
                 <div className="w-8 h-8 rounded-md flex items-center justify-center flex-shrink-0" style={{ backgroundColor: "oklch(0.92 0.06 192)" }}>
-                  <MessageCircle className="h-4 w-4" style={{ color: "oklch(0.48 0.12 192)" }} />
+                  <MessageCircle className="h-4 w-4" style={{ color: "oklch(0.48 0.12 192)" }} aria-hidden="true" />
                 </div>
                 <div>
                   <div className="text-sm font-semibold group-hover:text-teal-700 transition-colors" style={{ color: "oklch(0.22 0.06 240)" }}>Find an SLP</div>
@@ -245,7 +566,7 @@ export default function SpeechTrackerPersonHub() {
                 className="group flex items-start gap-3 bg-white rounded-lg p-3 border border-teal-100 hover:border-teal-300 hover:shadow-sm transition-all"
               >
                 <div className="w-8 h-8 rounded-md flex items-center justify-center flex-shrink-0" style={{ backgroundColor: "oklch(0.92 0.06 192)" }}>
-                  <Cpu className="h-4 w-4" style={{ color: "oklch(0.48 0.12 192)" }} />
+                  <Cpu className="h-4 w-4" style={{ color: "oklch(0.48 0.12 192)" }} aria-hidden="true" />
                 </div>
                 <div>
                   <div className="text-sm font-semibold group-hover:text-teal-700 transition-colors" style={{ color: "oklch(0.22 0.06 240)" }}>AAC devices & apps</div>

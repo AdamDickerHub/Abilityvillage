@@ -843,6 +843,237 @@ export const speechRouter = router({
       return { success: true };
     }),
 
+  // ── Caregiver Invite ──────────────────────────────────────────────────────
+
+  inviteCaregiver: protectedProcedure
+    .input(z.object({
+      personId: z.number(),
+      inviteeEmail: z.string().email().max(256),
+      role: z.enum(["caregiver", "professional", "view_only"]).default("caregiver"),
+      message: z.string().max(500).optional(),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const role = await getPersonAccess(input.personId, ctx.user.id);
+      if (role !== "primary") throw new TRPCError({ code: "FORBIDDEN", message: "Only the primary caregiver can invite others." });
+
+      const db = await requireDb();
+      const [person] = await db
+        .select({ name: speechPersons.name })
+        .from(speechPersons)
+        .where(eq(speechPersons.id, input.personId))
+        .limit(1);
+
+      if (!person) throw new TRPCError({ code: "NOT_FOUND" });
+
+      const token = crypto.randomBytes(32).toString("hex");
+      const expiresAt = new Date();
+      expiresAt.setDate(expiresAt.getDate() + 14); // 14-day invite window
+
+      await db.insert(speechCaregiverAccess).values({
+        personId: input.personId,
+        caregiverId: null, // placeholder until accepted
+        inviteEmail: input.inviteeEmail,
+        role: input.role,
+        inviteToken: token,
+        inviteTokenExpiry: expiresAt,
+        invitedAt: new Date(),
+      });
+
+      await auditLog(input.personId, ctx.user.id, "primary_caregiver", "invite_caregiver", { email: input.inviteeEmail, role: input.role });
+
+      const inviteUrl = `${process.env.VITE_OAUTH_PORTAL_URL ? '' : ''}/tools/speech-progress-tracker/invite/${token}`;
+      return { token, inviteUrl, expiresAt, personName: person.name };
+    }),
+
+  getInviteByToken: protectedProcedure
+    .input(z.object({ token: z.string().length(64) }))
+    .query(async ({ ctx: _ctx, input }) => {
+      const db = await requireDb();
+      const [access] = await db
+        .select({
+          id: speechCaregiverAccess.id,
+          personId: speechCaregiverAccess.personId,
+          role: speechCaregiverAccess.role,
+          inviteTokenExpiry: speechCaregiverAccess.inviteTokenExpiry,
+          acceptedAt: speechCaregiverAccess.acceptedAt,
+          revokedAt: speechCaregiverAccess.revokedAt,
+          personName: speechPersons.name,
+          personCondition: speechPersons.primaryCondition,
+        })
+        .from(speechCaregiverAccess)
+        .innerJoin(speechPersons, eq(speechCaregiverAccess.personId, speechPersons.id))
+        .where(eq(speechCaregiverAccess.inviteToken, input.token))
+        .limit(1);
+
+      if (!access) throw new TRPCError({ code: "NOT_FOUND", message: "Invite not found or has expired." });
+      if (access.revokedAt) throw new TRPCError({ code: "FORBIDDEN", message: "This invite has been revoked." });
+      if (access.acceptedAt) throw new TRPCError({ code: "CONFLICT", message: "This invite has already been accepted." });
+      if (access.inviteTokenExpiry && new Date(access.inviteTokenExpiry) < new Date()) {
+        throw new TRPCError({ code: "FORBIDDEN", message: "This invite has expired." });
+      }
+
+      return {
+        id: access.id,
+        personId: access.personId,
+        personName: access.personName,
+        personCondition: access.personCondition,
+        role: access.role,
+        expiresAt: access.inviteTokenExpiry,
+      };
+    }),
+
+  acceptInvite: protectedProcedure
+    .input(z.object({ token: z.string().length(64) }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await requireDb();
+      const [access] = await db
+        .select()
+        .from(speechCaregiverAccess)
+        .where(eq(speechCaregiverAccess.inviteToken, input.token))
+        .limit(1);
+
+      if (!access) throw new TRPCError({ code: "NOT_FOUND", message: "Invite not found." });
+      if (access.revokedAt) throw new TRPCError({ code: "FORBIDDEN", message: "This invite has been revoked." });
+      if (access.acceptedAt) throw new TRPCError({ code: "CONFLICT", message: "This invite has already been accepted." });
+      if (access.inviteTokenExpiry && new Date(access.inviteTokenExpiry) < new Date()) {
+        throw new TRPCError({ code: "FORBIDDEN", message: "This invite has expired." });
+      }
+
+      await db.update(speechCaregiverAccess).set({
+        caregiverId: ctx.user.id,
+        acceptedAt: new Date(),
+        inviteToken: null,
+      }).where(eq(speechCaregiverAccess.id, access.id));
+
+      await auditLog(access.personId, ctx.user.id, access.role, "accept_invite", { accessId: access.id });
+      return { personId: access.personId, role: access.role };
+    }),
+
+  getCaregiverAccess: protectedProcedure
+    .input(z.object({ personId: z.number() }))
+    .query(async ({ ctx, input }) => {
+      const role = await getPersonAccess(input.personId, ctx.user.id);
+      if (role !== "primary") throw new TRPCError({ code: "FORBIDDEN" });
+
+      const db = await requireDb();
+      return db
+        .select({
+          id: speechCaregiverAccess.id,
+          role: speechCaregiverAccess.role,
+          inviteEmail: speechCaregiverAccess.inviteEmail,
+          acceptedAt: speechCaregiverAccess.acceptedAt,
+          revokedAt: speechCaregiverAccess.revokedAt,
+          inviteTokenExpiry: speechCaregiverAccess.inviteTokenExpiry,
+          invitedAt: speechCaregiverAccess.invitedAt,
+        })
+        .from(speechCaregiverAccess)
+        .where(eq(speechCaregiverAccess.personId, input.personId))
+        .orderBy(desc(speechCaregiverAccess.invitedAt));
+    }),
+
+  revokeAccess: protectedProcedure
+    .input(z.object({ accessId: z.number() }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await requireDb();
+      const [access] = await db
+        .select()
+        .from(speechCaregiverAccess)
+        .where(eq(speechCaregiverAccess.id, input.accessId))
+        .limit(1);
+
+      if (!access) throw new TRPCError({ code: "NOT_FOUND" });
+
+      const role = await getPersonAccess(access.personId, ctx.user.id);
+      if (role !== "primary") throw new TRPCError({ code: "FORBIDDEN" });
+
+      await db.update(speechCaregiverAccess).set({ revokedAt: new Date() }).where(eq(speechCaregiverAccess.id, input.accessId));
+      await auditLog(access.personId, ctx.user.id, "primary_caregiver", "revoke_access", { accessId: input.accessId });
+      return { success: true };
+    }),
+
+  // ── Progress Timeline ──────────────────────────────────────────────────────
+
+  getProgressTimeline: protectedProcedure
+    .input(z.object({ personId: z.number() }))
+    .query(async ({ ctx, input }) => {
+      const role = await getPersonAccess(input.personId, ctx.user.id);
+      if (!role) throw new TRPCError({ code: "NOT_FOUND" });
+
+      const db = await requireDb();
+
+      // All completed sessions ordered by date
+      const sessions = await db
+        .select()
+        .from(speechSessions)
+        .where(and(
+          eq(speechSessions.personId, input.personId),
+          sql`${speechSessions.completedAt} IS NOT NULL`
+        ))
+        .orderBy(speechSessions.createdAt);
+
+      // All confirmed attempts ordered by date
+      const attempts = await db
+        .select()
+        .from(speechAttempts)
+        .where(and(
+          eq(speechAttempts.personId, input.personId),
+          eq(speechAttempts.confirmationStatus, "confirmed")
+        ))
+        .orderBy(speechAttempts.createdAt);
+
+      // Build per-session data points
+      const sessionPoints = sessions.map((s: typeof sessions[0]) => {
+        const sessionAttempts = attempts.filter((a: typeof attempts[0]) => a.sessionId === s.id);
+        const clearCount = sessionAttempts.filter((a: typeof attempts[0]) => a.caregiverScore === "clear").length;
+        const closeCount = sessionAttempts.filter((a: typeof attempts[0]) => a.caregiverScore === "close").length;
+        const notYetCount = sessionAttempts.filter((a: typeof attempts[0]) => a.caregiverScore === "not_yet").length;
+        const spontaneousCount = sessionAttempts.filter((a: typeof attempts[0]) => a.attemptType === "spontaneous").length;
+        return {
+          sessionId: s.id,
+          date: s.createdAt,
+          sessionType: s.sessionType,
+          totalAttempts: sessionAttempts.length,
+          clearCount,
+          closeCount,
+          notYetCount,
+          spontaneousCount,
+        };
+      });
+
+      // Build cumulative word inventory growth over time
+      // Track when each word first appeared as clear/close/emerging
+      const wordFirstSeen: Record<string, { date: Date; status: string }> = {};
+      for (const attempt of attempts) {
+        const word = attempt.targetWord;
+        const score = attempt.caregiverScore;
+        if (score === "clear" || score === "close" || score === "not_yet") {
+          if (!wordFirstSeen[word]) {
+            wordFirstSeen[word] = { date: new Date(attempt.createdAt), status: score };
+          }
+        }
+      }
+
+      // Sort sessions by date and compute cumulative word count at each session
+      const sortedSessions = [...sessions].sort(
+        (a: typeof sessions[0], b: typeof sessions[0]) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+      );
+
+      const inventoryGrowth = sortedSessions.map((s: typeof sessions[0]) => {
+        const sessionDate = new Date(s.createdAt);
+        const wordsKnownByThen = Object.values(wordFirstSeen).filter(
+          (w) => w.date <= sessionDate
+        );
+        return {
+          date: s.createdAt,
+          totalWords: wordsKnownByThen.length,
+          consistentWords: wordsKnownByThen.filter((w) => w.status === "clear").length,
+          emergingWords: wordsKnownByThen.filter((w) => w.status !== "clear").length,
+        };
+      });
+
+      return { sessionPoints, inventoryGrowth };
+    }),
+
   // ── Export ─────────────────────────────────────────────────────────────────
 
   getExportData: protectedProcedure

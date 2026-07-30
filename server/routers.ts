@@ -1,5 +1,8 @@
 import { z } from "zod";
-import { COOKIE_NAME } from "@shared/const";
+import { COOKIE_NAME, ONE_YEAR_MS } from "@shared/const";
+import { createClient } from "@supabase/supabase-js";
+import { sdk } from "./_core/sdk";
+import { ENV } from "./_core/env";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
@@ -31,6 +34,7 @@ import {
   unsubscribeNewsletter,
   getAllNewsletterSubscribers,
   getNewsletterSubscriberCount,
+  getUserByEmail,
 } from "./db";
 import { notifyOwner } from "./_core/notification";
 import { fcpRouter } from "./routers/fcp";
@@ -57,6 +61,74 @@ export const appRouter = router({
       ctx.res.clearCookie(COOKIE_NAME, { ...cookieOptions, maxAge: -1 });
       return { success: true } as const;
     }),
+
+    /**
+     * Legacy login for users migrating from specialneeds.help.
+     * Verifies credentials against the Supabase project that powered
+     * specialneeds.help, then issues an AbilityHub session cookie so the
+     * user can continue without creating a new account.
+     */
+    legacyLogin: publicProcedure
+      .input(z.object({
+        email: z.string().email().max(320),
+        password: z.string().min(1).max(256),
+      }))
+      .mutation(async ({ input, ctx }) => {
+        if (!ENV.supabaseUrl || !ENV.supabaseServiceRoleKey) {
+          throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Legacy login not configured" });
+        }
+
+        // Use Supabase admin client to verify the password
+        const supabase = createClient(ENV.supabaseUrl, ENV.supabaseServiceRoleKey, {
+          auth: { autoRefreshToken: false, persistSession: false },
+        });
+
+        // Sign in with email+password using the Supabase auth API
+        const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
+          email: input.email,
+          password: input.password,
+        });
+
+        if (authError || !authData.user) {
+          throw new TRPCError({
+            code: "UNAUTHORIZED",
+            message: "Invalid email or password. Please check your specialneeds.help credentials and try again.",
+          });
+        }
+
+        const supabaseUser = authData.user;
+        const email = supabaseUser.email ?? input.email;
+        const displayName =
+          (supabaseUser.user_metadata?.display_name as string | undefined) ??
+          (supabaseUser.user_metadata?.full_name as string | undefined) ??
+          email.split("@")[0];
+
+        // Use the Supabase UUID as the openId — prefixed to avoid collisions
+        // with Manus openIds.
+        const openId = `snh_${supabaseUser.id}`;
+
+        // Check if this user already has an AbilityHub account (by openId or email)
+        let existingUser = await getUserByEmail(email);
+        const effectiveOpenId = existingUser?.openId ?? openId;
+
+        await (await import("./db")).upsertUser({
+          openId: effectiveOpenId,
+          name: displayName,
+          email,
+          loginMethod: "legacy_specialneeds",
+          lastSignedIn: new Date(),
+        });
+
+        const sessionToken = await sdk.createSessionToken(effectiveOpenId, {
+          name: displayName,
+          expiresInMs: ONE_YEAR_MS,
+        });
+
+        const cookieOptions = getSessionCookieOptions(ctx.req);
+        ctx.res.cookie(COOKIE_NAME, sessionToken, { ...cookieOptions, maxAge: ONE_YEAR_MS });
+
+        return { success: true, name: displayName, email };
+      }),
   }),
 
   practice: router({

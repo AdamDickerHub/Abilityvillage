@@ -127,6 +127,19 @@ vi.mock("./_core/env", () => ({
     VITE_APP_LOGO: "",
     VITE_APP_TITLE: "AbilityHub",
   },
+  // ENV (uppercase) used by sdk.ts constructor — must be present when tests run together
+  ENV: {
+    appId: "test-app-id",
+    cookieSecret: "test-secret",
+    databaseUrl: "mysql://test:test@localhost:3306/test",
+    oAuthServerUrl: "https://api.manus.im",
+    ownerOpenId: "owner-open-id",
+    isProduction: false,
+    forgeApiUrl: "https://api.manus.im",
+    forgeApiKey: "test-forge-key",
+    supabaseUrl: "",
+    supabaseServiceRoleKey: "",
+  },
 }));
 
 vi.mock("./db", () => ({

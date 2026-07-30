@@ -418,3 +418,42 @@
 - [x] All dignity-first language: no failure sounds, no "disorder detected", conservative "may have sounded closer to..." phrasing
 - [x] No developmental age comparisons, no severity scores, no percentile rankings
 - [x] Write vitest tests for speech router procedures (16 tests, all passing) (attempt recording, profile update rules, permission boundaries, export)
+
+## Sprint: Speech Tracker Enhancements (Jul 30, 2026)
+
+### Session Review Screen
+- [x] Add speech.getUnreviewedAttempts procedure — get all unreviewed attempts for a session
+- [x] Build /tools/speech-progress-tracker/person/:id/session/:sessionId/review — review screen with confirm/edit/discard per attempt
+- [x] Wire review route in App.tsx
+- [x] After completeSession, redirect to review screen instead of person hub
+
+### Caregiver Invite Flow
+- [x] Add speech.getInviteByToken procedure — look up a pending invite by token (public)
+- [x] Add speech.acceptInvite procedure — accept a caregiver invite and create access record (protectedProcedure)
+- [x] Add invite modal/panel to PersonHub — form to enter email + role, calls speech.inviteCaregiver
+- [x] Build /tools/speech-progress-tracker/invite/:token — accept-invite page (public, redirects to login if needed)
+- [x] Wire invite route in App.tsx
+- [x] Show caregiver access list on PersonHub (who has access, ability to revoke)
+
+### Progress Chart Visualisation
+- [x] Add speech.getProgressTimeline procedure — returns per-session word counts and session dates for charting
+- [x] Add Recharts line chart to progress dashboard: word inventory growth over time
+- [x] Add Recharts bar chart to progress dashboard: session frequency (attempts per session)
+- [x] Add sound profile radar/bar chart showing beginning/middle/ending sound coverage
+
+## Sprint: User Migration from specialneeds.help
+
+- [x] Inspect specialneeds.help Supabase user table schema
+- [x] Write migration script: read Supabase users, upsert into AbilityHub MySQL user table (replaced by legacy login approach)
+- [x] Run migration and verify row counts (N/A — different auth providers; legacy login used instead)
+- [x] Confirm migrated users can sign in to AbilityHub seamlessly (via legacy login modal)
+
+## Sprint: Legacy Login (specialneeds.help users)
+
+- [x] Add VITE_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY secrets
+- [x] Install @supabase/supabase-js on server
+- [x] Add tRPC publicProcedure: auth.legacyLogin — accepts email+password, verifies via Supabase Admin API, upserts user in AbilityHub DB by email, returns session token
+- [x] Build LegacyLoginModal.tsx — email+password form, calls auth.legacyLogin, sets session on success
+- [x] Add "Returning from specialneeds.help? Sign in here" link on login/auth flow that opens LegacyLoginModal
+- [x] Wire LegacyLoginModal into Header (sign-in button area)
+- [x] Write vitest test for auth.legacyLogin procedure (4 tests, all passing)

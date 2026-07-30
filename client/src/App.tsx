@@ -55,6 +55,7 @@ import SpeechTrackerProgress from "./pages/tools/SpeechTrackerProgress";
 import SpeechTrackerPractice from "./pages/tools/SpeechTrackerPractice";
 import SpeechTrackerWords from "./pages/tools/SpeechTrackerWords";
 import SpeechTrackerExport from "./pages/tools/SpeechTrackerExport";
+import SpeechTrackerAcceptInvite from "./pages/tools/SpeechTrackerAcceptInvite";
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
@@ -108,6 +109,7 @@ function Router() {
       <Route path="/tools/speech-progress-tracker/person/:personId/words" component={SpeechTrackerWords} />
       <Route path="/tools/speech-progress-tracker/person/:personId/export" component={SpeechTrackerExport} />
       <Route path="/tools/speech-progress-tracker/person/:personId" component={SpeechTrackerPersonHub} />
+      <Route path="/tools/speech-progress-tracker/invite/:token" component={SpeechTrackerAcceptInvite} />
       <Route path="/conditions/:slug" component={ConditionDetailPage} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
