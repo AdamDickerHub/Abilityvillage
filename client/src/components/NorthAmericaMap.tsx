@@ -1,12 +1,15 @@
 /* NorthAmericaMap — Interactive SVG map of US states + Canadian provinces/territories
  * Uses real geographic paths generated from Natural Earth / US Atlas data.
  * ViewBox: 0 0 860 560
- * Each state/province is individually outlined, hoverable, and clickable.
- * Clicking navigates to /directory?region=usa&state=<abbr> or /directory?region=canada&province=<abbr>
+ * Features:
+ *   - Abbreviated text labels (TX, CA, ON…) centered inside each shape
+ *   - Desktop: hover tooltip + click navigates
+ *   - Mobile: first tap shows tooltip, second tap navigates (tap-to-confirm)
  */
-import { useState, useCallback, memo } from "react";
+import { useState, useCallback, memo, useRef } from "react";
 import { useLocation } from "wouter";
 import { STATE_PATHS, PROVINCE_PATHS } from "./northAmericaPaths";
+import { STATE_CENTROIDS, PROVINCE_CENTROIDS } from "./northAmericaCentroids";
 
 // ---------------------------------------------------------------------------
 // Region metadata
@@ -22,7 +25,7 @@ export const US_STATES: Record<string, string> = {
   ND: "North Dakota", OH: "Ohio", OK: "Oklahoma", OR: "Oregon", PA: "Pennsylvania",
   RI: "Rhode Island", SC: "South Carolina", SD: "South Dakota", TN: "Tennessee",
   TX: "Texas", UT: "Utah", VT: "Vermont", VA: "Virginia", WA: "Washington",
-  WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming", DC: "Washington D.C.",
+  WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming", DC: "D.C.",
 };
 
 export const CA_PROVINCES: Record<string, string> = {
@@ -31,6 +34,9 @@ export const CA_PROVINCES: Record<string, string> = {
   NU: "Nunavut", ON: "Ontario", PE: "Prince Edward Island", QC: "Quebec",
   SK: "Saskatchewan", YT: "Yukon",
 };
+
+// States/provinces too small to show a label (avoid clutter)
+const SKIP_LABEL = new Set(["CT", "DE", "DC", "RI", "NJ", "MD", "MA", "NH", "VT", "PE", "NS", "NB"]);
 
 // ---------------------------------------------------------------------------
 // Tooltip state
@@ -50,7 +56,11 @@ const NorthAmericaMap = memo(function NorthAmericaMap() {
   const [, navigate] = useLocation();
   const [tooltip, setTooltip] = useState<TooltipState | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
+  // Mobile tap-to-confirm: first tap sets pendingTap, second tap navigates
+  const [pendingTap, setPendingTap] = useState<{ id: string; type: "state" | "province" } | null>(null);
+  const tapTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  // ── Desktop mouse handlers ──────────────────────────────────────────────
   const handleEnter = useCallback(
     (id: string, name: string, type: "state" | "province", e: React.MouseEvent) => {
       setHovered(id);
@@ -59,7 +69,7 @@ const NorthAmericaMap = memo(function NorthAmericaMap() {
     []
   );
   const handleMove = useCallback(
-    (id: string, name: string, type: "state" | "province", e: React.MouseEvent) => {
+    (_id: string, _name: string, _type: "state" | "province", e: React.MouseEvent) => {
       setTooltip((prev) => prev ? { ...prev, x: e.clientX, y: e.clientY } : null);
     },
     []
@@ -79,11 +89,46 @@ const NorthAmericaMap = memo(function NorthAmericaMap() {
     [navigate]
   );
 
-  const usFill   = "oklch(0.48 0.12 192)";
-  const usHover  = "oklch(0.38 0.12 192)";
-  const caFill   = "oklch(0.55 0.12 220)";
-  const caHover  = "oklch(0.42 0.12 220)";
-  const stroke   = "#ffffff";
+  // ── Mobile touch handler (tap-to-confirm) ───────────────────────────────
+  const handleTouchEnd = useCallback(
+    (id: string, name: string, type: "state" | "province", e: React.TouchEvent) => {
+      e.preventDefault(); // prevent ghost click
+      const touch = e.changedTouches[0];
+
+      if (pendingTap?.id === id) {
+        // Second tap on same region → navigate
+        if (tapTimerRef.current) clearTimeout(tapTimerRef.current);
+        setPendingTap(null);
+        setTooltip(null);
+        setHovered(null);
+        handleClick(id, type);
+      } else {
+        // First tap → show tooltip
+        if (tapTimerRef.current) clearTimeout(tapTimerRef.current);
+        setPendingTap({ id, type });
+        setHovered(id);
+        setTooltip({ id, name, type, x: touch.clientX, y: touch.clientY });
+        // Auto-dismiss after 3 s if no second tap
+        tapTimerRef.current = setTimeout(() => {
+          setPendingTap(null);
+          setTooltip(null);
+          setHovered(null);
+        }, 3000);
+      }
+    },
+    [pendingTap, handleClick]
+  );
+
+  const usFill  = "oklch(0.48 0.12 192)";
+  const usHover = "oklch(0.38 0.12 192)";
+  const caFill  = "oklch(0.55 0.12 220)";
+  const caHover = "oklch(0.42 0.12 220)";
+  const stroke  = "#ffffff";
+
+  // Tooltip message for pending tap
+  const tapTooltipSuffix = pendingTap
+    ? " — tap again to browse"
+    : " — click to browse directory";
 
   return (
     <div className="relative w-full select-none">
@@ -97,14 +142,14 @@ const NorthAmericaMap = memo(function NorthAmericaMap() {
         {/* Ocean / background */}
         <rect x="0" y="0" width="860" height="560" fill="oklch(0.90 0.04 220)" rx="16" />
 
-        {/* Canadian provinces */}
+        {/* Canadian provinces — paths */}
         {Object.entries(PROVINCE_PATHS).map(([id, d]) => {
           const name = CA_PROVINCES[id];
           if (!name || !d) return null;
           const isHov = hovered === id;
           return (
             <path
-              key={id}
+              key={`p-${id}`}
               d={d}
               fill={isHov ? caHover : caFill}
               stroke={stroke}
@@ -115,6 +160,7 @@ const NorthAmericaMap = memo(function NorthAmericaMap() {
               onMouseMove={(e) => handleMove(id, name, "province", e)}
               onMouseLeave={handleLeave}
               onClick={() => handleClick(id, "province")}
+              onTouchEnd={(e) => handleTouchEnd(id, name, "province", e)}
               aria-label={`${name} — click to browse directory`}
               tabIndex={0}
               onKeyDown={(e) => e.key === "Enter" && handleClick(id, "province")}
@@ -123,14 +169,14 @@ const NorthAmericaMap = memo(function NorthAmericaMap() {
           );
         })}
 
-        {/* US states */}
+        {/* US states — paths */}
         {Object.entries(STATE_PATHS).map(([id, d]) => {
           const name = US_STATES[id];
           if (!name || !d) return null;
           const isHov = hovered === id;
           return (
             <path
-              key={id}
+              key={`s-${id}`}
               d={d}
               fill={isHov ? usHover : usFill}
               stroke={stroke}
@@ -141,11 +187,52 @@ const NorthAmericaMap = memo(function NorthAmericaMap() {
               onMouseMove={(e) => handleMove(id, name, "state", e)}
               onMouseLeave={handleLeave}
               onClick={() => handleClick(id, "state")}
+              onTouchEnd={(e) => handleTouchEnd(id, name, "state", e)}
               aria-label={`${name} — click to browse directory`}
               tabIndex={0}
               onKeyDown={(e) => e.key === "Enter" && handleClick(id, "state")}
               role="button"
             />
+          );
+        })}
+
+        {/* Canadian province labels */}
+        {Object.entries(PROVINCE_CENTROIDS).map(([id, [cx, cy]]) => {
+          if (SKIP_LABEL.has(id)) return null;
+          return (
+            <text
+              key={`pl-${id}`}
+              x={cx}
+              y={cy}
+              fontSize="7"
+              fontWeight="600"
+              fill="rgba(255,255,255,0.85)"
+              textAnchor="middle"
+              dominantBaseline="middle"
+              style={{ pointerEvents: "none", letterSpacing: "0.02em" }}
+            >
+              {id}
+            </text>
+          );
+        })}
+
+        {/* US state labels */}
+        {Object.entries(STATE_CENTROIDS).map(([id, [cx, cy]]) => {
+          if (SKIP_LABEL.has(id)) return null;
+          return (
+            <text
+              key={`sl-${id}`}
+              x={cx}
+              y={cy}
+              fontSize="7"
+              fontWeight="600"
+              fill="rgba(255,255,255,0.85)"
+              textAnchor="middle"
+              dominantBaseline="middle"
+              style={{ pointerEvents: "none", letterSpacing: "0.02em" }}
+            >
+              {id}
+            </text>
           );
         })}
 
@@ -159,12 +246,16 @@ const NorthAmericaMap = memo(function NorthAmericaMap() {
         </g>
 
         {/* Instruction hint */}
-        <text x="430" y="550" fontSize="9" fill="rgba(0,0,0,0.4)" textAnchor="middle" dominantBaseline="middle" style={{ pointerEvents: "none" }}>
-          Hover to identify · Click to browse directory
+        <text
+          x="430" y="550" fontSize="9" fill="rgba(0,0,0,0.4)"
+          textAnchor="middle" dominantBaseline="middle"
+          style={{ pointerEvents: "none" }}
+        >
+          Hover to identify · Click to browse directory · Mobile: tap twice to navigate
         </text>
       </svg>
 
-      {/* Tooltip */}
+      {/* Tooltip (desktop hover + mobile first-tap) */}
       {tooltip && (
         <div
           className="fixed z-50 pointer-events-none px-3 py-2 rounded-lg text-white text-sm font-semibold shadow-xl"
@@ -175,12 +266,14 @@ const NorthAmericaMap = memo(function NorthAmericaMap() {
               ? "oklch(0.30 0.12 192)"
               : "oklch(0.30 0.12 220)",
             transform: "translateZ(0)",
-            maxWidth: 220,
+            maxWidth: 240,
           }}
         >
           {tooltip.name}
           <div className="text-xs font-normal opacity-80 mt-0.5">
-            Click to browse {tooltip.type === "state" ? "US" : "Canadian"} directory
+            {pendingTap?.id === tooltip.id
+              ? `Tap again to browse ${tooltip.type === "state" ? "US" : "Canadian"} directory`
+              : `Click to browse ${tooltip.type === "state" ? "US" : "Canadian"} directory`}
           </div>
         </div>
       )}

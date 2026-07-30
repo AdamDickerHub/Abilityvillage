@@ -486,9 +486,9 @@
 
 ## Sprint: Map + Directory State/Province Filter (Jul 30, 2026)
 
-- [ ] Wire Directory page to filter listings by state/province from URL params (?state=tx or ?province=on)
-- [ ] Add abbreviated SVG text labels (TX, CA, ON, etc.) centered inside each state/province shape on NorthAmericaMap
-- [ ] Add mobile tap-to-confirm pattern on NorthAmericaMap (first tap shows tooltip, second tap navigates)
+- [x] Wire Directory page to filter listings by state/province from URL params (?state=tx or ?province=on)
+- [x] Add abbreviated SVG text labels (TX, CA, ON, etc.) centered inside each state/province shape on NorthAmericaMap
+- [x] Add mobile tap-to-confirm pattern on NorthAmericaMap (first tap shows tooltip, second tap navigates)
 
 ## Sprint: Speech Tracker Audio Upload + AI Analysis (Jul 30, 2026)
 
