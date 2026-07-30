@@ -21,6 +21,7 @@ import {
 import { toast } from "sonner";
 import { useState } from "react";
 import AudioUploadPanel from "@/components/speech/AudioUploadPanel";
+import { PlayWordButton } from "@/components/speech/PlayWordButton";
 
 const SCORE_OPTIONS = [
   { value: "clear", label: "Clear", desc: "Recognisable to most listeners", color: "oklch(0.40 0.15 145)", bg: "oklch(0.92 0.06 145)" },
@@ -92,6 +93,7 @@ function AttemptReviewCard({
           {/* Content */}
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
+              <PlayWordButton word={attempt.targetWord} size="sm" />
               <span className="font-semibold" style={{ color: "oklch(0.22 0.06 240)" }}>
                 {attempt.targetWord}
               </span>

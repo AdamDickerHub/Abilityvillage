@@ -21,6 +21,7 @@ import {
   MapPin, Package, Shield, Briefcase, Users, HelpCircle
 } from "lucide-react";
 import { toast } from "sonner";
+import { PlayWordButton } from "@/components/speech/PlayWordButton";
 
 const CATEGORIES = [
   { value: "person", label: "Person", icon: Users, desc: "Names of family, friends, carers" },
@@ -235,6 +236,7 @@ export default function SpeechTrackerWords() {
                         >
                           <Star className="h-3 w-3 fill-current opacity-70" />
                           {w.word}
+                          <PlayWordButton word={w.word} size="sm" className="opacity-70 hover:opacity-100" />
                         </span>
                         {w.notes && (
                           <div className="absolute bottom-full left-0 mb-1 px-2 py-1 bg-gray-800 text-white text-xs rounded-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10">

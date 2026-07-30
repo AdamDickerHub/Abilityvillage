@@ -14,6 +14,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { trpc } from "@/lib/trpc";
 import { Loader2, Star, BookOpen, Calendar, Info, ExternalLink, Volume2, Printer } from "lucide-react";
+import { PlayWordButton } from "@/components/speech/PlayWordButton";
 import { Button } from "@/components/ui/button";
 
 const STATUS_CONFIG: Record<string, { label: string; color: string; bg: string; desc: string }> = {
@@ -35,11 +36,12 @@ function WordChip({ word, status, isMeaningful }: { word: string; status: string
   const cfg = STATUS_CONFIG[status] ?? STATUS_CONFIG.not_observed;
   return (
     <span
-      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-sm font-medium"
+      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium"
       style={{ backgroundColor: cfg.bg, color: cfg.color }}
     >
       {isMeaningful && <Star className="h-3 w-3 fill-current opacity-70" aria-hidden="true" />}
       {word}
+      <PlayWordButton word={word} size="sm" className="opacity-70 hover:opacity-100" />
     </span>
   );
 }
@@ -349,6 +351,26 @@ export default function SpeechTrackerSharedView() {
                       )}
                       {session.notes && (
                         <div className="text-xs text-gray-500 mt-0.5 italic">"{session.notes}"</div>
+                      )}
+                      {(session as any).totalAttempts > 0 && (
+                        <div className="flex items-center gap-1.5 mt-1.5 flex-wrap">
+                          <span className="text-xs px-2 py-0.5 rounded-full font-medium"
+                            style={{ backgroundColor: "oklch(0.94 0.03 240)", color: "oklch(0.45 0.06 240)" }}>
+                            {(session as any).totalAttempts} word{(session as any).totalAttempts !== 1 ? "s" : ""} attempted
+                          </span>
+                          {(session as any).clearAttempts > 0 && (
+                            <span className="text-xs px-2 py-0.5 rounded-full font-medium"
+                              style={{ backgroundColor: "oklch(0.90 0.08 145)", color: "oklch(0.35 0.15 145)" }}>
+                              {(session as any).clearAttempts} clear
+                            </span>
+                          )}
+                          {(session as any).closeAttempts > 0 && (
+                            <span className="text-xs px-2 py-0.5 rounded-full font-medium"
+                              style={{ backgroundColor: "oklch(0.90 0.06 200)", color: "oklch(0.45 0.15 200)" }}>
+                              {(session as any).closeAttempts} close
+                            </span>
+                          )}
+                        </div>
                       )}
                       <div className="text-xs text-gray-400 mt-0.5">
                         {new Date(session.date).toLocaleDateString(undefined, {

@@ -52,7 +52,12 @@ interface TooltipState {
 // ---------------------------------------------------------------------------
 // Component
 // ---------------------------------------------------------------------------
-const NorthAmericaMap = memo(function NorthAmericaMap() {
+interface NorthAmericaMapProps {
+  /** Optional per-state/province listing counts. Keys are 2-letter abbreviations (e.g. "TX", "ON"). */
+  counts?: Record<string, number>;
+}
+
+const NorthAmericaMap = memo(function NorthAmericaMap({ counts = {} }: NorthAmericaMapProps) {
   const [, navigate] = useLocation();
   const [tooltip, setTooltip] = useState<TooltipState | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
@@ -196,43 +201,73 @@ const NorthAmericaMap = memo(function NorthAmericaMap() {
           );
         })}
 
-        {/* Canadian province labels */}
+        {/* Canadian province labels + count badges */}
         {Object.entries(PROVINCE_CENTROIDS).map(([id, [cx, cy]]) => {
           if (SKIP_LABEL.has(id)) return null;
+          const count = counts[id];
           return (
-            <text
-              key={`pl-${id}`}
-              x={cx}
-              y={cy}
-              fontSize="7"
-              fontWeight="600"
-              fill="rgba(255,255,255,0.85)"
-              textAnchor="middle"
-              dominantBaseline="middle"
-              style={{ pointerEvents: "none", letterSpacing: "0.02em" }}
-            >
-              {id}
-            </text>
+            <g key={`pl-${id}`} style={{ pointerEvents: "none" }}>
+              <text
+                x={cx}
+                y={count ? cy - 3 : cy}
+                fontSize="7"
+                fontWeight="600"
+                fill="rgba(255,255,255,0.85)"
+                textAnchor="middle"
+                dominantBaseline="middle"
+                style={{ letterSpacing: "0.02em" }}
+              >
+                {id}
+              </text>
+              {count && count > 0 && (
+                <text
+                  x={cx}
+                  y={cy + 5}
+                  fontSize="5.5"
+                  fontWeight="500"
+                  fill="rgba(255,255,255,0.65)"
+                  textAnchor="middle"
+                  dominantBaseline="middle"
+                >
+                  {count >= 1000 ? `${(count / 1000).toFixed(1)}k` : count}
+                </text>
+              )}
+            </g>
           );
         })}
 
-        {/* US state labels */}
+        {/* US state labels + count badges */}
         {Object.entries(STATE_CENTROIDS).map(([id, [cx, cy]]) => {
           if (SKIP_LABEL.has(id)) return null;
+          const count = counts[id];
           return (
-            <text
-              key={`sl-${id}`}
-              x={cx}
-              y={cy}
-              fontSize="7"
-              fontWeight="600"
-              fill="rgba(255,255,255,0.85)"
-              textAnchor="middle"
-              dominantBaseline="middle"
-              style={{ pointerEvents: "none", letterSpacing: "0.02em" }}
-            >
-              {id}
-            </text>
+            <g key={`sl-${id}`} style={{ pointerEvents: "none" }}>
+              <text
+                x={cx}
+                y={count ? cy - 3 : cy}
+                fontSize="7"
+                fontWeight="600"
+                fill="rgba(255,255,255,0.85)"
+                textAnchor="middle"
+                dominantBaseline="middle"
+                style={{ letterSpacing: "0.02em" }}
+              >
+                {id}
+              </text>
+              {count && count > 0 && (
+                <text
+                  x={cx}
+                  y={cy + 5}
+                  fontSize="5.5"
+                  fontWeight="500"
+                  fill="rgba(255,255,255,0.65)"
+                  textAnchor="middle"
+                  dominantBaseline="middle"
+                >
+                  {count >= 1000 ? `${(count / 1000).toFixed(1)}k` : count}
+                </text>
+              )}
+            </g>
           );
         })}
 

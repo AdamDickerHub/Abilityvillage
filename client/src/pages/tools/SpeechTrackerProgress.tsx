@@ -19,7 +19,7 @@ import { Button } from "@/components/ui/button";
 import {
   ArrowLeft, Loader2, BarChart2, Star, BookOpen,
   TrendingUp, MessageCircle, Calendar, Download, Info,
-  Share2, Copy, Check, Trash2, Link as LinkIcon,
+  Share2, Copy, Check, Trash2, Link as LinkIcon, RefreshCw,
 } from "lucide-react";
 import {
   ResponsiveContainer,
@@ -134,6 +134,15 @@ function SharePanel({ personId }: { personId: number }) {
     onError: () => toast.error("Could not revoke link. Please try again."),
   });
 
+  const renewLink = trpc.speech.renewShareLink.useMutation({
+    onSuccess: (data) => {
+      const newExpiry = new Date(data.expiresAt).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+      toast.success(`Link renewed — now expires ${newExpiry}`);
+      utils.speech.getShareLinks.invalidate({ personId });
+    },
+    onError: () => toast.error("Could not renew link. Please try again."),
+  });
+
   const copyLink = async (token: string) => {
     const url = `${window.location.origin}/tools/speech-progress-tracker/share/${token}`;
     try {
@@ -245,6 +254,21 @@ function SharePanel({ personId }: { personId: number }) {
                       <><Check className="h-3 w-3 text-green-600" aria-hidden="true" /> Copied</>
                     ) : (
                       <><Copy className="h-3 w-3" aria-hidden="true" /> Copy</>
+                    )}
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => renewLink.mutate({ linkId: link.id, expiresInDays: 30 })}
+                    disabled={renewLink.isPending}
+                    className="text-xs min-h-[36px] flex items-center gap-1"
+                    aria-label={`Renew share link: ${link.label}`}
+                    title="Extend by 30 days"
+                  >
+                    {renewLink.isPending ? (
+                      <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
+                    ) : (
+                      <><RefreshCw className="h-3 w-3" aria-hidden="true" /> Renew</>
                     )}
                   </Button>
                   <Button

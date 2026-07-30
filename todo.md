@@ -501,3 +501,17 @@
 - [x] Client: Wire AudioUploadPanel into SpeechTrackerReview.tsx (expandable per attempt via "Upload audio for AI analysis" toggle)
 - [x] Client: SpeechInsightsPanel component — aggregate insights across all recordings for a person
 - [x] Client: Wire SpeechInsightsPanel into SpeechTrackerProgress.tsx (above SharePanel)
+
+## Sprint: Play Word Audio, Renew Link, SLP Session Notes, Map Badges (Jul 30, 2026)
+
+- [x] Build useWordAudio hook — Web Speech API TTS, speaks a word aloud, returns { speak, speaking, supported }
+- [x] Build PlayWordButton component — speaker icon button, plays word on click, shows speaking animation, graceful fallback if TTS not supported
+- [x] Wire PlayWordButton into SpeechTrackerSession.tsx — next to the word name in the attempt card header
+- [x] Wire PlayWordButton into SpeechTrackerReview.tsx — next to each word name in the review list
+- [x] Wire PlayWordButton into practice word cards (SpeechTrackerWords.tsx word inventory chips)
+- [x] Wire PlayWordButton into shared SLP view (SpeechTrackerSharedView.tsx) — next to each word in the word inventory
+- [x] Add renewShareLink tRPC procedure — extends expiresAt by 30 days, returns updated link
+- [x] Add "Renew (30 days)" button to ShareLinksPanel in PersonHub
+- [x] Add "Renew (30 days)" button to SharePanel in SpeechTrackerProgress.tsx
+- [x] Add per-session word attempt summary to shared SLP view — "X words attempted, Y clear, Z close" per session row
+- [x] Add listing count badges on NorthAmericaMap — small count bubble on each state/province showing number of directory listings

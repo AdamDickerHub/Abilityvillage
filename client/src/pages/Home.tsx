@@ -11,7 +11,8 @@ import {
   CheckCircle, Building2, Accessibility, BookOpen, LifeBuoy,
   ChevronRight, Phone
 } from "lucide-react";
-import { useState, lazy, Suspense } from "react";
+import { useState, lazy, Suspense, useMemo } from "react";
+import { listings } from "@/data/listings";
 import AISearchAssistant from "@/components/AISearchAssistant";
 const WorldMap = lazy(() => import("@/components/WorldMap"));
 const NorthAmericaMap = lazy(() => import("@/components/NorthAmericaMap"));
@@ -157,6 +158,21 @@ export default function Home() {
   const [searchQuery, setSearchQuery] = useState("");
   const [aiSearchOpen, setAiSearchOpen] = useState(false);
   const [aiInitialQuery, setAiInitialQuery] = useState("");
+
+  // Compute per-state/province listing counts for the map badges
+  const stateCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const l of listings) {
+      if ((l.region === "usa" || l.region === "canada") && l.state) {
+        // state field uses 2-letter abbreviations (NY, CA, ON, BC…)
+        const key = l.state.trim().toUpperCase();
+        if (key.length === 2 || key.length === 3) {
+          counts[key] = (counts[key] ?? 0) + 1;
+        }
+      }
+    }
+    return counts;
+  }, []);
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -398,7 +414,7 @@ export default function Home() {
                   </div>
                 </div>
               }>
-                <NorthAmericaMap />
+                <NorthAmericaMap counts={stateCounts} />
               </Suspense>
             </div>
 

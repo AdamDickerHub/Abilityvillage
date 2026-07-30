@@ -10,7 +10,7 @@
 
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
-import { eq, and, desc, isNull, sql } from "drizzle-orm";
+import { eq, and, desc, isNull, sql, inArray } from "drizzle-orm";
 import { router, protectedProcedure, publicProcedure } from "../_core/trpc";
 import { getDb } from "../db";
 import {
@@ -843,6 +843,29 @@ export const speechRouter = router({
       return { success: true };
     }),
 
+  renewShareLink: protectedProcedure
+    .input(z.object({ linkId: z.number(), expiresInDays: z.number().int().min(1).max(365).default(30) }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await requireDb();
+      const [link] = await db
+        .select()
+        .from(speechShareLinks)
+        .where(eq(speechShareLinks.id, input.linkId))
+        .limit(1);
+      if (!link) throw new TRPCError({ code: "NOT_FOUND" });
+      if (link.revokedAt) throw new TRPCError({ code: "BAD_REQUEST", message: "Cannot renew a revoked link." });
+      const role = await getPersonAccess(link.personId, ctx.user.id);
+      if (role !== "primary") throw new TRPCError({ code: "FORBIDDEN" });
+      const newExpiry = new Date();
+      newExpiry.setDate(newExpiry.getDate() + input.expiresInDays);
+      await db
+        .update(speechShareLinks)
+        .set({ expiresAt: newExpiry })
+        .where(eq(speechShareLinks.id, input.linkId));
+      await auditLog(link.personId, ctx.user.id, "primary_caregiver", "renew_share_link", { linkId: input.linkId, expiresAt: newExpiry });
+      return { expiresAt: newExpiry };
+    }),
+
   // ── Caregiver Invite ──────────────────────────────────────────────────────
 
   inviteCaregiver: protectedProcedure
@@ -1198,6 +1221,14 @@ export const speechRouter = router({
         .where(eq(speechSessions.personId, link.personId))
         .orderBy(desc(speechSessions.createdAt))
         .limit(10);
+      // Fetch attempt counts per session for the summary
+      const sessionIds = sessions.map((s) => s.id);
+      const sessionAttempts = sessionIds.length > 0
+        ? await db
+            .select({ sessionId: speechAttempts.sessionId, caregiverScore: speechAttempts.caregiverScore })
+            .from(speechAttempts)
+            .where(inArray(speechAttempts.sessionId, sessionIds))
+        : [];
       // Sound profile is a per-sound row model
       const soundRows = await db
         .select()
@@ -1222,12 +1253,20 @@ export const speechRouter = router({
           category: w.meaningfulCategory,
         })),
         sessionCount: sessions.length,
-        recentSessions: sessions.map((s) => ({
-          date: s.createdAt,
-          context: s.context,
-          notes: s.notes,
-          completed: !!s.completedAt,
-        })),
+        recentSessions: sessions.map((s) => {
+          const attemptsForSession = sessionAttempts.filter((a) => a.sessionId === s.id);
+          const clearAttempts = attemptsForSession.filter((a) => a.caregiverScore === "clear").length;
+          const closeAttempts = attemptsForSession.filter((a) => a.caregiverScore === "close").length;
+          return {
+            date: s.createdAt,
+            context: s.context,
+            notes: s.notes,
+            completed: !!s.completedAt,
+            totalAttempts: attemptsForSession.length,
+            clearAttempts,
+            closeAttempts,
+          };
+        }),
         soundProfile: soundRows.map((r) => ({
           sound: r.sound,
           position: r.position,

@@ -575,7 +575,7 @@ describe("speech router — getSharedView", () => {
 
   it("returns progress data for a valid token", async () => {
     const futureDate = new Date(Date.now() + 86400000 * 30);
-    // Sequence: link lookup → person lookup → inventory → sessions → sound profile
+      // Sequence: link lookup → person lookup → inventory → sessions → sessionAttempts → sound profile
     mockDb.select
       .mockImplementationOnce(() => ({
         from: vi.fn().mockReturnValue({
@@ -611,6 +611,15 @@ describe("speech router — getSharedView", () => {
               ]),
             }),
           }),
+        }),
+      }))
+      // sessionAttempts query — per-session attempt counts
+      .mockImplementationOnce(() => ({
+        from: vi.fn().mockReturnValue({
+          where: vi.fn().mockResolvedValue([
+            { sessionId: 10, caregiverScore: "clear" },
+            { sessionId: 10, caregiverScore: "close" },
+          ]),
         }),
       }))
       .mockImplementationOnce(() => ({

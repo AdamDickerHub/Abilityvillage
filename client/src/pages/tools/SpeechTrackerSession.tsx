@@ -21,6 +21,7 @@ import {
   ArrowLeft, Plus, CheckCircle, XCircle, HelpCircle,
   Loader2, AlertCircle, Mic, Check, ChevronDown, ChevronUp
 } from "lucide-react";
+import { PlayWordButton } from "@/components/speech/PlayWordButton";
 import { toast } from "sonner";
 
 type Score = "clear" | "close" | "not_yet" | "not_sure" | "no_attempt" | "declined";
@@ -79,9 +80,12 @@ function AttemptCard({
           style={{ backgroundColor: score.bg }}>
           <Check className="h-4 w-4" style={{ color: score.color }} />
         </div>
-        <div className="flex-1">
-          <span className="font-semibold text-sm" style={{ color: "oklch(0.22 0.06 240)" }}>{attempt.targetWord}</span>
-          <span className="text-xs text-gray-500 ml-2">{score.label} · {attempt.attemptType}</span>
+        <div className="flex items-center gap-2 flex-1">
+          <PlayWordButton word={attempt.targetWord} size="sm" />
+          <div>
+            <span className="font-semibold text-sm" style={{ color: "oklch(0.22 0.06 240)" }}>{attempt.targetWord}</span>
+            <span className="text-xs text-gray-500 ml-2">{score.label} · {attempt.attemptType}</span>
+          </div>
         </div>
         <ChevronDown className="h-4 w-4 text-gray-400" />
       </div>
@@ -91,9 +95,12 @@ function AttemptCard({
   return (
     <div className="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
       <div className="px-4 py-3 border-b border-gray-100 flex items-center justify-between">
-        <span className="font-semibold text-sm" style={{ color: "oklch(0.22 0.06 240)" }}>
-          {attempt.targetWord}
-        </span>
+        <div className="flex items-center gap-2">
+          <PlayWordButton word={attempt.targetWord} size="sm" />
+          <span className="font-semibold text-sm" style={{ color: "oklch(0.22 0.06 240)" }}>
+            {attempt.targetWord}
+          </span>
+        </div>
         <div className="flex items-center gap-2">
           {attempt.saved && (
             <button onClick={() => setExpanded(false)} className="text-gray-400 hover:text-gray-600">
