@@ -751,3 +751,46 @@ export const speechAuditLog = mysqlTable("speech_audit_log", {
 
 export type SpeechAuditLog = typeof speechAuditLog.$inferSelect;
 export type InsertSpeechAuditLog = typeof speechAuditLog.$inferInsert;
+
+/**
+ * speech_audio_recordings — audio files uploaded for a word attempt.
+ * Stores the S3 reference, exact Whisper transcription, and LLM analysis.
+ * The transcription is NEVER corrected — it reflects exactly what was heard.
+ */
+export const speechAudioRecordings = mysqlTable("speech_audio_recordings", {
+  id: int("id").autoincrement().primaryKey(),
+  // Link to the attempt (optional — can be attached to a session without a specific attempt)
+  attemptId: int("attemptId"),
+  sessionId: int("sessionId").notNull(),
+  personId: int("personId").notNull(),
+  uploadedBy: int("uploadedBy").notNull(), // userId of caregiver who uploaded
+  // The word the person was attempting (as set by the caregiver)
+  targetWord: varchar("targetWord", { length: 256 }).notNull(),
+  // S3 storage
+  audioKey: varchar("audioKey", { length: 512 }).notNull(),
+  audioUrl: varchar("audioUrl", { length: 1024 }).notNull(),
+  // File metadata
+  originalFilename: varchar("originalFilename", { length: 512 }),
+  mimeType: varchar("mimeType", { length: 64 }),
+  fileSizeBytes: int("fileSizeBytes"),
+  durationSeconds: int("durationSeconds"),
+  // Whisper transcription — EXACT, never corrected
+  transcribedText: text("transcribedText"),
+  transcriptionStatus: mysqlEnum("transcriptionStatus", [
+    "pending", "processing", "done", "failed"
+  ]).default("pending").notNull(),
+  transcriptionError: text("transcriptionError"),
+  // LLM analysis results (stored as JSON)
+  analysisJson: text("analysisJson"),
+  analysisStatus: mysqlEnum("analysisStatus", [
+    "pending", "processing", "done", "failed", "skipped"
+  ]).default("pending").notNull(),
+  analysisError: text("analysisError"),
+  // Consent
+  consentGiven: boolean("consentGiven").default(false).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type SpeechAudioRecording = typeof speechAudioRecordings.$inferSelect;
+export type InsertSpeechAudioRecording = typeof speechAudioRecordings.$inferInsert;

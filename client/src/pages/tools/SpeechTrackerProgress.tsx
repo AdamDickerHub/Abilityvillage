@@ -35,6 +35,7 @@ import {
 } from "recharts";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
+import SpeechInsightsPanel from "@/components/speech/SpeechInsightsPanel";
 
 const STATUS_CONFIG: Record<string, { label: string; color: string; bg: string; desc: string }> = {
   consistent: { label: "Consistent", color: "oklch(0.35 0.15 145)", bg: "oklch(0.90 0.08 145)", desc: "Produced clearly 3+ times" },
@@ -392,6 +393,13 @@ export default function SpeechTrackerProgress() {
                   <div className="text-xs text-gray-500 mt-0.5 leading-tight">{label}</div>
                 </div>
               ))}
+            </div>
+          )}
+
+          {/* ── AUDIO ANALYSIS INSIGHTS ── */}
+          {isAuthenticated && id > 0 && (
+            <div className="mb-6">
+              <SpeechInsightsPanel personId={id} />
             </div>
           )}
 

@@ -20,6 +20,39 @@ import {
   type CountryData,
 } from "@/data/regions";
 
+// ── State/Province abbreviation → full name lookups ────────────────────────
+const US_ABBR_TO_FULL: Record<string, string> = {
+  AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",
+  CO:"Colorado",CT:"Connecticut",DE:"Delaware",FL:"Florida",GA:"Georgia",
+  HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",
+  KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",
+  MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",
+  MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",
+  NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",
+  ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",
+  RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",
+  TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",
+  WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming",DC:"District of Columbia",
+};
+const CA_ABBR_TO_FULL: Record<string, string> = {
+  AB:"Alberta",BC:"British Columbia",MB:"Manitoba",NB:"New Brunswick",
+  NL:"Newfoundland and Labrador",NT:"Northwest Territories",NS:"Nova Scotia",
+  NU:"Nunavut",ON:"Ontario",PE:"Prince Edward Island",QC:"Quebec",
+  SK:"Saskatchewan",YT:"Yukon",
+};
+/** Resolve a state/province abbreviation or full name to the full name used in filter pills */
+function resolveStateName(raw: string, region: string): string {
+  const upper = raw.toUpperCase();
+  if (region === "usa" || region === "all") {
+    if (US_ABBR_TO_FULL[upper]) return US_ABBR_TO_FULL[upper];
+  }
+  if (region === "canada" || region === "all") {
+    if (CA_ABBR_TO_FULL[upper]) return CA_ABBR_TO_FULL[upper];
+  }
+  // Already a full name — return as-is
+  return raw;
+}
+
 // ── USA states ──────────────────────────────────────────────────────────────
 const USA_STATES = [
   "Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut",
@@ -373,15 +406,20 @@ export default function DirectoryPage() {
   const params = useMemo(() => new URLSearchParams(search), [search]);
   const urlRegion = params.get("region") as RegionKey | null;
   const urlQuery = params.get("q") ?? "";
+  // state= (US) or province= (CA) from map click; resolve abbreviations to full names
+  const urlStateRaw = params.get("state") ?? params.get("province") ?? "";
 
   const VALID_REGIONS: RegionKey[] = ["all","usa","canada","uk","europe","africa","south-america","middle-east","asia-pacific"];
 
-  const [activeRegion, setActiveRegion] = useState<RegionKey>(
-    urlRegion && VALID_REGIONS.includes(urlRegion) ? urlRegion : "all"
-  );
+  const resolvedInitialRegion: RegionKey = urlRegion && VALID_REGIONS.includes(urlRegion) ? urlRegion : "all";
+  const resolvedInitialState = urlStateRaw
+    ? resolveStateName(urlStateRaw, resolvedInitialRegion)
+    : "";
+
+  const [activeRegion, setActiveRegion] = useState<RegionKey>(resolvedInitialRegion);
   // GeoFilter cascading state
   const [geoCountry, setGeoCountry] = useState<string>("");
-  const [geoState, setGeoState] = useState<string>("");
+  const [geoState, setGeoState] = useState<string>(resolvedInitialState);
 
   // Debounced search query
   const [searchInput, setSearchInput] = useState(urlQuery);
@@ -396,19 +434,21 @@ export default function DirectoryPage() {
 
   const [activeCategory, setActiveCategory] = useState<string>("all");
 
-  // Sync region/query if URL params change (e.g. user clicks a Header region link)
+  // Sync region/query/state if URL params change (e.g. user clicks a map state or Header region link)
   useEffect(() => {
     if (urlRegion && VALID_REGIONS.includes(urlRegion)) {
       setActiveRegion(urlRegion);
       setGeoCountry("");
-      setGeoState("");
+      // Resolve and apply state/province from URL if present, otherwise clear
+      const resolved = urlStateRaw ? resolveStateName(urlStateRaw, urlRegion) : "";
+      setGeoState(resolved);
     }
     if (urlQuery) {
       setSearchInput(urlQuery);
       setSearchQuery(urlQuery);
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [urlRegion, urlQuery]);
+  }, [urlRegion, urlQuery, urlStateRaw]);
 
   const [showFilters, setShowFilters] = useState(false);
   const [viewMode, setViewMode] = useState<"list" | "map">("list");
@@ -435,8 +475,19 @@ export default function DirectoryPage() {
       const matchRegion = activeRegion === "all" || l.region === activeRegion;
       // Country filter: match against l.country (for multi-country regions) or l.state (for USA/Canada/UK)
       const matchCountry = !geoCountry || l.country === geoCountry;
-      // State filter: match against l.state
-      const matchState = !geoState || l.state === geoState;
+      // State filter: match against l.state (handles both abbreviations like "NY" and full names like "New York")
+      const matchState = !geoState || (() => {
+        if (!l.state) return false;
+        // Direct match (full name vs full name, or abbr vs abbr)
+        if (l.state === geoState) return true;
+        // Listing uses abbreviation, filter uses full name: resolve listing abbr and compare
+        const listingFull = resolveStateName(l.state, l.region);
+        if (listingFull === geoState) return true;
+        // Listing uses full name, filter uses abbreviation (edge case)
+        const filterFull = resolveStateName(geoState, l.region);
+        if (l.state === filterFull) return true;
+        return false;
+      })();
       const matchCategory = activeCategory === "all" || l.category === activeCategory;
       const q = searchQuery.toLowerCase();
       const matchSearch = !q ||

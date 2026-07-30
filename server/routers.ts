@@ -40,6 +40,7 @@ import { notifyOwner } from "./_core/notification";
 import { fcpRouter } from "./routers/fcp";
 import { eventsRouter } from "./routers/events";
 import { speechRouter } from "./routers/speech";
+import { speechAudioRouter } from "./routers/speechAudio";
 import { storagePut } from "./storage";
 import { invokeLLM } from "./_core/llm";
 
@@ -53,6 +54,7 @@ export const appRouter = router({
   fcp: fcpRouter,
   events: eventsRouter,
   speech: speechRouter,
+  speechAudio: speechAudioRouter,
 
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),

@@ -483,3 +483,21 @@
 - [x] Alaska and Hawaii rendered as inset maps in bottom-left corner
 - [x] Legend and "Hover to identify · Click to browse directory" instruction hint
 - [x] Click navigates to /directory?region=usa&state=<abbr> or /directory?region=canada&province=<abbr>
+
+## Sprint: Map + Directory State/Province Filter (Jul 30, 2026)
+
+- [ ] Wire Directory page to filter listings by state/province from URL params (?state=tx or ?province=on)
+- [ ] Add abbreviated SVG text labels (TX, CA, ON, etc.) centered inside each state/province shape on NorthAmericaMap
+- [ ] Add mobile tap-to-confirm pattern on NorthAmericaMap (first tap shows tooltip, second tap navigates)
+
+## Sprint: Speech Tracker Audio Upload + AI Analysis (Jul 30, 2026)
+
+- [x] DB: speechAudioRecordings table (sessionId, personId, userId, audioKey, audioUrl, targetWord, transcribedText, analysisJson, durationSeconds, createdAt)
+- [x] DB migration: pnpm db:push
+- [x] Server: speech.uploadAudio procedure — presign S3 URL for direct upload, processAudioRecording runs Whisper transcription + LLM analysis
+- [x] Server: speech.analyzeAudio — LLM analysis returns: transcribedText, solidSounds[], emergingSounds[], notYetSounds[], substitutionPatterns[], wordShapeNotes, suggestedNextWords[], wordsToEncourage[], wordsToAvoid[], encouragementMessage
+- [x] Server: speech.getRecordingAnalysis + speech.getPersonInsights procedures
+- [x] Client: AudioUploadPanel component — drag-drop/file-select (mp3/wav/m4a/webm/ogg, max 25MB), upload progress, polls for analysis status, displays full analysis
+- [x] Client: Wire AudioUploadPanel into SpeechTrackerReview.tsx (expandable per attempt via "Upload audio for AI analysis" toggle)
+- [x] Client: SpeechInsightsPanel component — aggregate insights across all recordings for a person
+- [x] Client: Wire SpeechInsightsPanel into SpeechTrackerProgress.tsx (above SharePanel)

@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { useState } from "react";
+import AudioUploadPanel from "@/components/speech/AudioUploadPanel";
 
 const SCORE_OPTIONS = [
   { value: "clear", label: "Clear", desc: "Recognisable to most listeners", color: "oklch(0.40 0.15 145)", bg: "oklch(0.92 0.06 145)" },
@@ -36,6 +37,8 @@ const SCORE_MAP = Object.fromEntries(SCORE_OPTIONS.map((o) => [o.value, o])) as 
 
 function AttemptReviewCard({
   attempt,
+  sessionId,
+  personId,
   onConfirm,
   onEdit,
   onDiscard,
@@ -43,6 +46,8 @@ function AttemptReviewCard({
   isPending,
 }: {
   attempt: any;
+  sessionId: number;
+  personId: number;
   onConfirm: (id: number) => void;
   onEdit: (id: number, editedScore: ScoreValue, editNotes: string) => void;
   onDiscard: (id: number) => void;
@@ -53,6 +58,7 @@ function AttemptReviewCard({
   const [editScore, setEditScore] = useState<ScoreValue>(attempt.caregiverScore as ScoreValue);
   const [editNotes, setEditNotes] = useState("");
   const [expanded, setExpanded] = useState(false);
+  const [showAudio, setShowAudio] = useState(false);
 
   const score = SCORE_MAP[attempt.caregiverScore as ScoreValue] ?? SCORE_MAP.not_sure;
   const isReviewed = attempt.confirmationStatus !== "unreviewed";
@@ -187,6 +193,29 @@ function AttemptReviewCard({
             </div>
           )}
         </div>
+
+        {/* Audio upload toggle */}
+        {!editing && (
+          <div className="px-4 pb-2">
+            <button
+              onClick={() => setShowAudio((v) => !v)}
+              className="flex items-center gap-1.5 text-xs text-teal-600 hover:text-teal-800 transition-colors"
+            >
+              {showAudio ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
+              {showAudio ? "Hide audio analysis" : "Upload audio for AI analysis"}
+            </button>
+          </div>
+        )}
+        {showAudio && !editing && (
+          <div className="px-4 pb-4 pt-2 border-t border-gray-100">
+            <AudioUploadPanel
+              personId={personId}
+              sessionId={sessionId}
+              attemptId={attempt.id}
+              targetWord={attempt.targetWord}
+            />
+          </div>
+        )}
 
         {/* Inline edit panel */}
         {editing && (
@@ -421,6 +450,8 @@ export default function SpeechTrackerReview() {
                   <AttemptReviewCard
                     key={attempt.id}
                     attempt={attempt}
+                    sessionId={sId}
+                    personId={pId}
                     onConfirm={handleConfirm}
                     onEdit={handleEdit}
                     onDiscard={handleDiscard}
@@ -443,6 +474,8 @@ export default function SpeechTrackerReview() {
                   <AttemptReviewCard
                     key={attempt.id}
                     attempt={attempt}
+                    sessionId={sId}
+                    personId={pId}
                     onConfirm={handleConfirm}
                     onEdit={handleEdit}
                     onDiscard={handleDiscard}
