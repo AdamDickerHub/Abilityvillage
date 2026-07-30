@@ -474,3 +474,12 @@
 - [x] Surface "Last viewed X days ago" on ShareLinksPanel (PersonHub) and SharePanel (Progress Dashboard)
 - [x] PDF export button on shared view page — print-friendly summary using browser print API
 - [x] Expiry reminder banner on PersonHub — warn when any active share link expires within 3 days, with a "Renew" action
+
+## Sprint: Clickable State/Province Map (Jul 30, 2026)
+
+- [x] Replace rectangular NorthAmericaMap with real geographic SVG paths (US Atlas TopoJSON + Natural Earth GeoJSON, projected via pyproj Albers/Lambert)
+- [x] All 50 US states + DC individually clickable with hover tooltip and teal fill
+- [x] 13 Canadian provinces/territories individually clickable with hover tooltip and blue fill
+- [x] Alaska and Hawaii rendered as inset maps in bottom-left corner
+- [x] Legend and "Hover to identify · Click to browse directory" instruction hint
+- [x] Click navigates to /directory?region=usa&state=<abbr> or /directory?region=canada&province=<abbr>
