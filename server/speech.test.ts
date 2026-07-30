@@ -431,3 +431,207 @@ describe("speech router — input validation", () => {
     ).rejects.toThrow();
   });
 });
+
+describe("speech router — createShareLink", () => {
+  beforeEach(() => {
+    // Default select returns a person row so ownership checks pass (primary caregiver)
+    mockDb.select.mockImplementation(() => ({
+      from: vi.fn().mockReturnValue({
+        where: vi.fn().mockReturnValue({
+          limit: vi.fn().mockResolvedValue([{ id: 1, userId: 1, name: "Alex", status: "active", role: "primary" }]),
+          orderBy: vi.fn().mockReturnValue({
+            limit: vi.fn().mockResolvedValue([{ id: 1, userId: 1, name: "Alex", status: "active", role: "primary" }]),
+          }),
+        }),
+        orderBy: vi.fn().mockReturnValue({
+          where: vi.fn().mockReturnValue({
+            limit: vi.fn().mockResolvedValue([{ id: 1, userId: 1, name: "Alex", status: "active", role: "primary" }]),
+          }),
+          limit: vi.fn().mockResolvedValue([{ id: 1, userId: 1, name: "Alex", status: "active", role: "primary" }]),
+        }),
+        limit: vi.fn().mockResolvedValue([{ id: 1, userId: 1, name: "Alex", status: "active", role: "primary" }]),
+      }),
+    }));
+    mockDb.insert.mockImplementation(() => ({
+      values: vi.fn().mockResolvedValue([{ insertId: 99, affectedRows: 1 }]),
+    }));
+  });
+
+  it("creates a share link for a primary caregiver and returns token + expiresAt", async () => {
+    const caller = appRouter.createCaller(createAuthContext());
+    const result = await caller.speech.createShareLink({
+      personId: 1,
+      label: "SLP Share",
+      accessLevel: "view_only",
+      expiresInDays: 30,
+    });
+    expect(result).toHaveProperty("token");
+    expect(typeof result.token).toBe("string");
+    expect(result.token.length).toBe(64); // 32 bytes hex
+    expect(result).toHaveProperty("expiresAt");
+    expect(result.expiresAt).toBeInstanceOf(Date);
+  });
+
+  it("rejects unauthenticated calls", async () => {
+    const caller = appRouter.createCaller(createAnonContext());
+    await expect(
+      caller.speech.createShareLink({ personId: 1, accessLevel: "view_only", expiresInDays: 30 })
+    ).rejects.toThrow();
+  });
+
+  it("rejects non-primary caregiver", async () => {
+    // getPersonAccess does two selects:
+    // 1. speechPersons to check userId (returns different userId so user is not owner)
+    // 2. speechCaregiverAccess to check caregiver role (returns caregiver, not primary)
+    mockDb.select
+      .mockImplementationOnce(() => ({
+        from: vi.fn().mockReturnValue({
+          where: vi.fn().mockReturnValue({
+            limit: vi.fn().mockResolvedValue([{ id: 1, userId: 99, name: "Alex", status: "active" }]),
+          }),
+        }),
+      }))
+      .mockImplementationOnce(() => ({
+        from: vi.fn().mockReturnValue({
+          where: vi.fn().mockReturnValue({
+            limit: vi.fn().mockResolvedValue([{ id: 5, caregiverId: 1, role: "caregiver", revokedAt: null }]),
+          }),
+        }),
+      }));
+    const caller = appRouter.createCaller(createAuthContext());
+    await expect(
+      caller.speech.createShareLink({ personId: 1, accessLevel: "view_only", expiresInDays: 30 })
+    ).rejects.toThrow();
+  });
+});
+
+describe("speech router — getShareLinks", () => {
+  beforeEach(() => {
+    mockDb.select.mockImplementation(() => ({
+      from: vi.fn().mockReturnValue({
+        where: vi.fn().mockReturnValue({
+          limit: vi.fn().mockResolvedValue([{ id: 1, userId: 1, name: "Alex", status: "active", role: "primary" }]),
+          orderBy: vi.fn().mockResolvedValue([
+            { id: 10, personId: 1, token: "abc123", accessLevel: "view_only", label: "SLP Share", expiresAt: new Date(), revokedAt: null, createdAt: new Date() },
+          ]),
+        }),
+        orderBy: vi.fn().mockReturnValue({
+          where: vi.fn().mockReturnValue({
+            limit: vi.fn().mockResolvedValue([{ id: 1, userId: 1, name: "Alex", status: "active", role: "primary" }]),
+          }),
+          limit: vi.fn().mockResolvedValue([{ id: 1, userId: 1, name: "Alex", status: "active", role: "primary" }]),
+        }),
+        limit: vi.fn().mockResolvedValue([{ id: 1, userId: 1, name: "Alex", status: "active", role: "primary" }]),
+      }),
+    }));
+  });
+
+  it("returns share links for a primary caregiver", async () => {
+    const caller = appRouter.createCaller(createAuthContext());
+    const result = await caller.speech.getShareLinks({ personId: 1 });
+    expect(Array.isArray(result)).toBe(true);
+  });
+
+  it("rejects unauthenticated calls", async () => {
+    const caller = appRouter.createCaller(createAnonContext());
+    await expect(caller.speech.getShareLinks({ personId: 1 })).rejects.toThrow();
+  });
+});
+
+describe("speech router — getSharedView", () => {
+  it("returns NOT_FOUND when token does not exist", async () => {
+    // First select (link lookup) returns empty
+    mockDb.select.mockImplementationOnce(() => ({
+      from: vi.fn().mockReturnValue({
+        where: vi.fn().mockReturnValue({
+          limit: vi.fn().mockResolvedValue([]),
+        }),
+      }),
+    }));
+    const caller = appRouter.createCaller(createAnonContext());
+    await expect(
+      caller.speech.getSharedView({ token: "nonexistenttoken12345678901234567890123456789012345678901234" })
+    ).rejects.toMatchObject({ code: "NOT_FOUND" });
+  });
+
+  it("returns FORBIDDEN when link is revoked", async () => {
+    // First select returns a revoked link
+    mockDb.select.mockImplementationOnce(() => ({
+      from: vi.fn().mockReturnValue({
+        where: vi.fn().mockReturnValue({
+          limit: vi.fn().mockResolvedValue([{
+            id: 1, personId: 1, token: "abc", accessLevel: "view_only",
+            label: "SLP Share", expiresAt: null,
+            revokedAt: new Date(), createdAt: new Date(),
+          }]),
+        }),
+      }),
+    }));
+    const caller = appRouter.createCaller(createAnonContext());
+    await expect(
+      caller.speech.getSharedView({ token: "abc" })
+    ).rejects.toMatchObject({ code: "FORBIDDEN" });
+  });
+
+  it("returns progress data for a valid token", async () => {
+    const futureDate = new Date(Date.now() + 86400000 * 30);
+    // Sequence: link lookup → person lookup → inventory → sessions → sound profile
+    mockDb.select
+      .mockImplementationOnce(() => ({
+        from: vi.fn().mockReturnValue({
+          where: vi.fn().mockReturnValue({
+            limit: vi.fn().mockResolvedValue([{
+              id: 1, personId: 1, token: "validtoken",
+              accessLevel: "view_only", label: "SLP Share",
+              expiresAt: futureDate, revokedAt: null, createdAt: new Date(),
+            }]),
+          }),
+        }),
+      }))
+      .mockImplementationOnce(() => ({
+        from: vi.fn().mockReturnValue({
+          where: vi.fn().mockReturnValue({
+            limit: vi.fn().mockResolvedValue([{ id: 1, name: "Alex Johnson" }]),
+          }),
+        }),
+      }))
+      .mockImplementationOnce(() => ({
+        from: vi.fn().mockReturnValue({
+          where: vi.fn().mockResolvedValue([
+            { word: "mama", status: "consistent", totalAttempts: 5, clearCount: 4, closeCount: 1, isMeaningful: true, meaningfulCategory: "family" },
+          ]),
+        }),
+      }))
+      .mockImplementationOnce(() => ({
+        from: vi.fn().mockReturnValue({
+          where: vi.fn().mockReturnValue({
+            orderBy: vi.fn().mockReturnValue({
+              limit: vi.fn().mockResolvedValue([
+                { id: 10, createdAt: new Date(), context: "dinner", notes: "great session", completedAt: new Date() },
+              ]),
+            }),
+          }),
+        }),
+      }))
+      .mockImplementationOnce(() => ({
+        from: vi.fn().mockReturnValue({
+          where: vi.fn().mockReturnValue({
+            orderBy: vi.fn().mockResolvedValue([
+              { sound: "m", position: "initial", status: "reliable", confirmedSessionCount: 3 },
+            ]),
+          }),
+        }),
+      }));
+
+    const caller = appRouter.createCaller(createAnonContext());
+    const result = await caller.speech.getSharedView({ token: "validtoken" });
+
+    expect(result.displayName).toBe("Alex"); // first name only
+    expect(result.accessLevel).toBe("view_only");
+    expect(result.wordInventory).toHaveLength(1);
+    expect(result.wordInventory[0].word).toBe("mama");
+    expect(result.sessionCount).toBe(1);
+    expect(result.soundProfile).toHaveLength(1);
+    expect(result.soundProfile[0].sound).toBe("m");
+  });
+});

@@ -460,10 +460,10 @@
 
 ## Sprint: Speech Tracker Continuation (Jul 30, 2026)
 
-- [ ] Wire session-complete redirect to review screen in SpeechTrackerSession.tsx (after completeSession, go to /person/:id/session/:sessionId/review)
+- [x] Wire session-complete redirect to review screen in SpeechTrackerSession.tsx (after completeSession, go to /person/:id/session/:sessionId/review)
 - [x] Add "Share with SLP" button on Progress Dashboard — calls speech.createShareLink, copies URL to clipboard, shows confirmation toast
 - [x] Build read-only shared view page at /tools/speech-progress-tracker/share/:token — public page showing progress summary for SLPs
 - [x] Add speech.getSharedView procedure — validates token, returns progress data for the shared person
 - [x] Wire /tools/speech-progress-tracker/share/:token route in App.tsx
-- [ ] Add "Manage Share Links" section to PersonHub — list active links with expiry, revoke button
-- [ ] Write vitest tests for new procedures (getSharedView, createShareLink)
+- [x] Add "Manage Share Links" section to PersonHub — list active links with expiry, revoke button
+- [x] Write vitest tests for new procedures (getSharedView, createShareLink)

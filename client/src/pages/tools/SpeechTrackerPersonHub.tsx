@@ -19,7 +19,7 @@ import {
   BookOpen, BarChart2, Star, Settings, ArrowLeft,
   Loader2, Play, ChevronRight, MessageCircle, Download, Cpu,
   UserPlus, Users, Mail, Check, X, Clock, Shield, Eye, Briefcase,
-  Copy, CheckCheck
+  Copy, CheckCheck, Share2, Link as LinkIcon, Trash2
 } from "lucide-react";
 import { toast } from "sonner";
 import { useState } from "react";
@@ -313,6 +313,160 @@ function CaregiverAccessPanel({ personId }: { personId: number }) {
   );
 }
 
+/** Manage SLP share links — primary caregivers only */
+function ShareLinksPanel({ personId }: { personId: number }) {
+  const [copied, setCopied] = useState<string | null>(null);
+  const utils = trpc.useUtils();
+
+  const { data: shareLinks, isLoading } = trpc.speech.getShareLinks.useQuery({ personId });
+
+  const createLink = trpc.speech.createShareLink.useMutation({
+    onSuccess: async (data) => {
+      const url = `${window.location.origin}/tools/speech-progress-tracker/share/${data.token}`;
+      try {
+        await navigator.clipboard.writeText(url);
+        setCopied(data.token);
+        setTimeout(() => setCopied(null), 3000);
+        toast.success("Share link copied to clipboard!", {
+          description: "Valid for 30 days. Send it to your SLP or support team.",
+        });
+      } catch {
+        toast.info("Link created", { description: url });
+      }
+      utils.speech.getShareLinks.invalidate({ personId });
+    },
+    onError: () => toast.error("Could not create share link. Please try again."),
+  });
+
+  const revokeLink = trpc.speech.revokeShareLink.useMutation({
+    onSuccess: () => {
+      toast.success("Share link revoked.");
+      utils.speech.getShareLinks.invalidate({ personId });
+    },
+    onError: () => toast.error("Could not revoke link. Please try again."),
+  });
+
+  const copyLink = async (token: string) => {
+    const url = `${window.location.origin}/tools/speech-progress-tracker/share/${token}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(token);
+      setTimeout(() => setCopied(null), 3000);
+      toast.success("Link copied to clipboard!");
+    } catch {
+      toast.info("Copy this link:", { description: url });
+    }
+  };
+
+  const activeLinks = (shareLinks ?? []).filter(
+    (l: any) => !l.revokedAt && (!l.expiresAt || new Date(l.expiresAt) > new Date())
+  );
+
+  return (
+    <div className="mt-6 bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+      <div className="px-5 py-4 border-b border-gray-100 flex items-center justify-between gap-3 flex-wrap">
+        <div>
+          <div className="flex items-center gap-2">
+            <Share2 className="h-4 w-4" style={{ color: "oklch(0.48 0.12 192)" }} aria-hidden="true" />
+            <span className="text-sm font-semibold" style={{ color: "oklch(0.22 0.06 240)" }}>Share with SLP</span>
+            {activeLinks.length > 0 && (
+              <span
+                className="text-xs font-semibold px-1.5 py-0.5 rounded-full text-white"
+                style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
+              >
+                {activeLinks.length}
+              </span>
+            )}
+          </div>
+          <p className="text-xs text-gray-500 mt-0.5">
+            Read-only links for SLPs or support professionals. Expire in 30 days, revocable any time.
+          </p>
+        </div>
+        <Button
+          onClick={() =>
+            createLink.mutate({
+              personId,
+              label: `SLP Share — ${new Date().toLocaleDateString()}`,
+              accessLevel: "view_only",
+              expiresInDays: 30,
+            })
+          }
+          disabled={createLink.isPending}
+          size="sm"
+          className="text-white text-xs min-h-[36px] flex items-center gap-1.5 flex-shrink-0"
+          style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
+          aria-label="Create a new share link"
+        >
+          {createLink.isPending ? (
+            <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+          ) : (
+            <LinkIcon className="h-3.5 w-3.5" aria-hidden="true" />
+          )}
+          New link
+        </Button>
+      </div>
+
+      {isLoading ? (
+        <div className="px-5 py-4 flex justify-center">
+          <Loader2 className="h-5 w-5 animate-spin text-gray-300" />
+        </div>
+      ) : activeLinks.length === 0 ? (
+        <div className="px-5 py-5 text-center text-gray-400">
+          <Share2 className="h-6 w-6 mx-auto mb-1.5 opacity-30" aria-hidden="true" />
+          <p className="text-xs">No active share links. Create one to share progress with your SLP.</p>
+        </div>
+      ) : (
+        <div className="divide-y divide-gray-50">
+          {activeLinks.map((link: any) => {
+            const url = `${window.location.origin}/tools/speech-progress-tracker/share/${link.token}`;
+            const expires = link.expiresAt ? new Date(link.expiresAt) : null;
+            const isCopied = copied === link.token;
+            return (
+              <div key={link.id} className="px-5 py-3 flex items-start gap-3">
+                <LinkIcon className="h-3.5 w-3.5 mt-1 flex-shrink-0 text-gray-400" aria-hidden="true" />
+                <div className="flex-1 min-w-0">
+                  <div className="text-xs font-medium text-gray-700 truncate">{link.label}</div>
+                  <div className="text-xs text-gray-400 mt-0.5 truncate">{url}</div>
+                  {expires && (
+                    <div className="text-xs text-gray-400 mt-0.5">
+                      Expires {expires.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}
+                    </div>
+                  )}
+                </div>
+                <div className="flex items-center gap-1.5 flex-shrink-0">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => copyLink(link.token)}
+                    className="text-xs min-h-[32px] h-8 flex items-center gap-1"
+                    aria-label={`Copy share link: ${link.label}`}
+                  >
+                    {isCopied ? (
+                      <><Check className="h-3 w-3 text-green-600" aria-hidden="true" /> Copied</>
+                    ) : (
+                      <><Copy className="h-3 w-3" aria-hidden="true" /> Copy</>
+                    )}
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => revokeLink.mutate({ linkId: link.id })}
+                    disabled={revokeLink.isPending}
+                    className="text-xs min-h-[32px] h-8 text-red-500 hover:text-red-600 hover:border-red-300 px-2"
+                    aria-label={`Revoke share link: ${link.label}`}
+                  >
+                    <Trash2 className="h-3 w-3" aria-hidden="true" />
+                  </Button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function SpeechTrackerPersonHub() {
   const { personId } = useParams<{ personId: string }>();
   const id = parseInt(personId ?? "0", 10);
@@ -542,6 +696,9 @@ export default function SpeechTrackerPersonHub() {
 
           {/* Caregiver access panel — primary caregivers only */}
           {isPrimary && <CaregiverAccessPanel personId={id} />}
+
+          {/* Share links management — primary caregivers only */}
+          {isPrimary && <ShareLinksPanel personId={id} />}
 
           {/* Directory links — SLP & AAC */}
           <div className="mt-6 rounded-xl border border-teal-100 p-5" style={{ backgroundColor: "oklch(0.97 0.02 192)" }}>
