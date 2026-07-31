@@ -132,7 +132,7 @@ function CascadingNav({
   // Which state list to show
   const stateList: string[] | null = flatStates ?? countryStates;
 
-  const REGION_TABS: RegionKey[] = ["all","usa","canada","uk","europe","africa","south-america","middle-east","asia-pacific"];
+  const REGION_TABS: RegionKey[] = ["all","usa","canada","uk","europe","africa","south-america","central-america","caribbean","middle-east","asia-pacific"];
 
   return (
     <div className="bg-white border-b border-gray-100 sticky top-0 z-30 shadow-sm">
@@ -273,7 +273,7 @@ function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): nu
 
 const DirectoryMap = lazy(() => import("@/components/DirectoryMap"));
 
-type RegionKey = "all" | "usa" | "canada" | "uk" | "europe" | "africa" | "south-america" | "middle-east" | "asia-pacific";
+type RegionKey = "all" | "usa" | "canada" | "uk" | "europe" | "africa" | "south-america" | "middle-east" | "asia-pacific" | "central-america" | "caribbean";
 
 // Format a distance in km to a human-readable string (miles for US/UK, km for CA/EU)
 function formatDistance(km: number, region: string): string {
@@ -409,7 +409,7 @@ export default function DirectoryPage() {
   // state= (US) or province= (CA) from map click; resolve abbreviations to full names
   const urlStateRaw = params.get("state") ?? params.get("province") ?? "";
 
-  const VALID_REGIONS: RegionKey[] = ["all","usa","canada","uk","europe","africa","south-america","middle-east","asia-pacific"];
+  const VALID_REGIONS: RegionKey[] = ["all","usa","canada","uk","europe","africa","south-america","middle-east","asia-pacific","central-america","caribbean"];
 
   const resolvedInitialRegion: RegionKey = urlRegion && VALID_REGIONS.includes(urlRegion) ? urlRegion : "all";
   const resolvedInitialState = urlStateRaw

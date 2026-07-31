@@ -15,7 +15,8 @@ import { LOCATION_HIERARCHY } from "@/data/locationHierarchy";
 
 const REGIONS: Region[] = [
   "all", "usa", "canada", "uk", "europe",
-  "africa", "south-america", "middle-east", "asia-pacific",
+  "africa", "south-america", "central-america", "caribbean",
+  "middle-east", "asia-pacific",
 ];
 
 type Step = "region" | "level2" | "level3";

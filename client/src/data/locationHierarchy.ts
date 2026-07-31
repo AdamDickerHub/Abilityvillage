@@ -275,6 +275,46 @@ export const ASIA_PACIFIC: LocationHierarchy = {
   ],
 };
 
+// ─── CENTRAL AMERICA — Countries ─────────────────────────────────────────────
+export const CENTRAL_AMERICA: LocationHierarchy = {
+  region: "central-america",
+  level2Label: "Country",
+  level2: [
+    { value: "BZ", label: "Belize", flag: "🇧🇿" },
+    { value: "CR", label: "Costa Rica", flag: "🇨🇷" },
+    { value: "SV", label: "El Salvador", flag: "🇸🇻" },
+    { value: "GT", label: "Guatemala", flag: "🇬🇹" },
+    { value: "HN", label: "Honduras", flag: "🇭🇳" },
+    { value: "MX", label: "Mexico", flag: "🇲🇽" },
+    { value: "NI", label: "Nicaragua", flag: "🇳🇮" },
+    { value: "PA", label: "Panama", flag: "🇵🇦" },
+  ],
+};
+
+// ─── CARIBBEAN — Countries ────────────────────────────────────────────────────
+export const CARIBBEAN: LocationHierarchy = {
+  region: "caribbean",
+  level2Label: "Country",
+  level2: [
+    { value: "AG", label: "Antigua and Barbuda", flag: "🇦🇬" },
+    { value: "BS", label: "Bahamas", flag: "🇧🇸" },
+    { value: "BB", label: "Barbados", flag: "🇧🇧" },
+    { value: "CU", label: "Cuba", flag: "🇨🇺" },
+    { value: "DM", label: "Dominica", flag: "🇩🇲" },
+    { value: "DO", label: "Dominican Republic", flag: "🇩🇴" },
+    { value: "GD", label: "Grenada", flag: "🇬🇩" },
+    { value: "HT", label: "Haiti", flag: "🇭🇹" },
+    { value: "JM", label: "Jamaica", flag: "🇯🇲" },
+    { value: "KN", label: "Saint Kitts and Nevis", flag: "🇰🇳" },
+    { value: "LC", label: "Saint Lucia", flag: "🇱🇨" },
+    { value: "VC", label: "Saint Vincent and the Grenadines", flag: "🇻🇨" },
+    { value: "SR", label: "Suriname", flag: "🇸🇷" },
+    { value: "TT", label: "Trinidad and Tobago", flag: "🇹🇹" },
+    { value: "PR", label: "Puerto Rico (US)", flag: "🇵🇷" },
+    { value: "TC", label: "Turks and Caicos", flag: "🇹🇨" },
+  ],
+};
+
 // ─── Master lookup ────────────────────────────────────────────────────────────
 export const LOCATION_HIERARCHY: Record<string, LocationHierarchy> = {
   usa: USA,
@@ -283,6 +323,8 @@ export const LOCATION_HIERARCHY: Record<string, LocationHierarchy> = {
   europe: EUROPE,
   africa: AFRICA,
   "south-america": SOUTH_AMERICA,
+  "central-america": CENTRAL_AMERICA,
+  "caribbean": CARIBBEAN,
   "middle-east": MIDDLE_EAST,
   "asia-pacific": ASIA_PACIFIC,
 };

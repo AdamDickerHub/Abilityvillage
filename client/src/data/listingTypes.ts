@@ -7,7 +7,7 @@ export interface Listing {
   name: string;
   type?: string;
   category: string;
-  region: 'usa' | 'canada' | 'uk' | 'europe' | 'africa' | 'south-america' | 'middle-east' | 'asia-pacific';
+  region: 'usa' | 'canada' | 'uk' | 'europe' | 'africa' | 'south-america' | 'middle-east' | 'asia-pacific' | 'central-america' | 'caribbean';
   country: string;
   city: string;
   state: string;

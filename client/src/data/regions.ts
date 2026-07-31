@@ -656,3 +656,67 @@ export const MIDDLE_EAST_ISO_CODES = new Set(MIDDLE_EAST_COUNTRIES.map(c => c.co
 
 /** All Asia-Pacific ISO codes for geo-detection */
 export const ASIA_PACIFIC_ISO_CODES = new Set(ASIA_PACIFIC_COUNTRIES.map(c => c.code));
+
+// ─── CENTRAL AMERICA ─────────────────────────────────────────────────────────
+
+export const CENTRAL_AMERICA_COUNTRIES: CountryData[] = [
+  {
+    code: "BZ", name: "Belize", flag: "🇧🇿",
+    states: ["Belize","Cayo","Corozal","Orange Walk","Stann Creek","Toledo"]
+  },
+  {
+    code: "CR", name: "Costa Rica", flag: "🇨🇷",
+    states: ["San José","Alajuela","Cartago","Heredia","Guanacaste","Puntarenas","Limón"]
+  },
+  {
+    code: "SV", name: "El Salvador", flag: "🇸🇻",
+    states: ["Ahuachapán","Cabañas","Chalatenango","Cuscatlán","La Libertad","La Paz","La Unión","Morazán","San Miguel","San Salvador","San Vicente","Santa Ana","Sonsonate","Usulután"]
+  },
+  {
+    code: "GT", name: "Guatemala", flag: "🇬🇹",
+    states: ["Alta Verapaz","Baja Verapaz","Chimaltenango","Chiquimula","El Progreso","Escuintla","Guatemala","Huehuetenango","Izabal","Jalapa","Jutiapa","Petén","Quetzaltenango","Quiché","Retalhuleu","Sacatepéquez","San Marcos","Santa Rosa","Sololá","Suchitepéquez","Totonicapán","Zacapa"]
+  },
+  {
+    code: "HN", name: "Honduras", flag: "🇭🇳",
+    states: ["Atlántida","Choluteca","Colón","Comayagua","Copán","Cortés","El Paraíso","Francisco Morazán","Gracias a Dios","Intibucá","Islas de la Bahía","La Paz","Lempira","Ocotepeque","Olancho","Santa Bárbara","Valle","Yoro"]
+  },
+  {
+    code: "MX", name: "Mexico", flag: "🇲🇽",
+    states: ["Aguascalientes","Baja California","Baja California Sur","Campeche","Chiapas","Chihuahua","Ciudad de México","Coahuila","Colima","Durango","Guanajuato","Guerrero","Hidalgo","Jalisco","México","Michoacán","Morelos","Nayarit","Nuevo León","Oaxaca","Puebla","Querétaro","Quintana Roo","San Luis Potosí","Sinaloa","Sonora","Tabasco","Tamaulipas","Tlaxcala","Veracruz","Yucatán","Zacatecas"]
+  },
+  {
+    code: "NI", name: "Nicaragua", flag: "🇳🇮",
+    states: ["Boaco","Carazo","Chinandega","Chontales","Estelí","Granada","Jinotega","León","Madriz","Managua","Masaya","Matagalpa","Nueva Segovia","Río San Juan","Rivas","Atlántico Norte","Atlántico Sur"]
+  },
+  {
+    code: "PA", name: "Panama", flag: "🇵🇦",
+    states: ["Bocas del Toro","Chiriquí","Coclé","Colón","Darién","Herrera","Los Santos","Panamá","Panamá Oeste","Veraguas","Guna Yala","Emberá","Ngäbe-Buglé"]
+  },
+];
+
+/** All Central America ISO codes for geo-detection */
+export const CENTRAL_AMERICA_ISO_CODES = new Set(CENTRAL_AMERICA_COUNTRIES.map(c => c.code));
+
+// ─── CARIBBEAN ───────────────────────────────────────────────────────────────
+
+export const CARIBBEAN_COUNTRIES: CountryData[] = [
+  { code: "AG", name: "Antigua and Barbuda", flag: "🇦🇬", states: ["Saint George","Saint John","Saint Mary","Saint Paul","Saint Peter","Saint Philip","Barbuda","Redonda"] },
+  { code: "BS", name: "Bahamas", flag: "🇧🇸", states: ["New Providence","Grand Bahama","Abaco","Andros","Eleuthera","Exuma","Long Island","Cat Island","Rum Cay","San Salvador","Inagua","Mayaguana","Berry Islands","Bimini","Crooked Island"] },
+  { code: "BB", name: "Barbados", flag: "🇧🇧", states: ["Christ Church","Saint Andrew","Saint George","Saint James","Saint John","Saint Joseph","Saint Lucy","Saint Michael","Saint Peter","Saint Philip","Saint Thomas"] },
+  { code: "CU", name: "Cuba", flag: "🇨🇺", states: ["Pinar del Río","Artemisa","La Habana","Mayabeque","Matanzas","Cienfuegos","Villa Clara","Sancti Spíritus","Ciego de Ávila","Camagüey","Las Tunas","Holguín","Granma","Santiago de Cuba","Guantánamo","Isla de la Juventud"] },
+  { code: "DM", name: "Dominica", flag: "🇩🇲", states: ["Saint Andrew","Saint David","Saint George","Saint John","Saint Joseph","Saint Luke","Saint Mark","Saint Patrick","Saint Paul","Saint Peter"] },
+  { code: "DO", name: "Dominican Republic", flag: "🇩🇴", states: ["Azua","Bahoruco","Barahona","Dajabón","Distrito Nacional","Duarte","El Seibo","Elías Piña","Espaillat","Hato Mayor","Hermanas Mirabal","Independencia","La Altagracia","La Romana","La Vega","María Trinidad Sánchez","Monseñor Nouel","Monte Cristi","Monte Plata","Pedernales","Peravia","Puerto Plata","Samaná","San Cristóbal","San José de Ocoa","San Juan","San Pedro de Macorís","Sánchez Ramírez","Santiago","Santiago Rodríguez","Santo Domingo","Valverde"] },
+  { code: "GD", name: "Grenada", flag: "🇬🇩", states: ["Saint Andrew","Saint David","Saint George","Saint John","Saint Mark","Saint Patrick","Carriacou and Petite Martinique"] },
+  { code: "HT", name: "Haiti", flag: "🇭🇹", states: ["Artibonite","Centre","Grand'Anse","Nippes","Nord","Nord-Est","Nord-Ouest","Ouest","Sud","Sud-Est"] },
+  { code: "JM", name: "Jamaica", flag: "🇯🇲", states: ["Clarendon","Hanover","Kingston","Manchester","Portland","Saint Andrew","Saint Ann","Saint Catherine","Saint Elizabeth","Saint James","Saint Mary","Saint Thomas","Trelawny","Westmoreland"] },
+  { code: "KN", name: "Saint Kitts and Nevis", flag: "🇰🇳", states: ["Saint Anne Sandy Point","Saint George Basseterre","Saint George Gingerland","Saint James Windward","Saint John Capisterre","Saint John Figtree","Saint Mary Cayon","Saint Paul Capisterre","Saint Paul Charlestown","Saint Peter Basseterre","Saint Thomas Lowland","Saint Thomas Middle Island","Trinity Palmetto Point"] },
+  { code: "LC", name: "Saint Lucia", flag: "🇱🇨", states: ["Anse la Raye","Canaries","Castries","Choiseul","Dennery","Gros Islet","Laborie","Micoud","Soufrière","Vieux Fort"] },
+  { code: "VC", name: "Saint Vincent and the Grenadines", flag: "🇻🇨", states: ["Charlotte","Grenadines","Saint Andrew","Saint David","Saint George","Saint Patrick"] },
+  { code: "SR", name: "Suriname", flag: "🇸🇷", states: ["Brokopondo","Commewijne","Coronie","Marowijne","Nickerie","Para","Paramaribo","Saramacca","Sipaliwini","Wanica"] },
+  { code: "TT", name: "Trinidad and Tobago", flag: "🇹🇹", states: ["Arima","Chaguanas","Couva-Tabaquite-Talparo","Diego Martin","Mayaro","Penal-Debe","Point Fortin","Port of Spain","Princes Town","Rio Claro-Mayaro","San Fernando","San Juan-Laventille","Sangre Grande","Siparia","Tobago","Tunapuna-Piarco"] },
+  { code: "PR", name: "Puerto Rico (US)", flag: "🇵🇷", states: ["San Juan","Bayamón","Carolina","Ponce","Caguas","Guaynabo","Arecibo","Toa Baja","Mayagüez","Trujillo Alto"] },
+  { code: "TC", name: "Turks and Caicos", flag: "🇹🇨", states: ["Grand Turk","Providenciales","North Caicos","Middle Caicos","South Caicos","Salt Cay"] },
+];
+
+/** All Caribbean ISO codes for geo-detection */
+export const CARIBBEAN_ISO_CODES = new Set(CARIBBEAN_COUNTRIES.map(c => c.code));

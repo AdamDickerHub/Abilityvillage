@@ -350,7 +350,7 @@ export default function Header() {
                       <span className="text-xs font-bold uppercase tracking-wide text-gray-500">By Region</span>
                     </div>
                     <ul className="space-y-2">
-                      {[["🇺🇸 United States", "/directory?region=usa"], ["🇨🇦 Canada", "/directory?region=canada"], ["🇬🇧 United Kingdom", "/directory?region=uk"], ["🇪🇺 Europe", "/directory?region=europe"], ["🌍 Africa", "/directory?region=africa"], ["🌎 South America", "/directory?region=south-america"], ["🌙 Middle East", "/directory?region=middle-east"], ["🌏 Asia-Pacific", "/directory?region=asia-pacific"], ["All Regions", "/directory"]].map(([label, href]) => (
+                      {[["🇺🇸 United States", "/directory?region=usa"], ["🇨🇦 Canada", "/directory?region=canada"], ["🇬🇧 United Kingdom", "/directory?region=uk"], ["🇪🇺 Europe", "/directory?region=europe"], ["🌍 Africa", "/directory?region=africa"], ["🌎 South America", "/directory?region=south-america"], ["🌎 Central America", "/directory?region=central-america"], ["🏝️ Caribbean", "/directory?region=caribbean"], ["🌙 Middle East", "/directory?region=middle-east"], ["🌏 Asia-Pacific", "/directory?region=asia-pacific"], ["All Regions", "/directory"]].map(([label, href]) => (
                         <li key={label}><Link href={href} className="text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors">{label}</Link></li>
                       ))}
                     </ul>

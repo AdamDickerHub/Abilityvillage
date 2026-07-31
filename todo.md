@@ -540,3 +540,9 @@
 - [x] Add dismissible "Start Here" guide banner to Speech Tracker dashboard (6-step grid, persisted via localStorage)
 - [x] Add AI Sound Analysis section to SLP Shared View (aggregated from audio recordings)
 - [x] Fix getSharedView test mock to include audioRecordings query chain
+
+## Sprint: Central America & Caribbean Regions (Jul 2026)
+- [x] Add Central America region (8 countries: Belize, Costa Rica, El Salvador, Guatemala, Honduras, Mexico, Nicaragua, Panama) to listingTypes, listings, GeoContext, CountrySelector, Directory tabs, Header mega-menu, locationHierarchy
+- [x] Add Caribbean region (16 countries/territories: Jamaica, Trinidad & Tobago, Dominican Republic, Haiti, Barbados, Bahamas, Puerto Rico, Cuba, Grenada, Saint Lucia, Suriname, and more) to all region files
+- [x] Populate 42 real disability organizations for Central America and Caribbean in listingsChunk7.ts
+- [x] Auto geo-detection for Central America and Caribbean visitors via ISO code mapping

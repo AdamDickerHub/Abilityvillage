@@ -10,6 +10,7 @@ import { listingsChunk3 } from './listingsChunk3';
 import { listingsChunk4 } from './listingsChunk4';
 import { listingsChunk5 } from './listingsChunk5';
 import { listingsChunk6 } from './listingsChunk6';
+import { listingsChunk7 } from './listingsChunk7';
 import type { Listing } from './listingTypes';
 
 export const listings: Listing[] = [
@@ -19,6 +20,7 @@ export const listings: Listing[] = [
   ...listingsChunk4,
   ...listingsChunk5,
   ...listingsChunk6,
+  ...listingsChunk7,
 ];
 
 export const CATEGORIES = [
@@ -114,6 +116,18 @@ export const REGION_LABELS: Record<string, RegionInfo> = {
     description: '20+ countries incl. Australia & NZ',
     get count() { return _listings.filter(l => l.region === 'asia-pacific').length; },
   },
+  'central-america': {
+    flag: '🌎',
+    label: 'Central America',
+    description: 'Mexico, Costa Rica, Guatemala & more',
+    get count() { return _listings.filter(l => l.region === 'central-america').length; },
+  },
+  'caribbean': {
+    flag: '🏝️',
+    label: 'Caribbean',
+    description: 'Jamaica, Trinidad, Dominican Republic & more',
+    get count() { return _listings.filter(l => l.region === 'caribbean').length; },
+  },
 };
 
 export const REGION_COUNTS: Record<string, number> = {
@@ -125,4 +139,6 @@ export const REGION_COUNTS: Record<string, number> = {
   'south-america': _listings.filter(l => l.region === 'south-america').length,
   'middle-east': _listings.filter(l => l.region === 'middle-east').length,
   'asia-pacific': _listings.filter(l => l.region === 'asia-pacific').length,
+  'central-america': _listings.filter(l => l.region === 'central-america').length,
+  'caribbean': _listings.filter(l => l.region === 'caribbean').length,
 };
