@@ -1,0 +1,23 @@
+CREATE TABLE `org_suggestions` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`orgName` varchar(256) NOT NULL,
+	`category` varchar(128) NOT NULL,
+	`region` varchar(64) NOT NULL,
+	`country` varchar(128) NOT NULL,
+	`city` varchar(128) NOT NULL,
+	`state` varchar(128),
+	`phone` varchar(32),
+	`website` varchar(512),
+	`description` text NOT NULL,
+	`conditions` text,
+	`submitterName` varchar(256) NOT NULL,
+	`submitterEmail` varchar(320) NOT NULL,
+	`submitterRelationship` varchar(128),
+	`additionalNotes` text,
+	`status` enum('pending','approved','rejected') NOT NULL DEFAULT 'pending',
+	`adminNotes` text,
+	`reviewedAt` timestamp,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `org_suggestions_id` PRIMARY KEY(`id`)
+);

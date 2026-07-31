@@ -19,6 +19,39 @@ export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
 
 /**
+ * Organization suggestions submitted by users via the 'Submit an Organization' form.
+ * Admin reviews and may add approved entries to the static listings data.
+ */
+export const orgSuggestions = mysqlTable("org_suggestions", {
+  id: int("id").autoincrement().primaryKey(),
+  // Organization details
+  orgName: varchar("orgName", { length: 256 }).notNull(),
+  category: varchar("category", { length: 128 }).notNull(),
+  region: varchar("region", { length: 64 }).notNull(),
+  country: varchar("country", { length: 128 }).notNull(),
+  city: varchar("city", { length: 128 }).notNull(),
+  state: varchar("state", { length: 128 }),
+  phone: varchar("phone", { length: 32 }),
+  website: varchar("website", { length: 512 }),
+  description: text("description").notNull(),
+  conditions: text("conditions"),
+  // Submitter contact
+  submitterName: varchar("submitterName", { length: 256 }).notNull(),
+  submitterEmail: varchar("submitterEmail", { length: 320 }).notNull(),
+  submitterRelationship: varchar("submitterRelationship", { length: 128 }),
+  additionalNotes: text("additionalNotes"),
+  // Admin review
+  status: mysqlEnum("status", ["pending", "approved", "rejected"]).default("pending").notNull(),
+  adminNotes: text("adminNotes"),
+  reviewedAt: timestamp("reviewedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type OrgSuggestion = typeof orgSuggestions.$inferSelect;
+export type InsertOrgSuggestion = typeof orgSuggestions.$inferInsert;
+
+/**
  * Practice / professional listing submissions from the "List Your Practice" form.
  * Admin reviews and approves/rejects each submission.
  */

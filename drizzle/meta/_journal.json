@@ -71,6 +71,13 @@
       "when": 1785428045717,
       "tag": "0009_motionless_exodus",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "5",
+      "when": 1785504694107,
+      "tag": "0010_goofy_nightmare",
+      "breakpoints": true
     }
   ]
 }

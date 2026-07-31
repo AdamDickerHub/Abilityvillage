@@ -6,9 +6,10 @@ import { useState, useMemo, lazy, Suspense, useCallback, useEffect, useRef } fro
 import { Link, useSearch } from "wouter";
 import {
   Search, MapPin, Building2, Globe, Phone,
-  ExternalLink, Shield, ChevronRight, Filter, X, Map, List, Loader2, Navigation, Bookmark
+  ExternalLink, Shield, ChevronRight, Filter, X, Map, List, Loader2, Navigation, Bookmark, PlusCircle, CheckCircle2
 } from "lucide-react";
 import { listings, CATEGORIES, REGION_LABELS, type Listing } from "@/data/listings";
+import SubmitOrgModal from "@/components/SubmitOrgModal";
 import { useBookmarksContext } from "@/contexts/BookmarksContext";
 import { trpc } from "@/lib/trpc";
 import type { Region } from "@/contexts/GeoContext";
@@ -452,6 +453,8 @@ export default function DirectoryPage() {
 
   const [showFilters, setShowFilters] = useState(false);
   const [viewMode, setViewMode] = useState<"list" | "map">("list");
+  const [showSubmitModal, setShowSubmitModal] = useState(false);
+  const [submitSuccess, setSubmitSuccess] = useState(false);
   // User's resolved geolocation for distance sorting
   const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
   // Radius filter in km (null = no limit). Only active when userLocation is set.
@@ -608,8 +611,13 @@ export default function DirectoryPage() {
       />
 
       <div className="max-w-7xl mx-auto px-4 py-8">
-        {/* ── Enhanced Search Bar ── */}
-        <div className="mb-4">
+        {/* ── Prominent Search Bar ── */}
+        <div className="mb-6 bg-white rounded-2xl border border-gray-200 shadow-md p-4">
+          <div className="flex items-center gap-2 mb-3">
+            <Search className="h-5 w-5 text-teal-600" />
+            <h2 className="text-base font-bold text-gray-900">Search Organizations</h2>
+            <span className="ml-auto text-xs text-gray-400">{listings.length.toLocaleString()} listings across 100+ countries</span>
+          </div>
           <div className="flex gap-3">
             <div className="flex-1 relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
@@ -618,7 +626,7 @@ export default function DirectoryPage() {
                 value={searchInput}
                 onChange={e => handleSearchInput(e.target.value)}
                 placeholder="Search by name, condition, service, city, or country..."
-                className="w-full pl-10 pr-24 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white shadow-sm"
+                className="w-full pl-10 pr-24 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white"
               />
               <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-2">
                 {searchQuery && (
@@ -670,6 +678,17 @@ export default function DirectoryPage() {
               {activeCategory !== "all" && (
                 <span className="ml-1 px-1.5 py-0.5 rounded-full text-xs bg-teal-600 text-white">1</span>
               )}
+            </button>
+          </div>
+          {/* Submit org link */}
+          <div className="mt-3 pt-3 border-t border-gray-100 flex items-center justify-between">
+            <p className="text-xs text-gray-500">Can't find an organization? Help us grow the directory.</p>
+            <button
+              onClick={() => setShowSubmitModal(true)}
+              className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-orange-50 text-orange-700 border border-orange-200 hover:bg-orange-100 transition-colors"
+            >
+              <PlusCircle className="h-3.5 w-3.5" />
+              Submit an Organization
             </button>
           </div>
         </div>
@@ -898,15 +917,22 @@ export default function DirectoryPage() {
           <p className="text-gray-600 text-sm mb-5 max-w-md mx-auto">
             We welcome verified disability support organizations and professionals from all regions worldwide to join the Special Needs Directory.
           </p>
-          <a
-            href="/contact"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-white font-semibold text-sm transition-all hover:opacity-90"
+          <button
+            onClick={() => setShowSubmitModal(true)}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-white font-semibold text-sm transition-all hover:opacity-90 hover:-translate-y-0.5"
             style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
           >
-            Submit Your Listing <ChevronRight className="h-4 w-4" />
-          </a>
+            <PlusCircle className="h-4 w-4" /> Submit Your Organization
+          </button>
         </div>
       </div>
+
+      {/* Submit Organization Modal */}
+      <SubmitOrgModal
+        open={showSubmitModal}
+        onClose={() => setShowSubmitModal(false)}
+        defaultRegion={activeRegion !== "all" ? activeRegion : undefined}
+      />
     </PageLayout>
   );
 }

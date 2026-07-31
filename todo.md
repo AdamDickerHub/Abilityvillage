@@ -546,3 +546,15 @@
 - [x] Add Caribbean region (16 countries/territories: Jamaica, Trinidad & Tobago, Dominican Republic, Haiti, Barbados, Bahamas, Puerto Rico, Cuba, Grenada, Saint Lucia, Suriname, and more) to all region files
 - [x] Populate 42 real disability organizations for Central America and Caribbean in listingsChunk7.ts
 - [x] Auto geo-detection for Central America and Caribbean visitors via ISO code mapping
+
+## Sprint: Directory Search, Map Tooltips, Submit Org Form (Jul 2026)
+
+- [x] Enhance directory search bar with prominent card layout, result count badge, and Submit Org link
+- [x] Update WorldMap tooltips to show per-country organization counts
+- [x] Add Central America and Caribbean color coding to WorldMap legend and tooltips
+- [x] Create orgSuggestions table in Drizzle schema and apply migration
+- [x] Create directoryRouter with submitOrgSuggestion (public) and listOrgSuggestions (protected) procedures
+- [x] Wire directoryRouter into appRouter
+- [x] Build SubmitOrgModal component with full form validation (org details + submitter contact)
+- [x] Add Submit Organization button inside search card and at bottom CTA
+- [x] Modal pre-fills region from active directory tab
