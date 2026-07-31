@@ -558,3 +558,21 @@
 - [x] Build SubmitOrgModal component with full form validation (org details + submitter contact)
 - [x] Add Submit Organization button inside search card and at bottom CTA
 - [x] Modal pre-fills region from active directory tab
+
+## Sprint: Comprehensive Veterans Section (Jul 2026)
+
+- [ ] Create PTSD condition detail page at /conditions/ptsd
+- [ ] Create Separation Anxiety condition detail page at /conditions/separation-anxiety
+- [ ] Add PTSD and Separation Anxiety to conditions data (conditionsList.ts or equivalent)
+- [ ] Rebuild Veterans page with comprehensive sections:
+  - [ ] Suicide prevention section with Veterans Crisis Line (988 Press 1), chat, text, international lines
+  - [ ] Top 50 veteran crisis issues accordion
+  - [ ] Mental health resources (PTSD, depression, TBI, MST, substance abuse)
+  - [ ] Homeless solutions (HUD-VASH, SSVF, GPD, Stand Down events, emergency shelters)
+  - [ ] Transportation resources (DAV Transport, VA travel pay, Uber Health, Lyft, local programs)
+  - [ ] Benefits & compensation (VA disability, education, healthcare enrollment)
+  - [ ] Legal aid resources (VSOs, legal clinics, discharge upgrades)
+  - [ ] Caregiver & family support
+  - [ ] Organizations directory (USA, Canada, UK, Australia)
+- [ ] Link PTSD and Separation Anxiety condition pages from Veterans page
+- [ ] Add Veterans page link to Header navigation

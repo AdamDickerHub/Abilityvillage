@@ -994,43 +994,63 @@ export const conditions: Condition[] = [
     slug: "ptsd",
     name: "PTSD (Post-Traumatic Stress Disorder)",
     category: "mental-health",
-    prevalence: "3.9% lifetime prevalence globally",
+    prevalence: "~20% of veterans from recent conflicts; 3.9% lifetime prevalence globally",
     icdCode: "F43.1",
-    alsoKnownAs: ["Post-Traumatic Stress Disorder", "Shell Shock (historical)", "Combat Stress"],
-    overview: "PTSD is a mental health condition triggered by experiencing or witnessing a traumatic event. It can develop after natural disasters, accidents, war, assault, or other traumatic experiences. PTSD is characterized by intrusive memories, avoidance, negative changes in thinking and mood, and heightened reactivity. Effective treatments are available.",
+    alsoKnownAs: ["Post-Traumatic Stress Disorder", "Shell Shock (historical)", "Combat Stress", "Combat PTSD", "Military PTSD"],
+    overview: "PTSD is a mental health condition triggered by experiencing or witnessing a traumatic event. It is especially prevalent among military veterans — approximately 20% of veterans who served in Operations Iraqi Freedom and Enduring Freedom develop PTSD. It can also develop after natural disasters, accidents, assault, or other traumatic experiences. PTSD is characterized by four clusters of symptoms: intrusive memories, avoidance, negative changes in thinking and mood, and heightened reactivity (hyperarousal). With proper treatment, many people with PTSD experience significant improvement. Veterans with PTSD can receive specialized care through the VA's National Center for PTSD and Vet Centers nationwide. If you are a veteran in crisis, call or text 988 and press 1 to reach the Veterans Crisis Line.",
     symptoms: [
-      "Flashbacks and intrusive memories",
-      "Nightmares",
-      "Severe emotional distress or physical reactions to reminders",
-      "Avoidance of trauma reminders",
-      "Negative thoughts about self and world",
-      "Emotional numbness",
-      "Hypervigilance",
-      "Exaggerated startle response"
+      "Flashbacks — reliving the traumatic event as if it is happening again",
+      "Nightmares and disturbing dreams related to the trauma",
+      "Severe emotional distress or physical reactions to reminders of the trauma",
+      "Intrusive, unwanted memories of the traumatic event",
+      "Avoidance of places, people, activities, or thoughts that trigger memories",
+      "Negative beliefs about oneself, others, or the world ('I am bad', 'The world is dangerous')",
+      "Persistent negative emotions — fear, horror, anger, guilt, or shame",
+      "Emotional numbness or feeling detached from others",
+      "Loss of interest in activities once enjoyed",
+      "Hypervigilance — constantly feeling on guard or 'on edge'",
+      "Exaggerated startle response to loud sounds or sudden movements",
+      "Difficulty concentrating or sleeping",
+      "Irritability, angry outbursts, or aggressive behavior",
+      "Self-destructive behavior (reckless driving, substance use)",
+      "Dissociation — feeling detached from one's own mind or body"
     ],
     diagnosis: [
-      "Clinical interview using DSM-5 criteria",
-      "PCL-5 (PTSD Checklist)",
-      "Trauma history assessment",
-      "Rule out other conditions",
-      "Functional impairment assessment"
+      "Clinical interview using DSM-5 criteria (4+ weeks of symptoms causing significant distress)",
+      "PCL-5 (PTSD Checklist for DSM-5) — 20-item self-report measure",
+      "CAPS-5 (Clinician-Administered PTSD Scale) — gold standard structured interview",
+      "Trauma history assessment and timeline",
+      "Rule out TBI, depression, substance use disorder, and other conditions",
+      "Functional impairment assessment (work, relationships, daily life)",
+      "VA Compensation and Pension (C&P) exam for disability rating"
     ],
     treatments: [
-      "Trauma-Focused CBT (TF-CBT)",
+      "Cognitive Processing Therapy (CPT) — VA's primary recommended treatment",
+      "Prolonged Exposure (PE) therapy — confronting trauma memories in a safe setting",
       "EMDR (Eye Movement Desensitization and Reprocessing)",
-      "Prolonged Exposure (PE) therapy",
-      "Cognitive Processing Therapy (CPT)",
-      "SSRI/SNRI medications",
-      "Prazosin for nightmares",
-      "Group therapy",
-      "Animal-assisted therapy"
+      "Trauma-Focused CBT (TF-CBT)",
+      "SSRI medications — sertraline (Zoloft) and paroxetine (Paxil) are FDA-approved for PTSD",
+      "SNRI medications — venlafaxine (Effexor) is also effective",
+      "Prazosin — reduces trauma-related nightmares",
+      "VA residential PTSD treatment programs (2–16 weeks)",
+      "Vet Center counseling — free, community-based readjustment counseling",
+      "Group therapy with fellow veterans",
+      "Animal-assisted therapy and service dogs",
+      "Mindfulness-Based Stress Reduction (MBSR)",
+      "Stellate ganglion block (SGB) — emerging treatment for hyperarousal symptoms"
     ],
     resources: [
-      { name: "National Center for PTSD", url: "https://www.ptsd.va.gov", region: "USA" },
-      { name: "CAMH", url: "https://www.camh.ca", region: "Canada" },
-      { name: "PTSD UK", url: "https://www.ptsduk.org", region: "UK" }
+      { name: "National Center for PTSD (VA)", url: "https://www.ptsd.va.gov", region: "USA" },
+      { name: "Veterans Crisis Line — Call 988, Press 1", url: "https://www.veteranscrisisline.net", region: "USA" },
+      { name: "Vet Centers (VA readjustment counseling)", url: "https://www.va.gov/find-locations/?facilityType=vet_center", region: "USA" },
+      { name: "Wounded Warrior Project — Warrior Care Network", url: "https://www.woundedwarriorproject.org/programs/warrior-care-network", region: "USA" },
+      { name: "PTSD Coach App (free VA app)", url: "https://www.ptsd.va.gov/appvid/mobile/ptsdcoach_app.asp", region: "USA" },
+      { name: "CAMH — PTSD Resources", url: "https://www.camh.ca", region: "Canada" },
+      { name: "Veterans Affairs Canada — PTSD", url: "https://www.veterans.gc.ca/en/health-and-wellness/mental-health/post-traumatic-stress-disorder", region: "Canada" },
+      { name: "PTSD UK", url: "https://www.ptsduk.org", region: "UK" },
+      { name: "Open Arms (Australian veterans mental health)", url: "https://www.openarms.gov.au", region: "Australia" }
     ],
-    relatedConditions: ["anxiety-disorders", "depression", "substance-use-disorder", "traumatic-brain-injury"]
+    relatedConditions: ["anxiety-disorders", "depression", "substance-use-disorder", "traumatic-brain-injury", "separation-anxiety"]
   },
   {
     slug: "sensory-processing-disorder",
@@ -3320,6 +3340,65 @@ export const conditions: Condition[] = [
     treatments: ["Medication review and optimization", "Dose reduction", "Medication switching", "Gradual tapering protocols", "Non-pharmacological alternatives", "Monitoring and follow-up", "Patient education", "Shared decision-making"],
     resources: [{ name: "Institute for Safe Medication Practices", url: "https://www.ismp.org", region: "USA" }, { name: "MIND UK (medication and mental health)", url: "https://www.mind.org.uk", region: "UK" }],
     relatedConditions: ["depression", "anxiety-disorders", "bipolar-disorder", "schizophrenia"]
+  }
+,
+  {
+    slug: "separation-anxiety",
+    name: "Separation Anxiety Disorder",
+    category: "mental-health",
+    prevalence: "4–5% of children; 0.9–1.9% of adults; elevated in veterans transitioning from service",
+    icdCode: "F93.0",
+    alsoKnownAs: ["SAD", "Separation Anxiety", "Attachment Anxiety", "Transition Anxiety"],
+    overview: "Separation Anxiety Disorder (SAD) is a mental health condition characterized by excessive fear or anxiety about separation from attachment figures or home. While commonly associated with children, it affects adults too — and is particularly relevant to veterans and military families. Service members and veterans may experience separation anxiety during deployment, homecoming transitions, or after leaving the structured military environment. The loss of unit cohesion, battle buddies, and military identity upon discharge can trigger profound separation distress. For military families, repeated separations during deployments can cause significant anxiety in both children and spouses. SAD is highly treatable with therapy and, when appropriate, medication.",
+    symptoms: [
+      "Excessive distress when separated from home or attachment figures",
+      "Persistent worry about losing or harm coming to loved ones",
+      "Reluctance or refusal to go out or be alone due to fear of separation",
+      "Nightmares involving themes of separation",
+      "Physical complaints (headaches, stomachaches, nausea) when separation is anticipated",
+      "Difficulty sleeping away from home or without attachment figure nearby",
+      "Clinging behavior or constant need for reassurance",
+      "Panic attacks when separated or anticipating separation",
+      "In veterans: difficulty adjusting to civilian life without military unit structure",
+      "In veterans: grief over loss of military identity and camaraderie",
+      "In military children: school refusal, regression, sleep problems during parental deployment",
+      "In military spouses: chronic anxiety, hypervigilance, and isolation during deployment"
+    ],
+    diagnosis: [
+      "Clinical interview using DSM-5 criteria (symptoms present for 4+ weeks in adults)",
+      "Separation Anxiety Symptom Inventory (SASI)",
+      "Child Separation Anxiety Scale (CSAS) for children",
+      "Adult Separation Anxiety Questionnaire (ASA-27)",
+      "Rule out generalized anxiety disorder, PTSD, agoraphobia, and adjustment disorder",
+      "Assessment of military service history and transition stressors in veterans",
+      "Functional impairment assessment across work, school, and relationships"
+    ],
+    treatments: [
+      "Cognitive Behavioral Therapy (CBT) — primary evidence-based treatment",
+      "Exposure and Response Prevention (ERP) — gradual exposure to separation",
+      "Acceptance and Commitment Therapy (ACT)",
+      "Family therapy — especially important for military families",
+      "SSRI medications (sertraline, fluoxetine) — effective for adults with SAD",
+      "Vet Center counseling for veterans adjusting to civilian life",
+      "Military OneSource — free counseling for service members and families",
+      "VA Caregiver Support Program for families of veterans",
+      "Military Family Life Counselors (MFLCs) — free, confidential counseling on installations",
+      "Peer support groups with other veterans navigating transition",
+      "School-based support for military children during deployments",
+      "Mindfulness and relaxation techniques"
+    ],
+    resources: [
+      { name: "Veterans Crisis Line — Call 988, Press 1", url: "https://www.veteranscrisisline.net", region: "USA" },
+      { name: "Military OneSource — Free Counseling", url: "https://www.militaryonesource.mil", region: "USA" },
+      { name: "VA Caregiver Support Program", url: "https://www.caregiver.va.gov", region: "USA" },
+      { name: "Vet Centers (VA readjustment counseling)", url: "https://www.va.gov/find-locations/?facilityType=vet_center", region: "USA" },
+      { name: "Military Family Advisory Network", url: "https://militaryfamilyadvisorynetwork.org", region: "USA" },
+      { name: "CAMH — Anxiety Disorders", url: "https://www.camh.ca/en/health-info/mental-illness-and-addiction-index/anxiety-disorders", region: "Canada" },
+      { name: "Veterans Affairs Canada — Mental Health", url: "https://www.veterans.gc.ca/en/health-and-wellness/mental-health", region: "Canada" },
+      { name: "PTSD UK (covers all trauma-related anxiety)", url: "https://www.ptsduk.org", region: "UK" },
+      { name: "Open Arms — Australian Veterans & Families", url: "https://www.openarms.gov.au", region: "Australia" }
+    ],
+    relatedConditions: ["ptsd", "anxiety-disorders", "depression", "adjustment-disorder", "reactive-attachment-disorder"]
   }
 ];
 
