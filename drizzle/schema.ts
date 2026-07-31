@@ -827,3 +827,44 @@ export const speechAudioRecordings = mysqlTable("speech_audio_recordings", {
 
 export type SpeechAudioRecording = typeof speechAudioRecordings.$inferSelect;
 export type InsertSpeechAudioRecording = typeof speechAudioRecordings.$inferInsert;
+
+/**
+ * Database-backed directory listings imported from specialneeds.help.
+ * Stores all 39,000+ organizations and professionals for scalable search.
+ * The static listingsChunk*.ts files remain for featured/curated entries.
+ */
+export const directoryListings = mysqlTable("directory_listings", {
+  id: int("id").autoincrement().primaryKey(),
+  // Source tracking
+  sourceId: varchar("sourceId", { length: 64 }),
+  sourceType: mysqlEnum("sourceType", ["organization", "professional"]).notNull(),
+  // Core fields
+  name: varchar("name", { length: 512 }).notNull(),
+  type: varchar("type", { length: 128 }),
+  category: varchar("category", { length: 256 }),
+  region: varchar("region", { length: 64 }).notNull().default("usa"),
+  country: varchar("country", { length: 128 }).default("United States"),
+  stateCode: varchar("stateCode", { length: 8 }),
+  city: varchar("city", { length: 256 }),
+  address: varchar("address", { length: 512 }),
+  zipCode: varchar("zipCode", { length: 16 }),
+  phone: varchar("phone", { length: 64 }),
+  email: varchar("email", { length: 320 }),
+  website: varchar("website", { length: 1024 }),
+  description: text("description"),
+  // JSON arrays stored as text
+  services: text("services"),       // JSON string array
+  ageGroups: text("ageGroups"),     // JSON string array
+  conditions: text("conditions"),   // JSON string array
+  // Geo
+  lat: varchar("lat", { length: 32 }),
+  lng: varchar("lng", { length: 32 }),
+  // Meta
+  rating: varchar("rating", { length: 8 }),
+  verified: boolean("verified").default(false).notNull(),
+  featured: boolean("featured").default(false).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type DirectoryListing = typeof directoryListings.$inferSelect;
+export type InsertDirectoryListing = typeof directoryListings.$inferInsert;

@@ -576,3 +576,21 @@
   - [ ] Organizations directory (USA, Canada, UK, Australia)
 - [ ] Link PTSD and Separation Anxiety condition pages from Veterans page
 - [ ] Add Veterans page link to Header navigation
+
+## Sprint: DB-Backed Directory Import (Jul 2026)
+
+- [ ] Add directory_listings table to Drizzle schema (id, sourceId, sourceType, name, type, category, region, country, stateCode, city, address, zipCode, phone, email, website, description, services, ageGroups, conditions, lat, lng, rating, verified, featured, createdAt)
+- [ ] Run DB migration: pnpm db:push
+- [ ] Write import script to load all 10,534 state_organizations and 28,971 state_professionals from Supabase into MySQL directory_listings table
+- [ ] Build tRPC directory.search procedure: keyword search (name/description/city), region filter, state filter, category filter, type filter, pagination (limit/offset), total count
+- [ ] Update Directory page to use DB-backed search with pagination (load more / infinite scroll)
+- [ ] Keep existing static featured listings pinned at top of results
+- [ ] Update REGION_COUNTS in listings.ts to reflect new totals
+
+## Sprint: DB-Backed Directory Import (Jul 2026)
+- [x] Create directory_listings table in MySQL database
+- [x] Import 39,504 records (28,971 professionals + 10,533 organizations) from specialneeds.help Supabase
+- [x] Build tRPC directory.search procedure with keyword, region, state, category, type filters and pagination
+- [x] Add tRPC directory.getListing and directory.getRegionCounts procedures
+- [x] Update Directory page to show DB-backed "Full Directory" section with 20-per-page pagination
+- [x] DB results respect all active filters (region, state, category, keyword search)

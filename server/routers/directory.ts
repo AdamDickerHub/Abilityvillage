@@ -1,15 +1,17 @@
 /**
- * Directory router — handles public organization suggestion submissions
- * and admin review of those submissions.
+ * Directory router — handles:
+ *  1. DB-backed listing search (39,000+ records from specialneeds.help)
+ *  2. Public organization suggestion submissions
+ *  3. Admin review of suggestions
  */
 import { z } from "zod";
+import { sql } from "drizzle-orm";
 import { publicProcedure, protectedProcedure, router } from "../_core/trpc";
 import { getDb } from "../db";
 import { orgSuggestions } from "../../drizzle/schema";
 import { eq, desc } from "drizzle-orm";
 
 const submitOrgSchema = z.object({
-  // Organization details
   orgName: z.string().min(2).max(256),
   category: z.string().min(1).max(128),
   region: z.string().min(1).max(64),
@@ -20,15 +22,161 @@ const submitOrgSchema = z.object({
   website: z.string().url().max(512).optional().or(z.literal("")),
   description: z.string().min(10).max(2000),
   conditions: z.string().max(1000).optional(),
-  // Submitter contact
   submitterName: z.string().min(2).max(256),
   submitterEmail: z.string().email().max(320),
   submitterRelationship: z.string().max(128).optional(),
   additionalNotes: z.string().max(1000).optional(),
 });
 
+function safeParseJson(val: string | null | undefined, fallback: unknown) {
+  if (!val) return fallback;
+  try { return JSON.parse(val); } catch { return fallback; }
+}
+
 export const directoryRouter = router({
-  /** Public: anyone can submit an organization suggestion */
+  /**
+   * Search the DB-backed directory of 39,000+ organizations and professionals.
+   * Supports keyword search, region/state/category/type filters, and pagination.
+   */
+  search: publicProcedure
+    .input(z.object({
+      query: z.string().max(200).optional(),
+      region: z.string().max(64).optional(),
+      state: z.string().max(8).optional(),
+      category: z.string().max(128).optional(),
+      type: z.enum(["Organization", "Professional", "all"]).default("all"),
+      limit: z.number().min(1).max(50).default(20),
+      offset: z.number().min(0).default(0),
+    }))
+    .query(async ({ input }) => {
+      const db = await getDb();
+      if (!db) return { results: [], total: 0 };
+
+      const { query, region, state, category, type, limit, offset } = input;
+      const q = query?.trim() ? `%${query.trim()}%` : null;
+      const likeQ = q ?? "%";
+
+      // Build the WHERE conditions using sql template
+      const hasQuery = !!q;
+      const hasRegion = !!(region && region !== "all");
+      const hasState = !!(state?.trim());
+      const hasCategory = !!(category?.trim() && category !== "all");
+      const hasType = type !== "all";
+
+      // Compose WHERE clause pieces
+      const whereParts: ReturnType<typeof sql>[] = [];
+      if (hasQuery) {
+        whereParts.push(sql`(name LIKE ${likeQ} OR description LIKE ${likeQ} OR city LIKE ${likeQ} OR address LIKE ${likeQ})`);
+      }
+      if (hasRegion) {
+        whereParts.push(sql`region = ${region}`);
+      }
+      if (hasState) {
+        whereParts.push(sql`state = ${state!.toUpperCase()}`);
+      }
+      if (hasCategory) {
+        whereParts.push(sql`category LIKE ${`%${category}%`}`);
+      }
+      if (hasType) {
+        whereParts.push(sql`type = ${type}`);
+      }
+
+      const whereClause = whereParts.length > 0
+        ? sql`WHERE ${sql.join(whereParts, sql` AND `)}`
+        : sql``;
+
+      // Get total count
+      const countResult = await db.execute(
+        sql`SELECT COUNT(*) as cnt FROM directory_listings ${whereClause}`
+      ) as any;
+      const total = Number(countResult[0]?.[0]?.cnt ?? countResult[0]?.cnt ?? 0);
+
+      // Get paginated results
+      const rowsResult = await db.execute(
+        sql`SELECT id, sourceId, name, type, category, region, country, state, city, 
+                   address, phone, website, description, services, conditions, 
+                   specialties, insurance, languages, rating, reviews, verified, featured
+            FROM directory_listings 
+            ${whereClause}
+            ORDER BY featured DESC, verified DESC, rating DESC, name ASC
+            LIMIT ${limit} OFFSET ${offset}`
+      ) as any;
+
+      const rawRows = Array.isArray(rowsResult[0]) ? rowsResult[0] : rowsResult;
+
+      const results = rawRows.map((row: any) => ({
+        id: row.id,
+        sourceId: row.sourceId,
+        name: row.name,
+        type: row.type,
+        category: row.category,
+        region: row.region,
+        country: row.country,
+        state: row.state,
+        city: row.city,
+        address: row.address,
+        phone: row.phone,
+        website: row.website,
+        description: row.description,
+        services: safeParseJson(row.services, []),
+        conditions: safeParseJson(row.conditions, []),
+        specialties: safeParseJson(row.specialties, []),
+        insurance: safeParseJson(row.insurance, []),
+        languages: safeParseJson(row.languages, []),
+        rating: row.rating ? parseFloat(row.rating) : null,
+        reviews: row.reviews ?? 0,
+        verified: Boolean(row.verified),
+        featured: Boolean(row.featured),
+      }));
+
+      return { results, total };
+    }),
+
+  /** Get a single listing by ID */
+  getListing: publicProcedure
+    .input(z.object({ id: z.number() }))
+    .query(async ({ input }) => {
+      const db = await getDb();
+      if (!db) return null;
+
+      const result = await db.execute(
+        sql`SELECT * FROM directory_listings WHERE id = ${input.id} LIMIT 1`
+      ) as any;
+      const rows = Array.isArray(result[0]) ? result[0] : result;
+      if (!rows[0]) return null;
+      const row = rows[0];
+      return {
+        ...row,
+        services: safeParseJson(row.services, []),
+        conditions: safeParseJson(row.conditions, []),
+        specialties: safeParseJson(row.specialties, []),
+        insurance: safeParseJson(row.insurance, []),
+        languages: safeParseJson(row.languages, []),
+        verified: Boolean(row.verified),
+        featured: Boolean(row.featured),
+        rating: row.rating ? parseFloat(row.rating) : null,
+      };
+    }),
+
+  /** Get counts per region for the directory stats */
+  getRegionCounts: publicProcedure
+    .query(async () => {
+      const db = await getDb();
+      if (!db) return {};
+
+      const result = await db.execute(
+        sql`SELECT region, COUNT(*) as cnt FROM directory_listings GROUP BY region`
+      ) as any;
+      const rows = Array.isArray(result[0]) ? result[0] : result;
+
+      const counts: Record<string, number> = {};
+      for (const row of rows) {
+        counts[row.region] = Number(row.cnt);
+      }
+      return counts;
+    }),
+
+  /** Public: submit an organization suggestion */
   submitOrgSuggestion: publicProcedure
     .input(submitOrgSchema)
     .mutation(async ({ input }) => {

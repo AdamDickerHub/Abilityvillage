@@ -551,6 +551,37 @@ export default function DirectoryPage() {
     setVisibleCount(PAGE_SIZE);
   }
 
+  // ── DB-backed search (39,000+ records from specialneeds.help) ──
+  const [dbOffset, setDbOffset] = useState(0);
+  const DB_PAGE_SIZE = 20;
+  // Reset DB page when filters change
+  const dbFilterKey = useMemo(() => `${activeRegion}-${geoCountry}-${geoState}-${activeCategory}-${searchQuery}`, [activeRegion, geoCountry, geoState, activeCategory, searchQuery]);
+  const [lastDbFilterKey, setLastDbFilterKey] = useState(dbFilterKey);
+  if (dbFilterKey !== lastDbFilterKey) {
+    setLastDbFilterKey(dbFilterKey);
+    setDbOffset(0);
+  }
+  // Convert geoState full name back to 2-letter code for DB query
+  const dbStateCode = useMemo(() => {
+    if (!geoState) return undefined;
+    const usEntry = Object.entries(US_ABBR_TO_FULL).find(([, v]) => v === geoState);
+    if (usEntry) return usEntry[0];
+    const caEntry = Object.entries(CA_ABBR_TO_FULL).find(([, v]) => v === geoState);
+    if (caEntry) return caEntry[0];
+    if (geoState.length <= 3) return geoState.toUpperCase();
+    return undefined;
+  }, [geoState]);
+  const { data: dbData, isFetching: dbFetching } = trpc.directory.search.useQuery({
+    query: searchQuery || undefined,
+    region: activeRegion !== "all" ? activeRegion : undefined,
+    state: dbStateCode,
+    category: activeCategory !== "all" ? activeCategory : undefined,
+    limit: DB_PAGE_SIZE,
+    offset: dbOffset,
+  }, { keepPreviousData: true } as any);
+  const dbResults = dbData?.results ?? [];
+  const dbTotal = dbData?.total ?? 0;
+
   const featured = filtered.filter(l => l.featured);
   const rest = filtered.filter(l => !l.featured);
   const visibleFeatured = featured.slice(0, Math.min(visibleCount, featured.length));
@@ -888,6 +919,107 @@ export default function DirectoryPage() {
         {viewMode === "list" && !hasMore && filtered.length > PAGE_SIZE && (
           <div className="mt-6 text-center text-sm text-gray-400">
             All {filtered.length.toLocaleString()} listings shown
+          </div>
+        )}
+
+        {/* ── DB-backed directory results (39,000+ from specialneeds.help) ── */}
+        {viewMode === "list" && (
+          <div className="mt-12">
+            <div className="flex items-center gap-3 mb-5">
+              <div className="h-1 w-10 rounded-full" style={{ backgroundColor: "oklch(0.48 0.12 192)" }} />
+              <h2 className="text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>
+                Full Directory
+              </h2>
+              <span className="text-xs px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-100 font-semibold">
+                {dbFetching ? "Loading..." : `${dbTotal.toLocaleString()} results`}
+              </span>
+            </div>
+            <p className="text-sm text-gray-500 mb-5">
+              Professionals and organizations from the specialneeds.help database — therapists, doctors, specialists, and support services.
+            </p>
+
+            {dbFetching && dbOffset === 0 ? (
+              <div className="flex items-center justify-center py-12">
+                <Loader2 className="h-8 w-8 animate-spin text-teal-600" />
+                <span className="ml-3 text-gray-500">Loading directory...</span>
+              </div>
+            ) : dbResults.length === 0 && !dbFetching ? (
+              <div className="text-center py-12 text-gray-400">
+                <Building2 className="h-12 w-12 mx-auto mb-3 opacity-30" />
+                <p>No results found in the full directory for your current filters.</p>
+              </div>
+            ) : (
+              <>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {dbResults.map((r: any) => (
+                    <div key={r.id} className="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all p-5 flex flex-col gap-3">
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <h3 className="font-bold text-gray-900 text-sm leading-snug line-clamp-2">{r.name}</h3>
+                          <p className="text-xs text-teal-700 font-semibold mt-0.5">{r.type ?? "Organization"}</p>
+                        </div>
+                        {r.verified && (
+                          <span className="flex-shrink-0 flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-full">
+                            <Shield className="h-3 w-3" /> Verified
+                          </span>
+                        )}
+                      </div>
+                      {r.description && (
+                        <p className="text-xs text-gray-600 line-clamp-2 leading-relaxed">{r.description}</p>
+                      )}
+                      <div className="flex flex-wrap gap-1.5 text-xs text-gray-500">
+                        {r.city && (
+                          <span className="flex items-center gap-1"><MapPin className="h-3 w-3" />{r.city}{r.state ? `, ${r.state}` : ""}</span>
+                        )}
+                        {r.category && (
+                          <span className="px-2 py-0.5 bg-gray-50 rounded-full border border-gray-100">{r.category}</span>
+                        )}
+                      </div>
+                      <div className="flex items-center gap-2 mt-auto pt-2 border-t border-gray-50">
+                        {r.phone && (
+                          <a href={`tel:${r.phone}`} className="flex items-center gap-1 text-xs text-gray-500 hover:text-teal-700 transition-colors">
+                            <Phone className="h-3 w-3" />{r.phone}
+                          </a>
+                        )}
+                        {r.website && (
+                          <a href={r.website.startsWith('http') ? r.website : `https://${r.website}`} target="_blank" rel="noopener noreferrer" className="ml-auto flex items-center gap-1 text-xs font-semibold text-teal-700 hover:text-teal-900 transition-colors">
+                            Visit <ExternalLink className="h-3 w-3" />
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* DB Pagination */}
+                <div className="mt-8 flex items-center justify-center gap-4">
+                  {dbOffset > 0 && (
+                    <button
+                      onClick={() => setDbOffset(o => Math.max(0, o - DB_PAGE_SIZE))}
+                      disabled={dbFetching}
+                      className="px-5 py-2.5 rounded-xl border border-gray-200 text-sm font-semibold text-gray-700 hover:border-teal-400 transition-all disabled:opacity-50"
+                    >
+                      ← Previous
+                    </button>
+                  )}
+                  <span className="text-sm text-gray-500">
+                    {dbFetching ? <Loader2 className="h-4 w-4 animate-spin inline" /> : (
+                      <>Showing <strong>{dbOffset + 1}–{Math.min(dbOffset + DB_PAGE_SIZE, dbTotal)}</strong> of <strong>{dbTotal.toLocaleString()}</strong></>
+                    )}
+                  </span>
+                  {dbOffset + DB_PAGE_SIZE < dbTotal && (
+                    <button
+                      onClick={() => setDbOffset(o => o + DB_PAGE_SIZE)}
+                      disabled={dbFetching}
+                      className="px-5 py-2.5 rounded-xl text-sm font-semibold text-white transition-all hover:-translate-y-0.5 shadow-sm disabled:opacity-50"
+                      style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
+                    >
+                      Next →
+                    </button>
+                  )}
+                </div>
+              </>
+            )}
           </div>
         )}
 
