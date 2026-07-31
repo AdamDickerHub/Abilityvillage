@@ -12,6 +12,7 @@ import {
   ChevronRight, Phone
 } from "lucide-react";
 import { useState, lazy, Suspense, useMemo } from "react";
+import ChunkErrorBoundary from "@/components/ChunkErrorBoundary";
 import { listings } from "@/data/listings";
 import AISearchAssistant from "@/components/AISearchAssistant";
 const WorldMap = lazy(() => import("@/components/WorldMap"));
@@ -387,15 +388,17 @@ export default function Home() {
 
             {/* Interactive world map */}
             <div className="mb-8">
-              <Suspense fallback={
-                <div className="w-full h-64 rounded-2xl bg-gray-100 flex items-center justify-center">
-                  <div className="flex items-center gap-2 text-gray-400 text-sm">
-                    <span className="animate-pulse">🌍</span> Loading map…
+              <ChunkErrorBoundary>
+                <Suspense fallback={
+                  <div className="w-full h-64 rounded-2xl bg-gray-100 flex items-center justify-center">
+                    <div className="flex items-center gap-2 text-gray-400 text-sm">
+                      <span className="animate-pulse">🌍</span> Loading map…
+                    </div>
                   </div>
-                </div>
-              }>
-                <WorldMap />
-              </Suspense>
+                }>
+                  <WorldMap />
+                </Suspense>
+              </ChunkErrorBoundary>
             </div>
 
             {/* North America detail map — clickable US states + Canadian provinces */}
@@ -407,15 +410,17 @@ export default function Home() {
               <p className="text-gray-500 text-sm mb-4">
                 Click any US state or Canadian province to find professionals and resources in that region.
               </p>
-              <Suspense fallback={
-                <div className="w-full h-64 rounded-2xl bg-gray-100 flex items-center justify-center">
-                  <div className="flex items-center gap-2 text-gray-400 text-sm">
-                    <span className="animate-pulse">🗺️</span> Loading map…
+              <ChunkErrorBoundary>
+                <Suspense fallback={
+                  <div className="w-full h-64 rounded-2xl bg-gray-100 flex items-center justify-center">
+                    <div className="flex items-center gap-2 text-gray-400 text-sm">
+                      <span className="animate-pulse">🗺️</span> Loading map…
+                    </div>
                   </div>
-                </div>
-              }>
-                <NorthAmericaMap counts={stateCounts} />
-              </Suspense>
+                }>
+                  <NorthAmericaMap counts={stateCounts} />
+                </Suspense>
+              </ChunkErrorBoundary>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="regions-grid">
