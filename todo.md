@@ -594,3 +594,8 @@
 - [x] Add tRPC directory.getListing and directory.getRegionCounts procedures
 - [x] Update Directory page to show DB-backed "Full Directory" section with 20-per-page pagination
 - [x] DB results respect all active filters (region, state, category, keyword search)
+
+## Sprint: Directory Card Enhancements (Jul 2026)
+- [x] Add Save/Favorite button to DB listing cards (localStorage-backed, integrated with existing BookmarksContext)
+- [x] Build details modal for DB listing cards (full address, description, email, specialties, insurance, languages)
+- [x] Add sort dropdown to Full Directory section (A-Z, Z-A, Recently Added) wired to tRPC query

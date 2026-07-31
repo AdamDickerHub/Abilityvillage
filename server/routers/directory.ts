@@ -45,6 +45,7 @@ export const directoryRouter = router({
       state: z.string().max(8).optional(),
       category: z.string().max(128).optional(),
       type: z.enum(["Organization", "Professional", "all"]).default("all"),
+      sortBy: z.enum(["relevance", "name_asc", "name_desc", "newest"]).default("relevance"),
       limit: z.number().min(1).max(50).default(20),
       offset: z.number().min(0).default(0),
     }))
@@ -52,7 +53,7 @@ export const directoryRouter = router({
       const db = await getDb();
       if (!db) return { results: [], total: 0 };
 
-      const { query, region, state, category, type, limit, offset } = input;
+      const { query, region, state, category, type, sortBy, limit, offset } = input;
       const q = query?.trim() ? `%${query.trim()}%` : null;
       const likeQ = q ?? "%";
 
@@ -92,13 +93,22 @@ export const directoryRouter = router({
       const total = Number(countResult[0]?.[0]?.cnt ?? countResult[0]?.cnt ?? 0);
 
       // Get paginated results
+      // Build ORDER BY based on sortBy
+      const orderByClause = sortBy === "name_asc"
+        ? sql`ORDER BY name ASC`
+        : sortBy === "name_desc"
+        ? sql`ORDER BY name DESC`
+        : sortBy === "newest"
+        ? sql`ORDER BY id DESC`
+        : sql`ORDER BY featured DESC, verified DESC, rating DESC, name ASC`;
+
       const rowsResult = await db.execute(
         sql`SELECT id, sourceId, name, type, category, region, country, state, city, 
                    address, phone, website, description, services, conditions, 
                    specialties, insurance, languages, rating, reviews, verified, featured
             FROM directory_listings 
             ${whereClause}
-            ORDER BY featured DESC, verified DESC, rating DESC, name ASC
+            ${orderByClause}
             LIMIT ${limit} OFFSET ${offset}`
       ) as any;
 

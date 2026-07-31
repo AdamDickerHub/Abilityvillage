@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { listings, CATEGORIES, REGION_LABELS, type Listing } from "@/data/listings";
 import SubmitOrgModal from "@/components/SubmitOrgModal";
+import DbListingDetailModal from "@/components/DbListingDetailModal";
 import { useBookmarksContext } from "@/contexts/BookmarksContext";
 import { trpc } from "@/lib/trpc";
 import type { Region } from "@/contexts/GeoContext";
@@ -455,6 +456,8 @@ export default function DirectoryPage() {
   const [viewMode, setViewMode] = useState<"list" | "map">("list");
   const [showSubmitModal, setShowSubmitModal] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
+  // Bookmarks for DB listings
+  const { bookmarks, addBookmark, removeBookmark } = useBookmarksContext();
   // User's resolved geolocation for distance sorting
   const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
   // Radius filter in km (null = no limit). Only active when userLocation is set.
@@ -553,6 +556,8 @@ export default function DirectoryPage() {
 
   // ── DB-backed search (39,000+ records from specialneeds.help) ──
   const [dbOffset, setDbOffset] = useState(0);
+  const [dbSortBy, setDbSortBy] = useState<"relevance" | "name_asc" | "name_desc" | "newest">("relevance");
+  const [selectedDbListing, setSelectedDbListing] = useState<any | null>(null);
   const DB_PAGE_SIZE = 20;
   // Reset DB page when filters change
   const dbFilterKey = useMemo(() => `${activeRegion}-${geoCountry}-${geoState}-${activeCategory}-${searchQuery}`, [activeRegion, geoCountry, geoState, activeCategory, searchQuery]);
@@ -576,6 +581,7 @@ export default function DirectoryPage() {
     region: activeRegion !== "all" ? activeRegion : undefined,
     state: dbStateCode,
     category: activeCategory !== "all" ? activeCategory : undefined,
+    sortBy: dbSortBy,
     limit: DB_PAGE_SIZE,
     offset: dbOffset,
   }, { keepPreviousData: true } as any);
@@ -925,7 +931,8 @@ export default function DirectoryPage() {
         {/* ── DB-backed directory results (39,000+ from specialneeds.help) ── */}
         {viewMode === "list" && (
           <div className="mt-12">
-            <div className="flex items-center gap-3 mb-5">
+            {/* Section header with sort dropdown */}
+            <div className="flex flex-wrap items-center gap-3 mb-3">
               <div className="h-1 w-10 rounded-full" style={{ backgroundColor: "oklch(0.48 0.12 192)" }} />
               <h2 className="text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>
                 Full Directory
@@ -933,9 +940,23 @@ export default function DirectoryPage() {
               <span className="text-xs px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-100 font-semibold">
                 {dbFetching ? "Loading..." : `${dbTotal.toLocaleString()} results`}
               </span>
+              {/* Sort dropdown */}
+              <div className="ml-auto flex items-center gap-2">
+                <label className="text-xs text-gray-500 font-medium whitespace-nowrap">Sort by:</label>
+                <select
+                  value={dbSortBy}
+                  onChange={e => { setDbSortBy(e.target.value as typeof dbSortBy); setDbOffset(0); }}
+                  className="text-xs border border-gray-200 rounded-lg px-2.5 py-1.5 bg-white text-gray-700 font-medium focus:outline-none focus:ring-2 focus:ring-teal-400 cursor-pointer"
+                >
+                  <option value="relevance">Best Match</option>
+                  <option value="name_asc">A → Z</option>
+                  <option value="name_desc">Z → A</option>
+                  <option value="newest">Recently Added</option>
+                </select>
+              </div>
             </div>
             <p className="text-sm text-gray-500 mb-5">
-              Professionals and organizations from the specialneeds.help database — therapists, doctors, specialists, and support services.
+              Professionals and organizations from the specialneeds.help database — therapists, doctors, specialists, and support services. Click any card for full details.
             </p>
 
             {dbFetching && dbOffset === 0 ? (
@@ -951,18 +972,46 @@ export default function DirectoryPage() {
             ) : (
               <>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                  {dbResults.map((r: any) => (
-                    <div key={r.id} className="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all p-5 flex flex-col gap-3">
+                  {dbResults.map((r: any) => {
+                    const dbBookmarkId = `db-${r.id}`;
+                    const isDbBookmarked = bookmarks.some(b => b.id === dbBookmarkId);
+                    return (
+                    <div
+                      key={r.id}
+                      className="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all p-5 flex flex-col gap-3 cursor-pointer group"
+                      onClick={() => setSelectedDbListing(r)}
+                    >
                       <div className="flex items-start justify-between gap-2">
-                        <div>
-                          <h3 className="font-bold text-gray-900 text-sm leading-snug line-clamp-2">{r.name}</h3>
+                        <div className="flex-1 min-w-0">
+                          <h3 className="font-bold text-gray-900 text-sm leading-snug line-clamp-2 group-hover:text-teal-700 transition-colors">{r.name}</h3>
                           <p className="text-xs text-teal-700 font-semibold mt-0.5">{r.type ?? "Organization"}</p>
                         </div>
-                        {r.verified && (
-                          <span className="flex-shrink-0 flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-full">
-                            <Shield className="h-3 w-3" /> Verified
-                          </span>
-                        )}
+                        <div className="flex items-center gap-1.5 flex-shrink-0">
+                          {r.verified && (
+                            <span className="flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-full">
+                              <Shield className="h-3 w-3" /> Verified
+                            </span>
+                          )}
+                          {/* Save / Favorite button */}
+                          <button
+                            onClick={e => {
+                              e.stopPropagation();
+                              if (isDbBookmarked) {
+                                removeBookmark(dbBookmarkId);
+                              } else {
+                                addBookmark({ id: dbBookmarkId, type: "listing", title: r.name, subtitle: r.city ? `${r.city}${r.state ? `, ${r.state}` : ""}` : r.category, url: r.website });
+                              }
+                            }}
+                            title={isDbBookmarked ? "Remove from saved" : "Save for later"}
+                            className={`p-1.5 rounded-lg transition-all duration-150 ${
+                              isDbBookmarked
+                                ? "text-orange-500 bg-orange-50 hover:bg-orange-100"
+                                : "text-gray-300 hover:text-orange-500 hover:bg-orange-50"
+                            }`}
+                          >
+                            <Bookmark className={`h-3.5 w-3.5 ${isDbBookmarked ? "fill-current" : ""}`} />
+                          </button>
+                        </div>
                       </div>
                       {r.description && (
                         <p className="text-xs text-gray-600 line-clamp-2 leading-relaxed">{r.description}</p>
@@ -977,18 +1026,15 @@ export default function DirectoryPage() {
                       </div>
                       <div className="flex items-center gap-2 mt-auto pt-2 border-t border-gray-50">
                         {r.phone && (
-                          <a href={`tel:${r.phone}`} className="flex items-center gap-1 text-xs text-gray-500 hover:text-teal-700 transition-colors">
+                          <a href={`tel:${r.phone}`} onClick={e => e.stopPropagation()} className="flex items-center gap-1 text-xs text-gray-500 hover:text-teal-700 transition-colors">
                             <Phone className="h-3 w-3" />{r.phone}
                           </a>
                         )}
-                        {r.website && (
-                          <a href={r.website.startsWith('http') ? r.website : `https://${r.website}`} target="_blank" rel="noopener noreferrer" className="ml-auto flex items-center gap-1 text-xs font-semibold text-teal-700 hover:text-teal-900 transition-colors">
-                            Visit <ExternalLink className="h-3 w-3" />
-                          </a>
-                        )}
+                        <span className="ml-auto text-xs text-teal-600 font-semibold group-hover:underline">View details →</span>
                       </div>
                     </div>
-                  ))}
+                    );
+                  })}
                 </div>
 
                 {/* DB Pagination */}
@@ -1064,6 +1110,12 @@ export default function DirectoryPage() {
         open={showSubmitModal}
         onClose={() => setShowSubmitModal(false)}
         defaultRegion={activeRegion !== "all" ? activeRegion : undefined}
+      />
+
+      {/* DB Listing Detail Modal */}
+      <DbListingDetailModal
+        listing={selectedDbListing}
+        onClose={() => setSelectedDbListing(null)}
       />
     </PageLayout>
   );
