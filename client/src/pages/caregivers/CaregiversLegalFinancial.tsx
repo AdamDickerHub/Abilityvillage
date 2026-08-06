@@ -1,6 +1,8 @@
 // Caregivers: Legal & Financial Hub Page
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Heart, DollarSign, Scale, Users, Globe, BookOpen, Brain, Leaf, ExternalLink, CheckCircle, ChevronRight } from "lucide-react";
+import GuideActions from "@/components/GuideActions";
+
 
 const CAREGIVERS_NAV: HubNavItem[] = [
   { label: "Caregivers Hub", href: "/caregivers", icon: Home },
@@ -79,6 +81,19 @@ export default function CaregiversLegalFinancial() {
           ))}
         </div>
       </section>
+          <GuideActions
+        guideId="caregivers-legal-financial"
+        guideTitle="Legal & Financial Guide for Caregivers"
+        guideHref="/caregivers/legal-financial"
+        hubName="Caregivers Hub"
+        accentColor="oklch(0.55 0.15 200)"
+    relatedProfessionals={[
+      { label: "Special Needs Attorney", searchQuery: "special needs attorney trust guardianship", description: "Attorneys specializing in special needs trusts and guardianship" },
+      { label: "Elder Law Attorney", searchQuery: "elder law attorney", description: "Attorneys specializing in elder law and disability planning" },
+      { label: "Special Needs Financial Planner", searchQuery: "special needs financial planner", description: "Financial planners specializing in disability and caregiving" },
+      { label: "Benefits Counselor", searchQuery: "benefits counselor disability", description: "Counselors who help caregivers access financial benefits" },
+    ]}
+      />
     </HubLayout>
   );
 }

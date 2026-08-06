@@ -1,6 +1,8 @@
 // Parents: International Resources Hub Page
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Heart, BookOpen, DollarSign, Brain, Users, Globe, Baby, Scale, ChevronRight } from "lucide-react";
+import GuideActions from "@/components/GuideActions";
+
 
 const PARENTS_NAV: HubNavItem[] = [
   { label: "Parents Hub", href: "/parents", icon: Home },
@@ -72,6 +74,18 @@ export default function ParentsInternational() {
           </div>
         </section>
       ))}
+          <GuideActions
+        guideId="parents-international-resources"
+        guideTitle="International Parent Resources"
+        guideHref="/parents/international"
+        hubName="Parents Hub"
+        accentColor="oklch(0.55 0.15 140)"
+    relatedProfessionals={[
+      { label: "Developmental Pediatrician", searchQuery: "developmental pediatrician", description: "Pediatricians specializing in developmental disabilities" },
+      { label: "Special Education Advocate", searchQuery: "special education advocate", description: "Advocates who help parents navigate education systems" },
+      { label: "International Disability Consultant", searchQuery: "disability consultant international", description: "Consultants who navigate international disability systems" },
+    ]}
+      />
     </HubLayout>
   );
 }

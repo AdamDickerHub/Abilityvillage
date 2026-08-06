@@ -1,6 +1,8 @@
 // Veterans Housing & Homelessness Hub Page
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Brain, DollarSign, Car, Briefcase, Scale, Heart, Users, Globe, Building2, Phone, ExternalLink, CheckCircle, ChevronRight, AlertTriangle } from "lucide-react";
+import GuideActions from "@/components/GuideActions";
+
 
 const VETERANS_NAV: HubNavItem[] = [
   { label: "Veterans Hub", href: "/veterans", icon: Home },
@@ -105,6 +107,19 @@ export default function VeteransHousing() {
           ))}
         </div>
       </section>
+          <GuideActions
+        guideId="veterans-housing"
+        guideTitle="Veterans Housing Resources"
+        guideHref="/veterans/housing"
+        hubName="Veterans Hub"
+        accentColor="oklch(0.45 0.12 260)"
+    relatedProfessionals={[
+      { label: "HUD-VASH Case Manager", searchQuery: "HUD-VASH case manager", description: "Case managers for veteran housing vouchers" },
+      { label: "Homeless Veteran Outreach", searchQuery: "homeless veteran outreach worker", description: "Outreach workers connecting homeless veterans to housing" },
+      { label: "VA Social Worker", searchQuery: "VA social worker housing", description: "VA social workers specializing in housing" },
+      { label: "Home Modification Specialist", searchQuery: "home modification accessibility veteran", description: "Specialists in accessible home modifications for disabled veterans" },
+    ]}
+      />
     </HubLayout>
   );
 }

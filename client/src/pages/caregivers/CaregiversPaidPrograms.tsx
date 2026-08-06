@@ -1,6 +1,8 @@
 // Caregivers: Paid Caregiver Programs Hub Page
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Heart, DollarSign, Scale, Users, Globe, BookOpen, Brain, Leaf, ExternalLink, CheckCircle, ChevronRight } from "lucide-react";
+import GuideActions from "@/components/GuideActions";
+
 
 const CAREGIVERS_NAV: HubNavItem[] = [
   { label: "Caregivers Hub", href: "/caregivers", icon: Home },
@@ -82,6 +84,18 @@ export default function CaregiversPaidPrograms() {
         </div>
         <p className="text-sm text-gray-500 mt-3">Contact your state's Medicaid agency or developmental disabilities agency to learn about programs in your state. Rules and eligibility vary significantly.</p>
       </section>
+          <GuideActions
+        guideId="caregivers-paid-programs"
+        guideTitle="Getting Paid to Be a Caregiver"
+        guideHref="/caregivers/paid-programs"
+        hubName="Caregivers Hub"
+        accentColor="oklch(0.55 0.15 200)"
+    relatedProfessionals={[
+      { label: "Medicaid Waiver Specialist", searchQuery: "Medicaid waiver self-direction", description: "Specialists who help families access self-directed Medicaid programs" },
+      { label: "VA Caregiver Support Coordinator", searchQuery: "VA caregiver support coordinator", description: "VA staff who help caregivers of veterans access stipends" },
+      { label: "Benefits Counselor", searchQuery: "benefits counselor Medicaid", description: "Counselors who help caregivers navigate paid caregiver programs" },
+    ]}
+      />
     </HubLayout>
   );
 }

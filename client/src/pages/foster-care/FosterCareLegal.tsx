@@ -1,6 +1,8 @@
 // Foster Care Legal Rights Hub Page
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Heart, DollarSign, Scale, Users, Globe, BookOpen, Baby, Building2, ExternalLink, CheckCircle, ChevronRight } from "lucide-react";
+import GuideActions from "@/components/GuideActions";
+
 
 const FOSTER_NAV: HubNavItem[] = [
   { label: "Foster Care Hub", href: "/foster-care", icon: Home },
@@ -91,6 +93,19 @@ export default function FosterCareLegal() {
           ))}
         </div>
       </section>
+          <GuideActions
+        guideId="foster-care-legal"
+        guideTitle="Foster Care Legal Rights"
+        guideHref="/foster-care/legal"
+        hubName="Foster Care Hub"
+        accentColor="oklch(0.55 0.15 30)"
+    relatedProfessionals={[
+      { label: "Child Welfare Attorney", searchQuery: "child welfare attorney", description: "Attorneys specializing in foster care and child welfare law" },
+      { label: "CASA Volunteer", searchQuery: "CASA court appointed special advocate", description: "Court-appointed advocates for foster children" },
+      { label: "Foster Parent Advocate", searchQuery: "foster parent advocate", description: "Advocates who support foster parents' legal rights" },
+      { label: "Adoption Attorney", searchQuery: "adoption attorney", description: "Attorneys specializing in foster-to-adopt cases" },
+    ]}
+      />
     </HubLayout>
   );
 }

@@ -1,6 +1,8 @@
 // Parents: Therapy Guide Hub Page
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Heart, BookOpen, DollarSign, Brain, Users, Globe, Baby, Scale, ExternalLink, CheckCircle, ChevronRight } from "lucide-react";
+import GuideActions from "@/components/GuideActions";
+
 
 const PARENTS_NAV: HubNavItem[] = [
   { label: "Parents Hub", href: "/parents", icon: Home },
@@ -68,6 +70,20 @@ export default function ParentsTherapy() {
           ))}
         </div>
       </section>
+          <GuideActions
+        guideId="parents-therapy-guide"
+        guideTitle="Therapy Guide for Parents"
+        guideHref="/parents/therapy"
+        hubName="Parents Hub"
+        accentColor="oklch(0.55 0.15 140)"
+    relatedProfessionals={[
+      { label: "Speech-Language Pathologist", searchQuery: "speech language pathologist pediatric", description: "SLPs who work with children with communication needs" },
+      { label: "Occupational Therapist (Pediatric)", searchQuery: "occupational therapist pediatric sensory", description: "OTs who address sensory processing and fine motor skills" },
+      { label: "Physical Therapist (Pediatric)", searchQuery: "physical therapist pediatric", description: "PTs who work with children's gross motor development" },
+      { label: "BCBA / ABA Therapist", searchQuery: "BCBA ABA therapist autism", description: "Board Certified Behavior Analysts for ABA therapy" },
+      { label: "Feeding Therapist", searchQuery: "feeding therapist pediatric", description: "SLPs or OTs specializing in pediatric feeding difficulties" },
+    ]}
+      />
     </HubLayout>
   );
 }

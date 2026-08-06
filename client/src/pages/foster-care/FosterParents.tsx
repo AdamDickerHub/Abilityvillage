@@ -1,6 +1,8 @@
 // Foster Parents Guide Hub Page
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Heart, DollarSign, Scale, Users, Globe, BookOpen, Baby, Building2, ExternalLink, CheckCircle, ChevronRight, Phone, AlertTriangle } from "lucide-react";
+import GuideActions from "@/components/GuideActions";
+
 
 const FOSTER_NAV: HubNavItem[] = [
   { label: "Foster Care Hub", href: "/foster-care", icon: Home },
@@ -91,6 +93,19 @@ export default function FosterParents() {
           ))}
         </div>
       </section>
+          <GuideActions
+        guideId="foster-care-parents"
+        guideTitle="Becoming a Foster Parent"
+        guideHref="/foster-care/parents"
+        hubName="Foster Care Hub"
+        accentColor="oklch(0.55 0.15 30)"
+    relatedProfessionals={[
+      { label: "Licensed Foster Care Agency", searchQuery: "foster care agency licensed", description: "Agencies that license and support foster families" },
+      { label: "Foster Care Caseworker", searchQuery: "foster care caseworker social worker", description: "Social workers who support foster placements" },
+      { label: "Trauma-Informed Therapist", searchQuery: "trauma informed therapist children", description: "Therapists specializing in childhood trauma" },
+      { label: "Foster Parent Trainer", searchQuery: "foster parent training", description: "Trainers who provide foster parent education" },
+    ]}
+      />
     </HubLayout>
   );
 }

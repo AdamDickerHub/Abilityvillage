@@ -1,6 +1,8 @@
 // Parents: Newly Diagnosed Hub Page
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Heart, BookOpen, DollarSign, Brain, Users, Globe, Baby, Scale, ExternalLink, CheckCircle, ChevronRight, AlertTriangle, Lightbulb } from "lucide-react";
+import GuideActions from "@/components/GuideActions";
+
 
 const PARENTS_NAV: HubNavItem[] = [
   { label: "Parents Hub", href: "/parents", icon: Home },
@@ -108,6 +110,20 @@ export default function ParentsNewlyDiagnosed() {
           ))}
         </div>
       </section>
+          <GuideActions
+        guideId="parents-newly-diagnosed"
+        guideTitle="Newly Diagnosed: First Steps"
+        guideHref="/parents/newly-diagnosed"
+        hubName="Parents Hub"
+        accentColor="oklch(0.55 0.15 140)"
+    relatedProfessionals={[
+      { label: "Developmental Pediatrician", searchQuery: "developmental pediatrician", description: "Pediatricians specializing in developmental disabilities" },
+      { label: "Speech-Language Pathologist", searchQuery: "speech language pathologist pediatric", description: "SLPs who work with children with disabilities" },
+      { label: "Occupational Therapist (Pediatric)", searchQuery: "occupational therapist pediatric", description: "OTs who work with children with disabilities" },
+      { label: "Parent Advocate", searchQuery: "parent advocate special education", description: "Advocates who help parents navigate the system" },
+      { label: "Behavioral Therapist / BCBA", searchQuery: "BCBA behavioral therapist", description: "Behavior analysts for children with autism or behavioral needs" },
+    ]}
+      />
     </HubLayout>
   );
 }

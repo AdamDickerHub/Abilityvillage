@@ -1,6 +1,8 @@
 // Foster Care Financial Support Hub Page
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Heart, DollarSign, Scale, Users, Globe, BookOpen, Baby, Building2, ExternalLink, CheckCircle, ChevronRight } from "lucide-react";
+import GuideActions from "@/components/GuideActions";
+
 
 const FOSTER_NAV: HubNavItem[] = [
   { label: "Foster Care Hub", href: "/foster-care", icon: Home },
@@ -96,6 +98,18 @@ export default function FosterCareFinancial() {
           </div>
         </div>
       </section>
+          <GuideActions
+        guideId="foster-care-financial"
+        guideTitle="Foster Care Financial Support"
+        guideHref="/foster-care/financial"
+        hubName="Foster Care Hub"
+        accentColor="oklch(0.55 0.15 30)"
+    relatedProfessionals={[
+      { label: "Foster Care Benefits Specialist", searchQuery: "foster care benefits specialist", description: "Specialists in foster care financial programs" },
+      { label: "Adoption Attorney", searchQuery: "adoption attorney foster care", description: "Attorneys specializing in foster-to-adopt cases" },
+      { label: "Social Worker (Child Welfare)", searchQuery: "child welfare social worker", description: "Social workers who navigate foster care benefits" },
+    ]}
+      />
     </HubLayout>
   );
 }

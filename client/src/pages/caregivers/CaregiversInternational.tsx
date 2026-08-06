@@ -1,6 +1,8 @@
 // Caregivers: International Resources Hub Page
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Heart, DollarSign, Scale, Users, Globe, BookOpen, Brain, Leaf, ChevronRight } from "lucide-react";
+import GuideActions from "@/components/GuideActions";
+
 
 const CAREGIVERS_NAV: HubNavItem[] = [
   { label: "Caregivers Hub", href: "/caregivers", icon: Home },
@@ -72,6 +74,18 @@ export default function CaregiversInternational() {
           </div>
         </section>
       ))}
+          <GuideActions
+        guideId="caregivers-international-resources"
+        guideTitle="International Caregiver Resources"
+        guideHref="/caregivers/international"
+        hubName="Caregivers Hub"
+        accentColor="oklch(0.55 0.15 200)"
+    relatedProfessionals={[
+      { label: "Home Care Agency", searchQuery: "home care agency", description: "Agencies that provide professional in-home care" },
+      { label: "Social Worker (Caregiver Support)", searchQuery: "social worker caregiver support", description: "Social workers who support family caregivers" },
+      { label: "Geriatric Care Manager", searchQuery: "geriatric care manager", description: "Managers who coordinate care for older adults" },
+    ]}
+      />
     </HubLayout>
   );
 }

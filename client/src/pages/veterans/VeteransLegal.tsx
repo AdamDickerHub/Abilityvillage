@@ -1,6 +1,8 @@
 // Veterans Legal Rights Hub Page
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Brain, DollarSign, Car, Briefcase, Scale, Heart, Users, Globe, Building2, ExternalLink, CheckCircle, ChevronRight, Shield } from "lucide-react";
+import GuideActions from "@/components/GuideActions";
+
 
 const VETERANS_NAV: HubNavItem[] = [
   { label: "Veterans Hub", href: "/veterans", icon: Home },
@@ -97,6 +99,19 @@ export default function VeteransLegal() {
           ))}
         </div>
       </section>
+          <GuideActions
+        guideId="veterans-legal"
+        guideTitle="Veterans Legal Resources"
+        guideHref="/veterans/legal"
+        hubName="Veterans Hub"
+        accentColor="oklch(0.45 0.12 260)"
+    relatedProfessionals={[
+      { label: "VA Disability Attorney", searchQuery: "VA disability attorney", description: "Attorneys specializing in VA disability appeals" },
+      { label: "Veterans Legal Aid Attorney", searchQuery: "veterans legal aid attorney", description: "Free legal services for veterans" },
+      { label: "Discharge Upgrade Attorney", searchQuery: "discharge upgrade attorney", description: "Attorneys who help upgrade military discharges" },
+      { label: "Benefits Accredited Attorney", searchQuery: "VA accredited attorney benefits", description: "VA-accredited attorneys for benefits claims" },
+    ]}
+      />
     </HubLayout>
   );
 }

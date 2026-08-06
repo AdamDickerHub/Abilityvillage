@@ -1,6 +1,8 @@
 // Foster Children with Disabilities Hub Page
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Heart, DollarSign, Scale, Users, Globe, BookOpen, Baby, Building2, ExternalLink, CheckCircle, ChevronRight, Brain, AlertTriangle } from "lucide-react";
+import GuideActions from "@/components/GuideActions";
+
 
 const FOSTER_NAV: HubNavItem[] = [
   { label: "Foster Care Hub", href: "/foster-care", icon: Home },
@@ -95,6 +97,20 @@ export default function FosterChildrenDisabilities() {
           ))}
         </div>
       </section>
+          <GuideActions
+        guideId="foster-care-children-disabilities"
+        guideTitle="Foster Children with Disabilities"
+        guideHref="/foster-care/children-disabilities"
+        hubName="Foster Care Hub"
+        accentColor="oklch(0.55 0.15 30)"
+    relatedProfessionals={[
+      { label: "Special Education Advocate", searchQuery: "special education advocate IEP", description: "Advocates who help foster children access IEP services" },
+      { label: "Developmental Pediatrician", searchQuery: "developmental pediatrician", description: "Pediatricians specializing in developmental disabilities" },
+      { label: "Trauma Therapist (Children)", searchQuery: "trauma therapist children foster", description: "Therapists specializing in foster child trauma" },
+      { label: "Occupational Therapist (Pediatric)", searchQuery: "occupational therapist pediatric", description: "OTs who work with children with disabilities" },
+      { label: "BCBA / ABA Therapist", searchQuery: "BCBA ABA therapist autism", description: "Behavior analysts for children with autism or behavioral needs" },
+    ]}
+      />
     </HubLayout>
   );
 }

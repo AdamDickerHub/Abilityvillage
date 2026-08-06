@@ -1,6 +1,8 @@
 // Caregivers: Burnout & Self-Care Hub Page
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Heart, DollarSign, Scale, Users, Globe, BookOpen, Brain, Leaf, ExternalLink, CheckCircle, ChevronRight, AlertTriangle } from "lucide-react";
+import GuideActions from "@/components/GuideActions";
+
 
 const CAREGIVERS_NAV: HubNavItem[] = [
   { label: "Caregivers Hub", href: "/caregivers", icon: Home },
@@ -100,6 +102,19 @@ export default function CaregiversBurnout() {
           ))}
         </div>
       </section>
+          <GuideActions
+        guideId="caregivers-burnout-self-care"
+        guideTitle="Caregiver Burnout & Self-Care"
+        guideHref="/caregivers/burnout"
+        hubName="Caregivers Hub"
+        accentColor="oklch(0.55 0.15 200)"
+    relatedProfessionals={[
+      { label: "Therapist (Caregiver Burnout)", searchQuery: "therapist caregiver burnout stress", description: "Therapists specializing in caregiver mental health" },
+      { label: "Psychiatrist", searchQuery: "psychiatrist depression anxiety", description: "Psychiatrists who treat caregiver depression and anxiety" },
+      { label: "Support Group Facilitator", searchQuery: "caregiver support group", description: "Facilitators of caregiver support groups" },
+      { label: "Social Worker (Mental Health)", searchQuery: "social worker mental health caregiver", description: "Social workers who provide mental health support to caregivers" },
+    ]}
+      />
     </HubLayout>
   );
 }

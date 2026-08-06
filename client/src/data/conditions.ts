@@ -15,6 +15,32 @@ export interface Condition {
   icdCode?: string;
   alsoKnownAs?: string[];
 }
+export interface ConditionExtended extends Condition {
+  // Hub-quality extended fields (optional — progressively added to top conditions)
+  financialBenefits?: {
+    title: string;
+    description: string;
+    region: string;
+    link?: string;
+  }[];
+  schoolRights?: {
+    title: string;
+    description: string;
+  }[];
+  therapyGuide?: {
+    name: string;
+    credential: string;
+    description: string;
+    whoNeeds: string;
+  }[];
+  faq?: {
+    question: string;
+    answer: string;
+  }[];
+  dailyLiving?: string[];
+  earlyIntervention?: string[];
+  adultLife?: string[];
+}
 
 export const conditions: Condition[] = [
   {

@@ -1,6 +1,8 @@
 // Parents: Single Parents Hub Page
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Heart, BookOpen, DollarSign, Brain, Users, Globe, Baby, Scale, ExternalLink, CheckCircle, ChevronRight } from "lucide-react";
+import GuideActions from "@/components/GuideActions";
+
 
 const PARENTS_NAV: HubNavItem[] = [
   { label: "Parents Hub", href: "/parents", icon: Home },
@@ -79,6 +81,19 @@ export default function ParentsSingleParents() {
           ))}
         </div>
       </section>
+          <GuideActions
+        guideId="parents-single-parents"
+        guideTitle="Single Parents Guide"
+        guideHref="/parents/single-parents"
+        hubName="Parents Hub"
+        accentColor="oklch(0.55 0.15 140)"
+    relatedProfessionals={[
+      { label: "Social Worker (Family Support)", searchQuery: "social worker family support single parent", description: "Social workers who help single parents access resources" },
+      { label: "Respite Care Provider", searchQuery: "respite care provider children", description: "Providers offering relief care for single parents" },
+      { label: "Special Needs Attorney", searchQuery: "special needs attorney guardianship", description: "Attorneys who help with guardianship planning" },
+      { label: "Benefits Counselor", searchQuery: "benefits counselor SSI Medicaid", description: "Counselors who help single parents access financial benefits" },
+    ]}
+      />
     </HubLayout>
   );
 }

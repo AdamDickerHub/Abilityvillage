@@ -12,10 +12,12 @@ import {
   Pill, BookMarked, ArrowRight, Star, MapPin, Tag
 } from "lucide-react";
 import { conditions, CATEGORY_LABELS, type Condition } from "@/data/conditions";
+import { getConditionHub } from "@/data/conditionsExtended";
 import { listings, REGION_LABELS } from "@/data/listings";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { trpc } from "@/lib/trpc";
+import { DollarSign, GraduationCap, Wrench, HelpCircle, Sun, Baby } from "lucide-react";
 
 // Category color palette
 const CATEGORY_COLORS: Record<Condition["category"], { bg: string; text: string; border: string; badge: string; icon: string }> = {
@@ -74,12 +76,13 @@ function ConditionSEO({ condition }: { condition: Condition }) {
   return null;
 }
 
-type Tab = "overview" | "symptoms" | "diagnosis" | "treatment";
+type Tab = "overview" | "symptoms" | "diagnosis" | "treatment" | "financial" | "school" | "therapy" | "faq" | "daily-living";
 
 export default function ConditionDetailPage() {
   const params = useParams<{ slug: string }>();
   const slug = params.slug || "";
   const [activeTab, setActiveTab] = useState<Tab>("overview");
+  const hub = getConditionHub(slug);
   const [scrolled, setScrolled] = useState(false);
 
   // Fetch claim-verified listing IDs so the badge appears on approved-claim listings
@@ -153,6 +156,11 @@ export default function ConditionDetailPage() {
     { id: "diagnosis",  label: "Diagnosis",  icon: <Stethoscope className="h-4 w-4" /> },
     { id: "treatment",  label: "Treatment",  icon: <Heart className="h-4 w-4" /> },
   ];
+  if (hub?.financialBenefits?.length) tabs.push({ id: "financial", label: "Financial Help", icon: <DollarSign className="h-4 w-4" /> });
+  if (hub?.schoolRights?.length) tabs.push({ id: "school", label: "School Rights", icon: <GraduationCap className="h-4 w-4" /> });
+  if (hub?.therapyGuide?.length) tabs.push({ id: "therapy", label: "Therapy Guide", icon: <Wrench className="h-4 w-4" /> });
+  if (hub?.faq?.length) tabs.push({ id: "faq", label: "FAQ", icon: <HelpCircle className="h-4 w-4" /> });
+  if (hub?.dailyLiving?.length) tabs.push({ id: "daily-living", label: "Daily Living", icon: <Sun className="h-4 w-4" /> });
 
   return (
     <div className="min-h-screen flex flex-col bg-gray-50">
@@ -443,6 +451,111 @@ export default function ConditionDetailPage() {
                 </div>
               )}
 
+              {/* Financial Benefits Tab */}
+              {activeTab === "financial" && hub?.financialBenefits && (
+                <div className="space-y-4">
+                  <div className="bg-white rounded-2xl border border-gray-100 p-7 shadow-sm">
+                    <h2 className="text-2xl font-bold text-gray-900 mb-2 flex items-center gap-3" style={{ fontFamily: "'Playfair Display', serif" }}>
+                      <span className="w-8 h-8 rounded-lg flex items-center justify-center text-white" style={{ backgroundColor: colors.badge }}><DollarSign className="h-4 w-4" /></span>
+                      Financial Benefits & Support
+                    </h2>
+                    <p className="text-gray-600 mb-6 text-sm">Financial assistance programs available for people with {condition.name} and their families.</p>
+                    <div className="space-y-4">
+                      {hub.financialBenefits.map(b => (
+                        <div key={b.title} className="rounded-xl border p-4" style={{ backgroundColor: colors.bg, borderColor: colors.border }}>
+                          <div className="flex items-start justify-between gap-3 mb-1">
+                            <h4 className="font-bold text-gray-900">{b.title}</h4>
+                            <span className="text-xs font-semibold px-2 py-1 rounded-full shrink-0" style={{ backgroundColor: colors.badge, color: "#fff" }}>{b.region}</span>
+                          </div>
+                          <p className="text-sm text-gray-600 mb-2">{b.description}</p>
+                          {b.link && <a href={b.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs font-semibold hover:underline" style={{ color: colors.badge }}>Learn more <ExternalLink className="h-3 w-3" /></a>}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  {hub.earlyIntervention && (
+                    <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+                      <h3 className="font-bold text-gray-900 mb-3 flex items-center gap-2"><Baby className="h-4 w-4" style={{ color: colors.badge }} />Early Intervention Tips</h3>
+                      <ul className="space-y-2">{hub.earlyIntervention.map(t => <li key={t} className="flex items-start gap-2 text-sm text-gray-700"><CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" style={{ color: colors.badge }} />{t}</li>)}</ul>
+                    </div>
+                  )}
+                </div>
+              )}
+              {/* School Rights Tab */}
+              {activeTab === "school" && hub?.schoolRights && (
+                <div className="bg-white rounded-2xl border border-gray-100 p-7 shadow-sm">
+                  <h2 className="text-2xl font-bold text-gray-900 mb-2 flex items-center gap-3" style={{ fontFamily: "'Playfair Display', serif" }}>
+                    <span className="w-8 h-8 rounded-lg flex items-center justify-center text-white" style={{ backgroundColor: colors.badge }}><GraduationCap className="h-4 w-4" /></span>
+                    School & Education Rights
+                  </h2>
+                  <p className="text-gray-600 mb-6 text-sm">Legal rights and educational entitlements for students with {condition.name}.</p>
+                  <div className="space-y-4">
+                    {hub.schoolRights.map(r => (
+                      <div key={r.title} className="rounded-xl border p-4" style={{ backgroundColor: colors.bg, borderColor: colors.border }}>
+                        <h4 className="font-bold text-gray-900 mb-1">{r.title}</h4>
+                        <p className="text-sm text-gray-600">{r.description}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {/* Therapy Guide Tab */}
+              {activeTab === "therapy" && hub?.therapyGuide && (
+                <div className="bg-white rounded-2xl border border-gray-100 p-7 shadow-sm">
+                  <h2 className="text-2xl font-bold text-gray-900 mb-2 flex items-center gap-3" style={{ fontFamily: "'Playfair Display', serif" }}>
+                    <span className="w-8 h-8 rounded-lg flex items-center justify-center text-white" style={{ backgroundColor: colors.badge }}><Wrench className="h-4 w-4" /></span>
+                    Therapy & Treatment Guide
+                  </h2>
+                  <p className="text-gray-600 mb-6 text-sm">Evidence-based therapies and interventions for {condition.name}.</p>
+                  <div className="space-y-4">
+                    {hub.therapyGuide.map(t => (
+                      <div key={t.name} className="rounded-xl border p-4" style={{ backgroundColor: colors.bg, borderColor: colors.border }}>
+                        <div className="flex items-start justify-between gap-3 mb-1">
+                          <h4 className="font-bold text-gray-900">{t.name}</h4>
+                          <span className="text-xs font-semibold px-2 py-1 rounded-full shrink-0" style={{ backgroundColor: colors.badge, color: "#fff" }}>{t.credential}</span>
+                        </div>
+                        <p className="text-sm text-gray-600 mb-2">{t.description}</p>
+                        <p className="text-xs text-gray-500"><strong>Who needs it:</strong> {t.whoNeeds}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {/* FAQ Tab */}
+              {activeTab === "faq" && hub?.faq && (
+                <div className="bg-white rounded-2xl border border-gray-100 p-7 shadow-sm">
+                  <h2 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-3" style={{ fontFamily: "'Playfair Display', serif" }}>
+                    <span className="w-8 h-8 rounded-lg flex items-center justify-center text-white" style={{ backgroundColor: colors.badge }}><HelpCircle className="h-4 w-4" /></span>
+                    Frequently Asked Questions
+                  </h2>
+                  <div className="space-y-5">
+                    {hub.faq.map(f => (
+                      <div key={f.question} className="rounded-xl border p-5" style={{ backgroundColor: colors.bg, borderColor: colors.border }}>
+                        <h4 className="font-bold text-gray-900 mb-2">{f.question}</h4>
+                        <p className="text-sm text-gray-700 leading-relaxed">{f.answer}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {/* Daily Living Tab */}
+              {activeTab === "daily-living" && hub?.dailyLiving && (
+                <div className="space-y-4">
+                  <div className="bg-white rounded-2xl border border-gray-100 p-7 shadow-sm">
+                    <h2 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-3" style={{ fontFamily: "'Playfair Display', serif" }}>
+                      <span className="w-8 h-8 rounded-lg flex items-center justify-center text-white" style={{ backgroundColor: colors.badge }}><Sun className="h-4 w-4" /></span>
+                      Daily Living Tips
+                    </h2>
+                    <ul className="space-y-3">{hub.dailyLiving.map(t => <li key={t} className="flex items-start gap-3 p-3 rounded-xl border text-sm text-gray-700" style={{ backgroundColor: colors.bg, borderColor: colors.border }}><CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" style={{ color: colors.badge }} />{t}</li>)}</ul>
+                  </div>
+                  {hub.adultLife && (
+                    <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+                      <h3 className="font-bold text-gray-900 mb-3 flex items-center gap-2"><Users className="h-4 w-4" style={{ color: colors.badge }} />Adult Life Planning</h3>
+                      <ul className="space-y-2">{hub.adultLife.map(t => <li key={t} className="flex items-start gap-2 text-sm text-gray-700"><CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" style={{ color: colors.badge }} />{t}</li>)}</ul>
+                    </div>
+                  )}
+                </div>
+              )}
               {/* Related Professionals Panel (always visible below tabs) */}
               {featuredListings.length > 0 && (
                 <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">

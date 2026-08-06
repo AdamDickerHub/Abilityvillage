@@ -1,6 +1,8 @@
 // Foster Care Aging Out & Transition Hub Page
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Heart, DollarSign, Scale, Users, Globe, BookOpen, Baby, Building2, ExternalLink, CheckCircle, ChevronRight, AlertTriangle } from "lucide-react";
+import GuideActions from "@/components/GuideActions";
+
 
 const FOSTER_NAV: HubNavItem[] = [
   { label: "Foster Care Hub", href: "/foster-care", icon: Home },
@@ -96,6 +98,19 @@ export default function FosterCareTransition() {
           ))}
         </div>
       </section>
+          <GuideActions
+        guideId="foster-care-transition"
+        guideTitle="Aging Out of Foster Care"
+        guideHref="/foster-care/transition"
+        hubName="Foster Care Hub"
+        accentColor="oklch(0.55 0.15 30)"
+    relatedProfessionals={[
+      { label: "Independent Living Specialist", searchQuery: "independent living specialist foster youth", description: "Specialists who help foster youth transition to independence" },
+      { label: "Youth Mentor", searchQuery: "youth mentor foster care", description: "Mentors who support foster youth aging out of care" },
+      { label: "Housing Case Manager", searchQuery: "housing case manager youth", description: "Case managers who help youth find stable housing" },
+      { label: "Vocational Counselor (Youth)", searchQuery: "vocational counselor youth", description: "Counselors who help youth with employment and education" },
+    ]}
+      />
     </HubLayout>
   );
 }

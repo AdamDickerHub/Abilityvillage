@@ -1,6 +1,8 @@
 // Foster-to-Adopt Hub Page
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Heart, DollarSign, Scale, Users, Globe, BookOpen, Baby, Building2, ExternalLink, CheckCircle, ChevronRight } from "lucide-react";
+import GuideActions from "@/components/GuideActions";
+
 
 const FOSTER_NAV: HubNavItem[] = [
   { label: "Foster Care Hub", href: "/foster-care", icon: Home },
@@ -80,6 +82,19 @@ export default function FosterCareAdoption() {
           ))}
         </div>
       </section>
+          <GuideActions
+        guideId="foster-care-adoption"
+        guideTitle="Foster-to-Adopt Guide"
+        guideHref="/foster-care/adoption"
+        hubName="Foster Care Hub"
+        accentColor="oklch(0.55 0.15 30)"
+    relatedProfessionals={[
+      { label: "Adoption Attorney", searchQuery: "adoption attorney foster care", description: "Attorneys specializing in foster-to-adopt cases" },
+      { label: "Adoption Social Worker", searchQuery: "adoption social worker", description: "Social workers who facilitate adoptions from foster care" },
+      { label: "Post-Adoption Therapist", searchQuery: "post adoption therapist", description: "Therapists specializing in post-adoption adjustment" },
+      { label: "Adoption Support Group", searchQuery: "adoption support group", description: "Support groups for adoptive families" },
+    ]}
+      />
     </HubLayout>
   );
 }

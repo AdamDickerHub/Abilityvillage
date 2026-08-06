@@ -1,6 +1,8 @@
 // Caregivers: Family Caregiver Guide Hub Page
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Heart, DollarSign, Scale, Users, Globe, BookOpen, Brain, Leaf, ExternalLink, CheckCircle, ChevronRight, Phone } from "lucide-react";
+import GuideActions from "@/components/GuideActions";
+
 
 const CAREGIVERS_NAV: HubNavItem[] = [
   { label: "Caregivers Hub", href: "/caregivers", icon: Home },
@@ -86,6 +88,20 @@ export default function CaregiversFamily() {
           ))}
         </div>
       </section>
+          <GuideActions
+        guideId="caregivers-family-guide"
+        guideTitle="Family Caregiver Guide"
+        guideHref="/caregivers/family"
+        hubName="Caregivers Hub"
+        accentColor="oklch(0.55 0.15 200)"
+    relatedProfessionals={[
+      { label: "Home Health Aide", searchQuery: "home health aide", description: "Trained aides who provide in-home personal care" },
+      { label: "Geriatric Care Manager", searchQuery: "geriatric care manager", description: "Managers who coordinate care for older adults" },
+      { label: "Social Worker (Caregiver Support)", searchQuery: "social worker caregiver support", description: "Social workers who support family caregivers" },
+      { label: "Occupational Therapist (Home Safety)", searchQuery: "occupational therapist home safety", description: "OTs who assess home safety and recommend modifications" },
+      { label: "Caregiver Support Coordinator", searchQuery: "caregiver support coordinator", description: "Coordinators who connect caregivers to resources" },
+    ]}
+      />
     </HubLayout>
   );
 }

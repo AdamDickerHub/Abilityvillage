@@ -10,6 +10,7 @@ import {
   BookOpen, Calendar, LifeBuoy, Info, Mail, Globe, ChevronDown,
   Menu, X, Phone, Search, Smile, Home, Building2, Accessibility, Bookmark, DollarSign, ClipboardList, FileText, MessageCircle
 } from "lucide-react";
+import { Scale } from "lucide-react";
 import CountrySelector from "./CountrySelector";
 import SavedResourcesPanel from "./SavedResourcesPanel";
 import { useBookmarksContext } from "@/contexts/BookmarksContext";
@@ -17,7 +18,7 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { startLogin } from "@/const";
 import LegacyLoginModal from "./LegacyLoginModal";
 
-type MegaPanel = "conditions" | "findHelp" | "community" | "dentistry" | "technology" | "resources" | "futureCare" | "about" | null;
+type MegaPanel = "conditions" | "findHelp" | "community" | "hubs" | "dentistry" | "technology" | "resources" | "futureCare" | "about" | null;
 
 const conditionCategories = [
   { title: "Neurodevelopmental", icon: Brain, items: [
@@ -148,9 +149,8 @@ export default function Header() {
               {[
                 { key: "conditions", label: "Conditions" },
                 { key: "findHelp", label: "Find Help" },
+                { key: "hubs", label: "Hubs" },
                 { key: "community", label: "Community" },
-                { key: "dentistry", label: "Dentistry" },
-                { key: "technology", label: "Technology" },
                 { key: "resources", label: "Resources" },
                 { key: "futureCare", label: "Future Care Plan" },
                 { key: "about", label: "About" },
@@ -393,6 +393,123 @@ export default function Header() {
               )}
 
               {/* DENTISTRY PANEL */}
+              {/* HUBS PANEL */}
+              {activePanel === "hubs" && (
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+                  {/* Veterans Hub */}
+                  <div>
+                    <Link href="/veterans" className="flex items-center gap-2 mb-3 group">
+                      <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ backgroundColor: "oklch(0.45 0.12 260 / 0.15)" }}>
+                        <Medal className="h-4 w-4" style={{ color: "oklch(0.45 0.12 260)" }} />
+                      </div>
+                      <span className="text-sm font-bold text-gray-900 group-hover:text-[oklch(0.45_0.12_260)] transition-colors">Veterans Hub</span>
+                    </Link>
+                    <ul className="space-y-1.5 pl-9">
+                      {[["Mental Health", "/veterans/mental-health"], ["Benefits", "/veterans/benefits"], ["Housing", "/veterans/housing"], ["Transportation", "/veterans/transportation"], ["Employment", "/veterans/employment"], ["Legal", "/veterans/legal"], ["Women Veterans", "/veterans/women"], ["International", "/veterans/international"]].map(([label, href]) => (
+                        <li key={label}><Link href={href} className="text-xs text-gray-600 hover:text-[oklch(0.45_0.12_260)] transition-colors">{label}</Link></li>
+                      ))}
+                    </ul>
+                  </div>
+                  {/* Foster Care Hub */}
+                  <div>
+                    <Link href="/foster-care" className="flex items-center gap-2 mb-3 group">
+                      <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ backgroundColor: "oklch(0.55 0.15 30 / 0.15)" }}>
+                        <Heart className="h-4 w-4" style={{ color: "oklch(0.55 0.15 30)" }} />
+                      </div>
+                      <span className="text-sm font-bold text-gray-900 group-hover:text-[oklch(0.55_0.15_30)] transition-colors">Foster Care Hub</span>
+                    </Link>
+                    <ul className="space-y-1.5 pl-9">
+                      {[["Becoming a Foster Parent", "/foster-care/parents"], ["Children with Disabilities", "/foster-care/children-disabilities"], ["Financial Support", "/foster-care/financial"], ["Legal Rights", "/foster-care/legal"], ["Aging Out", "/foster-care/transition"], ["Foster-to-Adopt", "/foster-care/adoption"], ["Agencies", "/foster-care/agencies"], ["International", "/foster-care/international"]].map(([label, href]) => (
+                        <li key={label}><Link href={href} className="text-xs text-gray-600 hover:text-[oklch(0.55_0.15_30)] transition-colors">{label}</Link></li>
+                      ))}
+                    </ul>
+                  </div>
+                  {/* Parents Hub */}
+                  <div>
+                    <Link href="/parents" className="flex items-center gap-2 mb-3 group">
+                      <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ backgroundColor: "oklch(0.55 0.15 140 / 0.15)" }}>
+                        <Baby className="h-4 w-4" style={{ color: "oklch(0.55 0.15 140)" }} />
+                      </div>
+                      <span className="text-sm font-bold text-gray-900 group-hover:text-[oklch(0.55_0.15_140)] transition-colors">Parents Hub</span>
+                    </Link>
+                    <ul className="space-y-1.5 pl-9">
+                      {[["Newly Diagnosed", "/parents/newly-diagnosed"], ["School & IEP Rights", "/parents/school-rights"], ["Therapy Guide", "/parents/therapy"], ["Financial Resources", "/parents/financial"], ["Emotional Support", "/parents/emotional"], ["Sibling Support", "/parents/siblings"], ["Single Parents", "/parents/single-parents"], ["International", "/parents/international"]].map(([label, href]) => (
+                        <li key={label}><Link href={href} className="text-xs text-gray-600 hover:text-[oklch(0.55_0.15_140)] transition-colors">{label}</Link></li>
+                      ))}
+                    </ul>
+                  </div>
+                  {/* Caregivers Hub */}
+                  <div>
+                    <Link href="/caregivers" className="flex items-center gap-2 mb-3 group">
+                      <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ backgroundColor: "oklch(0.55 0.15 200 / 0.15)" }}>
+                        <HandHeart className="h-4 w-4" style={{ color: "oklch(0.55 0.15 200)" }} />
+                      </div>
+                      <span className="text-sm font-bold text-gray-900 group-hover:text-[oklch(0.55_0.15_200)] transition-colors">Caregivers Hub</span>
+                    </Link>
+                    <ul className="space-y-1.5 pl-9">
+                      {[["Family Caregiver Guide", "/caregivers/family"], ["Professional Caregivers", "/caregivers/professional"], ["Burnout & Self-Care", "/caregivers/burnout"], ["Respite Care", "/caregivers/respite"], ["Legal & Financial", "/caregivers/legal-financial"], ["Getting Paid", "/caregivers/paid-programs"], ["End of Life Care", "/caregivers/end-of-life"], ["International", "/caregivers/international"]].map(([label, href]) => (
+                        <li key={label}><Link href={href} className="text-xs text-gray-600 hover:text-[oklch(0.55_0.15_200)] transition-colors">{label}</Link></li>
+                      ))}
+                    </ul>
+                  </div>
+                  {/* Self-Advocates Hub */}
+                  <div>
+                    <Link href="/self-advocates" className="flex items-center gap-2 mb-3 group">
+                      <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ backgroundColor: "oklch(0.48 0.12 192 / 0.15)" }}>
+                        <UserCheck className="h-4 w-4" style={{ color: "oklch(0.48 0.12 192)" }} />
+                      </div>
+                      <span className="text-sm font-bold text-gray-900 group-hover:text-[oklch(0.48_0.12_192)] transition-colors">Self-Advocates Hub</span>
+                    </Link>
+                    <ul className="space-y-1.5 pl-9">
+                      {[["Know Your Rights", "/self-advocates/rights"], ["Employment", "/self-advocates/employment"], ["Housing", "/self-advocates/housing"], ["Healthcare Decisions", "/self-advocates/healthcare"], ["Voting", "/self-advocates/voting"], ["College & Higher Ed", "/self-advocates/college"], ["International Rights", "/self-advocates/international"]].map(([label, href]) => (
+                        <li key={label}><Link href={href} className="text-xs text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors">{label}</Link></li>
+                      ))}
+                    </ul>
+                  </div>
+                  {/* Advocates & Legal Hub */}
+                  <div>
+                    <Link href="/advocates" className="flex items-center gap-2 mb-3 group">
+                      <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ backgroundColor: "oklch(0.45 0.14 260 / 0.15)" }}>
+                        <Scale className="h-4 w-4" style={{ color: "oklch(0.45 0.14 260)" }} />
+                      </div>
+                      <span className="text-sm font-bold text-gray-900 group-hover:text-[oklch(0.45_0.14_260)] transition-colors">Advocates & Legal</span>
+                    </Link>
+                    <ul className="space-y-1.5 pl-9">
+                      {[["IEP Advocacy", "/advocates/iep"], ["ADA / 504 / IDEA", "/advocates/ada"], ["Employment Rights", "/advocates/employment"], ["Housing Rights", "/advocates/housing"], ["Legal Aid", "/advocates/legal-aid"], ["International Rights", "/advocates/international"]].map(([label, href]) => (
+                        <li key={label}><Link href={href} className="text-xs text-gray-600 hover:text-[oklch(0.45_0.14_260)] transition-colors">{label}</Link></li>
+                      ))}
+                    </ul>
+                  </div>
+                  {/* Assistive Technology Hub */}
+                  <div>
+                    <Link href="/technology" className="flex items-center gap-2 mb-3 group">
+                      <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ backgroundColor: "oklch(0.50 0.14 192 / 0.15)" }}>
+                        <Cpu className="h-4 w-4" style={{ color: "oklch(0.50 0.14 192)" }} />
+                      </div>
+                      <span className="text-sm font-bold text-gray-900 group-hover:text-[oklch(0.50_0.14_192)] transition-colors">Assistive Tech Hub</span>
+                    </Link>
+                    <ul className="space-y-1.5 pl-9">
+                      {[["AAC Devices", "/technology/aac"], ["Hearing Aids & Cochlear", "/technology/hearing"], ["Apps & Software", "/technology/apps"], ["Funding AT", "/technology/funding"], ["AT in Schools", "/technology/schools"]].map(([label, href]) => (
+                        <li key={label}><Link href={href} className="text-xs text-gray-600 hover:text-[oklch(0.50_0.14_192)] transition-colors">{label}</Link></li>
+                      ))}
+                    </ul>
+                  </div>
+                  {/* Dentistry Hub */}
+                  <div>
+                    <Link href="/dentistry" className="flex items-center gap-2 mb-3 group">
+                      <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ backgroundColor: "oklch(0.60 0.15 200 / 0.15)" }}>
+                        <Smile className="h-4 w-4" style={{ color: "oklch(0.60 0.15 200)" }} />
+                      </div>
+                      <span className="text-sm font-bold text-gray-900 group-hover:text-[oklch(0.60_0.15_200)] transition-colors">Dentistry Hub</span>
+                    </Link>
+                    <ul className="space-y-1.5 pl-9">
+                      {[["Sensory-Friendly Dentistry", "/dentistry/sensory-friendly"], ["Sedation Dentistry", "/dentistry/sedation"], ["Autism & Dentistry", "/dentistry/autism"], ["Dental Anxiety", "/dentistry/anxiety"], ["Insurance & Funding", "/dentistry/funding"]].map(([label, href]) => (
+                        <li key={label}><Link href={href} className="text-xs text-gray-600 hover:text-[oklch(0.60_0.15_200)] transition-colors">{label}</Link></li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              )}
               {activePanel === "dentistry" && (
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                   <div>
@@ -575,11 +692,52 @@ export default function Header() {
               { href: "/caregivers", label: "Caregivers", icon: HandHeart },
               { href: "/volunteers", label: "Volunteers", icon: Star },
               { href: "/veterans", label: "Veterans", icon: Medal },
-              { href: "/self-advocates", label: "Self-Advocates", icon: UserCheck },
+              { href: "/veterans/mental-health", label: "  → Mental Health", icon: Medal },
+              { href: "/veterans/benefits", label: "  → Benefits", icon: Medal },
+              { href: "/veterans/housing", label: "  → Housing", icon: Medal },
+              { href: "/veterans/transportation", label: "  → Transportation", icon: Medal },
+              { href: "/veterans/employment", label: "  → Employment", icon: Medal },
+              { href: "/veterans/legal", label: "  → Legal", icon: Medal },
+              { href: "/veterans/women", label: "  → Women Veterans", icon: Medal },
               { href: "/foster-care", label: "Foster Care", icon: Heart },
-              { href: "/advocates", label: "Advocates", icon: Users },
+              { href: "/foster-care/parents", label: "  → Becoming a Foster Parent", icon: Heart },
+              { href: "/foster-care/children-disabilities", label: "  → Children with Disabilities", icon: Heart },
+              { href: "/foster-care/financial", label: "  → Financial Support", icon: Heart },
+              { href: "/foster-care/legal", label: "  → Legal Rights", icon: Heart },
+              { href: "/foster-care/transition", label: "  → Aging Out", icon: Heart },
+              { href: "/parents/newly-diagnosed", label: "  → Newly Diagnosed", icon: Baby },
+              { href: "/parents/school-rights", label: "  → School & IEP Rights", icon: Baby },
+              { href: "/parents/therapy", label: "  → Therapy Guide", icon: Baby },
+              { href: "/parents/financial", label: "  → Financial Resources", icon: Baby },
+              { href: "/parents/emotional", label: "  → Emotional Support", icon: Baby },
+              { href: "/caregivers/family", label: "  → Family Caregiver Guide", icon: HandHeart },
+              { href: "/caregivers/burnout", label: "  → Burnout & Self-Care", icon: HandHeart },
+              { href: "/caregivers/respite", label: "  → Respite Care", icon: HandHeart },
+              { href: "/caregivers/legal-financial", label: "  → Legal & Financial", icon: HandHeart },
+              { href: "/caregivers/paid-programs", label: "  → Getting Paid", icon: HandHeart },
+              { href: "/self-advocates", label: "Self-Advocates", icon: UserCheck },
+              { href: "/self-advocates/rights", label: "  → Know Your Rights", icon: UserCheck },
+              { href: "/self-advocates/employment", label: "  → Employment", icon: UserCheck },
+              { href: "/self-advocates/housing", label: "  → Housing", icon: UserCheck },
+              { href: "/self-advocates/healthcare", label: "  → Healthcare Decisions", icon: UserCheck },
+              { href: "/self-advocates/voting", label: "  → Voting", icon: UserCheck },
+              { href: "/self-advocates/college", label: "  → College & Higher Ed", icon: UserCheck },
+              { href: "/advocates", label: "Advocates & Legal", icon: Users },
+              { href: "/advocates/iep", label: "  → IEP Advocacy", icon: Users },
+              { href: "/advocates/ada", label: "  → ADA / 504 / IDEA", icon: Users },
+              { href: "/advocates/employment", label: "  → Employment Rights", icon: Users },
+              { href: "/advocates/housing", label: "  → Housing Rights", icon: Users },
+              { href: "/advocates/legal-aid", label: "  → Legal Aid", icon: Users },
               { href: "/dentistry", label: "Dentistry", icon: Smile },
-              { href: "/technology", label: "Technology", icon: Cpu },
+              { href: "/dentistry/sensory-friendly", label: "  → Sensory-Friendly", icon: Smile },
+              { href: "/dentistry/sedation", label: "  → Sedation Dentistry", icon: Smile },
+              { href: "/dentistry/autism", label: "  → Autism & Dentistry", icon: Smile },
+              { href: "/technology", label: "Assistive Technology", icon: Cpu },
+              { href: "/technology/aac", label: "  → AAC Devices", icon: Cpu },
+              { href: "/technology/hearing", label: "  → Hearing Aids & Cochlear", icon: Cpu },
+              { href: "/technology/apps", label: "  → Apps & Software", icon: Cpu },
+              { href: "/technology/funding", label: "  → Funding AT", icon: Cpu },
+              { href: "/technology/schools", label: "  → AT in Schools", icon: Cpu },
               { href: "/resources", label: "Resources", icon: BookOpen },
               { href: "/events", label: "Events & Conferences", icon: Calendar },
               { href: "/grants", label: "Grants & Financial Aid", icon: DollarSign },

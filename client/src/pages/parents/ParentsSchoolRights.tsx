@@ -1,6 +1,8 @@
 // Parents: School Rights Hub Page
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Heart, BookOpen, DollarSign, Brain, Users, Globe, Baby, Scale, ExternalLink, CheckCircle, ChevronRight } from "lucide-react";
+import GuideActions from "@/components/GuideActions";
+
 
 const PARENTS_NAV: HubNavItem[] = [
   { label: "Parents Hub", href: "/parents", icon: Home },
@@ -92,6 +94,19 @@ export default function ParentsSchoolRights() {
           ))}
         </div>
       </section>
+          <GuideActions
+        guideId="parents-school-rights"
+        guideTitle="School & IEP Rights"
+        guideHref="/parents/school-rights"
+        hubName="Parents Hub"
+        accentColor="oklch(0.55 0.15 140)"
+    relatedProfessionals={[
+      { label: "Special Education Advocate", searchQuery: "special education advocate IEP", description: "Advocates who help parents navigate IEP meetings" },
+      { label: "Special Education Attorney", searchQuery: "special education attorney IDEA", description: "Attorneys specializing in special education law" },
+      { label: "School Psychologist", searchQuery: "school psychologist evaluation", description: "Psychologists who conduct educational evaluations" },
+      { label: "Educational Consultant", searchQuery: "educational consultant special needs", description: "Consultants who help families find appropriate schools" },
+    ]}
+      />
     </HubLayout>
   );
 }

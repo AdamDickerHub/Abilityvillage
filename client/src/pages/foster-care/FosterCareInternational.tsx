@@ -1,6 +1,8 @@
 // Foster Care International Systems Hub Page
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Heart, DollarSign, Scale, Users, Globe, BookOpen, Baby, Building2, ChevronRight } from "lucide-react";
+import GuideActions from "@/components/GuideActions";
+
 
 const FOSTER_NAV: HubNavItem[] = [
   { label: "Foster Care Hub", href: "/foster-care", icon: Home },
@@ -71,6 +73,18 @@ export default function FosterCareInternational() {
           </div>
         </section>
       ))}
+          <GuideActions
+        guideId="foster-care-international"
+        guideTitle="International Foster Care Resources"
+        guideHref="/foster-care/international"
+        hubName="Foster Care Hub"
+        accentColor="oklch(0.55 0.15 30)"
+    relatedProfessionals={[
+      { label: "Child Welfare Social Worker", searchQuery: "child welfare social worker", description: "Social workers in child welfare and foster care systems" },
+      { label: "International Adoption Attorney", searchQuery: "international adoption attorney", description: "Attorneys specializing in international adoption" },
+      { label: "Child Psychologist", searchQuery: "child psychologist trauma", description: "Psychologists specializing in childhood trauma and attachment" },
+    ]}
+      />
     </HubLayout>
   );
 }

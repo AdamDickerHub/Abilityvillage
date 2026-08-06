@@ -1,6 +1,8 @@
 // Parents: Financial Resources Hub Page
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Heart, BookOpen, DollarSign, Brain, Users, Globe, Baby, Scale, ExternalLink, CheckCircle, ChevronRight } from "lucide-react";
+import GuideActions from "@/components/GuideActions";
+
 
 const PARENTS_NAV: HubNavItem[] = [
   { label: "Parents Hub", href: "/parents", icon: Home },
@@ -87,6 +89,19 @@ export default function ParentsFinancial() {
           ))}
         </div>
       </section>
+          <GuideActions
+        guideId="parents-financial-resources"
+        guideTitle="Financial Resources for Parents"
+        guideHref="/parents/financial"
+        hubName="Parents Hub"
+        accentColor="oklch(0.55 0.15 140)"
+    relatedProfessionals={[
+      { label: "Special Needs Financial Planner", searchQuery: "special needs financial planner", description: "Financial planners specializing in disability planning" },
+      { label: "Special Needs Attorney", searchQuery: "special needs attorney trust", description: "Attorneys who set up special needs trusts" },
+      { label: "SSI Benefits Counselor", searchQuery: "SSI benefits counselor disability", description: "Counselors who help families access SSI and Medicaid" },
+      { label: "Medicaid Waiver Specialist", searchQuery: "Medicaid waiver specialist", description: "Specialists who help families access waiver programs" },
+    ]}
+      />
     </HubLayout>
   );
 }

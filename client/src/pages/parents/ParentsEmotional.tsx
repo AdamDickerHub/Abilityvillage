@@ -1,6 +1,8 @@
 // Parents: Emotional Support Hub Page
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Heart, BookOpen, DollarSign, Brain, Users, Globe, Baby, Scale, ExternalLink, CheckCircle, ChevronRight } from "lucide-react";
+import GuideActions from "@/components/GuideActions";
+
 
 const PARENTS_NAV: HubNavItem[] = [
   { label: "Parents Hub", href: "/parents", icon: Home },
@@ -76,6 +78,19 @@ export default function ParentsEmotional() {
           ))}
         </div>
       </section>
+          <GuideActions
+        guideId="parents-emotional-support"
+        guideTitle="Emotional Support for Parents"
+        guideHref="/parents/emotional"
+        hubName="Parents Hub"
+        accentColor="oklch(0.55 0.15 140)"
+    relatedProfessionals={[
+      { label: "Therapist (Parenting Stress)", searchQuery: "therapist parenting stress special needs", description: "Therapists specializing in parenting children with disabilities" },
+      { label: "Couples Therapist", searchQuery: "couples therapist disability parenting", description: "Couples therapists who work with special needs families" },
+      { label: "Support Group Facilitator", searchQuery: "parent support group special needs", description: "Facilitators of parent support groups" },
+      { label: "Social Worker (Family)", searchQuery: "social worker family support", description: "Social workers who support families of children with disabilities" },
+    ]}
+      />
     </HubLayout>
   );
 }

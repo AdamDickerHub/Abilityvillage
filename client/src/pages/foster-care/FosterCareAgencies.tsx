@@ -1,6 +1,8 @@
 // Foster Care Agencies Hub Page
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Heart, DollarSign, Scale, Users, Globe, BookOpen, Baby, Building2, ExternalLink, CheckCircle, ChevronRight, AlertTriangle } from "lucide-react";
+import GuideActions from "@/components/GuideActions";
+
 
 const FOSTER_NAV: HubNavItem[] = [
   { label: "Foster Care Hub", href: "/foster-care", icon: Home },
@@ -68,6 +70,18 @@ export default function FosterCareAgencies() {
           </ul>
         </div>
       </section>
+          <GuideActions
+        guideId="foster-care-agencies"
+        guideTitle="Foster Care Agencies Guide"
+        guideHref="/foster-care/agencies"
+        hubName="Foster Care Hub"
+        accentColor="oklch(0.55 0.15 30)"
+    relatedProfessionals={[
+      { label: "Licensed Foster Care Agency", searchQuery: "foster care agency licensed", description: "Licensed agencies that recruit and support foster families" },
+      { label: "Foster Care Caseworker", searchQuery: "foster care caseworker", description: "Caseworkers who support foster placements" },
+      { label: "Therapeutic Foster Care Agency", searchQuery: "therapeutic foster care agency", description: "Agencies specializing in therapeutic placements for children with disabilities" },
+    ]}
+      />
     </HubLayout>
   );
 }

@@ -1,6 +1,8 @@
 // Veterans International Resources Hub Page
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Brain, DollarSign, Car, Briefcase, Scale, Heart, Users, Globe, Building2, Phone, ExternalLink, ChevronRight } from "lucide-react";
+import GuideActions from "@/components/GuideActions";
+
 
 const VETERANS_NAV: HubNavItem[] = [
   { label: "Veterans Hub", href: "/veterans", icon: Home },
@@ -95,6 +97,18 @@ export default function VeteransInternational() {
           </table>
         </div>
       </section>
+          <GuideActions
+        guideId="veterans-international"
+        guideTitle="International Veterans Resources"
+        guideHref="/veterans/international"
+        hubName="Veterans Hub"
+        accentColor="oklch(0.45 0.12 260)"
+    relatedProfessionals={[
+      { label: "Veterans Affairs Case Worker", searchQuery: "veterans affairs case worker", description: "Case workers who navigate veteran benefit systems" },
+      { label: "Military Transition Counselor", searchQuery: "military transition counselor", description: "Counselors specializing in military-to-civilian transition" },
+      { label: "PTSD Specialist", searchQuery: "PTSD specialist veteran", description: "Clinicians with veteran-specific PTSD expertise" },
+    ]}
+      />
     </HubLayout>
   );
 }

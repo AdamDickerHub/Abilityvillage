@@ -1,6 +1,8 @@
 // Parents: Sibling Support Hub Page
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Heart, BookOpen, DollarSign, Brain, Users, Globe, Baby, Scale, ExternalLink, CheckCircle, ChevronRight } from "lucide-react";
+import GuideActions from "@/components/GuideActions";
+
 
 const PARENTS_NAV: HubNavItem[] = [
   { label: "Parents Hub", href: "/parents", icon: Home },
@@ -76,6 +78,18 @@ export default function ParentsSiblings() {
           ))}
         </div>
       </section>
+          <GuideActions
+        guideId="parents-sibling-support"
+        guideTitle="Sibling Support Guide"
+        guideHref="/parents/siblings"
+        hubName="Parents Hub"
+        accentColor="oklch(0.55 0.15 140)"
+    relatedProfessionals={[
+      { label: "Child Therapist (Siblings)", searchQuery: "child therapist sibling disability", description: "Therapists who work with siblings of children with disabilities" },
+      { label: "Sibshops Facilitator", searchQuery: "Sibshops sibling support", description: "Facilitators of Sibshops peer support programs" },
+      { label: "Family Therapist", searchQuery: "family therapist special needs", description: "Family therapists who work with disability families" },
+    ]}
+      />
     </HubLayout>
   );
 }

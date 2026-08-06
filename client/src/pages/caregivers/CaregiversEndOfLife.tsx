@@ -1,6 +1,8 @@
 // Caregivers: End of Life Hub Page
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Heart, DollarSign, Scale, Users, Globe, BookOpen, Brain, Leaf, ExternalLink, CheckCircle, ChevronRight, Phone } from "lucide-react";
+import GuideActions from "@/components/GuideActions";
+
 
 const CAREGIVERS_NAV: HubNavItem[] = [
   { label: "Caregivers Hub", href: "/caregivers", icon: Home },
@@ -88,6 +90,20 @@ export default function CaregiversEndOfLife() {
           ))}
         </div>
       </section>
+          <GuideActions
+        guideId="caregivers-end-of-life"
+        guideTitle="End of Life Care Guide"
+        guideHref="/caregivers/end-of-life"
+        hubName="Caregivers Hub"
+        accentColor="oklch(0.55 0.15 200)"
+    relatedProfessionals={[
+      { label: "Hospice Social Worker", searchQuery: "hospice social worker", description: "Social workers who support families through end-of-life care" },
+      { label: "Palliative Care Specialist", searchQuery: "palliative care specialist", description: "Specialists in comfort-focused care for serious illness" },
+      { label: "Hospice Nurse", searchQuery: "hospice nurse", description: "Nurses who provide end-of-life medical care at home" },
+      { label: "Grief Counselor", searchQuery: "grief counselor bereavement", description: "Counselors who support caregivers through grief and bereavement" },
+      { label: "Chaplain (Hospice)", searchQuery: "hospice chaplain spiritual care", description: "Chaplains who provide spiritual support during end-of-life care" },
+    ]}
+      />
     </HubLayout>
   );
 }

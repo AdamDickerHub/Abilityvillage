@@ -1,6 +1,8 @@
 // Veterans Mental Health Hub Page
 import { Link } from "wouter";
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
+import GuideActions from "@/components/GuideActions";
+
 import {
   Brain, Home, DollarSign, Car, Briefcase, Scale, Heart,
   Users, Globe, Building2, Phone, ExternalLink, AlertTriangle,
@@ -367,6 +369,21 @@ export default function VeteransMentalHealth() {
           ))}
         </div>
       </section>
+          <GuideActions
+        guideId="veterans-mental-health"
+        guideTitle="Veterans Mental Health"
+        guideHref="/veterans/mental-health"
+        hubName="Veterans Hub"
+        accentColor="oklch(0.45 0.12 260)"
+    relatedProfessionals={[
+      { label: "VA Mental Health Therapist", searchQuery: "VA mental health therapist", description: "Therapists specializing in veteran PTSD and trauma" },
+      { label: "PTSD Specialist", searchQuery: "PTSD specialist veteran", description: "Clinicians with veteran-specific PTSD expertise" },
+      { label: "Military Social Worker", searchQuery: "military social worker", description: "Social workers trained in veteran issues" },
+      { label: "Psychiatrist (Veterans)", searchQuery: "psychiatrist veteran", description: "Psychiatrists who treat veteran mental health conditions" },
+      { label: "Peer Support Specialist", searchQuery: "veteran peer support specialist", description: "Veterans trained to support other veterans" },
+      { label: "Substance Abuse Counselor", searchQuery: "substance abuse counselor veteran", description: "Counselors for co-occurring addiction and PTSD" },
+    ]}
+      />
     </HubLayout>
   );
 }

@@ -1,6 +1,8 @@
 // Veterans Caregivers Hub Page
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Brain, DollarSign, Car, Briefcase, Scale, Heart, Users, Globe, Building2, Phone, ExternalLink, CheckCircle, ChevronRight } from "lucide-react";
+import GuideActions from "@/components/GuideActions";
+
 
 const VETERANS_NAV: HubNavItem[] = [
   { label: "Veterans Hub", href: "/veterans", icon: Home },
@@ -103,6 +105,19 @@ export default function VeteransCaregivers() {
           ))}
         </div>
       </section>
+          <GuideActions
+        guideId="veterans-caregivers"
+        guideTitle="Caregivers of Veterans"
+        guideHref="/veterans/caregivers"
+        hubName="Veterans Hub"
+        accentColor="oklch(0.45 0.12 260)"
+    relatedProfessionals={[
+      { label: "VA Caregiver Support Coordinator", searchQuery: "VA caregiver support coordinator", description: "VA staff who support caregivers of veterans" },
+      { label: "Respite Care Provider", searchQuery: "respite care provider veteran", description: "Providers offering relief care for veteran caregivers" },
+      { label: "Mental Health Therapist (Caregiver)", searchQuery: "therapist caregiver stress burnout", description: "Therapists specializing in caregiver mental health" },
+      { label: "Social Worker (VA)", searchQuery: "VA social worker caregiver", description: "VA social workers who support veteran families" },
+    ]}
+      />
     </HubLayout>
   );
 }

@@ -109,6 +109,27 @@ import CaregiversLegalFinancial from "./pages/caregivers/CaregiversLegalFinancia
 import CaregiversPaidPrograms from "./pages/caregivers/CaregiversPaidPrograms";
 import CaregiversEndOfLife from "./pages/caregivers/CaregiversEndOfLife";
 import CaregiversInternational from "./pages/caregivers/CaregiversInternational";
+// Self-Advocates Hub sub-pages
+import SelfAdvocatesRights from "./pages/self-advocates/SelfAdvocatesRights";
+import SelfAdvocatesEmployment from "./pages/self-advocates/SelfAdvocatesEmployment";
+import SelfAdvocatesHousing from "./pages/self-advocates/SelfAdvocatesHousing";
+import SelfAdvocatesHealthcare from "./pages/self-advocates/SelfAdvocatesHealthcare";
+import SelfAdvocatesVoting from "./pages/self-advocates/SelfAdvocatesVoting";
+import SelfAdvocatesCollege from "./pages/self-advocates/SelfAdvocatesCollege";
+import SelfAdvocatesInternational from "./pages/self-advocates/SelfAdvocatesInternational";
+// Advocates & Legal Hub sub-pages
+import AdvocatesIEP from "./pages/advocates/AdvocatesIEP";
+import AdvocatesADA from "./pages/advocates/AdvocatesADA";
+import AdvocatesEmployment from "./pages/advocates/AdvocatesEmployment";
+import AdvocatesHousing from "./pages/advocates/AdvocatesHousing";
+import AdvocatesLegalAid from "./pages/advocates/AdvocatesLegalAid";
+import AdvocatesInternational from "./pages/advocates/AdvocatesInternational";
+// Assistive Technology Hub sub-pages
+import TechAAC from "./pages/technology/TechAAC";
+import TechHearing from "./pages/technology/TechHearing";
+import TechFunding from "./pages/technology/TechFunding";
+import TechApps from "./pages/technology/TechApps";
+import TechSchools from "./pages/technology/TechSchools";
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
@@ -203,6 +224,27 @@ function Router() {
       <Route path="/caregivers/paid-programs" component={CaregiversPaidPrograms} />
       <Route path="/caregivers/end-of-life" component={CaregiversEndOfLife} />
       <Route path="/caregivers/international" component={CaregiversInternational} />
+      {/* Self-Advocates Hub sub-pages */}
+      <Route path="/self-advocates/rights" component={SelfAdvocatesRights} />
+      <Route path="/self-advocates/employment" component={SelfAdvocatesEmployment} />
+      <Route path="/self-advocates/housing" component={SelfAdvocatesHousing} />
+      <Route path="/self-advocates/healthcare" component={SelfAdvocatesHealthcare} />
+      <Route path="/self-advocates/voting" component={SelfAdvocatesVoting} />
+      <Route path="/self-advocates/college" component={SelfAdvocatesCollege} />
+      <Route path="/self-advocates/international" component={SelfAdvocatesInternational} />
+      {/* Advocates & Legal Hub sub-pages */}
+      <Route path="/advocates/iep" component={AdvocatesIEP} />
+      <Route path="/advocates/ada" component={AdvocatesADA} />
+      <Route path="/advocates/employment" component={AdvocatesEmployment} />
+      <Route path="/advocates/housing" component={AdvocatesHousing} />
+      <Route path="/advocates/legal-aid" component={AdvocatesLegalAid} />
+      <Route path="/advocates/international" component={AdvocatesInternational} />
+      {/* Assistive Technology Hub sub-pages */}
+      <Route path="/technology/aac" component={TechAAC} />
+      <Route path="/technology/hearing" component={TechHearing} />
+      <Route path="/technology/funding" component={TechFunding} />
+      <Route path="/technology/apps" component={TechApps} />
+      <Route path="/technology/schools" component={TechSchools} />
       <Route path="/tools/speech-progress-tracker" component={SpeechTrackerLanding} />
       <Route path="/tools/speech-progress-tracker/dashboard" component={SpeechTrackerDashboard} />
       <Route path="/tools/speech-progress-tracker/person/:personId/track" component={SpeechTrackerSession} />

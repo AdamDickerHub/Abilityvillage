@@ -1,6 +1,8 @@
 // Caregivers: Professional Caregivers Hub Page
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Heart, DollarSign, Scale, Users, Globe, BookOpen, Brain, Leaf, ExternalLink, CheckCircle, ChevronRight } from "lucide-react";
+import GuideActions from "@/components/GuideActions";
+
 
 const CAREGIVERS_NAV: HubNavItem[] = [
   { label: "Caregivers Hub", href: "/caregivers", icon: Home },
@@ -71,6 +73,19 @@ export default function CaregiversProfessional() {
           ))}
         </div>
       </section>
+          <GuideActions
+        guideId="caregivers-professional"
+        guideTitle="Professional Caregivers Guide"
+        guideHref="/caregivers/professional"
+        hubName="Caregivers Hub"
+        accentColor="oklch(0.55 0.15 200)"
+    relatedProfessionals={[
+      { label: "Home Care Agency", searchQuery: "home care agency", description: "Agencies that employ and place professional caregivers" },
+      { label: "CNA Training Program", searchQuery: "CNA certified nursing assistant training", description: "Programs that train and certify nursing assistants" },
+      { label: "Direct Support Professional", searchQuery: "direct support professional DSP", description: "DSPs who support people with intellectual disabilities" },
+      { label: "Personal Care Aide", searchQuery: "personal care aide PCA", description: "PCAs who provide personal care and daily living support" },
+    ]}
+      />
     </HubLayout>
   );
 }

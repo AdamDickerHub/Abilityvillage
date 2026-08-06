@@ -1,6 +1,8 @@
 // Caregivers: Respite Care Hub Page
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Heart, DollarSign, Scale, Users, Globe, BookOpen, Brain, Leaf, ExternalLink, CheckCircle, ChevronRight } from "lucide-react";
+import GuideActions from "@/components/GuideActions";
+
 
 const CAREGIVERS_NAV: HubNavItem[] = [
   { label: "Caregivers Hub", href: "/caregivers", icon: Home },
@@ -80,6 +82,19 @@ export default function CaregiversRespite() {
           ))}
         </div>
       </section>
+          <GuideActions
+        guideId="caregivers-respite-care"
+        guideTitle="Respite Care Guide"
+        guideHref="/caregivers/respite"
+        hubName="Caregivers Hub"
+        accentColor="oklch(0.55 0.15 200)"
+    relatedProfessionals={[
+      { label: "Respite Care Provider", searchQuery: "respite care provider", description: "Providers offering temporary relief care for caregivers" },
+      { label: "Adult Day Program", searchQuery: "adult day program", description: "Day programs that provide daytime care and activities" },
+      { label: "Home Health Aide", searchQuery: "home health aide respite", description: "Aides who provide in-home respite care" },
+      { label: "Respite Care Coordinator", searchQuery: "respite care coordinator", description: "Coordinators who help caregivers find and fund respite" },
+    ]}
+      />
     </HubLayout>
   );
 }

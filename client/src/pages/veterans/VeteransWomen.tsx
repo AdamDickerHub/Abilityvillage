@@ -1,6 +1,8 @@
 // Women Veterans Hub Page
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Brain, DollarSign, Car, Briefcase, Scale, Heart, Users, Globe, Building2, Phone, ExternalLink, CheckCircle, ChevronRight } from "lucide-react";
+import GuideActions from "@/components/GuideActions";
+
 
 const VETERANS_NAV: HubNavItem[] = [
   { label: "Veterans Hub", href: "/veterans", icon: Home },
@@ -97,6 +99,19 @@ export default function VeteransWomen() {
           ))}
         </div>
       </section>
+          <GuideActions
+        guideId="veterans-women"
+        guideTitle="Women Veterans Resources"
+        guideHref="/veterans/women"
+        hubName="Veterans Hub"
+        accentColor="oklch(0.45 0.12 260)"
+    relatedProfessionals={[
+      { label: "Women Veterans Program Manager", searchQuery: "women veterans program manager", description: "VA staff specializing in women veteran services" },
+      { label: "MST Therapist", searchQuery: "military sexual trauma therapist", description: "Therapists specializing in military sexual trauma" },
+      { label: "OB/GYN (VA)", searchQuery: "VA gynecologist women veteran", description: "VA gynecologists and women's health specialists" },
+      { label: "Women Veteran Peer Support", searchQuery: "women veteran peer support specialist", description: "Female veterans trained to support other women veterans" },
+    ]}
+      />
     </HubLayout>
   );
 }

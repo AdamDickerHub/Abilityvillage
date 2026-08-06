@@ -1,6 +1,8 @@
 // Veterans Employment Hub Page
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Brain, DollarSign, Car, Briefcase, Scale, Heart, Users, Globe, Building2, ExternalLink, CheckCircle, ChevronRight } from "lucide-react";
+import GuideActions from "@/components/GuideActions";
+
 
 const VETERANS_NAV: HubNavItem[] = [
   { label: "Veterans Hub", href: "/veterans", icon: Home },
@@ -102,6 +104,19 @@ export default function VeteransEmployment() {
           ))}
         </div>
       </section>
+          <GuideActions
+        guideId="veterans-employment"
+        guideTitle="Veterans Employment Resources"
+        guideHref="/veterans/employment"
+        hubName="Veterans Hub"
+        accentColor="oklch(0.45 0.12 260)"
+    relatedProfessionals={[
+      { label: "Vocational Rehabilitation Counselor", searchQuery: "vocational rehabilitation counselor veteran", description: "VR counselors who help veterans return to work" },
+      { label: "Employment Specialist", searchQuery: "veteran employment specialist", description: "Specialists in veteran job placement" },
+      { label: "Career Coach (Veterans)", searchQuery: "career coach veteran", description: "Career coaches with military transition expertise" },
+      { label: "Disability Employment Consultant", searchQuery: "disability employment consultant", description: "Consultants for veterans with service-connected disabilities" },
+    ]}
+      />
     </HubLayout>
   );
 }

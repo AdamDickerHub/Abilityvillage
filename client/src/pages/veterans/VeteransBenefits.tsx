@@ -2,6 +2,8 @@
 import { Link } from "wouter";
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Brain, DollarSign, Car, Briefcase, Scale, Heart, Users, Globe, Building2, CheckCircle, ChevronRight, ExternalLink, AlertTriangle, Phone } from "lucide-react";
+import GuideActions from "@/components/GuideActions";
+
 
 const VETERANS_NAV: HubNavItem[] = [
   { label: "Veterans Hub", href: "/veterans", icon: Home },
@@ -252,6 +254,19 @@ export default function VeteransBenefits() {
           ))}
         </div>
       </section>
+          <GuideActions
+        guideId="veterans-benefits"
+        guideTitle="Veterans Benefits Guide"
+        guideHref="/veterans/benefits"
+        hubName="Veterans Hub"
+        accentColor="oklch(0.45 0.12 260)"
+    relatedProfessionals={[
+      { label: "Veterans Service Officer (VSO)", searchQuery: "veterans service officer VSO", description: "Free help filing VA disability claims" },
+      { label: "VA Disability Attorney", searchQuery: "VA disability attorney", description: "Attorneys specializing in VA appeals" },
+      { label: "Benefits Counselor", searchQuery: "veterans benefits counselor", description: "Counselors who navigate VA benefit programs" },
+      { label: "Social Worker (VA)", searchQuery: "VA social worker", description: "VA social workers who connect veterans to services" },
+    ]}
+      />
     </HubLayout>
   );
 }
