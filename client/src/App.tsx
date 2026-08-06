@@ -129,6 +129,32 @@ import TechAAC from "./pages/technology/TechAAC";
 import TechHearing from "./pages/technology/TechHearing";
 import TechFunding from "./pages/technology/TechFunding";
 import TechApps from "./pages/technology/TechApps";
+import FundingHub from "./pages/FundingHub";
+import FundingFederal from "./pages/funding/FundingFederal";
+import FundingStates from "./pages/funding/FundingStates";
+import FundingWaivers from "./pages/funding/FundingWaivers";
+import FundingAbleTrusts from "./pages/funding/FundingAbleTrusts";
+import FundingGrants from "./pages/funding/FundingGrants";
+import FundingCanada from "./pages/funding/FundingCanada";
+import FundingUKEurope from "./pages/funding/FundingUKEurope";
+import FundingInternational from "./pages/funding/FundingInternational";
+import EducationHub from "./pages/EducationHub";
+import EducationEarlyIntervention from "./pages/education/EducationEarlyIntervention";
+import EducationIEP from "./pages/education/EducationIEP";
+import Education504 from "./pages/education/Education504";
+import EducationCollege from "./pages/education/EducationCollege";
+import EducationVocational from "./pages/education/EducationVocational";
+import EducationHomeschooling from "./pages/education/EducationHomeschooling";
+import EducationInternational from "./pages/education/EducationInternational";
+import HousingHub from "./pages/HousingHub";
+import HousingSection8 from "./pages/housing/HousingSection8";
+import HousingSupportedLiving from "./pages/housing/HousingSupportedLiving";
+import HousingGroupHomes from "./pages/housing/HousingGroupHomes";
+import HousingAgingOut from "./pages/housing/HousingAgingOut";
+import HousingVeterans from "./pages/housing/HousingVeterans";
+import HousingSenior from "./pages/housing/HousingSenior";
+import HousingModifications from "./pages/housing/HousingModifications";
+import HousingInternational from "./pages/housing/HousingInternational";
 import TechSchools from "./pages/technology/TechSchools";
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -239,6 +265,35 @@ function Router() {
       <Route path="/advocates/housing" component={AdvocatesHousing} />
       <Route path="/advocates/legal-aid" component={AdvocatesLegalAid} />
       <Route path="/advocates/international" component={AdvocatesInternational} />
+      {/* Housing Hub */}
+      <Route path="/housing" component={HousingHub} />
+      <Route path="/housing/section-8" component={HousingSection8} />
+      <Route path="/housing/supported-living" component={HousingSupportedLiving} />
+      <Route path="/housing/group-homes" component={HousingGroupHomes} />
+      <Route path="/housing/aging-out" component={HousingAgingOut} />
+      <Route path="/housing/veterans" component={HousingVeterans} />
+      <Route path="/housing/senior" component={HousingSenior} />
+      <Route path="/housing/modifications" component={HousingModifications} />
+      <Route path="/housing/international" component={HousingInternational} />
+      {/* Funding & Grants Hub */}
+      <Route path="/funding" component={FundingHub} />
+      <Route path="/funding/federal" component={FundingFederal} />
+      <Route path="/funding/states" component={FundingStates} />
+      <Route path="/funding/waivers" component={FundingWaivers} />
+      <Route path="/funding/able-trusts" component={FundingAbleTrusts} />
+      <Route path="/funding/grants" component={FundingGrants} />
+      <Route path="/funding/canada" component={FundingCanada} />
+      <Route path="/funding/uk-europe" component={FundingUKEurope} />
+      <Route path="/funding/international" component={FundingInternational} />
+      {/* Education Hub */}
+      <Route path="/education" component={EducationHub} />
+      <Route path="/education/early-intervention" component={EducationEarlyIntervention} />
+      <Route path="/education/iep" component={EducationIEP} />
+      <Route path="/education/504" component={Education504} />
+      <Route path="/education/college" component={EducationCollege} />
+      <Route path="/education/vocational" component={EducationVocational} />
+      <Route path="/education/homeschooling" component={EducationHomeschooling} />
+      <Route path="/education/international" component={EducationInternational} />
       {/* Assistive Technology Hub sub-pages */}
       <Route path="/technology/aac" component={TechAAC} />
       <Route path="/technology/hearing" component={TechHearing} />

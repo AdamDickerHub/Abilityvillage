@@ -1,0 +1,77 @@
+import { Link } from "wouter";
+import HubLayout, { HubNavItem } from "@/components/HubLayout";
+import GuideActions from "@/components/GuideActions";
+import RelatedGuides from "@/components/RelatedGuides";
+import { Home, Building2, Users, Heart, Shield, Globe, Medal, Wrench, CheckCircle, ChevronRight, Phone } from "lucide-react";
+
+const HOUSING_NAV: HubNavItem[] = [
+  { label: "Housing Hub", href: "/housing", icon: Home },
+  { label: "Section 8 & HUD", href: "/housing/section-8", icon: Building2 },
+  { label: "Supported Living", href: "/housing/supported-living", icon: Home },
+  { label: "Group Homes", href: "/housing/group-homes", icon: Users },
+  { label: "Aging Out of Foster Care", href: "/housing/aging-out", icon: Heart },
+  { label: "Veterans Housing", href: "/housing/veterans", icon: Medal },
+  { label: "Senior Housing", href: "/housing/senior", icon: Heart },
+  { label: "Home Modifications", href: "/housing/modifications", icon: Wrench },
+  { label: "International Housing", href: "/housing/international", icon: Globe },
+];
+const HUB_COLOR = "oklch(0.45 0.12 260)";
+const HUB_BG = "oklch(0.97 0.02 260)";
+
+export default function HousingVeterans() {
+  return (
+    <HubLayout hubTitle="Veterans Housing Resources" hubTagline="HUD-VASH, SSVF, VA supportive housing, homelessness prevention, and housing assistance for veterans" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Medal} navItems={HOUSING_NAV} rootLabel="Housing Hub" rootHref="/housing">
+      <div className="rounded-2xl border border-blue-200 bg-blue-50 p-4 mb-8">
+        <div className="flex items-center gap-3 mb-2">
+          <Phone className="h-5 w-5 text-blue-700" />
+          <span className="font-bold text-blue-900">Veterans Housing Crisis Hotline: 1-877-4AID-VET (1-877-424-3838)</span>
+        </div>
+        <p className="text-sm text-blue-800">Available 24/7. If you are a veteran facing homelessness tonight, call immediately. They can connect you to emergency shelter, HUD-VASH vouchers, and local VA resources.</p>
+      </div>
+      <div className="prose prose-gray max-w-none mb-8">
+        <p className="text-gray-700 text-lg leading-relaxed">Veterans with disabilities face unique housing challenges — PTSD, TBI, physical disabilities, and the transition from military to civilian life all create barriers to stable housing. The VA and HUD have created several programs specifically to address veteran homelessness and housing instability. This guide covers every program available.</p>
+      </div>
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>VA & HUD Housing Programs</h2>
+        <div className="space-y-4">
+          {[
+            { name: "HUD-VASH (HUD-VA Supportive Housing)", desc: "The largest housing program for homeless veterans. Combines HUD Section 8 rental vouchers with VA case management services. Veterans receive a voucher to rent private housing plus ongoing case management from the VA.", how: "Apply at your local VA medical center. Ask for the HUD-VASH coordinator.", priority: "Homeless veterans" },
+            { name: "Supportive Services for Veteran Families (SSVF)", desc: "Rapid rehousing and homelessness prevention for very low-income veteran families. Provides temporary financial assistance for rent, utilities, and moving costs, plus case management.", how: "Find local SSVF providers at va.gov/homeless/ssvf. Apply through local nonprofit providers.", priority: "At-risk or homeless veterans" },
+            { name: "VA Grant and Per Diem (GPD) Program", desc: "Funds community agencies to provide transitional housing and supportive services for homeless veterans. Typically 6–24 months of transitional housing with case management.", how: "Find local GPD providers through your local VA or va.gov/homeless/gpd.", priority: "Homeless veterans needing transitional housing" },
+            { name: "Specially Adapted Housing (SAH) Grant", desc: "Up to $109,986 (2024) for veterans with certain service-connected disabilities to build, buy, or modify a home for accessibility. For veterans with severe mobility impairments.", how: "Apply through VA Regional Loan Center. Form VA 26-4555.", priority: "Veterans with severe mobility disabilities" },
+            { name: "Special Housing Adaptation (SHA) Grant", desc: "Up to $22,036 (2024) for veterans with certain service-connected disabilities to adapt their home. For veterans with blindness, loss of hands, or certain respiratory conditions.", how: "Apply through VA Regional Loan Center. Form VA 26-4555.", priority: "Veterans with specific service-connected disabilities" },
+            { name: "Temporary Residence Adaptation (TRA) Grant", desc: "Up to $44,299 (SAH) or $7,910 (SHA) for veterans who are temporarily living in a family member's home that needs modifications. Temporary version of SAH/SHA.", how: "Apply through VA Regional Loan Center.", priority: "Veterans temporarily living with family" },
+            { name: "VA Home Loan Guarantee", desc: "VA-backed home loans with no down payment, no private mortgage insurance, and competitive interest rates. Available to eligible veterans, service members, and surviving spouses.", how: "Apply through any VA-approved lender. Get a Certificate of Eligibility at va.gov.", priority: "Veterans purchasing a home" },
+          ].map(p => (
+            <div key={p.name} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
+              <div className="flex items-start justify-between gap-3 mb-1">
+                <h4 className="font-semibold text-gray-900">{p.name}</h4>
+                <span className="text-xs px-2 py-0.5 rounded-full shrink-0" style={{ backgroundColor: `${HUB_COLOR}15`, color: HUB_COLOR }}>{p.priority}</span>
+              </div>
+              <p className="text-sm text-gray-600 mb-2">{p.desc}</p>
+              <p className="text-xs text-gray-400"><strong>How to apply:</strong> {p.how}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section className="mb-8">
+        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Veterans Facing Homelessness: Immediate Steps</h2>
+        <div className="space-y-2">
+          {[
+            { step: "1", title: "Call 1-877-4AID-VET (1-877-424-3838)", desc: "The National Call Center for Homeless Veterans is available 24/7 and can connect you to emergency shelter and local VA resources tonight." },
+            { step: "2", title: "Contact your local VA medical center", desc: "Every VA medical center has a homeless veterans coordinator. They can connect you to HUD-VASH, GPD transitional housing, and other programs." },
+            { step: "3", title: "Apply for HUD-VASH", desc: "Ask the VA homeless coordinator to put you on the HUD-VASH waitlist. This provides a permanent housing voucher — the most important long-term solution." },
+            { step: "4", title: "Find local SSVF providers", desc: "SSVF can provide immediate financial assistance for rent and utilities while you wait for HUD-VASH. Find local providers at va.gov/homeless/ssvf." },
+          ].map(s => (
+            <div key={s.step} className="flex gap-3 rounded-xl border border-gray-100 bg-white p-3 shadow-sm">
+              <div className="flex h-7 w-7 items-center justify-center rounded-full text-white font-bold text-xs shrink-0" style={{ backgroundColor: HUB_COLOR }}>{s.step}</div>
+              <div><span className="font-semibold text-gray-900 text-sm">{s.title}: </span><span className="text-sm text-gray-600">{s.desc}</span></div>
+            </div>
+          ))}
+        </div>
+      </section>
+      <GuideActions guideId="housing-veterans" guideTitle="Veterans Housing Resources" guideHref="/housing/veterans" hubName="Housing Hub" accentColor={HUB_COLOR} relatedProfessionals={[{ label: "VA Housing Specialist", searchQuery: "VA housing specialist veteran", description: "VA specialists who help veterans find housing" }, { label: "Veterans Service Officer (VSO)", searchQuery: "veterans service officer housing", description: "VSOs who help veterans access housing benefits" }]} />
+      <RelatedGuides accentColor={HUB_COLOR} guides={[{ title: "Veterans Hub", description: "Comprehensive veterans resources.", href: "/veterans" }, { title: "Veterans Benefits", description: "VA disability compensation and benefits.", href: "/veterans/benefits" }, { title: "Section 8 & HUD Housing", description: "HUD rental assistance programs.", href: "/housing/section-8" }, { title: "Home Modifications", description: "SAH/SHA grants for accessible home modifications.", href: "/housing/modifications" }, { title: "Veterans Mental Health", description: "Mental health support for veterans.", href: "/veterans/mental-health" }]} />
+    </HubLayout>
+  );
+}

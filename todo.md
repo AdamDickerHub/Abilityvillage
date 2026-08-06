@@ -700,3 +700,41 @@
 - [ ] CaregiversFinancial.tsx — Medicaid waiver, CDPAP, paid family caregiver programs
 - [ ] CaregiversEndOfLife.tsx — palliative care, hospice, grief support, planning
 - [ ] CaregiversInternational.tsx — UK, Canada, Australia, NZ caregiver resources
+
+## Sprint: Funding & Grants Hub + Education Hub
+- [ ] Build Funding & Grants hub landing page (/funding)
+- [ ] Build Federal Benefits sub-page (SSI, SSDI, Medicaid, Medicare) (/funding/federal)
+- [ ] Build State-by-State Funding sub-page (all 50 US states) (/funding/states)
+- [ ] Build Canadian Provinces Funding sub-page (/funding/canada)
+- [ ] Build UK & Europe Funding sub-page (/funding/uk-europe)
+- [ ] Build International Funding sub-page (/funding/international)
+- [ ] Build Grants Database sub-page (/funding/grants)
+- [ ] Build ABLE Accounts & Special Needs Trusts sub-page (/funding/able-trusts)
+- [ ] Build Medicaid Waivers sub-page (/funding/waivers)
+- [ ] Build Education hub landing page (/education)
+- [ ] Build Early Intervention sub-page (/education/early-intervention)
+- [ ] Build IEP Guide sub-page (/education/iep)
+- [ ] Build 504 Plans sub-page (/education/504)
+- [ ] Build College & Higher Ed sub-page (/education/college)
+- [ ] Build Vocational Training sub-page (/education/vocational)
+- [ ] Build Homeschooling sub-page (/education/homeschooling)
+- [ ] Build International Education Rights sub-page (/education/international)
+- [ ] Wire both hubs into App.tsx routes
+- [ ] Add both hubs to Header Community mega-menu
+- [ ] Add condition-specific fundingLinks to conditionsExtended.ts for top 15 conditions
+- [ ] Update ConditionDetail.tsx Financial Benefits tab to show direct links to funding sub-pages
+
+## Sprint: Housing Hub (Aug 2026)
+- [x] Build Housing Hub landing page (/housing)
+- [x] Build Section 8 & HUD Housing sub-page (/housing/section-8)
+- [x] Build Supported Living sub-page (/housing/supported-living)
+- [x] Build Group Homes sub-page (/housing/group-homes)
+- [x] Build Aging Out of Foster Care sub-page (/housing/aging-out)
+- [x] Build Veterans Housing sub-page (/housing/veterans)
+- [x] Build Senior Housing sub-page (/housing/senior)
+- [x] Build Home Modifications sub-page (/housing/modifications)
+- [x] Build International Housing sub-page (/housing/international)
+- [x] Wire all Housing Hub routes into App.tsx
+- [x] Add Housing Hub to Community mega-menu
+- [x] Add Funding Hub and Education Hub to Community mega-menu
+- [x] Add Funding and Education to Find Help and Resources menus

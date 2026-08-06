@@ -1,0 +1,105 @@
+import { Link } from "wouter";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import { GraduationCap, BookOpen, School, Users, Globe, ArrowRight, Baby, Cpu, Scale, DollarSign, ClipboardList, Home } from "lucide-react";
+
+const HUB_COLOR = "oklch(0.48 0.18 260)";
+const HUB_BG = "oklch(0.97 0.02 260)";
+
+const SUB_PAGES = [
+  { icon: Baby, title: "Early Intervention (Ages 0–3)", desc: "IFSP process, finding EI services, what to expect, and how to advocate for your child from the start.", href: "/education/early-intervention", badge: "Birth to 3", color: "oklch(0.55 0.15 30)" },
+  { icon: ClipboardList, title: "IEP Guide", desc: "Individualized Education Programs — how to request, write, negotiate, and enforce your child's IEP.", href: "/education/iep", badge: "Most Important", color: "oklch(0.48 0.18 260)" },
+  { icon: School, title: "504 Plans", desc: "Section 504 accommodations for students who don't qualify for an IEP but need support in school.", href: "/education/504", badge: "Accommodations", color: "oklch(0.55 0.15 200)" },
+  { icon: GraduationCap, title: "College & Higher Education", desc: "Disability services, accommodations, FAFSA, scholarships, and succeeding in college with a disability.", href: "/education/college", badge: "Higher Ed", color: "oklch(0.60 0.15 140)" },
+  { icon: Cpu, title: "Vocational Training", desc: "Trade schools, apprenticeships, vocational rehabilitation, and career training programs for people with disabilities.", href: "/education/vocational", badge: "Career Training", color: "oklch(0.65 0.15 55)" },
+  { icon: Home, title: "Homeschooling", desc: "Homeschooling children with disabilities — legal rights, curriculum options, therapy integration, and support networks.", href: "/education/homeschooling", badge: "Home Learning", color: "oklch(0.55 0.15 10)" },
+  { icon: Globe, title: "International Education Rights", desc: "Education rights for children with disabilities in the UK, Canada, Australia, Israel, and worldwide.", href: "/education/international", badge: "Global", color: "oklch(0.48 0.12 145)" },
+];
+
+export default function EducationHub() {
+  return (
+    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 260)" }}>
+      <Header />
+      <main className="flex-1 pt-[88px]">
+        <section className="py-16 lg:py-20" style={{ background: `linear-gradient(135deg, oklch(0.22 0.08 260) 0%, oklch(0.28 0.10 200) 100%)` }}>
+          <div className="container">
+            <div className="max-w-3xl">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-12 h-12 rounded-2xl flex items-center justify-center" style={{ backgroundColor: HUB_COLOR }}>
+                  <GraduationCap className="h-6 w-6 text-white" />
+                </div>
+                <span className="text-sm font-semibold uppercase tracking-widest text-blue-300">Education Hub</span>
+              </div>
+              <h1 className="text-4xl md:text-5xl font-bold text-white mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
+                Every Child Deserves the Right Education
+              </h1>
+              <p className="text-lg text-blue-100 mb-8 leading-relaxed">
+                From early intervention at birth to college accommodations and vocational training — this hub covers every stage of the educational journey for people with disabilities and their families.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <Link href="/education/iep" className="inline-flex items-center gap-2 bg-white text-gray-900 px-5 py-3 rounded-xl font-semibold text-sm hover:bg-blue-50 transition-colors shadow">
+                  <ClipboardList className="h-4 w-4" style={{ color: HUB_COLOR }} /> IEP Guide
+                </Link>
+                <Link href="/education/early-intervention" className="inline-flex items-center gap-2 bg-white/20 text-white px-5 py-3 rounded-xl font-semibold text-sm hover:bg-white/30 transition-colors border border-white/30">
+                  <Baby className="h-4 w-4" /> Early Intervention
+                </Link>
+                <Link href="/education/504" className="inline-flex items-center gap-2 bg-white/20 text-white px-5 py-3 rounded-xl font-semibold text-sm hover:bg-white/30 transition-colors border border-white/30">
+                  <School className="h-4 w-4" /> 504 Plans
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="container py-16">
+          <div className="mb-8">
+            <div className="flex items-center gap-3 mb-3">
+              <div className="h-1 w-10 rounded-full" style={{ backgroundColor: HUB_COLOR }} />
+              <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: HUB_COLOR }}>Explore the Hub</span>
+            </div>
+            <h2 className="text-3xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Education Guides by Stage</h2>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
+            {SUB_PAGES.map(({ icon: Icon, title, desc, href, badge, color }) => (
+              <Link key={href} href={href} className="group relative rounded-2xl border border-gray-100 bg-white p-5 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-200 flex flex-col">
+                <span className="absolute top-3 right-3 text-xs font-semibold px-2 py-0.5 rounded-full text-white" style={{ backgroundColor: color }}>{badge}</span>
+                <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-3" style={{ backgroundColor: `${color}20` }}>
+                  <Icon className="h-5 w-5" style={{ color }} />
+                </div>
+                <h3 className="font-bold text-gray-900 mb-2 text-sm leading-snug pr-20">{title}</h3>
+                <p className="text-xs text-gray-500 leading-relaxed flex-1">{desc}</p>
+                <div className="flex items-center gap-1 mt-3 text-xs font-semibold" style={{ color }}>
+                  Explore <ArrowRight className="h-3 w-3 group-hover:translate-x-1 transition-transform" />
+                </div>
+              </Link>
+            ))}
+          </div>
+          <div className="rounded-2xl p-8" style={{ backgroundColor: HUB_BG }}>
+            <h3 className="text-xl font-bold text-gray-900 mb-4">Related Resources</h3>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {[
+                { label: "Advocates & Legal Hub", href: "/advocates", desc: "IEP advocacy and disability rights law" },
+                { label: "Funding & Grants Hub", href: "/funding", desc: "Education grants and scholarships" },
+                { label: "Assistive Tech Hub", href: "/technology", desc: "AT for learning and communication" },
+                { label: "Playbooks by Life Stage", href: "/playbooks", desc: "Age-by-age educational roadmaps" },
+                { label: "Parents Hub", href: "/parents", desc: "School rights and advocacy for parents" },
+                { label: "Self-Advocates: College", href: "/self-advocates/college", desc: "College resources for self-advocates" },
+                { label: "Speech Progress Tracker", href: "/tools/speech-progress-tracker", desc: "Track communication progress" },
+                { label: "Conditions A–Z", href: "/conditions", desc: "Condition-specific education resources" },
+              ].map(({ label, href, desc }) => (
+                <Link key={href} href={href} className="group flex gap-3 p-3 rounded-xl border border-gray-100 bg-white hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
+                  <GraduationCap className="h-4 w-4 shrink-0 mt-0.5" style={{ color: HUB_COLOR }} />
+                  <div>
+                    <div className="font-semibold text-xs text-gray-900 group-hover:text-blue-700 transition-colors">{label}</div>
+                    <div className="text-xs text-gray-500">{desc}</div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </div>
+  );
+}

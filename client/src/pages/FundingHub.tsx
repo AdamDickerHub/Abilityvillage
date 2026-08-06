@@ -1,0 +1,246 @@
+import { Link } from "wouter";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import {
+  DollarSign, MapPin, Globe, Building2, Gift, PiggyBank, FileText,
+  Heart, Search, ChevronRight, Phone, ExternalLink, Star, Shield,
+  AlertCircle, CheckCircle, ArrowRight, BookOpen, Users
+} from "lucide-react";
+
+const HUB_COLOR = "oklch(0.48 0.18 145)";
+const HUB_BG = "oklch(0.97 0.02 145)";
+
+const SUB_PAGES = [
+  {
+    icon: Shield,
+    title: "Federal Benefits (USA)",
+    desc: "SSI, SSDI, Medicaid, Medicare, CHIP, and every federal disability benefit program explained step by step.",
+    href: "/funding/federal",
+    badge: "Most Visited",
+    color: "oklch(0.45 0.18 260)",
+  },
+  {
+    icon: MapPin,
+    title: "State-by-State Funding (USA)",
+    desc: "All 50 states + DC — Medicaid waivers, state grants, developmental disability services, and local programs.",
+    href: "/funding/states",
+    badge: "All 50 States",
+    color: "oklch(0.48 0.18 145)",
+  },
+  {
+    icon: Building2,
+    title: "Medicaid Waivers",
+    desc: "Home and Community Based Services (HCBS) waivers, how to apply, waitlists, and what each waiver covers.",
+    href: "/funding/waivers",
+    badge: "HCBS Waivers",
+    color: "oklch(0.55 0.15 200)",
+  },
+  {
+    icon: PiggyBank,
+    title: "ABLE Accounts & Special Needs Trusts",
+    desc: "Tax-advantaged savings, first-party and third-party trusts, pooled trusts, and how to protect benefits.",
+    href: "/funding/able-trusts",
+    badge: "Tax-Free Savings",
+    color: "oklch(0.60 0.15 55)",
+  },
+  {
+    icon: Gift,
+    title: "Grants Database",
+    desc: "Disability-specific grants, scholarships, emergency funds, and foundation grants by condition and age group.",
+    href: "/funding/grants",
+    badge: "Free Money",
+    color: "oklch(0.65 0.15 30)",
+  },
+  {
+    icon: Globe,
+    title: "Canada — Provinces & Territories",
+    desc: "All 13 provinces and territories — RDSP, provincial disability benefits, autism funding, and support programs.",
+    href: "/funding/canada",
+    badge: "All 13 Provinces",
+    color: "oklch(0.55 0.15 10)",
+  },
+  {
+    icon: BookOpen,
+    title: "UK & Europe Funding",
+    desc: "PIP, DLA, Attendance Allowance, Carer's Allowance, EU disability benefits, and country-by-country guides.",
+    href: "/funding/uk-europe",
+    badge: "UK + 27 EU Countries",
+    color: "oklch(0.48 0.12 260)",
+  },
+  {
+    icon: Globe,
+    title: "International Funding",
+    desc: "Australia NDIS, Israel disability benefits, Costa Rica, Caribbean, Central America, and global resources.",
+    href: "/funding/international",
+    badge: "100+ Countries",
+    color: "oklch(0.55 0.15 140)",
+  },
+];
+
+const QUICK_FACTS = [
+  { stat: "$1,550/mo", label: "Max SSI payment (2024)", href: "/funding/federal" },
+  { stat: "50+ Types", label: "Medicaid HCBS waivers", href: "/funding/waivers" },
+  { stat: "$18,000/yr", label: "ABLE account limit (2024)", href: "/funding/able-trusts" },
+  { stat: "All 50", label: "US states covered", href: "/funding/states" },
+  { stat: "13", label: "Canadian provinces covered", href: "/funding/canada" },
+  { stat: "100+", label: "Countries with resources", href: "/funding/international" },
+];
+
+export default function FundingHub() {
+  return (
+    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 145)" }}>
+      <Header />
+      <main className="flex-1 pt-[88px]">
+        {/* HERO */}
+        <section className="py-16 lg:py-20" style={{ background: `linear-gradient(135deg, oklch(0.22 0.08 145) 0%, oklch(0.28 0.10 200) 100%)` }}>
+          <div className="container">
+            <div className="max-w-3xl">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-12 h-12 rounded-2xl flex items-center justify-center" style={{ backgroundColor: "oklch(0.48 0.18 145)" }}>
+                  <DollarSign className="h-6 w-6 text-white" />
+                </div>
+                <span className="text-sm font-semibold uppercase tracking-widest text-green-300">Funding & Grants Hub</span>
+              </div>
+              <h1 className="text-4xl md:text-5xl font-bold text-white mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
+                Find the Money You're Entitled To
+              </h1>
+              <p className="text-lg text-green-100 mb-8 leading-relaxed">
+                Billions of dollars in disability funding, grants, and benefits go unclaimed every year because families don't know they exist. This hub covers every funding source — federal, state, provincial, and international — organized so you can find exactly what applies to your situation.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <Link href="/funding/federal" className="inline-flex items-center gap-2 bg-white text-gray-900 px-5 py-3 rounded-xl font-semibold text-sm hover:bg-green-50 transition-colors shadow">
+                  <Shield className="h-4 w-4" style={{ color: HUB_COLOR }} />
+                  Federal Benefits (USA)
+                </Link>
+                <Link href="/funding/states" className="inline-flex items-center gap-2 bg-white/20 text-white px-5 py-3 rounded-xl font-semibold text-sm hover:bg-white/30 transition-colors border border-white/30">
+                  <MapPin className="h-4 w-4" />
+                  Find My State
+                </Link>
+                <Link href="/funding/grants" className="inline-flex items-center gap-2 bg-white/20 text-white px-5 py-3 rounded-xl font-semibold text-sm hover:bg-white/30 transition-colors border border-white/30">
+                  <Gift className="h-4 w-4" />
+                  Grants Database
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* QUICK STATS */}
+        <div className="py-6 border-b border-green-100" style={{ backgroundColor: HUB_COLOR }}>
+          <div className="container">
+            <div className="grid grid-cols-3 md:grid-cols-6 gap-4 text-center text-white">
+              {QUICK_FACTS.map(({ stat, label, href }) => (
+                <Link key={label} href={href} className="group hover:opacity-80 transition-opacity">
+                  <div className="text-xl md:text-2xl font-bold">{stat}</div>
+                  <div className="text-xs text-green-100 mt-0.5 leading-tight">{label}</div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* IMPORTANT NOTICE */}
+        <div className="container py-6">
+          <div className="rounded-2xl border-2 border-amber-200 bg-amber-50 p-5 flex gap-4">
+            <AlertCircle className="h-6 w-6 text-amber-600 shrink-0 mt-0.5" />
+            <div>
+              <h3 className="font-bold text-amber-900 mb-1">Don't Leave Money on the Table</h3>
+              <p className="text-sm text-amber-800">An estimated <strong>$20 billion in SSI/SSDI benefits</strong> go unclaimed annually. Many families don't apply because they assume they won't qualify, or they don't know the program exists. This hub is designed to change that — browse every section to find what applies to your family.</p>
+            </div>
+          </div>
+        </div>
+
+        {/* SUB-PAGE GRID */}
+        <section className="container pb-16">
+          <div className="mb-8">
+            <div className="flex items-center gap-3 mb-3">
+              <div className="h-1 w-10 rounded-full" style={{ backgroundColor: HUB_COLOR }} />
+              <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: HUB_COLOR }}>Explore the Hub</span>
+            </div>
+            <h2 className="text-3xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>
+              Find Funding by Category
+            </h2>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+            {SUB_PAGES.map(({ icon: Icon, title, desc, href, badge, color }) => (
+              <Link
+                key={href}
+                href={href}
+                className="group relative rounded-2xl border border-gray-100 bg-white p-5 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-200 flex flex-col"
+              >
+                <span className="absolute top-3 right-3 text-xs font-semibold px-2 py-0.5 rounded-full text-white" style={{ backgroundColor: color }}>{badge}</span>
+                <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-3" style={{ backgroundColor: `${color}20` }}>
+                  <Icon className="h-5 w-5" style={{ color }} />
+                </div>
+                <h3 className="font-bold text-gray-900 mb-2 text-sm leading-snug pr-16">{title}</h3>
+                <p className="text-xs text-gray-500 leading-relaxed flex-1">{desc}</p>
+                <div className="flex items-center gap-1 mt-3 text-xs font-semibold" style={{ color }}>
+                  Explore <ArrowRight className="h-3 w-3 group-hover:translate-x-1 transition-transform" />
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          {/* QUICK START GUIDE */}
+          <div className="rounded-2xl p-8 mb-10" style={{ backgroundColor: HUB_BG }}>
+            <h2 className="text-2xl font-bold text-gray-900 mb-6" style={{ fontFamily: "'Playfair Display', serif" }}>
+              Quick Start: Where Should I Begin?
+            </h2>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {[
+                { q: "My child was just diagnosed", a: "Start with SSI for children, your state's Medicaid waiver, and the Grants Database for condition-specific grants.", links: [{ label: "Federal Benefits", href: "/funding/federal" }, { label: "Medicaid Waivers", href: "/funding/waivers" }, { label: "Grants", href: "/funding/grants" }] },
+                { q: "I'm an adult with a disability", a: "Apply for SSDI if you've worked, or SSI if you haven't. Check your state's vocational rehabilitation and housing programs.", links: [{ label: "Federal Benefits", href: "/funding/federal" }, { label: "Find My State", href: "/funding/states" }, { label: "ABLE Accounts", href: "/funding/able-trusts" }] },
+                { q: "I'm a caregiver or parent", a: "Look into Medicaid waivers for respite and home care, caregiver stipend programs, and ABLE accounts for your loved one.", links: [{ label: "Medicaid Waivers", href: "/funding/waivers" }, { label: "Find My State", href: "/funding/states" }, { label: "ABLE Accounts", href: "/funding/able-trusts" }] },
+                { q: "I'm in Canada", a: "Start with the RDSP (Registered Disability Savings Plan), your province's disability support program, and federal DTC.", links: [{ label: "Canada Guide", href: "/funding/canada" }] },
+                { q: "I'm in the UK", a: "Apply for PIP or DLA, check Carer's Allowance, and look into local authority care assessments.", links: [{ label: "UK & Europe Guide", href: "/funding/uk-europe" }] },
+                { q: "I need emergency funds now", a: "Check the Grants Database for emergency assistance funds, and contact your local 211 for immediate local resources.", links: [{ label: "Grants Database", href: "/funding/grants" }, { label: "International", href: "/funding/international" }] },
+              ].map(({ q, a, links }) => (
+                <div key={q} className="bg-white rounded-xl p-4 shadow-sm">
+                  <h4 className="font-bold text-gray-900 text-sm mb-2 flex items-start gap-2">
+                    <Search className="h-4 w-4 shrink-0 mt-0.5" style={{ color: HUB_COLOR }} />
+                    {q}
+                  </h4>
+                  <p className="text-xs text-gray-600 mb-3 leading-relaxed">{a}</p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {links.map(({ label, href }) => (
+                      <Link key={href} href={href} className="text-xs font-semibold px-2 py-1 rounded-lg transition-colors" style={{ backgroundColor: `${HUB_COLOR}15`, color: HUB_COLOR }}>
+                        {label} →
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* CROSS-LINKS TO OTHER HUBS */}
+          <div className="border-t border-gray-100 pt-8">
+            <h3 className="text-lg font-bold text-gray-900 mb-4">Related Hubs & Resources</h3>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {[
+                { label: "Veterans Benefits", href: "/veterans/benefits", desc: "VA disability, pension, GI Bill, and more" },
+                { label: "Financial Benefits Guide", href: "/financial-benefits", desc: "Comprehensive benefits overview" },
+                { label: "Grants & Scholarships", href: "/grants", desc: "Disability-specific grant listings" },
+                { label: "Future Care Planning", href: "/future-care-plan", desc: "Financial planning for long-term care" },
+                { label: "Parents Financial Resources", href: "/parents/financial", desc: "Financial guides for parents" },
+                { label: "Caregivers Legal & Financial", href: "/caregivers/legal-financial", desc: "Financial planning for caregivers" },
+                { label: "Self-Advocates: Benefits", href: "/self-advocates/rights", desc: "Benefits for self-advocates" },
+                { label: "Conditions A–Z", href: "/conditions", desc: "Condition-specific funding resources" },
+              ].map(({ label, href, desc }) => (
+                <Link key={href} href={href} className="group flex gap-3 p-3 rounded-xl border border-gray-100 bg-white hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
+                  <DollarSign className="h-4 w-4 shrink-0 mt-0.5" style={{ color: HUB_COLOR }} />
+                  <div>
+                    <div className="font-semibold text-xs text-gray-900 group-hover:text-green-700 transition-colors">{label}</div>
+                    <div className="text-xs text-gray-500">{desc}</div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </div>
+  );
+}
