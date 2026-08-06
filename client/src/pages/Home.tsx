@@ -20,8 +20,8 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import NewsletterSignup from "@/components/NewsletterSignup";
 
 const stats = [
-  { value: "28,971", label: "Professionals Listed" },
-  { value: "10,533", label: "Organizations" },
+  { value: "28,971+", label: "Professionals Listed" },
+  { value: "10,533+", label: "Organizations" },
   { value: "121+", label: "Conditions Covered" },
   { value: "100+", label: "Countries Served" },
 ];
@@ -33,7 +33,7 @@ const serviceAreas = [
     desc: "Find verified therapists, specialists, educators, social workers, and more across the USA, Canada, UK, Europe, Africa, South America, Middle East, and Asia-Pacific.",
     href: "/directory",
     image: "/manus-storage/hero-main_4305d6b6.jpg",
-    badge: "29,000+ Professionals",
+    badge: "28,971+ Professionals",
     color: "oklch(0.48 0.12 192)",
   },
   {
@@ -42,7 +42,7 @@ const serviceAreas = [
     desc: "Comprehensive guides for 111+ disabilities and special needs conditions — symptoms, resources, and support networks.",
     href: "/conditions",
     image: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=600&q=80",
-    badge: "111+ Conditions",
+    badge: "121+ Conditions",
     color: "oklch(0.55 0.15 260)",
   },
   {
@@ -306,22 +306,42 @@ export default function Home() {
                 { name: "NCSA", full: "National Council on Special Needs Advocacy", url: "https://www.ncsa.org" },
                 { name: "NYAD", full: "New York Assoc. on Independent Living", url: "https://www.nyail.org" },
               ].map(({ name, full, url }, i) => (
-                <a
-                  key={`${name}-${i}`}
-                  href={url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title={full}
-                  className="group flex-shrink-0 flex flex-col items-center gap-1 transition-all duration-150"
-                >
-                  <span
-                    className="text-sm font-bold px-3 py-1.5 rounded-lg border transition-all duration-150 group-hover:-translate-y-1 group-hover:shadow-md"
-                    style={{ color: "oklch(0.48 0.12 192)", borderColor: "oklch(0.88 0.04 192)", backgroundColor: "oklch(0.97 0.02 192)" }}
+                <div key={`${name}-${i}`} className="group relative flex-shrink-0 flex flex-col items-center gap-1">
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex flex-col items-center gap-1 transition-all duration-150"
                   >
-                    {name}
-                  </span>
-                  <span className="text-[10px] text-gray-400 text-center w-20 leading-tight">{full}</span>
-                </a>
+                    <span
+                      className="text-sm font-bold px-3 py-1.5 rounded-lg border transition-all duration-150 group-hover:-translate-y-1 group-hover:shadow-md"
+                      style={{ color: "oklch(0.48 0.12 192)", borderColor: "oklch(0.88 0.04 192)", backgroundColor: "oklch(0.97 0.02 192)" }}
+                    >
+                      {name}
+                    </span>
+                    <span className="text-[10px] text-gray-400 text-center w-20 leading-tight">{full}</span>
+                  </a>
+                  {/* Hover tooltip */}
+                  <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-52 bg-gray-900 text-white text-xs rounded-xl px-3 py-2.5 shadow-xl opacity-0 group-hover:opacity-100 transition-opacity duration-150 pointer-events-none z-50 text-center leading-relaxed">
+                    <div className="font-semibold mb-0.5">{full}</div>
+                    <div className="text-gray-300 text-[11px]">{({
+                      CDC: "U.S. government agency protecting public health, including disability and developmental tracking programs.",
+                      NIH: "World's largest biomedical research agency, funding studies on disabilities, rare diseases, and treatments.",
+                      VA: "U.S. federal agency providing benefits, healthcare, and support services to military veterans.",
+                      WHO: "UN agency coordinating international public health, including global disability inclusion programs.",
+                      ARC: "Largest U.S. nonprofit advocating for and serving people with intellectual and developmental disabilities.",
+                      ASA: "National organization supporting autistic people and their families through advocacy, education, and community.",
+                      PSI: "Global nonprofit supporting people affected by postpartum depression, anxiety, and related perinatal disorders.",
+                      NOFAS: "Leading organization raising awareness and supporting individuals and families affected by FASD.",
+                      DREDF: "National civil rights law and policy center advancing the rights of people with disabilities.",
+                      NDSS: "Advocacy organization improving lives of people with Down syndrome through research, education, and advocacy.",
+                      NCSA: "Organization providing advocacy, resources, and support for families navigating special needs services.",
+                      NYAD: "New York-based organization promoting independent living and self-determination for people with disabilities.",
+                    } as Record<string, string>)[name] ?? "Trusted organization referenced throughout AbilityHub."}</div>
+                    {/* Arrow */}
+                    <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-gray-900" />
+                  </div>
+                </div>
               ))}
             </div>
           </div>

@@ -182,22 +182,14 @@ export default function Header() {
                 Blog
               </Link>
               <Link
-               href="/directory"
+              href="/sponsors"
               className="hidden md:flex items-center gap-2 text-sm font-semibold px-4 py-2 rounded-lg text-white transition-all duration-200 hover:-translate-y-0.5"
-              style={{ backgroundColor: "oklch(0.72 0.15 55)" }}
+              style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
             >
-              <Search className="h-4 w-4" />
-              Find Help
+              <Star className="h-4 w-4" />
+              Sponsors
             </Link>
-              <Link
-                href="/sponsors"
-                className="hidden md:flex items-center gap-2 text-sm font-semibold px-4 py-2 rounded-lg text-white transition-all duration-200 hover:-translate-y-0.5"
-                style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
-              >
-                <Star className="h-4 w-4" />
-                Sponsors
-              </Link>
-              {/* Account / Auth buttons */}
+            {/* Account / Auth buttons */}
               {isAuthenticated ? (
                 <div className="hidden lg:flex items-center gap-1">
                   <Link

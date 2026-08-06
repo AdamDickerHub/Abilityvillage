@@ -102,6 +102,14 @@ const WorldMap = memo(function WorldMap() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [mapSearch, setMapSearch] = useState("");
   const [isZooming, setIsZooming] = useState(false);
+  const [conditionFilter, setConditionFilter] = useState("");
+  const [selectedLocation, setSelectedLocation] = useState<{
+    name: string;
+    region: string;
+    state?: string;
+    count: number;
+    type: "country" | "state" | "province";
+  } | null>(null);
 
   // Fetch per-state/province counts from DB for map tooltips
   const { data: stateCounts = {} } = trpc.directory.getStateCounts.useQuery(undefined, {
@@ -155,22 +163,25 @@ const WorldMap = memo(function WorldMap() {
   return (
     <div className="relative w-full select-none" ref={containerRef}>
       {/* ── MAP SEARCH BAR ── */}
-      <div className="relative mb-4">
-        <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-xl px-3 py-2 shadow-sm focus-within:ring-2 focus-within:ring-teal-400 focus-within:border-teal-400 transition-all">
-          <svg className="h-4 w-4 text-gray-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
-          <input
-            type="text"
-            value={mapSearch}
-            onChange={e => setMapSearch(e.target.value)}
-            placeholder="Search country, state, or province…"
-            className="flex-1 text-sm bg-transparent outline-none text-gray-700 placeholder-gray-400"
-          />
-          {mapSearch && (
-            <button onClick={() => setMapSearch("")} className="text-gray-400 hover:text-gray-600 text-xs">✕</button>
-          )}
-        </div>
+      {/* ── MAP SEARCH BAR + CONDITION FILTER ── */}
+      <div className="flex gap-2 mb-4">
+        {/* Location search */}
+        <div className="relative flex-1">
+          <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-xl px-3 py-2 shadow-sm focus-within:ring-2 focus-within:ring-teal-400 focus-within:border-teal-400 transition-all">
+            <svg className="h-4 w-4 text-gray-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input
+              type="text"
+              value={mapSearch}
+              onChange={e => setMapSearch(e.target.value)}
+              placeholder="Search country, state, or province…"
+              className="flex-1 text-sm bg-transparent outline-none text-gray-700 placeholder-gray-400"
+            />
+            {mapSearch && (
+              <button onClick={() => setMapSearch("")} className="text-gray-400 hover:text-gray-600 text-xs">✕</button>
+            )}
+          </div>
         {/* Search results dropdown */}
         {mapSearch.trim().length >= 2 && (() => {
           const q = mapSearch.toLowerCase();
@@ -202,7 +213,7 @@ const WorldMap = memo(function WorldMap() {
                       {countryMatches.map(([iso3, { name, region }]) => {
                         const regionCount = REGION_COUNTS[region] ?? 0;
                         return (
-                          <button key={iso3} onClick={() => { navigate(`/directory?region=${region}`); setMapSearch(""); }}
+                          <button key={iso3} onClick={() => { setSelectedLocation({ name, region, count: regionCount, type: "country" }); setMapSearch(""); }}
                             className="w-full text-left px-4 py-2.5 text-sm hover:bg-teal-50 flex items-center gap-3 transition-colors duration-100">
                             <span className="text-base">{REGION_LABELS[region]?.flag ?? "🌍"}</span>
                             <div className="flex-1 min-w-0">
@@ -227,7 +238,7 @@ const WorldMap = memo(function WorldMap() {
                       {stateMatches.map(([id, name]) => {
                         const cnt = stateCounts[id] ?? 0;
                         return (
-                          <button key={id} onClick={() => { setZoomedRegion("usa"); navigate(`/directory?region=usa&state=${id}`); setMapSearch(""); }}
+                          <button key={id} onClick={() => { setSelectedLocation({ name, region: "usa", state: id, count: cnt, type: "state" }); setZoomedRegion("usa"); setMapSearch(""); }}
                             className="w-full text-left px-4 py-2.5 text-sm hover:bg-teal-50 flex items-center gap-3 transition-colors duration-100">
                             <span className="text-base">🇺🇸</span>
                             <div className="flex-1 min-w-0">
@@ -250,7 +261,7 @@ const WorldMap = memo(function WorldMap() {
                       {provMatches.map(([id, name]) => {
                         const cnt = stateCounts[id] ?? 0;
                         return (
-                          <button key={id} onClick={() => { setZoomedRegion("canada"); navigate(`/directory?region=canada&state=${id}`); setMapSearch(""); }}
+                          <button key={id} onClick={() => { setSelectedLocation({ name, region: "canada", state: id, count: cnt, type: "province" }); setZoomedRegion("canada"); setMapSearch(""); }}
                             className="w-full text-left px-4 py-2.5 text-sm hover:bg-teal-50 flex items-center gap-3 transition-colors duration-100">
                             <span className="text-base">🇨🇦</span>
                             <div className="flex-1 min-w-0">
@@ -273,7 +284,68 @@ const WorldMap = memo(function WorldMap() {
             </div>
           );
         })()}
-      </div>
+        </div>{/* end location search relative div */}
+
+        {/* Condition filter dropdown */}
+        <div className="shrink-0">
+          <select
+            value={conditionFilter}
+            onChange={e => setConditionFilter(e.target.value)}
+            className="h-full bg-white border border-gray-200 rounded-xl px-3 py-2 text-sm text-gray-600 shadow-sm focus:ring-2 focus:ring-teal-400 focus:border-teal-400 outline-none transition-all cursor-pointer"
+            title="Filter by condition"
+          >
+            <option value="">All Conditions</option>
+            <option value="autism">Autism Spectrum Disorder</option>
+            <option value="adhd">ADHD</option>
+            <option value="down-syndrome">Down Syndrome</option>
+            <option value="cerebral-palsy">Cerebral Palsy</option>
+            <option value="fetal-alcohol-spectrum-disorder">Fetal Alcohol Spectrum</option>
+            <option value="dyslexia">Dyslexia</option>
+            <option value="epilepsy">Epilepsy</option>
+            <option value="hearing-loss">Hearing Loss</option>
+            <option value="visual-impairment">Visual Impairment</option>
+            <option value="intellectual-disability">Intellectual Disability</option>
+            <option value="ptsd">PTSD</option>
+            <option value="anxiety-disorder">Anxiety Disorder</option>
+            <option value="postpartum-depression">Postpartum Depression</option>
+            <option value="traumatic-brain-injury">Traumatic Brain Injury</option>
+            <option value="muscular-dystrophy">Muscular Dystrophy</option>
+          </select>
+        </div>
+      </div>{/* end flex gap-2 search row */}
+
+      {/* ── SELECTED LOCATION POPUP ── */}
+      {selectedLocation && (
+        <div className="mb-4 rounded-2xl border border-teal-200 bg-teal-50 px-5 py-4 flex items-center gap-4 shadow-sm animate-[mapZoomIn_0.2s_ease-out]">
+          <div className="text-2xl">
+            {selectedLocation.type === "state" ? "🇺🇸" : selectedLocation.type === "province" ? "🇨🇦" : (REGION_LABELS[selectedLocation.region]?.flag ?? "🌍")}
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="font-bold text-gray-900">{selectedLocation.name}</div>
+            <div className="text-sm text-teal-700">
+              {selectedLocation.count > 0
+                ? `${selectedLocation.count.toLocaleString()} resource${selectedLocation.count !== 1 ? "s" : ""} available`
+                : "No listings yet — be the first to submit one!"}
+              {conditionFilter && <span className="ml-2 text-xs font-semibold px-2 py-0.5 rounded-full bg-teal-100 text-teal-700">Filtered: {conditionFilter.replace(/-/g, " ")}</span>}
+            </div>
+          </div>
+          <div className="flex gap-2 shrink-0">
+            <button
+              onClick={() => {
+                const params = new URLSearchParams({ region: selectedLocation.region });
+                if (selectedLocation.state) params.set("state", selectedLocation.state);
+                if (conditionFilter) params.set("q", conditionFilter.replace(/-/g, " "));
+                navigate(`/directory?${params.toString()}`);
+              }}
+              className="text-sm font-semibold px-4 py-2 rounded-xl text-white transition-all hover:-translate-y-0.5 active:scale-95"
+              style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
+            >
+              View Resources →
+            </button>
+            <button onClick={() => setSelectedLocation(null)} className="text-gray-400 hover:text-gray-600 text-lg leading-none px-2">✕</button>
+          </div>
+        </div>
+      )}
 
       {/* ── NORTH AMERICA ZOOM VIEW ── */}
       {zoomedRegion !== null ? (
