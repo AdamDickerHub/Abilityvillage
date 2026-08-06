@@ -195,11 +195,27 @@ export default function Home() {
           <div className="relative container py-20">
             <div className="max-w-2xl">
               {/* Region badges */}
-              <div className="flex flex-wrap gap-2 mb-6">
-                {["🇺🇸 USA", "🇨🇦 Canada", "🇬🇧 UK", "🇪🇺 Europe", "🌍 Africa", "🌎 South America", "🌙 Middle East", "🌏 Asia-Pacific"].map((r) => (
-                  <span key={r} className="text-xs font-semibold px-3 py-1 rounded-full text-white" style={{ backgroundColor: "oklch(0.48 0.12 192 / 0.7)", backdropFilter: "blur(4px)" }}>{r}</span>
+             <div className="flex flex-wrap gap-2 mb-6">
+                {[
+                  { label: "🇺🇸 USA", href: "/directory?region=usa" },
+                  { label: "🇨🇦 Canada", href: "/directory?region=canada" },
+                  { label: "🇬🇧 UK", href: "/directory?region=uk" },
+                  { label: "🇪🇺 Europe", href: "/directory?region=europe" },
+                  { label: "🌍 Africa", href: "/directory?region=africa" },
+                  { label: "🌎 South America", href: "/directory?region=south-america" },
+                  { label: "🌙 Middle East", href: "/directory?region=middle-east" },
+                  { label: "🌏 Asia-Pacific", href: "/directory?region=asia-pacific" },
+                ].map(({ label, href }) => (
+                  <Link
+                    key={label}
+                    href={href}
+                    className="text-xs font-semibold px-3 py-1 rounded-full text-white transition-all duration-200 hover:scale-105 hover:brightness-110 cursor-pointer"
+                    style={{ backgroundColor: "oklch(0.48 0.12 192 / 0.7)", backdropFilter: "blur(4px)" }}
+                  >
+                    {label}
+                  </Link>
                 ))}
-              </div>
+             </div>
 
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6" style={{ fontFamily: "'Playfair Display', serif" }}>
                 Your Global Hub for{" "}
