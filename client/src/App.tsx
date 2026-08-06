@@ -72,6 +72,43 @@ import PlaybookAdultPage from "./pages/PlaybookAdult";
 import PlaybookSeniorPage from "./pages/PlaybookSenior";
 import FeatureRequestsPage from "./pages/FeatureRequests";
 import GetInvolvedPage from "./pages/GetInvolved";
+// Veterans Hub sub-pages
+import VeteransMentalHealth from "./pages/veterans/VeteransMentalHealth";
+import VeteransBenefits from "./pages/veterans/VeteransBenefits";
+import VeteransHousing from "./pages/veterans/VeteransHousing";
+import VeteransTransportation from "./pages/veterans/VeteransTransportation";
+import VeteransEmployment from "./pages/veterans/VeteransEmployment";
+import VeteransLegal from "./pages/veterans/VeteransLegal";
+import VeteransWomen from "./pages/veterans/VeteransWomen";
+import VeteransCaregivers from "./pages/veterans/VeteransCaregivers";
+import VeteransInternational from "./pages/veterans/VeteransInternational";
+// Foster Care Hub sub-pages
+import FosterParents from "./pages/foster-care/FosterParents";
+import FosterChildrenDisabilities from "./pages/foster-care/FosterChildrenDisabilities";
+import FosterCareFinancial from "./pages/foster-care/FosterCareFinancial";
+import FosterCareTransition from "./pages/foster-care/FosterCareTransition";
+import FosterCareLegal from "./pages/foster-care/FosterCareLegal";
+import FosterCareAdoption from "./pages/foster-care/FosterCareAdoption";
+import FosterCareAgencies from "./pages/foster-care/FosterCareAgencies";
+import FosterCareInternational from "./pages/foster-care/FosterCareInternational";
+// Parents Hub sub-pages
+import ParentsNewlyDiagnosed from "./pages/parents/ParentsNewlyDiagnosed";
+import ParentsSchoolRights from "./pages/parents/ParentsSchoolRights";
+import ParentsTherapy from "./pages/parents/ParentsTherapy";
+import ParentsFinancial from "./pages/parents/ParentsFinancial";
+import ParentsEmotional from "./pages/parents/ParentsEmotional";
+import ParentsSiblings from "./pages/parents/ParentsSiblings";
+import ParentsSingleParents from "./pages/parents/ParentsSingleParents";
+import ParentsInternational from "./pages/parents/ParentsInternational";
+// Caregivers Hub sub-pages
+import CaregiversFamily from "./pages/caregivers/CaregiversFamily";
+import CaregiversProfessional from "./pages/caregivers/CaregiversProfessional";
+import CaregiversBurnout from "./pages/caregivers/CaregiversBurnout";
+import CaregiversRespite from "./pages/caregivers/CaregiversRespite";
+import CaregiversLegalFinancial from "./pages/caregivers/CaregiversLegalFinancial";
+import CaregiversPaidPrograms from "./pages/caregivers/CaregiversPaidPrograms";
+import CaregiversEndOfLife from "./pages/caregivers/CaregiversEndOfLife";
+import CaregiversInternational from "./pages/caregivers/CaregiversInternational";
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
@@ -129,6 +166,43 @@ function Router() {
       <Route path="/playbooks/senior" component={PlaybookSeniorPage} />
       <Route path="/feature-requests" component={FeatureRequestsPage} />
       <Route path="/get-involved" component={GetInvolvedPage} />
+      {/* Veterans Hub sub-pages */}
+      <Route path="/veterans/mental-health" component={VeteransMentalHealth} />
+      <Route path="/veterans/benefits" component={VeteransBenefits} />
+      <Route path="/veterans/housing" component={VeteransHousing} />
+      <Route path="/veterans/transportation" component={VeteransTransportation} />
+      <Route path="/veterans/employment" component={VeteransEmployment} />
+      <Route path="/veterans/legal" component={VeteransLegal} />
+      <Route path="/veterans/women" component={VeteransWomen} />
+      <Route path="/veterans/caregivers" component={VeteransCaregivers} />
+      <Route path="/veterans/international" component={VeteransInternational} />
+      {/* Foster Care Hub sub-pages */}
+      <Route path="/foster-care/parents" component={FosterParents} />
+      <Route path="/foster-care/children-disabilities" component={FosterChildrenDisabilities} />
+      <Route path="/foster-care/financial" component={FosterCareFinancial} />
+      <Route path="/foster-care/transition" component={FosterCareTransition} />
+      <Route path="/foster-care/legal" component={FosterCareLegal} />
+      <Route path="/foster-care/adoption" component={FosterCareAdoption} />
+      <Route path="/foster-care/agencies" component={FosterCareAgencies} />
+      <Route path="/foster-care/international" component={FosterCareInternational} />
+      {/* Parents Hub sub-pages */}
+      <Route path="/parents/newly-diagnosed" component={ParentsNewlyDiagnosed} />
+      <Route path="/parents/school-rights" component={ParentsSchoolRights} />
+      <Route path="/parents/therapy" component={ParentsTherapy} />
+      <Route path="/parents/financial" component={ParentsFinancial} />
+      <Route path="/parents/emotional" component={ParentsEmotional} />
+      <Route path="/parents/siblings" component={ParentsSiblings} />
+      <Route path="/parents/single-parents" component={ParentsSingleParents} />
+      <Route path="/parents/international" component={ParentsInternational} />
+      {/* Caregivers Hub sub-pages */}
+      <Route path="/caregivers/family" component={CaregiversFamily} />
+      <Route path="/caregivers/professional" component={CaregiversProfessional} />
+      <Route path="/caregivers/burnout" component={CaregiversBurnout} />
+      <Route path="/caregivers/respite" component={CaregiversRespite} />
+      <Route path="/caregivers/legal-financial" component={CaregiversLegalFinancial} />
+      <Route path="/caregivers/paid-programs" component={CaregiversPaidPrograms} />
+      <Route path="/caregivers/end-of-life" component={CaregiversEndOfLife} />
+      <Route path="/caregivers/international" component={CaregiversInternational} />
       <Route path="/tools/speech-progress-tracker" component={SpeechTrackerLanding} />
       <Route path="/tools/speech-progress-tracker/dashboard" component={SpeechTrackerDashboard} />
       <Route path="/tools/speech-progress-tracker/person/:personId/track" component={SpeechTrackerSession} />

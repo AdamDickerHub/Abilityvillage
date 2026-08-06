@@ -7,7 +7,38 @@ import OrgFilterBar, { OrgItem } from "@/components/OrgFilterBar";
 import {
   Shield, Star, Heart, Users, ChevronRight, ArrowRight, Phone,
 } from "lucide-react";
+import {
+  Brain, DollarSign, Car, Briefcase, Scale, Globe, Building2, AlertTriangle, ExternalLink
+} from "lucide-react";
 import RelatedResources from "@/components/RelatedResources";
+
+const HUB_COLOR = "oklch(0.45 0.12 260)";
+const HUB_BG = "oklch(0.97 0.02 260)";
+
+const HUB_SECTIONS = [
+  { icon: Brain, title: "Mental Health", href: "/veterans/mental-health", desc: "PTSD, TBI, depression, MST, suicide prevention, and pathways to VA mental health care.", badge: "Crisis: 988 Press 1" },
+  { icon: DollarSign, title: "Benefits & Compensation", href: "/veterans/benefits", desc: "VA disability ratings, pension, GI Bill, healthcare enrollment, home loans, and how to appeal.", badge: "Up to $3,737/mo" },
+  { icon: Building2, title: "Housing & Homelessness", href: "/veterans/housing", desc: "HUD-VASH vouchers, adapted housing grants, transitional housing, and emergency resources.", badge: "SAH Grant: $109K" },
+  { icon: Car, title: "Transportation", href: "/veterans/transportation", desc: "Free DAV rides, VA travel pay, adaptive vehicle grants, and solutions for older veterans.", badge: "Free Rides Available" },
+  { icon: Briefcase, title: "Employment", href: "/veterans/employment", desc: "VR&E vocational rehab, job placement programs, federal hiring advantages, and business resources.", badge: "Chapter 31 VR&E" },
+  { icon: Scale, title: "Legal Rights", href: "/veterans/legal", desc: "VSOs, discharge upgrades, benefits appeals, SCRA protections, and free legal aid.", badge: "Free VSO Help" },
+  { icon: Heart, title: "Women Veterans", href: "/veterans/women", desc: "Women's health, MST resources, housing, employment, and organizations for women veterans.", badge: "Call: 1-855-829-6636" },
+  { icon: Users, title: "Caregiver Support", href: "/veterans/caregivers", desc: "PCAFC stipend, CHAMPVA health coverage, respite care, and support for those caring for veterans.", badge: "Stipend: $2,700+/mo" },
+  { icon: Globe, title: "International Resources", href: "/veterans/international", desc: "UK, Canada, Australia, New Zealand, and Israel veteran support systems and crisis lines.", badge: "Global Coverage" },
+];
+
+const TOP_50_ISSUES = [
+  "PTSD and trauma-related disorders", "Traumatic brain injury (TBI)", "Suicide and suicidal ideation", "Depression and anxiety", "Military sexual trauma (MST)",
+  "Substance use disorder", "Homelessness and housing instability", "Transportation barriers", "Unemployment and underemployment", "VA benefits claim denials",
+  "Discharge characterization issues", "Access to VA healthcare", "Chronic pain management", "Opioid use disorder", "Moral injury",
+  "Social isolation and loneliness", "Relationship and family difficulties", "Financial hardship and debt", "Legal problems (criminal, civil)", "Domestic violence",
+  "Caregiver burnout", "Lack of peer support", "Difficulty transitioning to civilian life", "Loss of military identity and purpose", "Sleep disorders and insomnia",
+  "Hearing loss and tinnitus", "Vision loss and blindness", "Limb loss and amputation", "Spinal cord injury and paralysis", "Burn injuries",
+  "Toxic exposure (burn pits, Agent Orange, radiation)", "Gulf War illness", "Chronic fatigue syndrome", "Fibromyalgia", "Respiratory conditions",
+  "Cardiovascular disease", "Cancer (service-connected)", "Diabetes (Agent Orange connection)", "Reproductive health issues", "Women veteran-specific health needs",
+  "Aging veteran needs (65+)", "Rural access to VA care", "Minority veteran disparities", "LGBTQ+ veteran issues", "Undocumented veteran deportation",
+  "Predatory lending and financial exploitation", "Education and GI Bill challenges", "Small business and entrepreneurship barriers", "Reintegration after combat deployment", "Survivor guilt and grief",
+];
 
 const navy = "oklch(0.22 0.06 240)";
 const blue = "oklch(0.45 0.12 260)";
@@ -48,8 +79,57 @@ export default function VeteransPage() {
       badge="VA Benefits · PTSD · Adaptive Sports · VSOs"
       breadcrumb={[{ label: "Veterans", href: "/veterans" }]}
     >
-      <div className="py-16">
-        <div className="container space-y-20">
+        <div className="py-16">
+          <div className="container space-y-20">
+
+            {/* HUB NAVIGATION */}
+            <section>
+              <div className="flex items-center gap-3 mb-3">
+                <div className="h-1 w-10 rounded-full" style={{ backgroundColor: HUB_COLOR }} />
+                <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: HUB_COLOR }}>Veterans Hub — Deep Dive Guides</span>
+              </div>
+              <h2 className="text-3xl font-bold mb-3" style={{ fontFamily: "'Playfair Display', serif", color: navy }}>
+                Explore Every Veterans Topic
+              </h2>
+              <p className="text-gray-600 mb-6 max-w-2xl">Each section below is a comprehensive guide with real information, real resources, and real crisis lines. This hub is designed to be everything a veteran needs in one place.</p>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {HUB_SECTIONS.map(section => {
+                  const Icon = section.icon;
+                  return (
+                    <Link key={section.href} href={section.href}
+                      className="group rounded-2xl border border-gray-100 bg-white p-5 shadow-sm hover:shadow-lg transition-all duration-200 hover:-translate-y-1 flex flex-col">
+                      <div className="flex items-start justify-between gap-3 mb-3">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-xl" style={{ backgroundColor: HUB_BG }}>
+                          <Icon className="h-5 w-5" style={{ color: HUB_COLOR }} />
+                        </div>
+                        <span className="text-xs font-semibold px-2 py-1 rounded-full" style={{ backgroundColor: HUB_BG, color: HUB_COLOR }}>{section.badge}</span>
+                      </div>
+                      <h3 className="font-bold text-gray-900 mb-1">{section.title}</h3>
+                      <p className="text-xs text-gray-600 leading-relaxed flex-1 mb-3">{section.desc}</p>
+                      <div className="flex items-center gap-1 text-xs font-semibold" style={{ color: HUB_COLOR }}>
+                        Read Guide <ChevronRight className="h-3.5 w-3.5" />
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+            </section>
+
+            {/* TOP 50 ISSUES */}
+            <section className="rounded-2xl p-8" style={{ backgroundColor: HUB_BG }}>
+              <h2 className="text-3xl font-bold mb-3" style={{ fontFamily: "'Playfair Display', serif", color: navy }}>
+                Top 50 Issues Facing Veterans Today
+              </h2>
+              <p className="text-gray-600 mb-6 max-w-2xl">These are the most common and serious challenges reported by veterans across the USA and globally. Each is addressed in depth within this hub.</p>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                {TOP_50_ISSUES.map((issue, i) => (
+                  <div key={issue} className="flex items-start gap-2 rounded-xl border border-gray-100 bg-white p-2.5 shadow-sm text-xs text-gray-700">
+                    <span className="text-xs font-bold w-5 shrink-0 mt-0.5" style={{ color: HUB_COLOR }}>{i + 1}.</span>
+                    {issue}
+                  </div>
+                ))}
+              </div>
+            </section>
 
           {/* VA PROGRAMS GUIDE — PrintShareBar */}
           <section>

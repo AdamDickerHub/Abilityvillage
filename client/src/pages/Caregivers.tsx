@@ -9,6 +9,19 @@ import {
   Lightbulb, Clock, HandHeart, AlertCircle, ExternalLink,
   Baby, Stethoscope, Brain, Smile, ChevronRight, LifeBuoy,
 } from "lucide-react";
+import { Leaf, Scale } from "lucide-react";
+const CAREGIVERS_HUB_COLOR = "oklch(0.55 0.15 200)";
+const CAREGIVERS_HUB_BG = "oklch(0.97 0.02 200)";
+const CAREGIVERS_HUB_SECTIONS = [
+  { icon: Heart, title: "Family Caregiver Guide", href: "/caregivers/family", desc: "Getting started, safe caregiving techniques, medication management, and key resources.", badge: "53M Caregivers" },
+  { icon: Users, title: "Professional Caregivers", href: "/caregivers/professional", desc: "Becoming a paid caregiver, training, certification, worker rights, and career development.", badge: "4.5M Jobs" },
+  { icon: Leaf, title: "Burnout & Self-Care", href: "/caregivers/burnout", desc: "Recognizing burnout, recovery strategies, self-care practices, and mental health support.", badge: "40-70% burnout" },
+  { icon: Brain, title: "Respite Care", href: "/caregivers/respite", desc: "In-home respite, adult day programs, overnight respite, and how to fund it.", badge: "Essential Breaks" },
+  { icon: Scale, title: "Legal & Financial", href: "/caregivers/legal-financial", desc: "Guardianship, POA, advance directives, special needs trusts, and ABLE accounts.", badge: "Protect Your Rights" },
+  { icon: DollarSign, title: "Getting Paid to Caregive", href: "/caregivers/paid-programs", desc: "Medicaid self-direction, CDPAP, VA caregiver stipend, and state-specific programs.", badge: "Up to $2,700+/mo" },
+  { icon: BookOpen, title: "End of Life Care", href: "/caregivers/end-of-life", desc: "Palliative care, hospice, advance directives, grief support, and bereavement resources.", badge: "Compassionate Care" },
+  { icon: Globe, title: "International Resources", href: "/caregivers/international", desc: "UK, Canada, Australia, New Zealand, Costa Rica, and Israel caregiver support systems.", badge: "Global Coverage" },
+];
 import RelatedResources from "@/components/RelatedResources";
 
 const teal = "oklch(0.48 0.12 192)";
@@ -260,6 +273,30 @@ export default function CaregiversPage() {
     >
       <div className="py-16">
         <div className="container space-y-20">
+          <section>
+            <div className="flex items-center gap-3 mb-3">
+              <div className="h-1 w-10 rounded-full" style={{ backgroundColor: CAREGIVERS_HUB_COLOR }} />
+              <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: CAREGIVERS_HUB_COLOR }}>Caregivers Hub — Deep Dive Guides</span>
+            </div>
+            <h2 className="text-3xl font-bold mb-3" style={{ fontFamily: "'Playfair Display', serif", color: navy }}>Everything a Caregiver Needs</h2>
+            <p className="text-gray-600 mb-6 max-w-2xl">Each section is a comprehensive guide covering every aspect of caregiving — from getting started to sustaining yourself for the long haul.</p>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {CAREGIVERS_HUB_SECTIONS.map(section => {
+                const Icon = section.icon;
+                return (
+                  <Link key={section.href} href={section.href} className="group rounded-2xl border border-gray-100 bg-white p-5 shadow-sm hover:shadow-lg transition-all duration-200 hover:-translate-y-1 flex flex-col">
+                    <div className="flex items-start justify-between gap-3 mb-3">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl" style={{ backgroundColor: CAREGIVERS_HUB_BG }}><Icon className="h-5 w-5" style={{ color: CAREGIVERS_HUB_COLOR }} /></div>
+                      <span className="text-xs font-semibold px-2 py-1 rounded-full" style={{ backgroundColor: CAREGIVERS_HUB_BG, color: CAREGIVERS_HUB_COLOR }}>{section.badge}</span>
+                    </div>
+                    <h3 className="font-bold text-gray-900 mb-1 text-sm">{section.title}</h3>
+                    <p className="text-xs text-gray-600 leading-relaxed flex-1 mb-3">{section.desc}</p>
+                    <div className="flex items-center gap-1 text-xs font-semibold" style={{ color: CAREGIVERS_HUB_COLOR }}>Read Guide <ChevronRight className="h-3.5 w-3.5" /></div>
+                  </Link>
+                );
+              })}
+            </div>
+          </section>
 
           {/* -- WHO THIS IS FOR -- */}
           <section>

@@ -653,3 +653,50 @@
 - [x] All new routes wired into App.tsx
 - [x] feature_requests DB table created
 - [x] featureRequests tRPC procedures (submit, list, updateStatus)
+
+## Sprint: Four Hub Sites (Aug 2026)
+
+### Veterans Hub
+- [ ] Rebuild Veterans.tsx as full hub landing page with internal navigation
+- [ ] VeteransMentalHealth.tsx — PTSD, depression, TBI, MST, suicide prevention, crisis lines
+- [ ] VeteransBenefits.tsx — VA disability, pension, education (GI Bill), healthcare, home loans
+- [ ] VeteransHousing.tsx — HUD-VASH, GPD, transitional housing, homeless prevention
+- [ ] VeteransTransportation.tsx — DAV transport, VA travel pay, rideshare programs, older veterans
+- [ ] VeteransEmployment.tsx — Vocational Rehab, VETS, Hire Heroes, disability employment
+- [ ] VeteransLegal.tsx — VSOs, discharge upgrade, benefits appeals, MST legal resources
+- [ ] VeteransWomen.tsx — Women veterans hub: MST, maternity, childcare, specific resources
+- [ ] VeteransCaregivers.tsx — Program of Comprehensive Assistance, caregiver stipends, support
+- [ ] VeteransInternational.tsx — UK, Canada, Australia, Israel veteran resources
+
+### Foster Care Hub
+- [ ] Rebuild FosterCare.tsx as full hub landing page with internal navigation
+- [ ] FosterParents.tsx — becoming a foster parent, training, licensing, support
+- [ ] FosterChildrenDisabilities.tsx — IEP, therapy, trauma-informed care, placement stability
+- [ ] FosterCareFinancial.tsx — monthly rates, clothing allowance, Medicaid, adoption assistance
+- [ ] FosterCareAgencies.tsx — public vs private, how to choose, red flags
+- [ ] FosterCareTransition.tsx — aging out, extended foster care, Chafee funds, housing, college
+- [ ] FosterCareLegal.tsx — ASFA, ICPC, sibling rights, court process, TPR
+- [ ] FosterCareAdoption.tsx — foster-to-adopt, adoption subsidy, post-adoption support
+- [ ] FosterCareInternational.tsx — UK, Canada, Australia foster care systems
+
+### Parents Hub
+- [ ] Rebuild Parents.tsx as full hub landing page with internal navigation
+- [ ] ParentsNewlyDiagnosed.tsx — first steps, emotional journey, building your team
+- [ ] ParentsSchoolRights.tsx — IDEA, IEP, 504 plan, school advocacy, homeschooling
+- [ ] ParentsTherapy.tsx — ABA, OT, PT, speech, finding therapists, insurance
+- [ ] ParentsFinancial.tsx — SSI for children, Medicaid waiver, tax credits, grants
+- [ ] ParentsEmotional.tsx — grief, acceptance, marriage stress, mental health for parents
+- [ ] ParentsSiblings.tsx — sibling support, explaining disability, sibling groups
+- [ ] ParentsSingleParents.tsx — single parent resources, respite, legal, financial
+- [ ] ParentsInternational.tsx — UK, Canada, Australia, Europe parent resources
+
+### Caregivers Hub
+- [ ] Rebuild Caregivers.tsx as full hub landing page with internal navigation
+- [ ] CaregiversFamily.tsx — family caregiver guide, legal authority, financial support
+- [ ] CaregiversProfessional.tsx — becoming a paid caregiver, training, certification, rights
+- [ ] CaregiversBurnout.tsx — recognizing burnout, self-care, mental health, support groups
+- [ ] CaregiversRespite.tsx — respite care options, ARCH, Lifespan, funding sources
+- [ ] CaregiversLegal.tsx — guardianship, POA, supported decision-making, advance directives
+- [ ] CaregiversFinancial.tsx — Medicaid waiver, CDPAP, paid family caregiver programs
+- [ ] CaregiversEndOfLife.tsx — palliative care, hospice, grief support, planning
+- [ ] CaregiversInternational.tsx — UK, Canada, Australia, NZ caregiver resources

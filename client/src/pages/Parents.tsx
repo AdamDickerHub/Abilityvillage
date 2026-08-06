@@ -8,6 +8,19 @@ import {
   Baby, Heart, GraduationCap, Users,
   ChevronRight, ArrowRight, Star, Stethoscope, Brain,
 } from "lucide-react";
+import { DollarSign, Scale, Globe, BookOpen } from "lucide-react";
+const PARENTS_HUB_COLOR = "oklch(0.55 0.15 140)";
+const PARENTS_HUB_BG = "oklch(0.97 0.02 140)";
+const PARENTS_HUB_SECTIONS = [
+  { icon: Baby, title: "Newly Diagnosed", href: "/parents/newly-diagnosed", desc: "First steps, emotional journey, building your team, and condition-specific resources.", badge: "Start Here" },
+  { icon: BookOpen, title: "School & IEP Rights", href: "/parents/school-rights", desc: "IDEA, IEP, 504 plan, your rights as a parent, and how to advocate effectively.", badge: "Know Your Rights" },
+  { icon: Brain, title: "Therapy Guide", href: "/parents/therapy", desc: "ABA, OT, PT, speech therapy — what each does, how to find providers, and insurance tips.", badge: "6 Therapy Types" },
+  { icon: DollarSign, title: "Financial Resources", href: "/parents/financial", desc: "SSI for children, Medicaid waivers, ABLE accounts, tax credits, and grants.", badge: "Up to $943/mo SSI" },
+  { icon: Heart, title: "Emotional Support", href: "/parents/emotional", desc: "Grief, acceptance, marriage stress, mental health, and finding your community.", badge: "You Matter Too" },
+  { icon: Users, title: "Sibling Support", href: "/parents/siblings", desc: "Supporting the brothers and sisters of children with disabilities.", badge: "Often Overlooked" },
+  { icon: Scale, title: "Single Parents", href: "/parents/single-parents", desc: "Resources, respite, legal rights, and financial support for single parents.", badge: "You're Not Alone" },
+  { icon: Globe, title: "International Resources", href: "/parents/international", desc: "UK, Canada, Australia, Costa Rica, Israel, and global parent resources.", badge: "Global Coverage" },
+];
 import RelatedResources from "@/components/RelatedResources";
 
 const navy = "oklch(0.22 0.06 240)";
@@ -67,8 +80,32 @@ export default function ParentsPage() {
       badge="Early Intervention · IEP · Benefits · Community"
       breadcrumb={[{ label: "Parents & Families", href: "/parents" }]}
     >
-      <div className="py-16">
-        <div className="container space-y-20">
+        <div className="py-16">
+          <div className="container space-y-20">
+            <section>
+              <div className="flex items-center gap-3 mb-3">
+                <div className="h-1 w-10 rounded-full" style={{ backgroundColor: PARENTS_HUB_COLOR }} />
+                <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: PARENTS_HUB_COLOR }}>Parents Hub — Deep Dive Guides</span>
+              </div>
+              <h2 className="text-3xl font-bold mb-3" style={{ fontFamily: "'Playfair Display', serif", color: navy }}>Explore Every Parents Topic</h2>
+              <p className="text-gray-600 mb-6 max-w-2xl">Each section is a comprehensive guide built for parents raising children with disabilities — from the day of diagnosis through adulthood.</p>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {PARENTS_HUB_SECTIONS.map(section => {
+                  const Icon = section.icon;
+                  return (
+                    <Link key={section.href} href={section.href} className="group rounded-2xl border border-gray-100 bg-white p-5 shadow-sm hover:shadow-lg transition-all duration-200 hover:-translate-y-1 flex flex-col">
+                      <div className="flex items-start justify-between gap-3 mb-3">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-xl" style={{ backgroundColor: PARENTS_HUB_BG }}><Icon className="h-5 w-5" style={{ color: PARENTS_HUB_COLOR }} /></div>
+                        <span className="text-xs font-semibold px-2 py-1 rounded-full" style={{ backgroundColor: PARENTS_HUB_BG, color: PARENTS_HUB_COLOR }}>{section.badge}</span>
+                      </div>
+                      <h3 className="font-bold text-gray-900 mb-1 text-sm">{section.title}</h3>
+                      <p className="text-xs text-gray-600 leading-relaxed flex-1 mb-3">{section.desc}</p>
+                      <div className="flex items-center gap-1 text-xs font-semibold" style={{ color: PARENTS_HUB_COLOR }}>Read Guide <ChevronRight className="h-3.5 w-3.5" /></div>
+                    </Link>
+                  );
+                })}
+              </div>
+            </section>
 
           {/* EARLY STEPS — with PrintShareBar */}
           <section>

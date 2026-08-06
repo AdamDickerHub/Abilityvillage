@@ -7,6 +7,19 @@ import OrgFilterBar, { OrgItem } from "@/components/OrgFilterBar";
 import {
   Heart, Shield, Users, ChevronRight, ArrowRight, Home, BookOpen,
 } from "lucide-react";
+import { DollarSign, Scale, Globe, Baby, Building2 } from "lucide-react";
+const FOSTER_HUB_COLOR = "oklch(0.55 0.15 30)";
+const FOSTER_HUB_BG = "oklch(0.98 0.02 30)";
+const FOSTER_HUB_SECTIONS = [
+  { icon: Heart, title: "Becoming a Foster Parent", href: "/foster-care/parents", desc: "Requirements, licensing, home study, training, and what to expect.", badge: "Start Here" },
+  { icon: Baby, title: "Children with Disabilities", href: "/foster-care/children-disabilities", desc: "IEP rights, trauma-informed care, and therapeutic placements.", badge: "30-40% have disabilities" },
+  { icon: DollarSign, title: "Financial Support", href: "/foster-care/financial", desc: "Monthly stipends, Medicaid, adoption assistance, and tax benefits.", badge: "Free + Stipend" },
+  { icon: Building2, title: "Agencies & Choosing", href: "/foster-care/agencies", desc: "Public vs. private agencies, questions to ask, and red flags.", badge: "Choose Wisely" },
+  { icon: Scale, title: "Legal Rights", href: "/foster-care/legal", desc: "ASFA, ICPC, sibling rights, the court process, and your rights.", badge: "Know Your Rights" },
+  { icon: BookOpen, title: "Aging Out & Transition", href: "/foster-care/transition", desc: "Extended foster care, Chafee funds, housing, and education.", badge: "20,000 age out/year" },
+  { icon: Users, title: "Foster-to-Adopt", href: "/foster-care/adoption", desc: "Adopting from foster care: process, subsidy, and post-adoption support.", badge: "100K waiting" },
+  { icon: Globe, title: "International Systems", href: "/foster-care/international", desc: "UK, Canada, Australia, Costa Rica, and global foster care resources.", badge: "Global Coverage" },
+];
 import RelatedResources from "@/components/RelatedResources";
 
 const navy = "oklch(0.22 0.06 240)";
@@ -48,8 +61,32 @@ export default function FosterCarePage() {
       badge="Foster Parents · IEP · Adoption · Advocacy"
       breadcrumb={[{ label: "Foster Care", href: "/foster-care" }]}
     >
-      <div className="py-16">
-        <div className="container space-y-20">
+        <div className="py-16">
+          <div className="container space-y-20">
+            <section>
+              <div className="flex items-center gap-3 mb-3">
+                <div className="h-1 w-10 rounded-full" style={{ backgroundColor: FOSTER_HUB_COLOR }} />
+                <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: FOSTER_HUB_COLOR }}>Foster Care Hub — Deep Dive Guides</span>
+              </div>
+              <h2 className="text-3xl font-bold mb-3" style={{ fontFamily: "'Playfair Display', serif", color: navy }}>Explore Every Foster Care Topic</h2>
+              <p className="text-gray-600 mb-6 max-w-2xl">Each section is a comprehensive guide with real information, real resources, and real support for foster families.</p>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {FOSTER_HUB_SECTIONS.map(section => {
+                  const Icon = section.icon;
+                  return (
+                    <Link key={section.href} href={section.href} className="group rounded-2xl border border-gray-100 bg-white p-5 shadow-sm hover:shadow-lg transition-all duration-200 hover:-translate-y-1 flex flex-col">
+                      <div className="flex items-start justify-between gap-3 mb-3">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-xl" style={{ backgroundColor: FOSTER_HUB_BG }}><Icon className="h-5 w-5" style={{ color: FOSTER_HUB_COLOR }} /></div>
+                        <span className="text-xs font-semibold px-2 py-1 rounded-full" style={{ backgroundColor: FOSTER_HUB_BG, color: FOSTER_HUB_COLOR }}>{section.badge}</span>
+                      </div>
+                      <h3 className="font-bold text-gray-900 mb-1 text-sm">{section.title}</h3>
+                      <p className="text-xs text-gray-600 leading-relaxed flex-1 mb-3">{section.desc}</p>
+                      <div className="flex items-center gap-1 text-xs font-semibold" style={{ color: FOSTER_HUB_COLOR }}>Read Guide <ChevronRight className="h-3.5 w-3.5" /></div>
+                    </Link>
+                  );
+                })}
+              </div>
+            </section>
 
           {/* KEY FACTS */}
           <section>
