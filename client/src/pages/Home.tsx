@@ -269,12 +269,16 @@ export default function Home() {
         </section>
 
         {/* -- TRUSTED PARTNERS & ORGANIZATIONS -- */}
-        <div className="bg-white border-b border-gray-100 py-5">
-          <div className="container">
-            <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 text-center mb-4">
-              Trusted Organizations & Resources Referenced on This Site
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
+        <div className="bg-white border-b border-gray-100 py-5 overflow-hidden">
+          <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 text-center mb-4">
+            Trusted Organizations & Resources Referenced on This Site
+          </p>
+          {/* Auto-scrolling carousel — duplicated for seamless loop */}
+          <div className="relative">
+            {/* Left/right fade masks */}
+            <div className="absolute left-0 top-0 bottom-0 w-16 z-10 pointer-events-none" style={{ background: "linear-gradient(to right, white, transparent)" }} />
+            <div className="absolute right-0 top-0 bottom-0 w-16 z-10 pointer-events-none" style={{ background: "linear-gradient(to left, white, transparent)" }} />
+            <div className="flex gap-10 animate-org-scroll hover:[animation-play-state:paused]" style={{ width: "max-content" }}>
               {[
                 { name: "CDC", full: "Centers for Disease Control", url: "https://www.cdc.gov/ncbddd" },
                 { name: "NIH", full: "National Institutes of Health", url: "https://www.nih.gov" },
@@ -287,23 +291,36 @@ export default function Home() {
                 { name: "DREDF", full: "Disability Rights Education & Defense Fund", url: "https://dredf.org" },
                 { name: "NDSS", full: "Nat'l Down Syndrome Society", url: "https://www.ndss.org" },
                 { name: "NCSA", full: "National Council on Special Needs Advocacy", url: "https://www.ncsa.org" },
-                { name: "NYAD", full: "New York Association on Independent Living", url: "https://www.nyail.org" },
-              ].map(({ name, full, url }) => (
+                { name: "NYAD", full: "New York Assoc. on Independent Living", url: "https://www.nyail.org" },
+                // Duplicate set for seamless loop
+                { name: "CDC", full: "Centers for Disease Control", url: "https://www.cdc.gov/ncbddd" },
+                { name: "NIH", full: "National Institutes of Health", url: "https://www.nih.gov" },
+                { name: "VA", full: "U.S. Dept. of Veterans Affairs", url: "https://www.va.gov" },
+                { name: "WHO", full: "World Health Organization", url: "https://www.who.int/health-topics/disability" },
+                { name: "ARC", full: "The Arc — Intellectual Disabilities", url: "https://thearc.org" },
+                { name: "ASA", full: "Autism Society of America", url: "https://autismsociety.org" },
+                { name: "PSI", full: "Postpartum Support International", url: "https://www.postpartum.net" },
+                { name: "NOFAS", full: "Nat'l Org. on Fetal Alcohol Syndrome", url: "https://www.nofas.org" },
+                { name: "DREDF", full: "Disability Rights Education & Defense Fund", url: "https://dredf.org" },
+                { name: "NDSS", full: "Nat'l Down Syndrome Society", url: "https://www.ndss.org" },
+                { name: "NCSA", full: "National Council on Special Needs Advocacy", url: "https://www.ncsa.org" },
+                { name: "NYAD", full: "New York Assoc. on Independent Living", url: "https://www.nyail.org" },
+              ].map(({ name, full, url }, i) => (
                 <a
-                  key={name}
+                  key={`${name}-${i}`}
                   href={url}
                   target="_blank"
                   rel="noopener noreferrer"
                   title={full}
-                  className="group flex flex-col items-center gap-0.5 transition-opacity hover:opacity-80"
+                  className="group flex-shrink-0 flex flex-col items-center gap-1 transition-all duration-150"
                 >
                   <span
-                    className="text-sm font-bold px-3 py-1.5 rounded-lg border transition-all group-hover:-translate-y-0.5"
+                    className="text-sm font-bold px-3 py-1.5 rounded-lg border transition-all duration-150 group-hover:-translate-y-1 group-hover:shadow-md"
                     style={{ color: "oklch(0.48 0.12 192)", borderColor: "oklch(0.88 0.04 192)", backgroundColor: "oklch(0.97 0.02 192)" }}
                   >
                     {name}
                   </span>
-                  <span className="text-[10px] text-gray-400 text-center max-w-[80px] leading-tight hidden sm:block">{full}</span>
+                  <span className="text-[10px] text-gray-400 text-center w-20 leading-tight">{full}</span>
                 </a>
               ))}
             </div>

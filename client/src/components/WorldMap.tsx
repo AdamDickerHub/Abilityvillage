@@ -184,33 +184,92 @@ const WorldMap = memo(function WorldMap() {
             .filter(([id, name]) => name.toLowerCase().includes(q) || id.toLowerCase().includes(q))
             .slice(0, 3);
           const total = countryMatches.length + stateMatches.length + provMatches.length;
-          if (total === 0) return null;
           return (
-            <div className="absolute z-50 top-full left-0 right-0 mt-1 bg-white border border-gray-200 rounded-xl shadow-xl overflow-hidden">
-              {countryMatches.map(([iso3, { name, region }]) => (
-                <button key={iso3} onClick={() => { navigate(`/directory?region=${region}`); setMapSearch(""); }}
-                  className="w-full text-left px-4 py-2.5 text-sm hover:bg-gray-50 flex items-center gap-2 border-b border-gray-50">
-                  <span>{REGION_LABELS[region]?.flag}</span>
-                  <span className="font-medium">{name}</span>
-                  <span className="text-xs text-gray-400 ml-auto">{REGION_LABELS[region]?.label}</span>
-                </button>
-              ))}
-              {stateMatches.map(([id, name]) => (
-                <button key={id} onClick={() => { setZoomedRegion("usa"); navigate(`/directory?region=usa&state=${id}`); setMapSearch(""); }}
-                  className="w-full text-left px-4 py-2.5 text-sm hover:bg-gray-50 flex items-center gap-2 border-b border-gray-50">
-                  <span>🇺🇸</span>
-                  <span className="font-medium">{name}</span>
-                  <span className="text-xs text-gray-400 ml-auto">US State · {stateCounts[id] ?? 0} listings</span>
-                </button>
-              ))}
-              {provMatches.map(([id, name]) => (
-                <button key={id} onClick={() => { setZoomedRegion("canada"); navigate(`/directory?region=canada&state=${id}`); setMapSearch(""); }}
-                  className="w-full text-left px-4 py-2.5 text-sm hover:bg-gray-50 flex items-center gap-2">
-                  <span>🇨🇦</span>
-                  <span className="font-medium">{name}</span>
-                  <span className="text-xs text-gray-400 ml-auto">CA Province · {stateCounts[id] ?? 0} listings</span>
-                </button>
-              ))}
+            <div className="absolute z-50 top-full left-0 right-0 mt-1 bg-white border border-gray-200 rounded-2xl shadow-2xl overflow-hidden" style={{ maxHeight: "320px", overflowY: "auto" }}>
+              {total === 0 ? (
+                <div className="px-4 py-6 text-center text-sm text-gray-400">
+                  <div className="text-2xl mb-2">🔍</div>
+                  <div>No locations found for "<strong>{mapSearch}</strong>"</div>
+                  <div className="text-xs mt-1 text-gray-300">Try a country name, US state, or Canadian province</div>
+                </div>
+              ) : (
+                <>
+                  {countryMatches.length > 0 && (
+                    <>
+                      <div className="px-4 pt-3 pb-1">
+                        <span className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Countries</span>
+                      </div>
+                      {countryMatches.map(([iso3, { name, region }]) => {
+                        const regionCount = REGION_COUNTS[region] ?? 0;
+                        return (
+                          <button key={iso3} onClick={() => { navigate(`/directory?region=${region}`); setMapSearch(""); }}
+                            className="w-full text-left px-4 py-2.5 text-sm hover:bg-teal-50 flex items-center gap-3 transition-colors duration-100">
+                            <span className="text-base">{REGION_LABELS[region]?.flag ?? "🌍"}</span>
+                            <div className="flex-1 min-w-0">
+                              <span className="font-semibold text-gray-900">{name}</span>
+                              <span className="text-xs text-gray-400 ml-2">{REGION_LABELS[region]?.label}</span>
+                            </div>
+                            {regionCount > 0 && (
+                              <span className="shrink-0 text-xs font-semibold px-2 py-0.5 rounded-full" style={{ backgroundColor: "oklch(0.96 0.04 192)", color: "oklch(0.48 0.12 192)" }}>
+                                {regionCount.toLocaleString()} listings
+                              </span>
+                            )}
+                          </button>
+                        );
+                      })}
+                    </>
+                  )}
+                  {stateMatches.length > 0 && (
+                    <>
+                      <div className="px-4 pt-3 pb-1 border-t border-gray-50">
+                        <span className="text-[10px] font-bold uppercase tracking-widest text-gray-400">🇺🇸 US States</span>
+                      </div>
+                      {stateMatches.map(([id, name]) => {
+                        const cnt = stateCounts[id] ?? 0;
+                        return (
+                          <button key={id} onClick={() => { setZoomedRegion("usa"); navigate(`/directory?region=usa&state=${id}`); setMapSearch(""); }}
+                            className="w-full text-left px-4 py-2.5 text-sm hover:bg-teal-50 flex items-center gap-3 transition-colors duration-100">
+                            <span className="text-base">🇺🇸</span>
+                            <div className="flex-1 min-w-0">
+                              <span className="font-semibold text-gray-900">{name}</span>
+                              <span className="text-xs text-gray-400 ml-2">{id}</span>
+                            </div>
+                            <span className="shrink-0 text-xs font-semibold px-2 py-0.5 rounded-full" style={{ backgroundColor: cnt > 0 ? "oklch(0.96 0.04 192)" : "oklch(0.97 0.0 0)", color: cnt > 0 ? "oklch(0.48 0.12 192)" : "oklch(0.6 0.0 0)" }}>
+                              {cnt > 0 ? `${cnt} listings` : "No listings yet"}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </>
+                  )}
+                  {provMatches.length > 0 && (
+                    <>
+                      <div className="px-4 pt-3 pb-1 border-t border-gray-50">
+                        <span className="text-[10px] font-bold uppercase tracking-widest text-gray-400">🇨🇦 Canadian Provinces</span>
+                      </div>
+                      {provMatches.map(([id, name]) => {
+                        const cnt = stateCounts[id] ?? 0;
+                        return (
+                          <button key={id} onClick={() => { setZoomedRegion("canada"); navigate(`/directory?region=canada&state=${id}`); setMapSearch(""); }}
+                            className="w-full text-left px-4 py-2.5 text-sm hover:bg-teal-50 flex items-center gap-3 transition-colors duration-100">
+                            <span className="text-base">🇨🇦</span>
+                            <div className="flex-1 min-w-0">
+                              <span className="font-semibold text-gray-900">{name}</span>
+                              <span className="text-xs text-gray-400 ml-2">{id}</span>
+                            </div>
+                            <span className="shrink-0 text-xs font-semibold px-2 py-0.5 rounded-full" style={{ backgroundColor: cnt > 0 ? "oklch(0.96 0.04 192)" : "oklch(0.97 0.0 0)", color: cnt > 0 ? "oklch(0.48 0.12 192)" : "oklch(0.6 0.0 0)" }}>
+                              {cnt > 0 ? `${cnt} listings` : "No listings yet"}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </>
+                  )}
+                  <div className="px-4 py-2 border-t border-gray-50 bg-gray-50">
+                    <span className="text-xs text-gray-400">Press Enter or click a result to navigate</span>
+                  </div>
+                </>
+              )}
             </div>
           );
         })()}

@@ -219,3 +219,15 @@ html {
   from { opacity: 1; transform: scale(1); }
   to   { opacity: 0; transform: scale(1.06); }
 }
+
+/* Trusted Organizations auto-scroll carousel */
+@keyframes orgScroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-org-scroll {
+  animation: orgScroll 32s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-org-scroll { animation: none; }
+}
