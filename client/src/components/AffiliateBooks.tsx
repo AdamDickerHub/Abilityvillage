@@ -60,16 +60,22 @@ function BookCard({ book }: { book: AffiliateBook }) {
           )}
         </div>
 
-        {/* Book icon + title */}
-        <div className="flex gap-3">
-          <div className="shrink-0 w-10 h-14 rounded-lg flex items-center justify-center" style={{ backgroundColor: "oklch(0.94 0.04 192)" }}>
-            <BookOpen className="h-5 w-5" style={{ color: "oklch(0.48 0.12 192)" }} />
+        {/* Book cover placeholder + title */}
+        <div className="flex gap-3 items-start">
+          {/* Stylised book spine */}
+          <div
+            className="shrink-0 w-12 h-16 rounded-md flex flex-col items-center justify-center text-center shadow-md select-none"
+            style={{ background: "linear-gradient(135deg, oklch(0.48 0.12 192), oklch(0.60 0.14 210))" }}
+          >
+            <BookOpen className="h-4 w-4 text-white opacity-80 mb-1" />
+            <span className="text-[8px] font-bold text-white opacity-70 leading-tight px-1 line-clamp-2">{book.title.split(":")[0]}</span>
           </div>
           <div className="flex-1 min-w-0">
-            <h4 className="text-sm font-bold text-gray-900 leading-snug line-clamp-2 group-hover:text-teal-700 transition-colors">
+            {/* Full title — no truncation */}
+            <h4 className="text-sm font-bold text-gray-900 leading-snug group-hover:text-teal-700 transition-colors">
               {book.title}
             </h4>
-            <p className="text-xs text-gray-500 mt-0.5">{book.author}</p>
+            <p className="text-xs text-gray-500 mt-0.5 italic">{book.author}</p>
           </div>
         </div>
 
@@ -90,12 +96,12 @@ function BookCard({ book }: { book: AffiliateBook }) {
           href={url}
           target="_blank"
           rel="noopener noreferrer sponsored"
-          className="flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-xl text-white transition-all duration-150 hover:-translate-y-0.5 active:scale-95"
+          className="flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-lg text-white transition-all duration-150 hover:opacity-90 active:scale-95"
           style={{ backgroundColor: "oklch(0.72 0.15 55)" }}
         >
-          <ShoppingCart className="h-3.5 w-3.5" />
-          View on Amazon
-          <ExternalLink className="h-3 w-3 opacity-70" />
+          <ShoppingCart className="h-3 w-3" />
+          Amazon
+          <ExternalLink className="h-2.5 w-2.5 opacity-70" />
         </a>
       </div>
     </div>
