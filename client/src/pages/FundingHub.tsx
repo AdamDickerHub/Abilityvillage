@@ -1,3 +1,4 @@
+import SponsorPlacement from "@/components/SponsorPlacement";
 import { Link } from "wouter";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -182,6 +183,13 @@ export default function FundingHub() {
             ))}
           </div>
 
+          {/* Sponsor placement — financial advisors, SNT attorneys, ABLE account providers */}
+          <SponsorPlacement
+            context="Funding & Grants"
+            targetAudience="families seeking disability funding, SNT attorneys, and financial advisors"
+            variant="banner"
+            className="mb-8"
+          />
           {/* QUICK START GUIDE */}
           <div className="rounded-2xl p-8 mb-10" style={{ backgroundColor: HUB_BG }}>
             <h2 className="text-2xl font-bold text-gray-900 mb-6" style={{ fontFamily: "'Playfair Display', serif" }}>

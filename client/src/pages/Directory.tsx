@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { listings, CATEGORIES, REGION_LABELS, type Listing } from "@/data/listings";
 import SubmitOrgModal from "@/components/SubmitOrgModal";
+import SponsorPlacement from "@/components/SponsorPlacement";
 import DbListingDetailModal from "@/components/DbListingDetailModal";
 import { useBookmarksContext } from "@/contexts/BookmarksContext";
 import { trpc } from "@/lib/trpc";
@@ -958,6 +959,13 @@ export default function DirectoryPage() {
             <p className="text-sm text-gray-500 mb-5">
               Professionals and organizations from the specialneeds.help database — therapists, doctors, specialists, and support services. Click any card for full details.
             </p>
+            {/* Tasteful sponsor spot — one premium placement above the results grid */}
+            <SponsorPlacement
+              context="Professional Directory"
+              targetAudience="families searching for disability professionals and organizations"
+              variant="banner"
+              className="mb-5"
+            />
 
             {dbFetching && dbOffset === 0 ? (
               <div className="flex items-center justify-center py-12">

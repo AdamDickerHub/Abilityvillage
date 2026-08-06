@@ -17,6 +17,7 @@ import { listings, REGION_LABELS } from "@/data/listings";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { trpc } from "@/lib/trpc";
+import SponsorPlacement from "@/components/SponsorPlacement";
 import { DollarSign, GraduationCap, Wrench, HelpCircle, Sun, Baby } from "lucide-react";
 
 // Category color palette
@@ -672,6 +673,15 @@ export default function ConditionDetailPage() {
               )}
             </div>
 
+            {/* Sponsor spot — shown only on high-traffic conditions (autism, adhd, cerebral-palsy) */}
+            {(condition.slug === "autism" || condition.slug === "adhd" || condition.slug === "cerebral-palsy") && (
+              <SponsorPlacement
+                context={condition.name}
+                targetAudience={`families and professionals supporting people with ${condition.name}`}
+                variant="sidebar"
+                className="mt-0"
+              />
+            )}
             {/* Right Sidebar */}
             <div className="space-y-6">
 

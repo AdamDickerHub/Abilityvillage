@@ -8,6 +8,7 @@ import {
   Shield, Users, Scale, ChevronRight,
   GraduationCap, Building2, ArrowRight, Heart,
 } from "lucide-react";
+import SponsorPlacement from "@/components/SponsorPlacement";
 import RelatedResources from "@/components/RelatedResources";
 
 const navy = "oklch(0.22 0.06 240)";
@@ -197,12 +198,19 @@ export default function AdvocatesPage() {
               </Link>
               <Link href="/contact" className="px-8 py-4 rounded-xl border-2 border-white text-white font-semibold text-sm hover:bg-white/10 transition-all">
                 Contact Our Team
-              </Link>
-            </div>
-          </section>
+            </Link>
+          </div>
+        </section>
 
-        </div>
       </div>
+    </div>
+    <div className="container pb-10">
+      <SponsorPlacement
+        context="Advocates & Legal"
+        targetAudience="families seeking disability attorneys, legal aid, and advocacy services"
+        variant="banner"
+      />
+    </div>
     </PageLayout>
   );
 }

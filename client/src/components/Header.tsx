@@ -182,20 +182,20 @@ export default function Header() {
                 Blog
               </Link>
               <Link
-                href="/directory"
-                className="hidden md:flex items-center gap-2 text-sm font-semibold px-4 py-2 rounded-lg text-white transition-all duration-200 hover:-translate-y-0.5"
-                style={{ backgroundColor: "oklch(0.72 0.15 55)" }}
-              >
-                <Search className="h-4 w-4" />
-                Find Help
-              </Link>
+               href="/directory"
+               className="hidden md:flex items-center gap-2 text-sm font-semibold px-4 py-2 rounded-lg text-white transition-all duration-200 hover:-translate-y-0.5"
+               style={{ backgroundColor: "oklch(0.72 0.15 55)" }}
+             >
+               <Search className="h-4 w-4" />
+               Find Help
+             </Link>
               <Link
-                href="/contact"
+                href="/sponsors"
                 className="hidden md:flex items-center gap-2 text-sm font-semibold px-4 py-2 rounded-lg text-white transition-all duration-200 hover:-translate-y-0.5"
                 style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
               >
-                <Mail className="h-4 w-4" />
-                Contact Us
+                <Star className="h-4 w-4" />
+                Sponsors
               </Link>
               {/* Account / Auth buttons */}
               {isAuthenticated ? (

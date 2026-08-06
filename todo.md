@@ -738,3 +738,15 @@
 - [x] Add Housing Hub to Community mega-menu
 - [x] Add Funding Hub and Education Hub to Community mega-menu
 - [x] Add Funding and Education to Find Help and Resources menus
+
+## Sprint: Sponsors & Find Help (Aug 2026)
+- [x] Build comprehensive /find-help page (directory search, professional types, regions, hubs, tools)
+- [x] Build /sponsors page with 4 tiers (Personal, Business, Commercial, Media/Advertising)
+- [x] Replace header Find Help CTA button with Sponsors button
+- [x] Wire /find-help and /sponsors routes into App.tsx
+- [x] Build reusable SponsorPlacement component (inline, sidebar, banner variants)
+- [x] Add sponsor spot to Autism/ADHD/Cerebral Palsy condition pages (sidebar)
+- [x] Add sponsor banner to Funding & Grants Hub
+- [x] Add sponsor banner to Advocates & Legal page
+- [x] Add sponsor banner to Directory Full Directory section
+- [x] Add sponsor banner to Financial Benefits page

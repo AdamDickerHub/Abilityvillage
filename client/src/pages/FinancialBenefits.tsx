@@ -5,6 +5,7 @@
  */
 import { useState, useMemo } from "react";
 import Header from "@/components/Header";
+import SponsorPlacement from "@/components/SponsorPlacement";
 import Footer from "@/components/Footer";
 import { Link } from "wouter";
 import {
@@ -390,13 +391,20 @@ export default function FinancialBenefitsPage() {
                 <p className="text-sm text-gray-600 mb-3">Benefits counselors and disability rights advocates near you.</p>
                 <Link href="/advocates" className="text-sm font-semibold text-orange-600 hover:underline flex items-center gap-1">
                   Find Advocates <ChevronRight className="h-4 w-4" />
-                </Link>
-              </div>
+              </Link>
             </div>
           </div>
-        </section>
-      </main>
-      <Footer />
+        </div>
+      </section>
+    </main>
+    <div className="container pb-10">
+      <SponsorPlacement
+        context="Financial Benefits"
+        targetAudience="families seeking disability benefits, financial advisors, and insurance professionals"
+        variant="banner"
+      />
+    </div>
+    <Footer />
     </div>
   );
 }

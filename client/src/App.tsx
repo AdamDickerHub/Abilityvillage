@@ -154,6 +154,8 @@ import HousingAgingOut from "./pages/housing/HousingAgingOut";
 import HousingVeterans from "./pages/housing/HousingVeterans";
 import HousingSenior from "./pages/housing/HousingSenior";
 import HousingModifications from "./pages/housing/HousingModifications";
+import FindHelp from "./pages/FindHelp";
+import Sponsors from "./pages/Sponsors";
 import HousingInternational from "./pages/housing/HousingInternational";
 import TechSchools from "./pages/technology/TechSchools";
 function Router() {
@@ -274,6 +276,8 @@ function Router() {
       <Route path="/housing/veterans" component={HousingVeterans} />
       <Route path="/housing/senior" component={HousingSenior} />
       <Route path="/housing/modifications" component={HousingModifications} />
+      <Route path="/find-help" component={FindHelp} />
+      <Route path="/sponsors" component={Sponsors} />
       <Route path="/housing/international" component={HousingInternational} />
       {/* Funding & Grants Hub */}
       <Route path="/funding" component={FundingHub} />
