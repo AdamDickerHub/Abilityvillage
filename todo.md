@@ -599,3 +599,57 @@
 - [x] Add Save/Favorite button to DB listing cards (localStorage-backed, integrated with existing BookmarksContext)
 - [x] Build details modal for DB listing cards (full address, description, email, specialties, insurance, languages)
 - [x] Add sort dropdown to Full Directory section (A-Z, Z-A, Recently Added) wired to tRPC query
+
+## Sprint: V1→V2 Full Migration (Aug 2026)
+
+### Batch 1 — High-traffic content pages
+- [ ] /professionals — Full professionals directory with state selector, filters, pagination
+- [ ] /crisis-playbook — 50-scenario crisis playbook with proactive measures
+- [ ] /financial-benefits — Comprehensive financial benefits page
+- [ ] /iep — Complete IEP Guide
+- [ ] /support-groups — Support groups directory
+
+### Batch 2 — Life Stage Playbooks
+- [ ] /playbook/early-intervention — Ages 0-3 playbook
+- [ ] /playbook/school-age — Ages 4-17 playbook
+- [ ] /playbook/transition — Ages 18-21 playbook
+- [ ] /playbook/adult — Ages 21+ playbook
+- [ ] /playbook/senior — Ages 55+ playbook
+
+### Batch 3 — Admin panel enhancements
+- [ ] Events management tab in admin
+- [ ] Org Suggestions tab in admin
+- [ ] Analytics overview tab in admin
+- [ ] Feature Requests tab in admin
+
+### Batch 4 — Forms and interactive features
+- [ ] /suggest-condition — Suggest a Condition form
+- [ ] /feature-requests — Feature Requests form
+- [ ] /get-involved — Get Involved / Donate / Sponsor page
+- [ ] Event RSVP functionality
+
+### Batch 5 — Condition page enhancements
+- [ ] FAQ data for autism, ADHD, Down Syndrome, Cerebral Palsy, Epilepsy
+- [ ] Financial benefits tab per condition detail page
+
+## Sprint: v1→v2 Migration (Aug 2026)
+- [x] Professionals directory page (/professionals) — 28,971 DB-backed professionals with state/specialty filters
+- [x] Crisis Playbook page (/crisis-playbook) — 50 detailed crisis scenarios with early warnings, prevention, resources
+- [x] Financial Benefits page (/financial-benefits) — USA, Canada, UK, Europe, International benefits
+- [x] IEP Guide page (/iep) — step-by-step IEP process with global equivalents
+- [x] Support Groups page (/support-groups) — global support group directory
+- [x] Life Stage Playbooks hub (/playbooks)
+- [x] Early Intervention Playbook (/playbooks/early-intervention)
+- [x] School Age Playbook (/playbooks/school-age)
+- [x] Transition Playbook (/playbooks/transition)
+- [x] Adult Life Playbook (/playbooks/adult)
+- [x] Senior Playbook (/playbooks/senior)
+- [x] Admin: Events tab (approve/reject submitted events)
+- [x] Admin: Org Suggestions tab (review submitted organizations)
+- [x] Admin: Feature Requests tab (manage feature requests with status workflow)
+- [x] Admin: Analytics tab (site stats overview)
+- [x] Feature Requests page (/feature-requests) with submit form and product roadmap
+- [x] Get Involved page (/get-involved) — volunteer, translate, partner, submit content
+- [x] All new routes wired into App.tsx
+- [x] feature_requests DB table created
+- [x] featureRequests tRPC procedures (submit, list, updateStatus)

@@ -59,6 +59,19 @@ import SpeechTrackerAcceptInvite from "./pages/tools/SpeechTrackerAcceptInvite";
 import SpeechTrackerSharedView from "./pages/tools/SpeechTrackerSharedView";
 import PictureNamingSetup from "./pages/tools/PictureNamingSetup";
 import PictureNamingSession from "./pages/tools/PictureNamingSession";
+import ProfessionalsPage from "./pages/Professionals";
+import CrisisPlaybookPage from "./pages/CrisisPlaybook";
+import FinancialBenefitsPage from "./pages/FinancialBenefits";
+import IEPGuidePage from "./pages/IEPGuide";
+import SupportGroupsPage from "./pages/SupportGroups";
+import PlaybooksPage from "./pages/Playbooks";
+import PlaybookEarlyInterventionPage from "./pages/PlaybookEarlyIntervention";
+import PlaybookSchoolAgePage from "./pages/PlaybookSchoolAge";
+import PlaybookTransitionPage from "./pages/PlaybookTransition";
+import PlaybookAdultPage from "./pages/PlaybookAdult";
+import PlaybookSeniorPage from "./pages/PlaybookSenior";
+import FeatureRequestsPage from "./pages/FeatureRequests";
+import GetInvolvedPage from "./pages/GetInvolved";
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
@@ -103,6 +116,19 @@ function Router() {
       <Route path="/after-parent-dies">{() => { if (typeof window !== 'undefined') window.location.replace('/planning-ahead'); return null; }}</Route>
       <Route path="/future-planning" component={FuturePlanningPage} />
       <Route path="/letter-of-intent" component={LetterOfIntentPage} />
+      <Route path="/professionals" component={ProfessionalsPage} />
+      <Route path="/crisis-playbook" component={CrisisPlaybookPage} />
+      <Route path="/financial-benefits" component={FinancialBenefitsPage} />
+      <Route path="/iep" component={IEPGuidePage} />
+      <Route path="/support-groups" component={SupportGroupsPage} />
+      <Route path="/playbooks" component={PlaybooksPage} />
+      <Route path="/playbooks/early-intervention" component={PlaybookEarlyInterventionPage} />
+      <Route path="/playbooks/school-age" component={PlaybookSchoolAgePage} />
+      <Route path="/playbooks/transition" component={PlaybookTransitionPage} />
+      <Route path="/playbooks/adult" component={PlaybookAdultPage} />
+      <Route path="/playbooks/senior" component={PlaybookSeniorPage} />
+      <Route path="/feature-requests" component={FeatureRequestsPage} />
+      <Route path="/get-involved" component={GetInvolvedPage} />
       <Route path="/tools/speech-progress-tracker" component={SpeechTrackerLanding} />
       <Route path="/tools/speech-progress-tracker/dashboard" component={SpeechTrackerDashboard} />
       <Route path="/tools/speech-progress-tracker/person/:personId/track" component={SpeechTrackerSession} />

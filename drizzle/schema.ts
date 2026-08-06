@@ -868,3 +868,23 @@ export const directoryListings = mysqlTable("directory_listings", {
 
 export type DirectoryListing = typeof directoryListings.$inferSelect;
 export type InsertDirectoryListing = typeof directoryListings.$inferInsert;
+
+/**
+ * feature_requests — stores user-submitted feature requests and feedback
+ */
+export const featureRequests = mysqlTable("feature_requests", {
+  id: int("id").primaryKey().autoincrement(),
+  title: varchar("title", { length: 256 }).notNull(),
+  description: text("description").notNull(),
+  category: varchar("category", { length: 64 }).notNull().default("general"),
+  priority: varchar("priority", { length: 16 }).notNull().default("medium"),
+  status: varchar("status", { length: 32 }).notNull().default("new"),
+  submitterName: varchar("submitter_name", { length: 256 }),
+  submitterEmail: varchar("submitter_email", { length: 320 }),
+  votes: int("votes").notNull().default(0),
+  adminNotes: text("admin_notes"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+export type FeatureRequest = typeof featureRequests.$inferSelect;
+export type InsertFeatureRequest = typeof featureRequests.$inferInsert;

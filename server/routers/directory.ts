@@ -8,7 +8,7 @@ import { z } from "zod";
 import { sql } from "drizzle-orm";
 import { publicProcedure, protectedProcedure, router } from "../_core/trpc";
 import { getDb } from "../db";
-import { orgSuggestions } from "../../drizzle/schema";
+import { orgSuggestions, featureRequests } from "../../drizzle/schema";
 import { eq, desc } from "drizzle-orm";
 
 const submitOrgSchema = z.object({
@@ -227,5 +227,55 @@ export const directoryRouter = router({
         .orderBy(desc(orgSuggestions.createdAt))
         .limit(200);
       return rows;
+    }),
+
+  /** Public: submit a feature request */
+  submitFeatureRequest: publicProcedure
+    .input(z.object({
+      title: z.string().min(5).max(256),
+      description: z.string().min(10).max(2000),
+      category: z.enum(["general", "directory", "conditions", "tools", "mobile", "accessibility", "other"]).default("general"),
+      priority: z.enum(["low", "medium", "high"]).default("medium"),
+      submitterName: z.string().max(256).optional(),
+      submitterEmail: z.string().email().max(320).optional().or(z.literal("")),
+    }))
+    .mutation(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new Error("DB unavailable");
+      await db.insert(featureRequests).values({
+        title: input.title,
+        description: input.description,
+        category: input.category,
+        priority: input.priority,
+        submitterName: input.submitterName ?? null,
+        submitterEmail: input.submitterEmail || null,
+        status: "new",
+        votes: 0,
+      });
+      return { success: true };
+    }),
+
+  /** Admin: list all feature requests */
+  listFeatureRequests: protectedProcedure
+    .query(async () => {
+      const db = await getDb();
+      if (!db) return [];
+      return db.select().from(featureRequests).orderBy(desc(featureRequests.createdAt));
+    }),
+
+  /** Admin: update feature request status */
+  updateFeatureRequestStatus: protectedProcedure
+    .input(z.object({
+      id: z.number(),
+      status: z.enum(["new", "under_review", "planned", "in_progress", "completed", "declined"]),
+      adminNotes: z.string().max(1000).optional(),
+    }))
+    .mutation(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new Error("DB unavailable");
+      await db.update(featureRequests)
+        .set({ status: input.status, adminNotes: input.adminNotes ?? null })
+        .where(eq(featureRequests.id, input.id));
+      return { success: true };
     }),
 });

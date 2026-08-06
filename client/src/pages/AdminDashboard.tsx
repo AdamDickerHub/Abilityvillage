@@ -32,8 +32,9 @@ import {
   UserX,
   Edit2,
 } from "lucide-react";
+import { Calendar, BarChart2, Lightbulb } from "lucide-react";
 
-type AdminTab = "submissions" | "users" | "blog" | "claims" | "newsletter";
+type AdminTab = "submissions" | "users" | "blog" | "claims" | "newsletter" | "events" | "org-suggestions" | "feature-requests" | "analytics";
 
 const STATUS_COLORS: Record<string, string> = {
   pending: "oklch(0.72 0.15 55)",
@@ -74,6 +75,17 @@ export default function AdminDashboard() {
   const { data: subCount } = trpc.newsletter.getCount.useQuery(undefined, {
     enabled: isAuthenticated && user?.role === "admin",
   });
+  const { data: adminEvents, isLoading: eventsLoading, refetch: refetchEvents } = trpc.events.adminList.useQuery(undefined, {
+    enabled: isAuthenticated && user?.role === "admin" && activeTab === "events",
+  });
+  const { data: orgSuggestions, isLoading: orgSuggestionsLoading } = trpc.directory.listOrgSuggestions.useQuery({ status: "all" }, {
+    enabled: isAuthenticated && user?.role === "admin" && activeTab === "org-suggestions",
+  });
+  const { data: featureReqs, isLoading: featureReqsLoading, refetch: refetchFeatureReqs } = trpc.directory.listFeatureRequests.useQuery(undefined, {
+    enabled: isAuthenticated && user?.role === "admin" && activeTab === "feature-requests",
+  });
+  const updateEventStatusMutation = trpc.events.updateStatus.useMutation({ onSuccess: () => refetchEvents() });
+  const updateFeatureReqMutation = trpc.directory.updateFeatureRequestStatus.useMutation({ onSuccess: () => refetchFeatureReqs() });
   const reviewClaimMutation = trpc.claim.review.useMutation({
     onSuccess: () => refetchClaims(),
   });
@@ -178,6 +190,10 @@ export default function AdminDashboard() {
                 { id: "blog" as AdminTab, label: "Blog Posts", icon: BookOpen, badge: 0 },
                 { id: "claims" as AdminTab, label: "Claim Requests", icon: Shield, badge: claims?.filter((c: any) => c.status === "pending").length ?? 0 },
                 { id: "newsletter" as AdminTab, label: "Newsletter", icon: Mail, badge: subCount ?? 0 },
+                { id: "events" as AdminTab, label: "Events", icon: Calendar, badge: (adminEvents as any[])?.filter((e: any) => e.status === "pending").length ?? 0 },
+                { id: "org-suggestions" as AdminTab, label: "Org Suggestions", icon: Building2, badge: (orgSuggestions as any[])?.filter((s: any) => s.status === "pending").length ?? 0 },
+                { id: "feature-requests" as AdminTab, label: "Feature Requests", icon: Lightbulb, badge: (featureReqs as any[])?.filter((r: any) => r.status === "new").length ?? 0 },
+                { id: "analytics" as AdminTab, label: "Analytics", icon: BarChart2, badge: 0 },
               ]).map(tab => (
                 <button
                   key={tab.id}
@@ -600,6 +616,139 @@ export default function AdminDashboard() {
                   <p className="text-gray-500">No newsletter subscribers yet.</p>
                 </div>
               )}
+            </div>
+          )}
+
+          {activeTab === "events" && (
+            <div>
+              <h2 className="text-xl font-bold text-gray-900 mb-6">Event Submissions</h2>
+              {eventsLoading && <div className="flex justify-center py-16"><Loader2 className="w-6 h-6 animate-spin" style={{ color: "oklch(0.48 0.12 192)" }} /></div>}
+              {!eventsLoading && (!adminEvents || (adminEvents as any[]).length === 0) && (
+                <div className="text-center py-16"><Calendar className="w-12 h-12 mx-auto mb-4 text-gray-200" /><p className="text-gray-500">No event submissions yet.</p></div>
+              )}
+              {!eventsLoading && (adminEvents as any[])?.length > 0 && (
+                <div className="overflow-x-auto rounded-2xl border border-gray-100 bg-white shadow-sm">
+                  <table className="w-full text-sm">
+                    <thead><tr className="border-b border-gray-100 bg-gray-50">
+                      <th className="px-5 py-3 text-left text-xs font-semibold text-gray-500 uppercase">Title</th>
+                      <th className="px-5 py-3 text-left text-xs font-semibold text-gray-500 uppercase">Date</th>
+                      <th className="px-5 py-3 text-left text-xs font-semibold text-gray-500 uppercase">Location</th>
+                      <th className="px-5 py-3 text-left text-xs font-semibold text-gray-500 uppercase">Status</th>
+                      <th className="px-5 py-3 text-left text-xs font-semibold text-gray-500 uppercase">Actions</th>
+                    </tr></thead>
+                    <tbody className="divide-y divide-gray-50">
+                      {(adminEvents as any[]).map((ev: any) => (
+                        <tr key={ev.id} className="hover:bg-gray-50 transition-colors">
+                          <td className="px-5 py-3 font-medium text-gray-900 max-w-xs truncate">{ev.title}</td>
+                          <td className="px-5 py-3 text-gray-600 text-xs">{ev.startDate ? new Date(ev.startDate).toLocaleDateString() : "—"}</td>
+                          <td className="px-5 py-3 text-gray-600 text-xs">{ev.city || ev.country || (ev.isVirtual ? "Virtual" : "—")}</td>
+                          <td className="px-5 py-3"><span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold ${ev.status === "approved" ? "text-green-700 bg-green-50" : ev.status === "rejected" ? "text-red-700 bg-red-50" : "text-yellow-700 bg-yellow-50"}`}>{ev.status}</span></td>
+                          <td className="px-5 py-3">{ev.status === "pending_review" && (<div className="flex gap-2"><button onClick={() => updateEventStatusMutation.mutate({ id: ev.id, status: "upcoming" })} className="text-xs font-semibold text-green-700 bg-green-50 px-2 py-1 rounded-lg hover:bg-green-100 transition-colors flex items-center gap-1"><CheckCircle className="h-3 w-3" /> Approve</button><button onClick={() => updateEventStatusMutation.mutate({ id: ev.id, status: "cancelled" })} className="text-xs font-semibold text-red-700 bg-red-50 px-2 py-1 rounded-lg hover:bg-red-100 transition-colors flex items-center gap-1"><XCircle className="h-3 w-3" /> Reject</button></div>)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+          )}
+
+          {activeTab === "org-suggestions" && (
+            <div>
+              <h2 className="text-xl font-bold text-gray-900 mb-6">Organization Suggestions</h2>
+              {orgSuggestionsLoading && <div className="flex justify-center py-16"><Loader2 className="w-6 h-6 animate-spin" style={{ color: "oklch(0.48 0.12 192)" }} /></div>}
+              {!orgSuggestionsLoading && (!orgSuggestions || (orgSuggestions as any[]).length === 0) && (
+                <div className="text-center py-16"><Building2 className="w-12 h-12 mx-auto mb-4 text-gray-200" /><p className="text-gray-500">No organization suggestions yet.</p></div>
+              )}
+              {!orgSuggestionsLoading && (orgSuggestions as any[])?.length > 0 && (
+                <div className="space-y-4">
+                  {(orgSuggestions as any[]).map((sug: any) => (
+                    <div key={sug.id} className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+                      <div className="flex items-start justify-between gap-4 mb-3">
+                        <div><h3 className="font-semibold text-gray-900">{sug.orgName}</h3><p className="text-xs text-gray-500">{sug.category} · {sug.region} · {sug.country}{sug.city ? ` · ${sug.city}` : ""}</p></div>
+                        <span className={`shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold ${sug.status === "approved" ? "text-green-700 bg-green-50" : sug.status === "rejected" ? "text-red-700 bg-red-50" : "text-yellow-700 bg-yellow-50"}`}>{sug.status}</span>
+                      </div>
+                      <p className="text-sm text-gray-600 mb-3 line-clamp-2">{sug.description}</p>
+                      <div className="flex flex-wrap gap-3 text-xs text-gray-500">
+                        {sug.phone && <span className="flex items-center gap-1"><Phone className="h-3 w-3" />{sug.phone}</span>}
+                        {sug.website && <a href={sug.website} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-teal-600 hover:underline"><Globe className="h-3 w-3" />Website</a>}
+                        <span>By: {sug.submitterName} ({sug.submitterEmail}) · {new Date(sug.createdAt).toLocaleDateString()}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {activeTab === "feature-requests" && (
+            <div>
+              <h2 className="text-xl font-bold text-gray-900 mb-6">Feature Requests</h2>
+              {featureReqsLoading && <div className="flex justify-center py-16"><Loader2 className="w-6 h-6 animate-spin" style={{ color: "oklch(0.48 0.12 192)" }} /></div>}
+              {!featureReqsLoading && (!featureReqs || (featureReqs as any[]).length === 0) && (
+                <div className="text-center py-16"><Lightbulb className="w-12 h-12 mx-auto mb-4 text-gray-200" /><p className="text-gray-500">No feature requests yet.</p></div>
+              )}
+              {!featureReqsLoading && (featureReqs as any[])?.length > 0 && (
+                <div className="space-y-3">
+                  {(featureReqs as any[]).map((req: any) => (
+                    <div key={req.id} className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+                      <div className="flex items-start justify-between gap-4 mb-2">
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-2 mb-1"><span className="text-xs font-semibold text-teal-600 bg-teal-50 px-2 py-0.5 rounded-full">{req.category}</span><span className="text-xs text-gray-500">{req.priority} priority</span></div>
+                          <h3 className="font-semibold text-gray-900">{req.title}</h3>
+                        </div>
+                        <span className={`shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold ${req.status === "completed" ? "text-green-700 bg-green-50" : req.status === "planned" || req.status === "in_progress" ? "text-blue-700 bg-blue-50" : req.status === "declined" ? "text-red-700 bg-red-50" : req.status === "under_review" ? "text-purple-700 bg-purple-50" : "text-yellow-700 bg-yellow-50"}`}>{req.status?.replace("_", " ")}</span>
+                      </div>
+                      <p className="text-sm text-gray-600 mb-3">{req.description}</p>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-xs text-gray-400">{req.submitter_name || req.submitterName || "Anonymous"} · {new Date(req.created_at || req.createdAt).toLocaleDateString()}</span>
+                        <div className="flex flex-wrap gap-1 ml-auto">
+                          {(["under_review", "planned", "in_progress", "completed", "declined"] as const).map(s => (
+                            <button key={s} onClick={() => updateFeatureReqMutation.mutate({ id: req.id, status: s })}
+                              className={`text-xs px-2 py-1 rounded-lg border transition-colors ${req.status === s ? "bg-teal-600 text-white border-teal-600" : "border-gray-200 text-gray-600 hover:bg-gray-50"}`}>
+                              {s.replace("_", " ")}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {activeTab === "analytics" && (
+            <div>
+              <h2 className="text-xl font-bold text-gray-900 mb-6">Site Analytics Overview</h2>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                {[
+                  { label: "Total Users", value: (users as any[])?.length ?? "—", icon: Users, color: "oklch(0.48 0.12 192)" },
+                  { label: "Practice Submissions", value: submissions?.length ?? "—", icon: Building2, color: "oklch(0.72 0.15 55)" },
+                  { label: "Newsletter Subscribers", value: subCount ?? "—", icon: Mail, color: "oklch(0.55 0.15 140)" },
+                  { label: "Blog Posts", value: posts?.length ?? "—", icon: BookOpen, color: "oklch(0.55 0.15 260)" },
+                  { label: "Claim Requests", value: claims?.length ?? "—", icon: Shield, color: "oklch(0.65 0.15 10)" },
+                  { label: "Org Suggestions", value: (orgSuggestions as any[])?.length ?? "—", icon: Building2, color: "oklch(0.60 0.15 200)" },
+                  { label: "Feature Requests", value: (featureReqs as any[])?.length ?? "—", icon: Lightbulb, color: "oklch(0.72 0.15 55)" },
+                  { label: "Directory Listings", value: "41,378", icon: Globe, color: "oklch(0.48 0.12 192)" },
+                ].map(stat => {
+                  const Icon = stat.icon;
+                  return (
+                    <div key={stat.label} className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+                      <div className="flex items-center gap-2 mb-2">
+                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gray-50"><Icon className="h-4 w-4" style={{ color: stat.color }} /></div>
+                        <span className="text-xs text-gray-500">{stat.label}</span>
+                      </div>
+                      <p className="text-2xl font-bold text-gray-900">{typeof stat.value === "number" ? stat.value.toLocaleString() : stat.value}</p>
+                    </div>
+                  );
+                })}
+              </div>
+              <div className="rounded-2xl border border-teal-100 bg-teal-50 p-5">
+                <h3 className="font-semibold text-gray-900 mb-2 flex items-center gap-2"><BarChart2 className="h-4 w-4 text-teal-600" /> Detailed Analytics</h3>
+                <p className="text-sm text-gray-600 mb-3">For detailed page views, session data, and traffic sources, use the Manus Dashboard analytics panel.</p>
+                <a href="https://manus.im" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-teal-700 hover:underline">Open Manus Dashboard <ChevronRight className="h-4 w-4" /></a>
+              </div>
             </div>
           )}
         </div>
