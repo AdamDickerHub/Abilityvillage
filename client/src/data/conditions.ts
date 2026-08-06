@@ -3165,7 +3165,7 @@ export const conditions: Condition[] = [
     icdCode: "Q77.4",
     alsoKnownAs: ["Achondroplasia", "Little Person", "LP", "Short Stature"],
     overview: "Dwarfism refers to short stature resulting from a genetic or medical condition. The most common cause is achondroplasia, a genetic disorder affecting bone growth. People with dwarfism lead full, independent lives and face social and medical challenges related to their stature.",
-    symptoms: ["Short stature (adult height typically under 4'10\")", "Disproportionate body proportions (achondroplasia)", "Spinal stenosis", "Hydrocephalus (in some cases)", "Ear infections and hearing loss", "Joint problems", "Sleep apnea", "Social and psychological challenges"],
+    symptoms: ["Short stature (adult height typically under 4 ft 10 in)", "Disproportionate body proportions (achondroplasia)", "Spinal stenosis", "Hydrocephalus (in some cases)", "Ear infections and hearing loss", "Joint problems", "Sleep apnea", "Social and psychological challenges"],
     diagnosis: ["Clinical features and growth measurements", "X-ray (skeletal survey)", "Genetic testing (FGFR3 for achondroplasia)", "Prenatal diagnosis"],
     treatments: ["Growth hormone therapy (some types)", "Vosoritide (for achondroplasia)", "Limb lengthening surgery (optional)", "Spinal surgery (for stenosis)", "Hearing aids", "Sleep apnea treatment", "Physical therapy", "Psychological support"],
     resources: [{ name: "Little People of America", url: "https://www.lpaonline.org", region: "USA" }, { name: "Restricted Growth Association UK", url: "https://www.restrictedgrowth.co.uk", region: "UK" }, { name: "European Skeletal Dysplasia Network", url: "https://www.esdn.org", region: "Europe" }],
@@ -3425,9 +3425,117 @@ export const conditions: Condition[] = [
       { name: "Open Arms — Australian Veterans & Families", url: "https://www.openarms.gov.au", region: "Australia" }
     ],
     relatedConditions: ["ptsd", "anxiety-disorders", "depression", "adjustment-disorder", "reactive-attachment-disorder"]
+  },
+  {
+    slug: "postpartum-depression",
+    name: "Postpartum Depression & Anxiety",
+    category: "mental-health",
+    icdCode: "F53.0",
+    prevalence: "Affects 1 in 7 new mothers (approx. 15%); up to 1 in 10 new fathers",
+    overview: "Postpartum depression (PPD) and postpartum anxiety (PPA) are mood disorders that occur after childbirth. PPD involves persistent sadness, exhaustion, and difficulty bonding with the baby. PPA involves excessive worry, racing thoughts, and physical symptoms like heart palpitations. Both are treatable medical conditions — not personal failures — and can affect any parent regardless of age, income, or previous mental health history.",
+    symptoms: [
+      "Persistent sadness, emptiness, or hopelessness",
+      "Extreme fatigue beyond normal new-parent tiredness",
+      "Difficulty bonding with the baby",
+      "Withdrawing from family and friends",
+      "Loss of appetite or overeating",
+      "Inability to sleep even when baby sleeps",
+      "Intense irritability or anger",
+      "Fear of being a bad parent",
+      "Intrusive thoughts about harming yourself or the baby",
+      "Excessive worry and anxiety (postpartum anxiety)",
+      "Racing thoughts, inability to relax",
+      "Physical symptoms: dizziness, hot flashes, nausea (PPA)",
+      "Postpartum psychosis (rare): hallucinations, delusions — requires immediate emergency care"
+    ],
+    diagnosis: [
+      "Edinburgh Postnatal Depression Scale (EPDS) — standard screening tool",
+      "PHQ-9 (Patient Health Questionnaire)",
+      "Clinical interview with OB, midwife, or mental health provider",
+      "Screening at 1-week, 1-month, and 2-month postpartum visits",
+      "Self-screening available at postpartum.net"
+    ],
+    treatments: [
+      "Therapy: Cognitive Behavioral Therapy (CBT) and Interpersonal Therapy (IPT) are first-line treatments",
+      "Antidepressants: SSRIs (many safe during breastfeeding) — discuss with OB or psychiatrist",
+      "Zuranolone (Zurzuvae): FDA-approved specifically for PPD (2023)",
+      "Brexanolone (Zulresso): IV infusion for severe PPD",
+      "Peer support groups: Postpartum Support International (PSI) warmline and groups",
+      "Partner and family education and involvement",
+      "Sleep support: accepting help, sleep scheduling",
+      "Telehealth therapy for new parents who can't leave home easily",
+      "Hormone therapy in some cases",
+      "Inpatient psychiatric care for severe cases or postpartum psychosis"
+    ],
+    resources: [
+      { name: "Postpartum Support International (PSI)", url: "https://www.postpartum.net", region: "USA/International" },
+      { name: "PSI HelpLine: 1-800-944-4773", url: "tel:18009444773", region: "USA" },
+      { name: "National Maternal Mental Health Hotline: 1-833-943-5746", url: "tel:18339435746", region: "USA" },
+      { name: "SAMHSA National Helpline: 1-800-662-4357", url: "tel:18006624357", region: "USA" },
+      { name: "PANDAS Foundation UK", url: "https://www.pandasfoundation.org.uk", region: "UK" },
+      { name: "PANDA Australia: 1300 726 306", url: "https://www.panda.org.au", region: "Australia" },
+      { name: "Pacific Post Partum Support Society", url: "https://postpartum.org", region: "Canada" },
+      { name: "Postpartum Depression Alliance of Illinois", url: "https://ppdil.org", region: "USA" }
+    ],
+    relatedConditions: ["anxiety-disorders", "depression", "ptsd", "bipolar-disorder", "separation-anxiety"]
+  },
+  {
+    slug: "fetal-alcohol-spectrum-disorder",
+    name: "Fetal Alcohol Spectrum Disorder (FASD)",
+    category: "developmental",
+    icdCode: "Q86.0",
+    prevalence: "Estimated 1–5% of the US population; leading preventable cause of intellectual disability",
+    overview: "Fetal Alcohol Spectrum Disorder (FASD) is an umbrella term for a range of conditions caused by prenatal alcohol exposure. It includes Fetal Alcohol Syndrome (FAS), Partial FAS, Alcohol-Related Neurodevelopmental Disorder (ARND), and Alcohol-Related Birth Defects (ARBD). FASD causes lifelong physical, behavioral, and learning disabilities. There is no cure, but early diagnosis and appropriate support can significantly improve outcomes. FASD is 100% preventable — no amount of alcohol is safe during pregnancy.",
+    symptoms: [
+      "Distinctive facial features: smooth philtrum, thin upper lip, small eye openings",
+      "Small head circumference (microcephaly)",
+      "Below-average height and weight",
+      "Intellectual disability (ranges from mild to severe)",
+      "Learning disabilities: math, memory, and cause-and-effect reasoning",
+      "Poor impulse control and difficulty with consequences",
+      "Attention deficits and hyperactivity (often co-occurring ADHD)",
+      "Difficulty understanding social cues and abstract concepts",
+      "Sensory processing issues",
+      "Sleep disturbances",
+      "Poor adaptive functioning (daily living skills)",
+      "Executive function deficits: planning, organization, time management",
+      "Increased vulnerability to secondary disabilities: mental health disorders, legal issues, substance use",
+      "Heart, kidney, or bone defects (ARBD)"
+    ],
+    diagnosis: [
+      "Prenatal exposure to alcohol at any point during pregnancy",
+      "No safe amount or type of alcohol during pregnancy",
+      "First trimester exposure most critical for facial features",
+      "Second and third trimester exposure affects brain development",
+      "Genetic factors may influence severity of effects",
+      "Maternal nutrition, stress, and other substances can compound effects"
+    ],
+    treatments: [
+      "Early intervention services (birth to 3): speech, OT, PT",
+      "Special education services with IEP accommodations",
+      "Behavioral therapy: ABA, CBT adapted for FASD",
+      "Medication for co-occurring ADHD, anxiety, or mood disorders",
+      "Sensory integration therapy",
+      "Social skills training",
+      "Supported employment and vocational training",
+      "Stable, nurturing home environment (protective factor)",
+      "Parent and caregiver training in FASD-informed strategies",
+      "Transition planning for adulthood: supported living, guardianship",
+      "FASD-informed mental health services"
+    ],
+    resources: [
+      { name: "FASD United (formerly NOFAS)", url: "https://fasdunited.org", region: "USA" },
+      { name: "National Organization on Fetal Alcohol Syndrome (NOFAS)", url: "https://www.nofas.org", region: "USA" },
+      { name: "CanFASD Research Network", url: "https://canfasd.ca", region: "Canada" },
+      { name: "FASD Network of Southern Africa", url: "https://fasdnetwork.org", region: "International" },
+      { name: "FASD Hub Australia", url: "https://www.fasdhub.org.au", region: "Australia" },
+      { name: "FASD Trust UK", url: "https://www.fasdtrust.co.uk", region: "UK" },
+      { name: "CDC FASD Resources", url: "https://www.cdc.gov/ncbddd/fasd", region: "USA" },
+      { name: "FASD Informed Network (Canada)", url: "https://fasd.com", region: "Canada" }
+    ],
+    relatedConditions: ["adhd", "intellectual-disability", "autism-spectrum-disorder", "anxiety-disorders", "sensory-processing-disorder"]
   }
 ];
-
 // Helper: get conditions by category
 export const getConditionsByCategory = (category: Condition["category"]) =>
   conditions.filter(c => c.category === category);

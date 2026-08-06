@@ -2,7 +2,7 @@
  * AbilityHub — Sponsors & Partnerships
  * Commercial sponsors, business sponsors, personal sponsors, and advertising
  */
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -129,6 +129,99 @@ const WHY_SPONSOR = [
   { icon: Heart, title: "Social Impact", desc: "Sponsoring AbilityHub demonstrates your commitment to disability inclusion and social responsibility. Families notice and remember brands that support their community." },
   { icon: Award, title: "Recognition", desc: "Sponsors are recognized across our platform, in our newsletter, and on social media. We actively promote our sponsors as valued partners in our mission." },
 ];
+
+// Animated success confirmation component
+function SuccessConfirmation({ sponsorType, name }: { sponsorType: string; name: string }) {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => { const t = setTimeout(() => setVisible(true), 50); return () => clearTimeout(t); }, []);
+
+  const tierLabel: Record<string, string> = {
+    personal: "Personal Sponsor",
+    business: "Business Sponsor",
+    commercial: "Commercial Sponsor",
+    media: "Media & Advertising Partner",
+    other: "Sponsorship Partner",
+  };
+
+  const nextSteps = [
+    { step: "1", title: "Confirmation Email", desc: "You'll receive a confirmation email within a few minutes." },
+    { step: "2", title: "Partnerships Review", desc: "Our team reviews all inquiries within 1 business day." },
+    { step: "3", title: "Personalized Proposal", desc: "We'll send you a tailored sponsorship package and media kit." },
+    { step: "4", title: "Go Live", desc: "Once confirmed, your brand appears across AbilityHub within 48 hours." },
+  ];
+
+  return (
+    <div
+      className="rounded-2xl overflow-hidden shadow-lg transition-all duration-500"
+      style={{
+        opacity: visible ? 1 : 0,
+        transform: visible ? "translateY(0) scale(1)" : "translateY(16px) scale(0.98)",
+        transition: "opacity 500ms cubic-bezier(0.23,1,0.32,1), transform 500ms cubic-bezier(0.23,1,0.32,1)",
+      }}
+    >
+      {/* Green success header */}
+      <div className="bg-gradient-to-br from-green-500 to-emerald-600 p-10 text-center text-white">
+        <div
+          className="w-20 h-20 rounded-full bg-white/20 flex items-center justify-center mx-auto mb-5 transition-all duration-700"
+          style={{
+            transform: visible ? "scale(1)" : "scale(0.5)",
+            transition: "transform 600ms cubic-bezier(0.34,1.56,0.64,1) 200ms",
+          }}
+        >
+          <CheckCircle className="h-10 w-10 text-white" />
+        </div>
+        <h3 className="text-2xl font-bold mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
+          Inquiry Received!
+        </h3>
+        <p className="text-green-100 text-sm">
+          {name ? `Thank you, ${name.split(" ")[0]}!` : "Thank you!"} We've received your{" "}
+          <strong>{tierLabel[sponsorType] ?? "sponsorship"}</strong> inquiry.
+        </p>
+      </div>
+
+      {/* What happens next */}
+      <div className="bg-white p-8">
+        <h4 className="font-bold text-gray-900 mb-5 text-center">What Happens Next</h4>
+        <div className="grid sm:grid-cols-2 gap-4 mb-6">
+          {nextSteps.map(({ step, title, desc }, i) => (
+            <div
+              key={step}
+              className="flex gap-3 p-4 rounded-xl bg-gray-50 border border-gray-100 transition-all duration-500"
+              style={{
+                opacity: visible ? 1 : 0,
+                transform: visible ? "translateY(0)" : "translateY(12px)",
+                transition: `opacity 400ms ease ${200 + i * 80}ms, transform 400ms ease ${200 + i * 80}ms`,
+              }}
+            >
+              <div className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 text-xs font-bold text-white" style={{ backgroundColor: "oklch(0.48 0.18 145)" }}>
+                {step}
+              </div>
+              <div>
+                <div className="font-semibold text-sm text-gray-900">{title}</div>
+                <div className="text-xs text-gray-500 mt-0.5 leading-relaxed">{desc}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="text-center border-t border-gray-100 pt-5">
+          <p className="text-sm text-gray-500 mb-3">
+            For urgent inquiries, reach us directly at{" "}
+            <a href="mailto:sponsors@the-abilityhub.com" className="font-semibold text-teal-700 hover:underline">
+              sponsors@the-abilityhub.com
+            </a>
+          </p>
+          <a
+            href="/"
+            className="inline-flex items-center gap-2 text-sm font-semibold px-5 py-2.5 rounded-xl text-white transition-all hover:-translate-y-0.5"
+            style={{ backgroundColor: "oklch(0.72 0.15 55)" }}
+          >
+            <ArrowRight className="h-4 w-4" /> Back to AbilityHub
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 type FormData = {
   name: string;
@@ -303,12 +396,7 @@ export default function Sponsors() {
               <p className="text-gray-500">Fill out the form below and our partnerships team will be in touch within 1 business day.</p>
             </div>
             {submitted ? (
-              <div className="rounded-2xl border-2 border-green-200 bg-green-50 p-10 text-center">
-                <CheckCircle className="h-12 w-12 text-green-500 mx-auto mb-4" />
-                <h3 className="text-xl font-bold text-gray-900 mb-2">Thank You!</h3>
-                <p className="text-gray-600 mb-4">We've received your sponsorship inquiry. Our partnerships team will be in touch within 1 business day.</p>
-                <p className="text-sm text-gray-500">For urgent inquiries, email us directly at <a href="mailto:sponsors@the-abilityhub.com" className="font-semibold text-teal-700">sponsors@the-abilityhub.com</a></p>
-              </div>
+              <SuccessConfirmation sponsorType={form.sponsorType} name={form.name} />
             ) : (
               <form onSubmit={handleSubmit} className="rounded-2xl border border-gray-100 bg-white shadow-sm p-8 space-y-5">
                 <div className="grid sm:grid-cols-2 gap-4">

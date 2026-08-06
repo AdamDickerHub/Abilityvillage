@@ -253,6 +253,46 @@ export default function Home() {
           </div>
         </section>
 
+        {/* -- TRUSTED PARTNERS & ORGANIZATIONS -- */}
+        <div className="bg-white border-b border-gray-100 py-5">
+          <div className="container">
+            <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 text-center mb-4">
+              Trusted Organizations & Resources Referenced on This Site
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
+              {[
+                { name: "CDC", full: "Centers for Disease Control", url: "https://www.cdc.gov/ncbddd" },
+                { name: "NIH", full: "National Institutes of Health", url: "https://www.nih.gov" },
+                { name: "VA", full: "U.S. Dept. of Veterans Affairs", url: "https://www.va.gov" },
+                { name: "WHO", full: "World Health Organization", url: "https://www.who.int/health-topics/disability" },
+                { name: "ARC", full: "The Arc — Intellectual Disabilities", url: "https://thearc.org" },
+                { name: "ASA", full: "Autism Society of America", url: "https://autismsociety.org" },
+                { name: "PSI", full: "Postpartum Support International", url: "https://www.postpartum.net" },
+                { name: "NOFAS", full: "Nat'l Org. on Fetal Alcohol Syndrome", url: "https://www.nofas.org" },
+                { name: "DREDF", full: "Disability Rights Education & Defense Fund", url: "https://dredf.org" },
+                { name: "NDSS", full: "Nat'l Down Syndrome Society", url: "https://www.ndss.org" },
+              ].map(({ name, full, url }) => (
+                <a
+                  key={name}
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={full}
+                  className="group flex flex-col items-center gap-0.5 transition-opacity hover:opacity-80"
+                >
+                  <span
+                    className="text-sm font-bold px-3 py-1.5 rounded-lg border transition-all group-hover:-translate-y-0.5"
+                    style={{ color: "oklch(0.48 0.12 192)", borderColor: "oklch(0.88 0.04 192)", backgroundColor: "oklch(0.97 0.02 192)" }}
+                  >
+                    {name}
+                  </span>
+                  <span className="text-[10px] text-gray-400 text-center max-w-[80px] leading-tight hidden sm:block">{full}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
         {/* -- STATS BAR -- */}
         <div style={{ backgroundColor: "oklch(0.48 0.12 192)" }} className="py-6">
           <div className="container">
