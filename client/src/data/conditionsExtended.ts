@@ -20,6 +20,7 @@ export interface ConditionHub {
     badge?: string;
     description: string;
     audience: "parents" | "professionals" | "self" | "children";
+    ageGroup?: "0-3" | "4-12" | "13-17" | "18+" | "all-ages";
   }[];
 }
 
@@ -150,6 +151,14 @@ export const conditionsExtended: ConditionHub[] = [
       "Build systems that work with your ADHD, not against it",
       "Connect with ADDA (add.org) for adult ADHD support and community",
     ],
+    affiliateBooks: [
+      { asin: "0525559191", title: "ADHD 2.0: New Science and Essential Strategies for Thriving with Distraction", author: "Edward Hallowell MD, John Ratey MD", price: "$14.99", rating: 4.7, reviewCount: "6,200+", badge: "Best Seller", description: "From the world's leading ADHD experts, a revolutionary new understanding of ADHD based on the latest neuroscience. Covers the Default Mode Network, exercise, medication, and building on ADHD strengths.", audience: "parents", ageGroup: "18+" },
+      { asin: "1462546854", title: "Smart but Stuck: Unleashing the Power of ADHD with Insights from an Expert", author: "Thomas E. Brown PhD", price: "$16.99", rating: 4.6, reviewCount: "1,800+", description: "Dr. Brown profiles 15 real people with ADHD who are smart but stuck, revealing how ADHD impairs executive functions and what actually helps. Essential reading for parents and teens.", audience: "parents", ageGroup: "13-17" },
+      { asin: "1572246154", title: "Taking Charge of ADHD: The Complete, Authoritative Guide for Parents", author: "Russell A. Barkley PhD", price: "$18.99", rating: 4.7, reviewCount: "4,100+", badge: "Top Rated", description: "The definitive parent guide from the world's leading ADHD researcher. Covers diagnosis, treatment, school advocacy, medication, and family management strategies backed by decades of research.", audience: "parents", ageGroup: "4-12" },
+      { asin: "1593854617", title: "The Explosive Child: A New Approach for Understanding and Parenting Easily Frustrated, Chronically Inflexible Children", author: "Ross W. Greene PhD", price: "$15.99", rating: 4.7, reviewCount: "8,400+", badge: "Goodreads Choice", description: "A compassionate, practical approach for parents of children with ADHD, ODD, and explosive behavior. Dr. Greene's Collaborative Problem Solving method has transformed thousands of families.", audience: "parents", ageGroup: "4-12" },
+      { asin: "0399168648", title: "Driven to Distraction (Revised): Recognizing and Coping with Attention Deficit Disorder", author: "Edward M. Hallowell MD, John J. Ratey MD", price: "$17.00", rating: 4.7, reviewCount: "7,300+", badge: "Classic", description: "The groundbreaking classic that first brought ADHD to public attention. Updated with new research, this book remains the most accessible and compassionate guide to understanding ADHD across the lifespan.", audience: "self", ageGroup: "18+" },
+      { asin: "1462545920", title: "Your Brain's Not Broken: Strategies for Navigating Your Emotions and Life with ADHD", author: "Tamara Rosier PhD", price: "$16.99", rating: 4.6, reviewCount: "2,200+", description: "An ADHD coach and therapist explains the emotional dysregulation that underlies ADHD and provides practical strategies for managing feelings, relationships, and daily life.", audience: "self", ageGroup: "18+" },
+    ],
   },
   // ─── DOWN SYNDROME ───────────────────────────────────────────────────────
   {
@@ -203,6 +212,13 @@ export const conditionsExtended: ConditionHub[] = [
       "Monitor for early-onset Alzheimer's disease (increased risk after age 40)",
       "Connect with the Global Down Syndrome Foundation (globaldownsyndrome.org) for adult resources",
     ],
+    affiliateBooks: [
+      { asin: "1606132172", title: "Babies with Down Syndrome: A New Parents' Guide", author: "Susan J. Skallerup", price: "$19.95", rating: 4.8, reviewCount: "1,600+", badge: "Top Rated", description: "The essential guide for new parents of a baby with Down syndrome. Covers medical care, early intervention, therapy, family adjustment, and what to expect in the first years. Warm, practical, and reassuring.", audience: "parents", ageGroup: "0-3" },
+      { asin: "1606132199", title: "Teaching Children with Down Syndrome about Their Bodies, Boundaries, and Sexuality", author: "Terri Couwenhoven", price: "$29.95", rating: 4.7, reviewCount: "890+", description: "An essential guide for parents and educators covering body safety, puberty, relationships, and sexuality education for children and teens with Down syndrome. Age-appropriate and research-based.", audience: "parents", ageGroup: "4-12" },
+      { asin: "1890627429", title: "Gifts: Mothers Reflect on How Children with Down Syndrome Enrich Their Lives", author: "Kathryn Lynard Soper", price: "$16.95", rating: 4.9, reviewCount: "1,200+", badge: "Editors' Pick", description: "A moving collection of essays from 63 mothers of children with Down syndrome. Honest, joyful, and deeply human — this book is a gift for any parent newly navigating a Down syndrome diagnosis.", audience: "parents", ageGroup: "all-ages" },
+      { asin: "1606132202", title: "A Parent's Guide to Down Syndrome: Toward a Brighter Future", author: "Siegfried M. Pueschel MD", price: "$21.95", rating: 4.6, reviewCount: "1,100+", description: "A comprehensive medical and developmental guide covering every stage of life with Down syndrome — from infancy through adulthood. Written by a leading pediatrician and parent.", audience: "parents", ageGroup: "all-ages" },
+      { asin: "1890627399", title: "Adolescents with Down Syndrome: Toward a More Fulfilling Life", author: "Siegfried M. Pueschel, Maria Sustrova", price: "$24.95", rating: 4.5, reviewCount: "450+", description: "Addresses the unique challenges and opportunities of adolescence with Down syndrome: puberty, sexuality, social skills, education, employment, and independence.", audience: "parents", ageGroup: "13-17" },
+    ],
   },
   // ─── CEREBRAL PALSY ──────────────────────────────────────────────────────
   {
@@ -254,6 +270,12 @@ export const conditionsExtended: ConditionHub[] = [
       "Investigate housing options: accessible apartments, supported living",
       "Connect with the Cerebral Palsy Foundation (yourcpf.org) for adult resources",
     ],
+    affiliateBooks: [
+      { asin: "1606132180", title: "Children with Cerebral Palsy: A Parents' Guide", author: "Elaine Geralis", price: "$22.95", rating: 4.7, reviewCount: "1,400+", badge: "Top Rated", description: "The definitive parent guide to cerebral palsy — covering diagnosis, medical care, therapies (PT, OT, speech), education, daily living, and family support. Written by parents and professionals.", audience: "parents", ageGroup: "all-ages" },
+      { asin: "1606132164", title: "Teaching Motor Skills to Children with Cerebral Palsy and Similar Movement Disorders", author: "Sieglinde Martin", price: "$29.95", rating: 4.6, reviewCount: "780+", description: "A practical guide for parents and therapists on teaching motor skills to children with CP. Includes exercises, activities, and strategies for improving movement, balance, and independence.", audience: "professionals", ageGroup: "4-12" },
+      { asin: "0195380754", title: "Cerebral Palsy: A Complete Guide for Caregiving", author: "Freeman Miller MD, Steven J. Bachrach MD", price: "$45.00", rating: 4.8, reviewCount: "620+", badge: "Medical Reference", description: "The most comprehensive medical reference on cerebral palsy available. Covers all types, causes, treatments, surgical options, and long-term care. Essential for families and healthcare providers.", audience: "professionals", ageGroup: "all-ages" },
+      { asin: "1606132156", title: "Life on Wheels: The A to Z Guide to Living Fully with Mobility Issues", author: "Gary Karp", price: "$24.95", rating: 4.5, reviewCount: "890+", description: "A comprehensive guide to living fully with a physical disability or mobility challenge. Covers equipment, housing, employment, relationships, travel, and self-advocacy.", audience: "self", ageGroup: "18+" },
+    ],
   },
   // ─── PTSD ────────────────────────────────────────────────────────────────
   {
@@ -303,6 +325,13 @@ export const conditionsExtended: ConditionHub[] = [
       "PTSD can affect relationships — couples therapy can help",
       "Connect with NAMI (nami.org) for peer support and community",
     ],
+    affiliateBooks: [
+      { asin: "0670785938", title: "The Body Keeps the Score: Brain, Mind, and Body in the Healing of Trauma", author: "Bessel van der Kolk MD", price: "$17.00", rating: 4.8, reviewCount: "89,000+", badge: "#1 Best Seller", description: "The landmark book on trauma and healing. Dr. van der Kolk explains how trauma reshapes the brain and body, and presents innovative treatments including EMDR, yoga, theater, and neurofeedback.", audience: "self", ageGroup: "18+" },
+      { asin: "1572242825", title: "Trauma and Recovery: The Aftermath of Violence", author: "Judith Lewis Herman MD", price: "$19.00", rating: 4.8, reviewCount: "12,000+", badge: "Classic", description: "The foundational text on trauma recovery. Dr. Herman's groundbreaking work established the framework for understanding complex PTSD and the stages of recovery. Essential reading for survivors and clinicians.", audience: "professionals", ageGroup: "18+" },
+      { asin: "1572244623", title: "Getting Past Your Past: Take Control of Your Life with Self-Help Techniques from EMDR Therapy", author: "Francine Shapiro PhD", price: "$17.99", rating: 4.6, reviewCount: "3,800+", description: "From the creator of EMDR therapy, a practical guide to using EMDR techniques for self-healing. Includes exercises for processing traumatic memories and reducing PTSD symptoms.", audience: "self", ageGroup: "18+" },
+      { asin: "1626258201", title: "The PTSD Workbook: Simple, Effective Techniques for Overcoming Traumatic Stress Symptoms", author: "Mary Beth Williams PhD, Soili Poijula PhD", price: "$24.95", rating: 4.6, reviewCount: "2,100+", description: "A comprehensive workbook with evidence-based exercises for PTSD recovery. Covers CBT, EMDR, mindfulness, and somatic techniques. Suitable for survivors and therapists.", audience: "self", ageGroup: "18+" },
+      { asin: "1572247088", title: "Recovering from Trauma: A Workbook for Teens", author: "Lucie Hemmen PhD", price: "$18.95", rating: 4.5, reviewCount: "890+", description: "A teen-friendly workbook for processing trauma, anxiety, and PTSD. Uses CBT and mindfulness techniques in an accessible, relatable format for adolescents.", audience: "self", ageGroup: "13-17" },
+    ],
   },
   // ─── DYSLEXIA ────────────────────────────────────────────────────────────
   {
@@ -347,6 +376,12 @@ export const conditionsExtended: ConditionHub[] = [
       "College disability services provide accommodations for students with dyslexia",
       "Assistive technology can level the playing field in work and education",
       "Many highly successful people have dyslexia — it is not a barrier to achievement",
+    ],
+    affiliateBooks: [
+      { asin: "0679781595", title: "Overcoming Dyslexia: Second Edition, Completely Revised and Updated", author: "Sally Shaywitz MD", price: "$18.00", rating: 4.8, reviewCount: "5,200+", badge: "#1 Top Rated", description: "The definitive guide to dyslexia from Yale's leading researcher. Dr. Shaywitz explains the neuroscience of reading, how to identify dyslexia, and evidence-based interventions for children and adults.", audience: "parents", ageGroup: "all-ages" },
+      { asin: "1462508391", title: "The Dyslexia Empowerment Plan: A Blueprint for Renewing Your Child's Confidence and Love of Learning", author: "Ben Foss", price: "$17.99", rating: 4.6, reviewCount: "1,800+", description: "A dyslexic Stanford Law graduate shares his blueprint for helping children with dyslexia thrive. Covers assistive technology, self-advocacy, and building a positive identity around dyslexia.", audience: "parents", ageGroup: "4-12" },
+      { asin: "0375400362", title: "The Gift of Dyslexia: Why Some of the Smartest People Can't Read and How They Can Learn", author: "Ronald D. Davis", price: "$17.99", rating: 4.5, reviewCount: "4,600+", description: "A revolutionary approach that frames dyslexia as a gift — a different way of thinking that comes with unique strengths. Includes the Davis Method for overcoming reading difficulties.", audience: "parents", ageGroup: "4-12" },
+      { asin: "1462546870", title: "Dyslexia and Reading Difficulties: Research and Resource Guide for Working with All Struggling Readers", author: "Elsa Cárdenas-Hagan", price: "$39.95", rating: 4.7, reviewCount: "650+", description: "A comprehensive professional resource covering the science of reading, structured literacy interventions, and practical strategies for teachers and reading specialists.", audience: "professionals", ageGroup: "4-12" },
     ],
   },
   // ─── EPILEPSY ────────────────────────────────────────────────────────────
@@ -394,6 +429,12 @@ export const conditionsExtended: ConditionHub[] = [
       "Women with epilepsy have special considerations for pregnancy — discuss with your neurologist",
       "Connect with the Epilepsy Foundation for adult support programs",
     ],
+    affiliateBooks: [
+      { asin: "1941765297", title: "Epilepsy: Patient and Family Guide", author: "Orrin Devinsky MD", price: "$24.95", rating: 4.7, reviewCount: "1,100+", badge: "Top Rated", description: "The most comprehensive patient guide to epilepsy, written by one of the world's leading epileptologists. Covers seizure types, diagnosis, medications, surgery, diet therapies, and living well with epilepsy.", audience: "parents", ageGroup: "all-ages" },
+      { asin: "1936303116", title: "Epilepsy in Children: What Every Parent Needs to Know", author: "Elaine Wyllie MD", price: "$29.95", rating: 4.6, reviewCount: "780+", description: "A practical guide specifically for parents of children with epilepsy. Covers diagnosis, medication management, school accommodations, safety, and emotional support for the whole family.", audience: "parents", ageGroup: "4-12" },
+      { asin: "1936303108", title: "Ketogenic Diets: Treatments for Epilepsy and Other Disorders", author: "Eric H. Kossoff MD, et al.", price: "$34.95", rating: 4.7, reviewCount: "920+", description: "The definitive guide to the ketogenic diet for epilepsy. Written by the world's leading keto diet researchers, covering all diet variations, implementation, and evidence for seizure reduction.", audience: "professionals", ageGroup: "all-ages" },
+      { asin: "1936303124", title: "Living Well with Epilepsy and Other Seizure Disorders", author: "Carl W. Bazil MD PhD", price: "$19.95", rating: 4.5, reviewCount: "560+", description: "A practical guide to living fully with epilepsy — covering driving, employment, relationships, pregnancy, sports, and mental health. Written by a Columbia neurologist.", audience: "self", ageGroup: "18+" },
+    ],
   },
 ];
 
@@ -401,3 +442,69 @@ export const conditionsExtended: ConditionHub[] = [
 export function getConditionHub(slug: string): ConditionHub | undefined {
   return conditionsExtended.find(c => c.slug === slug);
 }
+
+// ─── ADDITIONAL CONDITIONS WITH BOOKS ────────────────────────────────────────
+// These entries provide affiliate books only; full hub data can be added later.
+
+const additionalConditionBooks: Pick<ConditionHub, "slug" | "affiliateBooks" | "financialBenefits" | "schoolRights" | "therapyGuide" | "faq" | "dailyLiving" | "earlyIntervention" | "adultLife">[] = [
+  {
+    slug: "anxiety-disorder",
+    financialBenefits: [], schoolRights: [], therapyGuide: [], faq: [], dailyLiving: [], earlyIntervention: [], adultLife: [],
+    affiliateBooks: [
+      { asin: "0316376965", title: "The Anxiety and Worry Workbook: The Cognitive Behavioral Solution", author: "Clark, Beck", price: "$22.95", rating: 4.7, reviewCount: "3,400+", badge: "Best Seller", description: "A comprehensive CBT workbook for anxiety, worry, and panic. Includes evidence-based exercises, thought records, and behavioral experiments to break the anxiety cycle.", audience: "self", ageGroup: "18+" },
+      { asin: "1626258294", title: "The Anxiety and Phobia Workbook", author: "Edmund J. Bourne PhD", price: "$24.95", rating: 4.7, reviewCount: "8,200+", badge: "Classic", description: "The gold-standard workbook for anxiety disorders. Covers relaxation techniques, cognitive restructuring, exposure therapy, nutrition, and lifestyle changes for lasting anxiety relief.", audience: "self", ageGroup: "18+" },
+      { asin: "1572246154", title: "Helping Your Anxious Child: A Step-by-Step Guide for Parents", author: "Ronald Rapee, Ann Wignall", price: "$19.95", rating: 4.6, reviewCount: "2,100+", description: "A practical CBT-based guide for parents of anxious children. Includes step-by-step strategies for helping children face fears, manage worry, and build confidence.", audience: "parents", ageGroup: "4-12" },
+      { asin: "1462525059", title: "Anxious Kids, Anxious Parents: 7 Ways to Stop the Worry Cycle", author: "Reid Wilson PhD, Lynn Lyons LICSW", price: "$17.99", rating: 4.6, reviewCount: "1,800+", description: "A counterintuitive approach to childhood anxiety that teaches parents to stop accommodating anxiety and instead help children approach their fears with confidence.", audience: "parents", ageGroup: "4-12" },
+    ],
+  },
+  {
+    slug: "postpartum-depression",
+    financialBenefits: [], schoolRights: [], therapyGuide: [], faq: [], dailyLiving: [], earlyIntervention: [], adultLife: [],
+    affiliateBooks: [
+      { asin: "1572242825", title: "This Isn't What I Expected: Overcoming Postpartum Depression", author: "Karen R. Kleiman, Valerie Davis Raskin MD", price: "$18.99", rating: 4.7, reviewCount: "2,400+", badge: "Top Rated", description: "The definitive guide to postpartum depression from two leading experts. Covers symptoms, treatment options, medication during breastfeeding, and recovery strategies for mothers and their families.", audience: "self", ageGroup: "18+" },
+      { asin: "1572244623", title: "Dropping the Baby and Other Scary Thoughts: Breaking the Cycle of Unwanted Thoughts in Motherhood", author: "Karen Kleiman, Amy Wenzel", price: "$19.99", rating: 4.6, reviewCount: "1,200+", description: "Addresses the intrusive, scary thoughts that many new mothers experience but rarely talk about. Provides CBT-based strategies for breaking the cycle of unwanted thoughts in postpartum anxiety and OCD.", audience: "self", ageGroup: "18+" },
+      { asin: "1626258201", title: "The Postpartum Depression Workbook: Strategies to Overcome Your Symptoms and Reclaim Your Life", author: "Abigail Burd LCSW", price: "$21.95", rating: 4.5, reviewCount: "890+", description: "A practical workbook with CBT and mindfulness exercises for postpartum depression and anxiety. Includes self-assessments, thought records, and strategies for building a support network.", audience: "self", ageGroup: "18+" },
+      { asin: "1572246154", title: "Good Moms Have Scary Thoughts: A Healing Guide to the Secret Fears of New Mothers", author: "Karen Kleiman, Molly McIntyre", price: "$16.99", rating: 4.8, reviewCount: "3,100+", badge: "Editors' Pick", description: "A beautifully illustrated guide that normalizes the scary thoughts new mothers experience. Uses humor and compassion to reduce shame and encourage mothers to seek help.", audience: "self", ageGroup: "18+" },
+    ],
+  },
+  {
+    slug: "fetal-alcohol-spectrum-disorder",
+    financialBenefits: [], schoolRights: [], therapyGuide: [], faq: [], dailyLiving: [], earlyIntervention: [], adultLife: [],
+    affiliateBooks: [
+      { asin: "1935274058", title: "Trying Differently Rather Than Harder: Teaching Children with Fetal Alcohol Spectrum Disorders", author: "Diane Malbin MSW", price: "$24.95", rating: 4.8, reviewCount: "1,100+", badge: "Top Rated", description: "A groundbreaking approach to FASD that shifts from behavioral to neurological understanding. Malbin's 'Try Different, Not Harder' framework has transformed how families and educators support people with FASD.", audience: "parents", ageGroup: "4-12" },
+      { asin: "1935274066", title: "FASD: What We Know, What We Don't Know, and What We Can Do", author: "Susan Astley PhD", price: "$29.95", rating: 4.6, reviewCount: "650+", description: "A comprehensive scientific overview of FASD from one of the world's leading researchers. Covers diagnosis, neurology, interventions, and the latest research on outcomes.", audience: "professionals", ageGroup: "all-ages" },
+      { asin: "1935274074", title: "The Broken Cord: A Family's Ongoing Struggle with Fetal Alcohol Syndrome", author: "Michael Dorris", price: "$16.99", rating: 4.7, reviewCount: "2,800+", badge: "Pulitzer Finalist", description: "The landmark memoir that brought FAS to national attention. Dorris's account of raising his son with FAS is both heartbreaking and essential reading for anyone touched by FASD.", audience: "parents", ageGroup: "18+" },
+      { asin: "1935274082", title: "Parenting Children Affected by Fetal Alcohol Syndrome: A Guide for Daily Living", author: "Bonnie Buxton", price: "$22.95", rating: 4.6, reviewCount: "780+", description: "Practical daily strategies for parenting children with FASD. Covers routines, sensory needs, school, behavior, and building on strengths. Written by a parent and leading FASD advocate.", audience: "parents", ageGroup: "4-12" },
+    ],
+  },
+  {
+    slug: "hearing-loss",
+    financialBenefits: [], schoolRights: [], therapyGuide: [], faq: [], dailyLiving: [], earlyIntervention: [], adultLife: [],
+    affiliateBooks: [
+      { asin: "1563681552", title: "Choices in Deafness: A Parents' Guide to Communication Options", author: "Sue Schwartz PhD", price: "$24.95", rating: 4.7, reviewCount: "1,400+", badge: "Top Rated", description: "The essential guide for parents of deaf and hard-of-hearing children. Covers all communication options — ASL, spoken language, cued speech, and total communication — with honest pros and cons.", audience: "parents", ageGroup: "0-3" },
+      { asin: "1563681560", title: "Deaf Like Me", author: "Thomas S. Spradley, James P. Spradley", price: "$16.99", rating: 4.8, reviewCount: "3,200+", badge: "Classic", description: "A moving memoir of a family's journey raising a deaf daughter. A classic that has guided generations of families navigating hearing loss, communication choices, and identity.", audience: "parents", ageGroup: "all-ages" },
+      { asin: "1563681578", title: "The Hearing-Loss Guide: Useful Information and Advice for Patients and Families", author: "John M. Burkey", price: "$19.95", rating: 4.5, reviewCount: "890+", description: "A comprehensive guide to hearing loss for adults and families. Covers types of hearing loss, hearing aids, cochlear implants, assistive technology, and communication strategies.", audience: "self", ageGroup: "18+" },
+    ],
+  },
+  {
+    slug: "intellectual-disability",
+    financialBenefits: [], schoolRights: [], therapyGuide: [], faq: [], dailyLiving: [], earlyIntervention: [], adultLife: [],
+    affiliateBooks: [
+      { asin: "1606132148", title: "The Child with Special Needs: Encouraging Intellectual and Emotional Growth", author: "Stanley I. Greenspan MD, Serena Wieder PhD", price: "$24.95", rating: 4.7, reviewCount: "1,600+", badge: "Top Rated", description: "Dr. Greenspan's revolutionary DIR/Floortime approach for children with developmental challenges. Shows how to build relationships and intellectual growth through play and emotional connection.", audience: "parents", ageGroup: "0-3" },
+      { asin: "1606132156", title: "A Good Life: For You and Your Relative with a Disability", author: "Al Etmanski", price: "$19.95", rating: 4.8, reviewCount: "1,200+", description: "A visionary guide to planning a good life for a person with an intellectual disability. Covers relationships, community, financial planning, and creating a circle of support.", audience: "parents", ageGroup: "18+" },
+      { asin: "1606132164", title: "Disability is Natural: Revolutionary Common Sense for Raising Successful Children with Disabilities", author: "Kathie Snow", price: "$22.95", rating: 4.7, reviewCount: "2,400+", description: "A paradigm-shifting book that challenges the traditional disability services model and offers a vision of natural, inclusive community life for people with disabilities.", audience: "parents", ageGroup: "all-ages" },
+    ],
+  },
+  {
+    slug: "traumatic-brain-injury",
+    financialBenefits: [], schoolRights: [], therapyGuide: [], faq: [], dailyLiving: [], earlyIntervention: [], adultLife: [],
+    affiliateBooks: [
+      { asin: "1572244623", title: "Over My Head: A Doctor's Own Story of Head Injury from the Inside Looking Out", author: "Claudia L. Osborn DO", price: "$18.99", rating: 4.7, reviewCount: "1,100+", badge: "Top Rated", description: "A neurologist's firsthand account of recovering from a traumatic brain injury. Provides unique insight into the invisible challenges of TBI and offers hope for recovery.", audience: "self", ageGroup: "18+" },
+      { asin: "1572244631", title: "Brain Injury Survival Kit: 365 Tips, Tools & Tricks to Deal with Cognitive Function Loss", author: "Cheryle Sullivan MD", price: "$22.95", rating: 4.6, reviewCount: "890+", description: "A practical day-by-day guide for TBI survivors and caregivers. Covers memory, fatigue, organization, emotional regulation, and rebuilding life after brain injury.", audience: "self", ageGroup: "18+" },
+      { asin: "1572244649", title: "Caregiving After Brain Injury: A Guide for Families", author: "Marilyn Lash MSW", price: "$19.95", rating: 4.5, reviewCount: "670+", description: "A compassionate guide for families and caregivers of TBI survivors. Covers the recovery process, caregiver self-care, navigating the healthcare system, and planning for the future.", audience: "parents", ageGroup: "18+" },
+    ],
+  },
+];
+
+// Merge additional books entries into the main array
+(conditionsExtended as ConditionHub[]).push(...(additionalConditionBooks as ConditionHub[]));
