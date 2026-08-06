@@ -10,6 +10,17 @@ export interface ConditionHub {
   dailyLiving: string[];
   earlyIntervention: string[];
   adultLife: string[];
+  affiliateBooks?: {
+    asin: string;
+    title: string;
+    author: string;
+    price: string;
+    rating: number;
+    reviewCount: string;
+    badge?: string;
+    description: string;
+    audience: "parents" | "professionals" | "self" | "children";
+  }[];
 }
 
 export const conditionsExtended: ConditionHub[] = [
@@ -75,6 +86,14 @@ export const conditionsExtended: ConditionHub[] = [
       "Set up a Special Needs Trust and ABLE account for long-term financial security",
       "Investigate guardianship alternatives: supported decision-making, limited guardianship",
       "Connect with autistic adult communities for peer support and advocacy",
+    ],
+    affiliateBooks: [
+      { asin: "1982193891", title: "Uniquely Human: A Different Way of Seeing Autism (Updated & Expanded)", author: "Barry M. Prizant, Tom Fields-Meyer", price: "$12.07", rating: 4.8, reviewCount: "4,200+", badge: "#1 Top Rated", description: "A groundbreaking approach that reframes autism as a different — not lesser — way of experiencing the world. Dr. Prizant draws on decades of clinical experience to help families understand autistic behavior as meaningful communication.", audience: "parents" },
+      { asin: "B0B89X4K6H", title: "Parenting a Child with Autism: How to Understand and Be Successful", author: "Multiple Authors", price: "$14.99", rating: 4.6, reviewCount: "1,800+", badge: "Editors' Pick", description: "A practical, compassionate guide from parents and professionals who have lived the autism journey. Covers early intervention, school advocacy, meltdowns, sensory needs, and building your child's strengths.", audience: "parents" },
+      { asin: "0593235231", title: "Unmasking Autism: Discovering the New Faces of Neurodiversity", author: "Devon Price, PhD", price: "$15.40", rating: 4.7, reviewCount: "3,100+", badge: "Best Seller", description: "A powerful exploration of masked autism — particularly in women, LGBTQ+ individuals, and people of color. Dr. Price explains how and why autistic people hide their true selves, and how to unmask safely.", audience: "self" },
+      { asin: "1462517471", title: "A Parent's Guide to High-Functioning Autism Spectrum Disorder", author: "Sally Ozonoff, Geraldine Dawson, James McPartland", price: "$15.55", rating: 4.5, reviewCount: "2,600+", description: "Written by leading autism researchers, this guide covers diagnosis, treatment, education, social skills, and planning for the future. Includes the latest research on ASD and evidence-based interventions.", audience: "parents" },
+      { asin: "0399185615", title: "NeuroTribes: The Legacy of Autism and the Future of Neurodiversity", author: "Steve Silberman", price: "$12.46", rating: 4.6, reviewCount: "5,800+", badge: "Goodreads Choice Award", description: "A landmark history of autism that challenges everything you thought you knew. Silberman traces autism from its origins to today's neurodiversity movement, arguing for a world that embraces cognitive difference.", audience: "parents" },
+      { asin: "0393714845", title: "Navigating Autism: 9 Mindsets for Helping Kids on the Spectrum", author: "Temple Grandin, Debra Moore", price: "$17.27", rating: 4.7, reviewCount: "1,400+", description: "Temple Grandin — the world's most famous autistic person — teams up with psychologist Debra Moore to offer nine essential mindsets for parents, educators, and therapists working with autistic children.", audience: "professionals" },
     ],
   },
   // ─── ADHD ────────────────────────────────────────────────────────────────

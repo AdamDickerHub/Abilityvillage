@@ -77,7 +77,7 @@ function ConditionSEO({ condition }: { condition: Condition }) {
   return null;
 }
 
-type Tab = "overview" | "symptoms" | "diagnosis" | "treatment" | "financial" | "school" | "therapy" | "faq" | "daily-living";
+type Tab = "overview" | "symptoms" | "diagnosis" | "treatment" | "financial" | "school" | "therapy" | "faq" | "daily-living" | "books";
 
 export default function ConditionDetailPage() {
   const params = useParams<{ slug: string }>();
@@ -162,6 +162,7 @@ export default function ConditionDetailPage() {
   if (hub?.therapyGuide?.length) tabs.push({ id: "therapy", label: "Therapy Guide", icon: <Wrench className="h-4 w-4" /> });
   if (hub?.faq?.length) tabs.push({ id: "faq", label: "FAQ", icon: <HelpCircle className="h-4 w-4" /> });
   if (hub?.dailyLiving?.length) tabs.push({ id: "daily-living", label: "Daily Living", icon: <Sun className="h-4 w-4" /> });
+  if (hub?.affiliateBooks?.length) tabs.push({ id: "books", label: "📚 Books", icon: <BookOpen className="h-4 w-4" /> });
 
   return (
     <div className="min-h-screen flex flex-col bg-gray-50">
@@ -557,6 +558,17 @@ export default function ConditionDetailPage() {
                   )}
                 </div>
               )}
+              {/* Books Tab */}
+              {activeTab === "books" && hub?.affiliateBooks && (
+                <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+                  <AffiliateBooks
+                    books={hub.affiliateBooks}
+                    title={`Recommended Books: ${condition.name}`}
+                    subtitle="Curated by our team — books parents, professionals, and self-advocates find most helpful."
+                    searchQuery={`${condition.name} books for parents`}
+                  />
+                </div>
+              )}
               {/* Related Professionals Panel (always visible below tabs) */}
               {featuredListings.length > 0 && (
                 <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
@@ -822,3 +834,4 @@ export default function ConditionDetailPage() {
     </div>
   );
 }
+import AffiliateBooks from "@/components/AffiliateBooks";
