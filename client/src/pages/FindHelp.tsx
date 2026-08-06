@@ -132,8 +132,37 @@ export default function FindHelp() {
         </div>
 
         <div className="container py-14 space-y-14">
+          {/* STICKY SIDEBAR + CONTENT LAYOUT */}
+          <div className="flex gap-8 items-start">
+            {/* Sticky anchor sidebar */}
+            <aside className="hidden xl:block w-52 shrink-0 sticky top-24 self-start">
+              <div className="rounded-2xl border border-gray-100 bg-white shadow-sm p-4">
+                <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-3">On This Page</p>
+                <nav className="space-y-1">
+                  {[
+                    { href: "#professionals", label: "Find Professionals" },
+                    { href: "#regions", label: "Browse by Region" },
+                    { href: "#hubs", label: "Community Hubs" },
+                    { href: "#tools", label: "Tools & Resources" },
+                    { href: "#crisis", label: "Crisis Help" },
+                    { href: "#list", label: "List Your Practice" },
+                  ].map(({ href, label }) => (
+                    <a
+                      key={href}
+                      href={href}
+                      className="block text-sm text-gray-500 hover:text-teal-600 hover:bg-teal-50 px-3 py-1.5 rounded-lg transition-all duration-150"
+                    >
+                      {label}
+                    </a>
+                  ))}
+                </nav>
+              </div>
+            </aside>
+
+            {/* Main content */}
+            <div className="flex-1 min-w-0 space-y-14">
           {/* FIND BY PROFESSIONAL TYPE */}
-          <section>
+          <section id="professionals">
             <div className="flex items-center justify-between mb-6">
               <div>
                 <h2 className="text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Find by Professional Type</h2>
@@ -157,7 +186,7 @@ export default function FindHelp() {
           </section>
 
           {/* FIND BY REGION */}
-          <section>
+          <section id="regions">
             <div className="flex items-center justify-between mb-6">
               <div>
                 <h2 className="text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Find by Region</h2>
@@ -222,7 +251,7 @@ export default function FindHelp() {
           </section>
 
           {/* CRISIS BANNER */}
-          <section className="rounded-2xl border-2 border-red-200 bg-red-50 p-6">
+          <section id="crisis" className="rounded-2xl border-2 border-red-200 bg-red-50 p-6">
             <div className="flex flex-col md:flex-row items-start md:items-center gap-4">
               <div className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: "oklch(0.577 0.245 27.325 / 0.15)" }}>
                 <LifeBuoy className="h-6 w-6" style={{ color: "oklch(0.577 0.245 27.325)" }} />
@@ -243,7 +272,7 @@ export default function FindHelp() {
           </section>
 
           {/* LIST YOUR PRACTICE CTA */}
-          <section className="rounded-2xl p-8 text-center" style={{ background: "linear-gradient(135deg, oklch(0.22 0.06 240) 0%, oklch(0.28 0.10 192) 100%)" }}>
+          <section id="list" className="rounded-2xl p-8 text-center" style={{ background: "linear-gradient(135deg, oklch(0.22 0.06 240) 0%, oklch(0.28 0.10 192) 100%)" }}>
             <Building2 className="h-10 w-10 text-teal-300 mx-auto mb-4" />
             <h3 className="text-2xl font-bold text-white mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Are You a Professional or Organization?</h3>
             <p className="text-teal-100 mb-6 max-w-xl mx-auto">Join 39,000+ professionals and organizations listed on AbilityHub. Get found by families, caregivers, and individuals who need your services.</p>
@@ -256,7 +285,9 @@ export default function FindHelp() {
               </Link>
             </div>
           </section>
-        </div>
+            </div>{/* end flex-1 main content */}
+          </div>{/* end flex gap-8 */}
+        </div>{/* end container */}
       </main>
       <Footer />
     </div>

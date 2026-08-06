@@ -278,4 +278,25 @@ export const directoryRouter = router({
         .where(eq(featureRequests.id, input.id));
       return { success: true };
     }),
+
+  /** Public: get per-state and per-province listing counts for map tooltips */
+  getStateCounts: publicProcedure
+    .query(async () => {
+      const db = await getDb();
+      if (!db) return {} as Record<string, number>;
+      const rows = await db.execute(sql`
+        SELECT state, COUNT(*) as cnt
+        FROM directory_listings
+        WHERE state IS NOT NULL AND state != ''
+        GROUP BY state
+      `);
+      const result: Record<string, number> = {};
+      const data = Array.isArray(rows) ? rows[0] : rows;
+      if (Array.isArray(data)) {
+        for (const row of data as Array<{ state: string; cnt: number | string }>) {
+          if (row.state) result[row.state] = Number(row.cnt);
+        }
+      }
+      return result;
+    }),
 });

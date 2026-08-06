@@ -209,3 +209,13 @@ html {
   background: oklch(0.48 0.12 192);
   border-radius: 3px;
 }
+
+/* Map zoom animation */
+@keyframes mapZoomIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes mapZoomOut {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(1.06); }
+}

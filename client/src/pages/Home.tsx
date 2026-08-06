@@ -20,9 +20,9 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import NewsletterSignup from "@/components/NewsletterSignup";
 
 const stats = [
-  { value: "29,000+", label: "Professionals Listed" },
-  { value: "10,300+", label: "Organizations" },
-  { value: "111+", label: "Conditions Covered" },
+  { value: "28,971", label: "Professionals Listed" },
+  { value: "10,533", label: "Organizations" },
+  { value: "121+", label: "Conditions Covered" },
   { value: "100+", label: "Countries Served" },
 ];
 
@@ -286,6 +286,8 @@ export default function Home() {
                 { name: "NOFAS", full: "Nat'l Org. on Fetal Alcohol Syndrome", url: "https://www.nofas.org" },
                 { name: "DREDF", full: "Disability Rights Education & Defense Fund", url: "https://dredf.org" },
                 { name: "NDSS", full: "Nat'l Down Syndrome Society", url: "https://www.ndss.org" },
+                { name: "NCSA", full: "National Council on Special Needs Advocacy", url: "https://www.ncsa.org" },
+                { name: "NYAD", full: "New York Association on Independent Living", url: "https://www.nyail.org" },
               ].map(({ name, full, url }) => (
                 <a
                   key={name}

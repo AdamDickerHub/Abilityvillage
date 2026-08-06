@@ -11,6 +11,7 @@ import { WORLD_COUNTRY_PATHS } from "@/data/worldCountryPaths";
 import { STATE_PATHS, PROVINCE_PATHS } from "./northAmericaPaths";
 import { STATE_CENTROIDS, PROVINCE_CENTROIDS } from "./northAmericaCentroids";
 import { US_STATES, CA_PROVINCES } from "./NorthAmericaMap";
+import { trpc } from "@/lib/trpc";
 
 // Pre-compute listing counts per region
 const REGION_COUNTS: Record<string, number> = {};
@@ -99,6 +100,13 @@ const WorldMap = memo(function WorldMap() {
   const [hoveredSubdivision, setHoveredSubdivision] = useState<string | null>(null);
   const [naTooltip, setNaTooltip] = useState<{ id: string; name: string; type: "state" | "province"; x: number; y: number } | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const [mapSearch, setMapSearch] = useState("");
+  const [isZooming, setIsZooming] = useState(false);
+
+  // Fetch per-state/province counts from DB for map tooltips
+  const { data: stateCounts = {} } = trpc.directory.getStateCounts.useQuery(undefined, {
+    staleTime: 5 * 60 * 1000,
+  });
 
   // Build per-country count lookup using ISO3 → listing country name mapping
   const countryOrgCounts = useMemo(() => {
@@ -126,11 +134,13 @@ const WorldMap = memo(function WorldMap() {
 
   const handleClick = useCallback((region: string) => {
     if (region === "usa") {
-      setZoomedRegion("usa");
+      setIsZooming(true);
       setTooltip(null);
+      setTimeout(() => { setZoomedRegion("usa"); setIsZooming(false); }, 320);
     } else if (region === "canada") {
-      setZoomedRegion("canada");
+      setIsZooming(true);
       setTooltip(null);
+      setTimeout(() => { setZoomedRegion("canada"); setIsZooming(false); }, 320);
     } else if (region !== "other") {
       navigate(`/directory?region=${region}`);
     }
@@ -144,6 +154,68 @@ const WorldMap = memo(function WorldMap() {
 
   return (
     <div className="relative w-full select-none" ref={containerRef}>
+      {/* ── MAP SEARCH BAR ── */}
+      <div className="relative mb-4">
+        <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-xl px-3 py-2 shadow-sm focus-within:ring-2 focus-within:ring-teal-400 focus-within:border-teal-400 transition-all">
+          <svg className="h-4 w-4 text-gray-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            type="text"
+            value={mapSearch}
+            onChange={e => setMapSearch(e.target.value)}
+            placeholder="Search country, state, or province…"
+            className="flex-1 text-sm bg-transparent outline-none text-gray-700 placeholder-gray-400"
+          />
+          {mapSearch && (
+            <button onClick={() => setMapSearch("")} className="text-gray-400 hover:text-gray-600 text-xs">✕</button>
+          )}
+        </div>
+        {/* Search results dropdown */}
+        {mapSearch.trim().length >= 2 && (() => {
+          const q = mapSearch.toLowerCase();
+          const countryMatches = Object.entries(WORLD_COUNTRY_PATHS)
+            .filter(([, { name, region }]) => name.toLowerCase().includes(q) && region !== "other")
+            .slice(0, 5);
+          const stateMatches = Object.entries(US_STATES)
+            .filter(([id, name]) => name.toLowerCase().includes(q) || id.toLowerCase().includes(q))
+            .slice(0, 5);
+          const provMatches = Object.entries(CA_PROVINCES)
+            .filter(([id, name]) => name.toLowerCase().includes(q) || id.toLowerCase().includes(q))
+            .slice(0, 3);
+          const total = countryMatches.length + stateMatches.length + provMatches.length;
+          if (total === 0) return null;
+          return (
+            <div className="absolute z-50 top-full left-0 right-0 mt-1 bg-white border border-gray-200 rounded-xl shadow-xl overflow-hidden">
+              {countryMatches.map(([iso3, { name, region }]) => (
+                <button key={iso3} onClick={() => { navigate(`/directory?region=${region}`); setMapSearch(""); }}
+                  className="w-full text-left px-4 py-2.5 text-sm hover:bg-gray-50 flex items-center gap-2 border-b border-gray-50">
+                  <span>{REGION_LABELS[region]?.flag}</span>
+                  <span className="font-medium">{name}</span>
+                  <span className="text-xs text-gray-400 ml-auto">{REGION_LABELS[region]?.label}</span>
+                </button>
+              ))}
+              {stateMatches.map(([id, name]) => (
+                <button key={id} onClick={() => { setZoomedRegion("usa"); navigate(`/directory?region=usa&state=${id}`); setMapSearch(""); }}
+                  className="w-full text-left px-4 py-2.5 text-sm hover:bg-gray-50 flex items-center gap-2 border-b border-gray-50">
+                  <span>🇺🇸</span>
+                  <span className="font-medium">{name}</span>
+                  <span className="text-xs text-gray-400 ml-auto">US State · {stateCounts[id] ?? 0} listings</span>
+                </button>
+              ))}
+              {provMatches.map(([id, name]) => (
+                <button key={id} onClick={() => { setZoomedRegion("canada"); navigate(`/directory?region=canada&state=${id}`); setMapSearch(""); }}
+                  className="w-full text-left px-4 py-2.5 text-sm hover:bg-gray-50 flex items-center gap-2">
+                  <span>🇨🇦</span>
+                  <span className="font-medium">{name}</span>
+                  <span className="text-xs text-gray-400 ml-auto">CA Province · {stateCounts[id] ?? 0} listings</span>
+                </button>
+              ))}
+            </div>
+          );
+        })()}
+      </div>
+
       {/* ── NORTH AMERICA ZOOM VIEW ── */}
       {zoomedRegion !== null ? (
         <>
@@ -176,7 +248,10 @@ const WorldMap = memo(function WorldMap() {
             <svg
               viewBox={zoomedRegion === "usa" ? "60 120 740 390" : "30 0 800 280"}
               className="w-full h-auto"
-              style={{ display: "block" }}
+              style={{
+                display: "block",
+                animation: "mapZoomIn 0.32s cubic-bezier(0.23, 1, 0.32, 1) both",
+              }}
               aria-label={`Interactive map of ${zoomedRegion === "usa" ? "US states" : "Canadian provinces"}`}
             >
               {/* Render states or provinces */}
@@ -247,7 +322,15 @@ const WorldMap = memo(function WorldMap() {
               }}
             >
               <div className="font-semibold">{naTooltip.name}</div>
-              <div className="text-xs opacity-80 mt-0.5">Click to browse listings</div>
+              <div className="text-xs opacity-80 mt-0.5 space-y-0.5">
+                {(() => {
+                  const cnt = stateCounts[naTooltip.id] ?? 0;
+                  return cnt > 0
+                    ? <div className="font-semibold opacity-100">📋 {cnt} listing{cnt !== 1 ? "s" : ""} available</div>
+                    : <div className="opacity-60">No listings yet</div>;
+                })()}
+                <div className="opacity-60">Click to browse</div>
+              </div>
             </div>
           )}
         </>
@@ -282,7 +365,10 @@ const WorldMap = memo(function WorldMap() {
             <svg
               viewBox="0 0 960 480"
               className="w-full h-auto"
-              style={{ display: "block" }}
+              style={{
+                display: "block",
+                animation: isZooming ? "mapZoomOut 0.32s cubic-bezier(0.77, 0, 0.175, 1) both" : undefined,
+              }}
               aria-label="Interactive world map showing AbilityHub coverage by region"
             >
               <defs>
