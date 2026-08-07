@@ -18,6 +18,7 @@ import { trpc } from "@/lib/trpc";
 import type { Region } from "@/contexts/GeoContext";
 import SEO from "@/components/SEO";
 
+import { AdSenseInContent } from "@/components/AdSenseUnit";
 import {
   AFRICA_COUNTRIES,
   SOUTH_AMERICA_COUNTRIES,

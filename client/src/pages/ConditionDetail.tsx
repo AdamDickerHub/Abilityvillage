@@ -944,6 +944,7 @@ function ConditionNewsPanel({ conditionName, conditionSlug, colors }: { conditio
 }
 
 import AffiliateBooks from "@/components/AffiliateBooks";
+import { AdSenseSidebar } from "@/components/AdSenseUnit";
 import { Share2, Copy, Check } from "lucide-react";
 import { toast } from "sonner";
 import SEO from "@/components/SEO";

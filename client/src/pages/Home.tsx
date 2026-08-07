@@ -24,6 +24,7 @@ const WorldMap = lazy(() => import("@/components/WorldMap"));
 import { useAuth } from "@/_core/hooks/useAuth";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import SEO from "@/components/SEO";
+import { AdSenseBetweenSections } from "@/components/AdSenseUnit";
 
 
 const stats = [

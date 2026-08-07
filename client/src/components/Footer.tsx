@@ -1,6 +1,7 @@
 /* Ability Village Footer — Deep navy background, full hub sitemap, social icons */
 import { Link } from "wouter";
 import { Accessibility, Mail, Phone, Heart, Facebook, Twitter, Instagram, Linkedin, Youtube } from "lucide-react";
+import NewsletterSignup from "./NewsletterSignup";
 
 const hubColumns = [
   {
@@ -119,7 +120,7 @@ export default function Footer() {
               </div>
               <span className="font-bold text-2xl" style={{ fontFamily: "'Playfair Display', serif" }}>
                 <span style={{ color: "oklch(0.72 0.08 192)" }}>Ability</span>
-                <span style={{ color: "oklch(0.72 0.15 55)" }}>Hub</span>
+                <span style={{ color: "oklch(0.72 0.15 55)" }}>Village</span>
               </span>
             </div>
             <p className="text-gray-400 text-sm leading-relaxed mb-4">
@@ -183,6 +184,14 @@ export default function Footer() {
               </ul>
             </div>
           ))}
+        </div>
+      </div>
+
+      {/* Bottom bar */}
+      {/* Newsletter signup */}
+      <div style={{ backgroundColor: "oklch(0.28 0.06 240)", borderTop: "1px solid oklch(0.32 0.06 240)", borderBottom: "1px solid oklch(0.32 0.06 240)" }} className="py-10">
+        <div className="container max-w-2xl mx-auto text-center">
+          <NewsletterSignup variant="inline" />
         </div>
       </div>
 
