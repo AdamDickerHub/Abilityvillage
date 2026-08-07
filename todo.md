@@ -955,3 +955,9 @@
 - [x] Dynamic "What's Trending" section on homepage from DB
 - [x] Community Q&A moderation tab in Admin Dashboard
 - [x] Reviews moderation tab in Admin Dashboard
+
+## Sprint: Report Button + Pagination + Trending Filters (Aug 2026)
+- [ ] Report button on community questions and reviews
+- [ ] Pagination on Admin Community Q&A moderation tab
+- [ ] Pagination on Admin Reviews moderation tab
+- [ ] Category filters on homepage trending searches section

@@ -500,53 +500,81 @@ function RecentlyAddedSection() {
 
 // ─── TRENDING SEARCHES SECTION ────────────────────────────────────────────────
 
+const TRENDING_CATEGORIES = [
+  { id: "all", label: "All Topics", emoji: "🔍" },
+  { id: "benefits", label: "Benefits & Funding", emoji: "💰" },
+  { id: "education", label: "Education & IEP", emoji: "🎓" },
+  { id: "housing", label: "Housing", emoji: "🏠" },
+  { id: "veterans", label: "Veterans", emoji: "🎖️" },
+  { id: "conditions", label: "Conditions", emoji: "🧠" },
+  { id: "caregiving", label: "Caregiving", emoji: "🤝" },
+  { id: "planning", label: "Future Planning", emoji: "📋" },
+];
+const CATEGORY_FALLBACKS: Record<string, string[]> = {
+  all: ["What benefits does my child qualify for?","How do I get an IEP for my child?","Find autism specialists near me","What is a Special Needs Trust?","Housing options for adults with disabilities","VA disability benefits for veterans","Medicaid waiver programs by state","How to become a foster parent"],
+  benefits: ["What is SSI and does my child qualify?","How do ABLE accounts work?","Medicaid waiver programs by state","What is a Special Needs Trust?","SSDI vs SSI — what is the difference?","How to apply for disability benefits"],
+  education: ["How do I get an IEP for my child?","What are my child's rights under IDEA?","504 plan vs IEP — which is better?","How to request an IEP evaluation","What accommodations can I request?","Transition planning for age 18"],
+  housing: ["Housing options for adults with disabilities","How does Section 8 work for disabilities?","Group homes vs supported living","How to get on a housing waitlist","Home modification grants","Aging out of foster care housing"],
+  veterans: ["VA disability benefits for veterans","PTSD treatment programs for veterans","Veterans housing assistance programs","How to file a VA disability claim","Caregiver support for veteran families","Mental health resources for veterans"],
+  conditions: ["Find autism specialists near me","ADHD resources for parents","Down syndrome early intervention","Cerebral palsy therapy options","Dyslexia support in schools","Epilepsy management resources"],
+  caregiving: ["Respite care options near me","How to get paid as a family caregiver","Caregiver burnout signs and solutions","FMLA for family caregivers","Medicaid self-direction programs","Support groups for caregivers"],
+  planning: ["What is a Special Needs Trust?","Letter of Intent for special needs","Guardianship vs supported decision making","How to plan for when I am gone","ABLE account setup guide","Sibling caregiving planning"],
+};
+const CATEGORY_KEYWORDS: Record<string, string[]> = {
+  benefits: ["benefit","ssi","ssdi","medicaid","able","trust","grant","fund","financial"],
+  education: ["iep","school","education","504","idea","accommodation","learning"],
+  housing: ["housing","home","section 8","group home","waitlist","modification"],
+  veterans: ["veteran","va ","ptsd","military","service"],
+  conditions: ["autism","adhd","down syndrome","cerebral palsy","dyslexia","epilepsy","specialist"],
+  caregiving: ["caregiver","respite","burnout","fmla","self-direction","support group"],
+  planning: ["trust","letter of intent","guardianship","planning","able","sibling"],
+};
 function TrendingSearchesSection() {
   const [open, setOpen] = React.useState(false);
-  const { data: topQueries } = trpc.aiSearch.getTopQueries.useQuery({ limit: 8 });
-
+  const [initialQuery, setInitialQuery] = React.useState("");
+  const [activeCategory, setActiveCategory] = React.useState("all");
+  const { data: topQueries } = trpc.aiSearch.getTopQueries.useQuery({ limit: 24 });
   const queries = (topQueries as any[] | undefined)?.filter((q: any) => q.count >= 1) ?? [];
-
-  // Fallback topics when no real data yet
-  const fallbackTopics = [
-    "What benefits does my child qualify for?",
-    "How do I get an IEP for my child?",
-    "Find autism specialists near me",
-    "What is a Special Needs Trust?",
-    "Housing options for adults with disabilities",
-    "VA disability benefits for veterans",
-    "Medicaid waiver programs by state",
-    "How to become a foster parent",
-  ];
-
-  const topics = queries.length >= 3
-    ? queries.map((q: any) => q.queryNormalized)
-    : fallbackTopics;
-
+  const getTopicsForCategory = (cat: string): string[] => {
+    if (queries.length >= 3) {
+      if (cat === "all") return queries.slice(0, 8).map((q: any) => q.queryNormalized);
+      const keywords = CATEGORY_KEYWORDS[cat] || [];
+      const filtered = queries.filter((q: any) => keywords.some(kw => q.queryNormalized.toLowerCase().includes(kw))).map((q: any) => q.queryNormalized);
+      return filtered.length >= 2 ? filtered.slice(0, 6) : CATEGORY_FALLBACKS[cat] || CATEGORY_FALLBACKS.all;
+    }
+    return CATEGORY_FALLBACKS[cat] || CATEGORY_FALLBACKS.all;
+  };
+  const topics = getTopicsForCategory(activeCategory);
   if (topics.length === 0) return null;
-
   return (
     <>
       <section className="py-10 border-t border-gray-100" style={{ backgroundColor: "oklch(0.98 0.01 192)" }}>
         <div className="container">
-          <div className="flex items-center gap-3 mb-5">
+          <div className="flex items-center justify-between gap-3 mb-5 flex-wrap">
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: "oklch(0.72 0.15 55)" }} />
               <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: "oklch(0.48 0.12 192)" }}>
                 {queries.length >= 3 ? "What families are searching for" : "Popular topics"}
               </span>
             </div>
+            <div className="flex flex-wrap gap-1.5">
+              {TRENDING_CATEGORIES.map(cat => (
+                <button key={cat.id} onClick={() => setActiveCategory(cat.id)}
+                  className="flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold transition-all"
+                  style={activeCategory === cat.id
+                    ? { backgroundColor: "oklch(0.48 0.12 192)", color: "white" }
+                    : { backgroundColor: "white", color: "oklch(0.48 0.12 192)", border: "1px solid oklch(0.48 0.12 192 / 0.25)" }}
+                >
+                  <span>{cat.emoji}</span> {cat.label}
+                </button>
+              ))}
+            </div>
           </div>
           <div className="flex flex-wrap gap-2">
             {topics.map((q: string, i: number) => (
-              <button
-                key={i}
-                onClick={() => setOpen(true)}
+              <button key={i} onClick={() => { setInitialQuery(q); setOpen(true); }}
                 className="flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium border transition-all hover:shadow-sm hover:-translate-y-0.5"
-                style={{
-                  borderColor: "oklch(0.48 0.12 192 / 0.2)",
-                  color: "oklch(0.35 0.06 192)",
-                  backgroundColor: "white",
-                }}
+                style={{ borderColor: "oklch(0.48 0.12 192 / 0.2)", color: "oklch(0.35 0.06 192)", backgroundColor: "white" }}
               >
                 <Search className="h-3.5 w-3.5 opacity-50" />
                 {q.length > 60 ? q.slice(0, 57) + "..." : q}
@@ -555,7 +583,7 @@ function TrendingSearchesSection() {
           </div>
         </div>
       </section>
-      <AISearchAssistant isOpen={open} onClose={() => setOpen(false)} initialQuery="" />
+      <AISearchAssistant isOpen={open} onClose={() => setOpen(false)} initialQuery={initialQuery} />
     </>
   );
 }
@@ -1685,4 +1713,3 @@ export default function Home() {
     </div>
   );
 }
-

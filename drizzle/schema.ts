@@ -993,3 +993,15 @@ export const searchQueries = mysqlTable("search_queries", {
 
 export type SearchQuery = typeof searchQueries.$inferSelect;
 export type InsertSearchQuery = typeof searchQueries.$inferInsert;
+
+// ─── Content Reports ──────────────────────────────────────────────────────────
+export const contentReports = mysqlTable("content_reports", {
+  id: int("id").autoincrement().primaryKey(),
+  contentType: varchar("content_type", { length: 50 }).notNull(), // "question" | "answer" | "review"
+  contentId: int("content_id").notNull(),
+  reason: varchar("reason", { length: 100 }).notNull(), // "spam" | "offensive" | "misinformation" | "other"
+  details: text("details"),
+  reporterIp: varchar("reporter_ip", { length: 64 }),
+  status: mysqlEnum("status", ["pending", "reviewed", "dismissed"]).default("pending").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});

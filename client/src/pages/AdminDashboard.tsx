@@ -53,6 +53,10 @@ const STATUS_BG: Record<string, string> = {
 export default function AdminDashboard() {
   const { user, loading, isAuthenticated } = useAuth();
   const [activeTab, setActiveTab] = useState<AdminTab>("submissions");
+  const [qaPage, setQaPage] = useState(0);
+  const [reviewsPage, setReviewsPage] = useState(0);
+  const QA_PAGE_SIZE = 10;
+  const REVIEWS_PAGE_SIZE = 10;
   const [expandedSubmission, setExpandedSubmission] = useState<number | null>(null);
   const [adminNotes, setAdminNotes] = useState<Record<number, string>>({});
   const [roleChangeConfirm, setRoleChangeConfirm] = useState<number | null>(null);
@@ -229,8 +233,6 @@ export default function AdminDashboard() {
                 { id: "search-analytics" as AdminTab, label: "Search Analytics", icon: Search, badge: 0 },
                 { id: "community-qa" as AdminTab, label: "Community Q&A", icon: MessageSquare, badge: ((pendingQuestions as any[])?.length ?? 0) + ((pendingAnswers as any[])?.length ?? 0) },
                 { id: "reviews" as AdminTab, label: "Reviews", icon: Star, badge: (pendingReviews as any[])?.length ?? 0 },
-                { id: "community-qa" as AdminTab, label: "Community Q&A", icon: MessageSquare, badge: (pendingQuestions as any[])?.length ?? 0 },
-                { id: "reviews" as AdminTab, label: "Reviews", icon: Star, badge: (pendingReviews as any[])?.length ?? 0 },
               ]).map(tab => (
                 <button
                   key={tab.id}
@@ -389,6 +391,29 @@ export default function AdminDashboard() {
                       )}
                     </div>
                   ))}
+                </div>
+              )}
+
+              {/* Pagination */}
+              {pendingReviews && (pendingReviews as any[]).length > REVIEWS_PAGE_SIZE && (
+                <div className="flex items-center justify-between mt-4 pt-4 border-t border-gray-100">
+                  <button
+                    onClick={() => setReviewsPage(p => Math.max(0, p - 1))}
+                    disabled={reviewsPage === 0}
+                    className="px-4 py-2 rounded-lg text-sm font-medium border border-gray-200 disabled:opacity-40 hover:bg-gray-50 transition-colors"
+                  >
+                    ← Previous
+                  </button>
+                  <span className="text-sm text-gray-500">
+                    Page {reviewsPage + 1} of {Math.ceil((pendingReviews as any[]).length / REVIEWS_PAGE_SIZE)}
+                  </span>
+                  <button
+                    onClick={() => setReviewsPage(p => p + 1)}
+                    disabled={(reviewsPage + 1) * REVIEWS_PAGE_SIZE >= (pendingReviews as any[]).length}
+                    className="px-4 py-2 rounded-lg text-sm font-medium border border-gray-200 disabled:opacity-40 hover:bg-gray-50 transition-colors"
+                  >
+                    Next →
+                  </button>
                 </div>
               )}
             </div>
@@ -835,7 +860,7 @@ export default function AdminDashboard() {
                   </div>
                 ) : (
                   <div className="space-y-3">
-                    {(pendingQuestions as any[]).map((q: any) => (
+                    {(pendingQuestions as any[]).slice(qaPage * QA_PAGE_SIZE, (qaPage + 1) * QA_PAGE_SIZE).map((q: any) => (
                       <div key={q.id} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
                         <div className="flex items-start justify-between gap-4">
                           <div className="flex-1 min-w-0">
@@ -926,7 +951,7 @@ export default function AdminDashboard() {
                 </div>
               ) : (
                 <div className="space-y-3">
-                  {(pendingReviews as any[]).map((r: any) => (
+                  {(pendingReviews as any[]).slice(reviewsPage * REVIEWS_PAGE_SIZE, (reviewsPage + 1) * REVIEWS_PAGE_SIZE).map((r: any) => (
                     <div key={r.id} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
                       <div className="flex items-start justify-between gap-4">
                         <div className="flex-1 min-w-0">
@@ -1083,7 +1108,7 @@ export default function AdminDashboard() {
                 </div>
               ) : (
                 <div className="space-y-4">
-                  {(pendingReviews as any[]).map((r: any) => (
+                  {(pendingReviews as any[]).slice(reviewsPage * REVIEWS_PAGE_SIZE, (reviewsPage + 1) * REVIEWS_PAGE_SIZE).map((r: any) => (
                     <div key={r.id} className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
                       <div className="flex items-start justify-between gap-4">
                         <div className="flex-1 min-w-0">

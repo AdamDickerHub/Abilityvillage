@@ -12,7 +12,7 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { startLogin } from "@/const";
 import { conditions } from "@/data/conditions";
 import {
-  ChevronRight, MessageSquare, ThumbsUp, Plus, X, Search,
+  ChevronRight, MessageSquare, ThumbsUp, Plus, X, Search, Flag,
   Filter, Clock, CheckCircle, Loader2
 } from "lucide-react";
 import { toast } from "sonner";
@@ -149,6 +149,13 @@ export default function CommunityAskPage() {
     { enabled: selectedQuestion !== null }
   );
 
+  const reportMutation = trpc.community.reportContent.useMutation({
+    onSuccess: () => toast.success("Report submitted. Thank you for helping keep the community safe."),
+    onError: () => toast.error("Failed to submit report. Please try again."),
+  });
+  const [reportingId, setReportingId] = useState<{type: "question"|"answer"|"review", id: number} | null>(null);
+  const [reportReason, setReportReason] = useState<"spam"|"offensive"|"misinformation"|"harassment"|"other">("spam");
+
   const upvoteMutation = trpc.community.upvote.useMutation({
     onSuccess: () => { refetch(); refetchDetail(); },
     onError: () => toast.error("Sign in to upvote"),
@@ -211,6 +218,13 @@ export default function CommunityAskPage() {
                       <ThumbsUp className="h-5 w-5 text-gray-400" />
                     </button>
                     <span className="text-sm font-bold text-gray-700">{questionDetail.question.upvotes}</span>
+                    <button
+                      onClick={() => setReportingId({ type: "question", id: questionDetail.question.id })}
+                      className="ml-2 p-1.5 rounded-lg hover:bg-red-50 transition-colors"
+                      title="Report this question"
+                    >
+                      <Flag className="h-4 w-4 text-gray-300 hover:text-red-400" />
+                    </button>
                   </div>
                   <div className="flex-1">
                     <h2 className="text-xl font-bold text-gray-900 mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>{questionDetail.question.title}</h2>
@@ -236,6 +250,9 @@ export default function CommunityAskPage() {
                       <div className="flex flex-col items-center gap-1">
                         <button onClick={() => isAuthenticated ? upvoteMutation.mutate({ targetType: "answer", targetId: a.id }) : startLogin()} className="p-1.5 rounded-lg hover:bg-teal-50 transition-colors">
                           <ThumbsUp className="h-4 w-4 text-gray-400" />
+                        </button>
+                        <button onClick={() => setReportingId({ type: "answer", id: a.id })} className="p-1.5 rounded-lg hover:bg-red-50 transition-colors" title="Report this answer">
+                          <Flag className="h-4 w-4 text-gray-300 hover:text-red-400" />
                         </button>
                         <span className="text-xs font-bold text-gray-600">{a.upvotes}</span>
                       </div>

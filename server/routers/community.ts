@@ -222,4 +222,29 @@ export const communityRouter = router({
         .set({ status: input.approve ? "approved" : "removed", updatedAt: new Date() })
         .where(eq(communityAnswers.id, input.id));
     }),
+
+  // Report content (public — no auth required)
+  reportContent: publicProcedure
+    .input(z.object({
+      contentType: z.enum(["question", "answer", "review"]),
+      contentId: z.number().int().positive(),
+      reason: z.enum(["spam", "offensive", "misinformation", "harassment", "other"]),
+      details: z.string().max(500).optional(),
+    }))
+    .mutation(async ({ input, ctx }) => {
+      const db = await getDb();
+      if (!db) throw new Error("DB unavailable");
+      const { contentReports } = await import("../../drizzle/schema");
+      const ip = (ctx as any).req?.ip || (ctx as any).req?.headers?.["x-forwarded-for"] || "unknown";
+      await db.insert(contentReports).values({
+        contentType: input.contentType,
+        contentId: input.contentId,
+        reason: input.reason,
+        details: input.details,
+        reporterIp: String(ip).slice(0, 64),
+        status: "pending",
+        createdAt: new Date(),
+      });
+      return { success: true };
+    }),
 });
