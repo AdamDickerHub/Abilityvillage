@@ -36,6 +36,8 @@ async function startServer() {
   // Configure body parser with larger size limit for file uploads
   app.use(express.json({ limit: "50mb" }));
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
+  // Coming Soon gate — must be registered before all other routes
+  registerComingSoon(app);
   registerStorageProxy(app);
   registerOAuthRoutes(app);
   registerSitemapRoute(app);
@@ -73,3 +75,4 @@ async function startServer() {
 }
 
 startServer().catch(console.error);
+import { registerComingSoon } from "./comingSoon";

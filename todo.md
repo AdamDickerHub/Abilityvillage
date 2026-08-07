@@ -861,3 +861,5 @@
 - [x] Add Last Reviewed date to condition pages
 - [x] Add Google Search Console sitemap meta tag
 - [x] Full site audit — verify all pages load and features work
+
+- [x] Add Coming Soon password-protected page (password: Seats66!)
