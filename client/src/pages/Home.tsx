@@ -149,6 +149,191 @@ const regions = [
   { flag: "🌏", name: "Asia-Pacific", desc: "21 countries across Asia-Pacific", href: "/directory?region=asia-pacific" },
 ];
 
+// ─── RECENTLY ADDED SECTION ──────────────────────────────────────────────────
+
+const recentlyAdded = {
+  conditions: [
+    { name: "Muscular Dystrophy", slug: "muscular-dystrophy", desc: "Progressive muscle weakness — VA benefits, gene therapy, and school rights.", date: "Aug 2026", color: "oklch(0.55 0.15 260)" },
+    { name: "Spina Bifida", slug: "spina-bifida", desc: "Neural tube defect — financial benefits, school accommodations, and therapy guide.", date: "Aug 2026", color: "oklch(0.48 0.12 192)" },
+    { name: "Bipolar Disorder", slug: "bipolar-disorder", desc: "Mood disorder — SSDI eligibility, therapy options, and school rights.", date: "Aug 2026", color: "oklch(0.60 0.15 30)" },
+    { name: "Multiple Sclerosis", slug: "multiple-sclerosis", desc: "Neurological condition — DMT guide, financial assistance, and workplace rights.", date: "Aug 2026", color: "oklch(0.55 0.15 140)" },
+    { name: "Rett Syndrome", slug: "rett-syndrome", desc: "Rare genetic disorder — new FDA-approved treatment, AAC, and school rights.", date: "Aug 2026", color: "oklch(0.65 0.15 10)" },
+    { name: "Selective Mutism", slug: "selective-mutism", desc: "Anxiety disorder — CBT treatment guide, school accommodations, and resources.", date: "Aug 2026", color: "oklch(0.72 0.15 55)" },
+  ],
+  hubs: [
+    { name: "Funding & Grants Hub", href: "/funding", desc: "SSI, SSDI, Medicaid waivers, ABLE accounts, and state-by-state funding guides.", icon: "💰", color: "oklch(0.55 0.15 140)" },
+    { name: "Education Hub", href: "/education", desc: "IEP guides, 504 plans, early intervention, college support, and vocational training.", icon: "🎓", color: "oklch(0.48 0.12 192)" },
+    { name: "Housing Hub", href: "/housing", desc: "Section 8, supported living, group homes, veteran housing, and home modifications.", icon: "🏠", color: "oklch(0.60 0.15 30)" },
+    { name: "Veterans Hub", href: "/veterans", desc: "VA benefits, mental health, transportation, employment, and legal resources.", icon: "🎖️", color: "oklch(0.45 0.12 260)" },
+    { name: "Planning Ahead", href: "/planning-ahead", desc: "Special Needs Trusts, Letter of Intent, guardianship, ABLE accounts, and more.", icon: "📋", color: "oklch(0.65 0.15 10)" },
+    { name: "Speech Progress Tracker", href: "/tools/speech-progress-tracker", desc: "Track word development, upload audio recordings, and share reports with SLPs.", icon: "🎤", color: "oklch(0.72 0.15 55)" },
+  ],
+  resources: [
+    { name: "Crisis Playbook", href: "/crisis-playbook", desc: "50 detailed crisis scenarios with early warning signs and prevention strategies.", icon: "🚨", color: "oklch(0.65 0.15 10)" },
+    { name: "Life Stage Playbooks", href: "/playbooks", desc: "Age-by-age guides from early intervention through senior years.", icon: "📖", color: "oklch(0.48 0.12 192)" },
+    { name: "Financial Benefits Guide", href: "/financial-benefits", desc: "Comprehensive guide to SSI, SSDI, Medicaid, and international benefits.", icon: "💵", color: "oklch(0.55 0.15 140)" },
+    { name: "IEP Guide", href: "/iep", desc: "Step-by-step IEP process with global equivalents for 20+ countries.", icon: "📝", color: "oklch(0.60 0.15 30)" },
+    { name: "Support Groups Directory", href: "/support-groups", desc: "Find local and online support groups for 120+ conditions worldwide.", icon: "🤝", color: "oklch(0.55 0.15 260)" },
+    { name: "Grants Database", href: "/funding/grants", desc: "Searchable database of disability grants by condition, age, and region.", icon: "🔍", color: "oklch(0.72 0.15 55)" },
+  ],
+};
+
+type RecentTab = "conditions" | "hubs" | "resources";
+
+function RecentlyAddedSection() {
+  const [activeTab, setActiveTab] = useState<RecentTab>("conditions");
+
+  const tabs: { id: RecentTab; label: string; count: number }[] = [
+    { id: "conditions", label: "New Conditions", count: recentlyAdded.conditions.length },
+    { id: "hubs", label: "New Hubs & Tools", count: recentlyAdded.hubs.length },
+    { id: "resources", label: "New Resources", count: recentlyAdded.resources.length },
+  ];
+
+  return (
+    <section className="py-20" style={{ backgroundColor: "oklch(0.98 0.02 80)" }}>
+      <div className="container">
+        {/* Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <div className="flex items-center gap-3 mb-3">
+              <div className="h-1 w-12 rounded-full" style={{ backgroundColor: "oklch(0.72 0.15 55)" }} />
+              <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: "oklch(0.72 0.15 55)" }}>What's New</span>
+            </div>
+            <h2 className="text-4xl font-bold" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
+              Recently Added
+            </h2>
+            <p className="text-gray-500 mt-2 text-sm max-w-lg">
+              New conditions, hubs, and resources added this month — bookmark what matters to you.
+            </p>
+          </div>
+          {/* Tab switcher */}
+          <div className="flex gap-1 p-1 rounded-xl bg-white border border-gray-100 shadow-sm self-start sm:self-auto">
+            {tabs.map(tab => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 ${
+                  activeTab === tab.id
+                    ? "text-white shadow-sm"
+                    : "text-gray-500 hover:text-gray-700"
+                }`}
+                style={activeTab === tab.id ? { backgroundColor: "oklch(0.48 0.12 192)" } : {}}
+              >
+                {tab.label}
+                <span className={`ml-1.5 text-[10px] px-1.5 py-0.5 rounded-full font-bold ${activeTab === tab.id ? "bg-white/20 text-white" : "bg-gray-100 text-gray-400"}`}>
+                  {tab.count}
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Conditions tab */}
+        {activeTab === "conditions" && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {recentlyAdded.conditions.map(item => (
+              <Link
+                key={item.slug}
+                href={`/conditions/${item.slug}`}
+                className="group bg-white rounded-2xl border border-gray-100 p-5 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200"
+              >
+                <div className="flex items-start gap-3">
+                  <div
+                    className="w-10 h-10 rounded-xl flex-shrink-0 flex items-center justify-center text-white text-sm font-bold"
+                    style={{ backgroundColor: item.color }}
+                  >
+                    {item.name.charAt(0)}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="font-bold text-sm" style={{ color: "oklch(0.22 0.06 240)" }}>{item.name}</span>
+                      <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full text-white" style={{ backgroundColor: item.color }}>{item.date}</span>
+                    </div>
+                    <p className="text-xs text-gray-500 mt-1 leading-relaxed">{item.desc}</p>
+                  </div>
+                  <ChevronRight className="h-4 w-4 text-gray-300 group-hover:text-gray-500 flex-shrink-0 mt-1 transition-colors" />
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
+
+        {/* Hubs & Tools tab */}
+        {activeTab === "hubs" && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {recentlyAdded.hubs.map(item => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="group bg-white rounded-2xl border border-gray-100 p-5 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200"
+              >
+                <div className="flex items-start gap-3">
+                  <div
+                    className="w-10 h-10 rounded-xl flex-shrink-0 flex items-center justify-center text-xl"
+                    style={{ backgroundColor: `${item.color.replace(')', ' / 0.12)')}` }}
+                  >
+                    {item.icon}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className="font-bold text-sm" style={{ color: "oklch(0.22 0.06 240)" }}>{item.name}</span>
+                      <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full text-white" style={{ backgroundColor: item.color }}>New</span>
+                    </div>
+                    <p className="text-xs text-gray-500 mt-1 leading-relaxed">{item.desc}</p>
+                  </div>
+                  <ChevronRight className="h-4 w-4 text-gray-300 group-hover:text-gray-500 flex-shrink-0 mt-1 transition-colors" />
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
+
+        {/* Resources tab */}
+        {activeTab === "resources" && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {recentlyAdded.resources.map(item => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="group bg-white rounded-2xl border border-gray-100 p-5 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200"
+              >
+                <div className="flex items-start gap-3">
+                  <div
+                    className="w-10 h-10 rounded-xl flex-shrink-0 flex items-center justify-center text-xl"
+                    style={{ backgroundColor: `${item.color.replace(')', ' / 0.12)')}` }}
+                  >
+                    {item.icon}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className="font-bold text-sm" style={{ color: "oklch(0.22 0.06 240)" }}>{item.name}</span>
+                      <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full text-white" style={{ backgroundColor: item.color }}>New</span>
+                    </div>
+                    <p className="text-xs text-gray-500 mt-1 leading-relaxed">{item.desc}</p>
+                  </div>
+                  <ChevronRight className="h-4 w-4 text-gray-300 group-hover:text-gray-500 flex-shrink-0 mt-1 transition-colors" />
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
+
+        {/* View all link */}
+        <div className="mt-8 text-center">
+          <Link
+            href={activeTab === "conditions" ? "/conditions" : activeTab === "hubs" ? "/community" : "/resources"}
+            className="inline-flex items-center gap-2 text-sm font-semibold hover:underline"
+            style={{ color: "oklch(0.48 0.12 192)" }}
+          >
+            View all {activeTab === "conditions" ? "120+ conditions" : activeTab === "hubs" ? "community hubs" : "resources"}
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
   // The useAuth hook provides authentication state.
   // To implement login/logout, call logout(), or start login from an event
@@ -744,6 +929,9 @@ export default function Home() {
 
         {/* -- NEWSLETTER -- */}
         <NewsletterSignup variant="hero" />
+
+        {/* -- RECENTLY ADDED -- */}
+        <RecentlyAddedSection />
 
         {/* -- JOIN CTA -- */}
         <section className="py-20 bg-white">

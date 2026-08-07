@@ -797,3 +797,5 @@
 - [x] Add full extended data for Selective Mutism
 - [x] Add full extended data for Nonverbal Learning Disability
 - [x] Update homepage condition count stat to accurate number
+## Sprint: Recently Added Section (Aug 2026)
+- [x] Add Recently Added section to Home.tsx with tabs for Conditions, Hubs, and Resources

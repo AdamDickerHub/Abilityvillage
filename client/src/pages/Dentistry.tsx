@@ -14,7 +14,7 @@ export default function DentistryPage() {
         url="/dentistry"
         keywords="sensory-friendly dentist, disability dentistry, sedation dentistry, special needs dental care"
       />
-    <PageLayout
+      <PageLayout
       title="Inclusive Dentistry"
       subtitle="Find sensory-friendly dental practices, sedation dentistry specialists, and oral health resources designed for people with disabilities across four countries."
       heroImage="/manus-storage/section-dentistry_f5baa58d.jpg"
@@ -90,7 +90,7 @@ export default function DentistryPage() {
           </div>
         </div>
       </div>
-    </PageLayout>
+      </PageLayout>
     </>
   );
 }
