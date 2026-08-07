@@ -2,6 +2,8 @@ import SponsorPlacement from "@/components/SponsorPlacement";
 import { Link } from "wouter";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SEO from "@/components/SEO";
+
 import {
   DollarSign, MapPin, Globe, Building2, Gift, PiggyBank, FileText,
   Heart, Search, ChevronRight, Phone, ExternalLink, Star, Shield,
@@ -90,6 +92,12 @@ const QUICK_FACTS = [
 export default function FundingHub() {
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 145)" }}>
+      <SEO
+        title="Disability Funding & Grants Hub"
+        description="Find financial assistance for disabilities — SSI, SSDI, Medicaid waivers, ABLE accounts, special needs trusts, grants, and state-by-state funding guides."
+        url="/funding"
+        keywords="disability funding, SSI disability, Medicaid waiver, ABLE account, special needs grants"
+      />
       <Header />
       <main className="flex-1 pt-[88px]">
         {/* HERO */}

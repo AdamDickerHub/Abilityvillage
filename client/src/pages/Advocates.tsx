@@ -10,6 +10,8 @@ import {
 } from "lucide-react";
 import SponsorPlacement from "@/components/SponsorPlacement";
 import RelatedResources from "@/components/RelatedResources";
+import SEO from "@/components/SEO";
+
 
 const navy = "oklch(0.22 0.06 240)";
 const purple = "oklch(0.48 0.12 192)";
@@ -51,6 +53,13 @@ const advocacyOrganizations: OrgItem[] = [
 
 export default function AdvocatesPage() {
   return (
+    <>
+      <SEO
+        title="Disability Advocates & Legal Rights Hub"
+        description="Disability rights advocates, IEP specialists, legal aid, and organizations fighting for inclusion. Know your rights under ADA, IDEA, and international disability law."
+        url="/advocates"
+        keywords="disability rights advocacy, IEP advocate, ADA rights, disability legal aid, IDEA rights"
+      />
     <PageLayout section="community"
       title="Advocates & Legal Rights"
       subtitle="Disability rights advocates, IEP specialists, legal aid, and organizations fighting for inclusion and equality across the USA, Canada, UK, and Europe."
@@ -212,5 +221,6 @@ export default function AdvocatesPage() {
       />
     </div>
     </PageLayout>
+    </>
   );
 }

@@ -15,6 +15,8 @@ import DbListingDetailModal from "@/components/DbListingDetailModal";
 import { useBookmarksContext } from "@/contexts/BookmarksContext";
 import { trpc } from "@/lib/trpc";
 import type { Region } from "@/contexts/GeoContext";
+import SEO from "@/components/SEO";
+
 import {
   AFRICA_COUNTRIES,
   SOUTH_AMERICA_COUNTRIES,
@@ -139,6 +141,12 @@ function CascadingNav({
 
   return (
     <div className="bg-white border-b border-gray-100 sticky top-0 z-30 shadow-sm">
+      <SEO
+        title="Find Professionals & Organizations"
+        description="Search 39,000+ verified disability professionals and organizations worldwide. Filter by condition, region, specialty, and more."
+        url="/directory"
+        keywords="disability professionals directory, special needs therapists, autism specialists, disability organizations"
+      />
       {/* Level 1 — Region tabs */}
       <div className="max-w-7xl mx-auto px-4">
         <div className="flex items-center gap-0.5 overflow-x-auto scrollbar-none">

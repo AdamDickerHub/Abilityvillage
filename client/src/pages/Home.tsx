@@ -18,6 +18,8 @@ import AISearchAssistant from "@/components/AISearchAssistant";
 const WorldMap = lazy(() => import("@/components/WorldMap"));
 import { useAuth } from "@/_core/hooks/useAuth";
 import NewsletterSignup from "@/components/NewsletterSignup";
+import SEO from "@/components/SEO";
+
 
 const stats = [
   { value: "28,971+", label: "Professionals Listed" },
@@ -39,7 +41,7 @@ const serviceAreas = [
   {
     icon: Brain,
     title: "Conditions A–Z",
-    desc: "Comprehensive guides for 111+ disabilities and special needs conditions — symptoms, resources, and support networks.",
+    desc: "Comprehensive guides for 120+ disabilities and special needs conditions — symptoms, resources, and support networks.",
     href: "/conditions",
     image: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=600&q=80",
     badge: "120+ Conditions",
@@ -176,6 +178,11 @@ export default function Home() {
 
   return (
     <div className="min-h-screen flex flex-col">
+      <SEO
+        description="Find verified disability professionals, organizations, and resources across 100+ countries. Covering 120+ conditions including autism, ADHD, Down syndrome, cerebral palsy, and more."
+        url="/"
+        keywords="disability support, special needs resources, autism, ADHD, cerebral palsy, disability professionals directory"
+      />
       <Header />
 
       <main className="flex-1 pt-[88px]">

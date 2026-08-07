@@ -23,6 +23,8 @@ const CAREGIVERS_HUB_SECTIONS = [
   { icon: Globe, title: "International Resources", href: "/caregivers/international", desc: "UK, Canada, Australia, New Zealand, Costa Rica, and Israel caregiver support systems.", badge: "Global Coverage" },
 ];
 import RelatedResources from "@/components/RelatedResources";
+import SEO from "@/components/SEO";
+
 
 const teal = "oklch(0.48 0.12 192)";
 const orange = "oklch(0.72 0.15 55)";
@@ -263,6 +265,13 @@ const caregiverTypes = [
 
 export default function CaregiversPage() {
   return (
+    <>
+      <SEO
+        title="Caregivers Hub"
+        description="Support, training, and resources for family and professional caregivers of people with disabilities. Burnout prevention, respite care, legal rights, and financial assistance."
+        url="/caregivers"
+        keywords="disability caregiver support, caregiver burnout, respite care, paid caregiver programs"
+      />
     <PageLayout section="community"
       title="Caregiver Support"
       subtitle="You are not alone. Special Needs Directory provides resources, community, and support for family and professional caregivers of people with disabilities."
@@ -563,5 +572,6 @@ export default function CaregiversPage() {
         </div>
       </div>
     </PageLayout>
+    </>
   );
 }

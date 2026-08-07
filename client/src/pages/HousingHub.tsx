@@ -2,6 +2,8 @@ import { Link } from "wouter";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Home, Building2, Users, Heart, Shield, Globe, ArrowRight, DollarSign, Baby, Medal, Wrench, MapPin } from "lucide-react";
+import SEO from "@/components/SEO";
+
 
 const HUB_COLOR = "oklch(0.48 0.15 145)";
 const HUB_BG = "oklch(0.97 0.02 145)";
@@ -27,6 +29,12 @@ const CRISIS_LINES = [
 export default function HousingHub() {
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 145)" }}>
+      <SEO
+        title="Disability Housing Hub"
+        description="Find housing resources for people with disabilities — Section 8, supported living, group homes, veteran housing, senior housing, and home modifications."
+        url="/housing"
+        keywords="disability housing, Section 8 disability, supported living, group homes, veteran housing"
+      />
       <Header />
       <main className="flex-1 pt-[88px]">
         {/* HERO */}

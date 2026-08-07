@@ -21,6 +21,8 @@ const FOSTER_HUB_SECTIONS = [
   { icon: Globe, title: "International Systems", href: "/foster-care/international", desc: "UK, Canada, Australia, Costa Rica, and global foster care resources.", badge: "Global Coverage" },
 ];
 import RelatedResources from "@/components/RelatedResources";
+import SEO from "@/components/SEO";
+
 
 const navy = "oklch(0.22 0.06 240)";
 const rose = "oklch(0.65 0.15 10)";
@@ -53,6 +55,13 @@ const fosterOrgs: OrgItem[] = [
 
 export default function FosterCarePage() {
   return (
+    <>
+      <SEO
+        title="Foster Care & Disability Hub"
+        description="Resources for foster children with disabilities, foster parents, and agencies. Covering financial support, IEP rights, transition planning, and international foster care."
+        url="/foster-care"
+        keywords="foster care disability, foster children special needs, IEP foster care, foster parent resources"
+      />
     <PageLayout section="community"
       title="Foster Care & Disabilities"
       subtitle="Resources for foster children with disabilities, foster parents, and agencies navigating special needs placements — USA, Canada, and UK."
@@ -222,5 +231,6 @@ export default function FosterCarePage() {
         </div>
       </div>
     </PageLayout>
+    </>
   );
 }

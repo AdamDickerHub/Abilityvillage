@@ -2,6 +2,8 @@ import { Link } from "wouter";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { GraduationCap, BookOpen, School, Users, Globe, ArrowRight, Baby, Cpu, Scale, DollarSign, ClipboardList, Home } from "lucide-react";
+import SEO from "@/components/SEO";
+
 
 const HUB_COLOR = "oklch(0.48 0.18 260)";
 const HUB_BG = "oklch(0.97 0.02 260)";
@@ -19,6 +21,12 @@ const SUB_PAGES = [
 export default function EducationHub() {
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 260)" }}>
+      <SEO
+        title="Disability Education Hub"
+        description="Education rights and resources for students with disabilities — IEP guides, 504 plans, early intervention, college support, vocational training, and homeschooling."
+        url="/education"
+        keywords="disability education rights, IEP guide, 504 plan, special education, early intervention"
+      />
       <Header />
       <main className="flex-1 pt-[88px]">
         <section className="py-16 lg:py-20" style={{ background: `linear-gradient(135deg, oklch(0.22 0.08 260) 0%, oklch(0.28 0.10 200) 100%)` }}>

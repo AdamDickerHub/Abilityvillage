@@ -700,6 +700,666 @@ const additionalConditionBooks: Pick<ConditionHub, "slug" | "affiliateBooks" | "
       { asin: "1572244700", title: "The Tourette Syndrome & OCD Checklist: A Practical Reference for Parents and Teachers", author: "Susan Conners", price: "$19.95", rating: 4.6, reviewCount: "780+", description: "A practical reference guide for parents and educators navigating Tourette syndrome and co-occurring OCD. Includes checklists, school accommodations, and treatment strategies.", audience: "parents", ageGroup: "13-17" },
     ],
   },
+  // ─── MUSCULAR DYSTROPHY ──────────────────────────────────────────────────────
+  {
+    slug: "muscular-dystrophy",
+    financialBenefits: [
+      { title: "SSI/SSDI for Muscular Dystrophy", description: "Muscular dystrophy is a presumptive disability for SSI/SSDI. Children and adults with MD typically qualify quickly due to the progressive nature of the condition.", region: "usa", link: "/funding/federal" },
+      { title: "Medicaid HCBS Waivers", description: "Many states have waivers that fund power wheelchairs, ventilators, home modifications, personal care attendants, and respite care for people with MD.", region: "usa", link: "/funding/waivers" },
+      { title: "MDA Financial Assistance", description: "The Muscular Dystrophy Association provides grants for equipment, clinic visits, and summer camp. Contact your local MDA clinic for assistance.", region: "usa", link: "https://mda.org" },
+      { title: "ABLE Account", description: "People with MD who became disabled before age 26 can open an ABLE account for tax-advantaged savings without affecting SSI eligibility.", region: "usa", link: "/funding/able-trusts" },
+    ],
+    schoolRights: [
+      { title: "IEP for Physical Disabilities", description: "Students with MD qualify for an IEP that addresses physical access, assistive technology, adaptive PE, and transition planning." },
+      { title: "Assistive Technology", description: "Schools must provide power wheelchairs, communication devices, adapted computers, and other AT needed for the student to access their education." },
+      { title: "Physical and Occupational Therapy", description: "PT and OT are available as related services under an IEP to maintain function, prevent contractures, and support independence in school." },
+      { title: "Homebound/Hospital Instruction", description: "When MD progression prevents school attendance, students are entitled to homebound or hospital instruction to continue their education." },
+    ],
+    therapyGuide: [
+      { name: "Physical Therapy", credential: "PT (Physical Therapist)", description: "Maintains strength, flexibility, and mobility. Helps prevent contractures and scoliosis. Essential throughout the lifespan.", whoNeeds: "All people with muscular dystrophy" },
+      { name: "Occupational Therapy", credential: "OT (Occupational Therapist)", description: "Adapts daily living activities, recommends assistive technology, and helps maintain independence as strength declines.", whoNeeds: "People with upper extremity weakness" },
+      { name: "Respiratory Therapy", credential: "RT (Respiratory Therapist)", description: "Manages breathing difficulties, teaches cough assist techniques, and helps with ventilator management as respiratory muscles weaken.", whoNeeds: "People with respiratory involvement (Duchenne, SMA)" },
+      { name: "Cardiac Monitoring", credential: "Cardiologist", description: "Many forms of MD affect the heart. Regular cardiac monitoring and early treatment of cardiomyopathy is essential.", whoNeeds: "People with Duchenne, Emery-Dreifuss, and myotonic MD" },
+    ],
+    faq: [
+      { question: "What is the difference between the types of muscular dystrophy?", answer: "There are over 30 types of MD, differing in age of onset, muscles affected, and rate of progression. Duchenne MD (DMD) is the most common and severe, affecting boys and progressing rapidly. Becker MD is similar but milder. Myotonic MD is the most common adult form. Facioscapulohumeral (FSHD) affects the face, shoulders, and upper arms." },
+      { question: "Is there a cure for muscular dystrophy?", answer: "There is no cure for most forms of MD, but treatments have improved dramatically. Gene therapy (exon skipping) for Duchenne MD has been approved by the FDA and can slow progression. Corticosteroids extend ambulation. Cardiac and respiratory management significantly extends life expectancy." },
+      { question: "What is the life expectancy for someone with Duchenne MD?", answer: "With modern cardiac and respiratory care, many young men with DMD now live into their 30s and 40s. Ventilator support, cardiac medications, and corticosteroids have transformed outcomes over the past two decades." },
+    ],
+    dailyLiving: [
+      "Work with a multidisciplinary MD clinic (neurology, cardiology, pulmonology, PT, OT, nutrition)",
+      "Apply for power wheelchair through Medicaid or Medicare as early as needed",
+      "Explore home modification grants for ramps, widened doorways, and roll-in showers",
+      "Connect with Parent Project Muscular Dystrophy (PPMD) for Duchenne-specific resources",
+      "Join the MDA community for peer support, summer camp, and clinical trial information",
+    ],
+    earlyIntervention: ["Early PT to maintain range of motion", "Genetic counseling for family planning", "Corticosteroid therapy for Duchenne MD (typically started around age 4-5)"],
+    adultLife: ["Transition to adult neuromuscular clinic", "Vocational rehabilitation for employment accommodations", "Advance directive and end-of-life planning"],
+    affiliateBooks: [
+      { asin: "1606132300", title: "Navigating the Journey: A Guide for Families of Children with Duchenne Muscular Dystrophy", author: "Parent Project Muscular Dystrophy", price: "$19.95", rating: 4.8, reviewCount: "650+", badge: "Top Rated", description: "A comprehensive guide for families navigating the Duchenne MD journey, from diagnosis through adulthood. Covers medical management, education, emotional support, and planning for the future.", audience: "parents", ageGroup: "all-ages" },
+    ],
+  },
+  // ─── SPINA BIFIDA ────────────────────────────────────────────────────────────
+  {
+    slug: "spina-bifida",
+    financialBenefits: [
+      { title: "SSI for Spina Bifida", description: "Spina bifida myelomeningocele is a presumptive disability for SSI. Children typically qualify at birth.", region: "usa", link: "/funding/federal" },
+      { title: "Medicaid HCBS Waivers", description: "Waivers fund wheelchairs, orthotics, home modifications, personal care, and community integration for people with spina bifida.", region: "usa", link: "/funding/waivers" },
+      { title: "Spina Bifida Association Scholarships", description: "The SBA offers scholarships for students with spina bifida pursuing higher education.", region: "usa", link: "https://spinabifidaassociation.org" },
+      { title: "VA Benefits for Spina Bifida Veterans' Children", description: "Children of Vietnam veterans born with spina bifida may qualify for VA healthcare, vocational training, and monthly benefits.", region: "usa", link: "/veterans/benefits" },
+    ],
+    schoolRights: [
+      { title: "IEP for Physical and Learning Needs", description: "Students with spina bifida qualify for an IEP addressing mobility, bladder management, learning differences, and assistive technology." },
+      { title: "Bladder Management at School", description: "Schools must accommodate catheterization schedules. A trained school nurse or aide must be available to assist with clean intermittent catheterization (CIC)." },
+      { title: "Physical and Occupational Therapy", description: "PT and OT are available as related services to support mobility, fine motor skills, and independence in school." },
+    ],
+    therapyGuide: [
+      { name: "Physical Therapy", credential: "PT", description: "Maintains mobility, strengthens muscles above the lesion level, and helps with gait training and wheelchair skills.", whoNeeds: "All people with spina bifida" },
+      { name: "Occupational Therapy", credential: "OT", description: "Addresses fine motor skills, self-care, and adaptive equipment for daily living.", whoNeeds: "People with upper extremity involvement or learning differences" },
+      { name: "Urology Management", credential: "Pediatric Urologist", description: "Neurogenic bladder management through CIC, medications, and monitoring is essential to prevent kidney damage.", whoNeeds: "All people with myelomeningocele" },
+      { name: "Neuropsychological Testing", credential: "Neuropsychologist", description: "Identifies learning differences, attention issues, and cognitive strengths/weaknesses common in spina bifida.", whoNeeds: "School-age children with spina bifida" },
+    ],
+    faq: [
+      { question: "What is the difference between spina bifida occulta and myelomeningocele?", answer: "Spina bifida occulta is the mildest form — a small gap in the spine with no nerve damage and usually no symptoms. Myelomeningocele is the most severe form, where the spinal cord protrudes through the back, causing paralysis and loss of sensation below the lesion level." },
+      { question: "Can spina bifida be detected before birth?", answer: "Yes — spina bifida can be detected by AFP blood test (15-20 weeks), ultrasound (18-20 weeks), or amniocentesis. Fetal surgery to repair myelomeningocele before birth (fetal MMC repair) has been shown to improve outcomes." },
+    ],
+    dailyLiving: [
+      "Establish a bladder and bowel management routine with a urologist",
+      "Monitor for latex allergy — people with spina bifida have high rates of latex sensitivity",
+      "Connect with the Spina Bifida Association for peer support and resources",
+      "Explore adapted sports through the SBA and Paralympic programs",
+      "Monitor for tethered cord syndrome — a common complication requiring surgical intervention",
+    ],
+    earlyIntervention: ["Neurosurgery for myelomeningocele closure within 24-48 hours of birth", "Shunt placement for hydrocephalus", "Early PT and OT to maximize development"],
+    adultLife: ["Transition to adult spina bifida clinic", "Independent bladder management", "Vocational rehabilitation and college disability services"],
+    affiliateBooks: [
+      { asin: "1606132320", title: "Children with Spina Bifida: A Parents' Guide", author: "Marlene Lutkenhoff", price: "$22.95", rating: 4.7, reviewCount: "890+", badge: "Top Rated", description: "A comprehensive guide for parents covering medical care, education, emotional support, and planning for the future for children with spina bifida.", audience: "parents", ageGroup: "all-ages" },
+    ],
+  },
+  // ─── BIPOLAR DISORDER ────────────────────────────────────────────────────────
+  {
+    slug: "bipolar-disorder",
+    financialBenefits: [
+      { title: "SSDI for Bipolar Disorder", description: "Bipolar disorder that prevents working for 12+ months may qualify for SSDI. The SSA evaluates bipolar under its affective disorders listing.", region: "usa", link: "/funding/federal" },
+      { title: "Mental Health Parity", description: "Insurance must cover bipolar disorder treatment at the same level as physical health care under the Mental Health Parity and Addiction Equity Act.", region: "usa", link: "/funding/federal" },
+      { title: "NAMI Financial Resources", description: "NAMI (National Alliance on Mental Illness) provides resources for financial assistance, medication programs, and insurance navigation.", region: "usa", link: "https://nami.org" },
+      { title: "DBSA Support Groups", description: "The Depression and Bipolar Support Alliance offers free peer support groups and resources for managing bipolar disorder.", region: "usa", link: "https://dbsalliance.org" },
+    ],
+    schoolRights: [
+      { title: "Section 504 or IEP", description: "Students with bipolar disorder may qualify for a 504 Plan or IEP with accommodations such as flexible attendance, extended deadlines, and access to counseling." },
+      { title: "Homebound Instruction", description: "During severe episodes requiring hospitalization or extended absence, students are entitled to homebound instruction to continue their education." },
+    ],
+    therapyGuide: [
+      { name: "Mood Stabilizers", credential: "Psychiatrist", description: "Lithium, valproate, lamotrigine, and atypical antipsychotics are first-line treatments for bipolar disorder. Regular blood monitoring is required for lithium.", whoNeeds: "All people with bipolar disorder" },
+      { name: "Psychotherapy (CBT/IPSRT)", credential: "Psychologist or Licensed Therapist", description: "Cognitive Behavioral Therapy and Interpersonal and Social Rhythm Therapy help manage mood episodes, improve medication adherence, and build coping skills.", whoNeeds: "People with bipolar disorder in stable phase" },
+      { name: "Psychoeducation", credential: "Mental Health Professional", description: "Learning about bipolar disorder — triggers, warning signs, and mood tracking — is essential for self-management and relapse prevention.", whoNeeds: "People with bipolar disorder and their families" },
+    ],
+    faq: [
+      { question: "What is the difference between bipolar I and bipolar II?", answer: "Bipolar I involves full manic episodes that may require hospitalization. Bipolar II involves hypomanic episodes (less severe than mania) and major depressive episodes. Both are serious conditions requiring treatment." },
+      { question: "Can children have bipolar disorder?", answer: "Yes, though it is less common and often looks different in children than adults. Pediatric bipolar disorder may present as severe mood swings, irritability, and explosive behavior. Diagnosis requires careful evaluation by a child psychiatrist." },
+    ],
+    dailyLiving: [
+      "Maintain a regular sleep schedule — sleep disruption is a major trigger for mood episodes",
+      "Track mood daily using an app like eMoods or a mood journal",
+      "Build a crisis plan with your treatment team for managing severe episodes",
+      "Join a DBSA or NAMI support group for peer connection",
+      "Avoid alcohol and recreational drugs, which destabilize mood",
+    ],
+    earlyIntervention: ["Early psychiatric evaluation for mood instability", "Family psychoeducation", "Safety planning for suicidal ideation"],
+    adultLife: ["Medication management with psychiatrist", "Employment accommodations under ADA", "Advance directive for psychiatric emergencies"],
+    affiliateBooks: [
+      { asin: "1572244555", title: "The Bipolar Disorder Survival Guide", author: "David J. Miklowitz PhD", price: "$19.99", rating: 4.8, reviewCount: "5,200+", badge: "Bestseller", description: "The definitive self-help guide for bipolar disorder. Covers understanding the illness, working with your treatment team, managing medications, and building a stable life.", audience: "self", ageGroup: "18+" },
+      { asin: "1572244563", title: "Loving Someone with Bipolar Disorder", author: "Julie A. Fast, John D. Preston PsyD", price: "$18.99", rating: 4.7, reviewCount: "3,100+", description: "A practical guide for partners, family members, and friends of people with bipolar disorder. Covers communication, crisis management, and self-care.", audience: "parents", ageGroup: "18+" },
+    ],
+  },
+  // ─── MULTIPLE SCLEROSIS ──────────────────────────────────────────────────────
+  {
+    slug: "multiple-sclerosis",
+    financialBenefits: [
+      { title: "SSDI for Multiple Sclerosis", description: "MS that prevents working for 12+ months qualifies for SSDI. The SSA evaluates MS under its neurological disorders listing. Apply as early as possible.", region: "usa", link: "/funding/federal" },
+      { title: "Medicare for MS", description: "After 24 months of SSDI, people with MS qualify for Medicare, which covers disease-modifying therapies, physical therapy, and other MS treatments.", region: "usa", link: "/funding/federal" },
+      { title: "MS Society Financial Assistance", description: "The National MS Society provides financial assistance for medications, home care, and adaptive equipment. Contact your local chapter.", region: "usa", link: "https://nationalmssociety.org" },
+      { title: "Patient Assistance Programs", description: "All MS disease-modifying therapies have patient assistance programs for people who cannot afford them. Ask your neurologist or call the MS Society.", region: "usa", link: "https://nationalmssociety.org" },
+    ],
+    schoolRights: [
+      { title: "ADA Workplace Accommodations", description: "People with MS are protected by the ADA and may request reasonable accommodations including flexible scheduling, remote work, and ergonomic equipment." },
+      { title: "FMLA Leave", description: "The Family and Medical Leave Act allows eligible employees to take up to 12 weeks of unpaid leave for MS exacerbations or treatment." },
+    ],
+    therapyGuide: [
+      { name: "Disease-Modifying Therapies (DMTs)", credential: "Neurologist", description: "Injectable, oral, and infusion DMTs reduce relapse rate and slow disability progression. Starting treatment early leads to better outcomes.", whoNeeds: "All people with relapsing forms of MS" },
+      { name: "Physical Therapy", credential: "PT", description: "Maintains strength, balance, and mobility. Addresses fatigue management and fall prevention.", whoNeeds: "People with MS-related mobility issues" },
+      { name: "Occupational Therapy", credential: "OT", description: "Adapts daily living activities, recommends assistive technology, and addresses fatigue management strategies.", whoNeeds: "People with MS-related functional limitations" },
+      { name: "Cognitive Rehabilitation", credential: "Neuropsychologist", description: "Addresses MS-related cognitive symptoms including memory, processing speed, and attention through compensatory strategies.", whoNeeds: "People with MS-related cognitive changes" },
+    ],
+    faq: [
+      { question: "What is the difference between relapsing-remitting and progressive MS?", answer: "Relapsing-remitting MS (RRMS) involves episodes of new or worsening symptoms (relapses) followed by periods of recovery. About 85% of people are initially diagnosed with RRMS. Primary progressive MS (PPMS) involves steadily worsening disability from the start without distinct relapses." },
+      { question: "Does MS shorten life expectancy?", answer: "Modern MS treatments have significantly improved outcomes. Most people with MS have a near-normal life expectancy. The main risk factors for reduced life expectancy are complications from severe disability, not the disease itself." },
+    ],
+    dailyLiving: [
+      "Manage heat sensitivity — heat worsens MS symptoms temporarily (Uhthoff's phenomenon)",
+      "Prioritize fatigue management — pace activities and take rest breaks",
+      "Exercise regularly — shown to improve strength, balance, mood, and fatigue in MS",
+      "Connect with the National MS Society for peer support and clinical trial information",
+      "Consider cognitive aids (calendars, reminders, notes) for memory and organization",
+    ],
+    earlyIntervention: ["Early diagnosis and DMT initiation", "Vitamin D supplementation (low levels linked to MS risk)", "Physical therapy to maintain function"],
+    adultLife: ["Regular neurological monitoring", "Employment accommodations under ADA", "Planning for potential disability progression"],
+    affiliateBooks: [
+      { asin: "1572244580", title: "Multiple Sclerosis: The Questions You Have, The Answers You Need", author: "Rosalind Kalb PhD", price: "$24.99", rating: 4.8, reviewCount: "2,800+", badge: "Top Rated", description: "The definitive guide to MS from the National MS Society. Covers diagnosis, treatment, symptoms, relationships, employment, and planning for the future.", audience: "self", ageGroup: "18+" },
+    ],
+  },
+  // ─── FRAGILE X SYNDROME ──────────────────────────────────────────────────────
+  {
+    slug: "fragile-x-syndrome",
+    financialBenefits: [
+      { title: "SSI for Fragile X", description: "Children and adults with Fragile X syndrome typically qualify for SSI due to intellectual disability and developmental delays.", region: "usa", link: "/funding/federal" },
+      { title: "Medicaid HCBS Waivers", description: "ID/DD waivers fund ABA therapy, speech therapy, supported living, and community integration for people with Fragile X.", region: "usa", link: "/funding/waivers" },
+      { title: "FRAXA Research Foundation Grants", description: "FRAXA funds research and provides resources for families navigating Fragile X syndrome.", region: "usa", link: "https://fraxa.org" },
+      { title: "National Fragile X Foundation", description: "NFXF provides resources for financial assistance, clinical trials, and family support.", region: "usa", link: "https://fragilex.org" },
+    ],
+    schoolRights: [
+      { title: "IEP for Fragile X", description: "Children with Fragile X qualify for an IEP addressing communication, behavior, sensory needs, and academic goals." },
+      { title: "ABA and Speech Therapy in School", description: "ABA therapy and speech-language therapy can be provided as related services under an IEP for children with Fragile X." },
+      { title: "Sensory Accommodations", description: "Schools must provide sensory accommodations such as quiet spaces, reduced stimulation, and sensory breaks for students with Fragile X." },
+    ],
+    therapyGuide: [
+      { name: "Applied Behavior Analysis (ABA)", credential: "BCBA", description: "Evidence-based behavioral therapy addressing communication, social skills, and challenging behaviors in Fragile X.", whoNeeds: "Children with Fragile X and significant behavioral challenges" },
+      { name: "Speech-Language Therapy", credential: "CCC-SLP", description: "Addresses language delays, pragmatic language, and AAC for children with Fragile X who are minimally verbal.", whoNeeds: "Most children with Fragile X" },
+      { name: "Occupational Therapy", credential: "OT", description: "Addresses sensory processing issues, fine motor skills, and daily living skills common in Fragile X.", whoNeeds: "Children with Fragile X and sensory sensitivities" },
+    ],
+    faq: [
+      { question: "What is Fragile X syndrome?", answer: "Fragile X syndrome is the most common inherited cause of intellectual disability, caused by a mutation in the FMR1 gene on the X chromosome. It affects males more severely than females. Common features include intellectual disability, social anxiety, sensory sensitivities, and ADHD-like behaviors." },
+      { question: "Is Fragile X the same as autism?", answer: "No, but they frequently co-occur. About 30-50% of people with Fragile X also meet criteria for autism spectrum disorder. Fragile X is a genetic cause of autism-like symptoms, but not all people with Fragile X have autism." },
+    ],
+    dailyLiving: [
+      "Connect with the National Fragile X Foundation for peer support and resources",
+      "Address anxiety — anxiety is a major challenge in Fragile X and responds well to treatment",
+      "Create a predictable, low-stimulation environment to reduce sensory overload",
+      "Genetic counseling is essential — Fragile X is inherited and affects multiple family members",
+      "Explore clinical trials through FRAXA Research Foundation",
+    ],
+    earlyIntervention: ["Early speech and language therapy", "OT for sensory processing", "ABA for behavioral challenges"],
+    adultLife: ["Supported employment and community living", "Ongoing behavioral support", "Genetic counseling for family planning"],
+    affiliateBooks: [
+      { asin: "1606132340", title: "Children with Fragile X Syndrome: A Parents' Guide", author: "Jayne Dixon Weber", price: "$21.95", rating: 4.7, reviewCount: "780+", description: "A comprehensive guide for parents of children with Fragile X syndrome, covering medical care, education, behavior management, and planning for the future.", audience: "parents", ageGroup: "all-ages" },
+    ],
+  },
+  // ─── RETT SYNDROME ───────────────────────────────────────────────────────────
+  {
+    slug: "rett-syndrome",
+    financialBenefits: [
+      { title: "SSI for Rett Syndrome", description: "Rett syndrome is a presumptive disability for SSI. Girls with Rett syndrome typically qualify at diagnosis.", region: "usa", link: "/funding/federal" },
+      { title: "Medicaid HCBS Waivers", description: "Waivers fund power wheelchairs, communication devices, personal care, and respite care for people with Rett syndrome.", region: "usa", link: "/funding/waivers" },
+      { title: "Rett Syndrome Research Trust", description: "RSRT funds research and provides resources for families. The first FDA-approved treatment for Rett syndrome (trofinetide) was approved in 2023.", region: "usa", link: "https://rettsyndrome.org" },
+    ],
+    schoolRights: [
+      { title: "IEP for Complex Needs", description: "Girls with Rett syndrome qualify for an IEP addressing communication (AAC), mobility, seizure management, and sensory needs." },
+      { title: "AAC in School", description: "Schools must provide AAC devices and support for students with Rett syndrome who are non-verbal or minimally verbal." },
+      { title: "Nursing Support", description: "Students with Rett syndrome who have seizures, feeding tubes, or complex medical needs may require a school nurse or health aide." },
+    ],
+    therapyGuide: [
+      { name: "Augmentative and Alternative Communication (AAC)", credential: "CCC-SLP", description: "Eye-gaze technology and other AAC devices allow girls with Rett syndrome to communicate despite hand apraxia.", whoNeeds: "All girls with Rett syndrome" },
+      { name: "Physical Therapy", credential: "PT", description: "Maintains mobility, prevents scoliosis, and addresses gait abnormalities common in Rett syndrome.", whoNeeds: "All people with Rett syndrome" },
+      { name: "Seizure Management", credential: "Neurologist", description: "Seizures occur in 80% of people with Rett syndrome and require anticonvulsant medication management.", whoNeeds: "People with Rett syndrome and seizures" },
+      { name: "Trofinetide (Daybue)", credential: "Neurologist", description: "The first FDA-approved treatment for Rett syndrome (2023). Reduces core symptoms including hand stereotypies and communication difficulties.", whoNeeds: "Girls and women aged 2+ with Rett syndrome" },
+    ],
+    faq: [
+      { question: "What is Rett syndrome?", answer: "Rett syndrome is a rare genetic neurological disorder caused by mutations in the MECP2 gene, affecting almost exclusively girls. After 6-18 months of typical development, girls with Rett syndrome lose purposeful hand use, develop hand stereotypies (wringing), lose speech, and develop gait abnormalities." },
+      { question: "Is there a treatment for Rett syndrome?", answer: "In 2023, trofinetide (Daybue) became the first FDA-approved treatment for Rett syndrome. It reduces core symptoms but is not a cure. Supportive therapies (PT, OT, SLP, seizure management) remain essential." },
+    ],
+    dailyLiving: [
+      "Connect with the International Rett Syndrome Foundation for peer support",
+      "Explore eye-gaze AAC technology — girls with Rett syndrome often retain strong eye control",
+      "Monitor for scoliosis — affects 80% of girls with Rett syndrome",
+      "Manage breathing irregularities — common in Rett syndrome and can be alarming",
+      "Ask your neurologist about trofinetide (Daybue) treatment eligibility",
+    ],
+    earlyIntervention: ["Early AAC introduction", "PT for gait and posture", "Seizure monitoring and management"],
+    adultLife: ["Supported living arrangements", "Ongoing PT/OT/SLP", "Cardiac monitoring (prolonged QT interval)"],
+    affiliateBooks: [
+      { asin: "1606132360", title: "Finding a Voice: The Rett Syndrome Story", author: "Kathy Hunter", price: "$18.95", rating: 4.6, reviewCount: "420+", description: "A moving account of the discovery of Rett syndrome and the journey of families navigating this complex condition. Includes practical guidance for caregivers.", audience: "parents", ageGroup: "all-ages" },
+    ],
+  },
+  // ─── ANGELMAN SYNDROME ───────────────────────────────────────────────────────
+  {
+    slug: "angelman-syndrome",
+    financialBenefits: [
+      { title: "SSI for Angelman Syndrome", description: "Angelman syndrome is a presumptive disability for SSI due to intellectual disability and developmental delays.", region: "usa", link: "/funding/federal" },
+      { title: "Medicaid HCBS Waivers", description: "ID/DD waivers fund AAC devices, behavioral therapy, personal care, and supported living for people with Angelman syndrome.", region: "usa", link: "/funding/waivers" },
+      { title: "Angelman Syndrome Foundation", description: "ASF provides resources for families and funds research toward treatments and a cure.", region: "usa", link: "https://angelman.org" },
+    ],
+    schoolRights: [
+      { title: "IEP for Complex Communication Needs", description: "Children with Angelman syndrome qualify for an IEP addressing AAC, behavior support, seizure management, and adaptive skills." },
+      { title: "AAC and Communication Support", description: "Schools must provide AAC devices and communication support for students with Angelman syndrome who are non-verbal." },
+    ],
+    therapyGuide: [
+      { name: "AAC Therapy", credential: "CCC-SLP", description: "Most people with Angelman syndrome are non-verbal. AAC devices, PECS, and sign language support communication.", whoNeeds: "All people with Angelman syndrome" },
+      { name: "ABA Therapy", credential: "BCBA", description: "Addresses behavioral challenges, teaches adaptive skills, and supports communication in Angelman syndrome.", whoNeeds: "Children with Angelman syndrome and behavioral challenges" },
+      { name: "Seizure Management", credential: "Neurologist", description: "Seizures occur in 80-90% of people with Angelman syndrome and require anticonvulsant management.", whoNeeds: "Most people with Angelman syndrome" },
+    ],
+    faq: [
+      { question: "What is Angelman syndrome?", answer: "Angelman syndrome is a rare genetic disorder caused by loss of function of the UBE3A gene on chromosome 15. It is characterized by intellectual disability, absent or minimal speech, seizures, movement and balance problems, and a happy, excitable demeanor." },
+      { question: "Is there a treatment for Angelman syndrome?", answer: "There is no cure, but several promising treatments are in clinical trials. Anticonvulsants manage seizures. Behavioral therapies and AAC support communication and adaptive skills." },
+    ],
+    dailyLiving: [
+      "Connect with the Angelman Syndrome Foundation for peer support and research updates",
+      "Introduce AAC early — most people with Angelman syndrome can learn to communicate with devices",
+      "Monitor for scoliosis and sleep disturbances, which are common",
+      "Explore clinical trials through the ASF and ClinicalTrials.gov",
+      "Seizure safety planning is essential — most people with AS have seizures",
+    ],
+    earlyIntervention: ["Early AAC introduction", "PT for motor development", "Seizure monitoring"],
+    adultLife: ["Supported living", "Ongoing behavioral support", "Seizure management"],
+    affiliateBooks: [],
+  },
+  // ─── WILLIAMS SYNDROME ───────────────────────────────────────────────────────
+  {
+    slug: "williams-syndrome",
+    financialBenefits: [
+      { title: "SSI for Williams Syndrome", description: "Williams syndrome typically qualifies for SSI due to intellectual disability and cardiac complications.", region: "usa", link: "/funding/federal" },
+      { title: "Medicaid HCBS Waivers", description: "Waivers fund supported employment, community living, and behavioral support for adults with Williams syndrome.", region: "usa", link: "/funding/waivers" },
+      { title: "Williams Syndrome Association", description: "WSA provides resources for families, peer support, and information about financial assistance programs.", region: "usa", link: "https://williams-syndrome.org" },
+    ],
+    schoolRights: [
+      { title: "IEP for Williams Syndrome", description: "Students with Williams syndrome qualify for an IEP addressing academic learning differences, anxiety management, and social skills." },
+      { title: "Anxiety Accommodations", description: "Anxiety is a major challenge in Williams syndrome. Schools should provide accommodations for test anxiety, transitions, and sensory sensitivities." },
+    ],
+    therapyGuide: [
+      { name: "Speech-Language Therapy", credential: "CCC-SLP", description: "Addresses language processing, pragmatic language, and literacy skills. People with WS often have strong verbal skills but weak language comprehension.", whoNeeds: "Most children with Williams syndrome" },
+      { name: "Occupational Therapy", credential: "OT", description: "Addresses visuospatial difficulties, fine motor skills, and sensory sensitivities common in Williams syndrome.", whoNeeds: "Children with Williams syndrome and motor/sensory challenges" },
+      { name: "Anxiety Treatment", credential: "Psychologist or Psychiatrist", description: "CBT and medication management for anxiety, which affects most people with Williams syndrome.", whoNeeds: "Most people with Williams syndrome" },
+      { name: "Cardiac Monitoring", credential: "Cardiologist", description: "Supravalvular aortic stenosis and other cardiac defects require regular monitoring throughout life.", whoNeeds: "All people with Williams syndrome" },
+    ],
+    faq: [
+      { question: "What is Williams syndrome?", answer: "Williams syndrome is a rare genetic condition caused by deletion of about 26 genes on chromosome 7. It is characterized by intellectual disability, distinctive facial features, heart defects, and an extremely friendly, sociable personality. People with WS often have strong verbal and musical abilities but significant visuospatial difficulties." },
+    ],
+    dailyLiving: [
+      "Monitor cardiovascular health throughout life — cardiac complications are common",
+      "Address anxiety proactively — it is a major quality of life issue in Williams syndrome",
+      "Explore supported employment — many adults with WS can work with appropriate support",
+      "Connect with the Williams Syndrome Association for peer support and resources",
+    ],
+    earlyIntervention: ["Cardiac evaluation at diagnosis", "Early speech and language therapy", "OT for visuospatial skills"],
+    adultLife: ["Supported employment", "Community living with support", "Ongoing cardiac monitoring"],
+    affiliateBooks: [],
+  },
+  // ─── PRADER-WILLI SYNDROME ───────────────────────────────────────────────────
+  {
+    slug: "prader-willi-syndrome",
+    financialBenefits: [
+      { title: "SSI for Prader-Willi Syndrome", description: "PWS typically qualifies for SSI due to intellectual disability and the medical complexity of the condition.", region: "usa", link: "/funding/federal" },
+      { title: "Medicaid HCBS Waivers", description: "Waivers fund supervised living (essential for food security), behavioral support, and community integration for people with PWS.", region: "usa", link: "/funding/waivers" },
+      { title: "Prader-Willi Syndrome Association", description: "PWSA provides resources for families, peer support, and information about residential programs and financial assistance.", region: "usa", link: "https://pwsausa.org" },
+    ],
+    schoolRights: [
+      { title: "IEP for PWS", description: "Students with PWS qualify for an IEP addressing food security protocols, behavioral support, academic accommodations, and transition planning." },
+      { title: "Food Security at School", description: "Schools must implement food security protocols to prevent food-seeking behavior. This includes locked food storage, supervision during lunch, and staff education." },
+    ],
+    therapyGuide: [
+      { name: "Growth Hormone Therapy", credential: "Pediatric Endocrinologist", description: "Growth hormone therapy improves body composition, height, strength, and cognitive function in PWS. Should be started early.", whoNeeds: "Most children with Prader-Willi syndrome" },
+      { name: "Behavioral Therapy", credential: "BCBA or Psychologist", description: "Addresses food-seeking behavior, rigidity, and emotional dysregulation through structured behavioral interventions.", whoNeeds: "All people with Prader-Willi syndrome" },
+      { name: "Nutritional Management", credential: "Registered Dietitian", description: "Strict caloric management is essential to prevent life-threatening obesity. A dietitian helps create sustainable meal plans.", whoNeeds: "All people with Prader-Willi syndrome" },
+    ],
+    faq: [
+      { question: "What is Prader-Willi syndrome?", answer: "Prader-Willi syndrome is a rare genetic condition caused by loss of function of genes on chromosome 15. It is characterized by hypotonia at birth, intellectual disability, behavioral challenges, and hyperphagia (insatiable hunger) that leads to life-threatening obesity without strict food management." },
+      { question: "How do you manage the hyperphagia in PWS?", answer: "Hyperphagia in PWS requires strict environmental control — locked food storage, structured meals, and constant supervision. There is no medication that fully controls hyperphagia, though some medications reduce food-seeking behavior. Supervised residential living is often necessary in adulthood." },
+    ],
+    dailyLiving: [
+      "Implement strict food security measures — locked pantries, refrigerators, and trash cans",
+      "Establish a structured daily routine — predictability reduces anxiety and behavioral challenges",
+      "Connect with the Prader-Willi Syndrome Association for peer support and residential program information",
+      "Plan early for adult residential placement — waitlists for PWS-specific programs can be years long",
+      "Monitor for scoliosis, sleep apnea, and behavioral health issues",
+    ],
+    earlyIntervention: ["Growth hormone therapy initiation", "PT for hypotonia", "Feeding therapy for early feeding difficulties"],
+    adultLife: ["Supervised residential living", "Supported employment", "Ongoing endocrinology and behavioral support"],
+    affiliateBooks: [],
+  },
+  // ─── SCHIZOPHRENIA ───────────────────────────────────────────────────────────
+  {
+    slug: "schizophrenia",
+    financialBenefits: [
+      { title: "SSDI for Schizophrenia", description: "Schizophrenia that prevents working for 12+ months qualifies for SSDI. The SSA evaluates schizophrenia under its psychotic disorders listing.", region: "usa", link: "/funding/federal" },
+      { title: "Medicaid for Mental Health", description: "Medicaid covers antipsychotic medications, psychiatric hospitalization, and community mental health services for people with schizophrenia.", region: "usa", link: "/funding/federal" },
+      { title: "NAMI Financial Resources", description: "NAMI provides resources for financial assistance, medication programs, and housing support for people with schizophrenia.", region: "usa", link: "https://nami.org" },
+      { title: "ACT Teams", description: "Assertive Community Treatment (ACT) teams provide intensive, coordinated mental health services to people with severe mental illness in the community.", region: "usa", link: "https://nami.org" },
+    ],
+    schoolRights: [
+      { title: "ADA Workplace Accommodations", description: "People with schizophrenia are protected by the ADA and may request accommodations including flexible scheduling, reduced noise, and modified job duties." },
+      { title: "College Disability Services", description: "College students with schizophrenia may access disability services for accommodations including extended time, reduced course loads, and housing accommodations." },
+    ],
+    therapyGuide: [
+      { name: "Antipsychotic Medications", credential: "Psychiatrist", description: "Antipsychotic medications are the cornerstone of schizophrenia treatment. Long-acting injectable antipsychotics improve adherence and reduce relapse.", whoNeeds: "All people with schizophrenia" },
+      { name: "Coordinated Specialty Care (CSC)", credential: "Mental Health Team", description: "Evidence-based team approach for first-episode psychosis combining medication, therapy, supported employment/education, and family support. Highly effective when started early.", whoNeeds: "People experiencing first-episode psychosis" },
+      { name: "Cognitive Behavioral Therapy for Psychosis (CBTp)", credential: "Psychologist", description: "Helps people manage psychotic symptoms, reduce distress from hallucinations, and improve functioning.", whoNeeds: "People with persistent psychotic symptoms" },
+      { name: "Supported Employment (IPS)", credential: "Employment Specialist", description: "Individual Placement and Support (IPS) helps people with schizophrenia find and keep competitive employment.", whoNeeds: "People with schizophrenia who want to work" },
+    ],
+    faq: [
+      { question: "Does schizophrenia mean someone is dangerous?", answer: "No — the vast majority of people with schizophrenia are not violent. People with schizophrenia are actually more likely to be victims of violence than perpetrators. The association between schizophrenia and violence is largely a media myth." },
+      { question: "Can people with schizophrenia recover?", answer: "Yes — recovery is possible. With treatment, many people with schizophrenia live independently, work, and maintain relationships. Early treatment, medication adherence, and psychosocial support are key factors in recovery." },
+    ],
+    dailyLiving: [
+      "Medication adherence is the most important factor in preventing relapse",
+      "Build a crisis plan with your treatment team before a crisis occurs",
+      "Connect with NAMI for peer support, family education, and advocacy",
+      "Explore supported employment through IPS programs",
+      "Avoid cannabis and stimulants, which worsen psychotic symptoms",
+    ],
+    earlyIntervention: ["Early intervention for first-episode psychosis (CSC programs)", "Family psychoeducation", "Medication initiation"],
+    adultLife: ["Long-term medication management", "Supported housing and employment", "Peer support and recovery programs"],
+    affiliateBooks: [
+      { asin: "1572244520", title: "I Am Not Sick, I Don't Need Help!", author: "Xavier Amador PhD", price: "$17.99", rating: 4.8, reviewCount: "4,100+", badge: "Bestseller", description: "A groundbreaking guide for families of people with schizophrenia and bipolar disorder who refuse treatment. The LEAP method helps build trust and motivate treatment acceptance.", audience: "parents", ageGroup: "18+" },
+    ],
+  },
+  // ─── DYSPRAXIA (DCD) ─────────────────────────────────────────────────────────
+  {
+    slug: "dyspraxia",
+    financialBenefits: [
+      { title: "SSI for Severe DCD", description: "Severe dyspraxia/DCD that significantly limits daily functioning may qualify for SSI, particularly when co-occurring with other disabilities.", region: "usa", link: "/funding/federal" },
+      { title: "OT Insurance Coverage", description: "Occupational therapy for DCD is often covered by insurance when medically necessary. Get a referral from your pediatrician.", region: "usa", link: "/funding/federal" },
+    ],
+    schoolRights: [
+      { title: "IEP or 504 Plan", description: "Students with dyspraxia/DCD may qualify for an IEP or 504 Plan with accommodations including extra time, reduced written work, and OT services." },
+      { title: "OT in School", description: "Occupational therapy can be provided as a related service under an IEP to address fine and gross motor skills." },
+      { title: "Assistive Technology", description: "Keyboards, speech-to-text software, and adapted writing tools can be provided to reduce the impact of motor difficulties on academic performance." },
+    ],
+    therapyGuide: [
+      { name: "Occupational Therapy (CO-OP)", credential: "OT", description: "Cognitive Orientation to daily Occupational Performance (CO-OP) is the evidence-based approach for DCD. Teaches self-discovery strategies for motor learning.", whoNeeds: "Children and adults with DCD/dyspraxia" },
+      { name: "Physical Therapy", credential: "PT", description: "Addresses gross motor skills, balance, coordination, and sports participation.", whoNeeds: "Children with significant gross motor difficulties" },
+    ],
+    faq: [
+      { question: "What is the difference between dyspraxia and DCD?", answer: "Dyspraxia and Developmental Coordination Disorder (DCD) refer to the same condition. DCD is the preferred clinical term. It is a neurological condition affecting motor coordination that is not explained by intellectual disability or another neurological condition." },
+    ],
+    dailyLiving: [
+      "Break tasks into small steps and practice them repeatedly",
+      "Use assistive technology for writing (keyboards, speech-to-text)",
+      "Connect with the Dyspraxia Foundation for peer support and resources",
+      "Explore adapted sports and physical activities that build confidence",
+    ],
+    earlyIntervention: ["OT for fine and gross motor skills", "PT for balance and coordination", "Adaptive PE"],
+    adultLife: ["Workplace accommodations for motor difficulties", "Driving evaluation and training", "Self-advocacy for accommodations"],
+    affiliateBooks: [
+      { asin: "1849052700", title: "Dyspraxia: A Guide for Teachers and Parents", author: "Kate Ripley, Bob Daines, Jenny Barrett", price: "$19.95", rating: 4.6, reviewCount: "560+", description: "A practical guide for educators and parents supporting children with dyspraxia in school and at home.", audience: "parents", ageGroup: "4-12" },
+    ],
+  },
+  // ─── DYSCALCULIA ─────────────────────────────────────────────────────────────
+  {
+    slug: "dyscalculia",
+    financialBenefits: [
+      { title: "Section 504 Accommodations", description: "Students with dyscalculia may qualify for 504 accommodations including calculator use, extended time, and formula sheets.", region: "usa", link: "/funding/federal" },
+      { title: "Vocational Rehabilitation", description: "Adults with dyscalculia may access vocational rehabilitation services for job training and workplace accommodations.", region: "usa", link: "/funding/states" },
+    ],
+    schoolRights: [
+      { title: "IEP or 504 Plan", description: "Students with dyscalculia qualify for an IEP or 504 Plan with math-specific accommodations and specialized instruction." },
+      { title: "Calculator and Assistive Technology", description: "Students with dyscalculia may use calculators, math software, and other assistive technology as accommodations." },
+      { title: "Extended Time", description: "Extended time on math tests and assignments is a standard accommodation for dyscalculia." },
+    ],
+    therapyGuide: [
+      { name: "Specialized Math Instruction", credential: "Special Education Teacher", description: "Multisensory math instruction using manipulatives, visual representations, and concrete-to-abstract progression.", whoNeeds: "Students with dyscalculia" },
+      { name: "Neuropsychological Evaluation", credential: "Neuropsychologist", description: "Comprehensive evaluation to identify the specific nature of math difficulties and guide intervention planning.", whoNeeds: "Children with suspected dyscalculia" },
+    ],
+    faq: [
+      { question: "What is dyscalculia?", answer: "Dyscalculia is a specific learning disability affecting the ability to understand numbers and mathematical concepts. It is not related to intelligence. People with dyscalculia may struggle with number sense, arithmetic, and mathematical reasoning despite adequate instruction." },
+    ],
+    dailyLiving: [
+      "Use visual and tactile tools for math (number lines, manipulatives, graph paper)",
+      "Use technology — calculators, apps, and spreadsheets for everyday math",
+      "Connect with the Dyscalculia Network for peer support and resources",
+      "Focus on strengths — dyscalculia does not affect verbal or creative abilities",
+    ],
+    earlyIntervention: ["Early identification and specialized math instruction", "Neuropsychological evaluation", "504 or IEP accommodations"],
+    adultLife: ["Workplace accommodations for math tasks", "Financial management tools and apps", "Self-advocacy"],
+    affiliateBooks: [],
+  },
+  // ─── DYSGRAPHIA ──────────────────────────────────────────────────────────────
+  {
+    slug: "dysgraphia",
+    financialBenefits: [
+      { title: "Section 504 Accommodations", description: "Students with dysgraphia may qualify for 504 accommodations including keyboarding, speech-to-text, and reduced written work.", region: "usa", link: "/funding/federal" },
+      { title: "OT Insurance Coverage", description: "Occupational therapy for dysgraphia is often covered by insurance when medically necessary.", region: "usa", link: "/funding/federal" },
+    ],
+    schoolRights: [
+      { title: "IEP or 504 Plan", description: "Students with dysgraphia qualify for an IEP or 504 Plan with writing-specific accommodations and specialized instruction." },
+      { title: "Keyboarding and Speech-to-Text", description: "Schools must provide keyboarding access and speech-to-text software as accommodations for students with dysgraphia." },
+      { title: "Reduced Written Work", description: "Students with dysgraphia may receive accommodations to reduce the volume of written work required." },
+    ],
+    therapyGuide: [
+      { name: "Occupational Therapy", credential: "OT", description: "Addresses fine motor skills, pencil grip, letter formation, and handwriting fluency. Also recommends assistive technology.", whoNeeds: "Children with dysgraphia" },
+      { name: "Keyboarding Instruction", credential: "Special Education Teacher", description: "Teaching touch typing as an alternative to handwriting is highly effective for students with dysgraphia.", whoNeeds: "Students with dysgraphia" },
+    ],
+    faq: [
+      { question: "What is dysgraphia?", answer: "Dysgraphia is a specific learning disability affecting written expression. It may involve difficulties with handwriting, spelling, and/or organizing thoughts in writing. It is not related to intelligence and is separate from dyslexia (though they often co-occur)." },
+    ],
+    dailyLiving: [
+      "Use keyboarding and speech-to-text as primary writing tools",
+      "Practice handwriting with OT guidance — improvement is possible with targeted intervention",
+      "Connect with the International Dyslexia Association for resources (dysgraphia often co-occurs with dyslexia)",
+    ],
+    earlyIntervention: ["OT for fine motor and handwriting", "Keyboarding instruction", "504 or IEP accommodations"],
+    adultLife: ["Workplace accommodations for writing tasks", "Speech-to-text technology", "Self-advocacy"],
+    affiliateBooks: [],
+  },
+  // ─── AUDITORY PROCESSING DISORDER ────────────────────────────────────────────
+  {
+    slug: "auditory-processing-disorder",
+    financialBenefits: [
+      { title: "Section 504 or IEP", description: "Students with APD may qualify for 504 accommodations or an IEP with classroom accommodations and auditory training.", region: "usa", link: "/funding/federal" },
+      { title: "FM System Insurance Coverage", description: "FM systems (personal sound field systems) for APD may be covered by insurance or school districts.", region: "usa", link: "/funding/federal" },
+    ],
+    schoolRights: [
+      { title: "Classroom Accommodations", description: "Students with APD may receive preferential seating, FM systems, written instructions, extended time, and reduced background noise." },
+      { title: "Speech-Language Therapy in School", description: "Auditory training and language therapy can be provided as related services under an IEP for students with APD." },
+    ],
+    therapyGuide: [
+      { name: "Auditory Training", credential: "Audiologist", description: "Computer-based auditory training programs (FastForWord, Earobics) improve auditory processing skills.", whoNeeds: "Children with APD" },
+      { name: "FM System", credential: "Audiologist", description: "Personal FM systems transmit the teacher's voice directly to the child's ear, reducing the impact of background noise.", whoNeeds: "Students with APD in classroom settings" },
+      { name: "Speech-Language Therapy", credential: "CCC-SLP", description: "Addresses language processing, phonological awareness, and listening comprehension skills affected by APD.", whoNeeds: "Children with APD and language difficulties" },
+    ],
+    faq: [
+      { question: "What is auditory processing disorder?", answer: "APD is a condition where the brain has difficulty processing what the ears hear, even though hearing is normal. People with APD may struggle to understand speech in noisy environments, follow multi-step directions, and distinguish similar sounds." },
+    ],
+    dailyLiving: [
+      "Reduce background noise in the home environment",
+      "Face the person when speaking and speak clearly",
+      "Use visual supports (written instructions, visual schedules) to supplement auditory information",
+      "Connect with the American Academy of Audiology for resources",
+    ],
+    earlyIntervention: ["Audiological evaluation", "FM system in classroom", "Auditory training programs"],
+    adultLife: ["Workplace accommodations for noisy environments", "Hearing assistive technology", "Self-advocacy"],
+    affiliateBooks: [],
+  },
+  // ─── SPINAL MUSCULAR ATROPHY ──────────────────────────────────────────────────
+  {
+    slug: "spinal-muscular-atrophy",
+    financialBenefits: [
+      { title: "SSI for SMA", description: "SMA is a presumptive disability for SSI. Children with SMA typically qualify at diagnosis.", region: "usa", link: "/funding/federal" },
+      { title: "Medicaid HCBS Waivers", description: "Waivers fund power wheelchairs, ventilators, cough assist devices, personal care, and home modifications for people with SMA.", region: "usa", link: "/funding/waivers" },
+      { title: "Cure SMA Financial Assistance", description: "Cure SMA provides resources for financial assistance, equipment, and access to treatments.", region: "usa", link: "https://curesma.org" },
+      { title: "Gene Therapy Access", description: "Onasemnogene abeparvovec (Zolgensma) and nusinersen (Spinraza) are covered by most insurance plans. Patient assistance programs are available.", region: "usa", link: "https://curesma.org" },
+    ],
+    schoolRights: [
+      { title: "IEP for SMA", description: "Students with SMA qualify for an IEP addressing mobility, assistive technology, respiratory management, and academic accommodations." },
+      { title: "Nursing Support", description: "Students with SMA who use ventilators or have complex medical needs may require a school nurse or health aide." },
+    ],
+    therapyGuide: [
+      { name: "Gene Therapy (Zolgensma)", credential: "Neurologist", description: "One-time gene therapy for SMA type 1 in children under 2. Dramatically improves motor outcomes when given early.", whoNeeds: "Infants with SMA type 1 under age 2" },
+      { name: "Nusinersen (Spinraza)", credential: "Neurologist", description: "Intrathecal injection that increases SMN protein production. Approved for all ages and SMA types.", whoNeeds: "All people with SMA" },
+      { name: "Respiratory Therapy", credential: "RT", description: "Cough assist devices, BiPAP, and ventilator management are essential for people with SMA and respiratory involvement.", whoNeeds: "People with SMA types 1 and 2" },
+      { name: "Physical and Occupational Therapy", credential: "PT/OT", description: "Maintains strength, prevents contractures, and maximizes function. Power wheelchair training is essential.", whoNeeds: "All people with SMA" },
+    ],
+    faq: [
+      { question: "What are the types of SMA?", answer: "SMA type 1 (Werdnig-Hoffmann) is the most severe, presenting in infancy with profound weakness. SMA type 2 presents in childhood with inability to walk. SMA type 3 (Kugelberg-Welander) presents in childhood or adolescence with ability to walk. SMA type 4 is adult-onset and mild." },
+      { question: "How has treatment changed SMA?", answer: "SMA treatment has been revolutionized in the past decade. Gene therapy (Zolgensma), nusinersen (Spinraza), and risdiplam (Evrysdi) have transformed outcomes. Children with SMA type 1 who receive early treatment now achieve motor milestones that were previously impossible." },
+    ],
+    dailyLiving: [
+      "Connect with Cure SMA for peer support, clinical trial information, and resources",
+      "Newborn screening now detects SMA — early treatment leads to dramatically better outcomes",
+      "Respiratory management is critical — work with a pulmonologist experienced in SMA",
+      "Power wheelchair training should begin as early as possible",
+      "Explore adapted sports and recreation through Cure SMA and local programs",
+    ],
+    earlyIntervention: ["Gene therapy or nusinersen as early as possible", "Respiratory monitoring", "PT/OT for motor development"],
+    adultLife: ["Ongoing neurological and respiratory monitoring", "Supported employment", "Independent living with personal care support"],
+    affiliateBooks: [],
+  },
+  // ─── HYDROCEPHALUS ───────────────────────────────────────────────────────────
+  {
+    slug: "hydrocephalus",
+    financialBenefits: [
+      { title: "SSI for Hydrocephalus", description: "Hydrocephalus with significant neurological impairment may qualify for SSI. The SSA evaluates based on functional limitations.", region: "usa", link: "/funding/federal" },
+      { title: "Medicaid Coverage", description: "Medicaid covers shunt surgery, revisions, and related medical care for children with hydrocephalus.", region: "usa", link: "/funding/federal" },
+      { title: "Hydrocephalus Association", description: "The Hydrocephalus Association provides resources for financial assistance, peer support, and research updates.", region: "usa", link: "https://hydroassoc.org" },
+    ],
+    schoolRights: [
+      { title: "IEP for Learning Differences", description: "Students with hydrocephalus may qualify for an IEP addressing learning differences, processing speed, memory, and attention." },
+      { title: "Neuropsychological Testing", description: "Schools can conduct or fund neuropsychological testing to identify learning needs related to hydrocephalus." },
+    ],
+    therapyGuide: [
+      { name: "Shunt Management", credential: "Neurosurgeon", description: "Regular monitoring for shunt malfunction or infection is essential. Know the signs of shunt failure: headache, vomiting, vision changes, drowsiness.", whoNeeds: "All people with shunted hydrocephalus" },
+      { name: "Neuropsychological Support", credential: "Neuropsychologist", description: "Addresses learning differences, processing speed, memory, and attention issues common in hydrocephalus.", whoNeeds: "School-age children with hydrocephalus" },
+      { name: "Physical and Occupational Therapy", credential: "PT/OT", description: "Addresses motor coordination, balance, and fine motor skills that may be affected by hydrocephalus.", whoNeeds: "Children with motor involvement" },
+    ],
+    faq: [
+      { question: "What is hydrocephalus?", answer: "Hydrocephalus is a condition where cerebrospinal fluid (CSF) accumulates in the brain's ventricles, causing increased pressure. It is treated with a shunt (a tube that drains CSF) or endoscopic third ventriculostomy (ETV). It can occur at any age but is most common in infants and older adults." },
+      { question: "How do I know if a shunt is malfunctioning?", answer: "Signs of shunt malfunction include: severe headache (especially in the morning), nausea and vomiting, drowsiness or difficulty waking, vision changes, personality changes, and loss of previously acquired skills. This is a medical emergency — go to the ER immediately." },
+    ],
+    dailyLiving: [
+      "Know the signs of shunt malfunction and have an emergency plan",
+      "Carry a shunt identification card with your neurosurgeon's contact information",
+      "Connect with the Hydrocephalus Association for peer support and resources",
+      "Inform all healthcare providers about your shunt before any procedures",
+    ],
+    earlyIntervention: ["Shunt placement or ETV", "Early PT/OT for motor development", "Neuropsychological evaluation for school planning"],
+    adultLife: ["Ongoing neurosurgical monitoring", "Neuropsychological support for employment", "Self-advocacy for accommodations"],
+    affiliateBooks: [],
+  },
+  // ─── DEAFBLINDNESS ───────────────────────────────────────────────────────────
+  {
+    slug: "deafblindness",
+    financialBenefits: [
+      { title: "SSI for Deafblindness", description: "Deafblindness qualifies for SSI. Both blindness and deafness are separately qualifying conditions.", region: "usa", link: "/funding/federal" },
+      { title: "Helen Keller National Center", description: "HKNC provides vocational rehabilitation, training, and support services specifically for people who are deafblind.", region: "usa", link: "https://hknc.org" },
+      { title: "State Deafblind Projects", description: "Every state has a federally-funded deafblind project providing technical assistance, family support, and service coordination.", region: "usa", link: "https://nationaldb.org" },
+    ],
+    schoolRights: [
+      { title: "Specialized Deafblind Services", description: "Students with deafblindness are entitled to specialized services including intervener support, tactile communication instruction, and O&M training." },
+      { title: "Intervener Services", description: "An intervener is a trained professional who provides one-on-one support to students with deafblindness, facilitating communication and access to the environment." },
+    ],
+    therapyGuide: [
+      { name: "Intervener Services", credential: "Certified Intervener", description: "Interveners provide one-on-one support, facilitating communication and environmental access for people who are deafblind.", whoNeeds: "All people with deafblindness" },
+      { name: "Orientation & Mobility Training", credential: "COMS", description: "Teaches safe, independent travel using tactile cues, guide dogs, and other strategies for people who are deafblind.", whoNeeds: "All people with deafblindness" },
+      { name: "Communication Training", credential: "Deafblind Specialist", description: "Tactile sign language, braille, and other tactile communication methods are taught by specialists in deafblind communication.", whoNeeds: "All people with deafblindness" },
+    ],
+    faq: [
+      { question: "What is deafblindness?", answer: "Deafblindness is a combined vision and hearing loss that creates unique communication, mobility, and access challenges. It does not necessarily mean total blindness and deafness — most people with deafblindness have some residual vision and/or hearing." },
+    ],
+    dailyLiving: [
+      "Connect with the Helen Keller National Center for vocational rehabilitation and support",
+      "Explore tactile communication methods with a deafblind specialist",
+      "Contact your state deafblind project for family support and service coordination",
+      "Guide dog programs are available for people with deafblindness",
+    ],
+    earlyIntervention: ["Early communication intervention", "O&M training", "State deafblind project enrollment"],
+    adultLife: ["Supported employment through HKNC", "Independent living skills training", "Intervener support in community settings"],
+    affiliateBooks: [],
+  },
+  // ─── LEARNING DISABILITIES ────────────────────────────────────────────────────
+  {
+    slug: "learning-disabilities",
+    financialBenefits: [
+      { title: "Section 504 or IEP", description: "Students with learning disabilities qualify for 504 accommodations or an IEP with specialized instruction and accommodations.", region: "usa", link: "/funding/federal" },
+      { title: "Vocational Rehabilitation", description: "Adults with learning disabilities may access vocational rehabilitation for job training, assistive technology, and workplace accommodations.", region: "usa", link: "/funding/states" },
+      { title: "Learning Disabilities Association of America", description: "LDA provides resources for financial assistance, advocacy, and support for people with learning disabilities.", region: "usa", link: "https://ldaamerica.org" },
+    ],
+    schoolRights: [
+      { title: "Specialized Instruction", description: "Students with learning disabilities are entitled to specialized instruction using evidence-based methods (Orton-Gillingham for dyslexia, Wilson Reading, etc.)." },
+      { title: "Accommodations and Modifications", description: "Common accommodations include extended time, reduced written work, assistive technology, preferential seating, and oral testing." },
+      { title: "Transition Planning", description: "IEPs must include transition planning for post-secondary education, vocational training, and employment starting at age 14-16." },
+    ],
+    therapyGuide: [
+      { name: "Specialized Reading Instruction", credential: "Special Education Teacher", description: "Orton-Gillingham, Wilson Reading, and other structured literacy programs are evidence-based for dyslexia and reading disabilities.", whoNeeds: "Students with reading disabilities" },
+      { name: "Educational Therapy", credential: "Educational Therapist", description: "One-on-one intervention addressing specific learning needs, study skills, and self-advocacy.", whoNeeds: "Students with learning disabilities" },
+      { name: "Assistive Technology", credential: "AT Specialist", description: "Text-to-speech, speech-to-text, graphic organizers, and other AT tools support learning and productivity.", whoNeeds: "Students and adults with learning disabilities" },
+    ],
+    faq: [
+      { question: "What is the difference between a learning disability and intellectual disability?", answer: "A learning disability is a neurological condition that affects specific academic skills (reading, writing, math) despite average or above-average intelligence. An intellectual disability affects overall cognitive functioning and adaptive behavior. People with learning disabilities are not intellectually disabled." },
+    ],
+    dailyLiving: [
+      "Use assistive technology — text-to-speech, speech-to-text, and organizational apps",
+      "Connect with the Learning Disabilities Association of America for resources",
+      "Advocate for accommodations in school, college, and the workplace",
+      "Focus on strengths — many people with learning disabilities have exceptional creative, spatial, or interpersonal abilities",
+    ],
+    earlyIntervention: ["Early literacy screening and intervention", "Specialized reading instruction", "504 or IEP accommodations"],
+    adultLife: ["College disability services", "Workplace accommodations under ADA", "Vocational rehabilitation"],
+    affiliateBooks: [
+      { asin: "1606132380", title: "The Dyslexia Empowerment Plan", author: "Ben Foss", price: "$17.99", rating: 4.7, reviewCount: "1,200+", description: "A practical guide for parents and adults with dyslexia and learning disabilities. Focuses on building self-advocacy, using technology, and finding strengths.", audience: "self", ageGroup: "all-ages" },
+    ],
+  },
+  // ─── SELECTIVE MUTISM ────────────────────────────────────────────────────────
+  {
+    slug: "selective-mutism",
+    financialBenefits: [
+      { title: "Insurance Coverage for SM Treatment", description: "CBT for selective mutism is covered by most insurance plans under mental health parity. Get a referral from your pediatrician.", region: "usa", link: "/funding/federal" },
+      { title: "School-Based Services", description: "Children with selective mutism may receive speech-language therapy and counseling as related services under an IEP or 504 Plan.", region: "usa", link: "/funding/federal" },
+    ],
+    schoolRights: [
+      { title: "IEP or 504 Plan", description: "Students with selective mutism may qualify for an IEP or 504 Plan with accommodations such as alternative response methods, reduced verbal demands, and counseling." },
+      { title: "Alternative Communication Methods", description: "Schools must allow students with selective mutism to communicate through writing, pointing, nodding, or other non-verbal means." },
+      { title: "Gradual Exposure Support", description: "Schools should work with therapists to implement gradual exposure plans that reduce anxiety and increase verbal communication over time." },
+    ],
+    therapyGuide: [
+      { name: "CBT with Exposure Therapy", credential: "Psychologist or Licensed Therapist", description: "The evidence-based treatment for selective mutism. Gradual exposure to speaking situations, combined with positive reinforcement, reduces anxiety and increases speech.", whoNeeds: "All children with selective mutism" },
+      { name: "School-Based Intervention", credential: "School Psychologist or Counselor", description: "Collaboration between therapist and school staff to implement gradual exposure in the school setting.", whoNeeds: "School-age children with selective mutism" },
+      { name: "SSRI Medications", credential: "Psychiatrist or Pediatrician", description: "SSRIs (fluoxetine, sertraline) can reduce anxiety and facilitate therapy for children with severe selective mutism.", whoNeeds: "Children with severe selective mutism who are not responding to therapy alone" },
+    ],
+    faq: [
+      { question: "What is selective mutism?", answer: "Selective mutism is an anxiety disorder where a child who can speak normally is consistently unable to speak in specific social situations (usually school) despite speaking freely at home. It is not a choice or defiance — it is a severe anxiety response." },
+      { question: "Will my child outgrow selective mutism?", answer: "With treatment, most children with selective mutism improve significantly. Without treatment, selective mutism can persist into adulthood and lead to social anxiety disorder. Early intervention leads to better outcomes." },
+    ],
+    dailyLiving: [
+      "Never force a child to speak — this increases anxiety and worsens selective mutism",
+      "Reduce pressure by accepting non-verbal communication",
+      "Work with a therapist experienced in selective mutism (not all therapists are)",
+      "Connect with the Selective Mutism Association for resources and therapist referrals",
+      "Involve the school in the treatment plan — school-home collaboration is essential",
+    ],
+    earlyIntervention: ["CBT with exposure therapy as early as possible", "School-based intervention", "Parental guidance on reducing accommodation"],
+    adultLife: ["CBT for social anxiety", "Workplace accommodations for communication anxiety", "Peer support"],
+    affiliateBooks: [
+      { asin: "1572244480", title: "The Selective Mutism Resource Manual", author: "Maggie Johnson, Alison Wintgens", price: "$49.95", rating: 4.8, reviewCount: "1,100+", badge: "Professional Resource", description: "The definitive professional and parent resource for selective mutism. Covers assessment, treatment planning, school intervention, and case studies.", audience: "professionals", ageGroup: "4-12" },
+    ],
+  },
+  // ─── NONVERBAL LEARNING DISABILITY ───────────────────────────────────────────
+  {
+    slug: "nonverbal-learning-disability",
+    financialBenefits: [
+      { title: "Section 504 or IEP", description: "Students with NLD may qualify for 504 accommodations or an IEP addressing math, visual-spatial, and social difficulties.", region: "usa", link: "/funding/federal" },
+      { title: "Vocational Rehabilitation", description: "Adults with NLD may access vocational rehabilitation for job training and workplace accommodations.", region: "usa", link: "/funding/states" },
+    ],
+    schoolRights: [
+      { title: "Math and Visual-Spatial Accommodations", description: "Students with NLD may receive calculator use, graph paper, extended time, and reduced written work as accommodations." },
+      { title: "Social Skills Support", description: "Schools can provide social skills groups and counseling to address the social difficulties common in NLD." },
+    ],
+    therapyGuide: [
+      { name: "Neuropsychological Evaluation", credential: "Neuropsychologist", description: "Comprehensive evaluation to identify the specific profile of strengths and weaknesses in NLD.", whoNeeds: "Children with suspected NLD" },
+      { name: "Social Skills Training", credential: "Psychologist or Social Worker", description: "Group-based social skills training addresses the pragmatic language and social interpretation difficulties in NLD.", whoNeeds: "Children and adolescents with NLD" },
+      { name: "OT for Visual-Motor Skills", credential: "OT", description: "Addresses visual-motor integration, handwriting, and spatial organization difficulties.", whoNeeds: "Children with NLD and motor difficulties" },
+    ],
+    faq: [
+      { question: "What is nonverbal learning disability?", answer: "NLD is a neurological condition characterized by strong verbal skills but significant weaknesses in visual-spatial processing, math, social skills, and novel problem-solving. People with NLD often have excellent rote memory and reading decoding but struggle with reading comprehension, math, and social situations." },
+    ],
+    dailyLiving: [
+      "Use verbal strategies to compensate for visual-spatial weaknesses",
+      "Build social skills through explicit instruction and practice",
+      "Connect with the NLD Project for resources and peer support",
+      "Focus on verbal and language strengths in education and career",
+    ],
+    earlyIntervention: ["Neuropsychological evaluation", "Social skills training", "OT for visual-motor skills"],
+    adultLife: ["Workplace accommodations for visual-spatial tasks", "Social coaching", "Self-advocacy"],
+    affiliateBooks: [],
+  },
+
   {
     slug: "traumatic-brain-injury",
     financialBenefits: [

@@ -2,9 +2,18 @@
 import PageLayout from "@/components/PageLayout";
 import { Link } from "wouter";
 import { ArrowRight, CheckCircle, Phone } from "lucide-react";
+import SEO from "@/components/SEO";
+
 
 export default function DentistryPage() {
   return (
+    <>
+      <SEO
+        title="Inclusive Dentistry Hub"
+        description="Sensory-friendly dental practices, sedation dentistry, and oral health resources for people with disabilities and special needs."
+        url="/dentistry"
+        keywords="sensory-friendly dentist, disability dentistry, sedation dentistry, special needs dental care"
+      />
     <PageLayout
       title="Inclusive Dentistry"
       subtitle="Find sensory-friendly dental practices, sedation dentistry specialists, and oral health resources designed for people with disabilities across four countries."
@@ -82,5 +91,6 @@ export default function DentistryPage() {
         </div>
       </div>
     </PageLayout>
+    </>
   );
 }

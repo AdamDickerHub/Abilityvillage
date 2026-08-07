@@ -2,9 +2,18 @@
 import PageLayout from "@/components/PageLayout";
 import { Link } from "wouter";
 import { ArrowRight, CheckCircle, Phone } from "lucide-react";
+import SEO from "@/components/SEO";
+
 
 export default function TechnologyPage() {
   return (
+    <>
+      <SEO
+        title="Assistive Technology Hub"
+        description="AAC devices, hearing aids, vision aids, smart home technology, and apps that empower independence for people with disabilities."
+        url="/technology"
+        keywords="assistive technology, AAC devices, hearing aids, disability technology, communication devices"
+      />
     <PageLayout
       title="Assistive Technology"
       subtitle="AAC devices, hearing aids, vision aids, mobility tools, apps, and smart home solutions — curated to empower independence for people with disabilities."
@@ -82,5 +91,6 @@ export default function TechnologyPage() {
         </div>
       </div>
     </PageLayout>
+    </>
   );
 }

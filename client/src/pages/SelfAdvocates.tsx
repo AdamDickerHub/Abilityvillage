@@ -8,6 +8,8 @@ import {
   Users, Shield, Star, ChevronRight, ArrowRight, Mic, Briefcase, Heart,
 } from "lucide-react";
 import RelatedResources from "@/components/RelatedResources";
+import SEO from "@/components/SEO";
+
 
 const navy = "oklch(0.22 0.06 240)";
 const coral = "oklch(0.60 0.15 30)";
@@ -49,6 +51,13 @@ const selfAdvocateOrgs: OrgItem[] = [
 
 export default function SelfAdvocatesPage() {
   return (
+    <>
+      <SEO
+        title="Self-Advocates Hub"
+        description="Resources by and for people with disabilities. Find tools to advocate for yourself, know your rights, access workplace accommodations, and connect with the self-advocacy community."
+        url="/self-advocates"
+        keywords="disability self-advocacy, self-advocate resources, disability rights, workplace accommodations"
+      />
     <PageLayout section="community"
       title="Self-Advocates"
       subtitle="Resources by and for people with disabilities. Your voice matters — find tools, rights information, and community to advocate for yourself and others."
@@ -221,5 +230,6 @@ export default function SelfAdvocatesPage() {
         </div>
       </div>
     </PageLayout>
+    </>
   );
 }

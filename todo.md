@@ -760,3 +760,40 @@
 - [x] Add affiliate books for Visual Impairment, SPD, OCD, Depression, Tourette Syndrome
 - [x] Fix missing 'region' field in financialBenefits entries across all new conditions
 - [x] Fix missing 'credential'/'whoNeeds' fields in therapyGuide entries across all new conditions
+
+## Sprint: SEO Meta Tags + Condition Enrichment (Aug 2026)
+- [x] Add SEO component to Home.tsx
+- [x] Add SEO component to Conditions.tsx (A-Z page)
+- [x] Add SEO component to Directory.tsx
+- [x] Add SEO component to Veterans.tsx
+- [x] Add SEO component to FosterCare.tsx
+- [x] Add SEO component to Parents.tsx
+- [x] Add SEO component to Caregivers.tsx
+- [x] Add SEO component to Advocates.tsx
+- [x] Add SEO component to SelfAdvocates.tsx
+- [x] Add SEO component to Technology.tsx
+- [x] Add SEO component to Dentistry.tsx
+- [x] Add SEO component to HousingHub.tsx
+- [x] Add SEO component to FundingHub.tsx
+- [x] Add SEO component to EducationHub.tsx
+- [x] Add full extended data for Muscular Dystrophy
+- [x] Add full extended data for Spina Bifida
+- [x] Add full extended data for Bipolar Disorder
+- [x] Add full extended data for Multiple Sclerosis
+- [x] Add full extended data for Rett Syndrome
+- [x] Add full extended data for Fragile X Syndrome
+- [x] Add full extended data for Angelman Syndrome
+- [x] Add full extended data for Williams Syndrome
+- [x] Add full extended data for Prader-Willi Syndrome
+- [x] Add full extended data for Schizophrenia
+- [x] Add full extended data for Dyspraxia
+- [x] Add full extended data for Dyscalculia
+- [x] Add full extended data for Dysgraphia
+- [x] Add full extended data for Auditory Processing Disorder
+- [x] Add full extended data for Spinal Muscular Atrophy
+- [x] Add full extended data for Hydrocephalus
+- [x] Add full extended data for Deafblindness
+- [x] Add full extended data for Learning Disabilities
+- [x] Add full extended data for Selective Mutism
+- [x] Add full extended data for Nonverbal Learning Disability
+- [x] Update homepage condition count stat to accurate number

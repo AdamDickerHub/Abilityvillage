@@ -17,6 +17,8 @@ import {
 } from "@/data/conditions";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SEO from "@/components/SEO";
+
 
 function ConditionsSEO() {
   useEffect(() => {
@@ -104,6 +106,12 @@ export default function ConditionsPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-gray-50">
+      <SEO
+        title="Conditions A–Z"
+        description="Browse 120+ disability and special needs conditions. Find detailed guides, therapies, financial benefits, school rights, and community resources for each condition."
+        url="/conditions"
+        keywords="disability conditions, autism, ADHD, down syndrome, cerebral palsy, special needs conditions list"
+      />
       <ConditionsSEO />
       <Header />
 

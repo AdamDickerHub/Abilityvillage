@@ -22,6 +22,8 @@ const PARENTS_HUB_SECTIONS = [
   { icon: Globe, title: "International Resources", href: "/parents/international", desc: "UK, Canada, Australia, Costa Rica, Israel, and global parent resources.", badge: "Global Coverage" },
 ];
 import RelatedResources from "@/components/RelatedResources";
+import SEO from "@/components/SEO";
+
 
 const navy = "oklch(0.22 0.06 240)";
 const amber = "oklch(0.72 0.15 55)";
@@ -72,6 +74,13 @@ const supportOrgs: OrgItem[] = [
 
 export default function ParentsPage() {
   return (
+    <>
+      <SEO
+        title="Parents & Families Hub"
+        description="Guides and resources for parents raising children with disabilities — newly diagnosed, school rights, therapy, financial assistance, emotional support, and more."
+        url="/parents"
+        keywords="parents special needs child, disability parenting guide, IEP parents, autism parenting resources"
+      />
     <PageLayout section="community"
       title="Parents & Families"
       subtitle="Guides, community, and expert resources for parents raising children with disabilities or special needs — from early intervention through adulthood."
@@ -275,5 +284,6 @@ export default function ParentsPage() {
         </div>
       </div>
     </PageLayout>
+    </>
   );
 }

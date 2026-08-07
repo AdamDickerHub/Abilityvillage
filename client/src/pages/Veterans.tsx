@@ -11,6 +11,8 @@ import {
   Brain, DollarSign, Car, Briefcase, Scale, Globe, Building2, AlertTriangle, ExternalLink
 } from "lucide-react";
 import RelatedResources from "@/components/RelatedResources";
+import SEO from "@/components/SEO";
+
 
 const HUB_COLOR = "oklch(0.45 0.12 260)";
 const HUB_BG = "oklch(0.97 0.02 260)";
@@ -71,6 +73,13 @@ const veteranOrgs: OrgItem[] = [
 
 export default function VeteransPage() {
   return (
+    <>
+      <SEO
+        title="Veterans Disability Hub"
+        description="Comprehensive resources for veterans with disabilities — VA benefits, mental health, housing, transportation, employment, legal aid, and caregiver support."
+        url="/veterans"
+        keywords="veterans disability benefits, VA disability, veteran mental health, veteran housing, PTSD resources"
+      />
     <PageLayout section="community"
       title="Veterans with Disabilities"
       subtitle="VA disability benefits, veteran-specific support programs, adaptive sports, and resources for service members with disabilities — USA, Canada, and UK."
@@ -299,5 +308,6 @@ export default function VeteransPage() {
         </div>
       </div>
     </PageLayout>
+    </>
   );
 }
