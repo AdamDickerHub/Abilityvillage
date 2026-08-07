@@ -1,7 +1,8 @@
 /* Special Needs Directory Contact Page */
 import PageLayout from "@/components/PageLayout";
 import { useState } from "react";
-import { Mail, Phone, Building2, Heart, Users, Send, CheckCircle } from "lucide-react";
+import { trpc } from "@/lib/trpc";
+import { Mail, Phone, Building2, Heart, Users, Send, CheckCircle, Loader2 } from "lucide-react";
 
 const contactTypes = [
   { value: "general", label: "General Inquiry", icon: Mail },
@@ -16,9 +17,20 @@ export default function ContactPage() {
   const [type, setType] = useState("general");
   const [form, setForm] = useState({ name: "", email: "", phone: "", organization: "", message: "" });
 
+  const submitMutation = trpc.contact.submit.useMutation({
+    onSuccess: () => setSubmitted(true),
+  });
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    submitMutation.mutate({
+      type: type as "general" | "join" | "partner" | "donate" | "media",
+      name: form.name,
+      email: form.email,
+      phone: form.phone || undefined,
+      organization: form.organization || undefined,
+      message: form.message,
+    });
   };
 
   return (
@@ -134,9 +146,9 @@ export default function ContactPage() {
                   </div>
 
                   <button type="submit" className="flex items-center gap-2 px-8 py-4 rounded-xl text-white font-semibold text-sm transition-all hover:-translate-y-0.5 shadow-md" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
-                    <Send className="h-4 w-4" />
-                    Send Message
-                  </button>
+                  {submitMutation.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                  {submitMutation.isPending ? "Sending..." : "Send Message"}
+                </button>
                 </form>
               )}
             </div>

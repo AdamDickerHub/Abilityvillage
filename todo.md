@@ -863,3 +863,11 @@
 - [x] Full site audit — verify all pages load and features work
 
 - [x] Add Coming Soon password-protected page (password: Seats66!)
+
+## Sprint: Contact/About Polish + Mobile + Auth Flow
+- [x] Wire Contact form to send owner notification email via notifyOwner()
+- [x] Update About page stats (29,000+ → 28,971+, 4 Countries → 100+) and add newsletter signup
+- [x] Redirect to /account after OAuth login instead of /
+- [x] Enhance Account page with Quick Links section and welcome message
+- [x] Mobile audit — screenshot key pages at 375px
+- [x] Fix mobile layout issues across all key pages

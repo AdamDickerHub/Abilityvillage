@@ -17,6 +17,7 @@ const coverage = [
   { flag: "🇨🇦", country: "Canada", detail: "All provinces & territories, AODA resources, provincial programs" },
   { flag: "🇬🇧", country: "United Kingdom", detail: "England, Scotland, Wales, Northern Ireland, Equality Act resources" },
   { flag: "🇪🇺", country: "Europe", detail: "27+ EU countries plus Norway, Switzerland, and more" },
+  { flag: "🌍", country: "100+ Countries Worldwide", detail: "Africa, South America, Middle East, Asia-Pacific, Central America, Caribbean, and more" },
 ];
 
 export default function AboutPage() {
@@ -48,7 +49,7 @@ export default function AboutPage() {
                 We started as a US-focused directory and have grown into a truly international hub covering the USA, Canada, UK, and Europe — with plans to expand further. We cover not just the directory, but dentistry, foster care, advocacy, caregiving, veterans support, assistive technology, and much more.
               </p>
               <div className="grid grid-cols-2 gap-4">
-                {[["29,000+", "Professionals"], ["10,300+", "Organizations"], ["111+", "Conditions"], ["4", "Countries"]].map(([val, label]) => (
+                {[["28,971+", "Professionals"], ["10,533+", "Organizations"], ["120+", "Conditions"], ["100+", "Countries"]].map(([val, label]) => (
                   <div key={label} className="p-4 rounded-xl" style={{ backgroundColor: "oklch(0.97 0.02 80)" }}>
                     <div className="text-2xl font-bold" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.48 0.12 192)" }}>{val}</div>
                     <div className="text-sm text-gray-600">{label}</div>

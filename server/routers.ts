@@ -506,6 +506,39 @@ export const appRouter = router({
   }),
 
   // Newsletter — email capture with double opt-in
+  // Contact form — sends owner notification
+  contact: router({
+    submit: publicProcedure
+      .input(z.object({
+        type: z.enum(["general", "join", "partner", "donate", "media"]),
+        name: z.string().min(1).max(256),
+        email: z.string().email().max(320),
+        phone: z.string().max(50).optional(),
+        organization: z.string().max(256).optional(),
+        message: z.string().min(1).max(5000),
+      }))
+      .mutation(async ({ input }) => {
+        const typeLabels: Record<string, string> = {
+          general: "General Inquiry",
+          join: "Join the Directory",
+          partner: "Partnership / Sponsorship",
+          donate: "Donate / Support Us",
+          media: "Press / Media",
+        };
+        const label = typeLabels[input.type] ?? input.type;
+        const content = [
+          `Type: ${label}`,
+          `Name: ${input.name}`,
+          `Email: ${input.email}`,
+          input.phone ? `Phone: ${input.phone}` : null,
+          input.organization ? `Organization: ${input.organization}` : null,
+          `\nMessage:\n${input.message}`,
+        ].filter(Boolean).join("\n");
+        await notifyOwner({ title: `AbilityHub Contact: ${label} from ${input.name}`, content });
+        return { success: true };
+      }),
+  }),
+
   newsletter: router({
     subscribe: publicProcedure
       .input(z.object({
