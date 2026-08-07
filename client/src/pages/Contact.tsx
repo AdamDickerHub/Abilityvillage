@@ -4,6 +4,7 @@ import { useState } from "react";
 import { trpc } from "@/lib/trpc";
 import { Mail, Phone, Building2, Heart, Users, Send, CheckCircle, Loader2 } from "lucide-react";
 import SEO from "@/components/SEO";
+import { useAnalytics } from "@/hooks/useAnalytics";
 
 const contactTypes = [
   { value: "general", label: "General Inquiry", icon: Mail },
@@ -14,6 +15,7 @@ const contactTypes = [
 ];
 
 export default function ContactPage() {
+  const { trackConversion } = useAnalytics();
   const [submitted, setSubmitted] = useState(false);
   const [type, setType] = useState("general");
   const [form, setForm] = useState({ name: "", email: "", phone: "", organization: "", message: "" });

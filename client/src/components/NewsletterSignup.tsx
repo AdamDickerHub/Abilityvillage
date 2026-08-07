@@ -5,6 +5,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Mail, CheckCircle2, Loader2, Bell, Sparkles } from "lucide-react";
 import { trpc } from "@/lib/trpc";
+import { useAnalytics } from "@/hooks/useAnalytics";
 import { toast } from "sonner";
 
 type Variant = "hero" | "sidebar" | "inline";
@@ -91,6 +92,7 @@ interface Props {
 }
 
 export default function NewsletterSignup({ variant = "inline", className = "" }: Props) {
+  const { trackConversion } = useAnalytics();
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
   const [region, setRegion] = useState<Region>("all");

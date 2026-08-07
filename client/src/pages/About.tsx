@@ -1,7 +1,7 @@
 /* Ability Village About Page */
 import PageLayout from "@/components/PageLayout";
 import { Link } from "wouter";
-import { Globe, Heart, Users, Shield, CheckCircle, Accessibility } from "lucide-react";
+import { Globe, Heart, Users, Shield, CheckCircle, Accessibility, Quote } from "lucide-react";
 import SEO from "@/components/SEO";
 
 const values = [
@@ -70,6 +70,63 @@ export default function AboutPage() {
                   <div>
                     <div className="text-xs font-bold text-gray-900">Always Free</div>
                     <div className="text-xs text-gray-500">For families & individuals</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Values */}
+          {/* About the Founder */}
+          <div className="mb-20">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+              {/* Founder photo placeholder */}
+              <div className="relative">
+                <div className="rounded-3xl overflow-hidden shadow-xl" style={{ background: "linear-gradient(135deg, oklch(0.48 0.12 192) 0%, oklch(0.38 0.10 220) 100%)", minHeight: "420px" }}>
+                  <div className="absolute inset-0 flex flex-col items-center justify-center p-10 text-center">
+                    <div className="w-24 h-24 rounded-full bg-white/20 flex items-center justify-center mb-6 text-5xl">
+                      👤
+                    </div>
+                    <p className="text-white/80 text-sm italic">Founder photo coming soon</p>
+                  </div>
+                </div>
+                {/* Floating quote card */}
+                <div className="absolute -bottom-6 -right-6 bg-white rounded-2xl shadow-xl p-5 max-w-xs hidden lg:block" style={{ border: "2px solid oklch(0.94 0.04 192)" }}>
+                  <Quote className="h-5 w-5 mb-2" style={{ color: "oklch(0.72 0.15 55)" }} />
+                  <p className="text-sm text-gray-700 italic leading-relaxed">"Every family deserves answers. No one should have to search alone."</p>
+                </div>
+              </div>
+
+              {/* Founder story */}
+              <div>
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="h-1 w-12 rounded-full" style={{ backgroundColor: "oklch(0.72 0.15 55)" }} />
+                  <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: "oklch(0.72 0.15 55)" }}>About the Founder</span>
+                </div>
+                <h2 className="text-4xl font-bold mb-6" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
+                  Built from Personal Experience
+                </h2>
+                <p className="text-gray-600 leading-relaxed mb-4">
+                  Ability Village was born from a deeply personal journey. After years of navigating the fragmented, overwhelming world of disability resources — searching across dozens of websites, making endless phone calls, and often coming up empty — I knew there had to be a better way.
+                </p>
+                <p className="text-gray-600 leading-relaxed mb-4">
+                  I watched families spend hours trying to find the right therapist, the right school program, the right financial support — only to feel more lost than when they started. I saw caregivers burning out because they couldn't find respite care. I saw veterans struggling to access benefits they'd earned. I saw parents terrified about what would happen to their child after they were gone.
+                </p>
+                <p className="text-gray-600 leading-relaxed mb-6">
+                  Ability Village is my answer to all of that. A single, trusted place where every family, caregiver, veteran, and self-advocate can find the answers, resources, and support they need — no matter where they are in the world.
+                </p>
+                <div className="flex flex-wrap gap-3">
+                  <div className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium" style={{ backgroundColor: "oklch(0.94 0.04 192)", color: "oklch(0.38 0.12 192)" }}>
+                    <Heart className="h-4 w-4" />
+                    Built with purpose
+                  </div>
+                  <div className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium" style={{ backgroundColor: "oklch(0.97 0.04 55)", color: "oklch(0.55 0.15 55)" }}>
+                    <Globe className="h-4 w-4" />
+                    Serving 100+ countries
+                  </div>
+                  <div className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium" style={{ backgroundColor: "oklch(0.97 0.02 140)", color: "oklch(0.45 0.15 140)" }}>
+                    <Users className="h-4 w-4" />
+                    Community-driven
                   </div>
                 </div>
               </div>

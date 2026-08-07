@@ -19,6 +19,7 @@ import type { Region } from "@/contexts/GeoContext";
 import SEO from "@/components/SEO";
 
 import { AdSenseInContent } from "@/components/AdSenseUnit";
+import { useAnalytics } from "@/hooks/useAnalytics";
 import {
   AFRICA_COUNTRIES,
   SOUTH_AMERICA_COUNTRIES,
@@ -462,6 +463,7 @@ export default function DirectoryPage() {
   const [geoState, setGeoState] = useState<string>(resolvedInitialState);
 
   // Debounced search query
+  const { trackEvent } = useAnalytics();
   const [searchInput, setSearchInput] = useState(urlQuery);
   const [searchQuery, setSearchQuery] = useState(urlQuery);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
