@@ -263,6 +263,17 @@ export default function ParentsPage() {
           </section>
 
           {/* CTA */}
+          {/* Resource Pack CTA */}
+          <div className="rounded-2xl border border-green-100 bg-green-50 p-6 mb-8 flex flex-col sm:flex-row items-center gap-4">
+            <div className="flex-1">
+              <h3 className="text-lg font-bold text-gray-900 mb-1" style={{ fontFamily: "'Playfair Display', serif" }}>Parents Resource Pack</h3>
+              <p className="text-sm text-gray-600">A printable one-page summary of SSI, Medicaid waivers, ABLE accounts, IEP rights, and key contacts. Take it to your first attorney or specialist meeting.</p>
+            </div>
+            <Link href="/parents/resource-pack" className="shrink-0 flex items-center gap-2 px-5 py-3 rounded-xl text-white font-semibold text-sm transition-all hover:-translate-y-0.5 shadow-md" style={{ backgroundColor: "oklch(0.55 0.15 140)" }}>
+              <span>View Resource Pack →</span>
+            </Link>
+          </div>
+
           <section className="rounded-2xl p-10 md:p-14 text-center" style={{ background: "linear-gradient(135deg, oklch(0.72 0.15 55) 0%, oklch(0.62 0.15 55) 100%)" }}>
             <Baby className="h-12 w-12 text-white/80 mx-auto mb-5" />
             <h3 className="text-3xl font-bold text-white mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>

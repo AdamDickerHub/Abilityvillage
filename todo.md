@@ -917,3 +917,11 @@
 - [x] CaregiversInternational.tsx — Canada EI benefits, UK Carer's Allowance, Australia Carer Payment
 - [x] VeteransResourcePack.tsx — printable summary at /veterans/resource-pack
 - [x] Resource Pack CTAs added to /foster-care and /veterans landing pages
+
+## Resource Packs Complete (Aug 2026)
+- [x] ParentsResourcePack.tsx — SSI, Medicaid waivers, ABLE, IEP rights, key contacts, 14-item checklist
+- [x] CaregiversResourcePack.tsx — FMLA, Medicaid self-direction, respite care, caregiver tax benefits, key contacts
+- [x] Resource Pack CTAs added to /parents and /caregivers landing pages
+- [x] All 4 hub Resource Packs now live: /veterans/resource-pack, /foster-care/resource-pack, /parents/resource-pack, /caregivers/resource-pack
+- [x] Coming Soon gate confirmed removed (COMING_SOON_PASSWORD env var deleted by user)
+- [x] Site publicly accessible — HTTP 200 confirmed

@@ -551,6 +551,17 @@ export default function CaregiversPage() {
           </section>
 
           {/* -- CTA -- */}
+          {/* Resource Pack CTA */}
+          <div className="rounded-2xl border border-teal-100 bg-teal-50 p-6 mb-8 flex flex-col sm:flex-row items-center gap-4">
+            <div className="flex-1">
+              <h3 className="text-lg font-bold text-gray-900 mb-1" style={{ fontFamily: "'Playfair Display', serif" }}>Caregivers Resource Pack</h3>
+              <p className="text-sm text-gray-600">A printable one-page summary of FMLA, Medicaid self-direction, respite care options, caregiver tax benefits, and key contacts.</p>
+            </div>
+            <Link href="/caregivers/resource-pack" className="shrink-0 flex items-center gap-2 px-5 py-3 rounded-xl text-white font-semibold text-sm transition-all hover:-translate-y-0.5 shadow-md" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
+              <span>View Resource Pack →</span>
+            </Link>
+          </div>
+
           <section className="rounded-2xl p-10 md:p-14 text-center" style={{ background: `linear-gradient(135deg, ${teal} 0%, oklch(0.40 0.12 192) 100%)` }}>
             <HandHeart className="h-12 w-12 text-white/80 mx-auto mb-5" />
             <h3 className="text-3xl font-bold text-white mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>

@@ -105,6 +105,7 @@ import ParentsEmotional from "./pages/parents/ParentsEmotional";
 import ParentsSiblings from "./pages/parents/ParentsSiblings";
 import ParentsSingleParents from "./pages/parents/ParentsSingleParents";
 import ParentsInternational from "./pages/parents/ParentsInternational";
+import ParentsResourcePack from "./pages/parents/ParentsResourcePack";
 // Caregivers Hub sub-pages
 import CaregiversFamily from "./pages/caregivers/CaregiversFamily";
 import CaregiversProfessional from "./pages/caregivers/CaregiversProfessional";
@@ -114,6 +115,7 @@ import CaregiversLegalFinancial from "./pages/caregivers/CaregiversLegalFinancia
 import CaregiversPaidPrograms from "./pages/caregivers/CaregiversPaidPrograms";
 import CaregiversEndOfLife from "./pages/caregivers/CaregiversEndOfLife";
 import CaregiversInternational from "./pages/caregivers/CaregiversInternational";
+import CaregiversResourcePack from "./pages/caregivers/CaregiversResourcePack";
 // Self-Advocates Hub sub-pages
 import SelfAdvocatesRights from "./pages/self-advocates/SelfAdvocatesRights";
 import SelfAdvocatesEmployment from "./pages/self-advocates/SelfAdvocatesEmployment";
@@ -264,6 +266,7 @@ function Router() {
       <Route path="/parents/siblings" component={ParentsSiblings} />
       <Route path="/parents/single-parents" component={ParentsSingleParents} />
       <Route path="/parents/international" component={ParentsInternational} />
+      <Route path="/parents/resource-pack" component={ParentsResourcePack} />
       {/* Caregivers Hub sub-pages */}
       <Route path="/caregivers/family" component={CaregiversFamily} />
       <Route path="/caregivers/professional" component={CaregiversProfessional} />
@@ -273,6 +276,7 @@ function Router() {
       <Route path="/caregivers/paid-programs" component={CaregiversPaidPrograms} />
       <Route path="/caregivers/end-of-life" component={CaregiversEndOfLife} />
       <Route path="/caregivers/international" component={CaregiversInternational} />
+      <Route path="/caregivers/resource-pack" component={CaregiversResourcePack} />
       {/* Self-Advocates Hub sub-pages */}
       <Route path="/self-advocates/rights" component={SelfAdvocatesRights} />
       <Route path="/self-advocates/employment" component={SelfAdvocatesEmployment} />
