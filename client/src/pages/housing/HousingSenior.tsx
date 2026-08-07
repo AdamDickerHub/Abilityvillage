@@ -1,7 +1,5 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
-import GuideActions from "@/components/GuideActions";
-import RelatedGuides from "@/components/RelatedGuides";
-import { Home, Building2, Users, Heart, Globe, Medal, Wrench, CheckCircle, ChevronRight } from "lucide-react";
+import { Home, Building2, Users, Heart, Medal, Wrench, Globe, CheckCircle, ExternalLink, DollarSign, Phone } from "lucide-react";
 
 const HOUSING_NAV: HubNavItem[] = [
   { label: "Housing Hub", href: "/housing", icon: Home },
@@ -14,55 +12,102 @@ const HOUSING_NAV: HubNavItem[] = [
   { label: "Home Modifications", href: "/housing/modifications", icon: Wrench },
   { label: "International Housing", href: "/housing/international", icon: Globe },
 ];
-const HUB_COLOR = "oklch(0.55 0.15 10)";
-const HUB_BG = "oklch(0.98 0.02 10)";
+const HUB_COLOR = "oklch(0.48 0.15 145)";
+const HUB_BG = "oklch(0.97 0.02 145)";
 
 export default function HousingSenior() {
   return (
-    <HubLayout hubTitle="Senior Housing & Aging with a Disability" hubTagline="Assisted living, memory care, PACE, aging in place, and housing options for seniors with disabilities" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Heart} navItems={HOUSING_NAV} rootLabel="Housing Hub" rootHref="/housing">
-      <div className="prose prose-gray max-w-none mb-8">
-        <p className="text-gray-700 text-lg leading-relaxed">As people with disabilities age, their housing needs change. Seniors with disabilities face the intersection of aging and disability — navigating Medicare, Medicaid, long-term care, and housing options that can support increasing needs while preserving independence and dignity. This guide covers every housing option for seniors with disabilities.</p>
-      </div>
+    <HubLayout hubTitle="Senior Housing & Disability" hubTagline="Housing options for older adults with disabilities — aging in place, assisted living, memory care, and nursing homes" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Heart} navItems={HOUSING_NAV} rootLabel="Housing Hub" rootHref="/housing">
+
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Housing Options for Seniors with Disabilities</h2>
-        <div className="space-y-3">
-          {[
-            { name: "Aging in Place (Home with Support)", desc: "Remaining in one's own home with support services — home health aides, personal care attendants, meal delivery, transportation, and home modifications. Most preferred option for most seniors.", funding: "Medicare, Medicaid, HCBS waiver, private pay" },
-            { name: "Independent Living Communities (55+)", desc: "Age-restricted communities for active seniors who don't need personal care. Offer amenities, social activities, and maintenance-free living. Not licensed care facilities.", funding: "Private pay, some Section 8 units" },
-            { name: "Assisted Living Facilities (ALF)", desc: "Residential facilities providing personal care, meals, activities, and 24-hour supervision. For seniors who need help with daily activities but not skilled nursing care.", funding: "Private pay, Medicaid waiver in some states, long-term care insurance" },
-            { name: "Memory Care", desc: "Specialized assisted living for people with Alzheimer's and dementia. Secured units, specialized programming, and staff trained in dementia care.", funding: "Private pay, Medicaid waiver in some states, long-term care insurance" },
-            { name: "Skilled Nursing Facility (Nursing Home)", desc: "24/7 skilled nursing care for people with complex medical needs. For short-term rehabilitation or long-term care. Medicaid pays for long-term nursing home care for those who qualify.", funding: "Medicare (short-term), Medicaid (long-term), private pay" },
-            { name: "PACE (Program of All-Inclusive Care for the Elderly)", desc: "Comprehensive medical and social services for nursing-home-eligible seniors who want to remain in the community. Covers all Medicare and Medicaid services. Available in most states.", funding: "Medicare and Medicaid — no out-of-pocket costs if eligible" },
-            { name: "Continuing Care Retirement Communities (CCRC)", desc: "Offer a continuum of care from independent living to skilled nursing on one campus. Allow seniors to age in place as needs increase. Usually require a large entrance fee.", funding: "Private pay, long-term care insurance" },
-          ].map(h => (
-            <div key={h.name} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-              <div className="flex items-start justify-between gap-3 mb-1">
-                <h4 className="font-semibold text-gray-900">{h.name}</h4>
-                <span className="text-xs px-2 py-0.5 rounded-full shrink-0" style={{ backgroundColor: `${HUB_COLOR}15`, color: HUB_COLOR }}>Funding: {h.funding}</span>
-              </div>
-              <p className="text-sm text-gray-600">{h.desc}</p>
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Aging in Place</h2>
+        <p className="text-gray-600 mb-5">Most older adults want to remain in their own homes as long as possible.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Home Modifications" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Home Modifications</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Grab bars, ramps, wider doorways, roll-in showers, stair lifts, and other modifications can make a home safer and more accessible. Funded through Medicaid waivers, CDBG grants, and nonprofit programs.</p>
             </div>
-          ))}
+            <div key="Home Health Services" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Home Health Services</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">In-home nursing, therapy, and personal care services covered by Medicare (for homebound patients) and Medicaid. Allows people to receive medical care at home.</p>
+            </div>
+            <div key="Personal Care / Home Health Aides" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Personal Care / Home Health Aides</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Assistance with bathing, dressing, meals, and other daily activities. Funded through Medicaid, Medicaid waivers, and private pay.</p>
+            </div>
+            <div key="PACE — Program of All-Inclusive Care for the Elderly" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">PACE — Program of All-Inclusive Care for the Elderly</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Comprehensive medical and social services for people 55+ who need nursing home level of care but want to remain in the community. Funded by Medicare and Medicaid.</p>
+            </div>
+            <div key="Area Agencies on Aging (AAA)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Area Agencies on Aging (AAA)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Local agencies providing services to older adults including home-delivered meals, transportation, caregiver support, and housing assistance. Find yours at eldercare.acl.gov.</p>
+            </div>
+            <div key="AARP HomeFit Guide" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">AARP HomeFit Guide</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Free guide for making your home more accessible as you age. aarp.org/homefit</p>
+            </div>
         </div>
       </section>
-      <section className="mb-8">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Key Financial Programs for Senior Housing</h2>
-        <div className="grid sm:grid-cols-2 gap-4">
-          {[
-            { name: "Medicaid Long-Term Care", desc: "Medicaid pays for nursing home care and HCBS waiver services for seniors who meet income and asset limits. Medicaid planning with an elder law attorney can help protect assets." },
-            { name: "Medicare Home Health", desc: "Medicare covers skilled nursing, physical therapy, occupational therapy, and home health aide services for homebound seniors after a qualifying hospital stay." },
-            { name: "PACE Program", desc: "All-inclusive care for nursing-home-eligible seniors who want to stay in the community. Covers all Medicare and Medicaid services with no copays." },
-            { name: "Section 202 Supportive Housing for the Elderly", desc: "HUD program providing affordable housing with supportive services for very low-income seniors. Apply through local PHAs." },
-          ].map(p => (
-            <div key={p.name} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-              <h4 className="font-semibold text-gray-900 mb-1 text-sm">{p.name}</h4>
-              <p className="text-xs text-gray-600">{p.desc}</p>
+
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Senior Housing Options</h2>
+        <p className="text-gray-600 mb-5">When aging in place is no longer possible.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Independent Living Communities (55+)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Independent Living Communities (55+)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Age-restricted communities for active older adults. Typically no personal care services. May have amenities like dining, fitness, and activities.</p>
             </div>
-          ))}
+            <div key="Assisted Living Facilities" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Assisted Living Facilities</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Residential settings providing personal care, meals, and some health services. Appropriate for people who need help with daily activities but not skilled nursing care. Medicaid waiver funding available in some states.</p>
+            </div>
+            <div key="Memory Care" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Memory Care</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Specialized assisted living for people with dementia. Secure environment, specialized programming, and staff trained in dementia care.</p>
+            </div>
+            <div key="Continuing Care Retirement Communities (CCRCs)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Continuing Care Retirement Communities (CCRCs)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Offer a continuum of care from independent living to skilled nursing on one campus. Typically require a large entrance fee.</p>
+            </div>
+            <div key="Skilled Nursing Facilities (Nursing Homes)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Skilled Nursing Facilities (Nursing Homes)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Provide 24-hour skilled nursing care. Covered by Medicare (short-term) and Medicaid (long-term). The last resort — explore all community alternatives first.</p>
+            </div>
+            <div key="Small Group Homes for Seniors" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Small Group Homes for Seniors</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Small residential settings (typically 6 or fewer residents) providing personalized care. Often called adult family homes or residential care homes.</p>
+            </div>
         </div>
       </section>
-      <GuideActions guideId="housing-senior" guideTitle="Senior Housing Guide" guideHref="/housing/senior" hubName="Housing Hub" accentColor={HUB_COLOR} relatedProfessionals={[{ label: "Elder Law Attorney", searchQuery: "elder law attorney Medicaid planning", description: "Attorneys who specialize in elder law and Medicaid planning" }, { label: "Geriatric Care Manager", searchQuery: "geriatric care manager", description: "Care managers who help seniors navigate housing options" }]} />
-      <RelatedGuides accentColor={HUB_COLOR} guides={[{ title: "Playbook: Senior (55+)", description: "Comprehensive guide to aging with a disability.", href: "/playbooks/senior" }, { title: "Caregivers: End of Life Care", description: "End of life care planning and resources.", href: "/caregivers/end-of-life" }, { title: "Home Modifications", description: "Grants for accessible home modifications.", href: "/housing/modifications" }, { title: "Funding: Federal Benefits", description: "Medicare, Medicaid, and federal benefits.", href: "/funding/federal" }]} />
+
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Financial Assistance for Senior Housing</h2>
+        <p className="text-gray-600 mb-5">How to pay for senior housing and care.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Medicare" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Medicare</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Covers short-term skilled nursing facility care (up to 100 days) after a qualifying hospital stay. Does not cover long-term nursing home care.</p>
+            </div>
+            <div key="Medicaid Long-Term Care" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Medicaid Long-Term Care</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Covers long-term nursing home care and HCBS waiver services for people who meet income and asset limits. Medicaid planning with an elder law attorney can help protect assets.</p>
+            </div>
+            <div key="Long-Term Care Insurance" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Long-Term Care Insurance</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Private insurance that covers nursing home care, assisted living, and home care. Best purchased before age 65. Benefits vary widely.</p>
+            </div>
+            <div key="Veterans Benefits" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Veterans Benefits</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Veterans may be eligible for VA nursing home care, Aid and Attendance pension benefit (up to $2,727/month for a veteran and spouse in 2024), and other housing benefits.</p>
+            </div>
+            <div key="Reverse Mortgage" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Reverse Mortgage</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Allows homeowners 62+ to convert home equity to cash. Can fund home modifications or in-home care. Complex — consult a HUD-approved housing counselor.</p>
+            </div>
+        </div>
+      </section>
+
     </HubLayout>
   );
 }

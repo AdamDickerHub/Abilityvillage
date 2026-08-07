@@ -1,8 +1,5 @@
-import { Link } from "wouter";
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
-import GuideActions from "@/components/GuideActions";
-import RelatedGuides from "@/components/RelatedGuides";
-import { Home, Building2, Users, Heart, Shield, Globe, Medal, Wrench, CheckCircle, ChevronRight, Phone } from "lucide-react";
+import { Home, Building2, Users, Heart, Medal, Wrench, Globe, CheckCircle, ExternalLink, DollarSign, Phone } from "lucide-react";
 
 const HOUSING_NAV: HubNavItem[] = [
   { label: "Housing Hub", href: "/housing", icon: Home },
@@ -15,65 +12,98 @@ const HOUSING_NAV: HubNavItem[] = [
   { label: "Home Modifications", href: "/housing/modifications", icon: Wrench },
   { label: "International Housing", href: "/housing/international", icon: Globe },
 ];
-const HUB_COLOR = "oklch(0.65 0.15 30)";
-const HUB_BG = "oklch(0.98 0.02 30)";
+const HUB_COLOR = "oklch(0.48 0.15 145)";
+const HUB_BG = "oklch(0.97 0.02 145)";
 
 export default function HousingAgingOut() {
   return (
-    <HubLayout hubTitle="Housing for Youth Aging Out of Foster Care" hubTagline="Transitional housing, rapid rehousing, rights, and resources for young adults leaving the foster care system" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Heart} navItems={HOUSING_NAV} rootLabel="Housing Hub" rootHref="/housing">
-      <div className="rounded-2xl border-2 border-amber-200 bg-amber-50 p-5 mb-8">
-        <p className="text-sm text-amber-800"><strong>The housing cliff:</strong> Each year, approximately 20,000 young people age out of foster care in the USA. Within 2–4 years, 36% experience homelessness. Young people with disabilities face even greater challenges. This guide covers every housing option available.</p>
-      </div>
-      <div className="prose prose-gray max-w-none mb-8">
-        <p className="text-gray-700 text-lg leading-relaxed">When young people age out of foster care — typically at 18, or 21 in states with extended care — they often face housing instability without the family safety net that most young adults rely on. Young people with disabilities face additional challenges navigating housing systems. This guide covers your rights, housing options, and resources.</p>
-      </div>
+    <HubLayout hubTitle="Housing for Youth Aging Out of Foster Care" hubTagline="Housing options, financial assistance, and support for young people with disabilities transitioning out of foster care" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Heart} navItems={HOUSING_NAV} rootLabel="Housing Hub" rootHref="/housing">
+
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Your Rights When Aging Out</h2>
-        <div className="space-y-2 mb-4">
-          {["Extended foster care to age 21 is available in most states — ask your caseworker about staying in care", "Chafee Foster Care Independence Program provides funding for housing, education, and employment for youth aging out", "Education and Training Vouchers (ETV) provide up to $5,000/year for post-secondary education", "Medicaid coverage continues to age 26 for former foster youth in most states", "Priority for Section 8 housing vouchers for youth aging out of foster care in many PHAs", "Former foster youth with disabilities may qualify for SSI and Medicaid — apply before leaving care"].map(r => (
-            <div key={r} className="flex items-start gap-2 text-sm text-gray-700 rounded-xl border border-gray-100 bg-white p-3 shadow-sm"><CheckCircle className="h-4 w-4 text-green-500 shrink-0 mt-0.5" />{r}</div>
-          ))}
-        </div>
-      </section>
-      <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Housing Options for Youth Aging Out</h2>
-        <div className="space-y-3">
-          {[
-            { name: "Extended Foster Care (Staying in Care)", desc: "Most states allow youth to remain in foster care until age 21. This is the best option if available — it provides housing stability, continued support, and access to services. Ask your caseworker about extended care options in your state.", priority: "First choice" },
-            { name: "Transitional Living Programs (TLP)", desc: "Short-term housing (up to 18 months) with life skills training, case management, and support services for youth ages 16–21. Funded through the Runaway and Homeless Youth Act. Find programs through your local homeless youth services.", priority: "Immediate need" },
-            { name: "Rapid Rehousing", desc: "Short-term rental assistance and services to help youth quickly exit homelessness and stabilize in permanent housing. Available through local Continuums of Care (CoC). Contact your local homeless services agency.", priority: "If homeless" },
-            { name: "Permanent Supportive Housing (PSH)", desc: "Long-term affordable housing with ongoing supportive services for youth with disabilities or complex needs. Limited availability — apply through your local CoC.", priority: "Long-term" },
-            { name: "Section 8 Housing Choice Voucher", desc: "Many PHAs give priority to youth aging out of foster care. Apply as early as possible — ideally before leaving care. Some states have set-aside vouchers specifically for former foster youth.", priority: "Long-term" },
-            { name: "College Housing", desc: "Many colleges offer priority housing and year-round housing for former foster youth. Ask the college's financial aid office and foster youth support program about housing options.", priority: "If attending college" },
-          ].map(p => (
-            <div key={p.name} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-              <div className="flex items-start justify-between gap-3 mb-1">
-                <h4 className="font-semibold text-gray-900">{p.name}</h4>
-                <span className="text-xs px-2 py-0.5 rounded-full shrink-0" style={{ backgroundColor: `${HUB_COLOR}15`, color: HUB_COLOR }}>{p.priority}</span>
-              </div>
-              <p className="text-sm text-gray-600">{p.desc}</p>
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>The Housing Crisis for Youth Aging Out</h2>
+        <p className="text-gray-600 mb-5">Young people leaving foster care face a severe housing crisis.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="The Scale of the Problem" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">The Scale of the Problem</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Each year, approximately 20,000 young people age out of foster care in the US. Within 2–3 years, 36% experience homelessness. Youth with disabilities face even greater challenges.</p>
             </div>
-          ))}
+            <div key="Why Youth with Disabilities Are at Higher Risk" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Why Youth with Disabilities Are at Higher Risk</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Youth with disabilities may have fewer independent living skills, more complex support needs, and may lose disability services when they age out of foster care.</p>
+            </div>
+            <div key="Extended Foster Care" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Extended Foster Care</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">The Fostering Connections Act allows states to extend foster care to age 21. Youth with disabilities may be eligible for extended care. Contact your state's child welfare agency.</p>
+            </div>
+            <div key="Transition Planning" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Transition Planning</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">IDEA requires transition planning starting at age 16 for youth with disabilities in foster care. This should include housing planning.</p>
+            </div>
         </div>
       </section>
-      <section className="mb-8">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>For Youth with Disabilities</h2>
-        <div className="space-y-2">
-          {["Apply for SSI before leaving foster care — disability income provides housing stability", "Apply for Medicaid HCBS waivers early — waitlists are long but youth with disabilities get priority in some states", "If you have an IEP, request a transition plan that includes housing planning starting at age 14", "Connect with your state's DD agency before leaving care — they can help with housing and services", "Supported living and group homes are options if you need ongoing support", "Disability-specific transitional housing programs exist in many cities — ask your caseworker"].map(t => (
-            <div key={t} className="flex items-start gap-2 text-sm text-gray-700 rounded-xl border border-gray-100 bg-white p-3 shadow-sm"><CheckCircle className="h-4 w-4 text-green-500 shrink-0 mt-0.5" />{t}</div>
-          ))}
+
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Housing Options for Youth Aging Out</h2>
+        <p className="text-gray-600 mb-5">Programs and resources for housing.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Transitional Housing Programs" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Transitional Housing Programs</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Short-term housing with support services for youth aging out of foster care. Many programs specifically serve youth with disabilities. Contact your local child welfare agency or homeless youth services.</p>
+            </div>
+            <div key="Rapid Rehousing" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Rapid Rehousing</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Short-term rental assistance and support services to help homeless youth quickly obtain housing. Available through HUD-funded programs.</p>
+            </div>
+            <div key="Section 8 / Housing Choice Vouchers" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Section 8 / Housing Choice Vouchers</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Many states have set-aside Section 8 vouchers for youth aging out of foster care. Contact your state's housing agency and PHA.</p>
+            </div>
+            <div key="Chafee Foster Care Independence Program" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Chafee Foster Care Independence Program</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Federal program providing funds to states for independent living services and housing assistance for youth aging out of foster care. Ask your caseworker about Chafee-funded programs in your state.</p>
+            </div>
+            <div key="Supported Living (for youth with disabilities)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Supported Living (for youth with disabilities)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Youth with intellectual/developmental disabilities may be eligible for Medicaid-funded supported living. Apply for the HCBS waiver as early as possible.</p>
+            </div>
+            <div key="College Housing" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">College Housing</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Many colleges have housing programs for students who were in foster care. Ask your college's financial aid office about foster care housing programs.</p>
+            </div>
         </div>
       </section>
-      <div className="rounded-2xl border border-gray-100 bg-white p-5 mb-8 shadow-sm">
-        <h3 className="font-bold text-gray-900 mb-3">Crisis Resources for Youth</h3>
-        <div className="space-y-2">
-          {[{ name: "National Runaway Safeline", number: "1-800-786-2929", desc: "24/7 crisis support for runaway and homeless youth" }, { name: "True Colors United", number: "truecolorsunited.org", desc: "Resources for LGBTQ+ youth experiencing homelessness" }, { name: "211", number: "Dial 211", desc: "Local housing resources and emergency shelter" }].map(c => (
-            <div key={c.name} className="flex items-center gap-3 text-sm"><Phone className="h-4 w-4 shrink-0" style={{ color: HUB_COLOR }} /><span className="font-semibold text-gray-900">{c.name}:</span><span className="font-bold" style={{ color: HUB_COLOR }}>{c.number}</span><span className="text-gray-500 text-xs">— {c.desc}</span></div>
-          ))}
+
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Financial Assistance and Support</h2>
+        <p className="text-gray-600 mb-5">Money and support to help you establish housing.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Education and Training Vouchers (ETV)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Education and Training Vouchers (ETV)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Up to $5,000/year for education and training expenses including housing for youth aging out of foster care. Ask your caseworker about ETV.</p>
+            </div>
+            <div key="Chafee Independent Living Funds" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Chafee Independent Living Funds</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">States receive federal Chafee funds for independent living services. Ask your caseworker what services are available in your state.</p>
+            </div>
+            <div key="SSI for Youth with Disabilities" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">SSI for Youth with Disabilities</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Youth with disabilities may be eligible for SSI ($943/month in 2024). Apply at age 18. SSI provides income for housing.</p>
+            </div>
+            <div key="Medicaid Transition" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Medicaid Transition</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Youth with disabilities who were on Medicaid in foster care should be able to continue Medicaid after aging out. Contact your state Medicaid agency.</p>
+            </div>
+            <div key="SNAP (Food Stamps)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">SNAP (Food Stamps)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Youth aging out of foster care may be eligible for SNAP regardless of income for up to 1 year after leaving care in some states.</p>
+            </div>
+            <div key="211 — Local Resources" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">211 — Local Resources</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Call 211 for local housing resources, food assistance, and other support services.</p>
+            </div>
         </div>
-      </div>
-      <GuideActions guideId="housing-aging-out" guideTitle="Housing for Youth Aging Out of Foster Care" guideHref="/housing/aging-out" hubName="Housing Hub" accentColor={HUB_COLOR} relatedProfessionals={[{ label: "Foster Care Transition Specialist", searchQuery: "foster care transition specialist housing", description: "Specialists who help youth transition out of foster care" }, { label: "Housing Case Manager", searchQuery: "housing case manager youth", description: "Case managers who help youth find housing" }]} />
-      <RelatedGuides accentColor={HUB_COLOR} guides={[{ title: "Foster Care Hub", description: "Comprehensive foster care resources.", href: "/foster-care" }, { title: "Foster Care: Aging Out & Transition", description: "Full guide to transitioning out of foster care.", href: "/foster-care/transition" }, { title: "Section 8 & HUD Housing", description: "Rental assistance programs.", href: "/housing/section-8" }, { title: "Funding: Federal Benefits", description: "SSI and Medicaid for youth with disabilities.", href: "/funding/federal" }, { title: "Playbook: Transition (18–21)", description: "Age-by-age transition planning guide.", href: "/playbooks/transition" }]} />
+      </section>
+
     </HubLayout>
   );
 }

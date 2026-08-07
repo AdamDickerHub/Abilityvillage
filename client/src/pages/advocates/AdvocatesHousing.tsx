@@ -1,6 +1,5 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
-import GuideActions from "@/components/GuideActions";
-import { Home, Scale, GraduationCap, Briefcase, Building, Globe, FileText, CheckCircle } from "lucide-react";
+import { Home, Scale, GraduationCap, Briefcase, Building, Globe, FileText, CheckCircle, ExternalLink, ChevronRight, Phone, Shield } from "lucide-react";
 
 const ADV_NAV: HubNavItem[] = [
   { label: "Advocates & Legal Hub", href: "/advocates", icon: Home },
@@ -16,58 +15,101 @@ const BG = "oklch(0.97 0.02 260)";
 
 export default function AdvocatesHousing() {
   return (
-    <HubLayout hubTitle="Housing Rights" hubTagline="Fair Housing Act protections, accessible housing requirements, and how to fight housing discrimination" hubColor={COLOR} hubBg={BG} hubIcon={Building} navItems={ADV_NAV} rootLabel="Advocates & Legal Hub" rootHref="/advocates">
-      <div className="prose prose-gray max-w-none mb-8">
-        <p className="text-gray-700 text-lg leading-relaxed">The Fair Housing Act (FHA) prohibits housing discrimination based on disability. The ADA and Section 504 provide additional protections. Together, these laws ensure that people with disabilities have equal access to housing and the right to reasonable accommodations and modifications.</p>
-      </div>
+    <HubLayout hubTitle="Housing Rights & Advocacy" hubTagline="Fair housing rights, reasonable accommodations, filing complaints, and finding housing advocates" hubColor={COLOR} hubBg={BG} hubIcon={Building} navItems={ADV_NAV} rootLabel="Advocates & Legal Hub" rootHref="/advocates">
 
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Fair Housing Act Protections</h2>
-        <div className="space-y-3">
-          {[
-            { prot: "Prohibition on Discrimination", desc: "Landlords, sellers, and real estate agents cannot refuse to sell, rent, or negotiate housing because of disability. They cannot set different terms or conditions, provide different services, or falsely deny that housing is available." },
-            { prot: "Reasonable Accommodations", desc: "Landlords must make reasonable accommodations in rules, policies, practices, or services when necessary to give a person with a disability equal opportunity to use and enjoy housing. Examples: reserved parking, permission for service animal, accessible unit transfer." },
-            { prot: "Reasonable Modifications", desc: "Tenants with disabilities have the right to make reasonable modifications to their unit at their own expense. Landlords must permit modifications but can require restoration at move-out." },
-            { prot: "Accessible Design Requirements", desc: "New multifamily housing with 4+ units built after March 1991 must meet accessibility design requirements: accessible common areas, accessible entrances, and adaptable units." },
-            { prot: "Service and Assistance Animals", desc: "Landlords must allow service animals and emotional support animals as a reasonable accommodation. They cannot charge pet deposits or fees for service animals." },
-          ].map(p => (
-            <div key={p.prot} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-              <h4 className="font-semibold text-gray-900 mb-1">{p.prot}</h4>
-              <p className="text-sm text-gray-600">{p.desc}</p>
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Fair Housing Rights</h2>
+        <p className="text-gray-600 mb-5">Federal law prohibits disability discrimination in housing.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Fair Housing Act" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Fair Housing Act</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Prohibits discrimination based on disability in the sale, rental, and financing of housing. Applies to most housing with 4+ units, single-family homes sold or rented through a broker, and housing with federal assistance.</p>
             </div>
-          ))}
+            <div key="Reasonable Accommodations" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Reasonable Accommodations</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Changes in rules, policies, practices, or services that allow a person with a disability to have equal opportunity to use and enjoy housing. Examples: allowing a service animal, reserved accessible parking, first-floor unit.</p>
+            </div>
+            <div key="Reasonable Modifications" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Reasonable Modifications</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Physical changes to the unit or common areas. Tenants typically pay for modifications in private housing. In federally funded housing, the landlord pays.</p>
+            </div>
+            <div key="Design and Construction Requirements" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Design and Construction Requirements</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">New multifamily housing (4+ units) built after 1991 must meet Fair Housing Act accessibility requirements including accessible entrances, wider doorways, and accessible common areas.</p>
+            </div>
+            <div key="Section 504 in Federally Funded Housing" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Section 504 in Federally Funded Housing</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">In housing receiving federal funding, landlords must make reasonable accommodations at their own expense and provide accessible units to people with disabilities.</p>
+            </div>
+            <div key="ADA in Public Housing" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">ADA in Public Housing</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Public housing authorities must comply with the ADA and make their programs accessible to people with disabilities.</p>
+            </div>
         </div>
       </section>
 
-      <section className="mb-8">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>How to File a Housing Discrimination Complaint</h2>
-        <div className="space-y-3">
-          {[
-            { step: "1", title: "Document the discrimination", desc: "Keep records of all communications, denials, and incidents. Note dates, times, names, and what was said. Save emails and letters." },
-            { step: "2", title: "File with HUD within 1 year", desc: "File a complaint with the US Department of Housing and Urban Development (HUD) within 1 year of the discriminatory act. File at hud.gov/program_offices/fair_housing_equal_opp or call 1-800-669-9777." },
-            { step: "3", title: "File with your state agency", desc: "Many states have their own fair housing agencies with shorter deadlines. Filing with the state agency may be faster." },
-            { step: "4", title: "Contact a fair housing organization", desc: "Local fair housing organizations provide free assistance with complaints, testing (to document discrimination), and legal referrals." },
-          ].map(s => (
-            <div key={s.step} className="flex gap-4 rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-              <div className="flex h-8 w-8 items-center justify-center rounded-full text-white font-bold text-sm shrink-0" style={{ backgroundColor: COLOR }}>{s.step}</div>
-              <div><h4 className="font-semibold text-gray-900 mb-1">{s.title}</h4><p className="text-sm text-gray-600">{s.desc}</p></div>
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Filing a Fair Housing Complaint</h2>
+        <p className="text-gray-600 mb-5">How to assert your housing rights.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="File with HUD" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">File with HUD</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">File a complaint with the Department of Housing and Urban Development (HUD) within one year of the discriminatory act. hud.gov/program_offices/fair_housing_equal_opp/online-complaint | 1-800-669-9777</p>
             </div>
-          ))}
+            <div key="File with Your State Agency" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">File with Your State Agency</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Many states have their own fair housing agencies. File with both HUD and your state agency for maximum protection.</p>
+            </div>
+            <div key="File with a Local Fair Housing Organization" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">File with a Local Fair Housing Organization</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Many cities have local fair housing organizations that can investigate complaints and provide legal assistance.</p>
+            </div>
+            <div key="File a Lawsuit" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">File a Lawsuit</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">You can file a lawsuit in federal or state court within 2 years of the discriminatory act. Consider consulting an attorney.</p>
+            </div>
+            <div key="Document Everything" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Document Everything</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Keep records of all communications with your landlord, including requests for accommodations, responses, and any incidents of discrimination.</p>
+            </div>
+            <div key="HUD Enforcement" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">HUD Enforcement</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">HUD can investigate, mediate, and refer cases to the DOJ for litigation. HUD can also award damages and civil penalties.</p>
+            </div>
         </div>
       </section>
 
-      <GuideActions
-        guideId="advocates-housing-rights"
-        guideTitle="Housing Rights Guide"
-        guideHref="/advocates/housing"
-        hubName="Advocates & Legal Hub"
-        accentColor={COLOR}
-        relatedProfessionals={[
-          { label: "Fair Housing Specialist", searchQuery: "fair housing specialist disability", description: "Specialists who help people with disabilities assert fair housing rights" },
-          { label: "Housing Discrimination Attorney", searchQuery: "housing discrimination attorney disability", description: "Attorneys specializing in housing discrimination cases" },
-          { label: "Independent Living Specialist", searchQuery: "independent living specialist", description: "Specialists who help people with disabilities live independently" },
-        ]}
-      />
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Finding Housing Advocacy Help</h2>
+        <p className="text-gray-600 mb-5">Organizations that can help you assert your housing rights.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="HUD Fair Housing" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">HUD Fair Housing</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">hud.gov/fairhousing | 1-800-669-9777 — File complaints, find local fair housing organizations.</p>
+            </div>
+            <div key="National Fair Housing Alliance" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">National Fair Housing Alliance</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">nationalfairhousing.org — Network of fair housing organizations across the US.</p>
+            </div>
+            <div key="State Protection & Advocacy Organizations" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">State Protection & Advocacy Organizations</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Free legal help for disability discrimination in housing. Find yours at ndrn.org.</p>
+            </div>
+            <div key="Legal Aid Organizations" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Legal Aid Organizations</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Many legal aid organizations handle housing discrimination cases. Find yours at lawhelp.org.</p>
+            </div>
+            <div key="Independent Living Centers" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Independent Living Centers</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Provide housing assistance and advocacy for people with disabilities. Find yours at ilru.org.</p>
+            </div>
+            <div key="Disability Rights Advocates" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Disability Rights Advocates</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">dralegal.org — Nonprofit law firm litigating disability rights cases including housing.</p>
+            </div>
+        </div>
+      </section>
+
     </HubLayout>
   );
 }

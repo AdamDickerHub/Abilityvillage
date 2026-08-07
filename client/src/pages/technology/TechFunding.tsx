@@ -1,6 +1,5 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
-import GuideActions from "@/components/GuideActions";
-import { Home, MessageSquare, Ear, Eye, Accessibility, Home as HomeIcon, Smartphone, DollarSign, GraduationCap, CheckCircle, ExternalLink } from "lucide-react";
+import { Home, MessageSquare, Ear, Eye, Accessibility, Smartphone, DollarSign, GraduationCap, CheckCircle, ExternalLink, ChevronRight, Home as HomeIcon } from "lucide-react";
 
 const TECH_NAV: HubNavItem[] = [
   { label: "Assistive Technology Hub", href: "/technology", icon: Home },
@@ -13,54 +12,102 @@ const TECH_NAV: HubNavItem[] = [
   { label: "Funding AT", href: "/technology/funding", icon: DollarSign },
   { label: "AT in Schools", href: "/technology/schools", icon: GraduationCap },
 ];
-const COLOR = "oklch(0.50 0.14 192)";
+const COLOR = "oklch(0.48 0.12 192)";
 const BG = "oklch(0.97 0.02 192)";
 
 export default function TechFunding() {
   return (
-    <HubLayout hubTitle="Funding Assistive Technology" hubTagline="How to pay for AT: Medicaid, Medicare, insurance, school funding, grants, and state programs" hubColor={COLOR} hubBg={BG} hubIcon={DollarSign} navItems={TECH_NAV} rootLabel="Assistive Technology Hub" rootHref="/technology">
-      <div className="rounded-2xl border border-teal-100 bg-teal-50 p-5 mb-8">
-        <p className="text-teal-800 text-sm leading-relaxed"><strong>AT doesn't have to be out of pocket.</strong> Multiple funding sources are available — often stacked together. The key is knowing which programs apply to your situation and applying to all of them simultaneously.</p>
-      </div>
+    <HubLayout hubTitle="Funding Assistive Technology" hubTagline="How to pay for AT devices and services — Medicaid, insurance, vocational rehabilitation, and grants" hubColor={COLOR} hubBg={BG} hubIcon={DollarSign} navItems={TECH_NAV} rootLabel="Assistive Technology Hub" rootHref="/technology">
 
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Funding Sources</h2>
-        <div className="space-y-4">
-          {[
-            { source: "Medicaid", region: "🇺🇸 USA", desc: "Medicaid covers a wide range of AT including wheelchairs, AAC devices, hearing aids (for children), and home modifications. Coverage varies by state. Medicaid waivers often cover additional AT not covered by standard Medicaid.", link: "medicaid.gov" },
-            { source: "Medicare", region: "🇺🇸 USA", desc: "Medicare Part B covers durable medical equipment (DME) including wheelchairs, walkers, and hospital beds. Medicare covers cochlear implants and some other AT with prior authorization. Does not cover hearing aids.", link: "medicare.gov" },
-            { source: "Private Insurance", region: "🇺🇸 USA", desc: "Most private insurance covers medically necessary AT with a prescription and letter of medical necessity. AAC devices are often covered. Appeal denials — they are frequently overturned.", link: "" },
-            { source: "IDEA (School Funding)", region: "🇺🇸 USA (Schools)", desc: "Schools must provide AT as part of a student's IEP if it's needed for the student to access their education. This is free to families. The AT belongs to the school but must be available to the student.", link: "sites.ed.gov/idea" },
-            { source: "Vocational Rehabilitation (VR)", region: "🇺🇸 USA", desc: "State VR agencies fund AT for adults with disabilities who are working or preparing to work. Can fund computers, software, AAC devices, and other work-related AT.", link: "rsa.ed.gov" },
-            { source: "State AT Programs", region: "🇺🇸 USA", desc: "Every state has an AT program (funded by the AT Act) that provides demonstrations, loans, and reutilization of AT. Many also provide low-interest loans for AT purchases.", link: "ataporg.org" },
-            { source: "NDIS", region: "🇦🇺 Australia", desc: "The NDIS funds AT for eligible Australians with disabilities. AT is categorized by level of complexity. Higher complexity AT requires an AT assessor.", link: "ndis.gov.au" },
-            { source: "NHS (UK)", region: "🇬🇧 UK", desc: "The NHS provides some AT free of charge, including hearing aids, wheelchairs, and communication aids. Access through your GP or specialist.", link: "nhs.uk" },
-            { source: "Nonprofit Grants", region: "🌍 International", desc: "Many nonprofits provide AT grants: United Cerebral Palsy, Muscular Dystrophy Association, Autism Speaks, and condition-specific organizations. Search for grants specific to your condition.", link: "" },
-          ].map(s => (
-            <div key={s.source} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-              <div className="flex items-start justify-between gap-3 mb-1">
-                <h4 className="font-bold text-gray-900">{s.source}</h4>
-                <span className="text-xs font-semibold px-2 py-1 rounded-full shrink-0" style={{ backgroundColor: BG, color: COLOR }}>{s.region}</span>
-              </div>
-              <p className="text-sm text-gray-600 mb-1">{s.desc}</p>
-              {s.link && <a href={`https://${s.link}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs font-semibold hover:underline" style={{ color: COLOR }}><ExternalLink className="h-3 w-3" />{s.link}</a>}
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Medicaid and Insurance Funding</h2>
+        <p className="text-gray-600 mb-5">Government programs that fund assistive technology.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Medicaid HCBS Waivers" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Medicaid HCBS Waivers</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Many states' Medicaid waivers cover AT as a service. Contact your state's Medicaid office or DD agency. Documentation of medical necessity from a qualified professional is required.</p>
             </div>
-          ))}
+            <div key="Medicaid State Plan" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Medicaid State Plan</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Some AT is covered under the Medicaid state plan as durable medical equipment (DME). Coverage varies by state and device type.</p>
+            </div>
+            <div key="Medicare Part B" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Medicare Part B</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Covers durable medical equipment including power wheelchairs, communication devices, and hearing devices. Requires a physician's order and documentation of medical necessity.</p>
+            </div>
+            <div key="Private Insurance" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Private Insurance</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Coverage varies widely. Many plans cover DME with prior authorization. Always get a letter of medical necessity from your doctor or therapist. Appeal denials.</p>
+            </div>
+            <div key="Children's Health Insurance Program (CHIP)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Children's Health Insurance Program (CHIP)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Covers AT for children in families that earn too much for Medicaid but can't afford private insurance.</p>
+            </div>
+            <div key="School Districts (IDEA)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">School Districts (IDEA)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">School districts must provide AT as part of a student's IEP if needed for the student to benefit from special education. The AT belongs to the school district.</p>
+            </div>
         </div>
       </section>
 
-      <GuideActions
-        guideId="technology-funding"
-        guideTitle="Funding Assistive Technology"
-        guideHref="/technology/funding"
-        hubName="Assistive Technology Hub"
-        accentColor={COLOR}
-        relatedProfessionals={[
-          { label: "Assistive Technology Specialist", searchQuery: "assistive technology specialist", description: "AT specialists who evaluate needs and help navigate funding" },
-          { label: "Medicaid Waiver Specialist", searchQuery: "Medicaid waiver specialist AT", description: "Specialists who help access Medicaid funding for AT" },
-          { label: "Vocational Rehabilitation Counselor", searchQuery: "vocational rehabilitation counselor AT", description: "VR counselors who fund work-related AT" },
-        ]}
-      />
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Vocational Rehabilitation and Other Programs</h2>
+        <p className="text-gray-600 mb-5">Additional funding sources for AT.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Vocational Rehabilitation (VR)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Vocational Rehabilitation (VR)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">State VR programs can fund AT needed for employment or education. Contact your state's VR agency and request an AT evaluation.</p>
+            </div>
+            <div key="State AT Programs" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">State AT Programs</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Every state has an AT program funded by the Assistive Technology Act. Services include AT demonstrations, device loans, and funding assistance. Find yours at ataporg.org.</p>
+            </div>
+            <div key="AT Lending Libraries" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">AT Lending Libraries</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Many state AT programs have lending libraries where you can borrow devices for free before purchasing. Great for trying before buying.</p>
+            </div>
+            <div key="Device Reuse Programs" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Device Reuse Programs</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Many state AT programs have device reuse programs where refurbished AT is available at low or no cost.</p>
+            </div>
+            <div key="Veterans Affairs (VA)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Veterans Affairs (VA)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">The VA provides AT to eligible veterans through the Prosthetics and Sensory Aids Service. va.gov/health-care/about-va-health-benefits/prosthetics</p>
+            </div>
+        </div>
+      </section>
+
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Grants and Nonprofit Funding</h2>
+        <p className="text-gray-600 mb-5">Grants and charitable programs for AT.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="United Cerebral Palsy (UCP)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">United Cerebral Palsy (UCP)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">ucp.org — Many local UCP affiliates provide AT grants and equipment loans.</p>
+            </div>
+            <div key="Easter Seals" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Easter Seals</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">easterseals.com — AT equipment and funding assistance programs.</p>
+            </div>
+            <div key="Muscular Dystrophy Association (MDA)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Muscular Dystrophy Association (MDA)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">mda.org — Equipment assistance program for people with neuromuscular diseases.</p>
+            </div>
+            <div key="Communication First" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Communication First</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">communicationfirst.org — Advocacy and some funding assistance for AAC users.</p>
+            </div>
+            <div key="Challenged Athletes Foundation" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Challenged Athletes Foundation</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">challengedathletes.org — Grants for adaptive sports equipment.</p>
+            </div>
+            <div key="Disability:IN" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Disability:IN</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">disabilityin.org — Corporate disability inclusion resources including AT funding information.</p>
+            </div>
+        </div>
+      </section>
+
     </HubLayout>
   );
 }

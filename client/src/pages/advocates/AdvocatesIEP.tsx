@@ -1,6 +1,5 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
-import GuideActions from "@/components/GuideActions";
-import { Home, Scale, GraduationCap, Briefcase, Building, Globe, FileText, Users, CheckCircle, ChevronRight } from "lucide-react";
+import { Home, Scale, GraduationCap, Briefcase, Building, Globe, FileText, CheckCircle, ExternalLink, ChevronRight, Phone, Shield } from "lucide-react";
 
 const ADV_NAV: HubNavItem[] = [
   { label: "Advocates & Legal Hub", href: "/advocates", icon: Home },
@@ -16,76 +15,101 @@ const BG = "oklch(0.97 0.02 260)";
 
 export default function AdvocatesIEP() {
   return (
-    <HubLayout hubTitle="IEP Advocacy" hubTagline="How to advocate effectively at IEP meetings, dispute resolution, and getting the services your child needs" hubColor={COLOR} hubBg={BG} hubIcon={GraduationCap} navItems={ADV_NAV} rootLabel="Advocates & Legal Hub" rootHref="/advocates">
-      <div className="rounded-2xl border border-blue-100 bg-blue-50 p-5 mb-8">
-        <p className="text-blue-800 text-sm leading-relaxed"><strong>You are your child's most important advocate.</strong> Parents are equal members of the IEP team with the same rights as school professionals. Knowing your rights and how to use them is the most powerful tool you have.</p>
-      </div>
+    <HubLayout hubTitle="IEP Advocacy Guide" hubTagline="How to advocate effectively at IEP meetings, what to look for in an IEP, and when to escalate" hubColor={COLOR} hubBg={BG} hubIcon={GraduationCap} navItems={ADV_NAV} rootLabel="Advocates & Legal Hub" rootHref="/advocates">
 
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Before the IEP Meeting</h2>
-        <div className="space-y-3">
-          {[
-            { tip: "Request the draft IEP in advance", desc: "You have the right to receive the draft IEP before the meeting so you can review it, prepare questions, and bring your own data. Request it in writing at least 5 days before the meeting." },
-            { tip: "Gather your own data", desc: "Collect samples of your child's work, therapist reports, teacher feedback, and any independent evaluations. Your data is as valid as the school's data." },
-            { tip: "Prepare your concerns in writing", desc: "Write down your concerns and priorities before the meeting. This ensures they are addressed and creates a record." },
-            { tip: "Bring a support person", desc: "You can bring anyone to an IEP meeting — a friend, advocate, or attorney. Notify the school in advance." },
-            { tip: "Review previous IEP and progress reports", desc: "Compare current goals to previous goals. Is your child making progress? Are goals appropriately ambitious?" },
-          ].map(t => (
-            <div key={t.tip} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-              <h4 className="font-semibold text-gray-900 mb-1">{t.tip}</h4>
-              <p className="text-sm text-gray-600">{t.desc}</p>
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Understanding the IEP</h2>
+        <p className="text-gray-600 mb-5">The IEP is a legally binding document — understanding it is the foundation of effective advocacy.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="What Must Be in an IEP" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">What Must Be in an IEP</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Present levels of performance, measurable annual goals, special education services, related services (speech, OT, PT), accommodations, participation in general education, transition planning (age 16+), and how progress will be measured.</p>
             </div>
-          ))}
+            <div key="Measurable Annual Goals" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Measurable Annual Goals</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Goals must be specific, measurable, and achievable within a year. Vague goals like 'will improve reading' are not acceptable. Good goals specify the skill, the level of performance, and the measurement method.</p>
+            </div>
+            <div key="Related Services" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Related Services</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Speech-language therapy, occupational therapy, physical therapy, counseling, transportation, and other services must be listed in the IEP if needed for the child to benefit from special education.</p>
+            </div>
+            <div key="Least Restrictive Environment (LRE)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Least Restrictive Environment (LRE)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Children with disabilities must be educated with non-disabled peers to the maximum extent appropriate. Removal from general education must be justified.</p>
+            </div>
+            <div key="Extended School Year (ESY)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Extended School Year (ESY)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">If a child regresses significantly over the summer, they may be entitled to ESY services. This must be determined individually — schools cannot have blanket ESY policies.</p>
+            </div>
+            <div key="Transition Planning" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Transition Planning</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Starting at age 16 (or earlier in many states), the IEP must include transition goals and services to help the student move to post-secondary education, employment, and independent living.</p>
+            </div>
         </div>
       </section>
 
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>During the IEP Meeting</h2>
-        <div className="space-y-3">
-          {[
-            { tip: "You can record the meeting", desc: "In most states, parents can record IEP meetings. Check your state's laws and notify the school in advance. Recording creates an accurate record." },
-            { tip: "Don't sign anything you disagree with", desc: "You never have to sign an IEP you disagree with. You can sign to indicate attendance without agreeing to the IEP. Take time to review before signing." },
-            { tip: "Ask for clarification", desc: "Ask what any jargon means. Ask how goals will be measured. Ask who will provide each service and how often." },
-            { tip: "Speak up about your child's strengths", desc: "IEPs should be built on strengths, not just deficits. Share what your child can do and what motivates them." },
-            { tip: "Request specific services", desc: "If you believe your child needs a service (e.g., 30 minutes of speech therapy per week), ask for it specifically. The school must consider your request." },
-          ].map(t => (
-            <div key={t.tip} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-              <h4 className="font-semibold text-gray-900 mb-1">{t.tip}</h4>
-              <p className="text-sm text-gray-600">{t.desc}</p>
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Effective IEP Advocacy</h2>
+        <p className="text-gray-600 mb-5">How to be an effective advocate at IEP meetings.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Prepare Before the Meeting" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Prepare Before the Meeting</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Review the current IEP, gather data on your child's progress, write down your concerns and goals, and prepare questions. Bring a support person if helpful.</p>
             </div>
-          ))}
+            <div key="Request All Evaluations in Advance" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Request All Evaluations in Advance</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">You have the right to receive all evaluation reports before the meeting. Request them at least 5 days in advance.</p>
+            </div>
+            <div key="Take Notes and Record (Check State Law)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Take Notes and Record (Check State Law)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Take detailed notes during the meeting. In many states, you can record IEP meetings — check your state's law.</p>
+            </div>
+            <div key="Don't Sign Under Pressure" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Don't Sign Under Pressure</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">You are not required to sign the IEP at the meeting. You can take it home to review. Once you sign, it becomes effective.</p>
+            </div>
+            <div key="Write a Parent Concerns Letter" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Write a Parent Concerns Letter</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Before the meeting, send a written letter stating your concerns. This becomes part of the official record.</p>
+            </div>
+            <div key="Bring an Advocate" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Bring an Advocate</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">You have the right to bring a disability advocate, special education advocate, or attorney to IEP meetings. Many advocacy organizations provide free advocates.</p>
+            </div>
         </div>
       </section>
 
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Dispute Resolution Options</h2>
-        <div className="grid sm:grid-cols-2 gap-4">
-          {[
-            { method: "Prior Written Notice (PWN)", desc: "Schools must provide written notice before changing or refusing to change your child's IEP. If you disagree, respond in writing within 10 days." },
-            { method: "Mediation", desc: "A neutral mediator helps parents and school reach agreement. Free, voluntary, and confidential. Less adversarial than due process." },
-            { method: "State Complaint", desc: "File a complaint with your state education agency if the school violates IDEA. The state must investigate within 60 days. Free." },
-            { method: "Due Process Hearing", desc: "A formal legal proceeding before an impartial hearing officer. You can be represented by an attorney. The most powerful but most adversarial option." },
-          ].map(m => (
-            <div key={m.method} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-              <h4 className="font-semibold text-gray-900 mb-1">{m.method}</h4>
-              <p className="text-sm text-gray-600">{m.desc}</p>
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>When to Escalate</h2>
+        <p className="text-gray-600 mb-5">What to do when the school isn't providing appropriate services.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Request a Meeting" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Request a Meeting</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">If you have concerns about the IEP, request a meeting in writing. The school must respond.</p>
             </div>
-          ))}
+            <div key="File a State Complaint" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">File a State Complaint</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">File a complaint with your state education agency if the school is violating IDEA. The state must investigate within 60 days.</p>
+            </div>
+            <div key="Request Mediation" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Request Mediation</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Free, informal process to resolve disputes. A neutral mediator helps both parties reach an agreement. Not binding.</p>
+            </div>
+            <div key="Request a Due Process Hearing" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Request a Due Process Hearing</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Formal legal proceeding before an impartial hearing officer. Can result in binding orders. Consider consulting an attorney first.</p>
+            </div>
+            <div key="Contact Your State's Protection & Advocacy Organization" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Contact Your State's Protection & Advocacy Organization</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Free legal help for disability-related issues including IEP disputes. Find yours at ndrn.org.</p>
+            </div>
+            <div key="Contact the Office of Special Education Programs (OSEP)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Contact the Office of Special Education Programs (OSEP)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Federal oversight of IDEA. File a complaint if your state is not enforcing IDEA. ed.gov/about/offices/list/osers/osep</p>
+            </div>
         </div>
       </section>
 
-      <GuideActions
-        guideId="advocates-iep"
-        guideTitle="IEP Advocacy Guide"
-        guideHref="/advocates/iep"
-        hubName="Advocates & Legal Hub"
-        accentColor={COLOR}
-        relatedProfessionals={[
-          { label: "Special Education Advocate", searchQuery: "special education advocate IEP", description: "Advocates who help parents navigate IEP meetings" },
-          { label: "Special Education Attorney", searchQuery: "special education attorney IDEA", description: "Attorneys specializing in special education law and due process" },
-          { label: "Educational Consultant", searchQuery: "educational consultant special needs", description: "Consultants who help families find appropriate educational placements" },
-        ]}
-      />
     </HubLayout>
   );
 }

@@ -1,8 +1,5 @@
-import { Link } from "wouter";
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
-import GuideActions from "@/components/GuideActions";
-import RelatedGuides from "@/components/RelatedGuides";
-import { DollarSign, MapPin, Globe, Building2, Gift, PiggyBank, BookOpen, ChevronRight, ExternalLink } from "lucide-react";
+import { DollarSign, MapPin, Building2, PiggyBank, Gift, Globe, BookOpen, CheckCircle, ExternalLink, ChevronRight } from "lucide-react";
 
 const FUNDING_NAV: HubNavItem[] = [
   { label: "Funding Hub", href: "/funding", icon: DollarSign },
@@ -15,59 +12,106 @@ const FUNDING_NAV: HubNavItem[] = [
   { label: "UK & Europe", href: "/funding/uk-europe", icon: BookOpen },
   { label: "International", href: "/funding/international", icon: Globe },
 ];
-const HUB_COLOR = "oklch(0.55 0.15 140)";
-const HUB_BG = "oklch(0.97 0.02 140)";
-
-const COUNTRIES = [
-  { flag: "🇦🇺", country: "Australia", programs: ["NDIS (National Disability Insurance Scheme) — individualized funding plans averaging $50,000–$100,000+/year for eligible participants", "Carer Payment — $1,096.70/fortnight for carers who can't work full-time", "Carer Allowance — $153.50/fortnight supplementary payment", "Disability Support Pension — up to $1,096.70/fortnight", "JobAccess — workplace modifications and employment support", "DVA (Department of Veterans' Affairs) — comprehensive veteran disability benefits"], contact: "ndis.gov.au" },
-  { flag: "🇮🇱", country: "Israel", programs: ["Disability Pension (Kitzba Nechut) — monthly payment based on disability percentage", "Long-Term Care Insurance (Bituach Sichui) — home care services for those needing assistance", "Rehabilitation Basket (Sal Shikum) — vocational rehabilitation, education, housing support", "Mobility Allowance — for people with mobility impairments", "Beit Halochem — rehabilitation services for disabled veterans", "Ministry of Social Equality — community services and grants for people with disabilities"], contact: "btl.gov.il" },
-  { flag: "🇳🇿", country: "New Zealand", programs: ["Supported Living Payment — up to $422.48/week for people unable to work due to disability", "Disability Allowance — up to $75.52/week for ongoing disability-related costs", "Child Disability Allowance — $52.08/week for children with serious disabilities", "Carer Support — subsidized respite care for carers", "Enabling Good Lives — self-directed disability support funding", "ACC (Accident Compensation Corporation) — comprehensive coverage for injury-related disabilities"], contact: "workandincome.govt.nz" },
-  { flag: "🇿🇦", country: "South Africa", programs: ["Disability Grant — R2,090/month (2024) for people with disabilities", "Care Dependency Grant — R2,090/month for parents of children with severe disabilities", "Foster Child Grant — R1,120/month for foster children", "SASSA (South African Social Security Agency) — administers all grants", "UIF (Unemployment Insurance Fund) — illness benefits", "NSFAS bursaries for students with disabilities"], contact: "sassa.gov.za" },
-  { flag: "🇧🇷", country: "Brazil", programs: ["BPC (Benefício de Prestação Continuada) — R$1,412/month for people with disabilities with low income", "INSS Disability Pension — for workers who become disabled", "Passe Livre — free public transportation for people with disabilities", "Minha Casa Minha Vida — priority housing for people with disabilities", "APAE services — nationwide network of special education and rehabilitation"], contact: "gov.br/inss" },
-  { flag: "🇲🇽", country: "Mexico", programs: ["Pensión para el Bienestar de las Personas con Discapacidad — 3,000 pesos/month for ages 0-29 with disabilities", "IMSS disability pension — for insured workers", "ISSSTE disability benefits — for government employees", "DIF (National System for Integral Family Development) — social services", "CONADIS — national disability council programs and services"], contact: "gob.mx/sipinna" },
-  { flag: "🇨🇷", country: "Costa Rica", programs: ["CNREE (National Council for Persons with Disabilities) — services and advocacy", "CCSS disability pension — for insured workers", "FODESAF — social development fund for vulnerable populations", "Bono de Vivienda — housing subsidy (priority for people with disabilities)", "CENARE (National Rehabilitation Center) — rehabilitation services", "IMAS — social assistance for low-income families with disabilities"], contact: "cnree.go.cr" },
-  { flag: "🇯🇲", country: "Jamaica", programs: ["Jamaica Council for Persons with Disabilities (JCPD) — services and advocacy", "PATH (Programme of Advancement Through Health and Education) — conditional cash transfers", "NIS disability benefits — for insured workers", "HEART/NSTA Trust — vocational training for people with disabilities", "Jamaica Association for the Deaf — services for deaf community"], contact: "jcpd.gov.jm" },
-  { flag: "🇳🇬", country: "Nigeria", programs: ["National Commission for Persons with Disabilities (NCPD) — advocacy and services", "Social Investment Programme — conditional cash transfers", "NECO/WAEC exam accommodations for students with disabilities", "State-level disability support programs (Lagos, Abuja)", "CBM (Christian Blind Mission) — rehabilitation services"], contact: "ncpd.gov.ng" },
-  { flag: "🇰🇪", country: "Kenya", programs: ["National Council for Persons with Disabilities (NCPWD) — disability card, assistive devices, cash transfers", "Inua Jamii — cash transfer program for vulnerable groups", "NHIF disability coverage", "Vocational Rehabilitation Fund — training and employment support", "Kenya Society for the Blind — services for visually impaired"], contact: "ncpwd.go.ke" },
-];
+const HUB_COLOR = "oklch(0.55 0.15 10)";
+const HUB_BG = "oklch(0.98 0.02 10)";
 
 export default function FundingInternational() {
   return (
-    <HubLayout hubTitle="International Disability Funding" hubTagline="Australia NDIS, Israel, New Zealand, Africa, Latin America, and global resources" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Globe} navItems={FUNDING_NAV} rootLabel="Funding Hub" rootHref="/funding">
-      <div className="prose prose-gray max-w-none mb-8">
-        <p className="text-gray-700 text-lg leading-relaxed">Disability funding systems vary enormously around the world — from Australia's comprehensive NDIS to Brazil's BPC cash transfer program. This guide covers the key disability funding programs in countries across all regions served by AbilityHub.</p>
-      </div>
+    <HubLayout hubTitle="International Disability Funding" hubTagline="Disability benefits and funding programs in Australia, New Zealand, Japan, and other countries worldwide" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Globe} navItems={FUNDING_NAV} rootLabel="Funding Hub" rootHref="/funding">
 
-      <div className="grid sm:grid-cols-2 gap-5 mb-10">
-        {COUNTRIES.map(c => (
-          <div key={c.country} className="rounded-xl border border-gray-100 bg-white p-5 shadow-sm">
-            <div className="flex items-center justify-between mb-3">
-              <h3 className="font-bold text-gray-900 text-lg">{c.flag} {c.country}</h3>
-              <a href={`https://${c.contact}`} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold flex items-center gap-1" style={{ color: HUB_COLOR }}>{c.contact} <ExternalLink className="h-3 w-3" /></a>
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>🇦🇺 Australia</h2>
+        <p className="text-gray-600 mb-5">Australia's comprehensive disability support system.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="NDIS — National Disability Insurance Scheme" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">NDIS — National Disability Insurance Scheme</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Australia's landmark disability support system. Provides individualized funding for supports and services for Australians with significant disabilities. Average plan: ~$55,000/year. ndis.gov.au</p>
             </div>
-            <ul className="space-y-1.5">
-              {c.programs.map(p => (
-                <li key={p} className="text-xs text-gray-600 flex items-start gap-1.5">
-                  <ChevronRight className="h-3 w-3 shrink-0 mt-0.5" style={{ color: HUB_COLOR }} />
-                  {p}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
+            <div key="NDIS Eligibility" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">NDIS Eligibility</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Must be under 65, an Australian citizen or permanent resident, and have a permanent and significant disability. Apply through the NDIS.</p>
+            </div>
+            <div key="NDIS Plan Categories" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">NDIS Plan Categories</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Core Supports (daily activities), Capital Supports (equipment and home modifications), Capacity Building Supports (skills and independence). Plans are reviewed annually.</p>
+            </div>
+            <div key="Disability Support Pension (DSP)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Disability Support Pension (DSP)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Income support for Australians with permanent disability who cannot work. Up to $1,116/fortnight (2024) for a single person. Apply through Centrelink.</p>
+            </div>
+            <div key="Carer Payment and Carer Allowance" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Carer Payment and Carer Allowance</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Income support and supplement for people who provide constant care to someone with a disability. Apply through Centrelink.</p>
+            </div>
+            <div key="State Disability Services" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">State Disability Services</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Each state and territory has disability services for people not yet on the NDIS or not eligible. Contact your state's disability services department.</p>
+            </div>
+        </div>
+      </section>
 
-      <div className="rounded-2xl p-6 mb-8" style={{ backgroundColor: HUB_BG }}>
-        <h3 className="text-lg font-bold text-gray-900 mb-3">UN CRPD — Your International Rights</h3>
-        <p className="text-sm text-gray-600 mb-3">The UN Convention on the Rights of Persons with Disabilities (CRPD) has been ratified by 185 countries. It establishes the right to social protection, adequate standard of living, and independent living for people with disabilities. If your country has ratified the CRPD, you have internationally recognized rights to disability support.</p>
-        <a href="https://www.un.org/development/desa/disabilities/convention-on-the-rights-of-persons-with-disabilities.html" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm font-semibold" style={{ color: HUB_COLOR }}>
-          View CRPD ratification status <ExternalLink className="h-3.5 w-3.5" />
-        </a>
-      </div>
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>🇳🇿 New Zealand & 🇯🇵 Japan</h2>
+        <p className="text-gray-600 mb-5">Disability funding in New Zealand and Japan.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="NZ Supported Living Payment" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">NZ Supported Living Payment</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Income support for New Zealanders with a health condition or disability that limits their ability to work. Up to NZD $422/week. Apply through Work and Income.</p>
+            </div>
+            <div key="NZ Disability Allowance" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">NZ Disability Allowance</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Weekly payment for ongoing disability-related costs. Up to NZD $76.28/week. Apply through Work and Income.</p>
+            </div>
+            <div key="NZ Carer Support" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">NZ Carer Support</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Respite care funding for family caregivers. Funded by the Ministry of Health. Apply through your local DHB.</p>
+            </div>
+            <div key="Japan Disability Welfare Services" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Japan Disability Welfare Services</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Comprehensive system of disability welfare services funded by national and local governments. Includes personal care, day services, supported employment, and residential services.</p>
+            </div>
+            <div key="Japan Disability Basic Pension" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Japan Disability Basic Pension</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Monthly pension for people with disabilities. Grade 1 (most severe): ¥99,712/month. Grade 2: ¥79,473/month (2024). Apply through your local municipal office.</p>
+            </div>
+            <div key="Japan Special Child Rearing Allowance" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Japan Special Child Rearing Allowance</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Monthly allowance for parents of children with disabilities. Grade 1: ¥55,350/month. Grade 2: ¥36,860/month (2024).</p>
+            </div>
+        </div>
+      </section>
 
-      <GuideActions guideId="funding-international" guideTitle="International Disability Funding" guideHref="/funding/international" hubName="Funding & Grants Hub" accentColor={HUB_COLOR} relatedProfessionals={[{ label: "International Benefits Advisor", searchQuery: "international disability benefits advisor", description: "Advisors who navigate disability benefits internationally" }]} />
-      <RelatedGuides accentColor={HUB_COLOR} guides={[{ title: "Canada Funding Guide", description: "All 13 Canadian provinces and territories.", href: "/funding/canada" }, { title: "UK & Europe Funding", description: "PIP, DLA, and European disability benefits.", href: "/funding/uk-europe" }, { title: "International Disability Rights", description: "UN CRPD and disability rights worldwide.", href: "/advocates/international" }, { title: "Directory — International", description: "Find disability organizations in your country.", href: "/directory" }]} />
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>🌍 Global Resources</h2>
+        <p className="text-gray-600 mb-5">International organizations and resources for disability funding.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="UN CRPD" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">UN CRPD</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">The UN Convention on the Rights of Persons with Disabilities requires states to provide adequate standard of living and social protection for people with disabilities. Use it to advocate for better benefits in your country.</p>
+            </div>
+            <div key="Disability Rights Fund" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Disability Rights Fund</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">disabilityrightsfund.org — Funds disability rights organizations in developing countries.</p>
+            </div>
+            <div key="International Disability Alliance" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">International Disability Alliance</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">internationaldisabilityalliance.org — Global network of disability organizations.</p>
+            </div>
+            <div key="World Bank Disability Inclusion" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">World Bank Disability Inclusion</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">worldbank.org/disability — Research and resources on disability inclusion in development.</p>
+            </div>
+            <div key="WHO Disability and Health" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">WHO Disability and Health</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">who.int/disabilities — Global data and resources on disability.</p>
+            </div>
+            <div key="Global Disability Innovation Hub" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Global Disability Innovation Hub</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">disabilityinnovation.com — Research and innovation for disability inclusion globally.</p>
+            </div>
+        </div>
+      </section>
+
     </HubLayout>
   );
 }
-

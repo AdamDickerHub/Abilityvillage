@@ -1,7 +1,5 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
-import GuideActions from "@/components/GuideActions";
-import RelatedGuides from "@/components/RelatedGuides";
-import { GraduationCap, Baby, School, ClipboardList, Home, Globe, Cpu, CheckCircle, ChevronRight } from "lucide-react";
+import { GraduationCap, Baby, ClipboardList, School, Cpu, Home, Globe, CheckCircle, ExternalLink, ChevronRight, BookOpen, DollarSign } from "lucide-react";
 
 const EDUCATION_NAV: HubNavItem[] = [
   { label: "Education Hub", href: "/education", icon: GraduationCap },
@@ -13,51 +11,106 @@ const EDUCATION_NAV: HubNavItem[] = [
   { label: "Homeschooling", href: "/education/homeschooling", icon: Home },
   { label: "International Education", href: "/education/international", icon: Globe },
 ];
-const HUB_COLOR = "oklch(0.65 0.15 55)";
-const HUB_BG = "oklch(0.98 0.02 55)";
+const HUB_COLOR = "oklch(0.48 0.18 260)";
+const HUB_BG = "oklch(0.97 0.02 260)";
 
 export default function EducationVocational() {
   return (
-    <HubLayout hubTitle="Vocational Training & Career Education" hubTagline="Trade schools, apprenticeships, vocational rehabilitation, and career training for people with disabilities" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Cpu} navItems={EDUCATION_NAV} rootLabel="Education Hub" rootHref="/education">
-      <div className="prose prose-gray max-w-none mb-8">
-        <p className="text-gray-700 text-lg leading-relaxed">Vocational training and career education offer powerful pathways to employment for people with disabilities — often more directly than a four-year college degree. State Vocational Rehabilitation (VR) agencies can fund vocational training at no cost for eligible individuals. This guide covers every vocational training option available.</p>
-      </div>
+    <HubLayout hubTitle="Vocational Training & Supported Employment" hubTagline="Vocational rehabilitation, job training programs, supported employment, and transition from school to work" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Cpu} navItems={EDUCATION_NAV} rootLabel="Education Hub" rootHref="/education">
+
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Vocational Rehabilitation (VR) — Free Career Training</h2>
-        <p className="text-gray-700 mb-4">Every state has a Vocational Rehabilitation agency that provides free career training, education funding, and employment services for people with disabilities. VR can fund trade school, community college, four-year college, apprenticeships, and on-the-job training.</p>
-        <div className="grid sm:grid-cols-2 gap-4 mb-4">
-          <div className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-            <h4 className="font-semibold text-gray-900 mb-2">What VR Can Fund</h4>
-            <ul className="space-y-1 text-sm text-gray-600">{["Tuition and fees at trade schools and colleges", "Books, supplies, and tools", "Assistive technology for work or school", "Transportation to training", "Living expenses during training", "Job coaching and placement services", "Workplace accommodations", "Supported employment programs"].map(i => <li key={i} className="flex items-start gap-2"><CheckCircle className="h-3.5 w-3.5 text-green-500 shrink-0 mt-0.5" />{i}</li>)}</ul>
-          </div>
-          <div className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-            <h4 className="font-semibold text-gray-900 mb-2">How to Apply for VR</h4>
-            <ol className="space-y-1 text-sm text-gray-600 list-decimal list-inside">{["Find your state VR agency (search '[state] vocational rehabilitation')", "Apply online or in person — application is free", "Provide documentation of your disability", "Develop an Individualized Plan for Employment (IPE) with your VR counselor", "Services begin — VR pays for approved training and services"].map(i => <li key={i}>{i}</li>)}</ol>
-          </div>
-        </div>
-      </section>
-      <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Vocational Training Options</h2>
-        <div className="space-y-3">
-          {[
-            { name: "Trade Schools / Technical Colleges", desc: "Programs in skilled trades — HVAC, electrical, plumbing, welding, automotive, cosmetology, culinary arts, healthcare (CNA, medical assistant, phlebotomy), IT, and more. Programs typically 6 months to 2 years. Many offer disability accommodations.", funding: "VR, Pell Grant, scholarships" },
-            { name: "Community College", desc: "Two-year programs leading to associate degrees or certificates. Lower cost than four-year colleges. Strong disability services. Many programs lead directly to employment.", funding: "VR, Pell Grant, FAFSA, scholarships" },
-            { name: "Apprenticeships", desc: "Earn while you learn — apprentices receive wages while learning a skilled trade. Programs in construction, manufacturing, healthcare, IT, and more. Registered Apprenticeship programs through the Department of Labor.", funding: "Paid position — you earn wages" },
-            { name: "Supported Employment", desc: "For people with significant disabilities — a job coach helps find and maintain competitive integrated employment. Funded through Medicaid HCBS waivers and VR. Available through many disability service providers.", funding: "Medicaid waiver, VR" },
-            { name: "Customized Employment", desc: "Negotiating a job based on the individual's strengths and the employer's unmet needs. Particularly effective for people with intellectual disabilities or autism. Funded through VR and Medicaid waivers.", funding: "VR, Medicaid waiver" },
-          ].map(t => (
-            <div key={t.name} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-              <div className="flex items-start justify-between gap-3 mb-1">
-                <h4 className="font-semibold text-gray-900">{t.name}</h4>
-                <span className="text-xs font-semibold shrink-0 px-2 py-0.5 rounded-full" style={{ backgroundColor: `${HUB_COLOR}20`, color: HUB_COLOR }}>Funding: {t.funding}</span>
-              </div>
-              <p className="text-sm text-gray-600">{t.desc}</p>
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Vocational Rehabilitation (VR)</h2>
+        <p className="text-gray-600 mb-5">Free employment services for people with disabilities.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="What VR Provides" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">What VR Provides</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">VR provides free employment services including vocational evaluation, job training, job placement, assistive technology, college funding, and supported employment. Contact your state's VR agency.</p>
             </div>
-          ))}
+            <div key="Eligibility" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Eligibility</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">People with physical or mental disabilities that create a barrier to employment. VR serves people with all types of disabilities.</p>
+            </div>
+            <div key="Individualized Plan for Employment (IPE)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Individualized Plan for Employment (IPE)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">VR develops an IPE with you outlining your employment goal and the services needed to achieve it. You are an equal partner in developing the IPE.</p>
+            </div>
+            <div key="VR and College" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">VR and College</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">VR can fund college education if it is needed to achieve your employment goal. This is one of the most valuable VR benefits.</p>
+            </div>
+            <div key="Supported Employment" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Supported Employment</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Job coaches provide on-the-job training and support for people with significant disabilities. Available through VR and many disability organizations.</p>
+            </div>
+            <div key="Ticket to Work" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Ticket to Work</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Social Security program providing free employment services to SSI and SSDI recipients. Allows you to work without immediately losing benefits.</p>
+            </div>
         </div>
       </section>
-      <GuideActions guideId="education-vocational" guideTitle="Vocational Training Guide" guideHref="/education/vocational" hubName="Education Hub" accentColor={HUB_COLOR} relatedProfessionals={[{ label: "Vocational Rehabilitation Counselor", searchQuery: "vocational rehabilitation counselor", description: "VR counselors who help plan career training" }, { label: "Job Coach", searchQuery: "job coach disability supported employment", description: "Job coaches for people with disabilities" }, { label: "Employment Specialist", searchQuery: "employment specialist disability", description: "Specialists in disability employment" }]} />
-      <RelatedGuides accentColor={HUB_COLOR} guides={[{ title: "Self-Advocates: Employment", description: "Employment rights and resources for self-advocates.", href: "/self-advocates/employment" }, { title: "Funding: State-by-State", description: "State VR agencies and employment programs.", href: "/funding/states" }, { title: "Playbook: Transition (18–21)", description: "Planning the transition from school to work.", href: "/playbooks/transition" }, { title: "Veterans Employment", description: "Employment programs specifically for veterans.", href: "/veterans/employment" }]} />
+
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Job Training Programs</h2>
+        <p className="text-gray-600 mb-5">Specialized training programs for people with disabilities.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Project SEARCH" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Project SEARCH</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Internship-based transition program for students with intellectual and developmental disabilities. Provides work experience in a hospital or business setting. projectsearch.us</p>
+            </div>
+            <div key="WIOA — Workforce Innovation and Opportunity Act" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">WIOA — Workforce Innovation and Opportunity Act</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Federal law funding job training and employment services. Includes specific provisions for people with disabilities. Find your local American Job Center at careeronestop.org.</p>
+            </div>
+            <div key="AbilityOne Program" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">AbilityOne Program</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Federal program creating employment opportunities for people who are blind or have significant disabilities through government contracts. abilityone.gov</p>
+            </div>
+            <div key="Customized Employment" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Customized Employment</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Individualized approach to employment that matches a person's specific skills and interests to an employer's unmet needs. Available through VR and supported employment providers.</p>
+            </div>
+            <div key="Pre-Employment Transition Services (Pre-ETS)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Pre-Employment Transition Services (Pre-ETS)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Services for students with disabilities ages 14–21 including job exploration, work-based learning, and workplace readiness. Available through VR.</p>
+            </div>
+            <div key="Apprenticeships" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Apprenticeships</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Many apprenticeship programs are open to people with disabilities. Apprenticeships provide paid, on-the-job training. apprenticeship.gov</p>
+            </div>
+        </div>
+      </section>
+
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Transition from School to Work</h2>
+        <p className="text-gray-600 mb-5">Planning the transition from school to employment.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Transition Planning in the IEP" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Transition Planning in the IEP</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Starting at age 16 (or earlier in many states), the IEP must include transition goals and services for post-secondary education, employment, and independent living.</p>
+            </div>
+            <div key="Self-Determination Skills" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Self-Determination Skills</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Students with disabilities need self-determination skills — knowing their strengths and needs, setting goals, and advocating for themselves — to succeed in the workplace.</p>
+            </div>
+            <div key="Work-Based Learning" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Work-Based Learning</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Internships, job shadowing, and work experience during high school help students explore careers and develop work skills.</p>
+            </div>
+            <div key="Benefits Planning" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Benefits Planning</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Before starting work, consult a benefits counselor to understand how work will affect SSI, SSDI, Medicaid, and other benefits.</p>
+            </div>
+            <div key="Disclosure Decisions" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Disclosure Decisions</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Deciding whether and how to disclose a disability to an employer is a personal decision. Consider the pros and cons carefully.</p>
+            </div>
+            <div key="APSE — Employment First" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">APSE — Employment First</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">The Employment First movement promotes competitive integrated employment as the first and preferred outcome for people with disabilities. apse.org</p>
+            </div>
+        </div>
+      </section>
+
     </HubLayout>
   );
 }

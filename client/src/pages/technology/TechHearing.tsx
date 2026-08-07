@@ -1,6 +1,5 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
-import GuideActions from "@/components/GuideActions";
-import { Home, MessageSquare, Ear, Eye, Accessibility, Home as HomeIcon, Smartphone, DollarSign, GraduationCap, CheckCircle } from "lucide-react";
+import { Home, MessageSquare, Ear, Eye, Accessibility, Smartphone, DollarSign, GraduationCap, CheckCircle, ExternalLink, ChevronRight, Home as HomeIcon } from "lucide-react";
 
 const TECH_NAV: HubNavItem[] = [
   { label: "Assistive Technology Hub", href: "/technology", icon: Home },
@@ -13,68 +12,102 @@ const TECH_NAV: HubNavItem[] = [
   { label: "Funding AT", href: "/technology/funding", icon: DollarSign },
   { label: "AT in Schools", href: "/technology/schools", icon: GraduationCap },
 ];
-const COLOR = "oklch(0.50 0.14 192)";
+const COLOR = "oklch(0.48 0.12 192)";
 const BG = "oklch(0.97 0.02 192)";
 
 export default function TechHearing() {
   return (
-    <HubLayout hubTitle="Hearing Aids & Cochlear Implants" hubTagline="Hearing technology options, cochlear implants, captioning tools, and hearing loop systems" hubColor={COLOR} hubBg={BG} hubIcon={Ear} navItems={TECH_NAV} rootLabel="Assistive Technology Hub" rootHref="/technology">
-      <div className="prose prose-gray max-w-none mb-8">
-        <p className="text-gray-700 text-lg leading-relaxed">Hearing technology has advanced dramatically in recent years. From traditional hearing aids to cochlear implants, bone-anchored hearing systems, and digital captioning tools, there are more options than ever for people with hearing loss. This guide covers the full spectrum of hearing assistive technology.</p>
-      </div>
+    <HubLayout hubTitle="Hearing Aids & Cochlear Implants" hubTagline="Types of hearing technology, how to access them, funding options, and resources for the Deaf and hard of hearing community" hubColor={COLOR} hubBg={BG} hubIcon={Ear} navItems={TECH_NAV} rootLabel="Assistive Technology Hub" rootHref="/technology">
 
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Types of Hearing Technology</h2>
-        <div className="space-y-4">
-          {[
-            { type: "Hearing Aids", desc: "Electronic devices worn in or behind the ear that amplify sound. Modern hearing aids are digital, programmable, and often Bluetooth-enabled. Types: Behind-the-ear (BTE), Receiver-in-canal (RIC), In-the-ear (ITE), Completely-in-canal (CIC).", cost: "$1,000–$7,000+ per pair", coverage: "Medicare Advantage (some plans), Medicaid (varies by state), VA (for veterans)" },
-            { type: "Cochlear Implants", desc: "Electronic devices surgically implanted in the inner ear that bypass damaged hair cells and directly stimulate the auditory nerve. For people with severe to profound hearing loss who don't benefit from hearing aids.", cost: "$30,000–$100,000+ (surgery + device)", coverage: "Medicare, Medicaid, most private insurance (with prior authorization)" },
-            { type: "Bone-Anchored Hearing Systems (BAHS)", desc: "Devices that transmit sound through bone vibration rather than through the ear canal. Used for conductive hearing loss, single-sided deafness, and people who can't wear traditional hearing aids.", cost: "$5,000–$15,000", coverage: "Medicare, Medicaid, most private insurance" },
-            { type: "FM/Roger Systems", desc: "Wireless systems that transmit a speaker's voice directly to a hearing aid or cochlear implant. Dramatically improve hearing in noisy environments, classrooms, and meetings.", cost: "$500–$3,000", coverage: "School funding (IDEA), some insurance plans" },
-            { type: "Captioning Technology", desc: "Real-time captioning (CART) for live events, automatic captioning apps (Google Live Transcribe, Otter.ai), and captioned telephones (CapTel, Hamilton CapTel — free from FCC programs).", cost: "Free to $150/month", coverage: "FCC programs provide free captioned phones" },
-          ].map(t => (
-            <div key={t.type} className="rounded-xl border border-gray-100 bg-white p-5 shadow-sm">
-              <h4 className="font-bold text-gray-900 mb-1">{t.type}</h4>
-              <p className="text-sm text-gray-600 mb-2">{t.desc}</p>
-              <div className="flex flex-wrap gap-3 text-xs">
-                <span className="px-2 py-1 rounded-full" style={{ backgroundColor: BG, color: COLOR }}>Cost: {t.cost}</span>
-                <span className="px-2 py-1 rounded-full bg-gray-100 text-gray-600">Coverage: {t.coverage}</span>
-              </div>
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Types of Hearing Technology</h2>
+        <p className="text-gray-600 mb-5">A range of devices and technologies support people with hearing loss.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Hearing Aids" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Hearing Aids</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Amplify sound for people with mild to severe hearing loss. Types: behind-the-ear (BTE), receiver-in-canal (RIC), in-the-ear (ITE), completely-in-canal (CIC). Require audiologist fitting and regular maintenance.</p>
             </div>
-          ))}
+            <div key="Cochlear Implants" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Cochlear Implants</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Surgically implanted devices for people with severe to profound hearing loss who don't benefit from hearing aids. Bypass damaged hair cells and directly stimulate the auditory nerve. Require surgery, activation, and extensive therapy.</p>
+            </div>
+            <div key="Bone-Anchored Hearing Aids (BAHA)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Bone-Anchored Hearing Aids (BAHA)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Surgically implanted devices that transmit sound through bone conduction. Used for conductive hearing loss, single-sided deafness, and some mixed hearing losses.</p>
+            </div>
+            <div key="Assistive Listening Devices (ALDs)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Assistive Listening Devices (ALDs)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Devices that improve hearing in specific situations: FM systems, loop systems, infrared systems. Used in classrooms, theaters, and other public spaces.</p>
+            </div>
+            <div key="Captioning Technology" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Captioning Technology</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Real-time captioning (CART), automatic speech recognition (ASR), and captioned telephones (CapTel) for people who are deaf or hard of hearing.</p>
+            </div>
+            <div key="Visual Alert Systems" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Visual Alert Systems</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Flashing light or vibrating alerts for doorbells, fire alarms, phone calls, and baby monitors. Essential for safety and independence.</p>
+            </div>
         </div>
       </section>
 
-      <section className="mb-8">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Free & Low-Cost Hearing Resources</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {[
-            { name: "Hearing Loss Association of America", url: "hearingloss.org", desc: "Support, advocacy, and resources for people with hearing loss." },
-            { name: "AG Bell Association", url: "agbell.org", desc: "Resources for people who are deaf or hard of hearing who use spoken language." },
-            { name: "National Association of the Deaf", url: "nad.org", desc: "Civil rights organization for deaf and hard of hearing Americans." },
-            { name: "Cochlear Implant International Community", url: "ciica.net", desc: "International community for cochlear implant users." },
-          ].map(r => (
-            <div key={r.name} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-              <h4 className="font-semibold text-gray-900 mb-0.5">{r.name}</h4>
-              <p className="text-xs text-gray-400 mb-1">{r.url}</p>
-              <p className="text-sm text-gray-600">{r.desc}</p>
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Accessing Hearing Technology</h2>
+        <p className="text-gray-600 mb-5">How to get hearing aids, cochlear implants, and other devices.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Audiologist Evaluation" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Audiologist Evaluation</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">A comprehensive audiological evaluation is the first step. An audiologist will test your hearing and recommend appropriate technology.</p>
             </div>
-          ))}
+            <div key="Medicaid Coverage" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Medicaid Coverage</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Medicaid covers hearing aids for children in most states. Adult coverage varies significantly by state. Cochlear implants are typically covered.</p>
+            </div>
+            <div key="Medicare Coverage" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Medicare Coverage</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Medicare Part B covers cochlear implants and bone-anchored hearing aids. Medicare does not cover conventional hearing aids.</p>
+            </div>
+            <div key="Private Insurance" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Private Insurance</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Coverage varies widely. Many states require insurance coverage for children's hearing aids. Check your policy and appeal denials.</p>
+            </div>
+            <div key="Vocational Rehabilitation" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Vocational Rehabilitation</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">VR can fund hearing technology for people whose hearing loss affects their ability to work.</p>
+            </div>
+            <div key="Nonprofit Programs" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Nonprofit Programs</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Starkey Hearing Foundation, Hearing Loss Association of America, and many state programs provide free or low-cost hearing aids.</p>
+            </div>
         </div>
       </section>
 
-      <GuideActions
-        guideId="technology-hearing"
-        guideTitle="Hearing Aids & Cochlear Implants"
-        guideHref="/technology/hearing"
-        hubName="Assistive Technology Hub"
-        accentColor={COLOR}
-        relatedProfessionals={[
-          { label: "Audiologist", searchQuery: "audiologist hearing aids", description: "Audiologists who evaluate hearing and fit hearing aids" },
-          { label: "Cochlear Implant Surgeon", searchQuery: "cochlear implant surgeon", description: "ENT surgeons who perform cochlear implant surgery" },
-          { label: "Hearing Aid Specialist", searchQuery: "hearing aid specialist", description: "Specialists who fit and program hearing aids" },
-        ]}
-      />
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Deaf and Hard of Hearing Community Resources</h2>
+        <p className="text-gray-600 mb-5">Organizations and resources for the Deaf and hard of hearing community.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Hearing Loss Association of America (HLAA)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Hearing Loss Association of America (HLAA)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">hearingloss.org — Support groups, advocacy, and resources for people with hearing loss.</p>
+            </div>
+            <div key="National Association of the Deaf (NAD)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">National Association of the Deaf (NAD)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">nad.org — Advocacy organization for the Deaf community. Legal resources, policy advocacy, and community.</p>
+            </div>
+            <div key="Alexander Graham Bell Association for the Deaf and Hard of Hearing" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Alexander Graham Bell Association for the Deaf and Hard of Hearing</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">agbell.org — Resources for children with hearing loss and their families.</p>
+            </div>
+            <div key="Cochlear Implant International Community of Action (CIICA)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Cochlear Implant International Community of Action (CIICA)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">ciica.net — Global advocacy for cochlear implant access.</p>
+            </div>
+            <div key="American Society for Deaf Children (ASDC)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">American Society for Deaf Children (ASDC)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">deafchildren.org — Support and resources for families of deaf and hard of hearing children.</p>
+            </div>
+        </div>
+      </section>
+
     </HubLayout>
   );
 }

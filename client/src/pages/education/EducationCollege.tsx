@@ -1,7 +1,5 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
-import GuideActions from "@/components/GuideActions";
-import RelatedGuides from "@/components/RelatedGuides";
-import { GraduationCap, Baby, School, ClipboardList, Home, Globe, Cpu, CheckCircle, ChevronRight, DollarSign } from "lucide-react";
+import { GraduationCap, Baby, ClipboardList, School, Cpu, Home, Globe, CheckCircle, ExternalLink, ChevronRight, BookOpen, DollarSign } from "lucide-react";
 
 const EDUCATION_NAV: HubNavItem[] = [
   { label: "Education Hub", href: "/education", icon: GraduationCap },
@@ -13,54 +11,106 @@ const EDUCATION_NAV: HubNavItem[] = [
   { label: "Homeschooling", href: "/education/homeschooling", icon: Home },
   { label: "International Education", href: "/education/international", icon: Globe },
 ];
-const HUB_COLOR = "oklch(0.60 0.15 140)";
-const HUB_BG = "oklch(0.97 0.02 140)";
+const HUB_COLOR = "oklch(0.48 0.18 260)";
+const HUB_BG = "oklch(0.97 0.02 260)";
 
 export default function EducationCollege() {
   return (
-    <HubLayout hubTitle="College & Higher Education" hubTagline="Disability services, accommodations, financial aid, and succeeding in college with a disability" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={GraduationCap} navItems={EDUCATION_NAV} rootLabel="Education Hub" rootHref="/education">
-      <div className="prose prose-gray max-w-none mb-8">
-        <p className="text-gray-700 text-lg leading-relaxed">College is a major transition for students with disabilities. Unlike K-12 education, college does not provide special education — but it does provide disability accommodations under Section 504 and the ADA. The key difference: in college, the student is responsible for self-identifying and requesting accommodations. This guide covers everything you need to know.</p>
-      </div>
+    <HubLayout hubTitle="College & Higher Education with a Disability" hubTagline="Your rights in college, disability services, accommodations, financial aid, and succeeding academically" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={GraduationCap} navItems={EDUCATION_NAV} rootLabel="Education Hub" rootHref="/education">
+
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Registering with Disability Services</h2>
-        <div className="space-y-2 mb-4">
-          {[
-            { step: "1", title: "Find the Disability Services Office (DSO)", desc: "Every college and university must have a DSO (also called Accessibility Services, Student Disability Services, or similar). Contact them before or at the start of your first semester." },
-            { step: "2", title: "Submit documentation", desc: "Provide documentation of your disability — typically a letter from a licensed professional (psychologist, physician, psychiatrist) describing your diagnosis and functional limitations. Some schools have specific documentation requirements." },
-            { step: "3", title: "Meet with a DSO counselor", desc: "The counselor reviews your documentation and determines what accommodations are appropriate. You discuss your needs and the accommodations are formalized in an accommodation letter." },
-            { step: "4", title: "Provide accommodation letters to professors", desc: "Each semester, you provide accommodation letters to your professors. Professors are required to provide the approved accommodations. You don't have to disclose your specific diagnosis." },
-          ].map(s => (
-            <div key={s.step} className="flex gap-3 rounded-xl border border-gray-100 bg-white p-3 shadow-sm">
-              <div className="flex h-7 w-7 items-center justify-center rounded-full text-white font-bold text-xs shrink-0" style={{ backgroundColor: HUB_COLOR }}>{s.step}</div>
-              <div><span className="font-semibold text-gray-900 text-sm">{s.title}: </span><span className="text-sm text-gray-600">{s.desc}</span></div>
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Your Rights in College</h2>
+        <p className="text-gray-600 mb-5">College disability rights are different from K-12 rights.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Section 504 and ADA in College" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Section 504 and ADA in College</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Colleges must provide reasonable accommodations under Section 504 and the ADA. Unlike K-12, colleges are not required to provide an IEP or FAPE — you must self-identify and request accommodations.</p>
             </div>
-          ))}
+            <div key="Self-Identification is Required" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Self-Identification is Required</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Unlike K-12, colleges will not seek you out. You must contact the Disability Services Office (DSO) and provide documentation of your disability.</p>
+            </div>
+            <div key="Documentation Requirements" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Documentation Requirements</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Colleges may require documentation from a qualified professional. Requirements vary by school — contact the DSO before starting.</p>
+            </div>
+            <div key="Common College Accommodations" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Common College Accommodations</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Extended time on tests, note-taking assistance, accessible housing, priority registration, reduced course load, alternative formats for materials, testing in a quiet room.</p>
+            </div>
+            <div key="No Fundamental Alteration" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">No Fundamental Alteration</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Colleges are not required to provide accommodations that fundamentally alter the nature of a program. For example, a nursing program is not required to waive clinical requirements.</p>
+            </div>
+            <div key="Confidentiality" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Confidentiality</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Your disability information is confidential. The DSO will not disclose your disability to professors without your permission.</p>
+            </div>
         </div>
       </section>
+
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Financial Aid for Students with Disabilities</h2>
-        <div className="space-y-3">
-          {[
-            { name: "FAFSA (Free Application for Federal Student Aid)", desc: "All students should complete the FAFSA regardless of disability status. Disability does not affect FAFSA eligibility. Students receiving SSI should note that SSI income is excluded from FAFSA calculations.", amount: "Varies" },
-            { name: "Vocational Rehabilitation (VR) Education Funding", desc: "State VR agencies can fund college tuition, fees, books, and living expenses for students with disabilities whose disability affects their employment. Apply through your state VR agency before starting college.", amount: "Full tuition + expenses possible" },
-            { name: "HEATH Resource Center Scholarships", desc: "Clearinghouse for disability-related scholarships and financial aid. Lists hundreds of scholarships specifically for students with disabilities.", amount: "Varies" },
-            { name: "Google Lime Scholarship", desc: "For students with disabilities studying computer science, computer engineering, or related fields. $10,000 scholarship.", amount: "$10,000" },
-            { name: "Anne Ford Scholarship (NCLD)", desc: "For students with documented learning disabilities pursuing a four-year degree. $10,000 scholarship.", amount: "$10,000" },
-            { name: "SSDI Student Exception", desc: "Full-time students receiving SSDI may be able to continue receiving benefits while in school under certain circumstances. Contact SSA for details.", amount: "Varies" },
-          ].map(f => (
-            <div key={f.name} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-              <div className="flex items-start justify-between gap-3 mb-1">
-                <h4 className="font-semibold text-gray-900">{f.name}</h4>
-                <span className="text-xs font-bold shrink-0" style={{ color: HUB_COLOR }}>{f.amount}</span>
-              </div>
-              <p className="text-sm text-gray-600">{f.desc}</p>
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Financial Aid for College</h2>
+        <p className="text-gray-600 mb-5">Funding your college education with a disability.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="FAFSA" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">FAFSA</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Complete the FAFSA to access federal financial aid including Pell Grants, work-study, and loans. Having a disability does not affect federal financial aid eligibility.</p>
             </div>
-          ))}
+            <div key="Vocational Rehabilitation (VR)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Vocational Rehabilitation (VR)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">VR can fund college education for students with disabilities as part of an Individualized Plan for Employment (IPE). Contact your state's VR agency before starting college.</p>
+            </div>
+            <div key="Disability-Specific Scholarships" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Disability-Specific Scholarships</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Many organizations offer scholarships for students with disabilities. Search at scholarships.com, fastweb.com, and disability-specific organizations.</p>
+            </div>
+            <div key="SSI and College" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">SSI and College</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">If you receive SSI, attending college may affect your benefits. Contact a benefits counselor before starting college.</p>
+            </div>
+            <div key="ABLE Account" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">ABLE Account</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Use ABLE account funds for education expenses without affecting SSI eligibility.</p>
+            </div>
+            <div key="State Vocational Rehabilitation" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">State Vocational Rehabilitation</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Each state's VR program can fund tuition, books, and other college expenses for students with disabilities who have an employment goal.</p>
+            </div>
         </div>
       </section>
-      <GuideActions guideId="education-college" guideTitle="College & Higher Education Guide" guideHref="/education/college" hubName="Education Hub" accentColor={HUB_COLOR} relatedProfessionals={[{ label: "Disability Services Counselor", searchQuery: "disability services counselor college", description: "College disability services counselors" }, { label: "Educational Transition Specialist", searchQuery: "transition specialist college disability", description: "Specialists in college transition for students with disabilities" }]} />
-      <RelatedGuides accentColor={HUB_COLOR} guides={[{ title: "Vocational Training", description: "Alternative to college — trade schools and career training.", href: "/education/vocational" }, { title: "Self-Advocates: College", description: "College resources for self-advocates.", href: "/self-advocates/college" }, { title: "Funding: Grants Database", description: "Scholarships and grants for students with disabilities.", href: "/funding/grants" }, { title: "Playbook: Transition (18–21)", description: "Planning the transition from high school to adult life.", href: "/playbooks/transition" }]} />
+
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Succeeding in College</h2>
+        <p className="text-gray-600 mb-5">Practical strategies for academic success.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Connect with Disability Services Early" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Connect with Disability Services Early</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Contact the DSO before classes start. Don't wait until you're struggling.</p>
+            </div>
+            <div key="Communicate with Professors" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Communicate with Professors</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Deliver your accommodation letter to professors early in the semester. Build a relationship with them.</p>
+            </div>
+            <div key="Use Campus Resources" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Use Campus Resources</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Tutoring centers, writing centers, counseling services, and peer mentoring are available to all students.</p>
+            </div>
+            <div key="Build a Support Network" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Build a Support Network</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Connect with other students with disabilities, disability student organizations, and peer mentors.</p>
+            </div>
+            <div key="Plan Your Course Load" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Plan Your Course Load</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Don't overload yourself. Plan carefully, especially in your first semester.</p>
+            </div>
+            <div key="Know Your Limits and Strengths" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Know Your Limits and Strengths</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Understanding your disability and how it affects your learning allows you to advocate effectively for yourself.</p>
+            </div>
+        </div>
+      </section>
+
     </HubLayout>
   );
 }

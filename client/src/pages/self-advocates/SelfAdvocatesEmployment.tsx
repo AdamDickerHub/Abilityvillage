@@ -1,6 +1,5 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
-import GuideActions from "@/components/GuideActions";
-import { Home, Scale, Briefcase, Building, Heart, Vote, GraduationCap, Globe, CheckCircle, ChevronRight, ExternalLink } from "lucide-react";
+import { Home, Scale, Briefcase, Building, Heart, Vote, GraduationCap, Globe, CheckCircle, ChevronRight, ExternalLink, Phone, Shield, Users, FileText } from "lucide-react";
 
 const SA_NAV: HubNavItem[] = [
   { label: "Self-Advocates Hub", href: "/self-advocates", icon: Home },
@@ -17,75 +16,101 @@ const BG = "oklch(0.97 0.02 192)";
 
 export default function SelfAdvocatesEmployment() {
   return (
-    <HubLayout hubTitle="Employment Rights & Resources" hubTagline="Your right to work, workplace accommodations, disclosure, job searching, and supported employment" hubColor={COLOR} hubBg={BG} hubIcon={Briefcase} navItems={SA_NAV} rootLabel="Self-Advocates Hub" rootHref="/self-advocates">
-      <div className="prose prose-gray max-w-none mb-8">
-        <p className="text-gray-700 text-lg leading-relaxed">People with disabilities have the right to work in integrated employment settings and to be free from discrimination. The unemployment rate for people with disabilities is more than twice that of people without disabilities — not because of lack of ability, but because of barriers and discrimination. This guide helps you navigate employment with a disability.</p>
-      </div>
+    <HubLayout hubTitle="Employment Rights for Self-Advocates" hubTagline="Your rights at work, requesting accommodations, disclosing your disability, and finding employment support" hubColor={COLOR} hubBg={BG} hubIcon={Briefcase} navItems={SA_NAV} rootLabel="Self-Advocates Hub" rootHref="/self-advocates">
 
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Your Employment Rights</h2>
-        <div className="grid sm:grid-cols-2 gap-4 mb-4">
-          {[
-            { right: "Right to Reasonable Accommodation", desc: "Employers must provide reasonable accommodations that allow you to perform the essential functions of your job, unless it causes undue hardship. Examples: modified schedule, remote work, assistive technology, accessible workspace." },
-            { right: "Right to Non-Discrimination", desc: "Employers cannot refuse to hire, fire, or treat you differently because of your disability. This applies to all aspects of employment: hiring, pay, promotion, training, and benefits." },
-            { right: "Right to Privacy", desc: "You are not required to disclose your disability during the hiring process. Employers can only ask about your ability to perform job functions, not about your disability." },
-            { right: "Right to Request Accommodation at Any Time", desc: "You can request accommodations at any time — before you're hired, on your first day, or years into your employment. Your needs may change over time." },
-          ].map(r => (
-            <div key={r.right} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-              <h4 className="font-semibold text-gray-900 mb-1">{r.right}</h4>
-              <p className="text-sm text-gray-600">{r.desc}</p>
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Your Employment Rights</h2>
+        <p className="text-gray-600 mb-5">Federal law protects you from disability discrimination at work.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="ADA Title I — Employment" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">ADA Title I — Employment</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Prohibits disability discrimination in hiring, firing, pay, promotions, and all other employment terms. Applies to employers with 15+ employees. You are protected if you have a disability, have a history of disability, or are regarded as having a disability.</p>
             </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Disclosure: Should You Tell Your Employer?</h2>
-        <p className="text-gray-700 mb-4">Disclosure is a personal decision. There is no legal requirement to disclose your disability. Here are the key considerations:</p>
-        <div className="grid sm:grid-cols-2 gap-4">
-          <div className="rounded-xl border border-green-100 bg-green-50 p-4">
-            <h4 className="font-semibold text-green-900 mb-2">Reasons to Disclose</h4>
-            <ul className="space-y-1 text-sm text-green-800">{["To request a reasonable accommodation", "To explain a gap in employment history", "To access employee assistance programs", "If your disability may affect your performance or safety", "To benefit from disability inclusion initiatives"].map(r => <li key={r} className="flex items-start gap-2"><CheckCircle className="h-3.5 w-3.5 shrink-0 mt-0.5" />{r}</li>)}</ul>
-          </div>
-          <div className="rounded-xl border border-orange-100 bg-orange-50 p-4">
-            <h4 className="font-semibold text-orange-900 mb-2">Reasons Not to Disclose</h4>
-            <ul className="space-y-1 text-sm text-orange-800">{["Fear of discrimination (illegal but real)", "Your disability doesn't affect your work", "You don't need accommodations", "You're not comfortable sharing", "You're still deciding whether to stay in the role"].map(r => <li key={r} className="flex items-start gap-2"><ChevronRight className="h-3.5 w-3.5 shrink-0 mt-0.5" />{r}</li>)}</ul>
-          </div>
-        </div>
-      </section>
-
-      <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Supported Employment & Job Resources</h2>
-        <div className="space-y-3">
-          {[
-            { name: "Vocational Rehabilitation (VR)", desc: "Free government program that helps people with disabilities find and keep employment. Services include job training, resume help, interview coaching, assistive technology, and job placement. Apply through your state VR agency.", url: "rsa.ed.gov" },
-            { name: "Ticket to Work Program", desc: "Social Security program that allows SSI/SSDI recipients to work without immediately losing benefits. Provides access to employment services at no cost.", url: "choosework.ssa.gov" },
-            { name: "Job Accommodation Network (JAN)", desc: "Free consulting service that provides guidance on workplace accommodations and ADA compliance. Searchable database of accommodation ideas by disability and job function.", url: "askjan.org" },
-            { name: "AbilityJobs", desc: "Job board specifically for people with disabilities. Employers are pre-screened as disability-friendly.", url: "abilityjobs.com" },
-            { name: "Disability:IN", desc: "Business disability inclusion network. Connects job seekers with disability-inclusive employers.", url: "disabilityin.org" },
-          ].map(r => (
-            <div key={r.name} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-              <h4 className="font-semibold text-gray-900 mb-1">{r.name}</h4>
-              <p className="text-xs text-gray-500 mb-1">{r.url}</p>
-              <p className="text-sm text-gray-600">{r.desc}</p>
+            <div key="Reasonable Accommodations" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Reasonable Accommodations</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Employers must provide reasonable accommodations unless it causes undue hardship. Examples: modified schedules, remote work, assistive technology, modified job duties, accessible parking, quiet workspace.</p>
             </div>
-          ))}
+            <div key="Disclosure — Your Choice" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Disclosure — Your Choice</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">You are never required to disclose your disability to an employer. You only need to disclose if you want to request an accommodation. You control what you share and when.</p>
+            </div>
+            <div key="Pre-Employment Inquiries" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Pre-Employment Inquiries</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Employers cannot ask about your disability before making a job offer. They can ask if you can perform the essential functions of the job with or without accommodation.</p>
+            </div>
+            <div key="Medical Exams" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Medical Exams</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Employers can require a medical exam after a conditional job offer, but only if all employees in that job category are required to have one. Results must be kept confidential.</p>
+            </div>
+            <div key="Retaliation Protection" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Retaliation Protection</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">It is illegal for an employer to retaliate against you for requesting an accommodation, filing a complaint, or participating in an investigation.</p>
+            </div>
         </div>
       </section>
 
-      <GuideActions
-        guideId="self-advocates-employment"
-        guideTitle="Employment Rights & Resources"
-        guideHref="/self-advocates/employment"
-        hubName="Self-Advocates Hub"
-        accentColor={COLOR}
-        relatedProfessionals={[
-          { label: "Vocational Rehabilitation Counselor", searchQuery: "vocational rehabilitation counselor", description: "Free VR services for job seekers with disabilities" },
-          { label: "Employment Specialist", searchQuery: "disability employment specialist", description: "Specialists in disability employment and job placement" },
-          { label: "ADA Employment Attorney", searchQuery: "ADA employment attorney disability", description: "Attorneys specializing in ADA workplace discrimination" },
-          { label: "Job Coach", searchQuery: "job coach supported employment", description: "Coaches who support people with disabilities in the workplace" },
-        ]}
-      />
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Finding Employment Support</h2>
+        <p className="text-gray-600 mb-5">Resources to help you find and keep a job.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Vocational Rehabilitation (VR)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Vocational Rehabilitation (VR)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Free employment services for people with disabilities including job training, job placement, assistive technology, and supported employment. Contact your state's VR agency.</p>
+            </div>
+            <div key="Supported Employment" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Supported Employment</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Job coaches provide on-the-job training and support for people with significant disabilities. Available through VR and many disability organizations.</p>
+            </div>
+            <div key="Ticket to Work Program" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Ticket to Work Program</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Social Security program that provides free employment services to SSI and SSDI recipients. Allows you to work without immediately losing benefits.</p>
+            </div>
+            <div key="Job Accommodation Network (JAN)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Job Accommodation Network (JAN)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Free consulting service providing guidance on workplace accommodations. askjan.org | 1-800-526-7234</p>
+            </div>
+            <div key="APSE — Association of People Supporting Employment First" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">APSE — Association of People Supporting Employment First</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">National organization promoting competitive integrated employment for people with disabilities. apse.org</p>
+            </div>
+            <div key="Disability:IN" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Disability:IN</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">National nonprofit promoting disability inclusion in business. Connects job seekers with disability-inclusive employers. disabilityin.org</p>
+            </div>
+        </div>
+      </section>
+
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Work and Benefits</h2>
+        <p className="text-gray-600 mb-5">Understanding how work affects your disability benefits.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Ticket to Work" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Ticket to Work</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">If you receive SSI or SSDI, the Ticket to Work program lets you work and receive employment services without immediately losing your benefits.</p>
+            </div>
+            <div key="Trial Work Period (SSDI)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Trial Work Period (SSDI)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">SSDI recipients can work for up to 9 months (not necessarily consecutive) without losing benefits. This is called the Trial Work Period.</p>
+            </div>
+            <div key="Substantial Gainful Activity (SGA)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Substantial Gainful Activity (SGA)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">After the Trial Work Period, SSDI benefits stop if you earn above the SGA threshold ($1,550/month in 2024 for non-blind individuals).</p>
+            </div>
+            <div key="SSI Work Incentives" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">SSI Work Incentives</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">SSI has several work incentives that allow you to work while keeping some benefits: the $65 earned income exclusion, the 1619(b) provision, and Plans to Achieve Self-Support (PASS).</p>
+            </div>
+            <div key="ABLE Account" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">ABLE Account</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Save money from work in an ABLE account without affecting SSI eligibility (up to $100,000). Open at your state's ABLE program.</p>
+            </div>
+            <div key="Benefits Counseling" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Benefits Counseling</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Work with a certified benefits counselor (CWIC) before starting work to understand exactly how your benefits will be affected. Find one at choosework.ssa.gov.</p>
+            </div>
+        </div>
+      </section>
+
     </HubLayout>
   );
 }

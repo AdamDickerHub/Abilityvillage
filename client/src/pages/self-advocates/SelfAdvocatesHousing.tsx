@@ -1,6 +1,5 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
-import GuideActions from "@/components/GuideActions";
-import { Home, Scale, Briefcase, Building, Heart, Vote, GraduationCap, Globe, CheckCircle, ChevronRight, ExternalLink } from "lucide-react";
+import { Home, Scale, Briefcase, Building, Heart, Vote, GraduationCap, Globe, CheckCircle, ChevronRight, ExternalLink, Phone, Shield, Users, FileText } from "lucide-react";
 
 const SA_NAV: HubNavItem[] = [
   { label: "Self-Advocates Hub", href: "/self-advocates", icon: Home },
@@ -17,60 +16,97 @@ const BG = "oklch(0.97 0.02 192)";
 
 export default function SelfAdvocatesHousing() {
   return (
-    <HubLayout hubTitle="Housing Rights & Options" hubTagline="Fair housing rights, accessible housing, Section 8, supported living, and independent living resources" hubColor={COLOR} hubBg={BG} hubIcon={Building} navItems={SA_NAV} rootLabel="Self-Advocates Hub" rootHref="/self-advocates">
-      <div className="prose prose-gray max-w-none mb-8">
-        <p className="text-gray-700 text-lg leading-relaxed">Every person with a disability has the right to choose where and how they live. The Fair Housing Act and the ADA protect you from housing discrimination and require reasonable accommodations and modifications. This guide covers your housing rights, options, and resources.</p>
-      </div>
+    <HubLayout hubTitle="Housing Rights for Self-Advocates" hubTagline="Fair housing rights, finding accessible housing, Section 8 vouchers, and living independently" hubColor={COLOR} hubBg={BG} hubIcon={Building} navItems={SA_NAV} rootLabel="Self-Advocates Hub" rootHref="/self-advocates">
 
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Your Housing Rights</h2>
-        <div className="space-y-3">
-          {[
-            { right: "Fair Housing Act Protection", desc: "The Fair Housing Act prohibits discrimination in housing based on disability. Landlords cannot refuse to rent to you, charge higher rent, or impose different terms because of your disability." },
-            { right: "Right to Reasonable Accommodations", desc: "You can request reasonable accommodations in rules, policies, or services — such as a reserved parking space, permission to have a service animal, or a different payment method." },
-            { right: "Right to Reasonable Modifications", desc: "You have the right to make reasonable modifications to your home (at your expense) to accommodate your disability — such as installing grab bars, ramps, or wider doorways." },
-            { right: "Service and Assistance Animals", desc: "Landlords must allow service animals and emotional support animals as a reasonable accommodation, even in no-pet buildings. They cannot charge a pet deposit for service animals." },
-            { right: "Right to Accessible Design", desc: "New multifamily housing built after 1991 must meet accessibility design requirements, including accessible common areas and adaptable units." },
-          ].map(r => (
-            <div key={r.right} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-              <h4 className="font-semibold text-gray-900 mb-1">{r.right}</h4>
-              <p className="text-sm text-gray-600">{r.desc}</p>
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Your Housing Rights</h2>
+        <p className="text-gray-600 mb-5">Federal law protects you from housing discrimination.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Fair Housing Act" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Fair Housing Act</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Prohibits discrimination based on disability in the sale, rental, and financing of housing. Applies to most housing. Landlords must provide reasonable accommodations and allow reasonable modifications.</p>
             </div>
-          ))}
+            <div key="Reasonable Accommodations" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Reasonable Accommodations</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Changes in rules, policies, practices, or services that allow a person with a disability to have equal opportunity to use and enjoy housing. Examples: allowing a service animal despite a no-pets policy, reserved accessible parking, first-floor unit.</p>
+            </div>
+            <div key="Reasonable Modifications" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Reasonable Modifications</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Physical changes to the unit or common areas that allow a person with a disability to use the housing. Examples: grab bars, ramps, wider doorways. Tenants typically pay for modifications.</p>
+            </div>
+            <div key="Section 504 (Federally Funded Housing)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Section 504 (Federally Funded Housing)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">In housing that receives federal funding, the landlord must make reasonable accommodations at their own expense and provide accessible units.</p>
+            </div>
+            <div key="ADA Title II (Public Housing)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">ADA Title II (Public Housing)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Public housing authorities must comply with the ADA and make their programs accessible to people with disabilities.</p>
+            </div>
+            <div key="Filing a Fair Housing Complaint" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Filing a Fair Housing Complaint</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">File a complaint with HUD within one year of the discriminatory act at hud.gov/program_offices/fair_housing_equal_opp/online-complaint. Or contact your local fair housing organization.</p>
+            </div>
         </div>
       </section>
 
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Housing Options for People with Disabilities</h2>
-        <div className="grid sm:grid-cols-2 gap-4">
-          {[
-            { type: "Independent Living", desc: "Living in your own apartment or home with or without support services. The goal for many people with disabilities. Supported by personal care assistants, home modifications, and community services." },
-            { type: "Supported Living", desc: "Living in your own home with individualized support services. You choose your support workers and how you live. Funded through Medicaid waivers in most states." },
-            { type: "Section 8 / Housing Choice Voucher", desc: "Federal rental assistance program. Vouchers cover the difference between 30% of your income and the fair market rent. People with disabilities have priority in many areas." },
-            { type: "HUD 811 Program", desc: "Provides rental assistance specifically for people with disabilities. Links housing to supportive services. Contact your local HUD office." },
-            { type: "Group Homes", desc: "Shared living with support staff. Appropriate for people who need more intensive support. Quality varies — visit and ask questions before choosing." },
-            { type: "Intentional Communities", desc: "Communities designed for people with disabilities to live alongside people without disabilities. Examples: L'Arche communities, Camphill communities." },
-          ].map(h => (
-            <div key={h.type} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-              <h4 className="font-semibold text-gray-900 mb-1">{h.type}</h4>
-              <p className="text-sm text-gray-600">{h.desc}</p>
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Finding Housing</h2>
+        <p className="text-gray-600 mb-5">Options for people with disabilities.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Section 8 / Housing Choice Voucher" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Section 8 / Housing Choice Voucher</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Federal rental assistance program. Voucher pays the difference between 30% of your income and the fair market rent. Apply through your local Public Housing Authority (PHA). Waitlists can be years long — apply now.</p>
             </div>
-          ))}
+            <div key="HUD Disability Housing Resources" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">HUD Disability Housing Resources</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">HUD has specific programs for people with disabilities including Section 811 (supportive housing) and HOME program. hud.gov/program_offices/housing/mfh/progdesc/disab811</p>
+            </div>
+            <div key="Supportive Housing" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Supportive Housing</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Combines affordable housing with support services for people with disabilities. Available through state DD agencies, mental health agencies, and nonprofits.</p>
+            </div>
+            <div key="Group Homes / ICFs" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Group Homes / ICFs</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Residential settings for people with disabilities who need 24-hour support. Funded through Medicaid. Contact your state's DD agency.</p>
+            </div>
+            <div key="Supported Living" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Supported Living</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Live in your own home or apartment with individualized support services. Funded through Medicaid waivers. More independence than group homes.</p>
+            </div>
+            <div key="Independent Living Centers" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Independent Living Centers</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Nonprofit organizations run by and for people with disabilities. Provide housing assistance, peer support, and independent living skills training. ilru.org</p>
+            </div>
         </div>
       </section>
 
-      <GuideActions
-        guideId="self-advocates-housing"
-        guideTitle="Housing Rights & Options"
-        guideHref="/self-advocates/housing"
-        hubName="Self-Advocates Hub"
-        accentColor={COLOR}
-        relatedProfessionals={[
-          { label: "Fair Housing Specialist", searchQuery: "fair housing specialist disability", description: "Specialists who help people with disabilities assert fair housing rights" },
-          { label: "Independent Living Specialist", searchQuery: "independent living specialist disability", description: "Specialists who help people with disabilities live independently" },
-          { label: "Housing Case Manager", searchQuery: "housing case manager disability", description: "Case managers who help find and secure accessible housing" },
-        ]}
-      />
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Living Independently</h2>
+        <p className="text-gray-600 mb-5">Skills and resources for independent living.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Independent Living Skills Training" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Independent Living Skills Training</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Many Independent Living Centers offer training in cooking, budgeting, transportation, and other daily living skills. Free or low-cost.</p>
+            </div>
+            <div key="Personal Care Attendants (PCAs)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Personal Care Attendants (PCAs)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">If you need help with daily activities, you may be able to hire a PCA through Medicaid self-direction programs. You choose who helps you.</p>
+            </div>
+            <div key="Assistive Technology" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Assistive Technology</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Technology that helps you live more independently — from smart home devices to AAC devices to mobility aids. Ask your state's AT program about free loans and funding.</p>
+            </div>
+            <div key="Transportation" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Transportation</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Paratransit services, accessible public transit, and ride-sharing programs can help you get around. Contact your local transit authority for accessible transportation options.</p>
+            </div>
+            <div key="Emergency Planning" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Emergency Planning</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Create an emergency plan that accounts for your disability. Register with your local emergency management office if you may need assistance during evacuations.</p>
+            </div>
+        </div>
+      </section>
+
     </HubLayout>
   );
 }

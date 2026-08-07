@@ -1,8 +1,5 @@
-import { Link } from "wouter";
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
-import GuideActions from "@/components/GuideActions";
-import RelatedGuides from "@/components/RelatedGuides";
-import { Home, Building2, Users, Heart, Shield, Globe, DollarSign, Medal, Wrench, CheckCircle, ChevronRight } from "lucide-react";
+import { Home, Building2, Users, Heart, Medal, Wrench, Globe, CheckCircle, ExternalLink, DollarSign, Phone } from "lucide-react";
 
 const HOUSING_NAV: HubNavItem[] = [
   { label: "Housing Hub", href: "/housing", icon: Home },
@@ -15,62 +12,102 @@ const HOUSING_NAV: HubNavItem[] = [
   { label: "Home Modifications", href: "/housing/modifications", icon: Wrench },
   { label: "International Housing", href: "/housing/international", icon: Globe },
 ];
-const HUB_COLOR = "oklch(0.55 0.15 200)";
-const HUB_BG = "oklch(0.97 0.02 200)";
+const HUB_COLOR = "oklch(0.48 0.15 145)";
+const HUB_BG = "oklch(0.97 0.02 145)";
 
 export default function HousingSupportedLiving() {
   return (
-    <HubLayout hubTitle="Supported Living for Adults with Disabilities" hubTagline="What supported living is, how to find it, how to fund it, and how to make it work" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Home} navItems={HOUSING_NAV} rootLabel="Housing Hub" rootHref="/housing">
-      <div className="prose prose-gray max-w-none mb-8">
-        <p className="text-gray-700 text-lg leading-relaxed">Supported living means living in your own home or apartment with the support you need — rather than in a group home or institution. It's the most integrated, person-centered housing option for adults with disabilities. Support can range from a few hours per week to 24/7 staffing, depending on the person's needs.</p>
-      </div>
+    <HubLayout hubTitle="Supported Living for People with Disabilities" hubTagline="Living in your own home with individualized support — what it is, how to access it, and how it differs from group homes" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Home} navItems={HOUSING_NAV} rootLabel="Housing Hub" rootHref="/housing">
+
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Types of Supported Living</h2>
-        <div className="space-y-3 mb-6">
-          {[
-            { name: "Independent Living with Support Services", desc: "The person lives in their own apartment or home and receives support services (personal care, cooking, cleaning, medication management) from a support worker who comes in for scheduled hours. Most integrated option.", funding: "Medicaid HCBS waiver, Self-directed funding" },
-            { name: "Shared Living / Host Home", desc: "The person with a disability lives with a trained host family or individual who provides support in their home. The host receives a stipend. Good option for people who want a family environment.", funding: "Medicaid HCBS waiver, state DD agency" },
-            { name: "Intentional Community", desc: "A community of people with and without disabilities living together — sharing common spaces while maintaining private living areas. Examples: L'Arche communities, Camphill communities.", funding: "Private, Medicaid waiver, grants" },
-            { name: "Supported Living in Apartment Complex", desc: "An apartment complex where multiple people with disabilities live in their own units with shared support staff on-site. Combines independence with on-site support availability.", funding: "Medicaid HCBS waiver, Section 8" },
-            { name: "Self-Directed Supported Living", desc: "The person with a disability (or their family) directs their own support — hiring their own workers, setting their own schedule, and managing their own budget. Available through self-direction waivers.", funding: "Self-direction Medicaid waiver" },
-          ].map(t => (
-            <div key={t.name} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-              <div className="flex items-start justify-between gap-3 mb-1">
-                <h4 className="font-semibold text-gray-900">{t.name}</h4>
-                <span className="text-xs px-2 py-0.5 rounded-full shrink-0" style={{ backgroundColor: `${HUB_COLOR}15`, color: HUB_COLOR }}>Funding: {t.funding}</span>
-              </div>
-              <p className="text-sm text-gray-600">{t.desc}</p>
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>What is Supported Living?</h2>
+        <p className="text-gray-600 mb-5">Supported living is a philosophy and service model that supports people with disabilities to live in their own homes.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="The Core Principle" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">The Core Principle</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Supported living is based on the belief that everyone, regardless of disability, can live in their own home with the right supports. The person owns or rents their home and receives individualized support services.</p>
             </div>
-          ))}
+            <div key="How It Differs from Group Homes" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">How It Differs from Group Homes</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">In supported living, the person lives in their own home (not a provider-owned facility), chooses their roommates (if any), and receives individualized supports tailored to their needs and goals.</p>
+            </div>
+            <div key="Types of Supported Living" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Types of Supported Living</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Supported living can look many ways: living alone with daily support visits, living with a roommate of your choice, living with a host family, or living in an apartment building with other people who receive support.</p>
+            </div>
+            <div key="Supported Living vs. Supported Employment" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Supported Living vs. Supported Employment</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Supported living provides support for daily living. Supported employment provides support for working. Many people receive both.</p>
+            </div>
+            <div key="Person-Centered Planning" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Person-Centered Planning</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Supported living is based on person-centered planning — the person with a disability drives decisions about where they live, who supports them, and how they spend their time.</p>
+            </div>
+            <div key="Olmstead and Supported Living" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Olmstead and Supported Living</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">The Supreme Court's Olmstead decision (1999) requires states to provide community-based services including supported living to people with disabilities who want them.</p>
+            </div>
         </div>
       </section>
+
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>How to Find and Fund Supported Living</h2>
-        <div className="space-y-2 mb-6">
-          {[
-            { step: "1", title: "Register with your state's DD agency", desc: "Contact your state's Developmental Disabilities agency and register for services. This starts the process of getting on waiver waitlists. Apply as early as possible — waitlists can be 5–15 years." },
-            { step: "2", title: "Apply for Medicaid HCBS waivers", desc: "Most supported living is funded through Medicaid Home and Community Based Services (HCBS) waivers. Your state DD agency will help you apply. The waiver pays for support services — not rent." },
-            { step: "3", title: "Apply for Section 8 for the housing itself", desc: "The waiver pays for support services, but you still need to pay rent. Apply for Section 8 (Housing Choice Voucher) to help cover rent costs. Apply early — waitlists are long." },
-            { step: "4", title: "Find a supported living provider", desc: "Your state DD agency maintains a list of approved supported living providers. Interview several providers and choose one that matches the person's needs and preferences." },
-            { step: "5", title: "Develop a Person-Centered Plan", desc: "Work with your support coordinator to develop a plan that identifies the person's goals, preferences, and the specific support services needed." },
-          ].map(s => (
-            <div key={s.step} className="flex gap-3 rounded-xl border border-gray-100 bg-white p-3 shadow-sm">
-              <div className="flex h-7 w-7 items-center justify-center rounded-full text-white font-bold text-xs shrink-0" style={{ backgroundColor: HUB_COLOR }}>{s.step}</div>
-              <div><span className="font-semibold text-gray-900 text-sm">{s.title}: </span><span className="text-sm text-gray-600">{s.desc}</span></div>
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Funding Supported Living</h2>
+        <p className="text-gray-600 mb-5">How to pay for supported living services.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Medicaid HCBS Waivers" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Medicaid HCBS Waivers</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">The primary funding source for supported living. Most states have waivers that fund personal care, supported living, and other home and community-based services. Contact your state's DD agency.</p>
             </div>
-          ))}
+            <div key="ICF/IID vs. HCBS" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">ICF/IID vs. HCBS</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Intermediate Care Facilities for Individuals with Intellectual Disabilities (ICF/IID) are institutional settings. HCBS waivers fund community-based alternatives. The Olmstead decision requires states to offer HCBS alternatives.</p>
+            </div>
+            <div key="Self-Direction" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Self-Direction</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Many states allow people to self-direct their Medicaid waiver services — choosing their own support workers, setting their own schedules, and managing their own budget.</p>
+            </div>
+            <div key="Supplemental Security Income (SSI)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Supplemental Security Income (SSI)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">SSI provides income that can be used for rent and living expenses. Most people in supported living receive SSI.</p>
+            </div>
+            <div key="Section 8 Housing Vouchers" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Section 8 Housing Vouchers</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Section 8 vouchers can be used in supported living arrangements. The person rents their own unit and receives support services separately.</p>
+            </div>
+            <div key="State DD Agency Funding" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">State DD Agency Funding</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Some states have state-funded supported living programs separate from Medicaid. Contact your state's developmental disability agency.</p>
+            </div>
         </div>
       </section>
-      <section className="mb-8">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Planning for Supported Living: What Families Need to Know</h2>
-        <div className="space-y-2">
-          {["Start planning early — ideally by age 14 when the IEP transition plan begins", "Get on waiver waitlists as early as possible — in some states you can apply at birth", "Build a financial plan: Special Needs Trust + ABLE account + Section 8 + Medicaid waiver", "Visit multiple housing options before making a decision", "Involve the person with a disability in all planning decisions", "Consider a Letter of Intent to document the person's preferences for future caregivers", "Connect with other families who have navigated this process — their experience is invaluable"].map(t => (
-            <div key={t} className="flex items-start gap-2 text-sm text-gray-700 rounded-xl border border-gray-100 bg-white p-3 shadow-sm"><CheckCircle className="h-4 w-4 text-green-500 shrink-0 mt-0.5" />{t}</div>
-          ))}
+
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Finding Supported Living</h2>
+        <p className="text-gray-600 mb-5">How to access supported living services.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Contact Your State's DD Agency" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Contact Your State's DD Agency</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">The state developmental disability agency administers Medicaid waivers and can connect you with supported living providers. Find your state's agency at nasddds.org.</p>
+            </div>
+            <div key="Apply for the Medicaid Waiver" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Apply for the Medicaid Waiver</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Apply for your state's HCBS waiver as soon as possible. Waitlists can be years long. You can decline services when offered if you don't need them yet.</p>
+            </div>
+            <div key="Find a Supported Living Provider" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Find a Supported Living Provider</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Your state's DD agency can provide a list of supported living providers. Interview multiple providers and choose one that aligns with your values and goals.</p>
+            </div>
+            <div key="Independent Living Centers" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Independent Living Centers</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">ILCs can help you navigate the supported living system and advocate for your rights. Find your local ILC at ilru.org.</p>
+            </div>
+            <div key="Self-Advocacy Organizations" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Self-Advocacy Organizations</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Organizations like ASAN, ADAPT, and The Arc can connect you with peers who have experience with supported living.</p>
+            </div>
         </div>
       </section>
-      <GuideActions guideId="housing-supported-living" guideTitle="Supported Living Guide" guideHref="/housing/supported-living" hubName="Housing Hub" accentColor={HUB_COLOR} relatedProfessionals={[{ label: "Supported Living Coordinator", searchQuery: "supported living coordinator disability", description: "Coordinators who help find and manage supported living" }, { label: "Special Needs Financial Planner", searchQuery: "special needs financial planner housing", description: "Financial planners who help fund supported living" }]} />
-      <RelatedGuides accentColor={HUB_COLOR} guides={[{ title: "Section 8 & HUD Housing", description: "Rental assistance to help pay for housing.", href: "/housing/section-8" }, { title: "Funding: Medicaid Waivers", description: "HCBS waivers that fund support services.", href: "/funding/waivers" }, { title: "Group Homes", description: "Alternative to supported living for those who need more support.", href: "/housing/group-homes" }, { title: "Future Care Planning", description: "Plan for your loved one's housing future.", href: "/future-care-plan" }, { title: "Planning Ahead", description: "What happens to housing when parents can no longer provide care.", href: "/planning-ahead" }]} />
+
     </HubLayout>
   );
 }

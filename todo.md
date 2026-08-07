@@ -925,3 +925,11 @@
 - [x] All 4 hub Resource Packs now live: /veterans/resource-pack, /foster-care/resource-pack, /parents/resource-pack, /caregivers/resource-pack
 - [x] Coming Soon gate confirmed removed (COMING_SOON_PASSWORD env var deleted by user)
 - [x] Site publicly accessible — HTTP 200 confirmed
+
+## All Hub Rebuilds Complete (Aug 2026)
+- [x] Self-Advocates hub — 7 sub-pages rebuilt (Rights, Employment, Housing, Healthcare, Voting, College, International) — 776 total lines
+- [x] Advocates & Legal hub — 6 sub-pages rebuilt (IEP, ADA/504/IDEA, Employment, Housing, Legal Aid, International) — 658 total lines
+- [x] Assistive Technology hub — 5 sub-pages rebuilt (AAC, Hearing, Apps, Funding, Schools) — 577 total lines
+- [x] Housing hub — 8 sub-pages rebuilt (Section 8, Supported Living, Group Homes, Aging Out, Veterans, Senior, Modifications, International) — 884 total lines
+- [x] Funding hub — 4 thin pages rebuilt (Waivers, Canada, UK/Europe, International) — 1189 total lines
+- [x] Education hub — 7 sub-pages rebuilt (Early Intervention, IEP, 504, College, Vocational, Homeschooling, International) — 804 total lines

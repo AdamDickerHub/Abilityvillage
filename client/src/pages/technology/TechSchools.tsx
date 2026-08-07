@@ -1,6 +1,5 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
-import GuideActions from "@/components/GuideActions";
-import { Home, MessageSquare, Ear, Eye, Accessibility, Home as HomeIcon, Smartphone, DollarSign, GraduationCap, CheckCircle } from "lucide-react";
+import { Home, MessageSquare, Ear, Eye, Accessibility, Smartphone, DollarSign, GraduationCap, CheckCircle, ExternalLink, ChevronRight, Home as HomeIcon } from "lucide-react";
 
 const TECH_NAV: HubNavItem[] = [
   { label: "Assistive Technology Hub", href: "/technology", icon: Home },
@@ -13,69 +12,106 @@ const TECH_NAV: HubNavItem[] = [
   { label: "Funding AT", href: "/technology/funding", icon: DollarSign },
   { label: "AT in Schools", href: "/technology/schools", icon: GraduationCap },
 ];
-const COLOR = "oklch(0.50 0.14 192)";
+const COLOR = "oklch(0.48 0.12 192)";
 const BG = "oklch(0.97 0.02 192)";
 
 export default function TechSchools() {
   return (
-    <HubLayout hubTitle="Assistive Technology in Schools" hubTagline="How schools must provide AT, IEP AT goals, common school AT tools, and how to advocate for AT" hubColor={COLOR} hubBg={BG} hubIcon={GraduationCap} navItems={TECH_NAV} rootLabel="Assistive Technology Hub" rootHref="/technology">
-      <div className="rounded-2xl border border-teal-100 bg-teal-50 p-5 mb-8">
-        <p className="text-teal-800 text-sm leading-relaxed"><strong>Schools must provide AT for free.</strong> Under IDEA, if a student needs assistive technology to access their education, the school must provide it at no cost to the family as part of the student's IEP.</p>
-      </div>
+    <HubLayout hubTitle="Assistive Technology in Schools" hubTagline="AT rights under IDEA, how to get AT in your child's IEP, and the most effective school AT tools" hubColor={COLOR} hubBg={BG} hubIcon={GraduationCap} navItems={TECH_NAV} rootLabel="Assistive Technology Hub" rootHref="/technology">
 
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>AT Rights in Schools</h2>
-        <div className="space-y-3">
-          {[
-            { right: "AT as an IEP Service", desc: "Assistive technology devices and services must be included in a student's IEP if the IEP team determines they are needed for the student to receive FAPE (Free Appropriate Public Education)." },
-            { right: "AT Evaluation", desc: "Parents can request an AT evaluation as part of the IEP process. The school must conduct the evaluation at no cost. If the school refuses, parents can request an Independent Educational Evaluation (IEE)." },
-            { right: "AT at Home", desc: "If the IEP team determines a student needs AT at home to receive FAPE, the school must provide it. This is often the case for AAC devices and communication tools." },
-            { right: "AT Belongs to the School", desc: "AT provided by the school belongs to the school, not the family. However, the student must have access to it whenever needed for their education." },
-            { right: "504 Plan AT", desc: "Students with 504 plans can also receive AT as an accommodation, even if they don't qualify for special education services." },
-          ].map(r => (
-            <div key={r.right} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-              <h4 className="font-semibold text-gray-900 mb-1">{r.right}</h4>
-              <p className="text-sm text-gray-600">{r.desc}</p>
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>AT Rights Under IDEA</h2>
+        <p className="text-gray-600 mb-5">Students with disabilities have the right to AT as part of their education.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="AT as an IEP Service" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">AT as an IEP Service</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Under IDEA, school districts must provide AT devices and services if needed for a student to benefit from special education. This is determined individually at the IEP meeting.</p>
             </div>
-          ))}
+            <div key="AT Evaluation" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">AT Evaluation</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">The IEP team must consider AT for every student with a disability. If needed, a comprehensive AT evaluation should be conducted by an AT specialist.</p>
+            </div>
+            <div key="AT Devices vs. AT Services" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">AT Devices vs. AT Services</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">AT devices are the equipment (hardware, software). AT services include evaluation, training, and technical assistance. Both must be included in the IEP if needed.</p>
+            </div>
+            <div key="School-Owned vs. Home Use" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">School-Owned vs. Home Use</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">AT provided by the school district is school property. However, the IEP can specify that the student can take the device home if needed for educational benefit.</p>
+            </div>
+            <div key="Transition Planning" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Transition Planning</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">When a student transitions out of school, AT needs for adult life must be addressed in the transition plan. VR can fund AT for employment.</p>
+            </div>
+            <div key="Section 504 and AT" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Section 504 and AT</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Students with 504 plans can also receive AT as an accommodation, even if they don't have an IEP.</p>
+            </div>
         </div>
       </section>
 
-      <section className="mb-8">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Common AT Tools in Schools</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {[
-            { tool: "Text-to-Speech Software", examples: "Read&Write, Kurzweil 3000, NaturalReader", use: "Reading disabilities, dyslexia, visual impairment" },
-            { tool: "Speech-to-Text Software", examples: "Dragon NaturallySpeaking, Google Docs voice typing", use: "Writing disabilities, dysgraphia, physical disabilities" },
-            { tool: "AAC Devices", examples: "Proloquo2Go, TouchChat, Tobii Dynavox", use: "Autism, cerebral palsy, communication disorders" },
-            { tool: "Graphic Organizers", examples: "Inspiration, MindMeister, Popplet", use: "ADHD, learning disabilities, executive function" },
-            { tool: "Word Prediction", examples: "Co:Writer, WordQ, Ginger", use: "Dyslexia, dysgraphia, motor impairments" },
-            { tool: "Audiobooks", examples: "Learning Ally, Bookshare, Audible", use: "Dyslexia, visual impairment, reading disabilities" },
-            { tool: "FM Systems", examples: "Phonak Roger, Oticon EduMic", use: "Hearing loss, auditory processing disorder" },
-            { tool: "Adapted Keyboards/Mice", examples: "BigKeys, IntelliKeys, trackball mice", use: "Physical disabilities, motor impairments" },
-          ].map(t => (
-            <div key={t.tool} className="rounded-xl border border-gray-100 bg-white p-3 shadow-sm">
-              <h4 className="font-semibold text-gray-900 text-sm mb-0.5">{t.tool}</h4>
-              <p className="text-xs text-gray-500 mb-1">Examples: {t.examples}</p>
-              <p className="text-xs text-gray-600">Best for: {t.use}</p>
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Most Effective School AT Tools</h2>
+        <p className="text-gray-600 mb-5">Technology that makes a real difference in educational outcomes.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Text-to-Speech (TTS)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Text-to-Speech (TTS)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Reads digital text aloud. Kurzweil 3000, Read&Write, NaturalReader. Supports students with dyslexia, visual impairments, and processing difficulties.</p>
             </div>
-          ))}
+            <div key="Speech-to-Text (STT)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Speech-to-Text (STT)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Converts spoken words to text. Dragon NaturallySpeaking, Google Voice Typing. Supports students with dysgraphia, motor impairments, and writing difficulties.</p>
+            </div>
+            <div key="AAC Devices" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">AAC Devices</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">For students with complex communication needs. Must be integrated into all aspects of the school day, not just speech therapy.</p>
+            </div>
+            <div key="Graphic Organizers" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Graphic Organizers</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Visual tools for organizing thoughts and information. Inspiration, MindMeister. Supports students with learning disabilities and executive function challenges.</p>
+            </div>
+            <div key="Calculators and Math Tools" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Calculators and Math Tools</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Scientific calculators, talking calculators, and math software for students with dyscalculia or visual impairments.</p>
+            </div>
+            <div key="Alternative Keyboards and Mice" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Alternative Keyboards and Mice</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Ergonomic keyboards, large-key keyboards, trackballs, and joysticks for students with motor impairments.</p>
+            </div>
         </div>
       </section>
 
-      <GuideActions
-        guideId="technology-schools"
-        guideTitle="Assistive Technology in Schools"
-        guideHref="/technology/schools"
-        hubName="Assistive Technology Hub"
-        accentColor={COLOR}
-        relatedProfessionals={[
-          { label: "School AT Specialist", searchQuery: "school assistive technology specialist", description: "AT specialists who work in school settings" },
-          { label: "Special Education Advocate", searchQuery: "special education advocate IEP AT", description: "Advocates who help families get AT through the IEP process" },
-          { label: "Occupational Therapist (School)", searchQuery: "occupational therapist school AT", description: "School OTs who evaluate and recommend AT" },
-        ]}
-      />
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>AT Resources for Schools</h2>
+        <p className="text-gray-600 mb-5">Organizations and resources for AT in education.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="QIAT (Quality Indicators for Assistive Technology)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">QIAT (Quality Indicators for Assistive Technology)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">qiat.org — Framework for quality AT services in schools. Resources for IEP teams.</p>
+            </div>
+            <div key="ATIA (Assistive Technology Industry Association)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">ATIA (Assistive Technology Industry Association)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">atia.org — Annual conference and resources for AT professionals.</p>
+            </div>
+            <div key="Wisconsin Assistive Technology Initiative (WATI)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Wisconsin Assistive Technology Initiative (WATI)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">wati.org — Free AT resources and tools for IEP teams.</p>
+            </div>
+            <div key="National Center on Accessible Educational Materials (AEM)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">National Center on Accessible Educational Materials (AEM)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">aem.cast.org — Resources for accessible educational materials.</p>
+            </div>
+            <div key="CAST (Center for Applied Special Technology)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">CAST (Center for Applied Special Technology)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">cast.org — Universal Design for Learning (UDL) framework and resources.</p>
+            </div>
+            <div key="Your State AT Program" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Your State AT Program</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Every state has an AT program. Find yours at ataporg.org for training, consultation, and device loans.</p>
+            </div>
+        </div>
+      </section>
+
     </HubLayout>
   );
 }
-

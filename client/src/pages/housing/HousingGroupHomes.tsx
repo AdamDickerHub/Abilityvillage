@@ -1,7 +1,5 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
-import GuideActions from "@/components/GuideActions";
-import RelatedGuides from "@/components/RelatedGuides";
-import { Home, Building2, Users, Heart, Shield, Globe, Medal, Wrench, CheckCircle, ChevronRight, AlertCircle } from "lucide-react";
+import { Home, Building2, Users, Heart, Medal, Wrench, Globe, CheckCircle, ExternalLink, DollarSign, Phone } from "lucide-react";
 
 const HOUSING_NAV: HubNavItem[] = [
   { label: "Housing Hub", href: "/housing", icon: Home },
@@ -14,71 +12,98 @@ const HOUSING_NAV: HubNavItem[] = [
   { label: "Home Modifications", href: "/housing/modifications", icon: Wrench },
   { label: "International Housing", href: "/housing/international", icon: Globe },
 ];
-const HUB_COLOR = "oklch(0.60 0.15 260)";
-const HUB_BG = "oklch(0.97 0.02 260)";
+const HUB_COLOR = "oklch(0.48 0.15 145)";
+const HUB_BG = "oklch(0.97 0.02 145)";
 
 export default function HousingGroupHomes() {
   return (
-    <HubLayout hubTitle="Group Homes for People with Disabilities" hubTagline="Types of residential group homes, how to evaluate quality, and how to find the right fit" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Users} navItems={HOUSING_NAV} rootLabel="Housing Hub" rootHref="/housing">
-      <div className="prose prose-gray max-w-none mb-8">
-        <p className="text-gray-700 text-lg leading-relaxed">Group homes (also called Community Integrated Living Arrangements or CILAs, Intermediate Care Facilities, or Residential Habilitation homes) provide 24/7 staffed residential care for people with intellectual and developmental disabilities who need more support than supported living provides. This guide covers the types of group homes, how to evaluate quality, and how to find placement.</p>
-      </div>
+    <HubLayout hubTitle="Group Homes & Residential Facilities" hubTagline="Understanding group homes, ICFs, and residential facilities — rights, quality indicators, and alternatives" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Users} navItems={HOUSING_NAV} rootLabel="Housing Hub" rootHref="/housing">
+
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Types of Residential Settings</h2>
-        <div className="overflow-x-auto mb-4">
-          <table className="w-full text-sm border-collapse">
-            <thead><tr style={{ backgroundColor: HUB_BG }}><th className="text-left px-4 py-2 font-semibold text-gray-700">Setting</th><th className="text-left px-4 py-2 font-semibold text-gray-700">Residents</th><th className="text-left px-4 py-2 font-semibold text-gray-700">Support Level</th><th className="text-left px-4 py-2 font-semibold text-gray-700">Funding</th></tr></thead>
-            <tbody className="divide-y divide-gray-100">
-              {[
-                ["Community Integrated Living Arrangement (CILA)", "3–8 people", "24/7 staffing, varying intensity", "Medicaid HCBS waiver"],
-                ["Intermediate Care Facility (ICF/IID)", "4–15+ people", "24/7 nursing and habilitation", "Medicaid ICF benefit"],
-                ["Host Home / Shared Living", "1–2 people", "Live-in support from host family", "Medicaid HCBS waiver"],
-                ["Supervised Apartment Program", "1–4 people", "Staff check-ins, not 24/7", "Medicaid HCBS waiver"],
-                ["Supported Living (own home)", "Individual", "Scheduled support hours", "Medicaid HCBS waiver"],
-              ].map(([setting, res, support, funding]) => (
-                <tr key={setting} className="bg-white even:bg-gray-50">
-                  <td className="px-4 py-2 font-medium text-xs">{setting}</td>
-                  <td className="px-4 py-2 text-xs text-gray-600">{res}</td>
-                  <td className="px-4 py-2 text-xs text-gray-600">{support}</td>
-                  <td className="px-4 py-2 text-xs text-gray-600">{funding}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-      <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>How to Evaluate a Group Home</h2>
-        <div className="grid sm:grid-cols-2 gap-4 mb-4">
-          <div className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-            <h4 className="font-semibold text-gray-900 mb-2">Questions to Ask</h4>
-            <ul className="space-y-1 text-sm text-gray-600">{["What is the staff-to-resident ratio?", "What is the staff turnover rate?", "How are staff trained and supervised?", "What is the daily schedule like?", "How are behavioral challenges handled?", "How are medical needs managed?", "What community activities are available?", "Can residents personalize their rooms?", "What is the grievance/complaint process?", "Can family visit at any time?"].map(q => <li key={q} className="flex items-start gap-2"><ChevronRight className="h-3.5 w-3.5 shrink-0 mt-0.5" style={{ color: HUB_COLOR }} />{q}</li>)}</ul>
-          </div>
-          <div className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-            <h4 className="font-semibold text-gray-900 mb-2">Red Flags to Watch For</h4>
-            <ul className="space-y-1 text-sm text-gray-600">{["High staff turnover or understaffing", "Residents appear sedated or over-medicated", "Residents lack personal belongings or personalization", "Staff cannot describe residents' individual preferences", "No community activities or outings", "Defensive or evasive answers to questions", "Residents appear fearful or withdrawn", "Poor cleanliness or maintenance", "No clear grievance process", "Resistance to family visits or involvement"].map(r => <li key={r} className="flex items-start gap-2"><AlertCircle className="h-3.5 w-3.5 text-red-500 shrink-0 mt-0.5" />{r}</li>)}</ul>
-          </div>
-        </div>
-      </section>
-      <section className="mb-8">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>How to Find a Group Home</h2>
-        <div className="space-y-2">
-          {[
-            { step: "1", title: "Contact your state's DD agency", desc: "Your state's Developmental Disabilities agency maintains a list of licensed group homes and can help match your loved one with appropriate placements." },
-            { step: "2", title: "Apply for Medicaid HCBS waiver", desc: "Most group homes are funded through Medicaid waivers. Apply through your state DD agency. Waitlists can be very long — apply as early as possible." },
-            { step: "3", title: "Visit multiple homes", desc: "Visit at least 3–5 homes before making a decision. Visit at different times of day, including evenings and weekends. Talk to current residents and their families." },
-            { step: "4", title: "Check state licensing and inspection records", desc: "Every licensed group home must pass state inspections. Request the most recent inspection report. Check your state's DD agency website for licensing status and any violations." },
-          ].map(s => (
-            <div key={s.step} className="flex gap-3 rounded-xl border border-gray-100 bg-white p-3 shadow-sm">
-              <div className="flex h-7 w-7 items-center justify-center rounded-full text-white font-bold text-xs shrink-0" style={{ backgroundColor: HUB_COLOR }}>{s.step}</div>
-              <div><span className="font-semibold text-gray-900 text-sm">{s.title}: </span><span className="text-sm text-gray-600">{s.desc}</span></div>
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Types of Residential Settings</h2>
+        <p className="text-gray-600 mb-5">Understanding the different types of group living arrangements.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Group Homes (CRFs)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Group Homes (CRFs)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Community Residential Facilities typically house 3–8 people with disabilities. Staff provide 24-hour support. Owned and operated by a provider agency. Funded through Medicaid HCBS waivers.</p>
             </div>
-          ))}
+            <div key="Intermediate Care Facilities (ICF/IID)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Intermediate Care Facilities (ICF/IID)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Larger institutional settings (typically 4+ people) providing 24-hour nursing and support services. Funded through Medicaid ICF/IID benefit. More restrictive than HCBS settings.</p>
+            </div>
+            <div key="Assisted Living Facilities" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Assisted Living Facilities</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Residential settings providing personal care and some health services. Not specifically designed for people with intellectual/developmental disabilities. Funded through private pay, Medicaid waivers, or long-term care insurance.</p>
+            </div>
+            <div key="Nursing Facilities" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Nursing Facilities</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Provide skilled nursing care. Appropriate for people with significant medical needs. Medicaid-funded. The Olmstead decision requires states to offer community alternatives.</p>
+            </div>
+            <div key="Host Home / Shared Living" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Host Home / Shared Living</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">A person with a disability lives with a family or individual in their home. The host family receives compensation. More homelike than group homes.</p>
+            </div>
+            <div key="Intentional Communities" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Intentional Communities</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Planned communities where people with and without disabilities live together. Examples: L'Arche communities, Camphill communities.</p>
+            </div>
         </div>
       </section>
-      <GuideActions guideId="housing-group-homes" guideTitle="Group Homes Guide" guideHref="/housing/group-homes" hubName="Housing Hub" accentColor={HUB_COLOR} relatedProfessionals={[{ label: "Residential Support Coordinator", searchQuery: "residential support coordinator disability", description: "Coordinators who help find residential placements" }, { label: "Disability Rights Advocate", searchQuery: "disability rights advocate housing", description: "Advocates who ensure quality residential care" }]} />
-      <RelatedGuides accentColor={HUB_COLOR} guides={[{ title: "Supported Living", description: "More independent alternative to group homes.", href: "/housing/supported-living" }, { title: "Funding: Medicaid Waivers", description: "HCBS waivers that fund residential care.", href: "/funding/waivers" }, { title: "Funding: State-by-State", description: "State-specific residential programs.", href: "/funding/states" }, { title: "Advocates & Legal", description: "Your rights in residential settings.", href: "/advocates" }]} />
+
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Rights in Residential Settings</h2>
+        <p className="text-gray-600 mb-5">Your rights as a resident of a group home or residential facility.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Right to Privacy" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Right to Privacy</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">You have the right to privacy in your room, in communications, and in personal matters. Staff must knock before entering your room.</p>
+            </div>
+            <div key="Right to Make Decisions" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Right to Make Decisions</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">You have the right to make decisions about your daily life including what you eat, when you sleep, and how you spend your time, within the limits of your support plan.</p>
+            </div>
+            <div key="Right to Relationships" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Right to Relationships</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">You have the right to have visitors, make phone calls, and maintain relationships with family and friends.</p>
+            </div>
+            <div key="Right to Complain" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Right to Complain</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">You have the right to complain about your care without fear of retaliation. Every facility must have a grievance process.</p>
+            </div>
+            <div key="Right to Leave" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Right to Leave</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">You have the right to leave a residential facility if you choose. Involuntary confinement requires legal authorization.</p>
+            </div>
+            <div key="Protection from Abuse and Neglect" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Protection from Abuse and Neglect</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">You have the right to be free from abuse, neglect, and exploitation. Report concerns to your state's Protection & Advocacy organization or Adult Protective Services.</p>
+            </div>
+        </div>
+      </section>
+
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Quality Indicators and Alternatives</h2>
+        <p className="text-gray-600 mb-5">How to evaluate residential settings and explore alternatives.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Signs of a Quality Group Home" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Signs of a Quality Group Home</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Person-centered care, individualized schedules, community integration, staff stability, responsive management, clean and homelike environment, residents who appear happy and engaged.</p>
+            </div>
+            <div key="Red Flags" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Red Flags</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Institutional routines, staff who speak about residents disrespectfully, residents who appear fearful or withdrawn, poor physical conditions, high staff turnover, limited community access.</p>
+            </div>
+            <div key="Olmstead and Your Right to Community Living" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Olmstead and Your Right to Community Living</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">If you are in a group home or institution and want to live in the community, the Olmstead decision may require your state to provide community-based alternatives. Contact your state's P&A organization.</p>
+            </div>
+            <div key="Transition to Community Living" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Transition to Community Living</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Moving from a group home to supported living is possible with planning. Contact your state's DD agency and an independent living center for help with transition planning.</p>
+            </div>
+        </div>
+      </section>
+
     </HubLayout>
   );
 }
-

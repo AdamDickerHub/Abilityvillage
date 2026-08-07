@@ -1,7 +1,5 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
-import GuideActions from "@/components/GuideActions";
-import RelatedGuides from "@/components/RelatedGuides";
-import { GraduationCap, Baby, School, ClipboardList, Home, Globe, Cpu, CheckCircle, ChevronRight, AlertCircle } from "lucide-react";
+import { GraduationCap, Baby, ClipboardList, School, Cpu, Home, Globe, CheckCircle, ExternalLink, ChevronRight, BookOpen, DollarSign } from "lucide-react";
 
 const EDUCATION_NAV: HubNavItem[] = [
   { label: "Education Hub", href: "/education", icon: GraduationCap },
@@ -18,64 +16,101 @@ const HUB_BG = "oklch(0.97 0.02 260)";
 
 export default function EducationIEP() {
   return (
-    <HubLayout hubTitle="IEP Guide" hubTagline="Individualized Education Programs — how to request, write, negotiate, and enforce your child's IEP" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={ClipboardList} navItems={EDUCATION_NAV} rootLabel="Education Hub" rootHref="/education">
-      <div className="prose prose-gray max-w-none mb-8">
-        <p className="text-gray-700 text-lg leading-relaxed">The Individualized Education Program (IEP) is the most important legal document in your child's educational life. Under IDEA, every child with a disability who needs special education services is entitled to a free, appropriate public education (FAPE) in the least restrictive environment (LRE). The IEP is the legal document that defines what that education looks like.</p>
-      </div>
+    <HubLayout hubTitle="IEP Guide — Individualized Education Programs" hubTagline="How to request, understand, negotiate, and enforce your child's IEP under IDEA" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={ClipboardList} navItems={EDUCATION_NAV} rootLabel="Education Hub" rootHref="/education">
+
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Your Rights Under IDEA</h2>
-        <div className="grid sm:grid-cols-2 gap-3 mb-4">
-          {["Right to request an evaluation at any time — in writing", "Right to an independent educational evaluation (IEE) if you disagree with the school's evaluation", "Right to participate in all IEP meetings as an equal team member", "Right to receive prior written notice before the school changes your child's placement or services", "Right to request mediation or due process if you disagree with the IEP", "Right to have your child educated in the least restrictive environment", "Right to receive all IEP documents in your native language", "Right to revoke consent for special education services at any time"].map(r => (
-            <div key={r} className="flex items-start gap-2 text-sm text-gray-700 rounded-xl border border-gray-100 bg-white p-3 shadow-sm"><CheckCircle className="h-4 w-4 text-green-500 shrink-0 mt-0.5" />{r}</div>
-          ))}
-        </div>
-      </section>
-      <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>The IEP Process Step by Step</h2>
-        <div className="space-y-2 mb-6">
-          {[
-            { step: "1", title: "Request an evaluation in writing", desc: "Send a written request to the school principal or special education director. Keep a copy. The school has 60 days (varies by state) to complete the evaluation. You must give written consent before evaluation begins." },
-            { step: "2", title: "Evaluation by a multidisciplinary team", desc: "The school evaluates your child in all areas of suspected disability. You can request specific evaluations. You can also get an Independent Educational Evaluation (IEE) at school expense if you disagree with results." },
-            { step: "3", title: "Eligibility determination meeting", desc: "The team reviews evaluation results and determines if your child is eligible under one of 13 disability categories. If eligible, an IEP meeting is scheduled within 30 days." },
-            { step: "4", title: "IEP meeting", desc: "You, the general education teacher, special education teacher, school administrator, and other relevant professionals meet to develop the IEP. You are an equal member of this team." },
-            { step: "5", title: "IEP implementation", desc: "Services begin as soon as the IEP is signed. Teachers and service providers receive copies. You should receive a copy of the final IEP." },
-            { step: "6", title: "Annual review", desc: "The IEP must be reviewed at least annually. You can request a review at any time. A comprehensive reevaluation is required every 3 years." },
-          ].map(s => (
-            <div key={s.step} className="flex gap-3 rounded-xl border border-gray-100 bg-white p-3 shadow-sm">
-              <div className="flex h-7 w-7 items-center justify-center rounded-full text-white font-bold text-xs shrink-0" style={{ backgroundColor: HUB_COLOR }}>{s.step}</div>
-              <div><span className="font-semibold text-gray-900 text-sm">{s.title}: </span><span className="text-sm text-gray-600">{s.desc}</span></div>
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>IEP Basics</h2>
+        <p className="text-gray-600 mb-5">Understanding the foundation of special education services.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="What is an IEP?" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">What is an IEP?</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">An Individualized Education Program (IEP) is a legally binding document developed for each student with a disability who qualifies for special education. It outlines the student's educational goals, services, and accommodations.</p>
             </div>
-          ))}
-        </div>
-      </section>
-      <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>What Must Be in Every IEP</h2>
-        <div className="grid sm:grid-cols-2 gap-4">
-          {[
-            { title: "Present Levels of Academic Achievement and Functional Performance (PLAAFP)", desc: "Describes your child's current abilities and how their disability affects their participation in the general curriculum." },
-            { title: "Measurable Annual Goals", desc: "Specific, measurable goals for the year. Goals should be ambitious but achievable. Each goal must have a method for measuring progress." },
-            { title: "Special Education and Related Services", desc: "Specific services (speech therapy, OT, PT, counseling), frequency, duration, and who provides them." },
-            { title: "Supplementary Aids and Services", desc: "Accommodations and modifications in the general education classroom — extended time, preferential seating, modified assignments, etc." },
-            { title: "Participation in General Education", desc: "Explanation of how much time the child will spend with non-disabled peers and why any removal from general education is necessary." },
-            { title: "Transition Plan (age 16+)", desc: "Post-secondary goals for education, employment, and independent living. Transition services to help reach those goals." },
-          ].map(c => (
-            <div key={c.title} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-              <h4 className="font-semibold text-gray-900 mb-1 text-sm">{c.title}</h4>
-              <p className="text-xs text-gray-600">{c.desc}</p>
+            <div key="Who Gets an IEP?" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Who Gets an IEP?</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Students ages 3–21 with a disability in one of 13 categories under IDEA who need special education services. Having a disability alone is not enough — the disability must adversely affect educational performance.</p>
             </div>
-          ))}
+            <div key="The IEP Team" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">The IEP Team</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">The IEP team includes: the student (when appropriate), parents, general education teacher, special education teacher, school administrator, and related service providers. Parents are equal members.</p>
+            </div>
+            <div key="What Must Be in an IEP" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">What Must Be in an IEP</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Present levels of performance, measurable annual goals, special education services, related services, accommodations, participation in general education, transition planning (age 16+), and how progress will be measured.</p>
+            </div>
+            <div key="IEP vs. 504 Plan" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">IEP vs. 504 Plan</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">IEPs provide specialized instruction and related services. 504 plans provide accommodations only. IEPs have stricter eligibility but more comprehensive services.</p>
+            </div>
+            <div key="IEP Timeline" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">IEP Timeline</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">The school must complete an evaluation within 60 days of consent. An IEP must be in place within 30 days of eligibility determination. IEPs are reviewed annually.</p>
+            </div>
         </div>
       </section>
+
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>IEP Advocacy Tips</h2>
-        <div className="space-y-2">
-          {["Bring a support person to every IEP meeting — a friend, advocate, or disability attorney", "Request all evaluations and reports at least 5 days before the meeting", "Record the meeting (check your state's laws — most allow one-party consent)", "Never sign the IEP at the meeting — take it home, review it, and sign within a few days", "If you disagree, write 'Parent disagrees with [specific section]' before signing", "Request progress reports quarterly — not just at annual review", "If services aren't being provided as written, document it in writing to the school", "Know your dispute resolution options: mediation, state complaint, and due process"].map(t => (
-            <div key={t} className="flex items-start gap-2 text-sm text-gray-700 rounded-xl border border-gray-100 bg-white p-3 shadow-sm"><ChevronRight className="h-4 w-4 shrink-0 mt-0.5" style={{ color: HUB_COLOR }} />{t}</div>
-          ))}
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Requesting and Developing an IEP</h2>
+        <p className="text-gray-600 mb-5">How to get the IEP process started.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Request an Evaluation in Writing" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Request an Evaluation in Writing</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Send a written request to your school district's special education coordinator. The school must respond within a specific timeframe (varies by state).</p>
+            </div>
+            <div key="Consent for Evaluation" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Consent for Evaluation</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">You must give written consent before the school evaluates your child. You can request an independent evaluation at school expense if you disagree with the school's evaluation.</p>
+            </div>
+            <div key="Attend the IEP Meeting" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Attend the IEP Meeting</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">You have the right to attend all IEP meetings. Request the meeting in writing. You can bring a support person, advocate, or attorney.</p>
+            </div>
+            <div key="Review the Draft IEP Before the Meeting" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Review the Draft IEP Before the Meeting</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Request the draft IEP before the meeting so you can review it and prepare questions. You are not required to sign at the meeting.</p>
+            </div>
+            <div key="Negotiate Goals and Services" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Negotiate Goals and Services</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">You are an equal member of the IEP team. If you disagree with the proposed goals or services, say so. You can request changes.</p>
+            </div>
+            <div key="Don't Sign Under Pressure" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Don't Sign Under Pressure</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">You are not required to sign the IEP at the meeting. Take it home to review. Once you sign, it becomes effective.</p>
+            </div>
         </div>
       </section>
-      <GuideActions guideId="education-iep" guideTitle="IEP Guide" guideHref="/education/iep" hubName="Education Hub" accentColor={HUB_COLOR} relatedProfessionals={[{ label: "IEP Advocate", searchQuery: "IEP advocate special education", description: "Advocates who help families navigate IEP process" }, { label: "Special Education Attorney", searchQuery: "special education attorney", description: "Attorneys specializing in special education law" }, { label: "Educational Diagnostician", searchQuery: "educational diagnostician", description: "Specialists who conduct educational evaluations" }]} />
-      <RelatedGuides accentColor={HUB_COLOR} guides={[{ title: "IEP Advocacy Guide", description: "Comprehensive IEP advocacy resources.", href: "/advocates/iep" }, { title: "504 Plans", description: "Alternative to IEP for students who need accommodations.", href: "/education/504" }, { title: "Early Intervention (0–3)", description: "Services before school age.", href: "/education/early-intervention" }, { title: "Parents: School Rights", description: "Complete guide to school rights for parents.", href: "/parents/school-rights" }, { title: "Funding: State-by-State", description: "State funding for special education services.", href: "/funding/states" }]} />
+
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Enforcing Your Child's IEP</h2>
+        <p className="text-gray-600 mb-5">What to do when the school isn't following the IEP.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Document Everything" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Document Everything</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Keep copies of all IEPs, evaluations, and correspondence. Document incidents when the IEP is not being followed.</p>
+            </div>
+            <div key="Request a Meeting" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Request a Meeting</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Request an IEP meeting in writing to discuss concerns. The school must respond.</p>
+            </div>
+            <div key="File a State Complaint" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">File a State Complaint</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">File a complaint with your state education agency if the school is violating IDEA. The state must investigate within 60 days.</p>
+            </div>
+            <div key="Request Mediation" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Request Mediation</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Free, informal process to resolve disputes. A neutral mediator helps both parties reach an agreement.</p>
+            </div>
+            <div key="Request a Due Process Hearing" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Request a Due Process Hearing</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Formal legal proceeding. Consider consulting an attorney first.</p>
+            </div>
+            <div key="Contact Your State's PTI" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Contact Your State's PTI</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Parent Training and Information Centers provide free help with IEP disputes. Find yours at parentcenterhub.org.</p>
+            </div>
+        </div>
+      </section>
+
     </HubLayout>
   );
 }
