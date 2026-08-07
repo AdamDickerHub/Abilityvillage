@@ -62,7 +62,7 @@ function ProfessionalCard({ pro, verified }: { pro: any; verified?: boolean }) {
 
   return (
     <>
-    <SEO title="Find Professionals — AbilityHub" description="Find verified disability specialists, therapists, educators, and healthcare providers near you." url="/professionals" />
+    <SEO title="Find Professionals — Ability Village" description="Find verified disability specialists, therapists, educators, and healthcare providers near you." url="/professionals" />
 <div className="group relative rounded-2xl border border-gray-100 bg-white p-5 shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5">
       {verified && (
         <div className="absolute top-3 right-3 flex items-center gap-1 rounded-full bg-teal-50 px-2 py-0.5 text-xs font-semibold text-teal-700">
@@ -313,7 +313,7 @@ export default function ProfessionalsPage() {
               Are you a professional?
             </h2>
             <p className="text-gray-600 mb-6 max-w-xl mx-auto">
-              Join 28,000+ professionals listed on AbilityHub and connect with families who need your expertise.
+              Join 28,000+ professionals listed on Ability Village and connect with families who need your expertise.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link href="/list-your-practice">

@@ -60,7 +60,7 @@ export default function EventSubmit() {
   if (submitted) {
     return (
     <>
-    <SEO title="Submit an Event — AbilityHub" description="Submit a disability or special needs event to the AbilityHub community calendar." url="/events/submit" />
+    <SEO title="Submit an Event — Ability Village" description="Submit a disability or special needs event to the Ability Village community calendar." url="/events/submit" />
 <div className="min-h-screen flex flex-col bg-gray-50">
         <Header />
         <main className="flex-1 pt-[88px] flex items-center justify-center">

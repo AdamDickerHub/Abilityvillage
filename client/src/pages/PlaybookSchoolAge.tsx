@@ -46,7 +46,7 @@ const SECTIONS = [
 
 const RESOURCES = [
   { label: "Wrightslaw — Special Education Law", url: "https://www.wrightslaw.com", org: "Wrightslaw" },
-  { label: "AbilityHub IEP Guide", url: "/iep", org: "AbilityHub" },
+  { label: "Ability Village IEP Guide", url: "/iep", org: "Ability Village" },
   { label: "PACER Center", url: "https://www.pacer.org", org: "PACER" },
   { label: "PEERS Social Skills Program", url: "https://www.semel.ucla.edu/peers", org: "UCLA" },
   { label: "Understood.org", url: "https://www.understood.org", org: "Understood" },
@@ -57,7 +57,7 @@ const RESOURCES = [
 export default function PlaybookSchoolAgePage() {
   return (
     <>
-    <SEO title="School Age Playbook — AbilityHub" description="Guide for school-age children with disabilities — IEP, 504 plans, therapies, and school rights." url="/playbooks/school-age" />
+    <SEO title="School Age Playbook — Ability Village" description="Guide for school-age children with disabilities — IEP, 504 plans, therapies, and school rights." url="/playbooks/school-age" />
 <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
       <Header />
       <main className="flex-1 pt-[88px]">

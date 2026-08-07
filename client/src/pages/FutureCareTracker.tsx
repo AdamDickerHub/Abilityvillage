@@ -101,7 +101,7 @@ function StatusTimeline({ status }: { status: string }) {
 
   return (
     <>
-    <SEO title="Future Care Tracker — AbilityHub" description="Track your future care planning progress." url="/future-care/tracker" />
+    <SEO title="Future Care Tracker — Ability Village" description="Track your future care planning progress." url="/future-care/tracker" />
 <div className="mt-6">
       {/* Desktop: horizontal */}
       <div className="hidden sm:block">

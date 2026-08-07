@@ -291,7 +291,7 @@ function CategoryBadge({ cat }: { cat: GrantCategory }) {
   const cfg = CATEGORY_CONFIG[cat];
   return (
     <>
-    <SEO title="Disability Grants & Funding — AbilityHub" description="Find grants, scholarships, and funding for people with disabilities and their families." url="/grants" />
+    <SEO title="Disability Grants & Funding — Ability Village" description="Find grants, scholarships, and funding for people with disabilities and their families." url="/grants" />
 <span className={`inline-flex items-center text-xs font-semibold px-2 py-0.5 rounded-full ${cfg.bg} ${cfg.color}`}>
       {cfg.label}
     </span>
@@ -922,7 +922,7 @@ export default function GrantsPage() {
           {/* Related Links */}
           <section className="bg-gradient-to-r from-teal-50 to-emerald-50 rounded-2xl border border-teal-200 p-8">
             <h2 className="text-xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
-              Related Resources on AbilityHub
+              Related Resources on Ability Village
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
               {[

@@ -1,5 +1,5 @@
 /**
- * Special Needs Directory -- My Listing Professional Dashboard
+ * Ability Village -- My Listing Professional Dashboard
  * Protected page for professionals with an approved claim to edit their listing profile.
  */
 import { useState, useRef, useEffect } from "react";
@@ -123,7 +123,7 @@ export default function MyListing() {
   if (loading || claimLoading) {
     return (
     <>
-    <SEO title="My Listing — AbilityHub" description="Manage your AbilityHub directory listing." url="/my-listing" />
+    <SEO title="My Listing — Ability Village" description="Manage your Ability Village directory listing." url="/my-listing" />
 <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.02 80)" }}>
         <Header />
         <main className="flex-1 pt-[88px] flex items-center justify-center">

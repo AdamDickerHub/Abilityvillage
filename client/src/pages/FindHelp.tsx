@@ -1,5 +1,5 @@
 /**
- * AbilityHub — Find Help
+ * Ability Village — Find Help
  * One comprehensive page to find professionals, organizations, resources, and guides
  */
 import { useState } from "react";
@@ -77,7 +77,7 @@ export default function FindHelp() {
 
   return (
     <>
-    <SEO title="Find Help — AbilityHub" description="Find disability and special needs resources, professionals, organizations, and support in your area." url="/find-help" />
+    <SEO title="Find Help — Ability Village" description="Find disability and special needs resources, professionals, organizations, and support in your area." url="/find-help" />
 <div className="min-h-screen flex flex-col bg-gray-50">
       <Header />
       <main className="flex-1 pt-[88px]">
@@ -278,7 +278,7 @@ export default function FindHelp() {
           <section id="list" className="rounded-2xl p-8 text-center" style={{ background: "linear-gradient(135deg, oklch(0.22 0.06 240) 0%, oklch(0.28 0.10 192) 100%)" }}>
             <Building2 className="h-10 w-10 text-teal-300 mx-auto mb-4" />
             <h3 className="text-2xl font-bold text-white mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Are You a Professional or Organization?</h3>
-            <p className="text-teal-100 mb-6 max-w-xl mx-auto">Join 39,000+ professionals and organizations listed on AbilityHub. Get found by families, caregivers, and individuals who need your services.</p>
+            <p className="text-teal-100 mb-6 max-w-xl mx-auto">Join 39,000+ professionals and organizations listed on Ability Village. Get found by families, caregivers, and individuals who need your services.</p>
             <div className="flex flex-wrap justify-center gap-3">
               <Link href="/list-your-practice" className="px-6 py-3 rounded-xl text-white font-semibold text-sm hover:-translate-y-0.5 transition-all shadow-lg" style={{ backgroundColor: "oklch(0.72 0.15 55)" }}>
                 List Your Practice / Organization

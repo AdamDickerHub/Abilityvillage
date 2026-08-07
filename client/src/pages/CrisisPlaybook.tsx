@@ -100,7 +100,7 @@ const SCENARIOS: CrisisScenario[] = [
     intro: "Dental pain is a leading cause of behavioral crises in nonverbal individuals. Regular preventive care is essential.",
     earlyWarnings: ["Increased face touching or jaw rubbing", "Refusal to eat hard foods", "Drooling more than usual", "Behavioral changes without other explanation", "Visible swelling or redness in mouth"],
     preventionTips: ["Establish dental care early with a special needs dentist", "Practice tooth brushing as a daily routine", "Use desensitization techniques before dental visits", "Consider sedation dentistry for severe dental anxiety", "Maintain regular 6-month checkups"],
-    resources: [{ label: "AbilityHub Inclusive Dentistry", url: "/dentistry", org: "AbilityHub" }, { label: "AAPD Special Needs Dentistry", url: "https://www.aapd.org/research/oral-health-policies--recommendations/management-of-dental-patients-with-special-health-care-needs/", org: "AAPD" }] },
+    resources: [{ label: "Ability Village Inclusive Dentistry", url: "/dentistry", org: "Ability Village" }, { label: "AAPD Special Needs Dentistry", url: "https://www.aapd.org/research/oral-health-policies--recommendations/management-of-dental-patients-with-special-health-care-needs/", org: "AAPD" }] },
   { n: 14, slug: "gi-crisis", title: "GI crisis (severe constipation, bowel obstruction)", group: "Medical & Physical Health Crises",
     intro: "GI problems affect up to 70% of autistic individuals and are a leading hidden cause of behavioral crises.",
     earlyWarnings: ["Bloating or distended abdomen", "Decreased appetite", "Behavioral changes without other explanation", "Fewer than 3 bowel movements per week", "Straining or pain during bowel movements"],
@@ -157,7 +157,7 @@ const SCENARIOS: CrisisScenario[] = [
     intro: "Adults with disabilities face severe housing shortages. Planning must begin years in advance.",
     earlyWarnings: ["Aging out of family home without a plan", "Caregiver illness or death without backup", "Eviction notice", "Waitlist for residential services not started", "No emergency housing contacts"],
     preventionTips: ["Get on housing waitlists as early as possible (some are 10+ years)", "Explore supported living, group homes, and HUD Section 8", "Build a Circle of Support", "Create a future care plan", "Work with a housing specialist"],
-    resources: [{ label: "HUD Housing for People with Disabilities", url: "https://www.hud.gov/program_offices/fair_housing_equal_opp/disability_main", org: "HUD" }, { label: "AbilityHub Future Care Plan", url: "/future-care-plan", org: "AbilityHub" }] },
+    resources: [{ label: "HUD Housing for People with Disabilities", url: "https://www.hud.gov/program_offices/fair_housing_equal_opp/disability_main", org: "HUD" }, { label: "Ability Village Future Care Plan", url: "/future-care-plan", org: "Ability Village" }] },
   { n: 25, slug: "financial-exploitation", title: "Financial exploitation or fraud", group: "Legal & Systems Crises",
     intro: "People with intellectual disabilities are disproportionately targeted for financial exploitation, often by people they know.",
     earlyWarnings: ["Unexplained withdrawals from accounts", "New 'friends' showing unusual interest in finances", "Bills going unpaid despite adequate income", "Confusion about money management", "Signing documents without understanding them"],
@@ -173,7 +173,7 @@ const SCENARIOS: CrisisScenario[] = [
     intro: "When a caregiver is suddenly unavailable, having a backup plan in place is the difference between a crisis and a managed transition.",
     earlyWarnings: ["No backup caregiver identified", "Caregiver illness or hospitalization", "Single-caregiver household with no support network", "No emergency contact list for the person", "No one else trained in the person's care needs"],
     preventionTips: ["Identify and train at least two backup caregivers", "Create a care manual with routines, medications, and preferences", "Connect with a respite care agency", "Build a Circle of Support", "Keep emergency contacts updated"],
-    resources: [{ label: "ARCH Respite Locator", url: "https://archrespite.org/respitelocator", org: "ARCH" }, { label: "AbilityHub Caregivers Hub", url: "/caregivers", org: "AbilityHub" }] },
+    resources: [{ label: "ARCH Respite Locator", url: "https://archrespite.org/respitelocator", org: "ARCH" }, { label: "Ability Village Caregivers Hub", url: "/caregivers", org: "Ability Village" }] },
   { n: 28, slug: "sibling-impact", title: "Sibling mental health crisis", group: "Caregiver & Family Crises",
     intro: "Siblings of individuals with disabilities often experience anxiety, depression, and guilt that goes unrecognized. Their needs matter too.",
     earlyWarnings: ["Withdrawal from family activities", "Academic decline", "Expressed resentment or guilt", "Anxiety or depression symptoms", "Feeling overlooked or invisible"],
@@ -209,7 +209,7 @@ const SCENARIOS: CrisisScenario[] = [
     intro: "When the primary caregiver ages or dies, the person with a disability faces a profound crisis. Planning must happen while the caregiver is still healthy.",
     earlyWarnings: ["Primary caregiver over 60 with no succession plan", "No Letter of Intent completed", "No special needs trust established", "No backup caregiver trained", "Person unaware of their own care needs"],
     preventionTips: ["Complete a Letter of Intent now", "Establish a special needs trust", "Identify and train successor caregivers", "Build a Circle of Support", "Explore residential options before they are needed"],
-    resources: [{ label: "AbilityHub Planning Ahead", url: "/planning-ahead", org: "AbilityHub" }, { label: "AbilityHub Letter of Intent", url: "/letter-of-intent", org: "AbilityHub" }] },
+    resources: [{ label: "Ability Village Planning Ahead", url: "/planning-ahead", org: "Ability Village" }, { label: "Ability Village Letter of Intent", url: "/letter-of-intent", org: "Ability Village" }] },
   { n: 35, slug: "grief-loss", title: "Grief and loss crisis", group: "Transition & Life Stage Crises",
     intro: "Individuals with disabilities experience grief but may lack the communication skills to express it. Behavioral changes after a loss may be grief.",
     earlyWarnings: ["Behavioral regression after a death or loss", "Asking repeatedly about a deceased person", "Withdrawal and reduced engagement", "Sleep or appetite changes", "Increased anxiety or agitation"],
@@ -245,7 +245,7 @@ const SCENARIOS: CrisisScenario[] = [
     intro: "When critical assistive technology fails — hearing aids, communication devices, mobility equipment — it can create immediate safety and communication crises.",
     earlyWarnings: ["No backup device or manual alternative", "Device warranty expired without replacement plan", "Funding for replacement not secured", "Person unable to function without device", "No repair plan or loaner program"],
     preventionTips: ["Maintain warranties and service agreements", "Know the repair timeline and have a loaner plan", "Keep backup batteries and chargers", "Document device needs for insurance and funding", "Connect with AT lending libraries"],
-    resources: [{ label: "ATIA — Assistive Technology Industry Association", url: "https://www.atia.org", org: "ATIA" }, { label: "AbilityHub Assistive Technology", url: "/technology", org: "AbilityHub" }] },
+    resources: [{ label: "ATIA — Assistive Technology Industry Association", url: "https://www.atia.org", org: "ATIA" }, { label: "Ability Village Assistive Technology", url: "/technology", org: "Ability Village" }] },
   { n: 42, slug: "mental-health-hospitalization", title: "Psychiatric hospitalization crisis", group: "Behavioral & Mental Health Crises",
     intro: "Psychiatric hospitalization can be traumatic for individuals with disabilities. Preparation and strong advocacy during hospitalization are essential.",
     earlyWarnings: ["Escalating mental health symptoms not responding to outpatient treatment", "Safety concerns requiring 24-hour supervision", "Medication crisis requiring inpatient stabilization", "Suicidal ideation with plan or intent"],
@@ -255,12 +255,12 @@ const SCENARIOS: CrisisScenario[] = [
     intro: "Children with disabilities in foster care face unique vulnerabilities. Foster parents and caseworkers need disability-specific training and support.",
     earlyWarnings: ["Placement instability (multiple moves)", "Foster parent not trained in disability-specific needs", "IEP not being implemented in foster placement", "Medical appointments being missed", "Behavioral escalation in new placement"],
     preventionTips: ["Request disability-competent foster placement", "Ensure IEP transfers to new school immediately", "Maintain continuity of therapists when possible", "Build relationship with the assigned caseworker", "Know the foster care complaint process"],
-    resources: [{ label: "AbilityHub Foster Care Resources", url: "/foster-care", org: "AbilityHub" }, { label: "NFPA — National Foster Parent Association", url: "https://nfpaonline.org", org: "NFPA" }] },
+    resources: [{ label: "Ability Village Foster Care Resources", url: "/foster-care", org: "Ability Village" }, { label: "NFPA — National Foster Parent Association", url: "https://nfpaonline.org", org: "NFPA" }] },
   { n: 44, slug: "veteran-disability-crisis", title: "Veteran disability crisis (PTSD, TBI, MST)", group: "Behavioral & Mental Health Crises",
     intro: "Veterans with service-connected disabilities face unique mental health crises. The Veterans Crisis Line is available 24/7.",
     earlyWarnings: ["Increased isolation and withdrawal", "Nightmares or hypervigilance", "Substance use escalation", "Expressions of hopelessness", "Disconnection from VA services"],
     preventionTips: ["Connect with VA mental health services", "Call the Veterans Crisis Line: 988 then press 1", "Engage with Vet Centers for community-based support", "Build peer support connections with other veterans", "Address TBI and PTSD simultaneously — they often co-occur"],
-    resources: [{ label: "Veterans Crisis Line", url: "https://www.veteranscrisisline.net", org: "VA" }, { label: "AbilityHub Veterans Resources", url: "/veterans", org: "AbilityHub" }] },
+    resources: [{ label: "Veterans Crisis Line", url: "https://www.veteranscrisisline.net", org: "VA" }, { label: "Ability Village Veterans Resources", url: "/veterans", org: "Ability Village" }] },
   { n: 45, slug: "cultural-language-barrier", title: "Cultural or language barrier in accessing services", group: "Caregiver & Family Crises",
     intro: "Families from non-English-speaking backgrounds face significant barriers to accessing disability services. You have a legal right to interpretation services.",
     earlyWarnings: ["IEP meetings conducted without interpreter", "Consent forms signed without full understanding", "Services not accessed due to language barriers", "Cultural stigma preventing help-seeking", "Lack of culturally competent providers"],
@@ -285,7 +285,7 @@ const SCENARIOS: CrisisScenario[] = [
     intro: "Receiving a new diagnosis — or spending years without one — is a profound emotional and practical crisis for families.",
     earlyWarnings: ["Years of unexplained symptoms without diagnosis", "Multiple specialists with conflicting opinions", "Family in denial about diagnosis", "Grief and shock after receiving diagnosis", "Not knowing where to start after diagnosis"],
     preventionTips: ["Connect with a diagnosis-specific parent community immediately", "Request a comprehensive evaluation from a developmental pediatrician", "Seek a second opinion for rare conditions", "Contact the relevant condition foundation for guidance", "Give yourself time to grieve before making major decisions"],
-    resources: [{ label: "NORD — Rare Disease Database", url: "https://rarediseases.org", org: "NORD" }, { label: "AbilityHub Conditions A–Z", url: "/conditions", org: "AbilityHub" }] },
+    resources: [{ label: "NORD — Rare Disease Database", url: "https://rarediseases.org", org: "NORD" }, { label: "Ability Village Conditions A–Z", url: "/conditions", org: "Ability Village" }] },
   { n: 50, slug: "end-of-life-planning", title: "End-of-life planning and palliative care", group: "Transition & Life Stage Crises",
     intro: "End-of-life planning for individuals with disabilities requires specialized legal, medical, and emotional support. Starting early reduces crisis.",
     earlyWarnings: ["No advance directive or healthcare proxy in place", "Terminal diagnosis without palliative care plan", "Family disagreement about end-of-life wishes", "No hospice referral for eligible individuals", "Caregiver not prepared for the dying process"],
@@ -329,7 +329,7 @@ export default function CrisisPlaybookPage() {
 
   return (
     <>
-    <SEO title="Crisis Playbook — AbilityHub" description="Step-by-step crisis response guides for families and caregivers of people with disabilities." url="/crisis-playbook" />
+    <SEO title="Crisis Playbook — Ability Village" description="Step-by-step crisis response guides for families and caregivers of people with disabilities." url="/crisis-playbook" />
 <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
       <Header />
       <main className="flex-1 pt-[88px]">

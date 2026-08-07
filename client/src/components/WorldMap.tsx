@@ -500,7 +500,7 @@ const WorldMap = memo(function WorldMap() {
                 display: "block",
                 animation: isZooming ? "mapZoomOut 0.32s cubic-bezier(0.77, 0, 0.175, 1) both" : undefined,
               }}
-              aria-label="Interactive world map showing AbilityHub coverage by region"
+              aria-label="Interactive world map showing Ability Village coverage by region"
             >
               <defs>
                 <pattern id="graticule" width="96" height="48" patternUnits="userSpaceOnUse">

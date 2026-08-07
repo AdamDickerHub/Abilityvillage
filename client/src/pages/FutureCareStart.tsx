@@ -256,7 +256,7 @@ export default function FutureCareStart() {
   if (!isAuthenticated) {
     return (
     <>
-    <SEO title="Start Future Care Planning — AbilityHub" description="Begin your family's future care planning journey." url="/future-care/start" />
+    <SEO title="Start Future Care Planning — Ability Village" description="Begin your family's future care planning journey." url="/future-care/start" />
 <div className="min-h-screen flex flex-col bg-white">
         <Header />
         <main className="flex-1 pt-[88px] flex items-center justify-center">

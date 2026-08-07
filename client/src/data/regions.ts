@@ -1,5 +1,5 @@
 /**
- * Special Needs Directory — Geographic Region Data
+ * Ability Village — Geographic Region Data
  * Africa (54 countries) and South America (12 countries) with states/provinces
  * Used by Directory filters, CountrySelector, and GeoContext
  */

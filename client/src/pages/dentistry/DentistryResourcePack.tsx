@@ -9,7 +9,7 @@ const HUB_COLOR = "oklch(0.60 0.15 200)";
 export default function DentistryResourcePack() {
   return (
     <>
-      <SEO title="Dentistry Resource Pack — AbilityHub" description="A printable resource pack for inclusive dentistry and dental care for people with disabilities." url="https://the-abilityhub.com/dentistry/resource-pack" />
+      <SEO title="Dentistry Resource Pack — Ability Village" description="A printable resource pack for inclusive dentistry and dental care for people with disabilities." url="https://abilityvillage.com/dentistry/resource-pack" />
       <Header />
       <main className="min-h-screen pt-[88px]" style={{ backgroundColor: "oklch(0.97 0.02 200)" }}>
         <div className="py-10" style={{ backgroundColor: HUB_COLOR }}>

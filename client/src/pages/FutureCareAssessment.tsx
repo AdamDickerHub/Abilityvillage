@@ -216,7 +216,7 @@ export default function FutureCareAssessment() {
   if (screen === "intro") {
     return (
     <>
-    <SEO title="Future Care Assessment — AbilityHub" description="Assess your family's future care planning needs." url="/future-care/assessment" />
+    <SEO title="Future Care Assessment — Ability Village" description="Assess your family's future care planning needs." url="/future-care/assessment" />
 <div className="min-h-screen flex flex-col bg-white">
         <Header />
         <main className="flex-1 pt-[88px]">

@@ -1,5 +1,5 @@
 /**
- * Special Needs Directory -- Account / Profile Page
+ * Ability Village -- Account / Profile Page
  * Shows user profile, saved listings, and account settings
  */
 import React, { useState } from "react";
@@ -80,7 +80,7 @@ export default function Account() {
   if (loading) {
     return (
     <>
-    <SEO title="My Account — AbilityHub" description="Manage your AbilityHub account, saved resources, toolkit, and professional listing." url="/account" />
+    <SEO title="My Account — Ability Village" description="Manage your Ability Village account, saved resources, toolkit, and professional listing." url="/account" />
 <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.02 80)" }}>
         <Header />
         <main className="flex-1 pt-[88px] flex items-center justify-center">
@@ -211,7 +211,7 @@ export default function Account() {
                 </div>
                 <div className="flex-1">
                   <h3 className="font-bold text-gray-900 mb-1" style={{ fontFamily: "'Playfair Display', serif" }}>
-                    Welcome to AbilityHub, {user.name?.split(" ")[0] ?? "there"}!
+                    Welcome to Ability Village, {user.name?.split(" ")[0] ?? "there"}!
                   </h3>
                   <p className="text-sm text-gray-600 mb-3">
                     Your account is ready. Bookmark organizations, articles, and guides across the site — they'll appear here for quick access. Try one of our free tools below to get started.

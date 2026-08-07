@@ -1,4 +1,4 @@
-/* Special Needs Directory Caregivers Page — Full Build */
+/* Ability Village Caregivers Page — Full Build */
 import PageLayout from "@/components/PageLayout";
 import { Link } from "wouter";
 import OrgFilterBar, { OrgItem } from "@/components/OrgFilterBar";
@@ -274,7 +274,7 @@ export default function CaregiversPage() {
       />
     <PageLayout section="community"
       title="Caregiver Support"
-      subtitle="You are not alone. Special Needs Directory provides resources, community, and support for family and professional caregivers of people with disabilities."
+      subtitle="You are not alone. Ability Village provides resources, community, and support for family and professional caregivers of people with disabilities."
       heroImage="/manus-storage/section-caregivers_fd2e5261.jpg"
       heroColor="oklch(0.48 0.12 192)"
       badge="Family · Professional · Respite"
@@ -317,7 +317,7 @@ export default function CaregiversPage() {
               Every Type of Caregiver
             </h2>
             <p className="text-gray-600 text-lg leading-relaxed mb-8 max-w-2xl">
-              Caregiving looks different for everyone. Whether you're a parent, spouse, adult child, or paid professional — Special Needs Directory has resources tailored to your situation.
+              Caregiving looks different for everyone. Whether you're a parent, spouse, adult child, or paid professional — Ability Village has resources tailored to your situation.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {caregiverTypes.map(({ icon: Icon, label, desc }) => (
@@ -568,7 +568,7 @@ export default function CaregiversPage() {
               You Are Not Alone in This Journey
             </h3>
             <p className="text-teal-100 text-lg mb-8 max-w-xl mx-auto">
-              Millions of caregivers are navigating the same challenges. Special Needs Directory connects you with the resources, community, and professionals who can help.
+              Millions of caregivers are navigating the same challenges. Ability Village connects you with the resources, community, and professionals who can help.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/directory?q=caregiver" className="px-8 py-4 rounded-xl text-white font-bold text-sm transition-all hover:-translate-y-0.5 shadow-lg" style={{ backgroundColor: orange }}>

@@ -336,7 +336,7 @@ function StepCard({
   const Icon = step.icon;
   return (
     <>
-    <SEO title="Future Planning Guide — AbilityHub" description="Complete guide to future planning for families of people with disabilities." url="/future-planning" />
+    <SEO title="Future Planning Guide — Ability Village" description="Complete guide to future planning for families of people with disabilities." url="/future-planning" />
 <div id={step.id} className={`rounded-2xl border transition-all duration-200 overflow-hidden scroll-mt-32 ${expanded ? `${step.border} shadow-md` : "border-gray-200 hover:border-gray-300"}`}>
       <button
         onClick={onToggle}
@@ -656,7 +656,7 @@ export default function FuturePlanningPage() {
           <section>
             <div className="bg-gradient-to-r from-slate-50 to-gray-50 rounded-2xl border border-gray-200 p-8">
               <h2 className="text-xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
-                Related Resources on AbilityHub
+                Related Resources on Ability Village
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                 {[

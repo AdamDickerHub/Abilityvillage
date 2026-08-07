@@ -134,7 +134,7 @@ export default function SpeechTrackerAcceptInvite() {
                 You've been invited
               </h1>
               <p className="text-gray-600 text-sm mb-6 leading-relaxed">
-                Sign in to your AbilityHub account to accept this caregiver invite and access the shared speech progress profile.
+                Sign in to your Ability Village account to accept this caregiver invite and access the shared speech progress profile.
                 If you don't have an account yet, you can create one for free.
               </p>
               <Button

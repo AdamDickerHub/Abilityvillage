@@ -63,7 +63,7 @@ export default function ParentsTherapy() {
             <li key="Ask about their approach and philosophy — does it align with your values?" className="flex items-start gap-2"><CheckCircle className="h-3.5 w-3.5 shrink-0 mt-0.5" style={{ color: HUB_COLOR }} /><span className="text-sm text-gray-600">Ask about their approach and philosophy — does it align with your values?</span></li>
             <li key="Observe a session before committing — you should feel comfortable with the therapist's style" className="flex items-start gap-2"><CheckCircle className="h-3.5 w-3.5 shrink-0 mt-0.5" style={{ color: HUB_COLOR }} /><span className="text-sm text-gray-600">Observe a session before committing — you should feel comfortable with the therapist's style</span></li>
             <li key="Check insurance coverage and ask about sliding scale fees if needed" className="flex items-start gap-2"><CheckCircle className="h-3.5 w-3.5 shrink-0 mt-0.5" style={{ color: HUB_COLOR }} /><span className="text-sm text-gray-600">Check insurance coverage and ask about sliding scale fees if needed</span></li>
-            <li key="Use AbilityHub's directory to find therapists in your area" className="flex items-start gap-2"><CheckCircle className="h-3.5 w-3.5 shrink-0 mt-0.5" style={{ color: HUB_COLOR }} /><span className="text-sm text-gray-600">Use AbilityHub's directory to find therapists in your area</span></li>
+            <li key="Use Ability Village's directory to find therapists in your area" className="flex items-start gap-2"><CheckCircle className="h-3.5 w-3.5 shrink-0 mt-0.5" style={{ color: HUB_COLOR }} /><span className="text-sm text-gray-600">Use Ability Village's directory to find therapists in your area</span></li>
         </ul>
       </section>
 
@@ -93,7 +93,7 @@ export default function ParentsTherapy() {
             </div>
             <div key="Grants and Scholarships" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
               <h4 className="font-semibold text-sm text-gray-900 mb-1">Grants and Scholarships</h4>
-              <p className="text-xs text-gray-500 leading-relaxed">Many organizations provide therapy funding grants. Check AbilityHub's Funding Hub for condition-specific grants.</p>
+              <p className="text-xs text-gray-500 leading-relaxed">Many organizations provide therapy funding grants. Check Ability Village's Funding Hub for condition-specific grants.</p>
             </div>
         </div>
       </section>

@@ -10,9 +10,9 @@ export default function VeteransResourcePack() {
   return (
     <>
       <SEO
-        title="Veterans Resource Pack — AbilityHub"
+        title="Veterans Resource Pack — Ability Village"
         description="A printable one-page summary of key VA benefits, key contacts, and a benefits checklist for veterans with disabilities."
-        url="https://the-abilityhub.com/veterans/resource-pack"
+        url="https://abilityvillage.com/veterans/resource-pack"
       />
       <Header />
       <main className="min-h-screen pt-[88px]" style={{ backgroundColor: "oklch(0.97 0.02 260)" }}>

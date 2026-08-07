@@ -1,4 +1,4 @@
-// Special Needs Directory — Listing type definition
+// Ability Village — Listing type definition
 // Sources: Firecrawl scraping + Google Places API + curated from official directories
 // Last updated: 2026-07-21
 

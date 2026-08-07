@@ -57,9 +57,9 @@ export default function SpanishHubPage() {
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
       <SEO
-        title="Recursos en Español para Discapacidades y Necesidades Especiales | AbilityHub"
+        title="Recursos en Español para Discapacidades y Necesidades Especiales | Ability Village"
         description="Recursos completos en español para familias con discapacidades: condiciones, beneficios financieros, derechos escolares, y apoyo en crisis. Cobertura de EE.UU., Canadá, y más."
-        url="https://the-abilityhub.com/es"
+        url="https://abilityvillage.com/es"
       />
       <Header />
       <main className="flex-1 pt-[88px]">

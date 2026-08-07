@@ -41,7 +41,7 @@ vi.mock("./_core/env", () => ({
     VITE_ANALYTICS_ENDPOINT: "",
     VITE_ANALYTICS_WEBSITE_ID: "",
     VITE_APP_LOGO: "",
-    VITE_APP_TITLE: "AbilityHub",
+    VITE_APP_TITLE: "Ability Village",
   },
   // Also export ENV (uppercase) so sdk.ts doesn't crash
   ENV: {
@@ -170,7 +170,7 @@ describe("auth.legacyLogin", () => {
     expect(mockRes.cookie).toHaveBeenCalled();
   });
 
-  it("uses existing AbilityHub openId when the email already exists in the DB", async () => {
+  it("uses existing Ability Village openId when the email already exists in the DB", async () => {
     mockSupabaseSignIn.mockResolvedValue({
       data: {
         user: {

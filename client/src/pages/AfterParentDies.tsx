@@ -143,7 +143,7 @@ const PLANNING_SECTIONS = [
       { label: "Special Needs Alliance — Find an Attorney", url: "https://www.specialneedsalliance.org/find-an-attorney" },
       { label: "ABLE National Resource Center", url: "https://www.ablenrc.org" },
       { label: "Future Planning (The Arc)", url: "https://thearc.org/our-initiatives/future-planning" },
-      { label: "Future Planning Guide (AbilityHub)", url: "/future-planning" },
+      { label: "Future Planning Guide (Ability Village)", url: "/future-planning" },
       { label: "Letter of Intent Template (The Arc)", url: "https://thearc.org/resources/letter-of-intent" },
       { label: "HUD Disability Housing", url: "https://www.hud.gov/program_offices/fair_housing_equal_opp/disability_main" },
     ],
@@ -800,7 +800,7 @@ export default function AfterParentDiesPage() {
               </a>
               <a
                 href="/manus-storage/planning-checklist_493caf67.pdf"
-                download="AbilityHub-Planning-Checklist.pdf"
+                download="Ability Village-Planning-Checklist.pdf"
                 className="flex items-center gap-4 bg-orange-600 hover:bg-orange-700 text-white rounded-xl p-5 transition-all duration-200 group shadow-md"
               >
                 <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
@@ -1008,7 +1008,7 @@ export default function AfterParentDiesPage() {
           <section>
             <div className="bg-gradient-to-r from-slate-50 to-gray-50 rounded-2xl border border-gray-200 p-8">
               <h2 className="text-xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
-                Related Resources on AbilityHub
+                Related Resources on Ability Village
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                 {[

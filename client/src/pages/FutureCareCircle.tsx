@@ -94,7 +94,7 @@ export default function FutureCareCircle() {
   if (!isAuthenticated) {
     return (
     <>
-    <SEO title="Care Circle — AbilityHub" description="Build your child's care circle and support network." url="/future-care/circle" />
+    <SEO title="Care Circle — Ability Village" description="Build your child's care circle and support network." url="/future-care/circle" />
 <div className="min-h-screen flex flex-col bg-white">
         <Header />
         <main className="flex-1 pt-[88px] flex items-center justify-center">

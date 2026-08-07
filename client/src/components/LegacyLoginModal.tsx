@@ -3,7 +3,7 @@
  *
  * Allows existing specialneeds.help users to sign in with their existing
  * email and password without creating a new account. On success the server
- * issues an AbilityHub session cookie and the page reloads into the
+ * issues an Ability Village session cookie and the page reloads into the
  * authenticated state.
  */
 import { useState } from "react";
@@ -78,7 +78,7 @@ export default function LegacyLoginModal({
           </DialogTitle>
           <DialogDescription className="text-sm text-muted-foreground leading-relaxed">
             If you had an account on specialneeds.help, enter your email and
-            password below to continue on AbilityHub — no new account needed.
+            password below to continue on Ability Village — no new account needed.
           </DialogDescription>
         </DialogHeader>
 
@@ -87,7 +87,7 @@ export default function LegacyLoginModal({
           <Alert className="border-blue-200 bg-blue-50 dark:bg-blue-950/30 dark:border-blue-800">
             <Info className="h-4 w-4 text-blue-600 dark:text-blue-400" />
             <AlertDescription className="text-blue-800 dark:text-blue-300 text-xs leading-relaxed">
-              AbilityHub is the new home for the specialneeds.help community.
+              Ability Village is the new home for the specialneeds.help community.
               Your existing email and password work here directly.
             </AlertDescription>
           </Alert>
@@ -176,7 +176,7 @@ export default function LegacyLoginModal({
             </div>
             <div className="relative flex justify-center text-xs uppercase">
               <span className="bg-background px-2 text-muted-foreground">
-                New to AbilityHub?
+                New to Ability Village?
               </span>
             </div>
           </div>

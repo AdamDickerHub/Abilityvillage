@@ -25,7 +25,7 @@ const SECTIONS = [
     content: "End-of-life planning is an act of love — it protects the person's wishes and reduces the burden on family members during an already difficult time.",
     bullets: ["Complete an advance directive / living will", "Designate a healthcare proxy / medical power of attorney", "Complete a POLST (Physician Orders for Life-Sustaining Treatment) form", "Discuss wishes with family members explicitly", "Consider hospice care — it is not giving up, it is comfort-focused care", "Review and update documents regularly"] },
   { title: "Global Senior Disability Resources", icon: Globe,
-    content: "Resources for older adults with disabilities vary by country. Here are key programs across AbilityHub's coverage regions.",
+    content: "Resources for older adults with disabilities vary by country. Here are key programs across Ability Village's coverage regions.",
     bullets: [
       "USA: Medicare, Medicaid, Area Agencies on Aging, HCBS waivers",
       "Canada: Provincial home care programs, OAS/GIS for low-income seniors",
@@ -37,19 +37,19 @@ const SECTIONS = [
 ];
 
 const RESOURCES = [
-  { label: "AbilityHub Planning Ahead", url: "/planning-ahead", org: "AbilityHub" },
-  { label: "AbilityHub Letter of Intent", url: "/letter-of-intent", org: "AbilityHub" },
-  { label: "AbilityHub Future Care Plan", url: "/future-care-plan", org: "AbilityHub" },
+  { label: "Ability Village Planning Ahead", url: "/planning-ahead", org: "Ability Village" },
+  { label: "Ability Village Letter of Intent", url: "/letter-of-intent", org: "Ability Village" },
+  { label: "Ability Village Future Care Plan", url: "/future-care-plan", org: "Ability Village" },
   { label: "Medicare.gov", url: "https://www.medicare.gov", org: "CMS" },
   { label: "Eldercare Locator (USA)", url: "https://eldercare.acl.gov", org: "ACL" },
   { label: "NHPCO — Hospice and Palliative Care", url: "https://www.nhpco.org", org: "NHPCO" },
-  { label: "AbilityHub Financial Benefits", url: "/financial-benefits", org: "AbilityHub" },
+  { label: "Ability Village Financial Benefits", url: "/financial-benefits", org: "Ability Village" },
 ];
 
 export default function PlaybookSeniorPage() {
   return (
     <>
-    <SEO title="Senior Life Stage Playbook — AbilityHub" description="Disability support guide for seniors — Medicare, Medicaid, housing, and care options." url="/playbooks/senior" />
+    <SEO title="Senior Life Stage Playbook — Ability Village" description="Disability support guide for seniors — Medicare, Medicaid, housing, and care options." url="/playbooks/senior" />
 <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
       <Header />
       <main className="flex-1 pt-[88px]">

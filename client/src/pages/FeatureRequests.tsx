@@ -1,6 +1,6 @@
 /**
  * Feature Requests — /feature-requests
- * Users can submit feature requests and see what's planned for AbilityHub.
+ * Users can submit feature requests and see what's planned for Ability Village.
  */
 import { useState } from "react";
 import Header from "@/components/Header";
@@ -62,7 +62,7 @@ export default function FeatureRequestsPage() {
 
   return (
     <>
-    <SEO title="Feature Requests — AbilityHub" description="Submit and vote on feature requests for AbilityHub." url="/feature-requests" />
+    <SEO title="Feature Requests — Ability Village" description="Submit and vote on feature requests for Ability Village." url="/feature-requests" />
 <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
       <Header />
       <main className="flex-1 pt-[88px]">
@@ -74,10 +74,10 @@ export default function FeatureRequestsPage() {
                 <span className="text-yellow-300 text-sm font-semibold uppercase tracking-widest">Feature Requests</span>
               </div>
               <h1 className="text-4xl md:text-5xl font-bold text-white mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
-                Help Shape AbilityHub
+                Help Shape Ability Village
               </h1>
               <p className="text-gray-300 text-lg">
-                AbilityHub is built for the disability community — by listening to you. Submit a feature request, vote on ideas, and see what's coming next.
+                Ability Village is built for the disability community — by listening to you. Submit a feature request, vote on ideas, and see what's coming next.
               </p>
             </div>
           </div>

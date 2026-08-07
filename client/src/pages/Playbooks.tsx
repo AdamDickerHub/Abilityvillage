@@ -34,7 +34,7 @@ const PLAYBOOKS = [
 export default function PlaybooksPage() {
   return (
     <>
-    <SEO title="Life Stage Playbooks — AbilityHub" description="Step-by-step guides for every life stage with a disability — from early intervention through senior care." url="/playbooks" />
+    <SEO title="Life Stage Playbooks — Ability Village" description="Step-by-step guides for every life stage with a disability — from early intervention through senior care." url="/playbooks" />
 <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
       <Header />
       <main className="flex-1 pt-[88px]">

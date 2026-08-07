@@ -1,4 +1,4 @@
-/* Special Needs Directory Volunteers Page — Enhanced */
+/* Ability Village Volunteers Page — Enhanced */
 import PageLayout from "@/components/PageLayout";
 import { Link } from "wouter";
 import PrintShareBar from "@/components/PrintShareBar";
@@ -41,7 +41,7 @@ const volunteerOrgs: OrgItem[] = [
 export default function VolunteersPage() {
   return (
     <>
-    <SEO title="Volunteers — AbilityHub" description="Volunteer with disability organizations and make a difference in your community." url="/volunteers" />
+    <SEO title="Volunteers — Ability Village" description="Volunteer with disability organizations and make a difference in your community." url="/volunteers" />
 <PageLayout section="community"
       title="Volunteer with Disability Organizations"
       subtitle="Make a meaningful difference. Find volunteer opportunities with disability organizations in your community — sports coaching, buddy programs, respite care, and more."

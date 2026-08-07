@@ -1,5 +1,5 @@
 /**
- * Special Needs Directory -- Admin Blog Manager
+ * Ability Village -- Admin Blog Manager
  * Create, edit, publish, and delete blog posts
  * Admin-only page
  */
@@ -63,7 +63,7 @@ const EMPTY_FORM: PostForm = {
   excerpt: "",
   content: "",
   category: "advocacy",
-  author: "Special Needs Directory Team",
+  author: "Ability Village Team",
   tags: "",
   readingTime: 5,
   published: false,
@@ -135,7 +135,7 @@ export default function AdminBlog() {
       excerpt: post.excerpt ?? "",
       content: post.content,
       category: post.category as Category,
-      author: post.author ?? "Special Needs Directory Team",
+      author: post.author ?? "Ability Village Team",
       tags: post.tags ?? "",
       readingTime: post.readingTime ?? 5,
       published: post.published ?? false,
@@ -149,7 +149,7 @@ export default function AdminBlog() {
   if (loading) {
     return (
     <>
-    <SEO title="Admin — Blog Management" description="AbilityHub admin blog management." url="/admin/blog" />
+    <SEO title="Admin — Blog Management" description="Ability Village admin blog management." url="/admin/blog" />
 <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.02 80)" }}>
         <Header />
         <main className="flex-1 pt-[88px] flex items-center justify-center">
@@ -201,7 +201,7 @@ export default function AdminBlog() {
                   Blog Manager
                 </h1>
                 <p className="text-sm mt-1" style={{ color: "oklch(0.72 0.04 240)" }}>
-                  Create, edit, and publish articles for Special Needs Directory
+                  Create, edit, and publish articles for Ability Village
                 </p>
               </div>
               {view === "list" && (

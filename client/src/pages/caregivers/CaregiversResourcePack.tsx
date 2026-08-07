@@ -10,9 +10,9 @@ export default function CaregiversResourcePack() {
   return (
     <>
       <SEO
-        title="Caregivers Resource Pack — AbilityHub"
+        title="Caregivers Resource Pack — Ability Village"
         description="A printable one-page summary of FMLA, Medicaid self-direction, respite care, caregiver tax benefits, and key contacts for family caregivers."
-        url="https://the-abilityhub.com/caregivers/resource-pack"
+        url="https://abilityvillage.com/caregivers/resource-pack"
       />
       <Header />
       <main className="min-h-screen pt-[88px]" style={{ backgroundColor: "oklch(0.97 0.02 192)" }}>
@@ -164,7 +164,7 @@ export default function CaregiversResourcePack() {
                   { title: "211 — Local Resources", contact: "Call 211 or visit 211.org", url: "https://211.org" },
                   { title: "988 Mental Health Crisis Line", contact: "Call or text 988", url: "https://988lifeline.org" },
                   { title: "AARP Caregiving Center", contact: "aarp.org/caregiving", url: "https://aarp.org/caregiving" },
-                  { title: "AbilityHub Caregivers Hub", contact: "the-abilityhub.com/caregivers", url: "/caregivers" },
+                  { title: "Ability Village Caregivers Hub", contact: "abilityvillage.com/caregivers", url: "/caregivers" },
                 ].map(c => (
                   <a key={c.title} href={c.url} target={c.url.startsWith('/') ? '_self' : '_blank'} rel="noopener noreferrer" className="flex items-start gap-2 group">
                     <ExternalLink className="h-3.5 w-3.5 shrink-0 mt-0.5 text-gray-400 group-hover:text-gray-600" />

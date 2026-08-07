@@ -150,7 +150,7 @@ function Field({ label, hint, value, onChange, multiline = false, placeholder = 
 }) {
   return (
     <>
-    <SEO title="Letter of Intent Builder — AbilityHub" description="Create a personalized Letter of Intent for your child with a disability — a vital document for future caregivers and attorneys." url="/letter-of-intent" />
+    <SEO title="Letter of Intent Builder — Ability Village" description="Create a personalized Letter of Intent for your child with a disability — a vital document for future caregivers and attorneys." url="/letter-of-intent" />
 <div className="mb-5">
       <label className="block text-sm font-semibold text-gray-800 mb-1">{label}</label>
       {hint && <p className="text-xs text-gray-500 mb-2">{hint}</p>}
@@ -426,7 +426,7 @@ ${section("Emergency & End of Life", [
 ])}
 ${data.parentMessage ? `<div style="margin-bottom:24px;page-break-inside:avoid"><h2 style="font-size:16px;font-weight:700;color:#0d7377;border-bottom:2px solid #0d7377;padding-bottom:6px;margin-bottom:12px">A Message from ${data.parentName || "the Parent"}</h2><p style="font-size:14px;line-height:1.8;white-space:pre-wrap;font-style:italic">${data.parentMessage}</p><p style="margin-top:16px;font-size:13px">— ${data.parentName || ""}${data.parentDate ? ", " + data.parentDate : ""}</p></div>` : ""}
 <div style="margin-top:40px;border-top:1px solid #ccc;padding-top:16px;font-size:12px;color:#888;text-align:center">
-  Created with AbilityHub Letter of Intent Builder — the-abilityhub.com/letter-of-intent<br>
+  Created with Ability Village Letter of Intent Builder — abilityvillage.com/letter-of-intent<br>
   This is a personal planning document, not a legal document. Consult a disability attorney for legal planning.
 </div>
 </body></html>`;

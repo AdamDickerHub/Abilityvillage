@@ -10,7 +10,7 @@ import {
 
 const FLYER_PDF = "/manus-storage/abilityhub-flyer-letter_beba6fa3.pdf";
 const LOI_PDF = "/manus-storage/letter-of-intent-template_4dcd60f1.pdf";
-const SITE_URL = "https://the-abilityhub.com";
+const SITE_URL = "https://abilityvillage.com";
 
 const stats = [
   { value: "28,971+", label: "Professionals", icon: Users, color: "oklch(0.48 0.12 192)" },
@@ -21,10 +21,10 @@ const stats = [
 
 const downloads = [
   {
-    title: "AbilityHub Promotional Flyer",
-    desc: "Share AbilityHub with your community, school, clinic, or support group. Print-ready Letter size PDF.",
+    title: "Ability Village Promotional Flyer",
+    desc: "Share Ability Village with your community, school, clinic, or support group. Print-ready Letter size PDF.",
     href: FLYER_PDF,
-    filename: "AbilityHub-Flyer.pdf",
+    filename: "Ability Village-Flyer.pdf",
     icon: FileText,
     color: "oklch(0.48 0.12 192)",
     badge: "Letter / US",
@@ -53,7 +53,7 @@ export default function FlyerPage() {
     if (navigator.share) {
       try {
         await navigator.share({
-          title: "AbilityHub — Global Disability & Special Needs Support",
+          title: "Ability Village — Your Trusted Source for Disability & Special Needs Support",
           text: "Free resource hub for disability and special needs — 28,971+ professionals, 120+ conditions, 100+ countries.",
           url: SITE_URL,
         });
@@ -66,8 +66,8 @@ export default function FlyerPage() {
   return (
     <div className="min-h-screen flex flex-col">
       <SEO
-        title="Share AbilityHub — Flyers & Printable Resources"
-        description="Download free printable flyers and templates to share AbilityHub with your community. Includes a promotional flyer and Letter of Intent template."
+        title="Share Ability Village — Flyers & Printable Resources"
+        description="Download free printable flyers and templates to share Ability Village with your community. Includes a promotional flyer and Letter of Intent template."
         url="/flyer"
       />
       <Header />
@@ -77,7 +77,7 @@ export default function FlyerPage() {
           <div className="container max-w-4xl text-center">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-semibold mb-6" style={{ backgroundColor: "oklch(0.88 0.06 192)", color: "oklch(0.35 0.12 192)" }}>
               <Share2 className="h-4 w-4" />
-              Share AbilityHub
+              Share Ability Village
             </div>
             <h1 className="text-4xl md:text-5xl font-bold mb-4" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
               Spread the Word
@@ -105,7 +105,7 @@ export default function FlyerPage() {
                 style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
               >
                 <Share2 className="h-4 w-4" />
-                Share AbilityHub
+                Share Ability Village
               </button>
               <button
                 onClick={handleCopyLink}
@@ -116,7 +116,7 @@ export default function FlyerPage() {
                 {copied ? "Copied!" : "Copy Link"}
               </button>
               <a
-                href={`mailto:?subject=AbilityHub — Free Disability Resource Hub&body=I wanted to share AbilityHub with you — it's a free global resource for disability and special needs support. 28,971+ professionals, 120+ conditions, 100+ countries. Visit: ${SITE_URL}`}
+                href={`mailto:?subject=Ability Village — Free Disability Resource Hub&body=I wanted to share Ability Village with you — it's a free global resource for disability and special needs support. 28,971+ professionals, 120+ conditions, 100+ countries. Visit: ${SITE_URL}`}
                 className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold border-2 transition-all hover:-translate-y-0.5"
                 style={{ color: "oklch(0.55 0.15 140)", borderColor: "oklch(0.88 0.06 140)", backgroundColor: "white" }}
               >
@@ -187,7 +187,7 @@ export default function FlyerPage() {
                   <div className="text-center">
                     <QrCode className="h-12 w-12 text-gray-400 mx-auto mb-2" />
                     <p className="text-xs text-gray-400">QR Code</p>
-                    <p className="text-xs text-gray-400">the-abilityhub.com</p>
+                    <p className="text-xs text-gray-400">abilityvillage.com</p>
                   </div>
                 </div>
                 <p className="text-xs text-gray-400 mt-2 text-center">Scan to visit on mobile</p>
@@ -197,10 +197,10 @@ export default function FlyerPage() {
                   Share on the Go
                 </h3>
                 <p className="text-gray-600 mb-4 leading-relaxed">
-                  Print this QR code on flyers, business cards, or posters to make it easy for anyone to find AbilityHub instantly. Just scan with any smartphone camera.
+                  Print this QR code on flyers, business cards, or posters to make it easy for anyone to find Ability Village instantly. Just scan with any smartphone camera.
                 </p>
                 <p className="text-sm font-semibold" style={{ color: "oklch(0.48 0.12 192)" }}>
-                  the-abilityhub.com
+                  abilityvillage.com
                 </p>
               </div>
             </div>

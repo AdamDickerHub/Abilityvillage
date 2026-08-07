@@ -1,4 +1,4 @@
-/* Special Needs Directory Advocates Page — Enhanced with Accordion, PrintShare, OrgFilter */
+/* Ability Village Advocates Page — Enhanced with Accordion, PrintShare, OrgFilter */
 import PageLayout from "@/components/PageLayout";
 import { Link } from "wouter";
 import AccordionList from "@/components/AccordionList";
@@ -199,7 +199,7 @@ export default function AdvocatesPage() {
               Know Your Rights. Fight for Them.
             </h3>
             <p className="text-teal-100 text-lg mb-8 max-w-xl mx-auto">
-              Disability rights are civil rights. Special Needs Directory connects you with the advocates, attorneys, and organizations who will stand in your corner.
+              Disability rights are civil rights. Ability Village connects you with the advocates, attorneys, and organizations who will stand in your corner.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/directory?q=disability+advocate" className="px-8 py-4 rounded-xl text-white font-bold text-sm transition-all hover:-translate-y-0.5 shadow-lg" style={{ backgroundColor: orange }}>

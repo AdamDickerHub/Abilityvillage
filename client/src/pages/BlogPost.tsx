@@ -1,5 +1,5 @@
 /**
- * Special Needs Directory — Blog Post Detail Page
+ * Ability Village — Blog Post Detail Page
  * Design: Grounded Warmth — Playfair Display headlines, DM Sans body
  */
 import { Link, useParams } from "wouter";
@@ -112,7 +112,7 @@ export default function BlogPost() {
     const image = post.coverImage ?? `${siteUrl}/og-default.jpg`;
 
     // Title
-    document.title = `${post.title} | Special Needs Directory`;
+    document.title = `${post.title} | Ability Village`;
 
     const setMeta = (selector: string, attr: string, value: string) => {
       let el = document.querySelector(selector) as HTMLMetaElement | null;
@@ -157,15 +157,15 @@ export default function BlogPost() {
       headline: post.title,
       description,
       image,
-      author: { '@type': 'Organization', name: post.author ?? 'Special Needs Directory' },
-      publisher: { '@type': 'Organization', name: 'Special Needs Directory', url: siteUrl },
+      author: { '@type': 'Organization', name: post.author ?? 'Ability Village' },
+      publisher: { '@type': 'Organization', name: 'Ability Village', url: siteUrl },
       datePublished: post.publishedAt ? new Date(post.publishedAt).toISOString() : undefined,
       url: postUrl,
     });
     document.head.appendChild(ld);
 
     return () => {
-      document.title = 'Special Needs Directory';
+      document.title = 'Ability Village';
       document.getElementById('blog-post-ld')?.remove();
     };
   }, [post]);
@@ -235,7 +235,7 @@ export default function BlogPost() {
                 <div className="flex flex-wrap items-center gap-4 text-sm" style={{ color: "oklch(0.72 0.04 240)" }}>
                   <span className="flex items-center gap-1.5">
                     <User className="w-4 h-4" />
-                    {post.author ?? "Special Needs Directory Team"}
+                    {post.author ?? "Ability Village Team"}
                   </span>
                   <span className="flex items-center gap-1.5">
                     <Calendar className="w-4 h-4" />

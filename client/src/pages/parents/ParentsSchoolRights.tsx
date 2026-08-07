@@ -115,7 +115,7 @@ export default function ParentsSchoolRights() {
           {[
             { title: "Wrightslaw — Special Education Law", url: "https://wrightslaw.com", desc: "The most comprehensive resource for special education law, advocacy, and IEP guidance." },
             { title: "Parent Training & Information Centers", url: "https://parentcenterhub.org", desc: "Free training and information for parents in every state. Find your state's PTI." },
-            { title: "AbilityHub IEP Prep Wizard", url: "/iep-prep", desc: "Our free tool that generates a customized IEP meeting checklist based on your child's condition, age, and state." },
+            { title: "Ability Village IEP Prep Wizard", url: "/iep-prep", desc: "Our free tool that generates a customized IEP meeting checklist based on your child's condition, age, and state." },
             { title: "Office of Special Education Programs (OSEP)", url: "https://ed.gov/about/offices/list/osers/osep/index.html", desc: "Federal office overseeing IDEA implementation. File complaints here if state fails to act." },
           ].map(r => (
             <a key={r.title} href={r.url} target={r.url.startsWith('/') ? '_self' : '_blank'} rel="noopener noreferrer" className="flex items-start gap-3 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm hover:shadow-md transition-all group">

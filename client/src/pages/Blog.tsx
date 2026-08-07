@@ -1,5 +1,5 @@
 /**
- * Special Needs Directory — Blog / News & Resources
+ * Ability Village — Blog / News & Resources
  * Design: Grounded Warmth — Playfair Display headlines, DM Sans body
  * Teal primary, warm orange accent, cream bg
  */
@@ -233,7 +233,7 @@ export default function Blog() {
                           )}
                         </div>
                         <div className="flex items-center justify-between">
-                          <span className="text-sm text-gray-500">{featured.author ?? "Special Needs Directory Team"}</span>
+                          <span className="text-sm text-gray-500">{featured.author ?? "Ability Village Team"}</span>
                           <span className="inline-flex items-center gap-1 text-sm font-semibold" style={{ color: "oklch(0.48 0.12 192)" }}>
                             Read article <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                           </span>
@@ -286,7 +286,7 @@ export default function Blog() {
                             <p className="text-gray-500 text-sm leading-relaxed line-clamp-3 mb-4 flex-1">{post.excerpt}</p>
                           )}
                           <div className="flex items-center justify-between mt-auto pt-3 border-t border-gray-100">
-                            <span className="text-xs text-gray-400">{post.author ?? "Special Needs Directory Team"}</span>
+                            <span className="text-xs text-gray-400">{post.author ?? "Ability Village Team"}</span>
                             <span className="inline-flex items-center gap-1 text-xs font-semibold" style={{ color: "oklch(0.48 0.12 192)" }}>
                               Read <ArrowRight className="w-3.5 h-3.5" />
                             </span>
@@ -364,7 +364,7 @@ export default function Blog() {
               Are You a Professional or Organization?
             </h2>
             <p className="text-gray-600 mb-8">
-              Join the Special Needs Directory and connect with thousands of families seeking support across the USA, Canada, UK, and Europe.
+              Join the Ability Village and connect with thousands of families seeking support across the USA, Canada, UK, and Europe.
             </p>
             <Link href="/list-your-practice">
               <button className="px-8 py-4 rounded-xl text-white font-semibold text-sm transition-all duration-200 hover:-translate-y-0.5 shadow-md"

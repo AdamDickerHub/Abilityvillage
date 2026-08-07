@@ -88,7 +88,7 @@ function RsvpForm({ eventId, eventTitle }: { eventId: number; eventTitle: string
   if (submitted) {
     return (
     <>
-    <SEO title="Event — AbilityHub" description="Disability and special needs event details." url="/events" />
+    <SEO title="Event — Ability Village" description="Disability and special needs event details." url="/events" />
 <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-6 text-center">
         <CheckCircle className="h-10 w-10 text-emerald-500 mx-auto mb-3" />
         <h3 className="font-bold text-emerald-800 text-lg mb-1">You're registered!</h3>

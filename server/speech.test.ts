@@ -125,7 +125,7 @@ vi.mock("./_core/env", () => ({
     VITE_ANALYTICS_ENDPOINT: "",
     VITE_ANALYTICS_WEBSITE_ID: "",
     VITE_APP_LOGO: "",
-    VITE_APP_TITLE: "AbilityHub",
+    VITE_APP_TITLE: "Ability Village",
   },
   // ENV (uppercase) used by sdk.ts constructor — must be present when tests run together
   ENV: {

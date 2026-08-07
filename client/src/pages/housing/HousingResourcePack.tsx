@@ -9,7 +9,7 @@ const HUB_COLOR = "oklch(0.48 0.15 145)";
 export default function ResourcePack() {
   return (
     <>
-      <SEO title="Housing Resource Pack — AbilityHub" description="A printable resource pack for Housing Hub." url="https://the-abilityhub.com/housing/resource-pack" />
+      <SEO title="Housing Resource Pack — Ability Village" description="A printable resource pack for Housing Hub." url="https://abilityvillage.com/housing/resource-pack" />
       <Header />
       <main className="min-h-screen pt-[88px]" style={{ backgroundColor: "oklch(0.97 0.02 192)" }}>
         <div className="py-10" style={{ backgroundColor: HUB_COLOR }}>

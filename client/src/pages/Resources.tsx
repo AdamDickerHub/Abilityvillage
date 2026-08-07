@@ -1,4 +1,4 @@
-/* Special Needs Directory Resources Page */
+/* Ability Village Resources Page */
 import PageLayout from "@/components/PageLayout";
 import { Link } from "wouter";
 import { ArrowRight, CheckCircle, Phone } from "lucide-react";
@@ -7,7 +7,7 @@ import SEO from "@/components/SEO";
 export default function ResourcesPage() {
   return (
     <>
-    <SEO title="Resources — AbilityHub" description="Comprehensive disability and special needs resources including guides, tools, and community support." url="/resources" />
+    <SEO title="Resources — Ability Village" description="Comprehensive disability and special needs resources including guides, tools, and community support." url="/resources" />
 <PageLayout
       title="Resources & Guides"
       subtitle="Comprehensive guides, crisis support, legal resources, events, and printable materials for the disability and special needs community."

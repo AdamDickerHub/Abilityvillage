@@ -77,7 +77,7 @@ export const appRouter = router({
     /**
      * Legacy login for users migrating from specialneeds.help.
      * Verifies credentials against the Supabase project that powered
-     * specialneeds.help, then issues an AbilityHub session cookie so the
+     * specialneeds.help, then issues an Ability Village session cookie so the
      * user can continue without creating a new account.
      */
     legacyLogin: publicProcedure
@@ -119,7 +119,7 @@ export const appRouter = router({
         // with Manus openIds.
         const openId = `snh_${supabaseUser.id}`;
 
-        // Check if this user already has an AbilityHub account (by openId or email)
+        // Check if this user already has an Ability Village account (by openId or email)
         let existingUser = await getUserByEmail(email);
         const effectiveOpenId = existingUser?.openId ?? openId;
 
@@ -180,15 +180,15 @@ export const appRouter = router({
             <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
               <h2 style="color: #0d7377;">Thank you for your submission, ${input.firstName}!</h2>
               <p>We have received your listing submission for <strong>${input.organization ?? `${input.firstName} ${input.lastName}`}</strong> and it is now under review.</p>
-              <p>Our team will review your submission and notify you within 3–5 business days. Once approved, your listing will appear in the Special Needs Directory.</p>
+              <p>Our team will review your submission and notify you within 3–5 business days. Once approved, your listing will appear in the Ability Village.</p>
               <h3>Submission Details</h3>
               <ul>
                 <li><strong>Type:</strong> ${input.practiceType.replace(/_/g, " ")}</li>
                 <li><strong>Location:</strong> ${[input.city, input.state, input.country.toUpperCase()].filter(Boolean).join(", ")}</li>
                 <li><strong>Email:</strong> ${input.email}</li>
               </ul>
-              <p>If you have questions, please contact us at <a href="mailto:support@the-abilityhub.com">support@the-abilityhub.com</a>.</p>
-              <p style="color: #666; font-size: 12px;">Special Needs Directory — Global Disability & Special Needs Support</p>
+              <p>If you have questions, please contact us at <a href="mailto:support@abilityvillage.com">support@abilityvillage.com</a>.</p>
+              <p style="color: #666; font-size: 12px;">Ability Village — Your Trusted Source for Disability & Special Needs Support</p>
             </div>
           `;
           // Store email content for owner notification (actual SMTP would go here)
@@ -265,7 +265,7 @@ export const appRouter = router({
           messages: [
             {
               role: "system",
-              content: `You are a disability resource search assistant for Special Needs Directory. Given a user's natural language query about their situation or needs, identify which organizations from the provided list are most relevant. Return ONLY a JSON object with a "matches" array of indices (0-based integers from the list) of the most relevant organizations, and a brief "summary" string (1-2 sentences) explaining why those organizations were selected. Be inclusive — if multiple orgs could help, include them all. If none match, return an empty matches array.`,
+              content: `You are a disability resource search assistant for Ability Village. Given a user's natural language query about their situation or needs, identify which organizations from the provided list are most relevant. Return ONLY a JSON object with a "matches" array of indices (0-based integers from the list) of the most relevant organizations, and a brief "summary" string (1-2 sentences) explaining why those organizations were selected. Be inclusive — if multiple orgs could help, include them all. If none match, return an empty matches array.`,
             },
             {
               role: "user",
@@ -534,7 +534,7 @@ export const appRouter = router({
           input.organization ? `Organization: ${input.organization}` : null,
           `\nMessage:\n${input.message}`,
         ].filter(Boolean).join("\n");
-        await notifyOwner({ title: `AbilityHub Contact: ${label} from ${input.name}`, content });
+        await notifyOwner({ title: `Ability Village Contact: ${label} from ${input.name}`, content });
         return { success: true };
       }),
   }),
@@ -566,8 +566,8 @@ export const appRouter = router({
           content: `${input.email}${input.name ? ` (${input.name})` : ""} subscribed to the newsletter. Region: ${input.region ?? "all"}.`,
         });
         // Log confirmation email (SMTP would go here)
-        const confirmUrl = `https://the-abilityhub.com/newsletter/confirm?token=${confirmToken}`;
-        const unsubUrl = `https://the-abilityhub.com/newsletter/unsubscribe?token=${unsubscribeToken}`;
+        const confirmUrl = `https://abilityvillage.com/newsletter/confirm?token=${confirmToken}`;
+        const unsubUrl = `https://abilityvillage.com/newsletter/unsubscribe?token=${unsubscribeToken}`;
         console.log(`[Newsletter] Confirmation email for ${input.email}: ${confirmUrl}`);
         console.log(`[Newsletter] Unsubscribe link: ${unsubUrl}`);
         return { success: true, alreadySubscribed: false };

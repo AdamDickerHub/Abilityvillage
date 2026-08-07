@@ -162,9 +162,9 @@ export default function CommunityAskPage() {
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
       <SEO
-        title="Ask a Question — Disability & Special Needs Community Board | AbilityHub"
+        title="Ask a Question — Disability & Special Needs Community Board | Ability Village"
         description="Ask questions and get answers from parents, caregivers, self-advocates, and professionals in the disability community. Filter by condition, region, and role."
-        url="https://the-abilityhub.com/community/ask"
+        url="https://abilityvillage.com/community/ask"
       />
       <Header />
       <main className="flex-1 pt-[88px]">

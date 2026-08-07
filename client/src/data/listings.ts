@@ -1,4 +1,4 @@
-// Special Needs Directory Full Listings — Real organizations and professionals
+// Ability Village Full Listings — Real organizations and professionals
 // Sources: Firecrawl scraping + Google Places API + curated from official directories
 // Last updated: 2026-07-21
 // Split into chunks to avoid TypeScript TS2590 union complexity limit

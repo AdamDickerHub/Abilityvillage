@@ -39,9 +39,9 @@ export default function ConditionResourcePackPage() {
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
       <SEO
-        title={`${condition.name} Resource Pack — Printable Guide | AbilityHub`}
+        title={`${condition.name} Resource Pack — Printable Guide | Ability Village`}
         description={`Free printable resource pack for ${condition.name}: symptoms, treatments, financial benefits checklist, school rights, and top resources.`}
-        url={`https://the-abilityhub.com/conditions/${slug}/resource-pack`}
+        url={`https://abilityvillage.com/conditions/${slug}/resource-pack`}
       />
       <Header />
       <main className="flex-1 pt-[88px]">
@@ -73,7 +73,7 @@ export default function ConditionResourcePackPage() {
             <div className="p-8 pb-6" style={{ backgroundColor: "oklch(0.22 0.06 240)" }}>
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <div className="text-xs font-semibold text-teal-300 uppercase tracking-widest mb-2">AbilityHub Resource Pack</div>
+                  <div className="text-xs font-semibold text-teal-300 uppercase tracking-widest mb-2">Ability Village Resource Pack</div>
                   <h1 className="text-3xl font-bold text-white mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>{condition.name}</h1>
                   {condition.alsoKnownAs && condition.alsoKnownAs.length > 0 && (
                     <p className="text-gray-400 text-sm">Also known as: {condition.alsoKnownAs.join(", ")}</p>
@@ -84,7 +84,7 @@ export default function ConditionResourcePackPage() {
                   </div>
                 </div>
                 <div className="text-right text-xs text-gray-500 flex-shrink-0">
-                  <div className="text-gray-400">the-abilityhub.com</div>
+                  <div className="text-gray-400">abilityvillage.com</div>
                   <div className="text-gray-500 mt-1">Free Resource</div>
                 </div>
               </div>
@@ -154,7 +154,7 @@ export default function ConditionResourcePackPage() {
                     ))}
                   </div>
                 )}
-                <p className="text-xs text-gray-400 mt-2">Visit the-abilityhub.com/funding for full details and application links.</p>
+                <p className="text-xs text-gray-400 mt-2">Visit abilityvillage.com/funding for full details and application links.</p>
               </section>
 
               {/* School Rights */}
@@ -185,7 +185,7 @@ export default function ConditionResourcePackPage() {
                     ))}
                   </ul>
                 )}
-                <p className="text-xs text-gray-400 mt-2">Visit the-abilityhub.com/education/iep for the full IEP guide.</p>
+                <p className="text-xs text-gray-400 mt-2">Visit abilityvillage.com/education/iep for the full IEP guide.</p>
               </section>
 
               {/* Top Resources */}
@@ -218,8 +218,8 @@ export default function ConditionResourcePackPage() {
               {/* Footer */}
               <div className="border-t border-gray-100 pt-6 flex items-center justify-between text-xs text-gray-400">
                 <div>
-                  <div className="font-semibold text-gray-600">AbilityHub — Global Disability & Special Needs Support</div>
-                  <div>the-abilityhub.com · Free resource — share freely</div>
+                  <div className="font-semibold text-gray-600">Ability Village — Your Trusted Source for Disability & Special Needs Support</div>
+                  <div>abilityvillage.com · Free resource — share freely</div>
                 </div>
                 <Link href={`/conditions/${slug}`} className="text-teal-600 hover:underline print:text-gray-600">
                   Full {condition.name} Guide →

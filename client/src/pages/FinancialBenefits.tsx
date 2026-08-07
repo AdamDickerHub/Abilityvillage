@@ -249,7 +249,7 @@ export default function FinancialBenefitsPage() {
 
   return (
     <>
-    <SEO title="Financial Benefits Guide — AbilityHub" description="Comprehensive guide to financial benefits, grants, and funding for people with disabilities including SSI, Medicaid waivers, and ABLE accounts." url="/financial-benefits" />
+    <SEO title="Financial Benefits Guide — Ability Village" description="Comprehensive guide to financial benefits, grants, and funding for people with disabilities including SSI, Medicaid waivers, and ABLE accounts." url="/financial-benefits" />
 <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
       <Header />
       <main className="flex-1 pt-[88px]">

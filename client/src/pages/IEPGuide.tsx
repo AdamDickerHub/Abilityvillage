@@ -126,7 +126,7 @@ export default function IEPGuidePage() {
 
   return (
     <>
-    <SEO title="IEP Guide — AbilityHub" description="Complete guide to Individualized Education Programs (IEP) — your rights, the process, and how to advocate for your child." url="/iep-guide" />
+    <SEO title="IEP Guide — Ability Village" description="Complete guide to Individualized Education Programs (IEP) — your rights, the process, and how to advocate for your child." url="/iep-guide" />
 <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
       <Header />
       <main className="flex-1 pt-[88px]">
@@ -239,7 +239,7 @@ export default function IEPGuidePage() {
               <h2 className="text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>
                 Global Equivalents
               </h2>
-              <span className="text-sm text-gray-500">AbilityHub covers 4+ countries</span>
+              <span className="text-sm text-gray-500">Ability Village covers 4+ countries</span>
             </div>
             <div className="grid sm:grid-cols-2 gap-4">
               {GLOBAL_EQUIVALENTS.map(eq => (
@@ -271,7 +271,7 @@ export default function IEPGuidePage() {
                 { label: "Parent Training Centers", url: "https://www.parentcenterhub.org/find-your-center/", desc: "Find your state's free parent training and information center" },
                 { label: "Understood.org — IEP Guide", url: "https://www.understood.org/en/articles/understanding-individualized-education-programs", desc: "Plain-language IEP guides for parents" },
                 { label: "COPAA — Council of Parent Attorneys", url: "https://www.copaa.org", desc: "Find a special education attorney or advocate" },
-                { label: "AbilityHub Advocates", url: "/advocates", desc: "Find IEP advocates and special education attorneys near you" },
+                { label: "Ability Village Advocates", url: "/advocates", desc: "Find IEP advocates and special education attorneys near you" },
               ].map(r => (
                 <a key={r.url} href={r.url.startsWith("/") ? r.url : r.url} target={r.url.startsWith("/") ? "_self" : "_blank"} rel="noopener noreferrer"
                   className="flex flex-col gap-1 rounded-xl bg-white p-3 shadow-sm hover:shadow-md transition-shadow">

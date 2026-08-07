@@ -1,5 +1,5 @@
 /**
- * AbilityHub — Sponsors & Partnerships
+ * Ability Village — Sponsors & Partnerships
  * Commercial sponsors, business sponsors, personal sponsors, and advertising
  */
 import { useState, useEffect } from "react";
@@ -27,7 +27,7 @@ const TIERS = [
     bg: "oklch(0.98 0.02 10)",
     border: "border-red-200",
     popular: false,
-    description: "Become a personal sponsor and directly support the families, veterans, caregivers, and self-advocates who rely on AbilityHub every day. Your contribution keeps this resource free for everyone.",
+    description: "Become a personal sponsor and directly support the families, veterans, caregivers, and self-advocates who rely on Ability Village every day. Your contribution keeps this resource free for everyone.",
     benefits: [
       "Your name listed on our Sponsors page",
       "Monthly impact report showing how your support helps",
@@ -70,7 +70,7 @@ const TIERS = [
     bg: "oklch(0.98 0.03 55)",
     border: "border-orange-200",
     popular: true,
-    description: "For companies, national organizations, and brands that want significant visibility across AbilityHub's global audience of families, caregivers, veterans, and disability professionals.",
+    description: "For companies, national organizations, and brands that want significant visibility across Ability Village's global audience of families, caregivers, veterans, and disability professionals.",
     benefits: [
       "Homepage featured sponsor banner",
       "Logo on all hub pages (Veterans, Parents, Caregivers, etc.)",
@@ -95,7 +95,7 @@ const TIERS = [
     bg: "oklch(0.97 0.02 260)",
     border: "border-purple-200",
     popular: false,
-    description: "Run targeted display ads, sponsored content, and video ads across AbilityHub's network. Reach a highly engaged audience of disability families, caregivers, veterans, and healthcare professionals.",
+    description: "Run targeted display ads, sponsored content, and video ads across Ability Village's network. Reach a highly engaged audience of disability families, caregivers, veterans, and healthcare professionals.",
     benefits: [
       "Display banner ads (homepage, directory, hub pages)",
       "Sponsored content / native advertising",
@@ -123,11 +123,11 @@ const AUDIENCE_STATS = [
 ];
 
 const WHY_SPONSOR = [
-  { icon: Eye, title: "Massive Reach", desc: "AbilityHub serves families, caregivers, veterans, and professionals across 100+ countries. Your brand reaches a highly engaged, mission-aligned audience." },
+  { icon: Eye, title: "Massive Reach", desc: "Ability Village serves families, caregivers, veterans, and professionals across 100+ countries. Your brand reaches a highly engaged, mission-aligned audience." },
   { icon: MousePointerClick, title: "High Intent Audience", desc: "Our visitors are actively seeking solutions. They're researching conditions, finding professionals, and making decisions — the highest-intent audience for disability-related services." },
-  { icon: TrendingUp, title: "Growing Platform", desc: "AbilityHub is one of the fastest-growing disability resource platforms globally. Early sponsors benefit from growing visibility as our audience expands." },
-  { icon: Shield, title: "Brand Safety", desc: "AbilityHub is a trusted, moderated resource. Your brand appears alongside credible, helpful content — never next to harmful or controversial material." },
-  { icon: Heart, title: "Social Impact", desc: "Sponsoring AbilityHub demonstrates your commitment to disability inclusion and social responsibility. Families notice and remember brands that support their community." },
+  { icon: TrendingUp, title: "Growing Platform", desc: "Ability Village is one of the fastest-growing disability resource platforms globally. Early sponsors benefit from growing visibility as our audience expands." },
+  { icon: Shield, title: "Brand Safety", desc: "Ability Village is a trusted, moderated resource. Your brand appears alongside credible, helpful content — never next to harmful or controversial material." },
+  { icon: Heart, title: "Social Impact", desc: "Sponsoring Ability Village demonstrates your commitment to disability inclusion and social responsibility. Families notice and remember brands that support their community." },
   { icon: Award, title: "Recognition", desc: "Sponsors are recognized across our platform, in our newsletter, and on social media. We actively promote our sponsors as valued partners in our mission." },
 ];
 
@@ -148,7 +148,7 @@ function SuccessConfirmation({ sponsorType, name }: { sponsorType: string; name:
     { step: "1", title: "Confirmation Email", desc: "You'll receive a confirmation email within a few minutes." },
     { step: "2", title: "Partnerships Review", desc: "Our team reviews all inquiries within 1 business day." },
     { step: "3", title: "Personalized Proposal", desc: "We'll send you a tailored sponsorship package and media kit." },
-    { step: "4", title: "Go Live", desc: "Once confirmed, your brand appears across AbilityHub within 48 hours." },
+    { step: "4", title: "Go Live", desc: "Once confirmed, your brand appears across Ability Village within 48 hours." },
   ];
 
   return (<div
@@ -206,8 +206,8 @@ function SuccessConfirmation({ sponsorType, name }: { sponsorType: string; name:
         <div className="text-center border-t border-gray-100 pt-5">
           <p className="text-sm text-gray-500 mb-3">
             For urgent inquiries, reach us directly at{" "}
-            <a href="mailto:sponsors@the-abilityhub.com" className="font-semibold text-teal-700 hover:underline">
-              sponsors@the-abilityhub.com
+            <a href="mailto:sponsors@abilityvillage.com" className="font-semibold text-teal-700 hover:underline">
+              sponsors@abilityvillage.com
             </a>
           </p>
           <a
@@ -215,7 +215,7 @@ function SuccessConfirmation({ sponsorType, name }: { sponsorType: string; name:
             className="inline-flex items-center gap-2 text-sm font-semibold px-5 py-2.5 rounded-xl text-white transition-all hover:-translate-y-0.5"
             style={{ backgroundColor: "oklch(0.72 0.15 55)" }}
           >
-            <ArrowRight className="h-4 w-4" /> Back to AbilityHub
+            <ArrowRight className="h-4 w-4" /> Back to Ability Village
           </a>
         </div>
       </div>
@@ -276,7 +276,7 @@ export default function Sponsors() {
 
   return (
         <>
-    <SEO title="Become a Sponsor — AbilityHub" description="Partner with AbilityHub to reach families, caregivers, and professionals in the disability community." url="/sponsors" />
+    <SEO title="Become a Sponsor — Ability Village" description="Partner with Ability Village to reach families, caregivers, and professionals in the disability community." url="/sponsors" />
     <div className="min-h-screen flex flex-col bg-gray-50">
       <Header />
       <main className="flex-1 pt-[88px]">
@@ -294,13 +294,13 @@ export default function Sponsors() {
                 Partner With the World's Leading Disability Resource Hub
               </h1>
               <p className="text-lg text-teal-100 mb-8 leading-relaxed">
-                AbilityHub serves 500,000+ families, caregivers, veterans, and disability professionals every month across 100+ countries. Become a sponsor and put your brand, business, or cause in front of the people who need it most — while supporting a mission that changes lives.
+                Ability Village serves 500,000+ families, caregivers, veterans, and disability professionals every month across 100+ countries. Become a sponsor and put your brand, business, or cause in front of the people who need it most — while supporting a mission that changes lives.
               </p>
               <div className="flex flex-wrap gap-3">
                 <button onClick={() => document.getElementById("sponsor-form")?.scrollIntoView({ behavior: "smooth" })} className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-white font-semibold text-sm hover:-translate-y-0.5 transition-all shadow-lg" style={{ backgroundColor: "oklch(0.72 0.15 55)" }}>
                   <Megaphone className="h-4 w-4" /> Become a Sponsor
                 </button>
-                <a href="mailto:sponsors@the-abilityhub.com" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm border-2 border-white/40 text-white hover:bg-white/10 transition-colors">
+                <a href="mailto:sponsors@abilityvillage.com" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm border-2 border-white/40 text-white hover:bg-white/10 transition-colors">
                   <Mail className="h-4 w-4" /> Email Us Directly
                 </a>
               </div>
@@ -327,8 +327,8 @@ export default function Sponsors() {
           {/* WHY SPONSOR */}
           <section>
             <div className="text-center mb-10">
-              <h2 className="text-3xl font-bold text-gray-900 mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>Why Sponsor AbilityHub?</h2>
-              <p className="text-gray-500 max-w-2xl mx-auto">We're more than a website — we're a trusted community resource for millions of people navigating disability and special needs. Sponsoring AbilityHub means your brand is associated with hope, help, and real impact.</p>
+              <h2 className="text-3xl font-bold text-gray-900 mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>Why Sponsor Ability Village?</h2>
+              <p className="text-gray-500 max-w-2xl mx-auto">We're more than a website — we're a trusted community resource for millions of people navigating disability and special needs. Sponsoring Ability Village means your brand is associated with hope, help, and real impact.</p>
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {WHY_SPONSOR.map(({ icon: Icon, title, desc }) => (
@@ -453,7 +453,7 @@ export default function Sponsors() {
                 <button type="submit" disabled={submitMutation.isPending} className="w-full py-3 rounded-xl text-white font-semibold text-sm hover:-translate-y-0.5 transition-all shadow-sm disabled:opacity-60 disabled:cursor-not-allowed" style={{ backgroundColor: "oklch(0.72 0.15 55)" }}>
                   {submitMutation.isPending ? "Submitting..." : "Submit Sponsorship Inquiry"}
                 </button>
-                <p className="text-xs text-gray-400 text-center">We respond within 1 business day. For urgent inquiries: <a href="mailto:sponsors@the-abilityhub.com" className="text-teal-600 font-medium">sponsors@the-abilityhub.com</a></p>
+                <p className="text-xs text-gray-400 text-center">We respond within 1 business day. For urgent inquiries: <a href="mailto:sponsors@abilityvillage.com" className="text-teal-600 font-medium">sponsors@abilityvillage.com</a></p>
               </form>
             )}
           </section>
@@ -461,7 +461,7 @@ export default function Sponsors() {
           {/* CURRENT SPONSORS PLACEHOLDER */}
           <section className="rounded-2xl p-8" style={{ backgroundColor: "oklch(0.97 0.02 192)" }}>
             <h3 className="text-xl font-bold text-gray-900 mb-2 text-center" style={{ fontFamily: "'Playfair Display', serif" }}>Our Sponsors Make This Possible</h3>
-            <p className="text-center text-gray-500 text-sm mb-6">AbilityHub is free for all users thanks to the generosity of our sponsors. Join them in supporting the disability community.</p>
+            <p className="text-center text-gray-500 text-sm mb-6">Ability Village is free for all users thanks to the generosity of our sponsors. Join them in supporting the disability community.</p>
             <div className="flex flex-wrap justify-center gap-4">
               {["Your Logo Here", "Your Logo Here", "Your Logo Here"].map((lbl, i) => (
                 <div key={i} className="w-40 h-20 rounded-xl border-2 border-dashed border-gray-300 flex items-center justify-center text-gray-400 text-xs font-medium bg-white">{lbl}</div>

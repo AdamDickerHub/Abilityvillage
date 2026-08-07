@@ -12,9 +12,9 @@ export default function FosterCareResourcePack() {
   return (
     <>
       <SEO
-        title="Foster Care Resource Pack — AbilityHub"
+        title="Foster Care Resource Pack — Ability Village"
         description="A printable one-page summary of key foster care resources: stipend ranges, Medicaid, legal rights, key contacts, and support programs."
-        url="https://the-abilityhub.com/foster-care/resource-pack"
+        url="https://abilityvillage.com/foster-care/resource-pack"
       />
       <Header />
       <main className="min-h-screen pt-[88px]" style={{ backgroundColor: "oklch(0.98 0.02 30)" }}>
@@ -166,7 +166,7 @@ export default function FosterCareResourcePack() {
                   { title: "988 Mental Health Crisis Line", contact: "Call or text 988", url: "https://988lifeline.org" },
                   { title: "Adoption Assistance Program", contact: "childwelfare.gov/topics/adoption/", url: "https://childwelfare.gov/topics/adoption/" },
                   { title: "National Alliance on Mental Illness (NAMI)", contact: "1-800-950-6264", url: "https://nami.org" },
-                  { title: "AbilityHub Foster Care Hub", contact: "the-abilityhub.com/foster-care", url: "/foster-care" },
+                  { title: "Ability Village Foster Care Hub", contact: "abilityvillage.com/foster-care", url: "/foster-care" },
                 ].map(c => (
                   <a key={c.title} href={c.url.startsWith('/') ? c.url : c.url} target={c.url.startsWith('/') ? '_self' : '_blank'} rel="noopener noreferrer" className="flex items-start gap-2 group">
                     <ExternalLink className="h-3.5 w-3.5 shrink-0 mt-0.5 text-gray-400 group-hover:text-gray-600" />

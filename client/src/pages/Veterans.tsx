@@ -1,4 +1,4 @@
-/* Special Needs Directory Veterans Page — Enhanced */
+/* Ability Village Veterans Page — Enhanced */
 import PageLayout from "@/components/PageLayout";
 import { Link } from "wouter";
 import AccordionList from "@/components/AccordionList";
@@ -304,7 +304,7 @@ export default function VeteransPage() {
               You Served. Now Let Us Serve You.
             </h3>
             <p className="text-blue-100 text-lg mb-8 max-w-xl mx-auto">
-              Special Needs Directory connects veterans with the benefits, mental health support, and community they've earned through their service.
+              Ability Village connects veterans with the benefits, mental health support, and community they've earned through their service.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/directory?q=veteran+disability" className="px-8 py-4 rounded-xl text-white font-bold text-sm transition-all hover:-translate-y-0.5 shadow-lg" style={{ backgroundColor: orange }}>

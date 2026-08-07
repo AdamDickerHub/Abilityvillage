@@ -1,4 +1,4 @@
-/* Special Needs Directory Parents & Families Page — Enhanced */
+/* Ability Village Parents & Families Page — Enhanced */
 import PageLayout from "@/components/PageLayout";
 import { Link } from "wouter";
 import AccordionList from "@/components/AccordionList";
@@ -280,7 +280,7 @@ export default function ParentsPage() {
               You Are Not Alone in This Journey
             </h3>
             <p className="text-amber-100 text-lg mb-8 max-w-xl mx-auto">
-              Special Needs Directory connects parents with the professionals, programs, and community they need to help their children thrive — at every stage of life.
+              Ability Village connects parents with the professionals, programs, and community they need to help their children thrive — at every stage of life.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/directory?q=pediatric+disability" className="px-8 py-4 rounded-xl text-white font-bold text-sm transition-all hover:-translate-y-0.5 shadow-lg" style={{ backgroundColor: teal }}>

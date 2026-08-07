@@ -219,7 +219,7 @@ export default function SpeechTrackerSharedView() {
           <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 text-xs text-amber-800 mb-6 flex items-start gap-2">
             <Info className="h-3.5 w-3.5 flex-shrink-0 mt-0.5" aria-hidden="true" />
             <span>
-              <strong>Family-reported observations only.</strong> This data was recorded by a caregiver using the AbilityHub Speech Progress Tracker.
+              <strong>Family-reported observations only.</strong> This data was recorded by a caregiver using the Ability Village Speech Progress Tracker.
               It is not a clinical assessment or formal speech evaluation. Please use your professional judgment when interpreting this information.
             </span>
           </div>
@@ -486,18 +486,18 @@ export default function SpeechTrackerSharedView() {
             <p className="text-sm text-gray-600 mb-3">
               This report was shared via{" "}
               <a
-                href="https://the-abilityhub.com"
+                href="https://abilityvillage.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-semibold hover:underline"
                 style={{ color: "oklch(0.48 0.12 192)" }}
               >
-                AbilityHub
+                Ability Village
               </a>{" "}
               — a free, privacy-first speech progress tracker for families and caregivers.
             </p>
             <p className="text-xs text-gray-400 mb-4">
-              Looking for an SLP or AAC specialist? AbilityHub's directory lists verified professionals across the USA, Canada, UK, and Europe.
+              Looking for an SLP or AAC specialist? Ability Village's directory lists verified professionals across the USA, Canada, UK, and Europe.
             </p>
             <a
               href="/directory?specialty=speech-language-pathology"

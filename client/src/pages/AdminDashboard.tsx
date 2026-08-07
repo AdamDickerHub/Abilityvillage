@@ -1,5 +1,5 @@
 /**
- * Special Needs Directory -- Admin Dashboard
+ * Ability Village -- Admin Dashboard
  * Review practice submissions, manage users, and view site stats
  * Admin-only page
  */
@@ -102,7 +102,7 @@ export default function AdminDashboard() {
   if (loading) {
     return (
     <>
-    <SEO title="Admin Dashboard — AbilityHub" description="AbilityHub administrator dashboard." url="/admin" />
+    <SEO title="Admin Dashboard — Ability Village" description="Ability Village administrator dashboard." url="/admin" />
 <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.02 80)" }}>
         <Header />
         <main className="flex-1 pt-[88px] flex items-center justify-center">
@@ -159,7 +159,7 @@ export default function AdminDashboard() {
                   Admin Dashboard
                 </h1>
                 <p className="text-sm mt-0.5" style={{ color: "oklch(0.72 0.04 240)" }}>
-                  Manage submissions, users, and content for Special Needs Directory
+                  Manage submissions, users, and content for Ability Village
                 </p>
               </div>
             </div>

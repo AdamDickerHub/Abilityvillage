@@ -29,7 +29,7 @@ import SEO from "@/components/SEO";
 function PersonCard({ person, role }: { person: any; role?: string }) {
   return (
     <>
-    <SEO title="Speech Tracker Dashboard — AbilityHub" description="Manage speech progress tracking for your family." url="/tools/speech-progress-tracker" />
+    <SEO title="Speech Tracker Dashboard — Ability Village" description="Manage speech progress tracking for your family." url="/tools/speech-progress-tracker" />
 <Link href={`/tools/speech-progress-tracker/person/${person.id}`}>
       <Card className="group cursor-pointer hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 border border-gray-100">
         <CardContent className="p-6">

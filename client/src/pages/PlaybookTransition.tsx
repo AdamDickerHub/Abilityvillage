@@ -38,17 +38,17 @@ const SECTIONS = [
 const RESOURCES = [
   { label: "NTACT — Transition Resources", url: "https://transitionta.org", org: "NTACT" },
   { label: "Think College — Post-Secondary Programs", url: "https://thinkcollege.net", org: "Think College" },
-  { label: "AbilityHub Financial Benefits", url: "/financial-benefits", org: "AbilityHub" },
+  { label: "Ability Village Financial Benefits", url: "/financial-benefits", org: "Ability Village" },
   { label: "NDRN — Supported Decision-Making", url: "https://www.ndrn.org/resource/supported-decision-making/", org: "NDRN" },
   { label: "Job Accommodation Network", url: "https://askjan.org", org: "JAN" },
   { label: "ABLE National Resource Center", url: "https://www.ablenrc.org", org: "ABLE NRC" },
-  { label: "AbilityHub Future Care Plan", url: "/future-care-plan", org: "AbilityHub" },
+  { label: "Ability Village Future Care Plan", url: "/future-care-plan", org: "Ability Village" },
 ];
 
 export default function PlaybookTransitionPage() {
   return (
     <>
-    <SEO title="Transition Playbook — AbilityHub" description="Guide for transitioning from school to adult life with a disability — employment, housing, and benefits." url="/playbooks/transition" />
+    <SEO title="Transition Playbook — Ability Village" description="Guide for transitioning from school to adult life with a disability — employment, housing, and benefits." url="/playbooks/transition" />
 <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
       <Header />
       <main className="flex-1 pt-[88px]">

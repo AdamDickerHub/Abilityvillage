@@ -1,4 +1,4 @@
-/* Special Needs Directory — Conditions A–Z Index Page
+/* Ability Village — Conditions A–Z Index Page
    Design: Grounded Warmth — Playfair Display + DM Sans, teal/orange palette
    Superior editorial layout: A–Z index bar, category stats, rich condition cards,
    live search, category filters, prevalence badges, ICD-10 codes
@@ -22,7 +22,7 @@ import SEO from "@/components/SEO";
 
 function ConditionsSEO() {
   useEffect(() => {
-    document.title = "Conditions A–Z — 118+ Disabilities & Special Needs | Special Needs Directory";
+    document.title = "Conditions A–Z — 118+ Disabilities & Special Needs | Ability Village";
     const setMeta = (name: string, content: string, prop = false) => {
       const attr = prop ? "property" : "name";
       let el = document.querySelector(`meta[${attr}="${name}"]`);
@@ -30,9 +30,9 @@ function ConditionsSEO() {
       el.setAttribute("content", content);
     };
     setMeta("description", "Browse 118+ disabilities, special needs, and health conditions A–Z. Find symptoms, diagnosis, treatments, and support organizations across USA, Canada, UK, and Europe.");
-    setMeta("og:title", "Conditions A–Z | Special Needs Directory", true);
+    setMeta("og:title", "Conditions A–Z | Ability Village", true);
     setMeta("og:description", "Browse 118+ conditions with symptoms, diagnosis, treatment options, and regional support resources.", true);
-    return () => { document.title = "Special Needs Directory — Global Disability & Special Needs Support"; };
+    return () => { document.title = "Ability Village — Your Trusted Source for Disability & Special Needs Support"; };
   }, []);
   return null;
 }

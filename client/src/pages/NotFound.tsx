@@ -13,7 +13,7 @@ export default function NotFound() {
 
   return (
     <>
-    <SEO title="Page Not Found — AbilityHub" description="The page you're looking for doesn't exist. Find disability resources on AbilityHub." url="/404" />
+    <SEO title="Page Not Found — Ability Village" description="The page you're looking for doesn't exist. Find disability resources on Ability Village." url="/404" />
 <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100">
       <Card className="w-full max-w-lg mx-4 shadow-lg border-0 bg-white/80 backdrop-blur-sm">
         <CardContent className="pt-8 pb-8 text-center">

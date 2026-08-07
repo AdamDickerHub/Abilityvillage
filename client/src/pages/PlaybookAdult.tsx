@@ -33,15 +33,15 @@ const RESOURCES = [
   { label: "Job Accommodation Network", url: "https://askjan.org", org: "JAN" },
   { label: "SABE — Self Advocates Becoming Empowered", url: "https://www.sabeusa.org", org: "SABE" },
   { label: "HUD Housing for Disabilities", url: "https://www.hud.gov/program_offices/fair_housing_equal_opp/disability_main", org: "HUD" },
-  { label: "AbilityHub Financial Benefits", url: "/financial-benefits", org: "AbilityHub" },
-  { label: "AbilityHub Future Care Plan", url: "/future-care-plan", org: "AbilityHub" },
+  { label: "Ability Village Financial Benefits", url: "/financial-benefits", org: "Ability Village" },
+  { label: "Ability Village Future Care Plan", url: "/future-care-plan", org: "Ability Village" },
   { label: "AUCD — Disability Research & Policy", url: "https://www.aucd.org", org: "AUCD" },
 ];
 
 export default function PlaybookAdultPage() {
   return (
     <>
-    <SEO title="Adult Life Stage Playbook — AbilityHub" description="Disability support guide for adults — benefits, housing, employment, and independence." url="/playbooks/adult" />
+    <SEO title="Adult Life Stage Playbook — Ability Village" description="Disability support guide for adults — benefits, housing, employment, and independence." url="/playbooks/adult" />
 <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
       <Header />
       <main className="flex-1 pt-[88px]">

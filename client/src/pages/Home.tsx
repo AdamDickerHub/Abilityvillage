@@ -1,4 +1,4 @@
-/* Special Needs Directory Home Page
+/* Ability Village Home Page
  * Design: Grounded Warmth — Playfair Display headlines, DM Sans body, teal + orange palette
  * Layout: Asymmetric hero, horizontal service strips, full-bleed image sections
  */
@@ -538,7 +538,7 @@ export default function Home() {
           <div className="absolute inset-0">
             <img
               src="/manus-storage/hero-main_4305d6b6.jpg"
-              alt="Diverse families and individuals with disabilities supported by Special Needs Directory"
+              alt="Diverse families and individuals with disabilities supported by Ability Village"
               className="w-full h-full object-cover object-center"
             />
             <div className="absolute inset-0" style={{ background: "linear-gradient(105deg, oklch(0.22 0.06 240 / 0.88) 0%, oklch(0.22 0.06 240 / 0.70) 50%, oklch(0.22 0.06 240 / 0.30) 100%)" }} />
@@ -575,7 +575,7 @@ export default function Home() {
                 Support
               </h1>
               <p className="text-lg text-gray-200 mb-8 leading-relaxed">
-                From finding the right professional to understanding your rights — Special Needs Directory connects families, caregivers, veterans, and self-advocates with the resources they need across 100+ countries worldwide.
+                From finding the right professional to understanding your rights — Ability Village connects families, caregivers, veterans, and self-advocates with the resources they need across 100+ countries worldwide.
               </p>
 
               {/* AI-powered search bar */}
@@ -705,7 +705,7 @@ export default function Home() {
                       NDSS: "Advocacy organization improving lives of people with Down syndrome through research, education, and advocacy.",
                       NCSA: "Organization providing advocacy, resources, and support for families navigating special needs services.",
                       NYAD: "New York-based organization promoting independent living and self-determination for people with disabilities.",
-                    } as Record<string, string>)[name] ?? "Trusted organization referenced throughout AbilityHub."}</div>
+                    } as Record<string, string>)[name] ?? "Trusted organization referenced throughout Ability Village."}</div>
                     {/* Arrow */}
                     <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-gray-900" />
                   </div>
@@ -738,10 +738,10 @@ export default function Home() {
                 <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: "oklch(0.72 0.15 55)" }}>Everything in One Place</span>
               </div>
               <h2 className="text-4xl font-bold mb-4" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
-                What Special Needs Directory Covers
+                What Ability Village Covers
               </h2>
               <p className="text-gray-600 text-lg leading-relaxed">
-                We're more than a directory. Special Needs Directory is a comprehensive hub for every aspect of the disability and special needs journey — from finding the right dentist to understanding your legal rights.
+                We're more than a directory. Ability Village is a comprehensive hub for every aspect of the disability and special needs journey — from finding the right dentist to understanding your legal rights.
               </p>
             </div>
 
@@ -866,7 +866,7 @@ export default function Home() {
                 Supporting 100+ Countries Worldwide
               </h2>
               <p className="text-gray-600 max-w-xl mx-auto">
-                Whether you're in New York, Toronto, London, Berlin, Nairobi, São Paulo, Dubai, or Sydney — Special Needs Directory has resources tailored to your country's systems, laws, and services.
+                Whether you're in New York, Toronto, London, Berlin, Nairobi, São Paulo, Dubai, or Sydney — Ability Village has resources tailored to your country's systems, laws, and services.
               </p>
             </div>
 
@@ -1404,7 +1404,7 @@ export default function Home() {
                   Serving Those Who Served
                 </h2>
                 <p className="text-gray-600 mb-6 leading-relaxed">
-                  Veterans with disabilities deserve specialized support. Special Needs Directory connects veterans to VA benefits, disability compensation programs, adaptive sports, mental health resources, and veteran-specific disability organizations across the USA, Canada, and the UK.
+                  Veterans with disabilities deserve specialized support. Ability Village connects veterans to VA benefits, disability compensation programs, adaptive sports, mental health resources, and veteran-specific disability organizations across the USA, Canada, and the UK.
                 </p>
                 <ul className="space-y-3 mb-8">
                   {["VA Disability Benefits & Claims", "PTSD & Mental Health Support", "Adaptive Sports & Recreation", "Veteran Caregiver Programs", "Housing & Independent Living"].map((item) => (
@@ -1435,7 +1435,7 @@ export default function Home() {
                   Every Child Deserves a Champion
                 </h2>
                 <p className="text-gray-600 mb-6 leading-relaxed">
-                  Children with disabilities in the foster care system face unique challenges. Special Needs Directory provides resources for foster parents, agencies, social workers, and advocates to ensure these children receive the support, stability, and specialized care they deserve.
+                  Children with disabilities in the foster care system face unique challenges. Ability Village provides resources for foster parents, agencies, social workers, and advocates to ensure these children receive the support, stability, and specialized care they deserve.
                 </p>
                 <ul className="space-y-3 mb-8">
                   {["Finding Foster Families for Children with Disabilities", "Training & Support for Foster Parents", "IEP & Educational Advocacy in Foster Care", "Transition Planning for Aging Out", "Foster Care Agencies by Region"].map((item) => (

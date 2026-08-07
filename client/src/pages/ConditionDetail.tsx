@@ -1,4 +1,4 @@
-/* Special Needs Directory — Condition Detail Page
+/* Ability Village — Condition Detail Page
    Design: Grounded Warmth — Playfair Display + DM Sans, teal/orange palette
    Superior editorial layout: magazine-style, color-coded categories, tabbed content,
    related professionals panel, full SEO (OG + JSON-LD), breadcrumbs, A–Z nav
@@ -34,9 +34,9 @@ const CATEGORY_COLORS: Record<Condition["category"], { bg: string; text: string;
 // SEO head manager
 function ConditionSEO({ condition }: { condition: Condition }) {
   useEffect(() => {
-    const title = `${condition.name} — Symptoms, Causes, Treatment | Special Needs Directory`;
+    const title = `${condition.name} — Symptoms, Causes, Treatment | Ability Village`;
     const desc = condition.overview.slice(0, 160);
-    const url = `https://the-abilityhub.com/conditions/${condition.slug}`;
+    const url = `https://abilityvillage.com/conditions/${condition.slug}`;
 
     document.title = title;
     const setMeta = (name: string, content: string, prop = false) => {
@@ -50,7 +50,7 @@ function ConditionSEO({ condition }: { condition: Condition }) {
     setMeta("og:description", desc, true);
     setMeta("og:url", url, true);
     setMeta("og:type", "article", true);
-    setMeta("og:site_name", "Special Needs Directory", true);
+    setMeta("og:site_name", "Ability Village", true);
     setMeta("twitter:card", "summary_large_image");
     setMeta("twitter:title", title);
     setMeta("twitter:description", desc);
@@ -66,13 +66,13 @@ function ConditionSEO({ condition }: { condition: Condition }) {
       "signOrSymptom": condition.symptoms.map(s => ({ "@type": "MedicalSymptom", "name": s })),
       "possibleTreatment": condition.treatments.map(t => ({ "@type": "MedicalTherapy", "name": t })),
       "url": url,
-      "publisher": { "@type": "Organization", "name": "Special Needs Directory", "url": "https://the-abilityhub.com" }
+      "publisher": { "@type": "Organization", "name": "Ability Village", "url": "https://abilityvillage.com" }
     };
     let scriptEl = document.querySelector('script[data-condition-ld]');
     if (!scriptEl) { scriptEl = document.createElement("script"); scriptEl.setAttribute("type", "application/ld+json"); scriptEl.setAttribute("data-condition-ld", "true"); document.head.appendChild(scriptEl); }
     scriptEl.textContent = JSON.stringify(jsonLd);
 
-    return () => { document.title = "Special Needs Directory — Global Disability & Special Needs Support"; };
+    return () => { document.title = "Ability Village — Your Trusted Source for Disability & Special Needs Support"; };
   }, [condition]);
   return null;
 }
@@ -952,8 +952,8 @@ import SEO from "@/components/SEO";
 function ShareButton({ condition }: { condition: Condition }) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
-  const url = `https://the-abilityhub.com/conditions/${condition.slug}`;
-  const text = `${condition.name} resources, financial benefits, and school rights — AbilityHub`;
+  const url = `https://abilityvillage.com/conditions/${condition.slug}`;
+  const text = `${condition.name} resources, financial benefits, and school rights — Ability Village`;
 
   const copyLink = () => {
     navigator.clipboard.writeText(url).then(() => {

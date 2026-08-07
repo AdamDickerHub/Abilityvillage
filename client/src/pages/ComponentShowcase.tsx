@@ -229,7 +229,7 @@ export default function ComponentsShowcase() {
 
   return (
     <>
-    <SEO title="Component Showcase — AbilityHub" description="UI component showcase for AbilityHub." url="/showcase" />
+    <SEO title="Component Showcase — Ability Village" description="UI component showcase for Ability Village." url="/showcase" />
 <div className="min-h-screen bg-background text-foreground">
       <main className="container max-w-6xl mx-auto">
         <div className="space-y-2 justify-between flex">

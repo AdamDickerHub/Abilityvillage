@@ -97,7 +97,7 @@ const audiences = [
   {
     icon: BookOpen,
     title: "Organisations & Sponsors",
-    desc: "Partner with AbilityHub to make Future Care Planning accessible to every family, regardless of income.",
+    desc: "Partner with Ability Village to make Future Care Planning accessible to every family, regardless of income.",
     cta: "Become a sponsor",
     href: "/future-care-plan/sponsor",
   },
@@ -110,7 +110,7 @@ const faqs = [
   },
   {
     q: "Who can see my plan?",
-    a: "Only you and the people you explicitly invite. You control exactly which sections each person can view. AbilityHub staff cannot access the content of your plan. Your data is encrypted at rest and in transit.",
+    a: "Only you and the people you explicitly invite. You control exactly which sections each person can view. Ability Village staff cannot access the content of your plan. Your data is encrypted at rest and in transit.",
   },
   {
     q: "What if I don't finish it all at once?",
@@ -152,7 +152,7 @@ export default function FutureCare() {
 
   return (
     <>
-    <SEO title="Future Care Planning — AbilityHub" description="Plan for your child's future care with guides on special needs trusts, guardianship, ABLE accounts, and Letter of Intent." url="/future-care" />
+    <SEO title="Future Care Planning — Ability Village" description="Plan for your child's future care with guides on special needs trusts, guardianship, ABLE accounts, and Letter of Intent." url="/future-care" />
 <div className="min-h-screen flex flex-col bg-white">
       <Header />
 
@@ -368,7 +368,7 @@ export default function FutureCare() {
                   Sponsor access for families who need it most
                 </h3>
                 <p className="text-gray-600 text-sm leading-relaxed">
-                  Partner with AbilityHub to fund free premium accounts for families in financial hardship. Sponsors receive recognition, impact reports, and a direct connection to the community they serve. Your brand never appears in family plans.
+                  Partner with Ability Village to fund free premium accounts for families in financial hardship. Sponsors receive recognition, impact reports, and a direct connection to the community they serve. Your brand never appears in family plans.
                 </p>
               </div>
               <div className="flex-shrink-0">

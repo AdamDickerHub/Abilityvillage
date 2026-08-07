@@ -1,4 +1,4 @@
-/* Special Needs Directory Directory Page — Real listings sourced via Firecrawl
+/* Ability Village Directory Page — Real listings sourced via Firecrawl
    Design: Grounded Warmth — Playfair Display + DM Sans, teal/orange palette
 */
 import PageLayout from "@/components/PageLayout";
@@ -1137,7 +1137,7 @@ export default function DirectoryPage() {
             Is your organization missing?
           </h3>
           <p className="text-gray-600 text-sm mb-5 max-w-md mx-auto">
-            We welcome verified disability support organizations and professionals from all regions worldwide to join the Special Needs Directory.
+            We welcome verified disability support organizations and professionals from all regions worldwide to join the Ability Village.
           </p>
           <button
             onClick={() => setShowSubmitModal(true)}

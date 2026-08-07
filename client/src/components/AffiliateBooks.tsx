@@ -307,7 +307,7 @@ export default function AffiliateBooks({ books, title = "Recommended Books", sub
 
       {/* Affiliate disclosure */}
       <p className="mt-4 text-[11px] text-gray-400 text-center">
-        <span className="font-semibold">Disclosure:</span> AbilityHub participates in the Amazon Associates program. Purchases made through these links support this site at no extra cost to you.
+        <span className="font-semibold">Disclosure:</span> Ability Village participates in the Amazon Associates program. Purchases made through these links support this site at no extra cost to you.
       </p>
     </section>
   );

@@ -1,6 +1,6 @@
 /**
  * Get Involved — /get-involved
- * Ways to contribute to AbilityHub: volunteer, donate, sponsor, partner, submit content.
+ * Ways to contribute to Ability Village: volunteer, donate, sponsor, partner, submit content.
  */
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -14,7 +14,7 @@ import SEO from "@/components/SEO";
 const WAYS = [
   { icon: Users, title: "Volunteer", color: "oklch(0.48 0.12 192)", bg: "oklch(0.97 0.02 192)",
     desc: "Help moderate content, translate pages, or provide expertise in your field. We especially need volunteers with lived experience of disability.",
-    cta: "Apply to Volunteer", href: "mailto:volunteer@the-abilityhub.com" },
+    cta: "Apply to Volunteer", href: "mailto:volunteer@abilityvillage.com" },
   { icon: BookOpen, title: "Submit Content", color: "oklch(0.55 0.15 140)", bg: "oklch(0.97 0.02 140)",
     desc: "Write a guide, share a resource, or suggest a condition page. Your expertise helps thousands of families navigate disability.",
     cta: "Submit Content", href: "/feature-requests" },
@@ -22,20 +22,20 @@ const WAYS = [
     desc: "Know an organization that should be listed? Submit it to our directory and help families in your region find the support they need.",
     cta: "Submit Organization", href: "/directory" },
   { icon: Lightbulb, title: "Request a Feature", color: "oklch(0.55 0.15 260)", bg: "oklch(0.97 0.02 260)",
-    desc: "Have an idea that would make AbilityHub more useful? Submit a feature request and help shape the platform.",
+    desc: "Have an idea that would make Ability Village more useful? Submit a feature request and help shape the platform.",
     cta: "Submit Feature Request", href: "/feature-requests" },
   { icon: Globe, title: "Translate", color: "oklch(0.60 0.15 200)", bg: "oklch(0.97 0.02 200)",
-    desc: "Help translate AbilityHub into Spanish, French, Portuguese, Arabic, or other languages to reach more families globally.",
-    cta: "Contact Us to Translate", href: "mailto:translate@the-abilityhub.com" },
+    desc: "Help translate Ability Village into Spanish, French, Portuguese, Arabic, or other languages to reach more families globally.",
+    cta: "Contact Us to Translate", href: "mailto:translate@abilityvillage.com" },
   { icon: Shield, title: "Partner with Us", color: "oklch(0.65 0.15 10)", bg: "oklch(0.97 0.03 10)",
-    desc: "Are you a disability organization, healthcare provider, or advocacy group? Partner with AbilityHub to reach more families.",
-    cta: "Explore Partnership", href: "mailto:partners@the-abilityhub.com" },
+    desc: "Are you a disability organization, healthcare provider, or advocacy group? Partner with Ability Village to reach more families.",
+    cta: "Explore Partnership", href: "mailto:partners@abilityvillage.com" },
 ];
 
 export default function GetInvolvedPage() {
   return (
     <>
-    <SEO title="Get Involved — AbilityHub" description="Volunteer, donate, and get involved with disability advocacy and support." url="/get-involved" />
+    <SEO title="Get Involved — Ability Village" description="Volunteer, donate, and get involved with disability advocacy and support." url="/get-involved" />
 <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
       <Header />
       <main className="flex-1 pt-[88px]">
@@ -50,7 +50,7 @@ export default function GetInvolvedPage() {
                 Help Build a Better World for People with Disabilities
               </h1>
               <p className="text-gray-300 text-lg">
-                AbilityHub is a community-driven platform. Every contribution — from submitting an organization to translating a page — helps a family somewhere in the world find the support they need.
+                Ability Village is a community-driven platform. Every contribution — from submitting an organization to translating a page — helps a family somewhere in the world find the support they need.
               </p>
             </div>
           </div>
@@ -89,7 +89,7 @@ export default function GetInvolvedPage() {
               Our Mission
             </h2>
             <p className="text-gray-700 leading-relaxed mb-4">
-              AbilityHub exists to ensure that every family navigating disability — regardless of where they live, what language they speak, or how much money they have — can find the professionals, organizations, and resources they need.
+              Ability Village exists to ensure that every family navigating disability — regardless of where they live, what language they speak, or how much money they have — can find the professionals, organizations, and resources they need.
             </p>
             <p className="text-gray-700 leading-relaxed">
               We cover the USA, Canada, UK, Europe, Central America, the Caribbean, the Middle East, Africa, Asia-Pacific, and South America — and we're growing every day with the help of contributors like you.

@@ -10,9 +10,9 @@ export default function ParentsResourcePack() {
   return (
     <>
       <SEO
-        title="Parents Resource Pack — AbilityHub"
+        title="Parents Resource Pack — Ability Village"
         description="A printable one-page summary of SSI, Medicaid waivers, ABLE accounts, IEP rights, and key contacts for parents of children with disabilities."
-        url="https://the-abilityhub.com/parents/resource-pack"
+        url="https://abilityvillage.com/parents/resource-pack"
       />
       <Header />
       <main className="min-h-screen pt-[88px]" style={{ backgroundColor: "oklch(0.97 0.02 140)" }}>
@@ -129,7 +129,7 @@ export default function ParentsResourcePack() {
             <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
               <div className="grid sm:grid-cols-2 gap-4">
                 {[
-                  { title: "Letter of Intent", desc: "A non-legal document describing your child's daily routines, medical needs, preferences, and wishes. Essential for future caregivers and guardians. Use AbilityHub's Letter of Intent builder at /letter-of-intent." },
+                  { title: "Letter of Intent", desc: "A non-legal document describing your child's daily routines, medical needs, preferences, and wishes. Essential for future caregivers and guardians. Use Ability Village's Letter of Intent builder at /letter-of-intent." },
                   { title: "Guardianship", desc: "When your child turns 18, you lose legal authority to make decisions for them unless you obtain guardianship. Start the process 6–12 months before their 18th birthday. Consider less restrictive alternatives first." },
                   { title: "Supported Decision-Making", desc: "A less restrictive alternative to guardianship. Your child retains their legal rights but gets support making decisions. Recognized in many states." },
                   { title: "Special Needs Trust", desc: "Holds assets for your child without affecting benefits eligibility. Essential for estate planning. Consult a special needs attorney." },
@@ -166,7 +166,7 @@ export default function ParentsResourcePack() {
                   { title: "Family Voices", contact: "familyvoices.org", url: "https://familyvoices.org" },
                   { title: "Wrightslaw (IEP Law)", contact: "wrightslaw.com", url: "https://wrightslaw.com" },
                   { title: "988 Mental Health Crisis Line", contact: "Call or text 988", url: "https://988lifeline.org" },
-                  { title: "AbilityHub Parents Hub", contact: "the-abilityhub.com/parents", url: "/parents" },
+                  { title: "Ability Village Parents Hub", contact: "abilityvillage.com/parents", url: "/parents" },
                 ].map(c => (
                   <a key={c.title} href={c.url} target={c.url.startsWith('/') ? '_self' : '_blank'} rel="noopener noreferrer" className="flex items-start gap-2 group">
                     <ExternalLink className="h-3.5 w-3.5 shrink-0 mt-0.5 text-gray-400 group-hover:text-gray-600" />
@@ -204,7 +204,7 @@ export default function ParentsResourcePack() {
                   "Find a diagnosis-specific parent support group",
                   "Consult a special needs attorney about guardianship and trusts",
                   "Start a Letter of Intent at /letter-of-intent",
-                  "Connect with AbilityHub's Conditions A-Z for your child's diagnosis",
+                  "Connect with Ability Village's Conditions A-Z for your child's diagnosis",
                 ].map(item => (
                   <div key={item} className="flex items-start gap-2">
                     <div className="w-4 h-4 rounded border-2 border-gray-300 shrink-0 mt-0.5 print:border-gray-400" />

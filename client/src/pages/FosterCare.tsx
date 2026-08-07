@@ -1,4 +1,4 @@
-/* Special Needs Directory Foster Care Page — Enhanced */
+/* Ability Village Foster Care Page — Enhanced */
 import PageLayout from "@/components/PageLayout";
 import { Link } from "wouter";
 import AccordionList from "@/components/AccordionList";
@@ -227,7 +227,7 @@ export default function FosterCarePage() {
               Every Child Deserves a Champion
             </h3>
             <p className="text-red-100 text-lg mb-8 max-w-xl mx-auto">
-              Whether you're a foster parent, caseworker, or advocate — Special Needs Directory connects you with the resources to support children with disabilities in foster care.
+              Whether you're a foster parent, caseworker, or advocate — Ability Village connects you with the resources to support children with disabilities in foster care.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/directory?q=foster+care+disability" className="px-8 py-4 rounded-xl text-white font-bold text-sm transition-all hover:-translate-y-0.5 shadow-lg" style={{ backgroundColor: teal }}>

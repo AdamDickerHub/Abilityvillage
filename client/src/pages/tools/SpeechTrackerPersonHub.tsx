@@ -122,7 +122,7 @@ function CaregiverAccessPanel({ personId }: { personId: number }) {
         <form onSubmit={handleInvite} className="px-5 py-4 border-b border-gray-100 bg-gray-50/50">
           <p className="text-xs text-gray-500 mb-4 leading-relaxed">
             Send an invite link to a family member, support worker, or speech professional. They'll sign in with their
-            AbilityHub account to accept — no separate signup needed.
+            Ability Village account to accept — no separate signup needed.
           </p>
 
           <div className="space-y-3">

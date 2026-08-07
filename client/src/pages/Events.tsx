@@ -85,7 +85,7 @@ function EventCard({ event }: { event: ConferenceEvent }) {
   const typeColor = TYPE_COLORS[event.type] ?? TYPE_COLORS.conference;
   return (
     <>
-    <SEO title="Events — AbilityHub" description="Disability and special needs events, conferences, and community gatherings worldwide." url="/events" />
+    <SEO title="Events — Ability Village" description="Disability and special needs events, conferences, and community gatherings worldwide." url="/events" />
 <div
       className="group flex flex-col sm:flex-row bg-white rounded-2xl overflow-hidden border border-gray-100 transition-all duration-[240ms] ease-[cubic-bezier(0.23,1,0.32,1)]"
       onMouseEnter={(e) => {

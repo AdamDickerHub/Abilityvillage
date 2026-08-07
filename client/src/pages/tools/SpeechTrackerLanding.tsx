@@ -87,7 +87,7 @@ export default function SpeechTrackerLanding() {
 
   return (
     <>
-    <SEO title="Speech Progress Tracker — AbilityHub" description="Track speech and language development for children and adults with communication challenges." url="/tools/speech-progress-tracker" />
+    <SEO title="Speech Progress Tracker — Ability Village" description="Track speech and language development for children and adults with communication challenges." url="/tools/speech-progress-tracker" />
 <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.99 0.01 80)" }}>
       <Header />
 

@@ -1,4 +1,4 @@
-/* Special Needs Directory — Claim Your Listing Page
+/* Ability Village — Claim Your Listing Page
    3-step flow: (1) Find your listing, (2) Verify your identity, (3) Submit proof
    Design: Grounded Warmth — Playfair Display + DM Sans, teal/orange palette
 */
@@ -149,7 +149,7 @@ export default function ClaimListingPage() {
 
   return (
     <>
-    <SEO title="Claim Your Listing — AbilityHub" description="Claim and manage your professional or organization listing on AbilityHub." url="/claim-listing" />
+    <SEO title="Claim Your Listing — Ability Village" description="Claim and manage your professional or organization listing on Ability Village." url="/claim-listing" />
 <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.02 80)" }}>
       <Header />
       <main className="flex-1 pt-[88px]">

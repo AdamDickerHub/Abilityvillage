@@ -163,7 +163,7 @@ export default function NewsletterSignup({ variant = "inline", className = "" }:
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full text-white"
             style={{ backgroundColor: "oklch(0.48 0.12 192 / 0.7)" }}>
             <Sparkles className="h-3.5 w-3.5" />
-            Welcome to Special Needs Directory!
+            Welcome to Ability Village!
           </div>
         </div>
       </div>

@@ -154,7 +154,7 @@ export default function SupportGroupsPage() {
 
   return (
     <>
-    <SEO title="Support Groups — AbilityHub" description="Find disability and special needs support groups near you — in-person and online." url="/support-groups" />
+    <SEO title="Support Groups — Ability Village" description="Find disability and special needs support groups near you — in-person and online." url="/support-groups" />
 <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
       <Header />
       <main className="flex-1 pt-[88px]">

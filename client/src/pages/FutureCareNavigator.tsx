@@ -77,7 +77,7 @@ function NavigatorTimeline({ currentStatus = "new", requestId }: { currentStatus
 
   return (
     <>
-    <SEO title="Future Care Navigator — AbilityHub" description="Navigate future care planning steps for your child with a disability." url="/future-care/navigator" />
+    <SEO title="Future Care Navigator — Ability Village" description="Navigate future care planning steps for your child with a disability." url="/future-care/navigator" />
 <div className="mt-8 p-6 rounded-2xl border border-gray-100 bg-white shadow-sm">
       <div className="flex items-center justify-between mb-6">
         <div>
@@ -336,10 +336,10 @@ export default function FutureCareNavigator() {
 
               <div className="space-y-4 mb-6">
                 {[
-                  { icon: Users, title: "Trained volunteers", desc: "Navigators are trained in disability planning and the AbilityHub platform." },
+                  { icon: Users, title: "Trained volunteers", desc: "Navigators are trained in disability planning and the Ability Village platform." },
                   { icon: Shield, title: "Completely confidential", desc: "Your conversation with a Navigator is private. They do not share your information." },
                   { icon: Clock, title: "3–5 business days", desc: "We'll match you with a Navigator and be in touch within 3–5 business days." },
-                  { icon: Star, title: "Free of charge", desc: "The Navigator service is free for all families using AbilityHub." },
+                  { icon: Star, title: "Free of charge", desc: "The Navigator service is free for all families using Ability Village." },
                 ].map(({ icon: Icon, title, desc }) => (
                   <div key={title} className="flex items-start gap-3">
                     <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style={{ backgroundColor: "oklch(0.48 0.12 192 / 0.1)" }}>
@@ -488,7 +488,7 @@ export default function FutureCareNavigator() {
                     className="mt-0.5 flex-shrink-0"
                   />
                   <label htmlFor="agreeTerms" className="text-xs text-gray-600 cursor-pointer">
-                    I understand that the Navigator service is a support and guidance service only. Navigators do not provide legal, medical, or financial advice. I agree to AbilityHub's{" "}
+                    I understand that the Navigator service is a support and guidance service only. Navigators do not provide legal, medical, or financial advice. I agree to Ability Village's{" "}
                     <Link href="/privacy" className="underline" style={{ color: "oklch(0.48 0.12 192)" }}>Privacy Policy</Link>{" "}
                     and{" "}
                     <Link href="/terms" className="underline" style={{ color: "oklch(0.48 0.12 192)" }}>Terms of Service</Link>. *

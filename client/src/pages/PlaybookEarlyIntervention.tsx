@@ -64,13 +64,13 @@ const RESOURCES = [
   { label: "ASHA — Early Intervention", url: "https://www.asha.org/public/speech/disorders/early-intervention/", org: "ASHA" },
   { label: "Hanen Centre — Parent Programs", url: "https://www.hanen.org", org: "Hanen" },
   { label: "NDIS Early Childhood (Australia)", url: "https://www.ndis.gov.au/applying-access-ndis/how-apply/early-childhood-approach", org: "NDIS" },
-  { label: "AbilityHub Conditions A–Z", url: "/conditions", org: "AbilityHub" },
+  { label: "Ability Village Conditions A–Z", url: "/conditions", org: "Ability Village" },
 ];
 
 export default function PlaybookEarlyInterventionPage() {
   return (
     <>
-    <SEO title="Early Intervention Playbook — AbilityHub" description="Guide for families of children ages 0-3 with disabilities — early intervention services, therapies, and support." url="/playbooks/early-intervention" />
+    <SEO title="Early Intervention Playbook — Ability Village" description="Guide for families of children ages 0-3 with disabilities — early intervention services, therapies, and support." url="/playbooks/early-intervention" />
 <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
       <Header />
       <main className="flex-1 pt-[88px]">

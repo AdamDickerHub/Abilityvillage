@@ -82,7 +82,7 @@ function CreateProfileModal({ onClose, onCreated }: { onClose: () => void; onCre
 
   return (
     <>
-    <SEO title="Future Care Dashboard — AbilityHub" description="Manage your family's future care planning." url="/future-care/dashboard" />
+    <SEO title="Future Care Dashboard — Ability Village" description="Manage your family's future care planning." url="/future-care/dashboard" />
 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden">
         {/* Header */}

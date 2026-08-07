@@ -1,4 +1,4 @@
-/* Special Needs Directory Contact Page */
+/* Ability Village Contact Page */
 import PageLayout from "@/components/PageLayout";
 import { useState } from "react";
 import { trpc } from "@/lib/trpc";
@@ -36,9 +36,9 @@ export default function ContactPage() {
 
   return (
     <>
-    <SEO title="Contact AbilityHub — Get in Touch" description="Contact the AbilityHub team with questions, partnership inquiries, or feedback." url="/contact" />
+    <SEO title="Contact Ability Village — Get in Touch" description="Contact the Ability Village team with questions, partnership inquiries, or feedback." url="/contact" />
 <PageLayout
-      title="Contact Special Needs Directory"
+      title="Contact Ability Village"
       subtitle="Get in touch with our team. Whether you want to join the directory, partner with us, or ask a question — we're here to help."
       heroImage="https://images.unsplash.com/photo-1423666639041-f56000c27a9a?w=1200&q=80"
       heroColor="oklch(0.48 0.12 192)"

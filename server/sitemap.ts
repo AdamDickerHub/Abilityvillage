@@ -1,6 +1,6 @@
 import { Express } from "express";
 
-const SITE_URL = "https://the-abilityhub.com";
+const SITE_URL = "https://abilityvillage.com";
 const TODAY = new Date().toISOString().split("T")[0];
 
 // All 120 condition slugs

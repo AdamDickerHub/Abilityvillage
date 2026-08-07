@@ -1,5 +1,5 @@
 /**
- * DirectoryMap — Near Me map view for the Special Needs Directory Directory
+ * DirectoryMap — Near Me map view for the Ability Village Directory
  *
  * Geocodes listings by city+country (batched, deduped), places AdvancedMarkerElements,
  * and shows an info window on click with listing details.
