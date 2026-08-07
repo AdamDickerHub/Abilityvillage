@@ -659,8 +659,8 @@ export default function Home() {
                 { name: "NOFAS", full: "Nat'l Org. on Fetal Alcohol Syndrome", url: "https://www.nofas.org" },
                 { name: "DREDF", full: "Disability Rights Education & Defense Fund", url: "https://dredf.org" },
                 { name: "NDSS", full: "Nat'l Down Syndrome Society", url: "https://www.ndss.org" },
-                { name: "NCSA", full: "National Council on Special Needs Advocacy", url: "https://www.ncsa.org" },
-                { name: "NYAD", full: "New York Assoc. on Independent Living", url: "https://www.nyail.org" },
+                { name: "NCSA", full: "National Center for Special Education Advocacy", url: "https://www.ncsautism.org/" },
+                { name: "NYAD", full: "New York Alliance for Developmental Disabilities", url: "https://www.nyadd.net" },
                 // Duplicate set for seamless loop
                 { name: "CDC", full: "Centers for Disease Control", url: "https://www.cdc.gov/ncbddd" },
                 { name: "NIH", full: "National Institutes of Health", url: "https://www.nih.gov" },
@@ -672,8 +672,8 @@ export default function Home() {
                 { name: "NOFAS", full: "Nat'l Org. on Fetal Alcohol Syndrome", url: "https://www.nofas.org" },
                 { name: "DREDF", full: "Disability Rights Education & Defense Fund", url: "https://dredf.org" },
                 { name: "NDSS", full: "Nat'l Down Syndrome Society", url: "https://www.ndss.org" },
-                { name: "NCSA", full: "National Council on Special Needs Advocacy", url: "https://www.ncsa.org" },
-                { name: "NYAD", full: "New York Assoc. on Independent Living", url: "https://www.nyail.org" },
+                { name: "NCSA", full: "National Center for Special Education Advocacy", url: "https://www.ncsautism.org/" },
+                { name: "NYAD", full: "New York Alliance for Developmental Disabilities", url: "https://www.nyadd.net" },
               ].map(({ name, full, url }, i) => (
                 <div key={`${name}-${i}`} className="group relative flex-shrink-0 flex flex-col items-center gap-1">
                   <a
