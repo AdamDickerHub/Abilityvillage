@@ -11,6 +11,11 @@ import {
   CheckCircle, Building2, Accessibility, BookOpen, LifeBuoy,
   ChevronRight, Phone
 } from "lucide-react";
+import {
+  Home as HomeIcon, DollarSign, GraduationCap, ClipboardList,
+  Scale, Wrench, HeartHandshake, BookOpenCheck, Stethoscope,
+  Gavel, BriefcaseBusiness, MapPin
+} from "lucide-react";
 import { useState, lazy, Suspense, useMemo } from "react";
 import ChunkErrorBoundary from "@/components/ChunkErrorBoundary";
 import { listings } from "@/data/listings";
@@ -127,6 +132,42 @@ const serviceAreas = [
     image: "/manus-storage/section-technology_8c889e01.jpg",
     badge: "Tech for All",
     color: "oklch(0.48 0.12 192)",
+  },
+  {
+    icon: HomeIcon,
+    title: "Disability Housing",
+    desc: "Section 8, supported living, group homes, veteran housing, senior housing, and home modification grants.",
+    href: "/housing",
+    image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80",
+    badge: "Housing Resources",
+    color: "oklch(0.55 0.15 140)",
+  },
+  {
+    icon: DollarSign,
+    title: "Funding & Grants",
+    desc: "SSI, SSDI, Medicaid waivers, ABLE accounts, special needs trusts, and state-by-state funding guides.",
+    href: "/funding",
+    image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&q=80",
+    badge: "Financial Help",
+    color: "oklch(0.48 0.12 192)",
+  },
+  {
+    icon: GraduationCap,
+    title: "Education Hub",
+    desc: "IEP guides, 504 plans, early intervention, college disability services, and vocational training.",
+    href: "/education",
+    image: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&q=80",
+    badge: "Education Rights",
+    color: "oklch(0.60 0.15 30)",
+  },
+  {
+    icon: ClipboardList,
+    title: "Planning Ahead",
+    desc: "Special Needs Trusts, Letter of Intent, guardianship, ABLE accounts, and future planning guides.",
+    href: "/planning-ahead",
+    image: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=600&q=80",
+    badge: "Future Planning",
+    color: "oklch(0.65 0.15 10)",
   },
 ];
 
@@ -670,7 +711,7 @@ export default function Home() {
 
             {/* Row 3: 2 wide + 2 compact */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {[serviceAreas[6], serviceAreas[7], serviceAreas[8], serviceAreas[9], serviceAreas[10]].slice(0,4).map(({ icon: Icon, title, desc, href, image, badge, color }) => (
+              {serviceAreas.slice(6, 11).map(({ icon: Icon, title, desc, href, image, badge, color }) => (
                 <Link key={title} href={href} className="group relative rounded-2xl overflow-hidden bg-white shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
                   <div className="relative h-40 overflow-hidden">
                     <img src={image} alt={title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
@@ -679,6 +720,28 @@ export default function Home() {
                   </div>
                   <div className="p-4">
                     <h3 className="font-bold text-sm text-gray-900 mb-1 group-hover:text-[oklch(0.48_0.12_192)] transition-colors" style={{ fontFamily: "'Playfair Display', serif" }}>{title}</h3>
+                    <p className="text-xs text-gray-500 leading-relaxed line-clamp-2">{desc}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+
+            {/* Row 4: New hubs — Housing, Funding, Education, Planning Ahead */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-6">
+              {serviceAreas.slice(11).map(({ icon: Icon, title, desc, href, image, badge, color }) => (
+                <Link key={title} href={href} className="group relative rounded-2xl overflow-hidden bg-white shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+                  <div className="relative h-40 overflow-hidden">
+                    <img src={image} alt={title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+                    <span className="absolute top-3 left-3 text-xs font-semibold px-2 py-0.5 rounded-full text-white" style={{ backgroundColor: color }}>{badge}</span>
+                  </div>
+                  <div className="p-4">
+                    <div className="flex items-center gap-2 mb-1">
+                      <div className="w-5 h-5 rounded flex items-center justify-center flex-shrink-0" style={{ backgroundColor: `${color}20` }}>
+                        <Icon className="h-3 w-3" style={{ color }} />
+                      </div>
+                      <h3 className="font-bold text-sm text-gray-900 group-hover:text-[oklch(0.48_0.12_192)] transition-colors" style={{ fontFamily: "'Playfair Display', serif" }}>{title}</h3>
+                    </div>
                     <p className="text-xs text-gray-500 leading-relaxed line-clamp-2">{desc}</p>
                   </div>
                 </Link>
@@ -815,6 +878,360 @@ export default function Home() {
                   <div className="text-xs text-gray-500 mt-1">{sub}</div>
                 </Link>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* -- HUB DEEP DIVES -- */}
+        <section className="py-20 bg-white">
+          <div className="container">
+            <div className="text-center mb-12">
+              <div className="flex items-center justify-center gap-3 mb-4">
+                <div className="h-1 w-12 rounded-full" style={{ backgroundColor: "oklch(0.72 0.15 55)" }} />
+                <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: "oklch(0.72 0.15 55)" }}>Explore Inside Each Hub</span>
+                <div className="h-1 w-12 rounded-full" style={{ backgroundColor: "oklch(0.72 0.15 55)" }} />
+              </div>
+              <h2 className="text-4xl font-bold mb-4" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
+                Every Hub Goes Deep
+              </h2>
+              <p className="text-gray-500 max-w-2xl mx-auto text-sm">
+                Each hub contains multiple detailed sub-pages covering every aspect of that topic — from financial benefits to legal rights, therapy guides to international resources.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {/* Funding Hub */}
+              <div className="rounded-2xl border border-gray-100 overflow-hidden hover:shadow-lg transition-all duration-300">
+                <div className="p-5 border-b border-gray-50" style={{ background: "linear-gradient(135deg, oklch(0.48 0.12 192 / 0.08), oklch(0.48 0.12 192 / 0.03))" }}>
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
+                      <DollarSign className="h-4 w-4 text-white" />
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Funding & Grants Hub</h3>
+                      <p className="text-xs text-gray-500">8 detailed guides</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="p-4 space-y-1">
+                  {[
+                    { label: "Federal Benefits (SSI, SSDI, Medicaid)", href: "/funding/federal" },
+                    { label: "State-by-State Funding Guide", href: "/funding/states" },
+                    { label: "ABLE Accounts & Special Needs Trusts", href: "/funding/able-trusts" },
+                    { label: "Medicaid Waivers", href: "/funding/waivers" },
+                    { label: "Grants Database", href: "/funding/grants" },
+                    { label: "Canadian Provinces Funding", href: "/funding/canada" },
+                    { label: "UK & Europe Benefits", href: "/funding/uk-europe" },
+                    { label: "International Funding", href: "/funding/international" },
+                  ].map(({ label, href }) => (
+                    <Link key={href} href={href} className="flex items-center gap-2 py-1.5 px-2 rounded-lg text-xs text-gray-600 hover:bg-gray-50 hover:text-[oklch(0.48_0.12_192)] transition-colors group">
+                      <ChevronRight className="h-3 w-3 text-gray-300 group-hover:text-[oklch(0.48_0.12_192)]" />
+                      {label}
+                    </Link>
+                  ))}
+                </div>
+                <div className="px-4 pb-4">
+                  <Link href="/funding" className="inline-flex items-center gap-1.5 text-xs font-semibold" style={{ color: "oklch(0.48 0.12 192)" }}>
+                    View Funding Hub <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              </div>
+
+              {/* Education Hub */}
+              <div className="rounded-2xl border border-gray-100 overflow-hidden hover:shadow-lg transition-all duration-300">
+                <div className="p-5 border-b border-gray-50" style={{ background: "linear-gradient(135deg, oklch(0.60 0.15 30 / 0.08), oklch(0.60 0.15 30 / 0.03))" }}>
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ backgroundColor: "oklch(0.60 0.15 30)" }}>
+                      <GraduationCap className="h-4 w-4 text-white" />
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Education Hub</h3>
+                      <p className="text-xs text-gray-500">7 detailed guides</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="p-4 space-y-1">
+                  {[
+                    { label: "Early Intervention (Birth–3)", href: "/education/early-intervention" },
+                    { label: "IEP Guide", href: "/education/iep" },
+                    { label: "504 Plan Guide", href: "/education/504-plan" },
+                    { label: "College & Higher Education", href: "/education/college" },
+                    { label: "Vocational Training", href: "/education/vocational" },
+                    { label: "Homeschooling with Disabilities", href: "/education/homeschooling" },
+                    { label: "International Education Rights", href: "/education/international" },
+                  ].map(({ label, href }) => (
+                    <Link key={href} href={href} className="flex items-center gap-2 py-1.5 px-2 rounded-lg text-xs text-gray-600 hover:bg-gray-50 hover:text-[oklch(0.60_0.15_30)] transition-colors group">
+                      <ChevronRight className="h-3 w-3 text-gray-300 group-hover:text-[oklch(0.60_0.15_30)]" />
+                      {label}
+                    </Link>
+                  ))}
+                </div>
+                <div className="px-4 pb-4">
+                  <Link href="/education" className="inline-flex items-center gap-1.5 text-xs font-semibold" style={{ color: "oklch(0.60 0.15 30)" }}>
+                    View Education Hub <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              </div>
+
+              {/* Veterans Hub */}
+              <div className="rounded-2xl border border-gray-100 overflow-hidden hover:shadow-lg transition-all duration-300">
+                <div className="p-5 border-b border-gray-50" style={{ background: "linear-gradient(135deg, oklch(0.45 0.12 260 / 0.08), oklch(0.45 0.12 260 / 0.03))" }}>
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ backgroundColor: "oklch(0.45 0.12 260)" }}>
+                      <Medal className="h-4 w-4 text-white" />
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Veterans Hub</h3>
+                      <p className="text-xs text-gray-500">9 detailed guides</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="p-4 space-y-1">
+                  {[
+                    { label: "VA Disability Benefits", href: "/veterans/benefits" },
+                    { label: "Mental Health & PTSD", href: "/veterans/mental-health" },
+                    { label: "Housing & Independent Living", href: "/veterans/housing" },
+                    { label: "Employment & Vocational Rehab", href: "/veterans/employment" },
+                    { label: "Transportation & Mobility", href: "/veterans/transportation" },
+                    { label: "Legal Aid & Advocacy", href: "/veterans/legal" },
+                    { label: "Women Veterans", href: "/veterans/women" },
+                    { label: "Veteran Caregivers", href: "/veterans/caregivers" },
+                    { label: "International Veterans", href: "/veterans/international" },
+                  ].map(({ label, href }) => (
+                    <Link key={href} href={href} className="flex items-center gap-2 py-1.5 px-2 rounded-lg text-xs text-gray-600 hover:bg-gray-50 hover:text-[oklch(0.45_0.12_260)] transition-colors group">
+                      <ChevronRight className="h-3 w-3 text-gray-300 group-hover:text-[oklch(0.45_0.12_260)]" />
+                      {label}
+                    </Link>
+                  ))}
+                </div>
+                <div className="px-4 pb-4">
+                  <Link href="/veterans" className="inline-flex items-center gap-1.5 text-xs font-semibold" style={{ color: "oklch(0.45 0.12 260)" }}>
+                    View Veterans Hub <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              </div>
+
+              {/* Parents Hub */}
+              <div className="rounded-2xl border border-gray-100 overflow-hidden hover:shadow-lg transition-all duration-300">
+                <div className="p-5 border-b border-gray-50" style={{ background: "linear-gradient(135deg, oklch(0.72 0.15 55 / 0.08), oklch(0.72 0.15 55 / 0.03))" }}>
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ backgroundColor: "oklch(0.72 0.15 55)" }}>
+                      <Baby className="h-4 w-4 text-white" />
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Parents & Families Hub</h3>
+                      <p className="text-xs text-gray-500">8 detailed guides</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="p-4 space-y-1">
+                  {[
+                    { label: "Newly Diagnosed Guide", href: "/parents/newly-diagnosed" },
+                    { label: "School Rights & IEP", href: "/parents/school-rights" },
+                    { label: "Therapy & Treatment", href: "/parents/therapy" },
+                    { label: "Financial Assistance", href: "/parents/financial" },
+                    { label: "Emotional Support & Self-Care", href: "/parents/emotional" },
+                    { label: "Siblings Support", href: "/parents/siblings" },
+                    { label: "Single Parents", href: "/parents/single-parents" },
+                    { label: "International Resources", href: "/parents/international" },
+                  ].map(({ label, href }) => (
+                    <Link key={href} href={href} className="flex items-center gap-2 py-1.5 px-2 rounded-lg text-xs text-gray-600 hover:bg-gray-50 hover:text-[oklch(0.72_0.15_55)] transition-colors group">
+                      <ChevronRight className="h-3 w-3 text-gray-300 group-hover:text-[oklch(0.72_0.15_55)]" />
+                      {label}
+                    </Link>
+                  ))}
+                </div>
+                <div className="px-4 pb-4">
+                  <Link href="/parents" className="inline-flex items-center gap-1.5 text-xs font-semibold" style={{ color: "oklch(0.72 0.15 55)" }}>
+                    View Parents Hub <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              </div>
+
+              {/* Caregivers Hub */}
+              <div className="rounded-2xl border border-gray-100 overflow-hidden hover:shadow-lg transition-all duration-300">
+                <div className="p-5 border-b border-gray-50" style={{ background: "linear-gradient(135deg, oklch(0.55 0.15 140 / 0.08), oklch(0.55 0.15 140 / 0.03))" }}>
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ backgroundColor: "oklch(0.55 0.15 140)" }}>
+                      <HandHeart className="h-4 w-4 text-white" />
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Caregivers Hub</h3>
+                      <p className="text-xs text-gray-500">8 detailed guides</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="p-4 space-y-1">
+                  {[
+                    { label: "Family Caregiver Guide", href: "/caregivers/family" },
+                    { label: "Professional Caregivers", href: "/caregivers/professional" },
+                    { label: "Burnout Prevention", href: "/caregivers/burnout" },
+                    { label: "Respite Care", href: "/caregivers/respite" },
+                    { label: "Legal & Financial Rights", href: "/caregivers/legal-financial" },
+                    { label: "Paid Caregiver Programs", href: "/caregivers/paid-programs" },
+                    { label: "End of Life Planning", href: "/caregivers/end-of-life" },
+                    { label: "International Caregiver Resources", href: "/caregivers/international" },
+                  ].map(({ label, href }) => (
+                    <Link key={href} href={href} className="flex items-center gap-2 py-1.5 px-2 rounded-lg text-xs text-gray-600 hover:bg-gray-50 hover:text-[oklch(0.55_0.15_140)] transition-colors group">
+                      <ChevronRight className="h-3 w-3 text-gray-300 group-hover:text-[oklch(0.55_0.15_140)]" />
+                      {label}
+                    </Link>
+                  ))}
+                </div>
+                <div className="px-4 pb-4">
+                  <Link href="/caregivers" className="inline-flex items-center gap-1.5 text-xs font-semibold" style={{ color: "oklch(0.55 0.15 140)" }}>
+                    View Caregivers Hub <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              </div>
+
+              {/* Housing Hub */}
+              <div className="rounded-2xl border border-gray-100 overflow-hidden hover:shadow-lg transition-all duration-300">
+                <div className="p-5 border-b border-gray-50" style={{ background: "linear-gradient(135deg, oklch(0.55 0.15 140 / 0.08), oklch(0.55 0.15 140 / 0.03))" }}>
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ backgroundColor: "oklch(0.55 0.15 140)" }}>
+                      <HomeIcon className="h-4 w-4 text-white" />
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Housing Hub</h3>
+                      <p className="text-xs text-gray-500">8 detailed guides</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="p-4 space-y-1">
+                  {[
+                    { label: "Section 8 & HUD Vouchers", href: "/housing/section-8" },
+                    { label: "Supported Living", href: "/housing/supported-living" },
+                    { label: "Group Homes", href: "/housing/group-homes" },
+                    { label: "Home Modifications & Grants", href: "/housing/modifications" },
+                    { label: "Senior Housing", href: "/housing/senior" },
+                    { label: "Aging Out of Foster Care", href: "/housing/aging-out" },
+                    { label: "Veteran Housing", href: "/housing/veterans" },
+                    { label: "International Housing", href: "/housing/international" },
+                  ].map(({ label, href }) => (
+                    <Link key={href} href={href} className="flex items-center gap-2 py-1.5 px-2 rounded-lg text-xs text-gray-600 hover:bg-gray-50 hover:text-[oklch(0.55_0.15_140)] transition-colors group">
+                      <ChevronRight className="h-3 w-3 text-gray-300 group-hover:text-[oklch(0.55_0.15_140)]" />
+                      {label}
+                    </Link>
+                  ))}
+                </div>
+                <div className="px-4 pb-4">
+                  <Link href="/housing" className="inline-flex items-center gap-1.5 text-xs font-semibold" style={{ color: "oklch(0.55 0.15 140)" }}>
+                    View Housing Hub <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            {/* Second row: Foster Care, Advocates, Self-Advocates */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+              {/* Foster Care Hub */}
+              <div className="rounded-2xl border border-gray-100 overflow-hidden hover:shadow-lg transition-all duration-300">
+                <div className="p-5 border-b border-gray-50" style={{ background: "linear-gradient(135deg, oklch(0.65 0.15 10 / 0.08), oklch(0.65 0.15 10 / 0.03))" }}>
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ backgroundColor: "oklch(0.65 0.15 10)" }}>
+                      <Heart className="h-4 w-4 text-white" />
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Foster Care Hub</h3>
+                      <p className="text-xs text-gray-500">8 detailed guides</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="p-4 space-y-1">
+                  {[
+                    { label: "Becoming a Foster Parent", href: "/foster-care/foster-parents" },
+                    { label: "Children with Disabilities in Care", href: "/foster-care/children-disabilities" },
+                    { label: "Financial Support for Foster Families", href: "/foster-care/financial" },
+                    { label: "Foster Care Agencies", href: "/foster-care/agencies" },
+                    { label: "Transition & Aging Out", href: "/foster-care/transition" },
+                    { label: "Legal Rights in Foster Care", href: "/foster-care/legal" },
+                    { label: "Adoption from Foster Care", href: "/foster-care/adoption" },
+                    { label: "International Foster Care", href: "/foster-care/international" },
+                  ].map(({ label, href }) => (
+                    <Link key={href} href={href} className="flex items-center gap-2 py-1.5 px-2 rounded-lg text-xs text-gray-600 hover:bg-gray-50 hover:text-[oklch(0.65_0.15_10)] transition-colors group">
+                      <ChevronRight className="h-3 w-3 text-gray-300 group-hover:text-[oklch(0.65_0.15_10)]" />
+                      {label}
+                    </Link>
+                  ))}
+                </div>
+                <div className="px-4 pb-4">
+                  <Link href="/foster-care" className="inline-flex items-center gap-1.5 text-xs font-semibold" style={{ color: "oklch(0.65 0.15 10)" }}>
+                    View Foster Care Hub <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              </div>
+
+              {/* Advocates Hub */}
+              <div className="rounded-2xl border border-gray-100 overflow-hidden hover:shadow-lg transition-all duration-300">
+                <div className="p-5 border-b border-gray-50" style={{ background: "linear-gradient(135deg, oklch(0.55 0.15 260 / 0.08), oklch(0.55 0.15 260 / 0.03))" }}>
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ backgroundColor: "oklch(0.55 0.15 260)" }}>
+                      <Scale className="h-4 w-4 text-white" />
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Advocates Hub</h3>
+                      <p className="text-xs text-gray-500">6 detailed guides</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="p-4 space-y-1">
+                  {[
+                    { label: "ADA Rights & Accommodations", href: "/advocates/ada" },
+                    { label: "IEP Advocacy", href: "/advocates/iep" },
+                    { label: "Legal Aid & Disability Law", href: "/advocates/legal-aid" },
+                    { label: "Employment Rights", href: "/advocates/employment" },
+                    { label: "Housing Rights", href: "/advocates/housing" },
+                    { label: "International Disability Rights", href: "/advocates/international" },
+                  ].map(({ label, href }) => (
+                    <Link key={href} href={href} className="flex items-center gap-2 py-1.5 px-2 rounded-lg text-xs text-gray-600 hover:bg-gray-50 hover:text-[oklch(0.55_0.15_260)] transition-colors group">
+                      <ChevronRight className="h-3 w-3 text-gray-300 group-hover:text-[oklch(0.55_0.15_260)]" />
+                      {label}
+                    </Link>
+                  ))}
+                </div>
+                <div className="px-4 pb-4">
+                  <Link href="/advocates" className="inline-flex items-center gap-1.5 text-xs font-semibold" style={{ color: "oklch(0.55 0.15 260)" }}>
+                    View Advocates Hub <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              </div>
+
+              {/* Self-Advocates Hub */}
+              <div className="rounded-2xl border border-gray-100 overflow-hidden hover:shadow-lg transition-all duration-300">
+                <div className="p-5 border-b border-gray-50" style={{ background: "linear-gradient(135deg, oklch(0.60 0.15 30 / 0.08), oklch(0.60 0.15 30 / 0.03))" }}>
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ backgroundColor: "oklch(0.60 0.15 30)" }}>
+                      <UserCheck className="h-4 w-4 text-white" />
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Self-Advocates Hub</h3>
+                      <p className="text-xs text-gray-500">7 detailed guides</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="p-4 space-y-1">
+                  {[
+                    { label: "Know Your Rights", href: "/self-advocates/rights" },
+                    { label: "Employment & Workplace", href: "/self-advocates/employment" },
+                    { label: "Housing & Independent Living", href: "/self-advocates/housing" },
+                    { label: "Healthcare & Insurance", href: "/self-advocates/healthcare" },
+                    { label: "College & Higher Education", href: "/self-advocates/college" },
+                    { label: "Voting Rights", href: "/self-advocates/voting" },
+                    { label: "International Resources", href: "/self-advocates/international" },
+                  ].map(({ label, href }) => (
+                    <Link key={href} href={href} className="flex items-center gap-2 py-1.5 px-2 rounded-lg text-xs text-gray-600 hover:bg-gray-50 hover:text-[oklch(0.60_0.15_30)] transition-colors group">
+                      <ChevronRight className="h-3 w-3 text-gray-300 group-hover:text-[oklch(0.60_0.15_30)]" />
+                      {label}
+                    </Link>
+                  ))}
+                </div>
+                <div className="px-4 pb-4">
+                  <Link href="/self-advocates" className="inline-flex items-center gap-1.5 text-xs font-semibold" style={{ color: "oklch(0.60 0.15 30)" }}>
+                    View Self-Advocates Hub <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
         </section>

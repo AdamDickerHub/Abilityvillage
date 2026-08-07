@@ -804,3 +804,8 @@
 - [x] Add /sitemap.xml server route listing all conditions, hub pages, and key routes
 - [x] Add Last Updated dates to Recently Added cards
 - [x] Expand Recently Added conditions list to all 20 newly enriched conditions with Show More toggle
+
+## Sprint: Homepage Hub Coverage (Aug 2026)
+- [x] Add Housing, Funding, Education, Planning Ahead to serviceAreas grid
+- [x] Add Hub Highlights section with sub-page previews for 6 deep hubs
+- [x] Update Community Spotlight to link to all hub sub-pages
