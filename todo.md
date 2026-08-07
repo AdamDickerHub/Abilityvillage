@@ -518,22 +518,22 @@
 
 ## Sprint: Voice Controls, Recordings Tab, SLP AI Insights (Jul 30, 2026)
 
-- [ ] Voice rate/pitch settings popover on PlayWordButton — gear icon opens a small popover with rate slider (0.5×–1.5×), pitch slider, and voice selector (prefer natural female voice); settings persisted in localStorage
-- [ ] Recordings history tab on PersonHub — dedicated "Recordings" tab listing all uploaded audio files with date, target word, transcription text, and collapsible analysis summary (solid/emerging/not-yet sounds, suggested next words)
-- [ ] Add getPersonRecordings tRPC procedure — returns all recordings for a person with analysis, ordered by date desc
-- [ ] Export AI insights to shared SLP view — include aggregate sound profile analysis (solid/emerging/not-yet sounds, substitution patterns, suggested next words) from getPersonInsights in getSharedView response and display in SpeechTrackerSharedView
+- [x] Voice rate/pitch settings popover on PlayWordButton — gear icon opens a small popover with rate slider (0.5×–1.5×), pitch slider, and voice selector (prefer natural female voice); settings persisted in localStorage
+- [x] Recordings history tab on PersonHub — dedicated "Recordings" tab listing all uploaded audio files with date, target word, transcription text, and collapsible analysis summary (solid/emerging/not-yet sounds, suggested next words)
+- [x] Add getPersonRecordings tRPC procedure — returns all recordings for a person with analysis, ordered by date desc
+- [x] Export AI insights to shared SLP view — include aggregate sound profile analysis (solid/emerging/not-yet sounds, substitution patterns, suggested next words) from getPersonInsights in getSharedView response and display in SpeechTrackerSharedView
 
 ## Sprint: Picture Naming Practice Feature (Jul 30, 2026)
 
-- [ ] Build picture library data file — 100+ simple words with Unsplash image URLs, organized by category (animals, food, body parts, household, transport, nature, family/people, actions)
-- [ ] Build PictureNamingSetup page — caregiver selects categories, difficulty (1-syllable / 2-syllable / any), and number of cards; generates a shuffled practice set
-- [ ] Build PictureNamingSession page — full-screen picture card, target word hidden from person, "Record" button opens MediaRecorder, submits audio with known target word to uploadAudio + processAudioRecording pipeline
-- [ ] Build PictureNamingResult card — shows what was heard (transcription), what they were trying to say (target), AI quality rating, and encouragement
-- [ ] Build PictureNamingComplete page — end-of-set summary: all attempts, clear/close/not-yet breakdown, suggested words to practice next
-- [ ] Add "Picture Naming Practice" entry point on PersonHub (new card in the Practice section)
-- [ ] Wire all new routes in App.tsx
-- [ ] Add getPersonRecordings procedure to speechAudio router (for Recordings history tab)
-- [ ] Build Recordings history tab on PersonHub — lists all uploaded recordings with date, target word, transcription, and collapsible analysis
+- [x] Build picture library data file — 100+ simple words with Unsplash image URLs, organized by category (animals, food, body parts, household, transport, nature, family/people, actions)
+- [x] Build PictureNamingSetup page — caregiver selects categories, difficulty (1-syllable / 2-syllable / any), and number of cards; generates a shuffled practice set
+- [x] Build PictureNamingSession page — full-screen picture card, target word hidden from person, "Record" button opens MediaRecorder, submits audio with known target word to uploadAudio + processAudioRecording pipeline
+- [x] Build PictureNamingResult card — shows what was heard (transcription), what they were trying to say (target), AI quality rating, and encouragement
+- [x] Build PictureNamingComplete page — end-of-set summary: all attempts, clear/close/not-yet breakdown, suggested words to practice next
+- [x] Add "Picture Naming Practice" entry point on PersonHub (new card in the Practice section)
+- [x] Wire all new routes in App.tsx
+- [x] Add getPersonRecordings procedure to speechAudio router (for Recordings history tab)
+- [x] Build Recordings history tab on PersonHub — lists all uploaded recordings with date, target word, transcription, and collapsible analysis
 
 ## Sprint: Start Here Onboarding + AI Shared View (Jul 2026)
 - [x] Add "Start Here" onboarding section to Speech Tracker landing page (7-step feature guide with colour-coded accordion cards)
@@ -561,10 +561,10 @@
 
 ## Sprint: Comprehensive Veterans Section (Jul 2026)
 
-- [ ] Create PTSD condition detail page at /conditions/ptsd
-- [ ] Create Separation Anxiety condition detail page at /conditions/separation-anxiety
-- [ ] Add PTSD and Separation Anxiety to conditions data (conditionsList.ts or equivalent)
-- [ ] Rebuild Veterans page with comprehensive sections:
+- [x] Create PTSD condition detail page at /conditions/ptsd
+- [x] Create Separation Anxiety condition detail page at /conditions/separation-anxiety
+- [x] Add PTSD and Separation Anxiety to conditions data (conditionsList.ts or equivalent)
+- [x] Rebuild Veterans page with comprehensive sections:
   - [ ] Suicide prevention section with Veterans Crisis Line (988 Press 1), chat, text, international lines
   - [ ] Top 50 veteran crisis issues accordion
   - [ ] Mental health resources (PTSD, depression, TBI, MST, substance abuse)
@@ -574,18 +574,18 @@
   - [ ] Legal aid resources (VSOs, legal clinics, discharge upgrades)
   - [ ] Caregiver & family support
   - [ ] Organizations directory (USA, Canada, UK, Australia)
-- [ ] Link PTSD and Separation Anxiety condition pages from Veterans page
-- [ ] Add Veterans page link to Header navigation
+- [x] Link PTSD and Separation Anxiety condition pages from Veterans page
+- [x] Add Veterans page link to Header navigation
 
 ## Sprint: DB-Backed Directory Import (Jul 2026)
 
-- [ ] Add directory_listings table to Drizzle schema (id, sourceId, sourceType, name, type, category, region, country, stateCode, city, address, zipCode, phone, email, website, description, services, ageGroups, conditions, lat, lng, rating, verified, featured, createdAt)
-- [ ] Run DB migration: pnpm db:push
-- [ ] Write import script to load all 10,534 state_organizations and 28,971 state_professionals from Supabase into MySQL directory_listings table
-- [ ] Build tRPC directory.search procedure: keyword search (name/description/city), region filter, state filter, category filter, type filter, pagination (limit/offset), total count
-- [ ] Update Directory page to use DB-backed search with pagination (load more / infinite scroll)
-- [ ] Keep existing static featured listings pinned at top of results
-- [ ] Update REGION_COUNTS in listings.ts to reflect new totals
+- [x] Add directory_listings table to Drizzle schema (id, sourceId, sourceType, name, type, category, region, country, stateCode, city, address, zipCode, phone, email, website, description, services, ageGroups, conditions, lat, lng, rating, verified, featured, createdAt)
+- [x] Run DB migration: pnpm db:push
+- [x] Write import script to load all 10,534 state_organizations and 28,971 state_professionals from Supabase into MySQL directory_listings table
+- [x] Build tRPC directory.search procedure: keyword search (name/description/city), region filter, state filter, category filter, type filter, pagination (limit/offset), total count
+- [x] Update Directory page to use DB-backed search with pagination (load more / infinite scroll)
+- [x] Keep existing static featured listings pinned at top of results
+- [x] Update REGION_COUNTS in listings.ts to reflect new totals
 
 ## Sprint: DB-Backed Directory Import (Jul 2026)
 - [x] Create directory_listings table in MySQL database
@@ -603,30 +603,30 @@
 ## Sprint: V1→V2 Full Migration (Aug 2026)
 
 ### Batch 1 — High-traffic content pages
-- [ ] /professionals — Full professionals directory with state selector, filters, pagination
-- [ ] /crisis-playbook — 50-scenario crisis playbook with proactive measures
-- [ ] /financial-benefits — Comprehensive financial benefits page
-- [ ] /iep — Complete IEP Guide
-- [ ] /support-groups — Support groups directory
+- [x] /professionals — Full professionals directory with state selector, filters, pagination
+- [x] /crisis-playbook — 50-scenario crisis playbook with proactive measures
+- [x] /financial-benefits — Comprehensive financial benefits page
+- [x] /iep — Complete IEP Guide
+- [x] /support-groups — Support groups directory
 
 ### Batch 2 — Life Stage Playbooks
-- [ ] /playbook/early-intervention — Ages 0-3 playbook
-- [ ] /playbook/school-age — Ages 4-17 playbook
-- [ ] /playbook/transition — Ages 18-21 playbook
-- [ ] /playbook/adult — Ages 21+ playbook
-- [ ] /playbook/senior — Ages 55+ playbook
+- [x] /playbook/early-intervention — Ages 0-3 playbook
+- [x] /playbook/school-age — Ages 4-17 playbook
+- [x] /playbook/transition — Ages 18-21 playbook
+- [x] /playbook/adult — Ages 21+ playbook
+- [x] /playbook/senior — Ages 55+ playbook
 
 ### Batch 3 — Admin panel enhancements
-- [ ] Events management tab in admin
-- [ ] Org Suggestions tab in admin
-- [ ] Analytics overview tab in admin
-- [ ] Feature Requests tab in admin
+- [x] Events management tab in admin
+- [x] Org Suggestions tab in admin
+- [x] Analytics overview tab in admin
+- [x] Feature Requests tab in admin
 
 ### Batch 4 — Forms and interactive features
-- [ ] /suggest-condition — Suggest a Condition form
-- [ ] /feature-requests — Feature Requests form
-- [ ] /get-involved — Get Involved / Donate / Sponsor page
-- [ ] Event RSVP functionality
+- [x] /suggest-condition — Suggest a Condition form
+- [x] /feature-requests — Feature Requests form
+- [x] /get-involved — Get Involved / Donate / Sponsor page
+- [x] Event RSVP functionality
 
 ### Batch 5 — Condition page enhancements
 - [x] FAQ data for autism, ADHD, Down Syndrome, Cerebral Palsy, Epilepsy
@@ -657,72 +657,72 @@
 ## Sprint: Four Hub Sites (Aug 2026)
 
 ### Veterans Hub
-- [ ] Rebuild Veterans.tsx as full hub landing page with internal navigation
-- [ ] VeteransMentalHealth.tsx — PTSD, depression, TBI, MST, suicide prevention, crisis lines
-- [ ] VeteransBenefits.tsx — VA disability, pension, education (GI Bill), healthcare, home loans
-- [ ] VeteransHousing.tsx — HUD-VASH, GPD, transitional housing, homeless prevention
-- [ ] VeteransTransportation.tsx — DAV transport, VA travel pay, rideshare programs, older veterans
-- [ ] VeteransEmployment.tsx — Vocational Rehab, VETS, Hire Heroes, disability employment
-- [ ] VeteransLegal.tsx — VSOs, discharge upgrade, benefits appeals, MST legal resources
-- [ ] VeteransWomen.tsx — Women veterans hub: MST, maternity, childcare, specific resources
-- [ ] VeteransCaregivers.tsx — Program of Comprehensive Assistance, caregiver stipends, support
-- [ ] VeteransInternational.tsx — UK, Canada, Australia, Israel veteran resources
+- [x] Rebuild Veterans.tsx as full hub landing page with internal navigation
+- [x] VeteransMentalHealth.tsx — PTSD, depression, TBI, MST, suicide prevention, crisis lines
+- [x] VeteransBenefits.tsx — VA disability, pension, education (GI Bill), healthcare, home loans
+- [x] VeteransHousing.tsx — HUD-VASH, GPD, transitional housing, homeless prevention
+- [x] VeteransTransportation.tsx — DAV transport, VA travel pay, rideshare programs, older veterans
+- [x] VeteransEmployment.tsx — Vocational Rehab, VETS, Hire Heroes, disability employment
+- [x] VeteransLegal.tsx — VSOs, discharge upgrade, benefits appeals, MST legal resources
+- [x] VeteransWomen.tsx — Women veterans hub: MST, maternity, childcare, specific resources
+- [x] VeteransCaregivers.tsx — Program of Comprehensive Assistance, caregiver stipends, support
+- [x] VeteransInternational.tsx — UK, Canada, Australia, Israel veteran resources
 
 ### Foster Care Hub
-- [ ] Rebuild FosterCare.tsx as full hub landing page with internal navigation
-- [ ] FosterParents.tsx — becoming a foster parent, training, licensing, support
-- [ ] FosterChildrenDisabilities.tsx — IEP, therapy, trauma-informed care, placement stability
-- [ ] FosterCareFinancial.tsx — monthly rates, clothing allowance, Medicaid, adoption assistance
-- [ ] FosterCareAgencies.tsx — public vs private, how to choose, red flags
-- [ ] FosterCareTransition.tsx — aging out, extended foster care, Chafee funds, housing, college
-- [ ] FosterCareLegal.tsx — ASFA, ICPC, sibling rights, court process, TPR
-- [ ] FosterCareAdoption.tsx — foster-to-adopt, adoption subsidy, post-adoption support
-- [ ] FosterCareInternational.tsx — UK, Canada, Australia foster care systems
+- [x] Rebuild FosterCare.tsx as full hub landing page with internal navigation
+- [x] FosterParents.tsx — becoming a foster parent, training, licensing, support
+- [x] FosterChildrenDisabilities.tsx — IEP, therapy, trauma-informed care, placement stability
+- [x] FosterCareFinancial.tsx — monthly rates, clothing allowance, Medicaid, adoption assistance
+- [x] FosterCareAgencies.tsx — public vs private, how to choose, red flags
+- [x] FosterCareTransition.tsx — aging out, extended foster care, Chafee funds, housing, college
+- [x] FosterCareLegal.tsx — ASFA, ICPC, sibling rights, court process, TPR
+- [x] FosterCareAdoption.tsx — foster-to-adopt, adoption subsidy, post-adoption support
+- [x] FosterCareInternational.tsx — UK, Canada, Australia foster care systems
 
 ### Parents Hub
-- [ ] Rebuild Parents.tsx as full hub landing page with internal navigation
-- [ ] ParentsNewlyDiagnosed.tsx — first steps, emotional journey, building your team
-- [ ] ParentsSchoolRights.tsx — IDEA, IEP, 504 plan, school advocacy, homeschooling
-- [ ] ParentsTherapy.tsx — ABA, OT, PT, speech, finding therapists, insurance
-- [ ] ParentsFinancial.tsx — SSI for children, Medicaid waiver, tax credits, grants
-- [ ] ParentsEmotional.tsx — grief, acceptance, marriage stress, mental health for parents
-- [ ] ParentsSiblings.tsx — sibling support, explaining disability, sibling groups
-- [ ] ParentsSingleParents.tsx — single parent resources, respite, legal, financial
-- [ ] ParentsInternational.tsx — UK, Canada, Australia, Europe parent resources
+- [x] Rebuild Parents.tsx as full hub landing page with internal navigation
+- [x] ParentsNewlyDiagnosed.tsx — first steps, emotional journey, building your team
+- [x] ParentsSchoolRights.tsx — IDEA, IEP, 504 plan, school advocacy, homeschooling
+- [x] ParentsTherapy.tsx — ABA, OT, PT, speech, finding therapists, insurance
+- [x] ParentsFinancial.tsx — SSI for children, Medicaid waiver, tax credits, grants
+- [x] ParentsEmotional.tsx — grief, acceptance, marriage stress, mental health for parents
+- [x] ParentsSiblings.tsx — sibling support, explaining disability, sibling groups
+- [x] ParentsSingleParents.tsx — single parent resources, respite, legal, financial
+- [x] ParentsInternational.tsx — UK, Canada, Australia, Europe parent resources
 
 ### Caregivers Hub
-- [ ] Rebuild Caregivers.tsx as full hub landing page with internal navigation
-- [ ] CaregiversFamily.tsx — family caregiver guide, legal authority, financial support
-- [ ] CaregiversProfessional.tsx — becoming a paid caregiver, training, certification, rights
-- [ ] CaregiversBurnout.tsx — recognizing burnout, self-care, mental health, support groups
-- [ ] CaregiversRespite.tsx — respite care options, ARCH, Lifespan, funding sources
-- [ ] CaregiversLegal.tsx — guardianship, POA, supported decision-making, advance directives
-- [ ] CaregiversFinancial.tsx — Medicaid waiver, CDPAP, paid family caregiver programs
-- [ ] CaregiversEndOfLife.tsx — palliative care, hospice, grief support, planning
-- [ ] CaregiversInternational.tsx — UK, Canada, Australia, NZ caregiver resources
+- [x] Rebuild Caregivers.tsx as full hub landing page with internal navigation
+- [x] CaregiversFamily.tsx — family caregiver guide, legal authority, financial support
+- [x] CaregiversProfessional.tsx — becoming a paid caregiver, training, certification, rights
+- [x] CaregiversBurnout.tsx — recognizing burnout, self-care, mental health, support groups
+- [x] CaregiversRespite.tsx — respite care options, ARCH, Lifespan, funding sources
+- [x] CaregiversLegal.tsx — guardianship, POA, supported decision-making, advance directives
+- [x] CaregiversFinancial.tsx — Medicaid waiver, CDPAP, paid family caregiver programs
+- [x] CaregiversEndOfLife.tsx — palliative care, hospice, grief support, planning
+- [x] CaregiversInternational.tsx — UK, Canada, Australia, NZ caregiver resources
 
 ## Sprint: Funding & Grants Hub + Education Hub
-- [ ] Build Funding & Grants hub landing page (/funding)
-- [ ] Build Federal Benefits sub-page (SSI, SSDI, Medicaid, Medicare) (/funding/federal)
-- [ ] Build State-by-State Funding sub-page (all 50 US states) (/funding/states)
-- [ ] Build Canadian Provinces Funding sub-page (/funding/canada)
-- [ ] Build UK & Europe Funding sub-page (/funding/uk-europe)
-- [ ] Build International Funding sub-page (/funding/international)
-- [ ] Build Grants Database sub-page (/funding/grants)
-- [ ] Build ABLE Accounts & Special Needs Trusts sub-page (/funding/able-trusts)
-- [ ] Build Medicaid Waivers sub-page (/funding/waivers)
-- [ ] Build Education hub landing page (/education)
-- [ ] Build Early Intervention sub-page (/education/early-intervention)
-- [ ] Build IEP Guide sub-page (/education/iep)
-- [ ] Build 504 Plans sub-page (/education/504)
-- [ ] Build College & Higher Ed sub-page (/education/college)
-- [ ] Build Vocational Training sub-page (/education/vocational)
-- [ ] Build Homeschooling sub-page (/education/homeschooling)
-- [ ] Build International Education Rights sub-page (/education/international)
-- [ ] Wire both hubs into App.tsx routes
-- [ ] Add both hubs to Header Community mega-menu
-- [ ] Add condition-specific fundingLinks to conditionsExtended.ts for top 15 conditions
-- [ ] Update ConditionDetail.tsx Financial Benefits tab to show direct links to funding sub-pages
+- [x] Build Funding & Grants hub landing page (/funding)
+- [x] Build Federal Benefits sub-page (SSI, SSDI, Medicaid, Medicare) (/funding/federal)
+- [x] Build State-by-State Funding sub-page (all 50 US states) (/funding/states)
+- [x] Build Canadian Provinces Funding sub-page (/funding/canada)
+- [x] Build UK & Europe Funding sub-page (/funding/uk-europe)
+- [x] Build International Funding sub-page (/funding/international)
+- [x] Build Grants Database sub-page (/funding/grants)
+- [x] Build ABLE Accounts & Special Needs Trusts sub-page (/funding/able-trusts)
+- [x] Build Medicaid Waivers sub-page (/funding/waivers)
+- [x] Build Education hub landing page (/education)
+- [x] Build Early Intervention sub-page (/education/early-intervention)
+- [x] Build IEP Guide sub-page (/education/iep)
+- [x] Build 504 Plans sub-page (/education/504)
+- [x] Build College & Higher Ed sub-page (/education/college)
+- [x] Build Vocational Training sub-page (/education/vocational)
+- [x] Build Homeschooling sub-page (/education/homeschooling)
+- [x] Build International Education Rights sub-page (/education/international)
+- [x] Wire both hubs into App.tsx routes
+- [x] Add both hubs to Header Community mega-menu
+- [x] Add condition-specific fundingLinks to conditionsExtended.ts for top 15 conditions
+- [x] Update ConditionDetail.tsx Financial Benefits tab to show direct links to funding sub-pages
 
 ## Sprint: Housing Hub (Aug 2026)
 - [x] Build Housing Hub landing page (/housing)

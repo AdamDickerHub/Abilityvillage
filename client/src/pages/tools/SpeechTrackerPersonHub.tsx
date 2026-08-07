@@ -19,7 +19,8 @@ import {
   BookOpen, BarChart2, Star, Settings, ArrowLeft,
   Loader2, Play, ChevronRight, MessageCircle, Download, Cpu,
   UserPlus, Users, Mail, Check, X, Clock, Shield, Eye, Briefcase,
-  Copy, CheckCheck, Share2, Link as LinkIcon, Trash2, RefreshCw, Image
+  Copy, CheckCheck, Share2, Link as LinkIcon, Trash2, RefreshCw, Image,
+  Mic, ChevronDown, ChevronUp, FileAudio
 } from "lucide-react";
 import { toast } from "sonner";
 import { useState } from "react";
@@ -512,6 +513,125 @@ function ShareLinksPanel({ personId }: { personId: number }) {
   );
 }
 
+/** Recordings history — all audio uploads for a person */
+function RecordingsHistoryPanel({ personId }: { personId: number }) {
+  const [expanded, setExpanded] = useState(false);
+  const [openIds, setOpenIds] = useState<Set<number>>(new Set());
+  const { isAuthenticated } = useAuth();
+
+  const { data: recordings, isLoading } = trpc.speechAudio.getPersonRecordings.useQuery(
+    { personId, limit: 50 },
+    { enabled: isAuthenticated && personId > 0 }
+  );
+
+  const toggleOpen = (id: number) => {
+    setOpenIds(prev => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id); else next.add(id);
+      return next;
+    });
+  };
+
+  const qualityColor = (q: string | null) => {
+    if (!q) return "text-gray-400";
+    if (q === "clear") return "text-green-600";
+    if (q === "close") return "text-yellow-600";
+    return "text-red-400";
+  };
+
+  const qualityLabel = (q: string | null) => {
+    if (!q) return "Pending";
+    if (q === "clear") return "Clear";
+    if (q === "close") return "Close";
+    return "Not yet";
+  };
+
+  const visibleRecordings = expanded ? (recordings ?? []) : (recordings ?? []).slice(0, 5);
+
+  return (
+    <div className="mt-6 bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+      <div className="px-5 py-4 border-b border-gray-100 flex items-center gap-3">
+        <FileAudio className="h-4 w-4 flex-shrink-0" style={{ color: "oklch(0.48 0.12 192)" }} aria-hidden="true" />
+        <div className="flex-1">
+          <div className="text-sm font-semibold" style={{ color: "oklch(0.22 0.06 240)" }}>Recordings History</div>
+          <div className="text-xs text-gray-500">All uploaded audio files with AI analysis</div>
+        </div>
+        {recordings && recordings.length > 0 && (
+          <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-teal-50 text-teal-700">{recordings.length}</span>
+        )}
+      </div>
+
+      <div className="divide-y divide-gray-50">
+        {isLoading && (
+          <div className="px-5 py-6 flex items-center gap-2 text-sm text-gray-400">
+            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+            Loading recordings…
+          </div>
+        )}
+        {!isLoading && (!recordings || recordings.length === 0) && (
+          <div className="px-5 py-6 text-center">
+            <Mic className="h-8 w-8 mx-auto mb-2 text-gray-200" aria-hidden="true" />
+            <p className="text-sm text-gray-400">No recordings yet. Upload audio during a session to see analysis here.</p>
+          </div>
+        )}
+        {visibleRecordings.map((rec: any) => (
+          <div key={rec.id} className="px-5 py-3">
+            <button
+              type="button"
+              onClick={() => toggleOpen(rec.id)}
+              className="w-full flex items-center gap-3 text-left"
+            >
+              <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style={{ backgroundColor: "oklch(0.94 0.04 192)" }}>
+                <Mic className="h-4 w-4" style={{ color: "oklch(0.48 0.12 192)" }} aria-hidden="true" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="text-sm font-semibold" style={{ color: "oklch(0.22 0.06 240)" }}>
+                    {rec.targetWord || "Unknown word"}
+                  </span>
+                  <span className={`text-xs font-medium ${qualityColor(rec.wordAttemptQuality)}`}>
+                    {qualityLabel(rec.wordAttemptQuality)}
+                  </span>
+                </div>
+                <div className="text-xs text-gray-400 mt-0.5">
+                  {rec.createdAt ? new Date(rec.createdAt).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) : ""}
+                  {rec.transcribedText && <span className="ml-2 italic">"{rec.transcribedText}"</span>}
+                </div>
+              </div>
+              {openIds.has(rec.id) ? <ChevronUp className="h-4 w-4 text-gray-300 flex-shrink-0" /> : <ChevronDown className="h-4 w-4 text-gray-300 flex-shrink-0" />}
+            </button>
+
+            {openIds.has(rec.id) && (
+              <div className="mt-2 ml-11 text-xs text-gray-500 space-y-1">
+                {rec.solidSounds?.length > 0 && (
+                  <div><span className="font-semibold text-green-600">Solid sounds:</span> {rec.solidSounds.join(", ")}</div>
+                )}
+                {rec.emergingSounds?.length > 0 && (
+                  <div><span className="font-semibold text-yellow-600">Emerging sounds:</span> {rec.emergingSounds.join(", ")}</div>
+                )}
+                {rec.analysisStatus === "pending" && <div className="text-gray-400 italic">Analysis pending…</div>}
+                {rec.analysisStatus === "failed" && <div className="text-red-400 italic">Analysis failed</div>}
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+
+      {recordings && recordings.length > 5 && (
+        <div className="px-5 py-3 border-t border-gray-100">
+          <button
+            type="button"
+            onClick={() => setExpanded(e => !e)}
+            className="text-xs font-medium text-teal-600 hover:text-teal-700 flex items-center gap-1"
+          >
+            {expanded ? <><ChevronUp className="h-3 w-3" /> Show less</> : <><ChevronDown className="h-3 w-3" /> Show all {recordings.length} recordings</>}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function SpeechTrackerPersonHub() {
   const { personId } = useParams<{ personId: string }>();
   const id = parseInt(personId ?? "0", 10);
@@ -792,6 +912,9 @@ export default function SpeechTrackerPersonHub() {
 
           {/* Caregiver access panel — primary caregivers only */}
           {isPrimary && <CaregiverAccessPanel personId={id} />}
+
+          {/* Recordings History */}
+          <RecordingsHistoryPanel personId={id} />
 
           {/* Share links management — primary caregivers only */}
           {isPrimary && <ShareLinksPanel personId={id} />}

@@ -449,7 +449,11 @@ export function getConditionHub(slug: string): ConditionHub | undefined {
 const additionalConditionBooks: Pick<ConditionHub, "slug" | "affiliateBooks" | "financialBenefits" | "schoolRights" | "therapyGuide" | "faq" | "dailyLiving" | "earlyIntervention" | "adultLife">[] = [
   {
     slug: "anxiety-disorder",
-    financialBenefits: [], schoolRights: [], therapyGuide: [], faq: [], dailyLiving: [], earlyIntervention: [], adultLife: [],
+    financialBenefits: [
+      { title: "SSI/SSDI for Anxiety Disorders", description: "Severe anxiety disorders that prevent working for 12+ months may qualify for SSDI or SSI. The SSA evaluates anxiety under its mental disorders listing.", region: "usa", link: "/funding/federal" },
+      { title: "Mental Health Parity Law", description: "Insurance plans must cover anxiety treatment at the same level as physical health care under the Mental Health Parity and Addiction Equity Act.", region: "usa", link: "/funding/federal" },
+      { title: "ABLE Account", description: "If anxiety is a qualifying disability, an ABLE account allows tax-advantaged savings without affecting SSI eligibility.", region: "usa", link: "/funding/able-trusts" },
+    ], schoolRights: [], therapyGuide: [], faq: [], dailyLiving: [], earlyIntervention: [], adultLife: [],
     affiliateBooks: [
       { asin: "0316376965", title: "The Anxiety and Worry Workbook: The Cognitive Behavioral Solution", author: "Clark, Beck", price: "$22.95", rating: 4.7, reviewCount: "3,400+", badge: "Best Seller", description: "A comprehensive CBT workbook for anxiety, worry, and panic. Includes evidence-based exercises, thought records, and behavioral experiments to break the anxiety cycle.", audience: "self", ageGroup: "18+" },
       { asin: "1626258294", title: "The Anxiety and Phobia Workbook", author: "Edmund J. Bourne PhD", price: "$24.95", rating: 4.7, reviewCount: "8,200+", badge: "Classic", description: "The gold-standard workbook for anxiety disorders. Covers relaxation techniques, cognitive restructuring, exposure therapy, nutrition, and lifestyle changes for lasting anxiety relief.", audience: "self", ageGroup: "18+" },
@@ -459,7 +463,11 @@ const additionalConditionBooks: Pick<ConditionHub, "slug" | "affiliateBooks" | "
   },
   {
     slug: "postpartum-depression",
-    financialBenefits: [], schoolRights: [], therapyGuide: [], faq: [], dailyLiving: [], earlyIntervention: [], adultLife: [],
+    financialBenefits: [
+      { title: "Medicaid Coverage for Postpartum Care", description: "Medicaid now covers 12 months of postpartum care in most states, including mental health treatment for postpartum depression.", region: "usa", link: "/funding/federal" },
+      { title: "Mental Health Parity", description: "Insurance must cover postpartum depression treatment at the same level as physical health care.", region: "usa", link: "/funding/federal" },
+      { title: "Postpartum Support International Helpline", description: "PSI offers free peer support, provider referrals, and financial assistance resources. Call 1-800-944-4773.", region: "usa", link: "https://postpartum.net" },
+    ], schoolRights: [], therapyGuide: [], faq: [], dailyLiving: [], earlyIntervention: [], adultLife: [],
     affiliateBooks: [
       { asin: "1572242825", title: "This Isn't What I Expected: Overcoming Postpartum Depression", author: "Karen R. Kleiman, Valerie Davis Raskin MD", price: "$18.99", rating: 4.7, reviewCount: "2,400+", badge: "Top Rated", description: "The definitive guide to postpartum depression from two leading experts. Covers symptoms, treatment options, medication during breastfeeding, and recovery strategies for mothers and their families.", audience: "self", ageGroup: "18+" },
       { asin: "1572244623", title: "Dropping the Baby and Other Scary Thoughts: Breaking the Cycle of Unwanted Thoughts in Motherhood", author: "Karen Kleiman, Amy Wenzel", price: "$19.99", rating: 4.6, reviewCount: "1,200+", description: "Addresses the intrusive, scary thoughts that many new mothers experience but rarely talk about. Provides CBT-based strategies for breaking the cycle of unwanted thoughts in postpartum anxiety and OCD.", audience: "self", ageGroup: "18+" },
@@ -469,7 +477,11 @@ const additionalConditionBooks: Pick<ConditionHub, "slug" | "affiliateBooks" | "
   },
   {
     slug: "fetal-alcohol-spectrum-disorder",
-    financialBenefits: [], schoolRights: [], therapyGuide: [], faq: [], dailyLiving: [], earlyIntervention: [], adultLife: [],
+    financialBenefits: [
+      { title: "SSI for Children with FASD", description: "Children with FASD who have significant functional limitations may qualify for SSI. The SSA evaluates FASD under its neurodevelopmental disorders listing.", region: "usa", link: "/funding/federal" },
+      { title: "Medicaid HCBS Waivers", description: "Many states have waivers that fund services for people with FASD including behavioral therapy, respite care, and supported living.", region: "usa", link: "/funding/waivers" },
+      { title: "NOFAS Financial Resources", description: "The National Organization on Fetal Alcohol Syndrome provides resources to help families find financial assistance for FASD services.", region: "usa", link: "https://nofas.org" },
+    ], schoolRights: [], therapyGuide: [], faq: [], dailyLiving: [], earlyIntervention: [], adultLife: [],
     affiliateBooks: [
       { asin: "1935274058", title: "Trying Differently Rather Than Harder: Teaching Children with Fetal Alcohol Spectrum Disorders", author: "Diane Malbin MSW", price: "$24.95", rating: 4.8, reviewCount: "1,100+", badge: "Top Rated", description: "A groundbreaking approach to FASD that shifts from behavioral to neurological understanding. Malbin's 'Try Different, Not Harder' framework has transformed how families and educators support people with FASD.", audience: "parents", ageGroup: "4-12" },
       { asin: "1935274066", title: "FASD: What We Know, What We Don't Know, and What We Can Do", author: "Susan Astley PhD", price: "$29.95", rating: 4.6, reviewCount: "650+", description: "A comprehensive scientific overview of FASD from one of the world's leading researchers. Covers diagnosis, neurology, interventions, and the latest research on outcomes.", audience: "professionals", ageGroup: "all-ages" },
@@ -479,7 +491,12 @@ const additionalConditionBooks: Pick<ConditionHub, "slug" | "affiliateBooks" | "
   },
   {
     slug: "hearing-loss",
-    financialBenefits: [], schoolRights: [], therapyGuide: [], faq: [], dailyLiving: [], earlyIntervention: [], adultLife: [],
+    financialBenefits: [
+      { title: "SSI/SSDI for Hearing Loss", description: "Profound hearing loss (average hearing threshold of 90 dB or greater) may qualify for SSI or SSDI under the SSA's special senses listing.", region: "usa", link: "/funding/federal" },
+      { title: "Hearing Aid Insurance Coverage", description: "Many states mandate insurance coverage for hearing aids for children. Adults have fewer protections, but some plans cover hearing aids.", region: "usa", link: "/funding/states" },
+      { title: "Hearing Loss Association of America", description: "HLAA provides resources for financial assistance, including hearing aid programs, cochlear implant funding, and insurance advocacy.", region: "usa", link: "https://hearingloss.org" },
+      { title: "Disability Tax Credit (DTC)", description: "Canadians with significant hearing loss may qualify for the DTC, which also unlocks the RDSP savings plan.", region: "canada", link: "https://canada.ca" },
+    ], schoolRights: [], therapyGuide: [], faq: [], dailyLiving: [], earlyIntervention: [], adultLife: [],
     affiliateBooks: [
       { asin: "1563681552", title: "Choices in Deafness: A Parents' Guide to Communication Options", author: "Sue Schwartz PhD", price: "$24.95", rating: 4.7, reviewCount: "1,400+", badge: "Top Rated", description: "The essential guide for parents of deaf and hard-of-hearing children. Covers all communication options — ASL, spoken language, cued speech, and total communication — with honest pros and cons.", audience: "parents", ageGroup: "0-3" },
       { asin: "1563681560", title: "Deaf Like Me", author: "Thomas S. Spradley, James P. Spradley", price: "$16.99", rating: 4.8, reviewCount: "3,200+", badge: "Classic", description: "A moving memoir of a family's journey raising a deaf daughter. A classic that has guided generations of families navigating hearing loss, communication choices, and identity.", audience: "parents", ageGroup: "all-ages" },
@@ -488,7 +505,12 @@ const additionalConditionBooks: Pick<ConditionHub, "slug" | "affiliateBooks" | "
   },
   {
     slug: "intellectual-disability",
-    financialBenefits: [], schoolRights: [], therapyGuide: [], faq: [], dailyLiving: [], earlyIntervention: [], adultLife: [],
+    financialBenefits: [
+      { title: "SSI for Intellectual Disability", description: "Intellectual disability (IQ of 70 or below with adaptive deficits) is a presumptive disability for SSI. Children and adults may qualify.", region: "usa", link: "/funding/federal" },
+      { title: "Medicaid HCBS Waivers", description: "ID/DD waivers fund supported living, day programs, respite care, and community integration. Waiting lists can be long — apply early.", region: "usa", link: "/funding/waivers" },
+      { title: "ABLE Account", description: "People with intellectual disability who became disabled before age 26 can open an ABLE account for tax-advantaged savings.", region: "usa", link: "/funding/able-trusts" },
+      { title: "Special Needs Trust", description: "A Special Needs Trust protects assets while maintaining SSI and Medicaid eligibility. Essential for inheritance planning.", region: "usa", link: "/funding/able-trusts" },
+    ], schoolRights: [], therapyGuide: [], faq: [], dailyLiving: [], earlyIntervention: [], adultLife: [],
     affiliateBooks: [
       { asin: "1606132148", title: "The Child with Special Needs: Encouraging Intellectual and Emotional Growth", author: "Stanley I. Greenspan MD, Serena Wieder PhD", price: "$24.95", rating: 4.7, reviewCount: "1,600+", badge: "Top Rated", description: "Dr. Greenspan's revolutionary DIR/Floortime approach for children with developmental challenges. Shows how to build relationships and intellectual growth through play and emotional connection.", audience: "parents", ageGroup: "0-3" },
       { asin: "1606132156", title: "A Good Life: For You and Your Relative with a Disability", author: "Al Etmanski", price: "$19.95", rating: 4.8, reviewCount: "1,200+", description: "A visionary guide to planning a good life for a person with an intellectual disability. Covers relationships, community, financial planning, and creating a circle of support.", audience: "parents", ageGroup: "18+" },
@@ -680,7 +702,12 @@ const additionalConditionBooks: Pick<ConditionHub, "slug" | "affiliateBooks" | "
   },
   {
     slug: "traumatic-brain-injury",
-    financialBenefits: [], schoolRights: [], therapyGuide: [], faq: [], dailyLiving: [], earlyIntervention: [], adultLife: [],
+    financialBenefits: [
+      { title: "SSDI for TBI", description: "TBI that prevents working for 12+ months may qualify for SSDI. The SSA evaluates TBI under its neurological disorders listing.", region: "usa", link: "/funding/federal" },
+      { title: "VA Benefits for TBI Veterans", description: "Veterans with TBI from service qualify for VA disability compensation, healthcare, and rehabilitation services.", region: "usa", link: "/veterans/benefits" },
+      { title: "Medicaid HCBS Waivers", description: "Many states have TBI-specific Medicaid waivers that fund rehabilitation, supported living, and community reintegration services.", region: "usa", link: "/funding/waivers" },
+      { title: "Brain Injury Association of America", description: "BIAA provides resources for financial assistance, including state-by-state funding guides and insurance advocacy.", region: "usa", link: "https://biausa.org" },
+    ], schoolRights: [], therapyGuide: [], faq: [], dailyLiving: [], earlyIntervention: [], adultLife: [],
     affiliateBooks: [
       { asin: "1572244623", title: "Over My Head: A Doctor's Own Story of Head Injury from the Inside Looking Out", author: "Claudia L. Osborn DO", price: "$18.99", rating: 4.7, reviewCount: "1,100+", badge: "Top Rated", description: "A neurologist's firsthand account of recovering from a traumatic brain injury. Provides unique insight into the invisible challenges of TBI and offers hope for recovery.", audience: "self", ageGroup: "18+" },
       { asin: "1572244631", title: "Brain Injury Survival Kit: 365 Tips, Tools & Tricks to Deal with Cognitive Function Loss", author: "Cheryle Sullivan MD", price: "$22.95", rating: 4.6, reviewCount: "890+", description: "A practical day-by-day guide for TBI survivors and caregivers. Covers memory, fatigue, organization, emotional regulation, and rebuilding life after brain injury.", audience: "self", ageGroup: "18+" },

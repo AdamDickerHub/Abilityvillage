@@ -481,6 +481,36 @@ export default function ConditionDetailPage() {
                       <ul className="space-y-2">{hub.earlyIntervention.map(t => <li key={t} className="flex items-start gap-2 text-sm text-gray-700"><CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" style={{ color: colors.badge }} />{t}</li>)}</ul>
                     </div>
                   )}
+                  {/* Funding Hub Quick Links */}
+                  <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+                    <h3 className="font-bold text-gray-900 mb-3 flex items-center gap-2">
+                      <DollarSign className="h-4 w-4" style={{ color: colors.badge }} />
+                      Explore More Funding Resources
+                    </h3>
+                    <p className="text-sm text-gray-600 mb-4">Find detailed funding guides for your region in our Funding & Grants Hub.</p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {[
+                        { label: "Federal Benefits (SSI, SSDI, Medicaid)", href: "/funding/federal", flag: "🇺🇸" },
+                        { label: "State-by-State Funding Guide", href: "/funding/states", flag: "🇺🇸" },
+                        { label: "ABLE Accounts & Special Needs Trusts", href: "/funding/able-trusts", flag: "🇺🇸" },
+                        { label: "Medicaid Waivers", href: "/funding/waivers", flag: "🇺🇸" },
+                        { label: "Canadian Provinces Funding", href: "/funding/canada", flag: "🇨🇦" },
+                        { label: "UK & Europe Benefits", href: "/funding/uk-europe", flag: "🇬🇧" },
+                        { label: "International Funding", href: "/funding/international", flag: "🌍" },
+                        { label: "Grants Database", href: "/funding/grants", flag: "💰" },
+                      ].map(({ label, href, flag }) => (
+                        <a
+                          key={href}
+                          href={href}
+                          className="flex items-center gap-2 p-3 rounded-xl border border-gray-100 hover:border-teal-200 hover:bg-teal-50 transition-all text-sm font-medium text-gray-700 hover:text-teal-700"
+                        >
+                          <span className="text-base">{flag}</span>
+                          {label}
+                          <ExternalLink className="h-3 w-3 ml-auto text-gray-300" />
+                        </a>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               )}
               {/* School Rights Tab */}
