@@ -6,6 +6,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Link } from "wouter";
 import { GraduationCap, CheckCircle, ExternalLink, ChevronRight, AlertCircle, Heart, Globe, Users, Briefcase, Scale, DollarSign } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const SECTIONS = [
   { title: "The Services Cliff: What Happens at 21", icon: AlertCircle,
@@ -46,7 +47,9 @@ const RESOURCES = [
 
 export default function PlaybookTransitionPage() {
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
+    <>
+    <SEO title="Transition Playbook — AbilityHub" description="Guide for transitioning from school to adult life with a disability — employment, housing, and benefits." url="/playbooks/transition" />
+<div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
       <Header />
       <main className="flex-1 pt-[88px]">
         <section className="py-12" style={{ backgroundColor: "oklch(0.22 0.06 240)" }}>
@@ -108,5 +111,6 @@ export default function PlaybookTransitionPage() {
       </main>
       <Footer />
     </div>
+    </>
   );
 }

@@ -6,6 +6,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Link } from "wouter";
 import { Briefcase, CheckCircle, ExternalLink, ChevronRight, Heart, Globe, Users, Home, Scale, DollarSign } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const SECTIONS = [
   { title: "Employment: The Path to Meaningful Work", icon: Briefcase,
@@ -39,7 +40,9 @@ const RESOURCES = [
 
 export default function PlaybookAdultPage() {
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
+    <>
+    <SEO title="Adult Life Stage Playbook — AbilityHub" description="Disability support guide for adults — benefits, housing, employment, and independence." url="/playbooks/adult" />
+<div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
       <Header />
       <main className="flex-1 pt-[88px]">
         <section className="py-12" style={{ backgroundColor: "oklch(0.22 0.06 240)" }}>
@@ -101,5 +104,6 @@ export default function PlaybookAdultPage() {
       </main>
       <Footer />
     </div>
+    </>
   );
 }

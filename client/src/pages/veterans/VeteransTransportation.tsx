@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Brain, DollarSign, Building2, Car, Briefcase, Scale, Heart, Users, Globe, ExternalLink, CheckCircle, ChevronRight, AlertTriangle, MapPin } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const VETERANS_NAV: HubNavItem[] = [
   { label: "Veterans Hub", href: "/veterans", icon: Home },
@@ -18,7 +19,9 @@ const HUB_BG = "oklch(0.97 0.02 260)";
 
 export default function VeteransTransportation() {
   return (
-    <HubLayout hubTitle="Veteran Transportation Resources" hubTagline="VA travel pay, DAV transportation, ride programs, adapted vehicles, and getting to medical appointments" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Car} navItems={VETERANS_NAV} rootLabel="Veterans Hub" rootHref="/veterans">
+    <>
+    <SEO title="Veteran Transportation — Veterans Hub" description="Transportation resources for veterans with disabilities — DAV, VA travel pay, and community transportation." url="/veterans/transportation" />
+<HubLayout hubTitle="Veteran Transportation Resources" hubTagline="VA travel pay, DAV transportation, ride programs, adapted vehicles, and getting to medical appointments" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Car} navItems={VETERANS_NAV} rootLabel="Veterans Hub" rootHref="/veterans">
 
       <div className="prose prose-gray max-w-none mb-10">
         <p className="text-gray-700 text-lg leading-relaxed">Transportation is one of the most significant barriers to healthcare for veterans, particularly older veterans and those with disabilities. Missing medical appointments leads to worse health outcomes and can jeopardize VA benefits. This guide covers every transportation resource available to veterans.</p>
@@ -124,5 +127,6 @@ export default function VeteransTransportation() {
         </div>
       </section>
     </HubLayout>
+    </>
   );
 }

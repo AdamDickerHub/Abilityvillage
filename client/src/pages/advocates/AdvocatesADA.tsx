@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Scale, GraduationCap, Briefcase, Building, Globe, FileText, CheckCircle, ExternalLink, ChevronRight, Phone, Shield } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const ADV_NAV: HubNavItem[] = [
   { label: "Advocates & Legal Hub", href: "/advocates", icon: Home },
@@ -15,7 +16,9 @@ const BG = "oklch(0.97 0.02 260)";
 
 export default function AdvocatesADA() {
   return (
-    <HubLayout hubTitle="ADA / Section 504 / IDEA" hubTagline="Understanding the three core US disability rights laws and how they protect you in every area of life" hubColor={COLOR} hubBg={BG} hubIcon={Scale} navItems={ADV_NAV} rootLabel="Advocates & Legal Hub" rootHref="/advocates">
+    <>
+    <SEO title="ADA Rights & Accommodations — Advocates Hub" description="Know your rights under the Americans with Disabilities Act — reasonable accommodations, accessibility, and enforcement." url="/advocates/ada" />
+<HubLayout hubTitle="ADA / Section 504 / IDEA" hubTagline="Understanding the three core US disability rights laws and how they protect you in every area of life" hubColor={COLOR} hubBg={BG} hubIcon={Scale} navItems={ADV_NAV} rootLabel="Advocates & Legal Hub" rootHref="/advocates">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Americans with Disabilities Act (ADA)</h2>
@@ -103,5 +106,6 @@ export default function AdvocatesADA() {
       </section>
 
     </HubLayout>
+    </>
   );
 }

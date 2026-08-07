@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Building2, Users, Heart, Medal, Wrench, Globe, CheckCircle, ExternalLink, DollarSign, Phone } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const HOUSING_NAV: HubNavItem[] = [
   { label: "Housing Hub", href: "/housing", icon: Home },
@@ -17,7 +18,9 @@ const HUB_BG = "oklch(0.97 0.02 145)";
 
 export default function HousingInternational() {
   return (
-    <HubLayout hubTitle="International Disability Housing" hubTagline="Housing rights and programs for people with disabilities in Canada, UK, Australia, and globally" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Globe} navItems={HOUSING_NAV} rootLabel="Housing Hub" rootHref="/housing">
+    <>
+    <SEO title="International Disability Housing — Housing Hub" description="Disability housing resources in Canada, UK, Australia, and globally." url="/housing/international" />
+<HubLayout hubTitle="International Disability Housing" hubTagline="Housing rights and programs for people with disabilities in Canada, UK, Australia, and globally" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Globe} navItems={HOUSING_NAV} rootLabel="Housing Hub" rootHref="/housing">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>🇨🇦 Canada</h2>
@@ -101,5 +104,6 @@ export default function HousingInternational() {
       </section>
 
     </HubLayout>
+    </>
   );
 }

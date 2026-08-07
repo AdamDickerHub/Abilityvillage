@@ -36,6 +36,7 @@ import {
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import SpeechInsightsPanel from "@/components/speech/SpeechInsightsPanel";
+import SEO from "@/components/SEO";
 
 const STATUS_CONFIG: Record<string, { label: string; color: string; bg: string; desc: string }> = {
   consistent: { label: "Consistent", color: "oklch(0.35 0.15 145)", bg: "oklch(0.90 0.08 145)", desc: "Produced clearly 3+ times" },
@@ -57,13 +58,16 @@ const CHART_COLORS = {
 function WordChip({ word, status, isMeaningful }: { word: string; status: string; isMeaningful?: boolean }) {
   const cfg = STATUS_CONFIG[status] ?? STATUS_CONFIG.not_observed;
   return (
-    <span
+    <>
+    <SEO title="Progress Dashboard — Speech Tracker" description="View speech progress charts and session history." url="/tools/speech-progress-tracker/progress" />
+<span
       className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-sm font-medium"
       style={{ backgroundColor: cfg.bg, color: cfg.color }}
     >
       {isMeaningful && <Star className="h-3 w-3 fill-current opacity-70" aria-hidden="true" />}
       {word}
     </span>
+    </>
   );
 }
 

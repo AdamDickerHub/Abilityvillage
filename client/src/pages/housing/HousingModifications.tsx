@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Building2, Users, Heart, Medal, Wrench, Globe, CheckCircle, ExternalLink, DollarSign, Phone } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const HOUSING_NAV: HubNavItem[] = [
   { label: "Housing Hub", href: "/housing", icon: Home },
@@ -17,7 +18,9 @@ const HUB_BG = "oklch(0.97 0.02 145)";
 
 export default function HousingModifications() {
   return (
-    <HubLayout hubTitle="Home Modifications for Accessibility" hubTagline="Making your home accessible — types of modifications, funding sources, and contractors who specialize in accessibility" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Wrench} navItems={HOUSING_NAV} rootLabel="Housing Hub" rootHref="/housing">
+    <>
+    <SEO title="Home Modifications — Housing Hub" description="Guide to home modifications for people with disabilities — ramps, grab bars, widened doorways, and funding sources." url="/housing/modifications" />
+<HubLayout hubTitle="Home Modifications for Accessibility" hubTagline="Making your home accessible — types of modifications, funding sources, and contractors who specialize in accessibility" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Wrench} navItems={HOUSING_NAV} rootLabel="Housing Hub" rootHref="/housing">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Types of Home Modifications</h2>
@@ -109,5 +112,6 @@ export default function HousingModifications() {
       </section>
 
     </HubLayout>
+    </>
   );
 }

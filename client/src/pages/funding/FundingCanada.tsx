@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { DollarSign, MapPin, Building2, PiggyBank, Gift, Globe, BookOpen, CheckCircle, ExternalLink, ChevronRight } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const FUNDING_NAV: HubNavItem[] = [
   { label: "Funding Hub", href: "/funding", icon: DollarSign },
@@ -17,7 +18,9 @@ const HUB_BG = "oklch(0.98 0.02 10)";
 
 export default function FundingCanada() {
   return (
-    <HubLayout hubTitle="Canada — Disability Funding by Province" hubTagline="All 13 provinces and territories — RDSP, provincial disability benefits, autism funding, and more" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Globe} navItems={FUNDING_NAV} rootLabel="Funding Hub" rootHref="/funding">
+    <>
+    <SEO title="Canadian Disability Funding — Funding Hub" description="Disability funding and financial support in Canada — ODSP, DTC, RDSP, and provincial programs." url="/funding/canada" />
+<HubLayout hubTitle="Canada — Disability Funding by Province" hubTagline="All 13 provinces and territories — RDSP, provincial disability benefits, autism funding, and more" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Globe} navItems={FUNDING_NAV} rootLabel="Funding Hub" rootHref="/funding">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Federal Programs (All Provinces)</h2>
@@ -109,5 +112,6 @@ export default function FundingCanada() {
       </section>
 
     </HubLayout>
+    </>
   );
 }

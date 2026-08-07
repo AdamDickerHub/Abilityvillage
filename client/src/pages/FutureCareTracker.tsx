@@ -15,6 +15,7 @@ import {
   PlayCircle, PartyPopper, CheckCircle, Clock, AlertCircle,
   MapPin, HeartHandshake, RefreshCw, ExternalLink,
 } from "lucide-react";
+import SEO from "@/components/SEO";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // TIMELINE DATA (matches FutureCareNavigator.tsx)
@@ -99,7 +100,9 @@ function StatusTimeline({ status }: { status: string }) {
   const currentStep = STATUS_TO_STEP[status] ?? 0;
 
   return (
-    <div className="mt-6">
+    <>
+    <SEO title="Future Care Tracker — AbilityHub" description="Track your future care planning progress." url="/future-care/tracker" />
+<div className="mt-6">
       {/* Desktop: horizontal */}
       <div className="hidden sm:block">
         <div className="relative">
@@ -213,6 +216,7 @@ function StatusTimeline({ status }: { status: string }) {
         </div>
       )}
     </div>
+    </>
   );
 }
 

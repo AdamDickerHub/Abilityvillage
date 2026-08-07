@@ -24,6 +24,7 @@ import {
   Brain, Star, ArrowRight, CheckCircle, Sparkles, Phone, Building2,
   BookOpen, AlertTriangle,
 } from "lucide-react";
+import SEO from "@/components/SEO";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // DATA
@@ -150,7 +151,9 @@ export default function FutureCare() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white">
+    <>
+    <SEO title="Future Care Planning — AbilityHub" description="Plan for your child's future care with guides on special needs trusts, guardianship, ABLE accounts, and Letter of Intent." url="/future-care" />
+<div className="min-h-screen flex flex-col bg-white">
       <Header />
 
       <main className="flex-1 pt-[88px]">
@@ -456,5 +459,6 @@ export default function FutureCare() {
 
       <Footer />
     </div>
+    </>
   );
 }

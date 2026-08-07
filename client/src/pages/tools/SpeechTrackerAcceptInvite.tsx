@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { useState } from "react";
+import SEO from "@/components/SEO";
 
 const ROLE_INFO = {
   caregiver: {
@@ -75,10 +76,13 @@ export default function SpeechTrackerAcceptInvite() {
   // Loading state
   if (authLoading || (isAuthenticated && inviteLoading)) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+    <>
+    <SEO title="Accept Caregiver Invite — Speech Tracker" description="Accept an invitation to access a speech progress tracker." url="/tools/speech-progress-tracker/invite" />
+<div className="min-h-screen flex items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin text-gray-400" />
       </div>
-    );
+    </>
+  );
   }
 
   // Success state

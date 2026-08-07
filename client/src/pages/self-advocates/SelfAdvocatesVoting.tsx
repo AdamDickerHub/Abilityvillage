@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Scale, Briefcase, Building, Heart, Vote, GraduationCap, Globe, CheckCircle, ChevronRight, ExternalLink, Phone, Shield, Users, FileText } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const SA_NAV: HubNavItem[] = [
   { label: "Self-Advocates Hub", href: "/self-advocates", icon: Home },
@@ -16,7 +17,9 @@ const BG = "oklch(0.97 0.02 192)";
 
 export default function SelfAdvocatesVoting() {
   return (
-    <HubLayout hubTitle="Voting Rights for People with Disabilities" hubTagline="Your right to vote, accessible voting options, and how to register and cast your ballot" hubColor={COLOR} hubBg={BG} hubIcon={Vote} navItems={SA_NAV} rootLabel="Self-Advocates Hub" rootHref="/self-advocates">
+    <>
+    <SEO title="Voting Rights for People with Disabilities — Self-Advocates Hub" description="Your right to vote with a disability — accessible voting, voter ID, and how to register." url="/self-advocates/voting" />
+<HubLayout hubTitle="Voting Rights for People with Disabilities" hubTagline="Your right to vote, accessible voting options, and how to register and cast your ballot" hubColor={COLOR} hubBg={BG} hubIcon={Vote} navItems={SA_NAV} rootLabel="Self-Advocates Hub" rootHref="/self-advocates">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Your Voting Rights</h2>
@@ -108,5 +111,6 @@ export default function SelfAdvocatesVoting() {
       </section>
 
     </HubLayout>
+    </>
   );
 }

@@ -14,6 +14,7 @@ import {
   Star, Filter, X, Info, Lightbulb, Building2, Users,
   Bookmark, BookmarkCheck, ChevronDown, Trash2, Check
 } from "lucide-react";
+import SEO from "@/components/SEO";
 
 // ── Data ─────────────────────────────────────────────────────────────────────
 
@@ -289,9 +290,12 @@ function useSavedGrants() {
 function CategoryBadge({ cat }: { cat: GrantCategory }) {
   const cfg = CATEGORY_CONFIG[cat];
   return (
-    <span className={`inline-flex items-center text-xs font-semibold px-2 py-0.5 rounded-full ${cfg.bg} ${cfg.color}`}>
+    <>
+    <SEO title="Disability Grants & Funding — AbilityHub" description="Find grants, scholarships, and funding for people with disabilities and their families." url="/grants" />
+<span className={`inline-flex items-center text-xs font-semibold px-2 py-0.5 rounded-full ${cfg.bg} ${cfg.color}`}>
       {cfg.label}
     </span>
+    </>
   );
 }
 

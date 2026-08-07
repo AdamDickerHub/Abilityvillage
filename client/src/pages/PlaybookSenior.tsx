@@ -6,6 +6,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Link } from "wouter";
 import { Heart, CheckCircle, ExternalLink, ChevronRight, Globe, Users, Home, Scale, DollarSign, AlertCircle } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const SECTIONS = [
   { title: "Aging with a Disability", icon: Heart,
@@ -47,7 +48,9 @@ const RESOURCES = [
 
 export default function PlaybookSeniorPage() {
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
+    <>
+    <SEO title="Senior Life Stage Playbook — AbilityHub" description="Disability support guide for seniors — Medicare, Medicaid, housing, and care options." url="/playbooks/senior" />
+<div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
       <Header />
       <main className="flex-1 pt-[88px]">
         <section className="py-12" style={{ backgroundColor: "oklch(0.22 0.06 240)" }}>
@@ -108,6 +111,7 @@ export default function PlaybookSeniorPage() {
       </main>
       <Footer />
     </div>
+    </>
   );
 }
 

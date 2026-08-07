@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Brain, DollarSign, Building2, Car, Briefcase, Scale, Heart, Users, Globe, ExternalLink, CheckCircle, ChevronRight, AlertTriangle, Phone } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const VETERANS_NAV: HubNavItem[] = [
   { label: "Veterans Hub", href: "/veterans", icon: Home },
@@ -18,7 +19,9 @@ const HUB_BG = "oklch(0.97 0.02 260)";
 
 export default function VeteransHousing() {
   return (
-    <HubLayout hubTitle="Veteran Housing & Homelessness Resources" hubTagline="VA home loans, adapted housing grants, HUD-VASH vouchers, transitional housing, and homelessness prevention" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Building2} navItems={VETERANS_NAV} rootLabel="Veterans Hub" rootHref="/veterans">
+    <>
+    <SEO title="Veteran Housing — Veterans Hub" description="Housing resources for veterans with disabilities — HUD-VASH, adapted housing grants, and transitional housing." url="/veterans/housing" />
+<HubLayout hubTitle="Veteran Housing & Homelessness Resources" hubTagline="VA home loans, adapted housing grants, HUD-VASH vouchers, transitional housing, and homelessness prevention" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Building2} navItems={VETERANS_NAV} rootLabel="Veterans Hub" rootHref="/veterans">
 
       <div className="prose prose-gray max-w-none mb-10">
         <p className="text-gray-700 text-lg leading-relaxed">Veterans with disabilities face unique housing challenges — from needing accessible homes to navigating homelessness after service. The VA and federal government offer extensive housing programs that many veterans don't know about. This guide covers every housing resource available, from home loans to emergency shelter.</p>
@@ -146,5 +149,6 @@ export default function VeteransHousing() {
         </div>
       </section>
     </HubLayout>
+    </>
   );
 }

@@ -12,6 +12,7 @@ import {
   AlertCircle, Users, Scale, Globe, FileText, Phone,
   ChevronRight, Shield, Heart, Lightbulb, ArrowRight
 } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const IEP_STEPS = [
   { n: 1, title: "Request an Evaluation", icon: FileText, color: "oklch(0.48 0.12 192)",
@@ -124,7 +125,9 @@ export default function IEPGuidePage() {
   const [showGlobal, setShowGlobal] = useState(false);
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
+    <>
+    <SEO title="IEP Guide — AbilityHub" description="Complete guide to Individualized Education Programs (IEP) — your rights, the process, and how to advocate for your child." url="/iep-guide" />
+<div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
       <Header />
       <main className="flex-1 pt-[88px]">
         {/* Hero */}
@@ -284,5 +287,6 @@ export default function IEPGuidePage() {
       </main>
       <Footer />
     </div>
+    </>
   );
 }

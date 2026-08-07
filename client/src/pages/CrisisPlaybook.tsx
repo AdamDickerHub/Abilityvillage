@@ -12,6 +12,7 @@ import {
   Phone, Shield, Heart, Brain, Users, Home, Scale, Baby,
   Stethoscope, BookOpen, X, ChevronRight
 } from "lucide-react";
+import SEO from "@/components/SEO";
 
 type CrisisGroup =
   | "Behavioral & Mental Health Crises"
@@ -327,7 +328,9 @@ export default function CrisisPlaybookPage() {
   }, [search, activeGroup]);
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
+    <>
+    <SEO title="Crisis Playbook — AbilityHub" description="Step-by-step crisis response guides for families and caregivers of people with disabilities." url="/crisis-playbook" />
+<div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
       <Header />
       <main className="flex-1 pt-[88px]">
         {/* Hero */}
@@ -491,5 +494,6 @@ export default function CrisisPlaybookPage() {
       </main>
       <Footer />
     </div>
+    </>
   );
 }

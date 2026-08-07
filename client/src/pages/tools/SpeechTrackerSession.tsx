@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { PlayWordButton } from "@/components/speech/PlayWordButton";
 import { toast } from "sonner";
+import SEO from "@/components/SEO";
 
 type Score = "clear" | "close" | "not_yet" | "not_sure" | "no_attempt" | "declined";
 type AttemptType = "spontaneous" | "imitated" | "unknown";
@@ -72,7 +73,9 @@ function AttemptCard({
 
   if (attempt.saved && !expanded) {
     return (
-      <div
+    <>
+    <SEO title="Speech Session — Speech Tracker" description="Record a speech practice session." url="/tools/speech-progress-tracker/session" />
+<div
         className="flex items-center gap-3 bg-white rounded-xl px-4 py-3 border border-gray-100 cursor-pointer hover:bg-gray-50 transition-colors"
         onClick={() => setExpanded(true)}
       >
@@ -89,7 +92,8 @@ function AttemptCard({
         </div>
         <ChevronDown className="h-4 w-4 text-gray-400" />
       </div>
-    );
+    </>
+  );
   }
 
   return (

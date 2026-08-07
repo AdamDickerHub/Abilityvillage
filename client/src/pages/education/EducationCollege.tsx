@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { GraduationCap, Baby, ClipboardList, School, Cpu, Home, Globe, CheckCircle, ExternalLink, ChevronRight, BookOpen, DollarSign } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const EDUCATION_NAV: HubNavItem[] = [
   { label: "Education Hub", href: "/education", icon: GraduationCap },
@@ -16,7 +17,9 @@ const HUB_BG = "oklch(0.97 0.02 260)";
 
 export default function EducationCollege() {
   return (
-    <HubLayout hubTitle="College & Higher Education with a Disability" hubTagline="Your rights in college, disability services, accommodations, financial aid, and succeeding academically" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={GraduationCap} navItems={EDUCATION_NAV} rootLabel="Education Hub" rootHref="/education">
+    <>
+    <SEO title="College with a Disability — Education Hub" description="Guide to college for students with disabilities — disability services, accommodations, and financial aid." url="/education/college" />
+<HubLayout hubTitle="College & Higher Education with a Disability" hubTagline="Your rights in college, disability services, accommodations, financial aid, and succeeding academically" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={GraduationCap} navItems={EDUCATION_NAV} rootLabel="Education Hub" rootHref="/education">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Your Rights in College</h2>
@@ -112,5 +115,6 @@ export default function EducationCollege() {
       </section>
 
     </HubLayout>
+    </>
   );
 }

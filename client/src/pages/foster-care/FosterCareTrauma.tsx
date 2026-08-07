@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Heart, DollarSign, Scale, Users, Globe, BookOpen, Baby, Building2, ExternalLink, CheckCircle, ChevronRight, HandHeart, Brain, Stethoscope, Shield } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const FOSTER_NAV: HubNavItem[] = [
   { label: "Foster Care Hub", href: "/foster-care", icon: Home },
@@ -20,7 +21,9 @@ const HUB_BG = "oklch(0.98 0.02 30)";
 
 export default function FosterCareTrauma() {
   return (
-    <HubLayout hubTitle="Trauma-Informed Parenting" hubTagline="Understanding trauma, de-escalation, connection-based discipline, and healing strategies for foster families" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Brain} navItems={FOSTER_NAV} rootLabel="Foster Care Hub" rootHref="/foster-care">
+    <>
+    <SEO title="Trauma-Informed Parenting — Foster Care Hub" description="Guide to trauma-informed parenting for foster families — TBRI, de-escalation, and understanding trauma behaviors." url="/foster-care/trauma" />
+<HubLayout hubTitle="Trauma-Informed Parenting" hubTagline="Understanding trauma, de-escalation, connection-based discipline, and healing strategies for foster families" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Brain} navItems={FOSTER_NAV} rootLabel="Foster Care Hub" rootHref="/foster-care">
 
       <div className="prose prose-gray max-w-none mb-10">
         <p className="text-gray-700 text-lg leading-relaxed">The vast majority of children in foster care have experienced significant trauma — abuse, neglect, domestic violence, prenatal substance exposure, multiple placement disruptions, or loss of family. <strong>Trauma-informed parenting</strong> is not a technique — it's a fundamental shift in how you understand children's behavior. When you understand that behavior is communication, everything changes.</p>
@@ -130,5 +133,6 @@ export default function FosterCareTrauma() {
         </div>
       </section>
     </HubLayout>
+    </>
   );
 }

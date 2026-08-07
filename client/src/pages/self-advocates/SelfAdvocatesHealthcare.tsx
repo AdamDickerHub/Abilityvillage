@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Scale, Briefcase, Building, Heart, Vote, GraduationCap, Globe, CheckCircle, ChevronRight, ExternalLink, Phone, Shield, Users, FileText } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const SA_NAV: HubNavItem[] = [
   { label: "Self-Advocates Hub", href: "/self-advocates", icon: Home },
@@ -16,7 +17,9 @@ const BG = "oklch(0.97 0.02 192)";
 
 export default function SelfAdvocatesHealthcare() {
   return (
-    <HubLayout hubTitle="Healthcare Decisions & Rights" hubTagline="Your right to make your own healthcare decisions, informed consent, and navigating the medical system" hubColor={COLOR} hubBg={BG} hubIcon={Heart} navItems={SA_NAV} rootLabel="Self-Advocates Hub" rootHref="/self-advocates">
+    <>
+    <SEO title="Healthcare Self-Advocacy — Self-Advocates Hub" description="How to advocate for yourself in healthcare settings — patient rights, communication, and getting the care you need." url="/self-advocates/healthcare" />
+<HubLayout hubTitle="Healthcare Decisions & Rights" hubTagline="Your right to make your own healthcare decisions, informed consent, and navigating the medical system" hubColor={COLOR} hubBg={BG} hubIcon={Heart} navItems={SA_NAV} rootLabel="Self-Advocates Hub" rootHref="/self-advocates">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Your Healthcare Rights</h2>
@@ -108,5 +111,6 @@ export default function SelfAdvocatesHealthcare() {
       </section>
 
     </HubLayout>
+    </>
   );
 }

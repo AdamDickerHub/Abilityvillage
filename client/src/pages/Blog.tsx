@@ -19,6 +19,7 @@ import {
   Loader2,
   AlertCircle,
 } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const PAGE_SIZE = 12;
 
@@ -71,8 +72,7 @@ export default function Blog() {
   const filtered = posts.filter(post => {
     if (!searchQuery.trim()) return true;
     const q = searchQuery.toLowerCase();
-    return (
-      post.title.toLowerCase().includes(q) ||
+    return (post.title.toLowerCase().includes(q) ||
       (post.excerpt ?? "").toLowerCase().includes(q) ||
       (post.tags ?? "").toLowerCase().includes(q)
     );
@@ -86,8 +86,7 @@ export default function Blog() {
     setPage(1);
   };
 
-  return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.02 80)" }}>
+  return (<div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.02 80)" }}>
       <Header />
       <main className="flex-1 pt-[88px]">
 

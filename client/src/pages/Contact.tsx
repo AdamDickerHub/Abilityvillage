@@ -3,6 +3,7 @@ import PageLayout from "@/components/PageLayout";
 import { useState } from "react";
 import { trpc } from "@/lib/trpc";
 import { Mail, Phone, Building2, Heart, Users, Send, CheckCircle, Loader2 } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const contactTypes = [
   { value: "general", label: "General Inquiry", icon: Mail },
@@ -34,7 +35,9 @@ export default function ContactPage() {
   };
 
   return (
-    <PageLayout
+    <>
+    <SEO title="Contact AbilityHub — Get in Touch" description="Contact the AbilityHub team with questions, partnership inquiries, or feedback." url="/contact" />
+<PageLayout
       title="Contact Special Needs Directory"
       subtitle="Get in touch with our team. Whether you want to join the directory, partner with us, or ask a question — we're here to help."
       heroImage="https://images.unsplash.com/photo-1423666639041-f56000c27a9a?w=1200&q=80"
@@ -156,5 +159,6 @@ export default function ContactPage() {
         </div>
       </div>
     </PageLayout>
+    </>
   );
 }

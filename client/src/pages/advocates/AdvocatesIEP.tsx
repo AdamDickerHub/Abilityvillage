@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Scale, GraduationCap, Briefcase, Building, Globe, FileText, CheckCircle, ExternalLink, ChevronRight, Phone, Shield } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const ADV_NAV: HubNavItem[] = [
   { label: "Advocates & Legal Hub", href: "/advocates", icon: Home },
@@ -15,7 +16,9 @@ const BG = "oklch(0.97 0.02 260)";
 
 export default function AdvocatesIEP() {
   return (
-    <HubLayout hubTitle="IEP Advocacy Guide" hubTagline="How to advocate effectively at IEP meetings, what to look for in an IEP, and when to escalate" hubColor={COLOR} hubBg={BG} hubIcon={GraduationCap} navItems={ADV_NAV} rootLabel="Advocates & Legal Hub" rootHref="/advocates">
+    <>
+    <SEO title="IEP Advocacy — Advocates Hub" description="How to advocate for your child's IEP — IDEA rights, dispute resolution, and getting the services your child needs." url="/advocates/iep" />
+<HubLayout hubTitle="IEP Advocacy Guide" hubTagline="How to advocate effectively at IEP meetings, what to look for in an IEP, and when to escalate" hubColor={COLOR} hubBg={BG} hubIcon={GraduationCap} navItems={ADV_NAV} rootLabel="Advocates & Legal Hub" rootHref="/advocates">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Understanding the IEP</h2>
@@ -111,5 +114,6 @@ export default function AdvocatesIEP() {
       </section>
 
     </HubLayout>
+    </>
   );
 }

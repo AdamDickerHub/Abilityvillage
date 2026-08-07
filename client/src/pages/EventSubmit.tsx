@@ -11,6 +11,7 @@ import {
   Calendar, CheckCircle, AlertCircle, ArrowLeft,
   Info, Globe, MapPin, Ticket, ChevronRight
 } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const EVENT_TYPES = [
   { value: "conference",      label: "Conference" },
@@ -58,7 +59,9 @@ export default function EventSubmit() {
 
   if (submitted) {
     return (
-      <div className="min-h-screen flex flex-col bg-gray-50">
+    <>
+    <SEO title="Submit an Event — AbilityHub" description="Submit a disability or special needs event to the AbilityHub community calendar." url="/events/submit" />
+<div className="min-h-screen flex flex-col bg-gray-50">
         <Header />
         <main className="flex-1 pt-[88px] flex items-center justify-center">
           <div className="max-w-lg w-full mx-auto px-4 text-center">
@@ -89,7 +92,8 @@ export default function EventSubmit() {
         </main>
         <Footer />
       </div>
-    );
+    </>
+  );
   }
 
   return (

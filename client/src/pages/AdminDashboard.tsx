@@ -33,6 +33,7 @@ import {
   Edit2,
 } from "lucide-react";
 import { Calendar, BarChart2, Lightbulb } from "lucide-react";
+import SEO from "@/components/SEO";
 
 type AdminTab = "submissions" | "users" | "blog" | "claims" | "newsletter" | "events" | "org-suggestions" | "feature-requests" | "analytics";
 
@@ -100,14 +101,17 @@ export default function AdminDashboard() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.02 80)" }}>
+    <>
+    <SEO title="Admin Dashboard — AbilityHub" description="AbilityHub administrator dashboard." url="/admin" />
+<div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.02 80)" }}>
         <Header />
         <main className="flex-1 pt-[88px] flex items-center justify-center">
           <Loader2 className="w-8 h-8 animate-spin" style={{ color: "oklch(0.48 0.12 192)" }} />
         </main>
         <Footer />
       </div>
-    );
+    </>
+  );
   }
 
   if (!isAuthenticated || user?.role !== "admin") {

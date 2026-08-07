@@ -4,6 +4,7 @@ import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import GuideActions from "@/components/GuideActions";
 import RelatedGuides from "@/components/RelatedGuides";
 import { DollarSign, MapPin, Globe, Building2, Gift, PiggyBank, BookOpen, Search, ChevronRight, ExternalLink } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const FUNDING_NAV: HubNavItem[] = [
   { label: "Funding Hub", href: "/funding", icon: DollarSign },
@@ -84,7 +85,9 @@ export default function FundingStates() {
   );
 
   return (
-    <HubLayout
+    <>
+    <SEO title="State Disability Benefits — Funding Hub" description="State-by-state disability benefits, Medicaid waivers, and DD agency resources." url="/funding/states" />
+<HubLayout
       hubTitle="State-by-State Disability Funding (USA)"
       hubTagline="All 50 states + DC — Medicaid waivers, DD services, grants, and VR programs"
       hubColor={HUB_COLOR}
@@ -207,5 +210,6 @@ export default function FundingStates() {
         ]}
       />
     </HubLayout>
+    </>
   );
 }

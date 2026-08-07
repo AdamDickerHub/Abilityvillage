@@ -35,6 +35,7 @@ import {
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { trpc } from "@/lib/trpc";
+import SEO from "@/components/SEO";
 
 type Step = 1 | 2 | 3 | 4;
 
@@ -356,7 +357,9 @@ export default function ListYourPractice() {
 
   if (submitted) {
     return (
-      <div className="min-h-screen" style={{ backgroundColor: "oklch(0.98 0.02 80)" }}>
+    <>
+    <SEO title="List Your Practice — AbilityHub" description="Add your disability-focused practice or organization to the AbilityHub directory." url="/list-your-practice" />
+<div className="min-h-screen" style={{ backgroundColor: "oklch(0.98 0.02 80)" }}>
         <Header />
         <main className="py-24 px-4 pt-[120px]">
           <div className="max-w-2xl mx-auto text-center">
@@ -398,7 +401,8 @@ export default function ListYourPractice() {
         </main>
         <Footer />
       </div>
-    );
+    </>
+  );
   }
 
   return (

@@ -6,6 +6,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Link } from "wouter";
 import { Baby, BookOpen, GraduationCap, Briefcase, Heart, ChevronRight, Globe, Users, Star } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const PLAYBOOKS = [
   { href: "/playbooks/early-intervention", icon: Baby, title: "Ages 0–3: Early Intervention", subtitle: "The most critical window for development",
@@ -32,7 +33,9 @@ const PLAYBOOKS = [
 
 export default function PlaybooksPage() {
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
+    <>
+    <SEO title="Life Stage Playbooks — AbilityHub" description="Step-by-step guides for every life stage with a disability — from early intervention through senior care." url="/playbooks" />
+<div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
       <Header />
       <main className="flex-1 pt-[88px]">
         <section className="py-14" style={{ backgroundColor: "oklch(0.22 0.06 240)" }}>
@@ -97,5 +100,6 @@ export default function PlaybooksPage() {
       </main>
       <Footer />
     </div>
+    </>
   );
 }

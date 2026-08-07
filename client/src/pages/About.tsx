@@ -2,6 +2,7 @@
 import PageLayout from "@/components/PageLayout";
 import { Link } from "wouter";
 import { Globe, Heart, Users, Shield, CheckCircle, Accessibility } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const values = [
   { icon: Heart, title: "Compassion First", desc: "Every resource, every listing, every word on this site is written with empathy for the people and families we serve." },
@@ -22,7 +23,9 @@ const coverage = [
 
 export default function AboutPage() {
   return (
-    <PageLayout
+    <>
+    <SEO title="About AbilityHub — Our Mission & Story" description="Learn about AbilityHub's mission to connect families, caregivers, veterans, and self-advocates with disability and special needs resources worldwide." url="/about" />
+<PageLayout
       title="About Special Needs Directory"
       subtitle="Special Needs Directory is the world's most comprehensive disability and special needs support hub — built by and for the disability community across four countries."
       heroImage="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1200&q=80"
@@ -121,5 +124,6 @@ export default function AboutPage() {
         </div>
       </div>
     </PageLayout>
+    </>
   );
 }

@@ -8,6 +8,7 @@ import {
   Users, Globe, Building2, Phone, ExternalLink, AlertTriangle,
   CheckCircle, ChevronRight, Shield, Lightbulb, Clock
 } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const VETERANS_NAV: HubNavItem[] = [
   { label: "Veterans Hub", href: "/veterans", icon: Home },
@@ -27,7 +28,9 @@ const HUB_BG = "oklch(0.97 0.02 260)";
 
 export default function VeteransMentalHealth() {
   return (
-    <HubLayout
+    <>
+    <SEO title="Veteran Mental Health — Veterans Hub" description="Mental health resources for veterans — PTSD treatment, suicide prevention, and VA mental health services." url="/veterans/mental-health" />
+<HubLayout
       hubTitle="Veterans Mental Health"
       hubTagline="PTSD, TBI, depression, MST, suicide prevention, and pathways to care"
       hubColor={HUB_COLOR}
@@ -385,5 +388,6 @@ export default function VeteransMentalHealth() {
     ]}
       />
     </HubLayout>
+    </>
   );
 }

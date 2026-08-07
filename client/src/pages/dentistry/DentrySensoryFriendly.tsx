@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Smile, Search, Heart, BookOpen, DollarSign, Globe, CheckCircle, ExternalLink, ChevronRight } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const DENTISTRY_NAV: HubNavItem[] = [
   { label: "Dentistry Hub", href: "/dentistry", icon: Smile },
@@ -14,7 +15,9 @@ const HUB_BG = "oklch(0.97 0.02 200)";
 
 export default function DentrySensoryFriendly() {
   return (
-    <HubLayout hubTitle="Finding a Sensory-Friendly Dentist" hubTagline="How to find a dentist who specializes in treating patients with autism, sensory sensitivities, and anxiety" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Search} navItems={DENTISTRY_NAV} rootLabel="Dentistry Hub" rootHref="/dentistry">
+    <>
+    <SEO title="Finding a Sensory-Friendly Dentist — Dentistry Hub" description="How to find a dentist who specializes in treating patients with autism, sensory sensitivities, and dental anxiety." url="/dentistry/sensory-friendly" />
+<HubLayout hubTitle="Finding a Sensory-Friendly Dentist" hubTagline="How to find a dentist who specializes in treating patients with autism, sensory sensitivities, and anxiety" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Search} navItems={DENTISTRY_NAV} rootLabel="Dentistry Hub" rootHref="/dentistry">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>What Makes a Dentist Sensory-Friendly?</h2>
@@ -110,5 +113,6 @@ export default function DentrySensoryFriendly() {
       </section>
 
     </HubLayout>
+    </>
   );
 }

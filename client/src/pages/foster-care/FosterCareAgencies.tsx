@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Heart, DollarSign, Scale, Users, Globe, BookOpen, Baby, Building2, ExternalLink, CheckCircle, ChevronRight, AlertTriangle, HandHeart, Brain, Stethoscope, Star, Search } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const FOSTER_NAV: HubNavItem[] = [
   { label: "Foster Care Hub", href: "/foster-care", icon: Home },
@@ -20,7 +21,9 @@ const HUB_BG = "oklch(0.98 0.02 30)";
 
 export default function FosterCareAgencies() {
   return (
-    <HubLayout hubTitle="Choosing a Foster Care Agency" hubTagline="Public vs. private agencies, what to look for, red flags, questions to ask, and how to find the right fit" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Building2} navItems={FOSTER_NAV} rootLabel="Foster Care Hub" rootHref="/foster-care">
+    <>
+    <SEO title="Foster Care Agencies — Foster Care Hub" description="How to find and work with foster care agencies — licensing, training, and support for foster families." url="/foster-care/agencies" />
+<HubLayout hubTitle="Choosing a Foster Care Agency" hubTagline="Public vs. private agencies, what to look for, red flags, questions to ask, and how to find the right fit" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Building2} navItems={FOSTER_NAV} rootLabel="Foster Care Hub" rootHref="/foster-care">
 
       <div className="prose prose-gray max-w-none mb-10">
         <p className="text-gray-700 text-lg leading-relaxed">Choosing the right foster care agency is one of the most important decisions you'll make as a prospective foster parent. The agency you work with will be your primary support system, your licensing authority, and your partner in caring for the children placed with you. This guide helps you understand your options and choose wisely.</p>
@@ -180,5 +183,6 @@ export default function FosterCareAgencies() {
         </div>
       </section>
     </HubLayout>
+    </>
   );
 }

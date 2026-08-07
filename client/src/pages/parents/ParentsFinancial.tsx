@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Baby, BookOpen, Brain, DollarSign, Heart, Users, Scale, Globe, ExternalLink, CheckCircle, ChevronRight } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const PARENTS_NAV: HubNavItem[] = [
   { label: "Parents Hub", href: "/parents", icon: Home },
@@ -17,7 +18,9 @@ const HUB_BG = "oklch(0.97 0.02 140)";
 
 export default function ParentsFinancial() {
   return (
-    <HubLayout hubTitle="Financial Resources for Parents" hubTagline="SSI, Medicaid waivers, ABLE accounts, tax credits, grants, and every financial benefit available to families" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={DollarSign} navItems={PARENTS_NAV} rootLabel="Parents Hub" rootHref="/parents">
+    <>
+    <SEO title="Financial Support for Parents — Parents Hub" description="Financial benefits and funding for families of children with disabilities — SSI, Medicaid waivers, ABLE accounts." url="/parents/financial" />
+<HubLayout hubTitle="Financial Resources for Parents" hubTagline="SSI, Medicaid waivers, ABLE accounts, tax credits, grants, and every financial benefit available to families" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={DollarSign} navItems={PARENTS_NAV} rootLabel="Parents Hub" rootHref="/parents">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Government Benefits</h2>
@@ -101,5 +104,6 @@ export default function ParentsFinancial() {
       </section>
 
     </HubLayout>
+    </>
   );
 }

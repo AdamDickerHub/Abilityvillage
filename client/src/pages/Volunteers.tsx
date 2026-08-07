@@ -7,6 +7,7 @@ import {
   Star, Heart, Users, ChevronRight, ArrowRight, Handshake, Globe, Clock,
 } from "lucide-react";
 import RelatedResources from "@/components/RelatedResources";
+import SEO from "@/components/SEO";
 
 const navy = "oklch(0.22 0.06 240)";
 const green = "oklch(0.55 0.15 140)";
@@ -39,7 +40,9 @@ const volunteerOrgs: OrgItem[] = [
 
 export default function VolunteersPage() {
   return (
-    <PageLayout section="community"
+    <>
+    <SEO title="Volunteers — AbilityHub" description="Volunteer with disability organizations and make a difference in your community." url="/volunteers" />
+<PageLayout section="community"
       title="Volunteer with Disability Organizations"
       subtitle="Make a meaningful difference. Find volunteer opportunities with disability organizations in your community — sports coaching, buddy programs, respite care, and more."
       heroImage="/manus-storage/section-volunteers_521c466e.jpg"
@@ -197,5 +200,6 @@ export default function VolunteersPage() {
         </div>
       </div>
     </PageLayout>
+    </>
   );
 }

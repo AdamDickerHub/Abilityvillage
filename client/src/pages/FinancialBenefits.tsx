@@ -13,6 +13,7 @@ import {
   Globe, Shield, Heart, BookOpen, Users, Home, Scale, Baby,
   CheckCircle, AlertCircle, Info, ChevronRight
 } from "lucide-react";
+import SEO from "@/components/SEO";
 
 type BenefitRegion = "usa" | "canada" | "uk" | "europe" | "international";
 type BenefitCategory = "income" | "healthcare" | "housing" | "education" | "employment" | "tax" | "grants" | "legal";
@@ -247,7 +248,9 @@ export default function FinancialBenefitsPage() {
   }, [activeRegion, activeCategory, search]);
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
+    <>
+    <SEO title="Financial Benefits Guide — AbilityHub" description="Comprehensive guide to financial benefits, grants, and funding for people with disabilities including SSI, Medicaid waivers, and ABLE accounts." url="/financial-benefits" />
+<div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
       <Header />
       <main className="flex-1 pt-[88px]">
         <section className="py-12" style={{ backgroundColor: "oklch(0.22 0.06 240)" }}>
@@ -406,5 +409,6 @@ export default function FinancialBenefitsPage() {
     </div>
     <Footer />
     </div>
+    </>
   );
 }

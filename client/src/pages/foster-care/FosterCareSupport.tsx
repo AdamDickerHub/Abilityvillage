@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Heart, DollarSign, Scale, Users, Globe, BookOpen, Baby, Building2, ExternalLink, CheckCircle, ChevronRight, HandHeart, Brain, Stethoscope, Phone, Calendar } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const FOSTER_NAV: HubNavItem[] = [
   { label: "Foster Care Hub", href: "/foster-care", icon: Home },
@@ -20,7 +21,9 @@ const HUB_BG = "oklch(0.98 0.02 30)";
 
 export default function FosterCareSupport() {
   return (
-    <HubLayout hubTitle="Foster Parent Support & Respite Care" hubTagline="Support groups, respite care, crisis support, peer networks, and self-care resources for foster families" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={HandHeart} navItems={FOSTER_NAV} rootLabel="Foster Care Hub" rootHref="/foster-care">
+    <>
+    <SEO title="Foster Care Support & Respite — Foster Care Hub" description="Support groups, respite care, and community resources for foster families." url="/foster-care/support" />
+<HubLayout hubTitle="Foster Parent Support & Respite Care" hubTagline="Support groups, respite care, crisis support, peer networks, and self-care resources for foster families" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={HandHeart} navItems={FOSTER_NAV} rootLabel="Foster Care Hub" rootHref="/foster-care">
 
       <div className="prose prose-gray max-w-none mb-10">
         <p className="text-gray-700 text-lg leading-relaxed">Fostering is one of the most rewarding — and most demanding — things a person can do. <strong>You cannot pour from an empty cup.</strong> Foster parents who take care of themselves, build support networks, and use respite care are more effective caregivers and less likely to experience burnout or placement disruption. This guide covers every support resource available to you.</p>
@@ -146,5 +149,6 @@ export default function FosterCareSupport() {
         </div>
       </section>
     </HubLayout>
+    </>
   );
 }

@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Brain, DollarSign, Building2, Car, Briefcase, Scale, Heart, Users, Globe, ExternalLink, CheckCircle, ChevronRight } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const VETERANS_NAV: HubNavItem[] = [
   { label: "Veterans Hub", href: "/veterans", icon: Home },
@@ -18,7 +19,9 @@ const HUB_BG = "oklch(0.97 0.02 260)";
 
 export default function VeteransInternational() {
   return (
-    <HubLayout hubTitle="International Veteran Resources" hubTagline="Veteran benefits and support systems in Canada, UK, Australia, and around the world" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Globe} navItems={VETERANS_NAV} rootLabel="Veterans Hub" rootHref="/veterans">
+    <>
+    <SEO title="International Veteran Resources — Veterans Hub" description="Veteran disability resources in Canada, UK, Australia, and globally." url="/veterans/international" />
+<HubLayout hubTitle="International Veteran Resources" hubTagline="Veteran benefits and support systems in Canada, UK, Australia, and around the world" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Globe} navItems={VETERANS_NAV} rootLabel="Veterans Hub" rootHref="/veterans">
 
       <div className="prose prose-gray max-w-none mb-10">
         <p className="text-gray-700 text-lg leading-relaxed">Veterans around the world face similar challenges — transitioning to civilian life, managing service-related injuries and mental health conditions, and accessing the benefits they earned. This guide covers the veteran support systems in major countries.</p>
@@ -108,5 +111,6 @@ export default function VeteransInternational() {
         </div>
       </section>
     </HubLayout>
+    </>
   );
 }

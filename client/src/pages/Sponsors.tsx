@@ -14,6 +14,7 @@ import {
   BarChart3, Eye, MousePointerClick, TrendingUp, Shield, Award,
   Zap, BookOpen, Baby, HandHeart, UserCheck
 } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const TIERS = [
   {
@@ -150,8 +151,7 @@ function SuccessConfirmation({ sponsorType, name }: { sponsorType: string; name:
     { step: "4", title: "Go Live", desc: "Once confirmed, your brand appears across AbilityHub within 48 hours." },
   ];
 
-  return (
-    <div
+  return (<div
       className="rounded-2xl overflow-hidden shadow-lg transition-all duration-500"
       style={{
         opacity: visible ? 1 : 0,
@@ -275,6 +275,8 @@ export default function Sponsors() {
   };
 
   return (
+        <>
+    <SEO title="Become a Sponsor — AbilityHub" description="Partner with AbilityHub to reach families, caregivers, and professionals in the disability community." url="/sponsors" />
     <div className="min-h-screen flex flex-col bg-gray-50">
       <Header />
       <main className="flex-1 pt-[88px]">
@@ -353,6 +355,7 @@ export default function Sponsors() {
               {TIERS.map(tier => {
                 const Icon = tier.icon;
                 return (
+
                   <div key={tier.id} className={`relative rounded-2xl border-2 ${tier.border} bg-white shadow-sm flex flex-col ${tier.popular ? "ring-2 ring-orange-400 ring-offset-2" : ""}`}>
                     {tier.popular && (
                       <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-white text-xs font-bold" style={{ backgroundColor: "oklch(0.72 0.15 55)" }}>Most Popular</div>
@@ -470,5 +473,6 @@ export default function Sponsors() {
       </main>
       <Footer />
     </div>
+  </>
   );
 }

@@ -2,10 +2,13 @@
 import PageLayout from "@/components/PageLayout";
 import { Link } from "wouter";
 import { ArrowRight, CheckCircle, Phone } from "lucide-react";
+import SEO from "@/components/SEO";
 
 export default function ResourcesPage() {
   return (
-    <PageLayout
+    <>
+    <SEO title="Resources — AbilityHub" description="Comprehensive disability and special needs resources including guides, tools, and community support." url="/resources" />
+<PageLayout
       title="Resources & Guides"
       subtitle="Comprehensive guides, crisis support, legal resources, events, and printable materials for the disability and special needs community."
       heroImage="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1200&q=80"
@@ -82,5 +85,6 @@ export default function ResourcesPage() {
         </div>
       </div>
     </PageLayout>
+    </>
   );
 }

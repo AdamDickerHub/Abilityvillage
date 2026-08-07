@@ -27,6 +27,7 @@ import {
   ArrowLeft,
   CheckCircle,
 } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const CATEGORIES = [
   { value: "advocacy", label: "Advocacy" },
@@ -147,14 +148,17 @@ export default function AdminBlog() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.02 80)" }}>
+    <>
+    <SEO title="Admin — Blog Management" description="AbilityHub admin blog management." url="/admin/blog" />
+<div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.02 80)" }}>
         <Header />
         <main className="flex-1 pt-[88px] flex items-center justify-center">
           <Loader2 className="w-8 h-8 animate-spin" style={{ color: "oklch(0.48 0.12 192)" }} />
         </main>
         <Footer />
       </div>
-    );
+    </>
+  );
   }
 
   if (!isAuthenticated || user?.role !== "admin") {

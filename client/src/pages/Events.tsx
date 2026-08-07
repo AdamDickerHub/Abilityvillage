@@ -10,6 +10,7 @@ import {
   Calendar, MapPin, Users, ExternalLink, Search,
   Globe, ChevronRight, Lightbulb, Mail,
 } from "lucide-react";
+import SEO from "@/components/SEO";
 
 interface ConferenceEvent {
   id: string;
@@ -83,7 +84,9 @@ const TYPE_LABELS: Record<string, string> = {
 function EventCard({ event }: { event: ConferenceEvent }) {
   const typeColor = TYPE_COLORS[event.type] ?? TYPE_COLORS.conference;
   return (
-    <div
+    <>
+    <SEO title="Events — AbilityHub" description="Disability and special needs events, conferences, and community gatherings worldwide." url="/events" />
+<div
       className="group flex flex-col sm:flex-row bg-white rounded-2xl overflow-hidden border border-gray-100 transition-all duration-[240ms] ease-[cubic-bezier(0.23,1,0.32,1)]"
       onMouseEnter={(e) => {
         const el = e.currentTarget;
@@ -126,6 +129,7 @@ function EventCard({ event }: { event: ConferenceEvent }) {
         </a>
       </div>
     </div>
+    </>
   );
 }
 

@@ -19,6 +19,7 @@ import {
   type PictureCategory,
 } from "@/data/pictureLibrary";
 import { cn } from "@/lib/utils";
+import SEO from "@/components/SEO";
 
 const DIFFICULTY_LABELS = {
   easy: { label: "Easy", desc: "Solid sounds (p, b, t, d, m, n, w, h, f, s)", color: "bg-green-100 text-green-700 border-green-200" },
@@ -82,7 +83,9 @@ export default function PictureNamingSetup() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-teal-50 to-amber-50">
+    <>
+    <SEO title="Picture Naming Setup — Speech Tracker" description="Set up a picture naming practice session." url="/tools/picture-naming" />
+<div className="min-h-screen bg-gradient-to-br from-teal-50 to-amber-50">
       {/* Header */}
       <div className="flex items-center gap-3 p-4 bg-white border-b sticky top-0 z-10">
         <Button variant="ghost" size="icon" onClick={() => navigate(`/tools/speech-progress-tracker/person/${personId}`)}>
@@ -319,5 +322,6 @@ export default function PictureNamingSetup() {
         </div>
       </div>
     </div>
+    </>
   );
 }

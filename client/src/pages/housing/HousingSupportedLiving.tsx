@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Building2, Users, Heart, Medal, Wrench, Globe, CheckCircle, ExternalLink, DollarSign, Phone } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const HOUSING_NAV: HubNavItem[] = [
   { label: "Housing Hub", href: "/housing", icon: Home },
@@ -17,7 +18,9 @@ const HUB_BG = "oklch(0.97 0.02 145)";
 
 export default function HousingSupportedLiving() {
   return (
-    <HubLayout hubTitle="Supported Living for People with Disabilities" hubTagline="Living in your own home with individualized support — what it is, how to access it, and how it differs from group homes" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Home} navItems={HOUSING_NAV} rootLabel="Housing Hub" rootHref="/housing">
+    <>
+    <SEO title="Supported Living — Housing Hub" description="Supported living arrangements for people with disabilities — independent living with support services." url="/housing/supported-living" />
+<HubLayout hubTitle="Supported Living for People with Disabilities" hubTagline="Living in your own home with individualized support — what it is, how to access it, and how it differs from group homes" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Home} navItems={HOUSING_NAV} rootLabel="Housing Hub" rootHref="/housing">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>What is Supported Living?</h2>
@@ -109,5 +112,6 @@ export default function HousingSupportedLiving() {
       </section>
 
     </HubLayout>
+    </>
   );
 }

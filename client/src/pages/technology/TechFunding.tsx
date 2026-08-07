@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, MessageSquare, Ear, Eye, Accessibility, Smartphone, DollarSign, GraduationCap, CheckCircle, ExternalLink, ChevronRight, Home as HomeIcon } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const TECH_NAV: HubNavItem[] = [
   { label: "Assistive Technology Hub", href: "/technology", icon: Home },
@@ -17,7 +18,9 @@ const BG = "oklch(0.97 0.02 192)";
 
 export default function TechFunding() {
   return (
-    <HubLayout hubTitle="Funding Assistive Technology" hubTagline="How to pay for AT devices and services — Medicaid, insurance, vocational rehabilitation, and grants" hubColor={COLOR} hubBg={BG} hubIcon={DollarSign} navItems={TECH_NAV} rootLabel="Assistive Technology Hub" rootHref="/technology">
+    <>
+    <SEO title="AT Funding — Assistive Technology Hub" description="How to fund assistive technology — Medicaid, vocational rehab, grants, and insurance." url="/technology/funding" />
+<HubLayout hubTitle="Funding Assistive Technology" hubTagline="How to pay for AT devices and services — Medicaid, insurance, vocational rehabilitation, and grants" hubColor={COLOR} hubBg={BG} hubIcon={DollarSign} navItems={TECH_NAV} rootLabel="Assistive Technology Hub" rootHref="/technology">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Medicaid and Insurance Funding</h2>
@@ -109,5 +112,6 @@ export default function TechFunding() {
       </section>
 
     </HubLayout>
+    </>
   );
 }

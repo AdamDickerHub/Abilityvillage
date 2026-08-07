@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Heart, DollarSign, Scale, Users, Globe, BookOpen, Baby, Building2, ExternalLink, CheckCircle, ChevronRight, AlertTriangle, HandHeart, Brain, Stethoscope, GraduationCap, Briefcase, Home as HomeIcon } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const FOSTER_NAV: HubNavItem[] = [
   { label: "Foster Care Hub", href: "/foster-care", icon: Home },
@@ -20,7 +21,9 @@ const HUB_BG = "oklch(0.98 0.02 30)";
 
 export default function FosterCareTransition() {
   return (
-    <HubLayout hubTitle="Aging Out & Transition from Foster Care" hubTagline="Independent living, extended foster care, education vouchers, housing, and support for youth transitioning out of the system" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={BookOpen} navItems={FOSTER_NAV} rootLabel="Foster Care Hub" rootHref="/foster-care">
+    <>
+    <SEO title="Aging Out of Foster Care — Foster Care Hub" description="Resources for youth aging out of foster care — housing, education, employment, and independent living." url="/foster-care/transition" />
+<HubLayout hubTitle="Aging Out & Transition from Foster Care" hubTagline="Independent living, extended foster care, education vouchers, housing, and support for youth transitioning out of the system" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={BookOpen} navItems={FOSTER_NAV} rootLabel="Foster Care Hub" rootHref="/foster-care">
 
       <div className="prose prose-gray max-w-none mb-10">
         <p className="text-gray-700 text-lg leading-relaxed">Each year, approximately <strong>20,000 young people "age out" of foster care</strong> in the United States — meaning they leave the system at age 18 (or older in states with extended care) without being reunified with family or adopted. Without support, these young adults face disproportionate rates of homelessness, unemployment, incarceration, and poverty. This guide covers every resource available to help them succeed.</p>
@@ -176,5 +179,6 @@ export default function FosterCareTransition() {
         </div>
       </section>
     </HubLayout>
+    </>
   );
 }

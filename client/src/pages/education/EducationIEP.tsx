@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { GraduationCap, Baby, ClipboardList, School, Cpu, Home, Globe, CheckCircle, ExternalLink, ChevronRight, BookOpen, DollarSign } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const EDUCATION_NAV: HubNavItem[] = [
   { label: "Education Hub", href: "/education", icon: GraduationCap },
@@ -16,7 +17,9 @@ const HUB_BG = "oklch(0.97 0.02 260)";
 
 export default function EducationIEP() {
   return (
-    <HubLayout hubTitle="IEP Guide — Individualized Education Programs" hubTagline="How to request, understand, negotiate, and enforce your child's IEP under IDEA" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={ClipboardList} navItems={EDUCATION_NAV} rootLabel="Education Hub" rootHref="/education">
+    <>
+    <SEO title="IEP Guide — Education Hub" description="Complete guide to Individualized Education Programs — IDEA rights, the IEP process, and how to advocate for your child." url="/education/iep" />
+<HubLayout hubTitle="IEP Guide — Individualized Education Programs" hubTagline="How to request, understand, negotiate, and enforce your child's IEP under IDEA" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={ClipboardList} navItems={EDUCATION_NAV} rootLabel="Education Hub" rootHref="/education">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>IEP Basics</h2>
@@ -112,5 +115,6 @@ export default function EducationIEP() {
       </section>
 
     </HubLayout>
+    </>
   );
 }

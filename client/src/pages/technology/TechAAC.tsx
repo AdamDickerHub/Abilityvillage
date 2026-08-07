@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, MessageSquare, Ear, Eye, Accessibility, Smartphone, DollarSign, GraduationCap, CheckCircle, ExternalLink, ChevronRight, Home as HomeIcon } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const TECH_NAV: HubNavItem[] = [
   { label: "Assistive Technology Hub", href: "/technology", icon: Home },
@@ -17,7 +18,9 @@ const BG = "oklch(0.97 0.02 192)";
 
 export default function TechAAC() {
   return (
-    <HubLayout hubTitle="AAC Devices & Communication Technology" hubTagline="Augmentative and Alternative Communication — from low-tech picture boards to high-tech speech generating devices" hubColor={COLOR} hubBg={BG} hubIcon={MessageSquare} navItems={TECH_NAV} rootLabel="Assistive Technology Hub" rootHref="/technology">
+    <>
+    <SEO title="AAC Devices & Communication — Assistive Technology Hub" description="Guide to augmentative and alternative communication (AAC) devices — types, funding, and how to get started." url="/technology/aac" />
+<HubLayout hubTitle="AAC Devices & Communication Technology" hubTagline="Augmentative and Alternative Communication — from low-tech picture boards to high-tech speech generating devices" hubColor={COLOR} hubBg={BG} hubIcon={MessageSquare} navItems={TECH_NAV} rootLabel="Assistive Technology Hub" rootHref="/technology">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Types of AAC</h2>
@@ -113,5 +116,6 @@ export default function TechAAC() {
       </section>
 
     </HubLayout>
+    </>
   );
 }

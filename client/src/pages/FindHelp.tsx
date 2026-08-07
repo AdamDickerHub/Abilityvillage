@@ -12,6 +12,7 @@ import {
   Shield, LifeBuoy, Calendar, Phone, MapPin, ArrowRight, ChevronRight,
   Star, UserCheck, Scale, Wrench, MessageCircle, FileText
 } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const REGIONS = [
   { flag: "🇺🇸", label: "United States", href: "/directory?region=usa", count: "29,000+" },
@@ -75,7 +76,9 @@ export default function FindHelp() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-gray-50">
+    <>
+    <SEO title="Find Help — AbilityHub" description="Find disability and special needs resources, professionals, organizations, and support in your area." url="/find-help" />
+<div className="min-h-screen flex flex-col bg-gray-50">
       <Header />
       <main className="flex-1 pt-[88px]">
         {/* HERO SEARCH */}
@@ -291,5 +294,6 @@ export default function FindHelp() {
       </main>
       <Footer />
     </div>
+    </>
   );
 }

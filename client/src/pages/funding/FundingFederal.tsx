@@ -3,6 +3,7 @@ import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import GuideActions from "@/components/GuideActions";
 import RelatedGuides from "@/components/RelatedGuides";
 import { DollarSign, MapPin, Globe, Building2, Gift, PiggyBank, FileText, Shield, CheckCircle, ChevronRight, AlertCircle, BookOpen, ExternalLink } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const FUNDING_NAV: HubNavItem[] = [
   { label: "Funding Hub", href: "/funding", icon: DollarSign },
@@ -21,7 +22,9 @@ const HUB_BG = "oklch(0.97 0.02 260)";
 
 export default function FundingFederal() {
   return (
-    <HubLayout
+    <>
+    <SEO title="Federal Disability Benefits — Funding Hub" description="Federal disability benefits in the USA — SSI, SSDI, Medicaid, Medicare, and ABLE accounts." url="/funding/federal" />
+<HubLayout
       hubTitle="Federal Disability Benefits (USA)"
       hubTagline="SSI, SSDI, Medicaid, Medicare, CHIP, and every federal program explained"
       hubColor={HUB_COLOR}
@@ -248,5 +251,6 @@ export default function FundingFederal() {
         ]}
       />
     </HubLayout>
+    </>
   );
 }

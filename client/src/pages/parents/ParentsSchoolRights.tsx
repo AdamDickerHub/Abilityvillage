@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Baby, BookOpen, Brain, DollarSign, Heart, Users, Scale, Globe, ExternalLink, CheckCircle, ChevronRight, AlertTriangle, FileText } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const PARENTS_NAV: HubNavItem[] = [
   { label: "Parents Hub", href: "/parents", icon: Home },
@@ -17,7 +18,9 @@ const HUB_BG = "oklch(0.97 0.02 140)";
 
 export default function ParentsSchoolRights() {
   return (
-    <HubLayout hubTitle="School Rights & IEP Guide" hubTagline="IDEA, IEP, 504 Plans, your rights as a parent, and how to advocate for your child at school" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={BookOpen} navItems={PARENTS_NAV} rootLabel="Parents Hub" rootHref="/parents">
+    <>
+    <SEO title="School Rights for Parents — Parents Hub" description="Your child's school rights — IDEA, IEP, 504 plans, and how to advocate for your child in school." url="/parents/school-rights" />
+<HubLayout hubTitle="School Rights & IEP Guide" hubTagline="IDEA, IEP, 504 Plans, your rights as a parent, and how to advocate for your child at school" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={BookOpen} navItems={PARENTS_NAV} rootLabel="Parents Hub" rootHref="/parents">
 
       <div className="prose prose-gray max-w-none mb-10">
         <p className="text-gray-700 text-lg leading-relaxed">Every child with a disability has the right to a <strong>Free Appropriate Public Education (FAPE)</strong> in the Least Restrictive Environment (LRE) under the Individuals with Disabilities Education Act (IDEA). Understanding your rights is the most powerful tool you have as a parent.</p>
@@ -123,5 +126,6 @@ export default function ParentsSchoolRights() {
         </div>
       </section>
     </HubLayout>
+    </>
   );
 }

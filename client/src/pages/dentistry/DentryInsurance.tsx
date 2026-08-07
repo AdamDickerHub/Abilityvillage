@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Smile, Search, Heart, BookOpen, DollarSign, Globe, CheckCircle, ExternalLink, ChevronRight } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const DENTISTRY_NAV: HubNavItem[] = [
   { label: "Dentistry Hub", href: "/dentistry", icon: Smile },
@@ -14,7 +15,9 @@ const HUB_BG = "oklch(0.97 0.02 200)";
 
 export default function DentryInsurance() {
   return (
-    <HubLayout hubTitle="Dental Insurance & Funding" hubTagline="How to pay for dental care — Medicaid, insurance, grants, and low-cost options for people with disabilities" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={DollarSign} navItems={DENTISTRY_NAV} rootLabel="Dentistry Hub" rootHref="/dentistry">
+    <>
+    <SEO title="Dental Insurance & Funding — Dentistry Hub" description="How to pay for dental care — Medicaid, insurance, grants, and low-cost options for people with disabilities." url="/dentistry/insurance" />
+<HubLayout hubTitle="Dental Insurance & Funding" hubTagline="How to pay for dental care — Medicaid, insurance, grants, and low-cost options for people with disabilities" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={DollarSign} navItems={DENTISTRY_NAV} rootLabel="Dentistry Hub" rootHref="/dentistry">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Medicaid Dental Coverage</h2>
@@ -110,5 +113,6 @@ export default function DentryInsurance() {
       </section>
 
     </HubLayout>
+    </>
   );
 }

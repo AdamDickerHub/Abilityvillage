@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Heart, Briefcase, Brain, Scale, DollarSign, BookOpen, Globe, Coffee, ExternalLink, CheckCircle, ChevronRight, AlertTriangle, Phone, Users } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const CAREGIVERS_NAV: HubNavItem[] = [
   { label: "Caregivers Hub", href: "/caregivers", icon: Home },
@@ -17,7 +18,9 @@ const HUB_BG = "oklch(0.97 0.02 192)";
 
 export default function CaregiversRespite() {
   return (
-    <HubLayout hubTitle="Respite Care Guide" hubTagline="Finding, funding, and using respite care — temporary relief for caregivers" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Coffee} navItems={CAREGIVERS_NAV} rootLabel="Caregivers Hub" rootHref="/caregivers">
+    <>
+    <SEO title="Respite Care — Caregivers Hub" description="Find respite care for caregivers — short-term relief, emergency respite, and funded respite programs." url="/caregivers/respite" />
+<HubLayout hubTitle="Respite Care Guide" hubTagline="Finding, funding, and using respite care — temporary relief for caregivers" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Coffee} navItems={CAREGIVERS_NAV} rootLabel="Caregivers Hub" rootHref="/caregivers">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>What is Respite Care?</h2>
@@ -105,5 +108,6 @@ export default function CaregiversRespite() {
       </section>
 
     </HubLayout>
+    </>
   );
 }

@@ -4,6 +4,7 @@ import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import GuideActions from "@/components/GuideActions";
 import RelatedGuides from "@/components/RelatedGuides";
 import { DollarSign, MapPin, Globe, Building2, Gift, PiggyBank, BookOpen, Search, ChevronRight, ExternalLink, Star } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const FUNDING_NAV: HubNavItem[] = [
   { label: "Funding Hub", href: "/funding", icon: DollarSign },
@@ -76,7 +77,9 @@ export default function FundingGrants() {
   });
 
   return (
-    <HubLayout hubTitle="Grants & Scholarships Database" hubTagline="Disability-specific grants, scholarships, and emergency funds by condition and type" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Gift} navItems={FUNDING_NAV} rootLabel="Funding Hub" rootHref="/funding">
+    <>
+    <SEO title="Disability Grants — Funding Hub" description="Grants for people with disabilities and their families — equipment, therapy, education, and housing grants." url="/funding/grants" />
+<HubLayout hubTitle="Grants & Scholarships Database" hubTagline="Disability-specific grants, scholarships, and emergency funds by condition and type" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Gift} navItems={FUNDING_NAV} rootLabel="Funding Hub" rootHref="/funding">
       <div className="prose prose-gray max-w-none mb-6">
         <p className="text-gray-700 text-lg leading-relaxed">This database covers disability-specific grants, scholarships, and emergency funds from foundations, nonprofits, and corporations. Use the filters to find grants that apply to your situation. Always check the grant organization's website for current eligibility and application deadlines.</p>
       </div>
@@ -140,6 +143,7 @@ export default function FundingGrants() {
       <GuideActions guideId="funding-grants" guideTitle="Grants & Scholarships Database" guideHref="/funding/grants" hubName="Funding & Grants Hub" accentColor={HUB_COLOR} relatedProfessionals={[{ label: "Grant Writer", searchQuery: "grant writer disability nonprofit", description: "Professional grant writers for disability organizations" }, { label: "Benefits Counselor", searchQuery: "benefits counselor disability", description: "Counselors who identify available funding sources" }]} />
       <RelatedGuides accentColor={HUB_COLOR} guides={[{ title: "Federal Benefits (SSI/SSDI)", description: "Federal programs that provide ongoing financial support.", href: "/funding/federal" }, { title: "State-by-State Funding", description: "State-specific grants and programs.", href: "/funding/states" }, { title: "ABLE Accounts & Trusts", description: "Tax-advantaged savings for people with disabilities.", href: "/funding/able-trusts" }, { title: "Veterans Benefits", description: "VA grants and financial benefits for veterans.", href: "/veterans/benefits" }]} />
     </HubLayout>
+    </>
   );
 }
 

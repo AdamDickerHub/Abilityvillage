@@ -6,6 +6,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Link } from "wouter";
 import { BookOpen, CheckCircle, ExternalLink, ChevronRight, AlertCircle, Heart, Globe, Users, Lightbulb, Scale } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const SECTIONS = [
   { title: "The IEP: Your Most Powerful Tool", icon: Scale,
@@ -55,7 +56,9 @@ const RESOURCES = [
 
 export default function PlaybookSchoolAgePage() {
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
+    <>
+    <SEO title="School Age Playbook — AbilityHub" description="Guide for school-age children with disabilities — IEP, 504 plans, therapies, and school rights." url="/playbooks/school-age" />
+<div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
       <Header />
       <main className="flex-1 pt-[88px]">
         <section className="py-12" style={{ backgroundColor: "oklch(0.22 0.06 240)" }}>
@@ -117,5 +120,6 @@ export default function PlaybookSchoolAgePage() {
       </main>
       <Footer />
     </div>
+    </>
   );
 }

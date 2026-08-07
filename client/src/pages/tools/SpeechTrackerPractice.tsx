@@ -20,6 +20,7 @@ import {
   Info, ChevronRight, RefreshCw, AlertCircle, Cpu, MessageCircle
 } from "lucide-react";
 import { toast } from "sonner";
+import SEO from "@/components/SEO";
 
 const PRACTICE_TIPS = [
   "Model the word naturally in conversation — don't ask them to repeat it.",
@@ -33,7 +34,9 @@ function PracticeCard({ target, onStartPractice }: { target: any; onStartPractic
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+    <>
+    <SEO title="Speech Practice — Speech Tracker" description="Practice speech sounds and words." url="/tools/speech-progress-tracker/practice" />
+<div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
       <div className="p-5">
         <div className="flex items-start gap-4">
           <div className="w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0 text-2xl font-bold text-white"
@@ -102,6 +105,7 @@ function PracticeCard({ target, onStartPractice }: { target: any; onStartPractic
         </div>
       )}
     </div>
+    </>
   );
 }
 

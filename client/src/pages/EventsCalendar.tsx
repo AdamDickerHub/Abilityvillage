@@ -21,6 +21,7 @@ import {
   MapPin, Globe, Ticket, Users, Clock, ExternalLink,
   Plus, Filter, X, Star, Wifi, Building2, ArrowRight
 } from "lucide-react";
+import SEO from "@/components/SEO";
 
 // ── Types ────────────────────────────────────────────────────────────────────
 type EventRow = {
@@ -107,9 +108,12 @@ function buildCalendarGrid(year: number, month: number) {
 function TypeBadge({ type }: { type: string }) {
   const cfg = getTypeConfig(type);
   return (
-    <span className={`inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full ${cfg.bg} ${cfg.color}`}>
+    <>
+    <SEO title="Events Calendar — AbilityHub" description="Browse disability and special needs events on the AbilityHub community calendar." url="/events/calendar" />
+<span className={`inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full ${cfg.bg} ${cfg.color}`}>
       {cfg.label}
     </span>
+    </>
   );
 }
 

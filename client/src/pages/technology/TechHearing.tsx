@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, MessageSquare, Ear, Eye, Accessibility, Smartphone, DollarSign, GraduationCap, CheckCircle, ExternalLink, ChevronRight, Home as HomeIcon } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const TECH_NAV: HubNavItem[] = [
   { label: "Assistive Technology Hub", href: "/technology", icon: Home },
@@ -17,7 +18,9 @@ const BG = "oklch(0.97 0.02 192)";
 
 export default function TechHearing() {
   return (
-    <HubLayout hubTitle="Hearing Aids & Cochlear Implants" hubTagline="Types of hearing technology, how to access them, funding options, and resources for the Deaf and hard of hearing community" hubColor={COLOR} hubBg={BG} hubIcon={Ear} navItems={TECH_NAV} rootLabel="Assistive Technology Hub" rootHref="/technology">
+    <>
+    <SEO title="Hearing Technology — Assistive Technology Hub" description="Hearing aids, cochlear implants, captioning, and hearing assistive technology." url="/technology/hearing" />
+<HubLayout hubTitle="Hearing Aids & Cochlear Implants" hubTagline="Types of hearing technology, how to access them, funding options, and resources for the Deaf and hard of hearing community" hubColor={COLOR} hubBg={BG} hubIcon={Ear} navItems={TECH_NAV} rootLabel="Assistive Technology Hub" rootHref="/technology">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Types of Hearing Technology</h2>
@@ -109,5 +112,6 @@ export default function TechHearing() {
       </section>
 
     </HubLayout>
+    </>
   );
 }

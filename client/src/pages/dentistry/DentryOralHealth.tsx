@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Smile, Search, Heart, BookOpen, DollarSign, Globe, CheckCircle, ExternalLink, ChevronRight } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const DENTISTRY_NAV: HubNavItem[] = [
   { label: "Dentistry Hub", href: "/dentistry", icon: Smile },
@@ -14,7 +15,9 @@ const HUB_BG = "oklch(0.97 0.02 200)";
 
 export default function DentryOralHealth() {
   return (
-    <HubLayout hubTitle="Oral Health by Condition" hubTagline="Specific oral health challenges and dental care strategies for common disabilities and conditions" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={BookOpen} navItems={DENTISTRY_NAV} rootLabel="Dentistry Hub" rootHref="/dentistry">
+    <>
+    <SEO title="Oral Health by Condition — Dentistry Hub" description="Specific oral health challenges and dental care strategies for autism, Down syndrome, cerebral palsy, and other disabilities." url="/dentistry/oral-health" />
+<HubLayout hubTitle="Oral Health by Condition" hubTagline="Specific oral health challenges and dental care strategies for common disabilities and conditions" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={BookOpen} navItems={DENTISTRY_NAV} rootLabel="Dentistry Hub" rootHref="/dentistry">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Autism Spectrum Disorder</h2>
@@ -109,5 +112,6 @@ export default function DentryOralHealth() {
       </section>
 
     </HubLayout>
+    </>
   );
 }

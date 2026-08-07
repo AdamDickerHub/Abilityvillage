@@ -22,6 +22,7 @@ import { toast } from "sonner";
 import { useState } from "react";
 import AudioUploadPanel from "@/components/speech/AudioUploadPanel";
 import { PlayWordButton } from "@/components/speech/PlayWordButton";
+import SEO from "@/components/SEO";
 
 const SCORE_OPTIONS = [
   { value: "clear", label: "Clear", desc: "Recognisable to most listeners", color: "oklch(0.40 0.15 145)", bg: "oklch(0.92 0.06 145)" },
@@ -70,7 +71,9 @@ function AttemptReviewCard({
   };
 
   return (
-    <div className={`bg-white rounded-xl border transition-all duration-200 overflow-hidden ${
+    <>
+    <SEO title="Session Review — Speech Tracker" description="Review and confirm speech session attempts." url="/tools/speech-progress-tracker/review" />
+<div className={`bg-white rounded-xl border transition-all duration-200 overflow-hidden ${
       isReviewed
         ? attempt.confirmationStatus === "confirmed" || attempt.confirmationStatus === "edited"
           ? "border-green-200 bg-green-50/30"
@@ -276,6 +279,7 @@ function AttemptReviewCard({
         )}
       </div>
     </div>
+    </>
   );
 }
 

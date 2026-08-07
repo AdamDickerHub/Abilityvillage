@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { DollarSign, MapPin, Building2, PiggyBank, Gift, Globe, BookOpen, CheckCircle, ExternalLink, ChevronRight } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const FUNDING_NAV: HubNavItem[] = [
   { label: "Funding Hub", href: "/funding", icon: DollarSign },
@@ -17,7 +18,9 @@ const HUB_BG = "oklch(0.98 0.02 10)";
 
 export default function FundingInternational() {
   return (
-    <HubLayout hubTitle="International Disability Funding" hubTagline="Disability benefits and funding programs in Australia, New Zealand, Japan, and other countries worldwide" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Globe} navItems={FUNDING_NAV} rootLabel="Funding Hub" rootHref="/funding">
+    <>
+    <SEO title="International Disability Funding — Funding Hub" description="Disability financial support in UK, Australia, and globally." url="/funding/international" />
+<HubLayout hubTitle="International Disability Funding" hubTagline="Disability benefits and funding programs in Australia, New Zealand, Japan, and other countries worldwide" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Globe} navItems={FUNDING_NAV} rootLabel="Funding Hub" rootHref="/funding">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>🇦🇺 Australia</h2>
@@ -113,5 +116,6 @@ export default function FundingInternational() {
       </section>
 
     </HubLayout>
+    </>
   );
 }

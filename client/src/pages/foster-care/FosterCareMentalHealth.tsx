@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Heart, DollarSign, Scale, Users, Globe, BookOpen, Baby, Building2, ExternalLink, CheckCircle, ChevronRight, HandHeart, Brain, Stethoscope, AlertTriangle } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const FOSTER_NAV: HubNavItem[] = [
   { label: "Foster Care Hub", href: "/foster-care", icon: Home },
@@ -20,7 +21,9 @@ const HUB_BG = "oklch(0.98 0.02 30)";
 
 export default function FosterCareMentalHealth() {
   return (
-    <HubLayout hubTitle="Child Mental Health in Foster Care" hubTagline="Common diagnoses, accessing therapy, medication decisions, crisis resources, and supporting mental wellness" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Stethoscope} navItems={FOSTER_NAV} rootLabel="Foster Care Hub" rootHref="/foster-care">
+    <>
+    <SEO title="Child Mental Health in Foster Care — Foster Care Hub" description="Mental health resources for children in foster care — common diagnoses, therapy, and crisis support." url="/foster-care/mental-health" />
+<HubLayout hubTitle="Child Mental Health in Foster Care" hubTagline="Common diagnoses, accessing therapy, medication decisions, crisis resources, and supporting mental wellness" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Stethoscope} navItems={FOSTER_NAV} rootLabel="Foster Care Hub" rootHref="/foster-care">
 
       <div className="prose prose-gray max-w-none mb-10">
         <p className="text-gray-700 text-lg leading-relaxed">More than <strong>50% of children in foster care</strong> have a diagnosable mental health condition — compared to about 20% of children in the general population. Many have never received appropriate treatment. As a foster parent, you are often the first person to recognize a child's mental health needs and advocate for appropriate services.</p>
@@ -134,5 +137,6 @@ export default function FosterCareMentalHealth() {
         </div>
       </section>
     </HubLayout>
+    </>
   );
 }

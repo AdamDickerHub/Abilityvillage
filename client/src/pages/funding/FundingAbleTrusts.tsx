@@ -3,6 +3,7 @@ import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import GuideActions from "@/components/GuideActions";
 import RelatedGuides from "@/components/RelatedGuides";
 import { DollarSign, MapPin, Globe, Building2, Gift, PiggyBank, BookOpen, CheckCircle, ChevronRight, AlertCircle, Shield } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const FUNDING_NAV: HubNavItem[] = [
   { label: "Funding Hub", href: "/funding", icon: DollarSign },
@@ -20,7 +21,9 @@ const HUB_BG = "oklch(0.98 0.02 55)";
 
 export default function FundingAbleTrusts() {
   return (
-    <HubLayout hubTitle="ABLE Accounts & Special Needs Trusts" hubTagline="Tax-advantaged savings and trusts that protect SSI/Medicaid eligibility" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={PiggyBank} navItems={FUNDING_NAV} rootLabel="Funding Hub" rootHref="/funding">
+    <>
+    <SEO title="ABLE Accounts & Special Needs Trusts — Funding Hub" description="Guide to ABLE accounts and special needs trusts — how they work, eligibility, and how to set them up." url="/funding/able-trusts" />
+<HubLayout hubTitle="ABLE Accounts & Special Needs Trusts" hubTagline="Tax-advantaged savings and trusts that protect SSI/Medicaid eligibility" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={PiggyBank} navItems={FUNDING_NAV} rootLabel="Funding Hub" rootHref="/funding">
       <div className="prose prose-gray max-w-none mb-8">
         <p className="text-gray-700 text-lg leading-relaxed">People receiving SSI or Medicaid face strict resource limits ($2,000 for SSI). ABLE accounts and Special Needs Trusts are legal tools that allow people with disabilities to save money and receive gifts without losing their benefits. Understanding these tools is essential for long-term financial planning.</p>
       </div>
@@ -113,5 +116,6 @@ export default function FundingAbleTrusts() {
       <GuideActions guideId="funding-able-trusts" guideTitle="ABLE Accounts & Special Needs Trusts" guideHref="/funding/able-trusts" hubName="Funding & Grants Hub" accentColor={HUB_COLOR} relatedProfessionals={[{ label: "Special Needs Financial Planner", searchQuery: "special needs financial planner", description: "Financial planners specializing in disability planning" }, { label: "Special Needs Attorney", searchQuery: "special needs trust attorney", description: "Attorneys who draft special needs trusts" }]} />
       <RelatedGuides accentColor={HUB_COLOR} guides={[{ title: "Federal Benefits (SSI/SSDI)", description: "Understanding SSI resource limits and how ABLE accounts help.", href: "/funding/federal" }, { title: "Future Care Planning", description: "Comprehensive guide to planning for your child's future.", href: "/future-care-plan" }, { title: "Letter of Intent", description: "Document your wishes for your child's future care.", href: "/letter-of-intent" }, { title: "Planning Ahead", description: "Financial and legal planning for when you are no longer able to care for your loved one.", href: "/planning-ahead" }]} />
     </HubLayout>
+    </>
   );
 }

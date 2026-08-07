@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Building2, Users, Heart, Medal, Wrench, Globe, CheckCircle, ExternalLink, DollarSign, Phone } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const HOUSING_NAV: HubNavItem[] = [
   { label: "Housing Hub", href: "/housing", icon: Home },
@@ -17,7 +18,9 @@ const HUB_BG = "oklch(0.97 0.02 145)";
 
 export default function HousingAgingOut() {
   return (
-    <HubLayout hubTitle="Housing for Youth Aging Out of Foster Care" hubTagline="Housing options, financial assistance, and support for young people with disabilities transitioning out of foster care" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Heart} navItems={HOUSING_NAV} rootLabel="Housing Hub" rootHref="/housing">
+    <>
+    <SEO title="Aging Out of Foster Care Housing — Housing Hub" description="Housing resources for youth aging out of foster care — transitional housing, rapid rehousing, and independent living." url="/housing/aging-out" />
+<HubLayout hubTitle="Housing for Youth Aging Out of Foster Care" hubTagline="Housing options, financial assistance, and support for young people with disabilities transitioning out of foster care" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Heart} navItems={HOUSING_NAV} rootLabel="Housing Hub" rootHref="/housing">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>The Housing Crisis for Youth Aging Out</h2>
@@ -105,5 +108,6 @@ export default function HousingAgingOut() {
       </section>
 
     </HubLayout>
+    </>
   );
 }

@@ -16,6 +16,7 @@ import {
   Users, Plus, Trash2, Mail, Phone, Shield, Edit3,
   ChevronLeft, Loader2, CheckCircle, X, UserPlus,
 } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const ROLE_OPTIONS: { value: string; label: string }[] = [
   { value: "emergency_contact", label: "Emergency Contact" },
@@ -92,7 +93,9 @@ export default function FutureCareCircle() {
 
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen flex flex-col bg-white">
+    <>
+    <SEO title="Care Circle — AbilityHub" description="Build your child's care circle and support network." url="/future-care/circle" />
+<div className="min-h-screen flex flex-col bg-white">
         <Header />
         <main className="flex-1 pt-[88px] flex items-center justify-center">
           <div className="text-center max-w-md px-4">
@@ -103,7 +106,8 @@ export default function FutureCareCircle() {
         </main>
         <Footer />
       </div>
-    );
+    </>
+  );
   }
 
   return (

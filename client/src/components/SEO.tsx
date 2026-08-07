@@ -11,7 +11,7 @@ interface SEOProps {
 
 const DEFAULT_TITLE = "AbilityHub — Global Disability & Special Needs Support";
 const DEFAULT_DESC = "Find verified professionals, organizations, and resources for disability and special needs support across 100+ countries. Covering 120+ conditions worldwide.";
-const DEFAULT_IMAGE = "/manus-storage/hero-main_4305d6b6.jpg";
+const DEFAULT_IMAGE = "https://the-abilityhub.com/manus-storage/hero-main_4305d6b6.jpg";
 const SITE_URL = "https://the-abilityhub.com";
 
 export default function SEO({ title, description, image, url, type = "website", keywords }: SEOProps) {
@@ -52,6 +52,15 @@ export default function SEO({ title, description, image, url, type = "website", 
     setMeta('meta[name="twitter:title"]', 'name=twitter:title', fullTitle);
     setMeta('meta[name="twitter:description"]', 'name=twitter:description', fullDesc);
     setMeta('meta[name="twitter:image"]', 'name=twitter:image', fullImage);
+    setMeta('meta[name="twitter:site"]', 'name=twitter:site', "@AbilityHub");
+    setMeta('meta[name="twitter:creator"]', 'name=twitter:creator', "@AbilityHub");
+    // Ensure og:image is absolute URL
+    const absoluteImage = fullImage.startsWith("http") ? fullImage : `${SITE_URL}${fullImage}`;
+    setMeta('meta[property="og:image"]', 'property=og:image', absoluteImage);
+    setMeta('meta[property="og:image:width"]', 'property=og:image:width', "1200");
+    setMeta('meta[property="og:image:height"]', 'property=og:image:height', "630");
+    setMeta('meta[property="og:locale"]', 'property=og:locale', "en_US");
+    setMeta('meta[name="twitter:image"]', 'name=twitter:image', absoluteImage);
 
     // Canonical
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;

@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Brain, DollarSign, Building2, Car, Briefcase, Scale, Heart, Users, Globe, ExternalLink, CheckCircle, ChevronRight, AlertTriangle, Shield } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const VETERANS_NAV: HubNavItem[] = [
   { label: "Veterans Hub", href: "/veterans", icon: Home },
@@ -18,7 +19,9 @@ const HUB_BG = "oklch(0.97 0.02 260)";
 
 export default function VeteransWomen() {
   return (
-    <HubLayout hubTitle="Women Veterans Resources" hubTagline="Healthcare, MST support, benefits, mental health, and community for women who served" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Heart} navItems={VETERANS_NAV} rootLabel="Veterans Hub" rootHref="/veterans">
+    <>
+    <SEO title="Women Veterans — Veterans Hub" description="Resources for women veterans with disabilities — MST support, women's VA clinics, and advocacy." url="/veterans/women" />
+<HubLayout hubTitle="Women Veterans Resources" hubTagline="Healthcare, MST support, benefits, mental health, and community for women who served" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Heart} navItems={VETERANS_NAV} rootLabel="Veterans Hub" rootHref="/veterans">
 
       <div className="prose prose-gray max-w-none mb-10">
         <p className="text-gray-700 text-lg leading-relaxed">Women are the fastest-growing segment of the veteran population — currently making up about <strong>10% of all veterans</strong> and projected to be 17% by 2040. Despite their service, women veterans are often underserved by systems designed primarily for men. This guide covers the specific resources, healthcare, and benefits available to women veterans.</p>
@@ -123,5 +126,6 @@ export default function VeteransWomen() {
         </div>
       </section>
     </HubLayout>
+    </>
   );
 }

@@ -1,6 +1,7 @@
 /* Special Needs Directory Crisis Support Page */
 import PageLayout from "@/components/PageLayout";
 import { Phone, MessageCircle, Globe, Heart, AlertTriangle, ExternalLink } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const crisisLines = [
   { flag: "🇺🇸", country: "United States", lines: [
@@ -36,7 +37,9 @@ const disabilityResources = [
 
 export default function CrisisPage() {
   return (
-    <PageLayout
+    <>
+    <SEO title="Crisis Resources — AbilityHub" description="Immediate crisis resources including the 988 Suicide & Crisis Lifeline, disability crisis lines, and emergency support." url="/crisis" />
+<PageLayout
       title="Crisis Support"
       subtitle="If you or someone you know is in crisis, help is available right now. Free, confidential support 24/7 across the USA, Canada, UK, and Europe."
       heroImage="https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b?w=1200&q=80"
@@ -122,5 +125,6 @@ export default function CrisisPage() {
         </div>
       </div>
     </PageLayout>
+    </>
   );
 }

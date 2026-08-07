@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { PlayWordButton } from "@/components/speech/PlayWordButton";
+import SEO from "@/components/SEO";
 
 const CATEGORIES = [
   { value: "person", label: "Person", icon: Users, desc: "Names of family, friends, carers" },
@@ -84,7 +85,9 @@ export default function SpeechTrackerWords() {
   })).filter((cat) => cat.words.length > 0);
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.99 0.01 80)" }}>
+    <>
+    <SEO title="Word Management — Speech Tracker" description="Manage target words for speech practice." url="/tools/speech-progress-tracker/words" />
+<div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.99 0.01 80)" }}>
       <Header />
 
       <main className="flex-1 pt-[88px]">
@@ -256,5 +259,6 @@ export default function SpeechTrackerWords() {
 
       <Footer />
     </div>
+    </>
   );
 }

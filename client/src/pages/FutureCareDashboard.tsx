@@ -20,6 +20,7 @@ import {
   Edit3, Trash2, AlertCircle, Clock, TrendingUp, Heart,
 } from "lucide-react";
 import { toast } from "sonner";
+import SEO from "@/components/SEO";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // SECTION CONFIG
@@ -80,7 +81,9 @@ function CreateProfileModal({ onClose, onCreated }: { onClose: () => void; onCre
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <>
+    <SEO title="Future Care Dashboard — AbilityHub" description="Manage your family's future care planning." url="/future-care/dashboard" />
+<div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden">
         {/* Header */}
         <div className="px-6 py-5 border-b border-gray-100 flex items-center justify-between">
@@ -207,6 +210,7 @@ function CreateProfileModal({ onClose, onCreated }: { onClose: () => void; onCre
         </form>
       </div>
     </div>
+    </>
   );
 }
 

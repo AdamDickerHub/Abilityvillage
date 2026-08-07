@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Scale, GraduationCap, Briefcase, Building, Globe, FileText, CheckCircle, ExternalLink, ChevronRight, Phone, Shield } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const ADV_NAV: HubNavItem[] = [
   { label: "Advocates & Legal Hub", href: "/advocates", icon: Home },
@@ -15,7 +16,9 @@ const BG = "oklch(0.97 0.02 260)";
 
 export default function AdvocatesLegalAid() {
   return (
-    <HubLayout hubTitle="Free Legal Aid for People with Disabilities" hubTagline="Finding free and low-cost legal help for disability-related legal issues" hubColor={COLOR} hubBg={BG} hubIcon={FileText} navItems={ADV_NAV} rootLabel="Advocates & Legal Hub" rootHref="/advocates">
+    <>
+    <SEO title="Disability Legal Aid — Advocates Hub" description="Free and low-cost legal aid for people with disabilities — legal services, protection & advocacy organizations." url="/advocates/legal-aid" />
+<HubLayout hubTitle="Free Legal Aid for People with Disabilities" hubTagline="Finding free and low-cost legal help for disability-related legal issues" hubColor={COLOR} hubBg={BG} hubIcon={FileText} navItems={ADV_NAV} rootLabel="Advocates & Legal Hub" rootHref="/advocates">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Protection & Advocacy Organizations</h2>
@@ -103,5 +106,6 @@ export default function AdvocatesLegalAid() {
       </section>
 
     </HubLayout>
+    </>
   );
 }

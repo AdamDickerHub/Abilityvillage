@@ -16,6 +16,7 @@ import {
   Clock, Shield, Users, Star, Search,
   ClipboardCheck, UserCheck, CalendarCheck, PlayCircle, PartyPopper,
 } from "lucide-react";
+import SEO from "@/components/SEO";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // NAVIGATOR STATUS TIMELINE
@@ -75,7 +76,9 @@ function NavigatorTimeline({ currentStatus = "new", requestId }: { currentStatus
   const currentStep = STATUS_TO_STEP[currentStatus] ?? 0;
 
   return (
-    <div className="mt-8 p-6 rounded-2xl border border-gray-100 bg-white shadow-sm">
+    <>
+    <SEO title="Future Care Navigator — AbilityHub" description="Navigate future care planning steps for your child with a disability." url="/future-care/navigator" />
+<div className="mt-8 p-6 rounded-2xl border border-gray-100 bg-white shadow-sm">
       <div className="flex items-center justify-between mb-6">
         <div>
           <h3 className="font-bold text-sm" style={{ color: "oklch(0.22 0.06 240)", fontFamily: "'Playfair Display', serif" }}>
@@ -210,6 +213,7 @@ function NavigatorTimeline({ currentStatus = "new", requestId }: { currentStatus
         </div>
       )}
     </div>
+    </>
   );
 }
 

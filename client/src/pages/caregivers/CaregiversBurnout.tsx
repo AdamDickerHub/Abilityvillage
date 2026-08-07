@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Heart, Briefcase, Brain, Scale, DollarSign, BookOpen, Globe, Coffee, ExternalLink, CheckCircle, ChevronRight, AlertTriangle, Phone, Users } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const CAREGIVERS_NAV: HubNavItem[] = [
   { label: "Caregivers Hub", href: "/caregivers", icon: Home },
@@ -17,7 +18,9 @@ const HUB_BG = "oklch(0.97 0.02 192)";
 
 export default function CaregiversBurnout() {
   return (
-    <HubLayout hubTitle="Caregiver Burnout & Self-Care" hubTagline="Recognizing burnout, preventing it, and rebuilding your wellbeing as a caregiver" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Brain} navItems={CAREGIVERS_NAV} rootLabel="Caregivers Hub" rootHref="/caregivers">
+    <>
+    <SEO title="Caregiver Burnout & Self-Care — Caregivers Hub" description="Recognize and prevent caregiver burnout — self-care strategies, mental health resources, and support for family caregivers." url="/caregivers/burnout" />
+<HubLayout hubTitle="Caregiver Burnout & Self-Care" hubTagline="Recognizing burnout, preventing it, and rebuilding your wellbeing as a caregiver" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Brain} navItems={CAREGIVERS_NAV} rootLabel="Caregivers Hub" rootHref="/caregivers">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Understanding Caregiver Burnout</h2>
@@ -105,5 +108,6 @@ export default function CaregiversBurnout() {
       </section>
 
     </HubLayout>
+    </>
   );
 }

@@ -16,6 +16,7 @@ import {
   CheckCircle, Heart, Lock, Download, Star, MessageCircle,
   Image, Mic, Share2, FileText, PlayCircle, ChevronRight
 } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const features = [
   {
@@ -85,7 +86,9 @@ export default function SpeechTrackerLanding() {
   const { isAuthenticated } = useAuth();
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.99 0.01 80)" }}>
+    <>
+    <SEO title="Speech Progress Tracker — AbilityHub" description="Track speech and language development for children and adults with communication challenges." url="/tools/speech-progress-tracker" />
+<div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.99 0.01 80)" }}>
       <Header />
 
       <main className="flex-1 pt-[88px]">
@@ -511,5 +514,6 @@ export default function SpeechTrackerLanding() {
 
       <Footer />
     </div>
+    </>
   );
 }

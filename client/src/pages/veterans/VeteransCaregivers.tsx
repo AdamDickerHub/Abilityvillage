@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Brain, DollarSign, Building2, Car, Briefcase, Scale, Heart, Users, Globe, ExternalLink, CheckCircle, ChevronRight, Phone, AlertTriangle, HandHeart, Shield } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const VETERANS_NAV: HubNavItem[] = [
   { label: "Veterans Hub", href: "/veterans", icon: Home },
@@ -18,7 +19,9 @@ const HUB_BG = "oklch(0.97 0.02 260)";
 
 export default function VeteransCaregivers() {
   return (
-    <HubLayout hubTitle="Veteran Caregiver Support" hubTagline="Benefits, respite care, training, mental health support, and community for those caring for veterans with disabilities" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Users} navItems={VETERANS_NAV} rootLabel="Veterans Hub" rootHref="/veterans">
+    <>
+    <SEO title="Caregivers of Veterans — Veterans Hub" description="Support for caregivers of veterans — PCAFC stipends, respite care, and mental health resources." url="/veterans/caregivers" />
+<HubLayout hubTitle="Veteran Caregiver Support" hubTagline="Benefits, respite care, training, mental health support, and community for those caring for veterans with disabilities" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Users} navItems={VETERANS_NAV} rootLabel="Veterans Hub" rootHref="/veterans">
 
       <div className="prose prose-gray max-w-none mb-10">
         <p className="text-gray-700 text-lg leading-relaxed">More than <strong>5.5 million Americans serve as caregivers for veterans</strong>. They help with daily activities, manage complex medical needs, provide emotional support, and often sacrifice their own careers, health, and wellbeing. The VA and other organizations offer significant support specifically for veteran caregivers — but many caregivers don't know these benefits exist.</p>
@@ -194,5 +197,6 @@ export default function VeteransCaregivers() {
         </div>
       </section>
     </HubLayout>
+    </>
   );
 }

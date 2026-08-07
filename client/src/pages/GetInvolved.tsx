@@ -9,6 +9,7 @@ import {
   Heart, Users, Star, Globe, BookOpen, Building2,
   ChevronRight, Mail, ExternalLink, Lightbulb, Shield
 } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const WAYS = [
   { icon: Users, title: "Volunteer", color: "oklch(0.48 0.12 192)", bg: "oklch(0.97 0.02 192)",
@@ -33,7 +34,9 @@ const WAYS = [
 
 export default function GetInvolvedPage() {
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
+    <>
+    <SEO title="Get Involved — AbilityHub" description="Volunteer, donate, and get involved with disability advocacy and support." url="/get-involved" />
+<div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
       <Header />
       <main className="flex-1 pt-[88px]">
         <section className="py-14" style={{ backgroundColor: "oklch(0.22 0.06 240)" }}>
@@ -96,6 +99,7 @@ export default function GetInvolvedPage() {
       </main>
       <Footer />
     </div>
+    </>
   );
 }
 

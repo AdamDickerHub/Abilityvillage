@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Baby, BookOpen, Brain, DollarSign, Heart, Users, Scale, Globe, ExternalLink, CheckCircle, ChevronRight } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const PARENTS_NAV: HubNavItem[] = [
   { label: "Parents Hub", href: "/parents", icon: Home },
@@ -17,7 +18,9 @@ const HUB_BG = "oklch(0.97 0.02 140)";
 
 export default function ParentsSingleParents() {
   return (
-    <HubLayout hubTitle="Single Parent Resources" hubTagline="Navigating disability parenting alone — benefits, support networks, respite care, and practical strategies" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Scale} navItems={PARENTS_NAV} rootLabel="Parents Hub" rootHref="/parents">
+    <>
+    <SEO title="Single Parent Resources — Parents Hub" description="Resources for single parents of children with disabilities — financial support, respite care, and community." url="/parents/single-parents" />
+<HubLayout hubTitle="Single Parent Resources" hubTagline="Navigating disability parenting alone — benefits, support networks, respite care, and practical strategies" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Scale} navItems={PARENTS_NAV} rootLabel="Parents Hub" rootHref="/parents">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Financial Support for Single Parents</h2>
@@ -113,5 +116,6 @@ export default function ParentsSingleParents() {
       </section>
 
     </HubLayout>
+    </>
   );
 }

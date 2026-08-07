@@ -943,3 +943,9 @@
 - [x] Resource Pack CTAs added to all 5 hub landing pages
 - [x] Dentistry hub: 5 sub-pages built (Sensory-Friendly, Sedation, Oral Health by Condition, Insurance & Funding, International)
 - [x] All dentistry routes wired in App.tsx
+
+## SEO & Social Sharing Cards (Aug 2026)
+- [x] SEO component enhanced with twitter:site, twitter:creator, og:image:width/height, og:locale, absolute image URLs
+- [x] SEO meta tags added to all 141 pages missing them (hub sub-pages, tools, resource packs, top-level pages)
+- [x] index.html updated with AbilityHub branding and absolute OG image URLs
+- [x] All 175 pages now have Twitter Card and Open Graph sharing cards

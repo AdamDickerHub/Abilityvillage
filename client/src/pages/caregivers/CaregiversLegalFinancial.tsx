@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Heart, Briefcase, Brain, Scale, DollarSign, BookOpen, Globe, Coffee, ExternalLink, CheckCircle, ChevronRight, AlertTriangle, Phone, Users } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const CAREGIVERS_NAV: HubNavItem[] = [
   { label: "Caregivers Hub", href: "/caregivers", icon: Home },
@@ -17,7 +18,9 @@ const HUB_BG = "oklch(0.97 0.02 192)";
 
 export default function CaregiversLegalFinancial() {
   return (
-    <HubLayout hubTitle="Legal & Financial Planning for Caregivers" hubTagline="Power of attorney, guardianship, benefits planning, and protecting your financial future as a caregiver" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Scale} navItems={CAREGIVERS_NAV} rootLabel="Caregivers Hub" rootHref="/caregivers">
+    <>
+    <SEO title="Caregiver Legal & Financial Rights — Caregivers Hub" description="Legal protections and financial benefits for caregivers — FMLA, Medicaid self-direction, caregiver tax credits." url="/caregivers/legal-financial" />
+<HubLayout hubTitle="Legal & Financial Planning for Caregivers" hubTagline="Power of attorney, guardianship, benefits planning, and protecting your financial future as a caregiver" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Scale} navItems={CAREGIVERS_NAV} rootLabel="Caregivers Hub" rootHref="/caregivers">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Essential Legal Documents</h2>
@@ -109,5 +112,6 @@ export default function CaregiversLegalFinancial() {
       </section>
 
     </HubLayout>
+    </>
   );
 }

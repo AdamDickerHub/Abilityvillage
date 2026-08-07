@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Brain, DollarSign, Building2, Car, Briefcase, Scale, Heart, Users, Globe, ExternalLink, CheckCircle, ChevronRight, AlertTriangle, GraduationCap, Star } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const VETERANS_NAV: HubNavItem[] = [
   { label: "Veterans Hub", href: "/veterans", icon: Home },
@@ -18,7 +19,9 @@ const HUB_BG = "oklch(0.97 0.02 260)";
 
 export default function VeteransEmployment() {
   return (
-    <HubLayout hubTitle="Veteran Employment & Career Resources" hubTagline="Vocational rehabilitation, hiring preferences, job training, entrepreneurship, and workplace accommodations for veterans with disabilities" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Briefcase} navItems={VETERANS_NAV} rootLabel="Veterans Hub" rootHref="/veterans">
+    <>
+    <SEO title="Veteran Employment — Veterans Hub" description="Employment resources for veterans with disabilities — VR&E, USERRA, Schedule A, and hiring programs." url="/veterans/employment" />
+<HubLayout hubTitle="Veteran Employment & Career Resources" hubTagline="Vocational rehabilitation, hiring preferences, job training, entrepreneurship, and workplace accommodations for veterans with disabilities" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Briefcase} navItems={VETERANS_NAV} rootLabel="Veterans Hub" rootHref="/veterans">
 
       <div className="prose prose-gray max-w-none mb-10">
         <p className="text-gray-700 text-lg leading-relaxed">Veterans with service-connected disabilities face unique challenges in the civilian workforce — but also have access to powerful programs that can fund education, provide job training, offer hiring preferences, and support entrepreneurship. This guide covers every employment resource available to disabled veterans.</p>
@@ -154,5 +157,6 @@ export default function VeteransEmployment() {
         </div>
       </section>
     </HubLayout>
+    </>
   );
 }

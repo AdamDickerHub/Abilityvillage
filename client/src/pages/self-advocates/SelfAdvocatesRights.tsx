@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Scale, Briefcase, Building, Heart, Vote, GraduationCap, Globe, CheckCircle, ChevronRight, ExternalLink, Phone, Shield, Users, FileText } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const SA_NAV: HubNavItem[] = [
   { label: "Self-Advocates Hub", href: "/self-advocates", icon: Home },
@@ -16,7 +17,9 @@ const BG = "oklch(0.97 0.02 192)";
 
 export default function SelfAdvocatesRights() {
   return (
-    <HubLayout hubTitle="Know Your Rights" hubTagline="Disability rights laws, protections, and how to assert them — in the USA, UK, Canada, and worldwide" hubColor={COLOR} hubBg={BG} hubIcon={Scale} navItems={SA_NAV} rootLabel="Self-Advocates Hub" rootHref="/self-advocates">
+    <>
+    <SEO title="Disability Rights for Self-Advocates — Self-Advocates Hub" description="Know your rights as a person with a disability — ADA, IDEA, Section 504, and how to enforce them." url="/self-advocates/rights" />
+<HubLayout hubTitle="Know Your Rights" hubTagline="Disability rights laws, protections, and how to assert them — in the USA, UK, Canada, and worldwide" hubColor={COLOR} hubBg={BG} hubIcon={Scale} navItems={SA_NAV} rootLabel="Self-Advocates Hub" rootHref="/self-advocates">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Your Core Legal Rights (USA)</h2>
@@ -112,5 +115,6 @@ export default function SelfAdvocatesRights() {
       </section>
 
     </HubLayout>
+    </>
   );
 }

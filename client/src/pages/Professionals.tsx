@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import SEO from "@/components/SEO";
 
 const US_STATES = [
   ["AL","Alabama"],["AK","Alaska"],["AZ","Arizona"],["AR","Arkansas"],["CA","California"],
@@ -60,7 +61,9 @@ function ProfessionalCard({ pro, verified }: { pro: any; verified?: boolean }) {
     : [];
 
   return (
-    <div className="group relative rounded-2xl border border-gray-100 bg-white p-5 shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5">
+    <>
+    <SEO title="Find Professionals — AbilityHub" description="Find verified disability specialists, therapists, educators, and healthcare providers near you." url="/professionals" />
+<div className="group relative rounded-2xl border border-gray-100 bg-white p-5 shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5">
       {verified && (
         <div className="absolute top-3 right-3 flex items-center gap-1 rounded-full bg-teal-50 px-2 py-0.5 text-xs font-semibold text-teal-700">
           <Shield className="h-3 w-3" /> Verified
@@ -108,6 +111,7 @@ function ProfessionalCard({ pro, verified }: { pro: any; verified?: boolean }) {
         )}
       </div>
     </div>
+    </>
   );
 }
 

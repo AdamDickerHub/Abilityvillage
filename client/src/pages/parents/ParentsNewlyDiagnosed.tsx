@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Baby, BookOpen, Brain, DollarSign, Heart, Users, Scale, Globe, ExternalLink, CheckCircle, ChevronRight, AlertTriangle, Phone } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const PARENTS_NAV: HubNavItem[] = [
   { label: "Parents Hub", href: "/parents", icon: Home },
@@ -17,7 +18,9 @@ const HUB_BG = "oklch(0.97 0.02 140)";
 
 export default function ParentsNewlyDiagnosed() {
   return (
-    <HubLayout hubTitle="Your Child Was Just Diagnosed" hubTagline="First steps, building your team, understanding the diagnosis, and navigating the emotional journey" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Baby} navItems={PARENTS_NAV} rootLabel="Parents Hub" rootHref="/parents">
+    <>
+    <SEO title="Newly Diagnosed Guide — Parents Hub" description="What to do when your child is newly diagnosed with a disability — first steps, therapies, and building your support team." url="/parents/newly-diagnosed" />
+<HubLayout hubTitle="Your Child Was Just Diagnosed" hubTagline="First steps, building your team, understanding the diagnosis, and navigating the emotional journey" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Baby} navItems={PARENTS_NAV} rootLabel="Parents Hub" rootHref="/parents">
 
       <div className="rounded-2xl border border-amber-100 bg-amber-50 p-5 mb-8">
         <p className="text-amber-800 text-sm leading-relaxed"><strong>You are not alone.</strong> A diagnosis can feel overwhelming, frightening, and isolating — but it is also the beginning of understanding your child more deeply and getting them the support they need. Thousands of families have walked this path before you. This guide will help you take the right first steps.</p>
@@ -140,5 +143,6 @@ export default function ParentsNewlyDiagnosed() {
         </div>
       </section>
     </HubLayout>
+    </>
   );
 }

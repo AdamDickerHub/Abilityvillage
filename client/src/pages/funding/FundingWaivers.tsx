@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { DollarSign, MapPin, Building2, PiggyBank, Gift, Globe, BookOpen, CheckCircle, ExternalLink, ChevronRight } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const FUNDING_NAV: HubNavItem[] = [
   { label: "Funding Hub", href: "/funding", icon: DollarSign },
@@ -17,7 +18,9 @@ const HUB_BG = "oklch(0.98 0.02 10)";
 
 export default function FundingWaivers() {
   return (
-    <HubLayout hubTitle="Medicaid HCBS Waivers" hubTagline="Home and Community-Based Services waivers — what they fund, how to apply, and how to navigate waitlists" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Building2} navItems={FUNDING_NAV} rootLabel="Funding Hub" rootHref="/funding">
+    <>
+    <SEO title="Medicaid Waivers — Funding Hub" description="Guide to Medicaid HCBS waivers — eligibility, services covered, waitlists, and how to apply." url="/funding/waivers" />
+<HubLayout hubTitle="Medicaid HCBS Waivers" hubTagline="Home and Community-Based Services waivers — what they fund, how to apply, and how to navigate waitlists" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Building2} navItems={FUNDING_NAV} rootLabel="Funding Hub" rootHref="/funding">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>What Are Medicaid HCBS Waivers?</h2>
@@ -113,5 +116,6 @@ export default function FundingWaivers() {
       </section>
 
     </HubLayout>
+    </>
   );
 }

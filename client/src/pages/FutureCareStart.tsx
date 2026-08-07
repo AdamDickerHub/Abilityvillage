@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { listings } from "@/data/listings";
 import type { Listing } from "@/data/listings";
+import SEO from "@/components/SEO";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // SECTION CONFIG
@@ -254,7 +255,9 @@ export default function FutureCareStart() {
   // Not authenticated
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen flex flex-col bg-white">
+    <>
+    <SEO title="Start Future Care Planning — AbilityHub" description="Begin your family's future care planning journey." url="/future-care/start" />
+<div className="min-h-screen flex flex-col bg-white">
         <Header />
         <main className="flex-1 pt-[88px] flex items-center justify-center">
           <div className="text-center max-w-md px-4">
@@ -276,7 +279,8 @@ export default function FutureCareStart() {
         </main>
         <Footer />
       </div>
-    );
+    </>
+  );
   }
 
   // Loading

@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import { trpc } from "@/lib/trpc";
 import { Lightbulb, CheckCircle, Loader2, ChevronRight, Star, Rocket, Clock, ThumbsUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import SEO from "@/components/SEO";
 
 const PLANNED_FEATURES = [
   { title: "Mobile App (iOS & Android)", status: "planned", category: "mobile", desc: "Native mobile app for caregivers and families on the go." },
@@ -60,7 +61,9 @@ export default function FeatureRequestsPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
+    <>
+    <SEO title="Feature Requests — AbilityHub" description="Submit and vote on feature requests for AbilityHub." url="/feature-requests" />
+<div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
       <Header />
       <main className="flex-1 pt-[88px]">
         <section className="py-12" style={{ backgroundColor: "oklch(0.22 0.06 240)" }}>
@@ -181,5 +184,6 @@ export default function FeatureRequestsPage() {
       </main>
       <Footer />
     </div>
+    </>
   );
 }

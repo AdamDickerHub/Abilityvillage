@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Heart, DollarSign, Scale, Users, Globe, BookOpen, Baby, Building2, ExternalLink, CheckCircle, ChevronRight, AlertTriangle, HandHeart, Brain, Stethoscope } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const FOSTER_NAV: HubNavItem[] = [
   { label: "Foster Care Hub", href: "/foster-care", icon: Home },
@@ -20,7 +21,9 @@ const HUB_BG = "oklch(0.98 0.02 30)";
 
 export default function FosterCareFinancial() {
   return (
-    <HubLayout hubTitle="Foster Care Financial Support" hubTagline="Monthly stipends, clothing allowances, Medicaid, adoption subsidies, tax benefits, and state-by-state guides" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={DollarSign} navItems={FOSTER_NAV} rootLabel="Foster Care Hub" rootHref="/foster-care">
+    <>
+    <SEO title="Foster Care Financial Support — Foster Care Hub" description="Financial support for foster parents — stipends, Medicaid, adoption assistance, and tax benefits." url="/foster-care/financial" />
+<HubLayout hubTitle="Foster Care Financial Support" hubTagline="Monthly stipends, clothing allowances, Medicaid, adoption subsidies, tax benefits, and state-by-state guides" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={DollarSign} navItems={FOSTER_NAV} rootLabel="Foster Care Hub" rootHref="/foster-care">
 
       <div className="prose prose-gray max-w-none mb-10">
         <p className="text-gray-700 text-lg leading-relaxed">Foster parents should <strong>never be out of pocket for the basic care of a foster child</strong>. The foster care system provides financial support specifically designed to cover the costs of caring for a child. This guide explains every financial benefit available — from monthly stipends to tax credits to adoption subsidies.</p>
@@ -182,5 +185,6 @@ export default function FosterCareFinancial() {
         </div>
       </section>
     </HubLayout>
+    </>
   );
 }

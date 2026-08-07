@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Baby, BookOpen, Brain, DollarSign, Heart, Users, Scale, Globe, ExternalLink, CheckCircle, ChevronRight } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const PARENTS_NAV: HubNavItem[] = [
   { label: "Parents Hub", href: "/parents", icon: Home },
@@ -17,7 +18,9 @@ const HUB_BG = "oklch(0.97 0.02 140)";
 
 export default function ParentsEmotional() {
   return (
-    <HubLayout hubTitle="Emotional Support for Parents" hubTagline="Grief, burnout, self-care, finding community, and caring for yourself while caring for your child" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Heart} navItems={PARENTS_NAV} rootLabel="Parents Hub" rootHref="/parents">
+    <>
+    <SEO title="Emotional Support for Parents — Parents Hub" description="Emotional support and mental health resources for parents of children with disabilities." url="/parents/emotional" />
+<HubLayout hubTitle="Emotional Support for Parents" hubTagline="Grief, burnout, self-care, finding community, and caring for yourself while caring for your child" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Heart} navItems={PARENTS_NAV} rootLabel="Parents Hub" rootHref="/parents">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>The Emotional Journey</h2>
@@ -105,5 +108,6 @@ export default function ParentsEmotional() {
       </section>
 
     </HubLayout>
+    </>
   );
 }

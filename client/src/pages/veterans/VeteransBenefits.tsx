@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Brain, DollarSign, Car, Briefcase, Scale, Heart, Users, Globe, Building2, CheckCircle, ChevronRight, ExternalLink, AlertTriangle, Phone } from "lucide-react";
 import GuideActions from "@/components/GuideActions";
+import SEO from "@/components/SEO";
 
 
 const VETERANS_NAV: HubNavItem[] = [
@@ -23,7 +24,9 @@ const HUB_BG = "oklch(0.97 0.02 260)";
 
 export default function VeteransBenefits() {
   return (
-    <HubLayout
+    <>
+    <SEO title="VA Benefits — Veterans Hub" description="Complete guide to VA disability benefits — compensation ratings, how to apply, and appeals." url="/veterans/benefits" />
+<HubLayout
       hubTitle="Veterans Benefits & Compensation"
       hubTagline="VA disability, pension, GI Bill, healthcare, home loans, and more"
       hubColor={HUB_COLOR}
@@ -268,5 +271,6 @@ export default function VeteransBenefits() {
     ]}
       />
     </HubLayout>
+    </>
   );
 }

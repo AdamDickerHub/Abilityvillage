@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Scale, GraduationCap, Briefcase, Building, Globe, FileText, CheckCircle, ExternalLink, ChevronRight, Phone, Shield } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const ADV_NAV: HubNavItem[] = [
   { label: "Advocates & Legal Hub", href: "/advocates", icon: Home },
@@ -15,7 +16,9 @@ const BG = "oklch(0.97 0.02 260)";
 
 export default function AdvocatesHousing() {
   return (
-    <HubLayout hubTitle="Housing Rights & Advocacy" hubTagline="Fair housing rights, reasonable accommodations, filing complaints, and finding housing advocates" hubColor={COLOR} hubBg={BG} hubIcon={Building} navItems={ADV_NAV} rootLabel="Advocates & Legal Hub" rootHref="/advocates">
+    <>
+    <SEO title="Disability Housing Rights — Advocates Hub" description="Fair Housing Act rights for people with disabilities — reasonable modifications, accommodations, and enforcement." url="/advocates/housing" />
+<HubLayout hubTitle="Housing Rights & Advocacy" hubTagline="Fair housing rights, reasonable accommodations, filing complaints, and finding housing advocates" hubColor={COLOR} hubBg={BG} hubIcon={Building} navItems={ADV_NAV} rootLabel="Advocates & Legal Hub" rootHref="/advocates">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Fair Housing Rights</h2>
@@ -111,5 +114,6 @@ export default function AdvocatesHousing() {
       </section>
 
     </HubLayout>
+    </>
   );
 }

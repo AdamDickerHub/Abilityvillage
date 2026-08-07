@@ -10,6 +10,7 @@ import {
   Users, Search, ExternalLink, Heart, Globe, MapPin,
   Video, Calendar, ChevronRight, Phone, Mail, Star, List, Map as MapIcon
 } from "lucide-react";
+import SEO from "@/components/SEO";
 
 type GroupType = "parent" | "caregiver" | "self-advocate" | "sibling" | "professional" | "condition-specific";
 type GroupFormat = "online" | "in-person" | "both";
@@ -152,7 +153,9 @@ export default function SupportGroupsPage() {
   const inPersonGroups = filtered.filter(g => g.format === "in-person" || g.format === "both");
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
+    <>
+    <SEO title="Support Groups — AbilityHub" description="Find disability and special needs support groups near you — in-person and online." url="/support-groups" />
+<div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
       <Header />
       <main className="flex-1 pt-[88px]">
         <section className="py-12" style={{ backgroundColor: "oklch(0.22 0.06 240)" }}>
@@ -354,5 +357,6 @@ export default function SupportGroupsPage() {
       </main>
       <Footer />
     </div>
+    </>
   );
 }

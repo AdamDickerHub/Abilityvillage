@@ -40,6 +40,7 @@ import {
   FileText,
   Zap,
 } from "lucide-react";
+import SEO from "@/components/SEO";
 
 type Tab = "saved" | "settings";
 
@@ -78,14 +79,17 @@ export default function Account() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.02 80)" }}>
+    <>
+    <SEO title="My Account — AbilityHub" description="Manage your AbilityHub account, saved resources, toolkit, and professional listing." url="/account" />
+<div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.02 80)" }}>
         <Header />
         <main className="flex-1 pt-[88px] flex items-center justify-center">
           <Loader2 className="w-8 h-8 animate-spin" style={{ color: "oklch(0.48 0.12 192)" }} />
         </main>
         <Footer />
       </div>
-    );
+    </>
+  );
   }
 
   if (!isAuthenticated || !user) {

@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Building2, Users, Heart, Medal, Wrench, Globe, CheckCircle, ExternalLink, DollarSign, Phone } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const HOUSING_NAV: HubNavItem[] = [
   { label: "Housing Hub", href: "/housing", icon: Home },
@@ -17,7 +18,9 @@ const HUB_BG = "oklch(0.97 0.02 145)";
 
 export default function HousingSenior() {
   return (
-    <HubLayout hubTitle="Senior Housing & Disability" hubTagline="Housing options for older adults with disabilities — aging in place, assisted living, memory care, and nursing homes" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Heart} navItems={HOUSING_NAV} rootLabel="Housing Hub" rootHref="/housing">
+    <>
+    <SEO title="Senior Housing — Housing Hub" description="Housing options for seniors with disabilities — assisted living, memory care, and aging in place." url="/housing/senior" />
+<HubLayout hubTitle="Senior Housing & Disability" hubTagline="Housing options for older adults with disabilities — aging in place, assisted living, memory care, and nursing homes" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Heart} navItems={HOUSING_NAV} rootLabel="Housing Hub" rootHref="/housing">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Aging in Place</h2>
@@ -109,5 +112,6 @@ export default function HousingSenior() {
       </section>
 
     </HubLayout>
+    </>
   );
 }

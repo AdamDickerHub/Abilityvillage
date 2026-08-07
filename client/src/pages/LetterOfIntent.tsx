@@ -14,6 +14,7 @@ import {
   Users, AlertTriangle, FileText, Info, Save, Eye,
   Phone, Mail, MapPin, Clock, Shield, Smile, Baby
 } from "lucide-react";
+import SEO from "@/components/SEO";
 
 // ── Types ──────────────────────────────────────────────────────────────────────
 
@@ -148,7 +149,9 @@ function Field({ label, hint, value, onChange, multiline = false, placeholder = 
   onChange: (v: string) => void; multiline?: boolean; placeholder?: string;
 }) {
   return (
-    <div className="mb-5">
+    <>
+    <SEO title="Letter of Intent Builder — AbilityHub" description="Create a personalized Letter of Intent for your child with a disability — a vital document for future caregivers and attorneys." url="/letter-of-intent" />
+<div className="mb-5">
       <label className="block text-sm font-semibold text-gray-800 mb-1">{label}</label>
       {hint && <p className="text-xs text-gray-500 mb-2">{hint}</p>}
       {multiline ? (
@@ -169,6 +172,7 @@ function Field({ label, hint, value, onChange, multiline = false, placeholder = 
         />
       )}
     </div>
+    </>
   );
 }
 

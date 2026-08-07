@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Scale, Briefcase, Building, Heart, Vote, GraduationCap, Globe, CheckCircle, ChevronRight, ExternalLink, Phone, Shield, Users, FileText } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const SA_NAV: HubNavItem[] = [
   { label: "Self-Advocates Hub", href: "/self-advocates", icon: Home },
@@ -16,7 +17,9 @@ const BG = "oklch(0.97 0.02 192)";
 
 export default function SelfAdvocatesCollege() {
   return (
-    <HubLayout hubTitle="College & Higher Education" hubTagline="Your rights in college, disability services, accommodations, and succeeding in higher education" hubColor={COLOR} hubBg={BG} hubIcon={GraduationCap} navItems={SA_NAV} rootLabel="Self-Advocates Hub" rootHref="/self-advocates">
+    <>
+    <SEO title="College for Self-Advocates — Self-Advocates Hub" description="Guide to college for students with disabilities — disability services, accommodations, and self-advocacy." url="/self-advocates/college" />
+<HubLayout hubTitle="College & Higher Education" hubTagline="Your rights in college, disability services, accommodations, and succeeding in higher education" hubColor={COLOR} hubBg={BG} hubIcon={GraduationCap} navItems={SA_NAV} rootLabel="Self-Advocates Hub" rootHref="/self-advocates">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Your Rights in College</h2>
@@ -108,5 +111,6 @@ export default function SelfAdvocatesCollege() {
       </section>
 
     </HubLayout>
+    </>
   );
 }

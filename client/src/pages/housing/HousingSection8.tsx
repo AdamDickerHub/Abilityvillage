@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Building2, Users, Heart, Medal, Wrench, Globe, CheckCircle, ExternalLink, DollarSign, Phone } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const HOUSING_NAV: HubNavItem[] = [
   { label: "Housing Hub", href: "/housing", icon: Home },
@@ -17,7 +18,9 @@ const HUB_BG = "oklch(0.97 0.02 145)";
 
 export default function HousingSection8() {
   return (
-    <HubLayout hubTitle="Section 8 & HUD Housing Programs" hubTagline="Housing Choice Vouchers, public housing, HUD grants, and how to apply for rental assistance" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Building2} navItems={HOUSING_NAV} rootLabel="Housing Hub" rootHref="/housing">
+    <>
+    <SEO title="Section 8 & HUD Housing — Housing Hub" description="Guide to Section 8 vouchers and HUD housing programs for people with disabilities." url="/housing/section-8" />
+<HubLayout hubTitle="Section 8 & HUD Housing Programs" hubTagline="Housing Choice Vouchers, public housing, HUD grants, and how to apply for rental assistance" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Building2} navItems={HOUSING_NAV} rootLabel="Housing Hub" rootHref="/housing">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Housing Choice Voucher Program (Section 8)</h2>
@@ -113,5 +116,6 @@ export default function HousingSection8() {
       </section>
 
     </HubLayout>
+    </>
   );
 }

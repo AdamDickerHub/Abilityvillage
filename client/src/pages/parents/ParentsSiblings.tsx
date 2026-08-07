@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Baby, BookOpen, Brain, DollarSign, Heart, Users, Scale, Globe, ExternalLink, CheckCircle, ChevronRight } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const PARENTS_NAV: HubNavItem[] = [
   { label: "Parents Hub", href: "/parents", icon: Home },
@@ -17,7 +18,9 @@ const HUB_BG = "oklch(0.97 0.02 140)";
 
 export default function ParentsSiblings() {
   return (
-    <HubLayout hubTitle="Sibling Support Guide" hubTagline="Supporting the siblings of children with disabilities — their needs, emotions, and unique role in the family" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Users} navItems={PARENTS_NAV} rootLabel="Parents Hub" rootHref="/parents">
+    <>
+    <SEO title="Sibling Support — Parents Hub" description="Supporting siblings of children with disabilities — how to talk about disability, sibling groups, and family balance." url="/parents/siblings" />
+<HubLayout hubTitle="Sibling Support Guide" hubTagline="Supporting the siblings of children with disabilities — their needs, emotions, and unique role in the family" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Users} navItems={PARENTS_NAV} rootLabel="Parents Hub" rootHref="/parents">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Understanding the Sibling Experience</h2>
@@ -105,5 +108,6 @@ export default function ParentsSiblings() {
       </section>
 
     </HubLayout>
+    </>
   );
 }

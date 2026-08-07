@@ -15,6 +15,7 @@ import {
   Scale, Baby, Accessibility, UserCheck, Calendar,
   Clipboard, Building2, Phone, Info, ArrowRight
 } from "lucide-react";
+import SEO from "@/components/SEO";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -334,7 +335,9 @@ function StepCard({
 }) {
   const Icon = step.icon;
   return (
-    <div id={step.id} className={`rounded-2xl border transition-all duration-200 overflow-hidden scroll-mt-32 ${expanded ? `${step.border} shadow-md` : "border-gray-200 hover:border-gray-300"}`}>
+    <>
+    <SEO title="Future Planning Guide — AbilityHub" description="Complete guide to future planning for families of people with disabilities." url="/future-planning" />
+<div id={step.id} className={`rounded-2xl border transition-all duration-200 overflow-hidden scroll-mt-32 ${expanded ? `${step.border} shadow-md` : "border-gray-200 hover:border-gray-300"}`}>
       <button
         onClick={onToggle}
         className={`w-full flex items-start gap-4 p-6 text-left transition-colors ${expanded ? step.bg : "bg-white hover:bg-gray-50"}`}
@@ -390,6 +393,7 @@ function StepCard({
         </div>
       )}
     </div>
+    </>
   );
 }
 

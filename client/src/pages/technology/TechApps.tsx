@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, MessageSquare, Ear, Eye, Accessibility, Smartphone, DollarSign, GraduationCap, CheckCircle, ExternalLink, ChevronRight, Home as HomeIcon } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const TECH_NAV: HubNavItem[] = [
   { label: "Assistive Technology Hub", href: "/technology", icon: Home },
@@ -17,7 +18,9 @@ const BG = "oklch(0.97 0.02 192)";
 
 export default function TechApps() {
   return (
-    <HubLayout hubTitle="Apps & Software for Disabilities" hubTagline="The best apps for communication, learning, organization, accessibility, and daily living" hubColor={COLOR} hubBg={BG} hubIcon={Smartphone} navItems={TECH_NAV} rootLabel="Assistive Technology Hub" rootHref="/technology">
+    <>
+    <SEO title="Disability Apps — Assistive Technology Hub" description="Best apps for people with disabilities — communication, organization, accessibility, and daily living." url="/technology/apps" />
+<HubLayout hubTitle="Apps & Software for Disabilities" hubTagline="The best apps for communication, learning, organization, accessibility, and daily living" hubColor={COLOR} hubBg={BG} hubIcon={Smartphone} navItems={TECH_NAV} rootLabel="Assistive Technology Hub" rootHref="/technology">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Communication Apps</h2>
@@ -113,5 +116,6 @@ export default function TechApps() {
       </section>
 
     </HubLayout>
+    </>
   );
 }

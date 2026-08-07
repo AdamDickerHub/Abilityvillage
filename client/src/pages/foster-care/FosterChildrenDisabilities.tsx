@@ -1,6 +1,7 @@
 // Foster Children with Disabilities Hub Page
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Heart, DollarSign, Scale, Users, Globe, BookOpen, Baby, Building2, ExternalLink, CheckCircle, ChevronRight, Brain, AlertTriangle, Star, Shield, Stethoscope, GraduationCap, HandHeart } from "lucide-react";
+import SEO from "@/components/SEO";
 
 
 const FOSTER_NAV: HubNavItem[] = [
@@ -22,7 +23,9 @@ const HUB_BG = "oklch(0.98 0.02 30)";
 
 export default function FosterChildrenDisabilities() {
   return (
-    <HubLayout hubTitle="Fostering Children with Disabilities" hubTagline="Special needs placements, therapeutic care, IEP rights, and support resources for foster families" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Baby} navItems={FOSTER_NAV} rootLabel="Foster Care Hub" rootHref="/foster-care">
+    <>
+    <SEO title="Fostering Children with Disabilities — Foster Care Hub" description="Guide to fostering children with disabilities — specialized training, Medicaid, and therapeutic foster care." url="/foster-care/children-with-disabilities" />
+<HubLayout hubTitle="Fostering Children with Disabilities" hubTagline="Special needs placements, therapeutic care, IEP rights, and support resources for foster families" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Baby} navItems={FOSTER_NAV} rootLabel="Foster Care Hub" rootHref="/foster-care">
       <div className="prose prose-gray max-w-none mb-10">
         <p className="text-gray-700 text-lg leading-relaxed">Children with disabilities are <strong>significantly overrepresented in the foster care system</strong>. Studies estimate that <strong>30–60% of children in foster care</strong> have at least one developmental, physical, or mental health disability — compared to about 13% of children in the general population. These children need foster parents who understand their needs, know their rights, and can advocate effectively for them.</p>
       </div>
@@ -151,5 +154,6 @@ export default function FosterChildrenDisabilities() {
         </div>
       </section>
     </HubLayout>
+    </>
   );
 }

@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { useState } from "react";
+import SEO from "@/components/SEO";
 
 const ROLE_INFO = {
   caregiver: { label: "Caregiver", icon: Users, desc: "Can record sessions and view all records", color: "oklch(0.48 0.12 192)" },
@@ -87,7 +88,9 @@ function CaregiverAccessPanel({ personId }: { personId: number }) {
   const acceptedAccess = activeAccess.filter((a: any) => !!a.acceptedAt);
 
   return (
-    <div className="mt-6 bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+    <>
+    <SEO title="Person Hub — Speech Tracker" description="Manage speech progress tracking for a person." url="/tools/speech-progress-tracker/person" />
+<div className="mt-6 bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
       {/* Header */}
       <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100">
         <div className="flex items-center gap-2">
@@ -311,6 +314,7 @@ function CaregiverAccessPanel({ personId }: { personId: number }) {
         </p>
       </div>
     </div>
+    </>
   );
 }
 

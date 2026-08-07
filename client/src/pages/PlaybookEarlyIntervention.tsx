@@ -6,6 +6,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Link } from "wouter";
 import { Baby, CheckCircle, ExternalLink, ChevronRight, AlertCircle, Heart, Globe, BookOpen, Phone, Lightbulb } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const SECTIONS = [
   { title: "Understanding Early Intervention", icon: Baby,
@@ -68,7 +69,9 @@ const RESOURCES = [
 
 export default function PlaybookEarlyInterventionPage() {
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
+    <>
+    <SEO title="Early Intervention Playbook — AbilityHub" description="Guide for families of children ages 0-3 with disabilities — early intervention services, therapies, and support." url="/playbooks/early-intervention" />
+<div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
       <Header />
       <main className="flex-1 pt-[88px]">
         <section className="py-12" style={{ backgroundColor: "oklch(0.22 0.06 240)" }}>
@@ -151,5 +154,6 @@ export default function PlaybookEarlyInterventionPage() {
       </main>
       <Footer />
     </div>
+    </>
   );
 }

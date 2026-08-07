@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Heart, DollarSign, Scale, Users, Globe, BookOpen, Baby, Building2, ExternalLink, CheckCircle, ChevronRight, Phone, AlertTriangle, Clock, Star, Shield, FileText, Clipboard } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const FOSTER_NAV: HubNavItem[] = [
   { label: "Foster Care Hub", href: "/foster-care", icon: Home },
@@ -17,7 +18,9 @@ const HUB_BG = "oklch(0.98 0.02 30)";
 
 export default function FosterParents() {
   return (
-    <HubLayout hubTitle="Becoming a Foster Parent" hubTagline="Requirements, training, licensing, home study, and what to expect every step of the way" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Heart} navItems={FOSTER_NAV} rootLabel="Foster Care Hub" rootHref="/foster-care">
+    <>
+    <SEO title="Becoming a Foster Parent — Foster Care Hub" description="Complete guide to becoming a foster parent — requirements, home study, training, and the matching process." url="/foster-care/parents" />
+<HubLayout hubTitle="Becoming a Foster Parent" hubTagline="Requirements, training, licensing, home study, and what to expect every step of the way" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Heart} navItems={FOSTER_NAV} rootLabel="Foster Care Hub" rootHref="/foster-care">
       {/* Intro */}
       <div className="prose prose-gray max-w-none mb-10">
         <p className="text-gray-700 text-lg leading-relaxed">There are approximately <strong>400,000 children in foster care</strong> in the United States on any given day, and over <strong>100,000 are waiting to be adopted</strong>. Foster parents provide safe, stable, and nurturing homes for children who have experienced abuse, neglect, or family crisis. This comprehensive guide walks you through every step — from first inquiry to placement and beyond.</p>
@@ -259,5 +262,6 @@ export default function FosterParents() {
         </div>
       </div>
     </HubLayout>
+    </>
   );
 }

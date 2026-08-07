@@ -20,6 +20,7 @@ import {
   AlertCircle, Shield, ClipboardList, Loader2, ArrowRight,
   BarChart3, Info,
 } from "lucide-react";
+import SEO from "@/components/SEO";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // TYPES
@@ -214,7 +215,9 @@ export default function FutureCareAssessment() {
 
   if (screen === "intro") {
     return (
-      <div className="min-h-screen flex flex-col bg-white">
+    <>
+    <SEO title="Future Care Assessment — AbilityHub" description="Assess your family's future care planning needs." url="/future-care/assessment" />
+<div className="min-h-screen flex flex-col bg-white">
         <Header />
         <main className="flex-1 pt-[88px]">
           <div className="container max-w-3xl py-16">
@@ -266,7 +269,8 @@ export default function FutureCareAssessment() {
         </main>
         <Footer />
       </div>
-    );
+    </>
+  );
   }
 
   if (screen === "profile") {

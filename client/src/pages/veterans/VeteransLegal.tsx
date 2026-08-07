@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Brain, DollarSign, Building2, Car, Briefcase, Scale, Heart, Users, Globe, ExternalLink, CheckCircle, ChevronRight, AlertTriangle, Shield, FileText } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const VETERANS_NAV: HubNavItem[] = [
   { label: "Veterans Hub", href: "/veterans", icon: Home },
@@ -18,7 +19,9 @@ const HUB_BG = "oklch(0.97 0.02 260)";
 
 export default function VeteransLegal() {
   return (
-    <HubLayout hubTitle="Veteran Legal Rights & Resources" hubTagline="VA appeals, discharge upgrades, benefits denials, employment rights, and free legal assistance for veterans" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Scale} navItems={VETERANS_NAV} rootLabel="Veterans Hub" rootHref="/veterans">
+    <>
+    <SEO title="Veteran Legal Resources — Veterans Hub" description="Legal resources for veterans — VA appeals, discharge upgrades, and free legal aid." url="/veterans/legal" />
+<HubLayout hubTitle="Veteran Legal Rights & Resources" hubTagline="VA appeals, discharge upgrades, benefits denials, employment rights, and free legal assistance for veterans" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Scale} navItems={VETERANS_NAV} rootLabel="Veterans Hub" rootHref="/veterans">
 
       <div className="prose prose-gray max-w-none mb-10">
         <p className="text-gray-700 text-lg leading-relaxed">Veterans have extensive legal rights — but navigating the VA system, appealing denied claims, and understanding employment protections can be overwhelming. This guide covers the key legal rights of veterans with disabilities and where to get free legal help.</p>
@@ -106,5 +109,6 @@ export default function VeteransLegal() {
         </div>
       </section>
     </HubLayout>
+    </>
   );
 }

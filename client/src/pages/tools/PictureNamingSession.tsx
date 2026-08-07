@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { getPictureWordById, type PictureWord } from "@/data/pictureLibrary";
 import { cn } from "@/lib/utils";
+import SEO from "@/components/SEO";
 
 type AttemptResult = {
   wordId: string;
@@ -260,8 +261,7 @@ export default function PictureNamingSession() {
     const notYetCount = results.filter(r => r.quality === "not_yet" || r.quality === "no_attempt").length;
     const skippedCount = results.filter(r => r.quality === "skipped").length;
 
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-teal-50 to-amber-50 flex flex-col">
+    return (<div className="min-h-screen bg-gradient-to-br from-teal-50 to-amber-50 flex flex-col">
         {/* Header */}
         <div className="flex items-center gap-3 p-4 bg-white border-b">
           <Button variant="ghost" size="icon" onClick={() => navigate(`/tools/speech-progress-tracker/person/${personId}`)}>
@@ -365,8 +365,7 @@ export default function PictureNamingSession() {
   }
 
   // ── MAIN SESSION SCREEN ──────────────────────────────────────────────────────
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-teal-50 to-amber-50 flex flex-col">
+  return (<div className="min-h-screen bg-gradient-to-br from-teal-50 to-amber-50 flex flex-col">
       {/* Header */}
       <div className="flex items-center gap-3 p-4 bg-white border-b">
         <Button variant="ghost" size="icon" onClick={() => navigate(`/tools/speech-progress-tracker/person/${personId}`)}>

@@ -14,6 +14,7 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Loader2, Download, AlertCircle, FileText, CheckCircle } from "lucide-react";
+import SEO from "@/components/SEO";
 
 function formatDate(d: string | Date) {
   return new Date(d).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
@@ -131,7 +132,9 @@ export default function SpeechTrackerExport() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.99 0.01 80)" }}>
+    <>
+    <SEO title="Export Speech Data — Speech Tracker" description="Export speech progress data for your SLP or care team." url="/tools/speech-progress-tracker/export" />
+<div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.99 0.01 80)" }}>
       <Header />
 
       <main className="flex-1 pt-[88px]">
@@ -227,5 +230,6 @@ export default function SpeechTrackerExport() {
 
       <Footer />
     </div>
+    </>
   );
 }

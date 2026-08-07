@@ -23,6 +23,7 @@ import {
   Building2,
 } from "lucide-react";
 import { listings, type Listing } from "@/data/listings";
+import SEO from "@/components/SEO";
 
 // Map blog categories → listing condition/category keywords for matching
 const CATEGORY_TO_KEYWORDS: Record<string, string[]> = {
@@ -181,8 +182,7 @@ export default function BlogPost() {
     }
   };
 
-  return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.02 80)" }}>
+  return (<div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.02 80)" }}>
       <Header />
       <main className="flex-1 pt-[88px]">
 
@@ -394,8 +394,7 @@ function RelatedPractices({ post }: { post: { category: string; tags?: string | 
 
   if (displayListings.length === 0) return null;
 
-  return (
-    <section className="py-16 px-4" style={{ backgroundColor: "oklch(0.97 0.02 192)" }}>
+  return (<section className="py-16 px-4" style={{ backgroundColor: "oklch(0.97 0.02 192)" }}>
       <div className="max-w-5xl mx-auto">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">

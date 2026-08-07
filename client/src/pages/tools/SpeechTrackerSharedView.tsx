@@ -16,6 +16,7 @@ import { trpc } from "@/lib/trpc";
 import { Loader2, Star, BookOpen, Calendar, Info, ExternalLink, Volume2, Printer } from "lucide-react";
 import { PlayWordButton } from "@/components/speech/PlayWordButton";
 import { Button } from "@/components/ui/button";
+import SEO from "@/components/SEO";
 
 const STATUS_CONFIG: Record<string, { label: string; color: string; bg: string; desc: string }> = {
   consistent: { label: "Consistent", color: "oklch(0.35 0.15 145)", bg: "oklch(0.90 0.08 145)", desc: "Produced clearly across multiple sessions" },
@@ -35,7 +36,9 @@ const SOUND_STATUS_CONFIG: Record<string, { label: string; color: string; bg: st
 function WordChip({ word, status, isMeaningful }: { word: string; status: string; isMeaningful?: boolean }) {
   const cfg = STATUS_CONFIG[status] ?? STATUS_CONFIG.not_observed;
   return (
-    <span
+    <>
+    <SEO title="Shared Speech Report — Speech Tracker" description="View a shared speech progress report." url="/tools/speech-progress-tracker/shared" />
+<span
       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium"
       style={{ backgroundColor: cfg.bg, color: cfg.color }}
     >
@@ -43,6 +46,7 @@ function WordChip({ word, status, isMeaningful }: { word: string; status: string
       {word}
       <PlayWordButton word={word} size="sm" className="opacity-70 hover:opacity-100" />
     </span>
+    </>
   );
 }
 

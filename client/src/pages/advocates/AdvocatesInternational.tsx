@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Scale, GraduationCap, Briefcase, Building, Globe, FileText, CheckCircle, ExternalLink, ChevronRight, Phone, Shield } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const ADV_NAV: HubNavItem[] = [
   { label: "Advocates & Legal Hub", href: "/advocates", icon: Home },
@@ -15,7 +16,9 @@ const BG = "oklch(0.97 0.02 260)";
 
 export default function AdvocatesInternational() {
   return (
-    <HubLayout hubTitle="International Disability Rights" hubTagline="Disability rights frameworks in Canada, UK, Australia, and the global CRPD" hubColor={COLOR} hubBg={BG} hubIcon={Globe} navItems={ADV_NAV} rootLabel="Advocates & Legal Hub" rootHref="/advocates">
+    <>
+    <SEO title="International Disability Rights — Advocates Hub" description="Disability rights laws and advocacy resources in Canada, UK, Australia, and globally." url="/advocates/international" />
+<HubLayout hubTitle="International Disability Rights" hubTagline="Disability rights frameworks in Canada, UK, Australia, and the global CRPD" hubColor={COLOR} hubBg={BG} hubIcon={Globe} navItems={ADV_NAV} rootLabel="Advocates & Legal Hub" rootHref="/advocates">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>UN CRPD — The Global Framework</h2>
@@ -95,5 +98,6 @@ export default function AdvocatesInternational() {
       </section>
 
     </HubLayout>
+    </>
   );
 }

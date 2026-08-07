@@ -14,6 +14,7 @@ import { listings } from "@/data/listings";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { toast } from "sonner";
+import SEO from "@/components/SEO";
 
 type Step = 1 | 2 | 3 | 4;
 
@@ -147,7 +148,9 @@ export default function ClaimListingPage() {
     : proofValue.trim().length >= 3;
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.02 80)" }}>
+    <>
+    <SEO title="Claim Your Listing — AbilityHub" description="Claim and manage your professional or organization listing on AbilityHub." url="/claim-listing" />
+<div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.02 80)" }}>
       <Header />
       <main className="flex-1 pt-[88px]">
         {/* Hero */}
@@ -518,5 +521,6 @@ export default function ClaimListingPage() {
       </main>
       <Footer />
     </div>
+    </>
   );
 }

@@ -101,8 +101,7 @@ export default function ConditionDetailPage() {
 
   // Not found state
   if (!condition) {
-    return (
-      <div className="min-h-screen flex flex-col">
+    return (<div className="min-h-screen flex flex-col">
         <Header />
         <main className="flex-1 flex items-center justify-center py-20 px-4">
           <div className="text-center max-w-md">
@@ -947,6 +946,7 @@ function ConditionNewsPanel({ conditionName, conditionSlug, colors }: { conditio
 import AffiliateBooks from "@/components/AffiliateBooks";
 import { Share2, Copy, Check } from "lucide-react";
 import { toast } from "sonner";
+import SEO from "@/components/SEO";
 
 // Share button with WhatsApp, Facebook, and copy-link options
 function ShareButton({ condition }: { condition: Condition }) {
@@ -963,8 +963,7 @@ function ShareButton({ condition }: { condition: Condition }) {
     });
   };
 
-  return (
-    <div className="relative my-1">
+  return (<div className="relative my-1">
       <button
         onClick={() => setOpen(o => !o)}
         className="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium border border-gray-200 text-gray-600 hover:bg-gray-50 transition-colors"

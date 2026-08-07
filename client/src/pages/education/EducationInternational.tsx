@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { GraduationCap, Baby, ClipboardList, School, Cpu, Home, Globe, CheckCircle, ExternalLink, ChevronRight, BookOpen, DollarSign } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const EDUCATION_NAV: HubNavItem[] = [
   { label: "Education Hub", href: "/education", icon: GraduationCap },
@@ -16,7 +17,9 @@ const HUB_BG = "oklch(0.97 0.02 260)";
 
 export default function EducationInternational() {
   return (
-    <HubLayout hubTitle="International Special Education" hubTagline="Special education rights and systems in Canada, UK, Australia, and globally" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Globe} navItems={EDUCATION_NAV} rootLabel="Education Hub" rootHref="/education">
+    <>
+    <SEO title="International Special Education — Education Hub" description="Special education rights and resources in Canada, UK, Australia, and globally." url="/education/international" />
+<HubLayout hubTitle="International Special Education" hubTagline="Special education rights and systems in Canada, UK, Australia, and globally" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Globe} navItems={EDUCATION_NAV} rootLabel="Education Hub" rootHref="/education">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>🇨🇦 Canada</h2>
@@ -104,5 +107,6 @@ export default function EducationInternational() {
       </section>
 
     </HubLayout>
+    </>
   );
 }
