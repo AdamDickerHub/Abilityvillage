@@ -164,6 +164,8 @@ export default function AffiliateBooks({ books, title = "Recommended Books", sub
   const [sortBy, setSortBy] = useState<SortOption>("default");
   const [ageFilter, setAgeFilter] = useState<AgeFilter>("all");
   const [audienceFilter, setAudienceFilter] = useState<AudienceFilter>("all");
+  const PAGE_SIZE = 6;
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   const filteredAndSorted = useMemo(() => {
     let result = [...books];
@@ -177,6 +179,17 @@ export default function AffiliateBooks({ books, title = "Recommended Books", sub
     else if (sortBy === "price-high") result.sort((a, b) => parseFloat(b.price.replace("$", "")) - parseFloat(a.price.replace("$", "")));
     return result;
   }, [books, sortBy, ageFilter, audienceFilter]);
+
+  // Reset visible count when filters change
+  const prevFilters = useMemo(() => ({ sortBy, ageFilter, audienceFilter }), [sortBy, ageFilter, audienceFilter]);
+  const [lastFilters, setLastFilters] = useState(prevFilters);
+  if (lastFilters !== prevFilters) {
+    setLastFilters(prevFilters);
+    setVisibleCount(PAGE_SIZE);
+  }
+
+  const visibleBooks = filteredAndSorted.slice(0, visibleCount);
+  const hasMore = visibleCount < filteredAndSorted.length;
 
   const hasAgeGroups = books.some(b => b.ageGroup);
 
@@ -262,7 +275,7 @@ export default function AffiliateBooks({ books, title = "Recommended Books", sub
       {/* Book grid */}
       {filteredAndSorted.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {filteredAndSorted.map(book => (
+          {visibleBooks.map(book => (
             <BookCard key={book.asin} book={book} />
           ))}
         </div>
@@ -272,6 +285,24 @@ export default function AffiliateBooks({ books, title = "Recommended Books", sub
           <p className="text-sm">No books match the selected filters.</p>
           <button onClick={() => { setAgeFilter("all"); setAudienceFilter("all"); }} className="mt-2 text-xs text-teal-600 hover:underline">Clear filters</button>
         </div>
+      )}
+
+      {/* Load More / pagination */}
+      {hasMore && (
+        <div className="mt-6 flex flex-col items-center gap-2">
+          <button
+            onClick={() => setVisibleCount(c => c + PAGE_SIZE)}
+            className="flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold border-2 transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md active:scale-95"
+            style={{ color: "oklch(0.48 0.12 192)", borderColor: "oklch(0.88 0.04 192)", backgroundColor: "oklch(0.97 0.02 192)" }}
+          >
+            Load More Books
+            <span className="text-xs opacity-60">({filteredAndSorted.length - visibleCount} remaining)</span>
+          </button>
+          <p className="text-xs text-gray-400">Showing {visibleCount} of {filteredAndSorted.length} books</p>
+        </div>
+      )}
+      {!hasMore && filteredAndSorted.length > PAGE_SIZE && (
+        <p className="mt-4 text-xs text-gray-400 text-center">All {filteredAndSorted.length} books shown</p>
       )}
 
       {/* Affiliate disclosure */}

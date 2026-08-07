@@ -152,7 +152,7 @@ export default function Header() {
                 { key: "findHelp", label: "Find Help" },
                 { key: "community", label: "Community" },
                 { key: "resources", label: "Resources" },
-                { key: "futureCare", label: "Future Care Plan" },
+                { key: "futureCare", label: "Plan Ahead" },
                 { key: "about", label: "About" },
               ].map(({ key, label }) => (
                 <button
@@ -584,17 +584,20 @@ export default function Header() {
                       <Heart className="h-5 w-5" style={{ color: "oklch(0.48 0.12 192)" }} />
                     </div>
                     <div>
-                      <h3 className="font-bold text-lg" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>Future Care Plan</h3>
-                      <p className="text-xs text-gray-500">Document your loved one's care needs and build a lasting support plan</p>
+                      <h3 className="font-bold text-lg" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>Plan Ahead</h3>
+                      <p className="text-xs text-gray-500">Plan for today, tomorrow, and beyond — tools for every stage of the journey</p>
                     </div>
                   </div>
-                  <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                     {[
                       { icon: Activity, label: "Readiness Assessment", desc: "20-question assessment to gauge where you stand", href: "/future-care-plan/assessment", color: "oklch(0.48 0.12 192)" },
                       { icon: BookOpen, label: "Build Your Plan", desc: "8-section care plan builder with autosave", href: "/future-care-plan/start", color: "oklch(0.55 0.15 140)" },
                       { icon: Users, label: "Circle of Support", desc: "Manage your care team and support network", href: "/future-care-plan/circle", color: "oklch(0.60 0.15 30)" },
                       { icon: UserCheck, label: "Request a Navigator", desc: "Get matched with a care planning expert", href: "/future-care-plan/navigator", color: "oklch(0.72 0.15 55)" },
                       { icon: Search, label: "Track Your Request", desc: "Check the status of your Navigator request", href: "/future-care-plan/track", color: "oklch(0.55 0.12 30)" },
+                      { icon: Heart, label: "When I'm Gone", desc: "A complete guide for parents planning for their child's care after their passing", href: "/planning-ahead", color: "oklch(0.65 0.15 10)" },
+                      { icon: BookOpen, label: "Letter of Intent", desc: "Write a detailed letter guiding future caregivers about your loved one's needs", href: "/letter-of-intent", color: "oklch(0.55 0.15 260)" },
+                      { icon: Activity, label: "Future Planning Guide", desc: "Long-term planning for housing, guardianship, finances, and independence", href: "/future-planning", color: "oklch(0.55 0.15 140)" },
                     ].map(({ icon: Icon, label, desc, href, color }) => (
                       <Link key={label} href={href} className="group flex gap-3 p-4 rounded-xl hover:bg-gray-50 transition-all duration-200">
                         <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style={{ backgroundColor: `${color}20` }}>
@@ -609,7 +612,7 @@ export default function Header() {
                   </div>
                   <div className="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between">
                     <Link href="/future-care-plan" className="inline-flex items-center gap-2 text-sm font-semibold" style={{ color: "oklch(0.48 0.12 192)" }}>
-                      Learn about Future Care Planning →
+                      Plan Ahead Hub →
                     </Link>
                     <span className="text-xs text-gray-400">Free for all families</span>
                   </div>
@@ -711,7 +714,7 @@ export default function Header() {
               { href: "/future-planning", label: "Future Planning Guide", icon: ClipboardList },
               { href: "/letter-of-intent", label: "Letter of Intent Builder", icon: FileText },
               { href: "/tools/speech-progress-tracker", label: "Speech Progress Tracker", icon: MessageCircle },
-              { href: "/future-care-plan", label: "Future Care Plan", icon: Heart },
+              { href: "/future-care-plan", label: "Plan Ahead", icon: Heart },
               { href: "/future-care-plan/track", label: "Track Navigator Request", icon: Search },
               { href: "/blog", label: "Blog & News", icon: BookOpen },
               { href: "/crisis", label: "Crisis Support", icon: LifeBuoy },
