@@ -1,8 +1,5 @@
-// Parents: Sibling Support Hub Page
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
-import { Home, Heart, BookOpen, DollarSign, Brain, Users, Globe, Baby, Scale, ExternalLink, CheckCircle, ChevronRight } from "lucide-react";
-import GuideActions from "@/components/GuideActions";
-
+import { Home, Baby, BookOpen, Brain, DollarSign, Heart, Users, Scale, Globe, ExternalLink, CheckCircle, ChevronRight } from "lucide-react";
 
 const PARENTS_NAV: HubNavItem[] = [
   { label: "Parents Hub", href: "/parents", icon: Home },
@@ -20,76 +17,93 @@ const HUB_BG = "oklch(0.97 0.02 140)";
 
 export default function ParentsSiblings() {
   return (
-    <HubLayout hubTitle="Sibling Support" hubTagline="Supporting the brothers and sisters of children with disabilities" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Users} navItems={PARENTS_NAV} rootLabel="Parents Hub" rootHref="/parents">
-      <div className="prose prose-gray max-w-none mb-8">
-        <p className="text-gray-700 text-lg leading-relaxed">Siblings of children with disabilities are often called the "forgotten children" — their needs can be overshadowed by the demands of caring for a sibling with a disability. Yet siblings have unique experiences, emotions, and needs that deserve attention. Supporting siblings well benefits the entire family.</p>
-      </div>
+    <HubLayout hubTitle="Sibling Support Guide" hubTagline="Supporting the siblings of children with disabilities — their needs, emotions, and unique role in the family" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Users} navItems={PARENTS_NAV} rootLabel="Parents Hub" rootHref="/parents">
 
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>What Siblings Experience</h2>
-        <div className="grid sm:grid-cols-2 gap-4 mb-4">
-          {[
-            { title: "Complex Emotions", desc: "Siblings often feel a mix of love, pride, resentment, guilt, embarrassment, and grief. All of these emotions are normal and valid." },
-            { title: "Parentification", desc: "Older siblings may take on caregiving roles beyond what's age-appropriate, leading to stress, resentment, and missed developmental experiences." },
-            { title: "Social Challenges", desc: "Siblings may feel embarrassed in public, struggle to explain their sibling's disability to peers, or miss out on activities due to caregiving demands." },
-            { title: "Positive Outcomes", desc: "Research also shows that many siblings develop exceptional empathy, patience, advocacy skills, and a deep appreciation for human diversity." },
-          ].map(e => (
-            <div key={e.title} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-              <h4 className="font-semibold text-gray-900 mb-1">{e.title}</h4>
-              <p className="text-sm text-gray-600">{e.desc}</p>
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Understanding the Sibling Experience</h2>
+        <p className="text-gray-600 mb-5">Siblings of children with disabilities have a unique and often overlooked experience.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Mixed Emotions" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Mixed Emotions</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Siblings often feel a complex mix of love, pride, frustration, resentment, guilt, and grief. All of these feelings are normal and valid. Creating space for siblings to express all of their feelings — without judgment — is essential.</p>
             </div>
-          ))}
+            <div key="The 'Forgotten Child' Experience" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">The 'Forgotten Child' Experience</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">When a sibling with a disability requires significant attention and resources, typically developing siblings can feel overlooked, invisible, or less important. This is one of the most common and painful sibling experiences.</p>
+            </div>
+            <div key="Parentification" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Parentification</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Older siblings may take on caregiving responsibilities beyond their years. While some responsibility is healthy, excessive caregiving can interfere with their own development, friendships, and childhood.</p>
+            </div>
+            <div key="Embarrassment and Social Challenges" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Embarrassment and Social Challenges</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Siblings may feel embarrassed by their sibling's behavior in public, or struggle to explain their family situation to peers. This is especially common in adolescence.</p>
+            </div>
+            <div key="Resilience and Strengths" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Resilience and Strengths</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Research consistently shows that siblings of children with disabilities often develop exceptional empathy, patience, advocacy skills, and perspective. These are real strengths worth acknowledging.</p>
+            </div>
+            <div key="Future Concerns" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Future Concerns</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">As siblings grow older, they often worry about their future role as caregivers. These concerns deserve honest, age-appropriate conversations.</p>
+            </div>
         </div>
       </section>
 
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>How to Support Your Other Children</h2>
-        <div className="space-y-3">
-          {[
-            { title: "Give them dedicated one-on-one time", desc: "Even 15-30 minutes of undivided attention each day makes a significant difference. Let them choose the activity. This time communicates that they matter and are seen." },
-            { title: "Explain the disability honestly and age-appropriately", desc: "Children who understand their sibling's disability are better equipped to cope and advocate. Use simple, honest language. Answer questions truthfully." },
-            { title: "Validate all their feelings", desc: "Don't dismiss or minimize negative feelings. \"It's okay to feel frustrated sometimes\" is more helpful than \"You should be grateful.\"" },
-            { title: "Don't assign excessive caregiving responsibilities", desc: "Siblings can help, but caregiving should not be their primary role. They need to be children first." },
-            { title: "Connect them with Sibshops or sibling support groups", desc: "Sibshops are peer support workshops specifically for siblings of people with disabilities. They provide a safe space to share experiences with others who understand." },
-            { title: "Watch for signs of anxiety or depression", desc: "Siblings are at higher risk for anxiety, depression, and behavioral problems. Take these signs seriously and connect them with professional support if needed." },
-          ].map(s => (
-            <div key={s.title} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-              <h4 className="font-semibold text-gray-900 mb-1">{s.title}</h4>
-              <p className="text-sm text-gray-600">{s.desc}</p>
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Supporting Siblings at Every Age</h2>
+        <p className="text-gray-600 mb-5">Different ages have different needs.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Ages 0-5" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Ages 0-5</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Young children need simple, honest explanations. 'Your brother's brain works differently, so he needs extra help.' Focus on feelings and reassurance. Maintain routines.</p>
             </div>
-          ))}
+            <div key="Ages 6-12" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Ages 6-12</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">School-age children need more detailed explanations and opportunities to ask questions. Connect them with Sibshops or sibling support groups. Help them develop language to explain their family to peers.</p>
+            </div>
+            <div key="Adolescence" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Adolescence</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Teens may pull away from the family or feel intense pressure. Give them space while maintaining connection. Acknowledge their right to their own life and future. Address future caregiving expectations directly.</p>
+            </div>
+            <div key="Adulthood" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Adulthood</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Adult siblings may feel guilt about moving away, starting their own families, or not taking on more caregiving. Have explicit conversations about expectations. Create legal and financial plans that don't burden siblings unfairly.</p>
+            </div>
         </div>
       </section>
 
-      <section className="mb-8">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Sibling Support Resources</h2>
-        <div className="grid sm:grid-cols-2 gap-4">
-          {[
-            { name: "Sibling Support Project", url: "siblingsupport.org", desc: "The premier organization for siblings of people with disabilities. Sibshops program, resources, and community." },
-            { name: "Sibshops", url: "siblingsupport.org/sibshops", desc: "Peer support workshops for school-age siblings of people with disabilities. Find a Sibshop near you." },
-            { name: "SIBO (Siblings of Blind Individuals)", url: "siblingsupport.org", desc: "Specialized support for siblings of people with visual impairments." },
-            { name: "Books for Siblings", url: "siblingsupport.org/resources/books", desc: "Age-appropriate books to help siblings understand and cope with their sibling's disability." },
-          ].map(r => (
-            <div key={r.name} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-              <h4 className="font-semibold text-gray-900 mb-1">{r.name}</h4>
-              <p className="text-xs text-gray-500 mb-1">{r.url}</p>
-              <p className="text-sm text-gray-600">{r.desc}</p>
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Practical Strategies for Parents</h2>
+        <p className="text-gray-600 mb-5">How to support all your children.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="One-on-One Time" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">One-on-One Time</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Schedule regular individual time with each child. Even 20 minutes of undivided attention makes a significant difference.</p>
             </div>
-          ))}
+            <div key="Sibshops" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Sibshops</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Sibshops are peer support workshops specifically for siblings of children with disabilities. Available in many communities and online. Find one at siblingsupport.org.</p>
+            </div>
+            <div key="Family Meetings" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Family Meetings</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Regular family meetings where everyone's voice is heard help siblings feel valued and included in family decisions.</p>
+            </div>
+            <div key="Honest Conversations" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Honest Conversations</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Answer questions honestly and age-appropriately. Children fill in gaps with their imagination — which is often worse than the truth.</p>
+            </div>
+            <div key="Acknowledge Their Feelings" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Acknowledge Their Feelings</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Validate all emotions, including the difficult ones. 'It makes sense that you feel frustrated sometimes' is more helpful than 'you shouldn't feel that way.'</p>
+            </div>
+            <div key="Don't Burden Them with Guilt" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Don't Burden Them with Guilt</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Avoid language that implies siblings should feel grateful or lucky. Don't make them feel responsible for their sibling's happiness or your stress.</p>
+            </div>
         </div>
       </section>
-          <GuideActions
-        guideId="parents-sibling-support"
-        guideTitle="Sibling Support Guide"
-        guideHref="/parents/siblings"
-        hubName="Parents Hub"
-        accentColor="oklch(0.55 0.15 140)"
-    relatedProfessionals={[
-      { label: "Child Therapist (Siblings)", searchQuery: "child therapist sibling disability", description: "Therapists who work with siblings of children with disabilities" },
-      { label: "Sibshops Facilitator", searchQuery: "Sibshops sibling support", description: "Facilitators of Sibshops peer support programs" },
-      { label: "Family Therapist", searchQuery: "family therapist special needs", description: "Family therapists who work with disability families" },
-    ]}
-      />
+
     </HubLayout>
   );
 }

@@ -287,6 +287,17 @@ export default function VeteransPage() {
           </section>
 
           {/* CTA */}
+          {/* Resource Pack CTA */}
+          <div className="rounded-2xl border border-blue-100 bg-blue-50 p-6 mb-8 flex flex-col sm:flex-row items-center gap-4">
+            <div className="flex-1">
+              <h3 className="text-lg font-bold text-gray-900 mb-1" style={{ fontFamily: "'Playfair Display', serif" }}>Veterans Resource Pack</h3>
+              <p className="text-sm text-gray-600">A printable one-page summary of key VA benefits, contacts (Veterans Crisis Line, DAV, VFW), and a 14-item benefits checklist. Take it to your VSO appointment.</p>
+            </div>
+            <Link href="/veterans/resource-pack" className="shrink-0 flex items-center gap-2 px-5 py-3 rounded-xl text-white font-semibold text-sm transition-all hover:-translate-y-0.5 shadow-md" style={{ backgroundColor: "oklch(0.45 0.12 260)" }}>
+              <span>View Resource Pack →</span>
+            </Link>
+          </div>
+
           <section className="rounded-2xl p-10 md:p-14 text-center" style={{ background: "linear-gradient(135deg, oklch(0.45 0.12 260) 0%, oklch(0.35 0.12 260) 100%)" }}>
             <Shield className="h-12 w-12 text-white/80 mx-auto mb-5" />
             <h3 className="text-3xl font-bold text-white mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>

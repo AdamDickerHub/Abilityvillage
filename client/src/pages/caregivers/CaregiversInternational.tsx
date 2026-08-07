@@ -1,92 +1,105 @@
-// Caregivers: International Resources Hub Page
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
-import { Home, Heart, DollarSign, Scale, Users, Globe, BookOpen, Brain, Leaf, ChevronRight } from "lucide-react";
-import GuideActions from "@/components/GuideActions";
-
+import { Home, Heart, Briefcase, Brain, Scale, DollarSign, BookOpen, Globe, Coffee, ExternalLink, CheckCircle, ChevronRight, AlertTriangle, Phone, Users } from "lucide-react";
 
 const CAREGIVERS_NAV: HubNavItem[] = [
   { label: "Caregivers Hub", href: "/caregivers", icon: Home },
-  { label: "Family Caregivers", href: "/caregivers/family", icon: Heart },
-  { label: "Professional Caregivers", href: "/caregivers/professional", icon: Users },
-  { label: "Burnout & Self-Care", href: "/caregivers/burnout", icon: Leaf },
-  { label: "Respite Care", href: "/caregivers/respite", icon: Brain },
+  { label: "Family Caregiver Guide", href: "/caregivers/family", icon: Heart },
+  { label: "Professional Caregivers", href: "/caregivers/professional", icon: Briefcase },
+  { label: "Burnout & Self-Care", href: "/caregivers/burnout", icon: Brain },
+  { label: "Respite Care", href: "/caregivers/respite", icon: Coffee },
   { label: "Legal & Financial", href: "/caregivers/legal-financial", icon: Scale },
   { label: "Paid Caregiver Programs", href: "/caregivers/paid-programs", icon: DollarSign },
-  { label: "End of Life", href: "/caregivers/end-of-life", icon: BookOpen },
+  { label: "End of Life Planning", href: "/caregivers/end-of-life", icon: BookOpen },
   { label: "International Resources", href: "/caregivers/international", icon: Globe },
 ];
-const HUB_COLOR = "oklch(0.55 0.15 200)";
-const HUB_BG = "oklch(0.97 0.02 200)";
+const HUB_COLOR = "oklch(0.48 0.12 192)";
+const HUB_BG = "oklch(0.97 0.02 192)";
 
 export default function CaregiversInternational() {
   return (
-    <HubLayout hubTitle="International Caregiver Resources" hubTagline="UK, Canada, Australia, New Zealand, Costa Rica, and Israel caregiver support systems" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Globe} navItems={CAREGIVERS_NAV} rootLabel="Caregivers Hub" rootHref="/caregivers">
-      <div className="prose prose-gray max-w-none mb-8">
-        <p className="text-gray-700 text-lg leading-relaxed">Caregivers around the world provide essential support to family members with disabilities, chronic illness, and age-related conditions. This guide covers the caregiver support systems in the UK, Canada, Australia, New Zealand, Costa Rica, and Israel — including financial support, respite care, and key organizations.</p>
-      </div>
+    <HubLayout hubTitle="International Caregiver Resources" hubTagline="Caregiver support systems in Canada, UK, Australia, and around the world" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Globe} navItems={CAREGIVERS_NAV} rootLabel="Caregivers Hub" rootHref="/caregivers">
 
-      {[
-        {
-          flag: "🇬🇧", country: "United Kingdom", sections: [
-            { title: "Financial Support", items: ["Carer's Allowance — £81.90/week for carers who provide 35+ hours/week of care to someone receiving certain disability benefits", "Carer's Credit — National Insurance credits for carers who don't qualify for Carer's Allowance", "Council Tax reduction for carers in some circumstances", "Universal Credit carer element for carers on low income"] },
-            { title: "Carer's Assessment", items: ["All carers have the right to a free Carer's Assessment from their local council", "Assessment identifies your needs as a carer and what support is available", "Can result in respite care, counseling, support groups, and other services", "Contact your local council to request an assessment"] },
-            { title: "Key Organizations", items: ["Carers UK: carersuk.org — 0808 808 7777 (helpline)", "Carers Trust: carers.org — support and services for carers", "Age UK: ageuk.org.uk — support for older carers and those caring for older people", "Contact: contact.org.uk — for carers of disabled children"] },
-          ]
-        },
-        {
-          flag: "🇨🇦", country: "Canada", sections: [
-            { title: "Financial Support", items: ["Canada Caregiver Credit — non-refundable tax credit for caregivers", "Employment Insurance Compassionate Care Benefit — up to 26 weeks of EI benefits for caregivers", "Family Caregiver Benefit for Adults — up to 15 weeks of EI benefits", "Provincial caregiver support programs vary by province"] },
-            { title: "Respite & Support", items: ["First Link Caregiver Education Program (Alzheimer Society)", "Caregiver support groups through provincial health authorities", "Home care services through provincial health systems", "Respite care through provincial programs and nonprofits"] },
-            { title: "Key Organizations", items: ["Canadian Caregiver Coalition: ccc-ccan.ca", "Alzheimer Society of Canada: alzheimer.ca — 1-800-616-8816", "Caregiver Exchange: caregiverexchange.ca", "Carers Canada: carerscanada.ca"] },
-          ]
-        },
-        {
-          flag: "🇦🇺", country: "Australia", sections: [
-            { title: "Financial Support", items: ["Carer Payment — income support for carers who provide constant care", "Carer Allowance — supplement for carers providing daily care", "Carer Supplement — annual payment for eligible carers", "Carer Adjustment Payment — one-time payment for carers of children with a new disability"] },
-            { title: "Respite & Support", items: ["Carer Gateway: carergateway.gov.au — 1800 422 737 (free national service)", "NDIS provides respite care (Short Term Accommodation) for eligible individuals", "Commonwealth Home Support Programme (CHSP) — respite for older Australians", "Carer support groups through state and territory carer organizations"] },
-            { title: "Key Organizations", items: ["Carers Australia: carersaustralia.com.au", "Carer Gateway: carergateway.gov.au — 1800 422 737", "Alzheimer's Australia: dementia.org.au", "Carers NSW, VIC, QLD, WA, SA, TAS, ACT, NT — state-based carer organizations"] },
-          ]
-        },
-        {
-          flag: "🇨🇷", country: "Costa Rica & Central America", sections: [
-            { title: "Costa Rica", items: ["CCSS (Caja Costarricense de Seguro Social) — universal health coverage includes home care services", "CONAPDIS provides support for families of people with disabilities", "PANI (Patronato Nacional de la Infancia) — support for families with children with disabilities", "Red Cross Costa Rica: cruzroja.or.cr — home care and caregiver support"] },
-            { title: "Other Central American Countries", items: ["Guatemala: Cruz Roja Guatemalteca — home care services", "Honduras: Cruz Roja Hondureña — caregiver support", "El Salvador: Cruz Roja Salvadoreña — community health programs", "Nicaragua: Cruz Roja Nicaragüense — home care services"] },
-          ]
-        },
-        {
-          flag: "🇮🇱", country: "Israel", sections: [
-            { title: "Financial Support", items: ["National Insurance Institute (Bituach Leumi) long-term care benefit — monthly allowance for people who need help with daily activities", "Family members can be paid as caregivers through the long-term care benefit", "Tax credits for caregivers", "Sick leave for caregivers of seriously ill family members"] },
-            { title: "Key Organizations", items: ["ESHEL — Association for Planning and Development of Services for the Elderly: eshel.org.il", "Akim Israel: akim.org.il — support for families of people with intellectual disabilities", "ALUT: alut.org.il — autism support for families", "Beit Issie Shapiro: beitissie.org.il — comprehensive disability services"] },
-          ]
-        },
-      ].map(country => (
-        <section key={country.country} className="mb-10">
-          <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
-            {country.flag} {country.country}
-          </h2>
-          <div className="grid sm:grid-cols-2 gap-4">
-            {country.sections.map(section => (
-              <div key={section.title} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-                <h4 className="font-semibold text-gray-900 mb-2">{section.title}</h4>
-                <ul className="space-y-1">{section.items.map(i => <li key={i} className="text-xs text-gray-600 flex items-start gap-1.5"><ChevronRight className="h-3 w-3 shrink-0 mt-0.5" style={{ color: HUB_COLOR }} />{i}</li>)}</ul>
-              </div>
-            ))}
-          </div>
-        </section>
-      ))}
-          <GuideActions
-        guideId="caregivers-international-resources"
-        guideTitle="International Caregiver Resources"
-        guideHref="/caregivers/international"
-        hubName="Caregivers Hub"
-        accentColor="oklch(0.55 0.15 200)"
-    relatedProfessionals={[
-      { label: "Home Care Agency", searchQuery: "home care agency", description: "Agencies that provide professional in-home care" },
-      { label: "Social Worker (Caregiver Support)", searchQuery: "social worker caregiver support", description: "Social workers who support family caregivers" },
-      { label: "Geriatric Care Manager", searchQuery: "geriatric care manager", description: "Managers who coordinate care for older adults" },
-    ]}
-      />
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>🇨🇦 Canada</h2>
+        <p className="text-gray-600 mb-5">Resources for Canadian caregivers.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Caregiver Recognition Act" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Caregiver Recognition Act</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Several provinces have enacted Caregiver Recognition Acts that acknowledge the vital role of family caregivers and commit governments to supporting them.</p>
+            </div>
+            <div key="Employment Insurance (EI) Caregiving Benefits" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Employment Insurance (EI) Caregiving Benefits</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Canada's EI program provides up to 35 weeks of benefits for people who leave work to provide care for a critically ill or injured family member. Apply through Service Canada.</p>
+            </div>
+            <div key="Family Caregiver Tax Credit" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Family Caregiver Tax Credit</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">A non-refundable tax credit for Canadians who support a dependent with a physical or mental impairment. Apply through the CRA.</p>
+            </div>
+            <div key="Provincial Caregiver Support Programs" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Provincial Caregiver Support Programs</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Each province has its own caregiver support programs. Contact your provincial government's health and social services department for local programs.</p>
+            </div>
+            <div key="Caregiver Exchange Network" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Caregiver Exchange Network</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">caregiverexchange.ca — Canadian resource for family caregivers providing information, tools, and peer support.</p>
+            </div>
+        </div>
+      </section>
+
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>🇬🇧 United Kingdom</h2>
+        <p className="text-gray-600 mb-5">Resources for UK caregivers.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Carer's Allowance" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Carer's Allowance</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Weekly benefit of £81.90 (2024) for people who care for someone with a disability for at least 35 hours per week. Apply through the DWP.</p>
+            </div>
+            <div key="Carer's Assessment" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Carer's Assessment</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Local authorities must offer carers a Carer's Assessment to identify their needs and what support they need. This can lead to funded support services.</p>
+            </div>
+            <div key="Carers UK" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Carers UK</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">carersuk.org — The leading charity for carers in the UK. Provides information, advice, and campaigning for carer rights.</p>
+            </div>
+            <div key="NHS Carer Support" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">NHS Carer Support</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">The NHS has a responsibility to identify and support carers. Ask your GP to be recorded as a carer — this can unlock additional support.</p>
+            </div>
+            <div key="Carer's Credit" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Carer's Credit</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">National Insurance credit for carers who aren't working or earning enough to pay NI contributions. Protects your State Pension entitlement.</p>
+            </div>
+        </div>
+      </section>
+
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>🇦🇺 Australia</h2>
+        <p className="text-gray-600 mb-5">Resources for Australian caregivers.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Carer Payment" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Carer Payment</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Income support payment for people who provide constant care to someone with a disability or medical condition. Apply through Centrelink.</p>
+            </div>
+            <div key="Carer Allowance" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Carer Allowance</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Supplementary payment for people who provide daily care and attention to someone with a disability or medical condition. Apply through Centrelink.</p>
+            </div>
+            <div key="Carer Gateway" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Carer Gateway</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">carergateway.gov.au — Australia's national service for carers. Provides practical information, resources, and connections to local support services.</p>
+            </div>
+            <div key="NDIS Carer Support" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">NDIS Carer Support</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">The NDIS includes supports for carers, including respite care (Short Term Accommodation), carer training, and peer support programs.</p>
+            </div>
+            <div key="Carers Australia" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Carers Australia</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">carersaustralia.com.au — National peak body representing carers. Provides advocacy, information, and connections to state/territory carer organizations.</p>
+            </div>
+        </div>
+      </section>
+
     </HubLayout>
   );
 }
-

@@ -1,8 +1,5 @@
-// Parents: Single Parents Hub Page
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
-import { Home, Heart, BookOpen, DollarSign, Brain, Users, Globe, Baby, Scale, ExternalLink, CheckCircle, ChevronRight } from "lucide-react";
-import GuideActions from "@/components/GuideActions";
-
+import { Home, Baby, BookOpen, Brain, DollarSign, Heart, Users, Scale, Globe, ExternalLink, CheckCircle, ChevronRight } from "lucide-react";
 
 const PARENTS_NAV: HubNavItem[] = [
   { label: "Parents Hub", href: "/parents", icon: Home },
@@ -20,80 +17,101 @@ const HUB_BG = "oklch(0.97 0.02 140)";
 
 export default function ParentsSingleParents() {
   return (
-    <HubLayout hubTitle="Single Parents" hubTagline="Resources, respite, legal rights, financial support, and community for single parents of children with disabilities" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Scale} navItems={PARENTS_NAV} rootLabel="Parents Hub" rootHref="/parents">
-      <div className="rounded-2xl border border-teal-100 bg-teal-50 p-5 mb-8">
-        <p className="text-teal-800 text-sm leading-relaxed"><strong>You are doing one of the hardest jobs in the world — and you're doing it alone.</strong> Single parents of children with disabilities face extraordinary challenges, but there are resources specifically designed to help. You don't have to do this alone.</p>
-      </div>
+    <HubLayout hubTitle="Single Parent Resources" hubTagline="Navigating disability parenting alone — benefits, support networks, respite care, and practical strategies" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Scale} navItems={PARENTS_NAV} rootLabel="Parents Hub" rootHref="/parents">
 
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Financial Resources for Single Parents</h2>
-        <div className="space-y-3 mb-4">
-          {[
-            { name: "Child Support", desc: "If your child has another parent, child support is a legal right. Contact your state's child support enforcement agency for help establishing and collecting child support. Disability-related expenses can be factored into support calculations." },
-            { name: "Head of Household Tax Status", desc: "Single parents who pay more than half the cost of maintaining a home for a qualifying child can file as Head of Household, which provides a higher standard deduction and lower tax rates." },
-            { name: "Child and Dependent Care Credit", desc: "Single parents who pay for childcare while working can claim this credit. For a child with disabilities, there is no age limit." },
-            { name: "SNAP (Food Stamps)", desc: "Single-parent families with low income may qualify for SNAP food assistance. Apply through your state's social services agency." },
-            { name: "TANF (Temporary Assistance for Needy Families)", desc: "Cash assistance for low-income families with children. Contact your state's social services agency." },
-            { name: "Medicaid and CHIP", desc: "Low-income single parents and their children may qualify for Medicaid or CHIP health coverage. Apply through your state's Medicaid agency or Healthcare.gov." },
-          ].map(r => (
-            <div key={r.name} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-              <h4 className="font-semibold text-gray-900 mb-1">{r.name}</h4>
-              <p className="text-sm text-gray-600">{r.desc}</p>
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Financial Support for Single Parents</h2>
+        <p className="text-gray-600 mb-5">Single parents often qualify for additional benefits.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="SSI for Your Child" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">SSI for Your Child</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">If your child has a disability and your family income is limited, your child may qualify for SSI. As a single parent, your income is the only income counted — which may make it easier to qualify.</p>
             </div>
-          ))}
+            <div key="Medicaid and CHIP" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Medicaid and CHIP</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Single-parent households often qualify for Medicaid or CHIP for their child. Apply through your state's Medicaid office or healthcare.gov.</p>
+            </div>
+            <div key="SNAP and WIC" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">SNAP and WIC</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Food assistance programs that can significantly reduce food costs. Apply through your state's social services office.</p>
+            </div>
+            <div key="Child Support" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Child Support</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">If you receive child support, it may affect SSI eligibility. Consult with a benefits counselor to understand the interaction.</p>
+            </div>
+            <div key="Head Start / Early Head Start" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Head Start / Early Head Start</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Free early childhood education and care for income-eligible families. Includes children with disabilities. Contact your local Head Start program.</p>
+            </div>
+            <div key="Childcare Subsidies" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Childcare Subsidies</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Many states provide childcare subsidies for low-income families. Some have special provisions for children with disabilities. Contact your state's childcare agency.</p>
+            </div>
         </div>
       </section>
 
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Respite Care for Single Parents</h2>
-        <p className="text-gray-700 mb-4">Respite care is especially critical for single parents who have no built-in backup. Without breaks, burnout is inevitable. Here's how to find respite:</p>
-        <div className="grid sm:grid-cols-2 gap-4">
-          {[
-            { name: "Medicaid HCBS Waiver Respite", desc: "If your child qualifies for a Medicaid waiver, respite care is often a covered service. Apply for the waiver as early as possible — waiting lists can be years long." },
-            { name: "ARCH National Respite Network", url: "archrespite.org", desc: "Connects families to respite resources in their area. Includes a respite locator tool." },
-            { name: "Lifespan Respite Programs", desc: "Many states have Lifespan Respite programs that fund respite care for families who don't qualify for Medicaid waivers. Contact your state's respite coalition." },
-            { name: "Faith Community Respite", desc: "Many churches, synagogues, and mosques offer respite care programs. Ask your local faith community." },
-            { name: "Volunteer Respite", desc: "Organizations like Volunteers of America and local disability organizations sometimes provide volunteer respite care." },
-            { name: "Reciprocal Respite", desc: "Connect with other special needs parents and take turns providing respite for each other. Parent support groups are a good place to find reciprocal respite partners." },
-          ].map(r => (
-            <div key={r.name} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-              <h4 className="font-semibold text-gray-900 mb-1 text-sm">{r.name}</h4>
-              {r.url && <p className="text-xs text-gray-500 mb-1">{r.url}</p>}
-              <p className="text-xs text-gray-600">{r.desc}</p>
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Building Your Support Network</h2>
+        <p className="text-gray-600 mb-5">Single parents need a village.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Family and Friends" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Family and Friends</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Be specific about what you need. 'Can you watch the kids for 3 hours on Saturday so I can sleep?' is more effective than 'I could use some help.'</p>
             </div>
-          ))}
+            <div key="Parent Support Groups" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Parent Support Groups</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Connecting with other parents — especially other single parents of children with disabilities — provides practical advice and emotional support.</p>
+            </div>
+            <div key="Faith Communities" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Faith Communities</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Many faith communities provide practical support including childcare, meals, and transportation. Even if you're not religious, some communities welcome all families.</p>
+            </div>
+            <div key="Respite Care Programs" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Respite Care Programs</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Many states have respite care programs specifically for single parents or families in crisis. Ask your case manager or contact your state's DD agency.</p>
+            </div>
+            <div key="Online Communities" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Online Communities</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Online support groups are available 24/7 — important for parents who can't easily leave home for in-person meetings.</p>
+            </div>
+            <div key="Disability-Specific Organizations" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Disability-Specific Organizations</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Many diagnosis-specific organizations (Autism Society, United Cerebral Palsy, etc.) have local chapters that provide support and resources.</p>
+            </div>
         </div>
       </section>
 
-      <section className="mb-8">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Legal Protections and Planning</h2>
-        <div className="space-y-3">
-          {[
-            { title: "Guardianship Planning", desc: "As a single parent, it's critical to designate a guardian for your child in your will — someone who understands your child's disability and is prepared to care for them if something happens to you." },
-            { title: "Letter of Intent", desc: "A non-legal document that describes your child's needs, preferences, routines, and care requirements. Essential for any future caregiver or guardian." },
-            { title: "Special Needs Trust", desc: "A legal trust that holds assets for your child without affecting their SSI and Medicaid eligibility. Consult a special needs attorney to set one up." },
-            { title: "ABLE Account", desc: "Tax-advantaged savings account for your child's disability-related expenses. Can be used alongside SSI without affecting eligibility." },
-          ].map(l => (
-            <div key={l.title} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-              <h4 className="font-semibold text-gray-900 mb-1">{l.title}</h4>
-              <p className="text-sm text-gray-600">{l.desc}</p>
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Practical Strategies</h2>
+        <p className="text-gray-600 mb-5">Making it work day to day.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Build Systems" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Build Systems</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Create routines and systems that reduce decision fatigue. Meal planning, medication schedules, and consistent routines reduce the cognitive load of single parenting.</p>
             </div>
-          ))}
+            <div key="Prioritize Ruthlessly" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Prioritize Ruthlessly</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">You cannot do everything. Identify the 3-5 things that matter most for your child's wellbeing and focus your energy there. Let the rest go.</p>
+            </div>
+            <div key="Use Technology" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Use Technology</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Telehealth appointments, online IEP meetings, and digital communication with providers can save significant time and transportation costs.</p>
+            </div>
+            <div key="Know Your Legal Rights" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Know Your Legal Rights</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">As a single parent, you have full rights to participate in IEP meetings, access records, and make educational decisions for your child.</p>
+            </div>
+            <div key="Plan for Emergencies" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Plan for Emergencies</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Have a plan for who will care for your child if you are ill or unavailable. Identify at least 2-3 backup caregivers who understand your child's needs.</p>
+            </div>
+            <div key="Take Care of Yourself" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Take Care of Yourself</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">You are the only parent your child has. Your health and wellbeing are not optional — they are essential to your child's wellbeing.</p>
+            </div>
         </div>
       </section>
-          <GuideActions
-        guideId="parents-single-parents"
-        guideTitle="Single Parents Guide"
-        guideHref="/parents/single-parents"
-        hubName="Parents Hub"
-        accentColor="oklch(0.55 0.15 140)"
-    relatedProfessionals={[
-      { label: "Social Worker (Family Support)", searchQuery: "social worker family support single parent", description: "Social workers who help single parents access resources" },
-      { label: "Respite Care Provider", searchQuery: "respite care provider children", description: "Providers offering relief care for single parents" },
-      { label: "Special Needs Attorney", searchQuery: "special needs attorney guardianship", description: "Attorneys who help with guardianship planning" },
-      { label: "Benefits Counselor", searchQuery: "benefits counselor SSI Medicaid", description: "Counselors who help single parents access financial benefits" },
-    ]}
-      />
+
     </HubLayout>
   );
 }

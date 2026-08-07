@@ -1,8 +1,5 @@
-// Parents: International Resources Hub Page
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
-import { Home, Heart, BookOpen, DollarSign, Brain, Users, Globe, Baby, Scale, ChevronRight } from "lucide-react";
-import GuideActions from "@/components/GuideActions";
-
+import { Home, Baby, BookOpen, Brain, DollarSign, Heart, Users, Scale, Globe, ExternalLink, CheckCircle, ChevronRight } from "lucide-react";
 
 const PARENTS_NAV: HubNavItem[] = [
   { label: "Parents Hub", href: "/parents", icon: Home },
@@ -20,73 +17,89 @@ const HUB_BG = "oklch(0.97 0.02 140)";
 
 export default function ParentsInternational() {
   return (
-    <HubLayout hubTitle="International Parent Resources" hubTagline="UK, Canada, Australia, Costa Rica, Israel, and global resources for parents of children with disabilities" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Globe} navItems={PARENTS_NAV} rootLabel="Parents Hub" rootHref="/parents">
-      <div className="prose prose-gray max-w-none mb-8">
-        <p className="text-gray-700 text-lg leading-relaxed">Parents of children with disabilities around the world share the same love, challenges, and determination. This guide covers the key support systems, financial programs, and organizations available to parents in the UK, Canada, Australia, Costa Rica, Israel, and beyond.</p>
-      </div>
+    <HubLayout hubTitle="International Resources for Parents" hubTagline="Support systems for parents of children with disabilities in Canada, UK, Australia, and around the world" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Globe} navItems={PARENTS_NAV} rootLabel="Parents Hub" rootHref="/parents">
 
-      {[
-        {
-          flag: "🇬🇧", country: "United Kingdom", sections: [
-            { title: "Education Rights", items: ["Education, Health and Care (EHC) Plan — equivalent to IEP. Request from your local authority.", "SEND (Special Educational Needs and Disabilities) Code of Practice governs children's rights", "Local Offer — each local authority must publish available services for children with SEND", "IPSEA (Independent Provider of Special Education Advice): ipsea.org.uk — free legal advice"] },
-            { title: "Financial Support", items: ["Disability Living Allowance (DLA) for children — up to £172.75/week for care and mobility", "Carer's Allowance — £81.90/week for parents who provide 35+ hours/week of care", "Child Benefit — universal payment for all children", "Council Tax reduction for households with disabled children"] },
-            { title: "Key Organizations", items: ["Contact (formerly Contact a Family): contact.org.uk — support for families of disabled children", "Mencap: mencap.org.uk — learning disability support", "National Autistic Society: autism.org.uk", "Cerebra: cerebra.org.uk — brain conditions in children"] },
-          ]
-        },
-        {
-          flag: "🇨🇦", country: "Canada", sections: [
-            { title: "Education Rights", items: ["Special education is a provincial responsibility — each province has its own legislation", "Individual Education Plan (IEP) available in all provinces", "Ontario: Education Act requires IEP for students with exceptionalities", "BC: Individual Education Plan (IEP) under School Act", "Alberta: Program Planning for Students with Special Needs"] },
-            { title: "Financial Support", items: ["Canada Child Benefit (CCB) — monthly payment for all families with children", "Child Disability Benefit (CDB) — additional monthly payment for children with severe disabilities", "Disability Tax Credit (DTC) — reduces income tax for families of children with disabilities", "Registered Disability Savings Plan (RDSP) — long-term savings plan for people with disabilities"] },
-            { title: "Key Organizations", items: ["Autism Canada: autismcanada.org", "Down Syndrome Canada: dscanada.org", "Canadian Association for Community Living: cacl.ca", "Inclusion Canada: inclusioncanada.ca"] },
-          ]
-        },
-        {
-          flag: "🇦🇺", country: "Australia", sections: [
-            { title: "NDIS (National Disability Insurance Scheme)", items: ["NDIS provides funding for supports and services for Australians with permanent and significant disability", "Children can access NDIS from birth if they have a permanent disability", "NDIS funds therapy, equipment, support workers, and more", "Apply at ndis.gov.au or call 1800 800 110"] },
-            { title: "Education Rights", items: ["Disability Standards for Education 2005 — schools must make reasonable adjustments", "Individual Learning Plan (ILP) or Individual Education Plan (IEP) available in all states", "Early childhood early intervention (ECEI) for children under 7 through NDIS"] },
-            { title: "Key Organizations", items: ["Raising Children Network: raisingchildren.net.au — evidence-based parenting resources", "Autism Spectrum Australia (Aspect): autismspectrum.org.au", "Down Syndrome Australia: downsyndrome.org.au", "Cerebral Palsy Alliance: cerebralpalsy.org.au"] },
-          ]
-        },
-        {
-          flag: "🇨🇷", country: "Costa Rica & Central America", sections: [
-            { title: "Costa Rica", items: ["CONAPDIS (Consejo Nacional de Personas con Discapacidad): conapdis.go.cr — national disability council", "Law 7600 — equal opportunities for persons with disabilities", "CNREE provides vocational rehabilitation and support services", "Caja Costarricense de Seguro Social (CCSS) covers medical care for all residents"] },
-            { title: "Other Central American Countries", items: ["Guatemala: CONADI (Consejo Nacional para la Atención de las Personas con Discapacidad)", "Honduras: CODEL (Consejo Nacional de Discapacidad)", "El Salvador: CONAIPD (Consejo Nacional de Atención Integral a la Persona con Discapacidad)", "Nicaragua: CONARE (Consejo Nacional de Rehabilitación)"] },
-          ]
-        },
-        {
-          flag: "🇮🇱", country: "Israel", sections: [
-            { title: "Education Rights", items: ["Special Education Law (1988) — right to special education for children with disabilities", "Individual Education Program (תכנית חינוכית יחידנית) available for all eligible children", "Integration in regular schools with support is the preferred approach", "Ministry of Education special education department: education.gov.il"] },
-            { title: "Financial Support & Services", items: ["National Insurance Institute (Bituach Leumi) disability benefits for children", "Akim Israel: akim.org.il — support for people with intellectual disabilities and their families", "ALUT: alut.org.il — autism support organization", "Beit Issie Shapiro: beitissie.org.il — comprehensive disability services"] },
-          ]
-        },
-      ].map(country => (
-        <section key={country.country} className="mb-10">
-          <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
-            {country.flag} {country.country}
-          </h2>
-          <div className="grid sm:grid-cols-2 gap-4">
-            {country.sections.map(section => (
-              <div key={section.title} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-                <h4 className="font-semibold text-gray-900 mb-2">{section.title}</h4>
-                <ul className="space-y-1">{section.items.map(i => <li key={i} className="text-xs text-gray-600 flex items-start gap-1.5"><ChevronRight className="h-3 w-3 shrink-0 mt-0.5" style={{ color: HUB_COLOR }} />{i}</li>)}</ul>
-              </div>
-            ))}
-          </div>
-        </section>
-      ))}
-          <GuideActions
-        guideId="parents-international-resources"
-        guideTitle="International Parent Resources"
-        guideHref="/parents/international"
-        hubName="Parents Hub"
-        accentColor="oklch(0.55 0.15 140)"
-    relatedProfessionals={[
-      { label: "Developmental Pediatrician", searchQuery: "developmental pediatrician", description: "Pediatricians specializing in developmental disabilities" },
-      { label: "Special Education Advocate", searchQuery: "special education advocate", description: "Advocates who help parents navigate education systems" },
-      { label: "International Disability Consultant", searchQuery: "disability consultant international", description: "Consultants who navigate international disability systems" },
-    ]}
-      />
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>🇨🇦 Canada</h2>
+        <p className="text-gray-600 mb-5">Resources for Canadian families.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Disability Tax Credit (DTC)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Disability Tax Credit (DTC)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">A non-refundable tax credit that reduces the amount of income tax you may have to pay. Can be transferred to a supporting family member. Apply through the CRA.</p>
+            </div>
+            <div key="Canada Child Benefit (CCB) — Disability Supplement" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Canada Child Benefit (CCB) — Disability Supplement</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Additional monthly payments for families caring for children with disabilities who qualify for the DTC.</p>
+            </div>
+            <div key="Registered Disability Savings Plan (RDSP)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Registered Disability Savings Plan (RDSP)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Long-term savings plan for people with disabilities. Government provides matching grants and bonds. Similar to an ABLE account in the US.</p>
+            </div>
+            <div key="Provincial Disability Support Programs" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Provincial Disability Support Programs</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Each province has its own disability support programs. Contact your provincial government for details on programs in your area.</p>
+            </div>
+            <div key="Autism Funding (BC, Alberta, Ontario)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Autism Funding (BC, Alberta, Ontario)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Several provinces provide direct funding for autism services. BC provides up to $22,000/year for children under 6 and $6,000/year for older children.</p>
+            </div>
+        </div>
+      </section>
+
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>🇬🇧 United Kingdom</h2>
+        <p className="text-gray-600 mb-5">Resources for UK families.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Education, Health and Care (EHC) Plan" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Education, Health and Care (EHC) Plan</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">The UK equivalent of an IEP. Covers children and young people ages 0-25 with special educational needs and disabilities (SEND). Request an EHC needs assessment from your local authority.</p>
+            </div>
+            <div key="Disability Living Allowance (DLA) for Children" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Disability Living Allowance (DLA) for Children</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Tax-free benefit for children under 16 who need more care or supervision than a child of the same age without a disability. Apply through the DWP.</p>
+            </div>
+            <div key="Carer's Allowance" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Carer's Allowance</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Weekly benefit for people who care for someone with a disability for at least 35 hours per week. Currently £81.90/week (2024).</p>
+            </div>
+            <div key="Short Breaks (Respite Care)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Short Breaks (Respite Care)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Local authorities must provide short breaks for disabled children and their families. Contact your local authority's children's services.</p>
+            </div>
+            <div key="Contact — For Families with Disabled Children" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Contact — For Families with Disabled Children</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">UK charity providing information, advice, and support for families with disabled children. helpline.contact.org.uk</p>
+            </div>
+        </div>
+      </section>
+
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>🇦🇺 Australia</h2>
+        <p className="text-gray-600 mb-5">Resources for Australian families.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="National Disability Insurance Scheme (NDIS)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">National Disability Insurance Scheme (NDIS)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Australia's flagship disability support program. Provides individualized funding for supports and services. Children under 7 access early intervention supports through the NDIS Early Childhood approach.</p>
+            </div>
+            <div key="Carer Payment and Carer Allowance" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Carer Payment and Carer Allowance</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Financial support for people who provide constant care to someone with a disability. Contact Centrelink for eligibility and application.</p>
+            </div>
+            <div key="Carer Gateway" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Carer Gateway</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">National service providing practical information, resources, and support services for carers. carergateway.gov.au</p>
+            </div>
+            <div key="State Disability Services" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">State Disability Services</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Each state and territory has its own disability services that complement the NDIS. Contact your state's disability services department.</p>
+            </div>
+            <div key="Raising Children Network" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Raising Children Network</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Australia's trusted parenting website with extensive resources for parents of children with disabilities. raisingchildren.net.au</p>
+            </div>
+        </div>
+      </section>
+
     </HubLayout>
   );
 }
-

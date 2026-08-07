@@ -1,101 +1,97 @@
-// Caregivers: Paid Caregiver Programs Hub Page
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
-import { Home, Heart, DollarSign, Scale, Users, Globe, BookOpen, Brain, Leaf, ExternalLink, CheckCircle, ChevronRight } from "lucide-react";
-import GuideActions from "@/components/GuideActions";
-
+import { Home, Heart, Briefcase, Brain, Scale, DollarSign, BookOpen, Globe, Coffee, ExternalLink, CheckCircle, ChevronRight, AlertTriangle, Phone, Users } from "lucide-react";
 
 const CAREGIVERS_NAV: HubNavItem[] = [
   { label: "Caregivers Hub", href: "/caregivers", icon: Home },
-  { label: "Family Caregivers", href: "/caregivers/family", icon: Heart },
-  { label: "Professional Caregivers", href: "/caregivers/professional", icon: Users },
-  { label: "Burnout & Self-Care", href: "/caregivers/burnout", icon: Leaf },
-  { label: "Respite Care", href: "/caregivers/respite", icon: Brain },
+  { label: "Family Caregiver Guide", href: "/caregivers/family", icon: Heart },
+  { label: "Professional Caregivers", href: "/caregivers/professional", icon: Briefcase },
+  { label: "Burnout & Self-Care", href: "/caregivers/burnout", icon: Brain },
+  { label: "Respite Care", href: "/caregivers/respite", icon: Coffee },
   { label: "Legal & Financial", href: "/caregivers/legal-financial", icon: Scale },
   { label: "Paid Caregiver Programs", href: "/caregivers/paid-programs", icon: DollarSign },
-  { label: "End of Life", href: "/caregivers/end-of-life", icon: BookOpen },
+  { label: "End of Life Planning", href: "/caregivers/end-of-life", icon: BookOpen },
   { label: "International Resources", href: "/caregivers/international", icon: Globe },
 ];
-const HUB_COLOR = "oklch(0.55 0.15 200)";
-const HUB_BG = "oklch(0.97 0.02 200)";
+const HUB_COLOR = "oklch(0.48 0.12 192)";
+const HUB_BG = "oklch(0.97 0.02 192)";
 
 export default function CaregiversPaidPrograms() {
   return (
-    <HubLayout hubTitle="Getting Paid to Be a Caregiver" hubTagline="Medicaid waivers, CDPAP, paid family caregiver programs, and state-specific options" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={DollarSign} navItems={CAREGIVERS_NAV} rootLabel="Caregivers Hub" rootHref="/caregivers">
-      <div className="prose prose-gray max-w-none mb-8">
-        <p className="text-gray-700 text-lg leading-relaxed">Many family caregivers don't know that they can be paid for the care they provide. Multiple programs allow family members — including spouses, adult children, and other relatives — to be compensated for caregiving. This guide covers every major program and how to access it.</p>
-      </div>
+    <HubLayout hubTitle="Paid Caregiver Programs" hubTagline="How family members can get paid for caregiving through Medicaid, VA, and state programs" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={DollarSign} navItems={CAREGIVERS_NAV} rootLabel="Caregivers Hub" rootHref="/caregivers">
 
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Medicaid Self-Directed Programs</h2>
-        <p className="text-gray-700 mb-4">Most states have Medicaid programs that allow people with disabilities to direct their own care — including hiring family members as paid caregivers. These programs go by different names in different states.</p>
-        <div className="space-y-3 mb-4">
-          {[
-            { name: "Consumer Directed Personal Assistance Program (CDPAP) — New York", desc: "One of the most generous programs in the country. Allows Medicaid recipients to hire, train, and supervise their own personal assistants — including family members (except spouses). Pays $20-25/hour in most areas." },
-            { name: "IHSS (In-Home Supportive Services) — California", desc: "Allows family members to be paid to provide personal care, domestic services, and paramedical services to eligible Medicaid recipients. Pay rates vary by county." },
-            { name: "Community First Choice (CFC)", desc: "Federal Medicaid option that allows states to pay family caregivers. Available in multiple states. Check your state's Medicaid agency." },
-            { name: "Home and Community-Based Services (HCBS) Waivers", desc: "Most states have HCBS waivers that include a self-direction option allowing family members to be paid. The specific rules vary by state and waiver." },
-          ].map(p => (
-            <div key={p.name} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-              <h4 className="font-semibold text-gray-900 mb-1">{p.name}</h4>
-              <p className="text-sm text-gray-600">{p.desc}</p>
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Medicaid Self-Direction Programs</h2>
+        <p className="text-gray-600 mb-5">The most common way family members get paid for caregiving.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="What is Self-Direction?" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">What is Self-Direction?</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Self-directed Medicaid programs allow people with disabilities to manage their own care, including hiring and paying their own caregivers — including family members. Available in most states through Medicaid HCBS waivers.</p>
             </div>
-          ))}
+            <div key="Consumer-Directed Personal Assistance (CDPA)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Consumer-Directed Personal Assistance (CDPA)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">A specific type of self-direction program that allows people with disabilities to hire family members (except spouses in most states) as paid personal care aides. The family member receives an hourly wage funded by Medicaid.</p>
+            </div>
+            <div key="How to Access Self-Direction" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">How to Access Self-Direction</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Contact your state's Medicaid office or DD agency and ask about self-directed services. You'll need to complete an assessment, develop a care plan, and enroll in the self-direction program. A fiscal intermediary handles payroll.</p>
+            </div>
+            <div key="Fiscal Intermediaries" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Fiscal Intermediaries</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Fiscal intermediaries are organizations that handle the administrative tasks of self-direction — payroll, taxes, and compliance. They work on behalf of the person with a disability.</p>
+            </div>
+            <div key="Limitations" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Limitations</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Most states do not allow spouses to be paid caregivers under self-direction. Some states have other restrictions. Contact your state's program for specific rules.</p>
+            </div>
         </div>
       </section>
 
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>VA Programs for Veteran Caregivers</h2>
-        <div className="grid sm:grid-cols-2 gap-4 mb-4">
-          <div className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-            <h4 className="font-semibold text-gray-900 mb-2">Program of Comprehensive Assistance for Family Caregivers (PCAFC)</h4>
-            <p className="text-sm text-gray-600 mb-2">Monthly stipend of up to $2,700+ for caregivers of eligible post-9/11 veterans (expanded to pre-9/11 in 2022). Also provides CHAMPVA health coverage, mental health services, and respite care.</p>
-            <p className="text-xs text-gray-500">Apply: VA Form 10-10CG | VA Caregiver Support Line: 1-855-260-3274</p>
-          </div>
-          <div className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-            <h4 className="font-semibold text-gray-900 mb-2">Aid & Attendance Benefit</h4>
-            <p className="text-sm text-gray-600 mb-2">Additional pension benefit for veterans who need help with daily activities. Can be used to pay for in-home care, including family caregivers in some cases.</p>
-            <p className="text-xs text-gray-500">Apply through VA or a VSO</p>
-          </div>
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>VA Caregiver Programs</h2>
+        <p className="text-gray-600 mb-5">Programs for family members caring for veterans.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="PCAFC Monthly Stipend" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">PCAFC Monthly Stipend</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">The Program of Comprehensive Assistance for Family Caregivers provides a monthly stipend of approximately $700–$2,400 to eligible caregivers of veterans with serious service-connected disabilities.</p>
+            </div>
+            <div key="CHAMPVA Health Insurance" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">CHAMPVA Health Insurance</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">PCAFC caregivers who are not otherwise covered by health insurance are eligible for CHAMPVA, the VA's health insurance program for family members.</p>
+            </div>
+            <div key="Respite Care" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Respite Care</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">PCAFC provides up to 30 days of respite care per year for eligible caregivers.</p>
+            </div>
+            <div key="How to Apply for PCAFC" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">How to Apply for PCAFC</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Contact your local VA Caregiver Support Coordinator or call 1-855-260-3274. Apply online at va.gov/family-member-benefits/comprehensive-assistance-for-family-caregivers/</p>
+            </div>
         </div>
       </section>
 
-      <section className="mb-8">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>State-Specific Paid Caregiver Programs</h2>
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm border-collapse">
-            <thead><tr style={{ backgroundColor: HUB_BG }}><th className="text-left px-4 py-2 font-semibold text-gray-700">State</th><th className="text-left px-4 py-2 font-semibold text-gray-700">Program</th><th className="text-left px-4 py-2 font-semibold text-gray-700">Notes</th></tr></thead>
-            <tbody className="divide-y divide-gray-100">
-              {[
-                ["New York", "CDPAP", "Most generous — family members except spouses can be paid"],
-                ["California", "IHSS", "County-administered, pay varies by county"],
-                ["Texas", "STAR+PLUS HCBS", "Self-direction option available"],
-                ["Florida", "Medicaid Waiver Self-Direction", "Multiple waivers with self-direction options"],
-                ["Pennsylvania", "Participant-Directed Services", "Available through multiple Medicaid waivers"],
-                ["Ohio", "Individual Options Waiver", "Self-direction available for eligible individuals"],
-                ["Illinois", "Home Services Program", "Allows family members to be paid caregivers"],
-                ["Michigan", "MI Choice Waiver", "Self-direction option available"],
-                ["Massachusetts", "PCA Program", "Personal Care Attendant program with self-direction"],
-                ["Washington", "COPES Waiver", "Consumer-directed option available"],
-              ].map(([state, program, notes]) => (
-                <tr key={state} className="bg-white even:bg-gray-50"><td className="px-4 py-2 font-medium">{state}</td><td className="px-4 py-2 text-gray-600">{program}</td><td className="px-4 py-2 text-gray-500 text-xs">{notes}</td></tr>
-              ))}
-            </tbody>
-          </table>
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>State-Specific Programs</h2>
+        <p className="text-gray-600 mb-5">Many states have additional paid caregiver programs.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="In-Home Supportive Services (IHSS) — California" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">In-Home Supportive Services (IHSS) — California</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">California's IHSS program allows family members to be paid for providing personal care services. One of the most generous programs in the country.</p>
+            </div>
+            <div key="Personal Care Attendant (PCA) Programs" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Personal Care Attendant (PCA) Programs</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Many states have PCA programs that allow family members to be paid caregivers. Requirements and payment rates vary significantly by state.</p>
+            </div>
+            <div key="Traumatic Brain Injury (TBI) Waiver Programs" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Traumatic Brain Injury (TBI) Waiver Programs</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Several states have specific waiver programs for people with TBI that include family caregiver payment options.</p>
+            </div>
+            <div key="How to Find Your State's Program" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">How to Find Your State's Program</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Contact your state's Medicaid office, DD agency, or Area Agency on Aging. Ask specifically about 'self-directed services,' 'consumer-directed care,' or 'family caregiver payment programs.'</p>
+            </div>
         </div>
-        <p className="text-sm text-gray-500 mt-3">Contact your state's Medicaid agency or developmental disabilities agency to learn about programs in your state. Rules and eligibility vary significantly.</p>
       </section>
-          <GuideActions
-        guideId="caregivers-paid-programs"
-        guideTitle="Getting Paid to Be a Caregiver"
-        guideHref="/caregivers/paid-programs"
-        hubName="Caregivers Hub"
-        accentColor="oklch(0.55 0.15 200)"
-    relatedProfessionals={[
-      { label: "Medicaid Waiver Specialist", searchQuery: "Medicaid waiver self-direction", description: "Specialists who help families access self-directed Medicaid programs" },
-      { label: "VA Caregiver Support Coordinator", searchQuery: "VA caregiver support coordinator", description: "VA staff who help caregivers of veterans access stipends" },
-      { label: "Benefits Counselor", searchQuery: "benefits counselor Medicaid", description: "Counselors who help caregivers navigate paid caregiver programs" },
-    ]}
-      />
+
     </HubLayout>
   );
 }

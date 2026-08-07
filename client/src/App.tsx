@@ -82,6 +82,7 @@ import VeteransLegal from "./pages/veterans/VeteransLegal";
 import VeteransWomen from "./pages/veterans/VeteransWomen";
 import VeteransCaregivers from "./pages/veterans/VeteransCaregivers";
 import VeteransInternational from "./pages/veterans/VeteransInternational";
+import VeteransResourcePack from "./pages/veterans/VeteransResourcePack";
 // Foster Care Hub sub-pages
 import FosterParents from "./pages/foster-care/FosterParents";
 import FosterChildrenDisabilities from "./pages/foster-care/FosterChildrenDisabilities";
@@ -240,6 +241,7 @@ function Router() {
       <Route path="/veterans/women" component={VeteransWomen} />
       <Route path="/veterans/caregivers" component={VeteransCaregivers} />
       <Route path="/veterans/international" component={VeteransInternational} />
+      <Route path="/veterans/resource-pack" component={VeteransResourcePack} />
       {/* Foster Care Hub sub-pages */}
       <Route path="/foster-care/parents" component={FosterParents} />
       <Route path="/foster-care/children-disabilities" component={FosterChildrenDisabilities} />

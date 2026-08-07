@@ -897,3 +897,23 @@
 - [x] Added 3 new Foster Care pages to Community mega-menu (desktop + mobile nav)
 - [x] FosterCareResourcePack.tsx — printable one-page summary at /foster-care/resource-pack
 - [x] Route wired in App.tsx
+
+## Parents & Caregivers Hub Rebuild + Resource Packs (Aug 2026)
+- [x] ParentsNewlyDiagnosed.tsx — 8-step action plan, diagnosis understanding, team building, early intervention
+- [x] ParentsSchoolRights.tsx — IDEA, IEP process, 504 plan, parent rights, when schools don't comply
+- [x] ParentsTherapy.tsx — SLP, OT, PT, ABA, feeding therapy, finding therapists, insurance funding
+- [x] ParentsFinancial.tsx — SSI, Medicaid waivers, CHIP, tax benefits, ABLE accounts, SNTs
+- [x] ParentsEmotional.tsx — grief, burnout, isolation, finding support, self-care
+- [x] ParentsSiblings.tsx — sibling experience, age-specific support, Sibshops, practical strategies
+- [x] ParentsSingleParents.tsx — financial support, building support network, practical strategies
+- [x] ParentsInternational.tsx — Canada DTC/RDSP, UK EHC/DLA, Australia NDIS
+- [x] CaregiversFamily.tsx — role understanding, getting started, key resources
+- [x] CaregiversProfessional.tsx — DSP, HHA, CNA, RBT roles, training, workplace rights
+- [x] CaregiversBurnout.tsx — burnout recognition, prevention, recovery, crisis resources
+- [x] CaregiversRespite.tsx — types of respite, finding and funding, making the most of it
+- [x] CaregiversLegalFinancial.tsx — POA, guardianship, SNT, FMLA, caregiver tax benefits
+- [x] CaregiversPaidPrograms.tsx — Medicaid self-direction, VA PCAFC, state programs
+- [x] CaregiversEndOfLife.tsx — advance directives, hospice, palliative care, grief support
+- [x] CaregiversInternational.tsx — Canada EI benefits, UK Carer's Allowance, Australia Carer Payment
+- [x] VeteransResourcePack.tsx — printable summary at /veterans/resource-pack
+- [x] Resource Pack CTAs added to /foster-care and /veterans landing pages

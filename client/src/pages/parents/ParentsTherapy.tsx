@@ -1,8 +1,5 @@
-// Parents: Therapy Guide Hub Page
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
-import { Home, Heart, BookOpen, DollarSign, Brain, Users, Globe, Baby, Scale, ExternalLink, CheckCircle, ChevronRight } from "lucide-react";
-import GuideActions from "@/components/GuideActions";
-
+import { Home, Baby, BookOpen, Brain, DollarSign, Heart, Users, Scale, Globe, ExternalLink, CheckCircle, ChevronRight } from "lucide-react";
 
 const PARENTS_NAV: HubNavItem[] = [
   { label: "Parents Hub", href: "/parents", icon: Home },
@@ -20,70 +17,84 @@ const HUB_BG = "oklch(0.97 0.02 140)";
 
 export default function ParentsTherapy() {
   return (
-    <HubLayout hubTitle="Therapy Guide for Parents" hubTagline="ABA, OT, PT, speech therapy — what each does, how to find providers, and insurance tips" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Brain} navItems={PARENTS_NAV} rootLabel="Parents Hub" rootHref="/parents">
-      <div className="prose prose-gray max-w-none mb-8">
-        <p className="text-gray-700 text-lg leading-relaxed">Therapy is one of the most powerful tools for helping children with disabilities reach their potential. But navigating the world of therapies — understanding what each does, finding qualified providers, and getting insurance to cover it — can be overwhelming. This guide breaks it all down.</p>
-      </div>
+    <HubLayout hubTitle="Therapy Guide for Parents" hubTagline="Speech, OT, PT, ABA, and other therapies — how to find them, what to expect, and how to maximize progress" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Brain} navItems={PARENTS_NAV} rootLabel="Parents Hub" rootHref="/parents">
 
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>The Core Therapies</h2>
-        <div className="space-y-4">
-          {[
-            { name: "Applied Behavior Analysis (ABA)", credential: "BCBA (Board Certified Behavior Analyst)", desc: "ABA is the most evidence-based therapy for autism spectrum disorder. It uses principles of learning to teach skills and reduce challenging behaviors. Modern ABA focuses on naturalistic, play-based approaches rather than the rigid drills of the past.", who: "Primarily for children with autism; also used for other developmental disabilities", insurance: "Mandated coverage in all 50 states for autism diagnosis", find: "Behavior Analyst Certification Board (bacb.com) — find a BCBA" },
-            { name: "Speech-Language Therapy (SLP)", credential: "CCC-SLP (Certificate of Clinical Competence)", desc: "Addresses communication, language, articulation, fluency (stuttering), voice, and feeding/swallowing difficulties. One of the most commonly needed therapies for children with disabilities.", who: "Children with autism, Down syndrome, cerebral palsy, hearing loss, cleft palate, developmental delays, and many other conditions", insurance: "Covered by most insurance plans when medically necessary", find: "ASHA (asha.org) — find a certified SLP" },
-            { name: "Occupational Therapy (OT)", credential: "OTR/L (Occupational Therapist Registered/Licensed)", desc: "Helps children develop fine motor skills, sensory processing, self-care skills (dressing, eating), handwriting, and daily living skills. Also addresses sensory processing disorder.", who: "Children with autism, sensory processing disorder, developmental delays, cerebral palsy, Down syndrome, and many other conditions", insurance: "Covered by most insurance plans when medically necessary", find: "AOTA (aota.org) — find an occupational therapist" },
-            { name: "Physical Therapy (PT)", credential: "DPT (Doctor of Physical Therapy) or PT", desc: "Addresses gross motor skills, mobility, strength, balance, and coordination. Helps children with physical disabilities achieve maximum independence in movement.", who: "Children with cerebral palsy, muscular dystrophy, spina bifida, Down syndrome, developmental motor delays, and orthopedic conditions", insurance: "Covered by most insurance plans when medically necessary", find: "APTA (apta.org) — find a physical therapist" },
-            { name: "Feeding Therapy", credential: "SLP or OT with feeding specialty", desc: "Addresses difficulties with eating, swallowing, food textures, and mealtime behaviors. Often provided by SLPs or OTs with specialized feeding training.", who: "Children with autism (picky eating), cerebral palsy, cleft palate, prematurity, and sensory processing issues", insurance: "Coverage varies — may require documentation of failure to thrive or medical necessity", find: "Ask your pediatrician for a referral to a feeding team" },
-            { name: "Vision Therapy", credential: "Developmental Optometrist (OD)", desc: "Addresses visual processing, eye tracking, convergence insufficiency, and other visual skills that affect learning and daily functioning.", who: "Children with learning disabilities, traumatic brain injury, and visual processing disorders", insurance: "Coverage varies significantly — check with your insurance", find: "COVD (covd.org) — find a developmental optometrist" },
-          ].map(t => (
-            <div key={t.name} className="rounded-xl border border-gray-100 bg-white p-5 shadow-sm">
-              <div className="flex items-start justify-between gap-3 mb-2">
-                <h4 className="font-bold text-gray-900">{t.name}</h4>
-                <span className="text-xs font-semibold px-2 py-1 rounded-full shrink-0" style={{ backgroundColor: HUB_BG, color: HUB_COLOR }}>{t.credential}</span>
-              </div>
-              <p className="text-sm text-gray-600 mb-3">{t.desc}</p>
-              <div className="grid sm:grid-cols-3 gap-2 text-xs">
-                <div><span className="font-semibold text-gray-700">Who needs it: </span><span className="text-gray-600">{t.who}</span></div>
-                <div><span className="font-semibold text-gray-700">Insurance: </span><span className="text-gray-600">{t.insurance}</span></div>
-                <div><span className="font-semibold text-gray-700">Find a provider: </span><span className="text-gray-600">{t.find}</span></div>
-              </div>
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Types of Therapy</h2>
+        <p className="text-gray-600 mb-5">Understanding which therapies your child needs is the first step.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Speech-Language Therapy (SLP)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Speech-Language Therapy (SLP)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Addresses communication, language, articulation, fluency, voice, and feeding/swallowing. Essential for autism, Down syndrome, hearing loss, cerebral palsy, and many other conditions. Look for an ASHA-certified SLP.</p>
             </div>
-          ))}
+            <div key="Occupational Therapy (OT)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Occupational Therapy (OT)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Helps with sensory processing, fine motor skills, self-care (dressing, feeding), handwriting, and daily living skills. Critical for autism, sensory processing disorder, and cerebral palsy.</p>
+            </div>
+            <div key="Physical Therapy (PT)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Physical Therapy (PT)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Addresses gross motor skills, mobility, strength, balance, and coordination. Important for cerebral palsy, muscular dystrophy, spina bifida, and other physical conditions.</p>
+            </div>
+            <div key="Applied Behavior Analysis (ABA)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Applied Behavior Analysis (ABA)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">The most evidence-based intervention for autism. Uses positive reinforcement to teach skills and reduce challenging behaviors. Look for a Board Certified Behavior Analyst (BCBA).</p>
+            </div>
+            <div key="Feeding Therapy" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Feeding Therapy</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Addresses feeding difficulties, food refusal, texture sensitivities, and swallowing disorders. Often provided by SLPs or OTs with specialized feeding training.</p>
+            </div>
+            <div key="Vision Therapy" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Vision Therapy</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Addresses visual processing, eye tracking, and visual-motor integration. Different from optometry — provided by developmental optometrists.</p>
+            </div>
         </div>
       </section>
 
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Getting Insurance to Cover Therapy</h2>
-        <div className="space-y-3">
-          {[
-            { title: "Get a physician referral", desc: "Most insurance plans require a referral from your child's pediatrician or specialist. Ask for a referral that specifies the diagnosis and the type of therapy needed." },
-            { title: "Verify benefits before starting", desc: "Call your insurance company before the first appointment. Ask about: in-network providers, annual visit limits, prior authorization requirements, and copay/coinsurance amounts." },
-            { title: "Request prior authorization", desc: "Many insurance plans require prior authorization for therapy. Your provider's office typically handles this, but follow up to ensure it's approved before services begin." },
-            { title: "Appeal denials", desc: "Insurance denials are not final. You have the right to appeal. Ask your provider for supporting documentation and a letter of medical necessity. Many denials are overturned on appeal." },
-            { title: "Use Medicaid as secondary insurance", desc: "If your child qualifies for Medicaid (including through a waiver program), it can cover therapy costs not covered by your primary insurance." },
-            { title: "Early intervention services (ages 0-3)", desc: "Children under 3 with developmental delays qualify for free early intervention services through Part C of IDEA. These services are provided in the home or community and are free regardless of income." },
-          ].map(t => (
-            <div key={t.title} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-              <h4 className="font-semibold text-gray-900 mb-1">{t.title}</h4>
-              <p className="text-sm text-gray-600">{t.desc}</p>
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Finding and Choosing a Therapist</h2>
+        <p className="text-gray-600 mb-5">Not all therapists are created equal. Here's how to find the right one.</p>
+        <ul className="space-y-2">
+            <li key="Ask for referrals from your pediatrician, school, or other parents in your community" className="flex items-start gap-2"><CheckCircle className="h-3.5 w-3.5 shrink-0 mt-0.5" style={{ color: HUB_COLOR }} /><span className="text-sm text-gray-600">Ask for referrals from your pediatrician, school, or other parents in your community</span></li>
+            <li key="Verify credentials: SLPs need CCC-SLP (ASHA), OTs need OTR/L, PTs need PT or DPT, BCBAs need BCBA certification" className="flex items-start gap-2"><CheckCircle className="h-3.5 w-3.5 shrink-0 mt-0.5" style={{ color: HUB_COLOR }} /><span className="text-sm text-gray-600">Verify credentials: SLPs need CCC-SLP (ASHA), OTs need OTR/L, PTs need PT or DPT, BCBAs need BCBA certification</span></li>
+            <li key="Ask about experience with your child's specific diagnosis — not all therapists specialize in all conditions" className="flex items-start gap-2"><CheckCircle className="h-3.5 w-3.5 shrink-0 mt-0.5" style={{ color: HUB_COLOR }} /><span className="text-sm text-gray-600">Ask about experience with your child's specific diagnosis — not all therapists specialize in all conditions</span></li>
+            <li key="Ask about their approach and philosophy — does it align with your values?" className="flex items-start gap-2"><CheckCircle className="h-3.5 w-3.5 shrink-0 mt-0.5" style={{ color: HUB_COLOR }} /><span className="text-sm text-gray-600">Ask about their approach and philosophy — does it align with your values?</span></li>
+            <li key="Observe a session before committing — you should feel comfortable with the therapist's style" className="flex items-start gap-2"><CheckCircle className="h-3.5 w-3.5 shrink-0 mt-0.5" style={{ color: HUB_COLOR }} /><span className="text-sm text-gray-600">Observe a session before committing — you should feel comfortable with the therapist's style</span></li>
+            <li key="Check insurance coverage and ask about sliding scale fees if needed" className="flex items-start gap-2"><CheckCircle className="h-3.5 w-3.5 shrink-0 mt-0.5" style={{ color: HUB_COLOR }} /><span className="text-sm text-gray-600">Check insurance coverage and ask about sliding scale fees if needed</span></li>
+            <li key="Use AbilityHub's directory to find therapists in your area" className="flex items-start gap-2"><CheckCircle className="h-3.5 w-3.5 shrink-0 mt-0.5" style={{ color: HUB_COLOR }} /><span className="text-sm text-gray-600">Use AbilityHub's directory to find therapists in your area</span></li>
+        </ul>
+      </section>
+
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Insurance and Funding</h2>
+        <p className="text-gray-600 mb-5">Therapy can be expensive. Here's how to maximize coverage.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Medicaid" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Medicaid</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Covers therapy for children who qualify. Many states have expanded Medicaid coverage for autism therapy (ABA) specifically.</p>
             </div>
-          ))}
+            <div key="Private Insurance" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Private Insurance</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">The Mental Health Parity Act and ACA require coverage of mental health and developmental services. Appeal denials — many are overturned.</p>
+            </div>
+            <div key="School-Based Therapy" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">School-Based Therapy</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Under IDEA, schools must provide therapy as a related service if it's needed for the child to benefit from special education. This is free.</p>
+            </div>
+            <div key="Early Intervention (ages 0-3)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Early Intervention (ages 0-3)</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Free therapy services for children under 3 with developmental delays under IDEA Part C.</p>
+            </div>
+            <div key="Regional Center / DD Agency" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Regional Center / DD Agency</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">State developmental disability agencies often fund therapy for eligible individuals. Apply early — waitlists can be long.</p>
+            </div>
+            <div key="Grants and Scholarships" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Grants and Scholarships</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Many organizations provide therapy funding grants. Check AbilityHub's Funding Hub for condition-specific grants.</p>
+            </div>
         </div>
       </section>
-          <GuideActions
-        guideId="parents-therapy-guide"
-        guideTitle="Therapy Guide for Parents"
-        guideHref="/parents/therapy"
-        hubName="Parents Hub"
-        accentColor="oklch(0.55 0.15 140)"
-    relatedProfessionals={[
-      { label: "Speech-Language Pathologist", searchQuery: "speech language pathologist pediatric", description: "SLPs who work with children with communication needs" },
-      { label: "Occupational Therapist (Pediatric)", searchQuery: "occupational therapist pediatric sensory", description: "OTs who address sensory processing and fine motor skills" },
-      { label: "Physical Therapist (Pediatric)", searchQuery: "physical therapist pediatric", description: "PTs who work with children's gross motor development" },
-      { label: "BCBA / ABA Therapist", searchQuery: "BCBA ABA therapist autism", description: "Board Certified Behavior Analysts for ABA therapy" },
-      { label: "Feeding Therapist", searchQuery: "feeding therapist pediatric", description: "SLPs or OTs specializing in pediatric feeding difficulties" },
-    ]}
-      />
+
     </HubLayout>
   );
 }

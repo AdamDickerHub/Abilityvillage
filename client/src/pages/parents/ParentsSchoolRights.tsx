@@ -1,8 +1,5 @@
-// Parents: School Rights Hub Page
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
-import { Home, Heart, BookOpen, DollarSign, Brain, Users, Globe, Baby, Scale, ExternalLink, CheckCircle, ChevronRight } from "lucide-react";
-import GuideActions from "@/components/GuideActions";
-
+import { Home, Baby, BookOpen, Brain, DollarSign, Heart, Users, Scale, Globe, ExternalLink, CheckCircle, ChevronRight, AlertTriangle, FileText } from "lucide-react";
 
 const PARENTS_NAV: HubNavItem[] = [
   { label: "Parents Hub", href: "/parents", icon: Home },
@@ -20,93 +17,111 @@ const HUB_BG = "oklch(0.97 0.02 140)";
 
 export default function ParentsSchoolRights() {
   return (
-    <HubLayout hubTitle="School Rights & IEP Guide" hubTagline="IDEA, IEP, 504 plan, school advocacy, and your child's educational rights" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={BookOpen} navItems={PARENTS_NAV} rootLabel="Parents Hub" rootHref="/parents">
-      <div className="prose prose-gray max-w-none mb-8">
-        <p className="text-gray-700 text-lg leading-relaxed">Every child with a disability has the right to a <strong>free and appropriate public education (FAPE)</strong> in the <strong>least restrictive environment (LRE)</strong>. These rights are guaranteed by the Individuals with Disabilities Education Act (IDEA). Understanding your child's rights is the most powerful tool you have as a parent advocate.</p>
+    <HubLayout hubTitle="School Rights & IEP Guide" hubTagline="IDEA, IEP, 504 Plans, your rights as a parent, and how to advocate for your child at school" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={BookOpen} navItems={PARENTS_NAV} rootLabel="Parents Hub" rootHref="/parents">
+
+      <div className="prose prose-gray max-w-none mb-10">
+        <p className="text-gray-700 text-lg leading-relaxed">Every child with a disability has the right to a <strong>Free Appropriate Public Education (FAPE)</strong> in the Least Restrictive Environment (LRE) under the Individuals with Disabilities Education Act (IDEA). Understanding your rights is the most powerful tool you have as a parent.</p>
       </div>
 
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>IEP vs. 504 Plan: What's the Difference?</h2>
-        <div className="overflow-x-auto mb-4">
-          <table className="w-full text-sm border-collapse">
-            <thead><tr style={{ backgroundColor: HUB_BG }}><th className="text-left px-4 py-2 font-semibold text-gray-700">Factor</th><th className="text-left px-4 py-2 font-semibold text-gray-700">IEP (Individualized Education Program)</th><th className="text-left px-4 py-2 font-semibold text-gray-700">504 Plan</th></tr></thead>
-            <tbody className="divide-y divide-gray-100">
-              {[
-                ["Law", "IDEA (Individuals with Disabilities Education Act)", "Section 504 of the Rehabilitation Act"],
-                ["Eligibility", "13 specific disability categories that affect educational performance", "Any disability that substantially limits a major life activity"],
-                ["What it provides", "Specialized instruction, related services, modified curriculum", "Accommodations and modifications, no specialized instruction"],
-                ["Who qualifies", "Children who need specialized instruction to access education", "Children who can access general education with accommodations"],
-                ["Examples", "Autism, intellectual disability, specific learning disability, speech impairment", "ADHD, anxiety, physical disabilities, chronic illness"],
-                ["Cost", "Free", "Free"],
-                ["Team", "Parents, teachers, special ed teacher, administrator, and others", "Parents, teachers, administrator"],
-              ].map(([factor, iep, plan504]) => (
-                <tr key={factor} className="bg-white even:bg-gray-50"><td className="px-4 py-2 font-medium">{factor}</td><td className="px-4 py-2 text-gray-600">{iep}</td><td className="px-4 py-2 text-gray-600">{plan504}</td></tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>The IEP Process</h2>
-        <div className="space-y-3 mb-4">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Key Federal Laws</h2>
+        <div className="space-y-3">
           {[
-            { step: "1", title: "Request an Evaluation", desc: "Submit a written request to the school principal or special education director. The school has 60 days (varies by state) to complete the evaluation. Keep a copy of your request." },
-            { step: "2", title: "Evaluation", desc: "The school evaluates your child in all areas of suspected disability. You must give written consent. You have the right to an Independent Educational Evaluation (IEE) at school expense if you disagree with the school's evaluation." },
-            { step: "3", title: "Eligibility Meeting", desc: "The team meets to determine if your child is eligible for special education services. If eligible, the IEP process begins. If not eligible, you can request a 504 plan or appeal the decision." },
-            { step: "4", title: "IEP Development", desc: "The IEP team (which includes you) develops the IEP. This includes present levels of performance, annual goals, services, accommodations, and placement. You are an equal member of this team." },
-            { step: "5", title: "Implementation", desc: "Services begin. The school must implement the IEP as written. If they're not, document it and address it with the special education coordinator." },
-            { step: "6", title: "Annual Review", desc: "The IEP must be reviewed at least annually. You can request a review at any time if your child's needs change. A full reevaluation is required every 3 years." },
-          ].map(s => (
-            <div key={s.step} className="flex gap-4 rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-              <div className="flex h-8 w-8 items-center justify-center rounded-full text-white font-bold text-sm shrink-0" style={{ backgroundColor: HUB_COLOR }}>{s.step}</div>
-              <div><h4 className="font-semibold text-gray-900 mb-1">{s.title}</h4><p className="text-sm text-gray-600">{s.desc}</p></div>
+            { law: "IDEA — Individuals with Disabilities Education Act", desc: "The primary federal law governing special education. Guarantees a free appropriate public education (FAPE) in the least restrictive environment (LRE) for children with disabilities ages 3–21. Requires an Individualized Education Program (IEP) for eligible children.", badge: "Special Education" },
+            { law: "Section 504 of the Rehabilitation Act", desc: "Prohibits discrimination against people with disabilities in programs receiving federal funding, including public schools. Provides accommodations for students who don't qualify for an IEP but need support. Broader eligibility than IDEA.", badge: "Accommodations" },
+            { law: "ADA — Americans with Disabilities Act", desc: "Prohibits discrimination in public accommodations including schools. Applies to private schools that don't receive federal funding (unlike Section 504). Ensures equal access to school programs and activities.", badge: "Anti-Discrimination" },
+            { law: "FERPA — Family Educational Rights and Privacy Act", desc: "Gives parents the right to access and review their child's educational records, request corrections, and control disclosure of records. Essential for IEP advocacy.", badge: "Privacy" },
+          ].map(l => (
+            <div key={l.law} className="flex gap-4 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+              <div className="flex-1">
+                <div className="flex items-center gap-2 mb-1 flex-wrap">
+                  <h4 className="font-semibold text-gray-900 text-sm">{l.law}</h4>
+                  <span className="text-xs font-semibold px-2 py-0.5 rounded-full text-white" style={{ backgroundColor: HUB_COLOR }}>{l.badge}</span>
+                </div>
+                <p className="text-sm text-gray-600">{l.desc}</p>
+              </div>
             </div>
           ))}
         </div>
       </section>
 
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Your Rights as a Parent</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {["Right to participate as an equal member of the IEP team", "Right to receive prior written notice before the school changes your child's placement or services", "Right to give or withhold consent for evaluations and initial placement", "Right to an Independent Educational Evaluation (IEE) at school expense if you disagree with the school's evaluation", "Right to inspect and review all educational records", "Right to request mediation or a due process hearing if you disagree with the school", "Right to be notified of IEP meetings in advance with enough time to attend", "Right to bring an advocate or attorney to IEP meetings", "Right to receive a copy of the IEP at no cost", "Right to request an IEP meeting at any time"].map(r => (
-            <div key={r} className="flex items-start gap-2 rounded-xl border border-gray-100 bg-white p-3 shadow-sm text-sm text-gray-700">
-              <CheckCircle className="h-4 w-4 text-green-500 shrink-0 mt-0.5" />{r}
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>The IEP Process — Step by Step</h2>
+        <p className="text-gray-600 mb-5">The IEP (Individualized Education Program) is a legally binding document that outlines your child's educational goals, services, and accommodations.</p>
+        <div className="space-y-3">
+          {[
+            { step: "1", title: "Request an Evaluation in Writing", desc: "Send a written request to your school district's special education coordinator. The school has 60 days (varies by state) to complete the evaluation. Keep a copy of your request." },
+            { step: "2", title: "Comprehensive Evaluation", desc: "The school must evaluate your child in all areas of suspected disability — academic, cognitive, speech/language, motor, behavioral, etc. You must give written consent. You can also request an Independent Educational Evaluation (IEE) at school expense if you disagree with the results." },
+            { step: "3", title: "Eligibility Determination", desc: "The IEP team meets to determine if your child is eligible for special education services under one of 13 disability categories. If eligible, the team develops the IEP. If not eligible, your child may qualify for a 504 Plan." },
+            { step: "4", title: "IEP Development Meeting", desc: "You are a full member of the IEP team. The team develops measurable annual goals, determines services and supports, and decides the least restrictive environment. You have the right to bring a support person, advocate, or attorney." },
+            { step: "5", title: "IEP Implementation", desc: "Once you sign the IEP, services must begin promptly. The school must provide the services listed in the IEP. You receive progress reports at least as often as general education students receive report cards." },
+            { step: "6", title: "Annual Review and Reevaluation", desc: "The IEP must be reviewed at least annually. A comprehensive reevaluation must occur at least every 3 years. You can request a review or reevaluation at any time if you believe your child's needs have changed." },
+          ].map(s => (
+            <div key={s.step} className="flex gap-4 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <div className="flex h-8 w-8 items-center justify-center rounded-full text-white font-bold text-sm shrink-0" style={{ backgroundColor: HUB_COLOR }}>{s.step}</div>
+              <div>
+                <h4 className="font-semibold text-gray-900 text-sm mb-1">{s.title}</h4>
+                <p className="text-sm text-gray-600">{s.desc}</p>
+              </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Your Rights as a Parent</h2>
+        <div className="grid sm:grid-cols-2 gap-4">
+          <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+            <h4 className="font-semibold text-gray-900 mb-3">Rights You Always Have</h4>
+            <ul className="space-y-2 text-sm text-gray-600">
+              {["Right to participate in all IEP meetings", "Right to bring an advocate or attorney to meetings", "Right to receive all documents in your native language", "Right to request an independent evaluation at school expense", "Right to access all educational records", "Right to receive prior written notice before any change", "Right to disagree with the IEP and request mediation", "Right to file a complaint with the state education agency"].map(r => <li key={r} className="flex items-start gap-2"><CheckCircle className="h-3.5 w-3.5 text-green-500 shrink-0 mt-0.5" />{r}</li>)}
+            </ul>
+          </div>
+          <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+            <h4 className="font-semibold text-gray-900 mb-3">When Schools Aren't Following the IEP</h4>
+            <ul className="space-y-2 text-sm text-gray-600">
+              {["Document everything in writing — send emails, not just verbal requests", "Request an IEP meeting to discuss concerns", "Contact your state's Parent Training & Information Center (PTI)", "File a State Complaint with your state education agency", "Request mediation — free, informal, and often effective", "Request a Due Process Hearing — formal legal proceeding", "Contact the Office of Civil Rights (OCR) for Section 504 violations", "Consult a special education attorney"].map(r => <li key={r} className="flex items-start gap-2"><CheckCircle className="h-3.5 w-3.5 shrink-0 mt-0.5" style={{ color: HUB_COLOR }} />{r}</li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>IEP vs. 504 Plan — Which Does Your Child Need?</h2>
+        <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+          <div className="grid sm:grid-cols-2 gap-6">
+            <div>
+              <h4 className="font-semibold text-gray-900 mb-3 text-sm">IEP (Individualized Education Program)</h4>
+              <ul className="space-y-1.5 text-sm text-gray-600">
+                {["Governed by IDEA", "For students who need specialized instruction", "Includes measurable annual goals", "Includes related services (speech, OT, PT)", "Legally binding — school must provide services", "Requires eligibility under 1 of 13 categories", "More comprehensive protections", "Annual review required"].map(i => <li key={i} className="flex items-start gap-2"><CheckCircle className="h-3.5 w-3.5 text-green-500 shrink-0 mt-0.5" />{i}</li>)}
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold text-gray-900 mb-3 text-sm">504 Plan</h4>
+              <ul className="space-y-1.5 text-sm text-gray-600">
+                {["Governed by Section 504 of Rehab Act", "For students who need accommodations only", "Focuses on removing barriers to learning", "No specialized instruction required", "Broader eligibility (any disability that limits major life activity)", "Examples: extended time, preferential seating, breaks", "Applies to private schools receiving federal funds", "Less formal process than IEP"].map(i => <li key={i} className="flex items-start gap-2"><CheckCircle className="h-3.5 w-3.5 shrink-0 mt-0.5" style={{ color: HUB_COLOR }} />{i}</li>)}
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
 
       <section className="mb-8">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Parent Advocacy Resources</h2>
+        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Key Resources</h2>
         <div className="grid sm:grid-cols-2 gap-4">
           {[
-            { name: "Wrightslaw", url: "wrightslaw.com", desc: "The most comprehensive resource for special education law and advocacy. Free articles and books." },
-            { name: "Parent Training & Information Centers (PTIs)", url: "parentcenterhub.org", desc: "Federally funded centers in every state providing free training and information to parents of children with disabilities." },
-            { name: "Understood.org", url: "understood.org", desc: "Resources for parents of children with learning and thinking differences. IEP guides, advocacy tools, and expert advice." },
-            { name: "Council of Parent Attorneys and Advocates (COPAA)", url: "copaa.org", desc: "Find a special education attorney or advocate in your area." },
+            { title: "Wrightslaw — Special Education Law", url: "https://wrightslaw.com", desc: "The most comprehensive resource for special education law, advocacy, and IEP guidance." },
+            { title: "Parent Training & Information Centers", url: "https://parentcenterhub.org", desc: "Free training and information for parents in every state. Find your state's PTI." },
+            { title: "AbilityHub IEP Prep Wizard", url: "/iep-prep", desc: "Our free tool that generates a customized IEP meeting checklist based on your child's condition, age, and state." },
+            { title: "Office of Special Education Programs (OSEP)", url: "https://ed.gov/about/offices/list/osers/osep/index.html", desc: "Federal office overseeing IDEA implementation. File complaints here if state fails to act." },
           ].map(r => (
-            <div key={r.name} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-              <h4 className="font-semibold text-gray-900 mb-1">{r.name}</h4>
-              <p className="text-xs text-gray-500 mb-1">{r.url}</p>
-              <p className="text-sm text-gray-600">{r.desc}</p>
-            </div>
+            <a key={r.title} href={r.url} target={r.url.startsWith('/') ? '_self' : '_blank'} rel="noopener noreferrer" className="flex items-start gap-3 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm hover:shadow-md transition-all group">
+              <ExternalLink className="h-4 w-4 shrink-0 mt-0.5 text-gray-400 group-hover:text-gray-600" />
+              <div><div className="font-semibold text-sm text-gray-900 group-hover:underline">{r.title}</div><div className="text-xs text-gray-500 mt-0.5">{r.desc}</div></div>
+            </a>
           ))}
         </div>
       </section>
-          <GuideActions
-        guideId="parents-school-rights"
-        guideTitle="School & IEP Rights"
-        guideHref="/parents/school-rights"
-        hubName="Parents Hub"
-        accentColor="oklch(0.55 0.15 140)"
-    relatedProfessionals={[
-      { label: "Special Education Advocate", searchQuery: "special education advocate IEP", description: "Advocates who help parents navigate IEP meetings" },
-      { label: "Special Education Attorney", searchQuery: "special education attorney IDEA", description: "Attorneys specializing in special education law" },
-      { label: "School Psychologist", searchQuery: "school psychologist evaluation", description: "Psychologists who conduct educational evaluations" },
-      { label: "Educational Consultant", searchQuery: "educational consultant special needs", description: "Consultants who help families find appropriate schools" },
-    ]}
-      />
     </HubLayout>
   );
 }

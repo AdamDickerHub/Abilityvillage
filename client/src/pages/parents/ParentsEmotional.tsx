@@ -1,8 +1,5 @@
-// Parents: Emotional Support Hub Page
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
-import { Home, Heart, BookOpen, DollarSign, Brain, Users, Globe, Baby, Scale, ExternalLink, CheckCircle, ChevronRight } from "lucide-react";
-import GuideActions from "@/components/GuideActions";
-
+import { Home, Baby, BookOpen, Brain, DollarSign, Heart, Users, Scale, Globe, ExternalLink, CheckCircle, ChevronRight } from "lucide-react";
 
 const PARENTS_NAV: HubNavItem[] = [
   { label: "Parents Hub", href: "/parents", icon: Home },
@@ -20,77 +17,93 @@ const HUB_BG = "oklch(0.97 0.02 140)";
 
 export default function ParentsEmotional() {
   return (
-    <HubLayout hubTitle="Emotional Support for Parents" hubTagline="Grief, acceptance, marriage stress, mental health, and finding your community" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Heart} navItems={PARENTS_NAV} rootLabel="Parents Hub" rootHref="/parents">
-      <div className="rounded-2xl border border-teal-100 bg-teal-50 p-5 mb-8">
-        <p className="text-teal-800 text-sm leading-relaxed"><strong>Your wellbeing matters.</strong> You cannot pour from an empty cup. Taking care of your own emotional health is not selfish — it is essential for your child's wellbeing. This page is for you.</p>
-      </div>
+    <HubLayout hubTitle="Emotional Support for Parents" hubTagline="Grief, burnout, self-care, finding community, and caring for yourself while caring for your child" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Heart} navItems={PARENTS_NAV} rootLabel="Parents Hub" rootHref="/parents">
 
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>The Emotional Reality of Parenting a Child with a Disability</h2>
-        <p className="text-gray-700 mb-4">Research consistently shows that parents of children with disabilities experience higher rates of depression, anxiety, stress, and burnout than parents of typically developing children. This is not weakness — it is the natural response to an extraordinarily demanding situation.</p>
-        <div className="grid sm:grid-cols-2 gap-4 mb-4">
-          {[
-            { title: "Chronic Grief", desc: "Unlike grief after a death, the grief of parenting a child with a disability is ongoing — triggered by milestones other children reach, transitions, and new challenges. This is called 'chronic sorrow' and it is normal." },
-            { title: "Caregiver Burnout", desc: "Physical and emotional exhaustion from the demands of caregiving. Signs include irritability, withdrawal, feeling hopeless, and neglecting your own needs. Burnout requires active intervention." },
-            { title: "Relationship Stress", desc: "Couples who have a child with a disability have higher divorce rates. The stress of caregiving, financial strain, and different coping styles can strain even strong relationships." },
-            { title: "Isolation", desc: "Many parents of children with disabilities feel isolated — unable to participate in typical social activities, misunderstood by friends and family, and exhausted by the demands of caregiving." },
-          ].map(e => (
-            <div key={e.title} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-              <h4 className="font-semibold text-gray-900 mb-1">{e.title}</h4>
-              <p className="text-sm text-gray-600">{e.desc}</p>
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>The Emotional Journey</h2>
+        <p className="text-gray-600 mb-5">Parenting a child with a disability is one of the most profound experiences a person can have.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Grief and Loss" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Grief and Loss</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">It's normal to grieve the life you imagined for your child. This grief is real and valid. It doesn't mean you love your child any less — it means you're human. Many parents describe a recurring grief that resurfaces at milestones.</p>
             </div>
-          ))}
+            <div key="Chronic Stress and Burnout" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Chronic Stress and Burnout</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">The demands of caregiving, advocacy, and navigating complex systems are relentless. Burnout is not a sign of weakness — it's a predictable response to an unsustainable situation. Recognizing it is the first step.</p>
+            </div>
+            <div key="Isolation" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Isolation</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Many parents feel profoundly alone — even surrounded by family and friends who don't understand. Finding community with other parents who 'get it' is transformative.</p>
+            </div>
+            <div key="Post-Traumatic Growth" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Post-Traumatic Growth</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Many parents report that raising a child with a disability has made them more resilient, compassionate, and clear about what matters. The journey is hard — and it can also be deeply meaningful.</p>
+            </div>
+            <div key="Relationship Strain" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Relationship Strain</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">The stress of caregiving can strain marriages and partnerships. Couples who communicate openly, share the load, and maintain connection tend to fare better. Couples therapy can be invaluable.</p>
+            </div>
+            <div key="Advocacy Fatigue" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Advocacy Fatigue</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Fighting for your child's rights at school, with insurance, and in the community is exhausting. It's okay to take breaks, ask for help, and prioritize your battles.</p>
+            </div>
         </div>
       </section>
 
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Getting Support</h2>
-        <div className="space-y-3">
-          {[
-            { title: "Parent Support Groups", desc: "Connecting with other parents who truly understand your experience is one of the most powerful forms of support. Look for condition-specific groups, general special needs parent groups, and online communities." },
-            { title: "Individual Therapy", desc: "A therapist who specializes in parenting children with disabilities or chronic illness can provide a safe space to process grief, develop coping strategies, and address depression and anxiety." },
-            { title: "Couples Therapy", desc: "If your relationship is strained, couples therapy can help you and your partner communicate better, divide caregiving responsibilities more equitably, and maintain your connection." },
-            { title: "Respite Care", desc: "Regular breaks from caregiving are essential for your mental health. Respite care can be provided by family members, friends, paid caregivers, or through formal respite programs." },
-            { title: "Online Communities", desc: "Facebook groups, Reddit communities (r/specialneedsparents, condition-specific subreddits), and online forums provide 24/7 peer support from parents who understand your experience." },
-          ].map(s => (
-            <div key={s.title} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-              <h4 className="font-semibold text-gray-900 mb-1">{s.title}</h4>
-              <p className="text-sm text-gray-600">{s.desc}</p>
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Finding Support</h2>
+        <p className="text-gray-600 mb-5">You don't have to do this alone.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Parent Support Groups" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Parent Support Groups</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Connecting with other parents of children with the same diagnosis is one of the most powerful things you can do. Find local groups through your diagnosis-specific organization, hospital, or school.</p>
             </div>
-          ))}
+            <div key="Online Communities" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Online Communities</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Facebook groups, Reddit communities (r/specialneeds, r/autism, etc.), and online forums provide 24/7 peer support from parents around the world.</p>
+            </div>
+            <div key="Individual Therapy" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Individual Therapy</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Working with a therapist who understands disability and caregiving can be transformative. Look for therapists with experience in chronic illness, disability, or family systems.</p>
+            </div>
+            <div key="Respite Care" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Respite Care</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Temporary relief from caregiving. Essential for preventing burnout. Available through Medicaid waivers, state programs, and nonprofit organizations. Ask your case manager about options.</p>
+            </div>
+            <div key="Family Therapy" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Family Therapy</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Helps the whole family — including siblings — process the challenges and find new ways of relating to each other.</p>
+            </div>
         </div>
       </section>
 
-      <section className="mb-8">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Mental Health Resources for Parents</h2>
-        <div className="grid sm:grid-cols-2 gap-4">
-          {[
-            { name: "NAMI (National Alliance on Mental Illness)", url: "nami.org", desc: "Mental health resources, support groups, and helpline: 1-800-950-NAMI (6264). Family support programs." },
-            { name: "Psychology Today Therapist Finder", url: "psychologytoday.com/us/therapists", desc: "Find a therapist who specializes in parenting children with disabilities, caregiver stress, or chronic illness." },
-            { name: "Family Caregiver Alliance", url: "caregiver.org", desc: "Resources specifically for family caregivers including parents. Fact sheets, webinars, and support groups." },
-            { name: "Sibling Support Project", url: "siblingsupport.org", desc: "Resources for siblings of people with disabilities — also valuable for parents navigating sibling dynamics." },
-          ].map(r => (
-            <div key={r.name} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-              <h4 className="font-semibold text-gray-900 mb-1">{r.name}</h4>
-              <p className="text-xs text-gray-500 mb-1">{r.url}</p>
-              <p className="text-sm text-gray-600">{r.desc}</p>
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Self-Care That Actually Works</h2>
+        <p className="text-gray-600 mb-5">Self-care isn't a luxury — it's a necessity.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div key="Sleep" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Sleep</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Prioritize sleep above almost everything else. Sleep deprivation impairs judgment, emotional regulation, and physical health. Ask for help so you can sleep.</p>
             </div>
-          ))}
+            <div key="Physical Health" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Physical Health</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Your health matters. Keep your own medical appointments. Exercise when you can — even 20 minutes of walking helps.</p>
+            </div>
+            <div key="Boundaries" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Boundaries</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">It's okay to say no. To other people's needs, to non-essential commitments, to requests that drain you. Protecting your energy is not selfish.</p>
+            </div>
+            <div key="Joy" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Joy</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Deliberately seek out things that bring you joy — not just rest, but genuine pleasure. Your child needs a parent who is alive, not just surviving.</p>
+            </div>
+            <div key="Asking for Help" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Asking for Help</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Accepting help is a skill. Make a list of specific things people can do (meals, errands, childcare) and say yes when people offer.</p>
+            </div>
         </div>
       </section>
-          <GuideActions
-        guideId="parents-emotional-support"
-        guideTitle="Emotional Support for Parents"
-        guideHref="/parents/emotional"
-        hubName="Parents Hub"
-        accentColor="oklch(0.55 0.15 140)"
-    relatedProfessionals={[
-      { label: "Therapist (Parenting Stress)", searchQuery: "therapist parenting stress special needs", description: "Therapists specializing in parenting children with disabilities" },
-      { label: "Couples Therapist", searchQuery: "couples therapist disability parenting", description: "Couples therapists who work with special needs families" },
-      { label: "Support Group Facilitator", searchQuery: "parent support group special needs", description: "Facilitators of parent support groups" },
-      { label: "Social Worker (Family)", searchQuery: "social worker family support", description: "Social workers who support families of children with disabilities" },
-    ]}
-      />
+
     </HubLayout>
   );
 }
