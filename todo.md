@@ -871,3 +871,17 @@
 - [x] Enhance Account page with Quick Links section and welcome message
 - [x] Mobile audit — screenshot key pages at 375px
 - [x] Fix mobile layout issues across all key pages
+
+## Foster Care Hub Complete Rebuild (Aug 2026)
+- [x] FosterParents.tsx — comprehensive becoming a foster parent guide
+- [x] FosterChildrenDisabilities.tsx — disabilities in foster care, legal rights, TFC
+- [x] FosterCareFinancial.tsx — stipends, Medicaid, tax benefits, state resources
+- [x] FosterCareAgencies.tsx — public vs private, questions to ask, red flags
+- [x] FosterCareLegal.tsx — federal laws, foster parent rights, court process
+- [x] FosterCareTransition.tsx — aging out, Chafee program, education, housing
+- [x] FosterCareAdoption.tsx — foster-to-adopt process, adoption assistance, tax credit
+- [x] FosterCareInternational.tsx — Canada, UK, Australia, Europe systems
+- [x] FosterCareSupport.tsx — respite care, support groups, crisis support, self-care
+- [x] FosterCareTrauma.tsx — TBRI, de-escalation, understanding trauma behaviors
+- [x] FosterCareMentalHealth.tsx — common diagnoses, accessing services, crisis resources
+- [x] All 11 pages wired in App.tsx with updated FOSTER_NAV (12 items)

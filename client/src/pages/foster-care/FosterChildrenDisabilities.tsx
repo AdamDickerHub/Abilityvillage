@@ -1,7 +1,6 @@
 // Foster Children with Disabilities Hub Page
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
-import { Home, Heart, DollarSign, Scale, Users, Globe, BookOpen, Baby, Building2, ExternalLink, CheckCircle, ChevronRight, Brain, AlertTriangle } from "lucide-react";
-import GuideActions from "@/components/GuideActions";
+import { Home, Heart, DollarSign, Scale, Users, Globe, BookOpen, Baby, Building2, ExternalLink, CheckCircle, ChevronRight, Brain, AlertTriangle, Star, Shield, Stethoscope, GraduationCap, HandHeart } from "lucide-react";
 
 
 const FOSTER_NAV: HubNavItem[] = [
@@ -14,103 +13,143 @@ const FOSTER_NAV: HubNavItem[] = [
   { label: "Aging Out & Transition", href: "/foster-care/transition", icon: BookOpen },
   { label: "Foster-to-Adopt", href: "/foster-care/adoption", icon: Users },
   { label: "International Systems", href: "/foster-care/international", icon: Globe },
+  { label: "Support & Respite Care", href: "/foster-care/support", icon: HandHeart },
+  { label: "Trauma-Informed Parenting", href: "/foster-care/trauma", icon: Brain },
+  { label: "Child Mental Health", href: "/foster-care/mental-health", icon: Stethoscope },
 ];
 const HUB_COLOR = "oklch(0.55 0.15 30)";
 const HUB_BG = "oklch(0.98 0.02 30)";
 
 export default function FosterChildrenDisabilities() {
   return (
-    <HubLayout hubTitle="Foster Children with Disabilities" hubTagline="IEP rights, trauma-informed care, therapeutic placements, and stability strategies" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Baby} navItems={FOSTER_NAV} rootLabel="Foster Care Hub" rootHref="/foster-care">
-      <div className="prose prose-gray max-w-none mb-8">
-        <p className="text-gray-700 text-lg leading-relaxed">Children in foster care are <strong>disproportionately affected by disabilities</strong>. Studies show that 30-40% of children in foster care have a diagnosed disability, compared to 13% of the general child population. The intersection of trauma, disability, and placement instability creates unique challenges — but also unique opportunities for foster parents who are prepared and supported.</p>
+    <HubLayout hubTitle="Fostering Children with Disabilities" hubTagline="Special needs placements, therapeutic care, IEP rights, and support resources for foster families" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Baby} navItems={FOSTER_NAV} rootLabel="Foster Care Hub" rootHref="/foster-care">
+      <div className="prose prose-gray max-w-none mb-10">
+        <p className="text-gray-700 text-lg leading-relaxed">Children with disabilities are <strong>significantly overrepresented in the foster care system</strong>. Studies estimate that <strong>30–60% of children in foster care</strong> have at least one developmental, physical, or mental health disability — compared to about 13% of children in the general population. These children need foster parents who understand their needs, know their rights, and can advocate effectively for them.</p>
+      </div>
+
+      {/* Stats */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+        {[
+          { value: "30–60%", label: "Foster children with a disability" },
+          { value: "80%", label: "Have experienced trauma" },
+          { value: "50%+", label: "Have mental health diagnoses" },
+          { value: "25%", label: "Have a developmental disability" },
+        ].map(s => (
+          <div key={s.label} className="rounded-2xl p-4 text-center border border-gray-100 bg-white shadow-sm">
+            <div className="text-2xl font-bold mb-1" style={{ color: HUB_COLOR, fontFamily: "'Playfair Display', serif" }}>{s.value}</div>
+            <div className="text-xs text-gray-500 leading-tight">{s.label}</div>
+          </div>
+        ))}
       </div>
 
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Common Disabilities in Foster Children</h2>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-4">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Common Disabilities in Foster Care</h2>
+        <p className="text-gray-600 mb-5">Understanding the most common conditions helps foster parents prepare and advocate effectively.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {[
-            { title: "Developmental Delays", desc: "Delays in speech, motor skills, cognitive development, or adaptive behavior — often related to prenatal substance exposure, neglect, or lack of stimulation." },
-            { title: "ADHD", desc: "Attention-Deficit/Hyperactivity Disorder is significantly more prevalent in foster children. Often complicated by trauma, which can mimic ADHD symptoms." },
-            { title: "PTSD & Trauma", desc: "Complex trauma (C-PTSD) from chronic abuse, neglect, or multiple placements. Manifests as hypervigilance, emotional dysregulation, and attachment difficulties." },
-            { title: "Autism Spectrum Disorder", desc: "ASD is more common in foster care. Children with ASD need structured environments, consistent routines, and specialized support." },
-            { title: "Fetal Alcohol Spectrum Disorder (FASD)", desc: "Caused by prenatal alcohol exposure. Affects memory, executive function, and social skills. Often misdiagnosed as ADHD or behavioral disorders." },
-            { title: "Intellectual Disability", desc: "Ranges from mild to profound. Foster parents need training in adaptive communication, behavior support, and accessing special education services." },
-          ].map(d => (
-            <div key={d.title} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-              <h4 className="font-semibold text-gray-900 mb-1 text-sm">{d.title}</h4>
-              <p className="text-xs text-gray-600">{d.desc}</p>
-            </div>
+            { title: "Fetal Alcohol Spectrum Disorder (FASD)", desc: "One of the most common and most misunderstood disabilities in foster care. Caused by prenatal alcohol exposure. Affects memory, impulse control, and cause-and-effect reasoning. Often misdiagnosed as ADHD.", link: "/conditions/fetal-alcohol-spectrum-disorder" },
+            { title: "Prenatal Drug Exposure (NAS)", desc: "Neonatal Abstinence Syndrome affects infants born to mothers who used opioids or other substances. Symptoms include irritability, feeding difficulties, and tremors. Most improve significantly with consistent, nurturing care.", link: "/conditions/neonatal-abstinence-syndrome" },
+            { title: "Autism Spectrum Disorder (ASD)", desc: "Children with ASD are overrepresented in foster care due to caregiver stress and family breakdown. Foster parents need training in sensory sensitivities, communication differences, and behavioral support strategies.", link: "/conditions/autism-spectrum-disorder" },
+            { title: "ADHD", desc: "Extremely common in foster children — both as a genuine diagnosis and as a trauma response that mimics ADHD symptoms. Careful evaluation is essential before medication. Behavioral strategies and structure are highly effective.", link: "/conditions/adhd" },
+            { title: "Developmental Delays", desc: "Many foster children enter care with delays in speech, motor skills, or cognitive development due to neglect, lack of stimulation, or prenatal factors. Early intervention services are critical and legally mandated.", link: "/conditions/intellectual-disability" },
+            { title: "Reactive Attachment Disorder (RAD)", desc: "A severe attachment disorder resulting from early neglect or abuse. Children with RAD may be indiscriminately affectionate with strangers while rejecting caregivers. Requires specialized therapeutic support.", link: "/conditions/reactive-attachment-disorder" },
+            { title: "Complex Trauma / C-PTSD", desc: "Affects the majority of foster children. Symptoms include hypervigilance, emotional dysregulation, dissociation, and re-enactment behaviors. Trauma-informed parenting is essential.", link: "/conditions/ptsd" },
+            { title: "Intellectual Disability", desc: "Ranges from mild to profound. Children with ID need consistent routines, concrete communication, and individualized educational plans (IEPs). Many thrive with the right support.", link: "/conditions/intellectual-disability" },
+            { title: "Cerebral Palsy & Physical Disabilities", desc: "Children with physical disabilities may require adaptive equipment, medical appointments, and physical/occupational therapy. Foster parents receive higher stipends and additional support for medically complex children.", link: "/conditions/cerebral-palsy" },
+          ].map(c => (
+            <a key={c.title} href={c.link} className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm hover:shadow-md hover:border-gray-200 transition-all group">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1 group-hover:underline">{c.title}</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">{c.desc}</p>
+              <div className="flex items-center gap-1 text-xs mt-2" style={{ color: HUB_COLOR }}><ChevronRight className="h-3 w-3" />Learn more</div>
+            </a>
           ))}
         </div>
       </section>
 
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Education Rights for Foster Children with Disabilities</h2>
-        <p className="text-gray-700 mb-4">Foster children with disabilities have the same education rights as all children with disabilities under IDEA (Individuals with Disabilities Education Act), plus additional protections under the Every Student Succeeds Act (ESSA) and the Fostering Connections Act.</p>
-        <div className="space-y-3 mb-4">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Legal Rights of Foster Children with Disabilities</h2>
+        <p className="text-gray-600 mb-5">Foster children with disabilities have the same legal rights as any child with a disability — and foster parents are their primary advocates for those rights.</p>
+        <div className="space-y-3">
           {[
-            { title: "IEP Rights", desc: "Foster children with disabilities are entitled to a free and appropriate public education (FAPE) through an Individualized Education Program (IEP). Foster parents have the right to participate in IEP meetings and must be notified of all meetings." },
-            { title: "School Stability", desc: "Under the Every Student Succeeds Act, foster children have the right to remain in their school of origin even when they change placements. The local educational agency must provide transportation." },
-            { title: "Immediate Enrollment", desc: "Foster children must be immediately enrolled in school even if records are not available. Schools cannot delay enrollment due to missing immunization records or other documentation." },
-            { title: "Educational Surrogate", desc: "If no parent or guardian is available to make educational decisions, the school must appoint an educational surrogate parent to advocate for the child's special education rights." },
+            { law: "IDEA — Individualized Education Program (IEP)", desc: "Every child with a disability ages 3–21 is entitled to a Free Appropriate Public Education (FAPE) in the Least Restrictive Environment (LRE). As a foster parent, you have the right to participate in IEP meetings and advocate for appropriate services.", badge: "Education" },
+            { law: "Early Intervention (Part C of IDEA)", desc: "Children ages 0–3 with developmental delays are entitled to free early intervention services including speech therapy, OT, PT, and developmental therapy. Foster parents must proactively request evaluations — delays have lifelong consequences.", badge: "Ages 0–3" },
+            { law: "Section 504 of the Rehabilitation Act", desc: "Provides school accommodations for students with disabilities who don't qualify for an IEP — extended time, preferential seating, modified assignments, and other supports.", badge: "School" },
+            { law: "Medicaid / EPSDT", desc: "All children in foster care are automatically enrolled in Medicaid. The EPSDT benefit covers comprehensive health, mental health, and developmental services. Ensure children receive all recommended screenings.", badge: "Healthcare" },
+            { law: "Every Student Succeeds Act (ESSA)", desc: "Foster children have the right to remain in their school of origin even when they change placements. The local educational agency must provide transportation.", badge: "School Stability" },
+            { law: "Foster Care Independence Act", desc: "Requires states to provide independent living services to youth with disabilities aging out of foster care, including housing, employment, and life skills support beyond age 21 in many states.", badge: "Aging Out" },
           ].map(r => (
-            <div key={r.title} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-              <h4 className="font-semibold text-gray-900 mb-1">{r.title}</h4>
-              <p className="text-sm text-gray-600">{r.desc}</p>
+            <div key={r.law} className="flex gap-4 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+              <div className="flex-1">
+                <div className="flex items-center gap-2 mb-1 flex-wrap">
+                  <h4 className="font-semibold text-gray-900 text-sm">{r.law}</h4>
+                  <span className="text-xs font-semibold px-2 py-0.5 rounded-full text-white" style={{ backgroundColor: HUB_COLOR }}>{r.badge}</span>
+                </div>
+                <p className="text-sm text-gray-600">{r.desc}</p>
+              </div>
             </div>
           ))}
         </div>
       </section>
 
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Trauma-Informed Care for Foster Children</h2>
-        <p className="text-gray-700 mb-4">Trauma-informed care recognizes that most foster children have experienced significant trauma and that their behaviors are often trauma responses, not deliberate defiance. Key principles:</p>
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Therapeutic Foster Care (TFC)</h2>
+        <p className="text-gray-600 mb-5">Therapeutic Foster Care is a specialized placement for children with significant emotional, behavioral, or mental health needs. TFC foster parents receive additional training, higher stipends, and intensive support.</p>
         <div className="grid sm:grid-cols-2 gap-4">
+          <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+            <h4 className="font-semibold text-gray-900 mb-3">What Makes TFC Different</h4>
+            <ul className="space-y-2 text-sm text-gray-600">
+              {["Additional 40–80 hours of specialized training", "A treatment team including therapist, case manager, and psychiatrist", "Weekly or bi-weekly home visits from a treatment coordinator", "On-call crisis support 24/7", "Higher monthly stipends ($1,500–$3,000+ per month)", "Smaller caseloads — agencies limit TFC placements per family", "Regular treatment team meetings to review the child's progress"].map(i => <li key={i} className="flex items-start gap-2"><CheckCircle className="h-3.5 w-3.5 text-green-500 shrink-0 mt-0.5" />{i}</li>)}
+            </ul>
+          </div>
+          <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+            <h4 className="font-semibold text-gray-900 mb-3">Children Served by TFC</h4>
+            <ul className="space-y-2 text-sm text-gray-600">
+              {["Children transitioning from residential treatment or psychiatric hospitalization", "Children with severe trauma histories and complex PTSD", "Children with significant behavioral challenges (aggression, self-harm, running away)", "Children with serious mental health diagnoses", "Children who have had multiple placement disruptions", "Teens who would otherwise be placed in group homes or residential facilities"].map(i => <li key={i} className="flex items-start gap-2"><CheckCircle className="h-3.5 w-3.5 shrink-0 mt-0.5" style={{ color: HUB_COLOR }} />{i}</li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>How to Advocate for a Foster Child with Disabilities</h2>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {[
-            { principle: "Safety First", desc: "Create physical and emotional safety. Predictable routines, clear expectations, and a calm environment help children feel safe enough to begin healing." },
-            { principle: "Trustworthiness", desc: "Be consistent and transparent. Follow through on promises. Children who have been let down by adults need to see that adults can be trusted." },
-            { principle: "Peer Support", desc: "Connect children with peers who have similar experiences. Foster youth peer support groups can be transformative." },
-            { principle: "Collaboration", desc: "Work with the child, not on them. Involve them in decisions about their care as much as developmentally appropriate." },
-            { principle: "Empowerment", desc: "Help children develop a sense of agency and competence. Celebrate small wins. Focus on strengths, not deficits." },
-            { principle: "Cultural Humility", desc: "Recognize and respect the child's cultural background, identity, and connections to their community and birth family." },
-          ].map(p => (
-            <div key={p.principle} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-              <h4 className="font-semibold text-gray-900 mb-1 text-sm">{p.principle}</h4>
-              <p className="text-xs text-gray-600">{p.desc}</p>
+            { icon: GraduationCap, title: "Request an Educational Evaluation", desc: "Request one in writing from the school district within 10 days of enrollment. Schools must respond within 60 days." },
+            { icon: Stethoscope, title: "Get a Comprehensive Medical Evaluation", desc: "Request a full developmental pediatric evaluation within 30 days of placement. Use the child's Medicaid EPSDT benefit." },
+            { icon: Brain, title: "Request a Mental Health Assessment", desc: "All foster children should receive a mental health screening within 30 days of placement. Request therapy if needed." },
+            { icon: Shield, title: "Attend Every IEP Meeting", desc: "You have the right to attend, ask questions, and disagree with the proposed plan. Request an independent evaluation if needed." },
+            { icon: Star, title: "Document Everything", desc: "Keep a log of behaviors, medical appointments, school incidents, and communications with the agency." },
+            { icon: HandHeart, title: "Connect with Disability Organizations", desc: "The Arc, Autism Society, and CHADD have local chapters with resources and advocacy training for foster families." },
+          ].map(t => (
+            <div key={t.title} className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <div className="flex items-center gap-2 mb-2">
+                <div className="w-8 h-8 rounded-xl flex items-center justify-center" style={{ backgroundColor: "oklch(0.55 0.15 30 / 0.12)" }}>
+                  <t.icon className="h-4 w-4" style={{ color: HUB_COLOR }} />
+                </div>
+                <h4 className="font-semibold text-sm text-gray-900">{t.title}</h4>
+              </div>
+              <p className="text-xs text-gray-500 leading-relaxed">{t.desc}</p>
             </div>
           ))}
         </div>
       </section>
 
       <section className="mb-8">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Therapeutic Foster Care</h2>
-        <p className="text-gray-700 mb-4">Therapeutic Foster Care (TFC) is a specialized placement for children with significant behavioral, emotional, or developmental needs. TFC foster parents receive additional training, higher stipends, and more intensive support.</p>
+        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Key Resources</h2>
         <div className="grid sm:grid-cols-2 gap-4">
           {[
-            { title: "What TFC Provides", items: ["Higher monthly stipend (often 2-3x standard rate)", "Intensive pre-service and ongoing training", "Regular consultation with mental health professionals", "Smaller caseloads for caseworkers", "24/7 crisis support line", "Respite care built into the program"] },
-            { title: "Who TFC Serves", items: ["Children with serious emotional disturbances (SED)", "Children with significant behavioral challenges", "Children with developmental disabilities", "Children transitioning from residential treatment", "Medically complex children", "Children who have had multiple placement disruptions"] },
-          ].map(s => (
-            <div key={s.title} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-              <h4 className="font-semibold text-gray-900 mb-2">{s.title}</h4>
-              <ul className="space-y-1">{s.items.map(i => <li key={i} className="text-sm text-gray-600 flex items-start gap-2"><CheckCircle className="h-3.5 w-3.5 text-green-500 shrink-0 mt-0.5" />{i}</li>)}</ul>
-            </div>
+            { title: "Child Welfare Information Gateway — Disabilities", url: "https://childwelfare.gov/topics/outofhome/foster-care/special-needs/", desc: "Federal resource on foster care for children with special needs." },
+            { title: "National Foster Parent Association", url: "https://nfpaonline.org", desc: "Training, advocacy, and support for foster families including those caring for children with disabilities." },
+            { title: "The Arc — Foster Care Resources", url: "https://thearc.org/policy-advocacy/foster-care/", desc: "Advocacy and resources for individuals with intellectual and developmental disabilities in foster care." },
+            { title: "NOFAS — FASD Resources", url: "https://nofas.org", desc: "National Organization on Fetal Alcohol Syndrome — resources for foster families caring for children with FASD." },
+          ].map(r => (
+            <a key={r.title} href={r.url} target="_blank" rel="noopener noreferrer" className="flex items-start gap-3 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm hover:shadow-md transition-all group">
+              <ExternalLink className="h-4 w-4 shrink-0 mt-0.5 text-gray-400 group-hover:text-gray-600" />
+              <div><div className="font-semibold text-sm text-gray-900 group-hover:underline">{r.title}</div><div className="text-xs text-gray-500 mt-0.5">{r.desc}</div></div>
+            </a>
           ))}
         </div>
       </section>
-          <GuideActions
-        guideId="foster-care-children-disabilities"
-        guideTitle="Foster Children with Disabilities"
-        guideHref="/foster-care/children-disabilities"
-        hubName="Foster Care Hub"
-        accentColor="oklch(0.55 0.15 30)"
-    relatedProfessionals={[
-      { label: "Special Education Advocate", searchQuery: "special education advocate IEP", description: "Advocates who help foster children access IEP services" },
-      { label: "Developmental Pediatrician", searchQuery: "developmental pediatrician", description: "Pediatricians specializing in developmental disabilities" },
-      { label: "Trauma Therapist (Children)", searchQuery: "trauma therapist children foster", description: "Therapists specializing in foster child trauma" },
-      { label: "Occupational Therapist (Pediatric)", searchQuery: "occupational therapist pediatric", description: "OTs who work with children with disabilities" },
-      { label: "BCBA / ABA Therapist", searchQuery: "BCBA ABA therapist autism", description: "Behavior analysts for children with autism or behavioral needs" },
-    ]}
-      />
     </HubLayout>
   );
 }
