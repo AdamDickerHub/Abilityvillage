@@ -570,12 +570,12 @@ export default function Home() {
              </div>
 
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6" style={{ fontFamily: "'Playfair Display', serif" }}>
-                Your Global Hub for{" "}
-                <span style={{ color: "oklch(0.88 0.12 55)" }}>Disability & Special Needs</span>{" "}
-                Support
+                Your Trusted Source for{" "}
+                <span style={{ color: "oklch(0.88 0.12 55)" }}>Answers, Resources</span>{" "}
+                and Support
               </h1>
               <p className="text-lg text-gray-200 mb-8 leading-relaxed">
-                From finding the right professional to understanding your rights — Ability Village connects families, caregivers, veterans, and self-advocates with the resources they need across 100+ countries worldwide.
+                Ability Village is the world's most comprehensive disability and special needs support hub — connecting families, caregivers, veterans, and self-advocates with the answers and resources they need across 100+ countries.
               </p>
 
               {/* AI-powered search bar */}
