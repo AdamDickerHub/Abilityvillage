@@ -33,6 +33,7 @@ import {
   Edit2,
 } from "lucide-react";
 import { Calendar, BarChart2, Lightbulb } from "lucide-react";
+import { Download } from "lucide-react";
 import SEO from "@/components/SEO";
 
 type AdminTab = "submissions" | "users" | "blog" | "claims" | "newsletter" | "events" | "org-suggestions" | "feature-requests" | "analytics";
@@ -574,6 +575,35 @@ export default function AdminDashboard() {
             <div>
               <div className="flex items-center gap-4 mb-6">
                 <span className="text-sm text-gray-500">{subscribers?.length ?? 0} total subscribers</span>
+                {subscribers && (subscribers as any[]).length > 0 && (
+                  <button
+                    onClick={() => {
+                      const rows = [
+                        ["Email", "Name", "Region", "Confirmed", "Subscribed At"],
+                        ...(subscribers as any[]).map((s: any) => [
+                          s.email,
+                          s.name ?? "",
+                          s.region ?? "all",
+                          s.confirmed ? "Yes" : "No",
+                          s.createdAt ? new Date(s.createdAt).toLocaleDateString() : "",
+                        ]),
+                      ];
+                      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+                      const blob = new Blob([csv], { type: "text/csv" });
+                      const url = URL.createObjectURL(blob);
+                      const a = document.createElement("a");
+                      a.href = url;
+                      a.download = `ability-village-subscribers-${new Date().toISOString().slice(0, 10)}.csv`;
+                      a.click();
+                      URL.revokeObjectURL(url);
+                    }}
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-white transition-all hover:-translate-y-0.5"
+                    style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    Export CSV
+                  </button>
+                )}
                 <span className="px-2.5 py-1 rounded-full text-xs font-semibold"
                   style={{ backgroundColor: "oklch(0.97 0.04 140)", color: "oklch(0.55 0.15 140)" }}>
                   {(subscribers as any[])?.filter((s: any) => s.confirmed).length ?? 0} confirmed
