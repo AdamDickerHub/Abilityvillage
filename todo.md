@@ -809,3 +809,8 @@
 - [x] Add Housing, Funding, Education, Planning Ahead to serviceAreas grid
 - [x] Add Hub Highlights section with sub-page previews for 6 deep hubs
 - [x] Update Community Spotlight to link to all hub sub-pages
+
+## Sprint: Dynamic SEO, Tools Section, Footer Sitemap (Aug 2026)
+- [x] Add dynamic SEO to ConditionDetail.tsx using condition name/description/slug
+- [x] Add Free Tools for Families section to Home.tsx
+- [x] Expand Footer.tsx with full hub sitemap

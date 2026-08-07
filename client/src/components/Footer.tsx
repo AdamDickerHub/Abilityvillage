@@ -1,6 +1,98 @@
-/* Special Needs Directory Footer — Deep navy background, organized links, social icons */
+/* Special Needs Directory Footer — Deep navy background, full hub sitemap, social icons */
 import { Link } from "wouter";
 import { Accessibility, Mail, Phone, Heart, Facebook, Twitter, Instagram, Linkedin, Youtube } from "lucide-react";
+
+const hubColumns = [
+  {
+    title: "Find Help",
+    links: [
+      ["Find Professionals", "/directory"],
+      ["Find Organizations", "/directory?type=orgs"],
+      ["Conditions A–Z", "/conditions"],
+      ["By Region", "/directory?view=regions"],
+      ["AI Search Assistant", "/"],
+      ["Join the Directory", "/contact?type=join"],
+    ],
+  },
+  {
+    title: "Funding & Benefits",
+    links: [
+      ["Funding & Grants Hub", "/funding"],
+      ["Federal Benefits (SSI/SSDI)", "/funding/federal"],
+      ["State-by-State Guide", "/funding/states"],
+      ["Medicaid Waivers", "/funding/waivers"],
+      ["ABLE Accounts & Trusts", "/funding/able-trusts"],
+      ["Grants Database", "/funding/grants"],
+      ["Canada Funding", "/funding/canada"],
+      ["UK & Europe Benefits", "/funding/uk-europe"],
+    ],
+  },
+  {
+    title: "Education",
+    links: [
+      ["Education Hub", "/education"],
+      ["Early Intervention", "/education/early-intervention"],
+      ["IEP Guide", "/education/iep"],
+      ["504 Plan Guide", "/education/504-plan"],
+      ["College & Higher Ed", "/education/college"],
+      ["Vocational Training", "/education/vocational"],
+      ["Homeschooling", "/education/homeschooling"],
+      ["International Education", "/education/international"],
+    ],
+  },
+  {
+    title: "Community",
+    links: [
+      ["Parents & Families", "/parents"],
+      ["Newly Diagnosed", "/parents/newly-diagnosed"],
+      ["Caregivers", "/caregivers"],
+      ["Caregiver Burnout", "/caregivers/burnout"],
+      ["Self-Advocates", "/self-advocates"],
+      ["Know Your Rights", "/self-advocates/rights"],
+      ["Advocates & Legal", "/advocates"],
+      ["ADA Rights", "/advocates/ada"],
+    ],
+  },
+  {
+    title: "Veterans & Housing",
+    links: [
+      ["Veterans Hub", "/veterans"],
+      ["VA Benefits", "/veterans/benefits"],
+      ["Veteran Mental Health", "/veterans/mental-health"],
+      ["Veteran Housing", "/veterans/housing"],
+      ["Housing Hub", "/housing"],
+      ["Section 8 & HUD", "/housing/section-8"],
+      ["Supported Living", "/housing/supported-living"],
+      ["Home Modifications", "/housing/modifications"],
+    ],
+  },
+  {
+    title: "Foster Care & Planning",
+    links: [
+      ["Foster Care Hub", "/foster-care"],
+      ["Becoming a Foster Parent", "/foster-care/foster-parents"],
+      ["Foster Care Financial", "/foster-care/financial"],
+      ["Foster Care Legal", "/foster-care/legal"],
+      ["Planning Ahead", "/planning-ahead"],
+      ["Dentistry Hub", "/dentistry"],
+      ["Assistive Technology", "/technology"],
+      ["Crisis Support", "/crisis"],
+    ],
+  },
+  {
+    title: "Tools & Resources",
+    links: [
+      ["Speech Progress Tracker", "/tools/speech-progress-tracker"],
+      ["Picture Naming Practice", "/tools/speech-progress-tracker"],
+      ["Blog & Articles", "/blog"],
+      ["Support Groups", "/support-groups"],
+      ["Life Stage Playbooks", "/playbooks"],
+      ["Crisis Playbook", "/crisis-playbook"],
+      ["About Us", "/about"],
+      ["Contact Us", "/contact"],
+    ],
+  },
+];
 
 export default function Footer() {
   return (
@@ -16,10 +108,11 @@ export default function Footer() {
         </div>
       </div>
 
+      {/* Main footer body */}
       <div className="container py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
-          {/* Brand */}
-          <div className="lg:col-span-2">
+        {/* Brand row */}
+        <div className="flex flex-col lg:flex-row gap-10 mb-12 pb-12" style={{ borderBottom: "1px solid oklch(0.32 0.06 240)" }}>
+          <div className="lg:w-72 flex-shrink-0">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
                 <Accessibility className="h-6 w-6 text-white" />
@@ -29,15 +122,15 @@ export default function Footer() {
                 <span style={{ color: "oklch(0.72 0.15 55)" }}>Hub</span>
               </span>
             </div>
-            <p className="text-gray-400 text-sm leading-relaxed mb-4 max-w-xs">
-              The world's most comprehensive disability and special needs support hub. Free, inclusive, and built for families, professionals, and communities across four countries.
+            <p className="text-gray-400 text-sm leading-relaxed mb-4">
+              The world's most comprehensive disability and special needs support hub. Free, inclusive, and built for families, professionals, and communities worldwide.
             </p>
-            <div className="flex items-center gap-1 mb-4">
+            <div className="flex items-center gap-1 mb-5">
               <span className="text-xs text-gray-500">Serving:</span>
-              <span className="text-sm ml-2">🇺🇸 USA · 🇨🇦 Canada · 🇬🇧 UK · 🇪🇺 Europe</span>
+              <span className="text-sm ml-2">🇺🇸 🇨🇦 🇬🇧 🇪🇺 🌍 100+ countries</span>
             </div>
             {/* Social */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 mb-5">
               {[
                 { icon: Facebook, href: "#", label: "Facebook" },
                 { icon: Twitter, href: "#", label: "Twitter/X" },
@@ -53,58 +146,43 @@ export default function Footer() {
                 </a>
               ))}
             </div>
+            <a href="mailto:info@the-abilityhub.com" className="flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors">
+              <Mail className="h-4 w-4" />
+              info@the-abilityhub.com
+            </a>
           </div>
 
-          {/* Directory */}
-          <div>
-            <h4 className="font-bold text-white mb-4 text-sm uppercase tracking-wide">Directory</h4>
-            <ul className="space-y-2">
-              {[
-                ["Find Professionals", "/directory"],
-                ["Find Organizations", "/directory?type=orgs"],
-                ["Conditions A–Z", "/conditions"],
-                ["By Region", "/directory?view=regions"],
-                ["Join the Directory", "/contact?type=join"],
-              ].map(([label, href]) => (
-                <li key={label}><Link href={href} className="text-sm text-gray-400 hover:text-white transition-colors">{label}</Link></li>
-              ))}
-            </ul>
+          {/* Hub sitemap columns */}
+          <div className="flex-1 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+            {hubColumns.slice(0, 4).map(col => (
+              <div key={col.title}>
+                <h4 className="font-bold text-white mb-4 text-xs uppercase tracking-wider" style={{ color: "oklch(0.72 0.15 55)" }}>{col.title}</h4>
+                <ul className="space-y-2">
+                  {col.links.map(([label, href]) => (
+                    <li key={label}>
+                      <Link href={href} className="text-xs text-gray-400 hover:text-white transition-colors leading-relaxed">{label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
+        </div>
 
-          {/* Community */}
-          <div>
-            <h4 className="font-bold text-white mb-4 text-sm uppercase tracking-wide">Community</h4>
-            <ul className="space-y-2">
-              {[
-                ["Parents & Families", "/parents"],
-                ["Caregivers", "/caregivers"],
-                ["Volunteers", "/volunteers"],
-                ["Veterans", "/veterans"],
-                ["Self-Advocates", "/self-advocates"],
-                ["Foster Care", "/foster-care"],
-                ["Advocates", "/advocates"],
-              ].map(([label, href]) => (
-                <li key={label}><Link href={href} className="text-sm text-gray-400 hover:text-white transition-colors">{label}</Link></li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Resources */}
-          <div>
-            <h4 className="font-bold text-white mb-4 text-sm uppercase tracking-wide">Resources</h4>
-            <ul className="space-y-2">
-              {[
-                ["Dentistry", "/dentistry"],
-                ["Technology", "/technology"],
-                ["Crisis Support", "/crisis"],
-                ["Guides & Resources", "/resources"],
-                ["About Special Needs Directory", "/about"],
-                ["Contact Us", "/contact"],
-              ].map(([label, href]) => (
-                <li key={label}><Link href={href} className="text-sm text-gray-400 hover:text-white transition-colors">{label}</Link></li>
-              ))}
-            </ul>
-          </div>
+        {/* Second row of columns */}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 mb-8">
+          {hubColumns.slice(4).map(col => (
+            <div key={col.title}>
+              <h4 className="font-bold text-white mb-4 text-xs uppercase tracking-wider" style={{ color: "oklch(0.72 0.15 55)" }}>{col.title}</h4>
+              <ul className="space-y-2">
+                {col.links.map(([label, href]) => (
+                  <li key={label}>
+                    <Link href={href} className="text-xs text-gray-400 hover:text-white transition-colors leading-relaxed">{label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </div>
 
@@ -112,7 +190,7 @@ export default function Footer() {
       <div style={{ borderTop: "1px solid oklch(0.32 0.06 240)" }} className="py-6">
         <div className="container flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-500">
           <div className="flex items-center gap-1">
-            <span>© 2025 Special Needs Directory. Made with</span>
+            <span>© 2026 AbilityHub. Made with</span>
             <Heart className="h-3.5 w-3.5 text-red-400 mx-0.5" />
             <span>for the disability community.</span>
           </div>
@@ -120,12 +198,12 @@ export default function Footer() {
             <Link href="/about#legal" className="hover:text-gray-300 transition-colors">Privacy Policy</Link>
             <Link href="/about#legal" className="hover:text-gray-300 transition-colors">Terms of Use</Link>
             <Link href="/about#legal" className="hover:text-gray-300 transition-colors">Accessibility</Link>
-            <Link href="/contact" className="hover:text-gray-300 transition-colors">Disclaimer</Link>
+            <Link href="/sitemap.xml" className="hover:text-gray-300 transition-colors">Sitemap</Link>
           </div>
         </div>
         <div className="container mt-3">
           <p className="text-xs text-gray-600 text-center">
-            <strong>Disclaimer:</strong> Special Needs Directory is an informational directory and resource hub. We do not provide medical, legal, or financial advice. Always consult qualified professionals for medical, therapeutic, or legal decisions. In an emergency, call 911 (USA/Canada) or 999 (UK) or your local emergency number.
+            <strong>Disclaimer:</strong> AbilityHub is an informational directory and resource hub. We do not provide medical, legal, or financial advice. Always consult qualified professionals for medical, therapeutic, or legal decisions. In an emergency, call 911 (USA/Canada) or 999 (UK) or your local emergency number.
           </p>
         </div>
       </div>

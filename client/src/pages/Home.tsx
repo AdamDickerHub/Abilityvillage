@@ -1353,6 +1353,112 @@ export default function Home() {
           </div>
         </section>
 
+        {/* -- FREE TOOLS -- */}
+        <section className="py-20" style={{ backgroundColor: "oklch(0.22 0.06 240)" }}>
+          <div className="container">
+            <div className="text-center mb-12">
+              <div className="flex items-center justify-center gap-3 mb-4">
+                <div className="h-1 w-12 rounded-full" style={{ backgroundColor: "oklch(0.72 0.15 55)" }} />
+                <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: "oklch(0.72 0.15 55)" }}>100% Free</span>
+                <div className="h-1 w-12 rounded-full" style={{ backgroundColor: "oklch(0.72 0.15 55)" }} />
+              </div>
+              <h2 className="text-4xl font-bold text-white mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
+                Free Tools for Families & Therapists
+              </h2>
+              <p className="text-gray-400 max-w-xl mx-auto text-sm">
+                Practical tools built specifically for the disability community — no account required for most features.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {/* Speech Progress Tracker */}
+              <Link href="/tools/speech-progress-tracker" className="group rounded-2xl overflow-hidden hover:-translate-y-1 transition-all duration-300" style={{ backgroundColor: "oklch(0.30 0.06 240)" }}>
+                <div className="p-6">
+                  <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-4 text-2xl" style={{ backgroundColor: "oklch(0.48 0.12 192 / 0.3)" }}>
+                    🎤
+                  </div>
+                  <h3 className="text-xl font-bold text-white mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
+                    Speech Progress Tracker
+                  </h3>
+                  <p className="text-gray-400 text-sm leading-relaxed mb-4">
+                    Track word development milestones, upload audio recordings, run AI-powered sound analysis, and share progress reports with speech-language pathologists.
+                  </p>
+                  <div className="flex flex-wrap gap-2 mb-4">
+                    {["Word Tracking", "Audio Recording", "AI Analysis", "SLP Sharing"].map(tag => (
+                      <span key={tag} className="text-xs px-2.5 py-1 rounded-full font-medium" style={{ backgroundColor: "oklch(0.48 0.12 192 / 0.2)", color: "oklch(0.75 0.08 192)" }}>{tag}</span>
+                    ))}
+                  </div>
+                  <span className="inline-flex items-center gap-2 text-sm font-semibold group-hover:underline" style={{ color: "oklch(0.72 0.15 55)" }}>
+                    Start Tracking <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </div>
+              </Link>
+
+              {/* Picture Naming Practice */}
+              <Link href="/tools/speech-progress-tracker" className="group rounded-2xl overflow-hidden hover:-translate-y-1 transition-all duration-300" style={{ backgroundColor: "oklch(0.30 0.06 240)" }}>
+                <div className="p-6">
+                  <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-4 text-2xl" style={{ backgroundColor: "oklch(0.72 0.15 55 / 0.3)" }}>
+                    🖼️
+                  </div>
+                  <h3 className="text-xl font-bold text-white mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
+                    Picture Naming Practice
+                  </h3>
+                  <p className="text-gray-400 text-sm leading-relaxed mb-4">
+                    Full-screen picture cards with 112+ words across 8 categories. Record attempts, get instant AI feedback, and see end-of-session summaries for each practice set.
+                  </p>
+                  <div className="flex flex-wrap gap-2 mb-4">
+                    {["112+ Words", "8 Categories", "AI Feedback", "Session Reports"].map(tag => (
+                      <span key={tag} className="text-xs px-2.5 py-1 rounded-full font-medium" style={{ backgroundColor: "oklch(0.72 0.15 55 / 0.2)", color: "oklch(0.88 0.12 55)" }}>{tag}</span>
+                    ))}
+                  </div>
+                  <span className="inline-flex items-center gap-2 text-sm font-semibold group-hover:underline" style={{ color: "oklch(0.72 0.15 55)" }}>
+                    Start Practicing <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </div>
+              </Link>
+
+              {/* AI Search Assistant */}
+              <div className="rounded-2xl overflow-hidden" style={{ backgroundColor: "oklch(0.30 0.06 240)" }}>
+                <div className="p-6">
+                  <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-4 text-2xl" style={{ backgroundColor: "oklch(0.55 0.15 140 / 0.3)" }}>
+                    🤖
+                  </div>
+                  <h3 className="text-xl font-bold text-white mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
+                    AI Search Assistant
+                  </h3>
+                  <p className="text-gray-400 text-sm leading-relaxed mb-4">
+                    Ask any disability-related question and get instant, sourced answers. Find professionals, understand conditions, navigate benefits, and more — powered by AI.
+                  </p>
+                  <div className="flex flex-wrap gap-2 mb-4">
+                    {["Natural Language", "Sourced Answers", "Professional Search", "Benefits Guide"].map(tag => (
+                      <span key={tag} className="text-xs px-2.5 py-1 rounded-full font-medium" style={{ backgroundColor: "oklch(0.55 0.15 140 / 0.2)", color: "oklch(0.80 0.10 140)" }}>{tag}</span>
+                    ))}
+                  </div>
+                  <button
+                    onClick={() => { const el = document.querySelector('input[placeholder*="Search"]') as HTMLInputElement | null; el?.focus(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                    className="inline-flex items-center gap-2 text-sm font-semibold hover:underline cursor-pointer"
+                    style={{ color: "oklch(0.72 0.15 55)" }}
+                  >
+                    Try AI Search <ArrowRight className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom CTA */}
+            <div className="mt-10 text-center">
+              <p className="text-gray-400 text-sm mb-4">All tools are free. No subscription required.</p>
+              <Link
+                href="/tools/speech-progress-tracker"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm transition-all duration-200 hover:-translate-y-0.5"
+                style={{ backgroundColor: "oklch(0.72 0.15 55)", color: "white" }}
+              >
+                Explore All Tools <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        </section>
+
         {/* -- CRISIS BANNER -- */}
         <section className="py-12" style={{ backgroundColor: "oklch(0.577 0.245 27.325)" }}>
           <div className="container">
