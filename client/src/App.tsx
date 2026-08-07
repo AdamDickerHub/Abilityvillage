@@ -186,6 +186,7 @@ import DentrySedationPage from "./pages/dentistry/DentrySedation";
 import DentryOralHealthPage from "./pages/dentistry/DentryOralHealth";
 import DentryInsurancePage from "./pages/dentistry/DentryInsurance";
 import DentryInternationalPage from "./pages/dentistry/DentryInternational";
+import DentistryResourcePackPage from "./pages/dentistry/DentistryResourcePack";
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
@@ -373,6 +374,7 @@ function Router() {
       <Route path="/dentistry/oral-health" component={DentryOralHealthPage} />
       <Route path="/dentistry/insurance" component={DentryInsurancePage} />
       <Route path="/dentistry/international" component={DentryInternationalPage} />
+      <Route path="/dentistry/resource-pack" component={DentistryResourcePackPage} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>

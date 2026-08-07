@@ -491,6 +491,7 @@ export default function Header() {
                         <span className="text-sm font-bold text-gray-900 group-hover:text-[oklch(0.60_0.15_200)] transition-colors">Dentistry Hub</span>
                       </Link>
                       <ul className="space-y-1.5 pl-9">{[["Sensory-Friendly Dentistry", "/dentistry/sensory-friendly"], ["Sedation Dentistry", "/dentistry/sedation"], ["Autism & Dentistry", "/dentistry/autism"], ["Dental Anxiety", "/dentistry/anxiety"], ["Insurance & Funding", "/dentistry/funding"]].map(([l, h]) => <li key={l}><Link href={h} className="text-xs text-gray-600 hover:text-[oklch(0.60_0.15_200)] transition-colors">{l}</Link></li>)}</ul>
+                      <ul className="space-y-1.5 pl-9">{[["Find a Sensory-Friendly Dentist", "/dentistry/sensory-friendly"], ["Sedation Dentistry", "/dentistry/sedation"], ["Oral Health by Condition", "/dentistry/oral-health"], ["Insurance & Funding", "/dentistry/insurance"], ["International Dental Care", "/dentistry/international"], ["Dentistry Resource Pack", "/dentistry/resource-pack"]].map(([l, h]) => <li key={l}><Link href={h} className="text-xs text-gray-600 hover:text-[oklch(0.60_0.15_200)] transition-colors">{l}</Link></li>)}</ul>
                     </div>
                     {/* Housing Hub */}
                     <div>
@@ -549,7 +550,7 @@ export default function Header() {
                     </div>
                     <ul className="space-y-2">
                       {[["Find a Special Needs Dentist", "/dentistry#find"], ["Pediatric Special Needs Dentistry", "/dentistry#pediatric"], ["Adult Disability Dentistry", "/dentistry#adult"], ["Sedation Dentistry", "/dentistry#sedation"], ["Sensory-Friendly Practices", "/dentistry#sensory-friendly"]].map(([label, href]) => (
-                        <li key={label}><Link href={href} className="text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors">{label}</Link></li>
+                        <li key={label}><Link href={href as string} className="text-sm text-gray-600 hover:text-[oklch(0.60_0.15_200)] transition-colors">{label}</Link></li>
                       ))}
                     </ul>
                   </div>
@@ -560,7 +561,7 @@ export default function Header() {
                     </div>
                     <ul className="space-y-2">
                       {[["Preparing for a Dental Visit", "/dentistry#preparation"], ["Dental Anxiety Tips", "/dentistry#anxiety"], ["Insurance & Funding", "/dentistry#funding"], ["Oral Health Guides", "/dentistry#guides"], ["Dentist Training Programs", "/dentistry#training"]].map(([label, href]) => (
-                        <li key={label}><Link href={href} className="text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors">{label}</Link></li>
+                        <li key={label}><Link href={href as string} className="text-sm text-gray-600 hover:text-[oklch(0.60_0.15_200)] transition-colors">{label}</Link></li>
                       ))}
                     </ul>
                   </div>
