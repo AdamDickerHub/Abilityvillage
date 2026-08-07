@@ -159,6 +159,11 @@ import Sponsors from "./pages/Sponsors";
 import HousingInternational from "./pages/housing/HousingInternational";
 import TechSchools from "./pages/technology/TechSchools";
 import FlyerPage from "./pages/Flyer";
+import GeoDetectionToast from "./components/GeoDetectionToast";
+import ConditionComparePage from "./pages/ConditionCompare";
+import ToolkitPage from "./pages/Toolkit";
+import CommunityAskPage from "./pages/CommunityAsk";
+import ConditionResourcePackPage from "./pages/ConditionResourcePack";
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
@@ -319,7 +324,11 @@ function Router() {
       <Route path="/tools/speech-progress-tracker/invite/:token" component={SpeechTrackerAcceptInvite} />
       <Route path="/tools/speech-progress-tracker/share/:token" component={SpeechTrackerSharedView} />
       <Route path="/conditions/:slug" component={ConditionDetailPage} />
+      <Route path="/conditions/:slug/resource-pack" component={ConditionResourcePackPage} />
       <Route path="/flyer" component={FlyerPage} />
+      <Route path="/compare" component={ConditionComparePage} />
+      <Route path="/toolkit" component={ToolkitPage} />
+      <Route path="/community/ask" component={CommunityAskPage} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>
@@ -345,4 +354,3 @@ function App() {
 }
 
 export default App;
-import GeoDetectionToast from "./components/GeoDetectionToast";

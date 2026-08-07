@@ -299,6 +299,21 @@ function formatDistance(km: number, region: string): string {
   return `${Math.round(km)} km away`;
 }
 
+// Derive credential badges from category + services
+function getCredentialBadges(listing: Listing): { label: string; color: string; title: string }[] {
+  const badges: { label: string; color: string; title: string }[] = [];
+  const all = [listing.category ?? "", ...(listing.services ?? []), listing.name ?? "", listing.description ?? ""].join(" ").toLowerCase();
+  if (/\bbcba\b|applied behavior|aba therapy|behavior analys/.test(all)) badges.push({ label: "BCBA", color: "oklch(0.48 0.12 192)", title: "Board Certified Behavior Analyst" });
+  if (/speech.language|speech therapist|\bslp\b|speech patholog/.test(all)) badges.push({ label: "SLP", color: "oklch(0.55 0.15 140)", title: "Speech-Language Pathologist" });
+  if (/occupational therap|\bot\b|sensory integrat/.test(all)) badges.push({ label: "OT", color: "oklch(0.60 0.15 30)", title: "Occupational Therapist" });
+  if (/physical therap|\bpt\b|physiotherap/.test(all)) badges.push({ label: "PT", color: "oklch(0.65 0.15 10)", title: "Physical Therapist" });
+  if (/psychologist|neuropsycholog/.test(all)) badges.push({ label: "Psych", color: "oklch(0.55 0.15 260)", title: "Licensed Psychologist" });
+  if (/social work|\blcsw\b|\bmsw\b/.test(all)) badges.push({ label: "LCSW", color: "oklch(0.72 0.15 55)", title: "Licensed Clinical Social Worker" });
+  if (/special education|special ed teacher|sped/.test(all)) badges.push({ label: "SPED", color: "oklch(0.60 0.15 200)", title: "Special Education Teacher" });
+  if (/autism specialist|autism center|autism services/.test(all)) badges.push({ label: "ASD Specialist", color: "oklch(0.48 0.12 192)", title: "Autism Specialist" });
+  return badges.slice(0, 3);
+}
+
 function ListingCard({ listing, distanceKm, isVerified }: { listing: Listing; distanceKm?: number; isVerified?: boolean }) {
   const { bookmarks, addBookmark, removeBookmark } = useBookmarksContext();
   const bookmarkId = `listing-${listing.id}`;
@@ -311,6 +326,7 @@ function ListingCard({ listing, distanceKm, isVerified }: { listing: Listing; di
     }
   };
   const showVerified = listing.verified || isVerified;
+  const credentialBadges = getCredentialBadges(listing);
   return (
     <div className="bg-white rounded-2xl border border-gray-100 hover:border-teal-200 hover:shadow-lg transition-all duration-200 overflow-hidden group flex flex-col">
       <div className="h-1.5 w-full" style={{ backgroundColor: "oklch(0.48 0.12 192)" }} />
@@ -358,6 +374,15 @@ function ListingCard({ listing, distanceKm, isVerified }: { listing: Listing; di
             <span className="text-xs px-2 py-0.5 rounded-full bg-gray-50 text-gray-400">+{(listing.services ?? []).length - 4}</span>
           )}
         </div>
+        {credentialBadges.length > 0 && (
+          <div className="flex flex-wrap gap-1.5 mb-3">
+            {credentialBadges.map(b => (
+              <span key={b.label} title={b.title} className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full text-white cursor-help" style={{ backgroundColor: b.color }}>
+                ✓ {b.label}
+              </span>
+            ))}
+          </div>
+        )}
         <div className="flex flex-wrap gap-1.5 mb-4">
           {(listing.conditions ?? []).slice(0, 3).map(c => (
             <span key={c} className="text-xs px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-100">{c}</span>

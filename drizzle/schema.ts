@@ -888,3 +888,56 @@ export const featureRequests = mysqlTable("feature_requests", {
 });
 export type FeatureRequest = typeof featureRequests.$inferSelect;
 export type InsertFeatureRequest = typeof featureRequests.$inferInsert;
+
+// ─── Community Q&A ────────────────────────────────────────────────────────────
+
+/**
+ * Community questions — posted by users (or anonymously) on the Ask a Question board.
+ */
+export const communityQuestions = mysqlTable("community_questions", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId"),
+  authorName: varchar("authorName", { length: 128 }).notNull().default("Anonymous"),
+  title: varchar("title", { length: 512 }).notNull(),
+  body: text("body").notNull(),
+  conditionTag: varchar("conditionTag", { length: 128 }),
+  region: varchar("region", { length: 64 }),
+  roleTag: varchar("roleTag", { length: 64 }),
+  upvotes: int("upvotes").default(0).notNull(),
+  answerCount: int("answerCount").default(0).notNull(),
+  pinned: boolean("pinned").default(false).notNull(),
+  status: mysqlEnum("status", ["active", "closed", "removed"]).default("active").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type CommunityQuestion = typeof communityQuestions.$inferSelect;
+export type InsertCommunityQuestion = typeof communityQuestions.$inferInsert;
+
+/**
+ * Community answers — replies to questions.
+ */
+export const communityAnswers = mysqlTable("community_answers", {
+  id: int("id").autoincrement().primaryKey(),
+  questionId: int("questionId").notNull(),
+  userId: int("userId"),
+  authorName: varchar("authorName", { length: 128 }).notNull().default("Anonymous"),
+  body: text("body").notNull(),
+  upvotes: int("upvotes").default(0).notNull(),
+  isAccepted: boolean("isAccepted").default(false).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type CommunityAnswer = typeof communityAnswers.$inferSelect;
+export type InsertCommunityAnswer = typeof communityAnswers.$inferInsert;
+
+/**
+ * Community upvotes — prevents duplicate votes per user per target.
+ */
+export const communityUpvotes = mysqlTable("community_upvotes", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  targetType: mysqlEnum("targetType", ["question", "answer"]).notNull(),
+  targetId: int("targetId").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+export type CommunityUpvote = typeof communityUpvotes.$inferSelect;

@@ -42,6 +42,7 @@ import { eventsRouter } from "./routers/events";
 import { speechRouter } from "./routers/speech";
 import { speechAudioRouter } from "./routers/speechAudio";
 import { directoryRouter } from "./routers/directory";
+import { communityRouter } from "./routers/community";
 import { storagePut } from "./storage";
 import { invokeLLM } from "./_core/llm";
 
@@ -57,6 +58,7 @@ export const appRouter = router({
   speech: speechRouter,
   speechAudio: speechAudioRouter,
   directory: directoryRouter,
+  community: communityRouter,
 
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),

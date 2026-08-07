@@ -1,0 +1,181 @@
+import { z } from "zod";
+import { router, publicProcedure, protectedProcedure } from "../_core/trpc";
+import { getDb } from "../db";
+import { communityQuestions, communityAnswers, communityUpvotes } from "../../drizzle/schema";
+import { eq, desc, and, sql } from "drizzle-orm";
+import { TRPCError } from "@trpc/server";
+
+export const communityRouter = router({
+  // List questions with optional filters
+  listQuestions: publicProcedure
+    .input(z.object({
+      conditionTag: z.string().optional(),
+      region: z.string().optional(),
+      roleTag: z.string().optional(),
+      limit: z.number().min(1).max(50).default(20),
+      offset: z.number().min(0).default(0),
+    }))
+    .query(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+      const conditions = [eq(communityQuestions.status, "active")];
+      if (input.conditionTag) conditions.push(eq(communityQuestions.conditionTag, input.conditionTag));
+      if (input.region) conditions.push(eq(communityQuestions.region, input.region));
+      if (input.roleTag) conditions.push(eq(communityQuestions.roleTag, input.roleTag));
+
+      const questions = await db
+        .select()
+        .from(communityQuestions)
+        .where(and(...conditions))
+        .orderBy(desc(communityQuestions.pinned), desc(communityQuestions.createdAt))
+        .limit(input.limit)
+        .offset(input.offset);
+
+      const total = await db
+        .select({ count: sql<number>`count(*)` })
+        .from(communityQuestions)
+        .where(and(...conditions));
+
+      return { questions, total: total[0]?.count ?? 0 };
+    }),
+
+  // Get single question with answers
+  getQuestion: publicProcedure
+    .input(z.object({ id: z.number() }))
+    .query(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+      const [question] = await db
+        .select()
+        .from(communityQuestions)
+        .where(and(eq(communityQuestions.id, input.id), eq(communityQuestions.status, "active")));
+
+      if (!question) throw new TRPCError({ code: "NOT_FOUND", message: "Question not found" });
+
+      const answers = await db
+        .select()
+        .from(communityAnswers)
+        .where(eq(communityAnswers.questionId, input.id))
+        .orderBy(desc(communityAnswers.isAccepted), desc(communityAnswers.upvotes), desc(communityAnswers.createdAt));
+
+      return { question, answers };
+    }),
+
+  // Post a question (auth optional — anonymous allowed)
+  postQuestion: publicProcedure
+    .input(z.object({
+      title: z.string().min(10).max(500),
+      body: z.string().min(20).max(5000),
+      authorName: z.string().min(1).max(128).default("Anonymous"),
+      conditionTag: z.string().max(128).optional(),
+      region: z.string().max(64).optional(),
+      roleTag: z.string().max(64).optional(),
+    }))
+    .mutation(async ({ input, ctx }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+      const userId = ctx.user?.id ?? null;
+      const authorName = ctx.user?.name ?? input.authorName;
+
+      const [result] = await db.insert(communityQuestions).values({
+        userId,
+        authorName,
+        title: input.title,
+        body: input.body,
+        conditionTag: input.conditionTag ?? null,
+        region: input.region ?? null,
+        roleTag: input.roleTag ?? null,
+      });
+
+      return { id: result.insertId };
+    }),
+
+  // Post an answer
+  postAnswer: publicProcedure
+    .input(z.object({
+      questionId: z.number(),
+      body: z.string().min(10).max(5000),
+      authorName: z.string().min(1).max(128).default("Anonymous"),
+    }))
+    .mutation(async ({ input, ctx }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+      const userId = ctx.user?.id ?? null;
+      const authorName = ctx.user?.name ?? input.authorName;
+
+      // Verify question exists
+      const [question] = await db
+        .select({ id: communityQuestions.id })
+        .from(communityQuestions)
+        .where(and(eq(communityQuestions.id, input.questionId), eq(communityQuestions.status, "active")));
+      if (!question) throw new TRPCError({ code: "NOT_FOUND", message: "Question not found" });
+
+      await db.insert(communityAnswers).values({
+        questionId: input.questionId,
+        userId,
+        authorName,
+        body: input.body,
+      });
+
+      // Increment answer count
+      await db
+        .update(communityQuestions)
+        .set({ answerCount: sql`${communityQuestions.answerCount} + 1` })
+        .where(eq(communityQuestions.id, input.questionId));
+
+      return { success: true };
+    }),
+
+  // Upvote a question or answer (requires auth)
+  upvote: protectedProcedure
+    .input(z.object({
+      targetType: z.enum(["question", "answer"]),
+      targetId: z.number(),
+    }))
+    .mutation(async ({ input, ctx }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+      // Check for existing upvote
+      const [existing] = await db
+        .select()
+        .from(communityUpvotes)
+        .where(and(
+          eq(communityUpvotes.userId, ctx.user.id),
+          eq(communityUpvotes.targetType, input.targetType),
+          eq(communityUpvotes.targetId, input.targetId),
+        ));
+
+      if (existing) {
+        // Remove upvote (toggle)
+        await db.delete(communityUpvotes).where(eq(communityUpvotes.id, existing.id));
+        if (input.targetType === "question") {
+          await db.update(communityQuestions).set({ upvotes: sql`GREATEST(0, ${communityQuestions.upvotes} - 1)` }).where(eq(communityQuestions.id, input.targetId));
+        } else {
+          await db.update(communityAnswers).set({ upvotes: sql`GREATEST(0, ${communityAnswers.upvotes} - 1)` }).where(eq(communityAnswers.id, input.targetId));
+        }
+        return { voted: false };
+      }
+
+      // Add upvote
+      await db.insert(communityUpvotes).values({ userId: ctx.user.id, targetType: input.targetType, targetId: input.targetId });
+      if (input.targetType === "question") {
+        await db.update(communityQuestions).set({ upvotes: sql`${communityQuestions.upvotes} + 1` }).where(eq(communityQuestions.id, input.targetId));
+      } else {
+        await db.update(communityAnswers).set({ upvotes: sql`${communityAnswers.upvotes} + 1` }).where(eq(communityAnswers.id, input.targetId));
+      }
+      return { voted: true };
+    }),
+
+  // Get user's upvoted IDs (for UI state)
+  myUpvotes: protectedProcedure
+    .input(z.object({ targetType: z.enum(["question", "answer"]) }))
+    .query(async ({ input, ctx }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+      const votes = await db
+        .select({ targetId: communityUpvotes.targetId })
+        .from(communityUpvotes)
+        .where(and(eq(communityUpvotes.userId, ctx.user.id), eq(communityUpvotes.targetType, input.targetType)));
+      return votes.map(v => v.targetId);
+    }),
+});

@@ -828,3 +828,15 @@
 
 ## Sprint: Geo Detection Toast (Aug 2026)
 - [x] Add GeoDetectionToast component shown on first detection with Change/Dismiss
+
+## Sprint: Share Button (Aug 2026)
+- [x] Add ShareButton component to condition detail pages
+
+## Sprint: Tier 1 Features (Aug 2026)
+- [x] Build Condition Comparison Tool page (/compare)
+- [x] Build My Disability Toolkit onboarding quiz + personalized dashboard (/toolkit)
+- [x] Add Professional Verification Badges to directory listings
+- [x] Build Ask a Question community board (/community/ask)
+- [x] Build Condition Resource Packs with PDF download (/conditions/[slug]/resource-pack)
+- [x] Add Share button to condition pages
+- [x] Wire all new features into Header navigation and homepage

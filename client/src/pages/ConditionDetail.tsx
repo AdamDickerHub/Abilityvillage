@@ -256,6 +256,10 @@ export default function ConditionDetailPage() {
               <Users className="h-3.5 w-3.5" />
               Find Support
             </Link>
+            <ShareButton condition={condition} />
+            <Link href={`/conditions/${condition.slug}/resource-pack`} className="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium border border-gray-200 text-gray-600 hover:bg-gray-50 transition-colors ml-1 my-1 whitespace-nowrap">
+              📄 Resource Pack
+            </Link>
           </div>
         </div>
       </div>
@@ -865,3 +869,74 @@ export default function ConditionDetailPage() {
   );
 }
 import AffiliateBooks from "@/components/AffiliateBooks";
+import { Share2, Copy, Check } from "lucide-react";
+import { toast } from "sonner";
+
+// Share button with WhatsApp, Facebook, and copy-link options
+function ShareButton({ condition }: { condition: Condition }) {
+  const [open, setOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const url = `https://the-abilityhub.com/conditions/${condition.slug}`;
+  const text = `${condition.name} resources, financial benefits, and school rights — AbilityHub`;
+
+  const copyLink = () => {
+    navigator.clipboard.writeText(url).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+      toast.success("Link copied!");
+    });
+  };
+
+  return (
+    <div className="relative my-1">
+      <button
+        onClick={() => setOpen(o => !o)}
+        className="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium border border-gray-200 text-gray-600 hover:bg-gray-50 transition-colors"
+        aria-label="Share this page"
+      >
+        <Share2 className="h-3.5 w-3.5" /> Share
+      </button>
+      {open && (
+        <div className="absolute right-0 top-full mt-2 bg-white rounded-2xl shadow-2xl border border-gray-100 z-50 overflow-hidden w-52">
+          <div className="px-3 py-2.5 border-b border-gray-50">
+            <p className="text-xs font-semibold text-gray-600">Share this page</p>
+          </div>
+          <div className="py-1">
+            <a
+              href={`https://wa.me/?text=${encodeURIComponent(text + " " + url)}`}
+              target="_blank" rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-3 px-3 py-2.5 hover:bg-gray-50 transition-colors text-sm text-gray-700"
+            >
+              <span className="text-lg">💬</span> WhatsApp
+            </a>
+            <a
+              href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`}
+              target="_blank" rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-3 px-3 py-2.5 hover:bg-gray-50 transition-colors text-sm text-gray-700"
+            >
+              <span className="text-lg">📘</span> Facebook
+            </a>
+            <a
+              href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`}
+              target="_blank" rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-3 px-3 py-2.5 hover:bg-gray-50 transition-colors text-sm text-gray-700"
+            >
+              <span className="text-lg">𝕏</span> Twitter / X
+            </a>
+            <button
+              onClick={() => { copyLink(); setOpen(false); }}
+              className="w-full flex items-center gap-3 px-3 py-2.5 hover:bg-gray-50 transition-colors text-sm text-gray-700"
+            >
+              {copied ? <Check className="h-4 w-4 text-green-500" /> : <Copy className="h-4 w-4 text-gray-400" />}
+              {copied ? "Copied!" : "Copy Link"}
+            </button>
+          </div>
+        </div>
+      )}
+      {open && <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />}
+    </div>
+  );
+}
