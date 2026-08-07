@@ -18,7 +18,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { trpc } from "@/lib/trpc";
 import SponsorPlacement from "@/components/SponsorPlacement";
-import { DollarSign, GraduationCap, Wrench, HelpCircle, Sun, Baby } from "lucide-react";
+import { DollarSign, GraduationCap, Wrench, HelpCircle, Sun, Baby, Newspaper } from "lucide-react";
 
 // Category color palette
 const CATEGORY_COLORS: Record<Condition["category"], { bg: string; text: string; border: string; badge: string; icon: string }> = {
@@ -77,7 +77,7 @@ function ConditionSEO({ condition }: { condition: Condition }) {
   return null;
 }
 
-type Tab = "overview" | "symptoms" | "diagnosis" | "treatment" | "financial" | "school" | "therapy" | "faq" | "daily-living" | "books";
+type Tab = "overview" | "symptoms" | "diagnosis" | "treatment" | "financial" | "school" | "therapy" | "faq" | "daily-living" | "books" | "news";
 
 export default function ConditionDetailPage() {
   const params = useParams<{ slug: string }>();
@@ -163,6 +163,7 @@ export default function ConditionDetailPage() {
   if (hub?.faq?.length) tabs.push({ id: "faq", label: "FAQ", icon: <HelpCircle className="h-4 w-4" /> });
   if (hub?.dailyLiving?.length) tabs.push({ id: "daily-living", label: "Daily Living", icon: <Sun className="h-4 w-4" /> });
   if (hub?.affiliateBooks?.length) tabs.push({ id: "books", label: "📚 Books", icon: <BookOpen className="h-4 w-4" /> });
+  tabs.push({ id: "news", label: "Latest News", icon: <Newspaper className="h-4 w-4" /> });
 
   return (
     <div className="min-h-screen flex flex-col bg-gray-50">
@@ -603,6 +604,11 @@ export default function ConditionDetailPage() {
                   />
                 </div>
               )}
+
+              {/* News Tab */}
+              {activeTab === "news" && (
+                <ConditionNewsPanel conditionName={condition.name} conditionSlug={slug} colors={colors} />
+              )}
               {/* Related Professionals Panel (always visible below tabs) */}
               {featuredListings.length > 0 && (
                 <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
@@ -868,6 +874,76 @@ export default function ConditionDetailPage() {
     </div>
   );
 }
+
+// ── Condition News Panel ──────────────────────────────────────────────────────
+function ConditionNewsPanel({ conditionName, conditionSlug, colors }: { conditionName: string; conditionSlug: string; colors: { badge: string; bg: string; border: string } }) {
+  const { data, isLoading, error } = trpc.conditionNews.getConditionNews.useQuery(
+    { conditionName, conditionSlug, limit: 6 },
+    { staleTime: 1000 * 60 * 30 }
+  );
+
+  return (
+    <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+      <div className="flex items-center gap-2 mb-5">
+        <Newspaper className="h-5 w-5" style={{ color: colors.badge }} />
+        <h2 className="text-xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>
+          Latest News & Research: {conditionName}
+        </h2>
+      </div>
+      {isLoading && (
+        <div className="space-y-3">
+          {[1,2,3,4].map(i => (
+            <div key={i} className="animate-pulse">
+              <div className="h-4 bg-gray-100 rounded w-3/4 mb-2" />
+              <div className="h-3 bg-gray-50 rounded w-full mb-1" />
+              <div className="h-3 bg-gray-50 rounded w-2/3" />
+            </div>
+          ))}
+        </div>
+      )}
+      {error && (
+        <div className="text-center py-8 text-gray-400">
+          <Newspaper className="h-10 w-10 mx-auto mb-2 opacity-30" />
+          <p className="text-sm">Unable to load news at this time. Please try again later.</p>
+        </div>
+      )}
+      {data && data.articles.length === 0 && !isLoading && (
+        <div className="text-center py-8 text-gray-400">
+          <Newspaper className="h-10 w-10 mx-auto mb-2 opacity-30" />
+          <p className="text-sm">No recent news found for {conditionName}.</p>
+        </div>
+      )}
+      {data && data.articles.length > 0 && (
+        <div className="space-y-4">
+          {data.articles.map((article, idx) => (
+            <a key={idx} href={article.url} target="_blank" rel="noopener noreferrer"
+              className="flex items-start gap-3 p-3 rounded-xl hover:bg-gray-50 transition-colors group">
+              <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5" style={{ backgroundColor: colors.bg, color: colors.badge }}>
+                <Newspaper className="h-4 w-4" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <h3 className="text-sm font-semibold text-gray-900 group-hover:text-teal-700 transition-colors line-clamp-2 mb-1">{article.title}</h3>
+                {article.description && (
+                  <p className="text-xs text-gray-500 line-clamp-2 mb-1">{article.description}</p>
+                )}
+                <div className="flex items-center gap-2 text-xs text-gray-400">
+                  <span className={`px-1.5 py-0.5 rounded text-xs ${article.trusted ? "bg-green-50 text-green-600" : "bg-gray-50 text-gray-500"}`}>
+                    {article.trusted ? "✓ " : ""}{article.source}
+                  </span>
+                  <ExternalLink className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+      )}
+      <p className="text-xs text-gray-400 mt-4 text-center">
+        News sourced from trusted disability research and advocacy organizations. Updated regularly.
+      </p>
+    </div>
+  );
+}
+
 import AffiliateBooks from "@/components/AffiliateBooks";
 import { Share2, Copy, Check } from "lucide-react";
 import { toast } from "sonner";

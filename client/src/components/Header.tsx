@@ -474,6 +474,8 @@ export default function Header() {
                     <Link href="/toolkit" className="flex items-center gap-2 text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors font-medium"><Wrench className="h-4 w-4" style={{ color: "oklch(0.60 0.15 30)" }} />My Toolkit</Link>
                     <Link href="/benefits-calculator" className="flex items-center gap-2 text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors font-medium"><DollarSign className="h-4 w-4" style={{ color: "oklch(0.72 0.15 55)" }} />Benefits Calculator</Link>
                     <Link href="/iep-prep" className="flex items-center gap-2 text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors font-medium"><GraduationCap className="h-4 w-4" style={{ color: "oklch(0.48 0.18 260)" }} />IEP Prep Wizard</Link>
+                    <Link href="/iep-analyzer" className="flex items-center gap-2 text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors font-medium"><Star className="h-4 w-4" style={{ color: "oklch(0.72 0.15 55)" }} />Rate My IEP (AI)</Link>
+                    <Link href="/es" className="flex items-center gap-2 text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors font-medium">🇪🇸 Español</Link>
                     <Link href="/transition-timeline" className="flex items-center gap-2 text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors font-medium"><ArrowRight className="h-4 w-4" style={{ color: "oklch(0.48 0.12 192)" }} />Transition Timeline</Link>
                   </div>
                 </div>
@@ -786,3 +788,6 @@ export default function Header() {
     </>
   );
 }
+              <Link href="/es" className="flex items-center gap-1 hover:text-orange-200 transition-colors font-semibold">
+                🇪🇸 <span>Español</span>
+              </Link>

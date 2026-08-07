@@ -320,6 +320,11 @@ type RecentTab = "conditions" | "hubs" | "resources";
 
 function RecentlyAddedSection() {
   const [activeTab, setActiveTab] = useState<RecentTab>("conditions");
+  const [showAllConditions, setShowAllConditions] = useState(false);
+  const INITIAL_CONDITION_COUNT = 6;
+  const visibleConditions = showAllConditions
+    ? recentlyAdded.conditions
+    : recentlyAdded.conditions.slice(0, INITIAL_CONDITION_COUNT);
 
   const tabs: { id: RecentTab; label: string; count: number }[] = [
     { id: "conditions", label: "New Conditions", count: recentlyAdded.conditions.length },
@@ -1468,90 +1473,81 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {/* Speech Progress Tracker */}
-              <Link href="/tools/speech-progress-tracker" className="group rounded-2xl overflow-hidden hover:-translate-y-1 transition-all duration-300" style={{ backgroundColor: "oklch(0.30 0.06 240)" }}>
-                <div className="p-6">
-                  <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-4 text-2xl" style={{ backgroundColor: "oklch(0.48 0.12 192 / 0.3)" }}>
-                    🎤
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
-                    Speech Progress Tracker
-                  </h3>
-                  <p className="text-gray-400 text-sm leading-relaxed mb-4">
-                    Track word development milestones, upload audio recordings, run AI-powered sound analysis, and share progress reports with speech-language pathologists.
-                  </p>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {["Word Tracking", "Audio Recording", "AI Analysis", "SLP Sharing"].map(tag => (
-                      <span key={tag} className="text-xs px-2.5 py-1 rounded-full font-medium" style={{ backgroundColor: "oklch(0.48 0.12 192 / 0.2)", color: "oklch(0.75 0.08 192)" }}>{tag}</span>
-                    ))}
-                  </div>
-                  <span className="inline-flex items-center gap-2 text-sm font-semibold group-hover:underline" style={{ color: "oklch(0.72 0.15 55)" }}>
-                    Start Tracking <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </span>
-                </div>
-              </Link>
+            {/* Tier 1 Tools */}
+            <div className="mb-8">
+              <p className="text-xs font-bold uppercase tracking-widest mb-4" style={{ color: "oklch(0.72 0.15 55)" }}>Research & Discovery</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {[
+                  { href: "/compare", emoji: "⚖️", title: "Condition Comparison", desc: "Compare 2–3 conditions side by side across symptoms, treatments, financial benefits, and school rights.", tags: ["Side-by-Side", "5 Categories", "120+ Conditions"] },
+                  { href: "/toolkit", emoji: "🧰", title: "My Disability Toolkit", desc: "5-question quiz → personalized dashboard of curated resources, hubs, and funding guides for your situation.", tags: ["Personalized", "Saved Locally", "All Roles"] },
+                  { href: "/community/ask", emoji: "💬", title: "Community Q&A Board", desc: "Ask questions, get answers from other families and professionals. Filter by condition and region.", tags: ["Anonymous", "Condition Tags", "Upvoting"] },
+                ].map(tool => (
+                  <Link key={tool.href} href={tool.href} className="group rounded-2xl overflow-hidden hover:-translate-y-1 transition-all duration-300" style={{ backgroundColor: "oklch(0.30 0.06 240)" }}>
+                    <div className="p-5">
+                      <div className="text-2xl mb-3">{tool.emoji}</div>
+                      <h3 className="text-base font-bold text-white mb-1.5" style={{ fontFamily: "'Playfair Display', serif" }}>{tool.title}</h3>
+                      <p className="text-gray-400 text-xs leading-relaxed mb-3">{tool.desc}</p>
+                      <div className="flex flex-wrap gap-1.5 mb-3">{tool.tags.map(t => <span key={t} className="text-xs px-2 py-0.5 rounded-full" style={{ backgroundColor: "oklch(0.48 0.12 192 / 0.2)", color: "oklch(0.75 0.08 192)" }}>{t}</span>)}</div>
+                      <span className="text-xs font-semibold group-hover:underline" style={{ color: "oklch(0.72 0.15 55)" }}>Open Tool <ArrowRight className="inline h-3 w-3 ml-0.5" /></span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
 
-              {/* Picture Naming Practice */}
-              <Link href="/tools/speech-progress-tracker" className="group rounded-2xl overflow-hidden hover:-translate-y-1 transition-all duration-300" style={{ backgroundColor: "oklch(0.30 0.06 240)" }}>
-                <div className="p-6">
-                  <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-4 text-2xl" style={{ backgroundColor: "oklch(0.72 0.15 55 / 0.3)" }}>
-                    🖼️
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
-                    Picture Naming Practice
-                  </h3>
-                  <p className="text-gray-400 text-sm leading-relaxed mb-4">
-                    Full-screen picture cards with 112+ words across 8 categories. Record attempts, get instant AI feedback, and see end-of-session summaries for each practice set.
-                  </p>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {["112+ Words", "8 Categories", "AI Feedback", "Session Reports"].map(tag => (
-                      <span key={tag} className="text-xs px-2.5 py-1 rounded-full font-medium" style={{ backgroundColor: "oklch(0.72 0.15 55 / 0.2)", color: "oklch(0.88 0.12 55)" }}>{tag}</span>
-                    ))}
-                  </div>
-                  <span className="inline-flex items-center gap-2 text-sm font-semibold group-hover:underline" style={{ color: "oklch(0.72 0.15 55)" }}>
-                    Start Practicing <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </span>
-                </div>
-              </Link>
+            {/* Tier 2 Tools */}
+            <div className="mb-8">
+              <p className="text-xs font-bold uppercase tracking-widest mb-4" style={{ color: "oklch(0.72 0.15 55)" }}>Planning & Benefits</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {[
+                  { href: "/benefits-calculator", emoji: "💰", title: "Benefits Calculator", desc: "6-step quiz → personalized list of 15–25 benefits you likely qualify for, with amounts and application links.", tags: ["USA", "Canada", "UK", "Europe"] },
+                  { href: "/iep-prep", emoji: "📋", title: "IEP Meeting Prep Wizard", desc: "Enter condition, age, and state → get a customized checklist of what to bring, ask, and request.", tags: ["Printable", "Legal Citations", "State-Specific"] },
+                  { href: "/transition-timeline", emoji: "📅", title: "Transition Planning Timeline", desc: "Interactive age-based timeline (Birth–22+) with milestones, therapies, benefits, and action steps.", tags: ["Birth to 22+", "6 Life Stages", "Condition Filter"] },
+                ].map(tool => (
+                  <Link key={tool.href} href={tool.href} className="group rounded-2xl overflow-hidden hover:-translate-y-1 transition-all duration-300" style={{ backgroundColor: "oklch(0.30 0.06 240)" }}>
+                    <div className="p-5">
+                      <div className="text-2xl mb-3">{tool.emoji}</div>
+                      <h3 className="text-base font-bold text-white mb-1.5" style={{ fontFamily: "'Playfair Display', serif" }}>{tool.title}</h3>
+                      <p className="text-gray-400 text-xs leading-relaxed mb-3">{tool.desc}</p>
+                      <div className="flex flex-wrap gap-1.5 mb-3">{tool.tags.map(t => <span key={t} className="text-xs px-2 py-0.5 rounded-full" style={{ backgroundColor: "oklch(0.55 0.15 140 / 0.2)", color: "oklch(0.80 0.10 140)" }}>{t}</span>)}</div>
+                      <span className="text-xs font-semibold group-hover:underline" style={{ color: "oklch(0.72 0.15 55)" }}>Open Tool <ArrowRight className="inline h-3 w-3 ml-0.5" /></span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
 
-              {/* AI Search Assistant */}
-              <div className="rounded-2xl overflow-hidden" style={{ backgroundColor: "oklch(0.30 0.06 240)" }}>
-                <div className="p-6">
-                  <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-4 text-2xl" style={{ backgroundColor: "oklch(0.55 0.15 140 / 0.3)" }}>
-                    🤖
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
-                    AI Search Assistant
-                  </h3>
-                  <p className="text-gray-400 text-sm leading-relaxed mb-4">
-                    Ask any disability-related question and get instant, sourced answers. Find professionals, understand conditions, navigate benefits, and more — powered by AI.
-                  </p>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {["Natural Language", "Sourced Answers", "Professional Search", "Benefits Guide"].map(tag => (
-                      <span key={tag} className="text-xs px-2.5 py-1 rounded-full font-medium" style={{ backgroundColor: "oklch(0.55 0.15 140 / 0.2)", color: "oklch(0.80 0.10 140)" }}>{tag}</span>
-                    ))}
-                  </div>
-                  <button
-                    onClick={() => { const el = document.querySelector('input[placeholder*="Search"]') as HTMLInputElement | null; el?.focus(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                    className="inline-flex items-center gap-2 text-sm font-semibold hover:underline cursor-pointer"
-                    style={{ color: "oklch(0.72 0.15 55)" }}
-                  >
-                    Try AI Search <ArrowRight className="h-4 w-4" />
-                  </button>
-                </div>
+            {/* Tier 3 Tools */}
+            <div className="mb-8">
+              <p className="text-xs font-bold uppercase tracking-widest mb-4" style={{ color: "oklch(0.72 0.15 55)" }}>AI-Powered & Specialized</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {[
+                  { href: "/iep-analyzer", emoji: "🤖", title: "Rate My IEP (AI)", desc: "Paste your IEP → AI scores it 0–100, flags missing accommodations, weak goals, and generates questions to ask.", tags: ["AI Analysis", "Quality Score", "Actionable"] },
+                  { href: "/tools/speech-progress-tracker", emoji: "🎤", title: "Speech Progress Tracker", desc: "Track word milestones, upload audio, run AI sound analysis, and share reports with SLPs.", tags: ["Audio Recording", "AI Analysis", "SLP Sharing"] },
+                  { href: "/es", emoji: "🇪🇸", title: "Hub en Español", desc: "Recursos completos en español: 20 condiciones, beneficios financieros, derechos escolares, y apoyo en crisis.", tags: ["Español", "20 Condiciones", "Beneficios"] },
+                ].map(tool => (
+                  <Link key={tool.href} href={tool.href} className="group rounded-2xl overflow-hidden hover:-translate-y-1 transition-all duration-300" style={{ backgroundColor: "oklch(0.30 0.06 240)" }}>
+                    <div className="p-5">
+                      <div className="text-2xl mb-3">{tool.emoji}</div>
+                      <h3 className="text-base font-bold text-white mb-1.5" style={{ fontFamily: "'Playfair Display', serif" }}>{tool.title}</h3>
+                      <p className="text-gray-400 text-xs leading-relaxed mb-3">{tool.desc}</p>
+                      <div className="flex flex-wrap gap-1.5 mb-3">{tool.tags.map(t => <span key={t} className="text-xs px-2 py-0.5 rounded-full" style={{ backgroundColor: "oklch(0.60 0.15 30 / 0.2)", color: "oklch(0.85 0.10 30)" }}>{t}</span>)}</div>
+                      <span className="text-xs font-semibold group-hover:underline" style={{ color: "oklch(0.72 0.15 55)" }}>Open Tool <ArrowRight className="inline h-3 w-3 ml-0.5" /></span>
+                    </div>
+                  </Link>
+                ))}
               </div>
             </div>
 
             {/* Bottom CTA */}
-            <div className="mt-10 text-center">
-              <p className="text-gray-400 text-sm mb-4">All tools are free. No subscription required.</p>
+            <div className="mt-6 text-center">
+              <p className="text-gray-400 text-sm mb-4">All tools are free. No account required for most features.</p>
               <Link
-                href="/tools/speech-progress-tracker"
+                href="/toolkit"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm transition-all duration-200 hover:-translate-y-0.5"
                 style={{ backgroundColor: "oklch(0.72 0.15 55)", color: "white" }}
               >
-                Explore All Tools <ArrowRight className="h-4 w-4" />
+                Build My Toolkit <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </div>
@@ -1621,8 +1617,4 @@ export default function Home() {
     </div>
   );
 }
-  const [showAllConditions, setShowAllConditions] = useState(false);
-  const INITIAL_CONDITION_COUNT = 6;
-  const visibleConditions = showAllConditions
-    ? recentlyAdded.conditions
-    : recentlyAdded.conditions.slice(0, INITIAL_CONDITION_COUNT);
+

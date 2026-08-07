@@ -44,6 +44,8 @@ import { speechAudioRouter } from "./routers/speechAudio";
 import { directoryRouter } from "./routers/directory";
 import { communityRouter } from "./routers/community";
 import { reviewsRouter } from "./routers/reviews";
+import { iepAnalyzerRouter } from "./routers/iepAnalyzer";
+import { conditionNewsRouter } from "./routers/conditionNews";
 import { storagePut } from "./storage";
 import { invokeLLM } from "./_core/llm";
 
@@ -61,6 +63,8 @@ export const appRouter = router({
   directory: directoryRouter,
   community: communityRouter,
   reviews: reviewsRouter,
+  iepAnalyzer: iepAnalyzerRouter,
+  conditionNews: conditionNewsRouter,
 
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),

@@ -163,6 +163,8 @@ import GeoDetectionToast from "./components/GeoDetectionToast";
 import BenefitsCalculatorPage from "./pages/BenefitsCalculator";
 import IEPPrepWizardPage from "./pages/IEPPrepWizard";
 import TransitionTimelinePage from "./pages/TransitionTimeline";
+import SpanishHubPage from "./pages/SpanishHub";
+import IEPAnalyzerPage from "./pages/IEPAnalyzer";
 import ConditionComparePage from "./pages/ConditionCompare";
 import ToolkitPage from "./pages/Toolkit";
 import CommunityAskPage from "./pages/CommunityAsk";
@@ -329,6 +331,8 @@ function Router() {
       <Route path="/conditions/:slug" component={ConditionDetailPage} />
       <Route path="/conditions/:slug/resource-pack" component={ConditionResourcePackPage} />
       <Route path="/flyer" component={FlyerPage} />
+      <Route path="/es" component={SpanishHubPage} />
+      <Route path="/iep-analyzer" component={IEPAnalyzerPage} />
       <Route path="/benefits-calculator" component={BenefitsCalculatorPage} />
       <Route path="/iep-prep" component={IEPPrepWizardPage} />
       <Route path="/transition-timeline" component={TransitionTimelinePage} />

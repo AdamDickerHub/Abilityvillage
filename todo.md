@@ -848,3 +848,10 @@
 - [x] Build Professional Review System (star ratings + reviews on directory listings)
 - [x] Build Transition Planning Timeline (/transition-timeline)
 - [x] Wire all new tools into Header navigation (Tools + Community dropdowns)
+
+## Sprint: Tier 3 Features (Aug 2026)
+- [x] Build Spanish language support — /es condition pages, funding hub, language switcher in header
+- [x] Build Rate My IEP AI Analyzer (/iep-analyzer) — AI-powered IEP review tool
+- [x] Build Condition News Feed — aggregated news per condition page
+- [x] Comprehensive feature audit — test all Tier 1/2/3 features
+- [x] Reorganize homepage and header navigation to represent all features clearly
