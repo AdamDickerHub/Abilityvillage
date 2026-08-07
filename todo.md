@@ -814,3 +814,17 @@
 - [x] Add dynamic SEO to ConditionDetail.tsx using condition name/description/slug
 - [x] Add Free Tools for Families section to Home.tsx
 - [x] Expand Footer.tsx with full hub sitemap
+
+## Sprint: Quick Search, Breadcrumbs, Related Conditions (Aug 2026)
+- [ ] Add Professionals Near Me quick-search widget to homepage
+- [ ] Add breadcrumb navigation to all hub sub-pages
+- [ ] Add Also See related conditions section to ConditionDetail
+
+## Sprint: IP Geo-Detection & Region Switcher (Aug 2026)
+- [ ] Add /api/geo server endpoint for IP-based country detection
+- [ ] Create RegionContext with auto-detect, localStorage persistence, manual override
+- [ ] Update Header region switcher to use RegionContext
+- [ ] Wire homepage hero and directory links to active region
+
+## Sprint: Geo Detection Toast (Aug 2026)
+- [x] Add GeoDetectionToast component shown on first detection with Change/Dismiss

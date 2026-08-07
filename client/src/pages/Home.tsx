@@ -190,6 +190,89 @@ const regions = [
   { flag: "🌏", name: "Asia-Pacific", desc: "21 countries across Asia-Pacific", href: "/directory?region=asia-pacific" },
 ];
 
+// ─── PROFESSIONALS NEAR ME WIDGET ────────────────────────────────────────────
+
+const CONDITION_OPTIONS = [
+  "Autism Spectrum Disorder", "ADHD", "Down Syndrome", "Cerebral Palsy",
+  "Dyslexia", "Epilepsy", "Anxiety Disorder", "Depression", "Bipolar Disorder",
+  "Intellectual Disability", "Hearing Loss", "Visual Impairment",
+  "Muscular Dystrophy", "Spina Bifida", "Multiple Sclerosis", "Traumatic Brain Injury",
+  "Fragile X Syndrome", "Rett Syndrome", "Tourette Syndrome", "OCD", "PTSD",
+  "Sensory Processing Disorder", "Schizophrenia", "Learning Disabilities",
+];
+
+const SPECIALTY_OPTIONS = [
+  "Speech-Language Pathologist", "Occupational Therapist", "Physical Therapist",
+  "ABA Therapist / BCBA", "Psychologist", "Psychiatrist", "Special Education Teacher",
+  "Developmental Pediatrician", "Neurologist", "Social Worker",
+  "Disability Advocate / IEP Specialist", "Audiologist", "Vision Specialist",
+  "Respite Care Provider", "Inclusive Dentist",
+];
+
+function ProfessionalsNearMeWidget() {
+  const [condition, setCondition] = useState("");
+  const [specialty, setSpecialty] = useState("");
+  const [location, setLocation] = useState("");
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    const params = new URLSearchParams();
+    if (condition) params.set("condition", condition);
+    if (specialty) params.set("specialty", specialty);
+    if (location) params.set("location", location);
+    window.location.href = `/directory?${params.toString()}`;
+  };
+
+  return (
+    <form onSubmit={handleSearch} className="flex flex-col sm:flex-row gap-3">
+      {/* Condition */}
+      <div className="flex-1 relative">
+        <Brain className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
+        <select
+          value={condition}
+          onChange={e => setCondition(e.target.value)}
+          className="w-full pl-9 pr-4 py-3.5 rounded-xl border border-gray-200 text-sm text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-teal-400 appearance-none"
+        >
+          <option value="">Any Condition</option>
+          {CONDITION_OPTIONS.map(c => <option key={c} value={c}>{c}</option>)}
+        </select>
+      </div>
+      {/* Specialty */}
+      <div className="flex-1 relative">
+        <Users className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
+        <select
+          value={specialty}
+          onChange={e => setSpecialty(e.target.value)}
+          className="w-full pl-9 pr-4 py-3.5 rounded-xl border border-gray-200 text-sm text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-teal-400 appearance-none"
+        >
+          <option value="">Any Specialty</option>
+          {SPECIALTY_OPTIONS.map(s => <option key={s} value={s}>{s}</option>)}
+        </select>
+      </div>
+      {/* Location */}
+      <div className="flex-1 relative">
+        <Globe className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
+        <input
+          type="text"
+          placeholder="City, State, or ZIP"
+          value={location}
+          onChange={e => setLocation(e.target.value)}
+          className="w-full pl-9 pr-4 py-3.5 rounded-xl border border-gray-200 text-sm text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-teal-400"
+        />
+      </div>
+      {/* Submit */}
+      <button
+        type="submit"
+        className="flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-white font-semibold text-sm transition-all duration-150 active:scale-[0.97] hover:-translate-y-0.5 shadow-md"
+        style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
+      >
+        <Search className="h-4 w-4" />
+        Find Professionals
+      </button>
+    </form>
+  );
+}
+
 // ─── RECENTLY ADDED SECTION ──────────────────────────────────────────────────
 
 const recentlyAdded = {
@@ -532,6 +615,21 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        {/* -- PROFESSIONALS NEAR ME WIDGET -- */}
+        <div className="bg-white border-b border-gray-100 py-8">
+          <div className="container">
+            <div className="max-w-3xl mx-auto">
+              <div className="text-center mb-5">
+                <h2 className="text-xl font-bold" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
+                  Find Professionals Near You
+                </h2>
+                <p className="text-gray-500 text-sm mt-1">Search by condition, specialty, and location</p>
+              </div>
+              <ProfessionalsNearMeWidget />
+            </div>
+          </div>
+        </div>
 
         {/* -- TRUSTED PARTNERS & ORGANIZATIONS -- */}
         <div className="bg-white border-b border-gray-100 py-5 overflow-hidden">

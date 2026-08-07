@@ -335,6 +335,7 @@ function App() {
             <TooltipProvider>
               <Toaster />
               <Router />
+              <GeoDetectionToast />
             </TooltipProvider>
           </BookmarksProvider>
         </GeoProvider>
@@ -344,3 +345,4 @@ function App() {
 }
 
 export default App;
+import GeoDetectionToast from "./components/GeoDetectionToast";
