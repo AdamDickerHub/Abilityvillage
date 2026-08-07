@@ -43,6 +43,7 @@ import { speechRouter } from "./routers/speech";
 import { speechAudioRouter } from "./routers/speechAudio";
 import { directoryRouter } from "./routers/directory";
 import { communityRouter } from "./routers/community";
+import { aiSearchRouter } from "./routers/aiSearch";
 import { reviewsRouter } from "./routers/reviews";
 import { iepAnalyzerRouter } from "./routers/iepAnalyzer";
 import { conditionNewsRouter } from "./routers/conditionNews";
@@ -62,6 +63,7 @@ export const appRouter = router({
   speechAudio: speechAudioRouter,
   directory: directoryRouter,
   community: communityRouter,
+  aiSearch: aiSearchRouter,
   reviews: reviewsRouter,
   iepAnalyzer: iepAnalyzerRouter,
   conditionNews: conditionNewsRouter,

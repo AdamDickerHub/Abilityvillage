@@ -2,7 +2,7 @@ import { z } from "zod";
 import { router, publicProcedure, protectedProcedure } from "../_core/trpc";
 import { getDb } from "../db";
 import { communityQuestions, communityAnswers, communityUpvotes } from "../../drizzle/schema";
-import { eq, desc, and, sql } from "drizzle-orm";
+import { eq, desc, and, sql, ne } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 
 export const communityRouter = router({
@@ -177,5 +177,49 @@ export const communityRouter = router({
         .from(communityUpvotes)
         .where(and(eq(communityUpvotes.userId, ctx.user.id), eq(communityUpvotes.targetType, input.targetType)));
       return votes.map(v => v.targetId);
+    }),
+
+  // ─── Admin procedures ─────────────────────────────────────────────────────
+
+  listPendingQuestions: protectedProcedure
+    .query(async ({ ctx }) => {
+      if (ctx.user.role !== "admin") throw new Error("Forbidden");
+      const db = await getDb();
+      if (!db) return [];
+      return db.select().from(communityQuestions)
+        .where(eq(communityQuestions.status, "pending"))
+        .orderBy(desc(communityQuestions.createdAt));
+    }),
+
+  approveQuestion: protectedProcedure
+    .input(z.object({ id: z.number(), approve: z.boolean() }))
+    .mutation(async ({ input, ctx }) => {
+      if (ctx.user.role !== "admin") throw new Error("Forbidden");
+      const db = await getDb();
+      if (!db) return;
+      await db.update(communityQuestions)
+        .set({ status: input.approve ? "active" : "removed", updatedAt: new Date() })
+        .where(eq(communityQuestions.id, input.id));
+    }),
+
+  listPendingAnswers: protectedProcedure
+    .query(async ({ ctx }) => {
+      if (ctx.user.role !== "admin") throw new Error("Forbidden");
+      const db = await getDb();
+      if (!db) return [];
+      return db.select().from(communityAnswers)
+        .where(eq(communityAnswers.status, "pending"))
+        .orderBy(desc(communityAnswers.createdAt));
+    }),
+
+  approveAnswer: protectedProcedure
+    .input(z.object({ id: z.number(), approve: z.boolean() }))
+    .mutation(async ({ input, ctx }) => {
+      if (ctx.user.role !== "admin") throw new Error("Forbidden");
+      const db = await getDb();
+      if (!db) return;
+      await db.update(communityAnswers)
+        .set({ status: input.approve ? "approved" : "removed", updatedAt: new Date() })
+        .where(eq(communityAnswers.id, input.id));
     }),
 });

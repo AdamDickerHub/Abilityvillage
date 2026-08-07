@@ -475,7 +475,7 @@ export const events = mysqlTable("events", {
   attendeesExpected: varchar("attendeesExpected", { length: 64 }), // e.g. "2,000+"
   // Status
   status: mysqlEnum("status", ["upcoming", "ongoing", "past", "cancelled", "pending_review"])
-    .default("upcoming").notNull(),
+    .default("pending_review").notNull(),
   source: mysqlEnum("source", ["scraped", "submitted", "admin"]).default("admin").notNull(),
   featured: boolean("featured").default(false).notNull(),
   // Metadata
@@ -906,7 +906,7 @@ export const communityQuestions = mysqlTable("community_questions", {
   upvotes: int("upvotes").default(0).notNull(),
   answerCount: int("answerCount").default(0).notNull(),
   pinned: boolean("pinned").default(false).notNull(),
-  status: mysqlEnum("status", ["active", "closed", "removed"]).default("active").notNull(),
+  status: mysqlEnum("status", ["pending", "active", "closed", "removed"]).default("pending").notNull(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
@@ -924,6 +924,7 @@ export const communityAnswers = mysqlTable("community_answers", {
   body: text("body").notNull(),
   upvotes: int("upvotes").default(0).notNull(),
   isAccepted: boolean("isAccepted").default(false).notNull(),
+  status: mysqlEnum("status", ["pending", "approved", "removed"]).default("pending").notNull(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
@@ -958,9 +959,37 @@ export const professionalReviews = mysqlTable("professional_reviews", {
   body: text("body").notNull(),
   helpfulCount: int("helpfulCount").default(0).notNull(),
   verified: boolean("verified").default(false).notNull(),  // verified patient/client
-  status: mysqlEnum("status", ["pending", "approved", "removed"]).default("approved").notNull(),
+  status: mysqlEnum("status", ["pending", "approved", "removed"]).default("pending").notNull(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
 export type ProfessionalReview = typeof professionalReviews.$inferSelect;
 export type InsertProfessionalReview = typeof professionalReviews.$inferInsert;
+
+// ─── AI Search Analytics ───────────────────────────────────────────────────────
+
+/**
+ * Tracks every AI search query made on the site.
+ * Used by admin to discover what people are commonly searching for.
+ */
+export const searchQueries = mysqlTable("search_queries", {
+  id: int("id").autoincrement().primaryKey(),
+  query: text("query").notNull(),
+  // Normalized query for grouping (lowercase, trimmed)
+  queryNormalized: varchar("queryNormalized", { length: 512 }).notNull(),
+  // Which page the search was made from
+  sourcePage: varchar("sourcePage", { length: 128 }).default("home"),
+  // The AI's response summary (first 512 chars)
+  responseSummary: text("responseSummary"),
+  // Number of result cards returned
+  resultCount: int("resultCount").default(0),
+  // User info (optional — anonymous searches allowed)
+  userId: int("userId"),
+  userRegion: varchar("userRegion", { length: 64 }),
+  // Session tracking
+  sessionId: varchar("sessionId", { length: 128 }),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type SearchQuery = typeof searchQueries.$inferSelect;
+export type InsertSearchQuery = typeof searchQueries.$inferInsert;

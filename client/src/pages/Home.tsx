@@ -1611,6 +1611,7 @@ export default function Home() {
       {/* AI Search Assistant Modal */}
       {aiSearchOpen && (
         <AISearchAssistant
+          isOpen={aiSearchOpen}
           initialQuery={aiInitialQuery}
           onClose={() => { setAiSearchOpen(false); setSearchQuery(""); }}
         />

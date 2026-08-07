@@ -32,11 +32,11 @@ import {
   UserX,
   Edit2,
 } from "lucide-react";
-import { Calendar, BarChart2, Lightbulb } from "lucide-react";
+import { Calendar, BarChart2, Lightbulb, Search } from "lucide-react";
 import { Download } from "lucide-react";
 import SEO from "@/components/SEO";
 
-type AdminTab = "submissions" | "users" | "blog" | "claims" | "newsletter" | "events" | "org-suggestions" | "feature-requests" | "analytics";
+type AdminTab = "submissions" | "users" | "blog" | "claims" | "newsletter" | "events" | "org-suggestions" | "feature-requests" | "analytics" | "search-analytics";
 
 const STATUS_COLORS: Record<string, string> = {
   pending: "oklch(0.72 0.15 55)",
@@ -88,6 +88,16 @@ export default function AdminDashboard() {
   });
   const updateEventStatusMutation = trpc.events.updateStatus.useMutation({ onSuccess: () => refetchEvents() });
   const updateFeatureReqMutation = trpc.directory.updateFeatureRequestStatus.useMutation({ onSuccess: () => refetchFeatureReqs() });
+  // Search analytics
+  const { data: topQueries } = trpc.aiSearch.getTopQueries.useQuery(
+    { limit: 50 },
+    { enabled: isAuthenticated && user?.role === "admin" && activeTab === "search-analytics" }
+  );
+  const { data: recentSearches } = trpc.aiSearch.getRecentSearches.useQuery(
+    { limit: 20 },
+    { enabled: isAuthenticated && user?.role === "admin" && activeTab === "search-analytics" }
+  );
+
   const reviewClaimMutation = trpc.claim.review.useMutation({
     onSuccess: () => refetchClaims(),
   });
@@ -199,6 +209,7 @@ export default function AdminDashboard() {
                 { id: "org-suggestions" as AdminTab, label: "Org Suggestions", icon: Building2, badge: (orgSuggestions as any[])?.filter((s: any) => s.status === "pending").length ?? 0 },
                 { id: "feature-requests" as AdminTab, label: "Feature Requests", icon: Lightbulb, badge: (featureReqs as any[])?.filter((r: any) => r.status === "new").length ?? 0 },
                 { id: "analytics" as AdminTab, label: "Analytics", icon: BarChart2, badge: 0 },
+                { id: "search-analytics" as AdminTab, label: "Search Analytics", icon: Search, badge: 0 },
               ]).map(tab => (
                 <button
                   key={tab.id}
@@ -782,6 +793,60 @@ export default function AdminDashboard() {
                 <h3 className="font-semibold text-gray-900 mb-2 flex items-center gap-2"><BarChart2 className="h-4 w-4 text-teal-600" /> Detailed Analytics</h3>
                 <p className="text-sm text-gray-600 mb-3">For detailed page views, session data, and traffic sources, use the Manus Dashboard analytics panel.</p>
                 <a href="https://manus.im" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-teal-700 hover:underline">Open Manus Dashboard <ChevronRight className="h-4 w-4" /></a>
+              </div>
+            </div>
+          )}
+
+          {activeTab === "search-analytics" && (
+            <div>
+              <h2 className="text-xl font-bold text-gray-900 mb-2">AI Search Analytics</h2>
+              <p className="text-sm text-gray-500 mb-6">Track what visitors are searching for to discover content gaps and popular topics.</p>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {/* Top queries */}
+                <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+                  <h3 className="font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                    <BarChart2 className="h-4 w-4 text-teal-600" /> Top Search Queries
+                  </h3>
+                  {!topQueries || (topQueries as any[]).length === 0 ? (
+                    <p className="text-sm text-gray-400 text-center py-8">No searches yet. Queries will appear here once visitors use the AI search.</p>
+                  ) : (
+                    <div className="space-y-2">
+                      {(topQueries as any[]).map((q: any, i: number) => (
+                        <div key={i} className="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50">
+                          <span className="text-xs font-bold text-gray-400 w-5 text-right">{i + 1}</span>
+                          <div className="flex-1 min-w-0">
+                            <p className="text-sm text-gray-800 truncate">{q.queryNormalized}</p>
+                          </div>
+                          <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-teal-50 text-teal-700">{q.count}x</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* Recent searches */}
+                <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+                  <h3 className="font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                    <Clock className="h-4 w-4 text-orange-500" /> Recent Searches
+                  </h3>
+                  {!recentSearches || (recentSearches as any[]).length === 0 ? (
+                    <p className="text-sm text-gray-400 text-center py-8">No recent searches yet.</p>
+                  ) : (
+                    <div className="space-y-2">
+                      {(recentSearches as any[]).map((q: any) => (
+                        <div key={q.id} className="p-2 rounded-lg hover:bg-gray-50">
+                          <p className="text-sm text-gray-800 truncate">{q.query}</p>
+                          <div className="flex items-center gap-2 mt-0.5">
+                            <span className="text-xs text-gray-400">{q.sourcePage}</span>
+                            {q.userRegion && <span className="text-xs text-gray-400">· {q.userRegion}</span>}
+                            <span className="text-xs text-gray-400">· {new Date(q.createdAt).toLocaleDateString()}</span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
           )}

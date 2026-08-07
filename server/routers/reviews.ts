@@ -79,4 +79,25 @@ export const reviewsRouter = router({
 
       return { success: true };
     }),
+
+  listPendingReviews: protectedProcedure
+    .query(async ({ ctx }) => {
+      if (ctx.user.role !== "admin") throw new Error("Forbidden");
+      const db = await getDb();
+      if (!db) return [];
+      return db.select().from(professionalReviews)
+        .where(eq(professionalReviews.status, "pending"))
+        .orderBy(desc(professionalReviews.createdAt));
+    }),
+
+  approveReview: protectedProcedure
+    .input(z.object({ id: z.number(), approve: z.boolean() }))
+    .mutation(async ({ input, ctx }) => {
+      if (ctx.user.role !== "admin") throw new Error("Forbidden");
+      const db = await getDb();
+      if (!db) return;
+      await db.update(professionalReviews)
+        .set({ status: input.approve ? "approved" : "removed", updatedAt: new Date() })
+        .where(eq(professionalReviews.id, input.id));
+    }),
 });
