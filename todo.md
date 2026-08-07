@@ -949,3 +949,9 @@
 - [x] SEO meta tags added to all 141 pages missing them (hub sub-pages, tools, resource packs, top-level pages)
 - [x] index.html updated with AbilityHub branding and absolute OG image URLs
 - [x] All 175 pages now have Twitter Card and Open Graph sharing cards
+
+## Sprint: Floating AI Button + Trending + Admin Moderation (Aug 2026)
+- [x] Floating Ask AI button on all pages (global, bottom-right)
+- [x] Dynamic "What's Trending" section on homepage from DB
+- [x] Community Q&A moderation tab in Admin Dashboard
+- [x] Reviews moderation tab in Admin Dashboard

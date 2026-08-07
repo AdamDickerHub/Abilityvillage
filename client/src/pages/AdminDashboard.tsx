@@ -32,11 +32,11 @@ import {
   UserX,
   Edit2,
 } from "lucide-react";
-import { Calendar, BarChart2, Lightbulb, Search } from "lucide-react";
+import { Calendar, BarChart2, Lightbulb, Search, MessageSquare, Star, ThumbsUp, ThumbsDown } from "lucide-react";
 import { Download } from "lucide-react";
 import SEO from "@/components/SEO";
 
-type AdminTab = "submissions" | "users" | "blog" | "claims" | "newsletter" | "events" | "org-suggestions" | "feature-requests" | "analytics" | "search-analytics";
+type AdminTab = "submissions" | "users" | "blog" | "claims" | "newsletter" | "events" | "org-suggestions" | "feature-requests" | "analytics" | "search-analytics" | "community-qa" | "reviews";
 
 const STATUS_COLORS: Record<string, string> = {
   pending: "oklch(0.72 0.15 55)",
@@ -98,6 +98,23 @@ export default function AdminDashboard() {
     { enabled: isAuthenticated && user?.role === "admin" && activeTab === "search-analytics" }
   );
 
+  // Community Q&A moderation
+  const { data: pendingQuestions, refetch: refetchQuestions } = trpc.community.listPendingQuestions.useQuery(
+    undefined,
+    { enabled: isAuthenticated && user?.role === "admin" && activeTab === "community-qa" }
+  );
+  const { data: pendingAnswers, refetch: refetchAnswers } = trpc.community.listPendingAnswers.useQuery(
+    undefined,
+    { enabled: isAuthenticated && user?.role === "admin" && activeTab === "community-qa" }
+  );
+  const approveQuestionMutation = trpc.community.approveQuestion.useMutation({ onSuccess: () => refetchQuestions() });
+  const approveAnswerMutation = trpc.community.approveAnswer.useMutation({ onSuccess: () => refetchAnswers() });
+  // Reviews moderation
+  const { data: pendingReviews, refetch: refetchReviews } = trpc.reviews.listPendingReviews.useQuery(
+    undefined,
+    { enabled: isAuthenticated && user?.role === "admin" && activeTab === "reviews" }
+  );
+  const approveReviewMutation = trpc.reviews.approveReview.useMutation({ onSuccess: () => refetchReviews() });
   const reviewClaimMutation = trpc.claim.review.useMutation({
     onSuccess: () => refetchClaims(),
   });
@@ -210,6 +227,10 @@ export default function AdminDashboard() {
                 { id: "feature-requests" as AdminTab, label: "Feature Requests", icon: Lightbulb, badge: (featureReqs as any[])?.filter((r: any) => r.status === "new").length ?? 0 },
                 { id: "analytics" as AdminTab, label: "Analytics", icon: BarChart2, badge: 0 },
                 { id: "search-analytics" as AdminTab, label: "Search Analytics", icon: Search, badge: 0 },
+                { id: "community-qa" as AdminTab, label: "Community Q&A", icon: MessageSquare, badge: ((pendingQuestions as any[])?.length ?? 0) + ((pendingAnswers as any[])?.length ?? 0) },
+                { id: "reviews" as AdminTab, label: "Reviews", icon: Star, badge: (pendingReviews as any[])?.length ?? 0 },
+                { id: "community-qa" as AdminTab, label: "Community Q&A", icon: MessageSquare, badge: (pendingQuestions as any[])?.length ?? 0 },
+                { id: "reviews" as AdminTab, label: "Reviews", icon: Star, badge: (pendingReviews as any[])?.length ?? 0 },
               ]).map(tab => (
                 <button
                   key={tab.id}
@@ -797,6 +818,157 @@ export default function AdminDashboard() {
             </div>
           )}
 
+          {activeTab === "community-qa" && (
+            <div>
+              <h2 className="text-xl font-bold text-gray-900 mb-2">Community Q&A Moderation</h2>
+              <p className="text-sm text-gray-500 mb-6">Review and approve questions and answers before they go live.</p>
+
+              {/* Pending Questions */}
+              <div className="mb-8">
+                <h3 className="font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                  <MessageSquare className="h-4 w-4 text-teal-600" />
+                  Pending Questions ({(pendingQuestions as any[])?.length ?? 0})
+                </h3>
+                {!pendingQuestions || (pendingQuestions as any[]).length === 0 ? (
+                  <div className="rounded-xl border border-gray-100 bg-gray-50 p-6 text-center">
+                    <p className="text-sm text-gray-400">No pending questions. All caught up!</p>
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {(pendingQuestions as any[]).map((q: any) => (
+                      <div key={q.id} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
+                        <div className="flex items-start justify-between gap-4">
+                          <div className="flex-1 min-w-0">
+                            <p className="font-medium text-gray-900 mb-1">{q.title}</p>
+                            <p className="text-sm text-gray-600 line-clamp-2">{q.body}</p>
+                            <div className="flex items-center gap-3 mt-2">
+                              {q.conditionTag && <span className="text-xs px-2 py-0.5 rounded-full bg-teal-50 text-teal-700">{q.conditionTag}</span>}
+                              {q.region && <span className="text-xs text-gray-400">{q.region}</span>}
+                              <span className="text-xs text-gray-400">{new Date(q.createdAt).toLocaleDateString()}</span>
+                            </div>
+                          </div>
+                          <div className="flex gap-2 flex-shrink-0">
+                            <button
+                              onClick={() => approveQuestionMutation.mutate({ id: q.id, approve: true })}
+                              disabled={approveQuestionMutation.isPending}
+                              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-white transition-colors"
+                              style={{ backgroundColor: "oklch(0.55 0.15 140)" }}
+                            >
+                              <ThumbsUp className="h-3.5 w-3.5" /> Approve
+                            </button>
+                            <button
+                              onClick={() => approveQuestionMutation.mutate({ id: q.id, approve: false })}
+                              disabled={approveQuestionMutation.isPending}
+                              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-50 text-red-700 hover:bg-red-100 transition-colors"
+                            >
+                              <ThumbsDown className="h-3.5 w-3.5" /> Reject
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Pending Answers */}
+              <div>
+                <h3 className="font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                  <MessageSquare className="h-4 w-4 text-orange-500" />
+                  Pending Answers ({(pendingAnswers as any[])?.length ?? 0})
+                </h3>
+                {!pendingAnswers || (pendingAnswers as any[]).length === 0 ? (
+                  <div className="rounded-xl border border-gray-100 bg-gray-50 p-6 text-center">
+                    <p className="text-sm text-gray-400">No pending answers. All caught up!</p>
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {(pendingAnswers as any[]).map((a: any) => (
+                      <div key={a.id} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
+                        <div className="flex items-start justify-between gap-4">
+                          <div className="flex-1 min-w-0">
+                            <p className="text-sm text-gray-600 line-clamp-3">{a.body}</p>
+                            <span className="text-xs text-gray-400 mt-1 block">{new Date(a.createdAt).toLocaleDateString()}</span>
+                          </div>
+                          <div className="flex gap-2 flex-shrink-0">
+                            <button
+                              onClick={() => approveAnswerMutation.mutate({ id: a.id, approve: true })}
+                              disabled={approveAnswerMutation.isPending}
+                              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-white transition-colors"
+                              style={{ backgroundColor: "oklch(0.55 0.15 140)" }}
+                            >
+                              <ThumbsUp className="h-3.5 w-3.5" /> Approve
+                            </button>
+                            <button
+                              onClick={() => approveAnswerMutation.mutate({ id: a.id, approve: false })}
+                              disabled={approveAnswerMutation.isPending}
+                              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-50 text-red-700 hover:bg-red-100 transition-colors"
+                            >
+                              <ThumbsDown className="h-3.5 w-3.5" /> Reject
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {activeTab === "reviews" && (
+            <div>
+              <h2 className="text-xl font-bold text-gray-900 mb-2">Professional Reviews Moderation</h2>
+              <p className="text-sm text-gray-500 mb-6">Review and approve professional directory reviews before they go live.</p>
+              {!pendingReviews || (pendingReviews as any[]).length === 0 ? (
+                <div className="rounded-xl border border-gray-100 bg-gray-50 p-6 text-center">
+                  <p className="text-sm text-gray-400">No pending reviews. All caught up!</p>
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {(pendingReviews as any[]).map((r: any) => (
+                    <div key={r.id} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-2 mb-1">
+                            <div className="flex">
+                              {[1,2,3,4,5].map(s => (
+                                <Star key={s} className={`h-3.5 w-3.5 ${s <= r.rating ? "fill-yellow-400 text-yellow-400" : "text-gray-200"}`} />
+                              ))}
+                            </div>
+                            <span className="text-xs font-semibold text-gray-700">{r.reviewerName || "Anonymous"}</span>
+                            <span className="text-xs text-gray-400">for listing {r.listingId}</span>
+                          </div>
+                          {r.title && <p className="font-medium text-gray-900 text-sm mb-1">{r.title}</p>}
+                          {r.body && <p className="text-sm text-gray-600 line-clamp-3">{r.body}</p>}
+                          <span className="text-xs text-gray-400 mt-1 block">{new Date(r.createdAt).toLocaleDateString()}</span>
+                        </div>
+                        <div className="flex gap-2 flex-shrink-0">
+                          <button
+                            onClick={() => approveReviewMutation.mutate({ id: r.id, approve: true })}
+                            disabled={approveReviewMutation.isPending}
+                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-white transition-colors"
+                            style={{ backgroundColor: "oklch(0.55 0.15 140)" }}
+                          >
+                            <ThumbsUp className="h-3.5 w-3.5" /> Approve
+                          </button>
+                          <button
+                            onClick={() => approveReviewMutation.mutate({ id: r.id, approve: false })}
+                            disabled={approveReviewMutation.isPending}
+                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-50 text-red-700 hover:bg-red-100 transition-colors"
+                          >
+                            <ThumbsDown className="h-3.5 w-3.5" /> Reject
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+
           {activeTab === "search-analytics" && (
             <div>
               <h2 className="text-xl font-bold text-gray-900 mb-2">AI Search Analytics</h2>
@@ -848,6 +1020,108 @@ export default function AdminDashboard() {
                   )}
                 </div>
               </div>
+            </div>
+          )}
+
+          {activeTab === "community-qa" && (
+            <div>
+              <h2 className="text-xl font-bold text-gray-900 mb-2">Community Q&A Moderation</h2>
+              <p className="text-sm text-gray-500 mb-6">Review and approve or reject pending community questions before they go live.</p>
+              {!pendingQuestions || (pendingQuestions as any[]).length === 0 ? (
+                <div className="text-center py-16">
+                  <MessageSquare className="h-12 w-12 text-gray-200 mx-auto mb-3" />
+                  <p className="text-gray-500 font-medium">No pending questions</p>
+                  <p className="text-sm text-gray-400 mt-1">All community questions have been reviewed.</p>
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {(pendingQuestions as any[]).map((q: any) => (
+                    <div key={q.id} className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="flex-1 min-w-0">
+                          <p className="font-semibold text-gray-900 mb-1">{q.title}</p>
+                          <p className="text-sm text-gray-600 mb-2 line-clamp-2">{q.body}</p>
+                          <div className="flex items-center gap-3 text-xs text-gray-400">
+                            {q.conditionTag && <span className="px-2 py-0.5 rounded-full bg-teal-50 text-teal-700">{q.conditionTag}</span>}
+                            {q.region && <span>{q.region}</span>}
+                            <span>{new Date(q.createdAt).toLocaleDateString()}</span>
+                          </div>
+                        </div>
+                        <div className="flex gap-2 flex-shrink-0">
+                          <button
+                            onClick={() => approveQuestionMutation.mutate({ id: q.id, approve: true })}
+                            disabled={approveQuestionMutation.isPending}
+                            className="px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-green-500 hover:bg-green-600 disabled:opacity-50 transition-colors"
+                          >
+                            Approve
+                          </button>
+                          <button
+                            onClick={() => approveQuestionMutation.mutate({ id: q.id, approve: false })}
+                            disabled={approveQuestionMutation.isPending}
+                            className="px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-red-500 hover:bg-red-600 disabled:opacity-50 transition-colors"
+                          >
+                            Reject
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {activeTab === "reviews" && (
+            <div>
+              <h2 className="text-xl font-bold text-gray-900 mb-2">Professional Reviews Moderation</h2>
+              <p className="text-sm text-gray-500 mb-6">Review and approve or reject pending professional reviews before they go live.</p>
+              {!pendingReviews || (pendingReviews as any[]).length === 0 ? (
+                <div className="text-center py-16">
+                  <Star className="h-12 w-12 text-gray-200 mx-auto mb-3" />
+                  <p className="text-gray-500 font-medium">No pending reviews</p>
+                  <p className="text-sm text-gray-400 mt-1">All professional reviews have been reviewed.</p>
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {(pendingReviews as any[]).map((r: any) => (
+                    <div key={r.id} className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-2 mb-1">
+                            <div className="flex">
+                              {[1,2,3,4,5].map(s => (
+                                <Star key={s} className={`h-4 w-4 ${s <= r.rating ? "text-yellow-400 fill-yellow-400" : "text-gray-200"}`} />
+                              ))}
+                            </div>
+                            <span className="text-sm font-semibold text-gray-900">{r.reviewerName || "Anonymous"}</span>
+                          </div>
+                          <p className="text-sm text-gray-600 mb-2 line-clamp-3">{r.comment}</p>
+                          <div className="flex items-center gap-3 text-xs text-gray-400">
+                            <span>Listing: {r.listingId}</span>
+                            <span>{new Date(r.createdAt).toLocaleDateString()}</span>
+                          </div>
+                        </div>
+                        <div className="flex gap-2 flex-shrink-0">
+                          <button
+                            onClick={() => approveReviewMutation.mutate({ id: r.id, approve: true })}
+                            disabled={approveReviewMutation.isPending}
+                            className="px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-green-500 hover:bg-green-600 disabled:opacity-50 transition-colors"
+                          >
+                            Approve
+                          </button>
+                          <button
+                            onClick={() => approveReviewMutation.mutate({ id: r.id, approve: false })}
+                            disabled={approveReviewMutation.isPending}
+                            className="px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-red-500 hover:bg-red-600 disabled:opacity-50 transition-colors"
+                          >
+                            Reject
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           )}
         </div>

@@ -167,6 +167,7 @@ import HousingInternational from "./pages/housing/HousingInternational";
 import TechSchools from "./pages/technology/TechSchools";
 import FlyerPage from "./pages/Flyer";
 import GeoDetectionToast from "./components/GeoDetectionToast";
+import FloatingAskAI from "./components/FloatingAskAI";
 import BenefitsCalculatorPage from "./pages/BenefitsCalculator";
 import IEPPrepWizardPage from "./pages/IEPPrepWizard";
 import TransitionTimelinePage from "./pages/TransitionTimeline";
@@ -391,6 +392,7 @@ function App() {
               <Toaster />
               <Router />
               <GeoDetectionToast />
+              <FloatingAskAI />
             </TooltipProvider>
           </BookmarksProvider>
         </GeoProvider>

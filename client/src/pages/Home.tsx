@@ -16,12 +16,13 @@ import {
   Scale, Wrench, HeartHandshake, BookOpenCheck, Stethoscope,
   Gavel, BriefcaseBusiness, MapPin
 } from "lucide-react";
-import { useState, lazy, Suspense, useMemo } from "react";
+import React, { useState, lazy, Suspense, useMemo } from "react";
 import ChunkErrorBoundary from "@/components/ChunkErrorBoundary";
 import { listings } from "@/data/listings";
 import AISearchAssistant from "@/components/AISearchAssistant";
 const WorldMap = lazy(() => import("@/components/WorldMap"));
 import { useAuth } from "@/_core/hooks/useAuth";
+import { trpc } from "@/lib/trpc";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import SEO from "@/components/SEO";
 import { AdSenseBetweenSections } from "@/components/AdSenseUnit";
@@ -493,6 +494,69 @@ function RecentlyAddedSection() {
         </div>
       </div>
     </section>
+  );
+}
+
+
+// ─── TRENDING SEARCHES SECTION ────────────────────────────────────────────────
+
+function TrendingSearchesSection() {
+  const [open, setOpen] = React.useState(false);
+  const { data: topQueries } = trpc.aiSearch.getTopQueries.useQuery({ limit: 8 });
+
+  const queries = (topQueries as any[] | undefined)?.filter((q: any) => q.count >= 1) ?? [];
+
+  // Fallback topics when no real data yet
+  const fallbackTopics = [
+    "What benefits does my child qualify for?",
+    "How do I get an IEP for my child?",
+    "Find autism specialists near me",
+    "What is a Special Needs Trust?",
+    "Housing options for adults with disabilities",
+    "VA disability benefits for veterans",
+    "Medicaid waiver programs by state",
+    "How to become a foster parent",
+  ];
+
+  const topics = queries.length >= 3
+    ? queries.map((q: any) => q.queryNormalized)
+    : fallbackTopics;
+
+  if (topics.length === 0) return null;
+
+  return (
+    <>
+      <section className="py-10 border-t border-gray-100" style={{ backgroundColor: "oklch(0.98 0.01 192)" }}>
+        <div className="container">
+          <div className="flex items-center gap-3 mb-5">
+            <div className="flex items-center gap-2">
+              <div className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: "oklch(0.72 0.15 55)" }} />
+              <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: "oklch(0.48 0.12 192)" }}>
+                {queries.length >= 3 ? "What families are searching for" : "Popular topics"}
+              </span>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {topics.map((q: string, i: number) => (
+              <button
+                key={i}
+                onClick={() => setOpen(true)}
+                className="flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium border transition-all hover:shadow-sm hover:-translate-y-0.5"
+                style={{
+                  borderColor: "oklch(0.48 0.12 192 / 0.2)",
+                  color: "oklch(0.35 0.06 192)",
+                  backgroundColor: "white",
+                }}
+              >
+                <Search className="h-3.5 w-3.5 opacity-50" />
+                {q.length > 60 ? q.slice(0, 57) + "..." : q}
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+      <AISearchAssistant isOpen={open} onClose={() => setOpen(false)} initialQuery="" />
+    </>
   );
 }
 
@@ -1577,6 +1641,8 @@ export default function Home() {
           </div>
         </section>
 
+        {/* -- TRENDING SEARCHES -- */}
+        <TrendingSearchesSection />
         {/* -- NEWSLETTER -- */}
         <NewsletterSignup variant="hero" />
 
