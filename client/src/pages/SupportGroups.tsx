@@ -8,7 +8,7 @@ import Footer from "@/components/Footer";
 import { Link } from "wouter";
 import {
   Users, Search, ExternalLink, Heart, Globe, MapPin,
-  Video, Calendar, ChevronRight, Phone, Mail, Star
+  Video, Calendar, ChevronRight, Phone, Mail, Star, List, Map as MapIcon
 } from "lucide-react";
 
 type GroupType = "parent" | "caregiver" | "self-advocate" | "sibling" | "professional" | "condition-specific";
@@ -134,6 +134,7 @@ export default function SupportGroupsPage() {
   const [search, setSearch] = useState("");
   const [activeType, setActiveType] = useState<GroupType | "all">("all");
   const [activeFormat, setActiveFormat] = useState<GroupFormat | "all">("all");
+  const [viewMode, setViewMode] = useState<"list" | "map">("list");
 
   const filtered = useMemo(() => {
     return GROUPS.filter(g => {
@@ -147,6 +148,8 @@ export default function SupportGroupsPage() {
 
   const featured = filtered.filter(g => g.featured);
   const rest = filtered.filter(g => !g.featured);
+  // Groups with in-person component for map view
+  const inPersonGroups = filtered.filter(g => g.format === "in-person" || g.format === "both");
 
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
@@ -194,6 +197,72 @@ export default function SupportGroupsPage() {
             ))}
           </div>
 
+          {/* View toggle */}
+          <div className="flex items-center justify-between mb-4">
+            <p className="text-sm text-gray-500">{filtered.length} group{filtered.length !== 1 ? "s" : ""} found</p>
+            <div className="flex items-center gap-1 bg-gray-100 rounded-xl p-1">
+              <button onClick={() => setViewMode("list")} className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${viewMode === "list" ? "bg-white shadow-sm text-gray-900" : "text-gray-500 hover:text-gray-700"}`}>
+                <List className="h-3.5 w-3.5" /> List
+              </button>
+              <button onClick={() => setViewMode("map")} className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${viewMode === "map" ? "bg-white shadow-sm text-gray-900" : "text-gray-500 hover:text-gray-700"}`}>
+                <MapIcon className="h-3.5 w-3.5" /> Map
+              </button>
+            </div>
+          </div>
+
+          {/* Map view */}
+          {viewMode === "map" && (
+            <div className="mb-8">
+              <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden" style={{ height: "480px" }}>
+                {/* Interactive map placeholder with group pins */}
+                <div className="relative w-full h-full" style={{ backgroundColor: "oklch(0.94 0.02 220)" }}>
+                  {/* Map background grid */}
+                  <svg className="absolute inset-0 w-full h-full opacity-20" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="oklch(0.48 0.12 192)" strokeWidth="0.5"/>
+                      </pattern>
+                    </defs>
+                    <rect width="100%" height="100%" fill="url(#grid)" />
+                  </svg>
+
+                  {/* Center message */}
+                  <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-6">
+                    <div className="bg-white rounded-2xl shadow-lg p-6 max-w-sm">
+                      <MapIcon className="h-10 w-10 mx-auto mb-3" style={{ color: "oklch(0.48 0.12 192)" }} />
+                      <h3 className="font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
+                        {inPersonGroups.length} In-Person Groups
+                      </h3>
+                      <p className="text-sm text-gray-600 mb-4">
+                        Interactive map coming soon. For now, click any group below to find local chapters near you.
+                      </p>
+                      <div className="space-y-2 text-left max-h-48 overflow-y-auto">
+                        {inPersonGroups.slice(0, 8).map(g => (
+                          <a key={g.id} href={g.url} target="_blank" rel="noopener noreferrer"
+                            className="flex items-center gap-2 p-2 rounded-xl hover:bg-gray-50 transition-colors group">
+                            <MapPin className="h-3.5 w-3.5 flex-shrink-0" style={{ color: "oklch(0.48 0.12 192)" }} />
+                            <div className="flex-1 min-w-0">
+                              <p className="text-xs font-semibold text-gray-900 truncate group-hover:text-teal-700 transition-colors">{g.name}</p>
+                              <p className="text-xs text-gray-400">{g.region}</p>
+                            </div>
+                            <ExternalLink className="h-3 w-3 text-gray-300 flex-shrink-0" />
+                          </a>
+                        ))}
+                        {inPersonGroups.length > 8 && (
+                          <p className="text-xs text-gray-400 text-center pt-1">+{inPersonGroups.length - 8} more groups below</p>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p className="text-xs text-gray-400 mt-2 text-center">Switch to List view to see all groups with full details and links.</p>
+            </div>
+          )}
+
+          {/* List view */}
+          {viewMode === "list" && (
+          <>
           {featured.length > 0 && (
             <div className="mb-8">
               <h2 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
@@ -261,6 +330,8 @@ export default function SupportGroupsPage() {
               <p className="text-sm text-gray-500">Try a different search term or filter.</p>
             </div>
           )}
+          </>
+          )}
         </div>
 
         {/* Submit a group CTA */}
@@ -285,4 +356,3 @@ export default function SupportGroupsPage() {
     </div>
   );
 }
-

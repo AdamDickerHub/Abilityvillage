@@ -941,3 +941,26 @@ export const communityUpvotes = mysqlTable("community_upvotes", {
   createdAt: timestamp("createdAt").defaultNow().notNull(),
 });
 export type CommunityUpvote = typeof communityUpvotes.$inferSelect;
+
+// ─── Professional Reviews ──────────────────────────────────────────────────────
+
+/**
+ * Reviews for directory listings — star ratings + text reviews.
+ */
+export const professionalReviews = mysqlTable("professional_reviews", {
+  id: int("id").autoincrement().primaryKey(),
+  listingId: varchar("listingId", { length: 256 }).notNull(),
+  userId: int("userId"),
+  reviewerName: varchar("reviewerName", { length: 128 }).notNull().default("Anonymous"),
+  reviewerRole: varchar("reviewerRole", { length: 64 }),  // parent, caregiver, self-advocate, etc.
+  rating: int("rating").notNull(),                         // 1-5
+  title: varchar("title", { length: 256 }),
+  body: text("body").notNull(),
+  helpfulCount: int("helpfulCount").default(0).notNull(),
+  verified: boolean("verified").default(false).notNull(),  // verified patient/client
+  status: mysqlEnum("status", ["pending", "approved", "removed"]).default("approved").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type ProfessionalReview = typeof professionalReviews.$inferSelect;
+export type InsertProfessionalReview = typeof professionalReviews.$inferInsert;

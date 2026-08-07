@@ -6,7 +6,8 @@ import { useState, useMemo, lazy, Suspense, useCallback, useEffect, useRef } fro
 import { Link, useSearch } from "wouter";
 import {
   Search, MapPin, Building2, Globe, Phone,
-  ExternalLink, Shield, ChevronRight, Filter, X, Map, List, Loader2, Navigation, Bookmark, PlusCircle, CheckCircle2
+  ExternalLink, Shield, ChevronRight, Filter, X, Map, List, Loader2, Navigation, Bookmark, PlusCircle, CheckCircle2,
+  Star, MessageSquare, ThumbsUp
 } from "lucide-react";
 import { listings, CATEGORIES, REGION_LABELS, type Listing } from "@/data/listings";
 import SubmitOrgModal from "@/components/SubmitOrgModal";
@@ -432,6 +433,8 @@ function ListingCard({ listing, distanceKm, isVerified }: { listing: Listing; di
             </a>
           </div>
         </div>
+        {/* Reviews */}
+        <ReviewsPanel listing={listing} />
       </div>
     </div>
   );
@@ -1159,5 +1162,98 @@ export default function DirectoryPage() {
         onClose={() => setSelectedDbListing(null)}
       />
     </PageLayout>
+  );
+}
+// ── Reviews Panel ─────────────────────────────────────────────────────────────
+function StarRating({ rating, size = "sm", interactive = false, onRate }: { rating: number; size?: "sm" | "md"; interactive?: boolean; onRate?: (r: number) => void }) {
+  const [hovered, setHovered] = useState(0);
+  const display = interactive ? (hovered || rating) : rating;
+  return (
+    <div className="flex items-center gap-0.5">
+      {[1, 2, 3, 4, 5].map(i => (
+        <button key={i} type="button"
+          disabled={!interactive}
+          onClick={() => interactive && onRate?.(i)}
+          onMouseEnter={() => interactive && setHovered(i)}
+          onMouseLeave={() => interactive && setHovered(0)}
+          className={`${interactive ? "cursor-pointer hover:scale-110 transition-transform" : "cursor-default"}`}
+        >
+          <Star className={`${size === "sm" ? "h-3.5 w-3.5" : "h-5 w-5"} ${i <= display ? "fill-amber-400 text-amber-400" : "text-gray-200"}`} />
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function ReviewsPanel({ listing }: { listing: Listing }) {
+  const [showForm, setShowForm] = useState(false);
+  const [rating, setRating] = useState(0);
+  const [title, setTitle] = useState("");
+  const [body, setBody] = useState("");
+  const [reviewerName, setReviewerName] = useState("");
+  const [reviewerRole, setReviewerRole] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+
+  const { data, refetch } = trpc.reviews.getReviews.useQuery({ listingId: listing.id });
+  const postMutation = trpc.reviews.postReview.useMutation({
+    onSuccess: () => { setSubmitted(true); setShowForm(false); refetch(); },
+  });
+  const helpfulMutation = trpc.reviews.markHelpful.useMutation({ onSuccess: () => refetch() });
+
+  const avgRating = data?.avgRating ?? 0;
+  const count = data?.count ?? 0;
+
+  return (
+    <div className="mt-3 pt-3 border-t border-gray-50">
+      {/* Rating summary */}
+      <div className="flex items-center gap-3 mb-3">
+        <StarRating rating={Math.round(avgRating)} />
+        <span className="text-xs font-semibold text-gray-700">{avgRating > 0 ? avgRating.toFixed(1) : "No ratings yet"}</span>
+        <span className="text-xs text-gray-400">({count} review{count !== 1 ? "s" : ""})</span>
+        <button onClick={() => setShowForm(f => !f)} className="ml-auto text-xs font-medium text-teal-600 hover:text-teal-700 transition-colors flex items-center gap-1">
+          <MessageSquare className="h-3 w-3" /> {submitted ? "Review submitted!" : "Write a Review"}
+        </button>
+      </div>
+
+      {/* Review form */}
+      {showForm && !submitted && (
+        <div className="bg-gray-50 rounded-xl p-3 mb-3 space-y-2">
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-medium text-gray-600">Your rating:</span>
+            <StarRating rating={rating} size="md" interactive onRate={setRating} />
+          </div>
+          <input value={reviewerName} onChange={e => setReviewerName(e.target.value)} placeholder="Your name (optional)" className="w-full px-2.5 py-2 rounded-lg border border-gray-200 text-xs focus:outline-none focus:ring-1 focus:ring-teal-400" />
+          <input value={title} onChange={e => setTitle(e.target.value)} placeholder="Review title (optional)" className="w-full px-2.5 py-2 rounded-lg border border-gray-200 text-xs focus:outline-none focus:ring-1 focus:ring-teal-400" />
+          <textarea value={body} onChange={e => setBody(e.target.value)} placeholder="Share your experience with this provider..." rows={3} className="w-full px-2.5 py-2 rounded-lg border border-gray-200 text-xs focus:outline-none focus:ring-1 focus:ring-teal-400 resize-none" />
+          <div className="flex gap-2">
+            <button
+              onClick={() => postMutation.mutate({ listingId: listing.id, reviewerName: reviewerName || "Anonymous", reviewerRole: reviewerRole || undefined, rating, title: title || undefined, body })}
+              disabled={rating === 0 || body.length < 10 || postMutation.isPending}
+              className="flex-1 py-2 rounded-lg text-white text-xs font-semibold disabled:opacity-50 transition-all"
+              style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
+            >{postMutation.isPending ? "Submitting..." : "Submit Review"}</button>
+            <button onClick={() => setShowForm(false)} className="px-3 py-2 rounded-lg border border-gray-200 text-xs text-gray-500 hover:bg-gray-100 transition-colors">Cancel</button>
+          </div>
+        </div>
+      )}
+
+      {/* Reviews list */}
+      {(data?.reviews ?? []).slice(0, 3).map(r => (
+        <div key={r.id} className="mb-2 pb-2 border-b border-gray-50 last:border-0">
+          <div className="flex items-center gap-2 mb-1">
+            <StarRating rating={r.rating} />
+            {r.title && <span className="text-xs font-semibold text-gray-800">{r.title}</span>}
+          </div>
+          <p className="text-xs text-gray-600 leading-relaxed mb-1">{r.body}</p>
+          <div className="flex items-center gap-3 text-xs text-gray-400">
+            <span>{r.reviewerName}</span>
+            {r.reviewerRole && <span>· {r.reviewerRole}</span>}
+            <button onClick={() => helpfulMutation.mutate({ reviewId: r.id })} className="flex items-center gap-1 hover:text-teal-600 transition-colors ml-auto">
+              <ThumbsUp className="h-3 w-3" /> Helpful ({r.helpfulCount})
+            </button>
+          </div>
+        </div>
+      ))}
+    </div>
   );
 }

@@ -840,3 +840,11 @@
 - [x] Build Condition Resource Packs with PDF download (/conditions/[slug]/resource-pack)
 - [x] Add Share button to condition pages
 - [x] Wire all new features into Header navigation and homepage
+
+## Sprint: Tier 2 Features (Aug 2026)
+- [x] Build Benefits Eligibility Calculator (/benefits-calculator)
+- [x] Build IEP Meeting Prep Wizard (/iep-prep)
+- [x] Add Map view to Support Groups page
+- [x] Build Professional Review System (star ratings + reviews on directory listings)
+- [x] Build Transition Planning Timeline (/transition-timeline)
+- [x] Wire all new tools into Header navigation (Tools + Community dropdowns)

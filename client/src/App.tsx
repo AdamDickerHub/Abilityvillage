@@ -160,6 +160,9 @@ import HousingInternational from "./pages/housing/HousingInternational";
 import TechSchools from "./pages/technology/TechSchools";
 import FlyerPage from "./pages/Flyer";
 import GeoDetectionToast from "./components/GeoDetectionToast";
+import BenefitsCalculatorPage from "./pages/BenefitsCalculator";
+import IEPPrepWizardPage from "./pages/IEPPrepWizard";
+import TransitionTimelinePage from "./pages/TransitionTimeline";
 import ConditionComparePage from "./pages/ConditionCompare";
 import ToolkitPage from "./pages/Toolkit";
 import CommunityAskPage from "./pages/CommunityAsk";
@@ -326,6 +329,9 @@ function Router() {
       <Route path="/conditions/:slug" component={ConditionDetailPage} />
       <Route path="/conditions/:slug/resource-pack" component={ConditionResourcePackPage} />
       <Route path="/flyer" component={FlyerPage} />
+      <Route path="/benefits-calculator" component={BenefitsCalculatorPage} />
+      <Route path="/iep-prep" component={IEPPrepWizardPage} />
+      <Route path="/transition-timeline" component={TransitionTimelinePage} />
       <Route path="/compare" component={ConditionComparePage} />
       <Route path="/toolkit" component={ToolkitPage} />
       <Route path="/community/ask" component={CommunityAskPage} />

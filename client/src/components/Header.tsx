@@ -10,7 +10,7 @@ import {
   BookOpen, Calendar, LifeBuoy, Info, Mail, Globe, ChevronDown,
   Menu, X, Phone, Search, Smile, Home, Building2, Accessibility, Bookmark, DollarSign, ClipboardList, FileText, MessageCircle
 } from "lucide-react";
-import { GraduationCap } from "lucide-react";
+import { GraduationCap, MessageSquare, ArrowLeftRight, Wrench, ArrowRight } from "lucide-react";
 import { Scale } from "lucide-react";
 import CountrySelector from "./CountrySelector";
 import SavedResourcesPanel from "./SavedResourcesPanel";
@@ -469,6 +469,12 @@ export default function Header() {
                     <Link href="/funding" className="flex items-center gap-2 text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors font-medium"><DollarSign className="h-4 w-4" style={{ color: "oklch(0.45 0.18 260)" }} />Funding Hub</Link>
                     <Link href="/education" className="flex items-center gap-2 text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors font-medium"><GraduationCap className="h-4 w-4" style={{ color: "oklch(0.48 0.18 260)" }} />Education Hub</Link>
                     <Link href="/get-involved" className="flex items-center gap-2 text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors font-medium"><Heart className="h-4 w-4" style={{ color: "oklch(0.65 0.15 10)" }} />Get Involved</Link>
+                    <Link href="/community/ask" className="flex items-center gap-2 text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors font-medium"><MessageSquare className="h-4 w-4" style={{ color: "oklch(0.55 0.15 260)" }} />Ask a Question</Link>
+                    <Link href="/compare" className="flex items-center gap-2 text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors font-medium"><ArrowLeftRight className="h-4 w-4" style={{ color: "oklch(0.55 0.15 140)" }} />Compare Conditions</Link>
+                    <Link href="/toolkit" className="flex items-center gap-2 text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors font-medium"><Wrench className="h-4 w-4" style={{ color: "oklch(0.60 0.15 30)" }} />My Toolkit</Link>
+                    <Link href="/benefits-calculator" className="flex items-center gap-2 text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors font-medium"><DollarSign className="h-4 w-4" style={{ color: "oklch(0.72 0.15 55)" }} />Benefits Calculator</Link>
+                    <Link href="/iep-prep" className="flex items-center gap-2 text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors font-medium"><GraduationCap className="h-4 w-4" style={{ color: "oklch(0.48 0.18 260)" }} />IEP Prep Wizard</Link>
+                    <Link href="/transition-timeline" className="flex items-center gap-2 text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors font-medium"><ArrowRight className="h-4 w-4" style={{ color: "oklch(0.48 0.12 192)" }} />Transition Timeline</Link>
                   </div>
                 </div>
               )}

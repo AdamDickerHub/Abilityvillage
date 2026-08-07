@@ -43,6 +43,7 @@ import { speechRouter } from "./routers/speech";
 import { speechAudioRouter } from "./routers/speechAudio";
 import { directoryRouter } from "./routers/directory";
 import { communityRouter } from "./routers/community";
+import { reviewsRouter } from "./routers/reviews";
 import { storagePut } from "./storage";
 import { invokeLLM } from "./_core/llm";
 
@@ -59,6 +60,7 @@ export const appRouter = router({
   speechAudio: speechAudioRouter,
   directory: directoryRouter,
   community: communityRouter,
+  reviews: reviewsRouter,
 
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),
