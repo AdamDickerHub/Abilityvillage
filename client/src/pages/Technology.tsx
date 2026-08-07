@@ -91,6 +91,16 @@ export default function TechnologyPage() {
         </div>
       </div>
     </PageLayout>
+      {/* Resource Pack CTA */}
+      <section className="py-10 text-center" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
+        <div className="container max-w-2xl">
+          <h2 className="text-2xl font-bold text-white mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Take It With You</h2>
+          <p className="text-white/80 mb-5">Download our free printable resource pack — key rights, benefits, contacts, and action steps on one page.</p>
+          <a href="/technology/resource-pack" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white font-semibold text-sm shadow-lg hover:bg-gray-50 transition-all" style={{ color: "oklch(0.48 0.12 192)" }}>
+            🖨️ Get the Assistive Technology Resource Pack
+          </a>
+        </div>
+      </section>
     </>
   );
 }

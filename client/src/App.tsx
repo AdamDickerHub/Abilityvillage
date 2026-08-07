@@ -176,6 +176,16 @@ import ConditionComparePage from "./pages/ConditionCompare";
 import ToolkitPage from "./pages/Toolkit";
 import CommunityAskPage from "./pages/CommunityAsk";
 import ConditionResourcePackPage from "./pages/ConditionResourcePack";
+import SelfAdvocatesResourcePackPage from "./pages/self-advocates/SelfAdvocatesResourcePack";
+import AdvocatesResourcePackPage from "./pages/advocates/AdvocatesResourcePack";
+import TechResourcePackPage from "./pages/technology/TechResourcePack";
+import HousingResourcePackPage from "./pages/housing/HousingResourcePack";
+import EducationResourcePackPage from "./pages/education/EducationResourcePack";
+import DentrySensoryFriendlyPage from "./pages/dentistry/DentrySensoryFriendly";
+import DentrySedationPage from "./pages/dentistry/DentrySedation";
+import DentryOralHealthPage from "./pages/dentistry/DentryOralHealth";
+import DentryInsurancePage from "./pages/dentistry/DentryInsurance";
+import DentryInternationalPage from "./pages/dentistry/DentryInternational";
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
@@ -353,6 +363,16 @@ function Router() {
       <Route path="/compare" component={ConditionComparePage} />
       <Route path="/toolkit" component={ToolkitPage} />
       <Route path="/community/ask" component={CommunityAskPage} />
+      <Route path="/self-advocates/resource-pack" component={SelfAdvocatesResourcePackPage} />
+      <Route path="/advocates/resource-pack" component={AdvocatesResourcePackPage} />
+      <Route path="/technology/resource-pack" component={TechResourcePackPage} />
+      <Route path="/housing/resource-pack" component={HousingResourcePackPage} />
+      <Route path="/education/resource-pack" component={EducationResourcePackPage} />
+      <Route path="/dentistry/sensory-friendly" component={DentrySensoryFriendlyPage} />
+      <Route path="/dentistry/sedation" component={DentrySedationPage} />
+      <Route path="/dentistry/oral-health" component={DentryOralHealthPage} />
+      <Route path="/dentistry/insurance" component={DentryInsurancePage} />
+      <Route path="/dentistry/international" component={DentryInternationalPage} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>

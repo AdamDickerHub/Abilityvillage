@@ -933,3 +933,13 @@
 - [x] Housing hub — 8 sub-pages rebuilt (Section 8, Supported Living, Group Homes, Aging Out, Veterans, Senior, Modifications, International) — 884 total lines
 - [x] Funding hub — 4 thin pages rebuilt (Waivers, Canada, UK/Europe, International) — 1189 total lines
 - [x] Education hub — 7 sub-pages rebuilt (Early Intervention, IEP, 504, College, Vocational, Homeschooling, International) — 804 total lines
+
+## Resource Packs & Dentistry Hub Complete (Aug 2026)
+- [x] Self-Advocates Resource Pack at /self-advocates/resource-pack
+- [x] Advocates & Legal Resource Pack at /advocates/resource-pack
+- [x] Assistive Technology Resource Pack at /technology/resource-pack
+- [x] Housing Resource Pack at /housing/resource-pack
+- [x] Education Resource Pack at /education/resource-pack
+- [x] Resource Pack CTAs added to all 5 hub landing pages
+- [x] Dentistry hub: 5 sub-pages built (Sensory-Friendly, Sedation, Oral Health by Condition, Insurance & Funding, International)
+- [x] All dentistry routes wired in App.tsx
