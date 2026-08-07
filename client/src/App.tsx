@@ -95,6 +95,7 @@ import FosterCareInternational from "./pages/foster-care/FosterCareInternational
 import FosterCareSupport from "./pages/foster-care/FosterCareSupport";
 import FosterCareTrauma from "./pages/foster-care/FosterCareTrauma";
 import FosterCareMentalHealth from "./pages/foster-care/FosterCareMentalHealth";
+import FosterCareResourcePack from "./pages/foster-care/FosterCareResourcePack";
 import ParentsNewlyDiagnosed from "./pages/parents/ParentsNewlyDiagnosed";
 import ParentsSchoolRights from "./pages/parents/ParentsSchoolRights";
 import ParentsTherapy from "./pages/parents/ParentsTherapy";
@@ -252,6 +253,7 @@ function Router() {
       <Route path="/foster-care/support" component={FosterCareSupport} />
       <Route path="/foster-care/trauma" component={FosterCareTrauma} />
       <Route path="/foster-care/mental-health" component={FosterCareMentalHealth} />
+      <Route path="/foster-care/resource-pack" component={FosterCareResourcePack} />
       <Route path="/parents/newly-diagnosed" component={ParentsNewlyDiagnosed} />
       <Route path="/parents/school-rights" component={ParentsSchoolRights} />
       <Route path="/parents/therapy" component={ParentsTherapy} />

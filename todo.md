@@ -885,3 +885,15 @@
 - [x] FosterCareTrauma.tsx — TBRI, de-escalation, understanding trauma behaviors
 - [x] FosterCareMentalHealth.tsx — common diagnoses, accessing services, crisis resources
 - [x] All 11 pages wired in App.tsx with updated FOSTER_NAV (12 items)
+
+## Veterans Hub Complete Rebuild & Foster Care Enhancements (Aug 2026)
+- [x] VeteransCaregivers.tsx — PCAFC, PGCSS, respite care, mental health, financial support
+- [x] VeteransEmployment.tsx — VR&E Chapter 31, federal hiring preferences, private sector programs, ADA accommodations
+- [x] VeteransHousing.tsx — VA home loans, adapted housing grants, HUD-VASH, transitional housing
+- [x] VeteransTransportation.tsx — VA travel pay, DAV network, adapted vehicles, other programs
+- [x] VeteransLegal.tsx — VA appeals, discharge upgrades, employment laws, free legal help
+- [x] VeteransWomen.tsx — women's health, MST support, mental health, reproductive care
+- [x] VeteransInternational.tsx — Canada VAC, UK Veterans UK, Australia DVA, international orgs
+- [x] Added 3 new Foster Care pages to Community mega-menu (desktop + mobile nav)
+- [x] FosterCareResourcePack.tsx — printable one-page summary at /foster-care/resource-pack
+- [x] Route wired in App.tsx

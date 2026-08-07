@@ -1,8 +1,5 @@
-// Veterans Employment Hub Page
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
-import { Home, Brain, DollarSign, Car, Briefcase, Scale, Heart, Users, Globe, Building2, ExternalLink, CheckCircle, ChevronRight } from "lucide-react";
-import GuideActions from "@/components/GuideActions";
-
+import { Home, Brain, DollarSign, Building2, Car, Briefcase, Scale, Heart, Users, Globe, ExternalLink, CheckCircle, ChevronRight, AlertTriangle, GraduationCap, Star } from "lucide-react";
 
 const VETERANS_NAV: HubNavItem[] = [
   { label: "Veterans Hub", href: "/veterans", icon: Home },
@@ -21,102 +18,141 @@ const HUB_BG = "oklch(0.97 0.02 260)";
 
 export default function VeteransEmployment() {
   return (
-    <HubLayout hubTitle="Veterans Employment" hubTagline="Vocational rehab, job placement, federal hiring, and veteran-owned business resources" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Briefcase} navItems={VETERANS_NAV} rootLabel="Veterans Hub" rootHref="/veterans">
-      <div className="prose prose-gray max-w-none mb-8">
-        <p className="text-gray-700 text-lg leading-relaxed">Veterans with service-connected disabilities face unique employment challenges — translating military experience to civilian roles, managing disability-related limitations, and navigating disclosure decisions. The good news: there are more employment resources for veterans with disabilities than for almost any other group. This guide covers every program available.</p>
+    <HubLayout hubTitle="Veteran Employment & Career Resources" hubTagline="Vocational rehabilitation, hiring preferences, job training, entrepreneurship, and workplace accommodations for veterans with disabilities" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Briefcase} navItems={VETERANS_NAV} rootLabel="Veterans Hub" rootHref="/veterans">
+
+      <div className="prose prose-gray max-w-none mb-10">
+        <p className="text-gray-700 text-lg leading-relaxed">Veterans with service-connected disabilities face unique challenges in the civilian workforce — but also have access to powerful programs that can fund education, provide job training, offer hiring preferences, and support entrepreneurship. This guide covers every employment resource available to disabled veterans.</p>
       </div>
 
+      {/* Stats */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+        {[
+          { value: "3.9M", label: "Veterans with service-connected disabilities" },
+          { value: "6.5%", label: "Veteran unemployment rate" },
+          { value: "$1.3B", label: "Annual VR&E program funding" },
+          { value: "30%", label: "Federal hiring goal for veterans" },
+        ].map(s => (
+          <div key={s.label} className="rounded-2xl p-4 text-center border border-gray-100 bg-white shadow-sm">
+            <div className="text-2xl font-bold mb-1" style={{ color: HUB_COLOR, fontFamily: "'Playfair Display', serif" }}>{s.value}</div>
+            <div className="text-xs text-gray-500 leading-tight">{s.label}</div>
+          </div>
+        ))}
+      </div>
+
+      {/* VR&E */}
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>VA Vocational Rehabilitation & Employment (VR&E / Chapter 31)</h2>
-        <p className="text-gray-700 mb-4">VR&E is the VA's flagship employment program for veterans with service-connected disabilities. It provides comprehensive services to help veterans prepare for, find, and maintain suitable employment — or achieve independent living if employment isn't currently feasible.</p>
-        <div className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm mb-4">
-          <h4 className="font-semibold text-gray-900 mb-2">Eligibility</h4>
-          <ul className="space-y-1 text-sm text-gray-600">{["Service-connected disability rating of 20%+ (or 10% with serious employment handicap)", "Discharged or released from active duty under other than dishonorable conditions", "Apply within 12 years of discharge or notification of service-connected disability (exceptions possible)"].map(i => <li key={i} className="flex items-start gap-2"><CheckCircle className="h-3.5 w-3.5 text-green-500 shrink-0 mt-0.5" />{i}</li>)}</ul>
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>VA Vocational Rehabilitation & Employment (VR&E) — Chapter 31</h2>
+        <p className="text-gray-600 mb-5">VR&E is the VA's most comprehensive employment program for veterans with service-connected disabilities. It can pay for education, training, and job placement — often more generously than the GI Bill.</p>
+        <div className="grid sm:grid-cols-2 gap-4 mb-5">
+          <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+            <h4 className="font-semibold text-gray-900 mb-3">What VR&E Covers</h4>
+            <ul className="space-y-2 text-sm text-gray-600">
+              {["College tuition, fees, books, and supplies", "Vocational or technical training", "On-the-job training and apprenticeships", "Business startup assistance (self-employment track)", "Subsistence allowance (monthly living stipend during training)", "Job placement and career counseling services", "Assistive technology and workplace accommodations", "Independent living services if employment is not feasible"].map(i => <li key={i} className="flex items-start gap-2"><CheckCircle className="h-3.5 w-3.5 text-green-500 shrink-0 mt-0.5" />{i}</li>)}
+            </ul>
+          </div>
+          <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+            <h4 className="font-semibold text-gray-900 mb-3">VR&E Eligibility</h4>
+            <ul className="space-y-2 text-sm text-gray-600">
+              {["Service-connected disability rating of 10% or higher (20% for some tracks)", "Discharged or released from active duty under other than dishonorable conditions", "Employment handicap resulting from the service-connected disability", "Must apply within 12 years of discharge (exceptions available)", "No minimum time in service required"].map(i => <li key={i} className="flex items-start gap-2"><CheckCircle className="h-3.5 w-3.5 shrink-0 mt-0.5" style={{ color: HUB_COLOR }} />{i}</li>)}
+            </ul>
+          </div>
         </div>
-        <h4 className="font-semibold text-gray-900 mb-3">The 5 VR&E Service Tracks</h4>
-        <div className="space-y-2 mb-4">
+        <div className="grid sm:grid-cols-3 gap-4">
           {[
-            { track: "1. Reemployment", desc: "Return to your previous employer with accommodations and support. Fastest track to employment." },
-            { track: "2. Rapid Access to Employment", desc: "Quick job placement for veterans who are job-ready with minimal additional training." },
-            { track: "3. Self-Employment", desc: "Business plan development, training, and startup support for veterans who want to own a business." },
-            { track: "4. Employment Through Long-Term Services", desc: "Education and training (college, trade school, OJT) when significant retraining is needed. Covers tuition, fees, books, supplies, and living expenses." },
-            { track: "5. Independent Living", desc: "For veterans who cannot currently work due to the severity of their disability. Focuses on maximizing independence in daily living." },
+            { track: "Reemployment Track", desc: "Return to your previous employer or occupation with accommodations. VR&E helps negotiate accommodations and provides assistive technology." },
+            { track: "Rapid Access to Employment", desc: "For veterans who are ready to work now. Focuses on job search skills, resume writing, interview preparation, and job placement." },
+            { track: "Self-Employment Track", desc: "For veterans who want to start a business. Provides business plan development, training, and startup assistance." },
           ].map(t => (
-            <div key={t.track} className="flex gap-3 rounded-xl border border-gray-100 bg-white p-3 shadow-sm">
-              <div className="shrink-0 font-bold text-sm" style={{ color: HUB_COLOR }}>{t.track.split(".")[0]}.</div>
-              <div><span className="font-semibold text-gray-900 text-sm">{t.track.split(". ")[1]}: </span><span className="text-sm text-gray-600">{t.desc}</span></div>
-            </div>
-          ))}
-        </div>
-        <p className="text-sm text-gray-600"><strong>To apply:</strong> Visit VA.gov/careers-employment/vocational-rehabilitation or call 1-800-827-1000. You'll be assigned a Vocational Rehabilitation Counselor (VRC) who will work with you to develop an individualized rehabilitation plan.</p>
-      </section>
-
-      <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Free Job Placement Resources</h2>
-        <div className="grid sm:grid-cols-2 gap-4">
-          {[
-            { name: "Hire Heroes USA", url: "hireheroesusa.org", desc: "Free career coaching, resume writing, job search assistance, and interview preparation for veterans and military spouses. Completely free, no catch." },
-            { name: "American Job Centers (AJC)", url: "careeronestop.org", desc: "Over 2,400 locations nationwide. Each AJC has a Disabled Veterans Outreach Program (DVOP) specialist and Local Veterans Employment Representative (LVER) to provide intensive employment services." },
-            { name: "American Corporate Partners (ACP)", url: "acp-usa.org", desc: "Free one-year mentoring program pairing veterans with business professionals from major corporations. Helps with career transition, job search strategy, and professional development." },
-            { name: "Veterati", url: "veterati.com", desc: "On-demand mentoring platform connecting veterans with volunteer mentors from top companies. Schedule a call with a mentor in your target industry." },
-            { name: "RecruitMilitary", url: "recruitmilitary.com", desc: "Job board and career fairs specifically for veterans and military spouses. Employers actively seeking to hire veterans." },
-            { name: "USAA Career Center", url: "usaa.com/careers", desc: "Career resources specifically for military members, veterans, and spouses. Job board with veteran-friendly employers." },
-          ].map(r => (
-            <div key={r.name} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-              <h4 className="font-semibold text-gray-900 mb-1">{r.name}</h4>
-              <p className="text-xs text-gray-500 mb-1">{r.url}</p>
-              <p className="text-sm text-gray-600">{r.desc}</p>
+            <div key={t.track} className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">{t.track}</h4>
+              <p className="text-xs text-gray-500">{t.desc}</p>
             </div>
           ))}
         </div>
       </section>
 
+      {/* Federal Hiring Preferences */}
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Federal Employment Advantages for Veterans</h2>
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Federal Hiring Preferences for Disabled Veterans</h2>
+        <p className="text-gray-600 mb-5">Veterans with service-connected disabilities have significant advantages when applying for federal government jobs.</p>
         <div className="space-y-3">
           {[
-            { title: "Veterans' Preference", desc: "Veterans receive preference in federal hiring. 5-point preference for veterans with honorable discharge; 10-point preference for veterans with 30%+ service-connected disability. Preference applies to most competitive service positions." },
-            { title: "Schedule A Hiring Authority", desc: "A non-competitive hiring authority that allows federal agencies to hire people with disabilities — including veterans with service-connected disabilities — without going through the standard competitive process. Requires documentation of disability." },
-            { title: "Veteran Recruitment Appointment (VRA)", desc: "Allows agencies to appoint eligible veterans without competition to positions up to GS-11. After 2 years of satisfactory service, the appointment converts to career-conditional." },
-            { title: "30% or More Disabled Veteran Program", desc: "Veterans with 30%+ service-connected disability can be non-competitively appointed to any position for which they are qualified, at any grade level." },
-          ].map(f => (
-            <div key={f.title} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-              <h4 className="font-semibold text-gray-900 mb-1">{f.title}</h4>
-              <p className="text-sm text-gray-600">{f.desc}</p>
+            { pref: "10-Point Preference (CP)", desc: "Veterans with a service-connected disability rating of 10% or more receive 10 points added to their civil service examination scores. This is the most common preference.", badge: "10+ Points" },
+            { pref: "10-Point Preference (CPS)", desc: "Veterans with a service-connected disability rating of 30% or more receive 10 points AND are placed at the top of the certificate of eligibles, ahead of other candidates.", badge: "30%+ Rating" },
+            { pref: "Schedule A Hiring Authority", desc: "Allows federal agencies to hire people with disabilities — including veterans with disabilities — without going through the competitive hiring process. A significant advantage for getting federal jobs.", badge: "Non-Competitive" },
+            { pref: "Veterans' Recruitment Appointment (VRA)", desc: "Allows federal agencies to appoint eligible veterans without competition to positions up to GS-11. After 2 years of satisfactory service, the appointment can be converted to career status.", badge: "Direct Hire" },
+            { pref: "30% or More Disabled Veteran Authority", desc: "Allows federal agencies to non-competitively appoint veterans with a 30% or more service-connected disability to any position for which they are qualified.", badge: "30%+ Direct Hire" },
+          ].map(p => (
+            <div key={p.pref} className="flex gap-4 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+              <div className="flex-1">
+                <div className="flex items-center gap-2 mb-1 flex-wrap">
+                  <h4 className="font-semibold text-gray-900 text-sm">{p.pref}</h4>
+                  <span className="text-xs font-semibold px-2 py-0.5 rounded-full text-white" style={{ backgroundColor: HUB_COLOR }}>{p.badge}</span>
+                </div>
+                <p className="text-sm text-gray-600">{p.desc}</p>
+              </div>
             </div>
           ))}
         </div>
       </section>
 
+      {/* Private Sector Programs */}
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Veteran-Owned Business Resources</h2>
-        <div className="grid sm:grid-cols-2 gap-4">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Private Sector Employment Programs</h2>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {[
-            { name: "SBA Boots to Business", desc: "Free entrepreneurship education program offered at military installations worldwide. Two-day workshop on business fundamentals." },
-            { name: "Veteran Business Outreach Centers (VBOC)", desc: "15 centers nationwide providing business training, counseling, and mentoring for veteran entrepreneurs." },
-            { name: "SDVOSB Certification", desc: "Service-Disabled Veteran-Owned Small Business certification gives access to federal contracting set-asides. Apply through SBA.gov." },
-            { name: "StreetShares Foundation", desc: "Veteran-focused small business lending and resources. Loans from $2,000-$250,000 for veteran-owned businesses." },
-          ].map(r => (
-            <div key={r.name} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-              <h4 className="font-semibold text-gray-900 mb-1 text-sm">{r.name}</h4>
-              <p className="text-xs text-gray-600">{r.desc}</p>
-            </div>
+            { title: "Hire Heroes USA", desc: "Free career coaching, resume writing, interview preparation, and job placement for veterans and military spouses. Has placed over 100,000 veterans in jobs.", url: "https://hireheroesusa.org" },
+            { title: "American Corporate Partners (ACP)", desc: "Free one-year mentoring program connecting veterans with business professionals from major corporations. Helps veterans translate military skills to civilian careers.", url: "https://acp-usa.org" },
+            { title: "Wounded Warrior Project — Career & Benefits", desc: "Career counseling, resume assistance, and connections to employer partners for wounded warriors and veterans with disabilities.", url: "https://woundedwarriorproject.org/programs/career-employment-services" },
+            { title: "USAA Military Hiring", desc: "USAA actively recruits veterans and military spouses. Strong culture of veteran support and understanding of military experience.", url: "https://usaa.com/careers" },
+            { title: "Work Opportunity Tax Credit (WOTC)", desc: "Employers receive a federal tax credit of up to $9,600 for hiring veterans with service-connected disabilities. This incentivizes employers to hire disabled veterans.", url: "https://dol.gov/agencies/eta/wotc" },
+            { title: "Ticket to Work Program", desc: "Social Security's Ticket to Work program helps veterans receiving SSDI or SSI return to work without immediately losing benefits. Provides free employment services.", url: "https://choosework.ssa.gov" },
+          ].map(p => (
+            <a key={p.title} href={p.url} target="_blank" rel="noopener noreferrer" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm hover:shadow-md transition-all group">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1 group-hover:underline">{p.title}</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">{p.desc}</p>
+              <div className="flex items-center gap-1 text-xs mt-2" style={{ color: HUB_COLOR }}><ExternalLink className="h-3 w-3" />Visit</div>
+            </a>
           ))}
         </div>
       </section>
-          <GuideActions
-        guideId="veterans-employment"
-        guideTitle="Veterans Employment Resources"
-        guideHref="/veterans/employment"
-        hubName="Veterans Hub"
-        accentColor="oklch(0.45 0.12 260)"
-    relatedProfessionals={[
-      { label: "Vocational Rehabilitation Counselor", searchQuery: "vocational rehabilitation counselor veteran", description: "VR counselors who help veterans return to work" },
-      { label: "Employment Specialist", searchQuery: "veteran employment specialist", description: "Specialists in veteran job placement" },
-      { label: "Career Coach (Veterans)", searchQuery: "career coach veteran", description: "Career coaches with military transition expertise" },
-      { label: "Disability Employment Consultant", searchQuery: "disability employment consultant", description: "Consultants for veterans with service-connected disabilities" },
-    ]}
-      />
+
+      {/* Workplace Accommodations */}
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Workplace Accommodations Under the ADA</h2>
+        <p className="text-gray-600 mb-5">Veterans with service-connected disabilities are protected by the Americans with Disabilities Act (ADA). Employers must provide reasonable accommodations.</p>
+        <div className="grid sm:grid-cols-2 gap-4">
+          <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+            <h4 className="font-semibold text-gray-900 mb-3">Common Accommodations</h4>
+            <ul className="space-y-1.5 text-sm text-gray-600">
+              {["Modified work schedules (for medical appointments)", "Remote work or telework options", "Ergonomic equipment (standing desks, specialized chairs)", "Screen readers or voice recognition software", "Quiet workspaces (for PTSD or TBI)", "Modified job duties or reassignment", "Leave for medical treatment", "Service animal accommodation"].map(i => <li key={i} className="flex items-start gap-2"><CheckCircle className="h-3.5 w-3.5 text-green-500 shrink-0 mt-0.5" />{i}</li>)}
+            </ul>
+          </div>
+          <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+            <h4 className="font-semibold text-gray-900 mb-3">How to Request Accommodations</h4>
+            <ul className="space-y-2 text-sm text-gray-600">
+              {["Submit a written request to HR or your supervisor", "Describe the functional limitation, not necessarily the diagnosis", "Suggest specific accommodations that would help", "Provide medical documentation if requested", "Engage in the 'interactive process' with your employer", "Contact the Job Accommodation Network (JAN) for free guidance: askjan.org", "File an EEOC complaint if accommodations are denied unreasonably"].map(i => <li key={i} className="flex items-start gap-2"><CheckCircle className="h-3.5 w-3.5 shrink-0 mt-0.5" style={{ color: HUB_COLOR }} />{i}</li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="mb-8">
+        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Key Resources</h2>
+        <div className="grid sm:grid-cols-2 gap-4">
+          {[
+            { title: "VA VR&E Program", url: "https://va.gov/careers-employment/vocational-rehabilitation/", desc: "Apply for Vocational Rehabilitation and Employment benefits." },
+            { title: "USAJOBS — Veterans", url: "https://usajobs.gov/Help/working-in-government/unique-hiring-paths/veterans/", desc: "Federal government jobs with veteran hiring preferences." },
+            { title: "Hire Heroes USA", url: "https://hireheroesusa.org", desc: "Free career coaching and job placement for veterans." },
+            { title: "Job Accommodation Network (JAN)", url: "https://askjan.org", desc: "Free guidance on workplace accommodations for employees with disabilities." },
+          ].map(r => (
+            <a key={r.title} href={r.url} target="_blank" rel="noopener noreferrer" className="flex items-start gap-3 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm hover:shadow-md transition-all group">
+              <ExternalLink className="h-4 w-4 shrink-0 mt-0.5 text-gray-400 group-hover:text-gray-600" />
+              <div><div className="font-semibold text-sm text-gray-900 group-hover:underline">{r.title}</div><div className="text-xs text-gray-500 mt-0.5">{r.desc}</div></div>
+            </a>
+          ))}
+        </div>
+      </section>
     </HubLayout>
   );
 }

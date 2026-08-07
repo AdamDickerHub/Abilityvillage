@@ -442,7 +442,7 @@ export default function Header() {
                         <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ backgroundColor: "oklch(0.55 0.15 30 / 0.15)" }}><Heart className="h-4 w-4" style={{ color: "oklch(0.55 0.15 30)" }} /></div>
                         <span className="text-sm font-bold text-gray-900 group-hover:text-[oklch(0.55_0.15_30)] transition-colors">Foster Care Hub</span>
                       </Link>
-                      <ul className="space-y-1.5 pl-9">{[["Becoming a Foster Parent", "/foster-care/parents"], ["Children with Disabilities", "/foster-care/children-disabilities"], ["Financial Support", "/foster-care/financial"], ["Legal Rights", "/foster-care/legal"], ["Aging Out", "/foster-care/transition"], ["Foster-to-Adopt", "/foster-care/adoption"], ["Agencies", "/foster-care/agencies"], ["International", "/foster-care/international"]].map(([l, h]) => <li key={l}><Link href={h} className="text-xs text-gray-600 hover:text-[oklch(0.55_0.15_30)] transition-colors">{l}</Link></li>)}</ul>
+                      <ul className="space-y-1.5 pl-9">{[["Becoming a Foster Parent", "/foster-care/parents"], ["Children with Disabilities", "/foster-care/children-disabilities"], ["Financial Support", "/foster-care/financial"], ["Legal Rights", "/foster-care/legal"], ["Aging Out", "/foster-care/transition"], ["Foster-to-Adopt", "/foster-care/adoption"], ["Agencies", "/foster-care/agencies"], ["International", "/foster-care/international"], ["Support & Respite", "/foster-care/support"], ["Trauma-Informed Parenting", "/foster-care/trauma"], ["Child Mental Health", "/foster-care/mental-health"]].map(([l, h]) => <li key={l}><Link href={h} className="text-xs text-gray-600 hover:text-[oklch(0.55_0.15_30)] transition-colors">{l}</Link></li>)}</ul>
                     </div>
                     {/* Parents Hub */}
                     <div>
@@ -740,6 +740,9 @@ export default function Header() {
               { href: "/foster-care/financial", label: "  → Financial Support", icon: Heart },
               { href: "/foster-care/legal", label: "  → Legal Rights", icon: Heart },
               { href: "/foster-care/transition", label: "  → Aging Out", icon: Heart },
+              { href: "/foster-care/support", label: "  → Support & Respite", icon: Heart },
+              { href: "/foster-care/trauma", label: "  → Trauma-Informed Parenting", icon: Heart },
+              { href: "/foster-care/mental-health", label: "  → Child Mental Health", icon: Heart },
               { href: "/parents/newly-diagnosed", label: "  → Newly Diagnosed", icon: Baby },
               { href: "/parents/school-rights", label: "  → School & IEP Rights", icon: Baby },
               { href: "/parents/therapy", label: "  → Therapy Guide", icon: Baby },

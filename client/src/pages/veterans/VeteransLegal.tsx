@@ -1,8 +1,5 @@
-// Veterans Legal Rights Hub Page
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
-import { Home, Brain, DollarSign, Car, Briefcase, Scale, Heart, Users, Globe, Building2, ExternalLink, CheckCircle, ChevronRight, Shield } from "lucide-react";
-import GuideActions from "@/components/GuideActions";
-
+import { Home, Brain, DollarSign, Building2, Car, Briefcase, Scale, Heart, Users, Globe, ExternalLink, CheckCircle, ChevronRight, AlertTriangle, Shield, FileText } from "lucide-react";
 
 const VETERANS_NAV: HubNavItem[] = [
   { label: "Veterans Hub", href: "/veterans", icon: Home },
@@ -21,97 +18,93 @@ const HUB_BG = "oklch(0.97 0.02 260)";
 
 export default function VeteransLegal() {
   return (
-    <HubLayout hubTitle="Veterans Legal Rights" hubTagline="VSOs, discharge upgrades, benefits appeals, legal aid, and SCRA protections" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Scale} navItems={VETERANS_NAV} rootLabel="Veterans Hub" rootHref="/veterans">
-      <div className="prose prose-gray max-w-none mb-8">
-        <p className="text-gray-700 text-lg leading-relaxed">Veterans have significant legal rights and protections — but navigating the VA system, discharge upgrade process, and benefits appeals requires knowledge most veterans don't have. This guide covers every legal resource available to veterans, all of which are free or low-cost.</p>
+    <HubLayout hubTitle="Veteran Legal Rights & Resources" hubTagline="VA appeals, discharge upgrades, benefits denials, employment rights, and free legal assistance for veterans" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Scale} navItems={VETERANS_NAV} rootLabel="Veterans Hub" rootHref="/veterans">
+
+      <div className="prose prose-gray max-w-none mb-10">
+        <p className="text-gray-700 text-lg leading-relaxed">Veterans have extensive legal rights — but navigating the VA system, appealing denied claims, and understanding employment protections can be overwhelming. This guide covers the key legal rights of veterans with disabilities and where to get free legal help.</p>
       </div>
 
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Veterans Service Organizations (VSOs) — Free Claims Help</h2>
-        <p className="text-gray-700 mb-4">VSOs are nonprofit organizations that provide free assistance with VA claims, appeals, and other benefits. Working with a VSO significantly improves claim outcomes. <strong>Never pay someone to file a VA claim</strong> — VSO assistance is always free.</p>
-        <div className="grid sm:grid-cols-2 gap-4 mb-4">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>VA Claims Appeals Process</h2>
+        <p className="text-gray-600 mb-5">If the VA denies your disability claim or rates it lower than you believe it should be, you have the right to appeal. The appeals process was reformed in 2019 with the Appeals Modernization Act (AMA).</p>
+        <div className="space-y-3">
           {[
-            { name: "Disabled American Veterans (DAV)", url: "dav.org", desc: "Largest VSO focused on disabled veterans. Free claims assistance, transportation, and advocacy. Over 1,300 chapters nationwide.", phone: "1-800-827-1000" },
-            { name: "Veterans of Foreign Wars (VFW)", url: "vfw.org", desc: "Free claims assistance through VFW Service Officers. Strong advocacy for veterans' benefits and healthcare.", phone: "1-816-756-3390" },
-            { name: "American Legion", url: "legion.org", desc: "Largest veterans organization in the US. Free claims assistance, community programs, and legislative advocacy.", phone: "1-800-433-3318" },
-            { name: "Paralyzed Veterans of America (PVA)", url: "pva.org", desc: "Specializes in spinal cord injury and disease. Free claims assistance and advocacy for severely disabled veterans.", phone: "1-800-424-8200" },
-            { name: "Wounded Warrior Project (WWP)", url: "woundedwarriorproject.org", desc: "Focus on post-9/11 veterans. Benefits service, mental health programs, career counseling.", phone: "1-888-997-2586" },
-            { name: "AMVETS", url: "amvets.org", desc: "Open to all veterans who served honorably. Free claims assistance and community service programs.", phone: "1-877-726-8387" },
-          ].map(v => (
-            <div key={v.name} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-              <h4 className="font-semibold text-gray-900 mb-1">{v.name}</h4>
-              <p className="text-xs text-gray-500 mb-1">{v.url} | {v.phone}</p>
-              <p className="text-sm text-gray-600">{v.desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Discharge Upgrade</h2>
-        <p className="text-gray-700 mb-4">An estimated <strong>125,000 veterans</strong> have been discharged with less-than-honorable discharges related to PTSD, TBI, MST, or other service-connected conditions. A discharge upgrade can restore access to VA benefits, healthcare, and GI Bill education benefits.</p>
-        <div className="space-y-3 mb-4">
-          {[
-            { body: "Discharge Review Board (DRB)", timeframe: "Within 15 years of discharge", desc: "Reviews discharges for equity and propriety. Can upgrade discharge characterization or change reason for discharge. Apply using DD Form 293. Strong success rates for PTSD/MST-related discharges." },
-            { body: "Board for Correction of Military Records (BCMR/BCNR)", timeframe: "Within 3 years of discovering error (exceptions granted)", desc: "Can correct any military record, including discharge characterization. More powerful than DRB — can address injustice. Apply using DD Form 149. Recommended for complex cases or DRB denials." },
-          ].map(b => (
-            <div key={b.body} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-              <div className="flex items-start justify-between gap-3 mb-1">
-                <h4 className="font-semibold text-gray-900">{b.body}</h4>
-                <span className="text-xs text-gray-500 shrink-0">{b.timeframe}</span>
+            { lane: "Supplemental Claim Lane", timing: "4–5 months average", desc: "Submit new and relevant evidence that wasn't considered in the original decision. Best option if you have new medical evidence, buddy statements, or nexus letters from doctors.", badge: "New Evidence" },
+            { lane: "Higher-Level Review Lane", timing: "4–5 months average", desc: "Request a senior VA claims adjudicator to review your case. No new evidence allowed, but the reviewer looks for clear and unmistakable error in the original decision.", badge: "Error Review" },
+            { lane: "Board of Veterans' Appeals (BVA)", timing: "12–24+ months", desc: "Appeal directly to the Board of Veterans' Appeals. Three options: direct review (no new evidence), evidence submission, or hearing with a Veterans Law Judge. Most thorough review.", badge: "Full Appeal" },
+          ].map(l => (
+            <div key={l.lane} className="flex gap-4 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+              <div className="flex-1">
+                <div className="flex items-center gap-2 mb-1 flex-wrap">
+                  <h4 className="font-semibold text-gray-900 text-sm">{l.lane}</h4>
+                  <span className="text-xs font-semibold px-2 py-0.5 rounded-full text-white" style={{ backgroundColor: HUB_COLOR }}>{l.badge}</span>
+                  <span className="text-xs text-gray-400">{l.timing}</span>
+                </div>
+                <p className="text-sm text-gray-600">{l.desc}</p>
               </div>
-              <p className="text-sm text-gray-600">{b.desc}</p>
             </div>
           ))}
-        </div>
-        <div className="rounded-xl border border-blue-100 bg-blue-50 p-4">
-          <h4 className="font-semibold text-blue-900 mb-2">Free Help with Discharge Upgrades</h4>
-          <ul className="space-y-1 text-sm text-blue-800">{["National Veterans Legal Services Program (NVLSP): nvlsp.org", "Swords to Plowshares: swords-to-plowshares.org", "Disability Rights Advocates: dralegal.org", "Law school veterans clinics (many offer free discharge upgrade help)", "ACLU Veterans Project: aclu.org/veterans"].map(i => <li key={i} className="flex items-start gap-2"><ChevronRight className="h-3.5 w-3.5 shrink-0 mt-0.5" />{i}</li>)}</ul>
         </div>
       </section>
 
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>SCRA: Servicemembers Civil Relief Act</h2>
-        <p className="text-gray-700 mb-4">The SCRA provides legal protections for active-duty service members and, in some cases, veterans. Key protections include:</p>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {["Interest rate cap of 6% on pre-service debts (mortgages, credit cards, auto loans)", "Protection against eviction from rental housing (landlord must get court order)", "Protection against foreclosure without court order", "Ability to terminate leases early when deploying or receiving PCS orders", "Protection against default judgments in civil cases", "Reduced auto insurance rates cannot be increased during deployment"].map(p => (
-            <div key={p} className="flex items-start gap-2 rounded-xl border border-gray-100 bg-white p-3 shadow-sm text-sm text-gray-700">
-              <CheckCircle className="h-4 w-4 text-green-500 shrink-0 mt-0.5" />{p}
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Discharge Upgrade</h2>
+        <p className="text-gray-600 mb-5">Veterans with less-than-honorable discharges may be eligible for a discharge upgrade, which can restore access to VA benefits.</p>
+        <div className="grid sm:grid-cols-2 gap-4">
+          <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+            <h4 className="font-semibold text-gray-900 mb-3">Who Should Apply for Discharge Upgrade</h4>
+            <ul className="space-y-2 text-sm text-gray-600">
+              {["Veterans with Other Than Honorable (OTH) discharge related to PTSD or TBI", "Veterans discharged for sexual orientation (pre-Don't Ask Don't Tell repeal)", "Veterans discharged for sexual assault or harassment", "Veterans with Bad Conduct Discharge from a Special Court-Martial", "Veterans whose discharge was influenced by mental health conditions"].map(i => <li key={i} className="flex items-start gap-2"><CheckCircle className="h-3.5 w-3.5 text-green-500 shrink-0 mt-0.5" />{i}</li>)}
+            </ul>
+          </div>
+          <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+            <h4 className="font-semibold text-gray-900 mb-3">How to Apply</h4>
+            <ul className="space-y-2 text-sm text-gray-600">
+              {["Apply to the Discharge Review Board (DRB) within 15 years of discharge", "Apply to the Board for Correction of Military Records (BCMR) after 15 years", "Use the National Veterans Legal Services Program (NVLSP) for free help", "Gather evidence: medical records, buddy statements, character letters", "Cite liberal consideration for PTSD, TBI, and MST cases"].map(i => <li key={i} className="flex items-start gap-2"><CheckCircle className="h-3.5 w-3.5 shrink-0 mt-0.5" style={{ color: HUB_COLOR }} />{i}</li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Employment Legal Protections</h2>
+        <div className="space-y-3">
+          {[
+            { law: "USERRA — Uniformed Services Employment and Reemployment Rights Act", desc: "Protects the job rights of veterans and service members. Employers must reemploy returning veterans in the same or comparable position. Prohibits discrimination based on military service. Applies to all employers regardless of size.", badge: "Reemployment" },
+            { law: "ADA — Americans with Disabilities Act", desc: "Veterans with service-connected disabilities are protected from employment discrimination. Employers must provide reasonable accommodations. Applies to employers with 15 or more employees.", badge: "Disability Rights" },
+            { law: "VEVRAA — Vietnam Era Veterans' Readjustment Assistance Act", desc: "Requires federal contractors to take affirmative action to employ and advance in employment qualified covered veterans. Prohibits discrimination against covered veterans.", badge: "Federal Contractors" },
+            { law: "SCRA — Servicemembers Civil Relief Act", desc: "Provides legal protections for active duty service members including interest rate caps, protection from eviction, and ability to terminate leases. Some protections extend to veterans.", badge: "Civil Protections" },
+          ].map(l => (
+            <div key={l.law} className="flex gap-4 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+              <div className="flex-1">
+                <div className="flex items-center gap-2 mb-1 flex-wrap">
+                  <h4 className="font-semibold text-gray-900 text-sm">{l.law}</h4>
+                  <span className="text-xs font-semibold px-2 py-0.5 rounded-full text-white" style={{ backgroundColor: HUB_COLOR }}>{l.badge}</span>
+                </div>
+                <p className="text-sm text-gray-600">{l.desc}</p>
+              </div>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="mb-8">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Free Legal Aid for Veterans</h2>
+      <section className="mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Free Legal Help for Veterans</h2>
         <div className="grid sm:grid-cols-2 gap-4">
           {[
-            { name: "National Veterans Legal Services Program (NVLSP)", url: "nvlsp.org", desc: "Free legal representation for veterans benefits claims and appeals. Publishes the Veterans Benefits Manual." },
-            { name: "Veterans Consortium Pro Bono Program", url: "vetsprobono.org", desc: "Matches veterans with volunteer attorneys for Court of Appeals for Veterans Claims (CAVC) cases." },
-            { name: "Law School Veterans Clinics", url: "americanbar.org/groups/legal_services/milvets", desc: "Over 100 law school clinics provide free legal services to veterans. Find one near you through the ABA." },
-            { name: "State Legal Aid Organizations", url: "lawhelp.org", desc: "Most states have legal aid organizations that serve veterans. Find your state's resources at lawhelp.org." },
+            { title: "Veterans Service Organizations (VSOs)", desc: "DAV, VFW, American Legion, and other VSOs provide free claims assistance and representation before the VA. Accredited VSO representatives are often the best first resource.", url: "https://va.gov/decision-reviews/get-help-with-review-request/" },
+            { title: "National Veterans Legal Services Program (NVLSP)", desc: "Provides free legal representation for veterans in VA benefits appeals and discharge upgrade cases. Also trains other lawyers to help veterans.", url: "https://nvlsp.org" },
+            { title: "Veterans Legal Services Clinic (Law Schools)", desc: "Many law schools operate free legal clinics for veterans. Students supervised by licensed attorneys provide free legal help with VA benefits, discharge upgrades, and more.", url: "https://clinicallegaledcenter.org" },
+            { title: "State Bar Lawyer Referral Services", desc: "Many state bars have veteran-specific lawyer referral services or pro bono programs. Contact your state bar association for referrals.", url: "https://americanbar.org/groups/legal_services/milvets/" },
           ].map(r => (
-            <div key={r.name} className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-              <h4 className="font-semibold text-gray-900 mb-1">{r.name}</h4>
-              <p className="text-xs text-gray-500 mb-1">{r.url}</p>
-              <p className="text-sm text-gray-600">{r.desc}</p>
-            </div>
+            <a key={r.title} href={r.url} target="_blank" rel="noopener noreferrer" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm hover:shadow-md transition-all group">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1 group-hover:underline">{r.title}</h4>
+              <p className="text-xs text-gray-500 leading-relaxed mb-2">{r.desc}</p>
+              <div className="flex items-center gap-1 text-xs" style={{ color: HUB_COLOR }}><ExternalLink className="h-3 w-3" />Visit</div>
+            </a>
           ))}
         </div>
       </section>
-          <GuideActions
-        guideId="veterans-legal"
-        guideTitle="Veterans Legal Resources"
-        guideHref="/veterans/legal"
-        hubName="Veterans Hub"
-        accentColor="oklch(0.45 0.12 260)"
-    relatedProfessionals={[
-      { label: "VA Disability Attorney", searchQuery: "VA disability attorney", description: "Attorneys specializing in VA disability appeals" },
-      { label: "Veterans Legal Aid Attorney", searchQuery: "veterans legal aid attorney", description: "Free legal services for veterans" },
-      { label: "Discharge Upgrade Attorney", searchQuery: "discharge upgrade attorney", description: "Attorneys who help upgrade military discharges" },
-      { label: "Benefits Accredited Attorney", searchQuery: "VA accredited attorney benefits", description: "VA-accredited attorneys for benefits claims" },
-    ]}
-      />
     </HubLayout>
   );
 }
