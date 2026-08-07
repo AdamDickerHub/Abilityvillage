@@ -22,7 +22,7 @@ import NewsletterSignup from "@/components/NewsletterSignup";
 const stats = [
   { value: "28,971+", label: "Professionals Listed" },
   { value: "10,533+", label: "Organizations" },
-  { value: "121+", label: "Conditions Covered" },
+  { value: "120+", label: "Conditions Covered" },
   { value: "100+", label: "Countries Served" },
 ];
 
@@ -42,7 +42,7 @@ const serviceAreas = [
     desc: "Comprehensive guides for 111+ disabilities and special needs conditions — symptoms, resources, and support networks.",
     href: "/conditions",
     image: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=600&q=80",
-    badge: "121+ Conditions",
+    badge: "120+ Conditions",
     color: "oklch(0.55 0.15 260)",
   },
   {

@@ -629,8 +629,8 @@
 - [ ] Event RSVP functionality
 
 ### Batch 5 — Condition page enhancements
-- [ ] FAQ data for autism, ADHD, Down Syndrome, Cerebral Palsy, Epilepsy
-- [ ] Financial benefits tab per condition detail page
+- [x] FAQ data for autism, ADHD, Down Syndrome, Cerebral Palsy, Epilepsy
+- [x] Financial benefits tab per condition detail page
 
 ## Sprint: v1→v2 Migration (Aug 2026)
 - [x] Professionals directory page (/professionals) — 28,971 DB-backed professionals with state/specialty filters
@@ -750,3 +750,13 @@
 - [x] Add sponsor banner to Advocates & Legal page
 - [x] Add sponsor banner to Directory Full Directory section
 - [x] Add sponsor banner to Financial Benefits page
+## Sprint: Condition Data Enrichment (Aug 2026)
+- [x] Fix TypeScript error in conditionsExtended.ts (ageGroup '4-17' → '13-17')
+- [x] Add full extended data (FAQ, financialBenefits, schoolRights, therapyGuide, dailyLiving) for Visual Impairment
+- [x] Add full extended data for Sensory Processing Disorder
+- [x] Add full extended data for OCD
+- [x] Add full extended data for Depression
+- [x] Add full extended data for Tourette Syndrome
+- [x] Add affiliate books for Visual Impairment, SPD, OCD, Depression, Tourette Syndrome
+- [x] Fix missing 'region' field in financialBenefits entries across all new conditions
+- [x] Fix missing 'credential'/'whoNeeds' fields in therapyGuide entries across all new conditions

@@ -592,6 +592,19 @@ export default function LetterOfIntentPage() {
                     <Printer className="h-4 w-4" />
                     Print / Save PDF
                   </button>
+                  <a
+                    href="/manus-storage/letter-of-intent-template_4dcd60f1.pdf"
+                    download="Letter-of-Intent-Template.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-semibold border-2 border-dashed border-teal-300 text-teal-700 hover:bg-teal-50 transition-all"
+                  >
+                    <Download className="h-4 w-4" />
+                    Download Blank Template
+                  </a>
+                  <p className="text-[10px] text-gray-400 text-center leading-relaxed">
+                    Print &amp; fill by hand — 9-section PDF template
+                  </p>
                 </div>
               </div>
             </div>

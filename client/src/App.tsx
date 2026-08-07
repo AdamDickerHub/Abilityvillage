@@ -158,6 +158,7 @@ import FindHelp from "./pages/FindHelp";
 import Sponsors from "./pages/Sponsors";
 import HousingInternational from "./pages/housing/HousingInternational";
 import TechSchools from "./pages/technology/TechSchools";
+import FlyerPage from "./pages/Flyer";
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
@@ -318,6 +319,7 @@ function Router() {
       <Route path="/tools/speech-progress-tracker/invite/:token" component={SpeechTrackerAcceptInvite} />
       <Route path="/tools/speech-progress-tracker/share/:token" component={SpeechTrackerSharedView} />
       <Route path="/conditions/:slug" component={ConditionDetailPage} />
+      <Route path="/flyer" component={FlyerPage} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>

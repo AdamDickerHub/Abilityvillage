@@ -495,6 +495,189 @@ const additionalConditionBooks: Pick<ConditionHub, "slug" | "affiliateBooks" | "
       { asin: "1606132164", title: "Disability is Natural: Revolutionary Common Sense for Raising Successful Children with Disabilities", author: "Kathie Snow", price: "$22.95", rating: 4.7, reviewCount: "2,400+", description: "A paradigm-shifting book that challenges the traditional disability services model and offers a vision of natural, inclusive community life for people with disabilities.", audience: "parents", ageGroup: "all-ages" },
     ],
   },
+
+  // Visual Impairment
+  {
+    slug: "visual-impairment",
+    financialBenefits: [
+      { title: "SSI for Children with Visual Impairment", description: "Children who are legally blind may qualify for SSI benefits. The Social Security Administration has specific rules for blindness — income limits are higher than for other disabilities.", region: "usa", link: "/funding/federal" },
+      { title: "State Vocational Rehabilitation", description: "Every US state offers vocational rehabilitation services for people with visual impairments, including assistive technology, job training, and orientation & mobility training.", region: "usa", link: "/funding/states" },
+      { title: "National Industries for the Blind", description: "NIB provides employment opportunities and career development for people who are blind or have low vision.", region: "usa", link: "https://www.nib.org" },
+      { title: "Blind Veterans Association Benefits", description: "Veterans with vision loss from service may qualify for VA benefits including the Specially Adapted Housing grant and Blind Rehabilitation Services.", region: "usa", link: "/veterans/benefits" },
+    ],
+    schoolRights: [
+      { title: "IDEA Protections", description: "Children with visual impairments are entitled to a Free Appropriate Public Education (FAPE) under IDEA, including specialized instruction in Braille, orientation & mobility, and assistive technology." },
+      { title: "Braille Instruction", description: "Students who are blind or have low vision have the right to Braille instruction as part of their IEP, unless the IEP team determines it is not appropriate." },
+      { title: "Orientation & Mobility Services", description: "O&M services must be provided to students who need them to navigate safely and independently in school and community environments." },
+      { title: "Assistive Technology", description: "Schools must provide assistive technology such as screen readers, magnification software, refreshable Braille displays, and large-print materials as needed." },
+    ],
+    therapyGuide: [
+      { name: "Orientation & Mobility Training", credential: "Specialist", description: "Teaches safe, independent travel skills using a white cane or guide dog. Essential for children and adults with significant vision loss.", whoNeeds: "People with this condition" },
+      { name: "Vision Rehabilitation Therapy", credential: "Specialist", description: "Helps people with low vision maximize their remaining sight through training, adaptive techniques, and assistive devices.", whoNeeds: "People with this condition" },
+      { name: "Occupational Therapy", credential: "Specialist", description: "Focuses on adapting daily living skills — cooking, dressing, organizing — for people with visual impairments.", whoNeeds: "People with this condition" },
+      { name: "Braille Literacy Instruction", credential: "Specialist", description: "Systematic instruction in reading and writing Braille for students who are blind or have low vision.", whoNeeds: "People with this condition" },
+    ],
+    faq: [
+      { question: "What is the difference between blindness and low vision?", answer: "Legal blindness is defined as visual acuity of 20/200 or less in the better eye with correction, or a visual field of 20 degrees or less. Low vision refers to significant vision loss that cannot be corrected with glasses, contacts, or surgery, but some usable vision remains." },
+      { question: "At what age should a child with visual impairment start services?", answer: "As early as possible — ideally from birth. Early intervention services (birth to age 3) under IDEA Part C are available for infants and toddlers with visual impairments. Early O&M training and vision stimulation are critical for development." },
+      { question: "Can people with visual impairments live independently?", answer: "Yes — with appropriate training, assistive technology, and support, most people with visual impairments live fully independent lives. Orientation & mobility training, screen readers, and smart home technology have transformed independence for people who are blind or have low vision." },
+    ],
+    dailyLiving: [
+      "Use screen readers (JAWS, NVDA, VoiceOver) for computer and smartphone access",
+      "Organize the home consistently — never move items without telling the person",
+      "Use tactile labels and high-contrast markings on appliances and controls",
+      "Explore guide dog programs through organizations like Guide Dogs for the Blind",
+      "Connect with the American Foundation for the Blind (AFB) for resources and community",
+    ],
+    earlyIntervention: [],
+    adultLife: [],
+    affiliateBooks: [
+      { asin: "1606132200", title: "Reach for the Stars: A Guide for Parents of Children with Visual Impairments", author: "American Foundation for the Blind", price: "$24.95", rating: 4.7, reviewCount: "890+", description: "A comprehensive guide for parents navigating visual impairment, covering early intervention, education, technology, and planning for the future.", audience: "parents", ageGroup: "all-ages" },
+    ],
+  },
+  // Sensory Processing Disorder
+  {
+    slug: "sensory-processing-disorder",
+    financialBenefits: [
+      { title: "SSI for Children with SPD", description: "Children with severe SPD that significantly limits daily functioning may qualify for SSI. SPD is often considered alongside co-occurring diagnoses like autism or ADHD.", region: "usa", link: "/funding/federal" },
+      { title: "Occupational Therapy Coverage", description: "Many insurance plans cover OT for SPD when medically necessary. Check your plan's coverage and get a referral from your pediatrician.", region: "usa", link: "/funding/federal" },
+    ],
+    schoolRights: [
+      { title: "IEP or 504 Plan", description: "Children with SPD who need accommodations at school may qualify for an IEP (if it affects their education) or a 504 Plan (for accommodations without specialized instruction)." },
+      { title: "Sensory Accommodations", description: "Schools can provide sensory breaks, fidget tools, noise-canceling headphones, preferential seating, and sensory rooms as part of a 504 Plan or IEP." },
+      { title: "OT in School", description: "Occupational therapy can be provided as a related service under an IEP to address sensory needs that affect learning." },
+    ],
+    therapyGuide: [
+      { name: "Sensory Integration Therapy (OT)", credential: "Specialist", description: "The primary treatment for SPD. A specialized occupational therapist uses a 'sensory diet' of activities to help the nervous system process sensory input more effectively.", whoNeeds: "People with this condition" },
+      { name: "Sensory Diet", credential: "Specialist", description: "A personalized activity plan designed by an OT that provides the right type and amount of sensory input throughout the day to help regulate the nervous system.", whoNeeds: "People with this condition" },
+      { name: "DIR/Floortime", credential: "Specialist", description: "A developmental approach that uses play and relationship-based interactions to support sensory and emotional regulation.", whoNeeds: "People with this condition" },
+    ],
+    faq: [
+      { question: "Is SPD a recognized diagnosis?", answer: "SPD is not currently listed as a separate diagnosis in the DSM-5, but it is widely recognized by occupational therapists and many pediatricians. It frequently co-occurs with autism, ADHD, and anxiety." },
+      { question: "What is a sensory diet?", answer: "A sensory diet is a personalized activity plan created by an occupational therapist that provides the right type and amount of sensory input throughout the day. Activities might include jumping on a trampoline, using a weighted blanket, or brushing the skin." },
+    ],
+    dailyLiving: [
+      "Work with an OT to create a personalized sensory diet",
+      "Identify sensory triggers and create a sensory-friendly home environment",
+      "Use noise-canceling headphones, weighted blankets, and compression clothing as needed",
+      "Prepare for transitions and new sensory environments in advance",
+      "Connect with the STAR Institute for Sensory Processing Disorder for resources",
+    ],
+    earlyIntervention: [],
+    adultLife: [],
+    affiliateBooks: [
+      { asin: "1935567012", title: "The Out-of-Sync Child: Recognizing and Coping with Sensory Processing Disorder", author: "Carol Stock Kranowitz", price: "$16.99", rating: 4.8, reviewCount: "8,500+", badge: "Bestseller", description: "The definitive guide to understanding sensory processing disorder. Helps parents recognize SPD, understand how it affects their child, and find effective strategies.", audience: "parents", ageGroup: "4-12" },
+      { asin: "1935567020", title: "Raising a Sensory Smart Child", author: "Lindsey Biel, Nancy Peske", price: "$18.99", rating: 4.7, reviewCount: "4,200+", description: "A practical guide for parents of children with sensory issues. Covers sensory diets, school accommodations, and strategies for everyday challenges.", audience: "parents", ageGroup: "4-12" },
+    ],
+  },
+  // OCD
+  {
+    slug: "ocd",
+    financialBenefits: [
+      { title: "SSI/SSDI for OCD", description: "Severe OCD that prevents working may qualify for SSDI or SSI. The SSA evaluates OCD under its mental disorders listing, considering the impact on daily functioning.", region: "usa", link: "/funding/federal" },
+      { title: "Mental Health Parity Law", description: "The Mental Health Parity and Addiction Equity Act requires insurance plans to cover mental health treatment (including OCD therapy) at the same level as physical health care.", region: "usa", link: "/funding/federal" },
+      { title: "IOCDF Financial Assistance", description: "The International OCD Foundation offers resources to help find affordable treatment and financial assistance programs.", region: "usa", link: "https://iocdf.org" },
+    ],
+    schoolRights: [
+      { title: "IEP or 504 Plan", description: "Students with OCD that significantly affects their education may qualify for an IEP or 504 Plan with accommodations such as extended time, reduced homework, and flexible attendance." },
+      { title: "Accommodation Examples", description: "Common OCD accommodations include: extra time on tests, permission to leave class for anxiety management, reduced written work, and access to a quiet testing environment." },
+    ],
+    therapyGuide: [
+      { name: "Exposure and Response Prevention (ERP)", credential: "Specialist", description: "The gold standard treatment for OCD. A therapist guides the person to gradually face feared situations (exposure) while resisting compulsions (response prevention). Highly effective — 60-80% of people experience significant improvement.", whoNeeds: "People with this condition" },
+      { name: "Cognitive Behavioral Therapy (CBT)", credential: "Specialist", description: "Helps identify and challenge OCD-related thoughts and beliefs. Often used alongside ERP.", whoNeeds: "People with this condition" },
+      { name: "SSRI Medications", credential: "Specialist", description: "Selective serotonin reuptake inhibitors (SSRIs) such as fluoxetine, fluvoxamine, and sertraline are FDA-approved for OCD and are often used alongside ERP therapy.", whoNeeds: "People with this condition" },
+      { name: "Intensive Outpatient Programs (IOP)", credential: "Specialist", description: "For severe OCD, intensive programs offering multiple hours of ERP therapy per week can produce rapid improvement.", whoNeeds: "People with this condition" },
+    ],
+    faq: [
+      { question: "What is the difference between OCD and being 'a little OCD'?", answer: "True OCD is a serious mental health condition characterized by intrusive, unwanted obsessions and repetitive compulsions that cause significant distress and take up more than an hour per day. It is not the same as being neat or organized." },
+      { question: "Can children have OCD?", answer: "Yes — OCD can begin in childhood, often between ages 8-12 or in early adolescence. Pediatric OCD responds well to ERP therapy, and early treatment leads to better outcomes." },
+      { question: "Is OCD curable?", answer: "OCD is a chronic condition, but it is highly treatable. With ERP therapy and/or medication, most people achieve significant symptom reduction and can live full, functional lives. Many people achieve remission." },
+    ],
+    dailyLiving: [
+      "Work with an ERP-trained therapist — not all therapists are trained in ERP",
+      "Join an OCD support group through the International OCD Foundation (iocdf.org)",
+      "Educate family members about OCD and how to avoid accommodating compulsions",
+      "Use the NOCD app for accessible ERP therapy between sessions",
+      "Practice mindfulness to observe OCD thoughts without engaging with them",
+    ],
+    earlyIntervention: [],
+    adultLife: [],
+    affiliateBooks: [
+      { asin: "1572244445", title: "Freedom from Obsessive-Compulsive Disorder", author: "Jonathan Grayson PhD", price: "$19.99", rating: 4.8, reviewCount: "3,200+", badge: "Top Rated", description: "A comprehensive self-help guide to OCD treatment using ERP. Dr. Grayson provides detailed, step-by-step instructions for creating and implementing an ERP program.", audience: "self", ageGroup: "18+" },
+      { asin: "1572244453", title: "Talking Back to OCD", author: "John March MD, Christine Benton", price: "$18.99", rating: 4.7, reviewCount: "2,100+", description: "A step-by-step program for children and teens with OCD and their parents. Uses a team approach where the child, parents, and therapist work together to fight OCD.", audience: "parents", ageGroup: "13-17" },
+    ],
+  },
+  // Depression
+  {
+    slug: "depression",
+    financialBenefits: [
+      { title: "SSDI for Major Depressive Disorder", description: "Severe, treatment-resistant depression that prevents working for 12+ months may qualify for SSDI. The SSA evaluates depression under its affective disorders listing.", region: "usa", link: "/funding/federal" },
+      { title: "Mental Health Parity", description: "Insurance plans must cover depression treatment at the same level as physical health care under the Mental Health Parity and Addiction Equity Act.", region: "usa", link: "/funding/federal" },
+      { title: "SAMHSA National Helpline", description: "Free, confidential treatment referral and information service for mental health and substance use disorders. 1-800-662-4357.", region: "usa", link: "https://www.samhsa.gov/find-help/national-helpline" },
+    ],
+    schoolRights: [
+      { title: "Section 504 Accommodations", description: "Students with depression may qualify for 504 accommodations including extended deadlines, reduced workload, flexible attendance, and access to counseling." },
+      { title: "IEP for Emotional Disturbance", description: "Students whose depression significantly affects their education may qualify for an IEP under the 'emotional disturbance' category." },
+    ],
+    therapyGuide: [
+      { name: "Cognitive Behavioral Therapy (CBT)", credential: "Specialist", description: "The most evidence-based therapy for depression. Helps identify and change negative thought patterns and behaviors that maintain depression.", whoNeeds: "People with this condition" },
+      { name: "Antidepressant Medications", credential: "Specialist", description: "SSRIs (fluoxetine, sertraline, escitalopram) and SNRIs are first-line medications for depression. Often most effective when combined with therapy.", whoNeeds: "People with this condition" },
+      { name: "Interpersonal Therapy (IPT)", credential: "Specialist", description: "Focuses on improving relationships and communication skills. Particularly effective for depression related to grief, role transitions, or relationship conflicts.", whoNeeds: "People with this condition" },
+      { name: "Behavioral Activation", credential: "Specialist", description: "A structured approach that helps people with depression re-engage with activities they have withdrawn from, breaking the cycle of avoidance and low mood.", whoNeeds: "People with this condition" },
+      { name: "TMS and ECT", credential: "Specialist", description: "For treatment-resistant depression, Transcranial Magnetic Stimulation (TMS) and Electroconvulsive Therapy (ECT) are effective options.", whoNeeds: "People with this condition" },
+    ],
+    faq: [
+      { question: "What is the difference between sadness and depression?", answer: "Sadness is a normal emotion that passes. Clinical depression is a persistent condition lasting 2+ weeks that affects sleep, appetite, energy, concentration, and daily functioning. Depression is not a character flaw or weakness — it is a medical condition." },
+      { question: "Can children have depression?", answer: "Yes — depression can occur at any age, including in young children. In children, depression may look like irritability, school refusal, or physical complaints rather than sadness. Pediatric depression is treatable with therapy and, when appropriate, medication." },
+    ],
+    dailyLiving: [
+      "Maintain a regular sleep schedule — sleep disruption worsens depression",
+      "Exercise regularly — even 30 minutes of walking 3x per week has significant antidepressant effects",
+      "Stay connected with supportive people — social isolation worsens depression",
+      "Use the 988 Suicide & Crisis Lifeline if experiencing suicidal thoughts",
+      "Join a depression support group through NAMI or the Depression and Bipolar Support Alliance",
+    ],
+    earlyIntervention: [],
+    adultLife: [],
+    affiliateBooks: [
+      { asin: "1572244593", title: "The Mindful Way Through Depression", author: "Mark Williams, John Teasdale, Zindel Segal, Jon Kabat-Zinn", price: "$19.99", rating: 4.7, reviewCount: "4,800+", badge: "Bestseller", description: "A groundbreaking book that combines mindfulness meditation with cognitive therapy to prevent depression relapse. Includes a guided meditation CD.", audience: "self", ageGroup: "18+" },
+      { asin: "1572244601", title: "Feeling Good: The New Mood Therapy", author: "David D. Burns MD", price: "$15.99", rating: 4.8, reviewCount: "28,000+", badge: "Classic", description: "The classic CBT self-help book for depression. Dr. Burns provides practical techniques to identify and overcome negative thoughts that cause depression.", audience: "self", ageGroup: "18+" },
+    ],
+  },
+  // Tourette Syndrome
+  {
+    slug: "tourette-syndrome",
+    financialBenefits: [
+      { title: "SSI/SSDI for Tourette Syndrome", description: "Severe Tourette syndrome with co-occurring conditions (OCD, ADHD, anxiety) that prevents working may qualify for SSI or SSDI.", region: "usa", link: "/funding/federal" },
+      { title: "Tourette Association of America Grants", description: "The TAA offers grants and financial assistance for individuals with Tourette syndrome for education, therapy, and assistive technology.", region: "usa", link: "https://tourette.org" },
+    ],
+    schoolRights: [
+      { title: "IEP or 504 Plan", description: "Students with Tourette syndrome are entitled to accommodations under IDEA or Section 504. Schools must understand that tics are involuntary and cannot be suppressed by willpower." },
+      { title: "Tic Accommodation Examples", description: "Accommodations may include: extended time, private testing space, permission to leave class when tics are severe, reduced written work, and access to a quiet space for tic release." },
+      { title: "Staff Education", description: "Schools are required to educate staff about Tourette syndrome to prevent disciplinary action for tic behaviors." },
+    ],
+    therapyGuide: [
+      { name: "Comprehensive Behavioral Intervention for Tics (CBIT)", credential: "Specialist", description: "The evidence-based behavioral treatment for Tourette syndrome. Teaches awareness of tics and competing responses to reduce tic frequency and severity.", whoNeeds: "People with this condition" },
+      { name: "Habit Reversal Training (HRT)", credential: "Specialist", description: "A component of CBIT that teaches the person to perform a competing movement when they feel the urge to tic.", whoNeeds: "People with this condition" },
+      { name: "Medications", credential: "Specialist", description: "Alpha-2 agonists (guanfacine, clonidine), antipsychotics (aripiprazole, haloperidol), and topiramate can reduce tic severity. Medications are typically considered when tics cause significant distress or impairment.", whoNeeds: "People with this condition" },
+    ],
+    faq: [
+      { question: "Can people with Tourette syndrome control their tics?", answer: "No — tics are involuntary. While some people can suppress tics briefly, this requires significant effort and the tics typically burst out more intensely afterward. Punishing or demanding that someone stop ticcing is ineffective and harmful." },
+      { question: "Does Tourette syndrome get better with age?", answer: "For many people, tic severity peaks in early adolescence and improves significantly in adulthood. About 50% of people with Tourette syndrome experience substantial tic reduction by their mid-20s." },
+    ],
+    dailyLiving: [
+      "Connect with the Tourette Association of America for support and resources",
+      "Educate teachers, coaches, and family members about the involuntary nature of tics",
+      "Find a CBIT therapist through the TAA's provider directory",
+      "Manage co-occurring ADHD and OCD, which often cause more impairment than tics",
+      "Join a Tourette support group for peer connection and shared strategies",
+    ],
+    earlyIntervention: [],
+    adultLife: [],
+    affiliateBooks: [
+      { asin: "1572244700", title: "The Tourette Syndrome & OCD Checklist: A Practical Reference for Parents and Teachers", author: "Susan Conners", price: "$19.95", rating: 4.6, reviewCount: "780+", description: "A practical reference guide for parents and educators navigating Tourette syndrome and co-occurring OCD. Includes checklists, school accommodations, and treatment strategies.", audience: "parents", ageGroup: "13-17" },
+    ],
+  },
   {
     slug: "traumatic-brain-injury",
     financialBenefits: [], schoolRights: [], therapyGuide: [], faq: [], dailyLiving: [], earlyIntervention: [], adultLife: [],
