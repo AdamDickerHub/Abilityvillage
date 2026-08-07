@@ -2,13 +2,14 @@
  * Design: Deep teal nav, orange CTAs, Playfair Display logo, DM Sans nav items
  * Mega-menu panels: Conditions | Find Help | Community | Dentistry | Technology | Resources | About
  */
-import { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "wouter";
 import {
   Brain, Dna, Zap, Eye, HeartPulse, Shield, Activity, Stethoscope,
   Users, Heart, HandHeart, Baby, UserCheck, Star, Medal, Cpu,
   BookOpen, Calendar, LifeBuoy, Info, Mail, Globe, ChevronDown,
-  Menu, X, Phone, Search, Smile, Home, Building2, Accessibility, Bookmark, DollarSign, ClipboardList, FileText, MessageCircle
+  Menu, X, Phone, Search, Smile, Home, Building2, Accessibility, Bookmark, DollarSign, ClipboardList, FileText, MessageCircle,
+  User, LogOut
 } from "lucide-react";
 import { GraduationCap, MessageSquare, ArrowLeftRight, Wrench, ArrowRight } from "lucide-react";
 import { Scale } from "lucide-react";
@@ -65,6 +66,94 @@ const conditionCategories = [
     ["Tuberous Sclerosis", "/conditions/tuberous-sclerosis"],
   ]},
 ];
+
+// ─── USER AVATAR MENU ────────────────────────────────────────────────────────
+function UserAvatarMenu({ user, logout }: { user: { name?: string | null; email?: string | null; role?: string } | null; logout: () => void }) {
+  const [open, setOpen] = useState(false);
+  const ref = React.useRef<HTMLDivElement>(null);
+  const firstName = user?.name?.split(" ")[0] ?? user?.email?.split("@")[0] ?? "Me";
+  const initial = firstName[0]?.toUpperCase() ?? "U";
+
+  // Close on outside click
+  React.useEffect(() => {
+    const handler = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
+  }, []);
+
+  return (
+    <div ref={ref} className="relative">
+      <button
+        onClick={() => setOpen(o => !o)}
+        className="flex items-center gap-2 px-2.5 py-1.5 rounded-xl border border-gray-200 hover:border-[oklch(0.48_0.12_192)] hover:bg-[oklch(0.97_0.02_192)] transition-all duration-150 group"
+        title={`Signed in as ${user?.name ?? user?.email ?? "you"}`}
+      >
+        {/* Avatar circle */}
+        <div
+          className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-white flex-shrink-0"
+          style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
+        >
+          {initial}
+        </div>
+        <span className="text-sm font-medium text-gray-700 group-hover:text-[oklch(0.48_0.12_192)] max-w-[80px] truncate hidden xl:block">
+          {firstName}
+        </span>
+        <ChevronDown className="h-3.5 w-3.5 text-gray-400 group-hover:text-[oklch(0.48_0.12_192)] transition-transform duration-150" style={{ transform: open ? "rotate(180deg)" : "none" }} />
+      </button>
+
+      {open && (
+        <div className="absolute right-0 top-full mt-2 w-52 bg-white rounded-2xl shadow-xl border border-gray-100 z-50 overflow-hidden py-1.5">
+          {/* User info */}
+          <div className="px-4 py-3 border-b border-gray-100">
+            <div className="text-sm font-semibold text-gray-900 truncate">{user?.name ?? "My Account"}</div>
+            {user?.email && <div className="text-xs text-gray-400 truncate">{user.email}</div>}
+          </div>
+          {/* Links */}
+          <div className="py-1">
+            {[
+              { href: "/account", icon: User, label: "My Account" },
+              { href: "/account", icon: Bookmark, label: "Saved Resources" },
+              { href: "/toolkit", icon: Zap, label: "My Toolkit" },
+              { href: "/my-listing", icon: Building2, label: "My Listing" },
+            ].map(({ href, icon: Icon, label }) => (
+              <Link
+                key={label}
+                href={href}
+                onClick={() => setOpen(false)}
+                className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-[oklch(0.97_0.02_192)] hover:text-[oklch(0.48_0.12_192)] transition-colors"
+              >
+                <Icon className="h-4 w-4 flex-shrink-0" />
+                {label}
+              </Link>
+            ))}
+            {user?.role === "admin" && (
+              <Link
+                href="/admin"
+                onClick={() => setOpen(false)}
+                className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-[oklch(0.97_0.02_192)] hover:text-[oklch(0.48_0.12_192)] transition-colors"
+              >
+                <Shield className="h-4 w-4 flex-shrink-0" />
+                Admin Dashboard
+              </Link>
+            )}
+          </div>
+          {/* Sign out */}
+          <div className="border-t border-gray-100 py-1">
+            <button
+              onClick={() => { setOpen(false); logout(); }}
+              className="flex items-center gap-3 w-full px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition-colors"
+            >
+              <LogOut className="h-4 w-4 flex-shrink-0" />
+              Sign Out
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function Header() {
   const [activePanel, setActivePanel] = useState<MegaPanel>(null);
@@ -192,38 +281,7 @@ export default function Header() {
             {/* Account / Auth buttons */}
               {isAuthenticated ? (
                 <div className="hidden lg:flex items-center gap-1">
-                  <Link
-                    href="/account"
-                    className="flex items-center gap-1.5 text-sm font-medium px-3 py-2 rounded-lg text-gray-700 hover:text-[oklch(0.48_0.12_192)] hover:bg-[oklch(0.96_0.02_192)] transition-all duration-150"
-                    title="My Account"
-                  >
-                    <Users className="h-4 w-4" />
-                    Account
-                  </Link>
-                  <Link
-                    href="/my-listing"
-                    className="flex items-center gap-1.5 text-sm font-medium px-3 py-2 rounded-lg text-gray-700 hover:text-[oklch(0.48_0.12_192)] hover:bg-[oklch(0.96_0.02_192)] transition-all duration-150"
-                    title="My Listing"
-                  >
-                    <Shield className="h-4 w-4" />
-                    My Listing
-                  </Link>
-                  {user?.role === "admin" && (
-                    <Link
-                      href="/admin"
-                      className="flex items-center gap-1.5 text-sm font-medium px-3 py-2 rounded-lg text-gray-700 hover:text-[oklch(0.48_0.12_192)] hover:bg-[oklch(0.96_0.02_192)] transition-all duration-150"
-                      title="Admin Dashboard"
-                    >
-                      <Shield className="h-4 w-4" />
-                      Admin
-                    </Link>
-                  )}
-                  <button
-                    onClick={() => logout()}
-                    className="text-sm font-medium px-3 py-2 rounded-lg text-gray-500 hover:text-red-600 hover:bg-red-50 transition-all duration-150"
-                  >
-                    Sign Out
-                  </button>
+                  <UserAvatarMenu user={user} logout={logout} />
                 </div>
               ) : (
                 <div className="hidden lg:flex items-center gap-1">
@@ -788,6 +846,3 @@ export default function Header() {
     </>
   );
 }
-              <Link href="/es" className="flex items-center gap-1 hover:text-orange-200 transition-colors font-semibold">
-                🇪🇸 <span>Español</span>
-              </Link>
