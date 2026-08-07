@@ -565,15 +565,15 @@
 - [x] Create Separation Anxiety condition detail page at /conditions/separation-anxiety
 - [x] Add PTSD and Separation Anxiety to conditions data (conditionsList.ts or equivalent)
 - [x] Rebuild Veterans page with comprehensive sections:
-  - [ ] Suicide prevention section with Veterans Crisis Line (988 Press 1), chat, text, international lines
-  - [ ] Top 50 veteran crisis issues accordion
-  - [ ] Mental health resources (PTSD, depression, TBI, MST, substance abuse)
-  - [ ] Homeless solutions (HUD-VASH, SSVF, GPD, Stand Down events, emergency shelters)
-  - [ ] Transportation resources (DAV Transport, VA travel pay, Uber Health, Lyft, local programs)
-  - [ ] Benefits & compensation (VA disability, education, healthcare enrollment)
-  - [ ] Legal aid resources (VSOs, legal clinics, discharge upgrades)
-  - [ ] Caregiver & family support
-  - [ ] Organizations directory (USA, Canada, UK, Australia)
+  - [x] Suicide prevention section with Veterans Crisis Line (988 Press 1), chat, text, international lines
+  - [x] Top 50 veteran crisis issues accordion
+  - [x] Mental health resources (PTSD, depression, TBI, MST, substance abuse)
+  - [x] Homeless solutions (HUD-VASH, SSVF, GPD, Stand Down events, emergency shelters)
+  - [x] Transportation resources (DAV Transport, VA travel pay, Uber Health, Lyft, local programs)
+  - [x] Benefits & compensation (VA disability, education, healthcare enrollment)
+  - [x] Legal aid resources (VSOs, legal clinics, discharge upgrades)
+  - [x] Caregiver & family support
+  - [x] Organizations directory (USA, Canada, UK, Australia)
 - [x] Link PTSD and Separation Anxiety condition pages from Veterans page
 - [x] Add Veterans page link to Header navigation
 
@@ -957,7 +957,7 @@
 - [x] Reviews moderation tab in Admin Dashboard
 
 ## Sprint: Report Button + Pagination + Trending Filters (Aug 2026)
-- [ ] Report button on community questions and reviews
-- [ ] Pagination on Admin Community Q&A moderation tab
-- [ ] Pagination on Admin Reviews moderation tab
-- [ ] Category filters on homepage trending searches section
+- [x] Report button on community questions and reviews
+- [x] Pagination on Admin Community Q&A moderation tab
+- [x] Pagination on Admin Reviews moderation tab
+- [x] Category filters on homepage trending searches section
