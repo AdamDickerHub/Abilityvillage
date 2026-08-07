@@ -855,3 +855,9 @@
 - [x] Build Condition News Feed — aggregated news per condition page
 - [x] Comprehensive feature audit — test all Tier 1/2/3 features
 - [x] Reorganize homepage and header navigation to represent all features clearly
+
+## Sprint: Launch Prep (Aug 2026)
+- [x] Add Print/PDF button to hub sub-pages (HubLayout)
+- [x] Add Last Reviewed date to condition pages
+- [x] Add Google Search Console sitemap meta tag
+- [x] Full site audit — verify all pages load and features work

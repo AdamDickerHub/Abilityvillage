@@ -7,7 +7,7 @@ import React, { useState } from "react";
 import { Link, useLocation } from "wouter";
 import Header from "./Header";
 import Footer from "./Footer";
-import { ChevronRight, ChevronDown, Menu, X } from "lucide-react";
+import { ChevronRight, ChevronDown, Menu, X, Printer } from "lucide-react";
 
 export interface HubNavItem {
   label: string;
@@ -141,6 +141,15 @@ export default function HubLayout({
 
             {/* Main content */}
             <div className="flex-1 min-w-0">
+              {/* Print button */}
+              <div className="flex justify-end mb-4 print:hidden">
+                <button
+                  onClick={() => window.print()}
+                  className="flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg border border-gray-200 text-gray-500 hover:bg-gray-50 hover:text-gray-700 transition-colors"
+                >
+                  <Printer className="h-3.5 w-3.5" /> Print / Save as PDF
+                </button>
+              </div>
               {children}
             </div>
           </div>
