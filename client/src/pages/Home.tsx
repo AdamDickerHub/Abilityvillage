@@ -153,12 +153,26 @@ const regions = [
 
 const recentlyAdded = {
   conditions: [
-    { name: "Muscular Dystrophy", slug: "muscular-dystrophy", desc: "Progressive muscle weakness — VA benefits, gene therapy, and school rights.", date: "Aug 2026", color: "oklch(0.55 0.15 260)" },
+    { name: "Muscular Dystrophy", slug: "muscular-dystrophy", desc: "Progressive muscle weakness — gene therapy, VA benefits, and school rights.", date: "Aug 2026", color: "oklch(0.55 0.15 260)" },
     { name: "Spina Bifida", slug: "spina-bifida", desc: "Neural tube defect — financial benefits, school accommodations, and therapy guide.", date: "Aug 2026", color: "oklch(0.48 0.12 192)" },
     { name: "Bipolar Disorder", slug: "bipolar-disorder", desc: "Mood disorder — SSDI eligibility, therapy options, and school rights.", date: "Aug 2026", color: "oklch(0.60 0.15 30)" },
     { name: "Multiple Sclerosis", slug: "multiple-sclerosis", desc: "Neurological condition — DMT guide, financial assistance, and workplace rights.", date: "Aug 2026", color: "oklch(0.55 0.15 140)" },
-    { name: "Rett Syndrome", slug: "rett-syndrome", desc: "Rare genetic disorder — new FDA-approved treatment, AAC, and school rights.", date: "Aug 2026", color: "oklch(0.65 0.15 10)" },
+    { name: "Rett Syndrome", slug: "rett-syndrome", desc: "Rare genetic disorder — FDA-approved treatment (2023), AAC, and school rights.", date: "Aug 2026", color: "oklch(0.65 0.15 10)" },
     { name: "Selective Mutism", slug: "selective-mutism", desc: "Anxiety disorder — CBT treatment guide, school accommodations, and resources.", date: "Aug 2026", color: "oklch(0.72 0.15 55)" },
+    { name: "Fragile X Syndrome", slug: "fragile-x-syndrome", desc: "Most common inherited intellectual disability — ABA, speech therapy, and SSI guide.", date: "Aug 2026", color: "oklch(0.48 0.12 192)" },
+    { name: "Angelman Syndrome", slug: "angelman-syndrome", desc: "Rare genetic disorder — AAC communication, seizure management, and school rights.", date: "Aug 2026", color: "oklch(0.55 0.15 260)" },
+    { name: "Williams Syndrome", slug: "williams-syndrome", desc: "Genetic condition — cardiac monitoring, anxiety treatment, and supported employment.", date: "Aug 2026", color: "oklch(0.60 0.15 30)" },
+    { name: "Prader-Willi Syndrome", slug: "prader-willi-syndrome", desc: "Complex genetic disorder — food management, growth hormone therapy, and housing.", date: "Aug 2026", color: "oklch(0.55 0.15 140)" },
+    { name: "Schizophrenia", slug: "schizophrenia", desc: "Psychotic disorder — antipsychotic guide, CSC programs, and employment support.", date: "Aug 2026", color: "oklch(0.65 0.15 10)" },
+    { name: "Dyspraxia / DCD", slug: "dyspraxia", desc: "Motor coordination disorder — OT guide, school accommodations, and assistive tech.", date: "Aug 2026", color: "oklch(0.72 0.15 55)" },
+    { name: "Dyscalculia", slug: "dyscalculia", desc: "Math learning disability — 504 accommodations, specialized instruction, and tools.", date: "Aug 2026", color: "oklch(0.48 0.12 192)" },
+    { name: "Dysgraphia", slug: "dysgraphia", desc: "Written expression disability — OT, keyboarding, and school rights guide.", date: "Aug 2026", color: "oklch(0.55 0.15 260)" },
+    { name: "Auditory Processing Disorder", slug: "auditory-processing-disorder", desc: "Hearing processing difficulty — FM systems, auditory training, and classroom accommodations.", date: "Aug 2026", color: "oklch(0.60 0.15 30)" },
+    { name: "Spinal Muscular Atrophy", slug: "spinal-muscular-atrophy", desc: "Neuromuscular disease — gene therapy, respiratory care, and SSI guide.", date: "Aug 2026", color: "oklch(0.55 0.15 140)" },
+    { name: "Hydrocephalus", slug: "hydrocephalus", desc: "CSF accumulation — shunt management, learning support, and school rights.", date: "Aug 2026", color: "oklch(0.65 0.15 10)" },
+    { name: "Deafblindness", slug: "deafblindness", desc: "Combined vision and hearing loss — intervener services, O&M training, and HKNC resources.", date: "Aug 2026", color: "oklch(0.72 0.15 55)" },
+    { name: "Learning Disabilities", slug: "learning-disabilities", desc: "Specific learning differences — specialized instruction, AT tools, and vocational rehab.", date: "Aug 2026", color: "oklch(0.48 0.12 192)" },
+    { name: "Nonverbal Learning Disability", slug: "nonverbal-learning-disability", desc: "Visual-spatial processing disorder — social skills training, OT, and workplace accommodations.", date: "Aug 2026", color: "oklch(0.55 0.15 260)" },
   ],
   hubs: [
     { name: "Funding & Grants Hub", href: "/funding", desc: "SSI, SSDI, Medicaid waivers, ABLE accounts, and state-by-state funding guides.", icon: "💰", color: "oklch(0.55 0.15 140)" },
@@ -230,8 +244,9 @@ function RecentlyAddedSection() {
 
         {/* Conditions tab */}
         {activeTab === "conditions" && (
+          <div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {recentlyAdded.conditions.map(item => (
+            {visibleConditions.map(item => (
               <Link
                 key={item.slug}
                 href={`/conditions/${item.slug}`}
@@ -255,6 +270,23 @@ function RecentlyAddedSection() {
                 </div>
               </Link>
             ))}
+          </div>
+          {/* Show More / Show Less toggle */}
+          {recentlyAdded.conditions.length > INITIAL_CONDITION_COUNT && (
+            <div className="mt-4 text-center">
+              <button
+                onClick={() => setShowAllConditions(v => !v)}
+                className="inline-flex items-center gap-2 text-sm font-semibold px-5 py-2.5 rounded-xl border transition-all duration-150 hover:shadow-sm"
+                style={{ borderColor: "oklch(0.48 0.12 192 / 0.3)", color: "oklch(0.48 0.12 192)" }}
+              >
+                {showAllConditions ? (
+                  <>Show less <ChevronRight className="h-4 w-4 rotate-[-90deg]" /></>
+                ) : (
+                  <>Show {recentlyAdded.conditions.length - INITIAL_CONDITION_COUNT} more conditions <ChevronRight className="h-4 w-4 rotate-90" /></>
+                )}
+              </button>
+            </div>
+          )}
           </div>
         )}
 
@@ -968,3 +1000,8 @@ export default function Home() {
     </div>
   );
 }
+  const [showAllConditions, setShowAllConditions] = useState(false);
+  const INITIAL_CONDITION_COUNT = 6;
+  const visibleConditions = showAllConditions
+    ? recentlyAdded.conditions
+    : recentlyAdded.conditions.slice(0, INITIAL_CONDITION_COUNT);

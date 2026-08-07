@@ -799,3 +799,8 @@
 - [x] Update homepage condition count stat to accurate number
 ## Sprint: Recently Added Section (Aug 2026)
 - [x] Add Recently Added section to Home.tsx with tabs for Conditions, Hubs, and Resources
+
+## Sprint: Sitemap, Recently Added Improvements (Aug 2026)
+- [x] Add /sitemap.xml server route listing all conditions, hub pages, and key routes
+- [x] Add Last Updated dates to Recently Added cards
+- [x] Expand Recently Added conditions list to all 20 newly enriched conditions with Show More toggle
