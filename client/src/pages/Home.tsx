@@ -976,7 +976,7 @@ export default function Home() {
   return (
     <div className="min-h-screen flex flex-col">
       <SEO
-        description="Find verified disability professionals, organizations, and resources across 100+ countries. Covering 120+ conditions including autism, ADHD, Down syndrome, cerebral palsy, and more."
+        description="Trusted disability support for families, caregivers & veterans. Find professionals, resource packs, and guides for 120+ conditions across 100+ countries."
         url="/"
         keywords="disability support, special needs resources, autism, ADHD, cerebral palsy, disability professionals directory"
       />

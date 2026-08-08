@@ -9,7 +9,7 @@ interface SEOProps {
   keywords?: string;
 }
 
-const DEFAULT_TITLE = "Ability Village — Your Trusted Source for Disability & Special Needs Support";
+const DEFAULT_TITLE = "Ability Village | Disability & Special Needs Support";
 const DEFAULT_DESC = "Find verified professionals, organizations, and resources for disability and special needs support across 100+ countries. Covering 120+ conditions worldwide.";
 const DEFAULT_IMAGE = "https://abilityvillage.com/manus-storage/hero-main_4305d6b6.jpg";
 const SITE_URL = "https://abilityvillage.com";
