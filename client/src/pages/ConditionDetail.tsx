@@ -235,29 +235,31 @@ export default function ConditionDetailPage() {
       {/* Sticky Tab Bar */}
       <div className={`sticky top-0 z-30 transition-all duration-200 ${scrolled ? "shadow-md" : ""}`} style={{ backgroundColor: "white", borderBottom: "1px solid oklch(0.92 0.004 286)" }}>
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-1 overflow-x-auto scrollbar-hide py-1">
+          {/* Tabs row — scrollable, no icons to save space */}
+          <div className="flex items-center overflow-x-auto scrollbar-hide">
             {tabs.map(tab => (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-2 px-4 py-3 text-sm font-semibold whitespace-nowrap transition-all border-b-2 ${
+                className={`px-3 py-3 text-sm font-semibold whitespace-nowrap transition-all border-b-2 flex-shrink-0 ${
                   activeTab === tab.id
                     ? "border-current"
                     : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-200"
                 }`}
                 style={activeTab === tab.id ? { color: colors.badge, borderColor: colors.badge } : {}}
               >
-                {tab.icon}
                 {tab.label}
               </button>
             ))}
-            <div className="flex-1" />
-            <Link href="/directory" className="hidden sm:flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold text-white ml-2 my-1 transition-all hover:opacity-90" style={{ backgroundColor: colors.badge }}>
-              <Users className="h-3.5 w-3.5" />
+          </div>
+          {/* Action buttons row — compact, always visible */}
+          <div className="flex items-center gap-2 py-1.5 border-t border-gray-100">
+            <Link href="/directory" className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold text-white transition-all hover:opacity-90 whitespace-nowrap" style={{ backgroundColor: colors.badge }}>
+              <Users className="h-3 w-3" />
               Find Support
             </Link>
             <ShareButton condition={condition} />
-            <Link href={`/conditions/${condition.slug}/resource-pack`} className="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium border border-gray-200 text-gray-600 hover:bg-gray-50 transition-colors ml-1 my-1 whitespace-nowrap">
+            <Link href={`/conditions/${condition.slug}/resource-pack`} className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium border border-gray-200 text-gray-600 hover:bg-gray-50 transition-colors whitespace-nowrap">
               📄 Resource Pack
             </Link>
           </div>
