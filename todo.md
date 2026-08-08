@@ -998,3 +998,9 @@
 - [x] Weekly Newsletter email template in Admin Dashboard — HTML email with condition spotlight, FAQ, and book recommendation
 - [x] Admin Newsletter tab: "Weekly Email Preview" button opens modal with live iframe preview and Copy HTML button
 - [x] Sitemap ping to Google and Bing on every production deployment (fires 5s after server start)
+
+## Sprint: Awareness Calendar + Print CSS (Aug 2026)
+- [x] Disability Awareness Days calendar section on homepage — shows current month + next 2 months with awareness days
+- [x] 12 months of disability awareness days/months with emoji, color, and links to relevant condition/hub pages
+- [x] Comprehensive print CSS added to index.css for all Resource Pack pages
+- [x] Print CSS: hides header/footer, sets A4 margins, forces color printing, avoids page breaks inside cards

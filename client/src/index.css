@@ -231,3 +231,41 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .animate-org-scroll { animation: none; }
 }
+
+/* ── Print styles for Resource Pack pages ─────────────────────────────────── */
+@media print {
+  /* Hide navigation, footer, and interactive elements */
+  header, nav, footer { display: none !important; }
+
+  /* Reset page background and ensure readable text */
+  body, main {
+    background: white !important;
+    color: black !important;
+    font-size: 11pt;
+  }
+
+  /* Remove top padding added for fixed header */
+  main { padding-top: 0 !important; }
+
+  /* Page setup — A4, 1.5cm margins */
+  @page { margin: 1.5cm 1.8cm; size: A4 portrait; }
+
+  /* Show href for external links */
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 8pt;
+    color: #555;
+  }
+  /* Don't show URL for internal / button links */
+  a[href^="/"]::after, button::after { content: none !important; }
+
+  /* Avoid page breaks inside cards */
+  .rounded-2xl, .rounded-xl { break-inside: avoid; page-break-inside: avoid; }
+
+  /* Force color printing for badges and backgrounds */
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  /* Compact padding in print */
+  .py-10 { padding-top: 1rem !important; padding-bottom: 1rem !important; }
+  .py-12 { padding-top: 1.5rem !important; padding-bottom: 1.5rem !important; }
+}

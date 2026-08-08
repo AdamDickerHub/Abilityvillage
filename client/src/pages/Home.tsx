@@ -29,6 +29,134 @@ import { AdSenseBetweenSections } from "@/components/AdSenseUnit";
 import { conditions as allConditions, CATEGORY_LABELS } from "@/data/conditions";
 import { getConditionHub } from "@/data/conditionsExtended";
 
+// ─── DISABILITY AWARENESS DAYS ────────────────────────────────────────────────
+const AWARENESS_MONTHS = [
+  { month: 1,  name: "January",   days: [
+    { date: "Jan 4",    name: "World Braille Day",              color: "oklch(0.55 0.18 260)", emoji: "👁", href: "/conditions/visual-impairment" },
+    { date: "Jan 20",   name: "Martin Luther King Jr. Day",     color: "oklch(0.48 0.12 192)", emoji: "✊", href: "/self-advocates" },
+  ]},
+  { month: 2,  name: "February",  days: [
+    { date: "Feb 28",   name: "Rare Disease Day",               color: "oklch(0.55 0.18 25)",  emoji: "🧬", href: "/conditions" },
+  ]},
+  { month: 3,  name: "March",     days: [
+    { date: "Mar 21",   name: "World Down Syndrome Day",        color: "oklch(0.60 0.16 55)",  emoji: "🌈", href: "/conditions/down-syndrome" },
+    { date: "Mar 26",   name: "Purple Day (Epilepsy)",          color: "oklch(0.52 0.16 310)", emoji: "💜", href: "/conditions/epilepsy" },
+  ]},
+  { month: 4,  name: "April",     days: [
+    { date: "Apr (month)", name: "Autism Acceptance Month",     color: "oklch(0.48 0.12 192)", emoji: "🌱", href: "/conditions/autism-spectrum-disorder" },
+    { date: "Apr 2",    name: "World Autism Awareness Day",     color: "oklch(0.48 0.12 192)", emoji: "🧩", href: "/conditions/autism-spectrum-disorder" },
+    { date: "Apr (month)", name: "Stress Awareness Month",      color: "oklch(0.52 0.16 310)", emoji: "💙", href: "/conditions/anxiety-disorders" },
+  ]},
+  { month: 5,  name: "May",       days: [
+    { date: "May (month)", name: "Mental Health Awareness Month", color: "oklch(0.52 0.16 310)", emoji: "💚", href: "/conditions/depression" },
+    { date: "May (month)", name: "Better Hearing & Speech Month", color: "oklch(0.50 0.14 140)", emoji: "👂", href: "/conditions/hearing-loss" },
+    { date: "May 5",    name: "World Hand Hygiene Day",         color: "oklch(0.48 0.12 192)", emoji: "🤲", href: "/caregivers" },
+    { date: "May 15",   name: "Global Accessibility Awareness Day", color: "oklch(0.60 0.16 55)", emoji: "♿", href: "/self-advocates" },
+  ]},
+  { month: 6,  name: "June",      days: [
+    { date: "Jun (month)", name: "PTSD Awareness Month",        color: "oklch(0.52 0.16 310)", emoji: "💙", href: "/conditions/ptsd" },
+    { date: "Jun (month)", name: "Alzheimer's & Brain Awareness Month", color: "oklch(0.55 0.18 260)", emoji: "🧠", href: "/conditions/dementia" },
+    { date: "Jun 2",    name: "World Eating Disorders Day",     color: "oklch(0.52 0.16 310)", emoji: "🌸", href: "/conditions/eating-disorders" },
+  ]},
+  { month: 7,  name: "July",      days: [
+    { date: "Jul 26",   name: "Americans with Disabilities Act Anniversary", color: "oklch(0.48 0.12 192)", emoji: "⚖️", href: "/advocates" },
+  ]},
+  { month: 8,  name: "August",    days: [
+    { date: "Aug (month)", name: "Spinal Muscular Atrophy Awareness Month", color: "oklch(0.50 0.14 140)", emoji: "💪", href: "/conditions/spinal-muscular-atrophy" },
+    { date: "Aug 19",   name: "World Humanitarian Day",         color: "oklch(0.48 0.12 192)", emoji: "🌍", href: "/volunteers" },
+  ]},
+  { month: 9,  name: "September", days: [
+    { date: "Sep (month)", name: "Childhood Cancer Awareness Month", color: "oklch(0.60 0.16 55)", emoji: "🎗️", href: "/conditions" },
+    { date: "Sep (month)", name: "Suicide Prevention Awareness Month", color: "oklch(0.52 0.16 310)", emoji: "💛", href: "/veterans/crisis" },
+    { date: "Sep 10",   name: "World Suicide Prevention Day",   color: "oklch(0.52 0.16 310)", emoji: "🌈", href: "/veterans/crisis" },
+    { date: "Sep 21",   name: "World Alzheimer's Day",          color: "oklch(0.55 0.18 260)", emoji: "🧠", href: "/conditions/dementia" },
+  ]},
+  { month: 10, name: "October",   days: [
+    { date: "Oct (month)", name: "ADHD Awareness Month",        color: "oklch(0.48 0.12 192)", emoji: "⚡", href: "/conditions/adhd" },
+    { date: "Oct (month)", name: "Down Syndrome Awareness Month", color: "oklch(0.60 0.16 55)", emoji: "🌈", href: "/conditions/down-syndrome" },
+    { date: "Oct (month)", name: "Dyslexia Awareness Month",    color: "oklch(0.55 0.16 80)",  emoji: "📚", href: "/conditions/dyslexia" },
+    { date: "Oct 2",    name: "World Cerebral Palsy Day",       color: "oklch(0.50 0.14 140)", emoji: "💚", href: "/conditions/cerebral-palsy" },
+    { date: "Oct 10",   name: "World Mental Health Day",        color: "oklch(0.52 0.16 310)", emoji: "💙", href: "/conditions/depression" },
+  ]},
+  { month: 11, name: "November",  days: [
+    { date: "Nov (month)", name: "Epilepsy Awareness Month",    color: "oklch(0.52 0.16 310)", emoji: "💜", href: "/conditions/epilepsy" },
+    { date: "Nov (month)", name: "Caregiver Appreciation Month", color: "oklch(0.48 0.12 192)", emoji: "🤝", href: "/caregivers" },
+    { date: "Nov 19",   name: "International Day of People with Disabilities (preview)", color: "oklch(0.48 0.12 192)", emoji: "♿", href: "/self-advocates" },
+  ]},
+  { month: 12, name: "December",  days: [
+    { date: "Dec 3",    name: "International Day of Persons with Disabilities", color: "oklch(0.48 0.12 192)", emoji: "♿", href: "/self-advocates" },
+    { date: "Dec (month)", name: "Inclusive Education Month",   color: "oklch(0.55 0.16 80)",  emoji: "🎓", href: "/education" },
+  ]},
+];
+
+function DisabilityAwarenessDaysSection() {
+  const now = new Date();
+  const currentMonth = now.getMonth() + 1; // 1-12
+  // Show current month + next 2 months (wrap around)
+  const monthsToShow = [0, 1, 2].map(offset => {
+    const idx = ((currentMonth - 1 + offset) % 12);
+    return AWARENESS_MONTHS[idx];
+  });
+
+  return (
+    <section className="py-16 border-t border-gray-100" style={{ backgroundColor: "oklch(0.98 0.02 80)" }}>
+      <div className="container">
+        <div className="flex items-center gap-3 mb-8">
+          <div className="h-1 w-12 rounded-full" style={{ backgroundColor: "oklch(0.72 0.15 55)" }} />
+          <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: "oklch(0.72 0.15 55)" }}>
+            Disability Awareness Calendar
+          </span>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {monthsToShow.map((monthData, idx) => (
+            <div
+              key={monthData.month}
+              className="rounded-2xl border bg-white p-6"
+              style={{ borderColor: idx === 0 ? "oklch(0.85 0.06 192)" : "oklch(0.92 0.01 240)", boxShadow: idx === 0 ? "0 0 0 2px oklch(0.48 0.12 192 / 0.12)" : undefined }}
+            >
+              <div className="flex items-center gap-2 mb-4">
+                <h3 className="font-bold text-gray-900 text-base" style={{ fontFamily: "'Playfair Display', serif" }}>
+                  {monthData.name}
+                </h3>
+                {idx === 0 && (
+                  <span className="text-xs font-semibold px-2 py-0.5 rounded-full text-white" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
+                    This Month
+                  </span>
+                )}
+              </div>
+              <div className="space-y-2.5">
+                {monthData.days.map((day, i) => (
+                  <Link
+                    key={i}
+                    href={day.href}
+                    className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-gray-50 transition-colors group"
+                  >
+                    <span className="text-lg flex-shrink-0 mt-0.5">{day.emoji}</span>
+                    <div className="flex-1 min-w-0">
+                      <div className="text-xs font-semibold mb-0.5" style={{ color: day.color }}>{day.date}</div>
+                      <div className="text-sm font-medium text-gray-800 group-hover:text-gray-600 leading-snug">{day.name}</div>
+                    </div>
+                    <ChevronRight className="h-3.5 w-3.5 text-gray-300 group-hover:text-gray-500 flex-shrink-0 mt-1" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="mt-6 text-center">
+          <Link
+            href="/conditions"
+            className="inline-flex items-center gap-2 text-sm font-semibold"
+            style={{ color: "oklch(0.48 0.12 192)" }}
+          >
+            Browse all 120+ conditions <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 // ─── CONDITION OF THE WEEK ────────────────────────────────────────────────────
 const COTW_COLORS: Record<string, { bg: string; badge: string; icon: string }> = {
   "neurological":  { bg: "oklch(0.97 0.02 260)", badge: "oklch(0.55 0.18 260)", icon: "🧠" },
@@ -1851,6 +1979,8 @@ export default function Home() {
         <RecentlyAddedSection />
         {/* -- CONDITION OF THE WEEK -- */}
         <ConditionOfTheWeekSection />
+        {/* -- DISABILITY AWARENESS DAYS -- */}
+        <DisabilityAwarenessDaysSection />
 
         {/* -- JOIN CTA -- */}
         <section className="py-20 bg-white">
