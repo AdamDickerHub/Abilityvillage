@@ -4,7 +4,7 @@
    related professionals panel, full SEO (OG + JSON-LD), breadcrumbs, A–Z nav
 */
 import { useEffect, useState, useMemo, useRef } from "react";
-import { Link, useParams } from "wouter";
+import { Link, useParams, useLocation } from "wouter";
 import {
   AlertCircle, BookOpen, Heart, Users, ExternalLink,
   ChevronRight, Brain, Stethoscope, Shield, Globe,
@@ -18,7 +18,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { trpc } from "@/lib/trpc";
 import SponsorPlacement from "@/components/SponsorPlacement";
-import { DollarSign, GraduationCap, Wrench, HelpCircle, Sun, Baby, Newspaper } from "lucide-react";
+import { DollarSign, GraduationCap, Wrench, HelpCircle, Sun, Baby, Newspaper, ChevronUp } from "lucide-react";
 
 // Category color palette
 const CATEGORY_COLORS: Record<Condition["category"], { bg: string; text: string; border: string; badge: string; icon: string }> = {
@@ -86,9 +86,14 @@ export default function ConditionDetailPage() {
   const hub = getConditionHub(slug);
   const [scrolled, setScrolled] = useState(false);
   const contentRef = useRef<HTMLDivElement>(null);
+  const tabBarRef = useRef<HTMLDivElement>(null);
+  const [showBackToTop, setShowBackToTop] = useState(false);
+  const [, setLocation] = useLocation();
 
   const handleTabClick = (tabId: Tab) => {
     setActiveTab(tabId);
+    // Update URL hash for shareability/bookmarking
+    window.history.replaceState(null, "", `#${tabId}`);
     // Smooth scroll to content area, offset for sticky tab bar (~90px)
     setTimeout(() => {
       if (contentRef.current) {
@@ -97,6 +102,22 @@ export default function ConditionDetailPage() {
       }
     }, 10);
   };
+
+  // Restore tab from URL hash on mount
+  useEffect(() => {
+    const hash = window.location.hash.replace("#", "") as Tab;
+    const validTabs: Tab[] = ["overview","symptoms","diagnosis","treatment","financial","school","therapy","faq","daily-living","books","news"];
+    if (hash && validTabs.includes(hash)) setActiveTab(hash);
+  }, [slug]);
+
+  // Show back-to-top when scrolled past 400px
+  useEffect(() => {
+    const onScroll = () => setShowBackToTop(window.scrollY > 400);
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
   // Fetch claim-verified listing IDs so the badge appears on approved-claim listings
   const { data: claimVerifiedIds } = trpc.profile.getVerifiedListingIds.useQuery();
@@ -248,11 +269,14 @@ export default function ConditionDetailPage() {
       <div className={`sticky top-0 z-30 transition-all duration-200 ${scrolled ? "shadow-md" : ""}`} style={{ backgroundColor: "white", borderBottom: "1px solid oklch(0.92 0.004 286)" }}>
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Tabs row — scrollable, no icons to save space */}
-          <div className="flex items-center overflow-x-auto scrollbar-hide">
+          <div ref={tabBarRef} className="flex items-center overflow-x-auto scrollbar-hide" role="tablist" onKeyDown={(e) => { const allTabs = tabs.map(t => t.id); const idx = allTabs.indexOf(activeTab); if (e.key === "ArrowRight") { e.preventDefault(); handleTabClick(allTabs[(idx + 1) % allTabs.length]); } else if (e.key === "ArrowLeft") { e.preventDefault(); handleTabClick(allTabs[(idx - 1 + allTabs.length) % allTabs.length]); } }}>
             {tabs.map(tab => (
               <button
                 key={tab.id}
                 onClick={() => handleTabClick(tab.id)}
+                role="tab"
+                aria-selected={activeTab === tab.id}
+                tabIndex={activeTab === tab.id ? 0 : -1}
                 className={`px-3 py-3 text-sm font-semibold whitespace-nowrap transition-all border-b-2 flex-shrink-0 ${
                   activeTab === tab.id
                     ? "border-current"
