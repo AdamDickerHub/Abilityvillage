@@ -20,7 +20,12 @@ const HUB_BG = "oklch(0.97 0.02 260)";
 export default function VeteransLegal() {
   return (
     <>
-    <SEO title="Veteran Legal Resources — Veterans Hub" description="Legal resources for veterans — VA appeals, discharge upgrades, and free legal aid." url="/veterans/legal" />
+    <SEO title="Veteran Legal Resources — Veterans Hub" description="Legal resources for veterans — VA appeals, discharge upgrades, and free legal aid." url="/veterans/legal" 
+        breadcrumbs={[
+          { name: "Veterans Hub", url: "https://abilityvillage.com/veterans" },
+          { name: "Veteran Legal Resources", url: "https://abilityvillage.com/veterans/legal" },
+        ]}
+      />
 <HubLayout hubTitle="Veteran Legal Rights & Resources" hubTagline="VA appeals, discharge upgrades, benefits denials, employment rights, and free legal assistance for veterans" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Scale} navItems={VETERANS_NAV} rootLabel="Veterans Hub" rootHref="/veterans">
 
       <div className="prose prose-gray max-w-none mb-10">

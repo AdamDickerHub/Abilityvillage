@@ -19,7 +19,12 @@ const HUB_BG = "oklch(0.98 0.02 10)";
 export default function FundingWaivers() {
   return (
     <>
-    <SEO title="Medicaid Waivers — Funding Hub" description="Guide to Medicaid HCBS waivers — eligibility, services covered, waitlists, and how to apply." url="/funding/waivers" />
+    <SEO title="Medicaid Waivers — Funding Hub" description="Guide to Medicaid HCBS waivers — eligibility, services covered, waitlists, and how to apply." url="/funding/waivers" 
+        breadcrumbs={[
+          { name: "Funding & Grants Hub", url: "https://abilityvillage.com/funding" },
+          { name: "Medicaid Waivers", url: "https://abilityvillage.com/funding/waivers" },
+        ]}
+      />
 <HubLayout hubTitle="Medicaid HCBS Waivers" hubTagline="Home and Community-Based Services waivers — what they fund, how to apply, and how to navigate waitlists" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Building2} navItems={FUNDING_NAV} rootLabel="Funding Hub" rootHref="/funding">
 
       <section className="mb-10">

@@ -19,7 +19,12 @@ const HUB_BG = "oklch(0.97 0.02 140)";
 export default function ParentsEmotional() {
   return (
     <>
-    <SEO title="Emotional Support for Parents — Parents Hub" description="Emotional support and mental health resources for parents of children with disabilities." url="/parents/emotional" />
+    <SEO title="Emotional Support for Parents — Parents Hub" description="Emotional support and mental health resources for parents of children with disabilities." url="/parents/emotional" 
+        breadcrumbs={[
+          { name: "Parents Hub", url: "https://abilityvillage.com/parents" },
+          { name: "Emotional Support for Parents", url: "https://abilityvillage.com/parents/emotional" },
+        ]}
+      />
 <HubLayout hubTitle="Emotional Support for Parents" hubTagline="Grief, burnout, self-care, finding community, and caring for yourself while caring for your child" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Heart} navItems={PARENTS_NAV} rootLabel="Parents Hub" rootHref="/parents">
 
       <section className="mb-10">

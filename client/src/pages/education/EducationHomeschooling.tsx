@@ -18,7 +18,12 @@ const HUB_BG = "oklch(0.97 0.02 260)";
 export default function EducationHomeschooling() {
   return (
     <>
-    <SEO title="Homeschooling with a Disability" description="Guide to homeschooling a child with a disability — legal requirements, curriculum, and support resources." url="/education/homeschooling" />
+    <SEO title="Homeschooling with a Disability" description="Guide to homeschooling a child with a disability — legal requirements, curriculum, and support resources." url="/education/homeschooling" 
+        breadcrumbs={[
+          { name: "Education Hub", url: "https://abilityvillage.com/education" },
+          { name: "Homeschooling with a Disability", url: "https://abilityvillage.com/education/homeschooling" },
+        ]}
+      />
 <HubLayout hubTitle="Homeschooling Children with Disabilities" hubTagline="Legal considerations, curriculum options, therapies, socialization, and resources for homeschooling families" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Home} navItems={EDUCATION_NAV} rootLabel="Education Hub" rootHref="/education">
 
       <section className="mb-10">

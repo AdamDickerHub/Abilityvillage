@@ -86,7 +86,12 @@ export default function FundingStates() {
 
   return (
     <>
-    <SEO title="State Disability Benefits — Funding Hub" description="State-by-state disability benefits, Medicaid waivers, and DD agency resources." url="/funding/states" />
+    <SEO title="State Disability Benefits — Funding Hub" description="State-by-state disability benefits, Medicaid waivers, and DD agency resources." url="/funding/states" 
+        breadcrumbs={[
+          { name: "Funding & Grants Hub", url: "https://abilityvillage.com/funding" },
+          { name: "State Disability Benefits", url: "https://abilityvillage.com/funding/states" },
+        ]}
+      />
 <HubLayout
       hubTitle="State-by-State Disability Funding (USA)"
       hubTagline="All 50 states + DC — Medicaid waivers, DD services, grants, and VR programs"

@@ -16,7 +16,12 @@ const HUB_BG = "oklch(0.97 0.02 200)";
 export default function DentryInternational() {
   return (
     <>
-    <SEO title="International Dental Care — Dentistry Hub" description="Dental care rights and resources for people with disabilities in Canada, UK, Australia, and globally." url="/dentistry/international" />
+    <SEO title="International Dental Care — Dentistry Hub" description="Dental care rights and resources for people with disabilities in Canada, UK, Australia, and globally." url="/dentistry/international" 
+        breadcrumbs={[
+          { name: "Dentistry Hub", url: "https://abilityvillage.com/dentistry" },
+          { name: "International Dental Care", url: "https://abilityvillage.com/dentistry/international" },
+        ]}
+      />
 <HubLayout hubTitle="International Dental Care for People with Disabilities" hubTagline="Dental care rights and resources for people with disabilities in Canada, UK, Australia, and globally" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Globe} navItems={DENTISTRY_NAV} rootLabel="Dentistry Hub" rootHref="/dentistry">
 
       <section className="mb-10">

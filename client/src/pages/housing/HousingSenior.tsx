@@ -19,7 +19,12 @@ const HUB_BG = "oklch(0.97 0.02 145)";
 export default function HousingSenior() {
   return (
     <>
-    <SEO title="Senior Housing — Housing Hub" description="Housing options for seniors with disabilities — assisted living, memory care, and aging in place." url="/housing/senior" />
+    <SEO title="Senior Housing — Housing Hub" description="Housing options for seniors with disabilities — assisted living, memory care, and aging in place." url="/housing/senior" 
+        breadcrumbs={[
+          { name: "Housing Hub", url: "https://abilityvillage.com/housing" },
+          { name: "Senior Housing", url: "https://abilityvillage.com/housing/senior" },
+        ]}
+      />
 <HubLayout hubTitle="Senior Housing & Disability" hubTagline="Housing options for older adults with disabilities — aging in place, assisted living, memory care, and nursing homes" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Heart} navItems={HOUSING_NAV} rootLabel="Housing Hub" rootHref="/housing">
 
       <section className="mb-10">

@@ -19,7 +19,12 @@ const HUB_BG = "oklch(0.97 0.02 140)";
 export default function ParentsSingleParents() {
   return (
     <>
-    <SEO title="Single Parent Resources — Parents Hub" description="Resources for single parents of children with disabilities — financial support, respite care, and community." url="/parents/single-parents" />
+    <SEO title="Single Parent Resources — Parents Hub" description="Resources for single parents of children with disabilities — financial support, respite care, and community." url="/parents/single-parents" 
+        breadcrumbs={[
+          { name: "Parents Hub", url: "https://abilityvillage.com/parents" },
+          { name: "Single Parent Resources", url: "https://abilityvillage.com/parents/single-parents" },
+        ]}
+      />
 <HubLayout hubTitle="Single Parent Resources" hubTagline="Navigating disability parenting alone — benefits, support networks, respite care, and practical strategies" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Scale} navItems={PARENTS_NAV} rootLabel="Parents Hub" rootHref="/parents">
 
       <section className="mb-10">

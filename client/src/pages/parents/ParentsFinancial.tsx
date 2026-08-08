@@ -19,7 +19,12 @@ const HUB_BG = "oklch(0.97 0.02 140)";
 export default function ParentsFinancial() {
   return (
     <>
-    <SEO title="Financial Support for Parents — Parents Hub" description="Financial benefits and funding for families of children with disabilities — SSI, Medicaid waivers, ABLE accounts." url="/parents/financial" />
+    <SEO title="Financial Support for Parents — Parents Hub" description="Financial benefits and funding for families of children with disabilities — SSI, Medicaid waivers, ABLE accounts." url="/parents/financial" 
+        breadcrumbs={[
+          { name: "Parents Hub", url: "https://abilityvillage.com/parents" },
+          { name: "Financial Support for Parents", url: "https://abilityvillage.com/parents/financial" },
+        ]}
+      />
 <HubLayout hubTitle="Financial Resources for Parents" hubTagline="SSI, Medicaid waivers, ABLE accounts, tax credits, grants, and every financial benefit available to families" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={DollarSign} navItems={PARENTS_NAV} rootLabel="Parents Hub" rootHref="/parents">
 
       <section className="mb-10">

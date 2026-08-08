@@ -13,6 +13,11 @@ export default function CaregiversResourcePack() {
         title="Caregivers Resource Pack — Ability Village"
         description="A printable one-page summary of FMLA, Medicaid self-direction, respite care, caregiver tax benefits, and key contacts for family caregivers."
         url="https://abilityvillage.com/caregivers/resource-pack"
+      
+        breadcrumbs={[
+          { name: "Caregivers Hub", url: "https://abilityvillage.com/caregivers" },
+          { name: "Caregivers Resource Pack", url: "https://abilityvillage.com/caregivers/resource-pack" },
+        ]}
       />
       <Header />
       <main className="min-h-screen pt-[88px]" style={{ backgroundColor: "oklch(0.97 0.02 192)" }}>

@@ -18,7 +18,12 @@ const HUB_BG = "oklch(0.97 0.02 260)";
 export default function EducationIEP() {
   return (
     <>
-    <SEO title="IEP Guide — Education Hub" description="Complete guide to Individualized Education Programs — IDEA rights, the IEP process, and how to advocate for your child." url="/education/iep" />
+    <SEO title="IEP Guide — Education Hub" description="Complete guide to Individualized Education Programs — IDEA rights, the IEP process, and how to advocate for your child." url="/education/iep" 
+        breadcrumbs={[
+          { name: "Education Hub", url: "https://abilityvillage.com/education" },
+          { name: "IEP Guide", url: "https://abilityvillage.com/education/iep" },
+        ]}
+      />
 <HubLayout hubTitle="IEP Guide — Individualized Education Programs" hubTagline="How to request, understand, negotiate, and enforce your child's IEP under IDEA" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={ClipboardList} navItems={EDUCATION_NAV} rootLabel="Education Hub" rootHref="/education">
 
       <section className="mb-10">

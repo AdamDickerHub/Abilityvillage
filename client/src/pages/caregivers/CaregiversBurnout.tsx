@@ -19,7 +19,12 @@ const HUB_BG = "oklch(0.97 0.02 192)";
 export default function CaregiversBurnout() {
   return (
     <>
-    <SEO title="Caregiver Burnout & Self-Care" description="Recognize and prevent caregiver burnout — self-care strategies, mental health resources, and support for family caregivers." url="/caregivers/burnout" />
+    <SEO title="Caregiver Burnout & Self-Care" description="Recognize and prevent caregiver burnout — self-care strategies, mental health resources, and support for family caregivers." url="/caregivers/burnout" 
+        breadcrumbs={[
+          { name: "Caregivers Hub", url: "https://abilityvillage.com/caregivers" },
+          { name: "Caregiver Burnout & Self-Care", url: "https://abilityvillage.com/caregivers/burnout" },
+        ]}
+      />
 <HubLayout hubTitle="Caregiver Burnout & Self-Care" hubTagline="Recognizing burnout, preventing it, and rebuilding your wellbeing as a caregiver" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Brain} navItems={CAREGIVERS_NAV} rootLabel="Caregivers Hub" rootHref="/caregivers">
 
       <section className="mb-10">

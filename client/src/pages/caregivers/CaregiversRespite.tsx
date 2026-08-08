@@ -19,7 +19,12 @@ const HUB_BG = "oklch(0.97 0.02 192)";
 export default function CaregiversRespite() {
   return (
     <>
-    <SEO title="Respite Care — Caregivers Hub" description="Find respite care for caregivers — short-term relief, emergency respite, and funded respite programs." url="/caregivers/respite" />
+    <SEO title="Respite Care — Caregivers Hub" description="Find respite care for caregivers — short-term relief, emergency respite, and funded respite programs." url="/caregivers/respite" 
+        breadcrumbs={[
+          { name: "Caregivers Hub", url: "https://abilityvillage.com/caregivers" },
+          { name: "Respite Care", url: "https://abilityvillage.com/caregivers/respite" },
+        ]}
+      />
 <HubLayout hubTitle="Respite Care Guide" hubTagline="Finding, funding, and using respite care — temporary relief for caregivers" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Coffee} navItems={CAREGIVERS_NAV} rootLabel="Caregivers Hub" rootHref="/caregivers">
 
       <section className="mb-10">

@@ -19,7 +19,12 @@ const HUB_BG = "oklch(0.97 0.02 192)";
 export default function CaregiversEndOfLife() {
   return (
     <>
-    <SEO title="End of Life Care — Caregivers Hub" description="Guide for caregivers navigating end of life care for a loved one with a disability — hospice, advance directives, and grief support." url="/caregivers/end-of-life" />
+    <SEO title="End of Life Care — Caregivers Hub" description="Guide for caregivers navigating end of life care for a loved one with a disability — hospice, advance directives, and grief support." url="/caregivers/end-of-life" 
+        breadcrumbs={[
+          { name: "Caregivers Hub", url: "https://abilityvillage.com/caregivers" },
+          { name: "End of Life Care", url: "https://abilityvillage.com/caregivers/end-of-life" },
+        ]}
+      />
 <HubLayout hubTitle="End of Life Planning for Caregivers" hubTagline="Advance directives, hospice care, grief support, and planning for the end of life with dignity" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={BookOpen} navItems={CAREGIVERS_NAV} rootLabel="Caregivers Hub" rootHref="/caregivers">
 
       <section className="mb-10">

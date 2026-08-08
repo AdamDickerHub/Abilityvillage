@@ -19,7 +19,12 @@ const HUB_BG = "oklch(0.98 0.02 10)";
 export default function FundingUKEurope() {
   return (
     <>
-    <SEO title="UK & European Disability Funding" description="Disability financial support in the UK, EU, and Europe — PIP, DLA, and European programs." url="/funding/uk-europe" />
+    <SEO title="UK & European Disability Funding" description="Disability financial support in the UK, EU, and Europe — PIP, DLA, and European programs." url="/funding/uk-europe" 
+        breadcrumbs={[
+          { name: "Funding & Grants Hub", url: "https://abilityvillage.com/funding" },
+          { name: "UK & European Disability Funding", url: "https://abilityvillage.com/funding/uk-europe" },
+        ]}
+      />
 <HubLayout hubTitle="UK & European Disability Funding" hubTagline="Personal Independence Payment, DLA, Employment Support Allowance, and European disability benefits" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={BookOpen} navItems={FUNDING_NAV} rootLabel="Funding Hub" rootHref="/funding">
 
       <section className="mb-10">

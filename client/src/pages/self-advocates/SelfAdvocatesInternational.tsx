@@ -18,7 +18,12 @@ const BG = "oklch(0.97 0.02 192)";
 export default function SelfAdvocatesInternational() {
   return (
     <>
-    <SEO title="International Self-Advocacy Resources" description="Self-advocacy resources for people with disabilities in Canada, UK, Australia, and globally." url="/self-advocates/international" />
+    <SEO title="International Self-Advocacy Resources" description="Self-advocacy resources for people with disabilities in Canada, UK, Australia, and globally." url="/self-advocates/international" 
+        breadcrumbs={[
+          { name: "Self-Advocates Hub", url: "https://abilityvillage.com/self-advocates" },
+          { name: "International Self-Advocacy Resources", url: "https://abilityvillage.com/self-advocates/international" },
+        ]}
+      />
 <HubLayout hubTitle="International Disability Rights" hubTagline="Disability rights in Canada, UK, Australia, and the global framework under the CRPD" hubColor={COLOR} hubBg={BG} hubIcon={Globe} navItems={SA_NAV} rootLabel="Self-Advocates Hub" rootHref="/self-advocates">
 
       <section className="mb-10">

@@ -19,7 +19,12 @@ const HUB_BG = "oklch(0.97 0.02 140)";
 export default function ParentsSchoolRights() {
   return (
     <>
-    <SEO title="School Rights for Parents — Parents Hub" description="Your child's school rights — IDEA, IEP, 504 plans, and how to advocate for your child in school." url="/parents/school-rights" />
+    <SEO title="School Rights for Parents — Parents Hub" description="Your child's school rights — IDEA, IEP, 504 plans, and how to advocate for your child in school." url="/parents/school-rights" 
+        breadcrumbs={[
+          { name: "Parents Hub", url: "https://abilityvillage.com/parents" },
+          { name: "School Rights for Parents", url: "https://abilityvillage.com/parents/school-rights" },
+        ]}
+      />
 <HubLayout hubTitle="School Rights & IEP Guide" hubTagline="IDEA, IEP, 504 Plans, your rights as a parent, and how to advocate for your child at school" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={BookOpen} navItems={PARENTS_NAV} rootLabel="Parents Hub" rootHref="/parents">
 
       <div className="prose prose-gray max-w-none mb-10">

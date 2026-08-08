@@ -15,6 +15,11 @@ export default function FosterCareResourcePack() {
         title="Foster Care Resource Pack — Ability Village"
         description="A printable one-page summary of key foster care resources: stipend ranges, Medicaid, legal rights, key contacts, and support programs."
         url="https://abilityvillage.com/foster-care/resource-pack"
+      
+        breadcrumbs={[
+          { name: "Foster Care Hub", url: "https://abilityvillage.com/foster-care" },
+          { name: "Foster Care Resource Pack", url: "https://abilityvillage.com/foster-care/resource-pack" },
+        ]}
       />
       <Header />
       <main className="min-h-screen pt-[88px]" style={{ backgroundColor: "oklch(0.98 0.02 30)" }}>

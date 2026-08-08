@@ -19,7 +19,12 @@ const HUB_BG = "oklch(0.97 0.02 140)";
 export default function ParentsTherapy() {
   return (
     <>
-    <SEO title="Therapy Guide for Parents — Parents Hub" description="Guide to therapies for children with disabilities — ABA, speech, OT, PT, and how to access them." url="/parents/therapy" />
+    <SEO title="Therapy Guide for Parents — Parents Hub" description="Guide to therapies for children with disabilities — ABA, speech, OT, PT, and how to access them." url="/parents/therapy" 
+        breadcrumbs={[
+          { name: "Parents Hub", url: "https://abilityvillage.com/parents" },
+          { name: "Therapy Guide for Parents", url: "https://abilityvillage.com/parents/therapy" },
+        ]}
+      />
 <HubLayout hubTitle="Therapy Guide for Parents" hubTagline="Speech, OT, PT, ABA, and other therapies — how to find them, what to expect, and how to maximize progress" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Brain} navItems={PARENTS_NAV} rootLabel="Parents Hub" rootHref="/parents">
 
       <section className="mb-10">

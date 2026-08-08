@@ -19,7 +19,12 @@ const HUB_BG = "oklch(0.97 0.02 192)";
 export default function CaregiversLegalFinancial() {
   return (
     <>
-    <SEO title="Caregiver Legal & Financial Rights" description="Legal protections and financial benefits for caregivers — FMLA, Medicaid self-direction, caregiver tax credits." url="/caregivers/legal-financial" />
+    <SEO title="Caregiver Legal & Financial Rights" description="Legal protections and financial benefits for caregivers — FMLA, Medicaid self-direction, caregiver tax credits." url="/caregivers/legal-financial" 
+        breadcrumbs={[
+          { name: "Caregivers Hub", url: "https://abilityvillage.com/caregivers" },
+          { name: "Caregiver Legal & Financial Rights", url: "https://abilityvillage.com/caregivers/legal-financial" },
+        ]}
+      />
 <HubLayout hubTitle="Legal & Financial Planning for Caregivers" hubTagline="Power of attorney, guardianship, benefits planning, and protecting your financial future as a caregiver" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Scale} navItems={CAREGIVERS_NAV} rootLabel="Caregivers Hub" rootHref="/caregivers">
 
       <section className="mb-10">

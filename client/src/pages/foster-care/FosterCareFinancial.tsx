@@ -22,7 +22,12 @@ const HUB_BG = "oklch(0.98 0.02 30)";
 export default function FosterCareFinancial() {
   return (
     <>
-    <SEO title="Foster Care Financial Support" description="Financial support for foster parents — stipends, Medicaid, adoption assistance, and tax benefits." url="/foster-care/financial" />
+    <SEO title="Foster Care Financial Support" description="Financial support for foster parents — stipends, Medicaid, adoption assistance, and tax benefits." url="/foster-care/financial" 
+        breadcrumbs={[
+          { name: "Foster Care Hub", url: "https://abilityvillage.com/foster-care" },
+          { name: "Foster Care Financial Support", url: "https://abilityvillage.com/foster-care/financial" },
+        ]}
+      />
 <HubLayout hubTitle="Foster Care Financial Support" hubTagline="Monthly stipends, clothing allowances, Medicaid, adoption subsidies, tax benefits, and state-by-state guides" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={DollarSign} navItems={FOSTER_NAV} rootLabel="Foster Care Hub" rootHref="/foster-care">
 
       <div className="prose prose-gray max-w-none mb-10">

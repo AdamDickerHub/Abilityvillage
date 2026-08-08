@@ -20,7 +20,12 @@ const HUB_BG = "oklch(0.97 0.02 260)";
 export default function VeteransEmployment() {
   return (
     <>
-    <SEO title="Veteran Employment — Veterans Hub" description="Employment resources for veterans with disabilities — VR&E, USERRA, Schedule A, and hiring programs." url="/veterans/employment" />
+    <SEO title="Veteran Employment — Veterans Hub" description="Employment resources for veterans with disabilities — VR&E, USERRA, Schedule A, and hiring programs." url="/veterans/employment" 
+        breadcrumbs={[
+          { name: "Veterans Hub", url: "https://abilityvillage.com/veterans" },
+          { name: "Veteran Employment", url: "https://abilityvillage.com/veterans/employment" },
+        ]}
+      />
 <HubLayout hubTitle="Veteran Employment & Career Resources" hubTagline="Vocational rehabilitation, hiring preferences, job training, entrepreneurship, and workplace accommodations for veterans with disabilities" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Briefcase} navItems={VETERANS_NAV} rootLabel="Veterans Hub" rootHref="/veterans">
 
       <div className="prose prose-gray max-w-none mb-10">

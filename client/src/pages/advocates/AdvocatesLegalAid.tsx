@@ -17,7 +17,12 @@ const BG = "oklch(0.97 0.02 260)";
 export default function AdvocatesLegalAid() {
   return (
     <>
-    <SEO title="Disability Legal Aid — Advocates Hub" description="Free and low-cost legal aid for people with disabilities — legal services, protection & advocacy organizations." url="/advocates/legal-aid" />
+    <SEO title="Disability Legal Aid — Advocates Hub" description="Free and low-cost legal aid for people with disabilities — legal services, protection & advocacy organizations." url="/advocates/legal-aid" 
+        breadcrumbs={[
+          { name: "Advocates & Legal Hub", url: "https://abilityvillage.com/advocates" },
+          { name: "Disability Legal Aid", url: "https://abilityvillage.com/advocates/legal-aid" },
+        ]}
+      />
 <HubLayout hubTitle="Free Legal Aid for People with Disabilities" hubTagline="Finding free and low-cost legal help for disability-related legal issues" hubColor={COLOR} hubBg={BG} hubIcon={FileText} navItems={ADV_NAV} rootLabel="Advocates & Legal Hub" rootHref="/advocates">
 
       <section className="mb-10">

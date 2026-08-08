@@ -18,7 +18,12 @@ const BG = "oklch(0.97 0.02 192)";
 export default function SelfAdvocatesHealthcare() {
   return (
     <>
-    <SEO title="Healthcare Self-Advocacy — Self-Advocates Hub" description="How to advocate for yourself in healthcare settings — patient rights, communication, and getting the care you need." url="/self-advocates/healthcare" />
+    <SEO title="Healthcare Self-Advocacy — Self-Advocates Hub" description="How to advocate for yourself in healthcare settings — patient rights, communication, and getting the care you need." url="/self-advocates/healthcare" 
+        breadcrumbs={[
+          { name: "Self-Advocates Hub", url: "https://abilityvillage.com/self-advocates" },
+          { name: "Healthcare Self-Advocacy", url: "https://abilityvillage.com/self-advocates/healthcare" },
+        ]}
+      />
 <HubLayout hubTitle="Healthcare Decisions & Rights" hubTagline="Your right to make your own healthcare decisions, informed consent, and navigating the medical system" hubColor={COLOR} hubBg={BG} hubIcon={Heart} navItems={SA_NAV} rootLabel="Self-Advocates Hub" rootHref="/self-advocates">
 
       <section className="mb-10">

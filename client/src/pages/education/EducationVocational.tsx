@@ -18,7 +18,12 @@ const HUB_BG = "oklch(0.97 0.02 260)";
 export default function EducationVocational() {
   return (
     <>
-    <SEO title="Vocational Rehabilitation — Education Hub" description="Vocational rehabilitation services for people with disabilities — job training, placement, and assistive technology." url="/education/vocational" />
+    <SEO title="Vocational Rehabilitation — Education Hub" description="Vocational rehabilitation services for people with disabilities — job training, placement, and assistive technology." url="/education/vocational" 
+        breadcrumbs={[
+          { name: "Education Hub", url: "https://abilityvillage.com/education" },
+          { name: "Vocational Rehabilitation", url: "https://abilityvillage.com/education/vocational" },
+        ]}
+      />
 <HubLayout hubTitle="Vocational Training & Supported Employment" hubTagline="Vocational rehabilitation, job training programs, supported employment, and transition from school to work" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Cpu} navItems={EDUCATION_NAV} rootLabel="Education Hub" rootHref="/education">
 
       <section className="mb-10">

@@ -19,7 +19,12 @@ const HUB_BG = "oklch(0.97 0.02 140)";
 export default function ParentsNewlyDiagnosed() {
   return (
     <>
-    <SEO title="Newly Diagnosed Guide — Parents Hub" description="What to do when your child is newly diagnosed with a disability — first steps, therapies, and building your support team." url="/parents/newly-diagnosed" />
+    <SEO title="Newly Diagnosed Guide — Parents Hub" description="What to do when your child is newly diagnosed with a disability — first steps, therapies, and building your support team." url="/parents/newly-diagnosed" 
+        breadcrumbs={[
+          { name: "Parents Hub", url: "https://abilityvillage.com/parents" },
+          { name: "Newly Diagnosed Guide", url: "https://abilityvillage.com/parents/newly-diagnosed" },
+        ]}
+      />
 <HubLayout hubTitle="Your Child Was Just Diagnosed" hubTagline="First steps, building your team, understanding the diagnosis, and navigating the emotional journey" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Baby} navItems={PARENTS_NAV} rootLabel="Parents Hub" rootHref="/parents">
 
       <div className="rounded-2xl border border-amber-100 bg-amber-50 p-5 mb-8">

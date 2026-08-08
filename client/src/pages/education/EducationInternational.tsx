@@ -18,7 +18,12 @@ const HUB_BG = "oklch(0.97 0.02 260)";
 export default function EducationInternational() {
   return (
     <>
-    <SEO title="International Special Education Rights" description="Special education rights and resources in Canada, UK, Australia, and globally." url="/education/international" />
+    <SEO title="International Special Education Rights" description="Special education rights and resources in Canada, UK, Australia, and globally." url="/education/international" 
+        breadcrumbs={[
+          { name: "Education Hub", url: "https://abilityvillage.com/education" },
+          { name: "International Special Education Rights", url: "https://abilityvillage.com/education/international" },
+        ]}
+      />
 <HubLayout hubTitle="International Special Education" hubTagline="Special education rights and systems in Canada, UK, Australia, and globally" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Globe} navItems={EDUCATION_NAV} rootLabel="Education Hub" rootHref="/education">
 
       <section className="mb-10">

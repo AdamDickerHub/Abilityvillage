@@ -13,6 +13,11 @@ export default function ParentsResourcePack() {
         title="Parents Resource Pack — Ability Village"
         description="A printable one-page summary of SSI, Medicaid waivers, ABLE accounts, IEP rights, and key contacts for parents of children with disabilities."
         url="https://abilityvillage.com/parents/resource-pack"
+      
+        breadcrumbs={[
+          { name: "Parents Hub", url: "https://abilityvillage.com/parents" },
+          { name: "Parents Resource Pack", url: "https://abilityvillage.com/parents/resource-pack" },
+        ]}
       />
       <Header />
       <main className="min-h-screen pt-[88px]" style={{ backgroundColor: "oklch(0.97 0.02 140)" }}>

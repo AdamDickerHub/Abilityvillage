@@ -19,7 +19,12 @@ const HUB_BG = "oklch(0.97 0.02 145)";
 export default function HousingVeterans() {
   return (
     <>
-    <SEO title="Veterans Housing — Housing Hub" description="Housing resources for veterans with disabilities — HUD-VASH, VA adapted housing grants, and transitional housing." url="/housing/veterans" />
+    <SEO title="Veterans Housing — Housing Hub" description="Housing resources for veterans with disabilities — HUD-VASH, VA adapted housing grants, and transitional housing." url="/housing/veterans" 
+        breadcrumbs={[
+          { name: "Housing Hub", url: "https://abilityvillage.com/housing" },
+          { name: "Veterans Housing", url: "https://abilityvillage.com/housing/veterans" },
+        ]}
+      />
 <HubLayout hubTitle="Veterans Housing Programs" hubTagline="VA housing benefits, HUD-VASH, adapted housing grants, and resources for homeless veterans" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Medal} navItems={HOUSING_NAV} rootLabel="Housing Hub" rootHref="/housing">
 
       <section className="mb-10">

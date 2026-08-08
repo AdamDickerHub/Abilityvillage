@@ -19,7 +19,12 @@ const BG = "oklch(0.97 0.02 192)";
 export default function TechSchools() {
   return (
     <>
-    <SEO title="AT in Schools — Assistive Technology Hub" description="Assistive technology in schools — IEP AT assessments, school-provided AT, and student rights." url="/technology/schools" />
+    <SEO title="AT in Schools — Assistive Technology Hub" description="Assistive technology in schools — IEP AT assessments, school-provided AT, and student rights." url="/technology/schools" 
+        breadcrumbs={[
+          { name: "Assistive Technology Hub", url: "https://abilityvillage.com/technology" },
+          { name: "AT in Schools", url: "https://abilityvillage.com/technology/schools" },
+        ]}
+      />
 <HubLayout hubTitle="Assistive Technology in Schools" hubTagline="AT rights under IDEA, how to get AT in your child's IEP, and the most effective school AT tools" hubColor={COLOR} hubBg={BG} hubIcon={GraduationCap} navItems={TECH_NAV} rootLabel="Assistive Technology Hub" rootHref="/technology">
 
       <section className="mb-10">

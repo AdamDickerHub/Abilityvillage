@@ -19,7 +19,12 @@ const BG = "oklch(0.97 0.02 192)";
 export default function TechAAC() {
   return (
     <>
-    <SEO title="AAC Devices & Communication Technology" description="Guide to augmentative and alternative communication (AAC) devices — types, funding, and how to get started." url="/technology/aac" />
+    <SEO title="AAC Devices & Communication Technology" description="Guide to augmentative and alternative communication (AAC) devices — types, funding, and how to get started." url="/technology/aac" 
+        breadcrumbs={[
+          { name: "Assistive Technology Hub", url: "https://abilityvillage.com/technology" },
+          { name: "AAC Devices & Communication Technology", url: "https://abilityvillage.com/technology/aac" },
+        ]}
+      />
 <HubLayout hubTitle="AAC Devices & Communication Technology" hubTagline="Augmentative and Alternative Communication — from low-tech picture boards to high-tech speech generating devices" hubColor={COLOR} hubBg={BG} hubIcon={MessageSquare} navItems={TECH_NAV} rootLabel="Assistive Technology Hub" rootHref="/technology">
 
       <section className="mb-10">

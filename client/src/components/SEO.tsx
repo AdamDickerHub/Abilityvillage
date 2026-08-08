@@ -7,6 +7,8 @@ interface SEOProps {
   url?: string;
   type?: "website" | "article";
   keywords?: string;
+  breadcrumbs?: Array<{ name: string; url: string }>;
+  jsonLd?: object | object[];
 }
 
 const DEFAULT_TITLE = "Ability Village | Disability & Special Needs Support";
@@ -14,13 +16,13 @@ const DEFAULT_DESC = "Find verified professionals, organizations, and resources 
 const DEFAULT_IMAGE = "https://abilityvillage.com/manus-storage/hero-main_4305d6b6.jpg";
 const SITE_URL = "https://abilityvillage.com";
 
-export default function SEO({ title, description, image, url, type = "website", keywords }: SEOProps) {
+export default function SEO({ title, description, image, url, type = "website", keywords, breadcrumbs, jsonLd }: SEOProps) {
   const fullTitle = title ? `${title} | Ability Village` : DEFAULT_TITLE;
   const fullDesc = description ?? DEFAULT_DESC;
   const fullImage = image ?? DEFAULT_IMAGE;
   const fullUrl = url ? `${SITE_URL}${url}` : SITE_URL;
 
-  useEffect(() => {
+  useEffect(() => { // eslint-disable-line react-hooks/exhaustive-deps
     // Title
     document.title = fullTitle;
 
@@ -70,6 +72,43 @@ export default function SEO({ title, description, image, url, type = "website", 
       document.head.appendChild(canonical);
     }
     canonical.setAttribute("href", fullUrl);
+
+    // Remove any previously injected JSON-LD scripts from this component
+    document.querySelectorAll('script[data-av-jsonld]').forEach(el => el.remove());
+
+    const schemas: object[] = [];
+
+    // BreadcrumbList
+    if (breadcrumbs && breadcrumbs.length > 0) {
+      schemas.push({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL },
+          ...breadcrumbs.map((crumb, i) => ({
+            "@type": "ListItem",
+            "position": i + 2,
+            "name": crumb.name,
+            "item": crumb.url.startsWith("http") ? crumb.url : `${SITE_URL}${crumb.url}`,
+          })),
+        ],
+      });
+    }
+
+    // Additional custom JSON-LD
+    if (jsonLd) {
+      if (Array.isArray(jsonLd)) schemas.push(...jsonLd);
+      else schemas.push(jsonLd);
+    }
+
+    // Inject all schemas
+    schemas.forEach(schema => {
+      const script = document.createElement("script");
+      script.type = "application/ld+json";
+      script.setAttribute("data-av-jsonld", "true");
+      script.textContent = JSON.stringify(schema);
+      document.head.appendChild(script);
+    });
   }, [fullTitle, fullDesc, fullImage, fullUrl, type, keywords]);
 
   return null;

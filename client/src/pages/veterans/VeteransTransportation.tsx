@@ -20,7 +20,12 @@ const HUB_BG = "oklch(0.97 0.02 260)";
 export default function VeteransTransportation() {
   return (
     <>
-    <SEO title="Veteran Transportation — Veterans Hub" description="Transportation resources for veterans with disabilities — DAV, VA travel pay, and community transportation." url="/veterans/transportation" />
+    <SEO title="Veteran Transportation — Veterans Hub" description="Transportation resources for veterans with disabilities — DAV, VA travel pay, and community transportation." url="/veterans/transportation" 
+        breadcrumbs={[
+          { name: "Veterans Hub", url: "https://abilityvillage.com/veterans" },
+          { name: "Veteran Transportation", url: "https://abilityvillage.com/veterans/transportation" },
+        ]}
+      />
 <HubLayout hubTitle="Veteran Transportation Resources" hubTagline="VA travel pay, DAV transportation, ride programs, adapted vehicles, and getting to medical appointments" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Car} navItems={VETERANS_NAV} rootLabel="Veterans Hub" rootHref="/veterans">
 
       <div className="prose prose-gray max-w-none mb-10">

@@ -19,7 +19,12 @@ const HUB_BG = "oklch(0.97 0.02 140)";
 export default function ParentsSiblings() {
   return (
     <>
-    <SEO title="Sibling Support — Parents Hub" description="Supporting siblings of children with disabilities — how to talk about disability, sibling groups, and family balance." url="/parents/siblings" />
+    <SEO title="Sibling Support — Parents Hub" description="Supporting siblings of children with disabilities — how to talk about disability, sibling groups, and family balance." url="/parents/siblings" 
+        breadcrumbs={[
+          { name: "Parents Hub", url: "https://abilityvillage.com/parents" },
+          { name: "Sibling Support", url: "https://abilityvillage.com/parents/siblings" },
+        ]}
+      />
 <HubLayout hubTitle="Sibling Support Guide" hubTagline="Supporting the siblings of children with disabilities — their needs, emotions, and unique role in the family" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Users} navItems={PARENTS_NAV} rootLabel="Parents Hub" rootHref="/parents">
 
       <section className="mb-10">

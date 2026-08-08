@@ -19,7 +19,12 @@ const HUB_BG = "oklch(0.97 0.02 192)";
 export default function CaregiversPaidPrograms() {
   return (
     <>
-    <SEO title="Paid Caregiver Programs — Caregivers Hub" description="Get paid to care for a family member with a disability — Medicaid self-direction, CDPAP, and state programs." url="/caregivers/paid-programs" />
+    <SEO title="Paid Caregiver Programs — Caregivers Hub" description="Get paid to care for a family member with a disability — Medicaid self-direction, CDPAP, and state programs." url="/caregivers/paid-programs" 
+        breadcrumbs={[
+          { name: "Caregivers Hub", url: "https://abilityvillage.com/caregivers" },
+          { name: "Paid Caregiver Programs", url: "https://abilityvillage.com/caregivers/paid-programs" },
+        ]}
+      />
 <HubLayout hubTitle="Paid Caregiver Programs" hubTagline="How family members can get paid for caregiving through Medicaid, VA, and state programs" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={DollarSign} navItems={CAREGIVERS_NAV} rootLabel="Caregivers Hub" rootHref="/caregivers">
 
       <section className="mb-10">

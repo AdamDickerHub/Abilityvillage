@@ -19,7 +19,12 @@ const HUB_BG = "oklch(0.98 0.02 10)";
 export default function FundingInternational() {
   return (
     <>
-    <SEO title="International Disability Funding" description="Disability financial support in UK, Australia, and globally." url="/funding/international" />
+    <SEO title="International Disability Funding" description="Disability financial support in UK, Australia, and globally." url="/funding/international" 
+        breadcrumbs={[
+          { name: "Funding & Grants Hub", url: "https://abilityvillage.com/funding" },
+          { name: "International Disability Funding", url: "https://abilityvillage.com/funding/international" },
+        ]}
+      />
 <HubLayout hubTitle="International Disability Funding" hubTagline="Disability benefits and funding programs in Australia, New Zealand, Japan, and other countries worldwide" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Globe} navItems={FUNDING_NAV} rootLabel="Funding Hub" rootHref="/funding">
 
       <section className="mb-10">

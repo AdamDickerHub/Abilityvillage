@@ -17,7 +17,12 @@ const BG = "oklch(0.97 0.02 260)";
 export default function AdvocatesEmployment() {
   return (
     <>
-    <SEO title="Disability Employment Rights — Advocates Hub" description="Employment rights for people with disabilities — ADA, Section 503, vocational rehabilitation, and workplace accommodations." url="/advocates/employment" />
+    <SEO title="Disability Employment Rights — Advocates Hub" description="Employment rights for people with disabilities — ADA, Section 503, vocational rehabilitation, and workplace accommodations." url="/advocates/employment" 
+        breadcrumbs={[
+          { name: "Advocates & Legal Hub", url: "https://abilityvillage.com/advocates" },
+          { name: "Disability Employment Rights", url: "https://abilityvillage.com/advocates/employment" },
+        ]}
+      />
 <HubLayout hubTitle="Employment Rights & Advocacy" hubTagline="ADA employment protections, reasonable accommodations, filing complaints, and finding employment advocates" hubColor={COLOR} hubBg={BG} hubIcon={Briefcase} navItems={ADV_NAV} rootLabel="Advocates & Legal Hub" rootHref="/advocates">
 
       <section className="mb-10">

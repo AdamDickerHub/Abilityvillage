@@ -22,7 +22,12 @@ const HUB_BG = "oklch(0.98 0.02 30)";
 export default function FosterCareAgencies() {
   return (
     <>
-    <SEO title="Foster Care Agencies — Foster Care Hub" description="How to find and work with foster care agencies — licensing, training, and support for foster families." url="/foster-care/agencies" />
+    <SEO title="Foster Care Agencies — Foster Care Hub" description="How to find and work with foster care agencies — licensing, training, and support for foster families." url="/foster-care/agencies" 
+        breadcrumbs={[
+          { name: "Foster Care Hub", url: "https://abilityvillage.com/foster-care" },
+          { name: "Foster Care Agencies", url: "https://abilityvillage.com/foster-care/agencies" },
+        ]}
+      />
 <HubLayout hubTitle="Choosing a Foster Care Agency" hubTagline="Public vs. private agencies, what to look for, red flags, questions to ask, and how to find the right fit" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Building2} navItems={FOSTER_NAV} rootLabel="Foster Care Hub" rootHref="/foster-care">
 
       <div className="prose prose-gray max-w-none mb-10">

@@ -19,7 +19,12 @@ const HUB_BG = "oklch(0.98 0.02 10)";
 export default function FundingCanada() {
   return (
     <>
-    <SEO title="Canadian Disability Funding — Funding Hub" description="Disability funding and financial support in Canada — ODSP, DTC, RDSP, and provincial programs." url="/funding/canada" />
+    <SEO title="Canadian Disability Funding — Funding Hub" description="Disability funding and financial support in Canada — ODSP, DTC, RDSP, and provincial programs." url="/funding/canada" 
+        breadcrumbs={[
+          { name: "Funding & Grants Hub", url: "https://abilityvillage.com/funding" },
+          { name: "Canadian Disability Funding", url: "https://abilityvillage.com/funding/canada" },
+        ]}
+      />
 <HubLayout hubTitle="Canada — Disability Funding by Province" hubTagline="All 13 provinces and territories — RDSP, provincial disability benefits, autism funding, and more" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Globe} navItems={FUNDING_NAV} rootLabel="Funding Hub" rootHref="/funding">
 
       <section className="mb-10">

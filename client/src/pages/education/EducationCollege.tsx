@@ -18,7 +18,12 @@ const HUB_BG = "oklch(0.97 0.02 260)";
 export default function EducationCollege() {
   return (
     <>
-    <SEO title="College with a Disability — Education Hub" description="Guide to college for students with disabilities — disability services, accommodations, and financial aid." url="/education/college" />
+    <SEO title="College with a Disability — Education Hub" description="Guide to college for students with disabilities — disability services, accommodations, and financial aid." url="/education/college" 
+        breadcrumbs={[
+          { name: "Education Hub", url: "https://abilityvillage.com/education" },
+          { name: "College with a Disability", url: "https://abilityvillage.com/education/college" },
+        ]}
+      />
 <HubLayout hubTitle="College & Higher Education with a Disability" hubTagline="Your rights in college, disability services, accommodations, financial aid, and succeeding academically" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={GraduationCap} navItems={EDUCATION_NAV} rootLabel="Education Hub" rootHref="/education">
 
       <section className="mb-10">

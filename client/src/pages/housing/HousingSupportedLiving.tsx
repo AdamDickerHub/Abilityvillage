@@ -19,7 +19,12 @@ const HUB_BG = "oklch(0.97 0.02 145)";
 export default function HousingSupportedLiving() {
   return (
     <>
-    <SEO title="Supported Living — Housing Hub" description="Supported living arrangements for people with disabilities — independent living with support services." url="/housing/supported-living" />
+    <SEO title="Supported Living — Housing Hub" description="Supported living arrangements for people with disabilities — independent living with support services." url="/housing/supported-living" 
+        breadcrumbs={[
+          { name: "Housing Hub", url: "https://abilityvillage.com/housing" },
+          { name: "Supported Living", url: "https://abilityvillage.com/housing/supported-living" },
+        ]}
+      />
 <HubLayout hubTitle="Supported Living for People with Disabilities" hubTagline="Living in your own home with individualized support — what it is, how to access it, and how it differs from group homes" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Home} navItems={HOUSING_NAV} rootLabel="Housing Hub" rootHref="/housing">
 
       <section className="mb-10">

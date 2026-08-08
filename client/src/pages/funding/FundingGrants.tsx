@@ -78,7 +78,12 @@ export default function FundingGrants() {
 
   return (
     <>
-    <SEO title="Disability Grants — Funding Hub" description="Grants for people with disabilities and their families — equipment, therapy, education, and housing grants." url="/funding/grants" />
+    <SEO title="Disability Grants — Funding Hub" description="Grants for people with disabilities and their families — equipment, therapy, education, and housing grants." url="/funding/grants" 
+        breadcrumbs={[
+          { name: "Funding & Grants Hub", url: "https://abilityvillage.com/funding" },
+          { name: "Disability Grants", url: "https://abilityvillage.com/funding/grants" },
+        ]}
+      />
 <HubLayout hubTitle="Grants & Scholarships Database" hubTagline="Disability-specific grants, scholarships, and emergency funds by condition and type" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Gift} navItems={FUNDING_NAV} rootLabel="Funding Hub" rootHref="/funding">
       <div className="prose prose-gray max-w-none mb-6">
         <p className="text-gray-700 text-lg leading-relaxed">This database covers disability-specific grants, scholarships, and emergency funds from foundations, nonprofits, and corporations. Use the filters to find grants that apply to your situation. Always check the grant organization's website for current eligibility and application deadlines.</p>

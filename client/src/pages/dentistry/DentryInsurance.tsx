@@ -16,7 +16,12 @@ const HUB_BG = "oklch(0.97 0.02 200)";
 export default function DentryInsurance() {
   return (
     <>
-    <SEO title="Dental Insurance & Funding — Dentistry Hub" description="How to pay for dental care — Medicaid, insurance, grants, and low-cost options for people with disabilities." url="/dentistry/insurance" />
+    <SEO title="Dental Insurance & Funding — Dentistry Hub" description="How to pay for dental care — Medicaid, insurance, grants, and low-cost options for people with disabilities." url="/dentistry/insurance" 
+        breadcrumbs={[
+          { name: "Dentistry Hub", url: "https://abilityvillage.com/dentistry" },
+          { name: "Dental Insurance & Funding", url: "https://abilityvillage.com/dentistry/insurance" },
+        ]}
+      />
 <HubLayout hubTitle="Dental Insurance & Funding" hubTagline="How to pay for dental care — Medicaid, insurance, grants, and low-cost options for people with disabilities" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={DollarSign} navItems={DENTISTRY_NAV} rootLabel="Dentistry Hub" rootHref="/dentistry">
 
       <section className="mb-10">

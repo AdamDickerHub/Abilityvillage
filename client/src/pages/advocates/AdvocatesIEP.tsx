@@ -17,7 +17,12 @@ const BG = "oklch(0.97 0.02 260)";
 export default function AdvocatesIEP() {
   return (
     <>
-    <SEO title="IEP Advocacy — Advocates Hub" description="How to advocate for your child's IEP — IDEA rights, dispute resolution, and getting the services your child needs." url="/advocates/iep" />
+    <SEO title="IEP Advocacy — Advocates Hub" description="How to advocate for your child's IEP — IDEA rights, dispute resolution, and getting the services your child needs." url="/advocates/iep" 
+        breadcrumbs={[
+          { name: "Advocates & Legal Hub", url: "https://abilityvillage.com/advocates" },
+          { name: "IEP Advocacy", url: "https://abilityvillage.com/advocates/iep" },
+        ]}
+      />
 <HubLayout hubTitle="IEP Advocacy Guide" hubTagline="How to advocate effectively at IEP meetings, what to look for in an IEP, and when to escalate" hubColor={COLOR} hubBg={BG} hubIcon={GraduationCap} navItems={ADV_NAV} rootLabel="Advocates & Legal Hub" rootHref="/advocates">
 
       <section className="mb-10">

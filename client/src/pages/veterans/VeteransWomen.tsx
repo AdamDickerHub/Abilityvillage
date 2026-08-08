@@ -20,7 +20,12 @@ const HUB_BG = "oklch(0.97 0.02 260)";
 export default function VeteransWomen() {
   return (
     <>
-    <SEO title="Women Veterans — Veterans Hub" description="Resources for women veterans with disabilities — MST support, women's VA clinics, and advocacy." url="/veterans/women" />
+    <SEO title="Women Veterans — Veterans Hub" description="Resources for women veterans with disabilities — MST support, women's VA clinics, and advocacy." url="/veterans/women" 
+        breadcrumbs={[
+          { name: "Veterans Hub", url: "https://abilityvillage.com/veterans" },
+          { name: "Women Veterans", url: "https://abilityvillage.com/veterans/women" },
+        ]}
+      />
 <HubLayout hubTitle="Women Veterans Resources" hubTagline="Healthcare, MST support, benefits, mental health, and community for women who served" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Heart} navItems={VETERANS_NAV} rootLabel="Veterans Hub" rootHref="/veterans">
 
       <div className="prose prose-gray max-w-none mb-10">

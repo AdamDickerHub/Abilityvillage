@@ -29,7 +29,12 @@ const HUB_BG = "oklch(0.97 0.02 260)";
 export default function VeteransMentalHealth() {
   return (
     <>
-    <SEO title="Veteran Mental Health — Veterans Hub" description="Mental health resources for veterans — PTSD treatment, suicide prevention, and VA mental health services." url="/veterans/mental-health" />
+    <SEO title="Veteran Mental Health — Veterans Hub" description="Mental health resources for veterans — PTSD treatment, suicide prevention, and VA mental health services." url="/veterans/mental-health" 
+        breadcrumbs={[
+          { name: "Veterans Hub", url: "https://abilityvillage.com/veterans" },
+          { name: "Veteran Mental Health", url: "https://abilityvillage.com/veterans/mental-health" },
+        ]}
+      />
 <HubLayout
       hubTitle="Veterans Mental Health"
       hubTagline="PTSD, TBI, depression, MST, suicide prevention, and pathways to care"

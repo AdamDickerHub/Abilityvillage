@@ -18,7 +18,12 @@ const BG = "oklch(0.97 0.02 192)";
 export default function SelfAdvocatesEmployment() {
   return (
     <>
-    <SEO title="Employment for Self-Advocates" description="Employment rights and resources for people with disabilities — ADA, vocational rehab, and job accommodations." url="/self-advocates/employment" />
+    <SEO title="Employment for Self-Advocates" description="Employment rights and resources for people with disabilities — ADA, vocational rehab, and job accommodations." url="/self-advocates/employment" 
+        breadcrumbs={[
+          { name: "Self-Advocates Hub", url: "https://abilityvillage.com/self-advocates" },
+          { name: "Employment for Self-Advocates", url: "https://abilityvillage.com/self-advocates/employment" },
+        ]}
+      />
 <HubLayout hubTitle="Employment Rights for Self-Advocates" hubTagline="Your rights at work, requesting accommodations, disclosing your disability, and finding employment support" hubColor={COLOR} hubBg={BG} hubIcon={Briefcase} navItems={SA_NAV} rootLabel="Self-Advocates Hub" rootHref="/self-advocates">
 
       <section className="mb-10">

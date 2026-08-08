@@ -32,7 +32,8 @@ const CATEGORY_COLORS: Record<Condition["category"], { bg: string; text: string;
 };
 
 // SEO head manager
-function ConditionSEO({ condition }: { condition: Condition }) {
+type HubData = ReturnType<typeof getConditionHub>;
+function ConditionSEO({ condition, hub }: { condition: Condition; hub: HubData }) {
   useEffect(() => {
     const title = `${condition.name} — Symptoms, Causes, Treatment | Ability Village`;
     const desc = condition.overview.slice(0, 160);
@@ -71,6 +72,39 @@ function ConditionSEO({ condition }: { condition: Condition }) {
     let scriptEl = document.querySelector('script[data-condition-ld]');
     if (!scriptEl) { scriptEl = document.createElement("script"); scriptEl.setAttribute("type", "application/ld+json"); scriptEl.setAttribute("data-condition-ld", "true"); document.head.appendChild(scriptEl); }
     scriptEl.textContent = JSON.stringify(jsonLd);
+
+
+    // FAQPage JSON-LD — enables Google rich FAQ snippets in search results
+    let faqScriptEl = document.querySelector('script[data-condition-faq-ld]');
+    if (hub?.faq && hub.faq.length > 0) {
+      const faqLd = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": hub.faq.map((item: { question: string; answer: string }) => ({
+          "@type": "Question",
+          "name": item.question,
+          "acceptedAnswer": { "@type": "Answer", "text": item.answer },
+        })),
+      };
+      if (!faqScriptEl) { faqScriptEl = document.createElement("script"); faqScriptEl.setAttribute("type", "application/ld+json"); faqScriptEl.setAttribute("data-condition-faq-ld", "true"); document.head.appendChild(faqScriptEl); }
+      faqScriptEl.textContent = JSON.stringify(faqLd);
+    } else if (faqScriptEl) {
+      faqScriptEl.remove();
+    }
+
+    // BreadcrumbList JSON-LD — shows breadcrumb trail in Google search results
+    let bcScriptEl = document.querySelector('script[data-condition-bc-ld]');
+    const bcLd = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://abilityvillage.com" },
+        { "@type": "ListItem", "position": 2, "name": "Conditions A–Z", "item": "https://abilityvillage.com/conditions" },
+        { "@type": "ListItem", "position": 3, "name": condition.name, "item": url },
+      ],
+    };
+    if (!bcScriptEl) { bcScriptEl = document.createElement("script"); bcScriptEl.setAttribute("type", "application/ld+json"); bcScriptEl.setAttribute("data-condition-bc-ld", "true"); document.head.appendChild(bcScriptEl); }
+    bcScriptEl.textContent = JSON.stringify(bcLd);
 
     return () => { document.title = "Ability Village — Your Trusted Source for Disability & Special Needs Support"; };
   }, [condition]);
@@ -224,7 +258,7 @@ export default function ConditionDetailPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-gray-50">
-      <ConditionSEO condition={condition} />
+      <ConditionSEO condition={condition} hub={hub} />
       <Header />
 
       {/* Hero Banner */}

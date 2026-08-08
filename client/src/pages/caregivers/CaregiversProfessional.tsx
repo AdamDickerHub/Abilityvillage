@@ -19,7 +19,12 @@ const HUB_BG = "oklch(0.97 0.02 192)";
 export default function CaregiversProfessional() {
   return (
     <>
-    <SEO title="Professional Caregivers — Caregivers Hub" description="Resources for professional caregivers — DSP, HHA, CNA, and RBT training, certification, and career development." url="/caregivers/professional" />
+    <SEO title="Professional Caregivers — Caregivers Hub" description="Resources for professional caregivers — DSP, HHA, CNA, and RBT training, certification, and career development." url="/caregivers/professional" 
+        breadcrumbs={[
+          { name: "Caregivers Hub", url: "https://abilityvillage.com/caregivers" },
+          { name: "Professional Caregivers", url: "https://abilityvillage.com/caregivers/professional" },
+        ]}
+      />
 <HubLayout hubTitle="Professional Caregiver Resources" hubTagline="Training, certification, career development, and support for paid caregivers and direct support professionals" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Briefcase} navItems={CAREGIVERS_NAV} rootLabel="Caregivers Hub" rootHref="/caregivers">
 
       <section className="mb-10">

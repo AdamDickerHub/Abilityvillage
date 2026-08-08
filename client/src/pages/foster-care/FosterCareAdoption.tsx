@@ -22,7 +22,12 @@ const HUB_BG = "oklch(0.98 0.02 30)";
 export default function FosterCareAdoption() {
   return (
     <>
-    <SEO title="Adopting from Foster Care — Foster Care Hub" description="Guide to adopting a child with disabilities from foster care — the process, financial support, and post-adoption resources." url="/foster-care/adoption" />
+    <SEO title="Adopting from Foster Care — Foster Care Hub" description="Guide to adopting a child with disabilities from foster care — the process, financial support, and post-adoption resources." url="/foster-care/adoption" 
+        breadcrumbs={[
+          { name: "Foster Care Hub", url: "https://abilityvillage.com/foster-care" },
+          { name: "Adopting from Foster Care", url: "https://abilityvillage.com/foster-care/adoption" },
+        ]}
+      />
 <HubLayout hubTitle="Foster-to-Adopt" hubTagline="Adopting from foster care — the process, costs, subsidies, legal steps, and what to expect" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Users} navItems={FOSTER_NAV} rootLabel="Foster Care Hub" rootHref="/foster-care">
 
       <div className="prose prose-gray max-w-none mb-10">

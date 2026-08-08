@@ -19,7 +19,12 @@ const BG = "oklch(0.97 0.02 192)";
 export default function TechHearing() {
   return (
     <>
-    <SEO title="Hearing Technology — Assistive Technology Hub" description="Hearing aids, cochlear implants, captioning, and hearing assistive technology." url="/technology/hearing" />
+    <SEO title="Hearing Technology — Assistive Technology Hub" description="Hearing aids, cochlear implants, captioning, and hearing assistive technology." url="/technology/hearing" 
+        breadcrumbs={[
+          { name: "Assistive Technology Hub", url: "https://abilityvillage.com/technology" },
+          { name: "Hearing Technology", url: "https://abilityvillage.com/technology/hearing" },
+        ]}
+      />
 <HubLayout hubTitle="Hearing Aids & Cochlear Implants" hubTagline="Types of hearing technology, how to access them, funding options, and resources for the Deaf and hard of hearing community" hubColor={COLOR} hubBg={BG} hubIcon={Ear} navItems={TECH_NAV} rootLabel="Assistive Technology Hub" rootHref="/technology">
 
       <section className="mb-10">

@@ -25,7 +25,12 @@ const HUB_BG = "oklch(0.97 0.02 260)";
 export default function VeteransBenefits() {
   return (
     <>
-    <SEO title="VA Benefits — Veterans Hub" description="Complete guide to VA disability benefits — compensation ratings, how to apply, and appeals." url="/veterans/benefits" />
+    <SEO title="VA Benefits — Veterans Hub" description="Complete guide to VA disability benefits — compensation ratings, how to apply, and appeals." url="/veterans/benefits" 
+        breadcrumbs={[
+          { name: "Veterans Hub", url: "https://abilityvillage.com/veterans" },
+          { name: "VA Benefits", url: "https://abilityvillage.com/veterans/benefits" },
+        ]}
+      />
 <HubLayout
       hubTitle="Veterans Benefits & Compensation"
       hubTagline="VA disability, pension, GI Bill, healthcare, home loans, and more"

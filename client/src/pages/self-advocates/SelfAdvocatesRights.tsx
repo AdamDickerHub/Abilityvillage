@@ -18,7 +18,12 @@ const BG = "oklch(0.97 0.02 192)";
 export default function SelfAdvocatesRights() {
   return (
     <>
-    <SEO title="Disability Rights for Self-Advocates" description="Know your rights as a person with a disability — ADA, IDEA, Section 504, and how to enforce them." url="/self-advocates/rights" />
+    <SEO title="Disability Rights for Self-Advocates" description="Know your rights as a person with a disability — ADA, IDEA, Section 504, and how to enforce them." url="/self-advocates/rights" 
+        breadcrumbs={[
+          { name: "Self-Advocates Hub", url: "https://abilityvillage.com/self-advocates" },
+          { name: "Disability Rights for Self-Advocates", url: "https://abilityvillage.com/self-advocates/rights" },
+        ]}
+      />
 <HubLayout hubTitle="Know Your Rights" hubTagline="Disability rights laws, protections, and how to assert them — in the USA, UK, Canada, and worldwide" hubColor={COLOR} hubBg={BG} hubIcon={Scale} navItems={SA_NAV} rootLabel="Self-Advocates Hub" rootHref="/self-advocates">
 
       <section className="mb-10">

@@ -22,7 +22,12 @@ const HUB_BG = "oklch(0.98 0.02 30)";
 export default function FosterCareLegal() {
   return (
     <>
-    <SEO title="Foster Care Legal Rights — Foster Care Hub" description="Legal rights of foster parents and foster children — ICPC, ASFA, and navigating the child welfare system." url="/foster-care/legal" />
+    <SEO title="Foster Care Legal Rights — Foster Care Hub" description="Legal rights of foster parents and foster children — ICPC, ASFA, and navigating the child welfare system." url="/foster-care/legal" 
+        breadcrumbs={[
+          { name: "Foster Care Hub", url: "https://abilityvillage.com/foster-care" },
+          { name: "Foster Care Legal Rights", url: "https://abilityvillage.com/foster-care/legal" },
+        ]}
+      />
 <HubLayout hubTitle="Legal Rights in Foster Care" hubTagline="Rights of foster parents, foster children, birth families, and how the court process works" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Scale} navItems={FOSTER_NAV} rootLabel="Foster Care Hub" rootHref="/foster-care">
 
       <div className="prose prose-gray max-w-none mb-10">

@@ -148,6 +148,42 @@ export default function SchoolOptionsGuide() {
         title="School Options Parent Guide — Supportive Minds™ | Ability Village"
         description="A parent guide to 19 school types, ABA therapy questions, red flags, and a step-by-step decision process for children with disabilities."
         url="https://abilityvillage.com/education/school-options-guide"
+        breadcrumbs={[
+          { name: "Education Hub", url: "https://abilityvillage.com/education" },
+          { name: "School Options Parent Guide", url: "https://abilityvillage.com/education/school-options-guide" },
+        ]}
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "Article",
+          "headline": "School Options Parent Guide — Supportive Minds™",
+          "description": "A parent guide to 19 school types, ABA therapy questions, red flags, and a step-by-step decision process for children with disabilities.",
+          "url": "https://abilityvillage.com/education/school-options-guide",
+          "datePublished": "2026-08-01",
+          "dateModified": "2026-08-08",
+          "author": {
+            "@type": "Organization",
+            "name": "Supportive Minds™",
+            "url": "https://abilityvillage.com/education/school-options-guide"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Ability Village",
+            "url": "https://abilityvillage.com",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://abilityvillage.com/manus-storage/hero-main_4305d6b6.jpg"
+            }
+          },
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://abilityvillage.com/education/school-options-guide"
+          },
+          "keywords": "school options, special education, IEP, ABA therapy, disability school placement, parent guide",
+          "about": {
+            "@type": "Thing",
+            "name": "Special Education School Placement"
+          }
+        }}
       />
       <Header />
       <main className="min-h-screen pt-[88px]" style={{ backgroundColor: HUB_BG }}>

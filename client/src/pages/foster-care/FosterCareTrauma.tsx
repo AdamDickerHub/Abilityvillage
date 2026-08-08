@@ -22,7 +22,12 @@ const HUB_BG = "oklch(0.98 0.02 30)";
 export default function FosterCareTrauma() {
   return (
     <>
-    <SEO title="Trauma-Informed Parenting — Foster Care Hub" description="Guide to trauma-informed parenting for foster families — TBRI, de-escalation, and understanding trauma behaviors." url="/foster-care/trauma" />
+    <SEO title="Trauma-Informed Parenting — Foster Care Hub" description="Guide to trauma-informed parenting for foster families — TBRI, de-escalation, and understanding trauma behaviors." url="/foster-care/trauma" 
+        breadcrumbs={[
+          { name: "Foster Care Hub", url: "https://abilityvillage.com/foster-care" },
+          { name: "Trauma-Informed Parenting", url: "https://abilityvillage.com/foster-care/trauma" },
+        ]}
+      />
 <HubLayout hubTitle="Trauma-Informed Parenting" hubTagline="Understanding trauma, de-escalation, connection-based discipline, and healing strategies for foster families" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Brain} navItems={FOSTER_NAV} rootLabel="Foster Care Hub" rootHref="/foster-care">
 
       <div className="prose prose-gray max-w-none mb-10">

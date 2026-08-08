@@ -22,7 +22,12 @@ const HUB_BG = "oklch(0.98 0.02 30)";
 export default function FosterCareTransition() {
   return (
     <>
-    <SEO title="Aging Out of Foster Care — Foster Care Hub" description="Resources for youth aging out of foster care — housing, education, employment, and independent living." url="/foster-care/transition" />
+    <SEO title="Aging Out of Foster Care — Foster Care Hub" description="Resources for youth aging out of foster care — housing, education, employment, and independent living." url="/foster-care/transition" 
+        breadcrumbs={[
+          { name: "Foster Care Hub", url: "https://abilityvillage.com/foster-care" },
+          { name: "Aging Out of Foster Care", url: "https://abilityvillage.com/foster-care/transition" },
+        ]}
+      />
 <HubLayout hubTitle="Aging Out & Transition from Foster Care" hubTagline="Independent living, extended foster care, education vouchers, housing, and support for youth transitioning out of the system" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={BookOpen} navItems={FOSTER_NAV} rootLabel="Foster Care Hub" rootHref="/foster-care">
 
       <div className="prose prose-gray max-w-none mb-10">

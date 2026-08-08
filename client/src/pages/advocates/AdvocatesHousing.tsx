@@ -17,7 +17,12 @@ const BG = "oklch(0.97 0.02 260)";
 export default function AdvocatesHousing() {
   return (
     <>
-    <SEO title="Disability Housing Rights — Advocates Hub" description="Fair Housing Act rights for people with disabilities — reasonable modifications, accommodations, and enforcement." url="/advocates/housing" />
+    <SEO title="Disability Housing Rights — Advocates Hub" description="Fair Housing Act rights for people with disabilities — reasonable modifications, accommodations, and enforcement." url="/advocates/housing" 
+        breadcrumbs={[
+          { name: "Advocates & Legal Hub", url: "https://abilityvillage.com/advocates" },
+          { name: "Disability Housing Rights", url: "https://abilityvillage.com/advocates/housing" },
+        ]}
+      />
 <HubLayout hubTitle="Housing Rights & Advocacy" hubTagline="Fair housing rights, reasonable accommodations, filing complaints, and finding housing advocates" hubColor={COLOR} hubBg={BG} hubIcon={Building} navItems={ADV_NAV} rootLabel="Advocates & Legal Hub" rootHref="/advocates">
 
       <section className="mb-10">

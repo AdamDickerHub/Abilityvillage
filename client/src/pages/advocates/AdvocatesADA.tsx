@@ -17,7 +17,12 @@ const BG = "oklch(0.97 0.02 260)";
 export default function AdvocatesADA() {
   return (
     <>
-    <SEO title="ADA Rights & Accommodations — Advocates Hub" description="Know your rights under the Americans with Disabilities Act — reasonable accommodations, accessibility, and enforcement." url="/advocates/ada" />
+    <SEO title="ADA Rights & Accommodations — Advocates Hub" description="Know your rights under the Americans with Disabilities Act — reasonable accommodations, accessibility, and enforcement." url="/advocates/ada" 
+        breadcrumbs={[
+          { name: "Advocates & Legal Hub", url: "https://abilityvillage.com/advocates" },
+          { name: "ADA Rights & Accommodations", url: "https://abilityvillage.com/advocates/ada" },
+        ]}
+      />
 <HubLayout hubTitle="ADA / Section 504 / IDEA" hubTagline="Understanding the three core US disability rights laws and how they protect you in every area of life" hubColor={COLOR} hubBg={BG} hubIcon={Scale} navItems={ADV_NAV} rootLabel="Advocates & Legal Hub" rootHref="/advocates">
 
       <section className="mb-10">

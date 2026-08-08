@@ -16,7 +16,12 @@ const HUB_BG = "oklch(0.97 0.02 200)";
 export default function DentrySedation() {
   return (
     <>
-    <SEO title="Sedation Dentistry — Dentistry Hub" description="Types of dental sedation, who is a candidate, how to access it, and what to expect for people with disabilities." url="/dentistry/sedation" />
+    <SEO title="Sedation Dentistry — Dentistry Hub" description="Types of dental sedation, who is a candidate, how to access it, and what to expect for people with disabilities." url="/dentistry/sedation" 
+        breadcrumbs={[
+          { name: "Dentistry Hub", url: "https://abilityvillage.com/dentistry" },
+          { name: "Sedation Dentistry", url: "https://abilityvillage.com/dentistry/sedation" },
+        ]}
+      />
 <HubLayout hubTitle="Sedation Dentistry for People with Disabilities" hubTagline="Types of dental sedation, who is a candidate, how to access it, and what to expect" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Heart} navItems={DENTISTRY_NAV} rootLabel="Dentistry Hub" rootHref="/dentistry">
 
       <section className="mb-10">

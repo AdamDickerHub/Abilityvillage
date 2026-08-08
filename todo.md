@@ -1039,3 +1039,11 @@
 - [x] JSON-LD WebSite + SearchAction structured data added to index.html (enables Google Sitelinks Search Box)
 - [x] JSON-LD Organization schema added with sameAs social media profiles
 - [x] Sitemap ping attempted (Google/Bing deprecated public ping; manual submission via Search Console recommended)
+
+## Sprint: Advanced JSON-LD Structured Data (Aug 2026)
+- [x] SEO component extended with breadcrumbs and jsonLd props for flexible structured data injection
+- [x] FAQPage JSON-LD added to all 119 condition detail pages (enables Google FAQ rich snippets)
+- [x] BreadcrumbList JSON-LD added to all 119 condition detail pages
+- [x] Article JSON-LD added to School Options Guide (/education/school-options-guide)
+- [x] BreadcrumbList JSON-LD added to 92 hub sub-pages across all 11 hubs via Python batch script
+- [x] 0 TypeScript errors, 28/28 tests pass

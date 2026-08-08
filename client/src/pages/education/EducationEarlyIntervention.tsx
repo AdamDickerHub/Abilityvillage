@@ -18,7 +18,12 @@ const HUB_BG = "oklch(0.97 0.02 260)";
 export default function EducationEarlyIntervention() {
   return (
     <>
-    <SEO title="Early Intervention — Education Hub" description="Early intervention services for children ages 0-3 with developmental delays — eligibility, IFSP, and how to get started." url="/education/early-intervention" />
+    <SEO title="Early Intervention — Education Hub" description="Early intervention services for children ages 0-3 with developmental delays — eligibility, IFSP, and how to get started." url="/education/early-intervention" 
+        breadcrumbs={[
+          { name: "Education Hub", url: "https://abilityvillage.com/education" },
+          { name: "Early Intervention", url: "https://abilityvillage.com/education/early-intervention" },
+        ]}
+      />
 <HubLayout hubTitle="Early Intervention (Ages 0–3)" hubTagline="Free therapy and developmental services for infants and toddlers with disabilities under IDEA Part C" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Baby} navItems={EDUCATION_NAV} rootLabel="Education Hub" rootHref="/education">
 
       <section className="mb-10">

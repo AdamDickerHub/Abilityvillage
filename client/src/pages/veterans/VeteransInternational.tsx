@@ -20,7 +20,12 @@ const HUB_BG = "oklch(0.97 0.02 260)";
 export default function VeteransInternational() {
   return (
     <>
-    <SEO title="International Veteran Resources" description="Veteran disability resources in Canada, UK, Australia, and globally." url="/veterans/international" />
+    <SEO title="International Veteran Resources" description="Veteran disability resources in Canada, UK, Australia, and globally." url="/veterans/international" 
+        breadcrumbs={[
+          { name: "Veterans Hub", url: "https://abilityvillage.com/veterans" },
+          { name: "International Veteran Resources", url: "https://abilityvillage.com/veterans/international" },
+        ]}
+      />
 <HubLayout hubTitle="International Veteran Resources" hubTagline="Veteran benefits and support systems in Canada, UK, Australia, and around the world" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Globe} navItems={VETERANS_NAV} rootLabel="Veterans Hub" rootHref="/veterans">
 
       <div className="prose prose-gray max-w-none mb-10">

@@ -19,7 +19,12 @@ const HUB_BG = "oklch(0.97 0.02 145)";
 export default function HousingModifications() {
   return (
     <>
-    <SEO title="Home Modifications — Housing Hub" description="Guide to home modifications for people with disabilities — ramps, grab bars, widened doorways, and funding sources." url="/housing/modifications" />
+    <SEO title="Home Modifications — Housing Hub" description="Guide to home modifications for people with disabilities — ramps, grab bars, widened doorways, and funding sources." url="/housing/modifications" 
+        breadcrumbs={[
+          { name: "Housing Hub", url: "https://abilityvillage.com/housing" },
+          { name: "Home Modifications", url: "https://abilityvillage.com/housing/modifications" },
+        ]}
+      />
 <HubLayout hubTitle="Home Modifications for Accessibility" hubTagline="Making your home accessible — types of modifications, funding sources, and contractors who specialize in accessibility" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Wrench} navItems={HOUSING_NAV} rootLabel="Housing Hub" rootHref="/housing">
 
       <section className="mb-10">

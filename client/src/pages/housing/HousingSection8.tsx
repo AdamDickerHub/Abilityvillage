@@ -19,7 +19,12 @@ const HUB_BG = "oklch(0.97 0.02 145)";
 export default function HousingSection8() {
   return (
     <>
-    <SEO title="Section 8 & HUD Housing — Housing Hub" description="Guide to Section 8 vouchers and HUD housing programs for people with disabilities." url="/housing/section-8" />
+    <SEO title="Section 8 & HUD Housing — Housing Hub" description="Guide to Section 8 vouchers and HUD housing programs for people with disabilities." url="/housing/section-8" 
+        breadcrumbs={[
+          { name: "Housing Hub", url: "https://abilityvillage.com/housing" },
+          { name: "Section 8 & HUD Housing", url: "https://abilityvillage.com/housing/section-8" },
+        ]}
+      />
 <HubLayout hubTitle="Section 8 & HUD Housing Programs" hubTagline="Housing Choice Vouchers, public housing, HUD grants, and how to apply for rental assistance" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Building2} navItems={HOUSING_NAV} rootLabel="Housing Hub" rootHref="/housing">
 
       <section className="mb-10">

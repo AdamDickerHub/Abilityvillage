@@ -19,7 +19,12 @@ const HUB_BG = "oklch(0.97 0.02 145)";
 export default function HousingInternational() {
   return (
     <>
-    <SEO title="International Disability Housing" description="Disability housing resources in Canada, UK, Australia, and globally." url="/housing/international" />
+    <SEO title="International Disability Housing" description="Disability housing resources in Canada, UK, Australia, and globally." url="/housing/international" 
+        breadcrumbs={[
+          { name: "Housing Hub", url: "https://abilityvillage.com/housing" },
+          { name: "International Disability Housing", url: "https://abilityvillage.com/housing/international" },
+        ]}
+      />
 <HubLayout hubTitle="International Disability Housing" hubTagline="Housing rights and programs for people with disabilities in Canada, UK, Australia, and globally" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Globe} navItems={HOUSING_NAV} rootLabel="Housing Hub" rootHref="/housing">
 
       <section className="mb-10">

@@ -19,7 +19,12 @@ const BG = "oklch(0.97 0.02 192)";
 export default function TechApps() {
   return (
     <>
-    <SEO title="Disability Apps — Assistive Technology Hub" description="Best apps for people with disabilities — communication, organization, accessibility, and daily living." url="/technology/apps" />
+    <SEO title="Disability Apps — Assistive Technology Hub" description="Best apps for people with disabilities — communication, organization, accessibility, and daily living." url="/technology/apps" 
+        breadcrumbs={[
+          { name: "Assistive Technology Hub", url: "https://abilityvillage.com/technology" },
+          { name: "Disability Apps", url: "https://abilityvillage.com/technology/apps" },
+        ]}
+      />
 <HubLayout hubTitle="Apps & Software for Disabilities" hubTagline="The best apps for communication, learning, organization, accessibility, and daily living" hubColor={COLOR} hubBg={BG} hubIcon={Smartphone} navItems={TECH_NAV} rootLabel="Assistive Technology Hub" rootHref="/technology">
 
       <section className="mb-10">

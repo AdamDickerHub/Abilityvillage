@@ -18,7 +18,12 @@ const HUB_BG = "oklch(0.97 0.02 260)";
 export default function Education504() {
   return (
     <>
-    <SEO title="504 Plans — Education Hub" description="Understanding 504 plans — eligibility, accommodations, and how to get a 504 plan for your child." url="/education/504" />
+    <SEO title="504 Plans — Education Hub" description="Understanding 504 plans — eligibility, accommodations, and how to get a 504 plan for your child." url="/education/504" 
+        breadcrumbs={[
+          { name: "Education Hub", url: "https://abilityvillage.com/education" },
+          { name: "504 Plans", url: "https://abilityvillage.com/education/504" },
+        ]}
+      />
 <HubLayout hubTitle="504 Plans — Section 504 Accommodations" hubTagline="What a 504 plan is, who qualifies, what accommodations are available, and how to request one" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={School} navItems={EDUCATION_NAV} rootLabel="Education Hub" rootHref="/education">
 
       <section className="mb-10">

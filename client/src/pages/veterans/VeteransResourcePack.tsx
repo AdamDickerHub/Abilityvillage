@@ -13,6 +13,11 @@ export default function VeteransResourcePack() {
         title="Veterans Resource Pack — Ability Village"
         description="A printable one-page summary of key VA benefits, key contacts, and a benefits checklist for veterans with disabilities."
         url="https://abilityvillage.com/veterans/resource-pack"
+      
+        breadcrumbs={[
+          { name: "Veterans Hub", url: "https://abilityvillage.com/veterans" },
+          { name: "Veterans Resource Pack", url: "https://abilityvillage.com/veterans/resource-pack" },
+        ]}
       />
       <Header />
       <main className="min-h-screen pt-[88px]" style={{ backgroundColor: "oklch(0.97 0.02 260)" }}>

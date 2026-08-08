@@ -19,7 +19,12 @@ const BG = "oklch(0.97 0.02 192)";
 export default function TechFunding() {
   return (
     <>
-    <SEO title="AT Funding — Assistive Technology Hub" description="How to fund assistive technology — Medicaid, vocational rehab, grants, and insurance." url="/technology/funding" />
+    <SEO title="AT Funding — Assistive Technology Hub" description="How to fund assistive technology — Medicaid, vocational rehab, grants, and insurance." url="/technology/funding" 
+        breadcrumbs={[
+          { name: "Assistive Technology Hub", url: "https://abilityvillage.com/technology" },
+          { name: "AT Funding", url: "https://abilityvillage.com/technology/funding" },
+        ]}
+      />
 <HubLayout hubTitle="Funding Assistive Technology" hubTagline="How to pay for AT devices and services — Medicaid, insurance, vocational rehabilitation, and grants" hubColor={COLOR} hubBg={BG} hubIcon={DollarSign} navItems={TECH_NAV} rootLabel="Assistive Technology Hub" rootHref="/technology">
 
       <section className="mb-10">
