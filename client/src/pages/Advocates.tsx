@@ -11,6 +11,7 @@ import {
 import SponsorPlacement from "@/components/SponsorPlacement";
 import RelatedResources from "@/components/RelatedResources";
 import SEO from "@/components/SEO";
+import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
 
 
 const navy = "oklch(0.22 0.06 240)";
@@ -192,7 +193,17 @@ export default function AdvocatesPage() {
             </div>
           </section>
 
-          {/* CTA */}
+          
+      <PeopleAlsoAsk
+        accentColor="oklch(0.48 0.12 192)"
+        items={[
+        { question: "What does the ADA protect and who does it cover?", answer: "The Americans with Disabilities Act (ADA) prohibits discrimination against people with disabilities in employment (Title I), state and local government services (Title II), and public accommodations (Title III). It covers people with physical or mental impairments that substantially limit a major life activity, including those with a history of disability." },
+        { question: "How do I file an ADA complaint?", answer: "File with the U.S. Department of Justice (ADA.gov) for Title II/III violations, the EEOC (eeoc.gov) for employment discrimination, or the U.S. Department of Education's Office for Civil Rights for school-related violations. Complaints are free. You have 180 days from the discriminatory act to file with the EEOC." },
+        { question: "What is a disability rights advocate and how do I find one?", answer: "A disability rights advocate helps individuals navigate systems, understand their rights, and resolve disputes with schools, employers, or government agencies. Find advocates through your state's Protection & Advocacy organization (every state has one), legal aid societies, or the Disability Rights Advocates organization." },
+        { question: "What is IDEA and what rights does it give families?", answer: "IDEA (Individuals with Disabilities Education Act) guarantees children with disabilities ages 3–21 a free appropriate public education (FAPE) in the least restrictive environment (LRE). It gives parents the right to participate in all decisions, receive prior written notice, request independent evaluations, and dispute decisions through mediation or due process." },
+        ]}
+      />
+      {/* CTA */}
           <section className="rounded-2xl p-10 md:p-14 text-center" style={{ background: "linear-gradient(135deg, oklch(0.48 0.12 192) 0%, oklch(0.40 0.12 192) 100%)" }}>
             <Scale className="h-12 w-12 text-white/80 mx-auto mb-5" />
             <h3 className="text-3xl font-bold text-white mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>

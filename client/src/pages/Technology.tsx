@@ -3,6 +3,7 @@ import PageLayout from "@/components/PageLayout";
 import { Link } from "wouter";
 import { ArrowRight, CheckCircle, Phone } from "lucide-react";
 import SEO from "@/components/SEO";
+import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
 
 
 export default function TechnologyPage() {
@@ -91,6 +92,16 @@ export default function TechnologyPage() {
         </div>
       </div>
     </PageLayout>
+      
+      <PeopleAlsoAsk
+        accentColor="oklch(0.48 0.12 192)"
+        items={[
+        { question: "What is AAC and who benefits from it?", answer: "AAC (Augmentative and Alternative Communication) includes any tool that helps people with speech or language disabilities communicate — from picture boards to high-tech speech-generating devices. AAC benefits people with autism, cerebral palsy, ALS, stroke, and other conditions. Research shows AAC does not reduce speech development and often enhances it." },
+        { question: "How do I get funding for assistive technology?", answer: "Funding sources include Medicaid (AT is covered as a medically necessary service), state AT programs (every state has one under the AT Act), ABLE accounts, vocational rehabilitation, school districts (for educational AT under IDEA), and private foundations. Contact your state's AT program for a free device demonstration and funding guidance." },
+        { question: "What assistive technology is available for people with visual impairments?", answer: "Options include screen readers (JAWS, NVDA, VoiceOver), magnification software (ZoomText), refreshable Braille displays, talking GPS devices, smartphone accessibility features (iOS and Android), and smart home devices. The American Foundation for the Blind (AFB) maintains a comprehensive AT product database at afb.org." },
+        { question: "What is the best tablet or device for a child with autism?", answer: "iPads with AAC apps (Proloquo2Go, TouchChat, Snap Core First) are widely used for children with autism who need communication support. For sensory or motor needs, consider durable cases, stylus options, and screen protectors. Your child's SLP or OT can recommend the best device and app combination based on their specific needs." },
+        ]}
+      />
       {/* Resource Pack CTA */}
       <section className="py-10 text-center" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
         <div className="container max-w-2xl">

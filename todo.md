@@ -1073,3 +1073,11 @@
 - [x] HubLayout breadcrumb upgraded with aria-label and Home icon for frictionless navigation
 - [x] PeopleAlsoAsk sections provide clear, persuasive answers that match search intent
 - [x] 0 TypeScript errors, 28/28 tests pass
+
+## Sprint: AEO Completion + Fact Sheet Discoverability (Aug 2026)
+- [x] Copy Link button added to PeopleAlsoAsk component (copies URL with #paa-slug anchor)
+- [x] PAA sections added to Education Hub (5 Qs), Funding Hub (5 Qs), Housing Hub (4 Qs), Dentistry Hub (4 Qs)
+- [x] PAA sections added to Self-Advocates Hub (4 Qs), Advocates Hub (4 Qs), AT Hub (4 Qs)
+- [x] All 11 hub landing pages now have People Also Ask sections
+- [x] Fact Sheet / Press link added to footer Tools & Resources column
+- [x] 0 TypeScript errors, 28/28 tests pass

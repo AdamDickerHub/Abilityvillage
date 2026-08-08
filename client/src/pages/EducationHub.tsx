@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import { GraduationCap, BookOpen, School, Users, Globe, ArrowRight, Baby, Cpu, Scale, DollarSign, ClipboardList, Home } from "lucide-react";
 import { Star } from "lucide-react";
 import SEO from "@/components/SEO";
+import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
 
 
 const HUB_COLOR = "oklch(0.48 0.18 260)";
@@ -109,7 +110,18 @@ export default function EducationHub() {
           </div>
         </section>
 
-        {/* Resource Pack CTA */}
+        
+      <PeopleAlsoAsk
+        accentColor="oklch(0.48 0.15 200)"
+        items={[
+        { question: "What is an IEP and how is it different from a 504 plan?", answer: "An IEP (Individualized Education Program) is a legally binding plan under IDEA for students with disabilities who need specialized instruction. A 504 plan provides accommodations only — no specialized instruction — for students whose disability impacts a major life activity. IEPs are more comprehensive and enforceable." },
+        { question: "What rights do parents have in the special education process?", answer: "Parents have the right to participate in all IEP meetings, request independent evaluations at no cost, disagree with placement decisions, bring advocates to meetings, and file complaints with the state education agency. Schools must provide prior written notice before changing any services." },
+        { question: "How do I get my child evaluated for special education services?", answer: "Submit a written evaluation request to your school district. The school must respond within 60 days (varies by state). If the evaluation confirms a disability that affects education, the school must develop an IEP within 30 days. You can also request a private evaluation if you disagree." },
+        { question: "What is early intervention and who qualifies?", answer: "Early intervention (IDEA Part C) provides free developmental services for children ages 0–3 with developmental delays or disabilities. Services include speech therapy, OT, PT, and family support. Contact your state's early intervention program — services are provided in the child's natural environment, usually the home." },
+        { question: "Can a child with a disability attend a private school and still receive services?", answer: "Yes. Students with disabilities placed in private schools by their parents may receive 'equitable services' from the public school district, though not a full IEP. Students placed by the district in private schools retain full IDEA rights and services at no cost to the family." },
+        ]}
+      />
+      {/* Resource Pack CTA */}
         <section className="py-10 text-center" style={{ backgroundColor: "oklch(0.48 0.18 260)" }}>
           <div className="container max-w-2xl">
             <h2 className="text-2xl font-bold text-white mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Take It With You</h2>

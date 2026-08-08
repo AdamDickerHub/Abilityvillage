@@ -3,6 +3,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Home, Building2, Users, Heart, Shield, Globe, ArrowRight, DollarSign, Baby, Medal, Wrench, MapPin } from "lucide-react";
 import SEO from "@/components/SEO";
+import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
 
 
 const HUB_COLOR = "oklch(0.48 0.15 145)";
@@ -172,7 +173,17 @@ export default function HousingHub() {
           </div>
         </section>
 
-        {/* Resource Pack CTA */}
+        
+      <PeopleAlsoAsk
+        accentColor="oklch(0.48 0.12 192)"
+        items={[
+        { question: "What housing options are available for adults with disabilities?", answer: "Options include supported living (staff support in your own home), group homes (shared living with 24/7 support), Section 8 Housing Choice Vouchers, HUD 811 accessible housing, and independent living with home modifications. Contact your state's developmental disability agency to access waiver-funded housing." },
+        { question: "How do I apply for Section 8 housing as a person with a disability?", answer: "Apply through your local Public Housing Authority (PHA). People with disabilities receive priority on many waitlists. You'll need documentation of your disability and income. HUD 811 specifically funds accessible rental housing for people with disabilities — apply through your state housing finance agency." },
+        { question: "What home modification grants are available for people with disabilities?", answer: "The VA offers SAH/SHA grants up to $109,000 for veterans. HUD's Community Development Block Grant funds local accessibility modifications. Many states have assistive technology loan programs. Habitat for Humanity's Home Repair program also provides accessibility modifications for low-income homeowners." },
+        { question: "What happens to a person with a disability when their parents can no longer care for them?", answer: "Planning ahead is critical. Options include supported living with Medicaid waiver funding, group homes, and family care homes. Parents should apply for HCBS waiver waitlists early (often 5–10 year waits), create a Letter of Intent, establish a Special Needs Trust, and designate a guardian or supported decision-making agreement." },
+        ]}
+      />
+      {/* Resource Pack CTA */}
         <section className="py-10 text-center" style={{ backgroundColor: "oklch(0.48 0.15 145)" }}>
           <div className="container max-w-2xl">
             <h2 className="text-2xl font-bold text-white mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Take It With You</h2>

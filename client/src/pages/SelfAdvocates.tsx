@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import RelatedResources from "@/components/RelatedResources";
 import SEO from "@/components/SEO";
+import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
 
 
 const navy = "oklch(0.22 0.06 240)";
@@ -208,7 +209,17 @@ export default function SelfAdvocatesPage() {
             </div>
           </section>
 
-          {/* CTA */}
+          
+      <PeopleAlsoAsk
+        accentColor="oklch(0.60 0.15 30)"
+        items={[
+        { question: "What is self-advocacy and why does it matter?", answer: "Self-advocacy means speaking up for yourself, knowing your rights, and making your own decisions. For people with disabilities, it means communicating your needs, participating in IEP or care planning meetings, and advocating for accommodations at work or school. Self-advocacy is a skill that can be learned and practiced." },
+        { question: "What workplace rights do people with disabilities have?", answer: "The ADA requires employers with 15+ employees to provide reasonable accommodations unless it causes undue hardship. You have the right to request accommodations without disclosing your full diagnosis. The Job Accommodation Network (JAN) at askjan.org provides free guidance on requesting and negotiating accommodations." },
+        { question: "Can I go to college if I have a disability?", answer: "Yes. The ADA and Section 504 require colleges to provide reasonable accommodations — extended test time, note-taking support, accessible housing, and more. Register with your college's disability services office and provide documentation. Disability services are free and confidential. Many students with disabilities thrive in college." },
+        { question: "What is supported decision-making and how is it different from guardianship?", answer: "Supported decision-making allows a person with a disability to make their own decisions with the help of trusted supporters, without giving up legal rights. Guardianship transfers legal decision-making authority to another person. Many disability advocates recommend supported decision-making as a less restrictive alternative to guardianship." },
+        ]}
+      />
+      {/* CTA */}
           <section className="rounded-2xl p-10 md:p-14 text-center" style={{ background: "linear-gradient(135deg, oklch(0.60 0.15 30) 0%, oklch(0.50 0.15 30) 100%)" }}>
             <Mic className="h-12 w-12 text-white/80 mx-auto mb-5" />
             <h3 className="text-3xl font-bold text-white mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>

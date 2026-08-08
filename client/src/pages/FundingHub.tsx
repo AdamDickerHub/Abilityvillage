@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
+import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
 
 import {
   DollarSign, MapPin, Globe, Building2, Gift, PiggyBank, FileText,
@@ -253,7 +254,18 @@ export default function FundingHub() {
                 </Link>
               ))}
             </div>
-          </div>
+          
+      <PeopleAlsoAsk
+        accentColor="oklch(0.55 0.15 55)"
+        items={[
+        { question: "What is SSI and does my child with a disability qualify?", answer: "SSI (Supplemental Security Income) provides monthly payments to children with disabilities whose families have limited income and resources. The child must have a medically determinable physical or mental condition that causes marked and severe functional limitations. Apply at SSA.gov or your local Social Security office." },
+        { question: "What is an ABLE account and how much can I contribute?", answer: "An ABLE account is a tax-advantaged savings account for people with disabilities (onset before age 26) that doesn't affect SSI or Medicaid eligibility. Families and individuals can contribute up to $18,000 per year (2024). Funds can be used for education, housing, transportation, and assistive technology." },
+        { question: "What is a Special Needs Trust and why do I need one?", answer: "A Special Needs Trust (SNT) holds assets for a person with a disability without disqualifying them from SSI or Medicaid. Without an SNT, an inheritance or lawsuit settlement over $2,000 can eliminate benefits. An SNT can be funded with any amount and managed by a trustee for the beneficiary's lifetime." },
+        { question: "Are there grants available for families of children with disabilities?", answer: "Yes. Federal programs include Medicaid HCBS waivers, IDEA state grants, and Title V maternal and child health grants. Private foundations like the Autism Science Foundation, United Cerebral Palsy, and Easter Seals also offer direct family grants. Search the Ability Village Funding Hub for condition-specific grants." },
+        { question: "What is Medicaid waiver and how do I apply?", answer: "Medicaid HCBS (Home and Community-Based Services) waivers fund services like personal care, respite, day programs, and supported employment for people with disabilities who would otherwise need institutional care. Apply through your state Medicaid office — waitlists can be years long, so apply as early as possible." },
+        ]}
+      />
+      </div>
         </section>
       </main>
       <Footer />

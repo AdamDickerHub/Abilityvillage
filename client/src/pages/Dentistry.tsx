@@ -3,6 +3,7 @@ import PageLayout from "@/components/PageLayout";
 import { Link } from "wouter";
 import { ArrowRight, CheckCircle, Phone } from "lucide-react";
 import SEO from "@/components/SEO";
+import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
 
 
 export default function DentistryPage() {
@@ -74,7 +75,17 @@ export default function DentistryPage() {
             </div>
           </div>
 
-          <div className="mt-16 p-8 rounded-2xl text-center" style={{ background: "linear-gradient(135deg, oklch(0.48 0.12 192) 0%, oklch(0.48 0.12 192)cc 100%)" }}>
+
+          <PeopleAlsoAsk
+            accentColor="oklch(0.55 0.15 200)"
+            items={[
+              { question: "How do I find a sensory-friendly dentist for my child with autism?", answer: "Search for dentists who specialize in patients with special needs or who offer sensory accommodations — dim lighting, weighted blankets, noise-canceling headphones, and visual schedules. Ask your child's pediatrician or autism specialist for referrals, or search the Ability Village directory for sensory-friendly dental practices." },
+              { question: "What is sedation dentistry and is it safe for people with disabilities?", answer: "Sedation dentistry uses nitrous oxide, oral sedation, IV sedation, or general anesthesia to help patients who cannot tolerate standard dental procedures. It is safe when administered by trained professionals. General anesthesia is typically performed in a hospital setting for patients with significant behavioral or medical needs." },
+              { question: "Does Medicaid cover dental care for adults with disabilities?", answer: "Medicaid dental coverage for adults varies significantly by state. Some states cover emergency dental only; others cover comprehensive care. Children with disabilities are covered under EPSDT. Contact your state Medicaid office or a dental school for low-cost options if coverage is limited." },
+              { question: "What oral health problems are common in people with disabilities?", answer: "People with disabilities have higher rates of tooth decay, gum disease, and tooth loss due to medication side effects (dry mouth), difficulty with oral hygiene, sensory sensitivities, and limited access to dental care. Regular preventive care and adapted oral hygiene tools can significantly reduce these risks." },
+            ]}
+          />
+                    <div className="mt-16 p-8 rounded-2xl text-center" style={{ background: "linear-gradient(135deg, oklch(0.48 0.12 192) 0%, oklch(0.48 0.12 192)cc 100%)" }}>
             <h3 className="text-2xl font-bold text-white mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>
               Need More Help?
             </h3>
