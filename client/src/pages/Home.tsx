@@ -26,6 +26,158 @@ import { trpc } from "@/lib/trpc";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import SEO from "@/components/SEO";
 import { AdSenseBetweenSections } from "@/components/AdSenseUnit";
+import { conditions as allConditions, CATEGORY_LABELS } from "@/data/conditions";
+import { getConditionHub } from "@/data/conditionsExtended";
+
+// ─── CONDITION OF THE WEEK ────────────────────────────────────────────────────
+const COTW_COLORS: Record<string, { bg: string; badge: string; icon: string }> = {
+  "neurological":  { bg: "oklch(0.97 0.02 260)", badge: "oklch(0.55 0.18 260)", icon: "🧠" },
+  "developmental": { bg: "oklch(0.97 0.02 192)", badge: "oklch(0.48 0.12 192)", icon: "🌱" },
+  "physical":      { bg: "oklch(0.97 0.02 140)", badge: "oklch(0.50 0.14 140)", icon: "💪" },
+  "sensory":       { bg: "oklch(0.97 0.02 55)",  badge: "oklch(0.60 0.16 55)",  icon: "👁" },
+  "mental-health": { bg: "oklch(0.97 0.02 310)", badge: "oklch(0.52 0.16 310)", icon: "💙" },
+  "genetic":       { bg: "oklch(0.97 0.02 25)",  badge: "oklch(0.55 0.18 25)",  icon: "🧬" },
+  "learning":      { bg: "oklch(0.97 0.02 80)",  badge: "oklch(0.55 0.16 80)",  icon: "📚" },
+};
+function getISOWeek(date: Date): number {
+  const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+  d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));
+  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+  return Math.ceil((((d.getTime() - yearStart.getTime()) / 86400000) + 1) / 7);
+}
+function ConditionOfTheWeekSection() {
+  const weekNum = getISOWeek(new Date());
+  const enriched = allConditions.filter(c => {
+    const hub = getConditionHub(c.slug);
+    return hub?.faq?.length && hub?.affiliateBooks?.length;
+  });
+  const condition = enriched[weekNum % enriched.length];
+  if (!condition) return null;
+  const hub = getConditionHub(condition.slug);
+  const colors = COTW_COLORS[condition.category] ?? COTW_COLORS["developmental"];
+  const featuredBook = hub?.affiliateBooks?.[0];
+  const faqItem = hub?.faq?.[0];
+  return (
+    <section className="py-16 bg-white border-t border-gray-100">
+      <div className="container">
+        <div className="flex items-center gap-3 mb-8">
+          <div className="h-1 w-12 rounded-full" style={{ backgroundColor: "oklch(0.72 0.15 55)" }} />
+          <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: "oklch(0.72 0.15 55)" }}>
+            Condition of the Week
+          </span>
+          <span className="ml-auto text-xs text-gray-400 font-medium bg-gray-50 px-2.5 py-1 rounded-full">Week {weekNum}</span>
+        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* Main spotlight card */}
+          <div className="lg:col-span-2 rounded-2xl border overflow-hidden" style={{ backgroundColor: colors.bg, borderColor: "oklch(0.90 0.04 192)" }}>
+            <div className="p-7">
+              <div className="flex items-start gap-4 mb-5">
+                <span className="text-4xl">{colors.icon}</span>
+                <div className="flex-1">
+                  <div className="flex items-center gap-2 mb-1.5">
+                    <span className="text-xs font-semibold px-2.5 py-1 rounded-full text-white" style={{ backgroundColor: colors.badge }}>
+                      {CATEGORY_LABELS[condition.category]}
+                    </span>
+                    <span className="text-xs text-gray-400">{condition.prevalence}</span>
+                  </div>
+                  <h2 className="text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>
+                    {condition.name}
+                  </h2>
+                </div>
+              </div>
+              <p className="text-gray-600 text-sm leading-relaxed mb-5 line-clamp-3">{condition.overview}</p>
+              {faqItem && (
+                <div className="bg-white/70 rounded-xl p-4 mb-5 border border-white/80">
+                  <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-1">Frequently Asked</p>
+                  <p className="text-sm font-semibold text-gray-800 mb-1">{faqItem.question}</p>
+                  <p className="text-xs text-gray-500 line-clamp-2">{faqItem.answer}</p>
+                </div>
+              )}
+              <div className="flex flex-wrap gap-2">
+                <Link
+                  href={`/conditions/${condition.slug}`}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-white text-sm font-semibold transition-all hover:-translate-y-0.5 shadow-sm"
+                  style={{ backgroundColor: colors.badge }}
+                >
+                  Explore {condition.name} <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  href={`/conditions/${condition.slug}#financial`}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold border transition-all hover:bg-white"
+                  style={{ borderColor: colors.badge, color: colors.badge }}
+                >
+                  Financial Benefits
+                </Link>
+              </div>
+            </div>
+          </div>
+          {/* Book + quick facts */}
+          <div className="space-y-4">
+            {featuredBook && (
+              <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+                <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">📚 Recommended Reading</p>
+                <div className="flex gap-3">
+                  <a
+                    href={`https://www.amazon.com/dp/${featuredBook.asin}?tag=specialnee06a-20`}
+                    target="_blank" rel="noopener noreferrer"
+                    className="flex-shrink-0"
+                  >
+                    <img
+                      src={`https://images-na.ssl-images-amazon.com/images/P/${featuredBook.asin}.01.MZZZZZZZ.jpg`}
+                      alt={featuredBook.title}
+                      className="w-16 h-20 object-cover rounded-lg shadow-sm"
+                      onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
+                    />
+                  </a>
+                  <div className="flex-1 min-w-0">
+                    <a
+                      href={`https://www.amazon.com/dp/${featuredBook.asin}?tag=specialnee06a-20`}
+                      target="_blank" rel="noopener noreferrer"
+                      className="text-sm font-semibold text-gray-900 hover:text-teal-700 line-clamp-2 leading-snug"
+                    >
+                      {featuredBook.title}
+                    </a>
+                    <p className="text-xs text-gray-500 mt-0.5">{featuredBook.author}</p>
+                    <div className="flex items-center gap-1 mt-1">
+                      <span className="text-yellow-400 text-xs">{"★".repeat(Math.round(featuredBook.rating))}</span>
+                      <span className="text-xs text-gray-400">{featuredBook.reviewCount}</span>
+                    </div>
+                    <a
+                      href={`https://www.amazon.com/dp/${featuredBook.asin}?tag=specialnee06a-20`}
+                      target="_blank" rel="noopener noreferrer"
+                      className="inline-block mt-2 text-xs font-semibold px-3 py-1.5 rounded-lg text-white"
+                      style={{ backgroundColor: "oklch(0.72 0.15 55)" }}
+                    >
+                      View on Amazon →
+                    </a>
+                  </div>
+                </div>
+              </div>
+            )}
+            <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+              <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">Quick Facts</p>
+              <ul className="space-y-2">
+                {condition.symptoms.slice(0, 4).map((s, i) => (
+                  <li key={i} className="flex items-start gap-2 text-xs text-gray-600">
+                    <span className="mt-0.5 flex-shrink-0" style={{ color: "oklch(0.48 0.12 192)" }}>•</span>
+                    <span>{s}</span>
+                  </li>
+                ))}
+              </ul>
+              <Link
+                href={`/conditions/${condition.slug}#symptoms`}
+                className="text-xs font-semibold mt-3 inline-block"
+                style={{ color: "oklch(0.48 0.12 192)" }}
+              >
+                See all symptoms →
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 
 const stats = [
@@ -173,7 +325,7 @@ const serviceAreas = [
   },
 ];
 
-const conditions = [
+const conditionNames = [
   "Autism Spectrum Disorder", "ADHD", "Down Syndrome", "Cerebral Palsy",
   "Dyslexia", "Epilepsy", "Fragile X Syndrome", "Hearing Loss",
   "Intellectual Disability", "Muscular Dystrophy", "Rett Syndrome",
@@ -1017,7 +1169,7 @@ export default function Home() {
             </div>
 
             <div className="flex flex-wrap gap-3">
-              {conditions.map((condition) => (
+              {conditionNames.map((condition) => (
                 <Link
                   key={condition}
                   href={`/conditions#${condition.toLowerCase().replace(/\s+/g, "-")}`}
@@ -1676,6 +1828,8 @@ export default function Home() {
 
         {/* -- RECENTLY ADDED -- */}
         <RecentlyAddedSection />
+        {/* -- CONDITION OF THE WEEK -- */}
+        <ConditionOfTheWeekSection />
 
         {/* -- JOIN CTA -- */}
         <section className="py-20 bg-white">

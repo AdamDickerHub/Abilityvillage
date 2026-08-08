@@ -984,3 +984,11 @@
 - [x] Speech Disorders, Stuttering, Apraxia, Pica, Separation Anxiety — books added
 - [x] twitter:site tag confirmed as @Ability Village (already correct)
 - [x] AdSense Auto Ads confirmed active — no manual slot IDs needed
+
+## Sprint: Condition of the Week + Related Conditions Enhancement (Aug 2026)
+- [x] Condition of the Week section on homepage — deterministic weekly rotation by ISO week number
+- [x] Featured book card with Amazon affiliate link in Condition of the Week sidebar
+- [x] Quick Facts panel in Condition of the Week sidebar
+- [x] Full-width Related Conditions section on all condition detail pages (above bottom CTA)
+- [x] Related Conditions cards show category badge, overview snippet, and hover animation
+- [x] Admin Newsletter CSV export confirmed working (already built, now verified)

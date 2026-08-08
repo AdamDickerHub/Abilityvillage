@@ -931,6 +931,55 @@ export default function ConditionDetailPage() {
       </main>
 
       {/* Bottom CTA Banner */}
+      {/* Full-width Related Conditions Section */}
+      {relatedConditionObjects.length > 0 && (
+        <section className="py-12 border-t border-gray-100" style={{ backgroundColor: "oklch(0.98 0.01 192)" }}>
+          <div className="container">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="h-1 w-10 rounded-full" style={{ backgroundColor: colors.badge }} />
+              <h2 className="text-lg font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>
+                Related Conditions
+              </h2>
+              <Link
+                href="/conditions"
+                className="ml-auto text-xs font-semibold"
+                style={{ color: "oklch(0.48 0.12 192)" }}
+              >
+                Browse all 120+ conditions →
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {relatedConditionObjects.slice(0, 4).map(rc => {
+                const rcColors = CATEGORY_COLORS[rc.category];
+                return (
+                  <Link
+                    key={rc.slug}
+                    href={`/conditions/${rc.slug}`}
+                    className="group rounded-2xl border p-5 hover:shadow-md transition-all duration-200 hover:-translate-y-0.5"
+                    style={{ borderColor: rcColors.border, backgroundColor: rcColors.bg }}
+                  >
+                    <div className="flex items-center gap-2 mb-3">
+                      <span className="text-xl">{rcColors.icon}</span>
+                      <span className="text-xs font-semibold px-2 py-0.5 rounded-full text-white" style={{ backgroundColor: rcColors.badge }}>
+                        {CATEGORY_LABELS[rc.category]}
+                      </span>
+                    </div>
+                    <h3 className="font-bold text-gray-900 text-sm mb-1.5 group-hover:text-gray-700" style={{ fontFamily: "'Playfair Display', serif" }}>
+                      {rc.name}
+                    </h3>
+                    <p className="text-xs text-gray-500 line-clamp-2 leading-relaxed mb-3">
+                      {rc.overview.slice(0, 100)}…
+                    </p>
+                    <span className="text-xs font-semibold flex items-center gap-1" style={{ color: rcColors.badge }}>
+                      Learn more <ChevronRight className="h-3 w-3" />
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
       <div className="py-12 px-4" style={{ background: `linear-gradient(135deg, oklch(0.22 0.06 240) 0%, ${colors.badge} 100%)` }}>
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-2xl md:text-3xl font-bold text-white mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>
