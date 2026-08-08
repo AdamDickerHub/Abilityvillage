@@ -9,7 +9,7 @@ import {
   AlertCircle, BookOpen, Heart, Users, ExternalLink,
   ChevronRight, Brain, Stethoscope, Shield, Globe,
   CheckCircle2, ArrowLeft, Phone, Info, Activity,
-  Pill, BookMarked, ArrowRight, Star, MapPin, Tag
+  Pill, BookMarked, ArrowRight, Star, MapPin, Tag, Clipboard, ClipboardCheck
 } from "lucide-react";
 import { conditions, CATEGORY_LABELS, type Condition } from "@/data/conditions";
 import { getConditionHub } from "@/data/conditionsExtended";
@@ -88,6 +88,8 @@ export default function ConditionDetailPage() {
   const contentRef = useRef<HTMLDivElement>(null);
   const tabBarRef = useRef<HTMLDivElement>(null);
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const [readingProgress, setReadingProgress] = useState(0);
+  const [copiedTab, setCopiedTab] = useState(false);
   const [, setLocation] = useLocation();
 
   const handleTabClick = (tabId: Tab) => {
@@ -118,6 +120,29 @@ export default function ConditionDetailPage() {
   }, []);
 
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
+  // Reading progress: track scroll through the content area
+  useEffect(() => {
+    const onScroll = () => {
+      if (!contentRef.current) return;
+      const el = contentRef.current;
+      const totalHeight = el.scrollHeight - window.innerHeight;
+      if (totalHeight <= 0) { setReadingProgress(100); return; }
+      const scrolled = Math.max(0, window.scrollY - el.offsetTop);
+      const pct = Math.min(100, Math.round((scrolled / totalHeight) * 100));
+      setReadingProgress(pct);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [activeTab]);
+  // Copy current tab link to clipboard
+  const copyTabLink = () => {
+    const url = `https://abilityvillage.com/conditions/${slug}#${activeTab}`;
+    navigator.clipboard.writeText(url).then(() => {
+      setCopiedTab(true);
+      setTimeout(() => setCopiedTab(false), 2000);
+    });
+  };
 
   // Fetch claim-verified listing IDs so the badge appears on approved-claim listings
   const { data: claimVerifiedIds } = trpc.profile.getVerifiedListingIds.useQuery();
@@ -298,7 +323,25 @@ export default function ConditionDetailPage() {
             <Link href={`/conditions/${condition.slug}/resource-pack`} className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium border border-gray-200 text-gray-600 hover:bg-gray-50 transition-colors whitespace-nowrap">
               📄 Resource Pack
             </Link>
+            {/* Copy tab link button */}
+            <button
+              onClick={copyTabLink}
+              title={copiedTab ? "Copied!" : "Copy link to this tab"}
+              className="ml-auto flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium border border-gray-200 text-gray-500 hover:bg-gray-50 hover:text-gray-700 transition-colors whitespace-nowrap"
+            >
+              {copiedTab
+                ? <ClipboardCheck className="h-3.5 w-3.5 text-green-500" />
+                : <Clipboard className="h-3.5 w-3.5" />}
+              {copiedTab ? "Copied!" : "Copy tab link"}
+            </button>
           </div>
+        </div>
+        {/* Reading progress bar */}
+        <div className="h-0.5 w-full bg-gray-100">
+          <div
+            className="h-full transition-all duration-100"
+            style={{ width: `${readingProgress}%`, backgroundColor: colors.badge }}
+          />
         </div>
       </div>
 

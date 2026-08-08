@@ -961,3 +961,7 @@
 - [x] Pagination on Admin Community Q&A moderation tab
 - [x] Pagination on Admin Reviews moderation tab
 - [x] Category filters on homepage trending searches section
+## Sprint: Global Back-to-Top + Copy Tab Link + Reading Progress (Aug 2026)
+- [x] Global back-to-top button on all hub/directory/resource pages (excludes condition detail which has its own)
+- [x] Copy tab link button on condition detail tab bar (clipboard icon, copies URL with hash anchor)
+- [x] Reading progress indicator on condition detail tab bar (thin colored line, 0–100% scroll progress)
