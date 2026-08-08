@@ -1020,3 +1020,14 @@
 - [x] Affiliate books section added to School Options Guide (6 special education books with Amazon affiliate links)
 - [x] "Download as PDF" button added to School Options Guide hero (sets clean filename, triggers print dialog)
 - [x] "Print / Save as PDF" and "Download as PDF" buttons shown as a button group in the hero
+
+## Sprint: Resource Library + Mega-menu + Share Button (Aug 2026)
+- [x] "📋 School Options Guide" added to Education Hub section of Community mega-menu in Header.tsx
+- [x] Parent Resource Library page created at /resources/parent-library
+- [x] Library shows 23 resources: 10 resource packs, 5 guides, 7 interactive tools, 1 checklist
+- [x] Library has search bar, category filter chips (14 categories), type dropdown, and result count
+- [x] Featured section shows 5 most popular resources at the top
+- [x] "Share this guide" button added to School Options Guide hero (Web Share API + Twitter fallback)
+- [x] Duplicate print button blocks cleaned up in SchoolOptionsGuide.tsx
+- [x] /resources/parent-library added to sitemap.ts with priority 0.8
+- [x] Route registered in App.tsx

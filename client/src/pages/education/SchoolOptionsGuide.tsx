@@ -23,6 +23,39 @@ const SCHOOL_BOOKS = [
 const HUB_COLOR = "oklch(0.55 0.16 80)";
 const HUB_BG = "oklch(0.97 0.02 80)";
 
+function ShareGuideButton() {
+  const [copied, setCopied] = React.useState(false);
+  const url = "https://abilityvillage.com/education/school-options-guide";
+  const text = "Free parent guide: 19 school options for children with disabilities, ABA questions, red flags, and a step-by-step decision process. Via @AbilityVillage";
+
+  const handleShare = async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: "School Options Parent Guide — Supportive Minds™", text, url });
+        return;
+      } catch { /* user cancelled */ }
+    }
+    // Fallback: open Twitter intent
+    const tweetUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+    window.open(tweetUrl, "_blank", "noopener,noreferrer,width=600,height=400");
+    setCopied(true);
+    setTimeout(() => setCopied(false), 3000);
+  };
+
+  return (
+    <button
+      onClick={handleShare}
+      className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm transition-all hover:opacity-90 shadow-lg border"
+      style={{ backgroundColor: copied ? "oklch(0.60 0.15 140)" : "rgba(255,255,255,0.15)", borderColor: "rgba(255,255,255,0.3)", color: "white" }}
+    >
+      {copied
+        ? <><Share2 className="h-4 w-4" /> Shared!</>
+        : <><Share2 className="h-4 w-4" /> Share this guide</>
+      }
+    </button>
+  );
+}
+
 const SCHOOL_OPTIONS = [
   { name: "Traditional public school", desc: "Neighborhood district school with access to general education, special education evaluation, IEP or 504 supports, specialists, transportation, and extracurriculars.", note: "Ask about class size, staff training, sensory supports, discipline, communication, inclusion, and whether the IEP is consistently implemented." },
   { name: "Public charter school", desc: "Publicly funded school with its own mission or teaching model.", note: "Confirm special education capacity, transportation, enrollment rules, staff stability, and whether the model truly fits your child." },
@@ -138,13 +171,7 @@ export default function SchoolOptionsGuide() {
                   "The goal is not to find the 'best' school. The goal is to find the environment where your child can feel safe, communicate, learn, belong, and make meaningful progress—without being required to hide who they are."
                 </div>
               </div>
-              <button
-                onClick={() => window.print()}
-                className="flex items-center gap-2 px-5 py-3 rounded-xl bg-white font-semibold text-sm transition-all hover:bg-gray-50 shadow-lg print:hidden"
-                style={{ color: HUB_COLOR }}
-              >
-                <Printer className="h-4 w-4" /> Print / Save as PDF
-              </button>
+
               <div className="flex flex-col gap-2 print:hidden">
                 <button
                   onClick={() => window.print()}
@@ -155,8 +182,6 @@ export default function SchoolOptionsGuide() {
                 </button>
                 <button
                   onClick={() => {
-                    // Trigger browser print dialog — user can choose "Save as PDF" in the print dialog
-                    // This is the most reliable cross-browser PDF export without a server-side library
                     const title = document.title;
                     document.title = "School-Options-Parent-Guide-SupportiveMinds";
                     window.print();
@@ -167,6 +192,7 @@ export default function SchoolOptionsGuide() {
                 >
                   <Download className="h-4 w-4" /> Download as PDF
                 </button>
+                <ShareGuideButton />
               </div>
             </div>
           </div>
