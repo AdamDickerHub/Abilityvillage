@@ -1004,3 +1004,12 @@
 - [x] 12 months of disability awareness days/months with emoji, color, and links to relevant condition/hub pages
 - [x] Comprehensive print CSS added to index.css for all Resource Pack pages
 - [x] Print CSS: hides header/footer, sets A4 margins, forces color printing, avoids page breaks inside cards
+
+## Sprint: Awareness Banner + Social Share + Supportive Minds Guide (Aug 2026)
+- [x] "What's happening this week" awareness banner in hero — shows active awareness events for the current week
+- [x] Social share buttons on Awareness Calendar — opens pre-written tweet for each month's awareness events
+- [x] Supportive Minds™ School Options Parent Guide page at /education/school-options-guide
+- [x] Guide covers 19 school types, ABA questions, red flags/green flags, decision framework, tour checklist, step-by-step process
+- [x] Credit footer: "Content © Supportive Minds™. All rights reserved. Used with permission."
+- [x] Guide linked from Education Hub landing page as "School Options Parent Guide" card
+- [x] Route registered in App.tsx

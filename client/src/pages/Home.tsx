@@ -92,6 +92,26 @@ const AWARENESS_MONTHS = [
 function DisabilityAwarenessDaysSection() {
   const now = new Date();
   const currentMonth = now.getMonth() + 1; // 1-12
+  const [sharedMonth, setSharedMonth] = React.useState<number | null>(null);
+
+  const handleShareMonth = (monthData: typeof AWARENESS_MONTHS[0]) => {
+    const monthAwareness = monthData.days.filter(d => d.date.includes("(month)"));
+    const specific = monthData.days.filter(d => !d.date.includes("(month)"));
+    let text: string;
+    if (monthAwareness.length > 0) {
+      const names = monthAwareness.map(d => d.name).join(" & ");
+      text = `It's ${names}! Learn more and find support resources at https://abilityvillage.com #DisabilityAwareness #AbilityVillage`;
+    } else if (specific.length > 0) {
+      text = `${monthData.name} has important disability awareness days including ${specific[0].name}. Find support at https://abilityvillage.com #DisabilityAwareness`;
+    } else {
+      text = `Find disability support resources for ${monthData.name} at https://abilityvillage.com #DisabilityAwareness`;
+    }
+    const tweetUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
+    window.open(tweetUrl, "_blank", "noopener,noreferrer,width=600,height=400");
+    setSharedMonth(monthData.month);
+    setTimeout(() => setSharedMonth(null), 3000);
+  };
+
   // Show current month + next 2 months (wrap around)
   const monthsToShow = [0, 1, 2].map(offset => {
     const idx = ((currentMonth - 1 + offset) % 12);
@@ -123,6 +143,17 @@ function DisabilityAwarenessDaysSection() {
                     This Month
                   </span>
                 )}
+                <button
+                  onClick={() => handleShareMonth(monthData)}
+                  className="ml-auto flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold border transition-all hover:bg-gray-50 active:scale-95"
+                  style={{ borderColor: "oklch(0.88 0.04 192)", color: sharedMonth === monthData.month ? "oklch(0.55 0.15 140)" : "oklch(0.48 0.12 192)" }}
+                  title={`Share ${monthData.name} awareness events on Twitter/X`}
+                >
+                  {sharedMonth === monthData.month
+                    ? <><Check className="h-3 w-3" /> Shared!</>
+                    : <><Share2 className="h-3 w-3" /> Share</>
+                  }
+                </button>
               </div>
               <div className="space-y-2.5">
                 {monthData.days.map((day, i) => (
@@ -158,6 +189,32 @@ function DisabilityAwarenessDaysSection() {
 }
 
 // ─── CONDITION OF THE WEEK ────────────────────────────────────────────────────
+
+// ─── THIS WEEK'S AWARENESS EVENTS ────────────────────────────────────────────
+// Returns awareness days/months that are active in the current week
+function getThisWeekAwarenessEvents(): typeof AWARENESS_MONTHS[0]["days"] {
+  const now = new Date();
+  const month = now.getMonth() + 1; // 1-12
+  const day = now.getDate();
+  const monthData = AWARENESS_MONTHS.find(m => m.month === month);
+  if (!monthData) return [];
+
+  const monthName = monthData.name.slice(0, 3); // "Jan", "Feb", etc.
+  // Get start/end of current week (Mon–Sun)
+  const dayOfWeek = now.getDay(); // 0=Sun
+  const weekStart = day - (dayOfWeek === 0 ? 6 : dayOfWeek - 1);
+  const weekEnd = weekStart + 6;
+
+  return monthData.days.filter(d => {
+    // Month-long awareness — always show during the month
+    if (d.date.includes("(month)")) return true;
+    // Specific date — check if it falls in the current week
+    const match = d.date.match(/(\d+)$/);
+    if (!match) return false;
+    const eventDay = parseInt(match[1]);
+    return eventDay >= weekStart && eventDay <= weekEnd;
+  });
+}
 const COTW_COLORS: Record<string, { bg: string; badge: string; icon: string }> = {
   "neurological":  { bg: "oklch(0.97 0.02 260)", badge: "oklch(0.55 0.18 260)", icon: "🧠" },
   "developmental": { bg: "oklch(0.97 0.02 192)", badge: "oklch(0.48 0.12 192)", icon: "🌱" },
@@ -1011,9 +1068,37 @@ export default function Home() {
                   </Link>
                 ))}
               </div>
-            </div>
-          </div>
-        </section>
+              {/* What's happening this week — awareness banner */}
+              {(() => {
+                const weekEvents = getThisWeekAwarenessEvents();
+                if (weekEvents.length === 0) return null;
+                const primary = weekEvents[0];
+                const extra = weekEvents.length - 1;
+                return (
+                  <div className="mt-4 flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium" style={{ backgroundColor: "oklch(0.48 0.12 192 / 0.25)", backdropFilter: "blur(8px)", border: "1px solid oklch(0.72 0.08 192 / 0.4)" }}>
+                    <span className="text-lg flex-shrink-0">{primary.emoji}</span>
+                    <div className="flex-1 min-w-0">
+                      <span className="text-white/70 text-xs uppercase tracking-wide font-semibold">This week: </span>
+                      <Link href={primary.href} className="text-white font-semibold hover:underline">
+                        {primary.name}
+                      </Link>
+                      {extra > 0 && (
+                        <span className="text-white/60 text-xs ml-2">+{extra} more awareness event{extra > 1 ? "s" : ""}</span>
+                      )}
+                    </div>
+                    <Link
+                      href={primary.href}
+                      className="flex-shrink-0 text-xs font-semibold px-3 py-1.5 rounded-lg text-white transition-all hover:bg-white/20"
+                      style={{ backgroundColor: "oklch(0.72 0.15 55)" }}
+                    >
+                      Learn more →
+                    </Link>
+                  </div>
+                );
+              })()}
+           </div>
+         </div>
+       </section>
 
         {/* -- PROFESSIONALS NEAR ME WIDGET -- */}
         <div className="bg-white border-b border-gray-100 py-8">
