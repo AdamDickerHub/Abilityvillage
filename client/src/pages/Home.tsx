@@ -9,7 +9,7 @@ import {
   Search, Brain, Smile, Heart, HandHeart, Baby, UserCheck,
   Star, Medal, Cpu, Users, Globe, ArrowRight, Shield,
   CheckCircle, Building2, Accessibility, BookOpen, LifeBuoy,
-  ChevronRight, Phone
+  ChevronRight, Phone, Share2, Check, Link2
 } from "lucide-react";
 import {
   Home as HomeIcon, DollarSign, GraduationCap, ClipboardList,
@@ -47,6 +47,20 @@ function getISOWeek(date: Date): number {
 }
 function ConditionOfTheWeekSection() {
   const weekNum = getISOWeek(new Date());
+  const [copied, setCopied] = React.useState(false);
+
+  const handleShare = (slug: string) => {
+    const url = `https://abilityvillage.com/conditions/${slug}`;
+    if (navigator.share) {
+      navigator.share({ title: condition?.name, url }).catch(() => {});
+    } else {
+      navigator.clipboard.writeText(url).then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      });
+    }
+  };
+
   const enriched = allConditions.filter(c => {
     const hub = getConditionHub(c.slug);
     return hub?.faq?.length && hub?.affiliateBooks?.length;
@@ -108,6 +122,13 @@ function ConditionOfTheWeekSection() {
                 >
                   Financial Benefits
                 </Link>
+                <button
+                  onClick={() => handleShare(condition.slug)}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border border-gray-200 text-gray-600 bg-white transition-all hover:border-gray-300 hover:shadow-sm active:scale-95"
+                  title="Share this condition"
+                >
+                  {copied ? <><Check className="h-4 w-4 text-green-500" /> Copied!</> : <><Share2 className="h-4 w-4" /> Share</>}
+                </button>
               </div>
             </div>
           </div>

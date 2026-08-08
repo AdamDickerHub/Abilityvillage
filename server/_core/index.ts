@@ -71,6 +71,24 @@ async function startServer() {
     "disability-benefits-veterans-guide",
     "/manus-storage/blog-veterans-cover_d2448157.jpg"
   ).catch(() => { /* silently skip if DB unavailable */ });
+
+  // Ping Google and Bing to re-index the sitemap on every production deployment
+  if (process.env.NODE_ENV === "production") {
+    const SITEMAP_URL = "https://abilityvillage.com/sitemap.xml";
+    const pingUrls = [
+      `https://www.google.com/ping?sitemap=${encodeURIComponent(SITEMAP_URL)}`,
+      `https://www.bing.com/ping?sitemap=${encodeURIComponent(SITEMAP_URL)}`,
+    ];
+    setTimeout(() => {
+      Promise.allSettled(
+        pingUrls.map(url =>
+          fetch(url, { method: "GET", signal: AbortSignal.timeout(8000) })
+            .then(r => console.log(`[sitemap-ping] ${url.includes("google") ? "Google" : "Bing"}: HTTP ${r.status}`))
+            .catch(err => console.warn(`[sitemap-ping] Failed to ping: ${err.message}`))
+        )
+      );
+    }, 5000); // 5s delay so the server is fully ready before pinging
+  }
 }
 
 startServer().catch(console.error);

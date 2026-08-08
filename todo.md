@@ -992,3 +992,9 @@
 - [x] Full-width Related Conditions section on all condition detail pages (above bottom CTA)
 - [x] Related Conditions cards show category badge, overview snippet, and hover animation
 - [x] Admin Newsletter CSV export confirmed working (already built, now verified)
+
+## Sprint: Share Button + Newsletter Template + Sitemap Ping (Aug 2026)
+- [x] Share button on Condition of the Week card — uses Web Share API with clipboard fallback
+- [x] Weekly Newsletter email template in Admin Dashboard — HTML email with condition spotlight, FAQ, and book recommendation
+- [x] Admin Newsletter tab: "Weekly Email Preview" button opens modal with live iframe preview and Copy HTML button
+- [x] Sitemap ping to Google and Bing on every production deployment (fires 5s after server start)

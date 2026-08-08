@@ -34,6 +34,78 @@ import {
 } from "lucide-react";
 import { Calendar, BarChart2, Lightbulb, Search, MessageSquare, Star, ThumbsUp, ThumbsDown } from "lucide-react";
 import { Download } from "lucide-react";
+import { Send, X as XIcon } from "lucide-react";
+import { conditions as allConditions, CATEGORY_LABELS } from "@/data/conditions";
+import { getConditionHub } from "@/data/conditionsExtended";
+
+// ── Condition of the Week email generator ─────────────────────────────────────
+function getISOWeekAdmin(date: Date): number {
+  const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+  d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));
+  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+  return Math.ceil((((d.getTime() - yearStart.getTime()) / 86400000) + 1) / 7);
+}
+function buildCOTWEmailHtml(): string {
+  const weekNum = getISOWeekAdmin(new Date());
+  const enriched = allConditions.filter(c => {
+    const hub = getConditionHub(c.slug);
+    return hub?.faq?.length && hub?.affiliateBooks?.length;
+  });
+  const condition = enriched[weekNum % enriched.length];
+  if (!condition) return "<p>No condition available for this week.</p>";
+  const hub = getConditionHub(condition.slug);
+  const book = hub?.affiliateBooks?.[0];
+  const faq = hub?.faq?.[0];
+  const conditionUrl = `https://abilityvillage.com/conditions/${condition.slug}`;
+  const bookUrl = book ? `https://www.amazon.com/dp/${book.asin}?tag=specialnee06a-20` : "";
+  const categoryLabel = CATEGORY_LABELS[condition.category] ?? condition.category;
+  return `<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ability Village — Condition of the Week</title></head>
+<body style="margin:0;padding:0;background:#f4f7f6;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">
+<table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f7f6;padding:32px 16px;">
+<tr><td align="center">
+<table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.08);">
+  <tr><td style="background:linear-gradient(135deg,#0d6e6e 0%,#0a5555 100%);padding:32px 40px;text-align:center;">
+    <p style="margin:0 0 4px;color:rgba(255,255,255,0.7);font-size:12px;text-transform:uppercase;letter-spacing:2px;">Ability Village Newsletter</p>
+    <h1 style="margin:0;color:#ffffff;font-size:28px;font-weight:700;font-family:Georgia,serif;">Condition of the Week</h1>
+    <p style="margin:8px 0 0;color:rgba(255,255,255,0.8);font-size:14px;">Week ${weekNum} — Your trusted source for disability &amp; special needs support</p>
+  </td></tr>
+  <tr><td style="padding:32px 40px 24px;">
+    <p style="margin:0 0 8px;color:#0d6e6e;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;">${categoryLabel}</p>
+    <h2 style="margin:0 0 12px;color:#1a2e3b;font-size:24px;font-weight:700;font-family:Georgia,serif;">${condition.name}</h2>
+    <p style="margin:0 0 4px;color:#6b7280;font-size:12px;"><strong>Prevalence:</strong> ${condition.prevalence}</p>
+    <p style="margin:16px 0;color:#374151;font-size:15px;line-height:1.7;">${condition.overview.slice(0, 280)}...</p>
+    ${faq ? `<div style="background:#f0faf9;border-left:4px solid #0d6e6e;border-radius:0 8px 8px 0;padding:16px 20px;margin:20px 0;">
+      <p style="margin:0 0 6px;color:#0d6e6e;font-size:12px;font-weight:700;text-transform:uppercase;">Frequently Asked</p>
+      <p style="margin:0 0 8px;color:#1a2e3b;font-size:14px;font-weight:600;">${faq.question}</p>
+      <p style="margin:0;color:#4b5563;font-size:13px;line-height:1.6;">${faq.answer.slice(0, 200)}...</p>
+    </div>` : ""}
+    <table cellpadding="0" cellspacing="0" style="margin:24px 0;"><tr>
+      <td style="padding-right:12px;"><a href="${conditionUrl}" style="display:inline-block;background:#0d6e6e;color:#ffffff;text-decoration:none;font-size:14px;font-weight:700;padding:12px 24px;border-radius:8px;">Explore ${condition.name} &rarr;</a></td>
+      <td><a href="${conditionUrl}#financial" style="display:inline-block;border:2px solid #0d6e6e;color:#0d6e6e;text-decoration:none;font-size:14px;font-weight:600;padding:10px 20px;border-radius:8px;">Financial Benefits</a></td>
+    </tr></table>
+  </td></tr>
+  ${book ? `<tr><td style="padding:0 40px 32px;">
+    <div style="background:#fffbf5;border:1px solid #fde68a;border-radius:12px;padding:20px 24px;">
+      <p style="margin:0 0 12px;color:#92400e;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;">Recommended Reading</p>
+      <table cellpadding="0" cellspacing="0" width="100%"><tr>
+        <td width="64" style="padding-right:16px;vertical-align:top;"><a href="${bookUrl}"><img src="https://images-na.ssl-images-amazon.com/images/P/${book.asin}.01.MZZZZZZZ.jpg" width="64" style="border-radius:6px;display:block;" alt="${book.title}"></a></td>
+        <td style="vertical-align:top;">
+          <a href="${bookUrl}" style="color:#1a2e3b;text-decoration:none;font-size:14px;font-weight:700;line-height:1.4;">${book.title}</a>
+          <p style="margin:4px 0;color:#6b7280;font-size:12px;">${book.author}</p>
+          <a href="${bookUrl}" style="display:inline-block;margin-top:8px;background:#e07b39;color:#ffffff;text-decoration:none;font-size:12px;font-weight:700;padding:6px 14px;border-radius:6px;">View on Amazon &rarr;</a>
+        </td>
+      </tr></table>
+    </div>
+  </td></tr>` : ""}
+  <tr><td style="background:#f9fafb;border-top:1px solid #e5e7eb;padding:24px 40px;text-align:center;">
+    <p style="margin:0 0 8px;color:#9ca3af;font-size:12px;">You're receiving this because you subscribed at <a href="https://abilityvillage.com" style="color:#0d6e6e;">abilityvillage.com</a></p>
+    <p style="margin:0;color:#9ca3af;font-size:12px;"><a href="https://abilityvillage.com/newsletter/unsubscribe?token={{UNSUB_TOKEN}}" style="color:#9ca3af;">Unsubscribe</a> &middot; <a href="https://abilityvillage.com" style="color:#9ca3af;">Visit Website</a></p>
+  </td></tr>
+</table></td></tr></table>
+</body></html>`;
+}
 import SEO from "@/components/SEO";
 
 type AdminTab = "submissions" | "users" | "blog" | "claims" | "newsletter" | "events" | "org-suggestions" | "feature-requests" | "analytics" | "search-analytics" | "community-qa" | "reviews";
@@ -53,6 +125,8 @@ const STATUS_BG: Record<string, string> = {
 export default function AdminDashboard() {
   const { user, loading, isAuthenticated } = useAuth();
   const [activeTab, setActiveTab] = useState<AdminTab>("submissions");
+  const [showEmailPreview, setShowEmailPreview] = useState(false);
+  const [emailHtmlCopied, setEmailHtmlCopied] = useState(false);
   const [qaPage, setQaPage] = useState(0);
   const [reviewsPage, setReviewsPage] = useState(0);
   const QA_PAGE_SIZE = 10;
@@ -631,7 +705,15 @@ export default function AdminDashboard() {
           {activeTab === "newsletter" && (
             <div>
               <div className="flex items-center gap-4 mb-6">
-                <span className="text-sm text-gray-500">{subscribers?.length ?? 0} total subscribers</span>
+              <span className="text-sm text-gray-500">{subscribers?.length ?? 0} total subscribers</span>
+                <button
+                  onClick={() => setShowEmailPreview(true)}
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-white transition-all hover:-translate-y-0.5"
+                  style={{ backgroundColor: "oklch(0.72 0.15 55)" }}
+                >
+                  <Send className="h-3.5 w-3.5" />
+                  Weekly Email Preview
+                </button>
                 {subscribers && (subscribers as any[]).length > 0 && (
                   <button
                     onClick={() => {
@@ -701,12 +783,69 @@ export default function AdminDashboard() {
                   </table>
                 </div>
               )}
-              {!subsLoading && (!subscribers || (subscribers as any[]).length === 0) && (
-                <div className="text-center py-16">
-                  <Mail className="w-12 h-12 mx-auto mb-4 text-gray-200" />
-                  <p className="text-gray-500">No newsletter subscribers yet.</p>
+            {!subsLoading && (!subscribers || (subscribers as any[]).length === 0) && (
+              <div className="text-center py-16">
+                <Mail className="w-12 h-12 mx-auto mb-4 text-gray-200" />
+                <p className="text-gray-500">No newsletter subscribers yet.</p>
+              </div>
+            )}
+          </div>
+          )}
+          {/* Email Preview Modal */}
+          {showEmailPreview && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ backgroundColor: "rgba(0,0,0,0.6)" }}>
+              <div className="bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col">
+                <div className="flex items-center justify-between p-5 border-b border-gray-100">
+                  <div>
+                    <h2 className="font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Weekly Newsletter Preview</h2>
+                    <p className="text-xs text-gray-500 mt-0.5">Copy the HTML below and paste into Mailchimp, Klaviyo, or your email platform</p>
+                  </div>
+                  <button onClick={() => setShowEmailPreview(false)} className="p-2 rounded-lg hover:bg-gray-100 transition-colors">
+                    <XIcon className="h-5 w-5 text-gray-500" />
+                  </button>
                 </div>
-              )}
+                <div className="flex-1 overflow-auto p-5 space-y-4">
+                  {/* Live preview */}
+                  <div className="border border-gray-200 rounded-xl overflow-hidden">
+                    <div className="bg-gray-50 px-4 py-2 border-b border-gray-200 flex items-center gap-2">
+                      <div className="w-3 h-3 rounded-full bg-red-400" />
+                      <div className="w-3 h-3 rounded-full bg-yellow-400" />
+                      <div className="w-3 h-3 rounded-full bg-green-400" />
+                      <span className="text-xs text-gray-500 ml-2">Email Preview</span>
+                    </div>
+                    <iframe
+                      srcDoc={buildCOTWEmailHtml()}
+                      className="w-full"
+                      style={{ height: "400px", border: "none" }}
+                      title="Email Preview"
+                    />
+                  </div>
+                  {/* Copy HTML button */}
+                  <div className="flex gap-3">
+                    <button
+                      onClick={() => {
+                        navigator.clipboard.writeText(buildCOTWEmailHtml()).then(() => {
+                          setEmailHtmlCopied(true);
+                          setTimeout(() => setEmailHtmlCopied(false), 2500);
+                        });
+                      }}
+                      className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white transition-all hover:-translate-y-0.5"
+                      style={{ backgroundColor: emailHtmlCopied ? "oklch(0.55 0.15 140)" : "oklch(0.48 0.12 192)" }}
+                    >
+                      {emailHtmlCopied ? "✓ Copied!" : "Copy HTML"}
+                    </button>
+                    <a
+                      href="https://mailchimp.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border border-gray-200 text-gray-600 hover:bg-gray-50 transition-all"
+                    >
+                      Open Mailchimp →
+                    </a>
+                  </div>
+                  <p className="text-xs text-gray-400">Tip: In Mailchimp, create a new campaign → paste HTML in the code editor. Replace <code>{"{{UNSUB_TOKEN}}"}</code> with Mailchimp's unsubscribe merge tag.</p>
+                </div>
+              </div>
             </div>
           )}
 
