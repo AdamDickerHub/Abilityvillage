@@ -575,7 +575,22 @@ export default function CaregiversPage() {
           </div>
 
           
-          <PeopleAlsoAsk
+          {/* Caregiver Benefits Guide CTA */}
+      <div className="my-8 p-6 rounded-2xl border-2 border-[oklch(0.55_0.15_140)] bg-[oklch(0.97_0.02_140)]">
+        <div className="flex items-start gap-4">
+          <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 bg-[oklch(0.55_0.15_140)]">
+            <span className="text-white text-lg">💰</span>
+          </div>
+          <div className="flex-1">
+            <h3 className="font-bold text-gray-900 mb-1">Caregiver Benefits Guide</h3>
+            <p className="text-sm text-gray-600 mb-3">Discover FMLA job protection, Medicaid self-direction pay, respite funding, tax credits, and VA caregiver support — everything you're entitled to as a caregiver.</p>
+            <a href="/caregivers/benefits-guide" className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-white text-sm font-semibold" style={{ backgroundColor: "oklch(0.55 0.15 140)" }}>
+              View Caregiver Benefits Guide →
+            </a>
+          </div>
+        </div>
+      </div>
+      <PeopleAlsoAsk
             accentColor="oklch(0.55 0.15 140)"
             items={[
               { question: "What financial support is available for family caregivers?", answer: "Family caregivers may qualify for Medicaid self-direction programs (paying family members as caregivers), FMLA unpaid leave, caregiver tax deductions, state respite care grants, and the National Family Caregiver Support Program. Contact your Area Agency on Aging or state Medicaid office." },

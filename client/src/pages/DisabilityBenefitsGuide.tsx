@@ -314,6 +314,64 @@ export default function DisabilityBenefitsGuidePage() {
             </Link>
           </section>
 
+
+          {/* Benefits Checklist — printable */}
+          <section id="checklist" className="bg-white rounded-2xl border-2 p-6 shadow-sm" style={{ borderColor: TEAL }}>
+            <div className="flex items-center justify-between mb-4 print:hidden">
+              <div className="flex items-center gap-3">
+                <div className="h-1 w-8 rounded-full" style={{ backgroundColor: TEAL }} />
+                <h2 className="text-xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Benefits Checklist</h2>
+              </div>
+              <div className="flex gap-2">
+                <button
+                  onClick={() => window.print()}
+                  className="flex items-center gap-2 px-4 py-2 rounded-xl text-white text-sm font-semibold transition-all hover:-translate-y-0.5 shadow-sm"
+                  style={{ backgroundColor: TEAL }}
+                >
+                  🖨️ Print Checklist
+                </button>
+                <button
+                  onClick={() => { document.title = "Disability-Benefits-Checklist-AbilityVillage"; window.print(); setTimeout(() => { document.title = "Disability Benefits Guide | Ability Village"; }, 500); }}
+                  className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border-2 transition-all hover:-translate-y-0.5"
+                  style={{ borderColor: ORANGE, color: ORANGE }}
+                >
+                  📄 Save as PDF
+                </button>
+              </div>
+            </div>
+            <p className="text-sm text-gray-500 mb-5 print:hidden">Use this checklist at your attorney meeting or with a benefits counselor. Check off each item as you apply or complete it.</p>
+            <div className="hidden print:block mb-6 pb-4 border-b border-gray-200">
+              <h1 className="text-2xl font-bold text-gray-900">Disability Benefits Checklist</h1>
+              <p className="text-sm text-gray-500 mt-1">Ability Village — abilityvillage.com/benefits-guide</p>
+            </div>
+            <div className="space-y-5">
+              {[
+                { benefit: "SSI (Supplemental Security Income)", color: TEAL, steps: ["Gather medical records documenting your disability", "Collect proof of income and resources (bank statements, property records)", "Apply at SSA.gov or call 1-800-772-1213", "If denied, file an appeal within 60 days", "Consider hiring a disability attorney (paid only if you win)"] },
+                { benefit: "SSDI (Social Security Disability Insurance)", color: "oklch(0.45 0.12 260)", steps: ["Verify you have enough work credits at SSA.gov (My Social Security)", "Gather medical records and work history documentation", "Apply at SSA.gov or call 1-800-772-1213", "If denied, request reconsideration within 60 days", "After 24 months of SSDI, enroll in Medicare"] },
+                { benefit: "Medicaid & HCBS Waivers", color: "oklch(0.55 0.15 140)", steps: ["Apply for Medicaid through your state agency or Healthcare.gov", "Ask about the Katie Beckett / TEFRA option for children", "Contact your state's developmental disability agency", "Apply for HCBS waiver waitlist immediately (waitlists are years long)", "Request a needs assessment to determine waiver eligibility"] },
+                { benefit: "ABLE Account", color: ORANGE, steps: ["Confirm disability onset was before age 26", "Find your state's ABLE program at ABLEnow.org", "Open an account (takes 15-30 minutes online)", "Set up automatic monthly contributions", "Use funds only for qualified disability expenses"] },
+                { benefit: "Special Needs Trust (SNT)", color: "oklch(0.55 0.15 260)", steps: ["Find a special needs attorney at specialneedsalliance.org", "Decide: first-party SNT (own assets) or third-party SNT (family funds)", "Have attorney draft the trust document", "Fund the trust (do NOT give money directly to the person with a disability)", "Update your will to direct any inheritance to the SNT"] },
+                { benefit: "State Programs", color: "oklch(0.60 0.15 30)", steps: ["Contact your state's developmental disability agency", "Apply for state vocational rehabilitation (VR) services", "Ask about state AT (assistive technology) loan programs", "Check for state pharmaceutical assistance programs", "Inquire about state housing assistance beyond Section 8"] },
+              ].map(({ benefit, color, steps }) => (
+                <div key={benefit} className="border border-gray-100 rounded-xl p-4">
+                  <h3 className="font-bold text-sm mb-3 flex items-center gap-2" style={{ color }}>
+                    <span className="w-3 h-3 rounded-full flex-shrink-0" style={{ backgroundColor: color }} />
+                    {benefit}
+                  </h3>
+                  <ul className="space-y-2">
+                    {steps.map((step, i) => (
+                      <li key={i} className="flex items-start gap-2.5 text-sm text-gray-700">
+                        <span className="w-4 h-4 rounded border border-gray-300 flex-shrink-0 mt-0.5" />
+                        {step}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <p className="text-xs text-gray-400 mt-5">Printed from abilityvillage.com/benefits-guide — Free disability benefits resource. Not legal or financial advice.</p>
+          </section>
+
           {/* Disclaimer */}
           <div className="flex gap-3 p-5 rounded-2xl border border-amber-100 bg-amber-50">
             <AlertCircle className="h-5 w-5 text-amber-600 flex-shrink-0 mt-0.5" />

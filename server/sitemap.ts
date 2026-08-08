@@ -67,6 +67,7 @@ const staticPages = [
   { url: "/resources/parent-library", priority: "0.8", changefreq: "monthly" },
   { url: "/about/fact-sheet", priority: "0.9", changefreq: "monthly" },
   { url: "/benefits-guide", priority: "0.9", changefreq: "monthly" },
+  { url: "/caregivers/benefits-guide", priority: "0.8", changefreq: "monthly" },
   { url: "/veterans/mental-health", priority: "0.7", changefreq: "monthly" },
   { url: "/veterans/benefits", priority: "0.7", changefreq: "monthly" },
   { url: "/veterans/housing", priority: "0.7", changefreq: "monthly" },

@@ -1091,3 +1091,13 @@
 - [x] Benefits Guide added to sitemap.ts at priority 0.9
 - [x] Benefits Guide link added to footer Funding & Benefits column
 - [x] 0 TypeScript errors, 28/28 tests pass
+
+## Sprint: Benefits Guide Nav + Checklist + Caregiver Guide (Aug 2026)
+- [x] Disability Benefits Guide added as featured link in Resources mega-menu (under Funding Hub)
+- [x] Printable Benefits Checklist added to /benefits-guide (6 benefit types, print/PDF buttons)
+- [x] Caregiver Benefits Guide created at /caregivers/benefits-guide (FMLA, Medicaid pay, respite, tax credits, VA)
+- [x] Caregiver Benefits Guide has FAQPage JSON-LD, 6 benefit deep dives, PAA section
+- [x] Caregiver Benefits Guide CTA added to Caregivers hub landing page
+- [x] Both guides linked in footer Funding & Benefits column
+- [x] Both guides added to sitemap.ts
+- [x] 0 TypeScript errors, 28/28 tests pass

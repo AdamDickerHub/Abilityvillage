@@ -507,7 +507,10 @@ export default function Header() {
                         <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ backgroundColor: "oklch(0.45 0.18 260 / 0.15)" }}><DollarSign className="h-4 w-4" style={{ color: "oklch(0.45 0.18 260)" }} /></div>
                         <span className="text-sm font-bold text-gray-900 group-hover:text-[oklch(0.45_0.18_260)] transition-colors">Funding & Grants Hub</span>
                       </Link>
-                      <ul className="space-y-1.5 pl-9">{[["Federal Benefits (SSI/SSDI)", "/funding/federal"], ["State-by-State (USA)", "/funding/states"], ["Medicaid Waivers", "/funding/waivers"], ["ABLE Accounts & Trusts", "/funding/able-trusts"], ["Grants Database", "/funding/grants"], ["Canada — Provinces", "/funding/canada"], ["UK & Europe", "/funding/uk-europe"], ["International", "/funding/international"]].map(([l, h]) => <li key={l}><Link href={h} className="text-xs text-gray-600 hover:text-[oklch(0.45_0.18_260)] transition-colors">{l}</Link></li>)}</ul>
+                      <ul className="space-y-1.5 pl-9">
+                        <li><Link href="/benefits-guide" className="text-xs font-semibold flex items-center gap-1" style={{ color: "oklch(0.45 0.18 260)" }}>⭐ Disability Benefits Guide</Link></li>
+                        {[["Federal Benefits (SSI/SSDI)", "/funding/federal"], ["State-by-State (USA)", "/funding/states"], ["Medicaid Waivers", "/funding/waivers"], ["ABLE Accounts & Trusts", "/funding/able-trusts"], ["Grants Database", "/funding/grants"], ["Canada — Provinces", "/funding/canada"], ["UK & Europe", "/funding/uk-europe"], ["International", "/funding/international"]].map(([l, h]) => <li key={l}><Link href={h} className="text-xs text-gray-600 hover:text-[oklch(0.45_0.18_260)] transition-colors">{l}</Link></li>)}
+                      </ul>
                     </div>
                     {/* Education Hub */}
                     <div>
