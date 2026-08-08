@@ -3,7 +3,7 @@
    Superior editorial layout: magazine-style, color-coded categories, tabbed content,
    related professionals panel, full SEO (OG + JSON-LD), breadcrumbs, A–Z nav
 */
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo, useRef } from "react";
 import { Link, useParams } from "wouter";
 import {
   AlertCircle, BookOpen, Heart, Users, ExternalLink,
@@ -85,6 +85,18 @@ export default function ConditionDetailPage() {
   const [activeTab, setActiveTab] = useState<Tab>("overview");
   const hub = getConditionHub(slug);
   const [scrolled, setScrolled] = useState(false);
+  const contentRef = useRef<HTMLDivElement>(null);
+
+  const handleTabClick = (tabId: Tab) => {
+    setActiveTab(tabId);
+    // Smooth scroll to content area, offset for sticky tab bar (~90px)
+    setTimeout(() => {
+      if (contentRef.current) {
+        const top = contentRef.current.getBoundingClientRect().top + window.scrollY - 90;
+        window.scrollTo({ top, behavior: "smooth" });
+      }
+    }, 10);
+  };
 
   // Fetch claim-verified listing IDs so the badge appears on approved-claim listings
   const { data: claimVerifiedIds } = trpc.profile.getVerifiedListingIds.useQuery();
@@ -240,7 +252,7 @@ export default function ConditionDetailPage() {
             {tabs.map(tab => (
               <button
                 key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
+                onClick={() => handleTabClick(tab.id)}
                 className={`px-3 py-3 text-sm font-semibold whitespace-nowrap transition-all border-b-2 flex-shrink-0 ${
                   activeTab === tab.id
                     ? "border-current"
@@ -267,7 +279,7 @@ export default function ConditionDetailPage() {
       </div>
 
       {/* Main Content */}
-      <main className="flex-1">
+      <main className="flex-1" ref={contentRef}>
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
