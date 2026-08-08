@@ -965,3 +965,12 @@
 - [x] Global back-to-top button on all hub/directory/resource pages (excludes condition detail which has its own)
 - [x] Copy tab link button on condition detail tab bar (clipboard icon, copies URL with hash anchor)
 - [x] Reading progress indicator on condition detail tab bar (thin colored line, 0–100% scroll progress)
+
+## Sprint: Full Condition Enrichment (Aug 2026)
+- [x] All 119 conditions enriched with FAQ, Financial Benefits, Therapy Guide, School Rights, Daily Living, and Books tabs
+- [x] Amazon affiliate books (tag: specialnee06a-20) added to all 119 conditions
+- [x] Share button label on book cards updated from "Copy affiliate link" to "Share this item"
+- [x] conditionsExtended2.ts — 38 conditions (behavioral, speech, sleep, feeding, genetic)
+- [x] conditionsExtended3.ts — 19 conditions (genetic syndromes, neurological, physical, chronic)
+- [x] conditionsExtended4.ts — 19 conditions (rare syndromes, vision, hearing, GI, communication, sensory)
+- [x] conditionsExtended5.ts — 25 conditions (rare genetic syndromes, chromosomal, metabolic)

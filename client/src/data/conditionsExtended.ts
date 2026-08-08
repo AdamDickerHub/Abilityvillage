@@ -1378,3 +1378,17 @@ const additionalConditionBooks: Pick<ConditionHub, "slug" | "affiliateBooks" | "
 
 // Merge additional books entries into the main array
 (conditionsExtended as ConditionHub[]).push(...(additionalConditionBooks as ConditionHub[]));
+
+// Import and merge extended data from additional files
+import { conditionsExtended2 } from "./conditionsExtended2";
+import { conditionsExtended3 } from "./conditionsExtended3";
+import { conditionsExtended4 } from "./conditionsExtended4";
+import { conditionsExtended5 } from "./conditionsExtended5";
+
+// Merge all extended data (new entries only — don't overwrite existing full entries)
+const allAdditional = [...conditionsExtended2, ...conditionsExtended3, ...conditionsExtended4, ...conditionsExtended5];
+for (const entry of allAdditional) {
+  if (!conditionsExtended.find(c => c.slug === entry.slug)) {
+    (conditionsExtended as ConditionHub[]).push(entry as ConditionHub);
+  }
+}

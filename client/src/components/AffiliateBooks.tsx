@@ -124,7 +124,7 @@ function BookCard({ book }: { book: AffiliateBook }) {
           {/* Share button */}
           <button
             onClick={handleShare}
-            title={copied ? "Link copied!" : "Copy affiliate link"}
+            title={copied ? "Link copied!" : "Share this item"}
             className="flex items-center justify-center w-7 h-7 rounded-lg border border-gray-200 text-gray-400 hover:text-teal-600 hover:border-teal-300 transition-all duration-150 active:scale-95"
           >
             {copied ? <Check className="h-3.5 w-3.5 text-green-500" /> : <Share2 className="h-3.5 w-3.5" />}
