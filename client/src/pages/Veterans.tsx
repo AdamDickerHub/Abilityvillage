@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import RelatedResources from "@/components/RelatedResources";
 import SEO from "@/components/SEO";
+import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
 
 
 const HUB_COLOR = "oklch(0.45 0.12 260)";
@@ -79,6 +80,16 @@ export default function VeteransPage() {
         description="Comprehensive resources for veterans with disabilities — VA benefits, mental health, housing, transportation, employment, legal aid, and caregiver support."
         url="/veterans"
         keywords="veterans disability benefits, VA disability, veteran mental health, veteran housing, PTSD resources"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            { "@type": "Question", "name": "How do I apply for VA disability benefits?", "acceptedAnswer": { "@type": "Answer", "text": "File a claim online at VA.gov, by mail, or at a VA regional office. You'll need service records, medical evidence, and a nexus statement connecting your disability to service. A VSO (Veterans Service Organization) can help you file for free and maximize your rating." } },
+            { "@type": "Question", "name": "What is a VA disability rating and how is it calculated?", "acceptedAnswer": { "@type": "Answer", "text": "A VA disability rating is a percentage (0–100%) reflecting how much your service-connected condition affects your ability to work and function. Multiple ratings are combined using VA's 'whole person' formula, not simple addition. Higher ratings mean higher monthly tax-free compensation." } },
+            { "@type": "Question", "name": "Can veterans get free mental health care through the VA?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. All veterans who served on active duty are eligible for free VA mental health services, including PTSD treatment, substance use counseling, and crisis support, regardless of discharge status or income. Call the Veterans Crisis Line at 988, then press 1." } },
+            { "@type": "Question", "name": "What housing benefits are available for disabled veterans?", "acceptedAnswer": { "@type": "Answer", "text": "Disabled veterans may qualify for HUD-VASH vouchers (Section 8 for homeless veterans), SAH/SHA grants for home modifications up to $109,000, and VA home loan benefits with no down payment. Contact your local VA regional office to apply." } },
+          ]
+        }}
       />
     <PageLayout section="community"
       title="Veterans with Disabilities"
@@ -298,6 +309,16 @@ export default function VeteransPage() {
             </Link>
           </div>
 
+          <PeopleAlsoAsk
+            accentColor="oklch(0.45 0.12 260)"
+            items={[
+              { question: "How do I apply for VA disability benefits?", answer: "File a claim online at VA.gov, by mail, or at a VA regional office. You'll need service records, medical evidence, and a nexus statement connecting your disability to service. A VSO (Veterans Service Organization) can help you file for free and maximize your rating." },
+              { question: "What is a VA disability rating and how is it calculated?", answer: "A VA disability rating is a percentage (0–100%) reflecting how much your service-connected condition affects your ability to work and function. Multiple ratings are combined using VA's 'whole person' formula, not simple addition. Higher ratings mean higher monthly tax-free compensation." },
+              { question: "Can veterans get free mental health care through the VA?", answer: "Yes. All veterans who served on active duty are eligible for free VA mental health services, including PTSD treatment, substance use counseling, and crisis support, regardless of discharge status or income. Call the Veterans Crisis Line at 988, then press 1." },
+              { question: "What housing benefits are available for disabled veterans?", answer: "Disabled veterans may qualify for HUD-VASH vouchers (Section 8 for homeless veterans), SAH/SHA grants for home modifications up to $109,000, and VA home loan benefits with no down payment. Contact your local VA regional office to apply." },
+              { question: "What is the Veterans Crisis Line?", answer: "The Veterans Crisis Line is a free, confidential 24/7 crisis support service for veterans, service members, and their families. Call 988 and press 1, text 838255, or chat online at VeteransCrisisLine.net. Trained VA responders are available around the clock." },
+            ]}
+          />
           <section className="rounded-2xl p-10 md:p-14 text-center" style={{ background: "linear-gradient(135deg, oklch(0.45 0.12 260) 0%, oklch(0.35 0.12 260) 100%)" }}>
             <Shield className="h-12 w-12 text-white/80 mx-auto mb-5" />
             <h3 className="text-3xl font-bold text-white mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>

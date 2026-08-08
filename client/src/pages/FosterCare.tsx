@@ -22,6 +22,7 @@ const FOSTER_HUB_SECTIONS = [
 ];
 import RelatedResources from "@/components/RelatedResources";
 import SEO from "@/components/SEO";
+import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
 
 
 const navy = "oklch(0.22 0.06 240)";
@@ -221,6 +222,16 @@ export default function FosterCarePage() {
             </Link>
           </div>
 
+          
+          <PeopleAlsoAsk
+            accentColor="oklch(0.65 0.15 10)"
+            items={[
+              { question: "What financial support do foster parents receive for children with disabilities?", answer: "Foster parents receive monthly board rates (typically $600–$2,000+ for children with special needs), Medicaid coverage for all foster children, clothing allowances, and therapeutic foster care stipends. Contact your state child welfare agency for your state's specific rates." },
+              { question: "What educational rights do foster children with disabilities have?", answer: "Foster children with disabilities have the same IDEA rights as other children — including IEP evaluations, services, and placement in the least restrictive environment. The Every Student Succeeds Act also requires school stability, meaning foster children can stay in their school of origin when placed." },
+              { question: "How do I become a therapeutic foster parent?", answer: "Contact your state or county child welfare agency or a licensed private foster care agency. Therapeutic foster parents receive additional training, higher board rates, and more support services. Most states require 30–40 hours of pre-service training plus ongoing professional development." },
+              { question: "What happens to foster children with disabilities when they age out of the system?", answer: "Youth aging out at 18–21 may qualify for extended foster care, Medicaid until age 26, housing assistance, education vouchers (ETV), and transition support services. Connect with your state's Independent Living program at least 2 years before the youth turns 18." },
+            ]}
+          />
           <section className="rounded-2xl p-10 md:p-14 text-center" style={{ background: "linear-gradient(135deg, oklch(0.65 0.15 10) 0%, oklch(0.55 0.15 10) 100%)" }}>
             <Heart className="h-12 w-12 text-white/80 mx-auto mb-5" />
             <h3 className="text-3xl font-bold text-white mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>

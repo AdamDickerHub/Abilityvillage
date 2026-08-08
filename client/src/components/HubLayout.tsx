@@ -7,7 +7,7 @@ import React, { useState } from "react";
 import { Link, useLocation } from "wouter";
 import Header from "./Header";
 import Footer from "./Footer";
-import { ChevronRight, ChevronDown, Menu, X, Printer } from "lucide-react";
+import { ChevronRight, ChevronDown, Menu, X, Printer, Home } from "lucide-react";
 
 export interface HubNavItem {
   label: string;
@@ -48,17 +48,22 @@ export default function HubLayout({
         {/* Hub hero banner */}
         <section className="py-10 px-4" style={{ backgroundColor: "oklch(0.22 0.06 240)" }}>
           <div className="max-w-6xl mx-auto">
-            <div className="flex items-center gap-2 text-sm mb-4" style={{ color: "oklch(0.65 0.06 192)" }}>
-              <Link href="/" className="hover:text-white transition-colors">Home</Link>
-              <ChevronRight className="w-3.5 h-3.5" />
-              <Link href={rootHref} className="hover:text-white transition-colors">{rootLabel}</Link>
+            <nav aria-label="Breadcrumb" className="flex items-center flex-wrap gap-1 text-sm mb-4">
+              <Link href="/" className="flex items-center gap-1 transition-colors hover:text-white" style={{ color: "oklch(0.65 0.06 192)" }}>
+                <Home className="h-3.5 w-3.5 flex-shrink-0" />
+                <span className="sr-only">Home</span>
+              </Link>
+              <ChevronRight className="w-3 h-3 flex-shrink-0" style={{ color: "oklch(0.50 0.04 192)" }} />
+              <Link href={rootHref} className="transition-colors hover:text-white truncate max-w-[160px]" style={{ color: "oklch(0.65 0.06 192)" }}>{rootLabel}</Link>
               {location !== rootHref && (
                 <>
-                  <ChevronRight className="w-3.5 h-3.5" />
-                  <span className="text-white">{navItems.find(n => n.href === location)?.label ?? "Guide"}</span>
+                  <ChevronRight className="w-3 h-3 flex-shrink-0" style={{ color: "oklch(0.50 0.04 192)" }} />
+                  <span className="text-white font-medium truncate max-w-[200px]" aria-current="page">
+                    {navItems.find(n => n.href === location)?.label ?? "Guide"}
+                  </span>
                 </>
               )}
-            </div>
+            </nav>
             {heroContent ?? (
               <div className="flex items-center gap-4">
                 <div className="flex h-14 w-14 items-center justify-center rounded-2xl shrink-0"

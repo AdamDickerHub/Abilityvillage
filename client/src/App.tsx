@@ -191,6 +191,7 @@ import DentryInsurancePage from "./pages/dentistry/DentryInsurance";
 import DentryInternationalPage from "./pages/dentistry/DentryInternational";
 import DentistryResourcePackPage from "./pages/dentistry/DentistryResourcePack";
 import ParentResourceLibraryPage from "./pages/ParentResourceLibrary";
+import FactSheetPage from "./pages/FactSheet";
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
@@ -375,6 +376,7 @@ function Router() {
       <Route path="/education/resource-pack" component={EducationResourcePackPage} />
       <Route path="/education/school-options-guide" component={SchoolOptionsGuide} />
       <Route path="/resources/parent-library" component={ParentResourceLibraryPage} />
+      <Route path="/about/fact-sheet" component={FactSheetPage} />
       <Route path="/dentistry/sensory-friendly" component={DentrySensoryFriendlyPage} />
       <Route path="/dentistry/sedation" component={DentrySedationPage} />
       <Route path="/dentistry/oral-health" component={DentryOralHealthPage} />

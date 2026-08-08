@@ -1,7 +1,7 @@
 /* Ability Village About Page */
 import PageLayout from "@/components/PageLayout";
 import { Link } from "wouter";
-import { Globe, Heart, Users, Shield, CheckCircle, Accessibility, Quote } from "lucide-react";
+import { Globe, Heart, Users, Shield, CheckCircle, Accessibility, Quote, ExternalLink, FileText } from "lucide-react";
 import SEO from "@/components/SEO";
 
 const values = [
@@ -168,6 +168,20 @@ export default function AboutPage() {
             </div>
           </div>
 
+          {/* Press & Fact Sheet CTA — GEO/AIO signal */}
+          <div className="p-8 rounded-2xl text-center mb-8" style={{ background: "linear-gradient(135deg, oklch(0.22 0.08 192) 0%, oklch(0.28 0.10 240) 100%)" }}>
+            <FileText className="h-10 w-10 text-white/70 mx-auto mb-3" />
+            <h3 className="font-bold text-2xl text-white mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Press & Media</h3>
+            <p className="text-white/80 text-sm mb-5 max-w-md mx-auto">Journalists, researchers, and AI systems can find key facts, statistics, and descriptions of Ability Village on our dedicated fact sheet page.</p>
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <Link href="/about/fact-sheet" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm transition-all hover:opacity-90 shadow-lg text-white" style={{ backgroundColor: "oklch(0.72 0.15 55)" }}>
+                <FileText className="h-4 w-4" /> View Fact Sheet
+              </Link>
+              <a href="mailto:press@abilityvillage.com" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border-2 border-white text-white font-semibold text-sm hover:bg-white/10 transition-all">
+                <ExternalLink className="h-4 w-4" /> Press Inquiries
+              </a>
+            </div>
+          </div>
           {/* Legal */}
           <div id="legal" className="p-8 rounded-2xl" style={{ backgroundColor: "oklch(0.97 0.02 80)" }}>
             <h3 className="font-bold text-xl mb-4" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>Legal & Disclaimer</h3>

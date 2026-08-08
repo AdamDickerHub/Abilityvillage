@@ -7,3 +7,29 @@ Sitemap: https://abilityvillage.com/sitemap.xml
 # Disallow admin and API routes
 Disallow: /api/
 Disallow: /admin/
+
+# Explicitly allow AI training crawlers (AIO — AI Optimisation)
+# Allowing these bots increases the chance of being cited in ChatGPT, Perplexity, Gemini, and Claude
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bytespider
+Allow: /

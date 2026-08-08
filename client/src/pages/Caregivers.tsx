@@ -24,6 +24,7 @@ const CAREGIVERS_HUB_SECTIONS = [
 ];
 import RelatedResources from "@/components/RelatedResources";
 import SEO from "@/components/SEO";
+import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
 
 
 const teal = "oklch(0.48 0.12 192)";
@@ -562,6 +563,16 @@ export default function CaregiversPage() {
             </Link>
           </div>
 
+          
+          <PeopleAlsoAsk
+            accentColor="oklch(0.55 0.15 140)"
+            items={[
+              { question: "What financial support is available for family caregivers?", answer: "Family caregivers may qualify for Medicaid self-direction programs (paying family members as caregivers), FMLA unpaid leave, caregiver tax deductions, state respite care grants, and the National Family Caregiver Support Program. Contact your Area Agency on Aging or state Medicaid office." },
+              { question: "What is respite care and how do I access it?", answer: "Respite care is temporary relief for caregivers — in-home help, adult day programs, or short-term residential care. Access it through ARCH National Respite Network, your state's Lifespan Respite program, Medicaid waivers, or the VA Caregiver Support Program if caring for a veteran." },
+              { question: "How do I prevent caregiver burnout?", answer: "Set boundaries and ask for help before you reach crisis. Use respite care regularly, join a caregiver support group, maintain your own medical appointments, and contact the Caregiver Action Network (1-855-227-3640) for free coaching and peer support." },
+              { question: "Can I get paid to care for a family member with a disability?", answer: "Yes, in many states. Medicaid self-direction programs allow family members (except spouses in some states) to be paid as personal care attendants. Contact your state Medicaid office or Independent Living Center to apply. Rates vary by state and care level." },
+            ]}
+          />
           <section className="rounded-2xl p-10 md:p-14 text-center" style={{ background: `linear-gradient(135deg, ${teal} 0%, oklch(0.40 0.12 192) 100%)` }}>
             <HandHeart className="h-12 w-12 text-white/80 mx-auto mb-5" />
             <h3 className="text-3xl font-bold text-white mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>

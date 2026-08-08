@@ -1047,3 +1047,29 @@
 - [x] Article JSON-LD added to School Options Guide (/education/school-options-guide)
 - [x] BreadcrumbList JSON-LD added to 92 hub sub-pages across all 11 hubs via Python batch script
 - [x] 0 TypeScript errors, 28/28 tests pass
+
+## Sprint: 5-Layer Search Optimization (SEO/AEO/GEO/AIO/SXO) (Aug 2026)
+# SEO
+- [x] HowTo JSON-LD added to IEP Prep Wizard (/iep-prep) — 4-step HowTo schema with tools and supplies
+- [x] Visual Breadcrumb component created at client/src/components/Breadcrumb.tsx
+- [x] HubLayout.tsx upgraded with Home icon breadcrumb and aria-label="Breadcrumb"
+- [x] IEP Prep Wizard breadcrumbs prop added (Education Hub → IEP Meeting Prep Wizard)
+# AEO (Answer Engine Optimisation)
+- [x] PeopleAlsoAsk component created at client/src/components/PeopleAlsoAsk.tsx
+- [x] PAA section added to Veterans hub (5 questions, 40-60 word answers)
+- [x] PAA section added to Parents hub (5 questions)
+- [x] PAA section added to Caregivers hub (4 questions)
+- [x] PAA section added to Foster Care hub (4 questions)
+- [x] FAQPage JSON-LD added to Veterans hub SEO component
+# GEO (Generative Engine Optimisation)
+- [x] AI-citation-ready Fact Sheet page created at /about/fact-sheet with Organization schema, AboutPage JSON-LD
+- [x] E-E-A-T editorial standards section on Fact Sheet page (6 authority signals)
+- [x] Press & Fact Sheet CTA added to About page
+- [x] Fact Sheet added to sitemap.ts at priority 0.9
+# AIO (AI Optimisation)
+- [x] robots.txt updated to explicitly allow AI crawlers: GPTBot, ChatGPT-User, PerplexityBot, ClaudeBot, anthropic-ai, Google-Extended, Applebot-Extended, Bytespider
+- [x] Fact Sheet page has consistent brand messaging with sameAs social media profiles in JSON-LD
+# SXO (Search Experience Optimisation)
+- [x] HubLayout breadcrumb upgraded with aria-label and Home icon for frictionless navigation
+- [x] PeopleAlsoAsk sections provide clear, persuasive answers that match search intent
+- [x] 0 TypeScript errors, 28/28 tests pass

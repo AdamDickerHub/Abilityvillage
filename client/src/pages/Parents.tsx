@@ -23,6 +23,7 @@ const PARENTS_HUB_SECTIONS = [
 ];
 import RelatedResources from "@/components/RelatedResources";
 import SEO from "@/components/SEO";
+import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
 
 
 const navy = "oklch(0.22 0.06 240)";
@@ -274,6 +275,17 @@ export default function ParentsPage() {
             </Link>
           </div>
 
+          
+          <PeopleAlsoAsk
+            accentColor="oklch(0.72 0.15 55)"
+            items={[
+              { question: "What is an IEP and how do I get one for my child?", answer: "An IEP (Individualized Education Program) is a legally binding plan for children with disabilities in public schools. Request an evaluation in writing from your school district. If your child qualifies, the school must develop an IEP within 60 days. You are an equal member of the IEP team." },
+              { question: "What financial assistance is available for parents of children with disabilities?", answer: "Families may qualify for SSI (Supplemental Security Income) for children, Medicaid waiver programs, ABLE accounts for tax-free savings, state disability grants, and the Child and Dependent Care Tax Credit. Contact your state's developmental disability agency to find local programs." },
+              { question: "What is the ABLE Act and how does it help families?", answer: "The ABLE Act allows people with disabilities (onset before age 26) to open tax-advantaged savings accounts without losing SSI or Medicaid eligibility. Families can contribute up to $18,000 per year. Funds can be used for education, housing, transportation, and assistive technology." },
+              { question: "How do I find a therapist or specialist for my child with a disability?", answer: "Search the Ability Village directory by condition and location. Ask your pediatrician for referrals, contact your state's early intervention program (for ages 0–3), or reach out to condition-specific organizations like the Autism Society or CHADD for ADHD." },
+              { question: "What rights do parents have at IEP meetings?", answer: "You have the right to participate as an equal team member, bring an advocate or attorney, request an independent evaluation, disagree with the IEP without losing services, and file a complaint with your state education agency if the school violates IDEA." },
+            ]}
+          />
           <section className="rounded-2xl p-10 md:p-14 text-center" style={{ background: "linear-gradient(135deg, oklch(0.72 0.15 55) 0%, oklch(0.62 0.15 55) 100%)" }}>
             <Baby className="h-12 w-12 text-white/80 mx-auto mb-5" />
             <h3 className="text-3xl font-bold text-white mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>

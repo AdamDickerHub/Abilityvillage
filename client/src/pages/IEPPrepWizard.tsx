@@ -162,6 +162,33 @@ export default function IEPPrepWizardPage() {
         title="IEP Meeting Prep Wizard — Free Checklist"
         description="Enter your child's condition, age, and state to get a customized IEP meeting checklist: what to bring, questions to ask, accommodations to request, and your legal rights."
         url="https://abilityvillage.com/iep-prep"
+        breadcrumbs={[
+          { name: "Education Hub", url: "https://abilityvillage.com/education" },
+          { name: "IEP Meeting Prep Wizard", url: "https://abilityvillage.com/iep-prep" },
+        ]}
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "HowTo",
+          "name": "How to Prepare for an IEP Meeting",
+          "description": "A step-by-step guide to preparing for your child's IEP meeting — from gathering documents to knowing your legal rights.",
+          "url": "https://abilityvillage.com/iep-prep",
+          "totalTime": "PT15M",
+          "estimatedCost": { "@type": "MonetaryAmount", "currency": "USD", "value": "0" },
+          "step": [
+            { "@type": "HowToStep", "position": 1, "name": "Enter your child's condition", "text": "Select your child's primary disability or special needs condition. This customizes the checklist with condition-specific accommodations and therapy recommendations.", "url": "https://abilityvillage.com/iep-prep" },
+            { "@type": "HowToStep", "position": 2, "name": "Select your child's age group", "text": "Choose your child's age group (Preschool, Elementary, Middle School, or Transition Age). Age determines which IDEA rights and transition planning requirements apply.", "url": "https://abilityvillage.com/iep-prep" },
+            { "@type": "HowToStep", "position": 3, "name": "Choose your state", "text": "Select your US state to include state-specific special education regulations, complaint procedures, and parent training center contacts in your checklist.", "url": "https://abilityvillage.com/iep-prep" },
+            { "@type": "HowToStep", "position": 4, "name": "Review your personalized IEP checklist", "text": "Get a customized checklist covering documents to bring, questions to ask about goals and services, accommodations to request, and your legal rights under IDEA. Print or save it before your meeting.", "url": "https://abilityvillage.com/iep-prep" }
+          ],
+          "tool": [
+            { "@type": "HowToTool", "name": "Child's current IEP (if available)" },
+            { "@type": "HowToTool", "name": "Recent evaluation reports" }
+          ],
+          "supply": [
+            { "@type": "HowToSupply", "name": "Printed checklist from this wizard" },
+            { "@type": "HowToSupply", "name": "Pen and notepad for the meeting" }
+          ]
+        }}
       />
       <Header />
       <main className="flex-1 pt-[88px]">
