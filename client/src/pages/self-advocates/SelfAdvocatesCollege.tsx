@@ -18,7 +18,7 @@ const BG = "oklch(0.97 0.02 192)";
 export default function SelfAdvocatesCollege() {
   return (
     <>
-    <SEO title="College for Self-Advocates — Self-Advocates Hub" description="Guide to college for students with disabilities — disability services, accommodations, and self-advocacy." url="/self-advocates/college" />
+    <SEO title="College Resources for Self-Advocates" description="Guide to college for students with disabilities — disability services, accommodations, and self-advocacy." url="/self-advocates/college" />
 <HubLayout hubTitle="College & Higher Education" hubTagline="Your rights in college, disability services, accommodations, and succeeding in higher education" hubColor={COLOR} hubBg={BG} hubIcon={GraduationCap} navItems={SA_NAV} rootLabel="Self-Advocates Hub" rootHref="/self-advocates">
 
       <section className="mb-10">

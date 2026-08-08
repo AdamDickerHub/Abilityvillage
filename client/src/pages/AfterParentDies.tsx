@@ -460,7 +460,7 @@ function AccordionSection({ item }: { item: AccordionItem }) {
   const [open, setOpen] = useState(false);
   return (
     <>
-    <SEO title="Planning Ahead for Your Child with a Disability" description="Comprehensive guide for parents planning for their special needs child's future — SNT, guardianship, ABLE accounts, Letter of Intent, and housing." url="/planning-ahead" />
+    <SEO title="Planning Ahead for Your Child" description="Comprehensive guide for parents planning for their special needs child's future — SNT, guardianship, ABLE accounts, Letter of Intent, and housing." url="/planning-ahead" />
 <div className={`border rounded-xl overflow-hidden transition-all duration-200 ${open ? "border-teal-300 shadow-sm" : "border-gray-200"}`}>
       <button
         onClick={() => setOpen(o => !o)}

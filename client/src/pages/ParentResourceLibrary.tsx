@@ -82,7 +82,7 @@ export default function ParentResourceLibrary() {
   return (
     <>
       <SEO
-        title="Parent Resource Library — Guides, Resource Packs & Tools | Ability Village"
+        title="Parent Resource Library — Guides & Tools"
         description="All downloadable guides, printable resource packs, and interactive tools for parents, caregivers, veterans, and self-advocates with disabilities — in one place."
         url="https://abilityvillage.com/resources/parent-library"
         keywords="disability resource packs, parent guides, IEP resources, printable disability tools, special needs planning"

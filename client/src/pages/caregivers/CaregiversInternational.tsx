@@ -19,7 +19,7 @@ const HUB_BG = "oklch(0.97 0.02 192)";
 export default function CaregiversInternational() {
   return (
     <>
-    <SEO title="International Caregiver Resources — Caregivers Hub" description="Caregiver support resources in Canada, UK, Australia, and globally." url="/caregivers/international" />
+    <SEO title="International Caregiver Resources" description="Caregiver support resources in Canada, UK, Australia, and globally." url="/caregivers/international" />
 <HubLayout hubTitle="International Caregiver Resources" hubTagline="Caregiver support systems in Canada, UK, Australia, and around the world" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Globe} navItems={CAREGIVERS_NAV} rootLabel="Caregivers Hub" rootHref="/caregivers">
 
       <section className="mb-10">

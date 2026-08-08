@@ -1031,3 +1031,11 @@
 - [x] Duplicate print button blocks cleaned up in SchoolOptionsGuide.tsx
 - [x] /resources/parent-library added to sitemap.ts with priority 0.8
 - [x] Route registered in App.tsx
+
+## Sprint: SEO Audit + JSON-LD (Aug 2026)
+- [x] Full SEO audit: 57 title issues and 11 description issues found across all pages
+- [x] 46 pages fixed: titles trimmed to ≤60 chars, descriptions trimmed to ≤160 chars
+- [x] Double "| Ability Village" suffix removed from IEP Prep Wizard, Benefits Calculator, Toolkit, etc.
+- [x] JSON-LD WebSite + SearchAction structured data added to index.html (enables Google Sitelinks Search Box)
+- [x] JSON-LD Organization schema added with sameAs social media profiles
+- [x] Sitemap ping attempted (Google/Bing deprecated public ping; manual submission via Search Console recommended)

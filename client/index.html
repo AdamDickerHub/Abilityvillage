@@ -74,6 +74,57 @@
       }
     }
     </script>
+    <!-- JSON-LD Structured Data: WebSite + SearchAction (enables Google Sitelinks Search Box) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://abilityvillage.com/#website",
+          "url": "https://abilityvillage.com",
+          "name": "Ability Village",
+          "description": "Trusted disability support for families, caregivers & veterans. Find professionals, resource packs, and guides for 120+ conditions across 100+ countries.",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://abilityvillage.com/#organization"
+          },
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://abilityvillage.com/directory?q={search_term_string}"
+            },
+            "query-input": "required name=search_term_string"
+          }
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://abilityvillage.com/#organization",
+          "name": "Ability Village",
+          "url": "https://abilityvillage.com",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://abilityvillage.com/manus-storage/hero-main_4305d6b6.jpg",
+            "width": 1200,
+            "height": 630
+          },
+          "sameAs": [
+            "https://www.facebook.com/abilityvillage",
+            "https://twitter.com/abilityvillage",
+            "https://www.instagram.com/abilityvillage",
+            "https://www.linkedin.com/company/abilityvillage",
+            "https://www.youtube.com/@abilityvillage"
+          ],
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "customer support",
+            "url": "https://abilityvillage.com/contact"
+          }
+        }
+      ]
+    }
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -89,7 +89,7 @@ export default function IEPAnalyzerPage() {
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
       <SEO
-        title="Rate My IEP — Free AI-Powered IEP Analyzer | Ability Village"
+        title="Rate My IEP — Free AI-Powered IEP Analyzer"
         description="Paste your child's IEP and get an instant AI analysis: quality score, missing accommodations, weak goal language, and specific questions to ask at your next IEP meeting."
         url="https://abilityvillage.com/iep-analyzer"
       />

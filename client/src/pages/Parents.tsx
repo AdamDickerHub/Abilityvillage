@@ -77,7 +77,7 @@ export default function ParentsPage() {
     <>
       <SEO
         title="Parents & Families Hub"
-        description="Guides and resources for parents raising children with disabilities — newly diagnosed, school rights, therapy, financial assistance, emotional support, and more."
+        description="Guides for parents raising children with disabilities — newly diagnosed, school rights, therapy, financial assistance, and emotional support."
         url="/parents"
         keywords="parents special needs child, disability parenting guide, IEP parents, autism parenting resources"
       />

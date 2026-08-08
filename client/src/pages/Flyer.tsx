@@ -66,7 +66,7 @@ export default function FlyerPage() {
   return (
     <div className="min-h-screen flex flex-col">
       <SEO
-        title="Share Ability Village — Flyers & Printable Resources"
+        title="Ability Village Flyers & Printable Resources"
         description="Download free printable flyers and templates to share Ability Village with your community. Includes a promotional flyer and Letter of Intent template."
         url="/flyer"
       />

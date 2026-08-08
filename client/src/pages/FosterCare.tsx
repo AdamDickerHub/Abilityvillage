@@ -58,7 +58,7 @@ export default function FosterCarePage() {
     <>
       <SEO
         title="Foster Care & Disability Hub"
-        description="Resources for foster children with disabilities, foster parents, and agencies. Covering financial support, IEP rights, transition planning, and international foster care."
+        description="Resources for foster children with disabilities and foster parents. Financial support, IEP rights, transition planning, and international foster care."
         url="/foster-care"
         keywords="foster care disability, foster children special needs, IEP foster care, foster parent resources"
       />

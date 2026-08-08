@@ -159,7 +159,7 @@ export default function IEPPrepWizardPage() {
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
       <SEO
-        title="IEP Meeting Prep Wizard — Free Customized Checklist | Ability Village"
+        title="IEP Meeting Prep Wizard — Free Checklist"
         description="Enter your child's condition, age, and state to get a customized IEP meeting checklist: what to bring, questions to ask, accommodations to request, and your legal rights."
         url="https://abilityvillage.com/iep-prep"
       />

@@ -56,7 +56,7 @@ export default function AdvocatesPage() {
     <>
       <SEO
         title="Disability Advocates & Legal Rights Hub"
-        description="Disability rights advocates, IEP specialists, legal aid, and organizations fighting for inclusion. Know your rights under ADA, IDEA, and international disability law."
+        description="Disability rights advocates, IEP specialists, and legal aid. Know your rights under ADA, IDEA, and international disability law."
         url="/advocates"
         keywords="disability rights advocacy, IEP advocate, ADA rights, disability legal aid, IDEA rights"
       />

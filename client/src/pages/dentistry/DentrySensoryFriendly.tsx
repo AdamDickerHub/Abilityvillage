@@ -16,7 +16,7 @@ const HUB_BG = "oklch(0.97 0.02 200)";
 export default function DentrySensoryFriendly() {
   return (
     <>
-    <SEO title="Finding a Sensory-Friendly Dentist — Dentistry Hub" description="How to find a dentist who specializes in treating patients with autism, sensory sensitivities, and dental anxiety." url="/dentistry/sensory-friendly" />
+    <SEO title="Finding a Sensory-Friendly Dentist" description="How to find a dentist who specializes in treating patients with autism, sensory sensitivities, and dental anxiety." url="/dentistry/sensory-friendly" />
 <HubLayout hubTitle="Finding a Sensory-Friendly Dentist" hubTagline="How to find a dentist who specializes in treating patients with autism, sensory sensitivities, and anxiety" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Search} navItems={DENTISTRY_NAV} rootLabel="Dentistry Hub" rootHref="/dentistry">
 
       <section className="mb-10">

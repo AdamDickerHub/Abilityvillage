@@ -9,7 +9,7 @@ export default function TechnologyPage() {
   return (
     <>
       <SEO
-        title="Assistive Technology Hub"
+        title="Assistive Technology for Independence"
         description="AAC devices, hearing aids, vision aids, smart home technology, and apps that empower independence for people with disabilities."
         url="/technology"
         keywords="assistive technology, AAC devices, hearing aids, disability technology, communication devices"

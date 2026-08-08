@@ -355,7 +355,7 @@ export default function TransitionTimelinePage() {
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
       <SEO
-        title="Disability Transition Planning Timeline — Birth to Adult Life | Ability Village"
+        title="Disability Transition Planning Timeline"
         description="Interactive age-by-age timeline for disability transition planning: therapies, benefits, school rights, and action steps from birth through age 22+."
         url="https://abilityvillage.com/transition-timeline"
       />

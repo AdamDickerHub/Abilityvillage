@@ -25,7 +25,7 @@ export default function EducationHub() {
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 260)" }}>
       <SEO
         title="Disability Education Hub"
-        description="Education rights and resources for students with disabilities — IEP guides, 504 plans, early intervention, college support, vocational training, and homeschooling."
+        description="Education rights for students with disabilities — IEP guides, 504 plans, early intervention, college support, and vocational training."
         url="/education"
         keywords="disability education rights, IEP guide, 504 plan, special education, early intervention"
       />

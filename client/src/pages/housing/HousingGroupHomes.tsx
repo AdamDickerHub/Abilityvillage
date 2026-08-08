@@ -19,7 +19,7 @@ const HUB_BG = "oklch(0.97 0.02 145)";
 export default function HousingGroupHomes() {
   return (
     <>
-    <SEO title="Group Homes & Residential Programs — Housing Hub" description="Guide to group homes and residential programs for people with disabilities — types, funding, and how to find them." url="/housing/group-homes" />
+    <SEO title="Group Homes & Residential Programs" description="Guide to group homes and residential programs for people with disabilities — types, funding, and how to find them." url="/housing/group-homes" />
 <HubLayout hubTitle="Group Homes & Residential Facilities" hubTagline="Understanding group homes, ICFs, and residential facilities — rights, quality indicators, and alternatives" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Users} navItems={HOUSING_NAV} rootLabel="Housing Hub" rootHref="/housing">
 
       <section className="mb-10">

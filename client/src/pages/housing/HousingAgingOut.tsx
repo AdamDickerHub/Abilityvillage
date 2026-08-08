@@ -19,7 +19,7 @@ const HUB_BG = "oklch(0.97 0.02 145)";
 export default function HousingAgingOut() {
   return (
     <>
-    <SEO title="Aging Out of Foster Care Housing — Housing Hub" description="Housing resources for youth aging out of foster care — transitional housing, rapid rehousing, and independent living." url="/housing/aging-out" />
+    <SEO title="Aging Out of Foster Care Housing" description="Housing resources for youth aging out of foster care — transitional housing, rapid rehousing, and independent living." url="/housing/aging-out" />
 <HubLayout hubTitle="Housing for Youth Aging Out of Foster Care" hubTagline="Housing options, financial assistance, and support for young people with disabilities transitioning out of foster care" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Heart} navItems={HOUSING_NAV} rootLabel="Housing Hub" rootHref="/housing">
 
       <section className="mb-10">

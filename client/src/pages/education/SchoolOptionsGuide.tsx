@@ -146,7 +146,7 @@ export default function SchoolOptionsGuide() {
     <>
       <SEO
         title="School Options Parent Guide — Supportive Minds™ | Ability Village"
-        description="A parent-friendly guide to school choices, therapy options, and child-centered decision-making for children with disabilities. Covers 19 school types, ABA questions, red flags, and a step-by-step decision process."
+        description="A parent guide to 19 school types, ABA therapy questions, red flags, and a step-by-step decision process for children with disabilities."
         url="https://abilityvillage.com/education/school-options-guide"
       />
       <Header />

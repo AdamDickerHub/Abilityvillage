@@ -18,7 +18,7 @@ const BG = "oklch(0.97 0.02 192)";
 export default function SelfAdvocatesHousing() {
   return (
     <>
-    <SEO title="Housing for Self-Advocates — Self-Advocates Hub" description="Housing rights and resources for people with disabilities — Section 8, supported living, and independent living." url="/self-advocates/housing" />
+    <SEO title="Housing for Self-Advocates" description="Housing rights and resources for people with disabilities — Section 8, supported living, and independent living." url="/self-advocates/housing" />
 <HubLayout hubTitle="Housing Rights for Self-Advocates" hubTagline="Fair housing rights, finding accessible housing, Section 8 vouchers, and living independently" hubColor={COLOR} hubBg={BG} hubIcon={Building} navItems={SA_NAV} rootLabel="Self-Advocates Hub" rootHref="/self-advocates">
 
       <section className="mb-10">

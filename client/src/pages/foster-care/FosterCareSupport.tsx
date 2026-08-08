@@ -22,7 +22,7 @@ const HUB_BG = "oklch(0.98 0.02 30)";
 export default function FosterCareSupport() {
   return (
     <>
-    <SEO title="Foster Care Support & Respite — Foster Care Hub" description="Support groups, respite care, and community resources for foster families." url="/foster-care/support" />
+    <SEO title="Foster Care Support & Respite Care" description="Support groups, respite care, and community resources for foster families." url="/foster-care/support" />
 <HubLayout hubTitle="Foster Parent Support & Respite Care" hubTagline="Support groups, respite care, crisis support, peer networks, and self-care resources for foster families" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={HandHeart} navItems={FOSTER_NAV} rootLabel="Foster Care Hub" rootHref="/foster-care">
 
       <div className="prose prose-gray max-w-none mb-10">

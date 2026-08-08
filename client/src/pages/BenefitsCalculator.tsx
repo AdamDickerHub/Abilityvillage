@@ -177,7 +177,7 @@ export default function BenefitsCalculatorPage() {
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
       <SEO
-        title="Benefits Eligibility Calculator — Find Disability Benefits You Qualify For | Ability Village"
+        title="Benefits Eligibility Calculator"
         description="Answer 6 quick questions and get a personalized list of disability benefits, grants, and programs you likely qualify for — with direct application links."
         url="https://abilityvillage.com/benefits-calculator"
       />

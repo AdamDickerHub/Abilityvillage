@@ -268,7 +268,7 @@ export default function CaregiversPage() {
     <>
       <SEO
         title="Caregivers Hub"
-        description="Support, training, and resources for family and professional caregivers of people with disabilities. Burnout prevention, respite care, legal rights, and financial assistance."
+        description="Support and resources for family and professional caregivers. Burnout prevention, respite care, legal rights, and financial assistance."
         url="/caregivers"
         keywords="disability caregiver support, caregiver burnout, respite care, paid caregiver programs"
       />

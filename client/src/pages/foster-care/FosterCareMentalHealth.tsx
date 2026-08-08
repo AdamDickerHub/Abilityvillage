@@ -22,7 +22,7 @@ const HUB_BG = "oklch(0.98 0.02 30)";
 export default function FosterCareMentalHealth() {
   return (
     <>
-    <SEO title="Child Mental Health in Foster Care — Foster Care Hub" description="Mental health resources for children in foster care — common diagnoses, therapy, and crisis support." url="/foster-care/mental-health" />
+    <SEO title="Child Mental Health in Foster Care" description="Mental health resources for children in foster care — common diagnoses, therapy, and crisis support." url="/foster-care/mental-health" />
 <HubLayout hubTitle="Child Mental Health in Foster Care" hubTagline="Common diagnoses, accessing therapy, medication decisions, crisis resources, and supporting mental wellness" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Stethoscope} navItems={FOSTER_NAV} rootLabel="Foster Care Hub" rootHref="/foster-care">
 
       <div className="prose prose-gray max-w-none mb-10">

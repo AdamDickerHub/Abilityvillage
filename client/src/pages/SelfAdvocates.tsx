@@ -54,7 +54,7 @@ export default function SelfAdvocatesPage() {
     <>
       <SEO
         title="Self-Advocates Hub"
-        description="Resources by and for people with disabilities. Find tools to advocate for yourself, know your rights, access workplace accommodations, and connect with the self-advocacy community."
+        description="Resources by and for people with disabilities. Find tools to advocate for yourself, know your rights, and access workplace accommodations."
         url="/self-advocates"
         keywords="disability self-advocacy, self-advocate resources, disability rights, workplace accommodations"
       />

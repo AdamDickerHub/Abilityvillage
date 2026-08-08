@@ -225,7 +225,7 @@ export default function ToolkitPage() {
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
       <SEO
-        title="My Disability Toolkit — Personalized Resource Dashboard | Ability Village"
+        title="My Disability Toolkit — Personalized Resources"
         description="Answer 5 quick questions and get a personalized dashboard of disability resources, funding guides, therapy finders, and hub pages tailored to your situation."
         url="https://abilityvillage.com/toolkit"
       />

@@ -156,7 +156,7 @@ export default function ConditionComparePage() {
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
       <SEO
-        title="Condition Comparison Tool — Compare Disabilities Side by Side | Ability Village"
+        title="Condition Comparison Tool — Compare Disabilities"
         description="Compare 2–3 disability or special needs conditions side by side. See symptoms, treatments, financial benefits, and school rights for each condition."
         url="https://abilityvillage.com/compare"
       />
