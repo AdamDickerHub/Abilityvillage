@@ -1013,3 +1013,10 @@
 - [x] Credit footer: "Content © Supportive Minds™. All rights reserved. Used with permission."
 - [x] Guide linked from Education Hub landing page as "School Options Parent Guide" card
 - [x] Route registered in App.tsx
+
+## Sprint: School Options Guide Enhancements (Aug 2026)
+- [x] /education/school-options-guide added to sitemap.ts with priority 0.8
+- [x] /education/resource-pack added to sitemap.ts
+- [x] Affiliate books section added to School Options Guide (6 special education books with Amazon affiliate links)
+- [x] "Download as PDF" button added to School Options Guide hero (sets clean filename, triggers print dialog)
+- [x] "Print / Save as PDF" and "Download as PDF" buttons shown as a button group in the hero

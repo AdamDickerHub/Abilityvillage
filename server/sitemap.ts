@@ -62,6 +62,8 @@ const staticPages = [
   { url: "/education/college", priority: "0.7", changefreq: "monthly" },
   { url: "/education/vocational", priority: "0.7", changefreq: "monthly" },
   { url: "/education/homeschooling", priority: "0.7", changefreq: "monthly" },
+  { url: "/education/school-options-guide", priority: "0.8", changefreq: "monthly" },
+  { url: "/education/resource-pack", priority: "0.7", changefreq: "monthly" },
   { url: "/veterans/mental-health", priority: "0.7", changefreq: "monthly" },
   { url: "/veterans/benefits", priority: "0.7", changefreq: "monthly" },
   { url: "/veterans/housing", priority: "0.7", changefreq: "monthly" },

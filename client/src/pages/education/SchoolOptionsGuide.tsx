@@ -7,6 +7,18 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import { ArrowLeft, Printer, ExternalLink, CheckSquare, AlertTriangle, CheckCircle2, BookOpen, Users, Shield, Heart, Star, ChevronRight } from "lucide-react";
+import { Download, Share2 } from "lucide-react";
+import React from "react";
+
+const AFFILIATE_TAG = "specialnee06a-20";
+const SCHOOL_BOOKS = [
+  { asin: "0814436250", title: "From Emotions to Advocacy: The Special Education Survival Guide", author: "Pam Wright & Pete Wright", rating: 4.8, reviewCount: "1,200+ reviews", ageGroup: "Parents" },
+  { asin: "1935274058", title: "Wrightslaw: All About IEPs", author: "Pam Wright & Pete Wright", rating: 4.7, reviewCount: "900+ reviews", ageGroup: "Parents" },
+  { asin: "0807766445", title: "The Everyday Advocate: Standing Up for Your Child with Autism", author: "Areva Martin", rating: 4.6, reviewCount: "500+ reviews", ageGroup: "Parents" },
+  { asin: "1598572717", title: "Negotiating the Special Education Maze", author: "Winifred Anderson et al.", rating: 4.7, reviewCount: "700+ reviews", ageGroup: "Parents" },
+  { asin: "1935274139", title: "Wrightslaw: Special Education Law", author: "Pam Wright & Pete Wright", rating: 4.8, reviewCount: "1,100+ reviews", ageGroup: "Advocates" },
+  { asin: "0807766429", title: "The Complete IEP Guide", author: "Lawrence Siegel", rating: 4.5, reviewCount: "400+ reviews", ageGroup: "Parents" },
+];
 
 const HUB_COLOR = "oklch(0.55 0.16 80)";
 const HUB_BG = "oklch(0.97 0.02 80)";
@@ -133,6 +145,29 @@ export default function SchoolOptionsGuide() {
               >
                 <Printer className="h-4 w-4" /> Print / Save as PDF
               </button>
+              <div className="flex flex-col gap-2 print:hidden">
+                <button
+                  onClick={() => window.print()}
+                  className="flex items-center gap-2 px-5 py-3 rounded-xl bg-white font-semibold text-sm transition-all hover:bg-gray-50 shadow-lg"
+                  style={{ color: HUB_COLOR }}
+                >
+                  <Printer className="h-4 w-4" /> Print / Save as PDF
+                </button>
+                <button
+                  onClick={() => {
+                    // Trigger browser print dialog — user can choose "Save as PDF" in the print dialog
+                    // This is the most reliable cross-browser PDF export without a server-side library
+                    const title = document.title;
+                    document.title = "School-Options-Parent-Guide-SupportiveMinds";
+                    window.print();
+                    setTimeout(() => { document.title = title; }, 500);
+                  }}
+                  className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-white font-semibold text-sm transition-all hover:opacity-90 shadow-lg"
+                  style={{ backgroundColor: "oklch(0.72 0.15 55)" }}
+                >
+                  <Download className="h-4 w-4" /> Download as PDF
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -393,6 +428,47 @@ export default function SchoolOptionsGuide() {
           </section>
 
           {/* Related Education Hub links */}
+          {/* Affiliate Books */}
+          <section className="print:hidden">
+            <div className="flex items-center gap-3 mb-5">
+              <div className="h-1 w-10 rounded-full" style={{ backgroundColor: HUB_COLOR }} />
+              <h2 className="text-lg font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>
+                📚 Recommended Books for Parents & Advocates
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {SCHOOL_BOOKS.map(book => (
+                <a
+                  key={book.asin}
+                  href={`https://www.amazon.com/dp/${book.asin}?tag=${AFFILIATE_TAG}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex gap-3 bg-white rounded-xl border border-gray-100 p-4 hover:shadow-md transition-all duration-200 hover:-translate-y-0.5"
+                >
+                  <img
+                    src={`https://images-na.ssl-images-amazon.com/images/P/${book.asin}.01.MZZZZZZZ.jpg`}
+                    alt={book.title}
+                    className="w-14 h-18 object-cover rounded-lg shadow-sm flex-shrink-0"
+                    style={{ height: "72px" }}
+                    onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
+                  />
+                  <div className="flex-1 min-w-0">
+                    <span className="text-xs font-semibold px-1.5 py-0.5 rounded text-white mb-1 inline-block" style={{ backgroundColor: HUB_COLOR }}>{book.ageGroup}</span>
+                    <h4 className="text-xs font-bold text-gray-900 group-hover:text-yellow-700 leading-snug line-clamp-2 mb-0.5">{book.title}</h4>
+                    <p className="text-xs text-gray-500 mb-1">{book.author}</p>
+                    <div className="flex items-center gap-1">
+                      <span className="text-yellow-400 text-xs">{"★".repeat(Math.round(book.rating))}</span>
+                      <span className="text-xs text-gray-400">{book.reviewCount}</span>
+                    </div>
+                    <span className="inline-block mt-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg text-white" style={{ backgroundColor: "oklch(0.72 0.15 55)" }}>
+                      View on Amazon →
+                    </span>
+                  </div>
+                </a>
+              ))}
+            </div>
+            <p className="text-xs text-gray-400 mt-3 text-center">As an Amazon Associate, Ability Village earns from qualifying purchases. This helps keep our resources free.</p>
+          </section>
           <section className="print:hidden">
             <h3 className="font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>More from the Education Hub</h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
