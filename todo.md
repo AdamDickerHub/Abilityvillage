@@ -974,3 +974,13 @@
 - [x] conditionsExtended3.ts — 19 conditions (genetic syndromes, neurological, physical, chronic)
 - [x] conditionsExtended4.ts — 19 conditions (rare syndromes, vision, hearing, GI, communication, sensory)
 - [x] conditionsExtended5.ts — 25 conditions (rare genetic syndromes, chromosomal, metabolic)
+
+## Sprint: FAQ + Books Enrichment for All 66 Remaining Conditions (Aug 2026)
+- [x] conditionsEnrichment.ts — FAQ, therapyGuide, and affiliateBooks patches for 35 high-traffic conditions
+- [x] Autism, ADHD, Down Syndrome, Cerebral Palsy, Epilepsy, Dyslexia — full FAQ + books added
+- [x] Depression, Bipolar, Schizophrenia, OCD, PTSD, Anxiety — full FAQ + books added
+- [x] MS, Muscular Dystrophy, Spina Bifida, Tourette, Fragile X, Rett, Angelman, Williams, Prader-Willi — books added
+- [x] SMA, Hydrocephalus, Learning Disabilities, Selective Mutism, RAD, ODD, CD, Sleep Disorders — books added
+- [x] Speech Disorders, Stuttering, Apraxia, Pica, Separation Anxiety — books added
+- [x] twitter:site tag confirmed as @Ability Village (already correct)
+- [x] AdSense Auto Ads confirmed active — no manual slot IDs needed

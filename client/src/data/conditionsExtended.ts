@@ -1392,3 +1392,14 @@ for (const entry of allAdditional) {
     (conditionsExtended as ConditionHub[]).push(entry as ConditionHub);
   }
 }
+
+// Apply enrichment patches (FAQ, therapyGuide, affiliateBooks) to existing entries
+import { conditionPatches } from "./conditionsEnrichment";
+for (const patch of conditionPatches) {
+  const existing = conditionsExtended.find(c => c.slug === patch.slug);
+  if (existing) {
+    if (patch.faq && !existing.faq?.length) (existing as any).faq = patch.faq;
+    if (patch.therapyGuide && !existing.therapyGuide?.length) (existing as any).therapyGuide = patch.therapyGuide;
+    if (patch.affiliateBooks && !existing.affiliateBooks?.length) (existing as any).affiliateBooks = patch.affiliateBooks;
+  }
+}
