@@ -81,6 +81,18 @@ export default function ParentsPage() {
         description="Guides for parents raising children with disabilities — newly diagnosed, school rights, therapy, financial assistance, and emotional support."
         url="/parents"
         keywords="parents special needs child, disability parenting guide, IEP parents, autism parenting resources"
+
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            { "@type": "Question", "name": "What is an IEP and how do I get one for my child?", "acceptedAnswer": { "@type": "Answer", "text": "An IEP (Individualized Education Program) is a legally binding plan for children with disabilities in public schools. Request an evaluation in writing from your school district. If your child qualifies, the school must develop an IEP within 60 days. You are an equal member of the IEP team." } },
+            { "@type": "Question", "name": "What financial assistance is available for parents of children with disabilities?", "acceptedAnswer": { "@type": "Answer", "text": "Families may qualify for SSI (Supplemental Security Income) for children, Medicaid waiver programs, ABLE accounts for tax-free savings, state disability grants, and the Child and Dependent Care Tax Credit. Contact your state's developmental disability agency to find local programs." } },
+            { "@type": "Question", "name": "What is the ABLE Act and how does it help families?", "acceptedAnswer": { "@type": "Answer", "text": "The ABLE Act allows people with disabilities (onset before age 26) to open tax-advantaged savings accounts without losing SSI or Medicaid eligibility. Families can contribute up to $18,000 per year. Funds can be used for education, housing, transportation, and assistive technology." } },
+            { "@type": "Question", "name": "How do I find a therapist or specialist for my child with a disability?", "acceptedAnswer": { "@type": "Answer", "text": "Search the Ability Village directory by condition and location. Ask your pediatrician for referrals, contact your state's early intervention program (for ages 0-3), or reach out to condition-specific organizations like the Autism Society or CHADD for ADHD." } },
+            { "@type": "Question", "name": "What rights do parents have at IEP meetings?", "acceptedAnswer": { "@type": "Answer", "text": "You have the right to participate as an equal team member, bring an advocate or attorney, request an independent evaluation, disagree with the IEP without losing services, and file a complaint with your state education agency if the school violates IDEA." } }
+          ]
+        }}
       />
     <PageLayout section="community"
       title="Parents & Families"

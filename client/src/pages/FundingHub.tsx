@@ -98,6 +98,17 @@ export default function FundingHub() {
         description="Find financial assistance for disabilities — SSI, SSDI, Medicaid waivers, ABLE accounts, special needs trusts, grants, and state-by-state funding guides."
         url="/funding"
         keywords="disability funding, SSI disability, Medicaid waiver, ABLE account, special needs grants"
+
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            { "@type": "Question", "name": "What is SSI and does my child with a disability qualify?", "acceptedAnswer": { "@type": "Answer", "text": "SSI (Supplemental Security Income) provides monthly payments to children with disabilities whose families have limited income and resources. The child must have a medically determinable physical or mental condition that causes marked and severe functional limitations. Apply at SSA.gov or your local Social Security office." } },
+            { "@type": "Question", "name": "What is an ABLE account and how much can I contribute?", "acceptedAnswer": { "@type": "Answer", "text": "An ABLE account is a tax-advantaged savings account for people with disabilities (onset before age 26) that doesn't affect SSI or Medicaid eligibility. Families and individuals can contribute up to $18,000 per year (2024). Funds can be used for education, housing, transportation, and assistive technology." } },
+            { "@type": "Question", "name": "What is a Special Needs Trust and why do I need one?", "acceptedAnswer": { "@type": "Answer", "text": "A Special Needs Trust (SNT) holds assets for a person with a disability without disqualifying them from SSI or Medicaid. Without an SNT, an inheritance or lawsuit settlement over $2,000 can eliminate benefits. An SNT can be funded with any amount and managed by a trustee for the beneficiary's lifetime." } },
+            { "@type": "Question", "name": "What is Medicaid waiver and how do I apply?", "acceptedAnswer": { "@type": "Answer", "text": "Medicaid HCBS (Home and Community-Based Services) waivers fund services like personal care, respite, day programs, and supported employment for people with disabilities who would otherwise need institutional care. Apply through your state Medicaid office - waitlists can be years long, so apply as early as possible." } }
+          ]
+        }}
       />
       <Header />
       <main className="flex-1 pt-[88px]">

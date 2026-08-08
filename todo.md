@@ -1081,3 +1081,13 @@
 - [x] All 11 hub landing pages now have People Also Ask sections
 - [x] Fact Sheet / Press link added to footer Tools & Resources column
 - [x] 0 TypeScript errors, 28/28 tests pass
+
+## Sprint: FAQPage JSON-LD + Social Share + Benefits Guide (Aug 2026)
+- [x] Social share buttons (Twitter/X, Facebook, WhatsApp) added to PeopleAlsoAsk answers
+- [x] FAQPage JSON-LD added to all 10 remaining hub landing pages (Parents, Caregivers, Foster Care, Education, Funding, Housing, Dentistry, Self-Advocates, Advocates, AT)
+- [x] Fixed malformed SEO component syntax in all 10 hub pages (comma vs prop)
+- [x] Disability Benefits Guide page created at /benefits-guide (SSI, SSDI, Medicaid, ABLE, SNT, State Programs)
+- [x] Benefits Guide includes FAQPage JSON-LD, 5-step guide, 6 benefit deep dives, PAA section
+- [x] Benefits Guide added to sitemap.ts at priority 0.9
+- [x] Benefits Guide link added to footer Funding & Benefits column
+- [x] 0 TypeScript errors, 28/28 tests pass

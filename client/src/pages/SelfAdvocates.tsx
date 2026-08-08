@@ -58,6 +58,16 @@ export default function SelfAdvocatesPage() {
         description="Resources by and for people with disabilities. Find tools to advocate for yourself, know your rights, and access workplace accommodations."
         url="/self-advocates"
         keywords="disability self-advocacy, self-advocate resources, disability rights, workplace accommodations"
+
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            { "@type": "Question", "name": "What is self-advocacy and why does it matter?", "acceptedAnswer": { "@type": "Answer", "text": "Self-advocacy means speaking up for yourself, knowing your rights, and making your own decisions. For people with disabilities, it means communicating your needs, participating in IEP or care planning meetings, and advocating for accommodations at work or school. Self-advocacy is a skill that can be learned and practiced." } },
+            { "@type": "Question", "name": "What workplace rights do people with disabilities have?", "acceptedAnswer": { "@type": "Answer", "text": "The ADA requires employers with 15+ employees to provide reasonable accommodations unless it causes undue hardship. You have the right to request accommodations without disclosing your full diagnosis. The Job Accommodation Network (JAN) at askjan.org provides free guidance on requesting and negotiating accommodations." } },
+            { "@type": "Question", "name": "Can I go to college if I have a disability?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The ADA and Section 504 require colleges to provide reasonable accommodations - extended test time, note-taking support, accessible housing, and more. Register with your college's disability services office and provide documentation. Disability services are free and confidential." } }
+          ]
+        }}
       />
     <PageLayout section="community"
       title="Self-Advocates"

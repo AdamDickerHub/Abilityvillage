@@ -14,6 +14,16 @@ export default function TechnologyPage() {
         description="AAC devices, hearing aids, vision aids, smart home technology, and apps that empower independence for people with disabilities."
         url="/technology"
         keywords="assistive technology, AAC devices, hearing aids, disability technology, communication devices"
+
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            { "@type": "Question", "name": "What is AAC and who benefits from it?", "acceptedAnswer": { "@type": "Answer", "text": "AAC (Augmentative and Alternative Communication) includes any tool that helps people with speech or language disabilities communicate - from picture boards to high-tech speech-generating devices. AAC benefits people with autism, cerebral palsy, ALS, stroke, and other conditions. Research shows AAC does not reduce speech development and often enhances it." } },
+            { "@type": "Question", "name": "How do I get funding for assistive technology?", "acceptedAnswer": { "@type": "Answer", "text": "Funding sources include Medicaid (AT is covered as a medically necessary service), state AT programs (every state has one under the AT Act), ABLE accounts, vocational rehabilitation, school districts (for educational AT under IDEA), and private foundations. Contact your state's AT program for a free device demonstration and funding guidance." } },
+            { "@type": "Question", "name": "What assistive technology is available for people with visual impairments?", "acceptedAnswer": { "@type": "Answer", "text": "Options include screen readers (JAWS, NVDA, VoiceOver), magnification software (ZoomText), refreshable Braille displays, talking GPS devices, smartphone accessibility features (iOS and Android), and smart home devices. The American Foundation for the Blind (AFB) maintains a comprehensive AT product database at afb.org." } }
+          ]
+        }}
       />
     <PageLayout
       title="Assistive Technology"

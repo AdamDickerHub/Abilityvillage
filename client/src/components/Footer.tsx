@@ -23,6 +23,7 @@ const hubColumns = [
       ["State-by-State Guide", "/funding/states"],
       ["Medicaid Waivers", "/funding/waivers"],
       ["ABLE Accounts & Trusts", "/funding/able-trusts"],
+      ["Disability Benefits Guide", "/benefits-guide"],
       ["Grants Database", "/funding/grants"],
       ["Canada Funding", "/funding/canada"],
       ["UK & Europe Benefits", "/funding/uk-europe"],

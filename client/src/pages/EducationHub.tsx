@@ -29,6 +29,17 @@ export default function EducationHub() {
         description="Education rights for students with disabilities — IEP guides, 504 plans, early intervention, college support, and vocational training."
         url="/education"
         keywords="disability education rights, IEP guide, 504 plan, special education, early intervention"
+
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            { "@type": "Question", "name": "What is an IEP and how is it different from a 504 plan?", "acceptedAnswer": { "@type": "Answer", "text": "An IEP (Individualized Education Program) is a legally binding plan under IDEA for students with disabilities who need specialized instruction. A 504 plan provides accommodations only - no specialized instruction - for students whose disability impacts a major life activity. IEPs are more comprehensive and enforceable." } },
+            { "@type": "Question", "name": "What rights do parents have in the special education process?", "acceptedAnswer": { "@type": "Answer", "text": "Parents have the right to participate in all IEP meetings, request independent evaluations at no cost, disagree with placement decisions, bring advocates to meetings, and file complaints with the state education agency. Schools must provide prior written notice before changing any services." } },
+            { "@type": "Question", "name": "How do I get my child evaluated for special education services?", "acceptedAnswer": { "@type": "Answer", "text": "Submit a written evaluation request to your school district. The school must respond within 60 days (varies by state). If the evaluation confirms a disability that affects education, the school must develop an IEP within 30 days. You can also request a private evaluation if you disagree." } },
+            { "@type": "Question", "name": "What is early intervention and who qualifies?", "acceptedAnswer": { "@type": "Answer", "text": "Early intervention (IDEA Part C) provides free developmental services for children ages 0-3 with developmental delays or disabilities. Services include speech therapy, OT, PT, and family support. Contact your state's early intervention program - services are provided in the child's natural environment, usually the home." } }
+          ]
+        }}
       />
       <Header />
       <main className="flex-1 pt-[88px]">

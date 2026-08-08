@@ -35,6 +35,16 @@ export default function HousingHub() {
         description="Find housing resources for people with disabilities — Section 8, supported living, group homes, veteran housing, senior housing, and home modifications."
         url="/housing"
         keywords="disability housing, Section 8 disability, supported living, group homes, veteran housing"
+
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            { "@type": "Question", "name": "What housing options are available for adults with disabilities?", "acceptedAnswer": { "@type": "Answer", "text": "Options include supported living (staff support in your own home), group homes (shared living with 24/7 support), Section 8 Housing Choice Vouchers, HUD 811 accessible housing, and independent living with home modifications. Contact your state's developmental disability agency to access waiver-funded housing." } },
+            { "@type": "Question", "name": "How do I apply for Section 8 housing as a person with a disability?", "acceptedAnswer": { "@type": "Answer", "text": "Apply through your local Public Housing Authority (PHA). People with disabilities receive priority on many waitlists. You'll need documentation of your disability and income. HUD 811 specifically funds accessible rental housing for people with disabilities - apply through your state housing finance agency." } },
+            { "@type": "Question", "name": "What home modification grants are available for people with disabilities?", "acceptedAnswer": { "@type": "Answer", "text": "The VA offers SAH/SHA grants up to $109,000 for veterans. HUD's Community Development Block Grant funds local accessibility modifications. Many states have assistive technology loan programs. Habitat for Humanity's Home Repair program also provides accessibility modifications for low-income homeowners." } }
+          ]
+        }}
       />
       <Header />
       <main className="flex-1 pt-[88px]">

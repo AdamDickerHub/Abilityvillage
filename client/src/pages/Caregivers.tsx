@@ -272,6 +272,17 @@ export default function CaregiversPage() {
         description="Support and resources for family and professional caregivers. Burnout prevention, respite care, legal rights, and financial assistance."
         url="/caregivers"
         keywords="disability caregiver support, caregiver burnout, respite care, paid caregiver programs"
+
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            { "@type": "Question", "name": "What financial support is available for family caregivers?", "acceptedAnswer": { "@type": "Answer", "text": "Family caregivers may qualify for Medicaid self-direction programs (paying family members as caregivers), FMLA unpaid leave, caregiver tax deductions, state respite care grants, and the National Family Caregiver Support Program. Contact your Area Agency on Aging or state Medicaid office." } },
+            { "@type": "Question", "name": "What is respite care and how do I access it?", "acceptedAnswer": { "@type": "Answer", "text": "Respite care is temporary relief for caregivers - in-home help, adult day programs, or short-term residential care. Access it through ARCH National Respite Network, your state's Lifespan Respite program, Medicaid waivers, or the VA Caregiver Support Program if caring for a veteran." } },
+            { "@type": "Question", "name": "How do I prevent caregiver burnout?", "acceptedAnswer": { "@type": "Answer", "text": "Set boundaries and ask for help before you reach crisis. Use respite care regularly, join a caregiver support group, maintain your own medical appointments, and contact the Caregiver Action Network (1-855-227-3640) for free coaching and peer support." } },
+            { "@type": "Question", "name": "Can I get paid to care for a family member with a disability?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, in many states. Medicaid self-direction programs allow family members (except spouses in some states) to be paid as personal care attendants. Contact your state Medicaid office or Independent Living Center to apply. Rates vary by state and care level." } }
+          ]
+        }}
       />
     <PageLayout section="community"
       title="Caregiver Support"

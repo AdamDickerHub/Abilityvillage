@@ -14,6 +14,16 @@ export default function DentistryPage() {
         description="Sensory-friendly dental practices, sedation dentistry, and oral health resources for people with disabilities and special needs."
         url="/dentistry"
         keywords="sensory-friendly dentist, disability dentistry, sedation dentistry, special needs dental care"
+
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            { "@type": "Question", "name": "How do I find a sensory-friendly dentist for my child with autism?", "acceptedAnswer": { "@type": "Answer", "text": "Search for dentists who specialize in patients with special needs or who offer sensory accommodations - dim lighting, weighted blankets, noise-canceling headphones, and visual schedules. Ask your child's pediatrician or autism specialist for referrals, or search the Ability Village directory for sensory-friendly dental practices." } },
+            { "@type": "Question", "name": "What is sedation dentistry and is it safe for people with disabilities?", "acceptedAnswer": { "@type": "Answer", "text": "Sedation dentistry uses nitrous oxide, oral sedation, IV sedation, or general anesthesia to help patients who cannot tolerate standard dental procedures. It is safe when administered by trained professionals. General anesthesia is typically performed in a hospital setting for patients with significant behavioral or medical needs." } },
+            { "@type": "Question", "name": "Does Medicaid cover dental care for adults with disabilities?", "acceptedAnswer": { "@type": "Answer", "text": "Medicaid dental coverage for adults varies significantly by state. Some states cover emergency dental only; others cover comprehensive care. Children with disabilities are covered under EPSDT. Contact your state Medicaid office or a dental school for low-cost options if coverage is limited." } }
+          ]
+        }}
       />
       <PageLayout
       title="Inclusive Dentistry"

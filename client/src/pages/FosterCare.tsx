@@ -62,6 +62,17 @@ export default function FosterCarePage() {
         description="Resources for foster children with disabilities and foster parents. Financial support, IEP rights, transition planning, and international foster care."
         url="/foster-care"
         keywords="foster care disability, foster children special needs, IEP foster care, foster parent resources"
+
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            { "@type": "Question", "name": "What financial support do foster parents receive for children with disabilities?", "acceptedAnswer": { "@type": "Answer", "text": "Foster parents receive monthly board rates (typically $600-$2,000+ for children with special needs), Medicaid coverage for all foster children, clothing allowances, and therapeutic foster care stipends. Contact your state child welfare agency for your state's specific rates." } },
+            { "@type": "Question", "name": "What educational rights do foster children with disabilities have?", "acceptedAnswer": { "@type": "Answer", "text": "Foster children with disabilities have the same IDEA rights as other children - including IEP evaluations, services, and placement in the least restrictive environment. The Every Student Succeeds Act also requires school stability, meaning foster children can stay in their school of origin when placed." } },
+            { "@type": "Question", "name": "How do I become a therapeutic foster parent?", "acceptedAnswer": { "@type": "Answer", "text": "Contact your state or county child welfare agency or a licensed private foster care agency. Therapeutic foster parents receive additional training, higher board rates, and more support services. Most states require 30-40 hours of pre-service training plus ongoing professional development." } },
+            { "@type": "Question", "name": "What happens to foster children with disabilities when they age out of the system?", "acceptedAnswer": { "@type": "Answer", "text": "Youth aging out at 18-21 may qualify for extended foster care, Medicaid until age 26, housing assistance, education vouchers (ETV), and transition support services. Connect with your state's Independent Living program at least 2 years before the youth turns 18." } }
+          ]
+        }}
       />
     <PageLayout section="community"
       title="Foster Care & Disabilities"

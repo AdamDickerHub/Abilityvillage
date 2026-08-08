@@ -60,6 +60,16 @@ export default function AdvocatesPage() {
         description="Disability rights advocates, IEP specialists, and legal aid. Know your rights under ADA, IDEA, and international disability law."
         url="/advocates"
         keywords="disability rights advocacy, IEP advocate, ADA rights, disability legal aid, IDEA rights"
+
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            { "@type": "Question", "name": "What does the ADA protect and who does it cover?", "acceptedAnswer": { "@type": "Answer", "text": "The Americans with Disabilities Act (ADA) prohibits discrimination against people with disabilities in employment (Title I), state and local government services (Title II), and public accommodations (Title III). It covers people with physical or mental impairments that substantially limit a major life activity." } },
+            { "@type": "Question", "name": "How do I file an ADA complaint?", "acceptedAnswer": { "@type": "Answer", "text": "File with the U.S. Department of Justice (ADA.gov) for Title II/III violations, the EEOC (eeoc.gov) for employment discrimination, or the U.S. Department of Education's Office for Civil Rights for school-related violations. Complaints are free. You have 180 days from the discriminatory act to file with the EEOC." } },
+            { "@type": "Question", "name": "What is IDEA and what rights does it give families?", "acceptedAnswer": { "@type": "Answer", "text": "IDEA (Individuals with Disabilities Education Act) guarantees children with disabilities ages 3-21 a free appropriate public education (FAPE) in the least restrictive environment (LRE). It gives parents the right to participate in all decisions, receive prior written notice, request independent evaluations, and dispute decisions through mediation or due process." } }
+          ]
+        }}
       />
     <PageLayout section="community"
       title="Advocates & Legal Rights"
