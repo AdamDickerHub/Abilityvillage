@@ -64,6 +64,7 @@ const staticPages = [
   { url: "/education/homeschooling", priority: "0.7", changefreq: "monthly" },
   { url: "/education/school-options-guide", priority: "0.8", changefreq: "monthly" },
   { url: "/education/school-questions-checklist", priority: "0.8", changefreq: "monthly" },
+  { url: "/education/therapist-questions-checklist", priority: "0.8", changefreq: "monthly" },
   { url: "/education/resource-pack", priority: "0.7", changefreq: "monthly" },
   { url: "/resources/parent-library", priority: "0.8", changefreq: "monthly" },
   { url: "/about/fact-sheet", priority: "0.9", changefreq: "monthly" },
