@@ -434,7 +434,10 @@ export default function Header() {
                         <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ backgroundColor: "oklch(0.45 0.12 260 / 0.15)" }}><Medal className="h-4 w-4" style={{ color: "oklch(0.45 0.12 260)" }} /></div>
                         <span className="text-sm font-bold text-gray-900 group-hover:text-[oklch(0.45_0.12_260)] transition-colors">Veterans Hub</span>
                       </Link>
-                      <ul className="space-y-1.5 pl-9">{[["Mental Health", "/veterans/mental-health"], ["Benefits", "/veterans/benefits"], ["Housing", "/veterans/housing"], ["Transportation", "/veterans/transportation"], ["Employment", "/veterans/employment"], ["Legal", "/veterans/legal"], ["Women Veterans", "/veterans/women"], ["International", "/veterans/international"]].map(([l, h]) => <li key={l}><Link href={h} className="text-xs text-gray-600 hover:text-[oklch(0.45_0.12_260)] transition-colors">{l}</Link></li>)}</ul>
+                      <ul className="space-y-1.5 pl-9">
+                        <li><Link href="/veterans/benefits-guide" className="text-xs font-semibold flex items-center gap-1" style={{ color: "oklch(0.45 0.12 260)" }}>⭐ Veterans Benefits Guide</Link></li>
+                        {[["Mental Health", "/veterans/mental-health"], ["Benefits", "/veterans/benefits"], ["Housing", "/veterans/housing"], ["Transportation", "/veterans/transportation"], ["Employment", "/veterans/employment"], ["Legal", "/veterans/legal"], ["Women Veterans", "/veterans/women"], ["International", "/veterans/international"]].map(([l, h]) => <li key={l}><Link href={h} className="text-xs text-gray-600 hover:text-[oklch(0.45_0.12_260)] transition-colors">{l}</Link></li>)}
+                      </ul>
                     </div>
                     {/* Foster Care Hub */}
                     <div>

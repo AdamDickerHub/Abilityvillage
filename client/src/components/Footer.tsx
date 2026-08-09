@@ -25,6 +25,7 @@ const hubColumns = [
       ["ABLE Accounts & Trusts", "/funding/able-trusts"],
       ["Disability Benefits Guide", "/benefits-guide"],
       ["Caregiver Benefits Guide", "/caregivers/benefits-guide"],
+      ["Veterans Benefits Guide", "/veterans/benefits-guide"],
       ["Grants Database", "/funding/grants"],
       ["Canada Funding", "/funding/canada"],
       ["UK & Europe Benefits", "/funding/uk-europe"],

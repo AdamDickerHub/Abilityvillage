@@ -1101,3 +1101,14 @@
 - [x] Both guides linked in footer Funding & Benefits column
 - [x] Both guides added to sitemap.ts
 - [x] 0 TypeScript errors, 28/28 tests pass
+
+## Sprint: Veterans Benefits Guide + Interactive Checklist + Newsletter Gate (Aug 2026)
+- [x] Veterans Benefits Guide created at /veterans/benefits-guide (7 benefit types: disability comp, pension, A&A, CHAMPVA, housing grants, GI Bill, state benefits)
+- [x] Veterans Benefits Guide has FAQPage JSON-LD, 7 benefit deep dives, PAA section, crisis line
+- [x] Veterans Benefits Guide added as ⭐ featured link in Community mega-menu Veterans Hub section
+- [x] Veterans Benefits Guide added to sitemap.ts at priority 0.9 and footer
+- [x] Benefits Checklist checkboxes are now interactive — click to check/uncheck with strikethrough and color fill
+- [x] Progress bar shows X of 30 steps completed with percentage
+- [x] Newsletter signup gate before PDF download — email required to trigger print dialog
+- [x] "Print without subscribing" escape hatch available for users who prefer not to sign up
+- [x] 0 TypeScript errors, 28/28 tests pass
