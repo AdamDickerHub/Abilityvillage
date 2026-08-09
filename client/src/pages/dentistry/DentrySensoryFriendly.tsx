@@ -1,5 +1,5 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Smile, Search, Heart, BookOpen, DollarSign, Globe, CheckCircle, ExternalLink, ChevronRight, Check, Phone, Printer } from "lucide-react";
 import SEO from "@/components/SEO";
 
@@ -14,17 +14,63 @@ const DENTISTRY_NAV: HubNavItem[] = [
 const HUB_COLOR = "oklch(0.60 0.15 200)";
 const HUB_BG = "oklch(0.97 0.02 200)";
 
+const DENTIST_COUNT = 3;
+const LS_KEY = "av-dental-checklist-v1";
+
+type DentistData = {
+  name: string;
+  practice: string;
+  location: string;
+  notes: string;
+  checked: string[];
+};
+
+function emptyDentist(): DentistData {
+  return { name: "", practice: "", location: "", notes: "", checked: [] };
+}
+
+function loadFromStorage(): DentistData[] {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch {}
+  return [emptyDentist(), emptyDentist(), emptyDentist()];
+}
+
 export default function DentrySensoryFriendly() {
-  const [checked, setChecked] = useState<Set<string>>(new Set());
-  const [notes, setNotes] = useState<Record<string, string>>({});
+  const [activeDentist, setActiveDentist] = useState(0);
+  const [dentists, setDentists] = useState<DentistData[]>(loadFromStorage);
+  const [savedToast, setSavedToast] = useState(false);
 
-  const toggle = (key: string) => setChecked(prev => {
-    const next = new Set(prev);
-    if (next.has(key)) next.delete(key); else next.add(key);
-    return next;
-  });
+  useEffect(() => {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(dentists)); } catch {}
+  }, [dentists]);
 
-  const QUESTIONS = [
+  const updateField = (field: keyof DentistData, value: string) => {
+    setDentists(prev => prev.map((d, i) => i === activeDentist ? { ...d, [field]: value } : d));
+  };
+
+  const toggleCheck = (id: string) => {
+    setDentists(prev => prev.map((d, i) => {
+      if (i !== activeDentist) return d;
+      const next = d.checked.includes(id) ? d.checked.filter(c => c !== id) : [...d.checked, id];
+      return { ...d, checked: next };
+    }));
+  };
+
+  const clearDentist = (idx: number) => {
+    setDentists(prev => prev.map((d, i) => i === idx ? emptyDentist() : d));
+  };
+
+  const handleSave = () => {
+    setSavedToast(true);
+    setTimeout(() => setSavedToast(false), 2000);
+  };
+
+  const current = dentists[activeDentist];
+  const checkedCount = current.checked.length;
+
+    const QUESTIONS = [
     {
       category: "Services for Children with Disabilities",
       color: "oklch(0.60 0.15 200)",
@@ -63,8 +109,6 @@ export default function DentrySensoryFriendly() {
     },
   ];
 
-  const totalQ = QUESTIONS.reduce((a, c) => a + c.items.length, 0);
-  const checkedCount = checked.size;
 
   return (
     <>
@@ -177,26 +221,68 @@ export default function DentrySensoryFriendly() {
               Questions to Ask When Calling a Dentist
             </h2>
             <p className="text-sm text-gray-500 mt-1">
-              Based on real-world experience from families navigating the system. Use this checklist when calling dental offices to quickly find the right fit.
+              Compare up to 3 dental offices side-by-side. Your answers are automatically saved in your browser.
             </p>
           </div>
-          <button
-            onClick={() => window.print()}
-            className="print:hidden flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border-2 transition-all hover:-translate-y-0.5 flex-shrink-0"
-            style={{ borderColor: "oklch(0.60 0.15 200)", color: "oklch(0.60 0.15 200)" }}
-          >
-            <Printer className="h-4 w-4" /> Print Checklist
-          </button>
+          <div className="flex items-center gap-2 print:hidden">
+            {savedToast && (
+              <span className="text-xs font-semibold text-green-600 flex items-center gap-1">
+                <Check className="h-3.5 w-3.5" /> Saved!
+              </span>
+            )}
+            <button
+              onClick={handleSave}
+              className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-white transition-all hover:-translate-y-0.5"
+              style={{ backgroundColor: "oklch(0.60 0.15 200)" }}
+            >
+              <Check className="h-4 w-4" /> Save Answers
+            </button>
+            <button
+              onClick={() => window.print()}
+              className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border-2 transition-all hover:-translate-y-0.5"
+              style={{ borderColor: "oklch(0.60 0.15 200)", color: "oklch(0.60 0.15 200)" }}
+            >
+              <Printer className="h-4 w-4" /> Print
+            </button>
+          </div>
+        </div>
+
+        {/* Dentist tabs */}
+        <div className="flex gap-2 mb-5 print:hidden">
+          {[0, 1, 2].map(idx => {
+            const d = dentists[idx];
+            const label = d.name || d.practice || `Dentist ${idx + 1}`;
+            const isActive = activeDentist === idx;
+            const hasData = d.checked.length > 0 || d.name || d.practice;
+            return (
+              <button
+                key={idx}
+                onClick={() => setActiveDentist(idx)}
+                className={`flex-1 px-3 py-2.5 rounded-xl text-sm font-semibold border-2 transition-all relative ${isActive ? "text-white border-transparent" : "text-gray-600 border-gray-200 bg-white hover:border-[oklch(0.60_0.15_200)]"}`}
+                style={isActive ? { backgroundColor: "oklch(0.60 0.15 200)" } : {}}
+              >
+                {label}
+                {hasData && !isActive && (
+                  <span className="absolute top-1 right-1 w-2 h-2 rounded-full" style={{ backgroundColor: "oklch(0.60 0.15 200)" }} />
+                )}
+                {d.checked.length > 0 && (
+                  <span className={`ml-1.5 text-xs px-1.5 py-0.5 rounded-full ${isActive ? "bg-white/20 text-white" : "bg-gray-100 text-gray-500"}`}>
+                    {d.checked.length}/{12}
+                  </span>
+                )}
+              </button>
+            );
+          })}
         </div>
 
         {/* Progress bar */}
         <div className="mb-5 print:hidden">
           <div className="flex items-center justify-between mb-1.5">
-            <span className="text-xs font-semibold text-gray-500">{checkedCount} of {totalQ} questions asked</span>
-            <span className="text-xs font-bold" style={{ color: "oklch(0.60 0.15 200)" }}>{totalQ > 0 ? Math.round((checkedCount / totalQ) * 100) : 0}%</span>
+            <span className="text-xs font-semibold text-gray-500">{checkedCount} of {QUESTIONS.reduce((a, c) => a + c.items.length, 0)} questions asked for {current.name || `Dentist ${activeDentist + 1}`}</span>
+            <span className="text-xs font-bold" style={{ color: "oklch(0.60 0.15 200)" }}>{QUESTIONS.reduce((a, c) => a + c.items.length, 0) > 0 ? Math.round((checkedCount / QUESTIONS.reduce((a, c) => a + c.items.length, 0)) * 100) : 0}%</span>
           </div>
           <div className="h-2 rounded-full bg-gray-100 overflow-hidden">
-            <div className="h-full rounded-full transition-all duration-300" style={{ width: `${totalQ > 0 ? Math.round((checkedCount / totalQ) * 100) : 0}%`, backgroundColor: "oklch(0.60 0.15 200)" }} />
+            <div className="h-full rounded-full transition-all duration-300" style={{ width: `${QUESTIONS.reduce((a, c) => a + c.items.length, 0) > 0 ? Math.round((checkedCount / QUESTIONS.reduce((a, c) => a + c.items.length, 0)) * 100) : 0}%`, backgroundColor: "oklch(0.60 0.15 200)" }} />
           </div>
         </div>
 
@@ -204,15 +290,18 @@ export default function DentrySensoryFriendly() {
         <div className="grid sm:grid-cols-3 gap-3 mb-5 p-4 rounded-2xl border border-gray-100 bg-white shadow-sm">
           <div>
             <label className="text-xs font-semibold text-gray-500 block mb-1">Dentist's Name</label>
-            <input type="text" placeholder="Dr. ..." className="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 print:border-gray-400" />
+            <input type="text" placeholder="Dr. ..." value={current.name} onChange={e => updateField("name", e.target.value)}
+              className="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 print:border-gray-400" />
           </div>
           <div>
             <label className="text-xs font-semibold text-gray-500 block mb-1">Practice / Office Name</label>
-            <input type="text" placeholder="Smile Dental..." className="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 print:border-gray-400" />
+            <input type="text" placeholder="Smile Dental..." value={current.practice} onChange={e => updateField("practice", e.target.value)}
+              className="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 print:border-gray-400" />
           </div>
           <div>
             <label className="text-xs font-semibold text-gray-500 block mb-1">City, State / Province</label>
-            <input type="text" placeholder="Austin, TX" className="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 print:border-gray-400" />
+            <input type="text" placeholder="Austin, TX" value={current.location} onChange={e => updateField("location", e.target.value)}
+              className="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 print:border-gray-400" />
           </div>
         </div>
 
@@ -226,9 +315,9 @@ export default function DentrySensoryFriendly() {
               </h3>
               <ul className="space-y-2.5">
                 {items.map(({ id, text }) => {
-                  const isChecked = checked.has(id);
+                  const isChecked = current.checked.includes(id);
                   return (
-                    <li key={id} className="flex items-start gap-3 cursor-pointer group" onClick={() => toggle(id)}>
+                    <li key={id} className="flex items-start gap-3 cursor-pointer group" onClick={() => toggleCheck(id)}>
                       <span
                         className={`w-5 h-5 rounded border flex-shrink-0 mt-0.5 flex items-center justify-center transition-all print:border-gray-400 ${isChecked ? "border-transparent" : "border-gray-300 group-hover:border-[oklch(0.60_0.15_200)]"}`}
                         style={isChecked ? { backgroundColor: color } : {}}
@@ -250,17 +339,32 @@ export default function DentrySensoryFriendly() {
         <div className="mt-5 bg-white rounded-2xl border border-gray-100 p-5 shadow-sm">
           <h3 className="font-bold text-sm text-gray-700 mb-2 flex items-center gap-2">
             <Phone className="h-4 w-4" style={{ color: "oklch(0.60 0.15 200)" }} />
-            Notes from this call
+            Notes from this call — {current.name || `Dentist ${activeDentist + 1}`}
           </h3>
           <textarea
             rows={4}
             placeholder="Write down anything the office told you — wait times, special accommodations, phone number, etc."
+            value={current.notes}
+            onChange={e => updateField("notes", e.target.value)}
             className="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 resize-none print:border-gray-400"
           />
         </div>
 
-        <p className="text-xs text-gray-400 mt-3 print:block">
-          Questions adapted from community experience. Printed from abilityvillage.com/dentistry/sensory-friendly
+        {/* Clear button */}
+        <div className="flex items-center justify-between mt-3 print:hidden">
+          <p className="text-xs text-gray-400">
+            Answers auto-saved in your browser. Questions adapted from community experience.
+          </p>
+          <button
+            onClick={() => clearDentist(activeDentist)}
+            className="text-xs text-red-400 hover:text-red-600 underline transition-colors"
+          >
+            Clear Dentist {activeDentist + 1}
+          </button>
+        </div>
+
+        <p className="text-xs text-gray-400 mt-3 hidden print:block">
+          Printed from abilityvillage.com/dentistry/sensory-friendly
         </p>
       </section>
 
