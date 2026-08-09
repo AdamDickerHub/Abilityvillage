@@ -1,5 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
-import { Smile, Search, Heart, BookOpen, DollarSign, Globe, CheckCircle, ExternalLink, ChevronRight } from "lucide-react";
+import { useState } from "react";
+import { Smile, Search, Heart, BookOpen, DollarSign, Globe, CheckCircle, ExternalLink, ChevronRight, Check, Phone, Printer } from "lucide-react";
 import SEO from "@/components/SEO";
 
 const DENTISTRY_NAV: HubNavItem[] = [
@@ -14,6 +15,57 @@ const HUB_COLOR = "oklch(0.60 0.15 200)";
 const HUB_BG = "oklch(0.97 0.02 200)";
 
 export default function DentrySensoryFriendly() {
+  const [checked, setChecked] = useState<Set<string>>(new Set());
+  const [notes, setNotes] = useState<Record<string, string>>({});
+
+  const toggle = (key: string) => setChecked(prev => {
+    const next = new Set(prev);
+    if (next.has(key)) next.delete(key); else next.add(key);
+    return next;
+  });
+
+  const QUESTIONS = [
+    {
+      category: "Services for Children with Disabilities",
+      color: "oklch(0.60 0.15 200)",
+      items: [
+        { id: "q1", text: "Do you provide services for children with disabilities?" },
+        { id: "q2", text: "Are those services provided in-office, or are patients referred elsewhere?" },
+        { id: "q3", text: "Do you have staff who speak other languages? (Spanish, French, Hmong, or other?)" },
+        { id: "q4", text: "Do you have hospital privileges for procedures that cannot be done in-office?" },
+      ],
+    },
+    {
+      category: "Sedation & Procedures",
+      color: "oklch(0.55 0.15 260)",
+      items: [
+        { id: "q5", text: "Do you offer sedation dentistry for patients who cannot tolerate standard procedures?" },
+        { id: "q6", text: "What types of procedures determine where care is administered (in-office vs. hospital)?" },
+        { id: "q7", text: "Can procedures be bundled so everything is done in one visit or as few visits as possible? (Especially important for children who cannot tolerate numerous visits.)" },
+      ],
+    },
+    {
+      category: "Insurance & Medicaid",
+      color: "oklch(0.55 0.15 140)",
+      items: [
+        { id: "q8", text: "Do you accept Medicaid patients?" },
+        { id: "q9", text: "Is there a waiting list for Medicaid patients? If so, how long is the wait?" },
+      ],
+    },
+    {
+      category: "Sensory & Anxiety Accommodations",
+      color: "oklch(0.72 0.15 55)",
+      items: [
+        { id: "q10", text: "Does your office have anything in place to make visits more anxiety-friendly or autism-friendly?" },
+        { id: "q11", text: "Can we help prepare your team for our child's specific needs before the first visit?" },
+        { id: "q12", text: "Are comfort items (weighted blankets, noise-canceling headphones, fidget tools) welcome?" },
+      ],
+    },
+  ];
+
+  const totalQ = QUESTIONS.reduce((a, c) => a + c.items.length, 0);
+  const checkedCount = checked.size;
+
   return (
     <>
     <SEO title="Finding a Sensory-Friendly Dentist" description="How to find a dentist who specializes in treating patients with autism, sensory sensitivities, and dental anxiety." url="/dentistry/sensory-friendly" 
@@ -115,6 +167,101 @@ export default function DentrySensoryFriendly() {
               <p className="text-xs text-gray-500 leading-relaxed">Plan a meaningful reward for after the appointment. Having something to look forward to can motivate cooperation.</p>
             </div>
         </div>
+      </section>
+
+      {/* Questions to Ask When Calling a Dentist */}
+      <section className="mb-10">
+        <div className="flex items-start justify-between flex-wrap gap-3 mb-2">
+          <div>
+            <h2 className="text-xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>
+              Questions to Ask When Calling a Dentist
+            </h2>
+            <p className="text-sm text-gray-500 mt-1">
+              Based on real-world experience from families navigating the system. Use this checklist when calling dental offices to quickly find the right fit.
+            </p>
+          </div>
+          <button
+            onClick={() => window.print()}
+            className="print:hidden flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border-2 transition-all hover:-translate-y-0.5 flex-shrink-0"
+            style={{ borderColor: "oklch(0.60 0.15 200)", color: "oklch(0.60 0.15 200)" }}
+          >
+            <Printer className="h-4 w-4" /> Print Checklist
+          </button>
+        </div>
+
+        {/* Progress bar */}
+        <div className="mb-5 print:hidden">
+          <div className="flex items-center justify-between mb-1.5">
+            <span className="text-xs font-semibold text-gray-500">{checkedCount} of {totalQ} questions asked</span>
+            <span className="text-xs font-bold" style={{ color: "oklch(0.60 0.15 200)" }}>{totalQ > 0 ? Math.round((checkedCount / totalQ) * 100) : 0}%</span>
+          </div>
+          <div className="h-2 rounded-full bg-gray-100 overflow-hidden">
+            <div className="h-full rounded-full transition-all duration-300" style={{ width: `${totalQ > 0 ? Math.round((checkedCount / totalQ) * 100) : 0}%`, backgroundColor: "oklch(0.60 0.15 200)" }} />
+          </div>
+        </div>
+
+        {/* Dentist info fields */}
+        <div className="grid sm:grid-cols-3 gap-3 mb-5 p-4 rounded-2xl border border-gray-100 bg-white shadow-sm">
+          <div>
+            <label className="text-xs font-semibold text-gray-500 block mb-1">Dentist's Name</label>
+            <input type="text" placeholder="Dr. ..." className="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 print:border-gray-400" />
+          </div>
+          <div>
+            <label className="text-xs font-semibold text-gray-500 block mb-1">Practice / Office Name</label>
+            <input type="text" placeholder="Smile Dental..." className="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 print:border-gray-400" />
+          </div>
+          <div>
+            <label className="text-xs font-semibold text-gray-500 block mb-1">City, State / Province</label>
+            <input type="text" placeholder="Austin, TX" className="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 print:border-gray-400" />
+          </div>
+        </div>
+
+        {/* Question categories */}
+        <div className="space-y-5">
+          {QUESTIONS.map(({ category, color, items }) => (
+            <div key={category} className="bg-white rounded-2xl border border-gray-100 p-5 shadow-sm">
+              <h3 className="font-bold text-sm mb-3 flex items-center gap-2" style={{ color }}>
+                <span className="w-3 h-3 rounded-full flex-shrink-0" style={{ backgroundColor: color }} />
+                {category}
+              </h3>
+              <ul className="space-y-2.5">
+                {items.map(({ id, text }) => {
+                  const isChecked = checked.has(id);
+                  return (
+                    <li key={id} className="flex items-start gap-3 cursor-pointer group" onClick={() => toggle(id)}>
+                      <span
+                        className={`w-5 h-5 rounded border flex-shrink-0 mt-0.5 flex items-center justify-center transition-all print:border-gray-400 ${isChecked ? "border-transparent" : "border-gray-300 group-hover:border-[oklch(0.60_0.15_200)]"}`}
+                        style={isChecked ? { backgroundColor: color } : {}}
+                      >
+                        {isChecked && <Check className="w-3 h-3 text-white" />}
+                      </span>
+                      <span className={`text-sm leading-relaxed transition-colors ${isChecked ? "line-through text-gray-400" : "text-gray-700"}`}>
+                        {text}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        {/* Notes area */}
+        <div className="mt-5 bg-white rounded-2xl border border-gray-100 p-5 shadow-sm">
+          <h3 className="font-bold text-sm text-gray-700 mb-2 flex items-center gap-2">
+            <Phone className="h-4 w-4" style={{ color: "oklch(0.60 0.15 200)" }} />
+            Notes from this call
+          </h3>
+          <textarea
+            rows={4}
+            placeholder="Write down anything the office told you — wait times, special accommodations, phone number, etc."
+            className="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 resize-none print:border-gray-400"
+          />
+        </div>
+
+        <p className="text-xs text-gray-400 mt-3 print:block">
+          Questions adapted from community experience. Printed from abilityvillage.com/dentistry/sensory-friendly
+        </p>
       </section>
 
     </HubLayout>

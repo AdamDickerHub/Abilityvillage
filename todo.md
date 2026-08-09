@@ -1112,3 +1112,11 @@
 - [x] Newsletter signup gate before PDF download — email required to trigger print dialog
 - [x] "Print without subscribing" escape hatch available for users who prefer not to sign up
 - [x] 0 TypeScript errors, 28/28 tests pass
+
+## Sprint: Dental Questions Checklist (Aug 2026)
+- [x] 'Questions to Ask When Calling a Dentist' interactive checklist added to /dentistry/sensory-friendly
+- [x] 12 questions organized into 4 categories: Services, Sedation & Procedures, Insurance/Medicaid, Sensory Accommodations
+- [x] Interactive checkboxes with color-fill and strikethrough, progress bar, dentist info fields, and notes textarea
+- [x] Print button for printable version; credit line at bottom
+- [x] Content from SpecialNeedsDentalQuestions.docx (community-sourced questions)
+- [x] 0 TypeScript errors, 28/28 tests pass
