@@ -19,6 +19,7 @@ const SUB_PAGES = [
   { icon: Home, title: "Homeschooling", desc: "Homeschooling children with disabilities — legal rights, curriculum options, therapy integration, and support networks.", href: "/education/homeschooling", badge: "Home Learning", color: "oklch(0.55 0.15 10)" },
   { icon: Globe, title: "International Education Rights", desc: "Education rights for children with disabilities in the UK, Canada, Australia, Israel, and worldwide.", href: "/education/international", badge: "Global", color: "oklch(0.48 0.12 145)" },
   { icon: Star, title: "School Options Parent Guide", desc: "A Supportive Minds™ guide to 19 school types, ABA therapy questions, red flags, and a step-by-step decision process for finding the right learning environment for your child.", href: "/education/school-options-guide", badge: "Supportive Minds™", color: "oklch(0.55 0.16 80)" },
+  { icon: Star, title: "Questions to Ask a School", desc: "Interactive checklist to compare up to 3 schools — IEP experience, inclusion model, related services, behavior support, staff training, and funding. Answers auto-saved.", href: "/education/school-questions-checklist", badge: "Free Checklist", color: "oklch(0.48 0.12 192)" },
 ];
 
 export default function EducationHub() {

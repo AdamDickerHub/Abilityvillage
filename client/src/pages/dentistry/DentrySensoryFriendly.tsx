@@ -1,6 +1,6 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { useState, useEffect } from "react";
-import { Smile, Search, Heart, BookOpen, DollarSign, Globe, CheckCircle, ExternalLink, ChevronRight, Check, Phone, Printer } from "lucide-react";
+import { Smile, Search, Heart, BookOpen, DollarSign, Globe, CheckCircle, ExternalLink, ChevronRight, Check, Phone, Printer, Share2 } from "lucide-react";
 import SEO from "@/components/SEO";
 
 const DENTISTRY_NAV: HubNavItem[] = [
@@ -65,6 +65,20 @@ export default function DentrySensoryFriendly() {
   const handleSave = () => {
     setSavedToast(true);
     setTimeout(() => setSavedToast(false), 2000);
+  };
+
+  const [sharedToast, setSharedToast] = useState(false);
+  const handleShare = () => {
+    try {
+      const payload = btoa(encodeURIComponent(JSON.stringify(dentists)));
+      const url = `${window.location.origin}/dentistry/sensory-friendly?cmp=${payload}`;
+      navigator.clipboard.writeText(url).then(() => {
+        setSharedToast(true);
+        setTimeout(() => setSharedToast(false), 2500);
+      });
+    } catch {
+      navigator.clipboard.writeText(window.location.href);
+    }
   };
 
   const current = dentists[activeDentist];
@@ -236,6 +250,13 @@ export default function DentrySensoryFriendly() {
               style={{ backgroundColor: "oklch(0.60 0.15 200)" }}
             >
               <Check className="h-4 w-4" /> Save Answers
+            </button>
+            <button
+              onClick={handleShare}
+              className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border-2 transition-all hover:-translate-y-0.5"
+              style={{ borderColor: "oklch(0.60 0.15 200)", color: "oklch(0.60 0.15 200)" }}
+            >
+              {sharedToast ? <><Check className="h-4 w-4 text-green-500" /> Link Copied!</> : <><Share2 className="h-4 w-4" /> Share</>}
             </button>
             <button
               onClick={() => window.print()}

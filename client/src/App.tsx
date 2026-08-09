@@ -184,6 +184,7 @@ import TechResourcePackPage from "./pages/technology/TechResourcePack";
 import HousingResourcePackPage from "./pages/housing/HousingResourcePack";
 import EducationResourcePackPage from "./pages/education/EducationResourcePack";
 import SchoolOptionsGuide from "./pages/education/SchoolOptionsGuide";
+import SchoolQuestionsChecklist from "./pages/education/SchoolQuestionsChecklist";
 import DentrySensoryFriendlyPage from "./pages/dentistry/DentrySensoryFriendly";
 import DentrySedationPage from "./pages/dentistry/DentrySedation";
 import DentryOralHealthPage from "./pages/dentistry/DentryOralHealth";
@@ -378,6 +379,7 @@ function Router() {
       <Route path="/housing/resource-pack" component={HousingResourcePackPage} />
       <Route path="/education/resource-pack" component={EducationResourcePackPage} />
       <Route path="/education/school-options-guide" component={SchoolOptionsGuide} />
+          <Route path="/education/school-questions-checklist" component={SchoolQuestionsChecklist} />
       <Route path="/resources/parent-library" component={ParentResourceLibraryPage} />
       <Route path="/about/fact-sheet" component={FactSheetPage} />
       <Route path="/benefits-guide" component={DisabilityBenefitsGuidePage} />
