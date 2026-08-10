@@ -1120,3 +1120,11 @@
 - [x] Print button for printable version; credit line at bottom
 - [x] Content from SpecialNeedsDentalQuestions.docx (community-sourced questions)
 - [x] 0 TypeScript errors, 28/28 tests pass
+
+## Sprint: Blog Redesign + Org Logos + Community Q&A Redesign (Aug 2026)
+- [x] Blog page fully redesigned: title changed to "News, Guides & Resources", horizontal scroll bar removed, left sidebar added with category nav (11 categories with icons), popular topics tag cloud, newsletter CTA, mobile wrapping pills instead of scrolling
+- [x] Trusted Organizations carousel: all 12 text abbreviation bubbles replaced with real org logo images (CDC, NIH, VA, WHO, The Arc, ASA, PSI, NOFAS, DREDF, NDSS, NCSA, NYADD) — graceful text fallback if image fails to load
+- [x] Community Q&A page fully redesigned: "Ask. Answer. Support." hero with stats, topic category chips (All/Parents/Veterans/Caregivers/Education/Self-Advocates/Professionals), featured question spotlight, sidebar with search+filters+popular conditions+ask CTA, role badges on all questions, improved question detail view with accepted answer highlight, report buttons
+- [x] Seeded 10 sample community questions with real detailed answers (autism diagnosis, IEP evaluation, SSI/SSDI, AAC apps, sensory dentist, VA/PTSD, ABLE accounts, autism transition, epilepsy 504, FASD foster care) — status=active so they show immediately
+- [x] Education hub hero updated: Request an IEP orange CTA button added, IEP tools quick strip (IEP Prep, Rate My IEP, School Checklist, Therapist Checklist, Transition Timeline)
+- [x] 0 TypeScript errors

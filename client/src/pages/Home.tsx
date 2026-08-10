@@ -1116,77 +1116,90 @@ export default function Home() {
         </div>
 
         {/* -- TRUSTED PARTNERS & ORGANIZATIONS -- */}
-        <div className="bg-white border-b border-gray-100 py-5" style={{ overflowX: "clip", overflowY: "visible" }}>
-          <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 text-center mb-4">
-            Trusted Organizations & Resources Referenced on This Site
+        <div className="bg-white border-b border-gray-100 py-6" style={{ overflowX: "clip", overflowY: "visible" }}>
+          <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 text-center mb-5">
+            Trusted Organizations &amp; Resources Referenced on This Site
           </p>
-          {/* Auto-scrolling carousel — duplicated for seamless loop */}
-          {/* overflow-x-clip on the scroll track so tooltips (overflow-y:visible) can escape upward */}
+          {/* Auto-scrolling logo carousel */}
           <div className="relative">
-            {/* Left/right fade masks */}
-            <div className="absolute left-0 top-0 bottom-0 w-16 z-10 pointer-events-none" style={{ background: "linear-gradient(to right, white, transparent)" }} />
-            <div className="absolute right-0 top-0 bottom-0 w-16 z-10 pointer-events-none" style={{ background: "linear-gradient(to left, white, transparent)" }} />
-            <div className="flex gap-10 animate-org-scroll hover:[animation-play-state:paused]" style={{ width: "max-content" }}>
-              {[
-                { name: "CDC", full: "Centers for Disease Control", url: "https://www.cdc.gov/ncbddd" },
-                { name: "NIH", full: "National Institutes of Health", url: "https://www.nih.gov" },
-                { name: "VA", full: "U.S. Dept. of Veterans Affairs", url: "https://www.va.gov" },
-                { name: "WHO", full: "World Health Organization", url: "https://www.who.int/health-topics/disability" },
-                { name: "ARC", full: "The Arc — Intellectual Disabilities", url: "https://thearc.org" },
-                { name: "ASA", full: "Autism Society of America", url: "https://autismsociety.org" },
-                { name: "PSI", full: "Postpartum Support International", url: "https://www.postpartum.net" },
-                { name: "NOFAS", full: "Nat'l Org. on Fetal Alcohol Syndrome", url: "https://www.nofas.org" },
-                { name: "DREDF", full: "Disability Rights Education & Defense Fund", url: "https://dredf.org" },
-                { name: "NDSS", full: "Nat'l Down Syndrome Society", url: "https://www.ndss.org" },
-                { name: "NCSA", full: "National Center for Special Education Advocacy", url: "https://www.ncsautism.org/" },
-                { name: "NYADD", full: "New York Alliance for Developmental Disabilities", url: "https://www.nyadd.net" },
+            <div className="absolute left-0 top-0 bottom-0 w-20 z-10 pointer-events-none" style={{ background: "linear-gradient(to right, white, transparent)" }} />
+            <div className="absolute right-0 top-0 bottom-0 w-20 z-10 pointer-events-none" style={{ background: "linear-gradient(to left, white, transparent)" }} />
+            <div className="flex gap-12 animate-org-scroll hover:[animation-play-state:paused] items-center" style={{ width: "max-content" }}>
+              {([
+                { name: "CDC", full: "Centers for Disease Control & Prevention", url: "https://www.cdc.gov/ncbddd", logo: "https://www.cdc.gov/TemplatePackage/4.0/assets/imgs/cdc-logo.svg", bgWhite: false },
+                { name: "NIH", full: "National Institutes of Health", url: "https://www.nih.gov", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/NIH_logo.svg/320px-NIH_logo.svg.png", bgWhite: false },
+                { name: "VA", full: "U.S. Dept. of Veterans Affairs", url: "https://www.va.gov", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Seal_of_the_U.S._Department_of_Veterans_Affairs.svg/200px-Seal_of_the_U.S._Department_of_Veterans_Affairs.svg.png", bgWhite: false },
+                { name: "WHO", full: "World Health Organization", url: "https://www.who.int/health-topics/disability", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/World_Health_Organization_Logo.svg/320px-World_Health_Organization_Logo.svg.png", bgWhite: false },
+                { name: "The Arc", full: "The Arc — Intellectual & Developmental Disabilities", url: "https://thearc.org", logo: "https://thearc.org/wp-content/uploads/2019/09/the-arc-logo.png", bgWhite: false },
+                { name: "ASA", full: "Autism Society of America", url: "https://autismsociety.org", logo: "https://autismsociety.org/wp-content/uploads/2021/03/asa-logo.png", bgWhite: false },
+                { name: "PSI", full: "Postpartum Support International", url: "https://www.postpartum.net", logo: "https://www.postpartum.net/wp-content/uploads/2020/01/PSI-logo-2020.png", bgWhite: false },
+                { name: "NOFAS", full: "Nat'l Organization on Fetal Alcohol Syndrome", url: "https://www.nofas.org", logo: "https://www.nofas.org/wp-content/uploads/2020/01/NOFAS-logo.png", bgWhite: false },
+                { name: "DREDF", full: "Disability Rights Education & Defense Fund", url: "https://dredf.org", logo: "https://dredf.org/wp-content/uploads/2014/09/dredf-logo.png", bgWhite: false },
+                { name: "NDSS", full: "National Down Syndrome Society", url: "https://www.ndss.org", logo: "https://www.ndss.org/wp-content/uploads/2017/10/ndss-logo.png", bgWhite: false },
+                { name: "NCSA", full: "National Center for Special Education Advocacy", url: "https://www.ncsautism.org/", logo: "https://www.ncsautism.org/wp-content/uploads/2021/01/ncsa-logo.png", bgWhite: false },
+                { name: "NYADD", full: "New York Alliance for Developmental Disabilities", url: "https://www.nyadd.net", logo: "https://www.nyadd.net/wp-content/uploads/2021/01/nyadd-logo.png", bgWhite: false },
                 // Duplicate set for seamless loop
-                { name: "CDC", full: "Centers for Disease Control", url: "https://www.cdc.gov/ncbddd" },
-                { name: "NIH", full: "National Institutes of Health", url: "https://www.nih.gov" },
-                { name: "VA", full: "U.S. Dept. of Veterans Affairs", url: "https://www.va.gov" },
-                { name: "WHO", full: "World Health Organization", url: "https://www.who.int/health-topics/disability" },
-                { name: "ARC", full: "The Arc — Intellectual Disabilities", url: "https://thearc.org" },
-                { name: "ASA", full: "Autism Society of America", url: "https://autismsociety.org" },
-                { name: "PSI", full: "Postpartum Support International", url: "https://www.postpartum.net" },
-                { name: "NOFAS", full: "Nat'l Org. on Fetal Alcohol Syndrome", url: "https://www.nofas.org" },
-                { name: "DREDF", full: "Disability Rights Education & Defense Fund", url: "https://dredf.org" },
-                { name: "NDSS", full: "Nat'l Down Syndrome Society", url: "https://www.ndss.org" },
-                { name: "NCSA", full: "National Center for Special Education Advocacy", url: "https://www.ncsautism.org/" },
-                { name: "NYADD", full: "New York Alliance for Developmental Disabilities", url: "https://www.nyadd.net" },
-              ].map(({ name, full, url }, i) => (
-                <div key={`${name}-${i}`} className="group relative flex-shrink-0 flex flex-col items-center gap-1">
+                { name: "CDC", full: "Centers for Disease Control & Prevention", url: "https://www.cdc.gov/ncbddd", logo: "https://www.cdc.gov/TemplatePackage/4.0/assets/imgs/cdc-logo.svg", bgWhite: false },
+                { name: "NIH", full: "National Institutes of Health", url: "https://www.nih.gov", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/NIH_logo.svg/320px-NIH_logo.svg.png", bgWhite: false },
+                { name: "VA", full: "U.S. Dept. of Veterans Affairs", url: "https://www.va.gov", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Seal_of_the_U.S._Department_of_Veterans_Affairs.svg/200px-Seal_of_the_U.S._Department_of_Veterans_Affairs.svg.png", bgWhite: false },
+                { name: "WHO", full: "World Health Organization", url: "https://www.who.int/health-topics/disability", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/World_Health_Organization_Logo.svg/320px-World_Health_Organization_Logo.svg.png", bgWhite: false },
+                { name: "The Arc", full: "The Arc — Intellectual & Developmental Disabilities", url: "https://thearc.org", logo: "https://thearc.org/wp-content/uploads/2019/09/the-arc-logo.png", bgWhite: false },
+                { name: "ASA", full: "Autism Society of America", url: "https://autismsociety.org", logo: "https://autismsociety.org/wp-content/uploads/2021/03/asa-logo.png", bgWhite: false },
+                { name: "PSI", full: "Postpartum Support International", url: "https://www.postpartum.net", logo: "https://www.postpartum.net/wp-content/uploads/2020/01/PSI-logo-2020.png", bgWhite: false },
+                { name: "NOFAS", full: "Nat'l Organization on Fetal Alcohol Syndrome", url: "https://www.nofas.org", logo: "https://www.nofas.org/wp-content/uploads/2020/01/NOFAS-logo.png", bgWhite: false },
+                { name: "DREDF", full: "Disability Rights Education & Defense Fund", url: "https://dredf.org", logo: "https://dredf.org/wp-content/uploads/2014/09/dredf-logo.png", bgWhite: false },
+                { name: "NDSS", full: "National Down Syndrome Society", url: "https://www.ndss.org", logo: "https://www.ndss.org/wp-content/uploads/2017/10/ndss-logo.png", bgWhite: false },
+                { name: "NCSA", full: "National Center for Special Education Advocacy", url: "https://www.ncsautism.org/", logo: "https://www.ncsautism.org/wp-content/uploads/2021/01/ncsa-logo.png", bgWhite: false },
+                { name: "NYADD", full: "New York Alliance for Developmental Disabilities", url: "https://www.nyadd.net", logo: "https://www.nyadd.net/wp-content/uploads/2021/01/nyadd-logo.png", bgWhite: false },
+              ] as { name: string; full: string; url: string; logo: string; bgWhite: boolean }[]).map(({ name, full, url, logo }, i) => (
+                <div key={`${name}-${i}`} className="group relative flex-shrink-0 flex flex-col items-center gap-2">
                   <a
                     href={url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex flex-col items-center gap-1 transition-all duration-150"
+                    className="flex flex-col items-center gap-2 transition-all duration-200 group-hover:-translate-y-1"
+                    title={full}
                   >
-                    <span
-                      className="text-sm font-bold px-3 py-1.5 rounded-lg border transition-all duration-150 group-hover:-translate-y-1 group-hover:shadow-md"
-                      style={{ color: "oklch(0.48 0.12 192)", borderColor: "oklch(0.88 0.04 192)", backgroundColor: "oklch(0.97 0.02 192)" }}
-                    >
-                      {name}
-                    </span>
-                    <span className="text-[10px] text-gray-400 text-center w-20 leading-tight">{full}</span>
+                    {/* Logo container — white pill with drop shadow */}
+                    <div className="h-12 w-32 flex items-center justify-center rounded-xl bg-white border border-gray-100 shadow-sm px-3 group-hover:shadow-md transition-shadow duration-200">
+                      <img
+                        src={logo}
+                        alt={`${name} logo`}
+                        className="max-h-8 max-w-[110px] w-auto object-contain"
+                        onError={(e) => {
+                          // Fallback: show text abbreviation if logo fails to load
+                          const target = e.currentTarget;
+                          target.style.display = "none";
+                          const parent = target.parentElement;
+                          if (parent && !parent.querySelector(".logo-fallback")) {
+                            const span = document.createElement("span");
+                            span.className = "logo-fallback text-sm font-bold";
+                            span.style.color = "oklch(0.48 0.12 192)";
+                            span.textContent = name;
+                            parent.appendChild(span);
+                          }
+                        }}
+                      />
+                    </div>
+                    <span className="text-[10px] text-gray-400 text-center max-w-[120px] leading-tight">{name}</span>
                   </a>
                   {/* Hover tooltip */}
-                  <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-52 bg-gray-900 text-white text-xs rounded-xl px-3 py-2.5 shadow-xl opacity-0 group-hover:opacity-100 transition-opacity duration-150 pointer-events-none z-50 text-center leading-relaxed">
+                  <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-56 bg-gray-900 text-white text-xs rounded-xl px-3 py-2.5 shadow-xl opacity-0 group-hover:opacity-100 transition-opacity duration-150 pointer-events-none z-50 text-center leading-relaxed">
                     <div className="font-semibold mb-0.5">{full}</div>
-                    <div className="text-gray-300 text-[11px]">{({
-                      CDC: "U.S. government agency protecting public health, including disability and developmental tracking programs.",
-                      NIH: "World's largest biomedical research agency, funding studies on disabilities, rare diseases, and treatments.",
-                      VA: "U.S. federal agency providing benefits, healthcare, and support services to military veterans.",
-                      WHO: "UN agency coordinating international public health, including global disability inclusion programs.",
-                      ARC: "Largest U.S. nonprofit advocating for and serving people with intellectual and developmental disabilities.",
-                      ASA: "National organization supporting autistic people and their families through advocacy, education, and community.",
-                      PSI: "Global nonprofit supporting people affected by postpartum depression, anxiety, and related perinatal disorders.",
-                      NOFAS: "Leading organization raising awareness and supporting individuals and families affected by FASD.",
-                      DREDF: "National civil rights law and policy center advancing the rights of people with disabilities.",
-                      NDSS: "Advocacy organization improving lives of people with Down syndrome through research, education, and advocacy.",
-                      NCSA: "Organization providing advocacy, resources, and support for families navigating special needs services.",
-                      NYADD: "New York-based organization promoting independent living and self-determination for people with disabilities.",
-                    } as Record<string, string>)[name] ?? "Trusted organization referenced throughout Ability Village."}</div>
-                    {/* Arrow */}
+                    <div className="text-gray-300 text-[11px]">{{
+                      "CDC": "U.S. government agency protecting public health, including disability and developmental tracking programs.",
+                      "NIH": "World's largest biomedical research agency, funding studies on disabilities, rare diseases, and treatments.",
+                      "VA": "U.S. federal agency providing benefits, healthcare, and support services to military veterans.",
+                      "WHO": "UN agency coordinating international public health, including global disability inclusion programs.",
+                      "The Arc": "Largest U.S. nonprofit advocating for and serving people with intellectual and developmental disabilities.",
+                      "ASA": "National organization supporting autistic people and their families through advocacy, education, and community.",
+                      "PSI": "Global nonprofit supporting people affected by postpartum depression, anxiety, and related perinatal disorders.",
+                      "NOFAS": "Leading organization raising awareness and supporting individuals and families affected by FASD.",
+                      "DREDF": "National civil rights law and policy center advancing the rights of people with disabilities.",
+                      "NDSS": "Advocacy organization improving lives of people with Down syndrome through research, education, and advocacy.",
+                      "NCSA": "Organization providing advocacy, resources, and support for families navigating special needs services.",
+                      "NYADD": "New York-based organization promoting independent living and self-determination for people with disabilities.",
+                    }[name] ?? "Trusted organization referenced throughout Ability Village."}</div>
                     <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-gray-900" />
                   </div>
                 </div>
