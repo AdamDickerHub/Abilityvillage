@@ -1128,3 +1128,11 @@
 - [x] Seeded 10 sample community questions with real detailed answers (autism diagnosis, IEP evaluation, SSI/SSDI, AAC apps, sensory dentist, VA/PTSD, ABLE accounts, autism transition, epilepsy 504, FASD foster care) — status=active so they show immediately
 - [x] Education hub hero updated: Request an IEP orange CTA button added, IEP tools quick strip (IEP Prep, Rate My IEP, School Checklist, Therapist Checklist, Transition Timeline)
 - [x] 0 TypeScript errors
+
+## Sprint: Blog AGENT Cron + Org Logos CDN + Q&A Expansion (Aug 2026)
+- [x] Blog AGENT cron created via manus-config schedule — fires every 2 days at 9:00 AM UTC, spawns a fresh Manus agent to write and publish a 800-1200 word SEO article covering 10 topic categories (advocacy, education, caregiving, health, technology, veterans, foster care, community, research, financial)
+- [x] All 12 Trusted Organization logos downloaded and re-hosted on Manus CDN (CDC, NIH, VA, WHO, The Arc, ASA, PSI, NOFAS, DREDF, NDSS, NCSA, NYADD) — no more broken hotlinks from third-party WordPress sites
+- [x] DREDF, NCSA, NYADD: custom SVG branded logos created since no official PNG available
+- [x] 15 additional Q&A questions seeded covering foster care (3), housing (3), technology (3), veterans (3), caregivers (3) — all status=active
+- [x] Community Q&A now has 25 total questions across all topic categories
+- [x] 0 TypeScript errors
