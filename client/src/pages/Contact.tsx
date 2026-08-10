@@ -55,9 +55,9 @@ export default function ContactPage() {
               <h2 className="text-2xl font-bold mb-6" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>Get in Touch</h2>
               <div className="space-y-6 mb-8">
                 {[
-                  { icon: Mail, label: "Email", value: "hello@abilityhub.help" },
+                  { icon: Mail, label: "Email", value: "info@abilityvillage.com" },
                   { icon: Phone, label: "Crisis Line", value: "988 (USA/Canada)" },
-                  { icon: Building2, label: "Directory Inquiries", value: "directory@abilityhub.help" },
+                  { icon: Building2, label: "Directory Inquiries", value: "directory@abilityvillage.com" },
                 ].map(({ icon: Icon, label, value }) => (
                   <div key={label} className="flex items-start gap-4">
                     <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ backgroundColor: "oklch(0.94 0.04 192)" }}>

@@ -1,6 +1,6 @@
 /**
  * Directory router — handles:
- *  1. DB-backed listing search (39,000+ records from specialneeds.help)
+ *  1. DB-backed listing search (39,000+ records from the directory)
  *  2. Public organization suggestion submissions
  *  3. Admin review of suggestions
  */

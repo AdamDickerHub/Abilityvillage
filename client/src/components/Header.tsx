@@ -419,196 +419,49 @@ export default function Header() {
               {/* COMMUNITY PANEL */}
               {activePanel === "community" && (
                 <div>
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-6">
-                    {/* Veterans Hub */}
-                    <div>
-                      <Link href="/veterans" className="flex items-center gap-2 mb-3 group">
-                        <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ backgroundColor: "oklch(0.45 0.12 260 / 0.15)" }}><Medal className="h-4 w-4" style={{ color: "oklch(0.45 0.12 260)" }} /></div>
-                        <span className="text-sm font-bold text-gray-900 group-hover:text-[oklch(0.45_0.12_260)] transition-colors">Veterans Hub</span>
-                      </Link>
-                      <ul className="space-y-1.5 pl-9">
-                        <li><Link href="/veterans/benefits-guide" className="text-xs font-semibold flex items-center gap-1" style={{ color: "oklch(0.45 0.12 260)" }}>⭐ Veterans Benefits Guide</Link></li>
-                        {[["Mental Health", "/veterans/mental-health"], ["Benefits", "/veterans/benefits"], ["Housing", "/veterans/housing"], ["Transportation", "/veterans/transportation"], ["Employment", "/veterans/employment"], ["Legal", "/veterans/legal"], ["Women Veterans", "/veterans/women"], ["International", "/veterans/international"]].map(([l, h]) => <li key={l}><Link href={h} className="text-xs text-gray-600 hover:text-[oklch(0.45_0.12_260)] transition-colors">{l}</Link></li>)}
-                      </ul>
-                    </div>
-                    {/* Foster Care Hub */}
-                    <div>
-                      <Link href="/foster-care" className="flex items-center gap-2 mb-3 group">
-                        <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ backgroundColor: "oklch(0.55 0.15 30 / 0.15)" }}><Heart className="h-4 w-4" style={{ color: "oklch(0.55 0.15 30)" }} /></div>
-                        <span className="text-sm font-bold text-gray-900 group-hover:text-[oklch(0.55_0.15_30)] transition-colors">Foster Care Hub</span>
-                      </Link>
-                      <ul className="space-y-1.5 pl-9">{[["Becoming a Foster Parent", "/foster-care/parents"], ["Children with Disabilities", "/foster-care/children-disabilities"], ["Financial Support", "/foster-care/financial"], ["Legal Rights", "/foster-care/legal"], ["Aging Out", "/foster-care/transition"], ["Foster-to-Adopt", "/foster-care/adoption"], ["Agencies", "/foster-care/agencies"], ["International", "/foster-care/international"], ["Support & Respite", "/foster-care/support"], ["Trauma-Informed Parenting", "/foster-care/trauma"], ["Child Mental Health", "/foster-care/mental-health"]].map(([l, h]) => <li key={l}><Link href={h} className="text-xs text-gray-600 hover:text-[oklch(0.55_0.15_30)] transition-colors">{l}</Link></li>)}</ul>
-                    </div>
-                    {/* Parents Hub */}
-                    <div>
-                      <Link href="/parents" className="flex items-center gap-2 mb-3 group">
-                        <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ backgroundColor: "oklch(0.55 0.15 140 / 0.15)" }}><Baby className="h-4 w-4" style={{ color: "oklch(0.55 0.15 140)" }} /></div>
-                        <span className="text-sm font-bold text-gray-900 group-hover:text-[oklch(0.55_0.15_140)] transition-colors">Parents Hub</span>
-                      </Link>
-                      <ul className="space-y-1.5 pl-9">{[["Newly Diagnosed", "/parents/newly-diagnosed"], ["School & IEP Rights", "/parents/school-rights"], ["Therapy Guide", "/parents/therapy"], ["Financial Resources", "/parents/financial"], ["Emotional Support", "/parents/emotional"], ["Sibling Support", "/parents/siblings"], ["Single Parents", "/parents/single-parents"], ["International", "/parents/international"]].map(([l, h]) => <li key={l}><Link href={h} className="text-xs text-gray-600 hover:text-[oklch(0.55_0.15_140)] transition-colors">{l}</Link></li>)}</ul>
-                    </div>
-                    {/* Caregivers Hub */}
-                    <div>
-                      <Link href="/caregivers" className="flex items-center gap-2 mb-3 group">
-                        <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ backgroundColor: "oklch(0.55 0.15 200 / 0.15)" }}><HandHeart className="h-4 w-4" style={{ color: "oklch(0.55 0.15 200)" }} /></div>
-                        <span className="text-sm font-bold text-gray-900 group-hover:text-[oklch(0.55_0.15_200)] transition-colors">Caregivers Hub</span>
-                      </Link>
-                      <ul className="space-y-1.5 pl-9">{[["Family Caregiver Guide", "/caregivers/family"], ["Professional Caregivers", "/caregivers/professional"], ["Burnout & Self-Care", "/caregivers/burnout"], ["Respite Care", "/caregivers/respite"], ["Legal & Financial", "/caregivers/legal-financial"], ["Getting Paid", "/caregivers/paid-programs"], ["End of Life Care", "/caregivers/end-of-life"], ["International", "/caregivers/international"]].map(([l, h]) => <li key={l}><Link href={h} className="text-xs text-gray-600 hover:text-[oklch(0.55_0.15_200)] transition-colors">{l}</Link></li>)}</ul>
-                    </div>
-                    {/* Self-Advocates Hub */}
-                    <div>
-                      <Link href="/self-advocates" className="flex items-center gap-2 mb-3 group">
-                        <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ backgroundColor: "oklch(0.48 0.12 192 / 0.15)" }}><UserCheck className="h-4 w-4" style={{ color: "oklch(0.48 0.12 192)" }} /></div>
-                        <span className="text-sm font-bold text-gray-900 group-hover:text-[oklch(0.48_0.12_192)] transition-colors">Self-Advocates Hub</span>
-                      </Link>
-                      <ul className="space-y-1.5 pl-9">{[["Know Your Rights", "/self-advocates/rights"], ["Employment", "/self-advocates/employment"], ["Housing", "/self-advocates/housing"], ["Healthcare Decisions", "/self-advocates/healthcare"], ["Voting", "/self-advocates/voting"], ["College & Higher Ed", "/self-advocates/college"], ["International Rights", "/self-advocates/international"]].map(([l, h]) => <li key={l}><Link href={h} className="text-xs text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors">{l}</Link></li>)}</ul>
-                    </div>
-                    {/* Advocates & Legal Hub */}
-                    <div>
-                      <Link href="/advocates" className="flex items-center gap-2 mb-3 group">
-                        <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ backgroundColor: "oklch(0.45 0.14 260 / 0.15)" }}><Scale className="h-4 w-4" style={{ color: "oklch(0.45 0.14 260)" }} /></div>
-                        <span className="text-sm font-bold text-gray-900 group-hover:text-[oklch(0.45_0.14_260)] transition-colors">Advocates & Legal</span>
-                      </Link>
-                      <ul className="space-y-1.5 pl-9">{[["IEP Advocacy", "/advocates/iep"], ["ADA / 504 / IDEA", "/advocates/ada"], ["Employment Rights", "/advocates/employment"], ["Housing Rights", "/advocates/housing"], ["Legal Aid", "/advocates/legal-aid"], ["International Rights", "/advocates/international"]].map(([l, h]) => <li key={l}><Link href={h} className="text-xs text-gray-600 hover:text-[oklch(0.45_0.14_260)] transition-colors">{l}</Link></li>)}</ul>
-                    </div>
-                    {/* Assistive Technology Hub */}
-                    <div>
-                      <Link href="/technology" className="flex items-center gap-2 mb-3 group">
-                        <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ backgroundColor: "oklch(0.50 0.14 192 / 0.15)" }}><Cpu className="h-4 w-4" style={{ color: "oklch(0.50 0.14 192)" }} /></div>
-                        <span className="text-sm font-bold text-gray-900 group-hover:text-[oklch(0.50_0.14_192)] transition-colors">Assistive Tech Hub</span>
-                      </Link>
-                      <ul className="space-y-1.5 pl-9">{[["AAC Devices", "/technology/aac"], ["Hearing Aids & Cochlear", "/technology/hearing"], ["Vision Technology", "/technology/vision"], ["Mobility & Daily Living", "/technology/mobility"], ["Apps & Software", "/technology/apps"], ["Funding AT", "/technology/funding"], ["AT in Schools", "/technology/schools"]].map(([l, h]) => <li key={l}><Link href={h} className="text-xs text-gray-600 hover:text-[oklch(0.50_0.14_192)] transition-colors">{l}</Link></li>)}</ul>
-                    </div>
-                   {/* Dentistry Hub */}
-                    <div>
-                      <Link href="/dentistry" className="flex items-center gap-2 mb-3 group">
-                        <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ backgroundColor: "oklch(0.60 0.15 200 / 0.15)" }}><Smile className="h-4 w-4" style={{ color: "oklch(0.60 0.15 200)" }} /></div>
-                        <span className="text-sm font-bold text-gray-900 group-hover:text-[oklch(0.60_0.15_200)] transition-colors">Dentistry Hub</span>
-                      </Link>
-                      <ul className="space-y-1.5 pl-9">{[["Sensory-Friendly Dentistry", "/dentistry/sensory-friendly"], ["Sedation Dentistry", "/dentistry/sedation"], ["Autism & Dentistry", "/dentistry/autism"], ["Dental Anxiety", "/dentistry/anxiety"], ["Insurance & Funding", "/dentistry/funding"]].map(([l, h]) => <li key={l}><Link href={h} className="text-xs text-gray-600 hover:text-[oklch(0.60_0.15_200)] transition-colors">{l}</Link></li>)}</ul>
-                      <ul className="space-y-1.5 pl-9">{[["Find a Sensory-Friendly Dentist", "/dentistry/sensory-friendly"], ["Sedation Dentistry", "/dentistry/sedation"], ["Oral Health by Condition", "/dentistry/oral-health"], ["Insurance & Funding", "/dentistry/insurance"], ["International Dental Care", "/dentistry/international"], ["Dentistry Resource Pack", "/dentistry/resource-pack"]].map(([l, h]) => <li key={l}><Link href={h} className="text-xs text-gray-600 hover:text-[oklch(0.60_0.15_200)] transition-colors">{l}</Link></li>)}</ul>
-                    </div>
-                    {/* Housing Hub */}
-                    <div>
-                      <Link href="/housing" className="flex items-center gap-2 mb-3 group">
-                        <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ backgroundColor: "oklch(0.48 0.15 145 / 0.15)" }}><Home className="h-4 w-4" style={{ color: "oklch(0.48 0.15 145)" }} /></div>
-                        <span className="text-sm font-bold text-gray-900 group-hover:text-[oklch(0.48_0.15_145)] transition-colors">Housing Hub</span>
-                      </Link>
-                      <ul className="space-y-1.5 pl-9">{[["Section 8 & HUD", "/housing/section-8"], ["Supported Living", "/housing/supported-living"], ["Group Homes", "/housing/group-homes"], ["Aging Out of Foster Care", "/housing/aging-out"], ["Veterans Housing", "/housing/veterans"], ["Senior Housing", "/housing/senior"], ["Home Modifications", "/housing/modifications"], ["International Housing", "/housing/international"], ["✅ Provider Checklist", "/housing/provider-checklist"]].map(([l, h]) => <li key={l}><Link href={h} className="text-xs text-gray-600 hover:text-[oklch(0.48_0.15_145)] transition-colors">{l}</Link></li>)}</ul>
-                    </div>
-                    {/* Funding Hub */}
-                    <div>
-                      <Link href="/funding" className="flex items-center gap-2 mb-3 group">
-                        <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ backgroundColor: "oklch(0.45 0.18 260 / 0.15)" }}><DollarSign className="h-4 w-4" style={{ color: "oklch(0.45 0.18 260)" }} /></div>
-                        <span className="text-sm font-bold text-gray-900 group-hover:text-[oklch(0.45_0.18_260)] transition-colors">Funding & Grants Hub</span>
-                      </Link>
-                      <ul className="space-y-1.5 pl-9">
-                        <li><Link href="/benefits-guide" className="text-xs font-semibold flex items-center gap-1" style={{ color: "oklch(0.45 0.18 260)" }}>⭐ Disability Benefits Guide</Link></li>
-                        {[["Federal Benefits (SSI/SSDI)", "/funding/federal"], ["State-by-State (USA)", "/funding/states"], ["Medicaid Waivers", "/funding/waivers"], ["ABLE Accounts & Trusts", "/funding/able-trusts"], ["Grants Database", "/funding/grants"], ["Canada — Provinces", "/funding/canada"], ["UK & Europe", "/funding/uk-europe"], ["International", "/funding/international"]].map(([l, h]) => <li key={l}><Link href={h} className="text-xs text-gray-600 hover:text-[oklch(0.45_0.18_260)] transition-colors">{l}</Link></li>)}
-                      </ul>
-                    </div>
-                    {/* Education Hub */}
-                    <div>
-                      <Link href="/education" className="flex items-center gap-2 mb-3 group">
-                        <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ backgroundColor: "oklch(0.48 0.18 260 / 0.15)" }}><GraduationCap className="h-4 w-4" style={{ color: "oklch(0.48 0.18 260)" }} /></div>
-                        <span className="text-sm font-bold text-gray-900 group-hover:text-[oklch(0.48_0.18_260)] transition-colors">Education Hub</span>
-                      </Link>
-                      <ul className="space-y-1.5 pl-9">{[["Early Intervention (0–3)", "/education/early-intervention"], ["IEP Guide", "/education/iep"], ["504 Plans", "/education/504"], ["College & Higher Ed", "/education/college"], ["Vocational Training", "/education/vocational"], ["Homeschooling", "/education/homeschooling"], ["International Education", "/education/international"], ["📋 School Options Guide", "/education/school-options-guide"], ["✅ Questions to Ask a School", "/education/school-questions-checklist"], ["🩺 Questions to Ask a Therapist", "/education/therapist-questions-checklist"]].map(([l, h]) => <li key={l}><Link href={h} className="text-xs text-gray-600 hover:text-[oklch(0.48_0.18_260)] transition-colors">{l}</Link></li>)}</ul>
-                    </div>
+                  {/* Hub Grid — 4 columns × 3 rows = 12 hub cards */}
+                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 mb-5">
+                    {[
+                      { icon: Shield, label: "Veterans Hub", href: "/veterans", color: "oklch(0.45 0.12 260)", bg: "oklch(0.95 0.03 260)", links: [["VA Benefits", "/veterans/benefits"], ["Mental Health", "/veterans/mental-health"], ["Housing", "/veterans/housing"]] },
+                      { icon: Heart, label: "Foster Care Hub", href: "/foster-care", color: "oklch(0.65 0.15 10)", bg: "oklch(0.97 0.02 10)", links: [["Becoming a Foster Parent", "/foster-care/parents"], ["Children with Disabilities", "/foster-care/children"], ["Legal Rights", "/foster-care/legal"]] },
+                      { icon: Baby, label: "Parents Hub", href: "/parents", color: "oklch(0.72 0.15 55)", bg: "oklch(0.97 0.03 55)", links: [["Newly Diagnosed", "/parents/newly-diagnosed"], ["IEP & School Rights", "/parents/school-rights"], ["Single Parents", "/parents/single-parents"]] },
+                      { icon: HandHeart, label: "Caregivers Hub", href: "/caregivers", color: "oklch(0.55 0.15 140)", bg: "oklch(0.96 0.03 140)", links: [["Family Caregiver Guide", "/caregivers/family"], ["Respite Care", "/caregivers/respite"], ["Getting Paid", "/caregivers/getting-paid"]] },
+                      { icon: UserCheck, label: "Self-Advocates", href: "/self-advocates", color: "oklch(0.60 0.15 30)", bg: "oklch(0.97 0.02 30)", links: [["Know Your Rights", "/self-advocates/rights"], ["Employment", "/self-advocates/employment"], ["Housing", "/self-advocates/housing"]] },
+                      { icon: Scale, label: "Advocates & Legal", href: "/advocates", color: "oklch(0.48 0.12 192)", bg: "oklch(0.96 0.02 192)", links: [["IEP Advocacy", "/advocates/iep"], ["ADA / 504 / IDEA", "/advocates/ada"], ["Legal Aid", "/advocates/legal-aid"]] },
+                      { icon: Cpu, label: "Assistive Tech", href: "/technology", color: "oklch(0.55 0.15 260)", bg: "oklch(0.96 0.03 260)", links: [["AAC Devices", "/technology/aac"], ["Hearing & Vision", "/technology/hearing"], ["Apps & Software", "/technology/apps"]] },
+                      { icon: Smile, label: "Dentistry Hub", href: "/dentistry", color: "oklch(0.60 0.15 200)", bg: "oklch(0.96 0.03 200)", links: [["Sensory-Friendly", "/dentistry/sensory-friendly"], ["Sedation Dentistry", "/dentistry/sedation"], ["Insurance & Funding", "/dentistry/insurance"]] },
+                      { icon: Home, label: "Housing Hub", href: "/housing", color: "oklch(0.48 0.15 145)", bg: "oklch(0.96 0.03 145)", links: [["Group Homes", "/housing/group-homes"], ["Section 8 & HUD", "/housing/section-8"], ["Home Modifications", "/housing/modifications"]] },
+                      { icon: DollarSign, label: "Funding & Grants", href: "/funding", color: "oklch(0.45 0.18 260)", bg: "oklch(0.96 0.03 260)", links: [["Federal Benefits", "/funding/federal"], ["Medicaid Waivers", "/funding/waivers"], ["Grants Database", "/funding/grants"]] },
+                      { icon: GraduationCap, label: "Education Hub", href: "/education", color: "oklch(0.48 0.18 260)", bg: "oklch(0.96 0.03 260)", links: [["IEP Guide", "/education/iep"], ["504 Plans", "/education/504"], ["School Options Guide", "/education/school-options-guide"]] },
+                      { icon: Star, label: "Volunteers", href: "/volunteers", color: "oklch(0.55 0.15 140)", bg: "oklch(0.96 0.03 140)", links: [["Find Opportunities", "/volunteers"], ["Get Involved", "/get-involved"], ["Events", "/events"]] },
+                    ].map(({ icon: Icon, label, href, color, bg, links }) => (
+                      <div key={label} className="rounded-xl border border-gray-100 bg-white p-3 hover:shadow-md transition-all duration-150 group">
+                        <Link href={href} className="flex items-center gap-2 mb-2">
+                          <div className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: bg }}>
+                            <Icon className="h-4 w-4" style={{ color }} />
+                          </div>
+                          <span className="text-sm font-bold text-gray-900 group-hover:underline leading-tight" style={{ color: "oklch(0.22 0.06 240)" }}>{label}</span>
+                        </Link>
+                        <ul className="space-y-1 pl-9">
+                          {links.map(([lbl, lhref]) => (
+                            <li key={lbl}><Link href={lhref} className="text-xs text-gray-500 hover:text-[oklch(0.48_0.12_192)] transition-colors leading-tight">{lbl}</Link></li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
                   </div>
-                  {/* Quick links bar at the bottom */}
-                  <div className="border-t border-gray-100 pt-4 flex flex-wrap gap-4">
-                    <Link href="/volunteers" className="flex items-center gap-2 text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors font-medium"><Star className="h-4 w-4" style={{ color: "oklch(0.55 0.15 140)" }} />Volunteers</Link>
-                    <Link href="/events" className="flex items-center gap-2 text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors font-medium"><Calendar className="h-4 w-4" style={{ color: "oklch(0.48 0.12 192)" }} />Events & Conferences</Link>
-                    <Link href="/support-groups" className="flex items-center gap-2 text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors font-medium"><Users className="h-4 w-4" style={{ color: "oklch(0.55 0.15 30)" }} />Support Groups</Link>
-                    <Link href="/resources" className="flex items-center gap-2 text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors font-medium"><Globe className="h-4 w-4" style={{ color: "oklch(0.72 0.15 55)" }} />Community Resources</Link>
-                    <Link href="/housing" className="flex items-center gap-2 text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors font-medium"><Home className="h-4 w-4" style={{ color: "oklch(0.48 0.15 145)" }} />Housing Hub</Link>
-                    <Link href="/funding" className="flex items-center gap-2 text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors font-medium"><DollarSign className="h-4 w-4" style={{ color: "oklch(0.45 0.18 260)" }} />Funding Hub</Link>
-                    <Link href="/education" className="flex items-center gap-2 text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors font-medium"><GraduationCap className="h-4 w-4" style={{ color: "oklch(0.48 0.18 260)" }} />Education Hub</Link>
-                    <Link href="/get-involved" className="flex items-center gap-2 text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors font-medium"><Heart className="h-4 w-4" style={{ color: "oklch(0.65 0.15 10)" }} />Get Involved</Link>
-                    <Link href="/community/ask" className="flex items-center gap-2 text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors font-medium"><MessageSquare className="h-4 w-4" style={{ color: "oklch(0.55 0.15 260)" }} />Ask a Question</Link>
-                    <Link href="/compare" className="flex items-center gap-2 text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors font-medium"><ArrowLeftRight className="h-4 w-4" style={{ color: "oklch(0.55 0.15 140)" }} />Compare Conditions</Link>
-                    <Link href="/toolkit" className="flex items-center gap-2 text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors font-medium"><Wrench className="h-4 w-4" style={{ color: "oklch(0.60 0.15 30)" }} />My Toolkit</Link>
-                    <Link href="/benefits-calculator" className="flex items-center gap-2 text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors font-medium"><DollarSign className="h-4 w-4" style={{ color: "oklch(0.72 0.15 55)" }} />Benefits Calculator</Link>
-                    <Link href="/iep-prep" className="flex items-center gap-2 text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors font-medium"><GraduationCap className="h-4 w-4" style={{ color: "oklch(0.48 0.18 260)" }} />IEP Prep Wizard</Link>
-                    <Link href="/iep-analyzer" className="flex items-center gap-2 text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors font-medium"><Star className="h-4 w-4" style={{ color: "oklch(0.72 0.15 55)" }} />Rate My IEP (AI)</Link>
-                    <Link href="/es" className="flex items-center gap-2 text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors font-medium">🇪🇸 Español</Link>
-                    <Link href="/transition-timeline" className="flex items-center gap-2 text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors font-medium"><ArrowRight className="h-4 w-4" style={{ color: "oklch(0.48 0.12 192)" }} />Transition Timeline</Link>
+                  {/* Bottom quick links */}
+                  <div className="border-t border-gray-100 pt-3 flex flex-wrap gap-4">
+                    <Link href="/community/ask" className="flex items-center gap-1.5 text-xs text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors font-medium"><MessageSquare className="h-3.5 w-3.5" />Ask a Question</Link>
+                    <Link href="/support-groups" className="flex items-center gap-1.5 text-xs text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors font-medium"><Users className="h-3.5 w-3.5" />Support Groups</Link>
+                    <Link href="/events" className="flex items-center gap-1.5 text-xs text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors font-medium"><Calendar className="h-3.5 w-3.5" />Events</Link>
+                    <Link href="/compare" className="flex items-center gap-1.5 text-xs text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors font-medium"><ArrowLeftRight className="h-3.5 w-3.5" />Compare Conditions</Link>
+                    <Link href="/resources/parent-library" className="flex items-center gap-1.5 text-xs text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors font-medium"><BookOpen className="h-3.5 w-3.5" />Resource Library</Link>
+                    <Link href="/benefits-guide" className="flex items-center gap-1.5 text-xs font-semibold transition-colors" style={{ color: "oklch(0.45 0.18 260)" }}><DollarSign className="h-3.5 w-3.5" />Benefits Guide</Link>
                   </div>
                 </div>
               )}
-
-              {/* DENTISTRY PANEL */}
-              {activePanel === "dentistry" && (
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                  <div>
-                    <div className="flex items-center gap-2 mb-4">
-                      <Smile className="h-4 w-4" style={{ color: "oklch(0.48 0.12 192)" }} />
-                      <span className="text-xs font-bold uppercase tracking-wide text-gray-500">Inclusive Dentistry</span>
-                    </div>
-                    <ul className="space-y-2">
-                      {[["Find a Special Needs Dentist", "/dentistry#find"], ["Pediatric Special Needs Dentistry", "/dentistry#pediatric"], ["Adult Disability Dentistry", "/dentistry#adult"], ["Sedation Dentistry", "/dentistry#sedation"], ["Sensory-Friendly Practices", "/dentistry#sensory-friendly"]].map(([label, href]) => (
-                        <li key={label}><Link href={href as string} className="text-sm text-gray-600 hover:text-[oklch(0.60_0.15_200)] transition-colors">{label}</Link></li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-2 mb-4">
-                      <BookOpen className="h-4 w-4" style={{ color: "oklch(0.48 0.12 192)" }} />
-                      <span className="text-xs font-bold uppercase tracking-wide text-gray-500">Resources</span>
-                    </div>
-                    <ul className="space-y-2">
-                      {[["Preparing for a Dental Visit", "/dentistry#preparation"], ["Dental Anxiety Tips", "/dentistry#anxiety"], ["Insurance & Funding", "/dentistry#funding"], ["Oral Health Guides", "/dentistry#guides"], ["Dentist Training Programs", "/dentistry#training"]].map(([label, href]) => (
-                        <li key={label}><Link href={href as string} className="text-sm text-gray-600 hover:text-[oklch(0.60_0.15_200)] transition-colors">{label}</Link></li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="rounded-xl overflow-hidden relative" style={{ minHeight: 200 }}>
-                    <img src="/manus-storage/section-dentistry_f5baa58d.jpg" alt="Inclusive dentistry" className="w-full h-full object-cover" style={{ minHeight: 200 }} />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-4">
-                      <p className="text-white font-semibold text-sm">Every smile deserves expert, compassionate care</p>
-                      <Link href="/dentistry" className="mt-2 text-xs text-orange-300 font-semibold">Explore Dentistry →</Link>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* TECHNOLOGY PANEL */}
-              {activePanel === "technology" && (
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                  <div>
-                    <div className="flex items-center gap-2 mb-4">
-                      <Cpu className="h-4 w-4" style={{ color: "oklch(0.48 0.12 192)" }} />
-                      <span className="text-xs font-bold uppercase tracking-wide text-gray-500">Assistive Technology</span>
-                    </div>
-                    <ul className="space-y-2">
-                      {[["AAC Devices & Communication", "/technology#aac"], ["Hearing Aids & Cochlear Implants", "/technology#hearing"], ["Vision Aids & Screen Readers", "/technology#vision"], ["Mobility & Adaptive Devices", "/technology#mobility"], ["Smart Home Accessibility", "/technology#smart-home"]].map(([label, href]) => (
-                        <li key={label}><Link href={href} className="text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors">{label}</Link></li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-2 mb-4">
-                      <Activity className="h-4 w-4" style={{ color: "oklch(0.48 0.12 192)" }} />
-                      <span className="text-xs font-bold uppercase tracking-wide text-gray-500">Apps & Software</span>
-                    </div>
-                    <ul className="space-y-2">
-                      {[["Communication Apps", "/technology#apps-communication"], ["Learning & Education Apps", "/technology#apps-education"], ["Behavior & Routine Apps", "/technology#apps-behavior"], ["Caregiver Management Tools", "/technology#apps-caregiver"], ["Telehealth Platforms", "/technology#telehealth"]].map(([label, href]) => (
-                        <li key={label}><Link href={href} className="text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors">{label}</Link></li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="rounded-xl overflow-hidden relative" style={{ minHeight: 200 }}>
-                    <img src="/manus-storage/section-technology_8c889e01.jpg" alt="Assistive technology" className="w-full h-full object-cover" style={{ minHeight: 200 }} />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-4">
-                      <p className="text-white font-semibold text-sm">Technology that empowers independence</p>
-                      <Link href="/technology" className="mt-2 text-xs text-orange-300 font-semibold">Explore Technology →</Link>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* RESOURCES PANEL */}
+                            {/* RESOURCES PANEL */}
               {activePanel === "resources" && (
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                   {[

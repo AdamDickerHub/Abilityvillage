@@ -77,9 +77,9 @@ export const appRouter = router({
     }),
 
     /**
-     * Legacy login for users migrating from specialneeds.help.
+     * Legacy login for users migrating from the previous site.
      * Verifies credentials against the Supabase project that powered
-     * specialneeds.help, then issues an Ability Village session cookie so the
+     * the previous site, then issues an Ability Village session cookie so the
      * user can continue without creating a new account.
      */
     legacyLogin: publicProcedure
@@ -106,7 +106,7 @@ export const appRouter = router({
         if (authError || !authData.user) {
           throw new TRPCError({
             code: "UNAUTHORIZED",
-            message: "Invalid email or password. Please check your specialneeds.help credentials and try again.",
+            message: "Invalid email or password. Please check your credentials and try again.",
           });
         }
 

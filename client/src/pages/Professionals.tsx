@@ -419,6 +419,18 @@ export default function ProfessionalsPage() {
                 </a>
               </div>
             </div>
+            {/* Submit Coaching Profile CTA */}
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-5 rounded-2xl border-2 mt-4" style={{ borderColor: "oklch(0.88 0.04 192)", backgroundColor: "oklch(0.97 0.02 192)" }}>
+              <div>
+                <h3 className="font-bold text-gray-900 text-base mb-0.5">Are you a disability coach or life planner?</h3>
+                <p className="text-gray-600 text-sm">List your coaching practice on Ability Village and connect with families who need your expertise. Free to submit.</p>
+              </div>
+              <Link href="/submit-organization?category=Coaching" className="flex-shrink-0">
+                <Button style={{ backgroundColor: "oklch(0.72 0.15 55)" }} className="text-white whitespace-nowrap">
+                  Submit Your Coaching Profile
+                </Button>
+              </Link>
+            </div>
           </div>
         </section>
 

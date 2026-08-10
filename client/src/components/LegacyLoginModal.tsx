@@ -74,10 +74,10 @@ export default function LegacyLoginModal({
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="text-xl font-semibold">
-            Sign in with your specialneeds.help account
+            Sign in with your existing account
           </DialogTitle>
           <DialogDescription className="text-sm text-muted-foreground leading-relaxed">
-            If you had an account on specialneeds.help, enter your email and
+            If you had an account on our previous site, enter your email and
             password below to continue on Ability Village — no new account needed.
           </DialogDescription>
         </DialogHeader>
@@ -87,7 +87,7 @@ export default function LegacyLoginModal({
           <Alert className="border-blue-200 bg-blue-50 dark:bg-blue-950/30 dark:border-blue-800">
             <Info className="h-4 w-4 text-blue-600 dark:text-blue-400" />
             <AlertDescription className="text-blue-800 dark:text-blue-300 text-xs leading-relaxed">
-              Ability Village is the new home for the specialneeds.help community.
+              Ability Village is the new home for our community.
               Your existing email and password work here directly.
             </AlertDescription>
           </Alert>
@@ -127,7 +127,7 @@ export default function LegacyLoginModal({
                 id="legacy-password"
                 type={showPassword ? "text" : "password"}
                 autoComplete="current-password"
-                placeholder="Your specialneeds.help password"
+                placeholder="Your previous password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 disabled={legacyLogin.isPending}

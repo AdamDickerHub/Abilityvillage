@@ -220,7 +220,7 @@ export default function FactSheetPage() {
               </div>
               <div className="flex gap-3">
                 <CheckCircle2 className="h-5 w-5 flex-shrink-0 mt-0.5" style={{ color: TEAL }} />
-                <div><strong>Directory verification:</strong> The 39,500+ professional directory listings were sourced from specialneeds.help, a verified disability professional database. Listings include address, phone, and service description verification.</div>
+                <div><strong>Directory verification:</strong> The 39,500+ professional directory listings are verified disability professionals and organizations. Listings include address, phone, and service description verification.</div>
               </div>
               <div className="flex gap-3">
                 <CheckCircle2 className="h-5 w-5 flex-shrink-0 mt-0.5" style={{ color: TEAL }} />

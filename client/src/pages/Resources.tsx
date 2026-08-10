@@ -1,90 +1,190 @@
-/* Ability Village Resources Page */
-import PageLayout from "@/components/PageLayout";
+/* Ability Village Resources Page — fully populated with all guides, packs, checklists, and tools */
 import { Link } from "wouter";
-import { ArrowRight, CheckCircle, Phone } from "lucide-react";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
+import {
+  FileText, Download, CheckSquare, BookOpen, Users, Calendar,
+  DollarSign, Home, GraduationCap, Shield, Heart, Baby, Smile,
+  Cpu, Scale, UserCheck, ArrowRight, Printer, Star, ExternalLink,
+  HandHeart, Globe
+} from "lucide-react";
+
+const RESOURCE_PACKS = [
+  { title: "Veterans Resource Pack", href: "/veterans/resource-pack", icon: Shield, color: "oklch(0.45 0.12 260)", desc: "VA benefits, key contacts, VSO directory, and benefits checklist." },
+  { title: "Foster Care Resource Pack", href: "/foster-care/resource-pack", icon: Heart, color: "oklch(0.65 0.15 10)", desc: "Stipend ranges, Medicaid, legal rights, and key agency contacts." },
+  { title: "Parents Resource Pack", href: "/parents/resource-pack", icon: Baby, color: "oklch(0.72 0.15 55)", desc: "SSI, Medicaid waivers, ABLE accounts, IEP rights, and key contacts." },
+  { title: "Caregivers Resource Pack", href: "/caregivers/resource-pack", icon: HandHeart, color: "oklch(0.55 0.15 140)", desc: "FMLA, Medicaid self-direction, respite care, and caregiver tax benefits." },
+  { title: "Self-Advocates Resource Pack", href: "/self-advocates/resource-pack", icon: UserCheck, color: "oklch(0.60 0.15 30)", desc: "Rights, employment, housing, and self-advocacy tools." },
+  { title: "Advocates & Legal Pack", href: "/advocates/resource-pack", icon: Scale, color: "oklch(0.48 0.12 192)", desc: "IEP rights, ADA, legal aid contacts, and advocacy scripts." },
+  { title: "Assistive Technology Pack", href: "/technology/resource-pack", icon: Cpu, color: "oklch(0.55 0.15 260)", desc: "AAC devices, funding sources, apps, and AT evaluation guide." },
+  { title: "Housing Resource Pack", href: "/housing/resource-pack", icon: Home, color: "oklch(0.48 0.15 145)", desc: "Group homes, Section 8, home modifications, and waitlist strategy." },
+  { title: "Education Resource Pack", href: "/education/resource-pack", icon: GraduationCap, color: "oklch(0.48 0.18 260)", desc: "IEP, 504, early intervention, college, and vocational training." },
+  { title: "Dentistry Resource Pack", href: "/dentistry/resource-pack", icon: Smile, color: "oklch(0.60 0.15 200)", desc: "Sensory-friendly dentists, sedation, insurance, and oral health tips." },
+];
+
+const GUIDES = [
+  { title: "Disability Benefits Guide", href: "/benefits-guide", icon: DollarSign, color: "oklch(0.45 0.18 260)", desc: "SSI, SSDI, Medicaid, ABLE, Special Needs Trusts, and state programs — with interactive checklist.", badge: "Featured" },
+  { title: "Caregiver Benefits Guide", href: "/caregivers/benefits-guide", icon: HandHeart, color: "oklch(0.55 0.15 140)", desc: "FMLA, Medicaid self-direction pay, respite grants, and caregiver tax credits.", badge: null },
+  { title: "Veterans Benefits Guide", href: "/veterans/benefits-guide", icon: Shield, color: "oklch(0.45 0.12 260)", desc: "VA disability compensation, pension, Aid & Attendance, CHAMPVA, and housing grants.", badge: null },
+  { title: "Planning Ahead Guide", href: "/plan-ahead", icon: FileText, color: "oklch(0.48 0.12 192)", desc: "Special Needs Trusts, Letter of Intent, guardianship, ABLE accounts, and housing waitlists.", badge: null },
+  { title: "School Options Parent Guide", href: "/education/school-options-guide", icon: GraduationCap, color: "oklch(0.48 0.18 260)", desc: "19 school types, ABA questions, red flags/green flags, and a 13-area decision framework.", badge: "Printable" },
+  { title: "Parent Resource Library", href: "/resources/parent-library", icon: BookOpen, color: "oklch(0.72 0.15 55)", desc: "All 23 downloadable guides, resource packs, and printable tools in one place.", badge: null },
+  { title: "IEP Meeting Prep Wizard", href: "/iep-prep", icon: CheckSquare, color: "oklch(0.55 0.15 260)", desc: "Step-by-step IEP preparation with questions, rights, and a printable checklist.", badge: "Tool" },
+  { title: "Rate My IEP AI Analyzer", href: "/iep-analyzer", icon: Star, color: "oklch(0.72 0.15 55)", desc: "Upload your IEP and get AI-powered analysis of strengths, gaps, and recommended changes.", badge: "AI Tool" },
+  { title: "Benefits Eligibility Calculator", href: "/benefits-calculator", icon: DollarSign, color: "oklch(0.45 0.18 260)", desc: "Answer 10 questions to see which federal and state benefits your family may qualify for.", badge: "Tool" },
+  { title: "Transition Planning Timeline", href: "/transition-timeline", icon: Calendar, color: "oklch(0.48 0.12 192)", desc: "Age-by-age planning guide from birth to adulthood for families of children with disabilities.", badge: "Tool" },
+  { title: "My Disability Toolkit", href: "/toolkit", icon: Cpu, color: "oklch(0.55 0.15 260)", desc: "Personalized resource toolkit built from a 5-question quiz about your situation and needs.", badge: "Tool" },
+  { title: "Condition Comparison Tool", href: "/compare", icon: Scale, color: "oklch(0.48 0.12 192)", desc: "Compare two conditions side-by-side across symptoms, treatments, and support resources.", badge: "Tool" },
+];
+
+const CHECKLISTS = [
+  { title: "Questions to Ask a Dentist", href: "/dentistry/sensory-friendly#checklist", icon: Smile, color: "oklch(0.60 0.15 200)", desc: "12 questions across 4 categories with 3-dentist comparison tabs and print/share buttons." },
+  { title: "Questions to Ask a School", href: "/education/school-questions-checklist", icon: GraduationCap, color: "oklch(0.48 0.18 260)", desc: "25 questions across 6 categories with 3-school comparison tabs and side-by-side summary." },
+  { title: "Questions to Ask a Therapist", href: "/education/therapist-questions-checklist", icon: Heart, color: "oklch(0.65 0.15 10)", desc: "25 questions for evaluating SLP, OT, and ABA providers with comparison view." },
+  { title: "Questions to Ask a Housing Provider", href: "/housing/provider-checklist", icon: Home, color: "oklch(0.48 0.15 145)", desc: "26 questions for evaluating group homes, supported living, and Section 8 landlords." },
+  { title: "Benefits Checklist (Interactive)", href: "/benefits-guide#checklist", icon: CheckSquare, color: "oklch(0.45 0.18 260)", desc: "Interactive 6-benefit checklist with progress bar and newsletter gate PDF download." },
+  { title: "Letter of Intent Builder", href: "/plan-ahead/letter-of-intent", icon: FileText, color: "oklch(0.48 0.12 192)", desc: "Step-by-step form to document your child's daily routines, medical info, and preferences." },
+  { title: "Housing Waitlist Tracker", href: "/tools/housing-waitlist-tracker", icon: Home, color: "oklch(0.48 0.15 145)", desc: "Log and track housing waitlist applications, dates, and statuses locally." },
+];
+
+const EVENTS_LINKS = [
+  { title: "Upcoming Events & Webinars", href: "/events", icon: Calendar, desc: "Free Ability Village webinars, support groups, and disability awareness events." },
+  { title: "Support Groups", href: "/support-groups", icon: Users, desc: "Find local and online support groups for families, caregivers, and self-advocates." },
+  { title: "Community Q&A Board", href: "/community/ask", icon: Users, desc: "Ask questions and get answers from the Ability Village community." },
+  { title: "Spanish Hub (Español)", href: "/es", icon: Globe, desc: "Recursos en español para familias con necesidades especiales." },
+];
+
+function ResourceCard({ title, href, icon: Icon, color, desc, badge }: { title: string; href: string; icon: any; color: string; desc: string; badge?: string | null }) {
+  return (
+    <Link href={href} className="group block rounded-xl border border-gray-100 bg-white p-5 shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5">
+      <div className="flex items-start gap-3 mb-2">
+        <div className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: `${color}22` }}>
+          <Icon className="h-5 w-5" style={{ color }} />
+        </div>
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center gap-2 flex-wrap">
+            <h3 className="font-semibold text-gray-900 text-sm group-hover:text-[oklch(0.48_0.12_192)] transition-colors">{title}</h3>
+            {badge && (
+              <span className="text-xs px-2 py-0.5 rounded-full font-semibold" style={{ backgroundColor: `${color}22`, color }}>{badge}</span>
+            )}
+          </div>
+          <p className="text-xs text-gray-500 leading-relaxed mt-0.5">{desc}</p>
+        </div>
+      </div>
+      <div className="flex items-center gap-1 text-xs font-semibold mt-2 pl-12" style={{ color }}>
+        View resource <ArrowRight className="h-3 w-3" />
+      </div>
+    </Link>
+  );
+}
 
 export default function ResourcesPage() {
   return (
-    <>
-    <SEO title="Resources — Ability Village" description="Comprehensive disability and special needs resources including guides, tools, and community support." url="/resources" />
-<PageLayout
-      title="Resources & Guides"
-      subtitle="Comprehensive guides, crisis support, legal resources, events, and printable materials for the disability and special needs community."
-      heroImage="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1200&q=80"
-      heroColor="oklch(0.48 0.12 192)"
-      badge="Guides · Events · Legal · Crisis"
-      breadcrumb={[{ label: "Resources", href: "/resources" }]}
-    >
-      <div className="py-16">
-        <div className="container">
-          
-          <div className="mb-12">
-            <h2 className="text-3xl font-bold mb-4" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
-              Guides & Playbooks
-            </h2>
-            <p className="text-gray-600 text-lg leading-relaxed mb-6">Step-by-step guides for navigating diagnosis, education, benefits, and more.</p>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {[1,2,3].map(i => (
-                <div key={i} className="p-5 rounded-xl border border-gray-100 bg-white shadow-sm">
-                  <div className="h-2 w-16 rounded-full mb-3" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}></div>
-                  <div className="h-4 bg-gray-100 rounded w-3/4 mb-2"></div>
-                  <div className="h-3 bg-gray-50 rounded w-full mb-1"></div>
-                  <div className="h-3 bg-gray-50 rounded w-5/6"></div>
-                </div>
-              ))}
+    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
+      <Header />
+      <SEO
+        title="Resources & Guides — Ability Village"
+        description="Free guides, resource packs, interactive checklists, and printable tools for families, caregivers, and veterans navigating disability and special needs."
+        url="/resources"
+        breadcrumbs={[{ name: "Resources", url: "/resources" }]}
+      />
+      <main className="flex-1 pt-[88px]">
+        {/* Hero */}
+        <section className="py-12" style={{ background: "linear-gradient(135deg, oklch(0.22 0.06 240) 0%, oklch(0.35 0.10 210) 100%)" }}>
+          <div className="container">
+            <div className="max-w-3xl">
+              <div className="flex items-center gap-2 mb-3">
+                <BookOpen className="h-5 w-5 text-teal-400" />
+                <span className="text-teal-300 text-sm font-semibold uppercase tracking-widest">Free Resources</span>
+              </div>
+              <h1 className="text-4xl md:text-5xl font-bold text-white mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
+                Resources & Guides
+              </h1>
+              <p className="text-gray-300 text-lg leading-relaxed">
+                Free guides, resource packs, interactive checklists, and printable tools — everything families, caregivers, and veterans need to navigate disability and special needs support.
+              </p>
             </div>
           </div>
-          <div className="mb-12">
-            <h2 className="text-3xl font-bold mb-4" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
-              Events & Conferences
-            </h2>
-            <p className="text-gray-600 text-lg leading-relaxed mb-6">Disability awareness events, conferences, webinars, and community gatherings.</p>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {[1,2,3].map(i => (
-                <div key={i} className="p-5 rounded-xl border border-gray-100 bg-white shadow-sm">
-                  <div className="h-2 w-16 rounded-full mb-3" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}></div>
-                  <div className="h-4 bg-gray-100 rounded w-3/4 mb-2"></div>
-                  <div className="h-3 bg-gray-50 rounded w-full mb-1"></div>
-                  <div className="h-3 bg-gray-50 rounded w-5/6"></div>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="mb-12">
-            <h2 className="text-3xl font-bold mb-4" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
-              Spelling Communication
-            </h2>
-            <p className="text-gray-600 text-lg leading-relaxed mb-6">S2C, RPM, and spelling-to-communicate methods and practitioners.</p>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {[1,2,3].map(i => (
-                <div key={i} className="p-5 rounded-xl border border-gray-100 bg-white shadow-sm">
-                  <div className="h-2 w-16 rounded-full mb-3" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}></div>
-                  <div className="h-4 bg-gray-100 rounded w-3/4 mb-2"></div>
-                  <div className="h-3 bg-gray-50 rounded w-full mb-1"></div>
-                  <div className="h-3 bg-gray-50 rounded w-5/6"></div>
-                </div>
-              ))}
-            </div>
-          </div>
+        </section>
 
-          <div className="mt-16 p-8 rounded-2xl text-center" style={{ background: "linear-gradient(135deg, oklch(0.48 0.12 192) 0%, oklch(0.48 0.12 192)cc 100%)" }}>
-            <h3 className="text-2xl font-bold text-white mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>
-              Need More Help?
-            </h3>
-            <p className="text-white/85 mb-6">Our team is here to help you find the right resources and support.</p>
+        <div className="container py-12 space-y-14">
+
+          {/* HUB RESOURCE PACKS */}
+          <section id="resource-packs">
+            <div className="flex items-center gap-3 mb-2">
+              <div className="h-1 w-10 rounded-full" style={{ backgroundColor: "oklch(0.72 0.15 55)" }} />
+              <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: "oklch(0.72 0.15 55)" }}>Printable One-Pagers</span>
+            </div>
+            <h2 className="text-2xl font-bold mb-1" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>Hub Resource Packs</h2>
+            <p className="text-gray-600 mb-6">Printable one-page summaries of key resources for each hub — designed to take to attorney meetings, school meetings, and doctor appointments.</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+              {RESOURCE_PACKS.map(r => <ResourceCard key={r.href} {...r} />)}
+            </div>
+          </section>
+
+          {/* GUIDES & TOOLS */}
+          <section id="guides">
+            <div className="flex items-center gap-3 mb-2">
+              <div className="h-1 w-10 rounded-full" style={{ backgroundColor: "oklch(0.48 0.12 192)" }} />
+              <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: "oklch(0.48 0.12 192)" }}>Step-by-Step Guides</span>
+            </div>
+            <h2 className="text-2xl font-bold mb-1" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>Guides, Playbooks & Tools</h2>
+            <p className="text-gray-600 mb-6">Comprehensive guides for navigating diagnosis, education, benefits, and planning — plus free interactive tools.</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {GUIDES.map(r => <ResourceCard key={r.href} {...r} />)}
+            </div>
+          </section>
+
+          {/* INTERACTIVE CHECKLISTS */}
+          <section id="printables">
+            <div className="flex items-center gap-3 mb-2">
+              <div className="h-1 w-10 rounded-full" style={{ backgroundColor: "oklch(0.55 0.15 140)" }} />
+              <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: "oklch(0.55 0.15 140)" }}>Interactive & Printable</span>
+            </div>
+            <h2 className="text-2xl font-bold mb-1" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>Interactive Checklists & Printables</h2>
+            <p className="text-gray-600 mb-6">Click to check off items, compare providers side-by-side, save your progress, and print a clean summary to take to meetings.</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {CHECKLISTS.map(r => <ResourceCard key={r.href} {...r} />)}
+            </div>
+          </section>
+
+          {/* EVENTS & COMMUNITY */}
+          <section id="events">
+            <div className="flex items-center gap-3 mb-2">
+              <div className="h-1 w-10 rounded-full" style={{ backgroundColor: "oklch(0.60 0.15 30)" }} />
+              <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: "oklch(0.60 0.15 30)" }}>Community</span>
+            </div>
+            <h2 className="text-2xl font-bold mb-1" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>Events, Support Groups & Community</h2>
+            <p className="text-gray-600 mb-6">Free webinars, support groups, and community spaces for families, caregivers, and self-advocates.</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {EVENTS_LINKS.map(({ title, href, icon: Icon, desc }) => (
+                <Link key={href} href={href} className="group block rounded-xl border border-gray-100 bg-white p-5 shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5">
+                  <Icon className="h-6 w-6 mb-3" style={{ color: "oklch(0.48 0.12 192)" }} />
+                  <h3 className="font-semibold text-gray-900 text-sm mb-1 group-hover:text-[oklch(0.48_0.12_192)] transition-colors">{title}</h3>
+                  <p className="text-xs text-gray-500 leading-relaxed">{desc}</p>
+                </Link>
+              ))}
+            </div>
+          </section>
+
+          {/* CTA */}
+          <section className="rounded-2xl p-8 text-center" style={{ background: "linear-gradient(135deg, oklch(0.48 0.12 192) 0%, oklch(0.35 0.10 210) 100%)" }}>
+            <h3 className="text-2xl font-bold text-white mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>Can't find what you need?</h3>
+            <p className="text-white/85 mb-6 max-w-xl mx-auto">Our AI assistant can help you find the right resource, or you can ask our community directly.</p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Link href="/contact" className="px-6 py-3 rounded-xl bg-white font-semibold text-sm transition-all hover:-translate-y-0.5" style={{ color: "oklch(0.48 0.12 192)" }}>
-                Contact Us
+              <Link href="/community/ask" className="px-6 py-3 rounded-xl bg-white font-semibold text-sm transition-all hover:-translate-y-0.5" style={{ color: "oklch(0.48 0.12 192)" }}>
+                Ask the Community
               </Link>
               <Link href="/directory" className="px-6 py-3 rounded-xl border-2 border-white text-white font-semibold text-sm hover:bg-white/10 transition-all">
                 Search Directory
               </Link>
             </div>
-          </div>
+          </section>
+
         </div>
-      </div>
-    </PageLayout>
-    </>
+      </main>
+      <Footer />
+    </div>
   );
 }

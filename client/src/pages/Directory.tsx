@@ -594,7 +594,7 @@ export default function DirectoryPage() {
     setVisibleCount(PAGE_SIZE);
   }
 
-  // ── DB-backed search (39,000+ records from specialneeds.help) ──
+  // ── DB-backed search (39,000+ records from the directory) ──
   const [dbOffset, setDbOffset] = useState(0);
   const [dbSortBy, setDbSortBy] = useState<"relevance" | "name_asc" | "name_desc" | "newest">("relevance");
   const [selectedDbListing, setSelectedDbListing] = useState<any | null>(null);
@@ -968,7 +968,7 @@ export default function DirectoryPage() {
           </div>
         )}
 
-        {/* ── DB-backed directory results (39,000+ from specialneeds.help) ── */}
+        {/* ── DB-backed directory results (39,000+ from the directory) ── */}
         {viewMode === "list" && (
           <div className="mt-12">
             {/* Section header with sort dropdown */}
@@ -996,7 +996,7 @@ export default function DirectoryPage() {
               </div>
             </div>
             <p className="text-sm text-gray-500 mb-5">
-              Professionals and organizations from the specialneeds.help database — therapists, doctors, specialists, and support services. Click any card for full details.
+              Professionals and organizations in the Ability Village directory — therapists, doctors, specialists, and support services. Click any card for full details.
             </p>
             {/* Tasteful sponsor spot — one premium placement above the results grid */}
             <SponsorPlacement
