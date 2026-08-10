@@ -56,6 +56,7 @@ export const CATEGORIES = [
   'Foster Care',
   'Early Intervention',
   'Inclusive Dentistry',
+  'Coaching',
 ];
 
 export interface RegionInfo {

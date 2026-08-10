@@ -36,6 +36,7 @@ const SPECIALTY_CATEGORIES = [
   { value: "", label: "All Specialties" },
   { value: "autism", label: "Autism Spectrum" },
   { value: "adhd", label: "ADHD" },
+  { value: "coach", label: "Coaching" },
   { value: "speech", label: "Speech-Language" },
   { value: "occupational", label: "Occupational Therapy" },
   { value: "physical", label: "Physical Therapy" },
