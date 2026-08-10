@@ -69,6 +69,18 @@ export default function DentrySensoryFriendly() {
 
   const [sharedToast, setSharedToast] = useState(false);
   const [showCompare, setShowCompare] = useState(false);
+  const handlePrintCompare = () => {
+    const el = document.getElementById("compare-table-dental");
+    if (!el) return;
+    const win = window.open("", "_blank");
+    if (!win) return;
+    win.document.write(`<html><head><title>Dentist Comparison — Ability Village</title>
+      <style>body{font-family:sans-serif;padding:20px;font-size:12px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:8px;text-align:left}th{background:#f5f5f5;font-weight:600}tr:nth-child(even){background:#fafafa}.cat{background:#e0f4f4;font-weight:700;color:#1a6b7a;font-size:11px;text-transform:uppercase;letter-spacing:.05em}.check{text-align:center;font-size:16px}.total{font-weight:700;background:#e0f4f4}</style>
+    </head><body>${el.innerHTML}</body></html>`);
+    win.document.close();
+    win.print();
+  };
+
   const handleShare = () => {
     try {
       const payload = btoa(encodeURIComponent(JSON.stringify(dentists)));
@@ -248,6 +260,11 @@ export default function DentrySensoryFriendly() {
             <button onClick={() => setShowCompare(!showCompare)} className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border-2 transition-all hover:-translate-y-0.5" style={{ borderColor: "oklch(0.60 0.15 200)", color: showCompare ? "white" : "oklch(0.60 0.15 200)", backgroundColor: showCompare ? "oklch(0.60 0.15 200)" : "transparent" }}>
               {showCompare ? "Hide Compare" : "Compare All"}
             </button>
+            {showCompare && (
+              <button onClick={handlePrintCompare} className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border-2 transition-all hover:-translate-y-0.5" style={{ borderColor: "oklch(0.55 0.15 260)", color: "oklch(0.55 0.15 260)" }}>
+                <Printer className="h-4 w-4" /> Print Comparison
+              </button>
+            )}
             <button
               onClick={handleSave}
               className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-white transition-all hover:-translate-y-0.5"
@@ -276,6 +293,7 @@ export default function DentrySensoryFriendly() {
         {showCompare && (
           <div className="mb-6 bg-white rounded-2xl border border-gray-100 p-5 shadow-sm overflow-x-auto print:hidden">
             <h3 className="font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Side-by-Side Comparison</h3>
+            <div id="compare-table-dental">
             <table className="w-full text-xs border-collapse">
               <thead>
                 <tr>
@@ -322,6 +340,7 @@ export default function DentrySensoryFriendly() {
                 </tr>
               </tfoot>
             </table>
+            </div>
           </div>
         )}
 

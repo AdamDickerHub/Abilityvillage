@@ -138,6 +138,18 @@ export default function SchoolQuestionsChecklist() {
     setTimeout(() => setSavedToast(false), 2000);
   };
 
+  const handlePrintCompare = () => {
+    const el = document.getElementById("compare-table-school");
+    if (!el) return;
+    const win = window.open("", "_blank");
+    if (!win) return;
+    win.document.write(`<html><head><title>School Comparison — Ability Village</title>
+      <style>body{font-family:sans-serif;padding:20px;font-size:12px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:8px;text-align:left}th{background:#f5f5f5;font-weight:600}tr:nth-child(even){background:#fafafa}.cat{font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.05em}.total{font-weight:700;background:#f0f0f0}</style>
+    </head><body>${el.innerHTML}</body></html>`);
+    win.document.close();
+    win.print();
+  };
+
   const handleShare = () => {
     try {
       const payload = btoa(encodeURIComponent(JSON.stringify(schools)));
@@ -201,6 +213,11 @@ export default function SchoolQuestionsChecklist() {
             <button onClick={() => setShowCompare(!showCompare)} className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border-2 transition-all hover:-translate-y-0.5" style={{ borderColor: HUB_COLOR, color: showCompare ? "white" : HUB_COLOR, backgroundColor: showCompare ? HUB_COLOR : "transparent" }}>
               {showCompare ? "Hide Compare" : "Compare All"}
             </button>
+            {showCompare && (
+              <button onClick={handlePrintCompare} className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border-2 transition-all hover:-translate-y-0.5" style={{ borderColor: "oklch(0.55 0.15 260)", color: "oklch(0.55 0.15 260)" }}>
+                <Printer className="h-4 w-4" /> Print Comparison
+              </button>
+            )}
             <button onClick={handleSave} className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-white transition-all hover:-translate-y-0.5" style={{ backgroundColor: HUB_COLOR }}>
               <Check className="h-4 w-4" /> Save
             </button>
@@ -217,6 +234,7 @@ export default function SchoolQuestionsChecklist() {
         {showCompare && (
           <div className="mb-6 bg-white rounded-2xl border border-gray-100 p-5 shadow-sm overflow-x-auto print:hidden">
             <h3 className="font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Side-by-Side Comparison</h3>
+            <div id="compare-table-school">
             <table className="w-full text-xs border-collapse">
               <thead>
                 <tr>
@@ -263,6 +281,7 @@ export default function SchoolQuestionsChecklist() {
                 </tr>
               </tfoot>
             </table>
+            </div>
           </div>
         )}
 

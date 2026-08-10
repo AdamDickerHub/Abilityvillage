@@ -1996,6 +1996,28 @@ export default function Home() {
               </div>
             </div>
 
+            {/* Checklist Tools */}
+            <div className="mb-8">
+              <p className="text-xs font-bold uppercase tracking-widest mb-4" style={{ color: "oklch(0.72 0.15 55)" }}>Provider Comparison Checklists</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {[
+                  { href: "/dentistry/sensory-friendly", emoji: "🦷", title: "Questions to Ask a Dentist", desc: "Compare 3 dental offices — sensory accommodations, sedation, Medicaid, and sensory-friendly care.", tags: ["3-Provider Compare", "Printable", "Shareable"] },
+                  { href: "/education/school-questions-checklist", emoji: "🏫", title: "Questions to Ask a School", desc: "Evaluate 3 schools — IEP experience, inclusion model, related services, and behavior support.", tags: ["3-School Compare", "Printable", "Shareable"] },
+                  { href: "/education/therapist-questions-checklist", emoji: "🩺", title: "Questions to Ask a Therapist", desc: "Compare 3 SLP, OT, or ABA providers — credentials, session structure, insurance, and parent involvement.", tags: ["SLP · OT · ABA", "Printable", "Shareable"] },
+                  { href: "/housing/provider-checklist", emoji: "🏠", title: "Questions to Ask a Housing Provider", desc: "Evaluate 3 group homes or supported living facilities — licensing, staffing, funding, and resident rights.", tags: ["3-Provider Compare", "Printable", "Shareable"] },
+                ].map(tool => (
+                  <Link key={tool.href} href={tool.href} className="group rounded-2xl overflow-hidden hover:-translate-y-1 transition-all duration-300" style={{ backgroundColor: "oklch(0.30 0.06 240)" }}>
+                    <div className="p-5">
+                      <div className="text-2xl mb-3">{tool.emoji}</div>
+                      <h3 className="text-base font-bold text-white mb-1.5" style={{ fontFamily: "'Playfair Display', serif" }}>{tool.title}</h3>
+                      <p className="text-gray-400 text-xs leading-relaxed mb-3">{tool.desc}</p>
+                      <div className="flex flex-wrap gap-1.5 mb-3">{tool.tags.map(t => <span key={t} className="text-xs px-2 py-0.5 rounded-full" style={{ backgroundColor: "oklch(0.60 0.15 200 / 0.2)", color: "oklch(0.80 0.08 200)" }}>{t}</span>)}</div>
+                      <span className="text-xs font-semibold group-hover:underline" style={{ color: "oklch(0.72 0.15 55)" }}>Open Checklist <ArrowRight className="inline h-3 w-3 ml-0.5" /></span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
             {/* Tier 3 Tools */}
             <div className="mb-8">
               <p className="text-xs font-bold uppercase tracking-widest mb-4" style={{ color: "oklch(0.72 0.15 55)" }}>AI-Powered & Specialized</p>

@@ -502,7 +502,7 @@ export default function Header() {
                         <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ backgroundColor: "oklch(0.48 0.15 145 / 0.15)" }}><Home className="h-4 w-4" style={{ color: "oklch(0.48 0.15 145)" }} /></div>
                         <span className="text-sm font-bold text-gray-900 group-hover:text-[oklch(0.48_0.15_145)] transition-colors">Housing Hub</span>
                       </Link>
-                      <ul className="space-y-1.5 pl-9">{[["Section 8 & HUD", "/housing/section-8"], ["Supported Living", "/housing/supported-living"], ["Group Homes", "/housing/group-homes"], ["Aging Out of Foster Care", "/housing/aging-out"], ["Veterans Housing", "/housing/veterans"], ["Senior Housing", "/housing/senior"], ["Home Modifications", "/housing/modifications"], ["International Housing", "/housing/international"]].map(([l, h]) => <li key={l}><Link href={h} className="text-xs text-gray-600 hover:text-[oklch(0.48_0.15_145)] transition-colors">{l}</Link></li>)}</ul>
+                      <ul className="space-y-1.5 pl-9">{[["Section 8 & HUD", "/housing/section-8"], ["Supported Living", "/housing/supported-living"], ["Group Homes", "/housing/group-homes"], ["Aging Out of Foster Care", "/housing/aging-out"], ["Veterans Housing", "/housing/veterans"], ["Senior Housing", "/housing/senior"], ["Home Modifications", "/housing/modifications"], ["International Housing", "/housing/international"], ["✅ Provider Checklist", "/housing/provider-checklist"]].map(([l, h]) => <li key={l}><Link href={h} className="text-xs text-gray-600 hover:text-[oklch(0.48_0.15_145)] transition-colors">{l}</Link></li>)}</ul>
                     </div>
                     {/* Funding Hub */}
                     <div>
