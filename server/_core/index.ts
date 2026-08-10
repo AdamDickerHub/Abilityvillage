@@ -10,6 +10,7 @@ import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
 import { updateBlogPostCoverImage } from "../db";
 import { registerSitemapRoute } from "../sitemap";
+import { publishBlogPostHandler } from "../scheduledBlogPublish";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -40,6 +41,9 @@ async function startServer() {
   registerStorageProxy(app);
   registerOAuthRoutes(app);
   registerSitemapRoute(app);
+  // Scheduled endpoints — must be registered BEFORE tRPC to avoid fallthrough
+  app.post("/api/scheduled/publish-blog-post", publishBlogPostHandler);
+
   // tRPC API
   app.use(
     "/api/trpc",

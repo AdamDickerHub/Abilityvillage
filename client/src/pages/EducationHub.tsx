@@ -2,7 +2,7 @@ import { Link } from "wouter";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { GraduationCap, BookOpen, School, Users, Globe, ArrowRight, Baby, Cpu, Scale, DollarSign, ClipboardList, Home } from "lucide-react";
-import { Star } from "lucide-react";
+import { Star, FileText, CheckSquare, Brain, Wrench } from "lucide-react";
 import SEO from "@/components/SEO";
 import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
 
@@ -70,6 +70,30 @@ export default function EducationHub() {
                   <School className="h-4 w-4" /> 504 Plans
                 </Link>
               </div>
+              <div className="flex flex-wrap gap-3 mt-3">
+                <Link href="/education/iep#how-to-request" className="inline-flex items-center gap-2 bg-orange-500 text-white px-5 py-3 rounded-xl font-semibold text-sm hover:bg-orange-600 transition-colors shadow">
+                  <FileText className="h-4 w-4" /> Request an IEP
+                </Link>
+              </div>
+              {/* IEP Tools Quick Strip */}
+              <div className="mt-6 flex flex-wrap gap-2 items-center">
+                <span className="text-blue-300 text-xs font-semibold uppercase tracking-widest">Free Tools:</span>
+                <Link href="/iep-prep" className="inline-flex items-center gap-1.5 bg-white/10 text-white text-xs px-3 py-1.5 rounded-full hover:bg-white/20 transition-colors border border-white/20">
+                  <CheckSquare className="h-3 w-3" /> IEP Meeting Prep
+                </Link>
+                <Link href="/iep-analyzer" className="inline-flex items-center gap-1.5 bg-white/10 text-white text-xs px-3 py-1.5 rounded-full hover:bg-white/20 transition-colors border border-white/20">
+                  <Brain className="h-3 w-3" /> Rate My IEP (AI)
+                </Link>
+                <Link href="/education/school-questions-checklist" className="inline-flex items-center gap-1.5 bg-white/10 text-white text-xs px-3 py-1.5 rounded-full hover:bg-white/20 transition-colors border border-white/20">
+                  <Wrench className="h-3 w-3" /> School Checklist
+                </Link>
+                <Link href="/education/therapist-questions-checklist" className="inline-flex items-center gap-1.5 bg-white/10 text-white text-xs px-3 py-1.5 rounded-full hover:bg-white/20 transition-colors border border-white/20">
+                  <Wrench className="h-3 w-3" /> Therapist Checklist
+                </Link>
+                <Link href="/transition-timeline" className="inline-flex items-center gap-1.5 bg-white/10 text-white text-xs px-3 py-1.5 rounded-full hover:bg-white/20 transition-colors border border-white/20">
+                  <FileText className="h-3 w-3" /> Transition Timeline
+                </Link>
+              </div>
             </div>
           </div>
         </section>
@@ -109,6 +133,10 @@ export default function EducationHub() {
                 { label: "Self-Advocates: College", href: "/self-advocates/college", desc: "College resources for self-advocates" },
                 { label: "Speech Progress Tracker", href: "/tools/speech-progress-tracker", desc: "Track communication progress" },
                 { label: "Conditions A–Z", href: "/conditions", desc: "Condition-specific education resources" },
+                { label: "IEP Meeting Prep Wizard", href: "/iep-prep", desc: "Step-by-step IEP meeting preparation" },
+                { label: "Rate My IEP (AI)", href: "/iep-analyzer", desc: "AI analysis of your IEP document" },
+                { label: "Transition Timeline", href: "/transition-timeline", desc: "Age-by-age planning from birth to adulthood" },
+                { label: "School Options Guide", href: "/education/school-options-guide", desc: "19 school types compared side-by-side" },
               ].map(({ label, href, desc }) => (
                 <Link key={href} href={href} className="group flex gap-3 p-3 rounded-xl border border-gray-100 bg-white hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
                   <GraduationCap className="h-4 w-4 shrink-0 mt-0.5" style={{ color: HUB_COLOR }} />

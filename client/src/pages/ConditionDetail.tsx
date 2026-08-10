@@ -264,7 +264,7 @@ export default function ConditionDetailPage() {
       {/* Hero Banner */}
       <div className="relative overflow-hidden" style={{ background: `linear-gradient(135deg, ${colors.badge} 0%, oklch(0.22 0.06 240) 100%)` }}>
         <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")" }} />
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
           {/* Breadcrumb */}
           <nav className="flex items-center gap-2 text-sm text-white/70 mb-6">
             <Link href="/" className="hover:text-white transition-colors">Home</Link>
@@ -326,7 +326,7 @@ export default function ConditionDetailPage() {
 
       {/* Sticky Tab Bar */}
       <div className={`sticky top-0 z-30 transition-all duration-200 ${scrolled ? "shadow-md" : ""}`} style={{ backgroundColor: "white", borderBottom: "1px solid oklch(0.92 0.004 286)" }}>
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Tabs row — scrollable, no icons to save space */}
           <div ref={tabBarRef} className="flex items-center overflow-x-auto scrollbar-hide" role="tablist" onKeyDown={(e) => { const allTabs = tabs.map(t => t.id); const idx = allTabs.indexOf(activeTab); if (e.key === "ArrowRight") { e.preventDefault(); handleTabClick(allTabs[(idx + 1) % allTabs.length]); } else if (e.key === "ArrowLeft") { e.preventDefault(); handleTabClick(allTabs[(idx - 1 + allTabs.length) % allTabs.length]); } }}>
             {tabs.map(tab => (
@@ -381,11 +381,11 @@ export default function ConditionDetailPage() {
 
       {/* Main Content */}
       <main className="flex-1" ref={contentRef}>
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
 
             {/* Left: Main Content */}
-            <div className="lg:col-span-2 space-y-8">
+            <div className="lg:col-span-3 space-y-8">
 
               {/* Overview Tab */}
               {activeTab === "overview" && (
