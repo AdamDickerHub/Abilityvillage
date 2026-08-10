@@ -373,14 +373,24 @@ export default function CommunityAskPage() {
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-bold text-gray-900 text-lg" style={{ fontFamily: "'Playfair Display', serif" }}>
                   {questionDetail.answers.length} Answer{questionDetail.answers.length !== 1 ? "s" : ""}
-                </h3>
-              </div>
-              <div className="space-y-4 mb-8">
-                {questionDetail.answers.map(a => (
-                  <div key={a.id} className={`bg-white rounded-2xl border p-5 shadow-sm ${a.isAccepted ? "border-green-200 bg-green-50/30" : "border-gray-100"}`}>
+              </h3>
+            </div>
+            <div className="space-y-4 mb-8">
+                {[...questionDetail.answers].sort((a, b) => (b.isAccepted ? 1 : 0) - (a.isAccepted ? 1 : 0)).map(a => (
+                  <div key={a.id} className={`rounded-2xl border p-5 transition-all ${a.isAccepted
+                    ? "bg-gradient-to-br from-green-50 to-emerald-50/40 border-green-300 shadow-md ring-1 ring-green-200/60"
+                    : "bg-white border-gray-100 shadow-sm"
+                  }`}>
                     {a.isAccepted && (
-                      <div className="flex items-center gap-1.5 text-xs font-semibold text-green-700 mb-3 pb-3 border-b border-green-100">
-                        <CheckCircle className="h-4 w-4" /> Accepted Answer
+                      <div className="flex items-center justify-between mb-3 pb-3 border-b border-green-200/60">
+                        <div className="flex items-center gap-2">
+                          <span className="flex items-center gap-1.5 text-xs font-bold text-white bg-green-600 px-2.5 py-1 rounded-full">
+                            <CheckCircle className="h-3.5 w-3.5" />
+                            Most Helpful
+                          </span>
+                          <span className="text-xs text-green-700 font-medium">Best answer selected by the community</span>
+                        </div>
+                        <span className="text-lg">✓</span>
                       </div>
                     )}
                     <div className="flex items-start gap-3">
