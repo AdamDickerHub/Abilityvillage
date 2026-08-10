@@ -1116,11 +1116,12 @@ export default function Home() {
         </div>
 
         {/* -- TRUSTED PARTNERS & ORGANIZATIONS -- */}
-        <div className="bg-white border-b border-gray-100 py-5 overflow-hidden">
+        <div className="bg-white border-b border-gray-100 py-5" style={{ overflowX: "clip", overflowY: "visible" }}>
           <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 text-center mb-4">
             Trusted Organizations & Resources Referenced on This Site
           </p>
           {/* Auto-scrolling carousel — duplicated for seamless loop */}
+          {/* overflow-x-clip on the scroll track so tooltips (overflow-y:visible) can escape upward */}
           <div className="relative">
             {/* Left/right fade masks */}
             <div className="absolute left-0 top-0 bottom-0 w-16 z-10 pointer-events-none" style={{ background: "linear-gradient(to right, white, transparent)" }} />
