@@ -115,7 +115,7 @@ const AUDIENCE_STATS = [
   { icon: Users, stat: "500,000+", label: "Monthly visitors" },
   { icon: Globe, stat: "100+", label: "Countries reached" },
   { icon: Heart, stat: "39,000+", label: "Listed professionals" },
-  { icon: BookOpen, stat: "111+", label: "Conditions covered" },
+  { icon: BookOpen, stat: "120+", label: "Conditions covered" },
   { icon: Baby, stat: "60%", label: "Parents & families" },
   { icon: HandHeart, stat: "25%", label: "Caregivers & professionals" },
   { icon: Medal, stat: "8%", label: "Veterans & military" },

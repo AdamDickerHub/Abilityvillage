@@ -185,7 +185,7 @@ export default function ParentsPage() {
             </div>
             <div className="mt-6">
               <Link href="/conditions" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-white font-semibold text-sm" style={{ backgroundColor: teal }}>
-                Browse All 111+ Conditions <ArrowRight className="h-4 w-4" />
+                Browse All 120+ Conditions <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </section>

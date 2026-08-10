@@ -334,7 +334,7 @@ export default function Header() {
                   <div className="flex items-center gap-2 mb-6">
                     <Brain className="h-5 w-5" style={{ color: "oklch(0.48 0.12 192)" }} />
                     <h3 className="font-bold text-lg" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>Browse by Condition</h3>
-                    <span className="ml-2 text-xs px-2 py-0.5 rounded-full text-white" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>111+ Conditions</span>
+                    <span className="ml-2 text-xs px-2 py-0.5 rounded-full text-white" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>120+ Conditions</span>
                   </div>
                   <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
                     {conditionCategories.map((cat) => (
@@ -355,7 +355,7 @@ export default function Header() {
                   </div>
                   <div className="mt-6 pt-4 border-t border-gray-100">
                     <Link href="/conditions" className="inline-flex items-center gap-2 text-sm font-semibold" style={{ color: "oklch(0.48 0.12 192)" }}>
-                      View all 111+ conditions →
+                      View all 120+ conditions →
                     </Link>
                   </div>
                 </div>

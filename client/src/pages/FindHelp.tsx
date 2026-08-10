@@ -61,7 +61,7 @@ const QUICK_RESOURCES = [
   { icon: FileText, label: "Letter of Intent Builder", desc: "Create a printable Letter of Intent", href: "/letter-of-intent", color: "oklch(0.55 0.15 192)" },
   { icon: Calendar, label: "Events & Conferences", desc: "Disability events and webinars", href: "/events", color: "oklch(0.55 0.15 140)" },
   { icon: Users, label: "Support Groups", desc: "Find local and online support communities", href: "/support-groups", color: "oklch(0.72 0.15 55)" },
-  { icon: BookOpen, label: "Conditions A–Z", desc: "111+ disability and special needs conditions", href: "/conditions", color: "oklch(0.48 0.12 192)" },
+  { icon: BookOpen, label: "Conditions A–Z", desc: "120+ disability and special needs conditions", href: "/conditions", color: "oklch(0.48 0.12 192)" },
 ];
 
 export default function FindHelp() {
@@ -127,7 +127,7 @@ export default function FindHelp() {
         <div style={{ backgroundColor: "oklch(0.48 0.12 192)" }} className="py-4">
           <div className="container">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center text-white">
-              {[["39,000+", "Professionals & Organizations"], ["111+", "Conditions Covered"], ["10", "World Regions"], ["100+", "Countries Served"]].map(([val, lbl]) => (
+              {[["39,000+", "Professionals & Organizations"], ["120+", "Conditions Covered"], ["10", "World Regions"], ["100+", "Countries Served"]].map(([val, lbl]) => (
                 <div key={lbl}><div className="text-xl font-bold" style={{ fontFamily: "'Playfair Display', serif" }}>{val}</div><div className="text-xs text-teal-100">{lbl}</div></div>
               ))}
             </div>

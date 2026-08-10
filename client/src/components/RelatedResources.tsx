@@ -99,8 +99,8 @@ const allResources: RelatedItem[] = [
   {
     type: "guide",
     title: "Conditions A–Z",
-    desc: "Comprehensive guides for 111+ disabilities and special needs conditions.",
-    longDesc: "In-depth condition guides covering symptoms, causes, diagnosis, treatment options, and support resources for 111+ disabilities — from Autism and ADHD to Rett Syndrome and Spinal Muscular Atrophy.",
+    desc: "Comprehensive guides for 120+ disabilities and special needs conditions.",
+    longDesc: "In-depth condition guides covering symptoms, causes, diagnosis, treatment options, and support resources for 120+ disabilities — from Autism and ADHD to Rett Syndrome and Spinal Muscular Atrophy.",
     href: "/conditions",
     icon: BookOpen,
     tags: ["conditions", "autism", "adhd", "cerebral palsy", "diagnosis", "symptoms"],

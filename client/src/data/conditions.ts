@@ -1,4 +1,4 @@
-// Ability Village — All 111 Conditions Data
+// Ability Village — All 120+ Conditions Data
 // Each condition has: slug, name, category, overview, symptoms, diagnosis, treatments, resources, relatedConditions
 
 export interface Condition {

@@ -1292,9 +1292,9 @@ export default function Home() {
               ))}
             </div>
 
-            {/* Row 3: 2 wide + 2 compact */}
+            {/* Row 3: 4 cards */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {serviceAreas.slice(6, 11).map(({ icon: Icon, title, desc, href, image, badge, color }) => (
+              {serviceAreas.slice(6, 10).map(({ icon: Icon, title, desc, href, image, badge, color }) => (
                 <Link key={title} href={href} className="group relative rounded-2xl overflow-hidden bg-white shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
                   <div className="relative h-40 overflow-hidden">
                     <img src={image} alt={title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
@@ -1309,9 +1309,9 @@ export default function Home() {
               ))}
             </div>
 
-            {/* Row 4: New hubs — Housing, Funding, Education, Planning Ahead */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-6">
-              {serviceAreas.slice(11).map(({ icon: Icon, title, desc, href, image, badge, color }) => (
+            {/* Row 4: AT + Housing, Funding, Education, Planning Ahead — 5 cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 mt-6">
+              {serviceAreas.slice(10).map(({ icon: Icon, title, desc, href, image, badge, color }) => (
                 <Link key={title} href={href} className="group relative rounded-2xl overflow-hidden bg-white shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
                   <div className="relative h-40 overflow-hidden">
                     <img src={image} alt={title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
@@ -1395,7 +1395,7 @@ export default function Home() {
                   <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: "oklch(0.72 0.15 55)" }}>Conditions Library</span>
                 </div>
                 <h2 className="text-4xl font-bold" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
-                  Browse 111+ Conditions
+                  Browse 120+ Conditions
                 </h2>
               </div>
               <Link href="/conditions" className="inline-flex items-center gap-2 text-sm font-semibold" style={{ color: "oklch(0.48 0.12 192)" }}>
