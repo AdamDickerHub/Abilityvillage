@@ -93,17 +93,16 @@ export default function AboutPage() {
             </div>
             <div className="flex flex-wrap justify-center gap-10 mb-12">
               {[
-                { src: "/manus-storage/adamli_96904720.jpg", name: "Adam Dicker", role: "Co-Founder" },
-                { src: "/manus-storage/Steveli_3cc01a13.jpg", name: "Steve Gonyea", role: "Co-Founder" },
-                { src: "/manus-storage/philli_0227340a.jpg", name: "Phil Vetrano", role: "Co-Founder" },
-              ].map(({ src, name, role }) => (
+                { src: "/manus-storage/adamli_96904720.jpg", name: "Adam Dicker" },
+                { src: "/manus-storage/Steveli_3cc01a13.jpg", name: "Steve Gonyea" },
+                { src: "/manus-storage/philli_0227340a.jpg", name: "Phil Vetrano" },
+              ].map(({ src, name }) => (
                 <div key={name} className="flex flex-col items-center gap-3">
                   <div className="w-44 h-44 rounded-full overflow-hidden shadow-xl" style={{ border: "4px solid oklch(0.94 0.04 192)" }}>
                     <img src={src} alt={name} className="w-full h-full object-cover object-top" />
                   </div>
                   <div className="text-center">
                     <p className="font-bold text-gray-900 text-lg" style={{ fontFamily: "'Playfair Display', serif" }}>{name}</p>
-                    <p className="text-sm font-medium" style={{ color: "oklch(0.48 0.12 192)" }}>{role}</p>
                   </div>
                 </div>
               ))}
