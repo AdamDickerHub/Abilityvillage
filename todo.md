@@ -1136,3 +1136,11 @@
 - [x] 15 additional Q&A questions seeded covering foster care (3), housing (3), technology (3), veterans (3), caregivers (3) — all status=active
 - [x] Community Q&A now has 25 total questions across all topic categories
 - [x] 0 TypeScript errors
+
+## Sprint: Q&A Answers + Sitemap Submission (Aug 2026)
+- [x] Seeded 2 expert answers for each of the 15 new Q&A questions (30 total answers) — all with isAccepted=true for the best answer and isAccepted=false for the community reply
+- [x] Answer counts updated to 2 for all 15 questions — community board now fully populated with 25 questions x 2 answers = 50 total answers
+- [x] Sitemap verified accessible at https://abilityvillage.com/sitemap.xml (HTTP 200)
+- [x] Google /ping and Bing /ping deprecated (404/410) — sitemap must be submitted manually via Google Search Console and Bing Webmaster Tools
+- [x] Blog AGENT cron confirmed active (taskUid: Ip1NyMGzyBKewBQRcz8vmV, status: active, full_auto, fires every 2 days at 9am UTC)
+- [x] Blog cron Run Now available in Manus dashboard under Scheduled Tasks
