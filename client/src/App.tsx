@@ -1,7 +1,8 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
-import { Route, Switch } from "wouter";
+import { Route, Switch, useLocation } from "wouter";
+import { useEffect } from "react";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { GeoProvider } from "./contexts/GeoContext";
@@ -165,6 +166,8 @@ import FindHelp from "./pages/FindHelp";
 import Sponsors from "./pages/Sponsors";
 import HousingInternational from "./pages/housing/HousingInternational";
 import TechSchools from "./pages/technology/TechSchools";
+import TechVisionPage from "./pages/technology/TechVision";
+import TechMobilityPage from "./pages/technology/TechMobility";
 import FlyerPage from "./pages/Flyer";
 import GeoDetectionToast from "./components/GeoDetectionToast";
 import FloatingAskAI from "./components/FloatingAskAI";
@@ -198,6 +201,14 @@ import FactSheetPage from "./pages/FactSheet";
 import DisabilityBenefitsGuidePage from "./pages/DisabilityBenefitsGuide";
 import CaregiverBenefitsGuidePage from "./pages/caregivers/CaregiverBenefitsGuide";
 import VeteransBenefitsGuidePage from "./pages/veterans/VeteransBenefitsGuide";
+function ScrollToTop() {
+  const [location] = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [location]);
+  return null;
+}
+
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
@@ -350,6 +361,8 @@ function Router() {
       <Route path="/technology/hearing" component={TechHearing} />
       <Route path="/technology/funding" component={TechFunding} />
       <Route path="/technology/apps" component={TechApps} />
+      <Route path="/technology/vision" component={TechVisionPage} />
+      <Route path="/technology/mobility" component={TechMobilityPage} />
       <Route path="/technology/schools" component={TechSchools} />
       <Route path="/tools/speech-progress-tracker" component={SpeechTrackerLanding} />
       <Route path="/tools/speech-progress-tracker/dashboard" component={SpeechTrackerDashboard} />
@@ -410,6 +423,7 @@ function App() {
             <TooltipProvider>
               <Toaster />
               <Router />
+              <ScrollToTop />
               <GeoDetectionToast />
               <FloatingAskAI />
               <GlobalBackToTop />
