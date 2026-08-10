@@ -40,6 +40,7 @@ const staticPages = [
   { url: "/veterans", priority: "0.8", changefreq: "monthly" },
   { url: "/foster-care", priority: "0.8", changefreq: "monthly" },
   { url: "/parents", priority: "0.8", changefreq: "monthly" },
+  { url: "/parents/single-parents", priority: "0.8", changefreq: "monthly" },
   { url: "/caregivers", priority: "0.8", changefreq: "monthly" },
   { url: "/advocates", priority: "0.8", changefreq: "monthly" },
   { url: "/self-advocates", priority: "0.8", changefreq: "monthly" },
