@@ -1,7 +1,7 @@
 /* Community Q&A Board — redesigned with modern forum layout
  * Features: featured questions, category tags, better cards, improved detail view
  */
-import { useState, useMemo } from "react";
+import { useState, useMemo, useCallback } from "react";
 import { Link } from "wouter";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -201,8 +201,31 @@ export default function CommunityAskPage() {
 
   const upvoteMutation = trpc.community.upvote.useMutation({
     onSuccess: () => { refetch(); refetchDetail(); },
-    onError: () => toast.error("Sign in to upvote"),
+    onError: () => {},
   });
+
+  // Anonymous upvote tracking via localStorage — no login required for answers
+  const getAnonVotes = useCallback((): Record<string, boolean> => {
+    try { return JSON.parse(localStorage.getItem("av_answer_votes") || "{}"); } catch { return {}; }
+  }, []);
+
+  const [anonVotes, setAnonVotes] = useState<Record<string, boolean>>(() => getAnonVotes());
+  const [localUpvotes, setLocalUpvotes] = useState<Record<number, number>>({});
+
+  const handleAnswerUpvote = useCallback((answerId: number, currentUpvotes: number) => {
+    const key = `a_${answerId}`;
+    const votes = getAnonVotes();
+    const alreadyVoted = votes[key];
+    const newVotes = { ...votes, [key]: !alreadyVoted };
+    localStorage.setItem("av_answer_votes", JSON.stringify(newVotes));
+    setAnonVotes(newVotes);
+    // Optimistic local count update
+    setLocalUpvotes(prev => ({ ...prev, [answerId]: (prev[answerId] ?? currentUpvotes) + (alreadyVoted ? -1 : 1) }));
+    // Also fire the real mutation if logged in (for DB persistence)
+    if (isAuthenticated) {
+      upvoteMutation.mutate({ targetType: "answer", targetId: answerId });
+    }
+  }, [getAnonVotes, isAuthenticated, upvoteMutation]);
 
   const answerMutation = trpc.community.postAnswer.useMutation({
     onSuccess: () => { setAnswerBody(""); refetchDetail(); toast.success("Answer submitted! It will appear after review."); },
@@ -395,11 +418,12 @@ export default function CommunityAskPage() {
                     )}
                     <div className="flex items-start gap-3">
                       <div className="flex flex-col items-center gap-1 flex-shrink-0">
-                        <button onClick={() => isAuthenticated ? upvoteMutation.mutate({ targetType: "answer", targetId: a.id }) : startLogin()}
-                          className="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-teal-50 transition-colors border border-gray-100">
-                          <ThumbsUp className="h-3.5 w-3.5 text-gray-400" />
+                        <button onClick={() => handleAnswerUpvote(a.id, a.upvotes)}
+                          className={`w-8 h-8 rounded-lg flex items-center justify-center transition-all border ${anonVotes[`a_${a.id}`] ? "bg-teal-50 border-teal-200" : "hover:bg-teal-50 border-gray-100"}`}
+                          title={anonVotes[`a_${a.id}`] ? "Remove vote" : "Mark as helpful"}>
+                          <ThumbsUp className={`h-3.5 w-3.5 ${anonVotes[`a_${a.id}`] ? "text-teal-600 fill-teal-100" : "text-gray-400"}`} />
                         </button>
-                        <span className="text-xs font-bold text-gray-600">{a.upvotes}</span>
+                        <span className="text-xs font-bold text-gray-600">{localUpvotes[a.id] ?? a.upvotes}</span>
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="text-sm text-gray-700 leading-relaxed whitespace-pre-wrap">{a.body}</p>

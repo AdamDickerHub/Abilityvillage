@@ -1144,3 +1144,10 @@
 - [x] Google /ping and Bing /ping deprecated (404/410) — sitemap must be submitted manually via Google Search Console and Bing Webmaster Tools
 - [x] Blog AGENT cron confirmed active (taskUid: Ip1NyMGzyBKewBQRcz8vmV, status: active, full_auto, fires every 2 days at 9am UTC)
 - [x] Blog cron Run Now available in Manus dashboard under Scheduled Tasks
+
+## Sprint: Blog Cover Image + Anonymous Upvoting + Social Share (Aug 2026)
+- [x] IEP article cover image: parent-teacher-child classroom meeting photo uploaded to CDN (/manus-storage/iep-rights-guide_680a56ae.jpg) and linked to blog post in DB
+- [x] Anonymous upvoting on Q&A answers: localStorage tracks voted state per answer ID (key: av_answer_votes), optimistic count update, teal highlight on voted state, no login required; if logged in, also persists to DB
+- [x] Social share buttons added to BlogPost.tsx: Twitter/X (black), Facebook (blue), WhatsApp (green), LinkedIn (blue), Copy Link (white/border) — appear in a share panel at the bottom of every article
+- [x] Share functions: shareOnTwitter, shareOnFacebook, shareOnWhatsApp, shareOnLinkedIn, copyLink (with toast notification)
+- [x] 0 TypeScript errors
