@@ -1138,7 +1138,7 @@ export default function Home() {
                 { name: "DREDF", full: "Disability Rights Education & Defense Fund", url: "https://dredf.org" },
                 { name: "NDSS", full: "Nat'l Down Syndrome Society", url: "https://www.ndss.org" },
                 { name: "NCSA", full: "National Center for Special Education Advocacy", url: "https://www.ncsautism.org/" },
-                { name: "NYAD", full: "New York Alliance for Developmental Disabilities", url: "https://www.nyadd.net" },
+                { name: "NYADD", full: "New York Alliance for Developmental Disabilities", url: "https://www.nyadd.net" },
                 // Duplicate set for seamless loop
                 { name: "CDC", full: "Centers for Disease Control", url: "https://www.cdc.gov/ncbddd" },
                 { name: "NIH", full: "National Institutes of Health", url: "https://www.nih.gov" },
@@ -1151,7 +1151,7 @@ export default function Home() {
                 { name: "DREDF", full: "Disability Rights Education & Defense Fund", url: "https://dredf.org" },
                 { name: "NDSS", full: "Nat'l Down Syndrome Society", url: "https://www.ndss.org" },
                 { name: "NCSA", full: "National Center for Special Education Advocacy", url: "https://www.ncsautism.org/" },
-                { name: "NYAD", full: "New York Alliance for Developmental Disabilities", url: "https://www.nyadd.net" },
+                { name: "NYADD", full: "New York Alliance for Developmental Disabilities", url: "https://www.nyadd.net" },
               ].map(({ name, full, url }, i) => (
                 <div key={`${name}-${i}`} className="group relative flex-shrink-0 flex flex-col items-center gap-1">
                   <a
@@ -1183,7 +1183,7 @@ export default function Home() {
                       DREDF: "National civil rights law and policy center advancing the rights of people with disabilities.",
                       NDSS: "Advocacy organization improving lives of people with Down syndrome through research, education, and advocacy.",
                       NCSA: "Organization providing advocacy, resources, and support for families navigating special needs services.",
-                      NYAD: "New York-based organization promoting independent living and self-determination for people with disabilities.",
+                      NYADD: "New York-based organization promoting independent living and self-determination for people with disabilities.",
                     } as Record<string, string>)[name] ?? "Trusted organization referenced throughout Ability Village."}</div>
                     {/* Arrow */}
                     <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-gray-900" />

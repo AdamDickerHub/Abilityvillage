@@ -232,7 +232,7 @@ export default function FactSheetPage() {
               </div>
               <div className="flex gap-3">
                 <CheckCircle2 className="h-5 w-5 flex-shrink-0 mt-0.5" style={{ color: TEAL }} />
-                <div><strong>Trusted organizations:</strong> Ability Village is affiliated with and references resources from CDC, NIH, VA, WHO, The Arc, Autism Society of America, Postpartum Support International, NOFAS, DREDF, NDSS, NCSA, and NYAD.</div>
+                <div><strong>Trusted organizations:</strong> Ability Village is affiliated with and references resources from CDC, NIH, VA, WHO, The Arc, Autism Society of America, Postpartum Support International, NOFAS, DREDF, NDSS, NCSA, and NYADD.</div>
               </div>
             </div>
           </section>
