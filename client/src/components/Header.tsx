@@ -477,7 +477,7 @@ export default function Header() {
                         <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ backgroundColor: "oklch(0.50 0.14 192 / 0.15)" }}><Cpu className="h-4 w-4" style={{ color: "oklch(0.50 0.14 192)" }} /></div>
                         <span className="text-sm font-bold text-gray-900 group-hover:text-[oklch(0.50_0.14_192)] transition-colors">Assistive Tech Hub</span>
                       </Link>
-                      <ul className="space-y-1.5 pl-9">{[["AAC Devices", "/technology/aac"], ["Hearing Aids & Cochlear", "/technology/hearing"], ["Apps & Software", "/technology/apps"], ["Funding AT", "/technology/funding"], ["AT in Schools", "/technology/schools"]].map(([l, h]) => <li key={l}><Link href={h} className="text-xs text-gray-600 hover:text-[oklch(0.50_0.14_192)] transition-colors">{l}</Link></li>)}</ul>
+                      <ul className="space-y-1.5 pl-9">{[["AAC Devices", "/technology/aac"], ["Hearing Aids & Cochlear", "/technology/hearing"], ["Vision Technology", "/technology/vision"], ["Mobility & Daily Living", "/technology/mobility"], ["Apps & Software", "/technology/apps"], ["Funding AT", "/technology/funding"], ["AT in Schools", "/technology/schools"]].map(([l, h]) => <li key={l}><Link href={h} className="text-xs text-gray-600 hover:text-[oklch(0.50_0.14_192)] transition-colors">{l}</Link></li>)}</ul>
                     </div>
                    {/* Dentistry Hub */}
                     <div>
@@ -772,6 +772,8 @@ export default function Header() {
               { href: "/technology", label: "Assistive Technology", icon: Cpu },
               { href: "/technology/aac", label: "  → AAC Devices", icon: Cpu },
               { href: "/technology/hearing", label: "  → Hearing Aids & Cochlear", icon: Cpu },
+              { href: "/technology/vision", label: "  → Vision Technology", icon: Cpu },
+              { href: "/technology/mobility", label: "  → Mobility & Daily Living", icon: Cpu },
               { href: "/technology/apps", label: "  → Apps & Software", icon: Cpu },
               { href: "/technology/funding", label: "  → Funding AT", icon: Cpu },
               { href: "/technology/schools", label: "  → AT in Schools", icon: Cpu },

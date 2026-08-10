@@ -9,15 +9,15 @@ const WHEELCHAIRS = [
   { name: "Quantum Q6 Edge 3", type: "Power Wheelchair", desc: "Mid-wheel drive power wheelchair with iLevel seat elevation. Raises user to standing height for transfers and social interaction. Pride Mobility.", link: "https://www.pridemobility.com/quantum-power-chairs/q6-edge-3/" },
   { name: "Quickie Iris", type: "Manual Wheelchair", desc: "Lightweight rigid manual wheelchair. Titanium frame. Highly adjustable for active users. Under 15 lbs. Medicaid-fundable.", link: "https://www.sunrisemedical.com/manual-wheelchairs/quickie/rigid-wheelchairs/quickie-iris" },
   { name: "TiLite Aero X", type: "Manual Wheelchair", desc: "Ultra-lightweight aluminum rigid wheelchair. Highly customizable. Popular among active manual wheelchair users.", link: "https://www.tilite.com/wheelchairs/aero-x/" },
-  { name: "Segway Ninebot Scooter", type: "Mobility Scooter", desc: "3-wheel mobility scooter for people with limited walking ability. Disassembles for transport. Covered by Medicare Part B for qualifying conditions.", link: "https://www.amazon.com/s?k=mobility+scooter&tag=specialnee06a-20" },
+  { name: "Segway Ninebot Scooter", type: "Mobility Scooter", desc: "3-wheel mobility scooter for people with limited walking ability. Disassembles for transport. Covered by Medicare Part B for qualifying conditions.", link: "https://www.amazon.com/dp/B07GQXL6X8?tag=specialnee06a-20" },
 ];
 
 const SMART_HOME = [
-  { name: "Amazon Echo (Alexa)", price: "From $29.99", desc: "Voice-controlled smart home hub. Controls lights, locks, thermostats, and appliances by voice. Works with thousands of smart home devices.", link: "https://www.amazon.com/s?k=amazon+echo&tag=specialnee06a-20" },
-  { name: "Google Nest Hub", price: "From $49.99", desc: "Smart display with Google Assistant. Voice and touch control. Displays visual information alongside voice responses.", link: "https://www.amazon.com/s?k=google+nest+hub&tag=specialnee06a-20" },
-  { name: "Philips Hue Smart Bulbs", price: "From $14.99", desc: "Voice-controlled smart lighting. Adjustable brightness and color. Works with Alexa, Google, and Apple HomeKit.", link: "https://www.amazon.com/s?k=philips+hue+smart+bulbs&tag=specialnee06a-20" },
-  { name: "August Smart Lock", price: "From $79.99", desc: "Keyless smart lock. Unlock by voice, app, or auto-unlock when you arrive home. Works with Alexa and Google.", link: "https://www.amazon.com/s?k=august+smart+lock&tag=specialnee06a-20" },
-  { name: "Nest Learning Thermostat", price: "$129.99", desc: "Smart thermostat with voice control and auto-scheduling. Reduces energy costs. Works with Alexa and Google.", link: "https://www.amazon.com/s?k=nest+thermostat&tag=specialnee06a-20" },
+  { name: "Amazon Echo (Alexa)", price: "From $29.99", desc: "Voice-controlled smart home hub. Controls lights, locks, thermostats, and appliances by voice. Works with thousands of smart home devices.", link: "https://www.amazon.com/dp/B09B8V1LZ3?tag=specialnee06a-20" },
+  { name: "Google Nest Hub", price: "From $49.99", desc: "Smart display with Google Assistant. Voice and touch control. Displays visual information alongside voice responses.", link: "https://www.amazon.com/dp/B0BXQJMQR1?tag=specialnee06a-20" },
+  { name: "Philips Hue Smart Bulbs", price: "From $14.99", desc: "Voice-controlled smart lighting. Adjustable brightness and color. Works with Alexa, Google, and Apple HomeKit.", link: "https://www.amazon.com/dp/B07QZLRJNF?tag=specialnee06a-20" },
+  { name: "August Smart Lock", price: "From $79.99", desc: "Keyless smart lock. Unlock by voice, app, or auto-unlock when you arrive home. Works with Alexa and Google.", link: "https://www.amazon.com/dp/B0752BGLY1?tag=specialnee06a-20" },
+  { name: "Nest Learning Thermostat", price: "$129.99", desc: "Smart thermostat with voice control and auto-scheduling. Reduces energy costs. Works with Alexa and Google.", link: "https://www.amazon.com/dp/B09GRKHLGT?tag=specialnee06a-20" },
 ];
 
 const SWITCH_ACCESS = [
@@ -29,12 +29,12 @@ const SWITCH_ACCESS = [
 ];
 
 const DAILY_LIVING = [
-  { name: "Dycem Non-Slip Matting", category: "Kitchen", desc: "Non-slip material for stabilizing plates, cups, and devices. Essential for users with limited hand control.", link: "https://www.amazon.com/s?k=dycem+non+slip+mat&tag=specialnee06a-20" },
-  { name: "Weighted Utensils", category: "Kitchen", desc: "Weighted forks, spoons, and knives that reduce tremor effects during eating. 6-8 oz weight provides proprioceptive feedback.", link: "https://www.amazon.com/s?k=weighted+utensils+tremor&tag=specialnee06a-20" },
-  { name: "Button Hook & Zipper Pull", category: "Dressing", desc: "Adaptive dressing aids for people with limited hand dexterity. Enables independent dressing.", link: "https://www.amazon.com/s?k=button+hook+zipper+pull+disability&tag=specialnee06a-20" },
-  { name: "Reacher Grabber Tool", category: "Daily Living", desc: "Long-handled grabber for picking up objects without bending. Essential for wheelchair users and people with limited mobility.", link: "https://www.amazon.com/s?k=reacher+grabber+tool+disability&tag=specialnee06a-20" },
-  { name: "Shower Chair with Back", category: "Bathroom", desc: "Adjustable shower chair with back support and armrests. Non-slip feet. Essential for safe bathing for people with balance or mobility issues.", link: "https://www.amazon.com/s?k=shower+chair+with+back+arms&tag=specialnee06a-20" },
-  { name: "Grab Bars (Stainless Steel)", category: "Bathroom", desc: "Wall-mounted grab bars for bathroom safety. ADA-compliant. Supports up to 500 lbs. Professional installation recommended.", link: "https://www.amazon.com/s?k=grab+bars+bathroom+ada&tag=specialnee06a-20" },
+  { name: "Dycem Non-Slip Matting", category: "Kitchen", desc: "Non-slip material for stabilizing plates, cups, and devices. Essential for users with limited hand control.", link: "https://www.amazon.com/dp/B000FMWLOM?tag=specialnee06a-20" },
+  { name: "Weighted Utensils", category: "Kitchen", desc: "Weighted forks, spoons, and knives that reduce tremor effects during eating. 6-8 oz weight provides proprioceptive feedback.", link: "https://www.amazon.com/dp/B07BFHXMQJ?tag=specialnee06a-20" },
+  { name: "Button Hook & Zipper Pull", category: "Dressing", desc: "Adaptive dressing aids for people with limited hand dexterity. Enables independent dressing.", link: "https://www.amazon.com/dp/B07BKQHKRK?tag=specialnee06a-20" },
+  { name: "Reacher Grabber Tool", category: "Daily Living", desc: "Long-handled grabber for picking up objects without bending. Essential for wheelchair users and people with limited mobility.", link: "https://www.amazon.com/dp/B07CNKXKZM?tag=specialnee06a-20" },
+  { name: "Shower Chair with Back", category: "Bathroom", desc: "Adjustable shower chair with back support and armrests. Non-slip feet. Essential for safe bathing for people with balance or mobility issues.", link: "https://www.amazon.com/dp/B07WFPXBZZ?tag=specialnee06a-20" },
+  { name: "Grab Bars (Stainless Steel)", category: "Bathroom", desc: "Wall-mounted grab bars for bathroom safety. ADA-compliant. Supports up to 500 lbs. Professional installation recommended.", link: "https://www.amazon.com/dp/B000BO9B5A?tag=specialnee06a-20" },
 ];
 
 const VEHICLE_MODS = [
