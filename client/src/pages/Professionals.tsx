@@ -12,7 +12,7 @@ import { trpc } from "@/lib/trpc";
 import {
   Search, MapPin, Phone, Globe, Star, Shield, ChevronRight,
   Stethoscope, Filter, X, ChevronDown, Users, Heart, Brain,
-  Baby, Accessibility, BookOpen, ExternalLink, Loader2
+  Baby, Accessibility, BookOpen, ExternalLink, Loader2, Award, Target, Lightbulb, TrendingUp
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -305,6 +305,121 @@ export default function ProfessionalsPage() {
             </div>
           </div>
         </div>
+
+        {/* COACHES SECTION */}
+        <section className="py-14 border-t border-gray-100" style={{ backgroundColor: "oklch(0.98 0.02 192)" }}>
+          <div className="container">
+            {/* Sponsor Ad — planningandvision.com */}
+            <a
+              href="https://www.planningandvision.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group block mb-10 rounded-2xl overflow-hidden border-2 border-teal-200 hover:border-teal-400 shadow-md hover:shadow-xl transition-all"
+              style={{ background: "linear-gradient(135deg, oklch(0.22 0.06 240) 0%, oklch(0.35 0.10 210) 100%)" }}
+            >
+              <div className="flex flex-col sm:flex-row items-center gap-6 p-6">
+                <div className="flex-shrink-0 w-16 h-16 rounded-2xl flex items-center justify-center" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
+                  <Target className="h-8 w-8 text-white" />
+                </div>
+                <div className="flex-1 text-center sm:text-left">
+                  <div className="flex items-center gap-2 mb-1 justify-center sm:justify-start">
+                    <span className="text-xs font-bold px-2 py-0.5 rounded-full text-white" style={{ backgroundColor: "oklch(0.72 0.15 55)" }}>FEATURED PARTNER</span>
+                  </div>
+                  <h3 className="text-xl font-bold text-white mb-1" style={{ fontFamily: "'Playfair Display', serif" }}>
+                    Planning &amp; Vision
+                  </h3>
+                  <p className="text-sm text-teal-100 leading-relaxed max-w-xl">
+                    Specialized coaching and life planning services for individuals with disabilities and their families. Expert guidance on future planning, goal-setting, and building a life of purpose and independence.
+                  </p>
+                  <p className="text-xs text-teal-300 mt-2 font-medium">planningandvision.com</p>
+                </div>
+                <div className="flex-shrink-0">
+                  <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-white group-hover:scale-105 transition-transform" style={{ backgroundColor: "oklch(0.72 0.15 55)" }}>
+                    Visit Website <ExternalLink className="h-4 w-4" />
+                  </span>
+                </div>
+              </div>
+            </a>
+
+            {/* Coaches Section Header */}
+            <div className="mb-8">
+              <div className="flex items-center gap-3 mb-3">
+                <div className="h-1 w-10 rounded-full" style={{ backgroundColor: "oklch(0.48 0.12 192)" }} />
+                <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: "oklch(0.48 0.12 192)" }}>Coaching Services</span>
+              </div>
+              <h2 className="text-3xl font-bold text-gray-900 mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>
+                Disability &amp; Special Needs Coaches
+              </h2>
+              <p className="text-gray-600 max-w-2xl">
+                Coaches specializing in disability support help individuals and families set goals, navigate systems, build independence, and create meaningful life plans. Unlike therapists, coaches focus on the future — what&apos;s possible, not what&apos;s wrong.
+              </p>
+            </div>
+
+            {/* Coach Type Cards */}
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
+              {[
+                { icon: Target, title: "Life Coaches", desc: "Help individuals with disabilities set and achieve personal goals, build self-confidence, and create a vision for their future. Work on independence, relationships, and quality of life.", tags: ["Goal Setting", "Independence", "Self-Advocacy"], color: "oklch(0.48 0.12 192)" },
+                { icon: TrendingUp, title: "Career & Employment Coaches", desc: "Support job seekers with disabilities in identifying career paths, preparing for interviews, navigating workplace accommodations, and building professional skills.", tags: ["Job Search", "ADA Accommodations", "Resume"], color: "oklch(0.55 0.15 140)" },
+                { icon: Brain, title: "ADHD Coaches", desc: "Specialized coaching for individuals with ADHD — executive function skills, time management, organization, and strategies for school, work, and daily life.", tags: ["Executive Function", "Time Management", "Focus"], color: "oklch(0.60 0.15 260)" },
+                { icon: Award, title: "Autism Coaches", desc: "Support autistic individuals in developing social skills, navigating sensory challenges, building routines, and achieving personal and professional goals.", tags: ["Social Skills", "Sensory", "Routines"], color: "oklch(0.55 0.15 30)" },
+                { icon: Lightbulb, title: "Parent Coaches", desc: "Guide parents of children with disabilities through IEP processes, behavior strategies, self-care, and building a sustainable caregiving approach.", tags: ["IEP Support", "Behavior", "Caregiver Wellbeing"], color: "oklch(0.72 0.15 55)" },
+                { icon: Heart, title: "Transition Coaches", desc: "Specialize in supporting young adults with disabilities through the transition from school to adult life — college, employment, independent living, and community participation.", tags: ["School to Adult", "College", "Independent Living"], color: "oklch(0.55 0.20 27)" },
+              ].map(({ icon: Icon, title, desc, tags, color }) => (
+                <div key={title} className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 hover:shadow-md hover:-translate-y-0.5 transition-all">
+                  <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-3" style={{ backgroundColor: `${color}20` }}>
+                    <Icon className="h-5 w-5" style={{ color }} />
+                  </div>
+                  <h3 className="font-bold text-gray-900 mb-2">{title}</h3>
+                  <p className="text-sm text-gray-600 leading-relaxed mb-3">{desc}</p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {tags.map(tag => (
+                      <span key={tag} className="text-xs px-2 py-0.5 rounded-full font-medium" style={{ backgroundColor: `${color}15`, color }}>{tag}</span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Coaching vs Therapy */}
+            <div className="rounded-2xl border border-teal-200 bg-white p-6 mb-8">
+              <h3 className="font-bold text-gray-900 text-lg mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Coaching vs. Therapy: What&apos;s the Difference?</h3>
+              <div className="grid sm:grid-cols-2 gap-6">
+                <div>
+                  <h4 className="font-semibold text-gray-900 mb-3">Coaching</h4>
+                  <ul className="space-y-2">
+                    {["Focuses on the present and future", "Goal-oriented and action-based", "Builds on strengths and possibilities", "Does not diagnose or treat conditions", "Often not covered by insurance", "Sessions are forward-looking and practical"].map(item => (
+                      <li key={item} className="flex items-start gap-2 text-sm text-gray-600"><span className="text-green-500 mt-0.5">✓</span>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div>
+                  <h4 className="font-semibold text-gray-900 mb-3">Therapy</h4>
+                  <ul className="space-y-2">
+                    {["Focuses on past experiences and healing", "Addresses mental health conditions", "Diagnoses and treats disorders", "Licensed and regulated by state boards", "Often covered by insurance or Medicaid", "Sessions may explore trauma and emotions"].map(item => (
+                      <li key={item} className="flex items-start gap-2 text-sm text-gray-600"><span className="text-blue-500 mt-0.5">✓</span>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            {/* Find a Coach CTA */}
+            <div className="flex flex-col sm:flex-row gap-4 items-center justify-between p-6 rounded-2xl" style={{ backgroundColor: "oklch(0.22 0.06 240)" }}>
+              <div>
+                <h3 className="font-bold text-white text-lg mb-1">Looking for a Disability Coach?</h3>
+                <p className="text-teal-100 text-sm">Search our directory for coaches specializing in disability and special needs support, or visit our featured partner Planning &amp; Vision.</p>
+              </div>
+              <div className="flex gap-3 flex-shrink-0">
+                <Link href="/directory?category=coach">
+                  <Button className="text-white" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>Search Coaches</Button>
+                </Link>
+                <a href="https://www.planningandvision.com" target="_blank" rel="noopener noreferrer">
+                  <Button variant="outline" className="border-white text-white hover:bg-white/10">Planning &amp; Vision</Button>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
 
         {/* CTA */}
         <section className="py-12 border-t border-gray-100">
