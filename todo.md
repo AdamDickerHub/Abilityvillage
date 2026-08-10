@@ -1151,3 +1151,8 @@
 - [x] Social share buttons added to BlogPost.tsx: Twitter/X (black), Facebook (blue), WhatsApp (green), LinkedIn (blue), Copy Link (white/border) — appear in a share panel at the bottom of every article
 - [x] Share functions: shareOnTwitter, shareOnFacebook, shareOnWhatsApp, shareOnLinkedIn, copyLink (with toast notification)
 - [x] 0 TypeScript errors
+
+## Sprint: Q&A Share Buttons + Blog Grid (Aug 2026)
+- [x] Share button added to Q&A question cards — Twitter/X pre-filled tweet with question title and URL, appears on hover, stops card click propagation
+- [x] Blog grid confirmed: all 11 articles already have cover images from previous sessions
+- [ ] Submit sitemap to Google Search Console (requires user to log in at search.google.com/search-console → Sitemaps → sitemap.xml)

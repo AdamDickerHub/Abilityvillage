@@ -13,7 +13,7 @@ import { conditions } from "@/data/conditions";
 import {
   ChevronRight, MessageSquare, ThumbsUp, Plus, X, Search, Flag,
   Filter, Clock, CheckCircle, Loader2, Users, TrendingUp, Star,
-  BookOpen, Heart, GraduationCap, Shield, Home, Baby, ArrowRight,
+  BookOpen, Heart, GraduationCap, Shield, Home, Baby, ArrowRight, Share2,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -664,6 +664,19 @@ export default function CommunityAskPage() {
                                 <span className="ml-auto inline-flex items-center gap-1 text-xs font-semibold opacity-0 group-hover:opacity-100 transition-opacity" style={{ color: "oklch(0.48 0.12 192)" }}>
                                   View <ArrowRight className="h-3 w-3" />
                                 </span>
+                                <button
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    const url = `${window.location.origin}/community/ask?q=${q.id}`;
+                                    const text = encodeURIComponent(`Anyone have advice on this? "${q.title}" — via @abilityvillage`);
+                                    window.open(`https://twitter.com/intent/tweet?text=${text}&url=${encodeURIComponent(url)}`, "_blank", "noopener");
+                                  }}
+                                  className="ml-1 flex items-center gap-1 text-xs text-gray-300 hover:text-blue-400 transition-colors opacity-0 group-hover:opacity-100"
+                                  title="Share this question on Twitter/X"
+                                >
+                                  <Share2 className="h-3 w-3" />
+                                  Share
+                                </button>
                               </div>
                             </div>
                           </div>
