@@ -458,16 +458,46 @@ export default function Sponsors() {
             )}
           </section>
 
-          {/* CURRENT SPONSORS PLACEHOLDER */}
+          {/* CURRENT SPONSORS */}
           <section className="rounded-2xl p-8" style={{ backgroundColor: "oklch(0.97 0.02 192)" }}>
             <h3 className="text-xl font-bold text-gray-900 mb-2 text-center" style={{ fontFamily: "'Playfair Display', serif" }}>Our Sponsors Make This Possible</h3>
-            <p className="text-center text-gray-500 text-sm mb-6">Ability Village is free for all users thanks to the generosity of our sponsors. Join them in supporting the disability community.</p>
-            <div className="flex flex-wrap justify-center gap-4">
-              {["Your Logo Here", "Your Logo Here", "Your Logo Here"].map((lbl, i) => (
+            <p className="text-center text-gray-500 text-sm mb-8">Ability Village is free for all users thanks to the generosity of our sponsors. Join them in supporting the disability community.</p>
+
+            {/* Featured Sponsor: Planning & Vision */}
+            <div className="mb-8">
+              <p className="text-xs font-bold uppercase tracking-widest text-center mb-4" style={{ color: "oklch(0.48 0.12 192)" }}>Featured Partner</p>
+              <a
+                href="https://www.planningandvision.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group block max-w-2xl mx-auto rounded-2xl overflow-hidden border-2 border-teal-200 hover:border-teal-400 shadow-md hover:shadow-xl transition-all"
+                style={{ background: "linear-gradient(135deg, oklch(0.22 0.06 240) 0%, oklch(0.35 0.10 210) 100%)" }}
+              >
+                <div className="flex flex-col sm:flex-row items-center gap-5 p-6">
+                  <div className="flex-shrink-0 w-14 h-14 rounded-2xl flex items-center justify-center" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
+                    <span className="text-2xl font-black text-white" style={{ fontFamily: "'Playfair Display', serif" }}>PV</span>
+                  </div>
+                  <div className="flex-1 text-center sm:text-left">
+                    <h4 className="text-lg font-bold text-white mb-1" style={{ fontFamily: "'Playfair Display', serif" }}>Planning &amp; Vision</h4>
+                    <p className="text-sm text-teal-100 leading-relaxed">Specialized coaching and life planning services for individuals with disabilities and their families. Expert guidance on future planning, goal-setting, and building a life of purpose and independence.</p>
+                    <p className="text-xs text-teal-300 mt-2 font-medium">planningandvision.com</p>
+                  </div>
+                  <div className="flex-shrink-0">
+                    <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold text-white group-hover:scale-105 transition-transform" style={{ backgroundColor: "oklch(0.72 0.15 55)" }}>
+                      Visit Site →
+                    </span>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            {/* Placeholder slots */}
+            <div className="flex flex-wrap justify-center gap-4 mb-4">
+              {["Your Logo Here", "Your Logo Here"].map((lbl, i) => (
                 <div key={i} className="w-40 h-20 rounded-xl border-2 border-dashed border-gray-300 flex items-center justify-center text-gray-400 text-xs font-medium bg-white">{lbl}</div>
               ))}
             </div>
-            <p className="text-center text-sm text-gray-400 mt-4">Be one of our founding sponsors — <button onClick={() => document.getElementById("sponsor-form")?.scrollIntoView({ behavior: "smooth" })} className="text-teal-600 font-semibold hover:underline">get in touch today</button></p>
+            <p className="text-center text-sm text-gray-400">Be one of our founding sponsors — <button onClick={() => document.getElementById("sponsor-form")?.scrollIntoView({ behavior: "smooth" })} className="text-teal-600 font-semibold hover:underline">get in touch today</button></p>
           </section>
         </div>
       </main>

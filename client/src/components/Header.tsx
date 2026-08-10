@@ -370,7 +370,7 @@ export default function Header() {
                       <span className="text-xs font-bold uppercase tracking-wide text-gray-500">Find Professionals</span>
                     </div>
                     <ul className="space-y-2">
-                      {[["Healthcare Professionals", "/directory?type=healthcare"], ["Therapists & Counselors", "/directory?type=therapy"], ["Educators & Tutors", "/directory?type=education"], ["Advocates & Legal", "/directory?type=advocates"], ["Caregivers", "/directory?type=caregivers"], ["Social Workers", "/directory?type=social-work"]].map(([label, href]) => (
+                      {[["Healthcare Professionals", "/directory?type=healthcare"], ["Therapists & Counselors", "/directory?type=therapy"], ["Educators & Tutors", "/directory?type=education"], ["Advocates & Legal", "/directory?type=advocates"], ["Caregivers", "/directory?type=caregivers"], ["Social Workers", "/directory?type=social-work"], ["Coaches & Life Coaches", "/professionals#coaches"]].map(([label, href]) => (
                         <li key={label}><Link href={href} className="text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors">{label}</Link></li>
                       ))}
                     </ul>
