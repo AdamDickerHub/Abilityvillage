@@ -18,7 +18,6 @@ import SavedResourcesPanel from "./SavedResourcesPanel";
 import { useBookmarksContext } from "@/contexts/BookmarksContext";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { startLogin } from "@/const";
-import LegacyLoginModal from "./LegacyLoginModal";
 
 type MegaPanel = "conditions" | "findHelp" | "community" | "dentistry" | "technology" | "resources" | "futureCare" | "about" | null;
 
@@ -160,7 +159,6 @@ export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [savedPanelOpen, setSavedPanelOpen] = useState(false);
-  const [legacyLoginOpen, setLegacyLoginOpen] = useState(false);
   const [location] = useLocation();
   const headerRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -292,13 +290,7 @@ export default function Header() {
                     <Users className="h-4 w-4" />
                     Sign In
                   </button>
-                 <button
-                   onClick={() => setLegacyLoginOpen(true)}
-                   className="flex items-center gap-1.5 text-xs font-medium px-2.5 py-1.5 rounded-lg text-[oklch(0.48_0.12_192)] border border-[oklch(0.48_0.12_192)]/30 hover:bg-[oklch(0.96_0.02_192)] transition-all duration-150 whitespace-nowrap"
-                   title="Sign in with your specialneeds.help account"
-                 >
-                   specialneeds.help login
-                 </button>
+
                 </div>
               )}
               {/* Bookmarks button */}
@@ -806,16 +798,7 @@ export default function Header() {
                 {label}
               </Link>
             ))}
-           {/* Legacy login for specialneeds.help users */}
-           {!isAuthenticated && (
-             <button
-               onClick={() => { setMobileOpen(false); setLegacyLoginOpen(true); }}
-               className="w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm transition-colors border border-[oklch(0.48_0.12_192)]/30 text-[oklch(0.48_0.12_192)] hover:bg-[oklch(0.94_0.04_192)]"
-             >
-               <Users className="h-5 w-5" />
-               Sign in with specialneeds.help account
-             </button>
-           )}
+
 
             {/* Saved Resources button in mobile menu */}
             <button
@@ -851,8 +834,7 @@ export default function Header() {
       {/* Saved Resources Panel */}
       <SavedResourcesPanel open={savedPanelOpen} onClose={() => setSavedPanelOpen(false)} />
 
-      {/* Legacy login modal for specialneeds.help users */}
-      <LegacyLoginModal open={legacyLoginOpen} onOpenChange={setLegacyLoginOpen} />
+
     </>
   );
 }
