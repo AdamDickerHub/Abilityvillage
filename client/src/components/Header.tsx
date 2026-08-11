@@ -157,6 +157,7 @@ function UserAvatarMenu({ user, logout }: { user: { name?: string | null; email?
 export default function Header() {
   const [activePanel, setActivePanel] = useState<MegaPanel>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobilePanelVisible, setMobilePanelVisible] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [savedPanelOpen, setSavedPanelOpen] = useState(false);
   const [location] = useLocation();
@@ -174,7 +175,18 @@ export default function Header() {
   useEffect(() => {
     setActivePanel(null);
     setMobileOpen(false);
+    setMobilePanelVisible(false);
   }, [location]);
+
+  const openMobileMenu = () => {
+    setMobileOpen(true);
+    requestAnimationFrame(() => setMobilePanelVisible(true));
+  };
+
+  const closeMobileMenu = () => {
+    setMobilePanelVisible(false);
+    window.setTimeout(() => setMobileOpen(false), 220);
+  };
 
   const openPanel = (panel: MegaPanel) => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
@@ -312,7 +324,7 @@ export default function Header() {
               </button>
               <button
                 className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-teal-100 bg-teal-50 p-2 text-teal-800 shadow-sm transition-all duration-150 hover:bg-teal-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 lg:hidden"
-                onClick={() => setMobileOpen(!mobileOpen)}
+                onClick={() => (mobileOpen ? closeMobileMenu() : openMobileMenu())}
                 aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
                 aria-expanded={mobileOpen}
                 aria-controls="mobile-navigation"
@@ -573,7 +585,12 @@ export default function Header() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div id="mobile-navigation" role="dialog" aria-label="Mobile navigation" className="fixed inset-0 z-40 bg-white overflow-y-auto pt-32 px-4 pb-8 lg:hidden">
+        <div
+          id="mobile-navigation"
+          role="dialog"
+          aria-label="Mobile navigation"
+          className={`fixed inset-0 z-40 overflow-y-auto bg-white px-4 pb-8 pt-32 transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none lg:hidden ${mobilePanelVisible ? "translate-x-0 opacity-100" : "translate-x-full opacity-0"}`}
+        >
           <nav className="space-y-2">
             {[
               { href: "/", label: "Home", icon: Home },

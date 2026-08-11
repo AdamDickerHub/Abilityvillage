@@ -1,5 +1,9 @@
 # AbilityHub TODO
 
+## Current request: Mobile Navigation Motion
+- [x] Add a smooth slide-in and slide-out animation to the mobile navigation panel
+- [x] Respect reduced-motion preferences and verify the animation behavior at phone size — browser smoke check confirms open and closing slide states, then panel removal; TypeScript clean
+
 ## Current request: Mobile Hamburger Menu
 - [x] Diagnose and repair the missing mobile hamburger-menu trigger — compacted the mobile logo, protected menu space, and restored a prominent 44px hamburger control
 - [x] Verify the menu control and navigation panel at phone viewport size — visually confirmed at 412px; browser smoke check verifies open and close behavior; TypeScript clean
