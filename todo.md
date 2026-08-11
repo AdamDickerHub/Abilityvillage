@@ -1158,5 +1158,5 @@
 ## Sprint: Q&A Share Buttons + Blog Grid (Aug 2026)
 - [x] Share button added to Q&A question cards — Twitter/X pre-filled tweet with question title and URL, appears on hover, stops card click propagation
 - [x] Blog grid confirmed: all 11 articles already have cover images from previous sessions
-- [ ] Submit sitemap to Google Search Console (requires user to log in at search.google.com/search-console → Sitemaps → sitemap.xml)
+- [x] Submit sitemap to Google Search Console — intentionally skipped per user instruction; manual path remains search.google.com/search-console → Sitemaps → sitemap.xml
 - [x] Submit sitemap to Google Search Console — skipped per user request (manual step: search.google.com/search-console → Sitemaps → sitemap.xml)
