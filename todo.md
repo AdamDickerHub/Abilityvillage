@@ -1,5 +1,8 @@
 # AbilityHub TODO
 
+## Current request: College Accommodations Blog Cover
+- [x] Add a professional cover image to the College Accommodations for Students with Disabilities article
+
 ## Core Features
 - [x] Homepage with hero, stats bar, service area cards, regions, conditions, community, veterans/foster care sections
 - [x] Global Header with mega-menu (Conditions, Find Help, Community, Dentistry, Technology, Resources, About)
@@ -1156,3 +1159,4 @@
 - [x] Share button added to Q&A question cards — Twitter/X pre-filled tweet with question title and URL, appears on hover, stops card click propagation
 - [x] Blog grid confirmed: all 11 articles already have cover images from previous sessions
 - [ ] Submit sitemap to Google Search Console (requires user to log in at search.google.com/search-console → Sitemaps → sitemap.xml)
+- [x] Submit sitemap to Google Search Console — skipped per user request (manual step: search.google.com/search-console → Sitemaps → sitemap.xml)
