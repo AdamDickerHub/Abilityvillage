@@ -1,5 +1,8 @@
 # AbilityHub TODO
 
+## Current request: Public Forms Inventory
+- [x] Audit all public-facing forms and verify their direct links — all listed routes returned HTTP 200 locally
+
 ## Current request: AI Search Knowledge Refresh
 - [x] Audit AI-search sources and routing against current Ability Village content
 - [x] Add missing hub, guide, tool, directory, event, blog, and Q&A knowledge to AI search
