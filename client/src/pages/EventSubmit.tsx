@@ -12,6 +12,7 @@ import {
   Info, Globe, MapPin, Ticket, ChevronRight
 } from "lucide-react";
 import SEO from "@/components/SEO";
+import HoneypotField from "@/components/forms/HoneypotField";
 
 const EVENT_TYPES = [
   { value: "conference",      label: "Conference" },
@@ -48,6 +49,7 @@ export default function EventSubmit() {
   });
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
+  const [websiteConfirm, setWebsiteConfirm] = useState("");
 
   const submitMutation = trpc.events.submit.useMutation({
     onSuccess: () => setSubmitted(true),
@@ -161,10 +163,12 @@ export default function EventSubmit() {
                   website: form.website || undefined,
                   registrationUrl: form.registrationUrl || undefined,
                   tags: form.tags ? form.tags.split(",").map(t => t.trim()).filter(Boolean) : undefined,
+                  websiteConfirm,
                 });
               }}
-              className="space-y-6"
+              className="relative space-y-6 rounded-3xl border border-slate-100 bg-white p-5 shadow-sm sm:p-7"
             >
+              <HoneypotField value={websiteConfirm} onChange={setWebsiteConfirm} />
               {error && (
                 <div className="flex items-center gap-2 bg-red-50 border border-red-200 rounded-lg p-4 text-sm text-red-700">
                   <AlertCircle className="h-4 w-4 shrink-0" />

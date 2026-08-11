@@ -15,6 +15,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { toast } from "sonner";
 import SEO from "@/components/SEO";
+import HoneypotField from "@/components/forms/HoneypotField";
 
 type Step = 1 | 2 | 3 | 4;
 
@@ -74,6 +75,7 @@ export default function ClaimListingPage() {
   const [proofDocUrl, setProofDocUrl] = useState("");
   const [proofDocKey, setProofDocKey] = useState("");
   const [uploading, setUploading] = useState(false);
+  const [websiteConfirm, setWebsiteConfirm] = useState("");
 
   const uploadProof = trpc.claim.uploadProof.useMutation();
   const submitClaim = trpc.claim.submit.useMutation();
@@ -135,6 +137,7 @@ export default function ClaimListingPage() {
         proofDocUrl: proofDocUrl || undefined,
         proofDocKey: proofDocKey || undefined,
         message: message || undefined,
+        websiteConfirm,
       });
       setStep(4);
     } catch {
@@ -152,7 +155,8 @@ export default function ClaimListingPage() {
     <SEO title="Claim Your Listing — Ability Village" description="Claim and manage your professional or organization listing on Ability Village." url="/claim-listing" />
 <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.02 80)" }}>
       <Header />
-      <main className="flex-1 pt-[88px]">
+      <main className="relative flex-1 pt-[88px]">
+        <HoneypotField value={websiteConfirm} onChange={setWebsiteConfirm} />
         {/* Hero */}
         <section className="py-14" style={{ background: "linear-gradient(135deg, oklch(0.22 0.06 240) 0%, oklch(0.30 0.08 220) 100%)" }}>
           <div className="container">

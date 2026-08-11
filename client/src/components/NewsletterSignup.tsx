@@ -7,6 +7,7 @@ import { Mail, CheckCircle2, Loader2, Bell, Sparkles } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { useAnalytics } from "@/hooks/useAnalytics";
 import { toast } from "sonner";
+import HoneypotField from "@/components/forms/HoneypotField";
 
 type Variant = "hero" | "sidebar" | "inline";
 type Region = "all" | "usa" | "canada" | "uk" | "europe" | "australia";
@@ -99,6 +100,7 @@ export default function NewsletterSignup({ variant = "inline", className = "" }:
   const [submitted, setSubmitted] = useState(false);
   const [alreadySubscribed, setAlreadySubscribed] = useState(false);
   const [showConfetti, setShowConfetti] = useState(false);
+  const [websiteConfirm, setWebsiteConfirm] = useState("");
 
   const subscribe = trpc.newsletter.subscribe.useMutation({
     onSuccess: (data) => {
@@ -121,7 +123,7 @@ export default function NewsletterSignup({ variant = "inline", className = "" }:
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.trim() || !email.includes("@")) return;
-    subscribe.mutate({ email: email.trim(), name: name.trim() || undefined, region });
+    subscribe.mutate({ email: email.trim(), name: name.trim() || undefined, region, websiteConfirm });
   };
 
   // -- Already subscribed state --
@@ -187,7 +189,8 @@ export default function NewsletterSignup({ variant = "inline", className = "" }:
         <p className="text-xs text-gray-500 mb-4 leading-relaxed">
           Get the latest disability news, resources, and legislation updates delivered to your inbox.
         </p>
-        <form onSubmit={handleSubmit} className="space-y-2">
+        <form onSubmit={handleSubmit} className="relative space-y-2">
+          <HoneypotField value={websiteConfirm} onChange={setWebsiteConfirm} />
           <input
             type="email"
             value={email}
@@ -235,7 +238,8 @@ export default function NewsletterSignup({ variant = "inline", className = "" }:
             <p className="text-gray-300 text-lg mb-8 leading-relaxed">
               Join 12,000+ families, professionals, and advocates receiving the latest disability news, legislation updates, and resources -- tailored to your region.
             </p>
-            <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto mb-4">
+            <form onSubmit={handleSubmit} className="relative flex flex-col sm:flex-row gap-3 max-w-lg mx-auto mb-4">
+              <HoneypotField value={websiteConfirm} onChange={setWebsiteConfirm} />
               <input
                 type="text"
                 value={name}
@@ -297,7 +301,8 @@ export default function NewsletterSignup({ variant = "inline", className = "" }:
             Disability news, new resources, legislation changes, and community stories -- delivered weekly.
           </p>
         </div>
-        <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2 w-full md:w-auto">
+        <form onSubmit={handleSubmit} className="relative flex flex-col sm:flex-row gap-2 w-full md:w-auto">
+          <HoneypotField value={websiteConfirm} onChange={setWebsiteConfirm} />
           <input
             type="email"
             value={email}

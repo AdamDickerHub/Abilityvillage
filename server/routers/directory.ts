@@ -10,6 +10,7 @@ import { publicProcedure, protectedProcedure, router } from "../_core/trpc";
 import { getDb } from "../db";
 import { orgSuggestions, featureRequests } from "../../drizzle/schema";
 import { eq, desc } from "drizzle-orm";
+import { isHoneypotTriggered } from "../_core/antiSpam";
 
 const submitOrgSchema = z.object({
   orgName: z.string().min(2).max(256),
@@ -26,6 +27,7 @@ const submitOrgSchema = z.object({
   submitterEmail: z.string().email().max(320),
   submitterRelationship: z.string().max(128).optional(),
   additionalNotes: z.string().max(1000).optional(),
+  websiteConfirm: z.string().max(512).optional(),
 });
 
 function safeParseJson(val: string | null | undefined, fallback: unknown) {
@@ -190,6 +192,7 @@ export const directoryRouter = router({
   submitOrgSuggestion: publicProcedure
     .input(submitOrgSchema)
     .mutation(async ({ input }) => {
+      if (isHoneypotTriggered(input.websiteConfirm)) return { success: true, blocked: true };
       const db = await getDb();
       if (!db) throw new Error("Database unavailable");
       await db.insert(orgSuggestions).values({
@@ -238,8 +241,10 @@ export const directoryRouter = router({
       priority: z.enum(["low", "medium", "high"]).default("medium"),
       submitterName: z.string().max(256).optional(),
       submitterEmail: z.string().email().max(320).optional().or(z.literal("")),
+      websiteConfirm: z.string().max(512).optional(),
     }))
     .mutation(async ({ input }) => {
+      if (isHoneypotTriggered(input.websiteConfirm)) return { success: true, blocked: true };
       const db = await getDb();
       if (!db) throw new Error("DB unavailable");
       await db.insert(featureRequests).values({

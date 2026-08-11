@@ -17,6 +17,8 @@ import {
   ClipboardCheck, UserCheck, CalendarCheck, PlayCircle, PartyPopper,
 } from "lucide-react";
 import SEO from "@/components/SEO";
+import FormSuccessNotice from "@/components/forms/FormSuccessNotice";
+import HoneypotField from "@/components/forms/HoneypotField";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // NAVIGATOR STATUS TIMELINE
@@ -221,6 +223,7 @@ export default function FutureCareNavigator() {
   const { isAuthenticated, user } = useAuth();
   const [submitted, setSubmitted] = useState(false);
   const [submittedRequestId, setSubmittedRequestId] = useState<number | undefined>();
+  const [websiteConfirm, setWebsiteConfirm] = useState("");
 
   const [form, setForm] = useState({
     name: "",
@@ -254,6 +257,7 @@ export default function FutureCareNavigator() {
       bestTime: form.bestTime,
       message: form.message,
       consentToContact: true,
+      websiteConfirm,
     });
   };
 
@@ -264,14 +268,8 @@ export default function FutureCareNavigator() {
         <main className="flex-1 pt-[88px]">
           <div className="container max-w-2xl py-12">
             {/* Success header */}
-            <div className="text-center mb-2">
-              <div className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-5" style={{ backgroundColor: "oklch(0.96 0.03 145)" }}>
-                <CheckCircle className="h-10 w-10" style={{ color: "oklch(0.48 0.15 145)" }} />
-              </div>
-              <h2 className="text-2xl font-bold mb-2" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
-                Request Received!
-              </h2>
-              <p className="text-gray-600 text-sm mb-1">Thank you. A Navigator will be in touch within 3–5 business days.</p>
+            <div className="mb-2">
+              <FormSuccessNotice title="Your Navigator request is received" message="Thank you. A Navigator will be in touch within three to five business days with the next steps." />
               <p className="text-xs text-gray-400">
                 We'll reach out via {form.preferredContact === "email" ? "email" : form.preferredContact === "phone" ? "phone" : "email or phone"} to {form.email || form.phone}.
               </p>
@@ -364,7 +362,8 @@ export default function FutureCareNavigator() {
 
             {/* Right: Form */}
             <div className="lg:col-span-2">
-              <form onSubmit={handleSubmit} className="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm space-y-5">
+              <form onSubmit={handleSubmit} className="relative space-y-5 rounded-3xl border border-gray-100 bg-white p-6 shadow-sm">
+                <HoneypotField value={websiteConfirm} onChange={setWebsiteConfirm} />
                 <h2 className="font-bold text-base" style={{ color: "oklch(0.22 0.06 240)" }}>Your Contact Details</h2>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

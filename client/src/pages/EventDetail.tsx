@@ -13,6 +13,8 @@ import {
   Tag, Building2, Share2, ChevronRight
 } from "lucide-react";
 import SEO from "@/components/SEO";
+import FormSuccessNotice from "@/components/forms/FormSuccessNotice";
+import HoneypotField from "@/components/forms/HoneypotField";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 type EventRow = {
@@ -79,6 +81,7 @@ function RsvpForm({ eventId, eventTitle }: { eventId: number; eventTitle: string
   const [count, setCount] = useState(1);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
+  const [websiteConfirm, setWebsiteConfirm] = useState("");
 
   const rsvpMutation = trpc.events.rsvp.useMutation({
     onSuccess: () => setSubmitted(true),
@@ -89,13 +92,7 @@ function RsvpForm({ eventId, eventTitle }: { eventId: number; eventTitle: string
     return (
     <>
     <SEO title="Event — Ability Village" description="Disability and special needs event details." url="/events" />
-<div className="bg-emerald-50 border border-emerald-200 rounded-xl p-6 text-center">
-        <CheckCircle className="h-10 w-10 text-emerald-500 mx-auto mb-3" />
-        <h3 className="font-bold text-emerald-800 text-lg mb-1">You're registered!</h3>
-        <p className="text-emerald-700 text-sm">
-          We've noted your RSVP for <strong>{eventTitle}</strong>. Check the event's official website for confirmation details.
-        </p>
-      </div>
+<FormSuccessNotice title="Your RSVP is noted" message={`We recorded your RSVP for ${eventTitle}. Check the event's official website for any additional registration or confirmation details.`} />
     </>
   );
   }
@@ -116,10 +113,11 @@ function RsvpForm({ eventId, eventTitle }: { eventId: number; eventTitle: string
         onSubmit={e => {
           e.preventDefault();
           setError("");
-          rsvpMutation.mutate({ eventId, name, email, attendeeCount: count });
+          rsvpMutation.mutate({ eventId, name, email, attendeeCount: count, websiteConfirm });
         }}
-        className="space-y-4"
+        className="relative space-y-4"
       >
+        <HoneypotField value={websiteConfirm} onChange={setWebsiteConfirm} />
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">Full Name *</label>
           <input

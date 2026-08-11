@@ -16,6 +16,7 @@ import {
   BookOpen, Heart, GraduationCap, Shield, Home, Baby, ArrowRight, Share2,
 } from "lucide-react";
 import { toast } from "sonner";
+import HoneypotField from "@/components/forms/HoneypotField";
 
 const ROLE_OPTIONS = [
   { value: "parent", label: "Parent / Guardian", icon: "👨‍👩‍👧" },
@@ -83,6 +84,7 @@ function AskQuestionModal({ onClose, onSuccess }: { onClose: () => void; onSucce
   const [region, setRegion] = useState("");
   const [roleTag, setRoleTag] = useState("");
   const [conditionSearch, setConditionSearch] = useState("");
+  const [websiteConfirm, setWebsiteConfirm] = useState("");
 
   const filteredConditions = useMemo(() =>
     conditionSearch.length < 2 ? conditions.slice(0, 8) :
@@ -105,7 +107,8 @@ function AskQuestionModal({ onClose, onSuccess }: { onClose: () => void; onSucce
           </div>
           <button onClick={onClose} className="p-2 rounded-lg hover:bg-gray-100 transition-colors"><X className="h-4 w-4 text-gray-400" /></button>
         </div>
-        <div className="p-5 space-y-4">
+        <div className="relative space-y-4 p-5">
+          <HoneypotField value={websiteConfirm} onChange={setWebsiteConfirm} />
           {!user && (
             <div>
               <label className="block text-xs font-semibold text-gray-600 mb-1">Your Name <span className="text-gray-400 font-normal">(optional)</span></label>
@@ -161,7 +164,7 @@ function AskQuestionModal({ onClose, onSuccess }: { onClose: () => void; onSucce
           </div>
           <div className="pt-2">
             <button
-              onClick={() => postMutation.mutate({ title, body, authorName: authorName || "Anonymous", conditionTag: conditionTag || undefined, region: region || undefined, roleTag: roleTag || undefined })}
+              onClick={() => postMutation.mutate({ title, body, authorName: authorName || "Anonymous", conditionTag: conditionTag || undefined, region: region || undefined, roleTag: roleTag || undefined, websiteConfirm })}
               disabled={title.length < 10 || body.length < 20 || postMutation.isPending}
               className="w-full py-3 rounded-xl text-white font-semibold text-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed hover:opacity-90"
               style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
@@ -186,6 +189,7 @@ export default function CommunityAskPage() {
   const [selectedQuestion, setSelectedQuestion] = useState<number | null>(null);
   const [answerBody, setAnswerBody] = useState("");
   const [answerName, setAnswerName] = useState("");
+  const [answerWebsiteConfirm, setAnswerWebsiteConfirm] = useState("");
 
   const { data, refetch, isLoading } = trpc.community.listQuestions.useQuery({
     conditionTag: conditionFilter || undefined,
@@ -450,7 +454,8 @@ export default function CommunityAskPage() {
               </div>
 
               {/* Post answer */}
-              <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+              <div className="relative rounded-3xl border border-gray-100 bg-white p-6 shadow-sm">
+                <HoneypotField value={answerWebsiteConfirm} onChange={setAnswerWebsiteConfirm} />
                 <h4 className="font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>Share Your Answer</h4>
                 <p className="text-xs text-gray-500 mb-4">Your experience and knowledge can make a real difference. Answers are reviewed before appearing.</p>
                 {!isAuthenticated && (
@@ -462,7 +467,7 @@ export default function CommunityAskPage() {
                   placeholder="Share your experience, resources, or advice. Be specific — what worked for you or your family?"
                   rows={5} className="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400 resize-none mb-3" />
                 <button
-                  onClick={() => answerMutation.mutate({ questionId: selectedQuestion, body: answerBody, authorName: answerName || "Anonymous" })}
+                  onClick={() => answerMutation.mutate({ questionId: selectedQuestion, body: answerBody, authorName: answerName || "Anonymous", websiteConfirm: answerWebsiteConfirm })}
                   disabled={answerBody.length < 10 || answerMutation.isPending}
                   className="px-6 py-2.5 rounded-xl text-white font-semibold text-sm disabled:opacity-50 transition-all hover:opacity-90"
                   style={{ backgroundColor: "oklch(0.48 0.12 192)" }}

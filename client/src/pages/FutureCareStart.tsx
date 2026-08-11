@@ -28,6 +28,35 @@ import SEO from "@/components/SEO";
 
 type SectionKey = "identity" | "communication" | "daily_life" | "health" | "sensory_behavioural" | "legal" | "finances" | "housing";
 
+const futureCareDraftKey = (profileId: number, sectionKey: SectionKey) => `av-future-care-draft:v1:${profileId}:${sectionKey}`;
+
+function readFutureCareDraft(profileId: number, sectionKey: SectionKey): Record<string, string> {
+  try {
+    const raw = window.localStorage.getItem(futureCareDraftKey(profileId, sectionKey));
+    if (!raw) return {};
+    const parsed: unknown = JSON.parse(raw);
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed as Record<string, string> : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveFutureCareDraft(profileId: number, sectionKey: SectionKey, data: Record<string, string>) {
+  try {
+    window.localStorage.setItem(futureCareDraftKey(profileId, sectionKey), JSON.stringify(data));
+  } catch {
+    // Account-backed saving remains authoritative when local browser storage is unavailable.
+  }
+}
+
+function clearFutureCareDraft(profileId: number, sectionKey: SectionKey) {
+  try {
+    window.localStorage.removeItem(futureCareDraftKey(profileId, sectionKey));
+  } catch {
+    // Ignore unavailable browser storage.
+  }
+}
+
 const SECTIONS: {
   key: SectionKey;
   icon: React.ElementType;
@@ -182,6 +211,7 @@ export default function FutureCareStart() {
   const [sectionData, setSectionData] = useState<Record<string, string>>({});
   const [savingSection, setSavingSection] = useState(false);
   const [savedAt, setSavedAt] = useState<Date | null>(null);
+  const [localDraftSavedAt, setLocalDraftSavedAt] = useState<Date | null>(null);
   const autosaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const { data: profiles = [], isLoading: profilesLoading } = trpc.fcp.getProfiles.useQuery(
@@ -195,7 +225,9 @@ export default function FutureCareStart() {
   );
 
   const savePlanSection = trpc.fcp.savePlanSection.useMutation({
-    onSuccess: () => {
+    onSuccess: (_result, variables) => {
+      clearFutureCareDraft(variables.familyProfileId, variables.sectionKey as SectionKey);
+      setLocalDraftSavedAt(null);
       setSavedAt(new Date());
       setSavingSection(false);
       refetchPlan();
@@ -214,20 +246,26 @@ export default function FutureCareStart() {
   useEffect(() => {
     if (!activeSection || !planData) return;
     const section = planData.sections.find((s: any) => s.sectionKey === activeSection);
+    const localDraft = profileId ? readFutureCareDraft(profileId, activeSection) : {};
     if (section) {
       try {
-        setSectionData(JSON.parse(section.data) as Record<string, string>);
+        setSectionData({ ...(JSON.parse(section.data) as Record<string, string>), ...localDraft });
       } catch {
-        setSectionData({});
+        setSectionData(localDraft);
       }
     } else {
-      setSectionData({});
+      setSectionData(localDraft);
     }
-  }, [activeSection, planData]);
+  }, [activeSection, planData, profileId]);
 
   // Autosave on change
   const handleFieldChange = useCallback((fieldKey: string, value: string) => {
-    setSectionData((prev) => ({ ...prev, [fieldKey]: value }));
+    const nextData = { ...sectionData, [fieldKey]: value };
+    setSectionData(nextData);
+    if (profileId && activeSection) {
+      saveFutureCareDraft(profileId, activeSection, nextData);
+      setLocalDraftSavedAt(new Date());
+    }
 
     if (autosaveTimer.current) clearTimeout(autosaveTimer.current);
     autosaveTimer.current = setTimeout(() => {
@@ -236,7 +274,7 @@ export default function FutureCareStart() {
       savePlanSection.mutate({
         familyProfileId: profileId,
         sectionKey: activeSection,
-        data: { ...sectionData, [fieldKey]: value },
+        data: nextData,
       });
     }, 1500);
   }, [profileId, activeSection, sectionData, savePlanSection]);
@@ -250,6 +288,18 @@ export default function FutureCareStart() {
       sectionKey: activeSection,
       data: sectionData,
     });
+  };
+
+  const handleClearLocalDraft = () => {
+    if (!profileId || !activeSection) return;
+    clearFutureCareDraft(profileId, activeSection);
+    setLocalDraftSavedAt(null);
+    const remoteSection = planData?.sections?.find((section: any) => section.sectionKey === activeSection);
+    try {
+      setSectionData(remoteSection?.data ? JSON.parse(remoteSection.data) as Record<string, string> : {});
+    } catch {
+      setSectionData({});
+    }
   };
 
   // Not authenticated
@@ -406,7 +456,20 @@ export default function FutureCareStart() {
             </div>
 
             {/* Save button */}
-            <div className="flex justify-end mt-8 gap-3">
+            <div className="mt-8 flex items-center justify-between gap-3">
+              <div className="text-xs text-gray-400">
+                {savingSection ? "Saving securely to your account…" : localDraftSavedAt ? "A recovery copy is saved on this device while your plan syncs." : "Changes save automatically to your account."}
+              </div>
+              <div className="flex items-center gap-3">
+              {localDraftSavedAt && (
+                <button
+                  type="button"
+                  onClick={handleClearLocalDraft}
+                  className="rounded-xl px-3 py-2 text-xs font-medium text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-700"
+                >
+                  Clear device draft
+                </button>
+              )}
               <button
                 onClick={() => { handleSaveNow(); setActiveSection(null); }}
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-white font-semibold text-sm transition-all duration-200 hover:-translate-y-0.5"
@@ -415,6 +478,7 @@ export default function FutureCareStart() {
                 <Save className="h-4 w-4" />
                 Save & Return to Overview
               </button>
+              </div>
             </div>
           </div>
         </main>

@@ -49,6 +49,7 @@ import { iepAnalyzerRouter } from "./routers/iepAnalyzer";
 import { conditionNewsRouter } from "./routers/conditionNews";
 import { storagePut } from "./storage";
 import { invokeLLM } from "./_core/llm";
+import { isHoneypotTriggered } from "./_core/antiSpam";
 
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
   if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN", message: "Admin only" });
@@ -168,9 +169,12 @@ export const appRouter = router({
         bio: z.string().max(3000).optional(),
         imageUrl: z.string().max(512).optional(),
         imageKey: z.string().max(512).optional(),
+        websiteConfirm: z.string().max(512).optional(),
       }))
       .mutation(async ({ input }) => {
-        await createPracticeSubmission({ ...input, status: "pending" });
+        if (isHoneypotTriggered(input.websiteConfirm)) return { success: true, blocked: true };
+        const { websiteConfirm: _websiteConfirm, ...submission } = input;
+        await createPracticeSubmission({ ...submission, status: "pending" });
         // Notify owner
         await notifyOwner({
           title: "New Practice Submission",
@@ -459,11 +463,14 @@ export const appRouter = router({
         proofDocUrl: z.string().max(512).optional(),
         proofDocKey: z.string().max(512).optional(),
         message: z.string().max(2000).optional(),
+        websiteConfirm: z.string().max(512).optional(),
       }))
       .mutation(async ({ ctx, input }) => {
+        if (isHoneypotTriggered(input.websiteConfirm)) return { success: true, blocked: true };
+        const { websiteConfirm: _websiteConfirm, ...claimInput } = input;
         // Attach the logged-in user's numeric ID so getMyClaim can find this record after approval
         const userId = ctx.user?.id ?? undefined;
-        await createClaimRequest({ ...input, status: "pending", ...(userId !== undefined ? { userId } : {}) });
+        await createClaimRequest({ ...claimInput, status: "pending", ...(userId !== undefined ? { userId } : {}) });
         await notifyOwner({
           title: "New Listing Claim Request",
           content: `${input.name} (${input.email}) has submitted a claim for listing "${input.listingName}" (ID: ${input.listingId}). Proof type: ${input.proofType}.`,
@@ -518,8 +525,10 @@ export const appRouter = router({
         phone: z.string().max(50).optional(),
         organization: z.string().max(256).optional(),
         message: z.string().min(1).max(5000),
+        websiteConfirm: z.string().max(512).optional(),
       }))
       .mutation(async ({ input }) => {
+        if (isHoneypotTriggered(input.websiteConfirm)) return { success: true, blocked: true };
         const typeLabels: Record<string, string> = {
           general: "General Inquiry",
           join: "Join the Directory",
@@ -547,8 +556,10 @@ export const appRouter = router({
         email: z.string().email().max(320),
         name: z.string().max(256).optional(),
         region: z.enum(["all", "usa", "canada", "uk", "europe", "australia"]).optional(),
+        websiteConfirm: z.string().max(512).optional(),
       }))
       .mutation(async ({ input }) => {
+        if (isHoneypotTriggered(input.websiteConfirm)) return { success: true, blocked: true };
         const confirmToken = crypto.randomUUID();
         const unsubscribeToken = crypto.randomUUID();
         const { exists, subscriber } = await createNewsletterSubscriber({

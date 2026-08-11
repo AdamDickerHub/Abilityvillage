@@ -9,6 +9,8 @@ import { trpc } from "@/lib/trpc";
 import { Lightbulb, CheckCircle, Loader2, ChevronRight, Star, Rocket, Clock, ThumbsUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SEO from "@/components/SEO";
+import FormSuccessNotice from "@/components/forms/FormSuccessNotice";
+import HoneypotField from "@/components/forms/HoneypotField";
 
 const PLANNED_FEATURES = [
   { title: "Mobile App (iOS & Android)", status: "planned", category: "mobile", desc: "Native mobile app for caregivers and families on the go." },
@@ -33,6 +35,7 @@ export default function FeatureRequestsPage() {
   const [form, setForm] = useState({ title: "", description: "", category: "general" as const, priority: "medium" as const, submitterName: "", submitterEmail: "" });
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [websiteConfirm, setWebsiteConfirm] = useState("");
 
   const submitMutation = trpc.directory.submitFeatureRequest.useMutation({
     onSuccess: () => setSubmitted(true),
@@ -57,6 +60,7 @@ export default function FeatureRequestsPage() {
       priority: form.priority,
       submitterName: form.submitterName || undefined,
       submitterEmail: form.submitterEmail || undefined,
+      websiteConfirm,
     });
   };
 
@@ -91,15 +95,14 @@ export default function FeatureRequestsPage() {
                 Submit a Feature Request
               </h2>
               {submitted ? (
-                <div className="rounded-2xl border border-green-100 bg-green-50 p-8 text-center">
-                  <CheckCircle className="h-12 w-12 text-green-500 mx-auto mb-3" />
-                  <h3 className="font-bold text-gray-900 text-lg mb-2">Thank you!</h3>
-                  <p className="text-gray-600 text-sm">Your feature request has been submitted. We review all requests and prioritize based on community need.</p>
-                  <button onClick={() => { setSubmitted(false); setForm({ title: "", description: "", category: "general", priority: "medium", submitterName: "", submitterEmail: "" }); }}
-                    className="mt-4 text-sm font-semibold text-green-700 hover:underline">Submit another request</button>
-                </div>
+                <FormSuccessNotice
+                  title="Thank you for helping shape Ability Village"
+                  message="Your idea is in our review queue. We prioritize suggestions based on community need, accessibility impact, and feasibility."
+                  action={<button onClick={() => { setSubmitted(false); setForm({ title: "", description: "", category: "general", priority: "medium", submitterName: "", submitterEmail: "" }); }} className="rounded-xl bg-teal-700 px-5 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 active:scale-[0.97]">Submit another request</button>}
+                />
               ) : (
-                <form onSubmit={handleSubmit} className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm space-y-4">
+                <form onSubmit={handleSubmit} className="relative space-y-4 rounded-3xl border border-gray-100 bg-white p-6 shadow-sm">
+                  <HoneypotField value={websiteConfirm} onChange={setWebsiteConfirm} />
                   <div>
                     <label className="block text-sm font-semibold text-gray-700 mb-1">Feature Title *</label>
                     <input type="text" value={form.title} onChange={e => setForm(f => ({ ...f, title: e.target.value }))}

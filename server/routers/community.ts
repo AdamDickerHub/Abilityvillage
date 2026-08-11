@@ -4,6 +4,7 @@ import { getDb } from "../db";
 import { communityQuestions, communityAnswers, communityUpvotes } from "../../drizzle/schema";
 import { eq, desc, and, sql, ne } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
+import { isHoneypotTriggered } from "../_core/antiSpam";
 
 export const communityRouter = router({
   // List questions with optional filters
@@ -70,8 +71,10 @@ export const communityRouter = router({
       conditionTag: z.string().max(128).optional(),
       region: z.string().max(64).optional(),
       roleTag: z.string().max(64).optional(),
+      websiteConfirm: z.string().max(512).optional(),
     }))
     .mutation(async ({ input, ctx }) => {
+      if (isHoneypotTriggered(input.websiteConfirm)) return { id: 0, blocked: true };
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
       const userId = ctx.user?.id ?? null;
@@ -96,8 +99,10 @@ export const communityRouter = router({
       questionId: z.number(),
       body: z.string().min(10).max(5000),
       authorName: z.string().min(1).max(128).default("Anonymous"),
+      websiteConfirm: z.string().max(512).optional(),
     }))
     .mutation(async ({ input, ctx }) => {
+      if (isHoneypotTriggered(input.websiteConfirm)) return { success: true, blocked: true };
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
       const userId = ctx.user?.id ?? null;

@@ -6,6 +6,8 @@ import { useState } from "react";
 import { X, Building2, CheckCircle2, Loader2, PlusCircle } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { CATEGORIES, REGION_LABELS } from "@/data/listings";
+import HoneypotField from "@/components/forms/HoneypotField";
+import FormSuccessNotice from "@/components/forms/FormSuccessNotice";
 
 interface Props {
   open: boolean;
@@ -40,6 +42,7 @@ export default function SubmitOrgModal({ open, onClose, defaultRegion }: Props) 
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
+  const [websiteConfirm, setWebsiteConfirm] = useState("");
 
   const submitMutation = trpc.directory.submitOrgSuggestion.useMutation({
     onSuccess: () => setSubmitted(true),
@@ -85,6 +88,7 @@ export default function SubmitOrgModal({ open, onClose, defaultRegion }: Props) 
       submitterEmail: form.submitterEmail,
       submitterRelationship: form.submitterRelationship || undefined,
       additionalNotes: form.additionalNotes || undefined,
+      websiteConfirm,
     });
   };
 
@@ -141,25 +145,17 @@ export default function SubmitOrgModal({ open, onClose, defaultRegion }: Props) 
 
         {submitted ? (
           /* Success state */
-          <div className="flex-1 flex flex-col items-center justify-center px-8 py-12 text-center">
-            <div className="w-16 h-16 rounded-full bg-teal-50 flex items-center justify-center mb-4">
-              <CheckCircle2 className="h-8 w-8 text-teal-600" />
-            </div>
-            <h3 className="text-xl font-bold text-gray-900 mb-2">Thank you!</h3>
-            <p className="text-gray-600 text-sm max-w-sm mb-6">
-              Your suggestion for <strong>{form.orgName}</strong> has been submitted. Our team will review it and add it to the directory if it meets our guidelines.
-            </p>
-            <button
-              onClick={handleClose}
-              className="px-6 py-2.5 rounded-xl text-sm font-semibold text-white transition-all hover:-translate-y-0.5"
-              style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
-            >
-              Close
-            </button>
+          <div className="flex-1 px-6 py-10">
+            <FormSuccessNotice
+              title="Your suggestion is ready for review"
+              message={`Thank you for helping grow the directory. We will review ${form.orgName} before publishing it.`}
+              action={<button onClick={handleClose} className="rounded-xl bg-teal-700 px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 active:scale-[0.97]">Close</button>}
+            />
           </div>
         ) : (
           /* Form */
-          <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto">
+          <form onSubmit={handleSubmit} className="relative flex-1 overflow-y-auto">
+            <HoneypotField value={websiteConfirm} onChange={setWebsiteConfirm} />
             <div className="px-6 py-5 space-y-5">
               {/* Section: Organization Info */}
               <div>

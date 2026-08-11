@@ -33,6 +33,7 @@ import {
   Trash2,
 } from "lucide-react";
 import Header from "@/components/Header";
+import HoneypotField from "@/components/forms/HoneypotField";
 import Footer from "@/components/Footer";
 import { trpc } from "@/lib/trpc";
 import SEO from "@/components/SEO";
@@ -107,6 +108,7 @@ export default function ListYourPractice() {
   const [submitted, setSubmitted] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [websiteConfirm, setWebsiteConfirm] = useState("");
   const [form, setForm] = useState<FormData>({
     listingType: "",
     firstName: "", lastName: "", title: "", organization: "",
@@ -350,6 +352,7 @@ export default function ListYourPractice() {
       bio: form.bio || undefined,
       imageUrl: imageUrl || undefined,
       imageKey: imageKey || undefined,
+      websiteConfirm,
     });
   };
 
@@ -408,7 +411,8 @@ export default function ListYourPractice() {
   return (
     <div className="min-h-screen" style={{ backgroundColor: "oklch(0.98 0.02 80)" }}>
       <Header />
-      <main className="pt-[88px]">
+      <main className="relative pt-[88px]">
+        <HoneypotField value={websiteConfirm} onChange={setWebsiteConfirm} />
         {/* Hero */}
         <section className="text-white py-16 px-4" style={{ backgroundColor: "oklch(0.30 0.08 192)" }}>
           <div className="max-w-4xl mx-auto">

@@ -5,6 +5,7 @@ import { router, publicProcedure, protectedProcedure } from "../_core/trpc";
 import { getDb } from "../db";
 import { events, eventRsvps } from "../../drizzle/schema";
 import { notifyOwner } from "../_core/notification";
+import { isHoneypotTriggered } from "../_core/antiSpam";
 
 export const eventsRouter = router({
   // ── List events with search + filters ───────────────────────────────────
@@ -126,8 +127,10 @@ export const eventsRouter = router({
       email: z.string().email(),
       attendeeCount: z.number().int().min(1).max(20).default(1),
       notes: z.string().max(1000).optional(),
+      websiteConfirm: z.string().max(512).optional(),
     }))
     .mutation(async ({ input, ctx }) => {
+      if (isHoneypotTriggered(input.websiteConfirm)) return { success: true, blocked: true };
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
 
@@ -185,8 +188,10 @@ export const eventsRouter = router({
       registrationUrl: z.string().url().optional().or(z.literal("")),
       tags: z.array(z.string()).optional(),
       conditions: z.array(z.string()).optional(),
+      websiteConfirm: z.string().max(512).optional(),
     }))
     .mutation(async ({ input, ctx }) => {
+      if (isHoneypotTriggered(input.websiteConfirm)) return { success: true, blocked: true };
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
 

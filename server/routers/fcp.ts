@@ -8,6 +8,7 @@ import { z } from "zod";
 import { protectedProcedure, publicProcedure, router } from "../_core/trpc";
 import { getDb } from "../db";
 import { notifyOwner } from "../_core/notification";
+import { isHoneypotTriggered } from "../_core/antiSpam";
 import {
   familyProfiles,
   fcpAssessments,
@@ -536,11 +537,14 @@ export const fcpRouter = router({
       consentToContact: z.boolean().default(true),
       userId: z.number().optional(),
       familyProfileId: z.number().optional(),
+      websiteConfirm: z.string().max(512).optional(),
     }))
     .mutation(async ({ input }) => {
+      if (isHoneypotTriggered(input.websiteConfirm)) return { requestId: undefined, blocked: true };
+      const { websiteConfirm: _websiteConfirm, ...navigatorRequest } = input;
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
-      const [result] = await db.insert(fcpNavigatorRequests).values(input);
+      const [result] = await db.insert(fcpNavigatorRequests).values(navigatorRequest);
       const requestId = (result as any).insertId as number;
 
       // Notify owner of new navigator request

@@ -1,5 +1,12 @@
 # AbilityHub TODO
 
+## Current request: Form Experience, Spam Protection & Auto-Save
+- [x] Audit public forms, server-side submission procedures, IEP Prep Wizard, and Future Care Plan state flows
+- [x] Create shared accessible form feedback and honeypot protection patterns
+- [x] Apply consistent styling, success feedback, and honeypot protection to public submissions: contact, listing application, organization suggestion, listing claim, event submission, event RSVP, sponsorship inquiry, feature request, newsletter, Navigator request, Community question, and Community answer
+- [x] Add local auto-save, restore, and clear controls to IEP Prep Wizard and Future Care Plan
+- [x] Test form protections, auto-save restoration, and publish the improvements — TypeScript clean; 32 tests passed; visually verified Contact form and IEP Prep Wizard
+
 ## Current request: Public Forms Inventory
 - [x] Audit all public-facing forms and verify their direct links — all listed routes returned HTTP 200 locally
 

@@ -5,6 +5,8 @@ import { trpc } from "@/lib/trpc";
 import { Mail, Phone, Building2, Heart, Users, Send, CheckCircle, Loader2 } from "lucide-react";
 import SEO from "@/components/SEO";
 import { useAnalytics } from "@/hooks/useAnalytics";
+import FormSuccessNotice from "@/components/forms/FormSuccessNotice";
+import HoneypotField from "@/components/forms/HoneypotField";
 
 const contactTypes = [
   { value: "general", label: "General Inquiry", icon: Mail },
@@ -19,6 +21,7 @@ export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
   const [type, setType] = useState("general");
   const [form, setForm] = useState({ name: "", email: "", phone: "", organization: "", message: "" });
+  const [websiteConfirm, setWebsiteConfirm] = useState("");
 
   const submitMutation = trpc.contact.submit.useMutation({
     onSuccess: () => setSubmitted(true),
@@ -33,6 +36,7 @@ export default function ContactPage() {
       phone: form.phone || undefined,
       organization: form.organization || undefined,
       message: form.message,
+      websiteConfirm,
     });
   };
 
@@ -88,18 +92,14 @@ export default function ContactPage() {
             {/* Contact form */}
             <div className="lg:col-span-2">
               {submitted ? (
-                <div className="text-center py-16">
-                  <div className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6" style={{ backgroundColor: "oklch(0.94 0.04 192)" }}>
-                    <CheckCircle className="h-10 w-10" style={{ color: "oklch(0.48 0.12 192)" }} />
-                  </div>
-                  <h3 className="text-2xl font-bold mb-3" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>Message Sent!</h3>
-                  <p className="text-gray-600 mb-6">Thank you for reaching out. We'll get back to you within 1–2 business days.</p>
-                  <button onClick={() => setSubmitted(false)} className="px-6 py-3 rounded-xl text-white font-semibold text-sm" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
-                    Send Another Message
-                  </button>
-                </div>
+                <FormSuccessNotice
+                  title="Your message is on its way"
+                  message="Thank you for reaching out. The Ability Village team will respond within one to two business days."
+                  action={<button onClick={() => setSubmitted(false)} className="rounded-xl bg-teal-700 px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 active:scale-[0.97]">Send another message</button>}
+                />
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form onSubmit={handleSubmit} className="relative space-y-6 rounded-3xl border border-slate-100 bg-white p-5 shadow-sm sm:p-7">
+                  <HoneypotField value={websiteConfirm} onChange={setWebsiteConfirm} />
                   {/* Contact type */}
                   <div>
                     <label className="block text-sm font-semibold text-gray-700 mb-3">What can we help you with?</label>

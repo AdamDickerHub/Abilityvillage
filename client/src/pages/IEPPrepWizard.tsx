@@ -6,13 +6,14 @@
  * - Your legal rights
  * Printable and shareable.
  */
-import { useState, useMemo } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { Link } from "wouter";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import { conditions } from "@/data/conditions";
 import { ChevronRight, Printer, CheckCircle, HelpCircle, Scale, Wrench, ArrowRight, RotateCcw } from "lucide-react";
+import { useLocalDraft } from "@/hooks/useLocalDraft";
 
 const US_STATES = [
   "Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut","Delaware",
@@ -32,6 +33,8 @@ const AGE_GROUPS = [
 ];
 
 interface PrepAnswers { condition: string; conditionName: string; ageGroup: string; state: string; }
+
+interface IepPrepDraft { step: number; answers: Partial<PrepAnswers>; conditionSearch: string; checkedItems: string[]; }
 
 interface ChecklistItem { text: string; note?: string; }
 interface Section { title: string; icon: React.ReactNode; color: string; items: ChecklistItem[]; }
@@ -132,10 +135,19 @@ function buildChecklist(answers: PrepAnswers): Section[] {
 }
 
 export default function IEPPrepWizardPage() {
-  const [step, setStep] = useState(1);
-  const [answers, setAnswers] = useState<Partial<PrepAnswers>>({});
-  const [conditionSearch, setConditionSearch] = useState("");
-  const [checkedItems, setCheckedItems] = useState<Set<string>>(new Set());
+  const { value: storedDraft, setValue: setStoredDraft, clear: clearStoredDraft, lastSavedAt } = useLocalDraft<IepPrepDraft>({
+    key: "av-iep-prep-draft:v1",
+    initialValue: { step: 1, answers: {}, conditionSearch: "", checkedItems: [] },
+    isValid: (value): value is IepPrepDraft => Boolean(value && typeof value === "object" && "step" in value && "answers" in value),
+  });
+  const [step, setStep] = useState(() => storedDraft.step || 1);
+  const [answers, setAnswers] = useState<Partial<PrepAnswers>>(() => storedDraft.answers || {});
+  const [conditionSearch, setConditionSearch] = useState(() => storedDraft.conditionSearch || "");
+  const [checkedItems, setCheckedItems] = useState<Set<string>>(() => new Set(storedDraft.checkedItems || []));
+
+  useEffect(() => {
+    setStoredDraft({ step, answers, conditionSearch, checkedItems: Array.from(checkedItems) });
+  }, [answers, checkedItems, conditionSearch, setStoredDraft, step]);
 
   const filteredConditions = useMemo(() =>
     conditionSearch.length < 2 ? [] :
@@ -144,6 +156,7 @@ export default function IEPPrepWizardPage() {
   );
 
   const sections = step === 4 ? buildChecklist(answers as PrepAnswers) : [];
+  const hasStartedDraft = Boolean(answers.condition || answers.ageGroup || answers.state || conditionSearch || checkedItems.size);
 
   const toggleItem = (key: string) => {
     setCheckedItems(prev => {
@@ -207,7 +220,12 @@ export default function IEPPrepWizardPage() {
           </div>
         </section>
 
-        <div className="container py-12">
+          <div className="container py-12">
+            {lastSavedAt && hasStartedDraft && (
+              <div className="mx-auto mb-5 flex max-w-2xl items-center justify-end gap-1.5 text-xs text-gray-400">
+                <CheckCircle className="h-3.5 w-3.5 text-teal-600" /> Saved on this device
+              </div>
+            )}
           {step === 1 && (
             <div className="max-w-2xl mx-auto">
               <div className="flex items-center gap-2 mb-6">
@@ -291,7 +309,7 @@ export default function IEPPrepWizardPage() {
                   <button onClick={() => window.print()} className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-gray-200 text-sm font-medium text-gray-600 hover:bg-gray-50 transition-colors print:hidden">
                     <Printer className="h-4 w-4" /> Print
                   </button>
-                  <button onClick={() => { setStep(1); setAnswers({}); setConditionSearch(""); setCheckedItems(new Set()); }} className="flex items-center gap-2 px-3 py-2.5 rounded-xl text-sm text-gray-400 hover:text-gray-600 transition-colors hover:bg-gray-100 print:hidden">
+                  <button onClick={() => { clearStoredDraft(); setStep(1); setAnswers({}); setConditionSearch(""); setCheckedItems(new Set()); }} className="flex items-center gap-2 px-3 py-2.5 rounded-xl text-sm text-gray-400 hover:text-gray-600 transition-colors hover:bg-gray-100 print:hidden">
                     <RotateCcw className="h-4 w-4" /> Redo
                   </button>
                 </div>

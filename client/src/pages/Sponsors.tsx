@@ -15,6 +15,7 @@ import {
   Zap, BookOpen, Baby, HandHeart, UserCheck
 } from "lucide-react";
 import SEO from "@/components/SEO";
+import HoneypotField from "@/components/forms/HoneypotField";
 
 const TIERS = [
   {
@@ -237,6 +238,7 @@ export default function Sponsors() {
   const [form, setForm] = useState<FormData>({ name: "", email: "", organization: "", phone: "", sponsorType: "", budget: "", message: "" });
   const [submitted, setSubmitted] = useState(false);
   const [selectedTier, setSelectedTier] = useState<string | null>(null);
+  const [websiteConfirm, setWebsiteConfirm] = useState("");
 
   const submitMutation = trpc.directory.submitOrgSuggestion.useMutation({
     onSuccess: () => { setSubmitted(true); },
@@ -263,6 +265,7 @@ export default function Sponsors() {
       submitterEmail: form.email,
       submitterRelationship: "sponsor",
       additionalNotes: `Sponsor inquiry — Type: ${form.sponsorType} — Budget: ${form.budget}`,
+      websiteConfirm,
     });
   };
 
@@ -401,7 +404,8 @@ export default function Sponsors() {
             {submitted ? (
               <SuccessConfirmation sponsorType={form.sponsorType} name={form.name} />
             ) : (
-              <form onSubmit={handleSubmit} className="rounded-2xl border border-gray-100 bg-white shadow-sm p-8 space-y-5">
+              <form onSubmit={handleSubmit} className="relative space-y-5 rounded-3xl border border-gray-100 bg-white p-8 shadow-sm">
+                <HoneypotField value={websiteConfirm} onChange={setWebsiteConfirm} />
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-semibold text-gray-700 mb-1.5">Your Name <span className="text-red-500">*</span></label>
