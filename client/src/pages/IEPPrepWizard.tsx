@@ -12,7 +12,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import { conditions } from "@/data/conditions";
-import { ChevronRight, Printer, CheckCircle, HelpCircle, Scale, Wrench, ArrowRight, RotateCcw } from "lucide-react";
+import { ChevronLeft, ChevronRight, Printer, CheckCircle, HelpCircle, Scale, Wrench, ArrowRight, RotateCcw } from "lucide-react";
 import { useLocalDraft } from "@/hooks/useLocalDraft";
 
 const US_STATES = [
@@ -166,6 +166,12 @@ export default function IEPPrepWizardPage() {
     });
   };
 
+  const continueFromCondition = () => {
+    const conditionName = answers.conditionName || conditionSearch.trim() || "my child's disability";
+    setAnswers((current) => ({ ...current, condition: current.condition || "other", conditionName }));
+    setStep(2);
+  };
+
   const totalItems = sections.reduce((sum, s) => sum + s.items.length, 0);
   const checkedCount = checkedItems.size;
 
@@ -240,16 +246,21 @@ export default function IEPPrepWizardPage() {
               {filteredConditions.length > 0 && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4">
                   {filteredConditions.map(c => (
-                    <button key={c.slug} onClick={() => { setAnswers(a => ({ ...a, condition: c.slug, conditionName: c.name })); setConditionSearch(c.name); setStep(2); }}
+                    <button key={c.slug} onClick={() => { setAnswers(a => ({ ...a, condition: c.slug, conditionName: c.name })); setConditionSearch(c.name); }}
                       className="flex items-center gap-3 p-3 rounded-xl border-2 bg-white hover:border-teal-400 hover:shadow-sm transition-all text-left"
-                      style={{ borderColor: "oklch(0.90 0.01 240)" }}
+                      style={{ borderColor: answers.condition === c.slug ? "oklch(0.48 0.12 192)" : "oklch(0.90 0.01 240)" }}
                     >
                       <span className="text-sm font-medium text-gray-800">{c.name}</span>
                     </button>
                   ))}
                 </div>
               )}
-              <button onClick={() => { setAnswers(a => ({ ...a, condition: "other", conditionName: conditionSearch || "my child's disability" })); setStep(2); }} className="text-sm text-gray-400 hover:text-gray-600 transition-colors underline">Skip / Use general checklist</button>
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+                <button onClick={() => { setAnswers(a => ({ ...a, condition: "other", conditionName: conditionSearch || "my child's disability" })); continueFromCondition(); }} className="text-sm text-gray-400 hover:text-gray-600 transition-colors underline">Skip / Use general checklist</button>
+                <button onClick={continueFromCondition} className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 active:scale-[0.97]" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
+                  Next <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
             </div>
           )}
 
@@ -262,11 +273,15 @@ export default function IEPPrepWizardPage() {
               <h2 className="text-2xl font-bold text-gray-900 mb-6" style={{ fontFamily: "'Playfair Display', serif" }}>What age group is your child in?</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {AGE_GROUPS.map(a => (
-                  <button key={a.value} onClick={() => { setAnswers(prev => ({ ...prev, ageGroup: a.value })); setStep(3); }}
+                  <button key={a.value} onClick={() => { setAnswers(prev => ({ ...prev, ageGroup: a.value })); }}
                     className="p-4 rounded-2xl border-2 bg-white text-sm font-semibold text-gray-700 hover:border-teal-400 hover:shadow-sm transition-all text-left active:scale-[0.97]"
-                    style={{ borderColor: "oklch(0.90 0.01 240)" }}
+                    style={{ borderColor: answers.ageGroup === a.value ? "oklch(0.48 0.12 192)" : "oklch(0.90 0.01 240)" }}
                   >{a.label}</button>
                 ))}
+              </div>
+              <div className="mt-6 flex items-center justify-between gap-3">
+                <button onClick={() => setStep(1)} className="inline-flex items-center gap-2 rounded-xl border border-gray-200 px-5 py-3 text-sm font-semibold text-gray-600 transition-colors hover:bg-gray-50"><ChevronLeft className="h-4 w-4" /> Back</button>
+                <button onClick={() => setStep(3)} disabled={!answers.ageGroup} className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white transition-all disabled:cursor-not-allowed disabled:opacity-50 hover:-translate-y-0.5 active:scale-[0.97]" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>Next <ChevronRight className="h-4 w-4" /></button>
               </div>
             </div>
           )}
@@ -284,14 +299,17 @@ export default function IEPPrepWizardPage() {
                 <option value="">Select your state...</option>
                 {US_STATES.map(s => <option key={s} value={s}>{s}</option>)}
               </select>
-              <button
-                onClick={() => setStep(4)}
-                disabled={!answers.state}
-                className="px-6 py-3 rounded-xl text-white font-semibold text-sm disabled:opacity-50 disabled:cursor-not-allowed transition-all hover:-translate-y-0.5"
-                style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
-              >
-                Generate My Checklist <ArrowRight className="h-4 w-4 inline ml-1" />
-              </button>
+              <div className="flex items-center justify-between gap-3">
+                <button onClick={() => setStep(2)} className="inline-flex items-center gap-2 rounded-xl border border-gray-200 px-5 py-3 text-sm font-semibold text-gray-600 transition-colors hover:bg-gray-50"><ChevronLeft className="h-4 w-4" /> Back</button>
+                <button
+                  onClick={() => setStep(4)}
+                  disabled={!answers.state}
+                  className="rounded-xl px-6 py-3 text-sm font-semibold text-white transition-all disabled:cursor-not-allowed disabled:opacity-50 hover:-translate-y-0.5 active:scale-[0.97]"
+                  style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
+                >
+                  Generate My Checklist <ArrowRight className="ml-1 inline h-4 w-4" />
+                </button>
+              </div>
             </div>
           )}
 

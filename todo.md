@@ -1,5 +1,15 @@
 # AbilityHub TODO
 
+## Current request: Complete Public Form-Flow Verification
+- [x] Verify every public form route loads without a dead end — all 20 public form routes returned HTTP 200 locally; browser checks covered Contact, IEP Prep Wizard, Toolkit, and listing application
+- [x] Repair missing explicit step navigation in the IEP Prep Wizard and Toolkit; existing multi-step navigation was confirmed in listing claim, Letter of Intent, Future Care Assessment, and Future Care Plan flows
+- [x] Run browser completion-path tests for Contact, IEP Prep Wizard, Toolkit, and listing application — TypeScript clean and 32 unit tests passed
+
+## Current request: Explicit Multi-Step Navigation
+- [x] Inventory multi-step form flows and identify missing explicit Next/Back controls
+- [x] Add accessible Back and Next actions with required-field validation to the IEP Prep Wizard and Toolkit; confirm existing navigation on other multi-step flows
+- [x] Test the updated IEP and Toolkit navigation through all steps with browser automation
+
 ## Current request: Form Experience, Spam Protection & Auto-Save
 - [x] Audit public forms, server-side submission procedures, IEP Prep Wizard, and Future Care Plan state flows
 - [x] Create shared accessible form feedback and honeypot protection patterns

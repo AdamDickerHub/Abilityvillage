@@ -8,7 +8,7 @@ import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import { conditions } from "@/data/conditions";
 import {
-  ChevronRight, ArrowRight, RotateCcw, CheckCircle,
+  ChevronLeft, ChevronRight, ArrowRight, RotateCcw, CheckCircle,
   DollarSign, GraduationCap, Home as HomeIcon, Heart,
   Users, Medal, Baby, HandHeart, UserCheck, Cpu, Scale,
   BookOpen, LifeBuoy, ClipboardList, Wrench
@@ -253,7 +253,7 @@ export default function ToolkitPage() {
             <QuizStep step={1} total={5} title="Who are you?">
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 {ROLES.map(r => (
-                  <button key={r.value} onClick={() => { set("role", r.value); setStep(2); }}
+                  <button key={r.value} onClick={() => set("role", r.value)}
                     className="flex flex-col items-center gap-2 p-4 rounded-2xl border-2 bg-white hover:border-teal-400 hover:shadow-md transition-all duration-150 active:scale-[0.97]"
                     style={{ borderColor: answers.role === r.value ? "oklch(0.48 0.12 192)" : "oklch(0.90 0.01 240)" }}
                   >
@@ -261,6 +261,9 @@ export default function ToolkitPage() {
                     <span className="text-xs font-semibold text-gray-700 text-center leading-tight">{r.label}</span>
                   </button>
                 ))}
+              </div>
+              <div className="mt-6 flex justify-end">
+                <button onClick={() => setStep(2)} disabled={!answers.role} className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white transition-all disabled:cursor-not-allowed disabled:opacity-50 hover:-translate-y-0.5 active:scale-[0.97]" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>Next <ChevronRight className="h-4 w-4" /></button>
               </div>
             </QuizStep>
           )}
@@ -274,7 +277,7 @@ export default function ToolkitPage() {
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4">
                 {filteredConditions.map(c => (
-                  <button key={c.slug} onClick={() => { set("condition", c.slug); setStep(3); }}
+                  <button key={c.slug} onClick={() => set("condition", c.slug)}
                     className="flex items-center gap-3 p-3 rounded-xl border-2 bg-white hover:border-teal-400 hover:shadow-sm transition-all text-left"
                     style={{ borderColor: answers.condition === c.slug ? "oklch(0.48 0.12 192)" : "oklch(0.90 0.01 240)" }}
                   >
@@ -285,16 +288,26 @@ export default function ToolkitPage() {
                   </button>
                 ))}
               </div>
-              <button onClick={() => { set("condition", ""); setStep(3); }} className="text-sm text-gray-400 hover:text-gray-600 transition-colors underline">Skip — not sure yet</button>
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+                <button onClick={() => set("condition", "")} className="text-sm text-gray-400 transition-colors hover:text-gray-600 underline">Skip — not sure yet</button>
+                <div className="flex items-center gap-3">
+                  <button onClick={() => setStep(1)} className="inline-flex items-center gap-2 rounded-xl border border-gray-200 px-5 py-3 text-sm font-semibold text-gray-600 transition-colors hover:bg-gray-50"><ChevronLeft className="h-4 w-4" /> Back</button>
+                  <button onClick={() => setStep(3)} className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 active:scale-[0.97]" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>Next <ChevronRight className="h-4 w-4" /></button>
+                </div>
+              </div>
             </QuizStep>
           )}
 
           {/* Step 3: Age group */}
           {step === 3 && (
             <QuizStep step={3} total={5} title="What age group are you supporting?">
+              <div className="mb-5 flex items-center justify-between gap-3">
+                <button onClick={() => setStep(2)} className="inline-flex items-center gap-2 rounded-xl border border-gray-200 px-5 py-3 text-sm font-semibold text-gray-600 transition-colors hover:bg-gray-50"><ChevronLeft className="h-4 w-4" /> Back</button>
+                <button onClick={() => setStep(4)} disabled={!answers.ageGroup} className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white transition-all disabled:cursor-not-allowed disabled:opacity-50 hover:-translate-y-0.5 active:scale-[0.97]" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>Next <ChevronRight className="h-4 w-4" /></button>
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {AGE_GROUPS.map(a => (
-                  <button key={a.value} onClick={() => { set("ageGroup", a.value); setStep(4); }}
+                  <button key={a.value} onClick={() => set("ageGroup", a.value)}
                     className="flex items-center gap-3 p-4 rounded-2xl border-2 bg-white hover:border-teal-400 hover:shadow-sm transition-all text-left"
                     style={{ borderColor: answers.ageGroup === a.value ? "oklch(0.48 0.12 192)" : "oklch(0.90 0.01 240)" }}
                   >
@@ -309,9 +322,13 @@ export default function ToolkitPage() {
           {/* Step 4: Country */}
           {step === 4 && (
             <QuizStep step={4} total={5} title="Where are you located?">
+              <div className="mb-5 flex items-center justify-between gap-3">
+                <button onClick={() => setStep(3)} className="inline-flex items-center gap-2 rounded-xl border border-gray-200 px-5 py-3 text-sm font-semibold text-gray-600 transition-colors hover:bg-gray-50"><ChevronLeft className="h-4 w-4" /> Back</button>
+                <button onClick={() => setStep(5)} disabled={!answers.country} className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white transition-all disabled:cursor-not-allowed disabled:opacity-50 hover:-translate-y-0.5 active:scale-[0.97]" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>Next <ChevronRight className="h-4 w-4" /></button>
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 {COUNTRIES.map(c => (
-                  <button key={c.value} onClick={() => { set("country", c.value); setStep(5); }}
+                  <button key={c.value} onClick={() => set("country", c.value)}
                     className="flex items-center gap-3 p-4 rounded-2xl border-2 bg-white hover:border-teal-400 hover:shadow-sm transition-all text-left"
                     style={{ borderColor: answers.country === c.value ? "oklch(0.48 0.12 192)" : "oklch(0.90 0.01 240)" }}
                   >
@@ -325,11 +342,15 @@ export default function ToolkitPage() {
           {/* Step 5: Top need */}
           {step === 5 && (
             <QuizStep step={5} total={5} title="What do you need most right now?">
+              <div className="mb-5 flex items-center justify-between gap-3">
+                <button onClick={() => setStep(4)} className="inline-flex items-center gap-2 rounded-xl border border-gray-200 px-5 py-3 text-sm font-semibold text-gray-600 transition-colors hover:bg-gray-50"><ChevronLeft className="h-4 w-4" /> Back</button>
+                <button onClick={() => finish(answers)} disabled={!answers.topNeed} className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white transition-all disabled:cursor-not-allowed disabled:opacity-50 hover:-translate-y-0.5 active:scale-[0.97]" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>View My Toolkit <ArrowRight className="h-4 w-4" /></button>
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {TOP_NEEDS.map(n => (
-                  <button key={n.value} onClick={() => finish({ ...answers, topNeed: n.value })}
+                  <button key={n.value} onClick={() => set("topNeed", n.value)}
                     className="flex items-center gap-3 p-4 rounded-2xl border-2 bg-white hover:border-teal-400 hover:shadow-sm transition-all text-left"
-                    style={{ borderColor: "oklch(0.90 0.01 240)" }}
+                    style={{ borderColor: answers.topNeed === n.value ? "oklch(0.48 0.12 192)" : "oklch(0.90 0.01 240)" }}
                   >
                     <span className="text-lg">{n.label.split(" ")[0]}</span>
                     <span className="text-sm font-medium text-gray-800">{n.label.slice(n.label.indexOf(" ") + 1)}</span>
