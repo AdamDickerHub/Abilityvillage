@@ -50,6 +50,7 @@ import { conditionNewsRouter } from "./routers/conditionNews";
 import { storagePut } from "./storage";
 import { invokeLLM } from "./_core/llm";
 import { isHoneypotTriggered } from "./_core/antiSpam";
+import { confirmationEmailShell, escapeEmailHtml, sendEmail } from "./_core/email";
 
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
   if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN", message: "Admin only" });
@@ -180,32 +181,14 @@ export const appRouter = router({
           title: "New Practice Submission",
           content: `${input.firstName} ${input.lastName} (${input.email}) submitted a ${input.practiceType} listing from ${input.city ?? "unknown"}, ${input.country.toUpperCase()}.`,
         });
-        // Send confirmation email to submitter via LLM-generated content
-        try {
-          const emailHtml = `
-            <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
-              <h2 style="color: #0d7377;">Thank you for your submission, ${input.firstName}!</h2>
-              <p>We have received your listing submission for <strong>${input.organization ?? `${input.firstName} ${input.lastName}`}</strong> and it is now under review.</p>
-              <p>Our team will review your submission and notify you within 3–5 business days. Once approved, your listing will appear in the Ability Village.</p>
-              <h3>Submission Details</h3>
-              <ul>
-                <li><strong>Type:</strong> ${input.practiceType.replace(/_/g, " ")}</li>
-                <li><strong>Location:</strong> ${[input.city, input.state, input.country.toUpperCase()].filter(Boolean).join(", ")}</li>
-                <li><strong>Email:</strong> ${input.email}</li>
-              </ul>
-              <p>If you have questions, please contact us at <a href="mailto:support@abilityvillage.com">support@abilityvillage.com</a>.</p>
-              <p style="color: #666; font-size: 12px;">Ability Village — Your Trusted Source for Disability & Special Needs Support</p>
-            </div>
-          `;
-          // Store email content for owner notification (actual SMTP would go here)
-          await notifyOwner({
-            title: `Confirmation Email Sent to ${input.email}`,
-            content: `Submission confirmation sent to ${input.firstName} ${input.lastName} at ${input.email}. Practice type: ${input.practiceType}, Location: ${input.city ?? ""}, ${input.country.toUpperCase()}.`,
-          });
-          console.log(`[Email] Confirmation email prepared for ${input.email}:\n${emailHtml}`);
-        } catch (emailErr) {
-          console.warn("[Email] Failed to send confirmation:", emailErr);
-        }
+        const listingName = escapeEmailHtml(input.organization ?? `${input.firstName} ${input.lastName}`);
+        const location = escapeEmailHtml([input.city, input.state, input.country.toUpperCase()].filter(Boolean).join(", "));
+        void sendEmail({
+          to: input.email,
+          subject: "We received your Ability Village listing submission",
+          text: `Thank you, ${input.firstName}. We received your listing submission for ${input.organization ?? `${input.firstName} ${input.lastName}`} and it is under review. We will follow up within 3–5 business days.`,
+          html: confirmationEmailShell("Your listing is under review", `<p>Thank you, ${escapeEmailHtml(input.firstName)}. We received your listing submission for <strong>${listingName}</strong>.</p><p>Our team will review it within 3–5 business days. Once approved, your listing will appear in Ability Village.</p><p><strong>Location:</strong> ${location}</p>`),
+        });
         return { success: true };
       }),
 
@@ -546,6 +529,12 @@ export const appRouter = router({
           `\nMessage:\n${input.message}`,
         ].filter(Boolean).join("\n");
         await notifyOwner({ title: `Ability Village Contact: ${label} from ${input.name}`, content });
+        void sendEmail({
+          to: input.email,
+          subject: "We received your message — Ability Village",
+          text: `Thank you, ${input.name}. We received your ${label.toLowerCase()} message and will respond within one to two business days.`,
+          html: confirmationEmailShell("Your message is on its way", `<p>Thank you, ${escapeEmailHtml(input.name)}. We received your <strong>${escapeEmailHtml(label.toLowerCase())}</strong> message.</p><p>Our team will respond within one to two business days.</p>`),
+        });
         return { success: true };
       }),
   }),

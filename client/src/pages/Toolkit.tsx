@@ -1,11 +1,12 @@
 /* My Disability Toolkit — 5-question onboarding quiz + personalized resource dashboard
  * Stores answers in localStorage so returning users skip the quiz
  */
-import { useState, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
+import { useLocalDraft } from "@/hooks/useLocalDraft";
 import { conditions } from "@/data/conditions";
 import {
   ChevronLeft, ChevronRight, ArrowRight, RotateCcw, CheckCircle,
@@ -15,6 +16,7 @@ import {
 } from "lucide-react";
 
 const STORAGE_KEY = "abilityhub_toolkit";
+const DRAFT_KEY = "abilityhub_toolkit_draft";
 
 interface ToolkitAnswers {
   role: string;
@@ -23,6 +25,15 @@ interface ToolkitAnswers {
   country: string;
   topNeed: string;
 }
+
+type ToolkitDraft = { answers: Partial<ToolkitAnswers>; step: number };
+const EMPTY_DRAFT: ToolkitDraft = { answers: {}, step: 1 };
+
+const isToolkitDraft = (value: unknown): value is ToolkitDraft => {
+  if (!value || typeof value !== "object") return false;
+  const draft = value as Partial<ToolkitDraft>;
+  return typeof draft.step === "number" && draft.step >= 1 && draft.step <= 5 && typeof draft.answers === "object" && draft.answers !== null;
+};
 
 // ── Quiz questions ────────────────────────────────────────────────────────────
 
@@ -195,8 +206,13 @@ export default function ToolkitPage() {
     try { return JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "null") as ToolkitAnswers | null; } catch { return null; }
   }, []);
 
-  const [step, setStep] = useState<number>(saved ? 6 : 1);
-  const [answers, setAnswers] = useState<Partial<ToolkitAnswers>>(saved ?? {});
+  const { value: storedDraft, setValue: setStoredDraft, clear: clearStoredDraft, lastSavedAt } = useLocalDraft<ToolkitDraft>({
+    key: DRAFT_KEY,
+    initialValue: EMPTY_DRAFT,
+    isValid: isToolkitDraft,
+  });
+  const [step, setStep] = useState<number>(saved ? 6 : storedDraft.step);
+  const [answers, setAnswers] = useState<Partial<ToolkitAnswers>>(saved ?? storedDraft.answers);
   const [conditionQuery, setConditionQuery] = useState("");
 
   const filteredConditions = useMemo(() =>
@@ -207,15 +223,21 @@ export default function ToolkitPage() {
 
   const set = (key: keyof ToolkitAnswers, value: string) => setAnswers(a => ({ ...a, [key]: value }));
 
+  useEffect(() => {
+    if (step < 6 && Object.keys(answers).length > 0) setStoredDraft({ answers, step });
+  }, [answers, setStoredDraft, step]);
+
   const finish = (final: Partial<ToolkitAnswers>) => {
     const complete = { role: "parent", condition: "", ageGroup: "3-12", country: "usa", topNeed: "funding", ...final } as ToolkitAnswers;
     localStorage.setItem(STORAGE_KEY, JSON.stringify(complete));
+    clearStoredDraft();
     setAnswers(complete);
     setStep(6);
   };
 
   const reset = () => {
     localStorage.removeItem(STORAGE_KEY);
+    clearStoredDraft();
     setAnswers({});
     setStep(1);
   };
@@ -248,6 +270,12 @@ export default function ToolkitPage() {
         </section>
 
         <div className="container py-12">
+          {step < 6 && Object.keys(answers).length > 0 && (
+            <div className="mx-auto mb-5 flex max-w-2xl items-center justify-between gap-3 rounded-xl border border-teal-100 bg-teal-50 px-4 py-3 text-sm text-teal-800">
+              <span>{lastSavedAt ? "Saved on this device" : "Saving your progress…"}</span>
+              <button type="button" onClick={() => { clearStoredDraft(); setAnswers({}); setStep(1); }} className="font-semibold text-teal-800 underline underline-offset-2 hover:text-teal-950">Clear draft</button>
+            </div>
+          )}
           {/* Step 1: Role */}
           {step === 1 && (
             <QuizStep step={1} total={5} title="Who are you?">

@@ -1,5 +1,16 @@
 # AbilityHub TODO
 
+## Current request: Weekly Storytime with Santa Papa John
+- [x] Create the free weekly Wednesday Storytime with Santa Papa John calendar series with BeeKonnected joining information — 21 occurrences from August 12 through December 30, 2026
+- [x] Verify the new recurring event appears correctly in the calendar — browser smoke check confirms the series renders in /events and every occurrence uses the BeeKonnected link
+
+## Current request: Field Validation, Toolkit Recovery & Confirmations
+- [x] Audit validation behavior, Toolkit persistence, and available email-delivery capability
+- [x] Add reusable field-level required-field feedback to public form flows — native required inputs receive accessible inline messages after a submit attempt; Contact and Event submission add tailored messages
+- [x] Add browser draft recovery and clear-draft controls to My Disability Toolkit
+- [x] Send confirmation emails for contact, listing, event submissions, and event RSVPs — Resend route contracts verified for expected recipients and subjects
+- [x] Test validation, draft restoration, email credentials, and calendar rendering — TypeScript clean; 37 unit tests and browser smoke checks passed for Contact, Event Submission, RSVP, IEP, Toolkit, listing advancement, and Storytime calendar rendering
+
 ## Current request: Complete Public Form-Flow Verification
 - [x] Verify every public form route loads without a dead end — all 20 public form routes returned HTTP 200 locally; browser checks covered Contact, IEP Prep Wizard, Toolkit, and listing application
 - [x] Repair missing explicit step navigation in the IEP Prep Wizard and Toolkit; existing multi-step navigation was confirmed in listing claim, Letter of Intent, Future Care Assessment, and Future Care Plan flows

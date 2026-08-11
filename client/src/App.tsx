@@ -172,6 +172,7 @@ import FlyerPage from "./pages/Flyer";
 import GeoDetectionToast from "./components/GeoDetectionToast";
 import FloatingAskAI from "./components/FloatingAskAI";
 import GlobalBackToTop from "./components/GlobalBackToTop";
+import NativeFormFieldFeedback from "./components/NativeFormFieldFeedback";
 import BenefitsCalculatorPage from "./pages/BenefitsCalculator";
 import IEPPrepWizardPage from "./pages/IEPPrepWizard";
 import TransitionTimelinePage from "./pages/TransitionTimeline";
@@ -424,6 +425,7 @@ function App() {
               <Toaster />
               <Router />
               <ScrollToTop />
+              <NativeFormFieldFeedback />
               <GeoDetectionToast />
               <FloatingAskAI />
               <GlobalBackToTop />

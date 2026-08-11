@@ -75,6 +75,72 @@ await check("Contact form validates and completes without saving test data", asy
   await page.getByRole("main").getByText(/Your message is on its way/i).waitFor();
 });
 
+await check("Contact form shows field-level required messages after an attempted submission", async () => {
+  await page.goto(`${baseUrl}/contact`, { waitUntil: "networkidle" });
+  await page.getByRole("main").getByRole("button", { name: /Send Message/i }).click();
+  await page.getByText("Please enter your name.").waitFor();
+  await page.getByText("Please enter your email address.").waitFor();
+  await page.getByText("Please tell us how we can help.").waitFor();
+});
+
+await check("Toolkit saves incomplete progress and restores it on reload", async () => {
+  await page.goto(`${baseUrl}/toolkit`, { waitUntil: "networkidle" });
+  await page.evaluate(() => {
+    localStorage.removeItem("abilityhub_toolkit");
+    localStorage.removeItem("abilityhub_toolkit_draft");
+  });
+  await page.reload({ waitUntil: "networkidle" });
+  await page.getByRole("button", { name: /Parent \/ Guardian/i }).click();
+  await page.waitForTimeout(500);
+  await page.reload({ waitUntil: "networkidle" });
+  await page.getByText("Saved on this device").waitFor();
+  await page.getByRole("button", { name: "Next" }).waitFor();
+});
+
+await check("Event submission shows inline required messages and reaches confirmation safely", async () => {
+  await page.goto(`${baseUrl}/events/submit`, { waitUntil: "networkidle" });
+  const eventForm = page.getByRole("main").locator("form");
+  await eventForm.getByRole("button", { name: /Submit Event/i }).click();
+  await page.getByText("Please enter an event title.").waitFor();
+  await page.getByText("Please enter an email for your confirmation.").waitFor();
+  await page.getByText("Please provide an event description.").waitFor();
+  await page.getByText("Please choose a start date.").waitFor();
+
+  await eventForm.getByPlaceholder(/Annual Autism Family Conference/i).fill("Form Flow Community Event");
+  await eventForm.getByPlaceholder("you@example.com").fill("form-check@example.invalid");
+  await eventForm.getByPlaceholder(/Describe the event/i).fill("This is a safe automated validation of the event submission flow.");
+  await eventForm.locator('input[type="date"]').first().fill("2026-12-31");
+  await eventForm.locator('[name="websiteConfirm"]').evaluate((input) => {
+    const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set;
+    setValue?.call(input, "automated-check");
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  await eventForm.getByRole("button", { name: /Submit Event/i }).click();
+  await page.getByRole("heading", { name: /Event Submitted/i }).waitFor();
+});
+
+await check("Event RSVP reaches confirmation safely", async () => {
+  await page.goto(`${baseUrl}/events/4`, { waitUntil: "networkidle" });
+  const rsvpForm = page.getByRole("main").locator("form").first();
+  await rsvpForm.getByPlaceholder("Your name").fill("Form Flow Check");
+  await rsvpForm.getByPlaceholder("you@example.com").fill("form-check@example.invalid");
+  await rsvpForm.locator('[name="websiteConfirm"]').evaluate((input) => {
+    const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set;
+    setValue?.call(input, "automated-check");
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  await rsvpForm.getByRole("button", { name: /Confirm RSVP/i }).click();
+  await page.getByText(/Your RSVP is noted/i).waitFor();
+});
+
+await check("Native required fields receive visible inline feedback after RSVP submission", async () => {
+  await page.goto(`${baseUrl}/events/4`, { waitUntil: "networkidle" });
+  const rsvpForm = page.getByRole("main").locator("form").first();
+  await rsvpForm.getByRole("button", { name: /Confirm RSVP/i }).click();
+  await page.getByText("Please complete Full Name.").waitFor();
+  await page.getByText("Please complete Email Address.").waitFor();
+});
+
 await browser.close();
 
 if (failures.length) {

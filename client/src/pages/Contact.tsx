@@ -22,6 +22,7 @@ export default function ContactPage() {
   const [type, setType] = useState("general");
   const [form, setForm] = useState({ name: "", email: "", phone: "", organization: "", message: "" });
   const [websiteConfirm, setWebsiteConfirm] = useState("");
+  const [errors, setErrors] = useState<Record<string, string>>({});
 
   const submitMutation = trpc.contact.submit.useMutation({
     onSuccess: () => setSubmitted(true),
@@ -29,6 +30,16 @@ export default function ContactPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const nextErrors: Record<string, string> = {};
+    if (!form.name.trim()) nextErrors.name = "Please enter your name.";
+    if (!form.email.trim()) nextErrors.email = "Please enter your email address.";
+    else if (!/^\S+@\S+\.\S+$/.test(form.email)) nextErrors.email = "Enter a valid email address.";
+    if (!form.message.trim()) nextErrors.message = "Please tell us how we can help.";
+    if (Object.keys(nextErrors).length) {
+      setErrors(nextErrors);
+      return;
+    }
+    setErrors({});
     submitMutation.mutate({
       type: type as "general" | "join" | "partner" | "donate" | "media",
       name: form.name,
@@ -98,7 +109,7 @@ export default function ContactPage() {
                   action={<button onClick={() => setSubmitted(false)} className="rounded-xl bg-teal-700 px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 active:scale-[0.97]">Send another message</button>}
                 />
               ) : (
-                <form onSubmit={handleSubmit} className="relative space-y-6 rounded-3xl border border-slate-100 bg-white p-5 shadow-sm sm:p-7">
+                <form noValidate onSubmit={handleSubmit} className="relative space-y-6 rounded-3xl border border-slate-100 bg-white p-5 shadow-sm sm:p-7">
                   <HoneypotField value={websiteConfirm} onChange={setWebsiteConfirm} />
                   {/* Contact type */}
                   <div>
@@ -123,13 +134,15 @@ export default function ContactPage() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-sm font-semibold text-gray-700 mb-2">Full Name *</label>
-                      <input required type="text" value={form.name} onChange={e => setForm({...form, name: e.target.value})}
-                        className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2" placeholder="Your full name" />
+                      <input required aria-invalid={!!errors.name} aria-describedby={errors.name ? "contact-name-error" : undefined} type="text" value={form.name} onChange={e => { setForm({...form, name: e.target.value}); if (errors.name) setErrors(current => ({ ...current, name: "" })); }}
+                        className={`w-full px-4 py-3 rounded-xl border text-sm focus:outline-none focus:ring-2 ${errors.name ? "border-red-400 focus:ring-red-200" : "border-gray-200"}`} placeholder="Your full name" />
+                      {errors.name && <p id="contact-name-error" className="mt-1.5 text-xs font-medium text-red-600" role="alert">{errors.name}</p>}
                     </div>
                     <div>
                       <label className="block text-sm font-semibold text-gray-700 mb-2">Email Address *</label>
-                      <input required type="email" value={form.email} onChange={e => setForm({...form, email: e.target.value})}
-                        className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2" placeholder="your@email.com" />
+                      <input required aria-invalid={!!errors.email} aria-describedby={errors.email ? "contact-email-error" : undefined} type="email" value={form.email} onChange={e => { setForm({...form, email: e.target.value}); if (errors.email) setErrors(current => ({ ...current, email: "" })); }}
+                        className={`w-full px-4 py-3 rounded-xl border text-sm focus:outline-none focus:ring-2 ${errors.email ? "border-red-400 focus:ring-red-200" : "border-gray-200"}`} placeholder="your@email.com" />
+                      {errors.email && <p id="contact-email-error" className="mt-1.5 text-xs font-medium text-red-600" role="alert">{errors.email}</p>}
                     </div>
                     <div>
                       <label className="block text-sm font-semibold text-gray-700 mb-2">Phone Number</label>
@@ -145,9 +158,10 @@ export default function ContactPage() {
 
                   <div>
                     <label className="block text-sm font-semibold text-gray-700 mb-2">Message *</label>
-                    <textarea required value={form.message} onChange={e => setForm({...form, message: e.target.value})}
-                      rows={5} className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 resize-none"
+                    <textarea required aria-invalid={!!errors.message} aria-describedby={errors.message ? "contact-message-error" : undefined} value={form.message} onChange={e => { setForm({...form, message: e.target.value}); if (errors.message) setErrors(current => ({ ...current, message: "" })); }}
+                      rows={5} className={`w-full px-4 py-3 rounded-xl border text-sm focus:outline-none focus:ring-2 resize-none ${errors.message ? "border-red-400 focus:ring-red-200" : "border-gray-200"}`}
                       placeholder="Tell us how we can help..." />
+                    {errors.message && <p id="contact-message-error" className="mt-1.5 text-xs font-medium text-red-600" role="alert">{errors.message}</p>}
                   </div>
 
                   <button type="submit" className="flex items-center gap-2 px-8 py-4 rounded-xl text-white font-semibold text-sm transition-all hover:-translate-y-0.5 shadow-md" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>

@@ -30,6 +30,7 @@ export default function EventSubmit() {
   const [form, setForm] = useState({
     title: "",
     organizer: "",
+    submitterEmail: "",
     description: "",
     dateStart: "",
     dateEnd: "",
@@ -49,6 +50,7 @@ export default function EventSubmit() {
   });
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
+  const [errors, setErrors] = useState<Record<string, string>>({});
   const [websiteConfirm, setWebsiteConfirm] = useState("");
 
   const submitMutation = trpc.events.submit.useMutation({
@@ -56,8 +58,10 @@ export default function EventSubmit() {
     onError: (err) => setError(err.message || "Something went wrong. Please try again."),
   });
 
-  const update = (field: string, value: string | boolean) =>
+  const update = (field: string, value: string | boolean) => {
     setForm(prev => ({ ...prev, [field]: value }));
+    if (errors[field]) setErrors(current => ({ ...current, [field]: "" }));
+  };
 
   if (submitted) {
     return (
@@ -83,7 +87,7 @@ export default function EventSubmit() {
                   <Calendar className="h-4 w-4" /> View Events Calendar
                 </Link>
                 <button
-                  onClick={() => { setSubmitted(false); setForm({ title: "", organizer: "", description: "", dateStart: "", dateEnd: "", timeDisplay: "", location: "", city: "", state: "", country: "", isVirtual: false, isHybrid: false, eventType: "conference", isFree: true, priceDisplay: "", website: "", registrationUrl: "", tags: "" }); }}
+                  onClick={() => { setSubmitted(false); setForm({ title: "", organizer: "", submitterEmail: "", description: "", dateStart: "", dateEnd: "", timeDisplay: "", location: "", city: "", state: "", country: "", isVirtual: false, isHybrid: false, eventType: "conference", isFree: true, priceDisplay: "", website: "", registrationUrl: "", tags: "" }); }}
                   className="flex items-center justify-center gap-2 border border-gray-200 text-gray-700 font-semibold px-6 py-3 rounded-xl hover:border-gray-300 transition-colors"
                 >
                   Submit Another Event
@@ -142,12 +146,23 @@ export default function EventSubmit() {
 
             {/* Form */}
             <form
+              noValidate
               onSubmit={e => {
                 e.preventDefault();
                 setError("");
+                const nextErrors: Record<string, string> = {};
+                if (!form.title.trim()) nextErrors.title = "Please enter an event title.";
+                if (!form.submitterEmail.trim()) nextErrors.submitterEmail = "Please enter an email for your confirmation.";
+                else if (!/^\S+@\S+\.\S+$/.test(form.submitterEmail)) nextErrors.submitterEmail = "Enter a valid email address.";
+                if (!form.description.trim()) nextErrors.description = "Please provide an event description.";
+                else if (form.description.trim().length < 20) nextErrors.description = "Please enter at least 20 characters about the event.";
+                if (!form.dateStart) nextErrors.dateStart = "Please choose a start date.";
+                if (Object.keys(nextErrors).length) { setErrors(nextErrors); return; }
+                setErrors({});
                 submitMutation.mutate({
                   title: form.title,
                   organizer: form.organizer || "Community Submission",
+                  submitterEmail: form.submitterEmail,
                   description: form.description || "No description provided.",
                   dateStart: form.dateStart,
                   timeDisplay: form.timeDisplay || undefined,
@@ -184,12 +199,13 @@ export default function EventSubmit() {
                   <label className="block text-sm font-medium text-gray-700 mb-1.5">Event Title *</label>
                   <input
                     type="text"
-                    required
+                    required aria-invalid={!!errors.title} aria-describedby={errors.title ? "event-title-error" : undefined}
                     value={form.title}
                     onChange={e => update("title", e.target.value)}
                     placeholder="e.g. Annual Autism Family Conference 2026"
-                    className="w-full px-3 py-2.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    className={`w-full px-3 py-2.5 text-sm border rounded-lg focus:outline-none focus:ring-2 ${errors.title ? "border-red-400 focus:ring-red-200" : "border-gray-200 focus:ring-teal-500"}`}
                   />
+                  {errors.title && <p id="event-title-error" className="mt-1.5 text-xs font-medium text-red-600" role="alert">{errors.title}</p>}
                 </div>
 
                 <div>
@@ -201,6 +217,13 @@ export default function EventSubmit() {
                     placeholder="e.g. Autism Society of America"
                     className="w-full px-3 py-2.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
                   />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1.5">Confirmation Email *</label>
+                  <input type="email" required aria-invalid={!!errors.submitterEmail} aria-describedby={errors.submitterEmail ? "event-email-error" : undefined} value={form.submitterEmail} onChange={e => update("submitterEmail", e.target.value)} placeholder="you@example.com" className={`w-full px-3 py-2.5 text-sm border rounded-lg focus:outline-none focus:ring-2 ${errors.submitterEmail ? "border-red-400 focus:ring-red-200" : "border-gray-200 focus:ring-teal-500"}`} />
+                  {errors.submitterEmail && <p id="event-email-error" className="mt-1.5 text-xs font-medium text-red-600" role="alert">{errors.submitterEmail}</p>}
+                  <p className="mt-1.5 text-xs text-gray-500">We will send your receipt and review updates to this address.</p>
                 </div>
 
                 <div>
@@ -218,14 +241,16 @@ export default function EventSubmit() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5">Description</label>
+                  <label className="block text-sm font-medium text-gray-700 mb-1.5">Description *</label>
                   <textarea
                     rows={4}
+                    required aria-invalid={!!errors.description} aria-describedby={errors.description ? "event-description-error" : undefined}
                     value={form.description}
                     onChange={e => update("description", e.target.value)}
                     placeholder="Describe the event, who it's for, what attendees can expect..."
-                    className="w-full px-3 py-2.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 resize-none"
+                    className={`w-full px-3 py-2.5 text-sm border rounded-lg focus:outline-none focus:ring-2 resize-none ${errors.description ? "border-red-400 focus:ring-red-200" : "border-gray-200 focus:ring-teal-500"}`}
                   />
+                  {errors.description && <p id="event-description-error" className="mt-1.5 text-xs font-medium text-red-600" role="alert">{errors.description}</p>}
                 </div>
 
                 <div>
@@ -251,11 +276,12 @@ export default function EventSubmit() {
                     <label className="block text-sm font-medium text-gray-700 mb-1.5">Start Date *</label>
                     <input
                       type="date"
-                      required
+                      required aria-invalid={!!errors.dateStart} aria-describedby={errors.dateStart ? "event-date-error" : undefined}
                       value={form.dateStart}
                       onChange={e => update("dateStart", e.target.value)}
-                      className="w-full px-3 py-2.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                      className={`w-full px-3 py-2.5 text-sm border rounded-lg focus:outline-none focus:ring-2 ${errors.dateStart ? "border-red-400 focus:ring-red-200" : "border-gray-200 focus:ring-teal-500"}`}
                     />
+                    {errors.dateStart && <p id="event-date-error" className="mt-1.5 text-xs font-medium text-red-600" role="alert">{errors.dateStart}</p>}
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1.5">End Date</label>

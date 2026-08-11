@@ -6,6 +6,7 @@ import { getDb } from "../db";
 import { events, eventRsvps } from "../../drizzle/schema";
 import { notifyOwner } from "../_core/notification";
 import { isHoneypotTriggered } from "../_core/antiSpam";
+import { confirmationEmailShell, escapeEmailHtml, sendEmail } from "../_core/email";
 
 export const eventsRouter = router({
   // ── List events with search + filters ───────────────────────────────────
@@ -160,6 +161,13 @@ export const eventsRouter = router({
         // Non-fatal
       }
 
+      void sendEmail({
+        to: input.email,
+        subject: `RSVP confirmed: ${event.title}`,
+        text: `Hi ${input.name}, your RSVP for ${event.title} on ${event.dateDisplay ?? event.dateStart} is confirmed.`,
+        html: confirmationEmailShell("Your RSVP is confirmed", `<p>Hi ${escapeEmailHtml(input.name)}, your RSVP for <strong>${escapeEmailHtml(event.title)}</strong> is confirmed.</p><p><strong>When:</strong> ${escapeEmailHtml(event.dateDisplay ?? event.dateStart)}${event.timeDisplay ? `<br/><strong>Time:</strong> ${escapeEmailHtml(event.timeDisplay)}` : ""}</p><p><strong>Guests:</strong> ${input.attendeeCount}</p>`),
+      });
+
       return { success: true };
     }),
 
@@ -168,6 +176,7 @@ export const eventsRouter = router({
     .input(z.object({
       title: z.string().min(5).max(512),
       organizer: z.string().min(2).max(256),
+      submitterEmail: z.string().email().max(320),
       description: z.string().min(20).max(2000),
       dateStart: z.string().min(1),
       dateDisplay: z.string().optional(),
@@ -229,6 +238,13 @@ export const eventsRouter = router({
       } catch {
         // Non-fatal
       }
+
+      void sendEmail({
+        to: input.submitterEmail,
+        subject: "We received your Ability Village event submission",
+        text: `Thank you. We received your event submission for ${input.title}. It is under review and we will follow up within one to two business days.`,
+        html: confirmationEmailShell("Your event is under review", `<p>Thank you for submitting <strong>${escapeEmailHtml(input.title)}</strong> to the Ability Village calendar.</p><p>Our team will review it within one to two business days. We will email you when there is an update.</p><p><strong>Organizer:</strong> ${escapeEmailHtml(input.organizer)}<br/><strong>Date:</strong> ${escapeEmailHtml(input.dateDisplay ?? input.dateStart)}</p>`),
+      });
 
       return { success: true };
     }),
