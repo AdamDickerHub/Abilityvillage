@@ -1,5 +1,10 @@
 # AbilityHub TODO
 
+## Current request: AI Search Knowledge Refresh
+- [x] Audit AI-search sources and routing against current Ability Village content
+- [x] Add missing hub, guide, tool, directory, event, blog, and Q&A knowledge to AI search
+- [x] Test representative AI searches and publish the refreshed experience
+
 ## Current request: College Accommodations Blog Cover
 - [x] Add a professional cover image to the College Accommodations for Students with Disabilities article
 

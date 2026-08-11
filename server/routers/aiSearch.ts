@@ -1,151 +1,165 @@
 import { z } from "zod";
+import { asc, desc, eq } from "drizzle-orm";
 import { router, publicProcedure } from "../_core/trpc";
 import { invokeLLM } from "../_core/llm";
 import { getDb } from "../db";
-import { searchQueries } from "../../drizzle/schema";
+import { blogPosts, communityQuestions, events, searchQueries } from "../../drizzle/schema";
+import { conditions } from "../../client/src/data/conditions";
 
-// ─── Comprehensive site map for the AI to reference ───────────────────────────
-const SITE_MAP = `
-ABILITY VILLAGE — Complete Site Map
-Website: abilityvillage.com
+export const AI_RESULT_TYPES = [
+  "condition", "hub", "tool", "resource", "planning", "directory", "article", "event", "community",
+] as const;
+
+// Condition names and exact slugs are generated from the same source used by the Conditions A–Z page.
+// This prevents condition routing from drifting when new condition pages are added.
+export const CONDITION_INDEX = conditions
+  .map((condition) => {
+    const aliases = condition.alsoKnownAs?.length ? `; also known as ${condition.alsoKnownAs.join(", ")}` : "";
+    return `${condition.name} → /conditions/${condition.slug}${aliases}`;
+  })
+  .join("\n");
+
+// Curated public routes. Keep this focused on visitor-facing destinations; account-only implementation routes
+// are intentionally excluded so the assistant never directs a visitor into a protected workflow.
+export const CORE_SITE_MAP = `
+ABILITY VILLAGE — CURRENT CONTENT DIRECTORY
+Website: https://abilityvillage.com
 Tagline: Your trusted source for answers, resources and support.
 
-== DIRECTORY ==
-/directory — Search 28,971+ professionals and organizations across 100+ countries
-/directory?q=autism — Search by condition
-/directory?region=usa — Filter by region (usa, canada, uk, europe, africa, etc.)
+== FIND PROFESSIONAL SUPPORT ==
+/directory — Search 39,504+ professionals and organizations across 100+ countries. Use /directory?q=[term] for a condition, service, organization, coach, or keyword.
+/professionals — Professional support overview, including a dedicated coaches section.
+/dentistry — Inclusive dentistry hub. Related guides: /dentistry/sensory-friendly, /dentistry/sedation, /dentistry/oral-health, /dentistry/insurance, /dentistry/international, /dentistry/resource-pack.
 
-== CONDITIONS A–Z (120+ conditions) ==
-/conditions — Full conditions index
-Key condition pages (format: /conditions/[slug]):
-autism-spectrum-disorder, adhd, down-syndrome, cerebral-palsy, dyslexia, epilepsy,
-fragile-x-syndrome, hearing-loss, intellectual-disability, muscular-dystrophy,
-rett-syndrome, spina-bifida, traumatic-brain-injury, visual-impairment,
-anxiety-disorder, bipolar-disorder, ocd, ptsd, depression, tourette-syndrome,
-sensory-processing-disorder, selective-mutism, multiple-sclerosis, schizophrenia,
-angelman-syndrome, williams-syndrome, prader-willi-syndrome, dyspraxia,
-dyscalculia, dysgraphia, auditory-processing-disorder, spinal-muscular-atrophy,
-hydrocephalus, deafblindness, learning-disabilities, nonverbal-learning-disorder,
-postpartum-depression, fetal-alcohol-spectrum-disorder
+== CONDITIONS A–Z ==
+/conditions — Full index of 120+ disability and special-needs conditions. Every condition detail page has guidance on signs, supports, therapy, school rights, financial benefits, daily living, FAQs, and related books.
+When a condition is named, use its exact route from the condition index below.
 
-== COMMUNITY HUBS ==
-/veterans — Veterans Hub (VA benefits, mental health, housing, employment, legal, women, caregivers)
-/veterans/benefits — VA Disability Benefits & Claims
-/veterans/mental-health — PTSD, depression, suicide prevention
-/veterans/housing — VA home loans, HUD-VASH, adapted housing
-/veterans/transportation — DAV, VA transportation, adaptive vehicles
-/veterans/employment — VR&E, vocational rehabilitation
-/veterans/legal — VA appeals, disability attorneys
-/veterans/women — Women veterans resources
-/veterans/caregivers — PCAFC, caregiver stipends
-/veterans/international — Canada, UK, Australia veteran resources
-/veterans/resource-pack — Printable veterans resource pack
+== FAMILY & COMMUNITY HUBS ==
+/parents — Parents hub. Key pages: /parents/newly-diagnosed, /parents/school-rights, /parents/therapy, /parents/financial, /parents/emotional, /parents/siblings, /parents/single-parents, /parents/international, /parents/resource-pack.
+/caregivers — Caregivers hub. Key pages: /caregivers/family, /caregivers/professional, /caregivers/burnout, /caregivers/respite, /caregivers/legal-financial, /caregivers/paid-programs, /caregivers/end-of-life, /caregivers/international, /caregivers/benefits-guide, /caregivers/resource-pack.
+/veterans — Veterans hub. Key pages: /veterans/benefits, /veterans/benefits-guide, /veterans/mental-health, /veterans/housing, /veterans/transportation, /veterans/employment, /veterans/legal, /veterans/women, /veterans/caregivers, /veterans/international, /veterans/resource-pack.
+/foster-care — Foster Care hub. Key pages: /foster-care/parents, /foster-care/children-disabilities, /foster-care/financial, /foster-care/agencies, /foster-care/legal, /foster-care/transition, /foster-care/adoption, /foster-care/support, /foster-care/trauma, /foster-care/mental-health, /foster-care/international, /foster-care/resource-pack.
+/self-advocates — Self-Advocates hub. Key pages: /self-advocates/rights, /self-advocates/employment, /self-advocates/housing, /self-advocates/healthcare, /self-advocates/college, /self-advocates/voting, /self-advocates/international, /self-advocates/resource-pack.
+/advocates — Advocates & Legal hub. Key pages: /advocates/ada, /advocates/iep, /advocates/employment, /advocates/housing, /advocates/legal-aid, /advocates/international, /advocates/resource-pack.
+/volunteers — Volunteer opportunities and ways to get involved.
 
-/foster-care — Foster Care Hub
-/foster-care/parents — Becoming a foster parent
-/foster-care/children-disabilities — Fostering children with disabilities
-/foster-care/financial — Financial support, stipends, Medicaid
-/foster-care/agencies — Finding foster care agencies
-/foster-care/legal — Legal rights and protections
-/foster-care/transition — Aging out of foster care
-/foster-care/adoption — Adoption from foster care
-/foster-care/international — International foster care
-/foster-care/support — Support groups and respite care
-/foster-care/trauma — Trauma-informed parenting
-/foster-care/mental-health — Child mental health in foster care
-/foster-care/resource-pack — Printable foster care resource pack
+== EDUCATION ==
+/education — Education hub, covering early intervention through college and vocational training.
+/education/iep — IEP rights, meetings, and support.
+/education/504 — Section 504 accommodations.
+/education/early-intervention — Early intervention support.
+/education/college — College accommodations and disability support offices.
+/education/vocational — Vocational, transition, and employment preparation.
+/education/homeschooling — Homeschooling guidance.
+/education/international — Education rights and supports outside the U.S.
+/education/school-options-guide — Supportive Minds School Options Parent Guide.
+/education/school-questions-checklist — Interactive questions-to-ask-a-school checklist.
+/education/therapist-questions-checklist — Interactive questions-to-ask-a-therapist checklist.
+/education/resource-pack — Printable education resource pack.
+/iep-prep — IEP Meeting Prep Wizard.
+/iep-analyzer — Rate My IEP AI Analyzer.
 
-/parents — Parents Hub (newly diagnosed, school rights, therapy, financial, emotional support)
-/parents/newly-diagnosed — First steps after diagnosis
-/parents/school-rights — IEP, 504 plans, IDEA rights
-/parents/therapy — Finding therapists and therapy types
-/parents/financial — SSI, Medicaid, ABLE accounts
-/parents/emotional — Emotional support for parents
-/parents/siblings — Supporting siblings
-/parents/single-parents — Single parent resources
-/parents/international — International parent resources
-/parents/resource-pack — Printable parents resource pack
+== FUNDING, BENEFITS & HOUSING ==
+/funding — Funding & grants hub. Key pages: /funding/federal, /funding/states, /funding/waivers, /funding/grants, /funding/able-trusts, /funding/canada, /funding/uk-europe, /funding/international.
+/benefits-guide — Disability Benefits Guide: SSI, SSDI, Medicaid, ABLE accounts, special needs trusts, and state programs.
+/benefits-calculator — Benefits Eligibility Calculator.
+/financial-benefits — Financial benefits overview.
+/grants — Grants and financial assistance.
+/housing — Housing hub. Key pages: /housing/section-8, /housing/supported-living, /housing/group-homes, /housing/modifications, /housing/aging-out, /housing/senior, /housing/veterans, /housing/international, /housing/provider-checklist, /housing/resource-pack.
+/housing-waitlists — Housing waitlists guide.
 
-/caregivers — Caregivers Hub (family caregivers, professional, burnout, respite, legal)
-/caregivers/family — Family caregiver guide
-/caregivers/professional — Professional caregiver credentials
-/caregivers/burnout — Caregiver burnout prevention
-/caregivers/respite — Respite care options
-/caregivers/legal — Legal protections (FMLA, ADA)
-/caregivers/financial — Paid caregiver programs
-/caregivers/end-of-life — End of life planning
-/caregivers/international — International caregiver resources
-/caregivers/resource-pack — Printable caregivers resource pack
+== ASSISTIVE TECHNOLOGY, HEALTH & DAILY LIVING ==
+/technology — Assistive Technology hub. Key pages: /technology/aac, /technology/hearing, /technology/vision, /technology/mobility, /technology/apps, /technology/schools, /technology/funding, /technology/resource-pack.
+/tools/speech-progress-tracker — Speech Progress Tracker for caregivers, families, and speech-language professionals; includes profiles, practice, progress reports, picture naming, audio recording, and time-limited SLP sharing.
+/compare — Compare conditions side by side.
+/toolkit — My Disability Toolkit personalized resource dashboard.
 
-/self-advocates — Self-Advocates Hub (rights, employment, independent living, voting)
-/advocates — Advocates & Legal Hub (disability rights, IEP advocacy, legal aid)
-/technology — Assistive Technology Hub (AAC, hearing aids, vision aids, apps, smart home)
-/dentistry — Inclusive Dentistry Hub (sensory-friendly, sedation, oral health)
-/housing — Housing Hub (Section 8, supported living, group homes, home modifications)
-/funding — Funding & Grants Hub (federal, state, Canada, UK/Europe, ABLE, waivers)
-/education — Education Hub (early intervention, IEP, 504, college, vocational, homeschooling)
+== PLANNING, LEGAL & LIFE TRANSITIONS ==
+/planning-ahead — Long-term planning for a child or adult with a disability.
+/letter-of-intent — Interactive Letter of Intent builder.
+/future-planning — Future Planning Guide.
+/after-parent-dies — Immediate and future-care guidance after a parent dies.
+/future-care-plan — Future Care Plan workspace.
+/special-needs-trust — Special Needs Trust guide.
+/guardianship — Guardianship guide.
+/able-accounts — ABLE Accounts guide.
+/transition-timeline — Transition Planning Timeline from birth through adulthood.
+/playbooks — Life-stage planning playbooks: /playbooks/early-intervention, /playbooks/school-age, /playbooks/transition, /playbooks/adult, /playbooks/senior.
 
-== PLANNING & LEGAL ==
-/planning-ahead — Planning Ahead for your child with a disability
-/letter-of-intent — Letter of Intent interactive builder
-/future-planning — Future Planning Guide
-/after-parent-dies — What happens after a parent dies
-/special-needs-trust — Special Needs Trust guide
-/guardianship — Guardianship guide
-/able-accounts — ABLE Accounts guide
-/housing-waitlists — Housing waitlists guide
+== RESOURCES, COMMUNITY & UPDATES ==
+/resources — Central resource library.
+/resources/parent-library — Parent Resource Library with resource packs, printable tools, guides, and checklists.
+/community/ask — Community Q&A board with parent, caregiver, veteran, housing, foster-care, education, and technology discussions.
+/events — Events calendar for webinars, conferences, support groups, workshops, and adaptive sports.
+/events/submit — Submit an event for admin approval.
+/support-groups — Support groups directory.
+/blog — News, guides, research, and advocacy articles.
+/find-help — Comprehensive Find Help guide.
+/crisis — Urgent crisis resources. For immediate danger, tell the visitor to call their local emergency number; in the U.S. and Canada, 988 is the crisis and suicide lifeline.
+/es — Spanish-language resources.
 
-== FREE TOOLS ==
-/compare — Condition Comparison Tool (compare 2-3 conditions side by side)
-/toolkit — My Disability Toolkit (personalized resource dashboard)
-/benefits-calculator — Benefits Eligibility Calculator (SSI, Medicaid, ABLE, etc.)
-/iep-prep — IEP Meeting Prep Wizard (customized checklist)
-/iep-analyzer — Rate My IEP AI Analyzer (AI reviews your IEP document)
-/transition-timeline — Transition Planning Timeline (birth through age 22+)
-/tools/speech-progress-tracker — Speech Progress Tracker (track speech therapy progress)
-/community/ask — Community Q&A Board (ask questions, get answers)
-/es — Spanish Hub (recursos en español)
-
-== RESOURCES ==
-/resources — Resource library
-/events — Events calendar (conferences, workshops, support groups)
-/support-groups — Support Groups directory
-/blog — Blog (disability news, research, advocacy)
-/find-help — Comprehensive Find Help page
-/flyer — Share Ability Village flyer
-
-== ABOUT ==
-/about — About Ability Village
-/contact — Contact us
-/sponsors — Become a sponsor
-/volunteers — Volunteer opportunities
-
-== KEY ACRONYMS & TERMS ==
-IEP = Individualized Education Program
-504 = Section 504 accommodation plan
-SSI = Supplemental Security Income
-SSDI = Social Security Disability Insurance
-ABLE = Achieving a Better Life Experience (tax-advantaged savings account)
-SNT = Special Needs Trust
-HCBS = Home and Community Based Services waiver
-DD = Developmental Disability
-ASD = Autism Spectrum Disorder
-ADHD = Attention-Deficit/Hyperactivity Disorder
-ABA = Applied Behavior Analysis
-SLP = Speech-Language Pathologist
-OT = Occupational Therapist
-PT = Physical Therapist
-BCBA = Board Certified Behavior Analyst
-PCAFC = Program of Comprehensive Assistance for Family Caregivers (VA)
-VR&E = Vocational Rehabilitation and Employment (VA)
-FMLA = Family and Medical Leave Act
-AAC = Augmentative and Alternative Communication
-IDEA = Individuals with Disabilities Education Act
-ADA = Americans with Disabilities Act
-DREDF = Disability Rights Education & Defense Fund
-NDSS = National Down Syndrome Society
-ASA = Autism Society of America
+== ABOUT & PARTICIPATION ==
+/about — About Ability Village.
+/about/fact-sheet — Press and fact sheet.
+/contact — Contact Ability Village.
+/sponsors — Sponsor and partnership information.
+/list-your-practice — Submit a professional or organization for admin review.
 `;
+
+function compact(value: string | null | undefined, maxLength = 180): string {
+  return (value ?? "").replace(/\s+/g, " ").trim().slice(0, maxLength);
+}
+
+async function buildLiveContentIndex(): Promise<string> {
+  const db = await getDb();
+  if (!db) return "Live articles, events, and community discussions are temporarily unavailable. Use the public routes above.";
+
+  try {
+    const [recentArticles, upcomingEvents, popularQuestions] = await Promise.all([
+      db.select({ slug: blogPosts.slug, title: blogPosts.title, category: blogPosts.category, excerpt: blogPosts.excerpt })
+        .from(blogPosts)
+        .where(eq(blogPosts.published, true))
+        .orderBy(desc(blogPosts.publishedAt), desc(blogPosts.id))
+        .limit(16),
+      db.select({ id: events.id, title: events.title, dateDisplay: events.dateDisplay, dateStart: events.dateStart, eventType: events.eventType, isVirtual: events.isVirtual })
+        .from(events)
+        .where(eq(events.status, "upcoming"))
+        .orderBy(asc(events.dateStart), asc(events.id))
+        .limit(16),
+      db.select({ id: communityQuestions.id, title: communityQuestions.title, conditionTag: communityQuestions.conditionTag, roleTag: communityQuestions.roleTag, answerCount: communityQuestions.answerCount })
+        .from(communityQuestions)
+        .where(eq(communityQuestions.status, "active"))
+        .orderBy(desc(communityQuestions.upvotes), desc(communityQuestions.answerCount), desc(communityQuestions.id))
+        .limit(15),
+    ]);
+
+    const articles = recentArticles.length
+      ? recentArticles.map((article) => `- ${article.title} → /blog/${article.slug} (${article.category}; ${compact(article.excerpt)})`).join("\n")
+      : "- No published articles currently available.";
+    const calendar = upcomingEvents.length
+      ? upcomingEvents.map((event) => `- ${event.title} → /events/${event.id} (${event.eventType}; ${event.dateDisplay ?? event.dateStart}${event.isVirtual ? "; virtual" : ""})`).join("\n")
+      : "- No upcoming events currently available.";
+    const questions = popularQuestions.length
+      ? popularQuestions.map((question) => `- ${question.title} → /community/ask?q=${question.id} (${question.roleTag ?? "community"}; ${question.conditionTag ?? "general"}; ${question.answerCount} answers)`).join("\n")
+      : "- No active community questions currently available.";
+
+    return `
+== LIVE CONTENT (generated at search time) ==
+RECENT PUBLISHED BLOG ARTICLES:
+${articles}
+
+UPCOMING EVENTS:
+${calendar}
+
+ACTIVE COMMUNITY QUESTIONS:
+${questions}
+`;
+  } catch (error) {
+    console.error("[aiSearch] Could not build live content index:", error);
+    return "Live articles, events, and community discussions are temporarily unavailable. Use the public routes above.";
+  }
+}
 
 export const aiSearchRouter = router({
   search: publicProcedure
@@ -159,38 +173,32 @@ export const aiSearchRouter = router({
       const { query, sourcePage, userRegion, sessionId } = input;
 
       try {
-        // Call LLM with comprehensive site map
+        const liveContentIndex = await buildLiveContentIndex();
         const response = await invokeLLM({
           messages: [
             {
               role: "system",
-              content: `You are the AI search assistant for Ability Village (abilityvillage.com) — a comprehensive disability and special needs resource website. Your job is to:
-1. Answer the user's question helpfully and compassionately in 2-3 sentences
-2. Identify the most relevant pages on the site to redirect them to
-3. Suggest 3-4 follow-up questions they might want to ask
+              content: `You are the AI search assistant for Ability Village (abilityvillage.com), a comprehensive global disability and special-needs resource website. Help visitors find the best existing Ability Village resources.
 
-Here is the complete site map you can reference:
-${SITE_MAP}
+${CORE_SITE_MAP}
 
-IMPORTANT RULES:
-- Always be warm, empathetic, and supportive — these are families and individuals dealing with difficult situations
-- Return ONLY valid JSON matching the schema exactly
-- Include 2-5 relevant page links from the site map above
-- If a condition is mentioned, always link to its condition page
-- If someone asks about money/benefits/funding, link to /funding and /benefits-calculator
-- If someone asks about school/IEP/education, link to /education and /iep-prep
-- If someone asks about veterans, link to /veterans
-- If someone asks about foster care, link to /foster-care
-- If someone asks about caregiving, link to /caregivers
-- If someone asks about housing, link to /housing
-- If someone asks about legal rights, link to /advocates
-- If someone asks about planning for the future, link to /planning-ahead
-- Use the acronym list to understand shorthand (IEP, SSI, ABLE, etc.)`,
+== CONDITION INDEX ==
+${CONDITION_INDEX}
+
+${liveContentIndex}
+
+RESPONSE RULES:
+- Be warm, respectful, strengths-based, and practical. Answer in 2–4 concise sentences; do not diagnose, promise outcomes, or present information as legal, medical, or financial advice.
+- Return only routes listed in the content directory, condition index, or live content index. Never invent a URL.
+- Provide 2–5 results, ordered from the most specific destination to broader support.
+- If a condition is named, link to its exact condition route from CONDITION INDEX whenever available.
+- Match key intents to the most specific pages: money/benefits → /benefits-guide and /benefits-calculator; IEP/school → /education, /education/iep, and /iep-prep; college accommodations → /education/college; veterans → /veterans and the relevant veterans subpage; foster care → /foster-care and relevant subpage; caregiving → /caregivers and relevant subpage; housing → /housing and relevant subpage; legal rights → /advocates; long-term planning → /planning-ahead or /future-care-plan; speech practice/SLP sharing → /tools/speech-progress-tracker.
+- Use a current live blog article, event, or community question only when it closely matches the visitor’s request.
+- For urgent self-harm, suicide, abuse, or immediate danger, lead with emergency support: call local emergency services; in the U.S. and Canada, call or text 988. Then include /crisis.
+- Use acronym knowledge: IEP = Individualized Education Program; 504 = Section 504 accommodation plan; SSI = Supplemental Security Income; SSDI = Social Security Disability Insurance; ABLE = Achieving a Better Life Experience savings account; SNT = Special Needs Trust; HCBS = Home and Community-Based Services; ASD = Autism Spectrum Disorder; ADHD = Attention-Deficit/Hyperactivity Disorder; ABA = Applied Behavior Analysis; SLP = Speech-Language Pathologist; OT = Occupational Therapist; PT = Physical Therapist; BCBA = Board Certified Behavior Analyst; PCAFC = Program of Comprehensive Assistance for Family Caregivers; VR&E = Vocational Rehabilitation and Employment; FMLA = Family and Medical Leave Act; AAC = Augmentative and Alternative Communication; IDEA = Individuals with Disabilities Education Act.
+- Return ONLY valid JSON matching the schema exactly.`,
             },
-            {
-              role: "user",
-              content: query,
-            },
+            { role: "user", content: query },
           ],
           response_format: {
             type: "json_schema",
@@ -200,48 +208,35 @@ IMPORTANT RULES:
               schema: {
                 type: "object",
                 properties: {
-                  answer: {
-                    type: "string",
-                    description: "A helpful, empathetic 2-3 sentence answer to the user's question"
-                  },
+                  answer: { type: "string", description: "A helpful, empathetic 2–4 sentence answer" },
                   results: {
                     type: "array",
-                    description: "2-5 most relevant pages to redirect the user to",
+                    description: "2–5 relevant current Ability Village destinations",
                     items: {
                       type: "object",
                       properties: {
-                        title: { type: "string", description: "Page title" },
-                        description: { type: "string", description: "One sentence describing what they'll find" },
-                        href: { type: "string", description: "Relative URL path starting with /" },
-                        type: {
-                          type: "string",
-                          enum: ["condition", "hub", "tool", "resource", "planning", "directory"],
-                          description: "Category of the page"
-                        }
+                        title: { type: "string" },
+                        description: { type: "string" },
+                        href: { type: "string", description: "A relative Ability Village URL beginning with /" },
+                        type: { type: "string", enum: [...AI_RESULT_TYPES] },
                       },
                       required: ["title", "description", "href", "type"],
-                      additionalProperties: false
-                    }
+                      additionalProperties: false,
+                    },
                   },
-                  followUps: {
-                    type: "array",
-                    description: "3-4 follow-up questions the user might want to ask",
-                    items: { type: "string" }
-                  }
+                  followUps: { type: "array", items: { type: "string" }, description: "3–4 useful related questions" },
                 },
                 required: ["answer", "results", "followUps"],
-                additionalProperties: false
-              }
-            }
-          }
+                additionalProperties: false,
+              },
+            },
+          },
         });
 
         const content = response.choices?.[0]?.message?.content;
         if (!content) throw new Error("No response from LLM");
-
         const parsed = JSON.parse(typeof content === "string" ? content : JSON.stringify(content));
 
-        // Track the search query in the database
         try {
           const db = await getDb();
           if (db) {
@@ -256,58 +251,42 @@ IMPORTANT RULES:
               sessionId: sessionId ?? null,
             });
           }
-        } catch (dbErr) {
-          // Non-fatal — don't fail the search if tracking fails
-          console.error("[aiSearch] Failed to track query:", dbErr);
+        } catch (dbError) {
+          console.error("[aiSearch] Failed to track query:", dbError);
         }
 
-        return parsed as {
-          answer: string;
-          results: Array<{ title: string; description: string; href: string; type: string }>;
-          followUps: string[];
-        };
-
-      } catch (err) {
-        console.error("[aiSearch] LLM error:", err);
-        // Fallback response
+        return parsed as { answer: string; results: Array<{ title: string; description: string; href: string; type: (typeof AI_RESULT_TYPES)[number] }>; followUps: string[] };
+      } catch (error) {
+        console.error("[aiSearch] LLM error:", error);
         return {
-          answer: "I'm here to help you find disability resources on Ability Village. Try searching for a specific condition, benefit, or type of support.",
+          answer: "I’m here to help you find current disability resources across Ability Village. Start with a condition, benefit, school need, housing concern, or type of support.",
           results: [
-            { title: "Conditions A–Z", description: "Browse 120+ disability conditions with detailed guides", href: "/conditions", type: "condition" },
-            { title: "Professional Directory", description: "Find therapists, specialists, and organizations near you", href: "/directory", type: "directory" },
-            { title: "Funding & Grants", description: "SSI, Medicaid waivers, ABLE accounts, and grants", href: "/funding", type: "hub" },
-            { title: "Benefits Calculator", description: "Find out which benefits you may qualify for", href: "/benefits-calculator", type: "tool" },
+            { title: "Conditions A–Z", description: "Browse 120+ detailed condition guides", href: "/conditions", type: "condition" as const },
+            { title: "Professional Directory", description: "Find professionals and organizations worldwide", href: "/directory", type: "directory" as const },
+            { title: "Disability Benefits Guide", description: "Explore SSI, Medicaid, ABLE, and other benefits", href: "/benefits-guide", type: "resource" as const },
+            { title: "Find Help", description: "Choose the right Ability Village support path", href: "/find-help", type: "resource" as const },
           ],
-          followUps: ["What benefits does my child qualify for?", "How do I get an IEP?", "Find autism specialists near me", "What is a Special Needs Trust?"]
+          followUps: ["What benefits could I explore?", "How do I prepare for an IEP meeting?", "Find autism specialists near me", "What housing options are available?"],
         };
       }
     }),
 
-  // Admin: get top search queries
   getTopQueries: publicProcedure
     .input(z.object({ limit: z.number().min(1).max(100).default(50) }))
     .query(async ({ input }) => {
       const db = await getDb();
       if (!db) return [];
-      // Get top queries by frequency
       const results = await db.execute(
-        `SELECT queryNormalized, COUNT(*) as count, MAX(createdAt) as lastSearched
-         FROM search_queries
-         GROUP BY queryNormalized
-         ORDER BY count DESC
-         LIMIT ${input.limit}`
+        `SELECT queryNormalized, COUNT(*) as count, MAX(createdAt) as lastSearched FROM search_queries GROUP BY queryNormalized ORDER BY count DESC LIMIT ${input.limit}`,
       );
       return (results[0] as unknown) as Array<{ queryNormalized: string; count: number; lastSearched: Date }>;
     }),
 
-  // Admin: get recent searches
   getRecentSearches: publicProcedure
     .input(z.object({ limit: z.number().min(1).max(100).default(50) }))
     .query(async ({ input }) => {
       const db = await getDb();
       if (!db) return [];
-      return db.select().from(searchQueries)
-        .orderBy(searchQueries.createdAt)
-        .limit(input.limit);
+      return db.select().from(searchQueries).orderBy(desc(searchQueries.createdAt)).limit(input.limit);
     }),
 });

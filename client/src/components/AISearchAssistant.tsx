@@ -3,7 +3,7 @@
  * Shows redirect cards, tracks queries in DB
  */
 import { useState, useRef, useEffect } from "react";
-import { Search, Sparkles, X, ArrowRight, Loader2, Brain, Users, Globe, Heart, Wrench, Map, DollarSign, GraduationCap, Home, Scale, Smile, Cpu } from "lucide-react";
+import { Search, Sparkles, X, ArrowRight, Loader2, Brain, Users, Globe, Heart, Wrench, Map, DollarSign, GraduationCap, Home, Scale, Smile, Cpu, CalendarDays, MessageCircle, Newspaper } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
 import type { LucideIcon } from "lucide-react";
@@ -12,7 +12,7 @@ interface SearchResult {
   title: string;
   description: string;
   href: string;
-  type: "condition" | "hub" | "tool" | "resource" | "planning" | "directory";
+  type: "condition" | "hub" | "tool" | "resource" | "planning" | "directory" | "article" | "event" | "community";
 }
 
 interface AIResponse {
@@ -28,6 +28,9 @@ const TYPE_CONFIG: Record<string, { icon: LucideIcon; color: string; bg: string;
   resource: { icon: Globe, color: "oklch(0.55 0.15 260)", bg: "oklch(0.94 0.04 260)", label: "Resource" },
   planning: { icon: Map, color: "oklch(0.65 0.15 10)", bg: "oklch(0.97 0.04 10)", label: "Planning" },
   directory: { icon: Globe, color: "oklch(0.48 0.12 192)", bg: "oklch(0.94 0.04 192)", label: "Directory" },
+  article: { icon: Newspaper, color: "oklch(0.55 0.15 260)", bg: "oklch(0.94 0.04 260)", label: "Article" },
+  event: { icon: CalendarDays, color: "oklch(0.65 0.15 10)", bg: "oklch(0.97 0.04 10)", label: "Event" },
+  community: { icon: MessageCircle, color: "oklch(0.55 0.15 140)", bg: "oklch(0.94 0.04 140)", label: "Community" },
 };
 
 interface Props {
