@@ -7,7 +7,7 @@ const browser = await chromium.launch({
 });
 
 try {
-  const page = await browser.newPage({ viewport: { width: 412, height: 915 } });
+  const page = await browser.newPage({ viewport: { width: 384, height: 844 } });
   await page.goto("http://localhost:3000/", { waitUntil: "networkidle" });
   const trigger = page.getByRole("button", { name: "Open navigation menu" });
   await trigger.waitFor();

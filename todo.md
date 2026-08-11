@@ -1,5 +1,9 @@
 # AbilityHub TODO
 
+## Current request: Persistent Mobile Menu Control
+- [x] Anchor the mobile hamburger control so it remains visible at the right edge on narrow phone viewports
+- [x] Verify the fixed mobile control at the reported 384px phone layout — screenshot and browser smoke check confirm it stays visible and opens/closes; TypeScript clean
+
 ## Current request: Mobile Navigation Motion
 - [x] Add a smooth slide-in and slide-out animation to the mobile navigation panel
 - [x] Respect reduced-motion preferences and verify the animation behavior at phone size — browser smoke check confirms open and closing slide states, then panel removal; TypeScript clean
