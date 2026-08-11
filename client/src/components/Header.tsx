@@ -214,21 +214,21 @@ export default function Header() {
 
         {/* Main nav */}
         <div className="container">
-          <div className="flex items-center justify-between h-16">
+          <div className="flex items-center justify-between gap-2 h-16">
             {/* Logo */}
-            <Link href="/" className="flex items-center gap-3 flex-shrink-0">
+            <Link href="/" className="flex min-w-0 flex-1 items-center gap-2.5 lg:flex-none lg:gap-3">
               <div
                 className="w-10 h-10 rounded-xl flex items-center justify-center text-white font-bold text-lg"
                 style={{ background: "linear-gradient(135deg, oklch(0.48 0.12 192), oklch(0.40 0.12 192))" }}
               >
                 <Accessibility className="h-6 w-6" />
               </div>
-              <div>
-                <span className="font-bold text-lg leading-tight" style={{ fontFamily: "'Playfair Display', serif" }}>
+              <div className="min-w-0">
+                <span className="block truncate font-bold text-base leading-tight sm:text-lg" style={{ fontFamily: "'Playfair Display', serif" }}>
                   <span style={{ color: "oklch(0.48 0.12 192)" }}>Ability</span>
                   <span style={{ color: "oklch(0.72 0.15 55)" }}>Village</span>
                 </span>
-                <div className="text-xs text-gray-500 leading-none -mt-0.5">Your trusted source for answers &amp; support</div>
+                <div className="hidden text-xs leading-none -mt-0.5 text-gray-500 sm:block">Your trusted source for answers &amp; support</div>
               </div>
             </Link>
 
@@ -260,7 +260,7 @@ export default function Header() {
             </nav>
 
             {/* CTA + mobile toggle */}
-            <div className="flex items-center gap-3">
+            <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-3">
               <Link
                 href="/blog"
                 className="hidden lg:flex items-center gap-2 text-sm font-medium px-3 py-2 rounded-lg text-gray-700 hover:text-[oklch(0.48_0.12_192)] hover:bg-[oklch(0.96_0.02_192)] transition-all duration-150"
@@ -296,7 +296,7 @@ export default function Header() {
               {/* Bookmarks button */}
               <button
                 onClick={() => setSavedPanelOpen(true)}
-                className="relative p-2 rounded-lg text-gray-700 hover:text-[oklch(0.48_0.12_192)] hover:bg-[oklch(0.96_0.02_192)] transition-all duration-150"
+                className="relative hidden rounded-lg p-2 text-gray-700 transition-all duration-150 hover:bg-[oklch(0.96_0.02_192)] hover:text-[oklch(0.48_0.12_192)] sm:inline-flex"
                 title="Saved Resources"
                 aria-label="Open saved resources"
               >
@@ -311,10 +311,14 @@ export default function Header() {
                 )}
               </button>
               <button
-                className="lg:hidden p-2 rounded-lg text-gray-700 hover:bg-gray-100"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-teal-100 bg-teal-50 p-2 text-teal-800 shadow-sm transition-all duration-150 hover:bg-teal-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 lg:hidden"
                 onClick={() => setMobileOpen(!mobileOpen)}
+                aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+                aria-expanded={mobileOpen}
+                aria-controls="mobile-navigation"
+                title={mobileOpen ? "Close menu" : "Open menu"}
               >
-                {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+                {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
               </button>
             </div>
           </div>
@@ -569,7 +573,7 @@ export default function Header() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-40 bg-white overflow-y-auto pt-32 px-4 pb-8 lg:hidden">
+        <div id="mobile-navigation" role="dialog" aria-label="Mobile navigation" className="fixed inset-0 z-40 bg-white overflow-y-auto pt-32 px-4 pb-8 lg:hidden">
           <nav className="space-y-2">
             {[
               { href: "/", label: "Home", icon: Home },

@@ -1,5 +1,9 @@
 # AbilityHub TODO
 
+## Current request: Mobile Hamburger Menu
+- [x] Diagnose and repair the missing mobile hamburger-menu trigger — compacted the mobile logo, protected menu space, and restored a prominent 44px hamburger control
+- [x] Verify the menu control and navigation panel at phone viewport size — visually confirmed at 412px; browser smoke check verifies open and close behavior; TypeScript clean
+
 ## Current request: Weekly Storytime with Santa Papa John
 - [x] Create the free weekly Wednesday Storytime with Santa Papa John calendar series with BeeKonnected joining information — 21 occurrences from August 12 through December 30, 2026
 - [x] Verify the new recurring event appears correctly in the calendar — browser smoke check confirms the series renders in /events and every occurrence uses the BeeKonnected link
