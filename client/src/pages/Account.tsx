@@ -149,10 +149,10 @@ export default function Account() {
                   {user.name ?? "My Account"}
                 </h1>
                 <p className="text-sm mt-1" style={{ color: "oklch(0.72 0.04 240)" }}>{user.email}</p>
-                {user.role === "admin" && (
+                {(user.role === "admin" || user.role === "editor") && (
                   <span className="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-full text-xs font-semibold text-white"
-                    style={{ backgroundColor: "oklch(0.72 0.15 55)" }}>
-                    <Shield className="w-3 h-3" /> Admin
+                    style={{ backgroundColor: user.role === "admin" ? "oklch(0.72 0.15 55)" : "oklch(0.48 0.12 192)" }}>
+                    {user.role === "admin" ? <Shield className="w-3 h-3" /> : <Pencil className="w-3 h-3" />} {user.role === "admin" ? "Admin" : "Editor"}
                   </span>
                 )}
               </div>
@@ -192,6 +192,13 @@ export default function Account() {
                   className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 ml-auto"
                   style={{ color: "oklch(0.72 0.15 55)" }}>
                   <Shield className="w-4 h-4" /> Admin Dashboard
+                </Link>
+              )}
+              {(user.role === "admin" || user.role === "editor") && (
+                <Link href="/editors"
+                  className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200"
+                  style={{ color: "oklch(0.48 0.12 192)" }}>
+                  <Pencil className="w-4 h-4" /> Editor Workspace
                 </Link>
               )}
             </div>
@@ -506,4 +513,3 @@ export default function Account() {
     </div>
   );
 }
-

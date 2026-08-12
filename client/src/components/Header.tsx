@@ -9,7 +9,7 @@ import {
   Users, Heart, HandHeart, Baby, UserCheck, Star, Medal, Cpu,
   BookOpen, Calendar, LifeBuoy, Info, Mail, Globe, ChevronDown,
   Menu, X, Phone, Search, Smile, Home, Building2, Accessibility, Bookmark, DollarSign, ClipboardList, FileText, MessageCircle,
-  User, LogOut
+  User, LogOut, Edit2
 } from "lucide-react";
 import { GraduationCap, MessageSquare, ArrowLeftRight, Wrench, ArrowRight } from "lucide-react";
 import { Scale } from "lucide-react";
@@ -135,6 +135,16 @@ function UserAvatarMenu({ user, logout }: { user: { name?: string | null; email?
               >
                 <Shield className="h-4 w-4 flex-shrink-0" />
                 Admin Dashboard
+              </Link>
+            )}
+            {(user?.role === "admin" || user?.role === "editor") && (
+              <Link
+                href="/editors"
+                onClick={() => setOpen(false)}
+                className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-[oklch(0.97_0.02_192)] hover:text-[oklch(0.48_0.12_192)] transition-colors"
+              >
+                <Edit2 className="h-4 w-4 flex-shrink-0" />
+                Editor Workspace
               </Link>
             )}
           </div>

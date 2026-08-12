@@ -40,9 +40,12 @@ try {
     : "none";
   console.log(`Tap target at hamburger center: ${tapTarget}`);
   if (!clickBox) throw new Error("Unable to locate the hamburger control for the touch check.");
-  await page.mouse.click(clickBox.x + clickBox.width / 2, clickBox.y + clickBox.height / 2);
+  await page.touchscreen.tap(clickBox.x + clickBox.width / 2, clickBox.y + clickBox.height / 2);
   await page.locator("#mobile-navigation").waitFor({ state: "visible" });
-  console.log("PASS production mobile hamburger opens navigation.");
+  console.log("PASS production mobile hamburger opens navigation from a touch event.");
+  await page.touchscreen.tap(clickBox.x + clickBox.width / 2, clickBox.y + clickBox.height / 2);
+  await page.locator("#mobile-navigation").waitFor({ state: "hidden" });
+  console.log("PASS production mobile hamburger closes navigation from a second touch event.");
 
   const desktop = await browser.newPage({ viewport: { width: 1280, height: 800 } });
   await desktop.goto(baseUrl, { waitUntil: "domcontentloaded", timeout: 45_000 });

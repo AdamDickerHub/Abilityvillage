@@ -11,7 +11,13 @@ try {
   await page.goto("http://localhost:3000/events", { waitUntil: "networkidle" });
   await page.getByPlaceholder(/Filter calendar events/i).fill("Santa Papa John");
   await page.getByText(/Storytime with Santa Papa John/i).first().waitFor();
-  console.log("PASS Storytime with Santa Papa John renders in the public calendar.");
+  await page.getByText(/Online|Virtual/i).first().waitFor();
+  console.log("PASS Storytime with Santa Papa John renders in the public calendar as an online event.");
+
+  await page.goto("http://localhost:3000/events/60001", { waitUntil: "networkidle" });
+  await page.getByText("Online — BeeKonnected").waitFor();
+  await page.getByRole("link", { name: /Join Online Event/i }).first().waitFor();
+  console.log("PASS Storytime detail shows Online — BeeKonnected and the BeeKonnected join action.");
 } finally {
   await browser.close();
 }

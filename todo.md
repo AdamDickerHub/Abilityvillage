@@ -1,5 +1,19 @@
 # AbilityHub TODO
 
+## Current request: Storytime Online Classification
+- [x] Update every Storytime with Santa Papa John occurrence from USA to Online — all 21 occurrences now use Online — BeeKonnected, virtual event type, and no country/state/city
+- [x] Verify the admin event data show the corrected online location and BeeKonnected join link
+- [x] Verify the public event card and detail view display Online — BeeKonnected with the BeeKonnected join action — public-calendar smoke assertions passed for listing and /events/60001 detail view
+
+## Current request: Editor Workspace & Access
+- [x] Inspect existing user records and authorization boundaries for Phil Vetrano and adam.dicker@gmail.com
+- [x] Add a secure editor role with server-side restrictions for blog text and cover-image operations
+- [x] Build the protected /editors article editor by reusing the established production article editor with secure image upload
+- [x] Grant verified requested accounts editor access — Phil Vetrano is Editor; Adam Dicker retains Administrator access
+- [x] Add editor-managed content blocks for live homepage hero text and background images beyond blog articles
+- [x] Verify editor authorization, server-side page-content saves, article access, and visible text/image controls — workspace UI screenshots plus 43-test regression suite passed
+- [ ] Complete a live browser save-and-upload check in /editors and confirm the public homepage reflects the saved content
+
 ## Current request: Registration & Customer-Journey Audit
 - [x] Map all core guest, registration entry, authenticated entry, discovery, submission, event, community, and tool journeys
 - [x] Test guest, registration entry, discovery, submission, event, community, tool, and mobile journeys for dead ends, validation failures, redirects, and broken actions
@@ -9,12 +23,12 @@
 ## Current request: Stable Mobile Menu Control
 - [x] Remove JavaScript viewport gating that allowed the hamburger control to disappear after hydration
 - [x] Refine CSS breakpoints so the hamburger appears on phone layouts only and does not overlap desktop navigation — mobile control and panel use lg:hidden; desktop check passes
-- [ ] Verify the deployed site on the affected phone viewport through load, scroll, resize, and a real tap interaction
+- [ ] Verify the deployed site through load, scroll, resize, and touch open-and-close interactions; request physical-device confirmation if required
 
 ## Current request: Live Mobile Menu Interaction
 - [x] Diagnose the local interaction fragility — header stacking and JavaScript viewport gating made the trigger vulnerable
 - [x] Repair the local touch interaction with a persistent fixed trigger above header reflow; coordinate tap tests pass through load, scroll, and resize
-- [ ] Confirm the deployed mobile touch interaction opens and closes reliably without header interception
+- [ ] Assert the published menu closes after touch interaction and that the header does not intercept the mobile trigger after load, scroll, or resize
 
 ## Current request: Persistent Mobile Menu Control
 - [x] Anchor the mobile hamburger control so it remains visible at the right edge on narrow phone viewports

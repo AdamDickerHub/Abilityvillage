@@ -524,31 +524,17 @@ export default function AdminDashboard() {
                             {u.role}
                           </span>
                           {u.id !== user?.id && (
-                            roleChangeConfirm === u.id ? (
-                              <div className="flex items-center gap-1">
-                                <button
-                                  onClick={() => updateRoleMutation.mutate({ userId: u.id, role: u.role === "admin" ? "user" : "admin" })}
-                                  className="px-2 py-1 rounded text-xs font-medium bg-orange-600 text-white hover:bg-orange-700"
-                                >
-                                  Confirm
-                                </button>
-                                <button
-                                  onClick={() => setRoleChangeConfirm(null)}
-                                  className="px-2 py-1 rounded text-xs font-medium bg-gray-200 text-gray-600"
-                                >
-                                  Cancel
-                                </button>
-                              </div>
-                            ) : (
-                              <button
-                                onClick={() => setRoleChangeConfirm(u.id)}
-                                className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium border border-gray-200 text-gray-600 hover:bg-gray-50 transition-colors"
-                                title={u.role === "admin" ? "Demote to User" : "Promote to Admin"}
-                              >
-                                {u.role === "admin" ? <UserX className="w-3.5 h-3.5" /> : <UserCheck className="w-3.5 h-3.5" />}
-                                {u.role === "admin" ? "Demote" : "Promote"}
-                              </button>
-                            )
+                            <select
+                              aria-label={`Change role for ${u.name ?? u.email ?? "user"}`}
+                              value={u.role}
+                              disabled={updateRoleMutation.isPending}
+                              onChange={event => updateRoleMutation.mutate({ userId: u.id, role: event.target.value as "user" | "editor" | "admin" })}
+                              className="rounded-lg border border-gray-200 bg-white px-2 py-1.5 text-xs font-medium text-gray-700 focus:outline-none focus:ring-2 focus:ring-teal-500 disabled:opacity-60"
+                            >
+                              <option value="user">User</option>
+                              <option value="editor">Editor</option>
+                              <option value="admin">Admin</option>
+                            </select>
                           )}
                         </div>
                       </div>

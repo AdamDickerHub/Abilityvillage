@@ -30,6 +30,7 @@ import BlogPostPage from "./pages/BlogPost";
 import AccountPage from "./pages/Account";
 import AdminDashboardPage from "./pages/AdminDashboard";
 import AdminBlogPage from "./pages/AdminBlog";
+import EditorWorkspacePage from "./pages/EditorWorkspace";
 import ClaimListingPage from "./pages/ClaimListing";
 import MyListingPage from "./pages/MyListing";
 import EventsPage from "./pages/Events";
@@ -236,6 +237,8 @@ function Router() {
       <Route path="/account" component={AccountPage} />
       <Route path="/admin" component={AdminDashboardPage} />
       <Route path="/admin/blog" component={AdminBlogPage} />
+      <Route path="/editors" component={EditorWorkspacePage} />
+      <Route path="/editors/articles" component={AdminBlogPage} />
       <Route path="/claim-listing" component={ClaimListingPage} />
       <Route path="/claim-listing/:id" component={ClaimListingPage} />
       <Route path="/my-listing" component={MyListingPage} />

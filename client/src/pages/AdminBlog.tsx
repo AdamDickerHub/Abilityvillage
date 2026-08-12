@@ -81,14 +81,16 @@ function slugify(title: string): string {
 
 export default function AdminBlog() {
   const { user, loading, isAuthenticated } = useAuth();
+  const canEditContent = user?.role === "admin" || user?.role === "editor";
   const [view, setView] = useState<"list" | "create" | "edit">("list");
   const [editId, setEditId] = useState<number | null>(null);
   const [form, setForm] = useState<PostForm>(EMPTY_FORM);
   const [saveStatus, setSaveStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const [deleteConfirm, setDeleteConfirm] = useState<number | null>(null);
+  const [coverUploadError, setCoverUploadError] = useState<string | null>(null);
 
   const { data: posts, isLoading, refetch } = trpc.blog.getAll.useQuery(undefined, {
-    enabled: isAuthenticated && user?.role === "admin",
+    enabled: isAuthenticated && canEditContent,
   });
 
   const createMutation = trpc.blog.create.useMutation({
@@ -104,6 +106,38 @@ export default function AdminBlog() {
   const deleteMutation = trpc.blog.delete.useMutation({
     onSuccess: () => { setDeleteConfirm(null); refetch(); },
   });
+
+  const coverUploadMutation = trpc.blog.uploadCoverImage.useMutation({
+    onSuccess: ({ url }) => {
+      setForm(current => ({ ...current, coverImage: url }));
+      setCoverUploadError(null);
+    },
+    onError: () => setCoverUploadError("The image could not be uploaded. Please choose a smaller JPG, PNG, WebP, or GIF file and try again."),
+  });
+
+  const handleCoverUpload = (file: File | undefined) => {
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      setCoverUploadError("Please choose an image file.");
+      return;
+    }
+    if (file.size > 3_500_000) {
+      setCoverUploadError("Please choose an image smaller than 3.5 MB.");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = typeof reader.result === "string" ? reader.result : "";
+      const base64Data = result.includes(",") ? result.split(",")[1] : "";
+      if (!base64Data) {
+        setCoverUploadError("The image could not be read. Please try another file.");
+        return;
+      }
+      coverUploadMutation.mutate({ filename: file.name, mimeType: file.type, base64Data });
+    };
+    reader.onerror = () => setCoverUploadError("The image could not be read. Please try another file.");
+    reader.readAsDataURL(file);
+  };
 
   const handleTitleChange = (title: string) => {
     setForm(f => ({
@@ -161,15 +195,15 @@ export default function AdminBlog() {
   );
   }
 
-  if (!isAuthenticated || user?.role !== "admin") {
+  if (!isAuthenticated || !canEditContent) {
     return (
       <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.02 80)" }}>
         <Header />
         <main className="flex-1 pt-[88px] flex items-center justify-center px-4">
           <div className="text-center">
             <AlertCircle className="w-12 h-12 mx-auto mb-4 text-red-400" />
-            <h2 className="text-xl font-bold text-gray-700 mb-2">Admin Access Required</h2>
-            <p className="text-gray-500 mb-6">You need admin privileges to access this page.</p>
+            <h2 className="text-xl font-bold text-gray-700 mb-2">Editor Access Required</h2>
+            <p className="text-gray-500 mb-6">You need editor or administrator privileges to manage site content.</p>
             <Link href="/" className="text-sm font-semibold" style={{ color: "oklch(0.48 0.12 192)" }}>
               Return to Home
             </Link>
@@ -191,17 +225,17 @@ export default function AdminBlog() {
             <div className="flex items-center gap-2 text-sm mb-4" style={{ color: "oklch(0.65 0.06 192)" }}>
               <Link href="/" className="hover:text-white transition-colors">Home</Link>
               <ChevronRight className="w-4 h-4" />
-              <Link href="/admin" className="hover:text-white transition-colors">Admin</Link>
+              <Link href="/editors" className="hover:text-white transition-colors">Editor Workspace</Link>
               <ChevronRight className="w-4 h-4" />
-              <span className="text-white">Blog Manager</span>
+              <span className="text-white">Content Editor</span>
             </div>
             <div className="flex items-center justify-between">
               <div>
                 <h1 className="text-3xl font-bold text-white" style={{ fontFamily: "'Playfair Display', serif" }}>
-                  Blog Manager
+                  Content Editor
                 </h1>
                 <p className="text-sm mt-1" style={{ color: "oklch(0.72 0.04 240)" }}>
-                  Create, edit, and publish articles for Ability Village
+                  Create, edit, publish, and add cover images for Ability Village articles
                 </p>
               </div>
               {view === "list" && (
@@ -481,6 +515,18 @@ export default function AdminBlog() {
                       className="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2"
                       style={{ outlineColor: "oklch(0.48 0.12 192)" }}
                     />
+                    <label className="mt-3 flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-teal-200 bg-teal-50 px-3 py-2.5 text-xs font-semibold text-teal-800 transition-colors hover:bg-teal-100">
+                      {coverUploadMutation.isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Image className="h-3.5 w-3.5" />}
+                      {coverUploadMutation.isPending ? "Uploading image..." : "Upload cover image"}
+                      <input
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp,image/gif"
+                        className="sr-only"
+                        disabled={coverUploadMutation.isPending}
+                        onChange={event => handleCoverUpload(event.target.files?.[0])}
+                      />
+                    </label>
+                    {coverUploadError && <p className="mt-2 text-xs font-medium text-red-600" role="alert">{coverUploadError}</p>}
                     {form.coverImage && (
                       <img src={form.coverImage} alt="Cover preview" className="mt-3 w-full h-24 object-cover rounded-lg" />
                     )}

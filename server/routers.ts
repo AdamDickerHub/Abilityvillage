@@ -57,6 +57,13 @@ const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
   return next({ ctx });
 });
 
+const editorProcedure = protectedProcedure.use(({ ctx, next }) => {
+  if (ctx.user.role !== "admin" && ctx.user.role !== "editor") {
+    throw new TRPCError({ code: "FORBIDDEN", message: "Editor access required" });
+  }
+  return next({ ctx });
+});
+
 export const appRouter = router({
   system: systemRouter,
   fcp: fcpRouter,
@@ -232,6 +239,51 @@ export const appRouter = router({
       }),
   }),
 
+  siteContent: router({
+    getPublic: publicProcedure
+      .input(z.object({ page: z.string().min(1).max(64) }))
+      .query(async ({ input }) => {
+        const { getDb } = await import("./db");
+        const { siteContent } = await import("../drizzle/schema");
+        const { eq } = await import("drizzle-orm");
+        const db = await getDb();
+        if (!db) return [];
+        return db.select().from(siteContent).where(eq(siteContent.page, input.page));
+      }),
+
+    getAll: editorProcedure.query(async () => {
+      const { getDb } = await import("./db");
+      const { siteContent } = await import("../drizzle/schema");
+      const { asc } = await import("drizzle-orm");
+      const db = await getDb();
+      if (!db) return [];
+      return db.select().from(siteContent).orderBy(asc(siteContent.page), asc(siteContent.label));
+    }),
+
+    update: editorProcedure
+      .input(z.object({ contentKey: z.string().min(1).max(128), value: z.string().min(1).max(50_000) }))
+      .mutation(async ({ input, ctx }) => {
+        const { getDb } = await import("./db");
+        const { siteContent } = await import("../drizzle/schema");
+        const { eq } = await import("drizzle-orm");
+        const db = await getDb();
+        if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+        const result = await db.update(siteContent).set({ value: input.value, updatedByUserId: ctx.user.id, updatedAt: new Date() }).where(eq(siteContent.contentKey, input.contentKey));
+        if (result[0].affectedRows === 0) throw new TRPCError({ code: "NOT_FOUND", message: "Content block not found" });
+        return { success: true };
+      }),
+
+    uploadImage: editorProcedure
+      .input(z.object({ filename: z.string().max(256), mimeType: z.string().max(64), base64Data: z.string().max(5_000_000) }))
+      .mutation(async ({ input }) => {
+        if (!input.mimeType.startsWith("image/")) throw new TRPCError({ code: "BAD_REQUEST", message: "Image files only" });
+        const buffer = Buffer.from(input.base64Data, "base64");
+        const ext = input.filename.split(".").pop() ?? "jpg";
+        const { key, url } = await storagePut(`site-content/${Date.now()}.${ext}`, buffer, input.mimeType);
+        return { key, url };
+      }),
+  }),
+
   // AI-powered natural language search for organization cards
   search: router({
     orgSearch: publicProcedure
@@ -312,9 +364,9 @@ export const appRouter = router({
         return post;
       }),
 
-    getAll: adminProcedure.query(async () => getAllBlogPosts()),
+    getAll: editorProcedure.query(async () => getAllBlogPosts()),
 
-    getBySlugAdmin: adminProcedure
+    getBySlugAdmin: editorProcedure
       .input(z.object({ slug: z.string() }))
       .query(async ({ input }) => {
         const post = await getBlogPostBySlugAdmin(input.slug);
@@ -322,7 +374,7 @@ export const appRouter = router({
         return post;
       }),
 
-    create: adminProcedure
+    create: editorProcedure
       .input(z.object({
         slug: z.string().min(1).max(256),
         title: z.string().min(1).max(512),
@@ -341,7 +393,7 @@ export const appRouter = router({
         return { success: true };
       }),
 
-    update: adminProcedure
+    update: editorProcedure
       .input(z.object({
         id: z.number(),
         title: z.string().min(1).max(512).optional(),
@@ -365,14 +417,14 @@ export const appRouter = router({
         return { success: true };
       }),
 
-    delete: adminProcedure
+    delete: editorProcedure
       .input(z.object({ id: z.number() }))
       .mutation(async ({ input }) => {
         await deleteBlogPost(input.id);
         return { success: true };
       }),
 
-    updateCoverImage: adminProcedure
+    updateCoverImage: editorProcedure
       .input(z.object({
         slug: z.string().min(1).max(256),
         coverImage: z.string().min(1).max(512),
@@ -382,7 +434,7 @@ export const appRouter = router({
         return { success: true };
       }),
 
-    uploadCoverImage: adminProcedure
+    uploadCoverImage: editorProcedure
       .input(z.object({
         filename: z.string().max(256),
         mimeType: z.string().max(64),
@@ -660,7 +712,7 @@ export const appRouter = router({
     getUsers: adminProcedure.query(async () => getAllUsers()),
 
     updateUserRole: adminProcedure
-      .input(z.object({ userId: z.number(), role: z.enum(["user", "admin"]) }))
+      .input(z.object({ userId: z.number(), role: z.enum(["user", "editor", "admin"]) }))
       .mutation(async ({ input }) => {
         const { getDb } = await import("./db");
         const { users } = await import("../drizzle/schema");

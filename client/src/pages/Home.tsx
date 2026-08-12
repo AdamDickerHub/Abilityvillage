@@ -957,6 +957,18 @@ export default function Home() {
   const [searchQuery, setSearchQuery] = useState("");
   const [aiSearchOpen, setAiSearchOpen] = useState(false);
   const [aiInitialQuery, setAiInitialQuery] = useState("");
+  const { data: homeContent } = trpc.siteContent.getPublic.useQuery({ page: "home" });
+  const homeContentByKey = useMemo(
+    () => Object.fromEntries((homeContent ?? []).map(block => [block.contentKey, block.value])),
+    [homeContent],
+  );
+  const heroContent = {
+    titlePrefix: homeContentByKey["home.hero.titlePrefix"] ?? "Your Trusted Source for",
+    titleHighlight: homeContentByKey["home.hero.titleHighlight"] ?? "Answers, Resources",
+    titleSuffix: homeContentByKey["home.hero.titleSuffix"] ?? "and Support",
+    description: homeContentByKey["home.hero.description"] ?? "Ability Village is the world's most comprehensive disability and special needs support hub — connecting families, caregivers, veterans, and self-advocates with the answers and resources they need across 100+ countries.",
+    image: homeContentByKey["home.hero.image"] ?? "/manus-storage/hero-main_4305d6b6.jpg",
+  };
 
   // Compute per-state/province listing counts for the map badges
   const stateCounts = useMemo(() => {
@@ -988,7 +1000,7 @@ export default function Home() {
           {/* Background image */}
           <div className="absolute inset-0">
             <img
-              src="/manus-storage/hero-main_4305d6b6.jpg"
+              src={heroContent.image}
               alt="Diverse families and individuals with disabilities supported by Ability Village"
               className="w-full h-full object-cover object-center"
             />
@@ -1021,12 +1033,12 @@ export default function Home() {
              </div>
 
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6" style={{ fontFamily: "'Playfair Display', serif" }}>
-                Your Trusted Source for{" "}
-                <span style={{ color: "oklch(0.88 0.12 55)" }}>Answers, Resources</span>{" "}
-                and Support
+                {heroContent.titlePrefix}{" "}
+                <span style={{ color: "oklch(0.88 0.12 55)" }}>{heroContent.titleHighlight}</span>{" "}
+                {heroContent.titleSuffix}
               </h1>
               <p className="text-lg text-gray-200 mb-8 leading-relaxed">
-                Ability Village is the world's most comprehensive disability and special needs support hub — connecting families, caregivers, veterans, and self-advocates with the answers and resources they need across 100+ countries.
+                {heroContent.description}
               </p>
 
               {/* AI-powered search bar */}
