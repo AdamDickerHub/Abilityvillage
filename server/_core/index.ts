@@ -11,6 +11,7 @@ import { serveStatic, setupVite } from "./vite";
 import { updateBlogPostCoverImage } from "../db";
 import { registerSitemapRoute } from "../sitemap";
 import { publishBlogPostHandler } from "../scheduledBlogPublish";
+import { registerCmsRedirects } from "../cmsRedirects";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -39,6 +40,7 @@ async function startServer() {
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
   // Coming Soon gate — must be registered before all other routes
   registerStorageProxy(app);
+  registerCmsRedirects(app);
   registerOAuthRoutes(app);
   registerSitemapRoute(app);
   // Scheduled endpoints — must be registered BEFORE tRPC to avoid fallthrough

@@ -47,6 +47,7 @@ import { aiSearchRouter } from "./routers/aiSearch";
 import { reviewsRouter } from "./routers/reviews";
 import { iepAnalyzerRouter } from "./routers/iepAnalyzer";
 import { conditionNewsRouter } from "./routers/conditionNews";
+import { cmsRouter } from "./routers/cms";
 import { storagePut } from "./storage";
 import { invokeLLM } from "./_core/llm";
 import { isHoneypotTriggered } from "./_core/antiSpam";
@@ -76,6 +77,7 @@ export const appRouter = router({
   reviews: reviewsRouter,
   iepAnalyzer: iepAnalyzerRouter,
   conditionNews: conditionNewsRouter,
+  cms: cmsRouter,
 
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),

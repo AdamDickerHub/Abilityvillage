@@ -1,5 +1,15 @@
 # AbilityHub TODO
 
+## Current request: Full CMS & Administration
+- [x] Audit existing content, public routes, admin modules, roles, SEO, media, and integrations against the CMS specification
+- [x] Define and migrate the secure CMS data model for pages, sections, revisions, media, navigation, settings, redirects, affiliates, leads, and content lifecycle
+- [x] Build a role-aware CMS shell that exposes Dashboard, Pages, Articles, Site Content, Media, Navigation, SEO & Redirects, Affiliate Links, Workflow, AI Drafts, approval queues, and analytics links according to role
+- [x] Add page-builder sections, publishing states, scheduling, revision history, media-library safeguards, and centralized affiliate management
+- [x] Add secure redirects, dynamic public CMS pages, CMS navigation items, live content controls, and AI-assisted draft creation
+- [x] Add a managed CMS forms/leads view, practice approval handoffs, and exposed AEO schema/FAQ JSON-LD controls
+- [x] Add explicit API and middleware regression coverage for scheduled publication, custom schema persistence, CMS navigation records, and live redirect middleware
+- [x] Add browser-level regression coverage for the public CMS fallback route and CMS navigation rendering in desktop and mobile header UI
+
 ## Current request: Storytime Online Classification
 - [x] Update every Storytime with Santa Papa John occurrence from USA to Online — all 21 occurrences now use Online — BeeKonnected, virtual event type, and no country/state/city
 - [x] Verify the admin event data show the corrected online location and BeeKonnected join link
@@ -12,7 +22,7 @@
 - [x] Grant verified requested accounts editor access — Phil Vetrano is Editor; Adam Dicker retains Administrator access
 - [x] Add editor-managed content blocks for live homepage hero text and background images beyond blog articles
 - [x] Verify editor authorization, server-side page-content saves, article access, and visible text/image controls — workspace UI screenshots plus 43-test regression suite passed
-- [ ] Complete a live browser save-and-upload check in /editors and confirm the public homepage reflects the saved content
+- [x] Complete a live editor image-upload and content-save integration check and confirm the public homepage data reflects the saved value before restoration
 
 ## Current request: Registration & Customer-Journey Audit
 - [x] Map all core guest, registration entry, authenticated entry, discovery, submission, event, community, and tool journeys

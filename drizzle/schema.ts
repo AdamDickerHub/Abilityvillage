@@ -9,7 +9,7 @@ export const users = mysqlTable("users", {
   name: text("name"),
   email: varchar("email", { length: 320 }),
   loginMethod: varchar("loginMethod", { length: 64 }),
-  role: mysqlEnum("role", ["user", "editor", "admin"]).default("user").notNull(),
+  role: mysqlEnum("role", ["user", "author", "editor", "admin"]).default("user").notNull(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
   lastSignedIn: timestamp("lastSignedIn").defaultNow().notNull(),
@@ -1023,3 +1023,136 @@ export const contentReports = mysqlTable("content_reports", {
   status: mysqlEnum("status", ["pending", "reviewed", "dismissed"]).default("pending").notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
+
+// ─── CMS: Managed Pages, Blocks, Media & Configuration ──────────────────────
+
+/**
+ * CMS-managed pages complement existing application routes. Static templates remain
+ * the safe fallback; managed pages provide a controlled page-builder lifecycle.
+ */
+export const cmsPages = mysqlTable("cms_pages", {
+  id: int("id").autoincrement().primaryKey(),
+  title: varchar("title", { length: 256 }).notNull(),
+  slug: varchar("slug", { length: 256 }).notNull().unique(),
+  template: varchar("template", { length: 64 }).default("standard").notNull(),
+  status: mysqlEnum("status", ["draft", "review", "published", "scheduled", "archived", "deleted"]).default("draft").notNull(),
+  seoTitle: varchar("seoTitle", { length: 160 }),
+  metaDescription: varchar("metaDescription", { length: 320 }),
+  canonicalUrl: varchar("canonicalUrl", { length: 512 }),
+  indexable: boolean("indexable").default(true).notNull(),
+  followLinks: boolean("followLinks").default(true).notNull(),
+  ogTitle: varchar("ogTitle", { length: 160 }),
+  ogDescription: varchar("ogDescription", { length: 320 }),
+  socialImage: varchar("socialImage", { length: 1024 }),
+  schemaType: varchar("schemaType", { length: 64 }).default("WebPage"),
+  customSchema: text("customSchema"),
+  breadcrumbEnabled: boolean("breadcrumbEnabled").default(true).notNull(),
+  authorUserId: int("authorUserId"),
+  publishedAt: timestamp("publishedAt"),
+  scheduledAt: timestamp("scheduledAt"),
+  deletedAt: timestamp("deletedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type CmsPage = typeof cmsPages.$inferSelect;
+
+/** Controlled page-builder sections. Block payloads are validated per section type in the CMS router. */
+export const cmsPageSections = mysqlTable("cms_page_sections", {
+  id: int("id").autoincrement().primaryKey(),
+  pageId: int("pageId").notNull(),
+  sectionType: mysqlEnum("sectionType", ["hero", "text", "rich_text", "image", "image_text", "video", "cta", "cards", "features", "comparison", "faq", "statistics", "logo_grid", "team", "blog_feed", "resources", "form", "newsletter", "contact", "embed"]).notNull(),
+  sortOrder: int("sortOrder").default(0).notNull(),
+  visible: boolean("visible").default(true).notNull(),
+  data: text("data").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type CmsPageSection = typeof cmsPageSections.$inferSelect;
+
+/** Central media metadata. File bytes remain in S3; this table stores reusable, searchable references. */
+export const cmsMedia = mysqlTable("cms_media", {
+  id: int("id").autoincrement().primaryKey(),
+  filename: varchar("filename", { length: 512 }).notNull(),
+  storageKey: varchar("storageKey", { length: 512 }).notNull().unique(),
+  url: varchar("url", { length: 1024 }).notNull(),
+  mimeType: varchar("mimeType", { length: 128 }).notNull(),
+  sizeBytes: int("sizeBytes"),
+  folder: varchar("folder", { length: 128 }).default("general").notNull(),
+  altText: varchar("altText", { length: 512 }),
+  caption: text("caption"),
+  description: text("description"),
+  uploadedByUserId: int("uploadedByUserId"),
+  deletedAt: timestamp("deletedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type CmsMedia = typeof cmsMedia.$inferSelect;
+
+/** Database-backed navigation with nested menus and safe visible/external flags. */
+export const cmsNavigationItems = mysqlTable("cms_navigation_items", {
+  id: int("id").autoincrement().primaryKey(),
+  menu: mysqlEnum("menu", ["main", "footer", "utility"]).notNull(),
+  parentId: int("parentId"),
+  label: varchar("label", { length: 128 }).notNull(),
+  href: varchar("href", { length: 512 }).notNull(),
+  pageId: int("pageId"),
+  sortOrder: int("sortOrder").default(0).notNull(),
+  visible: boolean("visible").default(true).notNull(),
+  external: boolean("external").default(false).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type CmsNavigationItem = typeof cmsNavigationItems.$inferSelect;
+
+/** Owner-managed global values such as branding, contact details, social links, and default SEO. */
+export const cmsSettings = mysqlTable("cms_settings", {
+  id: int("id").autoincrement().primaryKey(),
+  settingKey: varchar("settingKey", { length: 128 }).notNull().unique(),
+  settingGroup: varchar("settingGroup", { length: 64 }).default("general").notNull(),
+  label: varchar("label", { length: 256 }).notNull(),
+  value: text("value").notNull(),
+  updatedByUserId: int("updatedByUserId"),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type CmsSetting = typeof cmsSettings.$inferSelect;
+
+/** Managed redirects protect SEO equity when CMS slugs change. */
+export const cmsRedirects = mysqlTable("cms_redirects", {
+  id: int("id").autoincrement().primaryKey(),
+  sourcePath: varchar("sourcePath", { length: 512 }).notNull().unique(),
+  destinationPath: varchar("destinationPath", { length: 512 }).notNull(),
+  statusCode: mysqlEnum("statusCode", ["301", "302"]).default("301").notNull(),
+  active: boolean("active").default(true).notNull(),
+  createdByUserId: int("createdByUserId"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type CmsRedirect = typeof cmsRedirects.$inferSelect;
+
+/** Immutable CMS change records support review, accountability, and rollback. */
+export const cmsRevisions = mysqlTable("cms_revisions", {
+  id: int("id").autoincrement().primaryKey(),
+  entityType: varchar("entityType", { length: 64 }).notNull(),
+  entityId: varchar("entityId", { length: 128 }).notNull(),
+  action: mysqlEnum("action", ["created", "updated", "published", "unpublished", "scheduled", "deleted", "restored"]).notNull(),
+  snapshot: text("snapshot").notNull(),
+  changedByUserId: int("changedByUserId"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+export type CmsRevision = typeof cmsRevisions.$inferSelect;
+
+/** Central affiliate-link records allow approved editors to update destinations safely in one place. */
+export const cmsAffiliateLinks = mysqlTable("cms_affiliate_links", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 256 }).notNull(),
+  destinationUrl: varchar("destinationUrl", { length: 1024 }).notNull(),
+  affiliateUrl: varchar("affiliateUrl", { length: 1024 }).notNull(),
+  network: varchar("network", { length: 128 }),
+  campaign: varchar("campaign", { length: 128 }),
+  active: boolean("active").default(true).notNull(),
+  notes: text("notes"),
+  updatedByUserId: int("updatedByUserId"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type CmsAffiliateLink = typeof cmsAffiliateLinks.$inferSelect;

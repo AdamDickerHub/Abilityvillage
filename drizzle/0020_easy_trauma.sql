@@ -1,0 +1,1 @@
+ALTER TABLE `cms_page_sections` MODIFY COLUMN `data` text NOT NULL;

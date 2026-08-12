@@ -9,6 +9,7 @@ interface SEOProps {
   keywords?: string;
   breadcrumbs?: Array<{ name: string; url: string }>;
   jsonLd?: object | object[];
+  noindex?: boolean;
 }
 
 const DEFAULT_TITLE = "Ability Village | Disability & Special Needs Support";
@@ -16,7 +17,7 @@ const DEFAULT_DESC = "Find verified professionals, organizations, and resources 
 const DEFAULT_IMAGE = "https://abilityvillage.com/manus-storage/hero-main_4305d6b6.jpg";
 const SITE_URL = "https://abilityvillage.com";
 
-export default function SEO({ title, description, image, url, type = "website", keywords, breadcrumbs, jsonLd }: SEOProps) {
+export default function SEO({ title, description, image, url, type = "website", keywords, breadcrumbs, jsonLd, noindex = false }: SEOProps) {
   const fullTitle = title ? `${title} | Ability Village` : DEFAULT_TITLE;
   const fullDesc = description ?? DEFAULT_DESC;
   const fullImage = image ?? DEFAULT_IMAGE;
@@ -40,6 +41,7 @@ export default function SEO({ title, description, image, url, type = "website", 
     // Standard meta
     setMeta('meta[name="description"]', 'name=description', fullDesc);
     if (keywords) setMeta('meta[name="keywords"]', 'name=keywords', keywords);
+    setMeta('meta[name="robots"]', 'name=robots', noindex ? "noindex, nofollow" : "index, follow");
 
     // Open Graph
     setMeta('meta[property="og:title"]', 'property=og:title', fullTitle);
@@ -109,7 +111,7 @@ export default function SEO({ title, description, image, url, type = "website", 
       script.textContent = JSON.stringify(schema);
       document.head.appendChild(script);
     });
-  }, [fullTitle, fullDesc, fullImage, fullUrl, type, keywords]);
+  }, [fullTitle, fullDesc, fullImage, fullUrl, type, keywords, noindex]);
 
   return null;
 }

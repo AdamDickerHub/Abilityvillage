@@ -18,6 +18,7 @@ import SavedResourcesPanel from "./SavedResourcesPanel";
 import { useBookmarksContext } from "@/contexts/BookmarksContext";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { startLogin } from "@/const";
+import { trpc } from "@/lib/trpc";
 
 type MegaPanel = "conditions" | "findHelp" | "community" | "dentistry" | "technology" | "resources" | "futureCare" | "about" | null;
 
@@ -175,6 +176,7 @@ export default function Header() {
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { bookmarks } = useBookmarksContext();
   const { user, isAuthenticated, logout } = useAuth();
+  const { data: cmsMainNavigation = [] } = trpc.cms.navigation.listPublic.useQuery({ menu: "main" });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -279,6 +281,13 @@ export default function Header() {
                   <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-200 ${activePanel === key ? "rotate-180" : ""}`} />
                 </button>
               ))}
+              {cmsMainNavigation.map(item => (
+                item.external ? (
+                  <a key={`cms-${item.id}`} href={item.href} target="_blank" rel="noreferrer" className="px-3 py-2 text-sm font-medium text-gray-700 transition hover:text-[oklch(0.48_0.12_192)]">{item.label}</a>
+                ) : (
+                  <Link key={`cms-${item.id}`} href={item.href} className="px-3 py-2 text-sm font-medium text-gray-700 transition hover:text-[oklch(0.48_0.12_192)]">{item.label}</Link>
+                )
+              ))}
             </nav>
 
             {/* CTA + mobile toggle */}
@@ -333,6 +342,16 @@ export default function Header() {
                 )}
               </button>
             </div>
+            <button
+              className="absolute right-4 top-1/2 z-[60] inline-flex min-h-11 min-w-11 -translate-y-1/2 items-center justify-center rounded-xl border border-teal-100 bg-teal-50 p-2 text-teal-800 shadow-md transition-all duration-150 hover:bg-teal-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 lg:hidden"
+              onClick={() => (mobileOpen ? closeMobileMenu() : openMobileMenu())}
+              aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-navigation"
+              title={mobileOpen ? "Close menu" : "Open menu"}
+            >
+              {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
           </div>
         </div>
 
@@ -583,18 +602,6 @@ export default function Header() {
         )}
       </header>
 
-      <button
-        className="fixed right-4 top-[3.5rem] inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-teal-100 bg-teal-50 p-2 text-teal-800 shadow-md transition-all duration-150 hover:bg-teal-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 lg:hidden"
-        style={{ zIndex: 100, pointerEvents: "auto" }}
-        onClick={() => (mobileOpen ? closeMobileMenu() : openMobileMenu())}
-        aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-        aria-expanded={mobileOpen}
-        aria-controls="mobile-navigation"
-        title={mobileOpen ? "Close menu" : "Open menu"}
-      >
-        {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-      </button>
-
       {/* Mobile menu */}
       {mobileOpen && (
         <div
@@ -608,6 +615,7 @@ export default function Header() {
               { href: "/", label: "Home", icon: Home },
               { href: "/conditions", label: "Conditions", icon: Brain },
               { href: "/directory", label: "Find Help / Directory", icon: Search },
+              ...cmsMainNavigation.filter(item => !item.external).map(item => ({ href: item.href, label: item.label, icon: FileText })),
               { href: "/parents", label: "Parents & Families", icon: Baby },
               { href: "/caregivers", label: "Caregivers", icon: HandHeart },
               { href: "/volunteers", label: "Volunteers", icon: Star },
