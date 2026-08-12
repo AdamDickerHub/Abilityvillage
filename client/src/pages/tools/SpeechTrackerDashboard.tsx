@@ -6,7 +6,7 @@
  * Entry point to create a new person or open an existing one.
  */
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "wouter";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -165,9 +165,34 @@ function CreatePersonDialog({ open, onClose, onCreated }: { open: boolean; onClo
 }
 
 export default function SpeechTrackerDashboard() {
-  const { isAuthenticated, loading: authLoading } = useAuth();
+  const { isAuthenticated, loading: authLoading, user } = useAuth();
   const [, navigate] = useLocation();
   const [createOpen, setCreateOpen] = useState(false);
+  const [firstTrackerPromptOpen, setFirstTrackerPromptOpen] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(() => {
+    try { return localStorage.getItem("spt-guide-dismissed") !== "1"; } catch { return true; }
+  });
+
+  useEffect(() => {
+    if (!isAuthenticated || !user?.id) {
+      setFirstTrackerPromptOpen(false);
+      return;
+    }
+    try {
+      setFirstTrackerPromptOpen(localStorage.getItem(`av-first-tracker-visit:${user.id}`) !== "dismissed");
+    } catch {
+      setFirstTrackerPromptOpen(true);
+    }
+  }, [isAuthenticated, user?.id]);
+
+  const dismissFirstTrackerPrompt = () => {
+    setFirstTrackerPromptOpen(false);
+    try {
+      if (user?.id) localStorage.setItem(`av-first-tracker-visit:${user.id}`, "dismissed");
+    } catch {
+      // Browser storage is optional; dismissal still applies for this visit.
+    }
+  };
 
   const { data, isLoading, refetch } = trpc.speech.getPersons.useQuery(undefined, {
     enabled: isAuthenticated,
@@ -205,9 +230,6 @@ export default function SpeechTrackerDashboard() {
     ...(data?.invited ?? []),
   ];
 
-  const [guideOpen, setGuideOpen] = useState(() => {
-    try { return localStorage.getItem("spt-guide-dismissed") !== "1"; } catch { return true; }
-  });
   const dismissGuide = () => {
     setGuideOpen(false);
     try { localStorage.setItem("spt-guide-dismissed", "1"); } catch { /* noop */ }
@@ -220,9 +242,32 @@ export default function SpeechTrackerDashboard() {
       <main className="flex-1 pt-[88px]">
         <div className="container py-12 max-w-3xl mx-auto">
 
+          {/* ── FIRST TRACKER VISIT ── */}
+          {firstTrackerPromptOpen && (
+            <section data-testid="tracker-first-visit-prompt" aria-labelledby="first-tracker-visit-heading" className="mb-8 rounded-2xl border border-teal-200 bg-teal-50 p-5 shadow-sm">
+              <div className="flex items-start gap-4">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-700 text-white">
+                  <PlayCircle className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs font-bold uppercase tracking-wider text-teal-800">Your first tracker visit</p>
+                  <h1 id="first-tracker-visit-heading" className="mt-1 text-xl font-bold" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>Begin with one private profile</h1>
+                  <p className="mt-1 text-sm leading-relaxed text-gray-700">Add the person you support, describe how they communicate, and use the tracker only when it is helpful. Speech, AAC, signs, pictures, and gestures all count.</p>
+                  <div className="mt-4 flex flex-wrap items-center gap-3">
+                    <Button onClick={() => { dismissFirstTrackerPrompt(); setCreateOpen(true); }} className="bg-teal-700 text-white hover:bg-teal-800">
+                      <Plus className="mr-1.5 h-4 w-4" /> Create first profile
+                    </Button>
+                    <button type="button" onClick={() => { dismissFirstTrackerPrompt(); setGuideOpen(true); }} className="text-sm font-semibold text-teal-800 underline underline-offset-2">See the detailed guide</button>
+                    <button type="button" onClick={dismissFirstTrackerPrompt} className="text-sm text-gray-600 underline underline-offset-2 hover:text-gray-800">Dismiss</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+          )}
+
           {/* ── START HERE GUIDE ── */}
-          {guideOpen && (
-            <div className="mb-8 rounded-2xl border-2 overflow-hidden" style={{ borderColor: "oklch(0.88 0.08 55)" }}>
+          {guideOpen && !firstTrackerPromptOpen && (
+            <div data-testid="tracker-detailed-guide" className="mb-8 rounded-2xl border-2 overflow-hidden" style={{ borderColor: "oklch(0.88 0.08 55)" }}>
               <div className="flex items-center justify-between gap-4 px-5 py-4" style={{ backgroundColor: "oklch(0.96 0.05 55)" }}>
                 <div className="flex items-center gap-3">
                   <PlayCircle className="h-5 w-5 flex-shrink-0" style={{ color: "oklch(0.55 0.18 55)" }} />

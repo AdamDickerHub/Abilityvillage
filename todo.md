@@ -1,5 +1,23 @@
 # AbilityHub TODO
 
+## Current request: Tracker Onboarding, Therapist PDF & Audio Privacy Guide
+- [x] Add a brief, dismissible first-sign-in onboarding prompt for Speech Progress Tracker users
+- [x] Add the first-sign-in prompt inside Speech Progress Tracker with a tracker-specific next action
+- [x] Verify the tracker prompt is one-time, dismissible, and does not conflict with the existing dashboard guide
+- [x] Restore the existing dashboard guide’s persisted behavior while keeping the new first-visit tracker prompt nonconflicting
+- [x] Add focused onboarding regression coverage for persistence, dismissal, profile-creation CTA, and detailed-guide access
+- [x] Run TypeScript and tracker-dashboard onboarding regression validation before checkpointing the onboarding flow — TypeScript clean; focused six-test suite passes
+- [x] Add an authenticated tracker-dashboard interaction test for first-visit prompt visibility and the create-profile CTA
+- [x] Add tracker onboarding persistence coverage for dismissal, reload, and independent detailed-guide behavior
+- [x] Verify the first-visit prompt can open the detailed guide without overlap or conflict — authenticated browser test passes
+- [x] Exercise the first-visit prompt’s “See the detailed guide” action in a browser and verify the transition state — authenticated browser test passes
+- [x] Capture desktop and phone visual verification of the tracker first-visit prompt and detailed-guide transition — findings documented in tracker-onboarding-visual-verification.md
+- [x] Assert the detailed-guide container is visible and the first-visit prompt container is hidden after the detailed-guide action — authenticated browser test passes
+- [x] Add a structured, print-optimized PDF export for the saved therapist comparison — authenticated browser export workflow passes
+- [x] Create a caregiver-facing audio records privacy page covering consent, security, removal, retention, and sharing FAQs
+- [x] Link the new privacy page from the tracker landing page, audio upload interface, and relevant tracker navigation — public browser guide test passes
+- [x] Add regression tests and responsive verification for onboarding, therapist export, and the audio privacy guide — 65 tests across 20 files pass; TypeScript clean; desktop and phone visual findings documented
+
 ## Current request: Therapist Checklist & Speech Tracker Accessibility Review
 - [x] Audit public call-to-action labels and replace ambiguous repeated wording with descriptive, purpose-specific labels
 - [x] Add provider response notes and useful decision ratings to the therapist comparison checklist without exposing private notes in shared links

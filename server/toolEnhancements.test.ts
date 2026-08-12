@@ -24,6 +24,15 @@ describe("therapist checklist enhancements", () => {
     expect(checklist).not.toContain("?cmp=${payload}");
     expect(checklist).not.toContain("btoa(encodeURIComponent(JSON.stringify(therapists)))");
   });
+
+  it("offers a separate structured export page rather than exposing saved comparison data in a link", () => {
+    const exportPage = projectFile("client/src/pages/education/TherapistComparisonExport.tsx");
+    expect(checklist).toContain("Export structured PDF");
+    expect(checklist).toContain("/education/therapist-questions-checklist/export");
+    expect(exportPage).toContain("Private browser data");
+    expect(exportPage).toContain("Download PDF / Print");
+    expect(exportPage).toContain("window.print()");
+  });
 });
 
 describe("Speech Progress Tracker enhancements", () => {
@@ -31,6 +40,9 @@ describe("Speech Progress Tracker enhancements", () => {
   const preview = projectFile("client/src/components/speech/SpeechTrackerPreview.tsx");
   const audioRouter = projectFile("server/routers/speechAudio.ts");
   const audioPanel = projectFile("client/src/components/speech/AudioUploadPanel.tsx");
+  const dashboard = projectFile("client/src/pages/tools/SpeechTrackerDashboard.tsx");
+  const account = projectFile("client/src/pages/Account.tsx");
+  const privacyGuide = projectFile("client/src/pages/tools/SpeechTrackerAudioPrivacy.tsx");
 
   it("centers primary onboarding on an all-ages, AAC-inclusive four-step cycle", () => {
     expect(landing).toContain("children, teens, and adults");
@@ -55,5 +67,24 @@ describe("Speech Progress Tracker enhancements", () => {
     expect(audioRouter).toContain("deleteRecording: protectedProcedure");
     expect(audioRouter).toContain('access !== "primary" && access !== "caregiver"');
     expect(audioRouter).toContain("Only a primary caregiver or editing caregiver can remove a recording.");
+  });
+
+  it("shows a one-time first-visit tracker prompt without regressing the detailed-guide dismissal", () => {
+    expect(dashboard).toContain("av-first-tracker-visit:${user.id}");
+    expect(dashboard).toContain("Create first profile");
+    expect(dashboard).toContain("dismissFirstTrackerPrompt(); setCreateOpen(true);");
+    expect(dashboard).toContain('localStorage.getItem("spt-guide-dismissed") !== "1"');
+    expect(dashboard).toContain("guideOpen && !firstTrackerPromptOpen");
+    expect(account).toContain("av-first-sign-in-onboarding:${user.id}");
+    expect(account).toContain("Start Speech Progress Tracker");
+  });
+
+  it("documents consent, retention, removal, and sharing choices in a linked caregiver privacy guide", () => {
+    expect(landing).toContain("Read the Audio Records & Privacy Guide");
+    expect(audioPanel).toContain("Read the Audio Records & Privacy Guide");
+    expect(privacyGuide).toContain("There is currently no automatic fixed retention window.");
+    expect(privacyGuide).toContain("A primary or editing caregiver can remove a recording");
+    expect(privacyGuide).toContain("Shared tracker views are read-only, time-limited, and can be revoked");
+    expect(privacyGuide).toContain("AAC selections, signs, picture messages, gestures");
   });
 });

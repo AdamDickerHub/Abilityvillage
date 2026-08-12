@@ -2,7 +2,7 @@
  * Ability Village -- Account / Profile Page
  * Shows user profile, saved listings, and account settings
  */
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { useAuth } from "@/_core/hooks/useAuth";
@@ -59,6 +59,25 @@ const MY_TOOLS = [
 export default function Account() {
   const { user, loading, isAuthenticated, logout } = useAuth();
   const [activeTab, setActiveTab] = useState<Tab>("saved");
+  const [showFirstSignInPrompt, setShowFirstSignInPrompt] = useState(false);
+
+  useEffect(() => {
+    if (!isAuthenticated || !user?.id) return;
+    try {
+      setShowFirstSignInPrompt(localStorage.getItem(`av-first-sign-in-onboarding:${user.id}`) !== "dismissed");
+    } catch {
+      setShowFirstSignInPrompt(true);
+    }
+  }, [isAuthenticated, user?.id]);
+
+  const dismissFirstSignInPrompt = () => {
+    setShowFirstSignInPrompt(false);
+    try {
+      if (user?.id) localStorage.setItem(`av-first-sign-in-onboarding:${user.id}`, "dismissed");
+    } catch {
+      // Browser storage is optional; the prompt remains dismissible for this visit.
+    }
+  };
 
   const {
     data: savedItems,
@@ -209,6 +228,28 @@ export default function Account() {
         <div className="max-w-4xl mx-auto px-4 py-10">
 
           {/* MANAGE MY LISTING CARD — only shown to users with an approved claim */}
+          {showFirstSignInPrompt && activeTab === "saved" && (
+            <section aria-labelledby="first-sign-in-heading" className="mb-8 rounded-2xl border border-teal-100 bg-white p-5 shadow-sm">
+              <div className="flex items-start gap-4">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
+                  <CheckCircle className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs font-bold uppercase tracking-wider" style={{ color: "oklch(0.48 0.12 192)" }}>First visit</p>
+                  <h2 id="first-sign-in-heading" className="mt-1 text-lg font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Welcome — choose one helpful place to begin</h2>
+                  <p className="mt-1 text-sm leading-relaxed text-gray-600">Your account keeps saved resources in one place. If you are supporting someone with speech or communication goals, create a private tracker profile to record meaningful observations at your own pace.</p>
+                  <div className="mt-4 flex flex-wrap items-center gap-3">
+                    <Link href="/tools/speech-progress-tracker/dashboard" onClick={dismissFirstSignInPrompt} className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
+                      Start Speech Progress Tracker <ArrowRight className="h-4 w-4" />
+                    </Link>
+                    <Link href="/toolkit" onClick={dismissFirstSignInPrompt} className="text-sm font-semibold underline underline-offset-2" style={{ color: "oklch(0.48 0.12 192)" }}>Explore My Disability Toolkit</Link>
+                    <button type="button" onClick={dismissFirstSignInPrompt} className="text-sm text-gray-500 underline underline-offset-2 hover:text-gray-700">Dismiss</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+          )}
+
           {/* WELCOME BANNER — shown when user has no saved items */}
           {!savedLoading && (!savedItems || savedItems.length === 0) && activeTab === "saved" && (
             <div className="mb-8 p-6 rounded-2xl border border-teal-100" style={{ background: "linear-gradient(135deg, oklch(0.97 0.03 192) 0%, oklch(0.98 0.02 80) 100%)" }}>

@@ -498,6 +498,7 @@ export default function SpeechTrackerLanding() {
                 </div>
               ))}
             </div>
+            <div className="mt-7 text-center"><Link href="/tools/speech-progress-tracker/audio-privacy" className="inline-flex items-center gap-2 rounded-xl border-2 px-4 py-2.5 text-sm font-semibold transition-transform hover:-translate-y-0.5" style={{ borderColor: "oklch(0.48 0.12 192)", color: "oklch(0.48 0.12 192)" }}><Lock className="h-4 w-4" /> Read the Audio Records & Privacy Guide</Link></div>
           </div>
         </section>
 

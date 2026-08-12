@@ -15,5 +15,8 @@ export default defineConfig({
   test: {
     environment: "node",
     include: ["server/**/*.test.ts", "server/**/*.spec.ts"],
+    // Several browser regressions launch Chromium against the shared local development server.
+    // Serial file execution prevents separate workers from contending for those browser resources.
+    fileParallelism: false,
   },
 });

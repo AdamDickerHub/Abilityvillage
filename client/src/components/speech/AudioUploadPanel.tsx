@@ -10,6 +10,7 @@
  */
 
 import { useState, useRef, useCallback } from "react";
+import { Link } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -152,16 +153,19 @@ export default function AudioUploadPanel({
     <div className="space-y-4">
       {/* Consent checkbox */}
       {!recordingId && (
-        <div className="flex items-start gap-3 p-3 rounded-lg bg-amber-50 border border-amber-200">
-          <Checkbox
-            id="audio-consent"
-            checked={consentGiven}
-            onCheckedChange={(v) => setConsentGiven(!!v)}
-            className="mt-0.5"
-          />
-          <Label htmlFor="audio-consent" className="text-sm text-amber-900 leading-relaxed cursor-pointer">
-            I have the person’s permission when they can give it, or the authority to consent for them. The audio is stored securely for this person’s progress tracking and used only to transcribe and analyse this recording. The exact transcription, including approximations, is preserved as heard. A primary or editing caregiver can remove the recording and its analysis from the tracker at any time in Recordings History.
-          </Label>
+        <div className="rounded-lg border border-amber-200 bg-amber-50 p-3">
+          <div className="flex items-start gap-3">
+            <Checkbox
+              id="audio-consent"
+              checked={consentGiven}
+              onCheckedChange={(v) => setConsentGiven(!!v)}
+              className="mt-0.5"
+            />
+            <Label htmlFor="audio-consent" className="text-sm text-amber-900 leading-relaxed cursor-pointer">
+              I have the person’s permission when they can give it, or the authority to consent for them. The audio is stored securely for this person’s progress tracking and used only to transcribe and analyse this recording. The exact transcription, including approximations, is preserved as heard. A primary or editing caregiver can remove the recording and its analysis from the tracker at any time in Recordings History.
+            </Label>
+          </div>
+          <Link href="/tools/speech-progress-tracker/audio-privacy" className="ml-7 mt-2 inline-block text-xs font-semibold text-amber-900 underline underline-offset-2">Read the Audio Records & Privacy Guide</Link>
         </div>
       )}
 

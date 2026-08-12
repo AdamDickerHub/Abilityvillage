@@ -20,7 +20,7 @@ import {
   Loader2, Play, ChevronRight, MessageCircle, Download, Cpu,
   UserPlus, Users, Mail, Check, X, Clock, Shield, Eye, Briefcase,
   Copy, CheckCheck, Share2, Link as LinkIcon, Trash2, RefreshCw, Image,
-  Mic, ChevronDown, ChevronUp, FileAudio
+  Mic, ChevronDown, ChevronUp, FileAudio, ShieldCheck
 } from "lucide-react";
 import { toast } from "sonner";
 import { useState } from "react";
@@ -576,6 +576,7 @@ function RecordingsHistoryPanel({ personId, canDelete }: { personId: number; can
         {recordings && recordings.length > 0 && (
           <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-teal-50 text-teal-700">{recordings.length}</span>
         )}
+        <Link href="/tools/speech-progress-tracker/audio-privacy" className="ml-auto inline-flex items-center gap-1 text-xs font-semibold text-teal-700 hover:underline"><ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" /> Privacy guide</Link>
       </div>
 
       <div className="divide-y divide-gray-50">

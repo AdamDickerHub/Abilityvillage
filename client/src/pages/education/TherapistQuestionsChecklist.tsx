@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useState } from "react";
-import { Check, ClipboardCopy, DollarSign, Heart, MessageSquareText, Phone, Printer, Shield, Star, Users, Brain, Accessibility } from "lucide-react";
+import { Check, ClipboardCopy, DollarSign, FileDown, Heart, MessageSquareText, Phone, Printer, Shield, Star, Users, Brain, Accessibility } from "lucide-react";
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import SEO from "@/components/SEO";
 import { Link } from "wouter";
@@ -227,6 +227,9 @@ export default function TherapistQuestionsChecklist() {
       window.prompt("Copy this blank checklist link:", `${window.location.origin}/education/therapist-questions-checklist`);
     }
   };
+  const handleStructuredExport = () => {
+    window.open("/education/therapist-questions-checklist/export", "_blank", "noopener,noreferrer");
+  };
 
   const current = therapists[activeTherapist];
   const checkedCount = current.checked.length;
@@ -280,6 +283,9 @@ export default function TherapistQuestionsChecklist() {
             </button>
             <button type="button" onClick={handleShare} aria-describedby="share-privacy-note" className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border-2 transition-all hover:-translate-y-0.5" style={{ borderColor: HUB_COLOR, color: HUB_COLOR }}>
               {sharedToast ? <><Check className="h-4 w-4 text-green-600" /> Blank link copied</> : <><ClipboardCopy className="h-4 w-4" /> Copy blank checklist link</>}
+            </button>
+            <button type="button" onClick={handleStructuredExport} className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-white transition-all hover:-translate-y-0.5" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
+              <FileDown className="h-4 w-4" /> Export structured PDF
             </button>
             <button type="button" onClick={() => window.print()} className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border-2 transition-all hover:-translate-y-0.5" style={{ borderColor: HUB_COLOR, color: HUB_COLOR }}>
               <Printer className="h-4 w-4" /> Print my comparison
