@@ -117,6 +117,21 @@ export default function SchoolQuestionsChecklist() {
     try { localStorage.setItem(LS_KEY, JSON.stringify(schools)); } catch {}
   }, [schools]);
 
+  useEffect(() => {
+    const sharedComparison = new URLSearchParams(window.location.search).get("cmp");
+    if (!sharedComparison) return;
+    try {
+      const parsed = JSON.parse(decodeURIComponent(atob(sharedComparison)));
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        const restored = Array.from({ length: SCHOOL_COUNT }, (_, index) => ({ ...emptySchool(), ...(parsed[index] ?? {}) }));
+        setSchools(restored);
+        setShowCompare(true);
+      }
+    } catch {
+      // An invalid or truncated share link should leave the visitor's saved checklist untouched.
+    }
+  }, []);
+
   const updateField = (field: keyof SchoolData, value: string) => {
     setSchools(prev => prev.map((s, i) => i === activeSchool ? { ...s, [field]: value } : s));
   };

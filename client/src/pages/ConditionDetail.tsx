@@ -1131,10 +1131,10 @@ function ShareButton({ condition }: { condition: Condition }) {
   return (<div className="relative my-1">
       <button
         onClick={() => setOpen(o => !o)}
-        className="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium border border-gray-200 text-gray-600 hover:bg-gray-50 transition-colors"
+        className="inline-flex items-center gap-1.5 px-2 sm:px-3 py-2 rounded-lg text-sm font-medium border border-gray-200 text-gray-600 hover:bg-gray-50 transition-colors"
         aria-label="Share this page"
       >
-        <Share2 className="h-3.5 w-3.5" /> Share
+        <Share2 className="h-3.5 w-3.5" /> <span className="hidden sm:inline">Share</span>
       </button>
       {open && (
         <div className="absolute right-0 top-full mt-2 bg-white rounded-2xl shadow-2xl border border-gray-100 z-50 overflow-hidden w-52">

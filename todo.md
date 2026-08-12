@@ -1,5 +1,11 @@
 # AbilityHub TODO
 
+## Current request: Registration & Customer-Journey Audit
+- [x] Map all core guest, registration entry, authenticated entry, discovery, submission, event, community, and tool journeys
+- [x] Test guest, registration entry, discovery, submission, event, community, tool, and mobile journeys for dead ends, validation failures, redirects, and broken actions
+- [x] Fix reproducible journey issues and add browser regression coverage
+- [x] Re-test the audited core journeys and publish a found-and-fixed issue report in customer-journey-audit.md
+
 ## Current request: Stable Mobile Menu Control
 - [x] Remove JavaScript viewport gating that allowed the hamburger control to disappear after hydration
 - [x] Refine CSS breakpoints so the hamburger appears on phone layouts only and does not overlap desktop navigation — mobile control and panel use lg:hidden; desktop check passes

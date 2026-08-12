@@ -235,6 +235,7 @@ export default function EventDetail() {
 
   const cfg = getTypeConfig(event.eventType);
   const isWebinar = event.eventType === "webinar";
+  const isRemoteEvent = event.eventType === "virtual" || isWebinar;
   const tags = parseTags(event.tags);
   const conditions = parseTags(event.conditions);
   const primaryLink = event.registrationUrl || event.website;
@@ -383,7 +384,7 @@ export default function EventDetail() {
                         rel="noopener noreferrer"
                         className="flex items-center gap-2 bg-teal-600 hover:bg-teal-700 text-white font-semibold px-6 py-3 rounded-xl transition-colors shadow-sm"
                       >
-                        {isWebinar ? "Join Webinar" : "Register Now"}
+                        {isRemoteEvent ? "Join Online Event" : "Register Now"}
                         <ExternalLink className="h-4 w-4" />
                       </a>
                     )}
@@ -460,16 +461,16 @@ export default function EventDetail() {
 
             {/* ── Sidebar ── */}
             <div className="xl:col-span-1 space-y-6">
-              {/* RSVP form — only for non-webinar events */}
-              {!isWebinar && (
+              {/* RSVP form — only for in-person events, matching server validation */}
+              {!isRemoteEvent && (
                 <RsvpForm eventId={event.id} eventTitle={event.title} />
               )}
 
-              {/* Webinar join card */}
-              {isWebinar && primaryLink && (
+              {/* Online event join card */}
+              {isRemoteEvent && primaryLink && (
                 <div className="bg-sky-50 border border-sky-200 rounded-xl p-6 text-center">
                   <Wifi className="h-10 w-10 text-sky-500 mx-auto mb-3" />
-                  <h3 className="font-bold text-sky-800 text-lg mb-2">Online Webinar</h3>
+                  <h3 className="font-bold text-sky-800 text-lg mb-2">Online Event</h3>
                   <p className="text-sky-700 text-sm mb-4">This is a virtual event. Use the link below to join or register.</p>
                   <a
                     href={primaryLink}
@@ -477,7 +478,7 @@ export default function EventDetail() {
                     rel="noopener noreferrer"
                     className="flex items-center justify-center gap-2 bg-sky-600 hover:bg-sky-700 text-white font-semibold px-5 py-3 rounded-lg transition-colors"
                   >
-                    Join Webinar <ExternalLink className="h-4 w-4" />
+                    Join Online Event <ExternalLink className="h-4 w-4" />
                   </a>
                 </div>
               )}

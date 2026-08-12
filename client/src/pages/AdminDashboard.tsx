@@ -300,7 +300,7 @@ export default function AdminDashboard() {
                 { id: "blog" as AdminTab, label: "Blog Posts", icon: BookOpen, badge: 0 },
                 { id: "claims" as AdminTab, label: "Claim Requests", icon: Shield, badge: claims?.filter((c: any) => c.status === "pending").length ?? 0 },
                 { id: "newsletter" as AdminTab, label: "Newsletter", icon: Mail, badge: subCount ?? 0 },
-                { id: "events" as AdminTab, label: "Events", icon: Calendar, badge: (adminEvents as any[])?.filter((e: any) => e.status === "pending").length ?? 0 },
+                { id: "events" as AdminTab, label: "Events", icon: Calendar, badge: (adminEvents as any[])?.filter((e: any) => e.status === "pending_review").length ?? 0 },
                 { id: "org-suggestions" as AdminTab, label: "Org Suggestions", icon: Building2, badge: (orgSuggestions as any[])?.filter((s: any) => s.status === "pending").length ?? 0 },
                 { id: "feature-requests" as AdminTab, label: "Feature Requests", icon: Lightbulb, badge: (featureReqs as any[])?.filter((r: any) => r.status === "new").length ?? 0 },
                 { id: "analytics" as AdminTab, label: "Analytics", icon: BarChart2, badge: 0 },
@@ -870,7 +870,7 @@ export default function AdminDashboard() {
                       {(adminEvents as any[]).map((ev: any) => (
                         <tr key={ev.id} className="hover:bg-gray-50 transition-colors">
                           <td className="px-5 py-3 font-medium text-gray-900 max-w-xs truncate">{ev.title}</td>
-                          <td className="px-5 py-3 text-gray-600 text-xs">{ev.startDate ? new Date(ev.startDate).toLocaleDateString() : "—"}</td>
+                          <td className="px-5 py-3 text-gray-600 text-xs">{ev.dateStart ? new Date(ev.dateStart).toLocaleDateString() : "—"}</td>
                           <td className="px-5 py-3 text-gray-600 text-xs">{ev.city || ev.country || (ev.isVirtual ? "Virtual" : "—")}</td>
                           <td className="px-5 py-3"><span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold ${ev.status === "approved" ? "text-green-700 bg-green-50" : ev.status === "rejected" ? "text-red-700 bg-red-50" : "text-yellow-700 bg-yellow-50"}`}>{ev.status}</span></td>
                           <td className="px-5 py-3">{ev.status === "pending_review" && (<div className="flex gap-2"><button onClick={() => updateEventStatusMutation.mutate({ id: ev.id, status: "upcoming" })} className="text-xs font-semibold text-green-700 bg-green-50 px-2 py-1 rounded-lg hover:bg-green-100 transition-colors flex items-center gap-1"><CheckCircle className="h-3 w-3" /> Approve</button><button onClick={() => updateEventStatusMutation.mutate({ id: ev.id, status: "cancelled" })} className="text-xs font-semibold text-red-700 bg-red-50 px-2 py-1 rounded-lg hover:bg-red-100 transition-colors flex items-center gap-1"><XCircle className="h-3 w-3" /> Reject</button></div>)}</td>

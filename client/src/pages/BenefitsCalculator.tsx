@@ -99,32 +99,39 @@ function calcBenefits(answers: CalcAnswers): Benefit[] {
   const isVeryLowIncome = incomeNum < 15000;
   const hasDoc = hasDisabilityDoc === "yes";
 
-  return ALL_BENEFITS.filter(b => {
+  const eligibleBenefits = ALL_BENEFITS.filter(b => {
     if (b.region !== country && b.region !== "all") return false;
 
     // USA filters
     if (country === "usa") {
-      if (b.name === "SSI" && !(isVeryLowIncome && hasDoc)) return false;
-      if (b.name === "SSDI" && isChild) return false;
-      if (b.name === "CHIP" && !isChild) return false;
-      if (b.name === "Medicare" && ageNum < 65) b.likelihood = "check";
+      if (b.name.startsWith("Supplemental Security Income") && !(isVeryLowIncome && hasDoc)) return false;
+      if (b.name.startsWith("Social Security Disability Insurance") && isChild) return false;
+      if (b.name.startsWith("CHIP") && !isChild) return false;
       if (b.name === "IDEA — Free Appropriate Public Education" && !isChild) return false;
-      if (!isLowIncome && ["Medicaid", "Section 8 Housing Choice Voucher"].includes(b.name)) b.likelihood = "check";
     }
 
     // Canada filters
     if (country === "canada") {
       if (b.name === "Child Disability Benefit (CDB)" && !isChild) return false;
-      if (b.name === "CPP-D" && isChild) return false;
+      if (b.name.startsWith("Canada Pension Plan Disability") && isChild) return false;
     }
 
     // UK filters
     if (country === "uk") {
-      if (b.name === "DLA for Children" && !isChild) return false;
-      if (b.name === "PIP" && isChild) return false;
+      if (b.name.startsWith("Disability Living Allowance") && !isChild) return false;
+      if (b.name.startsWith("Personal Independence Payment") && isChild) return false;
     }
 
     return true;
+  });
+
+  return eligibleBenefits.map((benefit) => {
+    let likelihood = benefit.likelihood;
+    if (country === "usa") {
+      if (benefit.name === "Medicare" && ageNum < 65) likelihood = "check";
+      if (!isLowIncome && ["Medicaid", "Section 8 Housing Choice Voucher"].includes(benefit.name)) likelihood = "check";
+    }
+    return { ...benefit, likelihood };
   }).sort((a, b) => {
     const order = { high: 0, medium: 1, check: 2 };
     return order[a.likelihood] - order[b.likelihood];
@@ -209,8 +216,6 @@ export default function BenefitsCalculatorPage() {
                   { value: "canada", label: "🇨🇦 Canada" },
                   { value: "uk", label: "🇬🇧 United Kingdom" },
                   { value: "europe", label: "🇪🇺 Europe" },
-                  { value: "australia", label: "🇦🇺 Australia" },
-                  { value: "other", label: "🌍 Other" },
                 ].map(c => (
                   <button key={c.value} onClick={() => { set("country", c.value); next(); }}
                     className="p-4 rounded-2xl border-2 bg-white text-sm font-semibold text-gray-700 hover:border-teal-400 hover:shadow-sm transition-all active:scale-[0.97]"

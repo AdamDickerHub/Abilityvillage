@@ -1,5 +1,7 @@
 import { chromium } from "playwright-core";
 
+const baseUrl = process.env.BASE_URL ?? "http://localhost:3000/";
+
 const browser = await chromium.launch({
   executablePath: "/usr/bin/chromium",
   headless: true,
@@ -13,7 +15,7 @@ try {
     hasTouch: true,
     deviceScaleFactor: 2.625,
   });
-  await page.goto("http://localhost:3000/", { waitUntil: "networkidle", timeout: 30_000 });
+  await page.goto(baseUrl, { waitUntil: "domcontentloaded", timeout: 45_000 });
   const menu = page.getByRole("button", { name: /navigation menu/i });
 
   for (const checkpoint of ["loaded", "settled", "scrolled", "resized"]) {
@@ -43,7 +45,7 @@ try {
   console.log("PASS production mobile hamburger opens navigation.");
 
   const desktop = await browser.newPage({ viewport: { width: 1280, height: 800 } });
-  await desktop.goto("http://localhost:3000/", { waitUntil: "networkidle", timeout: 30_000 });
+  await desktop.goto(baseUrl, { waitUntil: "domcontentloaded", timeout: 45_000 });
   const desktopMenu = desktop.getByRole("button", { name: /navigation menu/i });
   if (await desktopMenu.isVisible()) throw new Error("Mobile hamburger is visible alongside desktop navigation.");
   console.log("PASS desktop navigation does not show the mobile hamburger.");

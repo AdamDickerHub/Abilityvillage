@@ -447,6 +447,11 @@ export default function DirectoryPage() {
   const params = useMemo(() => new URLSearchParams(search), [search]);
   const urlRegion = params.get("region") as RegionKey | null;
   const urlQuery = params.get("q") ?? "";
+  const urlCondition = params.get("condition") ?? "";
+  const urlSpecialty = params.get("specialty") ?? "";
+  const urlType = params.get("type") ?? "";
+  const urlLocation = params.get("location") ?? "";
+  const urlDiscoveryQuery = urlQuery || urlCondition || urlSpecialty || urlLocation;
   // state= (US) or province= (CA) from map click; resolve abbreviations to full names
   const urlStateRaw = params.get("state") ?? params.get("province") ?? "";
 
@@ -464,8 +469,8 @@ export default function DirectoryPage() {
 
   // Debounced search query
   const { trackEvent } = useAnalytics();
-  const [searchInput, setSearchInput] = useState(urlQuery);
-  const [searchQuery, setSearchQuery] = useState(urlQuery);
+  const [searchInput, setSearchInput] = useState(urlDiscoveryQuery);
+  const [searchQuery, setSearchQuery] = useState(urlDiscoveryQuery);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const handleSearchInput = (val: string) => {
@@ -474,7 +479,8 @@ export default function DirectoryPage() {
     debounceRef.current = setTimeout(() => setSearchQuery(val), 280);
   };
 
-  const [activeCategory, setActiveCategory] = useState<string>("all");
+  const resolvedInitialCategory = CATEGORIES.find(category => category.toLowerCase() === urlType.toLowerCase()) ?? "all";
+  const [activeCategory, setActiveCategory] = useState<string>(resolvedInitialCategory);
 
   // Sync region/query/state if URL params change (e.g. user clicks a map state or Header region link)
   useEffect(() => {
@@ -485,12 +491,16 @@ export default function DirectoryPage() {
       const resolved = urlStateRaw ? resolveStateName(urlStateRaw, urlRegion) : "";
       setGeoState(resolved);
     }
-    if (urlQuery) {
-      setSearchInput(urlQuery);
-      setSearchQuery(urlQuery);
+    if (urlDiscoveryQuery) {
+      setSearchInput(urlDiscoveryQuery);
+      setSearchQuery(urlDiscoveryQuery);
+    }
+    const matchingCategory = CATEGORIES.find(category => category.toLowerCase() === urlType.toLowerCase());
+    if (matchingCategory) {
+      setActiveCategory(matchingCategory);
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [urlRegion, urlQuery, urlStateRaw]);
+  }, [urlRegion, urlDiscoveryQuery, urlStateRaw, urlType]);
 
   const [showFilters, setShowFilters] = useState(false);
   const [viewMode, setViewMode] = useState<"list" | "map">("list");

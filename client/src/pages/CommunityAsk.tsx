@@ -1,7 +1,7 @@
 /* Community Q&A Board — redesigned with modern forum layout
  * Features: featured questions, category tags, better cards, improved detail view
  */
-import { useState, useMemo, useCallback } from "react";
+import { useState, useMemo, useCallback, useEffect } from "react";
 import { Link } from "wouter";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -190,6 +190,13 @@ export default function CommunityAskPage() {
   const [answerBody, setAnswerBody] = useState("");
   const [answerName, setAnswerName] = useState("");
   const [answerWebsiteConfirm, setAnswerWebsiteConfirm] = useState("");
+
+  useEffect(() => {
+    const questionId = Number(new URLSearchParams(window.location.search).get("q"));
+    if (Number.isInteger(questionId) && questionId > 0) {
+      setSelectedQuestion(questionId);
+    }
+  }, []);
 
   const { data, refetch, isLoading } = trpc.community.listQuestions.useQuery({
     conditionTag: conditionFilter || undefined,

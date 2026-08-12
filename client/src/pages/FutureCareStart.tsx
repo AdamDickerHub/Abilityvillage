@@ -204,7 +204,7 @@ const SECTIONS: {
 // ─────────────────────────────────────────────────────────────────────────────
 
 export default function FutureCareStart() {
-  const [, navigate] = useLocation();
+  const [location, navigate] = useLocation();
   const { isAuthenticated } = useAuth();
   const [profileId, setProfileId] = useState<number | null>(null);
   const [activeSection, setActiveSection] = useState<SectionKey | null>(null);
@@ -235,12 +235,14 @@ export default function FutureCareStart() {
     onError: () => setSavingSection(false),
   });
 
-  // Auto-select first profile
+  // Select an explicitly linked profile when valid; otherwise use the first profile.
   useEffect(() => {
     if (!profilesLoading && profiles.length > 0 && !profileId) {
-      setProfileId((profiles[0] as any).id);
+      const linkedProfileId = Number(new URLSearchParams(location.split("?")[1] ?? "").get("profile"));
+      const linkedProfile = profiles.find((profile: any) => profile.id === linkedProfileId) as any;
+      setProfileId(linkedProfile?.id ?? (profiles[0] as any).id);
     }
-  }, [profiles, profilesLoading, profileId]);
+  }, [profiles, profilesLoading, profileId, location]);
 
   // Load section data when switching sections
   useEffect(() => {
@@ -505,14 +507,14 @@ export default function FutureCareStart() {
             </div>
             <div className="flex items-center gap-3">
               <Link
-                href="/future-care-plan/circle"
+                href={`/future-care-plan/circle${profileId ? `?profile=${profileId}` : ""}`}
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-gray-200 text-sm font-medium hover:bg-gray-50 transition-colors"
                 style={{ color: "oklch(0.22 0.06 240)" }}
               >
                 <Users className="h-4 w-4" /> Circle of Support
               </Link>
               <Link
-                href="/future-care-plan/gaps"
+                href="#gap-guidance"
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-gray-200 text-sm font-medium hover:bg-gray-50 transition-colors"
                 style={{ color: "oklch(0.22 0.06 240)" }}
               >
@@ -718,7 +720,7 @@ function DirectoryMatchingSection({ planData, profile }: { planData: any; profil
   if (matched.length === 0) return null;
 
   return (
-    <div className="mt-10">
+    <div id="gap-guidance" className="mt-10 scroll-mt-28">
       <div className="flex items-center justify-between mb-4">
         <div>
           <h2 className="text-lg font-bold" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
