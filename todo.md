@@ -33,12 +33,12 @@
 ## Current request: Stable Mobile Menu Control
 - [x] Remove JavaScript viewport gating that allowed the hamburger control to disappear after hydration
 - [x] Refine CSS breakpoints so the hamburger appears on phone layouts only and does not overlap desktop navigation — mobile control and panel use lg:hidden; desktop check passes
-- [ ] Verify the deployed site through load, scroll, resize, and touch open-and-close interactions; request physical-device confirmation if required
+- [x] Verify the deployed site through load, scroll, resize, and touch open-and-close interactions — published-site check passed at the affected phone width
 
 ## Current request: Live Mobile Menu Interaction
 - [x] Diagnose the local interaction fragility — header stacking and JavaScript viewport gating made the trigger vulnerable
 - [x] Repair the local touch interaction with a persistent fixed trigger above header reflow; coordinate tap tests pass through load, scroll, and resize
-- [ ] Assert the published menu closes after touch interaction and that the header does not intercept the mobile trigger after load, scroll, or resize
+- [x] Assert the published menu closes after touch interaction and that the header does not intercept the mobile trigger after load, scroll, or resize — published touch cycle passed
 
 ## Current request: Persistent Mobile Menu Control
 - [x] Anchor the mobile hamburger control so it remains visible at the right edge on narrow phone viewports
