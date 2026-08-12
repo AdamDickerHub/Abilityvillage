@@ -1,5 +1,9 @@
 # AbilityHub TODO
 
+## Current request: Independent Fixed Mobile Menu
+- [x] Replace the header-bound hamburger with a dedicated fixed mobile-only trigger outside header layout
+- [x] Verify fixed trigger persistence and touch open/close behavior on phone-sized layouts — fixed control remains visible through load, scroll, resize, and touch open/close checks
+
 ## Current request: Homepage Green Hero Restoration
 - [x] Restore the original green family hero image and teal overlay on the public homepage
 - [x] Verify the restored homepage hero image at desktop and phone widths

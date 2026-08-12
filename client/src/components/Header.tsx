@@ -342,16 +342,6 @@ export default function Header() {
                 )}
               </button>
             </div>
-            <button
-              className="absolute right-4 top-1/2 z-[60] inline-flex min-h-11 min-w-11 -translate-y-1/2 items-center justify-center rounded-xl border border-teal-100 bg-teal-50 p-2 text-teal-800 shadow-md transition-all duration-150 hover:bg-teal-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 lg:hidden [@media(hover:none)]:inline-flex"
-              onClick={() => (mobileOpen ? closeMobileMenu() : openMobileMenu())}
-              aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-              aria-expanded={mobileOpen}
-              aria-controls="mobile-navigation"
-              title={mobileOpen ? "Close menu" : "Open menu"}
-            >
-              {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-            </button>
           </div>
         </div>
 
@@ -601,6 +591,17 @@ export default function Header() {
           </div>
         )}
       </header>
+
+      <button
+        className="fixed right-3 top-11 z-[80] flex h-12 w-12 items-center justify-center rounded-xl border border-teal-100 bg-teal-50 p-2 text-teal-800 shadow-lg transition-all duration-150 hover:bg-teal-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 lg:hidden [@media(hover:none)]:flex"
+        onClick={() => (mobileOpen ? closeMobileMenu() : openMobileMenu())}
+        aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+        aria-expanded={mobileOpen}
+        aria-controls="mobile-navigation"
+        title={mobileOpen ? "Close menu" : "Open menu"}
+      >
+        {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+      </button>
 
       {/* Mobile menu */}
       {mobileOpen && (
