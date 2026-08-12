@@ -1,5 +1,14 @@
 # AbilityHub TODO
 
+## Current request: Homepage Green Hero Restoration
+- [x] Restore the original green family hero image and teal overlay on the public homepage
+- [x] Verify the restored homepage hero image at desktop and phone widths
+- [x] Verify and restore the teal overlay treatment in the live hero rendering — desktop and 384px phone visual checks confirm the green family image, teal overlay, legible copy, and visible hamburger
+
+## Current request: Mobile Hamburger Hydration Stability
+- [x] Identify and remove the viewport-only behavior that could hide the mobile hamburger after browser layout changes
+- [x] Verify the trigger stays visible and opens after initial page load, delayed hydration, scrolling, and resizing — visual phone check, touch-cycle automation, and public CMS mobile-navigation test passed
+
 ## Current request: Full CMS & Administration
 - [x] Audit existing content, public routes, admin modules, roles, SEO, media, and integrations against the CMS specification
 - [x] Define and migrate the secure CMS data model for pages, sections, revisions, media, navigation, settings, redirects, affiliates, leads, and content lifecycle

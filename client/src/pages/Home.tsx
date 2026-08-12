@@ -1004,7 +1004,7 @@ export default function Home() {
               alt="Diverse families and individuals with disabilities supported by Ability Village"
               className="w-full h-full object-cover object-center"
             />
-            <div className="absolute inset-0" style={{ background: "linear-gradient(105deg, oklch(0.22 0.06 240 / 0.88) 0%, oklch(0.22 0.06 240 / 0.70) 50%, oklch(0.22 0.06 240 / 0.30) 100%)" }} />
+            <div className="absolute inset-0" style={{ background: "linear-gradient(105deg, oklch(0.30 0.10 192 / 0.90) 0%, oklch(0.30 0.10 192 / 0.72) 50%, oklch(0.30 0.10 192 / 0.30) 100%)" }} />
           </div>
 
           <div className="relative container py-20">

@@ -343,7 +343,7 @@ export default function Header() {
               </button>
             </div>
             <button
-              className="absolute right-4 top-1/2 z-[60] inline-flex min-h-11 min-w-11 -translate-y-1/2 items-center justify-center rounded-xl border border-teal-100 bg-teal-50 p-2 text-teal-800 shadow-md transition-all duration-150 hover:bg-teal-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 lg:hidden"
+              className="absolute right-4 top-1/2 z-[60] inline-flex min-h-11 min-w-11 -translate-y-1/2 items-center justify-center rounded-xl border border-teal-100 bg-teal-50 p-2 text-teal-800 shadow-md transition-all duration-150 hover:bg-teal-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 lg:hidden [@media(hover:none)]:inline-flex"
               onClick={() => (mobileOpen ? closeMobileMenu() : openMobileMenu())}
               aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={mobileOpen}
@@ -608,7 +608,7 @@ export default function Header() {
           id="mobile-navigation"
           role="dialog"
           aria-label="Mobile navigation"
-          className={`fixed inset-0 z-40 overflow-y-auto bg-white px-4 pb-8 pt-32 transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none lg:hidden ${mobilePanelVisible ? "translate-x-0 opacity-100" : "translate-x-full opacity-0"}`}
+          className={`fixed inset-0 z-40 overflow-y-auto bg-white px-4 pb-8 pt-32 transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none lg:hidden [@media(hover:none)]:block ${mobilePanelVisible ? "translate-x-0 opacity-100" : "translate-x-full opacity-0"}`}
         >
           <nav className="space-y-2">
             {[
