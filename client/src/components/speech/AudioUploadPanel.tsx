@@ -160,9 +160,7 @@ export default function AudioUploadPanel({
             className="mt-0.5"
           />
           <Label htmlFor="audio-consent" className="text-sm text-amber-900 leading-relaxed cursor-pointer">
-            I consent to uploading this audio recording. The audio will be stored securely and used only
-            to transcribe and analyse speech patterns for this person's progress tracking. The exact
-            transcription (including all approximations) will be preserved as recorded.
+            I have the person’s permission when they can give it, or the authority to consent for them. The audio is stored securely for this person’s progress tracking and used only to transcribe and analyse this recording. The exact transcription, including approximations, is preserved as heard. A primary or editing caregiver can remove the recording and its analysis from the tracker at any time in Recordings History.
           </Label>
         </div>
       )}

@@ -1,5 +1,27 @@
 # AbilityHub TODO
 
+## Current request: Therapist Checklist & Speech Tracker Accessibility Review
+- [x] Audit public call-to-action labels and replace ambiguous repeated wording with descriptive, purpose-specific labels
+- [x] Add provider response notes and useful decision ratings to the therapist comparison checklist without exposing private notes in shared links
+- [x] Expand the therapist checklist with physical therapy, evaluation, goal-setting, discharge, staffing, continuity, availability, trial-session, and language-access questions
+- [x] Add concise “listen for” guidance that helps families interpret provider answers
+- [x] Clarify Speech Progress Tracker audience and provide a clear path for parents of children
+- [x] Reorganize Speech Progress Tracker onboarding content around the four-step cycle and add accessible product previews
+- [x] Add clear audio handling, deletion, dignity-first consent, and AAC guidance to Speech Progress Tracker
+- [x] Correct amber heading contrast and standardize spelling on Speech Progress Tracker
+- [x] Move the four-step Speech Progress Tracker cycle into the primary onboarding flow near the top of the page
+- [x] Audit remaining Speech Progress Tracker landing-page wording for British spellings and standardize to American English
+- [x] Add regression tests and responsive accessibility verification for the revised tools — 59 tests across 17 files pass; TypeScript clean; desktop and 390px mobile visual verification recorded in tool-enhancements-verification.md
+
+## Current request: CMS Approval, Event Series & Preview Enhancements
+- [x] Add a CMS dashboard card for pending approvals
+- [x] Add a reusable editor for recurring online event series
+- [x] Add per-page CMS preview links before publishing
+- [x] Test the approval card and recurring-event editor controls
+- [x] Exercise a CMS draft-page preview end to end and verify its preview banner, noindex state, and content rendering
+- [x] Exercise a recurring online-event series creation end to end and verify all generated occurrences retain the shared join link and online classification
+- [x] Run full regression and TypeScript validation after CMS enhancements — 54 tests across 16 files pass; TypeScript compiles without errors
+
 ## Current request: Independent Fixed Mobile Menu
 - [x] Replace the header-bound hamburger with a dedicated fixed mobile-only trigger outside header layout
 - [x] Verify fixed trigger persistence and touch open/close behavior on phone-sized layouts — fixed control remains visible through load, scroll, resize, and touch open/close checks

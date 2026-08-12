@@ -5,6 +5,7 @@ import type { TrpcContext } from "./_core/context";
 import { sdk } from "./_core/sdk";
 
 const PHIL_OPEN_ID = "T8GMrLxQSCbYFRL6v7wZRJ";
+const ADMIN_OPEN_ID = process.env.OWNER_OPEN_ID;
 function editorContext(): TrpcContext {
   return {
     user: { id: 8430001, openId: PHIL_OPEN_ID, email: "philvetrano13.1@gmail.com", name: "Phil Vetrano", loginMethod: "manus", role: "editor", createdAt: new Date(), updatedAt: new Date(), lastSignedIn: new Date() },
@@ -41,6 +42,26 @@ describe("authenticated editor workspace", () => {
 
     } finally {
       await caller.siteContent.update({ contentKey: description!.contentKey, value: description!.value });
+      await browser.close();
+    }
+  }, 60_000);
+
+  it("shows the approval card and recurring online event-series controls to an administrator", async () => {
+    if (!ADMIN_OPEN_ID) return;
+    const browser = await chromium.launch({ executablePath: "/usr/bin/chromium", headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
+    const context = await browser.newContext({ baseURL: "http://localhost:3000" });
+    const token = await sdk.createSessionToken(ADMIN_OPEN_ID, { name: "Adam Dicker" });
+    await context.addCookies([{ name: "app_session_id", value: token, url: "http://localhost:3000", httpOnly: true, sameSite: "Lax" }]);
+    const page = await context.newPage();
+    try {
+      await page.goto("/admin/cms", { waitUntil: "domcontentloaded" });
+      await page.getByText("Pending approvals", { exact: true }).waitFor();
+      await page.getByRole("button", { name: "Event Series" }).click();
+      await page.getByRole("heading", { name: "Recurring online event series" }).waitFor();
+      await page.getByLabel("Series title").waitFor({ state: "visible" });
+      await page.getByLabel("Online registration or join URL").waitFor({ state: "visible" });
+      expect(await page.getByRole("button", { name: "Create online event series" }).isDisabled()).toBe(true);
+    } finally {
       await browser.close();
     }
   }, 60_000);

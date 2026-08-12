@@ -24,7 +24,7 @@ function asItems(value: unknown): Record<string, unknown>[] {
   return Array.isArray(value) ? value.filter(item => item && typeof item === "object") as Record<string, unknown>[] : [];
 }
 
-function CmsSection({ section }: { section: { sectionType: string; data: string } }) {
+export function CmsSection({ section }: { section: { sectionType: string; data: string } }) {
   const data = parseData(section.data);
   const heading = asText(data.heading, asText(data.title));
   const body = asText(data.body, asText(data.description));
@@ -62,4 +62,18 @@ export default function CMSPublicPage() {
   const jsonLd = customSchema ?? { "@context": "https://schema.org", "@type": page.schemaType || "WebPage", name: page.title, description: page.metaDescription || undefined, url: `https://abilityvillage.com/${page.slug}` };
 
   return <div className="min-h-screen bg-white"><SEO title={page.seoTitle || page.title} description={page.metaDescription || "Ability Village resources and support."} image={page.socialImage || undefined} url={`/${page.slug}`} type="website" breadcrumbs={page.breadcrumbEnabled ? [{ name: "Home", url: "/" }, { name: page.title, url: `/${page.slug}` }] : undefined} jsonLd={jsonLd} /><Header />{sections.length > 0 ? sections.map(section => <CmsSection key={section.id} section={section} />) : <main className="mx-auto max-w-4xl px-4 py-20"><div className="rounded-2xl bg-slate-50 p-8"><h1 className="font-serif text-4xl font-bold text-slate-900">{page.title}</h1><p className="mt-4 text-slate-600">This CMS-managed page is ready for sections to be added in the editor workspace.</p><div className="mt-6 flex items-center gap-2 text-sm text-teal-700"><CheckCircle2 className="h-4 w-4" />Published and managed in Ability Village CMS</div></div></main>}<Footer /></div>;
+}
+
+export function CMSPreviewPage() {
+  const [, params] = useRoute("/cms-preview/:id");
+  const id = Number(params?.id ?? 0);
+  const pageQuery = trpc.cms.pages.get.useQuery({ id }, { enabled: id > 0 });
+  const sectionsQuery = trpc.cms.sections.list.useQuery({ pageId: id }, { enabled: id > 0 });
+  const page = pageQuery.data;
+  const sections = sectionsQuery.data ?? [];
+
+  if (pageQuery.isLoading || sectionsQuery.isLoading) return <div className="min-h-screen bg-slate-50"><Header /><main className="flex min-h-[60vh] items-center justify-center pt-24"><Loader2 className="h-8 w-8 animate-spin text-teal-700" /></main><Footer /></div>;
+  if (!page) return <div className="min-h-screen bg-slate-50"><Header /><main className="mx-auto flex min-h-[60vh] max-w-xl flex-col items-center justify-center px-5 pt-24 text-center"><FileQuestion className="h-12 w-12 text-teal-700" /><h1 className="mt-4 font-serif text-3xl font-bold text-slate-900">Preview unavailable</h1><p className="mt-3 text-slate-600">You need CMS author access to preview this page.</p><Link href="/editors" className="mt-6 font-semibold text-teal-700">Return to CMS</Link></main><Footer /></div>;
+
+  return <div className="min-h-screen bg-white"><SEO title={`${page.seoTitle || page.title} (Preview)`} description={page.metaDescription || "CMS page preview"} url={`/cms-preview/${page.id}`} noindex /><Header /><div className="fixed inset-x-0 top-[88px] z-30 bg-amber-400 px-4 py-2 text-center text-sm font-bold text-amber-950">Preview mode — this draft is not public</div><main className="pt-10">{sections.length > 0 ? sections.map(section => <CmsSection key={section.id} section={section} />) : <div className="mx-auto max-w-4xl px-4 py-20"><h1 className="font-serif text-4xl font-bold text-slate-900">{page.title}</h1><p className="mt-4 text-slate-600">Add structured sections in the CMS to complete this preview.</p></div>}</main><Footer /></div>;
 }

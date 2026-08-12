@@ -518,15 +518,28 @@ function ShareLinksPanel({ personId }: { personId: number }) {
 }
 
 /** Recordings history — all audio uploads for a person */
-function RecordingsHistoryPanel({ personId }: { personId: number }) {
+function RecordingsHistoryPanel({ personId, canDelete }: { personId: number; canDelete: boolean }) {
   const [expanded, setExpanded] = useState(false);
   const [openIds, setOpenIds] = useState<Set<number>>(new Set());
   const { isAuthenticated } = useAuth();
+  const utils = trpc.useUtils();
 
   const { data: recordings, isLoading } = trpc.speechAudio.getPersonRecordings.useQuery(
     { personId, limit: 50 },
     { enabled: isAuthenticated && personId > 0 }
   );
+
+  const deleteRecording = trpc.speechAudio.deleteRecording.useMutation({
+    onSuccess: async () => {
+      await Promise.all([
+        utils.speechAudio.getPersonRecordings.invalidate({ personId, limit: 50 }),
+        utils.speechAudio.getPersonInsights.invalidate({ personId }),
+        utils.speech.getProgressDashboard.invalidate({ personId }),
+      ]);
+      toast.success("Recording removed from Speech Progress Tracker.");
+    },
+    onError: (error) => toast.error(error.message),
+  });
 
   const toggleOpen = (id: number) => {
     setOpenIds(prev => {
@@ -615,6 +628,21 @@ function RecordingsHistoryPanel({ personId }: { personId: number }) {
                 )}
                 {rec.analysisStatus === "pending" && <div className="text-gray-400 italic">Analysis pending…</div>}
                 {rec.analysisStatus === "failed" && <div className="text-red-400 italic">Analysis failed</div>}
+                {canDelete && (
+                  <button
+                    type="button"
+                    disabled={deleteRecording.isPending}
+                    onClick={() => {
+                      if (window.confirm("Remove this recording from Speech Progress Tracker? Its audio and analysis will no longer be available in the tool.")) {
+                        deleteRecording.mutate({ recordingId: rec.id });
+                      }
+                    }}
+                    className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-red-700 hover:text-red-900 disabled:opacity-50"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    Remove this recording
+                  </button>
+                )}
               </div>
             )}
           </div>
@@ -918,7 +946,7 @@ export default function SpeechTrackerPersonHub() {
           {isPrimary && <CaregiverAccessPanel personId={id} />}
 
           {/* Recordings History */}
-          <RecordingsHistoryPanel personId={id} />
+          <RecordingsHistoryPanel personId={id} canDelete={canEdit} />
 
           {/* Share links management — primary caregivers only */}
           {isPrimary && <ShareLinksPanel personId={id} />}

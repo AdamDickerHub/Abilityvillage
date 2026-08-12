@@ -441,6 +441,32 @@ export const speechAudioRouter = router({
     }),
 
   /**
+   * Remove an uploaded recording from the Speech Progress Tracker.
+   * The storage key and all in-tool references are removed from the database,
+   * making the private audio inaccessible through the application.
+   */
+  deleteRecording: protectedProcedure
+    .input(z.object({ recordingId: z.number().int().positive() }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await requireDb();
+      const rows = await db
+        .select({ id: speechAudioRecordings.id, personId: speechAudioRecordings.personId })
+        .from(speechAudioRecordings)
+        .where(eq(speechAudioRecordings.id, input.recordingId))
+        .limit(1);
+      const recording = rows[0];
+      if (!recording) throw new TRPCError({ code: "NOT_FOUND", message: "Recording not found." });
+
+      const access = await getPersonAccess(recording.personId, ctx.user.id);
+      if (access !== "primary" && access !== "caregiver") {
+        throw new TRPCError({ code: "FORBIDDEN", message: "Only a primary caregiver or editing caregiver can remove a recording." });
+      }
+
+      await db.delete(speechAudioRecordings).where(eq(speechAudioRecordings.id, input.recordingId));
+      return { success: true, personId: recording.personId };
+    }),
+
+  /**
    * Get all recordings for a session.
    */
   getSessionRecordings: protectedProcedure

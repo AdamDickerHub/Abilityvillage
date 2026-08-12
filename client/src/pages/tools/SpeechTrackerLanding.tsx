@@ -3,7 +3,7 @@
  * Route: /tools/speech-progress-tracker
  *
  * Tone: warm, grounded, dignity-first. No clinical jargon.
- * Audience: caregivers of adults with profound autism or complex communication needs.
+ * Audience: caregivers and supporters of children, teens, and adults with complex communication needs.
  */
 
 import { Link } from "wouter";
@@ -17,6 +17,7 @@ import {
   Image, Mic, Share2, FileText, PlayCircle, ChevronRight
 } from "lucide-react";
 import SEO from "@/components/SEO";
+import SpeechTrackerPreview from "@/components/speech/SpeechTrackerPreview";
 
 const features = [
   {
@@ -27,7 +28,7 @@ const features = [
   {
     icon: Heart,
     title: "Personally meaningful words",
-    desc: "Add the words that matter most to your person — names of family members, favourite foods, activities. The tool centres their life, not a generic word list.",
+    desc: "Add the words that matter most to your person — names of family members, favorite foods, activities, spoken words, AAC selections, signs, or picture messages. The tool centers their life, not a generic word list.",
   },
   {
     icon: BarChart2,
@@ -47,7 +48,7 @@ const features = [
   {
     icon: Download,
     title: "Export at any time",
-    desc: "Download a plain-language summary of all observations — clearly labelled as family-reported, non-clinical notes — to bring to appointments.",
+    desc: "Download a plain-language summary of all observations — clearly labeled as family-reported, non-clinical notes — to bring to appointments.",
   },
 ];
 
@@ -69,8 +70,8 @@ const howItWorks = [
   },
   {
     step: "4",
-    title: "Practise and re-track",
-    desc: "The tool suggests words to practise based on what's emerging. After practice, track again to see if the word is becoming more consistent.",
+    title: "Practice and check in again",
+    desc: "The tool suggests meaningful communication opportunities based on what is emerging. After practice, check in again to see what is becoming more consistent.",
   },
 ];
 
@@ -79,7 +80,8 @@ const values = [
   "Caregivers are the experts on the people they support",
   "Progress is not linear, and that is always OK",
   "This tool supports your observations — it does not replace a speech-language pathologist",
-  "Adults with disabilities deserve the same dignity and privacy as anyone else",
+  "The tracked person’s preferences, assent, and right to refuse recording matter at every age",
+  "Children, teens, and adults with disabilities deserve the same dignity and privacy as anyone else",
 ];
 
 export default function SpeechTrackerLanding() {
@@ -109,11 +111,11 @@ export default function SpeechTrackerLanding() {
               </h1>
 
               <p className="text-xl text-gray-600 leading-relaxed mb-4 max-w-2xl mx-auto">
-                A private, dignity-first tool for caregivers tracking speech development in adults with profound autism or complex communication needs.
+                A private, dignity-first tool for caregivers tracking communication growth with children, teens, and adults who have complex communication needs.
               </p>
 
               <p className="text-base text-gray-500 mb-10 max-w-xl mx-auto">
-                Built for the people who know their person best — family caregivers, support workers, and the teams around them.
+                Built for the people who know their person best — family caregivers, support workers, and teams — including people who use speech, AAC, sign, pictures, or a mix of communication methods.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -128,13 +130,13 @@ export default function SpeechTrackerLanding() {
                     onClick={() => startLogin()}
                     className="inline-flex items-center gap-2 px-8 py-4 rounded-xl text-white font-semibold text-base transition-all duration-200 hover:-translate-y-0.5 shadow-md"
                     style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
-                    Get started — it's free <ArrowRight className="h-5 w-5" />
+                    Create a free Speech Progress Tracker account <ArrowRight className="h-5 w-5" />
                   </button>
                 )}
                 <a href="#how-it-works"
                   className="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-semibold text-base border-2 transition-all duration-200 hover:-translate-y-0.5"
                   style={{ borderColor: "oklch(0.48 0.12 192)", color: "oklch(0.48 0.12 192)" }}>
-                  See how it works
+                  See how the Speech Progress Tracker works
                 </a>
               </div>
             </div>
@@ -152,15 +154,42 @@ export default function SpeechTrackerLanding() {
               </div>
               <h2 className="text-3xl md:text-4xl font-bold mb-4"
                 style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
-                New to the tracker? Here's everything you need to know
+                Is the Speech Progress Tracker right for your family?
               </h2>
               <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-                The Speech Progress Tracker has several tools that work together. This guide explains each one and the order to use them.
+                It is designed for people of any age whose communication deserves to be noticed with care. Use it for spoken words, AAC selections, signs, picture messages, gestures, or a combination — not only for speech.
+              </p>
+              <p className="mt-4 text-sm text-gray-600 max-w-2xl mx-auto">
+                Looking for help choosing a speech therapist, OT, PT, or ABA provider? <Link href="/education/therapist-questions-checklist" className="font-semibold underline underline-offset-2 text-teal-800">Use the Questions to Ask a Therapist Checklist</Link> instead.
               </p>
             </div>
 
+            <SpeechTrackerPreview />
+
+            <section id="how-it-works" aria-labelledby="quick-cycle-heading" className="mt-12 rounded-2xl border border-teal-100 bg-teal-50/60 p-5 md:p-7">
+              <div className="text-center max-w-2xl mx-auto">
+                <p className="text-sm font-bold uppercase tracking-widest text-teal-800">Start with this cycle</p>
+                <h2 id="quick-cycle-heading" className="mt-2 text-2xl md:text-3xl font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>Four gentle steps for noticing progress</h2>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">No clinical protocol and no audio upload required. Start with a meaningful moment, then return whenever it is useful.</p>
+              </div>
+              <ol className="mt-7 grid gap-3 sm:grid-cols-2">
+                {howItWorks.map(({ step, title, desc }) => (
+                  <li key={step} className="flex gap-3 rounded-xl border border-teal-100 bg-white p-4 shadow-sm">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-teal-700 text-sm font-bold text-white">{step}</span>
+                    <div><h3 className="font-bold text-slate-900">{title}</h3><p className="mt-1 text-sm leading-relaxed text-slate-600">{desc}</p></div>
+                  </li>
+                ))}
+              </ol>
+            </section>
+
             {/* Step-by-step feature guide */}
-            <div className="space-y-4">
+            <details className="mt-10 group rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <summary className="cursor-pointer list-none flex items-center justify-between gap-4 font-bold text-slate-900">
+                <span>Open the detailed tool guide</span>
+                <ChevronRight className="h-5 w-5 transition-transform group-open:rotate-90" aria-hidden="true" />
+              </summary>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">The four-step cycle below is enough to get started. Open this reference when you want a closer look at every tool.</p>
+              <div className="mt-5 space-y-4">
 
               {/* Step 1 */}
               <div className="rounded-2xl border-2 overflow-hidden" style={{ borderColor: "oklch(0.88 0.08 192)" }}>
@@ -176,7 +205,7 @@ export default function SpeechTrackerLanding() {
                 </div>
                 <div className="px-6 py-5 bg-white">
                   <p className="text-gray-700 leading-relaxed mb-3">
-                    From the <strong>My Profiles</strong> dashboard, click <strong>"New profile"</strong> and enter the person's name, pronouns, primary condition, and any notes about how they communicate (e.g. "uses an AAC device, occasionally says single words").
+                    From the <strong>My Profiles</strong> dashboard, click <strong>"New profile"</strong> and enter the person's name, pronouns, primary condition, and communication methods (for example, spoken words, an AAC device, sign, pictures, or gestures).
                   </p>
                   <p className="text-sm text-gray-500">
                     You can create profiles for multiple people — for example if you support more than one individual.
@@ -196,7 +225,7 @@ export default function SpeechTrackerLanding() {
                 </div>
                 <div className="px-6 py-5 bg-white">
                   <p className="text-gray-700 leading-relaxed mb-3">
-                    During a natural interaction (mealtime, activity, walk), open <strong>"Start a session"</strong> from the person's hub. For each word attempt, tap the word and rate it: <strong>Clear</strong>, <strong>Close</strong>, or <strong>Not yet</strong>. You can also mark whether it was spontaneous or imitated.
+                    During a natural interaction (mealtime, activity, walk), open <strong>"Start a session"</strong> from the person's hub. Capture a spoken word, AAC selection, sign, picture message, or another meaningful attempt, then note what happened. You can also mark whether it was spontaneous or prompted.
                   </p>
                   <p className="text-sm text-gray-500">
                     After the session, you'll be taken to a <strong>review screen</strong> where you can confirm, edit, or discard each attempt before it updates the profile. Only confirmed observations are saved.
@@ -218,7 +247,7 @@ export default function SpeechTrackerLanding() {
                 </div>
                 <div className="px-6 py-5 bg-white">
                   <p className="text-gray-700 leading-relaxed mb-3">
-                    Open <strong>"Picture Naming Practice"</strong> from the person's hub. Choose categories (animals, food, household items…), difficulty level, and how many pictures to show. The tool displays one picture at a time — the person tries to name it, you record the audio, and the AI analyses the attempt knowing exactly what word they were trying to say.
+                    Open <strong>"Picture Naming Practice"</strong> from the person's hub. Choose categories (animals, food, household items…), difficulty level, and how many pictures to show. The tool displays one picture at a time. If recording feels right for the person, you can record an attempt for analysis; if not, you can keep practicing without audio.
                   </p>
                   <p className="text-sm text-gray-500">
                     The transcription is always kept exactly as heard — never corrected. The AI tells you which sounds are solid, emerging, or not yet, and suggests words to try next.
@@ -240,10 +269,10 @@ export default function SpeechTrackerLanding() {
                 </div>
                 <div className="px-6 py-5 bg-white">
                   <p className="text-gray-700 leading-relaxed mb-3">
-                    Inside any session review, you can <strong>upload an audio recording</strong> (MP3, WAV, M4A) of a specific word attempt. The AI transcribes it exactly as heard, then analyses the sound inventory — identifying solid sounds, emerging sounds, substitution patterns, and suggesting next words to try.
+                    Inside any session review, you can <strong>upload an audio recording</strong> (MP3, WAV, M4A) of a specific spoken-word attempt. With appropriate permission, the secure upload is transcribed exactly as heard and analyzed for sound patterns. It is optional: AAC, sign, pictures, gestures, and other communication do not require an audio upload to count.
                   </p>
                   <p className="text-sm text-gray-500">
-                    Aggregate insights across all recordings appear on the <strong>Progress Dashboard</strong> under "AI Sound Analysis".
+                    Audio and its analysis appear in <strong>Recordings History</strong>. A primary or editing caregiver can remove a recording at any time; after removal, it is no longer available in the Speech Progress Tracker.
                   </p>
                 </div>
               </div>
@@ -300,7 +329,7 @@ export default function SpeechTrackerLanding() {
                 </div>
                 <div className="px-6 py-5 bg-white">
                   <p className="text-gray-700 leading-relaxed mb-3">
-                    Use <strong>"Export records"</strong> from the person's hub to download a plain-language summary of all observations — clearly labelled as family-reported, non-clinical notes. Bring it to SLP appointments, IEP meetings, or support reviews.
+                    Use <strong>"Export records"</strong> from the person's hub to download a plain-language summary of all observations — clearly labeled as family-reported, non-clinical notes. Bring it to SLP appointments, IEP meetings, or support reviews.
                   </p>
                   <p className="text-sm text-gray-500">
                     The shared SLP view also has a <strong>"Save as PDF"</strong> button so your SLP can save a copy directly to the client's file.
@@ -308,7 +337,8 @@ export default function SpeechTrackerLanding() {
                 </div>
               </div>
 
-            </div>
+              </div>
+            </details>
 
             {/* CTA */}
             <div className="mt-10 text-center">
@@ -323,7 +353,7 @@ export default function SpeechTrackerLanding() {
                   onClick={() => startLogin()}
                   className="inline-flex items-center gap-2 px-8 py-4 rounded-xl text-white font-semibold text-base transition-all duration-200 hover:-translate-y-0.5 shadow-md"
                   style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
-                  Get started free <ArrowRight className="h-5 w-5" />
+                  Create a free Speech Progress Tracker account <ArrowRight className="h-5 w-5" />
                 </button>
               )}
             </div>
@@ -342,13 +372,13 @@ export default function SpeechTrackerLanding() {
                     Who is this for?
                   </h2>
                   <p className="text-gray-700 leading-relaxed mb-4">
-                    This tool is designed for caregivers supporting <strong>adults with profound autism, intellectual disabilities, or complex communication needs</strong> — people who may use a small number of spoken words, AAC devices, sign language, or picture boards alongside or instead of speech.
+                    This tool is designed for caregivers supporting <strong>children, teens, and adults with profound autism, intellectual disabilities, or complex communication needs</strong> — people who may use spoken words, AAC devices, sign language, picture boards, gestures, or several methods together.
                   </p>
                   <p className="text-gray-700 leading-relaxed mb-4">
-                    It is <strong>not</strong> a clinical tool and is not a replacement for a speech-language pathologist. It is a way for the people who know someone best to document what they observe, notice patterns over time, and share that information with professionals in a structured way.
+                    It is <strong>not</strong> a clinical tool and is not a replacement for a speech-language pathologist. It is a way for the people who know someone best to document what they observe, notice patterns over time, and share that information with professionals in a structured way. Include the person being tracked in choices when they can participate, and respect a refusal to record or share.
                   </p>
                   <p className="text-gray-600 text-sm italic">
-                    All records are clearly labelled as family-reported, non-clinical observations.
+                    All records are clearly labeled as family-reported, non-clinical observations.
                   </p>
                 </div>
               </div>
@@ -362,7 +392,7 @@ export default function SpeechTrackerLanding() {
             <div className="text-center mb-14">
               <div className="flex items-center justify-center gap-3 mb-4">
                 <div className="h-1 w-12 rounded-full" style={{ backgroundColor: "oklch(0.72 0.15 55)" }} />
-                <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: "oklch(0.72 0.15 55)" }}>What it does</span>
+                <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: "oklch(0.45 0.16 55)" }}>What it does</span>
                 <div className="h-1 w-12 rounded-full" style={{ backgroundColor: "oklch(0.72 0.15 55)" }} />
               </div>
               <h2 className="text-3xl md:text-4xl font-bold" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
@@ -391,7 +421,7 @@ export default function SpeechTrackerLanding() {
             <div className="text-center mb-14">
               <div className="flex items-center justify-center gap-3 mb-4">
                 <div className="h-1 w-12 rounded-full" style={{ backgroundColor: "oklch(0.72 0.15 55)" }} />
-                <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: "oklch(0.72 0.15 55)" }}>The workflow</span>
+                <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: "oklch(0.45 0.16 55)" }}>The workflow</span>
                 <div className="h-1 w-12 rounded-full" style={{ backgroundColor: "oklch(0.72 0.15 55)" }} />
               </div>
               <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
@@ -459,7 +489,8 @@ export default function SpeechTrackerLanding() {
                 { title: "Your data is yours", desc: "Records are never sold, shared with advertisers, or used for research without your explicit consent." },
                 { title: "No public indexing", desc: "Speech records are never publicly accessible. They cannot be found by search engines or other users." },
                 { title: "You control sharing", desc: "Share links are time-limited, revocable, and require no account for the recipient. You can revoke access at any time." },
-                { title: "Export and delete", desc: "You can export all your data at any time, and request full deletion of your records." },
+                { title: "Audio and deletion", desc: "Audio uploads are stored securely for transcription and analysis only after consent. A primary or editing caregiver can remove a recording and its analysis from Recordings History at any time." },
+                { title: "Dignity first", desc: "Include the person being tracked in decisions whenever they can participate. Respect a refusal to record, pause, or share — communication does not need an audio file to count." },
               ].map(({ title, desc }) => (
                 <div key={title} className="rounded-xl p-6 border" style={{ borderColor: "oklch(0.90 0.04 192)", backgroundColor: "oklch(0.98 0.02 192)" }}>
                   <h3 className="font-bold mb-2" style={{ color: "oklch(0.22 0.06 240)" }}>{title}</h3>
@@ -491,7 +522,7 @@ export default function SpeechTrackerLanding() {
                   onClick={() => startLogin()}
                   className="inline-flex items-center gap-2 px-8 py-4 rounded-xl text-white font-semibold text-base transition-all duration-200 hover:-translate-y-0.5 shadow-md"
                   style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
-                  Create a free account <ArrowRight className="h-5 w-5" />
+                  Create a free Speech Progress Tracker account <ArrowRight className="h-5 w-5" />
                 </button>
               )}
             </div>

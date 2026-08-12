@@ -10,6 +10,7 @@ import {
   cmsRedirects,
   cmsRevisions,
   cmsSettings,
+  events,
   newsletterSubscribers,
   practiceSubmissions,
   searchQueries,
@@ -96,16 +97,72 @@ const pageInput = z.object({
 export const cmsRouter = router({
   dashboard: cmsAuthorProcedure.query(async ({ ctx }) => {
     const db = await getDb();
-    if (!db) return { pages: 0, drafts: 0, media: 0, redirects: 0, leads: 0 };
+    if (!db) return { pages: 0, drafts: 0, media: 0, redirects: 0, leads: 0, pendingApprovals: 0 };
     const authorFilter = ctx.user.role === "author" ? eq(cmsPages.authorUserId, ctx.user.id) : undefined;
-    const [pages, drafts, media, redirects, leads] = await Promise.all([
+    const [pages, drafts, media, redirects, leads, pendingPractice, pendingEvents] = await Promise.all([
       db.select({ count: sql<number>`count(*)` }).from(cmsPages).where(authorFilter),
       db.select({ count: sql<number>`count(*)` }).from(cmsPages).where(authorFilter ? and(authorFilter, eq(cmsPages.status, "draft")) : eq(cmsPages.status, "draft")),
       db.select({ count: sql<number>`count(*)` }).from(cmsMedia).where(isNull(cmsMedia.deletedAt)),
       db.select({ count: sql<number>`count(*)` }).from(cmsRedirects).where(eq(cmsRedirects.active, true)),
       db.select({ count: sql<number>`count(*)` }).from(newsletterSubscribers).where(isNull(newsletterSubscribers.unsubscribedAt)),
+      db.select({ count: sql<number>`count(*)` }).from(practiceSubmissions).where(eq(practiceSubmissions.status, "pending")),
+      db.select({ count: sql<number>`count(*)` }).from(events).where(eq(events.status, "pending_review")),
     ]);
-    return { pages: Number(pages[0]?.count ?? 0), drafts: Number(drafts[0]?.count ?? 0), media: Number(media[0]?.count ?? 0), redirects: Number(redirects[0]?.count ?? 0), leads: Number(leads[0]?.count ?? 0) };
+    return { pages: Number(pages[0]?.count ?? 0), drafts: Number(drafts[0]?.count ?? 0), media: Number(media[0]?.count ?? 0), redirects: Number(redirects[0]?.count ?? 0), leads: Number(leads[0]?.count ?? 0), pendingApprovals: Number(pendingPractice[0]?.count ?? 0) + Number(pendingEvents[0]?.count ?? 0) };
+  }),
+
+  eventSeries: router({
+    createOnline: cmsAdminProcedure.input(z.object({
+      title: z.string().min(3).max(512),
+      description: z.string().min(10).max(12_000),
+      organizer: z.string().max(256).optional(),
+      firstDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD"),
+      timeDisplay: z.string().min(2).max(128),
+      occurrenceCount: z.number().int().min(2).max(52).default(12),
+      intervalWeeks: z.number().int().min(1).max(12).default(1),
+      registrationUrl: z.string().url().max(512),
+      tags: z.array(z.string().max(80)).max(12).default([]),
+      conditions: z.array(z.string().max(120)).max(24).default([]),
+      featured: z.boolean().default(false),
+    })).mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+      const start = new Date(`${input.firstDate}T12:00:00Z`);
+      if (Number.isNaN(start.getTime())) throw new TRPCError({ code: "BAD_REQUEST", message: "Choose a valid first date" });
+      const seriesId = `cms-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+      const rows = Array.from({ length: input.occurrenceCount }, (_, index) => {
+        const occurrence = new Date(start);
+        occurrence.setUTCDate(start.getUTCDate() + index * input.intervalWeeks * 7);
+        const dateStart = occurrence.toISOString().slice(0, 10);
+        return {
+          seriesId,
+          title: input.title,
+          organizer: input.organizer || "Ability Village",
+          description: input.description,
+          dateStart,
+          dateDisplay: occurrence.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }),
+          timeDisplay: input.timeDisplay,
+          location: "Online",
+          country: "Online",
+          isVirtual: true,
+          isHybrid: false,
+          eventType: "virtual" as const,
+          tags: JSON.stringify(input.tags),
+          conditions: JSON.stringify(input.conditions),
+          isFree: true,
+          priceDisplay: "Free",
+          registrationUrl: input.registrationUrl,
+          website: input.registrationUrl,
+          status: "upcoming" as const,
+          source: "admin" as const,
+          featured: input.featured,
+          submittedBy: ctx.user.id,
+        };
+      });
+      await db.insert(events).values(rows);
+      await revision("event_series", seriesId, "created", { ...input, occurrenceCount: rows.length }, ctx.user.id);
+      return { seriesId, count: rows.length };
+    }),
   }),
 
   pages: router({

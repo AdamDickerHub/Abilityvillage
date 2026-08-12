@@ -32,7 +32,7 @@ import AdminDashboardPage from "./pages/AdminDashboard";
 import AdminBlogPage from "./pages/AdminBlog";
 import EditorWorkspacePage from "./pages/EditorWorkspace";
 import CMSWorkspacePage from "./pages/CMSWorkspace";
-import CMSPublicPage from "./pages/CMSPublicPage";
+import CMSPublicPage, { CMSPreviewPage } from "./pages/CMSPublicPage";
 import ClaimListingPage from "./pages/ClaimListing";
 import MyListingPage from "./pages/MyListing";
 import EventsPage from "./pages/Events";
@@ -242,6 +242,7 @@ function Router() {
       <Route path="/admin/cms" component={CMSWorkspacePage} />
       <Route path="/editors" component={CMSWorkspacePage} />
       <Route path="/editors/articles" component={AdminBlogPage} />
+      <Route path="/cms-preview/:id" component={CMSPreviewPage} />
       <Route path="/claim-listing" component={ClaimListingPage} />
       <Route path="/claim-listing/:id" component={ClaimListingPage} />
       <Route path="/my-listing" component={MyListingPage} />
