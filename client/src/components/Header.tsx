@@ -6,7 +6,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "wouter";
 import {
   Brain, Dna, Zap, Eye, HeartPulse, Shield, Activity, Stethoscope,
-  Users, Heart, HandHeart, Baby, UserCheck, Star, Medal, Cpu,
+  Users, Heart, HandHeart, Baby, UserCheck, Star, Medal, Cpu, AlertTriangle,
   BookOpen, Calendar, LifeBuoy, Info, Mail, Globe, ChevronDown,
   Menu, X, Phone, Search, Smile, Home, Building2, Accessibility, Bookmark, DollarSign, ClipboardList, FileText, MessageCircle,
   User, LogOut, Edit2
@@ -447,7 +447,7 @@ export default function Header() {
                   {/* Hub Grid — 4 columns × 3 rows = 12 hub cards */}
                   <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 mb-5">
                     {[
-                      { icon: Shield, label: "Veterans Hub", href: "/veterans", color: "oklch(0.45 0.12 260)", bg: "oklch(0.95 0.03 260)", links: [["VA Benefits", "/veterans/benefits"], ["Mental Health", "/veterans/mental-health"], ["Housing", "/veterans/housing"]] },
+                      { icon: Shield, label: "Veterans Hub", href: "/veterans", color: "oklch(0.45 0.12 260)", bg: "oklch(0.95 0.03 260)", links: [["Crisis Situations", "/veterans/crisis-situations"], ["VA Benefits", "/veterans/benefits"], ["Mental Health", "/veterans/mental-health"], ["Housing", "/veterans/housing"]] },
                       { icon: Heart, label: "Foster Care Hub", href: "/foster-care", color: "oklch(0.65 0.15 10)", bg: "oklch(0.97 0.02 10)", links: [["Becoming a Foster Parent", "/foster-care/parents"], ["Children with Disabilities", "/foster-care/children"], ["Legal Rights", "/foster-care/legal"]] },
                       { icon: Baby, label: "Parents Hub", href: "/parents", color: "oklch(0.72 0.15 55)", bg: "oklch(0.97 0.03 55)", links: [["Newly Diagnosed", "/parents/newly-diagnosed"], ["IEP & School Rights", "/parents/school-rights"], ["Single Parents", "/parents/single-parents"]] },
                       { icon: HandHeart, label: "Caregivers Hub", href: "/caregivers", color: "oklch(0.55 0.15 140)", bg: "oklch(0.96 0.03 140)", links: [["Family Caregiver Guide", "/caregivers/family"], ["Respite Care", "/caregivers/respite"], ["Getting Paid", "/caregivers/getting-paid"]] },
@@ -621,6 +621,7 @@ export default function Header() {
               { href: "/caregivers", label: "Caregivers", icon: HandHeart },
               { href: "/volunteers", label: "Volunteers", icon: Star },
               { href: "/veterans", label: "Veterans", icon: Medal },
+              { href: "/veterans/crisis-situations", label: "  → Crisis Situations", icon: AlertTriangle },
               { href: "/veterans/mental-health", label: "  → Mental Health", icon: Medal },
               { href: "/veterans/benefits", label: "  → Benefits", icon: Medal },
               { href: "/veterans/housing", label: "  → Housing", icon: Medal },

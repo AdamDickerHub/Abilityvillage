@@ -33,6 +33,16 @@ describe("therapist checklist enhancements", () => {
     expect(exportPage).toContain("Download PDF / Print");
     expect(exportPage).toContain("window.print()");
   });
+
+  it("gates therapist comparison email sharing behind a visible privacy confirmation", () => {
+    const emailRouter = projectFile("server/routers/therapistComparison.ts");
+    const exportPage = projectFile("client/src/pages/education/TherapistComparisonExport.tsx");
+    expect(emailRouter).toContain("privacyConfirmed: z.literal(true)");
+    expect(emailRouter).toContain("Choose at least one section to include.");
+    expect(emailRouter).toContain("Please treat it as confidential");
+    expect(exportPage).toContain("I confirm that I have permission to email the selected private information");
+    expect(exportPage).toContain("Only the sections you selected were included.");
+  });
 });
 
 describe("Speech Progress Tracker enhancements", () => {
@@ -43,6 +53,8 @@ describe("Speech Progress Tracker enhancements", () => {
   const dashboard = projectFile("client/src/pages/tools/SpeechTrackerDashboard.tsx");
   const account = projectFile("client/src/pages/Account.tsx");
   const privacyGuide = projectFile("client/src/pages/tools/SpeechTrackerAudioPrivacy.tsx");
+  const consentAcknowledgment = projectFile("client/src/pages/tools/SpeechTrackerConsentAcknowledgment.tsx");
+  const personHub = projectFile("client/src/pages/tools/SpeechTrackerPersonHub.tsx");
 
   it("centers primary onboarding on an all-ages, AAC-inclusive four-step cycle", () => {
     expect(landing).toContain("children, teens, and adults");
@@ -86,5 +98,44 @@ describe("Speech Progress Tracker enhancements", () => {
     expect(privacyGuide).toContain("A primary or editing caregiver can remove a recording");
     expect(privacyGuide).toContain("Shared tracker views are read-only, time-limited, and can be revoked");
     expect(privacyGuide).toContain("AAC selections, signs, picture messages, gestures");
+  });
+
+  it("offers a printable optional acknowledgment and links it from recording-related surfaces", () => {
+    expect(audioPanel).toContain("Print optional consent acknowledgment");
+    expect(privacyGuide).toContain("Print optional consent acknowledgment");
+    expect(consentAcknowledgment).toContain("It is not a requirement to use the Speech Progress Tracker");
+    expect(consentAcknowledgment).toContain("This optional form is prepared in your browser");
+    expect(consentAcknowledgment).toContain("window.print()");
+  });
+
+  it("prompts primary caregivers to review expiring shared access and provides renew or revoke choices", () => {
+    expect(personHub).toContain("Review access:");
+    expect(personHub).toContain("Review access before this link expires");
+    expect(personHub).toContain("Renew for 30 days");
+    expect(personHub).toContain("Revoke access");
+    expect(personHub).toContain("share-access-management");
+  });
+});
+
+describe("Veterans crisis situations guide", () => {
+  const guide = projectFile("client/src/pages/veterans/VeteransCrisisSituations.tsx");
+  const veteransHub = projectFile("client/src/pages/Veterans.tsx");
+  const header = projectFile("client/src/components/Header.tsx");
+
+  it("uses clear emergency escalation, official Veteran support routes, and a print-ready fifty-situation structure", () => {
+    expect(guide).toContain("If there is immediate danger, call 911");
+    expect(guide).toContain("988 then press 1");
+    expect(guide).toContain("877-424-3838");
+    expect(guide).toContain("text 838255");
+    expect(guide).toContain("window.print()");
+    expect(guide).toContain("Veterans Crisis Line");
+    expect(guide).toContain("VA National Call Center for Homeless Veterans");
+  });
+
+  it("features the guide in the Veterans hub and both desktop and mobile Veterans navigation", () => {
+    expect(veteransHub).toContain('href: "/veterans/crisis-situations"');
+    expect(veteransHub).toContain("Top 50 Crisis Situations");
+    expect(header).toContain('["Crisis Situations", "/veterans/crisis-situations"]');
+    expect(header).toContain('href: "/veterans/crisis-situations", label: "  → Crisis Situations"');
   });
 });

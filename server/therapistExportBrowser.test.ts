@@ -41,4 +41,32 @@ describe("Therapist comparison structured export", () => {
       await browser.close();
     }
   }, 60_000);
+
+  it("requires a recipient and privacy confirmation before enabling private email sharing", async () => {
+    const browser = await chromium.launch({ executablePath: "/usr/bin/chromium", headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
+    const context = await browser.newContext({ baseURL: "http://localhost:3000" });
+    const page = await context.newPage();
+    try {
+      await page.goto("/", { waitUntil: "domcontentloaded" });
+      await page.evaluate(() => localStorage.setItem("av-therapist-checklist-v2", JSON.stringify([{
+        name: "Jordan Lee",
+        specialty: "SLP",
+        location: "Austin",
+        notes: "Private follow-up",
+        checked: ["t1"],
+        responses: { t1: { rating: "good-fit", note: "Private response note" } },
+      }])));
+      await page.goto("/education/therapist-questions-checklist/export", { waitUntil: "domcontentloaded" });
+      await page.getByRole("button", { name: "Email private summary" }).click();
+      const sendButton = page.getByRole("button", { name: "Send selected private summary" });
+      expect(await sendButton.isDisabled()).toBe(true);
+      await page.getByLabel("Recipient email").fill("slp@example.com");
+      expect(await sendButton.isDisabled()).toBe(true);
+      await page.getByText("I confirm that I have permission to email the selected private information to this recipient.", { exact: false }).click();
+      expect(await sendButton.isDisabled()).toBe(false);
+      expect(await page.getByText("Your comparison is not uploaded or shared through a link.", { exact: false }).count()).toBe(1);
+    } finally {
+      await browser.close();
+    }
+  }, 60_000);
 });

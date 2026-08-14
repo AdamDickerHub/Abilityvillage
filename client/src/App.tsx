@@ -52,6 +52,7 @@ import FuturePlanningPage from "./pages/FuturePlanning";
 import LetterOfIntentPage from "./pages/LetterOfIntent";
 import SpeechTrackerLanding from "./pages/tools/SpeechTrackerLanding";
 import SpeechTrackerAudioPrivacy from "./pages/tools/SpeechTrackerAudioPrivacy";
+import SpeechTrackerConsentAcknowledgment from "./pages/tools/SpeechTrackerConsentAcknowledgment";
 import SpeechTrackerDashboard from "./pages/tools/SpeechTrackerDashboard";
 import SpeechTrackerPersonHub from "./pages/tools/SpeechTrackerPersonHub";
 import SpeechTrackerSession from "./pages/tools/SpeechTrackerSession";
@@ -88,6 +89,7 @@ import VeteransWomen from "./pages/veterans/VeteransWomen";
 import VeteransCaregivers from "./pages/veterans/VeteransCaregivers";
 import VeteransInternational from "./pages/veterans/VeteransInternational";
 import VeteransResourcePack from "./pages/veterans/VeteransResourcePack";
+import VeteransCrisisSituations from "./pages/veterans/VeteransCrisisSituations";
 // Foster Care Hub sub-pages
 import FosterParents from "./pages/foster-care/FosterParents";
 import FosterChildrenDisabilities from "./pages/foster-care/FosterChildrenDisabilities";
@@ -287,6 +289,7 @@ function Router() {
       <Route path="/veterans/caregivers" component={VeteransCaregivers} />
       <Route path="/veterans/international" component={VeteransInternational} />
       <Route path="/veterans/resource-pack" component={VeteransResourcePack} />
+      <Route path="/veterans/crisis-situations" component={VeteransCrisisSituations} />
       {/* Foster Care Hub sub-pages */}
       <Route path="/foster-care/parents" component={FosterParents} />
       <Route path="/foster-care/children-disabilities" component={FosterChildrenDisabilities} />
@@ -376,6 +379,7 @@ function Router() {
       <Route path="/technology/schools" component={TechSchools} />
       <Route path="/tools/speech-progress-tracker" component={SpeechTrackerLanding} />
       <Route path="/tools/speech-progress-tracker/audio-privacy" component={SpeechTrackerAudioPrivacy} />
+      <Route path="/tools/speech-progress-tracker/consent-acknowledgment" component={SpeechTrackerConsentAcknowledgment} />
       <Route path="/tools/speech-progress-tracker/dashboard" component={SpeechTrackerDashboard} />
       <Route path="/tools/speech-progress-tracker/person/:personId/track" component={SpeechTrackerSession} />
       <Route path="/tools/speech-progress-tracker/person/:personId/review/:sessionId" component={SpeechTrackerReview} />

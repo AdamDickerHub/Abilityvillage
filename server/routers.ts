@@ -48,6 +48,7 @@ import { reviewsRouter } from "./routers/reviews";
 import { iepAnalyzerRouter } from "./routers/iepAnalyzer";
 import { conditionNewsRouter } from "./routers/conditionNews";
 import { cmsRouter } from "./routers/cms";
+import { therapistComparisonRouter } from "./routers/therapistComparison";
 import { storagePut } from "./storage";
 import { invokeLLM } from "./_core/llm";
 import { isHoneypotTriggered } from "./_core/antiSpam";
@@ -78,6 +79,7 @@ export const appRouter = router({
   iepAnalyzer: iepAnalyzerRouter,
   conditionNews: conditionNewsRouter,
   cms: cmsRouter,
+  therapistComparison: therapistComparisonRouter,
 
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),

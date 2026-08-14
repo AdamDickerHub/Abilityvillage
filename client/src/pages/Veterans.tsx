@@ -19,6 +19,7 @@ const HUB_COLOR = "oklch(0.45 0.12 260)";
 const HUB_BG = "oklch(0.97 0.02 260)";
 
 const HUB_SECTIONS = [
+  { icon: AlertTriangle, title: "Top 50 Crisis Situations", href: "/veterans/crisis-situations", desc: "A rapid-reference guide for safety, emotional crisis, housing loss, legal emergencies, caregiver strain, and urgent VA support.", badge: "Start Here in a Crisis" },
   { icon: Brain, title: "Mental Health", href: "/veterans/mental-health", desc: "PTSD, TBI, depression, MST, suicide prevention, and pathways to VA mental health care.", badge: "Crisis: 988 Press 1" },
   { icon: DollarSign, title: "Benefits & Compensation", href: "/veterans/benefits", desc: "VA disability ratings, pension, GI Bill, healthcare enrollment, home loans, and how to appeal.", badge: "Up to $3,737/mo" },
   { icon: Building2, title: "Housing & Homelessness", href: "/veterans/housing", desc: "HUD-VASH vouchers, adapted housing grants, transitional housing, and emergency resources.", badge: "SAH Grant: $109K" },

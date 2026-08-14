@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
-import { ArrowLeft, FileDown, Printer, ShieldCheck } from "lucide-react";
+import { ArrowLeft, FileDown, Mail, Printer, ShieldCheck, X } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import { THERAPIST_QUESTIONS } from "./TherapistQuestionsChecklist";
+import { trpc } from "@/lib/trpc";
+import { toast } from "sonner";
 
 const STORAGE_KEY = "av-therapist-checklist-v2";
 const LEGACY_STORAGE_KEY = "av-therapist-checklist-v1";
@@ -66,6 +68,21 @@ export default function TherapistComparisonExport() {
   const [therapists] = useState(loadComparison);
   const populatedTherapists = useMemo(() => therapists.filter(hasSavedData), [therapists]);
   const exportedOn = useMemo(() => new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }), []);
+  const [shareOpen, setShareOpen] = useState(false);
+  const [recipientEmail, setRecipientEmail] = useState("");
+  const [recipientName, setRecipientName] = useState("");
+  const [privacyConfirmed, setPrivacyConfirmed] = useState(false);
+  const [includedSections, setIncludedSections] = useState({ providerDetails: true, decisionRatings: true, responseNotes: false, overallNotes: false });
+  const shareByEmail = trpc.therapistComparison.shareByEmail.useMutation({
+    onSuccess: () => {
+      toast.success("Private comparison summary sent.", { description: "Only the sections you selected were included." });
+      setShareOpen(false);
+      setRecipientEmail("");
+      setRecipientName("");
+      setPrivacyConfirmed(false);
+    },
+    onError: error => toast.error("Could not send the private summary", { description: error.message }),
+  });
 
   useEffect(() => {
     document.title = "Therapist Comparison — Print-Ready PDF | Ability Village";
@@ -82,10 +99,10 @@ export default function TherapistComparisonExport() {
               <Link href="/education/therapist-questions-checklist" className="inline-flex items-center gap-2 text-sm font-semibold text-teal-800 hover:underline">
                 <ArrowLeft className="h-4 w-4" /> Back to checklist
               </Link>
-              <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-transform hover:-translate-y-0.5">
-                <FileDown className="h-4 w-4" /> Download PDF / Print
-              </button>
+              <div className="flex flex-wrap gap-2"><button type="button" onClick={() => setShareOpen(true)} disabled={populatedTherapists.length === 0} className="inline-flex items-center gap-2 rounded-xl border border-teal-700 px-4 py-2.5 text-sm font-semibold text-teal-800 disabled:cursor-not-allowed disabled:opacity-50"><Mail className="h-4 w-4" /> Email private summary</button><button type="button" onClick={() => window.print()} className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-transform hover:-translate-y-0.5"><FileDown className="h-4 w-4" /> Download PDF / Print</button></div>
             </div>
+
+            {shareOpen && <section aria-labelledby="private-email-share-heading" className="mb-6 rounded-2xl border border-teal-200 bg-teal-50 p-5 shadow-sm print:hidden"><div className="flex items-start justify-between gap-4"><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-teal-800">Private email</p><h2 id="private-email-share-heading" className="mt-1 text-xl font-bold text-slate-900">Choose exactly what to share</h2><p className="mt-1 max-w-2xl text-sm leading-relaxed text-slate-600">Your comparison is not uploaded or shared through a link. After you confirm, Ability Village sends only the selected sections to the named recipient.</p></div><button type="button" aria-label="Close private email panel" onClick={() => setShareOpen(false)} className="rounded-lg p-1.5 text-slate-500 hover:bg-white"><X className="h-5 w-5" /></button></div><div className="mt-5 grid gap-4 sm:grid-cols-2"><label className="text-sm font-semibold text-slate-800">Recipient email<input type="email" value={recipientEmail} onChange={event => setRecipientEmail(event.target.value)} className="mt-1.5 w-full rounded-lg border border-teal-200 bg-white px-3 py-2 font-normal" placeholder="colleague@example.com" required /></label><label className="text-sm font-semibold text-slate-800">Recipient name <span className="font-normal text-slate-500">(optional)</span><input value={recipientName} onChange={event => setRecipientName(event.target.value)} className="mt-1.5 w-full rounded-lg border border-teal-200 bg-white px-3 py-2 font-normal" placeholder="For the email greeting" /></label></div><fieldset className="mt-5"><legend className="text-sm font-bold text-slate-800">Include in the email</legend><div className="mt-2 grid gap-2 sm:grid-cols-2">{([['providerDetails', 'Provider name, clinic, location, and questions asked'], ['decisionRatings', 'Decision-rating counts'], ['responseNotes', 'Saved response notes'], ['overallNotes', 'Overall follow-up notes']] as const).map(([key, label]) => <label key={key} className="flex cursor-pointer items-start gap-2 rounded-lg border border-teal-100 bg-white p-3 text-sm text-slate-700"><input type="checkbox" checked={includedSections[key]} onChange={event => setIncludedSections(current => ({ ...current, [key]: event.target.checked }))} className="mt-0.5 h-4 w-4 accent-teal-700" />{label}</label>)}</div></fieldset><label className="mt-5 flex cursor-pointer items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-950"><input type="checkbox" checked={privacyConfirmed} onChange={event => setPrivacyConfirmed(event.target.checked)} className="mt-0.5 h-4 w-4 accent-teal-700" /><span><strong>I confirm that I have permission to email the selected private information to this recipient.</strong> I understand that email may be forwarded or stored outside Ability Village, and I will send only what is necessary.</span></label><div className="mt-5 flex flex-wrap items-center gap-3"><button type="button" onClick={() => shareByEmail.mutate({ recipientEmail: recipientEmail.trim(), recipientName: recipientName.trim() || undefined, privacyConfirmed: true, includedSections, therapists: populatedTherapists })} disabled={!recipientEmail.trim() || !privacyConfirmed || !Object.values(includedSections).some(Boolean) || shareByEmail.isPending} className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50">{shareByEmail.isPending ? "Sending…" : <><Mail className="h-4 w-4" /> Send selected private summary</>}</button><button type="button" onClick={() => setShareOpen(false)} className="text-sm font-semibold text-teal-800 hover:underline">Cancel</button></div></section>}
 
             <article className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm print:rounded-none print:border-0 print:p-0 print:shadow-none">
               <header className="border-b border-stone-200 pb-6">

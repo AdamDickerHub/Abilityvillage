@@ -165,7 +165,10 @@ export default function AudioUploadPanel({
               I have the person’s permission when they can give it, or the authority to consent for them. The audio is stored securely for this person’s progress tracking and used only to transcribe and analyse this recording. The exact transcription, including approximations, is preserved as heard. A primary or editing caregiver can remove the recording and its analysis from the tracker at any time in Recordings History.
             </Label>
           </div>
-          <Link href="/tools/speech-progress-tracker/audio-privacy" className="ml-7 mt-2 inline-block text-xs font-semibold text-amber-900 underline underline-offset-2">Read the Audio Records & Privacy Guide</Link>
+          <div className="ml-7 mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs font-semibold text-amber-900">
+            <Link href="/tools/speech-progress-tracker/audio-privacy" className="underline underline-offset-2">Read the Audio Records & Privacy Guide</Link>
+            <Link href="/tools/speech-progress-tracker/consent-acknowledgment" className="underline underline-offset-2">Print optional consent acknowledgment</Link>
+          </div>
         </div>
       )}
 

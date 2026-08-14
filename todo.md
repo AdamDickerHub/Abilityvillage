@@ -1,5 +1,27 @@
 # AbilityHub TODO
 
+## Current request: Veterans Top 50 Crisis Situations Guide
+- [x] Research and verify current official veteran crisis and emergency support information
+- [x] Create a comprehensive Veterans Top 50 Crisis Situations page with immediate safety guidance and practical next steps
+- [x] Add category navigation, cross-links, and a print-ready reference section to the guide
+- [x] Link the guide from the Veterans hub and relevant Veterans navigation surfaces
+- [x] Feature the guide as a prominent card on the Veterans hub landing page after completion
+- [x] Provide the direct AbilityVillage.com domain link to the completed Veterans crisis guide
+- [x] Feature the guide as a prominent card on the Veterans hub landing page after completion
+- [x] Test the page, emergency-support links, print behavior, and responsive layout — TypeScript clean; 76 tests across 23 files pass; desktop and phone verification documented
+
+## Current request: Consent Acknowledgment, Comparison Email & Access Review
+- [x] Add an optional, printable speech-tracker consent acknowledgment form with non-clinical, dignity-first language
+- [x] Make the consent form available at recording-relevant points without blocking non-audio tracking
+- [x] Add privacy-confirmed email sharing for structured therapist comparison exports
+- [x] Keep therapist comparison data private by requiring explicit recipient, confirmation, and user-approved content before email delivery
+- [x] Add a visible “Review access” reminder for caregiver share links that are nearing expiration
+- [x] Link the access reminder to the existing share-link management and renewal controls
+- [x] Add regression, browser, and responsive verification for consent, email sharing, and access-review reminders — TypeScript clean; 73 tests across 22 files pass; desktop and phone findings documented
+- [ ] Add an authenticated browser test that seeds a near-expiry share link and verifies the Review Access banner, anchor action, and per-link review controls
+- [ ] Capture desktop and phone visual verification for the Person Hub Review Access reminder with an expiring share link
+- [ ] Re-run the complete regression suite after adding browser and responsive coverage for the Review Access reminder
+
 ## Current request: Tracker Onboarding, Therapist PDF & Audio Privacy Guide
 - [x] Add a brief, dismissible first-sign-in onboarding prompt for Speech Progress Tracker users
 - [x] Add the first-sign-in prompt inside Speech Progress Tracker with a tracker-specific next action
