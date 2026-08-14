@@ -14,6 +14,20 @@
 - [x] Review directory coverage for high-traffic conditions and document actionable professional-listing gaps
 - [x] Add browser and responsive regression coverage for synonym matching and nearby-provider routing
 
+## Current request: Priority Coverage and Admin Targets
+- [x] Audit Cerebral Palsy and Down Syndrome directory records for listing-type corrections without changing unverified profiles
+- [x] Create a verified FASD and PTSD outreach-priority brief using official organization sources without publishing new listings
+- [x] Add an administrator coverage dashboard with regional targets and the priority-condition gap summary
+- [x] Add safe classification-review controls for administrators and regression coverage for the new reporting workflow
+
+## Current request: All-Condition Content and Local Professional Discovery
+- [x] Audit every condition record for core guide content, enriched modules, affiliate recommendations, and condition-aware professional discovery
+- [x] Define and implement a complete reusable baseline for every condition page without fabricating condition-specific facts
+- [x] Ensure all condition pages offer condition-preserving nearby-professional routing based on a visitor’s selected region, country, or state
+- [x] Identify condition-and-region professional coverage gaps and surface clear next actions without publishing unverified profiles
+- [x] Add automated all-condition route, baseline-content, and desktop/mobile nearby-provider regression coverage
+- [x] Apply saved country and state/province selections to nearby-provider routes, with explicit region/country/state regression coverage
+
 ## Current request: Consistent Community Hub Crisis Guides
 - [x] Review the reference crisis-playbook and audit all Community hubs for current crisis-support coverage
 - [x] Include Medical Tourism in the crisis-guidance audit and implementation, emphasizing specialty-care travel safety and continuity planning

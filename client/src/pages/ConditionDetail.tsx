@@ -12,7 +12,7 @@ import {
   Pill, BookMarked, ArrowRight, Star, MapPin, Tag, Clipboard, ClipboardCheck
 } from "lucide-react";
 import { conditions, CATEGORY_LABELS, type Condition } from "@/data/conditions";
-import { getConditionHub } from "@/data/conditionsExtended";
+import { getCompleteConditionHub } from "@/data/conditionsExtended";
 import { listings, REGION_LABELS } from "@/data/listings";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -32,7 +32,7 @@ const CATEGORY_COLORS: Record<Condition["category"], { bg: string; text: string;
 };
 
 // SEO head manager
-type HubData = ReturnType<typeof getConditionHub>;
+type HubData = ReturnType<typeof getCompleteConditionHub>;
 function ConditionSEO({ condition, hub }: { condition: Condition; hub: HubData }) {
   useEffect(() => {
     const title = `${condition.name} — Symptoms, Causes, Treatment | Ability Village`;
@@ -117,7 +117,7 @@ export default function ConditionDetailPage() {
   const params = useParams<{ slug: string }>();
   const slug = params.slug || "";
   const [activeTab, setActiveTab] = useState<Tab>("overview");
-  const hub = getConditionHub(slug);
+  const hub = getCompleteConditionHub(slug);
   const [scrolled, setScrolled] = useState(false);
   const contentRef = useRef<HTMLDivElement>(null);
   const tabBarRef = useRef<HTMLDivElement>(null);
@@ -201,7 +201,7 @@ export default function ConditionDetailPage() {
             <h1 className="text-2xl font-bold text-gray-900 mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>
               Condition Page Coming Soon
             </h1>
-            <p className="text-gray-600 mb-6">We're building detailed pages for all 118+ conditions. Check back soon or search our directory for support.</p>
+            <p className="text-gray-600 mb-6">This condition guide is not available yet. Search the directory for support or return to the current Conditions A–Z catalog.</p>
             <div className="flex gap-3 justify-center flex-wrap">
               <Link href="/conditions" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-white font-semibold text-sm" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
                 <ArrowLeft className="h-4 w-4" /> All Conditions
@@ -255,7 +255,7 @@ export default function ConditionDetailPage() {
   if (hub?.therapyGuide?.length) tabs.push({ id: "therapy", label: "Therapy Guide", icon: <Wrench className="h-4 w-4" /> });
   if (hub?.faq?.length) tabs.push({ id: "faq", label: "FAQ", icon: <HelpCircle className="h-4 w-4" /> });
   if (hub?.dailyLiving?.length) tabs.push({ id: "daily-living", label: "Daily Living", icon: <Sun className="h-4 w-4" /> });
-  if (hub?.affiliateBooks?.length) tabs.push({ id: "books", label: "📚 Books", icon: <BookOpen className="h-4 w-4" /> });
+  tabs.push({ id: "books", label: "📚 Books", icon: <BookOpen className="h-4 w-4" /> });
   tabs.push({ id: "news", label: "Latest News", icon: <Newspaper className="h-4 w-4" /> });
 
   return (
@@ -710,15 +710,25 @@ export default function ConditionDetailPage() {
                 </div>
               )}
               {/* Books Tab */}
-              {activeTab === "books" && hub?.affiliateBooks && (
-                <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
-                  <AffiliateBooks
-                    books={hub.affiliateBooks}
-                    title={`Recommended Books: ${condition.name}`}
-                    subtitle="Curated by our team — books parents, professionals, and self-advocates find most helpful."
-                    searchQuery={`${condition.name} books for parents`}
-                  />
-                </div>
+              {activeTab === "books" && (
+                hub?.affiliateBooks?.length ? (
+                  <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+                    <AffiliateBooks
+                      books={hub.affiliateBooks}
+                      title={`Recommended Books: ${condition.name}`}
+                      subtitle="Curated by our team — books parents, professionals, and self-advocates find most helpful."
+                      searchQuery={`${condition.name} books for parents`}
+                    />
+                  </div>
+                ) : (
+                  <div className="bg-white rounded-2xl border border-gray-100 p-7 shadow-sm">
+                    <h2 className="text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Condition-related reading</h2>
+                    <p className="mt-2 max-w-2xl text-sm leading-relaxed text-gray-600">We have not assigned a condition-specific editorial book list for this guide yet. You can browse current books for this topic, then review the publisher details and fit for your family or practice.</p>
+                    <a href={`https://www.amazon.com/s?k=${encodeURIComponent(`${condition.name} books`)}&tag=specialnee06a-20`} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-white" style={{ backgroundColor: colors.badge }}>
+                      <BookOpen className="h-4 w-4" /> Browse books for {condition.name}
+                    </a>
+                  </div>
+                )
               )}
 
               {/* News Tab */}

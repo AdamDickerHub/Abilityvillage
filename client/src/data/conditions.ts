@@ -42,7 +42,7 @@ export interface ConditionExtended extends Condition {
   adultLife?: string[];
 }
 
-export const conditions: Condition[] = [
+const conditionCatalog: Condition[] = [
   {
     slug: "autism-spectrum-disorder",
     name: "Autism Spectrum Disorder (ASD)",
@@ -3534,8 +3534,60 @@ export const conditions: Condition[] = [
       { name: "FASD Informed Network (Canada)", url: "https://fasd.com", region: "Canada" }
     ],
     relatedConditions: ["adhd", "intellectual-disability", "autism-spectrum-disorder", "anxiety-disorders", "sensory-processing-disorder"]
+  },
+  {
+    slug: "postural-orthostatic-tachycardia-syndrome",
+    name: "Postural Orthostatic Tachycardia Syndrome (POTS)",
+    category: "physical",
+    prevalence: "Estimated 1–3 million people in the USA before the COVID-19 pandemic",
+    icdCode: "G90.A",
+    alsoKnownAs: ["POTS", "Postural Tachycardia Syndrome", "Orthostatic Intolerance"],
+    overview: "Postural orthostatic tachycardia syndrome (POTS) is an autonomic nervous system disorder in which standing can trigger an unusually rapid heart rate along with lightheadedness, fatigue, palpitations, and difficulty tolerating upright activity. Symptoms and causes vary, so individual assessment is important.",
+    symptoms: ["Lightheadedness or dizziness when standing", "Rapid heartbeat or palpitations", "Fatigue", "Exercise intolerance", "Headaches", "Nausea or digestive symptoms", "Brain fog or difficulty concentrating", "Fainting or near-fainting in some people"],
+    diagnosis: ["Clinical history of symptoms when upright", "Heart rate and blood pressure measurements while lying down and standing", "Active stand test or tilt-table testing when appropriate", "Evaluation for other contributors to similar symptoms", "Referral to a clinician experienced in autonomic disorders when available"],
+    treatments: ["Individualized care plan with an appropriate clinician", "Symptom-management and activity-pacing strategies", "Compression, hydration, sodium, exercise, or medication plans only when advised for the individual", "Treatment of identified contributing conditions", "School, workplace, and daily-living accommodations when symptoms limit function"],
+    resources: [{ name: "Dysautonomia International — POTS", url: "https://www.dysautonomiainternational.org/page.php?ID=30", region: "International" }],
+    relatedConditions: ["ehlers-danlos-syndrome", "chronic-fatigue-syndrome", "long-covid", "mast-cell-activation-syndrome"]
+  },
+  {
+    slug: "mast-cell-activation-syndrome",
+    name: "Mast Cell Activation Syndrome (MCAS)",
+    category: "physical",
+    prevalence: "Not well established; diagnosis requires specialist clinical evaluation",
+    icdCode: "D89.4",
+    alsoKnownAs: ["MCAS", "Mast Cell Activation Disorder"],
+    overview: "Mast Cell Activation Syndrome (MCAS) describes recurrent episodes of symptoms linked to mast-cell mediator release. Because similar symptoms can have many causes, diagnosis requires a clinician to review the episode pattern, appropriate testing, and response to treatment.",
+    symptoms: ["Hives, itching, flushing, or swelling", "Rapid pulse, low blood pressure, or fainting during severe reactions", "Wheezing, shortness of breath, or throat symptoms", "Nausea, vomiting, diarrhea, or abdominal pain", "Episodes that may affect more than one body system", "Symptoms that can resemble allergic or anaphylactic reactions"],
+    diagnosis: ["Detailed history of recurrent episodes and possible triggers", "Assessment by an allergist/immunologist or another appropriate clinician", "Mast-cell mediator testing during an episode and at baseline when clinically indicated", "Evaluation for allergic, secondary, or clonal mast-cell conditions", "Emergency plan discussion when a person has severe allergic-type reactions"],
+    treatments: ["Emergency care for severe allergic or breathing symptoms", "Individualized treatment and trigger plan from an appropriate clinician", "Medication decisions guided by an allergist/immunologist", "Symptom and episode tracking to support clinical review", "School, workplace, and caregiver planning for documented emergency instructions"],
+    resources: [{ name: "American Academy of Allergy, Asthma & Immunology — MCAS", url: "https://www.aaaai.org/conditions-treatments/related-conditions/mcas", region: "USA" }],
+    relatedConditions: ["postural-orthostatic-tachycardia-syndrome", "ehlers-danlos-syndrome", "anxiety-disorders", "long-covid"]
+  },
+  {
+    slug: "long-covid",
+    name: "Long COVID",
+    category: "physical",
+    prevalence: "Varies by population and virus exposure; public-health surveillance continues",
+    icdCode: "U09.9",
+    alsoKnownAs: ["Post-COVID Conditions", "Post-Acute Sequelae of SARS-CoV-2", "PASC"],
+    overview: "Long COVID describes symptoms, conditions, or complications that can continue or develop after a COVID-19 infection. Experiences vary widely, and a person may need coordinated care for physical, cognitive, emotional, school, work, and daily-living impacts.",
+    symptoms: ["Fatigue or worsening symptoms after exertion", "Difficulty thinking or concentrating", "Shortness of breath or chest symptoms", "Sleep problems", "Pain, headaches, or dizziness", "Changes in taste or smell", "Heart-rate or blood-pressure symptoms", "Mood changes or stress related to prolonged illness"],
+    diagnosis: ["Clinical history including prior COVID-19 infection or suspected infection", "Review of new, recurring, or persistent symptoms and functional impact", "Assessment for other conditions that can cause similar symptoms", "Targeted testing or specialist referral based on symptoms", "Documentation for school or workplace accommodations when needed"],
+    treatments: ["Individualized symptom management with a healthcare professional", "Activity pacing and rehabilitation plans tailored to the person", "Support for school, work, and daily-living adjustments", "Mental health and peer support when helpful", "Urgent evaluation for severe or new emergency symptoms"],
+    resources: [{ name: "CDC — Long COVID", url: "https://www.cdc.gov/long-covid/", region: "USA" }],
+    relatedConditions: ["postural-orthostatic-tachycardia-syndrome", "chronic-fatigue-syndrome", "anxiety-disorders", "depression"]
   }
 ];
+
+// The legacy import contains multiple FASD records. Preserve the most complete
+// record while exposing exactly one public card and route for each condition.
+const normalizeConditionName = (name: string) => name.toLowerCase().replace(/\s*\([^)]*\)/g, "").trim();
+export const conditions: Condition[] = Array.from(
+  conditionCatalog.reduce((catalog, condition) => {
+    catalog.set(normalizeConditionName(condition.name), condition);
+    return catalog;
+  }, new Map<string, Condition>()).values()
+);
 // Helper: get conditions by category
 export const getConditionsByCategory = (category: Condition["category"]) =>
   conditions.filter(c => c.category === category);

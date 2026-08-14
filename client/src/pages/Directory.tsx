@@ -697,6 +697,7 @@ export default function DirectoryPage() {
     condition: conditionFilter || undefined,
     conditionTerms: conditionSearchTerms,
     region: activeRegion !== "all" ? activeRegion : undefined,
+    country: geoCountry || undefined,
     state: dbStateCode,
     category: activeCategory !== "all" ? activeCategory : undefined,
     type: activeListingType,

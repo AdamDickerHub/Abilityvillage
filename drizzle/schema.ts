@@ -888,6 +888,24 @@ export type DirectoryListing = typeof directoryListings.$inferSelect;
 export type InsertDirectoryListing = typeof directoryListings.$inferInsert;
 
 /**
+ * directory_listing_reviews — immutable audit trail for administrator changes
+ * to an imported listing's public type. Only verified records may be changed.
+ */
+export const directoryListingReviews = mysqlTable("directory_listing_reviews", {
+  id: int("id").autoincrement().primaryKey(),
+  listingId: int("listingId").notNull(),
+  condition: varchar("condition", { length: 256 }).notNull(),
+  previousType: varchar("previousType", { length: 128 }),
+  newType: varchar("newType", { length: 128 }).notNull(),
+  reason: text("reason").notNull(),
+  reviewedBy: int("reviewedBy").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type DirectoryListingReview = typeof directoryListingReviews.$inferSelect;
+export type InsertDirectoryListingReview = typeof directoryListingReviews.$inferInsert;
+
+/**
  * feature_requests — stores user-submitted feature requests and feedback
  */
 export const featureRequests = mysqlTable("feature_requests", {

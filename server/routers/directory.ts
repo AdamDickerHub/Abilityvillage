@@ -6,9 +6,9 @@
  */
 import { z } from "zod";
 import { sql } from "drizzle-orm";
-import { publicProcedure, protectedProcedure, router } from "../_core/trpc";
+import { adminProcedure, publicProcedure, protectedProcedure, router } from "../_core/trpc";
 import { getDb } from "../db";
-import { orgSuggestions, featureRequests } from "../../drizzle/schema";
+import { directoryListingReviews, featureRequests, orgSuggestions } from "../../drizzle/schema";
 import { eq, desc } from "drizzle-orm";
 import { isHoneypotTriggered } from "../_core/antiSpam";
 
@@ -35,6 +35,27 @@ function safeParseJson(val: string | null | undefined, fallback: unknown) {
   try { return JSON.parse(val); } catch { return fallback; }
 }
 
+const COVERAGE_PRIORITIES = [
+  { key: "fasd", label: "Fetal Alcohol Spectrum Disorder", terms: ["Fetal Alcohol Spectrum Disorder", "FASD", "fetal alcohol"], targetPerRegion: 10 },
+  { key: "ptsd", label: "PTSD / Post-Traumatic Stress Disorder", terms: ["PTSD", "post-traumatic stress", "post traumatic stress"], targetPerRegion: 10 },
+  { key: "cerebral-palsy", label: "Cerebral Palsy", terms: ["Cerebral Palsy"], targetPerRegion: 10 },
+  { key: "down-syndrome", label: "Down Syndrome", terms: ["Down Syndrome", "Trisomy 21"], targetPerRegion: 10 },
+] as const;
+
+const COVERAGE_REGIONS = [
+  "usa", "canada", "uk", "europe", "africa", "south-america",
+  "middle-east", "asia-pacific", "central-america", "caribbean",
+] as const;
+
+type PriorityCoverageKey = (typeof COVERAGE_PRIORITIES)[number]["key"];
+
+function conditionMatchClause(terms: readonly string[]) {
+  return sql`(${sql.join(terms.map(term => {
+    const likeTerm = `%${term}%`;
+    return sql`(conditions LIKE ${likeTerm} OR description LIKE ${likeTerm} OR services LIKE ${likeTerm} OR specialties LIKE ${likeTerm})`;
+  }), sql` OR `)})`;
+}
+
 export const directoryRouter = router({
   /**
    * Search the DB-backed directory of 39,000+ organizations and professionals.
@@ -46,6 +67,7 @@ export const directoryRouter = router({
       condition: z.string().max(200).optional(),
       conditionTerms: z.array(z.string().max(200)).max(12).optional(),
       region: z.string().max(64).optional(),
+      country: z.string().max(128).optional(),
       state: z.string().max(8).optional(),
       category: z.string().max(128).optional(),
       type: z.enum(["Organization", "Professional", "all"]).default("all"),
@@ -57,7 +79,7 @@ export const directoryRouter = router({
       const db = await getDb();
       if (!db) return { results: [], total: 0 };
 
-      const { query, condition, conditionTerms, region, state, category, type, sortBy, limit, offset } = input;
+      const { query, condition, conditionTerms, region, country, state, category, type, sortBy, limit, offset } = input;
       const q = query?.trim() ? `%${query.trim()}%` : null;
       const normalizedConditionTerms = Array.from(new Set(
         [condition, ...(conditionTerms ?? [])]
@@ -70,6 +92,7 @@ export const directoryRouter = router({
       const hasQuery = !!q;
       const hasCondition = normalizedConditionTerms.length > 0;
       const hasRegion = !!(region && region !== "all");
+      const hasCountry = !!country?.trim();
       const hasState = !!(state?.trim());
       const hasCategory = !!(category?.trim() && category !== "all");
       const hasType = type !== "all";
@@ -88,6 +111,9 @@ export const directoryRouter = router({
       }
       if (hasRegion) {
         whereParts.push(sql`region = ${region}`);
+      }
+      if (hasCountry) {
+        whereParts.push(sql`country = ${country!.trim()}`);
       }
       if (hasState) {
         whereParts.push(sql`state = ${state!.toUpperCase()}`);
@@ -318,5 +344,114 @@ export const directoryRouter = router({
         }
       }
       return result;
+    }),
+
+  /** Administrator-only coverage view for prioritized condition gaps by region. */
+  getPriorityCoverage: adminProcedure
+    .query(async () => {
+      const db = await getDb();
+      if (!db) return [];
+
+      return Promise.all(COVERAGE_PRIORITIES.map(async priority => {
+        const rowsResult = await db.execute(sql`
+          SELECT region,
+                 SUM(CASE WHEN type = 'Professional' THEN 1 ELSE 0 END) AS professionalCount,
+                 COUNT(*) AS totalMatches
+          FROM directory_listings
+          WHERE ${conditionMatchClause(priority.terms)}
+          GROUP BY region
+          ORDER BY professionalCount ASC, totalMatches ASC
+        `) as any;
+        const rows = (Array.isArray(rowsResult[0]) ? rowsResult[0] : rowsResult) as Array<Record<string, unknown>>;
+        const regionRows = new Map(rows.map(row => [String(row.region ?? ""), row]));
+        const regions = COVERAGE_REGIONS.map(region => {
+          const row = regionRows.get(region);
+          const professionalCount = Number(row?.professionalCount ?? 0);
+          return {
+            region,
+            professionalCount,
+            totalMatches: Number(row?.totalMatches ?? 0),
+            target: priority.targetPerRegion,
+            gap: Math.max(0, priority.targetPerRegion - professionalCount),
+          };
+        });
+        return {
+          key: priority.key,
+          label: priority.label,
+          targetPerRegion: priority.targetPerRegion,
+          totalProfessionalMatches: regions.reduce((sum, region) => sum + region.professionalCount, 0),
+          totalMatches: regions.reduce((sum, region) => sum + region.totalMatches, 0),
+          regions,
+        };
+      }));
+    }),
+
+  /** Administrator-only review queue. Only verified non-professional records appear. */
+  getClassificationCandidates: adminProcedure
+    .input(z.object({ condition: z.enum(["cerebral-palsy", "down-syndrome"]) }))
+    .query(async ({ input }) => {
+      const db = await getDb();
+      if (!db) return [];
+      const priority = COVERAGE_PRIORITIES.find(item => item.key === input.condition);
+      if (!priority) return [];
+      const rowsResult = await db.execute(sql`
+        SELECT id, name, type, category, region, country, state, city, website,
+               verified, description, services, conditions, specialties
+        FROM directory_listings
+        WHERE verified = 1
+          AND (type IS NULL OR type != 'Professional')
+          AND ${conditionMatchClause(priority.terms)}
+        ORDER BY name ASC
+        LIMIT 100
+      `) as any;
+      const rows = Array.isArray(rowsResult[0]) ? rowsResult[0] : rowsResult;
+      return (rows as any[]).map(row => ({
+        ...row,
+        verified: Boolean(Number(row.verified)),
+        conditions: safeParseJson(row.conditions, []),
+        services: safeParseJson(row.services, []),
+        specialties: safeParseJson(row.specialties, []),
+      }));
+    }),
+
+  /**
+   * Reclassify a verified record after administrator review and retain an audit row.
+   * This cannot publish, create, or alter an unverified record.
+   */
+  reclassifyVerifiedListing: adminProcedure
+    .input(z.object({
+      listingId: z.number().int().positive(),
+      condition: z.enum(["Cerebral Palsy", "Down Syndrome"]),
+      reason: z.string().trim().min(20).max(1000),
+    }))
+    .mutation(async ({ input, ctx }) => {
+      const db = await getDb();
+      if (!db) throw new Error("Database unavailable");
+      const priority = COVERAGE_PRIORITIES.find(item => item.label === input.condition);
+      if (!priority) throw new Error("Unsupported condition review");
+
+      const listingResult = await db.execute(sql`
+        SELECT id, type, verified
+        FROM directory_listings
+        WHERE id = ${input.listingId}
+          AND verified = 1
+          AND ${conditionMatchClause(priority.terms)}
+        LIMIT 1
+      `) as any;
+      const rows = Array.isArray(listingResult[0]) ? listingResult[0] : listingResult;
+      const listing = (rows as any[])[0];
+      if (!listing || Number(listing.verified) !== 1) throw new Error("Only verified matching listings can be reclassified");
+      if (listing.type === "Professional") throw new Error("This listing is already classified as a professional");
+
+      await db.execute(sql`UPDATE directory_listings SET type = 'Professional' WHERE id = ${input.listingId} AND verified = 1`);
+      await db.insert(directoryListingReviews).values({
+        listingId: input.listingId,
+        condition: input.condition,
+        previousType: listing.type ?? null,
+        newType: "Professional",
+        reason: input.reason,
+        reviewedBy: ctx.user.id,
+      });
+      return { success: true, previousType: listing.type ?? null };
     }),
 });

@@ -1,5 +1,6 @@
 // Extended hub-quality content for the top 15 conditions
 // Merged with base conditions data in ConditionDetail.tsx
+import { conditions, type Condition } from "./conditions";
 
 export interface ConditionHub {
   slug: string;
@@ -1402,4 +1403,64 @@ for (const patch of conditionPatches) {
     if (patch.therapyGuide && !existing.therapyGuide?.length) (existing as any).therapyGuide = patch.therapyGuide;
     if (patch.affiliateBooks && !existing.affiliateBooks?.length) (existing as any).affiliateBooks = patch.affiliateBooks;
   }
+}
+
+function buildAllConditionBaseline(condition: Condition): ConditionHub {
+  const carePath = condition.category === "learning"
+    ? { name: "Education and learning support", credential: "Qualified educator or learning specialist", description: "An evaluation and individualized learning plan can help identify effective accommodations, instruction, and assistive tools.", whoNeeds: "People whose learning or school participation is affected" }
+    : condition.category === "mental-health"
+      ? { name: "Mental health and coping support", credential: "Licensed mental health professional", description: "A qualified professional can help assess needs, discuss evidence-based options, and build a practical support plan.", whoNeeds: "People whose mood, anxiety, trauma, or daily functioning is affected" }
+      : { name: "Coordinated clinical and functional support", credential: "Qualified clinician and relevant allied-health professional", description: "An appropriate clinician can coordinate assessment, referrals, therapies, and accommodations around the person’s goals and functional needs.", whoNeeds: "People seeking condition-informed assessment, treatment, or daily-living support" };
+
+  return {
+    slug: condition.slug,
+    financialBenefits: [
+      { title: "Benefits and funding starting points", description: "Eligibility depends on functional needs, location, age, and program rules. Use the Ability Village Benefits Guide and local funding resources to identify next steps.", region: "Global", link: "/financial-benefits" },
+      { title: "Plan for support costs", description: "Document current needs, therapies, equipment, transportation, and caregiving supports before contacting local programs, insurers, or benefits offices.", region: "Global", link: "/funding" },
+    ],
+    schoolRights: [
+      { title: "Request an evaluation when support is needed", description: "A parent, caregiver, or adult learner can ask the relevant education provider about an evaluation, accommodations, or support planning based on documented needs." },
+      { title: "Build accommodations around access", description: "Helpful supports differ by person. Discuss barriers, goals, communication needs, assistive technology, pacing, and assessment access with the education team." },
+    ],
+    therapyGuide: [carePath],
+    faq: [
+      { question: `Where should I start with ${condition.name}?`, answer: "Start with the overview, symptoms, diagnosis, treatment options, and regional organizations on this page. A qualified clinician can help confirm whether this condition or another cause best explains the person’s needs." },
+      { question: "How can I find condition-informed support near me?", answer: "Choose Providers Near You on this page. Ability Village will keep the condition selected and begin with your saved region; you can change the region, country, or state in the directory at any time." },
+    ],
+    dailyLiving: [
+      "Keep a short record of symptoms, strengths, daily barriers, and questions to discuss at appointments or support meetings.",
+      "Build a support plan around the person’s priorities, communication preferences, routines, and energy limits.",
+      "Use the condition’s regional organizations and the directory to identify local information, peer support, and qualified professionals.",
+    ],
+    earlyIntervention: [
+      "Discuss developmental, health, or functional concerns with an appropriate clinician as early as possible.",
+      "Ask local early-support, school, or community programs what assessments and services are available in your area.",
+    ],
+    adultLife: [
+      "Review workplace, education, healthcare, benefits, transportation, and independent-living needs as goals change.",
+      "Keep records organized and revisit the support plan after major transitions, new symptoms, or changes in care.",
+    ],
+    affiliateBooks: [],
+  };
+}
+
+/** Returns rich existing data when available and a complete, non-fabricated baseline for every public condition. */
+export function getCompleteConditionHub(slug: string): ConditionHub | undefined {
+  const condition = conditions.find(item => item.slug === slug);
+  if (!condition) return undefined;
+  const baseline = buildAllConditionBaseline(condition);
+  const existing = conditionsExtended.find(item => item.slug === slug);
+  if (!existing) return baseline;
+  return {
+    ...baseline,
+    ...existing,
+    financialBenefits: existing.financialBenefits?.length ? existing.financialBenefits : baseline.financialBenefits,
+    schoolRights: existing.schoolRights?.length ? existing.schoolRights : baseline.schoolRights,
+    therapyGuide: existing.therapyGuide?.length ? existing.therapyGuide : baseline.therapyGuide,
+    faq: existing.faq?.length ? existing.faq : baseline.faq,
+    dailyLiving: existing.dailyLiving?.length ? existing.dailyLiving : baseline.dailyLiving,
+    earlyIntervention: existing.earlyIntervention?.length ? existing.earlyIntervention : baseline.earlyIntervention,
+    adultLife: existing.adultLife?.length ? existing.adultLife : baseline.adultLife,
+    affiliateBooks: existing.affiliateBooks ?? [],
+  };
 }

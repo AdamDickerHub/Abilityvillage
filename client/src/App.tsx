@@ -32,6 +32,7 @@ import BlogPage from "./pages/Blog";
 import BlogPostPage from "./pages/BlogPost";
 import AccountPage from "./pages/Account";
 import AdminDashboardPage from "./pages/AdminDashboard";
+import AdminDirectoryCoverage from "./pages/AdminDirectoryCoverage";
 import AdminBlogPage from "./pages/AdminBlog";
 import EditorWorkspacePage from "./pages/EditorWorkspace";
 import CMSWorkspacePage from "./pages/CMSWorkspace";
@@ -248,6 +249,7 @@ function Router() {
       <Route path="/blog/:slug" component={BlogPostPage} />
       <Route path="/account" component={AccountPage} />
       <Route path="/admin" component={AdminDashboardPage} />
+      <Route path="/admin/directory-coverage" component={AdminDirectoryCoverage} />
       <Route path="/admin/blog" component={AdminBlogPage} />
       <Route path="/admin/cms" component={CMSWorkspacePage} />
       <Route path="/editors" component={CMSWorkspacePage} />

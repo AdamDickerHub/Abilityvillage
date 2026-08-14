@@ -9,13 +9,13 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import { conditions } from "@/data/conditions";
-import { getConditionHub } from "@/data/conditionsExtended";
+import { getCompleteConditionHub } from "@/data/conditionsExtended";
 import { ArrowLeft, Printer, ExternalLink, CheckCircle, DollarSign, GraduationCap, Heart, Phone } from "lucide-react";
 
 export default function ConditionResourcePackPage() {
   const { slug } = useParams<{ slug: string }>();
   const condition = useMemo(() => conditions.find(c => c.slug === slug), [slug]);
-  const hub = useMemo(() => slug ? getConditionHub(slug) : null, [slug]);
+  const hub = useMemo(() => slug ? getCompleteConditionHub(slug) : null, [slug]);
 
   if (!condition) {
     return (
