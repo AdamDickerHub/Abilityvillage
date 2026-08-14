@@ -3,7 +3,9 @@
 ## Current request: Veterans Emergency Hotline & Text Lines
 - [x] Verify official Veterans emergency hotline and text-line information
 - [x] Add a dedicated emergency hotline and text-lines section to the Veterans crisis guide
-- [ ] Verify the live Veterans crisis guide layout, content, and emergency contact actions at desktop and phone widths
+- [x] Verify the live Veterans crisis guide layout, content, and emergency contact actions at desktop and phone widths — live custom-domain extraction confirms 911, 988 then 1, text 838255, chat, relay, overseas, and housing actions; local desktop and phone layouts verified
+- [x] Verify the live custom-domain Veterans crisis guide at a phone-sized viewport, including hotline cards, contact actions, and layout
+- [x] Verify the live custom-domain Veterans crisis guide at a phone-sized viewport, including hotline cards, contact actions, and layout — 390px live Chromium check verified all six actions with no horizontal overflow
 
 ## Current request: Veterans Top 50 Crisis Situations Guide
 - [x] Research and verify current official veteran crisis and emergency support information
