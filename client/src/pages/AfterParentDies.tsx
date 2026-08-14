@@ -589,7 +589,13 @@ const DD_WAITLIST_STATES = [
   { state: "Rhode Island", abbr: "RI", agency: "RI BHDDH", url: "https://bhddh.ri.gov/developmental-disabilities", waitlistYears: "3-6" },
   { state: "South Carolina", abbr: "SC", agency: "SC DDSN", url: "https://ddsn.sc.gov", waitlistYears: "5-10" },
   { state: "South Dakota", abbr: "SD", agency: "SD DHS DD Services", url: "https://dhs.sd.gov/developmentaldisabilities/", waitlistYears: "3-5" },
-  { state: "Tennessee", abbr: "TN", agency: "Tennessee DIDD", url: "https://www.tn.gov/didd.html", waitlistYears: "5-10" },
+  {
+    state: "Tennessee",
+    abbr: "TN",
+    agency: "Tennessee Disability & Aging / TennCare",
+    url: "https://www.tn.gov/disability-and-aging/disability-aging-programs/ecf-choices.html",
+    statusNote: "Current IDD pathway: ECF CHOICES. Ask about enrollment, priority status, and provider availability.",
+  },
   { state: "Texas", abbr: "TX", agency: "Texas HHS IDD Services", url: "https://www.hhs.texas.gov/services/disability/intellectual-developmental-disability", waitlistYears: "10-15" },
   { state: "Utah", abbr: "UT", agency: "Utah DSPD", url: "https://dspd.utah.gov", waitlistYears: "5-10" },
   { state: "Vermont", abbr: "VT", agency: "Vermont DAIL DD Services", url: "https://dail.vermont.gov/developmental-services", waitlistYears: "3-5" },
@@ -635,9 +641,18 @@ function DDWaitlistDirectory() {
               <div className="font-semibold text-gray-900 text-sm group-hover:text-indigo-700 transition-colors">{s.state}</div>
               <div className="text-xs text-gray-500 leading-tight mt-0.5 truncate">{s.agency}</div>
               <div className="flex items-center gap-1 mt-1.5">
-                <Clock className="h-3 w-3 text-amber-500" />
-                <span className="text-xs text-amber-700 font-medium">Avg wait: {s.waitlistYears} yrs</span>
-                <ExternalLink className="h-3 w-3 text-gray-400 ml-auto" />
+                {"statusNote" in s ? (
+                  <>
+                    <CheckCircle className="h-3 w-3 text-teal-600 shrink-0" />
+                    <span className="text-xs text-teal-800 font-medium leading-tight">{s.statusNote}</span>
+                  </>
+                ) : (
+                  <>
+                    <Clock className="h-3 w-3 text-amber-500" />
+                    <span className="text-xs text-amber-700 font-medium">Avg wait: {s.waitlistYears} yrs</span>
+                  </>
+                )}
+                <ExternalLink className="h-3 w-3 text-gray-400 ml-auto shrink-0" />
               </div>
             </div>
           </a>
@@ -645,6 +660,41 @@ function DDWaitlistDirectory() {
       </div>
       {filtered.length === 0 && (
         <p className="text-center text-gray-500 py-8">No states found matching "{search}"</p>
+      )}
+      {(search.trim() === "" || "tennessee".includes(search.trim().toLowerCase()) || search.trim().toLowerCase() === "tn") && (
+        <section className="mt-6 rounded-2xl border border-teal-200 bg-teal-50 p-5 sm:p-6" aria-labelledby="tn-waiver-title">
+          <div className="flex items-start gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-700 text-sm font-bold text-white">TN</div>
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-teal-700">Tennessee update</p>
+              <h3 id="tn-waiver-title" className="mt-1 text-xl font-bold text-slate-900">Use the current Tennessee pathways—not the old DIDD waitlist listing.</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-700">New IDD enrollment is through TennCare’s Employment and Community First CHOICES (ECF CHOICES). Tennessee families may need to discuss both program eligibility and real-world provider availability; this page no longer assigns Tennessee a generic 5–10 year wait estimate.</p>
+            </div>
+          </div>
+          <div className="mt-5 grid gap-3 md:grid-cols-2">
+            <div className="rounded-xl bg-white p-4 shadow-sm ring-1 ring-teal-100">
+              <h4 className="font-semibold text-slate-900">ECF CHOICES and urgent situations</h4>
+              <p className="mt-1 text-sm leading-relaxed text-slate-600">ECF CHOICES is the current IDD pathway. Groups 4–6 provide ongoing supports, while Groups 7–8 are short-term stabilization pathways. Group 6 includes distinct levels such as low, moderate, high, exceptional medical, and exceptional behavioral support; confirm the current service details in the state benefit table.</p>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">Review the official Green Sheet when a family believes priority or emergent status may apply. The separate TennCare <a href="https://www.tn.gov/tenncare/long-term-services-supports/choices.html" target="_blank" rel="noopener noreferrer" className="font-semibold text-teal-700 underline underline-offset-2">CHOICES</a> pathway serves its own long-term-services-and-supports population and is not the new IDD enrollment track.</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <a href="https://www.tn.gov/disability-and-aging/disability-aging-programs/ecf-choices.html" target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-teal-700 underline underline-offset-2">ECF CHOICES</a>
+                <a href="https://www.tn.gov/content/dam/tn/tenncare/documents/EmploymentCommunityFirstCHOICESNewGreenPage.pdf" target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-teal-700 underline underline-offset-2">ECF Green Sheet</a>
+                <a href="https://www.tn.gov/content/dam/tn/tenncare/documents/MemberBenefitTable.pdf" target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-teal-700 underline underline-offset-2">Member benefit table</a>
+              </div>
+            </div>
+            <div className="rounded-xl bg-white p-4 shadow-sm ring-1 ring-teal-100">
+              <h4 className="font-semibold text-slate-900">Which Tennessee referral fits?</h4>
+              <ul className="mt-2 space-y-2 text-sm leading-relaxed text-slate-600">
+                <li><strong>Urgent/emergent ECF support:</strong> National Council on Severe Autism Tennessee Chapter at <a href="mailto:tn@ncsautism.net" className="font-semibold text-teal-700 underline underline-offset-2">tn@ncsautism.net</a>.</li>
+                <li><strong>Katie Beckett questions:</strong> <a href="https://familyvoicestn.org/" target="_blank" rel="noopener noreferrer" className="font-semibold text-teal-700 underline underline-offset-2">Family Voices of Tennessee</a> for family navigation support.</li>
+                <li><strong>Other IDD navigation and advocacy:</strong> <a href="https://www.thearctn.org/our-programs/pass/" target="_blank" rel="noopener noreferrer" className="font-semibold text-teal-700 underline underline-offset-2">The Arc Tennessee PASS</a>.</li>
+              </ul>
+            </div>
+          </div>
+          <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm leading-relaxed text-amber-950">
+            <strong>Also check the right program:</strong> Katie Beckett supports eligible children under 18 whose parent income or assets can make them ineligible for Medicaid, while MAPs is a transition-and-skills program for eligible people with IDD who are graduating high school or within three years of graduation and are not concurrently enrolled in another long-term-services-and-supports program.
+          </div>
+        </section>
       )}
     </div>
   );

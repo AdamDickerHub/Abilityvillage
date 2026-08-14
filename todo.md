@@ -18,12 +18,12 @@
 - [x] Capture a responsive contextual-entry verification for a page linking to the guide — IEP page reviewed at 390px with the guide CTA visible and readable
 
 ## Current request: Tennessee Waiver & Referral Corrections
-- [ ] Locate all Tennessee DIDD, waiver, waitlist, and directory-card references
-- [ ] Verify current TN DDA, TennCare, ECF CHOICES, Katie Beckett, MAPS, Green Sheet, and referral sources
-- [ ] Replace obsolete Tennessee waiver content with current programs, purpose, and appropriate referral pathways
-- [ ] Remove unsupported Tennessee waitlist claims and correct the mobile directory card agency label
-- [ ] Add the ECF Green Sheet emergent-status pathway and NCSA, Family Voices TN, and Arc Tennessee referrals with clear distinctions
-- [ ] Test the updated Tennessee content, official links, mobile card, and responsive layout
+- [x] Locate all Tennessee DIDD, waiver, waitlist, and directory-card references
+- [x] Verify current TN DDA, TennCare, ECF CHOICES, Katie Beckett, MAPS, Green Sheet, and referral sources
+- [x] Replace obsolete Tennessee waiver content with current programs, purpose, and appropriate referral pathways
+- [x] Remove unsupported Tennessee waitlist claims and correct the mobile directory card agency label
+- [x] Add the ECF Green Sheet emergent-status pathway and NCSA, Family Voices TN, and Arc Tennessee referrals with clear distinctions
+- [x] Test the updated Tennessee content, official links, mobile card, and responsive layout — TypeScript clean; focused regression passes; desktop and 390px planning-page layouts reviewed
 
 ## Current request: Veterans Benefits & Back Pay for a Child
 - [ ] Verify official VA and Social Security guidance for retroactive payments, child-related funds, and protected benefits accounts
