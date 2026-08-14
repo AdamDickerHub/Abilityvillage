@@ -130,6 +130,10 @@ describe("Veterans crisis situations guide", () => {
     expect(guide).toContain("window.print()");
     expect(guide).toContain("Veterans Crisis Line");
     expect(guide).toContain("VA National Call Center for Homeless Veterans");
+    expect(guide).toContain("Emergency Veteran crisis hotline");
+    expect(guide).toContain('href="sms:838255"');
+    expect(guide).toContain("TTY users can use a preferred relay service or dial 711, then 988");
+    expect(guide).toContain("See overseas numbers");
   });
 
   it("features the guide in the Veterans hub and both desktop and mobile Veterans navigation", () => {

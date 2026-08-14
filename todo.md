@@ -1,5 +1,10 @@
 # AbilityHub TODO
 
+## Current request: Veterans Emergency Hotline & Text Lines
+- [x] Verify official Veterans emergency hotline and text-line information
+- [x] Add a dedicated emergency hotline and text-lines section to the Veterans crisis guide
+- [ ] Verify the live Veterans crisis guide layout, content, and emergency contact actions at desktop and phone widths
+
 ## Current request: Veterans Top 50 Crisis Situations Guide
 - [x] Research and verify current official veteran crisis and emergency support information
 - [x] Create a comprehensive Veterans Top 50 Crisis Situations page with immediate safety guidance and practical next steps
@@ -18,9 +23,9 @@
 - [x] Add a visible “Review access” reminder for caregiver share links that are nearing expiration
 - [x] Link the access reminder to the existing share-link management and renewal controls
 - [x] Add regression, browser, and responsive verification for consent, email sharing, and access-review reminders — TypeScript clean; 73 tests across 22 files pass; desktop and phone findings documented
-- [ ] Add an authenticated browser test that seeds a near-expiry share link and verifies the Review Access banner, anchor action, and per-link review controls
-- [ ] Capture desktop and phone visual verification for the Person Hub Review Access reminder with an expiring share link
-- [ ] Re-run the complete regression suite after adding browser and responsive coverage for the Review Access reminder
+- [x] Add an authenticated browser test that seeds a near-expiry share link and verifies the Review Access banner, anchor action, and per-link review controls
+- [x] Capture desktop and phone visual verification for the Person Hub Review Access reminder with an expiring share link — findings recorded in share-link-review-access-visual-verification.md
+- [x] Re-run the complete regression suite after adding browser and responsive coverage for the Review Access reminder — 77 tests across 24 files pass
 
 ## Current request: Tracker Onboarding, Therapist PDF & Audio Privacy Guide
 - [x] Add a brief, dismissible first-sign-in onboarding prompt for Speech Progress Tracker users

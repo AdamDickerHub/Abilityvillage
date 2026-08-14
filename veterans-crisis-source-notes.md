@@ -4,6 +4,8 @@
 
 The Veterans Crisis Line confirms that Veterans, service members, National Guard and Reserve members, families, and friends can obtain free, confidential support at any time by calling **988 and pressing 1**, texting **838255**, or using the line’s live chat. Enrollment in VA benefits or health care is not required. Source: <https://www.veteranscrisisline.net/>.
 
+The Veterans Crisis Line’s call guidance states that TTY users may use a preferred relay service or dial **711, then 988**. It also publishes overseas calling routes by Department of Defense area of responsibility and instructs callers on base to use DSN 988. Source: <https://www.veteranscrisisline.net/get-help-now/call/>.
+
 ## Housing instability
 
 The VA National Call Center for Homeless Veterans provides 24/7 assistance to Veterans who are homeless or at risk of losing housing through **877-424-3838**. The VA directs people to ask a local VA medical center for a Homeless Coordinator when they need local connection and follow-up. Source: <https://www.va.gov/homeless/nationalcallcenter.asp>.
