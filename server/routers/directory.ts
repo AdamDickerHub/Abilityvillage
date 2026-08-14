@@ -8,6 +8,7 @@ import { z } from "zod";
 import { sql } from "drizzle-orm";
 import { adminProcedure, publicProcedure, protectedProcedure, router } from "../_core/trpc";
 import { getDb } from "../db";
+import { makeRequest, type DistanceMatrixResult, type GeocodingResult } from "../_core/map";
 import { directoryListingReviews, featureRequests, orgSuggestions } from "../../drizzle/schema";
 import { eq, desc } from "drizzle-orm";
 import { isHoneypotTriggered } from "../_core/antiSpam";
@@ -56,7 +57,72 @@ function conditionMatchClause(terms: readonly string[]) {
   }), sql` OR `)})`;
 }
 
+type CityDistance = { key: string; km: number };
+const proximityCache = new Map<string, { expiresAt: number; distances: Map<string, number> }>();
+const PROXIMITY_CACHE_TTL_MS = 1000 * 60 * 30;
+
+function cityKey(row: { city?: string | null; state?: string | null; country?: string | null }) {
+  return [row.city?.trim(), row.state?.trim(), row.country?.trim()].filter(Boolean).join(" | ");
+}
+
+async function getCityDistances(origin: string, rows: Array<{ city?: string | null; state?: string | null; country?: string | null }>) {
+  const uniqueDestinations = Array.from(new Set(rows.map(cityKey).filter(Boolean)));
+  const cacheKey = `${origin.toLowerCase()}::${uniqueDestinations.join("||")}`;
+  const cached = proximityCache.get(cacheKey);
+  if (cached && cached.expiresAt > Date.now()) return cached.distances;
+
+  const distances = new Map<string, number>();
+  const batches = Array.from({ length: Math.ceil(uniqueDestinations.length / 25) }, (_, index) => uniqueDestinations.slice(index * 25, index * 25 + 25));
+
+  for (let index = 0; index < batches.length; index += 4) {
+    const group = batches.slice(index, index + 4);
+    const responses = await Promise.all(group.map(destinations =>
+      makeRequest<DistanceMatrixResult>("/maps/api/distancematrix/json", {
+        origins: origin,
+        destinations: destinations.map(destination => destination.split(" | ").join(", ")).join("|"),
+        mode: "driving",
+        units: "metric",
+      }).catch(() => null)
+    ));
+    responses.forEach((response, responseIndex) => {
+      if (!response?.rows?.[0]) return;
+      const destinations = group[responseIndex];
+      response.rows[0].elements.forEach((element, elementIndex) => {
+        if (element.status === "OK" && typeof element.distance?.value === "number") {
+          distances.set(destinations[elementIndex], element.distance.value / 1000);
+        }
+      });
+    });
+  }
+
+  proximityCache.set(cacheKey, { expiresAt: Date.now() + PROXIMITY_CACHE_TTL_MS, distances });
+  return distances;
+}
+
 export const directoryRouter = router({
+  /** Resolve a visitor-entered ZIP or postal code only for the current proximity search. */
+  resolvePostalLocation: publicProcedure
+    .input(z.object({ postalCode: z.string().trim().min(3).max(32) }))
+    .mutation(async ({ input }) => {
+      const response = await makeRequest<GeocodingResult>("/maps/api/geocode/json", { address: input.postalCode });
+      const result = response.results?.[0];
+      if (!result) return { found: false as const };
+
+      const findComponent = (type: string, useShort = false) => {
+        const component = result.address_components.find(item => item.types.includes(type));
+        return component ? (useShort ? component.short_name : component.long_name) : undefined;
+      };
+
+      return {
+        found: true as const,
+        formattedAddress: result.formatted_address,
+        country: findComponent("country"),
+        state: findComponent("administrative_area_level_1", true),
+        latitude: result.geometry.location.lat,
+        longitude: result.geometry.location.lng,
+      };
+    }),
+
   /**
    * Search the DB-backed directory of 39,000+ organizations and professionals.
    * Supports keyword search, region/state/category/type filters, and pagination.
@@ -72,7 +138,8 @@ export const directoryRouter = router({
       stateTerms: z.array(z.string().max(128)).max(4).optional(),
       category: z.string().max(128).optional(),
       type: z.enum(["Organization", "Professional", "all"]).default("all"),
-      sortBy: z.enum(["relevance", "name_asc", "name_desc", "newest"]).default("relevance"),
+      sortBy: z.enum(["relevance", "name_asc", "name_desc", "newest", "distance"]).default("relevance"),
+      origin: z.string().max(256).optional(),
       limit: z.number().min(1).max(50).default(20),
       offset: z.number().min(0).default(0),
     }))
@@ -80,7 +147,7 @@ export const directoryRouter = router({
       const db = await getDb();
       if (!db) return { results: [], total: 0 };
 
-      const { query, condition, conditionTerms, region, country, state, stateTerms, category, type, sortBy, limit, offset } = input;
+      const { query, condition, conditionTerms, region, country, state, stateTerms, category, type, sortBy, origin, limit, offset } = input;
       const q = query?.trim() ? `%${query.trim()}%` : null;
       const normalizedConditionTerms = Array.from(new Set(
         [condition, ...(conditionTerms ?? [])]
@@ -102,6 +169,7 @@ export const directoryRouter = router({
       const hasState = normalizedStateTerms.length > 0;
       const hasCategory = !!(category?.trim() && category !== "all");
       const hasType = type !== "all";
+      const wantsDistance = sortBy === "distance" && Boolean(origin?.trim());
 
       // Compose WHERE clause pieces
       const whereParts: ReturnType<typeof sql>[] = [];
@@ -141,6 +209,10 @@ export const directoryRouter = router({
       ) as any;
       const total = Number(countResult[0]?.[0]?.cnt ?? countResult[0]?.cnt ?? 0);
 
+      // ZIP/postal proximity sorting is intentionally bounded to a resolved state or country.
+      // This prevents an unfiltered global distance request from generating thousands of map calls.
+      const canSortByDistance = wantsDistance && (hasState || hasCountry);
+
       // Get paginated results
       // Build ORDER BY based on sortBy
       const orderByClause = sortBy === "name_asc"
@@ -158,12 +230,23 @@ export const directoryRouter = router({
             FROM directory_listings 
             ${whereClause}
             ${orderByClause}
-            LIMIT ${limit} OFFSET ${offset}`
+            ${canSortByDistance ? sql`` : sql`LIMIT ${limit} OFFSET ${offset}`}`
       ) as any;
 
       const rawRows = Array.isArray(rowsResult[0]) ? rowsResult[0] : rowsResult;
 
-      const results = rawRows.map((row: any) => ({
+      let pageRows = rawRows;
+      let distanceByCity = new Map<string, number>();
+      if (canSortByDistance) {
+        distanceByCity = await getCityDistances(origin!.trim(), rawRows);
+        pageRows = [...rawRows].sort((a: any, b: any) => {
+          const aDistance = distanceByCity.get(cityKey(a)) ?? Number.POSITIVE_INFINITY;
+          const bDistance = distanceByCity.get(cityKey(b)) ?? Number.POSITIVE_INFINITY;
+          return aDistance - bDistance || Number(Boolean(b.verified)) - Number(Boolean(a.verified)) || String(a.name).localeCompare(String(b.name));
+        }).slice(offset, offset + limit);
+      }
+
+      const results = pageRows.map((row: any) => ({
         id: row.id,
         sourceId: row.sourceId,
         name: row.name,
@@ -186,9 +269,18 @@ export const directoryRouter = router({
         reviews: row.reviews ?? 0,
         verified: Boolean(row.verified),
         featured: Boolean(row.featured),
+        distanceKm: canSortByDistance ? distanceByCity.get(cityKey(row)) ?? null : null,
       }));
 
-      return { results, total };
+      return {
+        results,
+        total,
+        proximity: wantsDistance
+          ? canSortByDistance
+            ? { active: true, origin: origin!.trim(), locatedResults: rawRows.filter((row: any) => distanceByCity.has(cityKey(row))).length, totalResults: total }
+            : { active: false, reason: "Choose a country or state/province with your ZIP/postal code before sorting by proximity." }
+          : null,
+      };
     }),
 
   /** Get a single listing by ID */

@@ -111,6 +111,17 @@ const REGION_FLAT_STATES: Partial<Record<Region, string[]>> = {
   uk: UK_REGIONS,
 };
 
+function regionForCountry(country?: string): RegionKey | null {
+  if (!country) return null;
+  if (country === "United States") return "usa";
+  if (country === "Canada") return "canada";
+  if (country === "United Kingdom") return "uk";
+  for (const [region, countries] of Object.entries(REGION_COUNTRIES) as Array<[RegionKey, CountryData[]]>) {
+    if (countries.some(item => item.name === country)) return region;
+  }
+  return null;
+}
+
 // ── CascadingNav ─────────────────────────────────────────────────────────────
 // Three-level sticky nav: Region tabs → Country pills → State/Province pills
 interface CascadingNavProps {
@@ -684,11 +695,56 @@ export default function DirectoryPage() {
 
   // ── DB-backed search (39,000+ records from the directory) ──
   const [dbOffset, setDbOffset] = useState(0);
-  const [dbSortBy, setDbSortBy] = useState<"relevance" | "name_asc" | "name_desc" | "newest">("relevance");
+  const [dbSortBy, setDbSortBy] = useState<"relevance" | "name_asc" | "name_desc" | "newest" | "distance">("relevance");
+  const [proximityPostal, setProximityPostal] = useState(urlPostal);
+  const [proximityOrigin, setProximityOrigin] = useState<string | null>(null);
+  const [proximityMessage, setProximityMessage] = useState<string | null>(null);
   const [selectedDbListing, setSelectedDbListing] = useState<any | null>(null);
   const DB_PAGE_SIZE = 50;
+  const resolvePostalLocation = trpc.directory.resolvePostalLocation.useMutation();
+
+  const applyProximitySort = async () => {
+    const postalCode = proximityPostal.trim();
+    if (!postalCode) {
+      setProximityMessage("Enter a ZIP or postal code to sort professionals by proximity.");
+      return;
+    }
+
+    setProximityMessage(null);
+    try {
+      const resolved = await resolvePostalLocation.mutateAsync({ postalCode });
+      if (!resolved.found || !resolved.country) {
+        setProximityMessage("We could not locate that ZIP or postal code. Check it and try again.");
+        return;
+      }
+      const resolvedRegion = regionForCountry(resolved.country);
+      if (resolvedRegion) {
+        setActiveRegion(resolvedRegion);
+        setGeoCountry(["usa", "canada", "uk"].includes(resolvedRegion) ? "" : resolved.country);
+        setGeoState(resolved.state ? resolveStateName(resolved.state, resolvedRegion) : "");
+      } else {
+        setGeoCountry(resolved.country);
+        setGeoState("");
+      }
+      setActiveListingType("Professional");
+      setProximityOrigin(postalCode);
+      setDbSortBy("distance");
+      setDbOffset(0);
+      setProximityMessage(`Sorting professionals near ${resolved.formattedAddress ?? postalCode}. Distances use the listed city center when an office coordinate is unavailable.`);
+    } catch {
+      setProximityMessage("Distance sorting is temporarily unavailable. You can still use the location filters above.");
+    }
+  };
+
+  const clearProximitySort = () => {
+    setProximityOrigin(null);
+    setProximityPostal("");
+    setProximityMessage(null);
+    setDbSortBy("relevance");
+    setDbOffset(0);
+  };
   // Reset DB page when filters change
-  const dbFilterKey = useMemo(() => `${activeRegion}-${geoCountry}-${geoState}-${activeCategory}-${activeListingType}-${conditionFilter}-${searchQuery}`, [activeRegion, geoCountry, geoState, activeCategory, activeListingType, conditionFilter, searchQuery]);
+  const dbFilterKey = useMemo(() => `${activeRegion}-${geoCountry}-${geoState}-${activeCategory}-${activeListingType}-${conditionFilter}-${searchQuery}-${dbSortBy}-${proximityOrigin}`, [activeRegion, geoCountry, geoState, activeCategory, activeListingType, conditionFilter, searchQuery, dbSortBy, proximityOrigin]);
   const [lastDbFilterKey, setLastDbFilterKey] = useState(dbFilterKey);
   if (dbFilterKey !== lastDbFilterKey) {
     setLastDbFilterKey(dbFilterKey);
@@ -721,11 +777,13 @@ export default function DirectoryPage() {
     category: activeCategory !== "all" ? activeCategory : undefined,
     type: activeListingType,
     sortBy: dbSortBy,
+    origin: dbSortBy === "distance" ? proximityOrigin ?? undefined : undefined,
     limit: DB_PAGE_SIZE,
     offset: dbOffset,
   }, { keepPreviousData: true } as any);
   const dbResults = dbData?.results ?? [];
   const dbTotal = dbData?.total ?? 0;
+  const dbProximity = dbData?.proximity;
 
   // Homepage map visitors should land directly on the complete database-backed
   // professional directory, not a small set of local sample cards.
@@ -1148,21 +1206,71 @@ export default function DirectoryPage() {
               <span className="text-xs px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-100 font-semibold">
                 {dbFetching ? "Loading..." : `${dbTotal.toLocaleString()} results`}
               </span>
-              {/* Sort dropdown */}
-              <div className="ml-auto flex items-center gap-2">
-                <label className="text-xs text-gray-500 font-medium whitespace-nowrap">Sort by:</label>
+              {/* ZIP/postal-code distance sorting and sort dropdown */}
+              <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
+                <label htmlFor="directory-proximity-postal" className="sr-only">ZIP or postal code for nearest professionals</label>
+                <input
+                  id="directory-proximity-postal"
+                  value={proximityPostal}
+                  onChange={event => setProximityPostal(event.target.value)}
+                  onKeyDown={event => {
+                    if (event.key === "Enter") {
+                      event.preventDefault();
+                      void applyProximitySort();
+                    }
+                  }}
+                  placeholder="ZIP / postal"
+                  inputMode="text"
+                  autoComplete="postal-code"
+                  className="w-28 rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-xs text-gray-700 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-teal-400"
+                />
+                <button
+                  type="button"
+                  onClick={() => void applyProximitySort()}
+                  disabled={resolvePostalLocation.isPending}
+                  className="inline-flex items-center gap-1 rounded-lg bg-teal-700 px-2.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  {resolvePostalLocation.isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Navigation className="h-3.5 w-3.5" />}
+                  Nearest
+                </button>
+                <label htmlFor="directory-sort" className="text-xs text-gray-500 font-medium whitespace-nowrap">Sort by:</label>
                 <select
+                  id="directory-sort"
                   value={dbSortBy}
-                  onChange={e => { setDbSortBy(e.target.value as typeof dbSortBy); setDbOffset(0); }}
+                  onChange={e => {
+                    const value = e.target.value as typeof dbSortBy;
+                    if (value === "distance" && !proximityOrigin) {
+                      setProximityMessage("Enter a ZIP or postal code, then choose Nearest to sort by proximity.");
+                      return;
+                    }
+                    setDbSortBy(value);
+                    setDbOffset(0);
+                  }}
                   className="text-xs border border-gray-200 rounded-lg px-2.5 py-1.5 bg-white text-gray-700 font-medium focus:outline-none focus:ring-2 focus:ring-teal-400 cursor-pointer"
                 >
                   <option value="relevance">Best Match</option>
+                  <option value="distance" disabled={!proximityOrigin}>Nearest by ZIP/postal code</option>
                   <option value="name_asc">A → Z</option>
                   <option value="name_desc">Z → A</option>
                   <option value="newest">Recently Added</option>
                 </select>
               </div>
             </div>
+            {(proximityMessage || dbProximity) && (
+              <div className={`mb-4 flex flex-wrap items-center gap-2 rounded-xl border px-4 py-3 text-xs leading-relaxed ${dbProximity?.active ? "border-teal-200 bg-teal-50 text-teal-900" : "border-amber-200 bg-amber-50 text-amber-900"}`} aria-live="polite">
+                <Navigation className="h-4 w-4 shrink-0" />
+                <span>
+                  {dbProximity?.active
+                    ? `Nearest-first results from ${dbProximity.origin}. Distance is available for ${(dbProximity.locatedResults ?? 0).toLocaleString()} of ${(dbProximity.totalResults ?? 0).toLocaleString()} professional matches and is estimated from each listed city center.`
+                    : dbProximity?.reason ?? proximityMessage}
+                </span>
+                {proximityOrigin && (
+                  <button type="button" onClick={clearProximitySort} className="ml-auto underline underline-offset-2 hover:text-teal-950">
+                    Clear proximity
+                  </button>
+                )}
+              </div>
+            )}
             <p className="text-sm text-gray-500 mb-5">
               {conditionFilter
                 ? `Professional matches for ${conditionFilter}, including therapists, doctors, specialists, and support services. Click any card for full details.`
@@ -1238,6 +1346,11 @@ export default function DirectoryPage() {
                       <div className="flex flex-wrap gap-1.5 text-xs text-gray-500">
                         {r.city && (
                           <span className="flex items-center gap-1"><MapPin className="h-3 w-3" />{r.city}{r.state ? `, ${r.state}` : ""}</span>
+                        )}
+                        {typeof r.distanceKm === "number" && Number.isFinite(r.distanceKm) && (
+                          <span className="flex items-center gap-1 rounded-full border border-indigo-100 bg-indigo-50 px-2 py-0.5 font-semibold text-indigo-700">
+                            <Navigation className="h-3 w-3" />{formatDistance(r.distanceKm, activeRegion)}
+                          </span>
                         )}
                         {r.category && (
                           <span className="px-2 py-0.5 bg-gray-50 rounded-full border border-gray-100">{r.category}</span>

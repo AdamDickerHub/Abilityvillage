@@ -1544,3 +1544,9 @@
 - [x] Inspect the listing-panel Visit Website, Call Now, and Close action row at the reported phone layout
 - [x] Align all mobile listing actions to consistent equal dimensions, baseline, and spacing
 - [x] Verify the action row does not overlap the floating back-to-top control or mobile hamburger
+
+## Current request: ZIP-Based Professional Proximity
+- [x] Audit existing directory coordinate coverage, geocoding utilities, and location-sort behavior
+- [x] Add a privacy-conscious ZIP/postal-code entry and nearest-professional sort with clear no-location fallback
+- [x] Calculate and display distance for applicable professional results without changing listing data
+- [x] Add desktop and phone regression coverage for ZIP/postal proximity sorting and accessibility
