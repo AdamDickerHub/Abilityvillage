@@ -8,6 +8,12 @@
 - [x] Add browser and responsive regression coverage for condition links, searches, filters, and professional results
 - [x] Add a phone-sized browser regression for the condition-directory flow and re-verify its persistent condition and professional filters
 
+## Current request: Condition Discovery Enhancements
+- [x] Define safe, common search synonyms for high-traffic conditions and route them to the correct condition filter
+- [x] Add a location-first “Find providers near you” path from condition pages without requiring a visitor to share location
+- [x] Review directory coverage for high-traffic conditions and document actionable professional-listing gaps
+- [x] Add browser and responsive regression coverage for synonym matching and nearby-provider routing
+
 ## Current request: Consistent Community Hub Crisis Guides
 - [x] Review the reference crisis-playbook and audit all Community hubs for current crisis-support coverage
 - [x] Include Medical Tourism in the crisis-guidance audit and implementation, emphasizing specialty-care travel safety and continuity planning

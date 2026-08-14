@@ -15,8 +15,9 @@ import SponsorPlacement from "@/components/SponsorPlacement";
 import DbListingDetailModal from "@/components/DbListingDetailModal";
 import { useBookmarksContext } from "@/contexts/BookmarksContext";
 import { trpc } from "@/lib/trpc";
-import type { Region } from "@/contexts/GeoContext";
+import { useGeo, type Region } from "@/contexts/GeoContext";
 import SEO from "@/components/SEO";
+import { getConditionSearchTerms } from "@shared/conditionSearch";
 
 import { AdSenseInContent } from "@/components/AdSenseUnit";
 import { useAnalytics } from "@/hooks/useAnalytics";
@@ -289,6 +290,25 @@ const DirectoryMap = lazy(() => import("@/components/DirectoryMap"));
 
 type RegionKey = "all" | "usa" | "canada" | "uk" | "europe" | "africa" | "south-america" | "middle-east" | "asia-pacific" | "central-america" | "caribbean";
 
+type SavedLocationSelection = {
+  region: RegionKey;
+  level2?: string;
+  level2Label?: string;
+  level3?: string;
+  level3Label?: string;
+};
+
+function readSavedLocationSelection(): SavedLocationSelection | null {
+  try {
+    const raw = localStorage.getItem("abilityhub_subregion");
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as SavedLocationSelection;
+    return parsed?.region ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
 // Format a distance in km to a human-readable string (miles for US/UK, km for CA/EU)
 function formatDistance(km: number, region: string): string {
   if (region === "usa" || region === "uk") {
@@ -445,6 +465,7 @@ function ListingCard({ listing, distanceKm, isVerified }: { listing: Listing; di
 export default function DirectoryPage() {
   const search = useSearch();
   const [, setLocation] = useLocation();
+  const { region: selectedRegion } = useGeo();
   const params = useMemo(() => new URLSearchParams(search), [search]);
   const urlRegion = params.get("region") as RegionKey | null;
   const urlQuery = params.get("q") ?? "";
@@ -452,6 +473,7 @@ export default function DirectoryPage() {
   const urlSpecialty = params.get("specialty") ?? "";
   const urlType = params.get("type") ?? "";
   const urlLocation = params.get("location") ?? "";
+  const nearbyRequested = params.get("nearby") === "1";
   // A selected condition is its own durable filter, not merely a search term.
   // This lets visitors refine a search without losing the condition context.
   const urlDiscoveryQuery = urlQuery || urlSpecialty || urlLocation;
@@ -460,13 +482,18 @@ export default function DirectoryPage() {
 
   const VALID_REGIONS: RegionKey[] = ["all","usa","canada","uk","europe","africa","south-america","middle-east","asia-pacific","central-america","caribbean"];
 
-  const resolvedInitialRegion: RegionKey = urlRegion && VALID_REGIONS.includes(urlRegion) ? urlRegion : "all";
+  const resolvedInitialRegion: RegionKey = urlRegion && VALID_REGIONS.includes(urlRegion)
+    ? urlRegion
+    : nearbyRequested && selectedRegion !== "all"
+      ? selectedRegion
+      : "all";
   const resolvedInitialState = urlStateRaw
     ? resolveStateName(urlStateRaw, resolvedInitialRegion)
     : "";
 
   const [activeRegion, setActiveRegion] = useState<RegionKey>(resolvedInitialRegion);
   const [conditionFilter, setConditionFilter] = useState(urlCondition);
+  const [savedLocationSelection] = useState<SavedLocationSelection | null>(readSavedLocationSelection);
   // GeoFilter cascading state
   const [geoCountry, setGeoCountry] = useState<string>("");
   const [geoState, setGeoState] = useState<string>(resolvedInitialState);
@@ -491,6 +518,7 @@ export default function DirectoryPage() {
       ? "Professional"
       : "all";
   const [activeListingType, setActiveListingType] = useState<"Organization" | "Professional" | "all">(initialListingType);
+  const conditionSearchTerms = useMemo(() => getConditionSearchTerms(conditionFilter), [conditionFilter]);
 
   // Sync region/query/state if URL params change (e.g. user clicks a map state or Header region link)
   useEffect(() => {
@@ -520,6 +548,22 @@ export default function DirectoryPage() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [urlRegion, urlDiscoveryQuery, urlStateRaw, urlType, urlCondition]);
 
+  // Nearby condition searches reuse the visitor's selected country or region.
+  // No device location is requested unless the visitor deliberately chooses it on the map.
+  useEffect(() => {
+    if (!nearbyRequested || urlRegion || selectedRegion === "all") return;
+    setActiveRegion(selectedRegion);
+    if (savedLocationSelection?.region !== selectedRegion) return;
+    if (["usa", "canada", "uk"].includes(selectedRegion)) {
+      const savedState = savedLocationSelection.level3Label ?? savedLocationSelection.level2Label ?? "";
+      setGeoState(resolveStateName(savedState, selectedRegion));
+      setGeoCountry("");
+    } else {
+      setGeoCountry(savedLocationSelection.level2Label ?? "");
+      setGeoState("");
+    }
+  }, [nearbyRequested, urlRegion, selectedRegion, savedLocationSelection]);
+
   const [showFilters, setShowFilters] = useState(false);
   const [viewMode, setViewMode] = useState<"list" | "map">("list");
   const [showSubmitModal, setShowSubmitModal] = useState(false);
@@ -530,6 +574,7 @@ export default function DirectoryPage() {
   const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
   // Radius filter in km (null = no limit). Only active when userLocation is set.
   const [radiusKm, setRadiusKm] = useState<number | null>(null);
+  const nearbyLocationLabel = geoState || geoCountry || (activeRegion !== "all" ? REGION_LABELS[activeRegion]?.label : "your selected location");
 
   const handleUserLocation = useCallback((lat: number, lng: number) => {
     setUserLocation({ lat, lng });
@@ -564,7 +609,7 @@ export default function DirectoryPage() {
       })();
       const matchCategory = activeCategory === "all" || l.category === activeCategory;
       const q = searchQuery.toLowerCase();
-      const conditionQ = conditionFilter.toLowerCase();
+      const conditionText = [l.name, l.description, ...(l.conditions ?? []), ...(l.services ?? [])].join(" ").toLowerCase();
       const matchSearch = !q ||
         l.name.toLowerCase().includes(q) ||
         l.description.toLowerCase().includes(q) ||
@@ -573,10 +618,8 @@ export default function DirectoryPage() {
         l.city.toLowerCase().includes(q) ||
         l.country.toLowerCase().includes(q) ||
         (l.state ?? "").toLowerCase().includes(q);
-      const matchCondition = !conditionQ ||
-        (l.conditions ?? []).some(c => c.toLowerCase().includes(conditionQ)) ||
-        l.description.toLowerCase().includes(conditionQ) ||
-        (l.services ?? []).some(s => s.toLowerCase().includes(conditionQ));
+      const matchCondition = conditionSearchTerms.length === 0 ||
+        conditionSearchTerms.some(term => conditionText.includes(term.toLowerCase()));
       return matchRegion && matchCountry && matchState && matchCategory && matchSearch && matchCondition;
     });
 
@@ -597,7 +640,7 @@ export default function DirectoryPage() {
       }
     }
     return base;
-  }, [activeRegion, geoCountry, geoState, searchQuery, conditionFilter, activeCategory, userLocation, radiusKm]);
+  }, [activeRegion, geoCountry, geoState, searchQuery, conditionSearchTerms, activeCategory, userLocation, radiusKm]);
 
   // Pre-compute a distanceKm map for all filtered listings when userLocation is set
   const distanceMap = useMemo<Record<string, number>>(() => {
@@ -652,6 +695,7 @@ export default function DirectoryPage() {
   const { data: dbData, isFetching: dbFetching } = trpc.directory.search.useQuery({
     query: searchQuery || undefined,
     condition: conditionFilter || undefined,
+    conditionTerms: conditionSearchTerms,
     region: activeRegion !== "all" ? activeRegion : undefined,
     state: dbStateCode,
     category: activeCategory !== "all" ? activeCategory : undefined,
@@ -743,6 +787,21 @@ export default function DirectoryPage() {
       />
 
       <div className="max-w-7xl mx-auto px-4 py-8">
+        {nearbyRequested && conditionFilter && (
+          <section className="mb-6 rounded-2xl border border-teal-200 bg-teal-50 p-5" aria-label="Nearby provider search">
+            <div className="flex items-start gap-3">
+              <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-600 text-white">
+                <MapPin className="h-4 w-4" />
+              </div>
+              <div>
+                <h2 className="font-bold text-teal-950">Starting with {nearbyLocationLabel}</h2>
+                <p className="mt-1 text-sm leading-relaxed text-teal-900">
+                  Showing professional matches for {conditionFilter}. Choose a different region, country, or state above at any time. Ability Village does not request your device location automatically.
+                </p>
+              </div>
+            </div>
+          </section>
+        )}
         {/* ── Prominent Search Bar ── */}
         <div className="mb-6 bg-white rounded-2xl border border-gray-200 shadow-md p-4">
           <div className="flex items-center gap-2 mb-3">

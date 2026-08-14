@@ -44,6 +44,7 @@ export const directoryRouter = router({
     .input(z.object({
       query: z.string().max(200).optional(),
       condition: z.string().max(200).optional(),
+      conditionTerms: z.array(z.string().max(200)).max(12).optional(),
       region: z.string().max(64).optional(),
       state: z.string().max(8).optional(),
       category: z.string().max(128).optional(),
@@ -56,14 +57,18 @@ export const directoryRouter = router({
       const db = await getDb();
       if (!db) return { results: [], total: 0 };
 
-      const { query, condition, region, state, category, type, sortBy, limit, offset } = input;
+      const { query, condition, conditionTerms, region, state, category, type, sortBy, limit, offset } = input;
       const q = query?.trim() ? `%${query.trim()}%` : null;
-      const conditionQ = condition?.trim() ? `%${condition.trim()}%` : null;
+      const normalizedConditionTerms = Array.from(new Set(
+        [condition, ...(conditionTerms ?? [])]
+          .map(term => term?.trim())
+          .filter((term): term is string => Boolean(term))
+      ));
       const likeQ = q ?? "%";
 
       // Build the WHERE conditions using sql template
       const hasQuery = !!q;
-      const hasCondition = !!conditionQ;
+      const hasCondition = normalizedConditionTerms.length > 0;
       const hasRegion = !!(region && region !== "all");
       const hasState = !!(state?.trim());
       const hasCategory = !!(category?.trim() && category !== "all");
@@ -75,7 +80,11 @@ export const directoryRouter = router({
         whereParts.push(sql`(name LIKE ${likeQ} OR description LIKE ${likeQ} OR city LIKE ${likeQ} OR address LIKE ${likeQ} OR services LIKE ${likeQ} OR specialties LIKE ${likeQ})`);
       }
       if (hasCondition) {
-        whereParts.push(sql`(conditions LIKE ${conditionQ} OR description LIKE ${conditionQ} OR services LIKE ${conditionQ} OR specialties LIKE ${conditionQ})`);
+        const conditionPredicates = normalizedConditionTerms.map(term => {
+          const likeTerm = `%${term}%`;
+          return sql`(conditions LIKE ${likeTerm} OR description LIKE ${likeTerm} OR services LIKE ${likeTerm} OR specialties LIKE ${likeTerm})`;
+        });
+        whereParts.push(sql`(${sql.join(conditionPredicates, sql` OR `)})`);
       }
       if (hasRegion) {
         whereParts.push(sql`region = ${region}`);

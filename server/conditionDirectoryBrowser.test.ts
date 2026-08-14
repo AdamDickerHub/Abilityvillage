@@ -21,6 +21,10 @@ test("condition support actions open a persistent professional-first directory s
     const expectedHref = "/directory?condition=Autism%20Spectrum%20Disorder%20(ASD)&type=Professional";
     expect(await findSupport.getAttribute("href")).toBe(expectedHref);
 
+    const nearbySupport = page.getByRole("link", { name: "Choose Providers Near You" });
+    const expectedNearbyHref = `${expectedHref}&nearby=1`;
+    expect(await nearbySupport.getAttribute("href")).toBe(expectedNearbyHref);
+
     await page.goto(expectedHref, { waitUntil: "domcontentloaded" });
 
     await page.getByRole("heading", { name: "Autism Spectrum Disorder (ASD) Professionals & Organizations" }).waitFor();
@@ -38,6 +42,11 @@ test("condition support actions open a persistent professional-first directory s
     expect(await page.getByRole("button", { name: "Toggle directory filters" }).count()).toBe(1);
     expect(await page.getByRole("button", { name: "Professionals" }).count()).toBe(1);
     expect(await page.getByRole("button", { name: "Organizations" }).count()).toBe(1);
+
+    await page.goto(expectedNearbyHref, { waitUntil: "domcontentloaded" });
+    await page.getByRole("heading", { name: "Autism Spectrum Disorder (ASD) Professionals & Organizations" }).waitFor();
+    expect(await page.getByRole("region", { name: "Nearby provider search" }).count()).toBe(1);
+    expect(await page.getByText("Ability Village does not request your device location automatically.", { exact: false }).count()).toBe(1);
   } finally {
     await browser.close();
   }

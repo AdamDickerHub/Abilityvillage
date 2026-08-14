@@ -218,6 +218,7 @@ export default function ConditionDetailPage() {
   }
 
   const conditionDirectoryHref = `/directory?condition=${encodeURIComponent(condition.name)}&type=Professional`;
+  const conditionNearbyHref = `${conditionDirectoryHref}&nearby=1`;
   const colors = CATEGORY_COLORS[condition.category];
   const categoryLabel = CATEGORY_LABELS[condition.category];
 
@@ -883,6 +884,10 @@ export default function ConditionDetailPage() {
                   <Link href={conditionDirectoryHref} className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-white text-sm font-semibold transition-all hover:opacity-90" style={{ backgroundColor: colors.badge }}>
                     <Users className="h-4 w-4" /> Find Support Near You
                   </Link>
+                  <Link href={conditionNearbyHref} className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border text-sm font-semibold transition-all hover:bg-gray-50" style={{ borderColor: colors.border, color: colors.text }}>
+                    <MapPin className="h-4 w-4" /> Choose Providers Near You
+                  </Link>
+                  <p className="px-1 text-center text-xs text-gray-500">Uses your selected region first. Device location is always optional.</p>
                   <Link href="/list-your-practice" className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border text-sm font-semibold transition-all hover:bg-gray-50" style={{ borderColor: colors.border, color: colors.text }}>
                     <Pill className="h-4 w-4" /> List Your Practice
                   </Link>
@@ -1024,8 +1029,8 @@ export default function ConditionDetailPage() {
             Connect with verified professionals, organizations, and caregivers across the USA, Canada, UK, and Europe.
           </p>
           <div className="flex gap-3 justify-center flex-wrap">
-            <Link href={conditionDirectoryHref} className="px-6 py-3 rounded-xl bg-white font-bold text-sm transition-all hover:shadow-lg" style={{ color: colors.badge }}>
-              Search Directory
+            <Link href={conditionNearbyHref} className="px-6 py-3 rounded-xl bg-white font-bold text-sm transition-all hover:shadow-lg" style={{ color: colors.badge }}>
+              Find Providers Near You
             </Link>
             <Link href="/conditions" className="px-6 py-3 rounded-xl border-2 border-white/40 text-white font-bold text-sm hover:bg-white/10 transition-all">
               ← Back to All Conditions
