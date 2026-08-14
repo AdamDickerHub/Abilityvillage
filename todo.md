@@ -1,5 +1,19 @@
 # AbilityHub TODO
 
+## Current request: Audit My IEP Upload
+- [x] Inspect existing IEP audit and document-analysis capabilities before adding upload
+- [x] Add an Audit My IEP step with a clearly labeled document upload control
+- [x] Add privacy, supported-file, and review-expectation guidance to the upload flow
+- [x] Route uploaded IEP files into a secure review experience with useful next actions
+- [x] Add regression and responsive verification for the IEP audit upload workflow — 78 tests across 25 files pass; TypeScript clean; desktop and 390px mobile findings documented
+
+## Current request: Medical Tourism Hub
+- [x] Research authoritative medical-travel safety, continuity-of-care, and accessibility planning guidance
+- [ ] Create a Medical Tourism hub covering common specialty care needs, state-to-state travel, international care planning, and disability accommodations
+- [ ] Add decision checklists for provider verification, medical records, travel support, cost planning, and aftercare
+- [ ] Link the hub from appropriate navigation, directory, healthcare, and travel-related discovery paths
+- [ ] Add regression and responsive verification for the new hub and its critical planning links
+
 ## Current request: Veterans Emergency Hotline & Text Lines
 - [x] Verify official Veterans emergency hotline and text-line information
 - [x] Add a dedicated emergency hotline and text-lines section to the Veterans crisis guide

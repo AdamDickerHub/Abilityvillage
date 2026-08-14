@@ -6,7 +6,7 @@
  * - Missing accommodations and services
  * - Questions to ask at the next meeting
  */
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "wouter";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -15,7 +15,7 @@ import { conditions } from "@/data/conditions";
 import { trpc } from "@/lib/trpc";
 import {
   ChevronRight, Loader2, AlertTriangle, CheckCircle, Info,
-  Star, HelpCircle, Lightbulb, ArrowRight, RotateCcw, Shield
+  Star, HelpCircle, Lightbulb, ArrowRight, RotateCcw, Shield, Upload, FileText, X
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -67,6 +67,9 @@ export default function IEPAnalyzerPage() {
   const [state, setState] = useState("");
   const [result, setResult] = useState<any>(null);
   const [activeTab, setActiveTab] = useState<"issues" | "strengths" | "missing" | "questions">("issues");
+  const [uploadedFileName, setUploadedFileName] = useState("");
+  const [uploadStatus, setUploadStatus] = useState<"idle" | "extracting" | "ready">("idle");
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const analyzeMutation = trpc.iepAnalyzer.analyzeIEP.useMutation({
     onSuccess: (data) => { setResult(data); window.scrollTo({ top: 0, behavior: "smooth" }); },
@@ -84,6 +87,63 @@ export default function IEPAnalyzerPage() {
       primaryCondition: condition || undefined,
       state: state || undefined,
     });
+  };
+
+  const handleIepUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+
+    const supportedTypes = ["application/pdf", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "text/plain"];
+    const isSupportedExtension = /\.(pdf|docx|txt)$/i.test(file.name);
+    if (!supportedTypes.includes(file.type) && !isSupportedExtension) {
+      toast.error("Choose a PDF, DOCX, or TXT copy of the IEP.");
+      return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      toast.error("Please choose a file smaller than 10 MB.");
+      return;
+    }
+
+    setUploadStatus("extracting");
+    try {
+      let extractedText = "";
+      const lowerName = file.name.toLowerCase();
+      if (lowerName.endsWith(".txt") || file.type === "text/plain") {
+        extractedText = await file.text();
+      } else if (lowerName.endsWith(".docx") || file.type.includes("wordprocessingml")) {
+        const mammoth = await import("mammoth/mammoth.browser");
+        const result = await mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() });
+        extractedText = result.value;
+      } else {
+        const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
+        const pdf = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()), useWorkerFetch: false }).promise;
+        const pages = await Promise.all(Array.from({ length: pdf.numPages }, async (_, index) => {
+          const page = await pdf.getPage(index + 1);
+          const content = await page.getTextContent();
+          return content.items.map(item => "str" in item ? item.str : "").join(" ");
+        }));
+        extractedText = pages.join("\n\n");
+      }
+
+      if (extractedText.trim().length < 100) {
+        throw new Error("We could not extract enough selectable text. If this is a scanned PDF, paste the text or use a text-based PDF/DOCX copy.");
+      }
+      setIepText(extractedText.trim());
+      setUploadedFileName(file.name);
+      setUploadStatus("ready");
+      toast.success("IEP text is ready. Review and edit it before starting your audit.");
+    } catch (error) {
+      setUploadStatus("idle");
+      setUploadedFileName("");
+      toast.error(error instanceof Error ? error.message : "We could not read that document. Try a text-based PDF, DOCX, or TXT file.");
+    }
+  };
+
+  const clearUploadedIep = () => {
+    setIepText("");
+    setUploadedFileName("");
+    setUploadStatus("idle");
   };
 
   return (
@@ -106,8 +166,8 @@ export default function IEPAnalyzerPage() {
               <span className="text-white">Rate My IEP</span>
             </nav>
             <span className="inline-block text-xs font-semibold px-3 py-1 rounded-full text-white mb-3" style={{ backgroundColor: "oklch(0.72 0.15 55)" }}>AI-Powered Tool</span>
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>Rate My IEP</h1>
-            <p className="text-gray-300 text-lg max-w-xl">Paste your child's IEP and get an instant AI analysis: quality score, missing accommodations, weak goal language, and specific questions to ask at your next meeting.</p>
+            <h1 className="text-4xl md:text-5xl font-bold text-white mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>Audit My IEP</h1>
+            <p className="text-gray-300 text-lg max-w-xl">Upload or paste an IEP, review the extracted text, and get an AI-guided audit of strengths, missing supports, goal language, and questions for the next meeting.</p>
           </div>
         </section>
 
@@ -253,12 +313,22 @@ export default function IEPAnalyzerPage() {
             </div>
           ) : (
             /* Input form */
-            <div className="max-w-3xl mx-auto">
+              <div className="max-w-3xl mx-auto">
+              <section className="mb-6 rounded-2xl border border-teal-100 bg-teal-50 p-5">
+                <div className="flex items-start gap-3">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-700 text-sm font-bold text-white">1</div>
+                  <div><p className="font-bold text-slate-900">Add your IEP</p><p className="mt-1 text-sm leading-relaxed text-slate-700">Upload a PDF, DOCX, or TXT copy, or paste the text below. We extract the text in your browser so you can review it before starting the audit.</p></div>
+                </div>
+                <div className="mt-4 grid gap-3 sm:grid-cols-3 text-sm">
+                  {["2. Review and remove identifying details", "3. Add optional context", "4. Start your IEP audit"].map(step => <div key={step} className="rounded-xl border border-teal-100 bg-white px-3 py-2 font-medium text-slate-700">{step}</div>)}
+                </div>
+              </section>
+
               {/* Disclaimer */}
               <div className="flex items-start gap-3 p-4 rounded-2xl mb-6" style={{ backgroundColor: "oklch(0.97 0.02 55)", border: "1px solid oklch(0.88 0.06 55)" }}>
                 <Shield className="h-5 w-5 flex-shrink-0 mt-0.5" style={{ color: "oklch(0.60 0.15 55)" }} />
                 <div className="text-sm text-gray-700">
-                  <strong>Privacy:</strong> Your IEP text is sent to our AI for analysis and is not stored. Remove your child's name and identifying information before pasting if you prefer.
+                  <strong>Privacy:</strong> The selected file is read locally to fill the review box; the original file is not uploaded or stored by this step. Only the text you choose to submit is sent to the AI for analysis. Remove names, student IDs, addresses, and other identifying details if you prefer.
                 </div>
               </div>
 
@@ -281,16 +351,25 @@ export default function IEPAnalyzerPage() {
                 </div>
               </div>
 
-              {/* IEP text input */}
+              {/* IEP upload and text review */}
               <div className="mb-4">
-                <label className="block text-xs font-semibold text-gray-600 mb-1">
-                  Paste Your IEP Text <span className="text-red-400">*</span>
+                <div className="flex flex-col gap-3 rounded-2xl border border-dashed border-teal-300 bg-teal-50/60 p-4 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex items-start gap-3"><div className="rounded-xl bg-white p-2 text-teal-700 shadow-sm"><Upload className="h-5 w-5" /></div><div><p className="font-bold text-slate-900">Upload your IEP to begin</p><p className="mt-0.5 text-xs leading-relaxed text-slate-600">PDF, DOCX, or TXT · up to 10 MB · scanned PDFs may need a text-based copy.</p></div></div>
+                  <div className="flex shrink-0 gap-2"><input ref={fileInputRef} id="iep-document-upload" type="file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" onChange={handleIepUpload} className="sr-only" /><button type="button" onClick={() => fileInputRef.current?.click()} disabled={uploadStatus === "extracting"} className="inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-white transition-all hover:-translate-y-0.5 disabled:cursor-wait disabled:opacity-60" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>{uploadStatus === "extracting" ? <><Loader2 className="h-4 w-4 animate-spin" /> Reading document…</> : <><Upload className="h-4 w-4" /> Upload IEP</>}</button></div>
+                </div>
+                {uploadedFileName && <div className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-green-200 bg-green-50 px-3 py-2.5 text-sm text-green-800"><span className="flex min-w-0 items-center gap-2"><FileText className="h-4 w-4 shrink-0" /><span className="truncate"><strong>Ready to review:</strong> {uploadedFileName}</span></span><button type="button" onClick={clearUploadedIep} className="inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-1 text-xs font-bold hover:bg-green-100"><X className="h-3.5 w-3.5" /> Clear</button></div>}
+              </div>
+
+              <div className="mb-4">
+                <label htmlFor="iep-audit-text" className="block text-xs font-semibold text-gray-600 mb-1">
+                  Review IEP Text for Your Audit <span className="text-red-400">*</span>
                   <span className="font-normal text-gray-400 ml-1">({iepText.length} characters)</span>
                 </label>
                 <textarea
+                  id="iep-audit-text"
                   value={iepText}
                   onChange={e => setIepText(e.target.value)}
-                  placeholder="Paste the text from your child's IEP here. You can copy from a PDF, Word document, or type it directly. The more text you provide, the more detailed the analysis will be.
+                  placeholder="Upload an IEP above or paste the text here. Review the text and remove any personal information you do not want included before starting your audit.
 
 Example sections to include:
 • Present Levels of Academic Achievement
@@ -317,7 +396,7 @@ Example sections to include:
                 ) : (
                   <span className="flex items-center justify-center gap-2">
                     <Star className="h-5 w-5" />
-                    Analyze My IEP
+                    Start My IEP Audit
                   </span>
                 )}
               </button>
