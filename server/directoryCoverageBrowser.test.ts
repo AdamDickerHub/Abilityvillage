@@ -18,8 +18,11 @@ describe("administrator directory coverage dashboard", () => {
       await page.goto("/admin/directory-coverage", { waitUntil: "domcontentloaded" });
       await page.getByRole("heading", { name: "Priority Coverage Targets" }).waitFor();
       await page.getByRole("heading", { name: "120-condition directory monitor" }).waitFor();
-      expect(await page.getByRole("button", { name: "Run read-only monitor now" }).count()).toBe(1);
+      const monitorButton = page.getByRole("button", { name: "Run read-only monitor now" });
+      expect(await monitorButton.count()).toBe(1);
       await page.getByText("it never edits a listing, public content, or outreach record.", { exact: false }).waitFor();
+      await monitorButton.click();
+      await page.getByText(/condition workflow contracts passed/, { exact: false }).waitFor({ timeout: 45_000 });
       await page.getByRole("heading", { name: "Verified outreach priorities: FASD and PTSD" }).waitFor();
       await page.getByText("This is a manual preparation workspace for you.", { exact: false }).waitFor();
       await page.getByRole("heading", { name: "Verified outreach queue" }).waitFor();
@@ -31,17 +34,18 @@ describe("administrator directory coverage dashboard", () => {
       await page.getByLabel("Filter outreach condition").selectOption("ptsd");
       await page.getByLabel("Filter verified coverage status").selectOption("zero-verified");
       await page.getByLabel("Sort outreach priorities").selectOption("region-asc");
-      await page.waitForFunction(() => document.querySelector("[role='status']")?.textContent?.includes("Zero-verified coverage: PTSD:"));
+      await page.waitForFunction(() => Array.from(document.querySelectorAll("[data-testid='priority-outreach-table'] tbody tr"))
+        .every(row => row.textContent?.includes("PTSD") && row.textContent?.includes("0/10")));
       const priorityTable = page.getByTestId("priority-outreach-table");
       const priorityRows = await priorityTable.locator("tbody tr").allInnerTexts();
       const regions = await priorityTable.locator("tbody tr td:nth-child(2)").allInnerTexts();
       expect(priorityRows.length).toBeGreaterThan(0);
       expect(priorityRows.every(row => row.includes("PTSD") && row.includes("0/10"))).toBe(true);
       expect(regions).toEqual([...regions].sort((left, right) => left.localeCompare(right)));
-      expect(await page.getByRole("status").innerText()).toContain("Zero-verified coverage: PTSD:");
+      expect(await page.getByTestId("priority-outreach-summary").innerText()).toContain("Zero-verified coverage: PTSD:");
       await page.setViewportSize({ width: 390, height: 844 });
-      await page.getByRole("status").scrollIntoViewIfNeeded();
-      const mobileSummary = await page.getByRole("status").innerText();
+      await page.getByTestId("priority-outreach-summary").scrollIntoViewIfNeeded();
+      const mobileSummary = await page.getByTestId("priority-outreach-summary").innerText();
       expect(mobileSummary).toContain("PTSD:");
       expect(mobileSummary).toContain("+7 more");
       await page.getByRole("heading", { name: "Regional professional targets" }).waitFor();

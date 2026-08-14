@@ -191,6 +191,7 @@ export default function AdminDirectoryCoverage() {
                 <div className="inline-flex items-center gap-2 rounded-full bg-teal-700 px-3 py-1 text-xs font-bold text-white">Weekly monitor · read-only</div>
                 <h2 id="condition-monitor-heading" className="mt-3 font-bold text-2xl text-teal-950" style={{ fontFamily: "'Playfair Display', serif" }}>120-condition directory monitor</h2>
                 <p className="mt-1 max-w-3xl text-sm leading-relaxed text-teal-900">Checks every condition’s Find Support and nearby-provider route contract, professional filtering, and current professional coverage. It only records monitor results: it never edits a listing, public content, or outreach record.</p>
+                <p className="mt-2 text-xs font-semibold text-teal-800">Scheduled every Sunday at 3:00 AM Eastern with paired UTC callbacks that safely account for daylight-saving time.</p>
               </div>
               <button type="button" onClick={() => runConditionMonitor.mutate()} disabled={runConditionMonitor.isPending} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-60">
                 {runConditionMonitor.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <ShieldCheck className="h-4 w-4" />}
@@ -241,7 +242,7 @@ export default function AdminDirectoryCoverage() {
                   </select>
                 </label>
               </div>
-              <p role="status" className="mt-4 rounded-xl bg-teal-50 px-3 py-2 text-sm text-teal-900"><strong>{outreachRows.length}</strong> regional outreach priorit{outreachRows.length === 1 ? "y" : "ies"} shown; <strong>{zeroVerifiedOutreachRows}</strong> have zero verified professional matches. {zeroVerifiedCoveragePreview ? <>Zero-verified coverage: <strong>{zeroVerifiedCoveragePreview}</strong>. </> : <>No zero-verified regions match this view. </>}The active view is ranked by {outreachSort === "verified-gap-desc" ? "largest verified gap" : outreachSort === "verified-count-asc" ? "fewest verified professionals" : "region name"}.</p>
+              <p role="status" data-testid="priority-outreach-summary" className="mt-4 rounded-xl bg-teal-50 px-3 py-2 text-sm text-teal-900"><strong>{outreachRows.length}</strong> regional outreach priorit{outreachRows.length === 1 ? "y" : "ies"} shown; <strong>{zeroVerifiedOutreachRows}</strong> have zero verified professional matches. {zeroVerifiedCoveragePreview ? <>Zero-verified coverage: <strong>{zeroVerifiedCoveragePreview}</strong>. </> : <>No zero-verified regions match this view. </>}The active view is ranked by {outreachSort === "verified-gap-desc" ? "largest verified gap" : outreachSort === "verified-count-asc" ? "fewest verified professionals" : "region name"}.</p>
             </div>
             <div className="overflow-x-auto">
               <table data-testid="priority-outreach-table" className="w-full min-w-[640px] text-left text-sm">

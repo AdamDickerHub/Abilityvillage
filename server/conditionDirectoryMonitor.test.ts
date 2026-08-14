@@ -4,7 +4,7 @@ import { conditions } from "../client/src/data/conditions";
 import { getConditionDetailSupportLinkProps } from "../client/src/pages/conditionDetailLinks";
 import { cmsPages, directoryListingReviews, conditionMonitorChecks, conditionMonitorRuns, directoryListings, siteContent } from "../drizzle/schema";
 import { getDb } from "./db";
-import { runConditionDirectoryMonitor } from "./conditionDirectoryMonitor";
+import { isSundayThreeAmEastern, runConditionDirectoryMonitor } from "./conditionDirectoryMonitor";
 
 let monitorRunId: number | undefined;
 
@@ -18,6 +18,13 @@ afterEach(async () => {
 });
 
 describe("read-only all-condition directory monitor", () => {
+  it("identifies both daylight-saving and standard-time Sunday 3 AM Eastern callback windows", () => {
+    expect(isSundayThreeAmEastern(new Date("2026-08-16T07:00:00.000Z"))).toBe(true);
+    expect(isSundayThreeAmEastern(new Date("2026-01-18T08:00:00.000Z"))).toBe(true);
+    expect(isSundayThreeAmEastern(new Date("2026-08-16T08:00:00.000Z"))).toBe(false);
+    expect(isSundayThreeAmEastern(new Date("2026-01-18T07:00:00.000Z"))).toBe(false);
+  });
+
   it("records 120 workflow checks without changing any directory listing", async () => {
     const db = await getDb();
     if (!db) return;

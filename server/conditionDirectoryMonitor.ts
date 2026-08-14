@@ -9,6 +9,18 @@ import { sdk } from "./_core/sdk";
 
 export type MonitorTrigger = "manual" | "scheduled";
 
+export function isSundayThreeAmEastern(value: Date = new Date()) {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York",
+    weekday: "short",
+    hour: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(value);
+  const weekday = parts.find(part => part.type === "weekday")?.value;
+  const hour = Number(parts.find(part => part.type === "hour")?.value ?? -1);
+  return weekday === "Sun" && hour === 3;
+}
+
 type MonitorCheckDraft = {
   conditionSlug: string;
   conditionName: string;
@@ -145,9 +157,11 @@ export async function scheduledConditionDirectoryMonitorHandler(req: Request, re
 
     const db = await getDb();
     if (!db) throw new Error("Database unavailable");
-    const [settings] = await db.select().from(conditionMonitorSettings)
-      .where(eq(conditionMonitorSettings.scheduleCronTaskUid, user.taskUid)).limit(1);
+    const [settings] = await db.select().from(conditionMonitorSettings).where(eq(conditionMonitorSettings.id, 1)).limit(1);
     if (!settings || !settings.enabled) return res.json({ ok: true, skipped: "orphan-or-disabled" });
+    const allowedTaskUids = [settings.scheduleCronTaskUid, settings.scheduleCronTaskUidSecondary].filter((taskUid): taskUid is string => Boolean(taskUid));
+    if (!allowedTaskUids.includes(user.taskUid)) return res.json({ ok: true, skipped: "orphan" });
+    if (!isSundayThreeAmEastern()) return res.json({ ok: true, skipped: "outside-eastern-3am-window" });
 
     const result = await runConditionDirectoryMonitor("scheduled", user.taskUid);
     return res.json({ ok: true, ...result });

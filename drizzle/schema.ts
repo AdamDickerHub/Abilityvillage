@@ -936,6 +936,7 @@ export const conditionMonitorSettings = mysqlTable("condition_monitor_settings",
   enabled: boolean("enabled").notNull().default(true),
   cronExpression: varchar("cronExpression", { length: 64 }).notNull().default("0 0 8 * * 0"),
   scheduleCronTaskUid: varchar("scheduleCronTaskUid", { length: 65 }),
+  scheduleCronTaskUidSecondary: varchar("scheduleCronTaskUidSecondary", { length: 65 }),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
 
