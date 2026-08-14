@@ -6,25 +6,12 @@
  */
 import { useState, useCallback, memo, useMemo, useRef } from "react";
 import { useLocation } from "wouter";
-import { listings, REGION_LABELS } from "@/data/listings";
+import { REGION_LABELS } from "@/data/listings";
 import { WORLD_COUNTRY_PATHS } from "@/data/worldCountryPaths";
 import { STATE_PATHS, PROVINCE_PATHS } from "./northAmericaPaths";
 import { STATE_CENTROIDS, PROVINCE_CENTROIDS } from "./northAmericaCentroids";
 import { US_STATES, CA_PROVINCES } from "./NorthAmericaMap";
 import { trpc } from "@/lib/trpc";
-
-// Pre-compute listing counts per region
-const REGION_COUNTS: Record<string, number> = {};
-for (const l of listings) {
-  REGION_COUNTS[l.region] = (REGION_COUNTS[l.region] ?? 0) + 1;
-}
-
-// Pre-compute listing counts per country (normalised to lowercase for matching)
-const COUNTRY_COUNTS: Record<string, number> = {};
-for (const l of listings) {
-  const key = l.country.toLowerCase();
-  COUNTRY_COUNTS[key] = (COUNTRY_COUNTS[key] ?? 0) + 1;
-}
 
 // Map ISO 3-letter codes to country names used in listings (for count lookup)
 const ISO3_TO_LISTING_COUNTRY: Record<string, string> = {
@@ -106,6 +93,7 @@ const WorldMap = memo(function WorldMap() {
   const [selectedLocation, setSelectedLocation] = useState<{
     name: string;
     region: string;
+    country?: string;
     state?: string;
     count: number;
     type: "country" | "state" | "province";
@@ -115,16 +103,22 @@ const WorldMap = memo(function WorldMap() {
   const { data: stateCounts = {} } = trpc.directory.getStateCounts.useQuery(undefined, {
     staleTime: 5 * 60 * 1000,
   });
+  const { data: regionProfessionalCounts = {} } = trpc.directory.getProfessionalRegionCounts.useQuery(undefined, {
+    staleTime: 5 * 60 * 1000,
+  });
+  const { data: countryProfessionalCounts = {} } = trpc.directory.getProfessionalCountryCounts.useQuery(undefined, {
+    staleTime: 5 * 60 * 1000,
+  });
 
   // Build per-country count lookup using ISO3 → listing country name mapping
   const countryOrgCounts = useMemo(() => {
     const result: Record<string, number> = {};
     for (const [iso3, countryName] of Object.entries(ISO3_TO_LISTING_COUNTRY)) {
-      const count = COUNTRY_COUNTS[countryName.toLowerCase()] ?? 0;
+      const count = countryProfessionalCounts[countryName.toLowerCase()] ?? 0;
       if (count > 0) result[iso3] = count;
     }
     return result;
-  }, []);
+  }, [countryProfessionalCounts]);
 
   const handleMouseEnter = useCallback((iso3: string, name: string, region: string, e: React.MouseEvent<SVGPathElement>) => {
     setHoveredCountry(iso3);
@@ -211,9 +205,9 @@ const WorldMap = memo(function WorldMap() {
                         <span className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Countries</span>
                       </div>
                       {countryMatches.map(([iso3, { name, region }]) => {
-                        const regionCount = REGION_COUNTS[region] ?? 0;
+                        const regionCount = regionProfessionalCounts[region] ?? 0;
                         return (
-                          <button key={iso3} onClick={() => { setSelectedLocation({ name, region, count: regionCount, type: "country" }); setMapSearch(""); }}
+                          <button key={iso3} onClick={() => { setSelectedLocation({ name, region, country: name, count: regionCount, type: "country" }); setMapSearch(""); }}
                             className="w-full text-left px-4 py-2.5 text-sm hover:bg-teal-50 flex items-center gap-3 transition-colors duration-100">
                             <span className="text-base">{REGION_LABELS[region]?.flag ?? "🌍"}</span>
                             <div className="flex-1 min-w-0">
@@ -333,14 +327,16 @@ const WorldMap = memo(function WorldMap() {
             <button
               onClick={() => {
                 const params = new URLSearchParams({ region: selectedLocation.region });
+                if (selectedLocation.country) params.set("country", selectedLocation.country);
                 if (selectedLocation.state) params.set("state", selectedLocation.state);
-                if (conditionFilter) params.set("q", conditionFilter.replace(/-/g, " "));
+                params.set("type", "Professional");
+                if (conditionFilter) params.set("condition", conditionFilter.replace(/-/g, " "));
                 navigate(`/directory?${params.toString()}`);
               }}
               className="text-sm font-semibold px-4 py-2 rounded-xl text-white transition-all hover:-translate-y-0.5 active:scale-95"
               style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
             >
-              View Resources →
+              View Professionals →
             </button>
             <button onClick={() => setSelectedLocation(null)} className="text-gray-400 hover:text-gray-600 text-lg leading-none px-2">✕</button>
           </div>
@@ -363,11 +359,11 @@ const WorldMap = memo(function WorldMap() {
               {zoomedRegion === "usa" ? "🇺🇸 United States — Click a state to browse listings" : "🇨🇦 Canada — Click a province to browse listings"}
             </span>
             <button
-              onClick={() => navigate(`/directory?region=${zoomedRegion}`)}
+              onClick={() => navigate(`/directory?region=${zoomedRegion}&type=Professional`)}
               className="ml-auto text-xs font-semibold px-3 py-1.5 rounded-full border transition-all hover:-translate-y-0.5 active:scale-95"
               style={{ backgroundColor: REGION_COLORS[zoomedRegion].fill, borderColor: REGION_COLORS[zoomedRegion].stroke, color: "white" }}
             >
-              Browse All {zoomedRegion === "usa" ? "US" : "Canadian"} Listings →
+              Browse All {zoomedRegion === "usa" ? "US" : "Canadian"} Professionals →
             </button>
           </div>
 
@@ -409,7 +405,7 @@ const WorldMap = memo(function WorldMap() {
                     }}
                     onMouseMove={e => setNaTooltip(prev => prev ? { ...prev, x: e.clientX, y: e.clientY } : null)}
                     onMouseLeave={() => { setHoveredSubdivision(null); setNaTooltip(null); }}
-                    onClick={() => navigate(`/directory?region=${zoomedRegion}&state=${id}`)}
+                    onClick={() => navigate(`/directory?region=${zoomedRegion}&state=${id}&type=Professional`)}
                     role="button"
                     aria-label={`${name} — click to browse listings`}
                   />
@@ -473,7 +469,7 @@ const WorldMap = memo(function WorldMap() {
             {REGION_KEYS.map(r => (
               <button
                 key={r}
-                onClick={() => r === "usa" ? setZoomedRegion("usa") : r === "canada" ? setZoomedRegion("canada") : navigate(`/directory?region=${r}`)}
+                onClick={() => r === "usa" ? setZoomedRegion("usa") : r === "canada" ? setZoomedRegion("canada") : navigate(`/directory?region=${r}&type=Professional`)}
                 className="flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full border transition-all duration-150 hover:-translate-y-0.5 hover:shadow-sm active:scale-95"
                 style={{
                   backgroundColor: REGION_COLORS[r].fill,
@@ -483,7 +479,7 @@ const WorldMap = memo(function WorldMap() {
               >
                 <span>{REGION_LABELS[r]?.flag}</span>
                 <span>{REGION_LABELS[r]?.label}</span>
-                <span className="opacity-75">({REGION_COUNTS[r] ?? 0})</span>
+                <span className="opacity-75">({regionProfessionalCounts[r] ?? 0})</span>
               </button>
             ))}
           </div>
@@ -563,7 +559,7 @@ const WorldMap = memo(function WorldMap() {
                   <text x={x} y={y + 11} textAnchor="middle" fontSize="8" fontWeight="600"
                     fill="rgba(255,255,255,0.85)" style={{ userSelect: "none" }}
                     paintOrder="stroke" stroke="rgba(0,0,0,0.3)" strokeWidth="2">
-                    {REGION_COUNTS[region] ?? 0} listings
+                    {regionProfessionalCounts[region] ?? 0} professionals
                   </text>
                 </g>
               ))}
@@ -592,15 +588,15 @@ const WorldMap = memo(function WorldMap() {
                   <div>{REGION_LABELS[tooltip.region]?.label}</div>
                   {(() => {
                     const countryCount = countryOrgCounts[tooltip.iso3] ?? 0;
-                    const regionCount = REGION_COUNTS[tooltip.region] ?? 0;
+                    const regionCount = regionProfessionalCounts[tooltip.region] ?? 0;
                     return (
                       <>
                         {countryCount > 0 ? (
-                          <div className="font-semibold opacity-100">🏢 {countryCount} organization{countryCount !== 1 ? "s" : ""} in this country</div>
+                          <div className="font-semibold opacity-100">👤 {countryCount} professional{countryCount !== 1 ? "s" : ""} in this country</div>
                         ) : (
-                          <div className="opacity-60">No organizations listed yet</div>
+                          <div className="opacity-60">No professionals listed yet</div>
                         )}
-                        <div className="opacity-60">{regionCount} total in region · click to explore</div>
+                        <div className="opacity-60">{regionCount} professionals in region · click to explore</div>
                         {(tooltip.region === "usa" || tooltip.region === "canada") && (
                           <div className="font-semibold opacity-100 mt-1">↗ Click to see states/provinces</div>
                         )}
@@ -613,7 +609,7 @@ const WorldMap = memo(function WorldMap() {
           )}
 
           <p className="text-center text-xs text-gray-400 mt-3">
-            Hover a country to see organization count · Click USA or Canada to see states/provinces
+            Hover a country to see professional counts · Click USA or Canada to see states/provinces
           </p>
         </>
       )}

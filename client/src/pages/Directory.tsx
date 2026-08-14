@@ -118,13 +118,14 @@ interface CascadingNavProps {
   geoCountry: string;
   geoState: string;
   filteredCount: number;
+  regionCounts: Record<string, number>;
   onRegionChange: (r: RegionKey) => void;
   onCountryChange: (c: string) => void;
   onStateChange: (s: string) => void;
 }
 
 function CascadingNav({
-  activeRegion, geoCountry, geoState, filteredCount,
+  activeRegion, geoCountry, geoState, filteredCount, regionCounts,
   onRegionChange, onCountryChange, onStateChange,
 }: CascadingNavProps) {
   // Derive available countries / states for the active region
@@ -170,7 +171,7 @@ function CascadingNav({
                 <>{REGION_LABELS[r].flag}<span className="hidden md:inline ml-1">{REGION_LABELS[r].label}</span></>
               )}
               <span className="text-xs text-gray-400 font-normal hidden lg:inline">
-                ({r === "all" ? listings.length : listings.filter(l => l.region === r).length})
+                ({(r === "all" ? Object.values(regionCounts).reduce((sum, count) => sum + count, 0) : regionCounts[r] ?? 0).toLocaleString()})
               </span>
             </button>
           ))}
@@ -473,10 +474,11 @@ export default function DirectoryPage() {
   const urlSpecialty = params.get("specialty") ?? "";
   const urlType = params.get("type") ?? "";
   const urlLocation = params.get("location") ?? "";
+  const urlPostal = params.get("postal") ?? params.get("zip") ?? "";
   const nearbyRequested = params.get("nearby") === "1";
   // A selected condition is its own durable filter, not merely a search term.
   // This lets visitors refine a search without losing the condition context.
-  const urlDiscoveryQuery = urlQuery || urlSpecialty || urlLocation;
+  const urlDiscoveryQuery = urlQuery || urlSpecialty || urlLocation || urlPostal;
   // state= (US) or province= (CA) from map click; resolve abbreviations to full names
   const urlStateRaw = params.get("state") ?? params.get("province") ?? "";
 
@@ -658,6 +660,16 @@ export default function DirectoryPage() {
   // Fetch claim-verified listing IDs from the DB (approved claims)
   const { data: claimVerifiedIds } = trpc.profile.getVerifiedListingIds.useQuery();
   const claimVerifiedSet = useMemo(() => new Set(claimVerifiedIds ?? []), [claimVerifiedIds]);
+  const { data: directoryRegionCounts = {} } = trpc.directory.getRegionCounts.useQuery();
+  const { data: directoryProfessionalRegionCounts = {} } = trpc.directory.getProfessionalRegionCounts.useQuery();
+  const directoryListingTotal = useMemo(
+    () => Object.values(directoryRegionCounts).reduce((sum, count) => sum + count, 0),
+    [directoryRegionCounts],
+  );
+  const directoryProfessionalTotal = useMemo(
+    () => Object.values(directoryProfessionalRegionCounts).reduce((sum, count) => sum + count, 0),
+    [directoryProfessionalRegionCounts],
+  );
 
   const PAGE_SIZE = 18;
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
@@ -674,7 +686,7 @@ export default function DirectoryPage() {
   const [dbOffset, setDbOffset] = useState(0);
   const [dbSortBy, setDbSortBy] = useState<"relevance" | "name_asc" | "name_desc" | "newest">("relevance");
   const [selectedDbListing, setSelectedDbListing] = useState<any | null>(null);
-  const DB_PAGE_SIZE = 20;
+  const DB_PAGE_SIZE = 50;
   // Reset DB page when filters change
   const dbFilterKey = useMemo(() => `${activeRegion}-${geoCountry}-${geoState}-${activeCategory}-${activeListingType}-${conditionFilter}-${searchQuery}`, [activeRegion, geoCountry, geoState, activeCategory, activeListingType, conditionFilter, searchQuery]);
   const [lastDbFilterKey, setLastDbFilterKey] = useState(dbFilterKey);
@@ -692,6 +704,12 @@ export default function DirectoryPage() {
     if (geoState.length <= 3) return geoState.toUpperCase();
     return undefined;
   }, [geoState]);
+  const dbStateTerms = useMemo(() => {
+    if (!geoState) return undefined;
+    const terms = new Set([geoState]);
+    if (dbStateCode) terms.add(dbStateCode);
+    return Array.from(terms);
+  }, [geoState, dbStateCode]);
   const { data: dbData, isFetching: dbFetching } = trpc.directory.search.useQuery({
     query: searchQuery || undefined,
     condition: conditionFilter || undefined,
@@ -699,6 +717,7 @@ export default function DirectoryPage() {
     region: activeRegion !== "all" ? activeRegion : undefined,
     country: geoCountry || undefined,
     state: dbStateCode,
+    stateTerms: dbStateTerms,
     category: activeCategory !== "all" ? activeCategory : undefined,
     type: activeListingType,
     sortBy: dbSortBy,
@@ -707,6 +726,10 @@ export default function DirectoryPage() {
   }, { keepPreviousData: true } as any);
   const dbResults = dbData?.results ?? [];
   const dbTotal = dbData?.total ?? 0;
+
+  // Homepage map visitors should land directly on the complete database-backed
+  // professional directory, not a small set of local sample cards.
+  const isLocationDirectoryView = activeRegion !== "all" || Boolean(geoCountry) || Boolean(geoState) || Boolean(searchQuery) || Boolean(conditionFilter) || activeCategory !== "all";
 
   const featured = filtered.filter(l => l.featured);
   const rest = filtered.filter(l => !l.featured);
@@ -771,17 +794,18 @@ export default function DirectoryPage() {
       title={conditionFilter ? `${conditionFilter} Professionals & Organizations` : "Global Disability Directory"}
       subtitle={conditionFilter
         ? `Professional support matched to ${conditionFilter}, with organizations and services available if you broaden the result type.`
-        : "Real verified organizations and professionals across 100+ countries — sourced from public directories worldwide."}
+        : `${directoryProfessionalTotal ? `${directoryProfessionalTotal.toLocaleString()} professionals` : "29,000+ professionals"} and ${directoryListingTotal ? `${directoryListingTotal.toLocaleString()} total listings` : "39,000+ directory listings"} across 100+ countries — sourced from public directories worldwide.`}
       heroColor="oklch(0.22 0.06 240)"
-      badge={`${listings.length.toLocaleString()} Real Verified Listings`}
+      badge={directoryListingTotal ? `${directoryListingTotal.toLocaleString()} Directory Listings` : "39,000+ Directory Listings"}
       breadcrumb={[{ label: "Directory", href: "/directory" }]}
     >
       {/* ── Cascading 3-level sticky nav ── */}
-      <CascadingNav
-        activeRegion={activeRegion}
-        geoCountry={geoCountry}
-        geoState={geoState}
-        filteredCount={conditionFilter || searchQuery ? dbTotal : filtered.length}
+        <CascadingNav
+          activeRegion={activeRegion}
+          geoCountry={geoCountry}
+          geoState={geoState}
+          filteredCount={isLocationDirectoryView ? dbTotal : filtered.length}
+          regionCounts={activeListingType === "Professional" ? directoryProfessionalRegionCounts : directoryRegionCounts}
         onRegionChange={(r) => { setActiveRegion(r); setGeoCountry(""); setGeoState(""); }}
         onCountryChange={(c) => { setGeoCountry(c); setGeoState(""); }}
         onStateChange={setGeoState}
@@ -808,7 +832,7 @@ export default function DirectoryPage() {
           <div className="flex items-center gap-2 mb-3">
             <Search className="h-5 w-5 text-teal-600" />
             <h2 className="text-base font-bold text-gray-900">Search Professionals & Organizations</h2>
-            <span className="ml-auto text-xs text-gray-400">{listings.length.toLocaleString()} listings across 100+ countries</span>
+            <span className="ml-auto text-xs text-gray-400">{directoryListingTotal ? `${directoryListingTotal.toLocaleString()} listings` : "39,000+ listings"} across 100+ countries</span>
           </div>
           <div className="flex gap-3">
             <div className="flex-1 relative">
@@ -817,7 +841,7 @@ export default function DirectoryPage() {
                 type="text"
                 value={searchInput}
                 onChange={e => handleSearchInput(e.target.value)}
-                placeholder="Search by name, condition, service, city, or country..."
+                    placeholder="Search by name, condition, service, city, ZIP/postal code, or country..."
                 className="w-full pl-10 pr-24 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white"
               />
               <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-2">
@@ -1063,7 +1087,7 @@ export default function DirectoryPage() {
         )}
 
         {/* Featured listings (list mode only) */}
-        {viewMode === "list" && visibleFeatured.length > 0 && (
+        {viewMode === "list" && !isLocationDirectoryView && visibleFeatured.length > 0 && (
           <div className="mb-10">
             <div className="flex items-center gap-3 mb-4">
               <h2 className="text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>
@@ -1080,7 +1104,7 @@ export default function DirectoryPage() {
         )}
 
         {/* All other listings (list mode only) */}
-        {viewMode === "list" && visibleRest.length > 0 && (
+        {viewMode === "list" && !isLocationDirectoryView && visibleRest.length > 0 && (
           <div>
             <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
               {conditionFilter ? "Additional Matches" : featured.length > 0 ? "More Organizations" : "All Organizations"}
@@ -1092,7 +1116,7 @@ export default function DirectoryPage() {
         )}
 
         {/* Load More pagination */}
-        {viewMode === "list" && hasMore && (
+        {viewMode === "list" && !isLocationDirectoryView && hasMore && (
           <div className="mt-8 text-center">
             <p className="text-sm text-gray-500 mb-3">
               Showing <strong>{totalVisible.toLocaleString()}</strong> of <strong>{filtered.length.toLocaleString()}</strong> listings
@@ -1106,7 +1130,7 @@ export default function DirectoryPage() {
             </button>
           </div>
         )}
-        {viewMode === "list" && !hasMore && filtered.length > PAGE_SIZE && (
+        {viewMode === "list" && !isLocationDirectoryView && !hasMore && filtered.length > PAGE_SIZE && (
           <div className="mt-6 text-center text-sm text-gray-400">
             All {filtered.length.toLocaleString()} listings shown
           </div>
@@ -1119,7 +1143,7 @@ export default function DirectoryPage() {
             <div className="flex flex-wrap items-center gap-3 mb-3">
               <div className="h-1 w-10 rounded-full" style={{ backgroundColor: "oklch(0.48 0.12 192)" }} />
               <h2 className="text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>
-                {conditionFilter ? "Professionals & Organizations" : "Full Directory"}
+                {conditionFilter ? "Professionals & Organizations" : isLocationDirectoryView ? "Professional Directory Results" : "Full Directory"}
               </h2>
               <span className="text-xs px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-100 font-semibold">
                 {dbFetching ? "Loading..." : `${dbTotal.toLocaleString()} results`}
@@ -1142,7 +1166,9 @@ export default function DirectoryPage() {
             <p className="text-sm text-gray-500 mb-5">
               {conditionFilter
                 ? `Professional matches for ${conditionFilter}, including therapists, doctors, specialists, and support services. Click any card for full details.`
-                : "Professionals and organizations in the Ability Village directory — therapists, doctors, specialists, and support services. Click any card for full details."}
+                : isLocationDirectoryView
+                  ? `Showing every paginated professional match for ${geoState || geoCountry || REGION_LABELS[activeRegion]?.label || "your selected location"}. Use Next to browse the complete result set.`
+                  : "Professionals and organizations in the Ability Village directory — therapists, doctors, specialists, and support services. Click any card for full details."}
             </p>
             {/* Tasteful sponsor spot — one premium placement above the results grid */}
             <SponsorPlacement

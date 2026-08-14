@@ -85,6 +85,39 @@ test("condition support actions open a persistent professional-first directory s
   }
 }, 60_000);
 
+test("Long COVID Find Support retains professional filtering and nearby-provider context", async () => {
+  const browser = await chromium.launch({
+    executablePath: "/usr/bin/chromium",
+    headless: true,
+    args: ["--no-sandbox", "--disable-dev-shm-usage"],
+  });
+  const context = await browser.newContext({ baseURL: "http://localhost:3000", viewport: { width: 1280, height: 720 } });
+  const page = await context.newPage();
+  const expectedRoute = "/directory?condition=Long%20COVID&type=Professional";
+
+  try {
+    await page.goto("/conditions/long-covid", { waitUntil: "domcontentloaded" });
+    expect(await page.getByRole("link", { name: "Find Support", exact: true }).getAttribute("href")).toBe(expectedRoute);
+    expect(await page.getByRole("link", { name: "Choose Providers Near You" }).getAttribute("href")).toBe(`${expectedRoute}&nearby=1`);
+
+    await page.goto(expectedRoute, { waitUntil: "domcontentloaded" });
+    await page.getByRole("heading", { name: "Long COVID Professionals & Organizations" }).waitFor();
+    expect(await page.getByRole("button", { name: "Condition: Long COVID" }).count()).toBe(1);
+    expect(await page.getByRole("button", { name: "Professional" }).count()).toBeGreaterThan(0);
+    expect(await page.getByText("Professional matches for Long COVID", { exact: false }).count()).toBeGreaterThan(0);
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    expect(await page.getByRole("button", { name: "Toggle directory filters" }).count()).toBe(1);
+    expect(await page.getByRole("button", { name: "Condition: Long COVID" }).count()).toBe(1);
+
+    await page.goto(`${expectedRoute}&nearby=1`, { waitUntil: "domcontentloaded" });
+    await page.getByRole("region", { name: "Nearby provider search" }).waitFor();
+    expect(await page.getByText("Ability Village does not request your device location automatically.", { exact: false }).count()).toBe(1);
+  } finally {
+    await browser.close();
+  }
+}, 60_000);
+
 test("nearby professional discovery applies saved country and state selections without device geolocation", async () => {
   const browser = await chromium.launch({
     executablePath: "/usr/bin/chromium",

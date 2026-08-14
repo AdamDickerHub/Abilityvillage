@@ -69,6 +69,7 @@ export const directoryRouter = router({
       region: z.string().max(64).optional(),
       country: z.string().max(128).optional(),
       state: z.string().max(8).optional(),
+      stateTerms: z.array(z.string().max(128)).max(4).optional(),
       category: z.string().max(128).optional(),
       type: z.enum(["Organization", "Professional", "all"]).default("all"),
       sortBy: z.enum(["relevance", "name_asc", "name_desc", "newest"]).default("relevance"),
@@ -79,7 +80,7 @@ export const directoryRouter = router({
       const db = await getDb();
       if (!db) return { results: [], total: 0 };
 
-      const { query, condition, conditionTerms, region, country, state, category, type, sortBy, limit, offset } = input;
+      const { query, condition, conditionTerms, region, country, state, stateTerms, category, type, sortBy, limit, offset } = input;
       const q = query?.trim() ? `%${query.trim()}%` : null;
       const normalizedConditionTerms = Array.from(new Set(
         [condition, ...(conditionTerms ?? [])]
@@ -93,7 +94,12 @@ export const directoryRouter = router({
       const hasCondition = normalizedConditionTerms.length > 0;
       const hasRegion = !!(region && region !== "all");
       const hasCountry = !!country?.trim();
-      const hasState = !!(state?.trim());
+      const normalizedStateTerms = Array.from(new Set(
+        [state, ...(stateTerms ?? [])]
+          .map(term => term?.trim().toUpperCase())
+          .filter((term): term is string => Boolean(term))
+      ));
+      const hasState = normalizedStateTerms.length > 0;
       const hasCategory = !!(category?.trim() && category !== "all");
       const hasType = type !== "all";
 
@@ -116,7 +122,7 @@ export const directoryRouter = router({
         whereParts.push(sql`country = ${country!.trim()}`);
       }
       if (hasState) {
-        whereParts.push(sql`state = ${state!.toUpperCase()}`);
+        whereParts.push(sql`UPPER(state) IN (${sql.join(normalizedStateTerms.map(term => sql`${term}`), sql`, `)})`);
       }
       if (hasCategory) {
         whereParts.push(sql`category LIKE ${`%${category}%`}`);
@@ -229,6 +235,34 @@ export const directoryRouter = router({
       return counts;
     }),
 
+  /** Public: complete professional counts for homepage-map region badges. */
+  getProfessionalRegionCounts: publicProcedure
+    .query(async () => {
+      const db = await getDb();
+      if (!db) return {} as Record<string, number>;
+      const result = await db.execute(
+        sql`SELECT region, COUNT(*) as cnt FROM directory_listings WHERE type = 'Professional' GROUP BY region`
+      ) as any;
+      const rows = Array.isArray(result[0]) ? result[0] : result;
+      const counts: Record<string, number> = {};
+      for (const row of rows) counts[row.region] = Number(row.cnt);
+      return counts;
+    }),
+
+  /** Public: complete professional counts for homepage-map country tooltips. */
+  getProfessionalCountryCounts: publicProcedure
+    .query(async () => {
+      const db = await getDb();
+      if (!db) return {} as Record<string, number>;
+      const result = await db.execute(
+        sql`SELECT country, COUNT(*) as cnt FROM directory_listings WHERE type = 'Professional' GROUP BY country`
+      ) as any;
+      const rows = Array.isArray(result[0]) ? result[0] : result;
+      const counts: Record<string, number> = {};
+      for (const row of rows) counts[String(row.country).toLowerCase()] = Number(row.cnt);
+      return counts;
+    }),
+
   /** Public: submit an organization suggestion */
   submitOrgSuggestion: publicProcedure
     .input(submitOrgSchema)
@@ -333,7 +367,7 @@ export const directoryRouter = router({
       const rows = await db.execute(sql`
         SELECT state, COUNT(*) as cnt
         FROM directory_listings
-        WHERE state IS NOT NULL AND state != ''
+        WHERE state IS NOT NULL AND state != '' AND type = 'Professional'
         GROUP BY state
       `);
       const result: Record<string, number> = {};
@@ -356,6 +390,7 @@ export const directoryRouter = router({
         const rowsResult = await db.execute(sql`
           SELECT region,
                  SUM(CASE WHEN type = 'Professional' THEN 1 ELSE 0 END) AS professionalCount,
+                 SUM(CASE WHEN type = 'Professional' AND verified = 1 THEN 1 ELSE 0 END) AS verifiedProfessionalCount,
                  COUNT(*) AS totalMatches
           FROM directory_listings
           WHERE ${conditionMatchClause(priority.terms)}
@@ -367,12 +402,15 @@ export const directoryRouter = router({
         const regions = COVERAGE_REGIONS.map(region => {
           const row = regionRows.get(region);
           const professionalCount = Number(row?.professionalCount ?? 0);
+          const verifiedProfessionalCount = Number(row?.verifiedProfessionalCount ?? 0);
           return {
             region,
             professionalCount,
+            verifiedProfessionalCount,
             totalMatches: Number(row?.totalMatches ?? 0),
             target: priority.targetPerRegion,
             gap: Math.max(0, priority.targetPerRegion - professionalCount),
+            verifiedGap: Math.max(0, priority.targetPerRegion - verifiedProfessionalCount),
           };
         });
         return {
@@ -380,6 +418,7 @@ export const directoryRouter = router({
           label: priority.label,
           targetPerRegion: priority.targetPerRegion,
           totalProfessionalMatches: regions.reduce((sum, region) => sum + region.professionalCount, 0),
+          totalVerifiedProfessionalMatches: regions.reduce((sum, region) => sum + region.verifiedProfessionalCount, 0),
           totalMatches: regions.reduce((sum, region) => sum + region.totalMatches, 0),
           regions,
         };

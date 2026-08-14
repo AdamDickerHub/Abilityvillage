@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "wouter";
-import { AlertCircle, ArrowLeft, BadgeCheck, Building2, ExternalLink, Loader2, MapPin, ShieldCheck, Target, Users } from "lucide-react";
+import { AlertCircle, ArrowLeft, BadgeCheck, Building2, Check, Copy, ExternalLink, Loader2, MapPin, ShieldCheck, Target, Users } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
@@ -21,6 +21,9 @@ const REGION_LABELS: Record<string, string> = {
 };
 
 type ReviewCondition = "cerebral-palsy" | "down-syndrome";
+type OutreachConditionFilter = "all" | "fasd" | "ptsd";
+type OutreachCoverageFilter = "all" | "zero-verified" | "below-target" | "on-target";
+type OutreachSort = "verified-gap-desc" | "verified-count-asc" | "region-asc";
 
 const OUTREACH_TARGETS = [
   { condition: "FASD", name: "FASD United", region: "United States", url: "https://fasdunited.org/", note: "National education, advocacy, and community partner prospect." },
@@ -32,6 +35,10 @@ const OUTREACH_TARGETS = [
 export default function AdminDirectoryCoverage() {
   const { user, loading, isAuthenticated } = useAuth();
   const [reviewCondition, setReviewCondition] = useState<ReviewCondition>("cerebral-palsy");
+  const [outreachCondition, setOutreachCondition] = useState<OutreachConditionFilter>("all");
+  const [outreachCoverage, setOutreachCoverage] = useState<OutreachCoverageFilter>("below-target");
+  const [outreachSort, setOutreachSort] = useState<OutreachSort>("verified-gap-desc");
+  const [copiedOutreachTarget, setCopiedOutreachTarget] = useState<string | null>(null);
   const [reasonByListing, setReasonByListing] = useState<Record<number, string>>({});
   const utils = trpc.useUtils();
 
@@ -52,9 +59,77 @@ export default function AdminDirectoryCoverage() {
   });
 
   const totalGap = useMemo(
-    () => (coverage ?? []).reduce((sum, priority) => sum + priority.regions.reduce((regionSum, region) => regionSum + region.gap, 0), 0),
+    () => (coverage ?? []).reduce((sum, priority) => sum + priority.regions.reduce((regionSum, region) => regionSum + region.verifiedGap, 0), 0),
     [coverage]
   );
+
+  const outreachRows = useMemo(() => {
+    const rows = (coverage ?? [])
+      .filter(priority => priority.key === "fasd" || priority.key === "ptsd")
+      .flatMap(priority => priority.regions.map(region => ({
+        conditionKey: priority.key as "fasd" | "ptsd",
+        conditionLabel: priority.key === "fasd" ? "FASD" : "PTSD",
+        region: region.region,
+        target: region.target,
+        verifiedProfessionalCount: region.verifiedProfessionalCount,
+        verifiedGap: region.verifiedGap,
+      })));
+
+    const filtered = rows.filter(row => {
+      if (outreachCondition !== "all" && row.conditionKey !== outreachCondition) return false;
+      if (outreachCoverage === "zero-verified") return row.verifiedProfessionalCount === 0;
+      if (outreachCoverage === "below-target") return row.verifiedGap > 0;
+      if (outreachCoverage === "on-target") return row.verifiedGap === 0;
+      return true;
+    });
+
+    return filtered.sort((left, right) => {
+      if (outreachSort === "region-asc") {
+        return (REGION_LABELS[left.region] ?? left.region).localeCompare(REGION_LABELS[right.region] ?? right.region) || left.conditionLabel.localeCompare(right.conditionLabel);
+      }
+      if (outreachSort === "verified-count-asc") {
+        return left.verifiedProfessionalCount - right.verifiedProfessionalCount || right.verifiedGap - left.verifiedGap || left.conditionLabel.localeCompare(right.conditionLabel);
+      }
+      return right.verifiedGap - left.verifiedGap || left.verifiedProfessionalCount - right.verifiedProfessionalCount || left.conditionLabel.localeCompare(right.conditionLabel);
+    });
+  }, [coverage, outreachCondition, outreachCoverage, outreachSort]);
+
+  const zeroVerifiedOutreachRows = useMemo(
+    () => outreachRows.filter(row => row.verifiedProfessionalCount === 0).length,
+    [outreachRows]
+  );
+  const zeroVerifiedCoveragePreview = useMemo(() => {
+    const byCondition = new Map<string, string[]>();
+    for (const row of outreachRows.filter(item => item.verifiedProfessionalCount === 0)) {
+      const regions = byCondition.get(row.conditionLabel) ?? [];
+      regions.push(REGION_LABELS[row.region] ?? row.region);
+      byCondition.set(row.conditionLabel, regions);
+    }
+    return Array.from(byCondition.entries()).map(([condition, regions]) => {
+      const visibleRegions = regions.slice(0, 3).join(", ");
+      return `${condition}: ${visibleRegions}${regions.length > 3 ? ` +${regions.length - 3} more` : ""}`;
+    }).join("; ");
+  }, [outreachRows]);
+
+  const copyManualOutreachNotes = async (target: (typeof OUTREACH_TARGETS)[number]) => {
+    const text = [
+      "Ability Village outreach preparation — manual contact only",
+      `Prospect: ${target.name}`,
+      `Priority condition: ${target.condition}`,
+      `Region focus: ${target.region}`,
+      `Official source: ${target.url}`,
+      `Why it is prioritized: ${target.note}`,
+      "Before any contact: review the official site, confirm referral suitability and the appropriate contact channel, and decide personally whether to reach out.",
+      "This dashboard does not send email, submit a listing, or publish a profile.",
+    ].join("\n");
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedOutreachTarget(target.name);
+      window.setTimeout(() => setCopiedOutreachTarget(current => current === target.name ? null : current), 2200);
+    } catch {
+      setCopiedOutreachTarget(null);
+    }
+  };
 
   if (loading) {
     return <div className="min-h-screen flex items-center justify-center"><Loader2 className="h-8 w-8 animate-spin text-teal-600" /></div>;
@@ -94,7 +169,7 @@ export default function AdminDirectoryCoverage() {
                 <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-300">Track professional coverage by region, prioritize verified outreach, and review classification changes with a permanent reason record.</p>
               </div>
               <div className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4 text-white">
-                <div className="text-xs uppercase tracking-wider text-slate-400">Remaining regional target gap</div>
+                <div className="text-xs uppercase tracking-wider text-slate-400">Remaining verified regional target gap</div>
                 <div className="mt-1 text-3xl font-bold text-amber-300">{coverageLoading ? "—" : totalGap}</div>
               </div>
             </div>
@@ -107,15 +182,49 @@ export default function AdminDirectoryCoverage() {
               <ShieldCheck className="h-5 w-5 mt-0.5 shrink-0 text-amber-700" />
               <div>
                 <h2 className="font-bold text-amber-950">Verified outreach priorities: FASD and PTSD</h2>
-                <p className="mt-1 text-sm leading-relaxed text-amber-900">Use the back-office outreach brief to contact official organizations and invite verified referral or provider information. No profile is created or published until it completes the existing approval process.</p>
+                <p className="mt-1 text-sm leading-relaxed text-amber-900">This is a manual preparation workspace for you. It never sends an email, contacts an organization, creates a submission, or publishes a profile. Review the official source and choose whether, when, and how you want to reach out.</p>
               </div>
+            </div>
+          </section>
+
+          <section className="rounded-2xl border border-gray-200 bg-white shadow-sm overflow-hidden" aria-labelledby="priority-outreach-heading">
+            <div className="p-5 border-b border-gray-100">
+              <h2 id="priority-outreach-heading" className="font-bold text-2xl text-slate-950" style={{ fontFamily: "'Playfair Display', serif" }}>Prioritize verified FASD &amp; PTSD outreach</h2>
+              <p className="mt-1 max-w-3xl text-sm leading-relaxed text-gray-600">Rank official outreach work by the verified-professional shortfall. A zero means no verified professional match currently supports that condition in the region.</p>
+              <div className="mt-4 grid gap-3 sm:grid-cols-3">
+                <label className="grid gap-1 text-xs font-semibold text-gray-700">Condition
+                  <select aria-label="Filter outreach condition" value={outreachCondition} onChange={event => setOutreachCondition(event.target.value as OutreachConditionFilter)} className="rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                    <option value="all">FASD and PTSD</option><option value="fasd">FASD only</option><option value="ptsd">PTSD only</option>
+                  </select>
+                </label>
+                <label className="grid gap-1 text-xs font-semibold text-gray-700">Verified coverage status
+                  <select aria-label="Filter verified coverage status" value={outreachCoverage} onChange={event => setOutreachCoverage(event.target.value as OutreachCoverageFilter)} className="rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                    <option value="below-target">Below verified target</option><option value="zero-verified">Zero verified professionals</option><option value="on-target">At verified target</option><option value="all">All coverage statuses</option>
+                  </select>
+                </label>
+                <label className="grid gap-1 text-xs font-semibold text-gray-700">Rank by
+                  <select aria-label="Sort outreach priorities" value={outreachSort} onChange={event => setOutreachSort(event.target.value as OutreachSort)} className="rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                    <option value="verified-gap-desc">Largest verified gap first</option><option value="verified-count-asc">Fewest verified professionals first</option><option value="region-asc">Region A–Z</option>
+                  </select>
+                </label>
+              </div>
+              <p role="status" className="mt-4 rounded-xl bg-teal-50 px-3 py-2 text-sm text-teal-900"><strong>{outreachRows.length}</strong> regional outreach priorit{outreachRows.length === 1 ? "y" : "ies"} shown; <strong>{zeroVerifiedOutreachRows}</strong> have zero verified professional matches. {zeroVerifiedCoveragePreview ? <>Zero-verified coverage: <strong>{zeroVerifiedCoveragePreview}</strong>. </> : <>No zero-verified regions match this view. </>}The active view is ranked by {outreachSort === "verified-gap-desc" ? "largest verified gap" : outreachSort === "verified-count-asc" ? "fewest verified professionals" : "region name"}.</p>
+            </div>
+            <div className="overflow-x-auto">
+              <table data-testid="priority-outreach-table" className="w-full min-w-[640px] text-left text-sm">
+                <thead className="bg-slate-50 text-xs uppercase tracking-wide text-gray-500"><tr><th className="px-5 py-3">Condition</th><th className="px-5 py-3">Region</th><th className="px-5 py-3 text-right">Verified professionals</th><th className="px-5 py-3 text-right">Verified shortfall</th><th className="px-5 py-3">Next action</th></tr></thead>
+                <tbody className="divide-y divide-gray-100">
+                  {outreachRows.map(row => <tr key={`${row.conditionKey}-${row.region}`}><td className="px-5 py-3"><span className="rounded-full bg-teal-50 border border-teal-100 px-2.5 py-1 text-xs font-semibold text-teal-800">{row.conditionLabel}</span></td><td className="px-5 py-3 font-medium text-gray-900">{REGION_LABELS[row.region] ?? row.region}</td><td className="px-5 py-3 text-right font-semibold text-gray-900">{row.verifiedProfessionalCount}/{row.target}</td><td className="px-5 py-3 text-right font-semibold text-amber-700">{row.verifiedGap}</td><td className="px-5 py-3 text-gray-600">{row.verifiedProfessionalCount === 0 ? "Start verified outreach" : "Invite additional verified professionals"}</td></tr>)}
+                  {!outreachRows.length && <tr><td colSpan={5} className="px-5 py-10 text-center text-gray-500">No FASD or PTSD regions match these filters.</td></tr>}
+                </tbody>
+              </table>
             </div>
           </section>
 
           <section className="rounded-2xl border border-gray-200 bg-white shadow-sm overflow-hidden" aria-labelledby="outreach-heading">
             <div className="p-5 border-b border-gray-100">
               <h2 id="outreach-heading" className="font-bold text-2xl text-slate-950" style={{ fontFamily: "'Playfair Display', serif" }}>Verified outreach queue</h2>
-              <p className="mt-1 text-sm leading-relaxed text-gray-600">These official organization sources are outreach prospects, not published listings. Confirm referral suitability, service area, and contact permission before creating a submission or profile.</p>
+              <p className="mt-1 text-sm leading-relaxed text-gray-600">These official organization sources are manual outreach prospects, not published listings. Use the official-source link and copyable preparation notes to decide your own contact approach. This dashboard has no send, submit, or publish action.</p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-gray-100">
               {OUTREACH_TARGETS.map(target => (
@@ -123,7 +232,11 @@ export default function AdminDirectoryCoverage() {
                   <div className="flex items-center justify-between gap-3"><span className="rounded-full bg-teal-50 border border-teal-100 px-2.5 py-1 text-xs font-semibold text-teal-800">{target.condition}</span><span className="text-xs text-gray-500">{target.region}</span></div>
                   <h3 className="mt-3 font-bold text-gray-950">{target.name}</h3>
                   <p className="mt-1 text-sm leading-relaxed text-gray-600">{target.note}</p>
-                  <a href={target.url} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-teal-700 hover:text-teal-900"><ExternalLink className="h-4 w-4" /> Open official source</a>
+                  <div className="mt-3 flex flex-wrap items-center gap-3">
+                    <a href={target.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-sm font-semibold text-teal-700 hover:text-teal-900"><ExternalLink className="h-4 w-4" /> Open official source</a>
+                    <button type="button" onClick={() => copyManualOutreachNotes(target)} className="inline-flex items-center gap-1 text-sm font-semibold text-slate-700 hover:text-slate-950"><Copy className="h-4 w-4" /> Copy preparation notes</button>
+                  </div>
+                  {copiedOutreachTarget === target.name && <p role="status" className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-emerald-700"><Check className="h-3.5 w-3.5" /> Notes copied for your manual outreach.</p>}
                 </article>
               ))}
             </div>
@@ -145,7 +258,7 @@ export default function AdminDirectoryCoverage() {
                     <div className="p-5 border-b border-gray-100 flex items-start justify-between gap-4">
                       <div>
                         <h3 className="font-bold text-gray-950">{priority.label}</h3>
-                        <p className="mt-1 text-xs text-gray-500">{priority.totalProfessionalMatches} professional match{priority.totalProfessionalMatches === 1 ? "" : "es"} across {priority.totalMatches} total condition matches</p>
+                        <p className="mt-1 text-xs text-gray-500">{priority.totalVerifiedProfessionalMatches} verified professional match{priority.totalVerifiedProfessionalMatches === 1 ? "" : "es"} · {priority.totalProfessionalMatches} total professional match{priority.totalProfessionalMatches === 1 ? "" : "es"} · {priority.totalMatches} total condition matches</p>
                       </div>
                       <span className="shrink-0 rounded-full bg-teal-50 border border-teal-100 px-2.5 py-1 text-xs font-semibold text-teal-800">Target: {priority.targetPerRegion}/region</span>
                     </div>
@@ -154,7 +267,7 @@ export default function AdminDirectoryCoverage() {
                         <div key={region.region} className="flex items-center justify-between gap-3 px-5 py-2.5 text-sm">
                           <span className="text-gray-700">{REGION_LABELS[region.region] ?? region.region}</span>
                           <span className={region.gap > 0 ? "font-semibold text-amber-700" : "font-semibold text-emerald-700"}>
-                            {region.professionalCount}/{region.target} {region.gap > 0 ? `· gap ${region.gap}` : "· on target"}
+                            {region.verifiedProfessionalCount}/{region.target} verified {region.verifiedGap > 0 ? `· gap ${region.verifiedGap}` : "· on target"}
                           </span>
                         </div>
                       ))}

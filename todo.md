@@ -20,6 +20,43 @@
 - [x] Add an administrator coverage dashboard with regional targets and the priority-condition gap summary
 - [x] Add safe classification-review controls for administrators and regression coverage for the new reporting workflow
 
+## Current request: Outreach Priority Sorting and Filtering
+- [x] Add FASD/PTSD condition filters and verified-coverage status filters to the administrator coverage dashboard
+- [x] Add sort controls that rank outreach rows by coverage shortfall, verified professional count, and region
+- [x] Add a concise prioritized-outreach summary that explains the active ranking and zero-coverage regions
+- [x] Add administrator browser regression coverage for the new filter and sort workflow
+- [x] Name the visible zero-verified FASD/PTSD regions in the prioritized-outreach summary
+- [x] Assert filtered outreach table contents and deterministic sort order in the administrator browser regression
+- [x] Keep named zero-coverage regions visible in a compact outreach-summary preview on desktop and mobile
+- [ ] Verify the compact named zero-coverage summary at a phone-sized viewport after applying outreach filters
+
+## Current request: Manual-Only Outreach Workspace
+- [ ] Make the administrator outreach dashboard explicitly manual-only, with no automatic contact, email, submission, or publication actions
+- [ ] Add owner-directed outreach preparation controls that expose official-source links and copyable outreach details without sending anything
+- [ ] Verify the manual-only boundary and responsive outreach preparation workflow in the administrator dashboard
+
+## Current request: Long COVID Find Support Verification
+- [x] Verify the Long COVID Find Support route preserves the selected condition and Professional result type on desktop and phone
+- [x] Verify the Long COVID nearby-provider route preserves condition and location-aware professional discovery
+
+## Current request: Weekly All-Condition Directory Regression
+- [ ] Select the execution and reporting approach for weekly checks across all 120 condition directory workflows
+- [ ] Implement a non-mutating weekly regression runner and durable result reporting
+- [ ] Configure and verify the weekly automated condition-directory regression schedule
+
+## Current request: Homepage Map and Location Discovery
+- [x] Audit homepage map state/province selection routes and directory query limits for United States and Canada
+- [x] Normalize and apply state/province, city, ZIP/postal-code, and country filtering so map selections return complete professional sets
+- [x] Verify representative U.S. state and Canadian province map selections, city searches, and ZIP/postal-code searches return full paginated results
+- [x] Add browser and server regression coverage for homepage-map-to-directory professional discovery
+- [x] Replace stale sticky directory region-tab counts with the same live directory professional counts used by the map and hero
+- [x] Pass a specific country filter from homepage map country selections and verify a non-U.S./Canada country route
+- [x] Add server-side directory location-contract coverage for normalized state/province terms and city/ZIP/postal searches
+- [x] Verify location-selected directory results retain accessible complete-result pagination when a professional total exceeds one page
+- [x] Pass a specific country filter from homepage map country selections and verify a non-U.S./Canada country route
+- [x] Add server-side directory location-contract coverage for normalized state/province terms and city/ZIP/postal searches
+- [x] Verify location-selected directory results retain accessible complete-result pagination when a professional total exceeds one page
+
 ## Current request: All-Condition Content and Local Professional Discovery
 - [x] Audit every condition record for core guide content, enriched modules, affiliate recommendations, and condition-aware professional discovery
 - [x] Define and implement a complete reusable baseline for every condition page without fabricating condition-specific facts
