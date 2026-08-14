@@ -13,7 +13,7 @@ import {
 import RelatedResources from "@/components/RelatedResources";
 import SEO from "@/components/SEO";
 import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
-import { VETERANS_TOP_50 } from "@shared/veteransTop50";
+import { VETERANS_TOP_50, veteransIssueAnchor } from "@shared/veteransTop50";
 
 
 const HUB_COLOR = "oklch(0.45 0.12 260)";
@@ -142,7 +142,7 @@ export default function VeteransPage() {
               </div>
               <div data-testid="veterans-hub-top-50-list" className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2">
                 {VETERANS_TOP_50.map((issue) => (
-                  <Link key={issue.number} href={`/veterans/crisis-situations#${issue.crisisCategory}`} className="group flex items-start gap-2 rounded-xl border border-gray-100 bg-white p-2.5 shadow-sm text-xs text-gray-700 transition-all hover:-translate-y-0.5 hover:border-[oklch(0.45_0.12_260)] hover:shadow-md">
+                  <Link key={issue.number} href={`/veterans/crisis-situations#${veteransIssueAnchor(issue.number)}`} className="group flex items-start gap-2 rounded-xl border border-gray-100 bg-white p-2.5 shadow-sm text-xs text-gray-700 transition-all hover:-translate-y-0.5 hover:border-[oklch(0.45_0.12_260)] hover:shadow-md">
                     <span className="text-xs font-bold w-5 shrink-0 mt-0.5" style={{ color: HUB_COLOR }}>{issue.number}.</span>
                     <span className="flex-1">{issue.label}</span><ChevronRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gray-400 group-hover:text-[oklch(0.45_0.12_260)]" />
                   </Link>

@@ -169,6 +169,7 @@ export default function DentistryPage() {
         }}
       />
       <PageLayout
+        section="community"
         title="Inclusive Dentistry"
         subtitle="Sensory-friendly dental practices, sedation options, condition-specific oral health guides, and funding resources for people with disabilities across 100+ countries."
         heroImage="/manus-storage/section-dentistry_f5baa58d.jpg"

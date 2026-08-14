@@ -1,5 +1,30 @@
 # AbilityHub TODO
 
+## Current request: Consistent Community Hub Crisis Guides
+- [x] Review the reference crisis-playbook and audit all Community hubs for current crisis-support coverage
+- [x] Include Medical Tourism in the crisis-guidance audit and implementation, emphasizing specialty-care travel safety and continuity planning
+- [x] Add Medical Tourism to relevant hub collections, related-hub panels, and Community or Resources discovery areas
+- [x] Verify Medical Tourism hub discovery across desktop and mobile navigation and related-hub contexts
+- [x] Define a consistent, hub-appropriate crisis-guidance standard with emergency boundaries, warning signs, response steps, follow-up, and print support
+- [x] Add or strengthen crisis guidance across applicable Community hubs, tailored to each audience and topic
+- [x] Link hub-specific crisis tools to hub navigation, related guides, and official emergency-support routes
+- [x] Add comprehensive regression, print, and responsive verification for crisis guidance across Community hubs — Community guide browser flow passes; desktop and 390px layouts documented in community-crisis-guides-visual-verification.md
+- [x] Add a visible hub-specific crisis-support card or navigation link to each applicable hub landing page
+- [x] Add Medical Tourism to broader related-hub collections beyond the Resources menu, mobile navigation, and crisis-guide directory
+- [x] Verify desktop and mobile navigation plus representative hub entry points open the correct hub-specific crisis-support guide
+- [x] Verify the worksheet print output creates a usable two-page emergency plan and broaden responsive browser coverage beyond two sample hubs — shared browser suite validates hub cards, Resources and mobile discovery, device-only worksheets, and print-only emergency plans
+- [x] Verify a worksheet print preview renders the emergency-plan quick reference on a distinct second printed page — generated browser PDF verified as two pages
+- [x] Capture and document responsive crisis-guide layouts for additional hub types beyond Parents and Medical Tourism — Housing, Dentistry, Education, and Assistive Technology checked at 390px
+- [x] Re-read and confirm the saved visual-verification record includes the Housing, Dentistry, Education, and Assistive Technology mobile findings
+
+## Current request: Veterans Crisis Plan & Deep Links
+- [x] Inspect existing crisis-guide anchors, local draft patterns, and print styles
+- [x] Add shareable direct anchors for all 50 Veterans crisis issues
+- [x] Create a privacy-aware saved crisis-plan worksheet that persists only on the visitor’s device
+- [x] Create a printable two-page Veteran family emergency plan from the worksheet
+- [x] Capture desktop and phone worksheet layouts and complete final regression verification for Veterans anchors, local persistence, and printing — anchors, browser-only persistence, real mobile deep link, and two-page PDF output pass verification
+- [x] Add regression and responsive verification for anchors, saved planning, and printing — all 50 anchor links, browser-only plan persistence, real mobile deep link, and two-page print output pass coverage
+
 ## Current request: Veterans Top 50 Hub-to-Guide Alignment
 - [x] Compare the Top 50 issue labels and order on the Veterans hub with the full Veterans crisis guide
 - [x] Make the Veterans hub Top 50 list match the full crisis guide exactly, including order and issue naming

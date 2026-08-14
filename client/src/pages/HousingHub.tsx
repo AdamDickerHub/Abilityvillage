@@ -170,6 +170,9 @@ export default function HousingHub() {
                 <Link href="/housing/aging-out" className="inline-flex items-center gap-2 bg-white/20 text-white px-5 py-3 rounded-xl font-semibold text-sm hover:bg-white/30 transition-colors border border-white/30">
                   <Baby className="h-4 w-4" /> Aging Out of Foster Care
                 </Link>
+                <Link href="/housing/crisis-support" className="inline-flex items-center gap-2 bg-red-600 text-white px-5 py-3 rounded-xl font-semibold text-sm hover:bg-red-500 transition-colors shadow">
+                  <Shield className="h-4 w-4" /> Housing Crisis Plan
+                </Link>
               </div>
             </div>
           </div>

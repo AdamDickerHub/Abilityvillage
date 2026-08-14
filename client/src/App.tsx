@@ -22,6 +22,8 @@ import TechnologyPage from "./pages/Technology";
 import ConditionsPage from "./pages/Conditions";
 import ResourcesPage from "./pages/Resources";
 import MedicalTourismPage from "./pages/MedicalTourism";
+import HubCrisisSupport from "./pages/HubCrisisSupport";
+import CommunityCrisisGuides from "./pages/CommunityCrisisGuides";
 import CrisisPage from "./pages/Crisis";
 import ContactPage from "./pages/Contact";
 import AboutPage from "./pages/About";
@@ -238,6 +240,7 @@ function Router() {
       <Route path="/technology" component={TechnologyPage} />
       <Route path="/resources" component={ResourcesPage} />
       <Route path="/crisis" component={CrisisPage} />
+      <Route path="/crisis-support" component={CommunityCrisisGuides} />
       <Route path="/contact" component={ContactPage} />
       <Route path="/about" component={AboutPage} />
       <Route path="/list-your-practice" component={ListYourPracticePage} />
@@ -294,6 +297,8 @@ function Router() {
       <Route path="/veterans/resource-pack" component={VeteransResourcePack} />
       <Route path="/veterans/crisis-situations" component={VeteransCrisisSituations} />
       <Route path="/veterans/benefits-back-pay" component={VeteransBenefitsBackPay} />
+      <Route path="/:hub/crisis-support" component={HubCrisisSupport} />
+      <Route path="/:hub/crisis-situations" component={HubCrisisSupport} />
       {/* Foster Care Hub sub-pages */}
       <Route path="/foster-care/parents" component={FosterParents} />
       <Route path="/foster-care/children-disabilities" component={FosterChildrenDisabilities} />

@@ -61,3 +61,5 @@ export const VETERANS_TOP_50: VeteransTop50Issue[] = [
   { number: 49, label: "Reintegration after combat deployment", crisisCategory: "emotional-crisis" },
   { number: 50, label: "Survivor guilt and grief", crisisCategory: "emotional-crisis" },
 ];
+
+export const veteransIssueAnchor = (issueNumber: number) => `issue-${issueNumber}`;

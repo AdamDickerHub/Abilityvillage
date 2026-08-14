@@ -3,7 +3,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
 import { Link } from "wouter";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, ShieldAlert } from "lucide-react";
 import { ReactNode } from "react";
 
 interface PageLayoutProps {
@@ -43,6 +43,9 @@ export default function PageLayout({
     ...(sectionParent ? [sectionParent] : []),
     ...(breadcrumb ?? []),
   ];
+  const directCrisisHref = section === "community" && breadcrumb?.[0]?.href
+    ? `${breadcrumb[0].href}/crisis-support`
+    : "/crisis-support";
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -61,6 +64,11 @@ export default function PageLayout({
             <div className="absolute inset-0" style={{ backgroundColor: heroColor }} />
           )}
           <div className="relative container">
+            {section === "community" && title !== "Community Crisis Support Guides" && (
+              <Link href={directCrisisHref} className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-white/20">
+                <ShieldAlert className="h-3.5 w-3.5" /> Find hub-specific crisis support
+              </Link>
+            )}
             {/* Breadcrumb nav — always shown when there are crumbs */}
             {allCrumbs.length > 0 && (
               <nav aria-label="Breadcrumb" className="flex items-center flex-wrap gap-1.5 text-sm text-white/70 mb-4">

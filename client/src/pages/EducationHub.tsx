@@ -73,6 +73,9 @@ export default function EducationHub() {
                 <Link href="/guides/medical-vs-educational-disability" className="inline-flex items-center gap-2 bg-white/20 text-white px-5 py-3 rounded-xl font-semibold text-sm hover:bg-white/30 transition-colors border border-white/30">
                   <Stethoscope className="h-4 w-4" /> Diagnosis vs. School Support
                 </Link>
+                <Link href="/education/crisis-support" className="inline-flex items-center gap-2 bg-orange-500 text-white px-5 py-3 rounded-xl font-semibold text-sm hover:bg-orange-600 transition-colors shadow">
+                  <CheckSquare className="h-4 w-4" /> School Crisis Plan
+                </Link>
               </div>
               <div className="flex flex-wrap gap-3 mt-3">
                 <Link href="/education/iep#how-to-request" className="inline-flex items-center gap-2 bg-orange-500 text-white px-5 py-3 rounded-xl font-semibold text-sm hover:bg-orange-600 transition-colors shadow">

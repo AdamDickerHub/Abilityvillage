@@ -157,6 +157,7 @@ export default function TechnologyPage() {
         }}
       />
       <PageLayout
+        section="community"
         title="Assistive Technology"
         subtitle="AAC devices, hearing aids, vision aids, mobility tools, apps, and smart home solutions — curated to empower independence for people with disabilities across 100+ countries."
         heroImage="/manus-storage/section-technology_8c889e01.jpg"

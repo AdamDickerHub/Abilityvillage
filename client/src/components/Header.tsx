@@ -490,7 +490,7 @@ export default function Header() {
               {activePanel === "resources" && (
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                   {[
-                    { icon: LifeBuoy, label: "Crisis Support", desc: "988 Lifeline, crisis resources, emergency contacts", href: "/crisis", color: "oklch(0.577 0.245 27.325)" },
+                    { icon: LifeBuoy, label: "Hub Crisis Support Guides", desc: "Hub-specific warning signs, safety plans, emergency contacts, and printable plans", href: "/crisis-support", color: "oklch(0.577 0.245 27.325)" },
                     { icon: BookOpen, label: "Guides & Playbooks", desc: "Step-by-step guides for navigating the system", href: "/resources#guides", color: "oklch(0.48 0.12 192)" },
                     { icon: Calendar, label: "Events & Conferences", desc: "Disability events, conferences, and webinars", href: "/events", color: "oklch(0.55 0.15 140)" },
                     { icon: DollarSign, label: "Funding & Grants Hub", desc: "SSI, SSDI, Medicaid waivers, state-by-state, ABLE accounts, grants database", href: "/funding", color: "oklch(0.45 0.18 260)" },
@@ -648,6 +648,8 @@ export default function Header() {
               { href: "/caregivers/burnout", label: "  → Burnout & Self-Care", icon: HandHeart },
               { href: "/caregivers/respite", label: "  → Respite Care", icon: HandHeart },
               { href: "/caregivers/legal-financial", label: "  → Legal & Financial", icon: HandHeart },
+              { href: "/crisis-support", label: "Hub Crisis Support Guides", icon: AlertTriangle },
+              { href: "/medical-tourism", label: "Medical Tourism & Care Travel", icon: Globe },
               { href: "/caregivers/paid-programs", label: "  → Getting Paid", icon: HandHeart },
               { href: "/self-advocates", label: "Self-Advocates", icon: UserCheck },
               { href: "/self-advocates/rights", label: "  → Know Your Rights", icon: UserCheck },

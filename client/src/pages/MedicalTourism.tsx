@@ -84,6 +84,9 @@ export default function MedicalTourismPage() {
                   <p className="mt-2 max-w-4xl text-sm leading-relaxed text-red-900">For immediate danger, a medical emergency, or a mental-health crisis, use local emergency services or a crisis line. This hub helps families plan non-emergency specialty care travel; it does not recommend individual providers or replace medical, legal, or insurance advice.</p>
                 </div>
               </div>
+              <Link href="/medical-tourism/crisis-support" className="mt-5 inline-flex items-center gap-2 rounded-xl bg-red-700 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-red-800">
+                Build a care-travel crisis plan
+              </Link>
             </section>
 
             <section>
