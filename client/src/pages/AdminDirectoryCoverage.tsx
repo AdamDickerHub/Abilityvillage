@@ -45,6 +45,14 @@ export default function AdminDirectoryCoverage() {
   const { data: coverage, isLoading: coverageLoading } = trpc.directory.getPriorityCoverage.useQuery(undefined, {
     enabled: isAuthenticated && user?.role === "admin",
   });
+  const { data: monitorSnapshot, isLoading: monitorLoading } = trpc.conditionMonitor.snapshot.useQuery(undefined, {
+    enabled: isAuthenticated && user?.role === "admin",
+  });
+  const runConditionMonitor = trpc.conditionMonitor.runNow.useMutation({
+    onSuccess: async () => {
+      await utils.conditionMonitor.snapshot.invalidate();
+    },
+  });
   const { data: candidates, isLoading: candidatesLoading } = trpc.directory.getClassificationCandidates.useQuery(
     { condition: reviewCondition },
     { enabled: isAuthenticated && user?.role === "admin" }
@@ -177,6 +185,31 @@ export default function AdminDirectoryCoverage() {
         </section>
 
         <div className="max-w-6xl mx-auto px-4 py-9 space-y-9">
+          <section className="rounded-2xl border border-teal-200 bg-teal-50 p-5" aria-labelledby="condition-monitor-heading">
+            <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+              <div>
+                <div className="inline-flex items-center gap-2 rounded-full bg-teal-700 px-3 py-1 text-xs font-bold text-white">Weekly monitor · read-only</div>
+                <h2 id="condition-monitor-heading" className="mt-3 font-bold text-2xl text-teal-950" style={{ fontFamily: "'Playfair Display', serif" }}>120-condition directory monitor</h2>
+                <p className="mt-1 max-w-3xl text-sm leading-relaxed text-teal-900">Checks every condition’s Find Support and nearby-provider route contract, professional filtering, and current professional coverage. It only records monitor results: it never edits a listing, public content, or outreach record.</p>
+              </div>
+              <button type="button" onClick={() => runConditionMonitor.mutate()} disabled={runConditionMonitor.isPending} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-60">
+                {runConditionMonitor.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <ShieldCheck className="h-4 w-4" />}
+                {runConditionMonitor.isPending ? "Running read-only check…" : "Run read-only monitor now"}
+              </button>
+            </div>
+            {monitorLoading ? <div className="mt-4 text-sm text-teal-800">Loading monitor status…</div> : !monitorSnapshot?.latestRun ? <p className="mt-4 rounded-xl border border-teal-200 bg-white px-3 py-2 text-sm text-teal-900">No monitor run has been recorded yet. Use the manual control once to establish a baseline; the weekly job will then add future read-only results here.</p> : (
+              <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="rounded-xl border border-teal-100 bg-white p-3"><div className="text-xs font-semibold uppercase tracking-wide text-gray-500">Latest status</div><div className={`mt-1 font-bold ${monitorSnapshot.latestRun.status === "passed" ? "text-emerald-700" : "text-amber-700"}`}>{monitorSnapshot.latestRun.status}</div></div>
+                <div className="rounded-xl border border-teal-100 bg-white p-3"><div className="text-xs font-semibold uppercase tracking-wide text-gray-500">Workflow contracts</div><div className="mt-1 font-bold text-gray-950">{monitorSnapshot.latestRun.passedConditions}/{monitorSnapshot.latestRun.totalConditions} passed</div></div>
+                <div className="rounded-xl border border-teal-100 bg-white p-3"><div className="text-xs font-semibold uppercase tracking-wide text-gray-500">Route failures</div><div className="mt-1 font-bold text-gray-950">{monitorSnapshot.latestRun.failedConditions}</div></div>
+                <div className="rounded-xl border border-teal-100 bg-white p-3"><div className="text-xs font-semibold uppercase tracking-wide text-gray-500">Coverage gaps</div><div className="mt-1 font-bold text-gray-950">{monitorSnapshot.latestRun.coverageGapConditions}</div></div>
+              </div>
+            )}
+            {monitorSnapshot?.latestRun && <p role="status" className="mt-3 text-sm text-teal-900">{monitorSnapshot.latestRun.summary}</p>}
+            {!!monitorSnapshot?.failedChecks.length && <p className="mt-2 text-sm text-amber-900"><strong>Route failures:</strong> {monitorSnapshot.failedChecks.map(check => check.conditionName).join(", ")}</p>}
+            {!!monitorSnapshot?.coverageGaps.length && <p className="mt-2 text-sm text-teal-900"><strong>Sample coverage gaps:</strong> {monitorSnapshot.coverageGaps.slice(0, 6).map(check => check.conditionName).join(", ")}{monitorSnapshot.coverageGaps.length > 6 ? " …" : ""}</p>}
+          </section>
+
           <section className="rounded-2xl border border-amber-200 bg-amber-50 p-5">
             <div className="flex gap-3">
               <ShieldCheck className="h-5 w-5 mt-0.5 shrink-0 text-amber-700" />

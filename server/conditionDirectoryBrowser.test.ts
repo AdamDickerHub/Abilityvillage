@@ -1,38 +1,33 @@
 import { chromium } from "playwright-core";
 import { expect, test } from "vitest";
 import { conditions } from "../client/src/data/conditions";
+import { getConditionDetailSupportLinkProps } from "../client/src/pages/conditionDetailLinks";
 
-test("representative catalog conditions retain professional and nearby-provider links", async () => {
-  const browser = await chromium.launch({
-    executablePath: "/usr/bin/chromium",
-    headless: true,
-    args: ["--no-sandbox", "--disable-dev-shm-usage"],
-  });
-  const context = await browser.newContext({ baseURL: "http://localhost:3000", viewport: { width: 390, height: 844 } });
-  const page = await context.newPage();
+test("all catalog condition pages render the shared professional and nearby-provider links", async () => {
+  expect(conditions).toHaveLength(120);
+  const batchSize = 10;
 
-  try {
-    const representativeSlugs = [
-      "autism-spectrum-disorder",
-      "fetal-alcohol-spectrum-disorder",
-      "postural-orthostatic-tachycardia-syndrome",
-      "mast-cell-activation-syndrome",
-      "long-covid",
-    ];
-    expect(conditions).toHaveLength(120);
+  for (let start = 0; start < conditions.length; start += batchSize) {
+    const browser = await chromium.launch({
+      executablePath: "/usr/bin/chromium",
+      headless: true,
+      args: ["--no-sandbox", "--disable-dev-shm-usage"],
+    });
+    const context = await browser.newContext({ baseURL: "http://localhost:3000", viewport: { width: 390, height: 844 } });
+    const page = await context.newPage();
 
-    for (const slug of representativeSlugs) {
-      const condition = conditions.find(item => item.slug === slug);
-      expect(condition, slug).toBeDefined();
-      await page.goto(`/conditions/${slug}`, { waitUntil: "domcontentloaded" });
-      const expectedRoute = `/directory?condition=${encodeURIComponent(condition!.name)}&type=Professional`;
-      expect(await page.getByRole("link", { name: "Find Support", exact: true }).getAttribute("href")).toBe(expectedRoute);
-      expect(await page.getByRole("link", { name: "Choose Providers Near You" }).getAttribute("href")).toBe(`${expectedRoute}&nearby=1`);
+    try {
+      for (const condition of conditions.slice(start, start + batchSize)) {
+        await page.goto(`/conditions/${condition.slug}`, { waitUntil: "domcontentloaded" });
+        const expected = getConditionDetailSupportLinkProps(condition.name);
+        expect(await page.getByRole("link", { name: "Find Support", exact: true }).getAttribute("href"), condition.slug).toBe(expected.findSupport.href);
+        expect(await page.getByRole("link", { name: "Choose Providers Near You" }).getAttribute("href"), condition.slug).toBe(expected.nearbyProviders.href);
+      }
+    } finally {
+      await browser.close();
     }
-  } finally {
-    await browser.close();
   }
-}, 60_000);
+}, 180_000);
 
 test("condition support actions open a persistent professional-first directory search", async () => {
   const browser = await chromium.launch({

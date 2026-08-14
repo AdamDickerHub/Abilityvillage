@@ -19,6 +19,7 @@ import Footer from "@/components/Footer";
 import { trpc } from "@/lib/trpc";
 import SponsorPlacement from "@/components/SponsorPlacement";
 import { DollarSign, GraduationCap, Wrench, HelpCircle, Sun, Baby, Newspaper, ChevronUp } from "lucide-react";
+import { getConditionDetailSupportLinkProps } from "./conditionDetailLinks";
 
 // Category color palette
 const CATEGORY_COLORS: Record<Condition["category"], { bg: string; text: string; border: string; badge: string; icon: string }> = {
@@ -217,8 +218,9 @@ export default function ConditionDetailPage() {
     );
   }
 
-  const conditionDirectoryHref = `/directory?condition=${encodeURIComponent(condition.name)}&type=Professional`;
-  const conditionNearbyHref = `${conditionDirectoryHref}&nearby=1`;
+  const conditionSupportLinks = getConditionDetailSupportLinkProps(condition.name);
+  const conditionDirectoryHref = conditionSupportLinks.findSupport.href;
+  const conditionNearbyHref = conditionSupportLinks.nearbyProviders.href;
   const colors = CATEGORY_COLORS[condition.category];
   const categoryLabel = CATEGORY_LABELS[condition.category];
 

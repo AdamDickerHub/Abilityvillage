@@ -28,21 +28,34 @@
 - [x] Name the visible zero-verified FASD/PTSD regions in the prioritized-outreach summary
 - [x] Assert filtered outreach table contents and deterministic sort order in the administrator browser regression
 - [x] Keep named zero-coverage regions visible in a compact outreach-summary preview on desktop and mobile
-- [ ] Verify the compact named zero-coverage summary at a phone-sized viewport after applying outreach filters
+- [x] Verify the compact named zero-coverage summary at a phone-sized viewport after applying outreach filters
 
 ## Current request: Manual-Only Outreach Workspace
-- [ ] Make the administrator outreach dashboard explicitly manual-only, with no automatic contact, email, submission, or publication actions
-- [ ] Add owner-directed outreach preparation controls that expose official-source links and copyable outreach details without sending anything
-- [ ] Verify the manual-only boundary and responsive outreach preparation workflow in the administrator dashboard
+- [x] Make the administrator outreach dashboard explicitly manual-only, with no automatic contact, email, submission, or publication actions
+- [x] Add owner-directed outreach preparation controls that expose official-source links and copyable outreach details without sending anything
+- [x] Verify the manual-only boundary and responsive outreach preparation workflow in the administrator dashboard
 
 ## Current request: Long COVID Find Support Verification
 - [x] Verify the Long COVID Find Support route preserves the selected condition and Professional result type on desktop and phone
 - [x] Verify the Long COVID nearby-provider route preserves condition and location-aware professional discovery
 
 ## Current request: Weekly All-Condition Directory Regression
-- [ ] Select the execution and reporting approach for weekly checks across all 120 condition directory workflows
-- [ ] Implement a non-mutating weekly regression runner and durable result reporting
+- [x] Select the execution and reporting approach for weekly checks across all 120 condition directory workflows
+- [x] Implement a non-mutating weekly regression runner and durable result reporting
 - [ ] Configure and verify the weekly automated condition-directory regression schedule
+- [ ] Configure a dedicated audit schedule without replacing the active every-two-days blog writer schedule
+
+## Current request: Weekly Built-In Condition Monitor
+- [x] Define the 120-condition read-only route, professional-filter, nearby-provider, and pagination verification contract
+- [x] Store weekly monitor runs and condition-level failures for administrator review
+- [x] Add a manual run control and a clear monitoring-results view to the administrator dashboard
+- [ ] Schedule the non-mutating monitor for Sundays at 3:00 AM Eastern without altering the Blog Writer schedule
+- [x] Add regression coverage proving the monitor does not change listings, public content, or outreach records
+- [x] Verify actual condition-page Find Support and Choose Providers Near You link targets for all 120 guides in the weekly monitor
+- [x] Verify and record pagination availability for condition searches with more than one professional result page
+- [x] Prove monitor runs leave public CMS content and outreach-monitor records unchanged as well as directory listings
+- [x] Verify rendered Find Support and Choose Providers Near You destinations for all 120 condition pages against the shared route contract
+- [x] Add rendered DOM verification that visible condition-page support links match the shared contract across the full catalog
 
 ## Current request: Homepage Map and Location Discovery
 - [x] Audit homepage map state/province selection routes and directory query limits for United States and Canada

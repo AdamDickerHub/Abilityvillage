@@ -17,6 +17,9 @@ describe("administrator directory coverage dashboard", () => {
     try {
       await page.goto("/admin/directory-coverage", { waitUntil: "domcontentloaded" });
       await page.getByRole("heading", { name: "Priority Coverage Targets" }).waitFor();
+      await page.getByRole("heading", { name: "120-condition directory monitor" }).waitFor();
+      expect(await page.getByRole("button", { name: "Run read-only monitor now" }).count()).toBe(1);
+      await page.getByText("it never edits a listing, public content, or outreach record.", { exact: false }).waitFor();
       await page.getByRole("heading", { name: "Verified outreach priorities: FASD and PTSD" }).waitFor();
       await page.getByText("This is a manual preparation workspace for you.", { exact: false }).waitFor();
       await page.getByRole("heading", { name: "Verified outreach queue" }).waitFor();
