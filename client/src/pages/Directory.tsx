@@ -769,7 +769,12 @@ export default function DirectoryPage() {
           </div>
           {/* Submit org link */}
           <div className="mt-3 pt-3 border-t border-gray-100 flex items-center justify-between">
-            <p className="text-xs text-gray-500">Can't find an organization? Help us grow the directory.</p>
+            <div className="flex flex-wrap items-center gap-3">
+              <p className="text-xs text-gray-500">Can't find an organization? Help us grow the directory.</p>
+              <Link href="/medical-tourism" className="inline-flex items-center gap-1 text-xs font-semibold text-teal-700 hover:text-teal-900">
+                <Globe className="h-3.5 w-3.5" /> Planning care travel? Explore Medical Tourism
+              </Link>
+            </div>
             <button
               onClick={() => setShowSubmitModal(true)}
               className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-orange-50 text-orange-700 border border-orange-200 hover:bg-orange-100 transition-colors"

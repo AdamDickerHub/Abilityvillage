@@ -139,6 +139,7 @@ export default function ParentsNewlyDiagnosed() {
             { title: "Family Voices", url: "https://familyvoices.org", desc: "National organization supporting families of children with special health care needs." },
             { title: "Parent Training & Information Centers (PTI)", url: "https://parentcenterhub.org", desc: "Free training and information for parents of children with disabilities in every state." },
             { title: "Ability Village Conditions A-Z", url: "/conditions", desc: "Detailed guides for 120+ conditions including symptoms, treatments, financial benefits, and school rights." },
+            { title: "Medical Tourism & Care Travel", url: "/medical-tourism", desc: "A planning guide for families seeking a specialty second opinion or coordinated care beyond their local area." },
           ].map(r => (
             <a key={r.title} href={r.url} target={r.url.startsWith('/') ? '_self' : '_blank'} rel="noopener noreferrer" className="flex items-start gap-3 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm hover:shadow-md transition-all group">
               <ExternalLink className="h-4 w-4 shrink-0 mt-0.5 text-gray-400 group-hover:text-gray-600" />

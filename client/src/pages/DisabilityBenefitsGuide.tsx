@@ -467,6 +467,9 @@ export default function DisabilityBenefitsGuidePage() {
             <Link href="/guides/medical-vs-educational-disability" className="mt-4 inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-teal-800 shadow-sm">
               Open the parent guide <ArrowRight className="h-4 w-4" />
             </Link>
+            <Link href="/veterans/benefits-back-pay" className="mt-4 ml-0 inline-flex items-center gap-2 rounded-xl bg-teal-800 px-4 py-2.5 text-sm font-semibold text-white shadow-sm sm:ml-3">
+              Veterans Benefits &amp; Back Pay for a Child <ArrowRight className="h-4 w-4" />
+            </Link>
           </section>
 
           {/* Disclaimer */}

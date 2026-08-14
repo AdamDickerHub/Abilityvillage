@@ -7,6 +7,7 @@ import OrgFilterBar, { OrgItem } from "@/components/OrgFilterBar";
 import {
   Shield, Users, Scale, ChevronRight,
   GraduationCap, Building2, ArrowRight, Heart,
+  ClipboardList, MessageCircle, FileText, HandHeart, Flag, CheckCircle,
 } from "lucide-react";
 import SponsorPlacement from "@/components/SponsorPlacement";
 import RelatedResources from "@/components/RelatedResources";
@@ -41,6 +42,28 @@ const iepGuide = [
   { step: "2", title: "Attend the IEP Meeting", desc: "You have the right to attend, bring an advocate, record the meeting (check state law), and disagree with proposed placements. Request an agenda in advance." },
   { step: "3", title: "Review the IEP Document", desc: "Check that goals are measurable, services are specific, placement is appropriate, and accommodations are clearly listed. You have 10 days to review before signing." },
   { step: "4", title: "Exercise Your Rights", desc: "You can request changes, refuse consent for evaluations, file a state complaint, or request mediation or due process. Keep copies of all correspondence." },
+];
+
+const advocacyTiming = [
+  { title: "Speak up early when daily life is getting harder", child: "Your child is losing access to learning, safety, friends, routines, therapies, or the accommodations already promised.", spouse: "Your spouse is struggling to be heard, getting unsafe or inconsistent care, losing access to work or benefits, or carrying too much alone.", action: "Name one change you are seeing, one support that would help, and the person or team that can respond.", color: orange },
+  { title: "Escalate when a reasonable request is ignored or delayed", child: "A school, provider, insurer, or program repeatedly does not respond, refuses to explain a decision, or does not follow an agreed plan.", spouse: "A provider, employer, plan, or agency will not explain a denial, does not offer an accessible path, or leaves a safety need unresolved.", action: "Put the request and response in writing, ask for the next review level, and bring in an advocate when the system is not moving.", color: purple },
+  { title: "Get urgent help when safety cannot wait", child: "There is immediate risk of harm, unsafe supervision, abuse, a serious medical change, or a mental-health emergency.", spouse: "There is immediate danger, a medical or behavioral health emergency, violence, exploitation, or no safe plan for the next hours.", action: "Use emergency services or a crisis line first. Documentation and formal advocacy can follow once everyone is safe.", color: "oklch(0.60 0.15 20)" },
+];
+
+const advocacyRoadmap = [
+  { icon: ClipboardList, title: "Start with one clear outcome", desc: "Write the practical change you need: a service, accommodation, explanation, evaluation, repair, or safer plan. Keep the request specific enough that someone can answer it." },
+  { icon: FileText, title: "Build a small evidence folder", desc: "Keep dates, emails, current plans, notes, evaluations, bills or notices, and short examples of what is happening. Use the records that match the question you are asking." },
+  { icon: MessageCircle, title: "Prepare for the conversation", desc: "Send your top questions in advance when possible. Ask people to explain acronyms and decisions in plain language. Bring a trusted person to take notes if that helps." },
+  { icon: HandHeart, title: "Listen to the person you support", desc: "Ask your child or spouse what feels difficult, what matters most, and how they want you involved. Advocacy is strongest when it reflects their voice, preferences, and consent." },
+  { icon: Flag, title: "Close the loop in writing", desc: "After a meeting or call, send a short recap of what was decided, who is responsible, and when you will check back. If there is no response, use the next available review or complaint path." },
+];
+
+const advocacyPhrases = [
+  "“Please explain that in everyday language and show me where it is written.”",
+  "“What options were considered, and what information was used to make this decision?”",
+  "“What support can begin now while we work on the longer-term plan?”",
+  "“Please include my concern and your response in the record.”",
+  "“What is the next review step if we cannot resolve this today?”",
 ];
 
 const advocacyOrganizations: OrgItem[] = [
@@ -105,6 +128,78 @@ export default function AdvocatesPage() {
                 </div>
               ))}
             </div>
+          </section>
+
+          {/* BE YOUR BEST ADVOCATE */}
+          <section id="best-advocate" className="rounded-3xl border border-teal-100 bg-[oklch(0.975_0.02_192)] p-6 md:p-10">
+            <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
+              <div className="max-w-3xl">
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="h-1 w-10 rounded-full" style={{ backgroundColor: purple }} />
+                  <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: purple }}>Family Advocacy Skills</span>
+                </div>
+                <h2 className="text-3xl font-bold mb-3" style={{ fontFamily: "'Playfair Display', serif", color: navy }}>Be Your Best Advocate for Your Child or Spouse</h2>
+                <p className="text-gray-700 text-lg leading-relaxed">You do not need to know every rule or have the perfect words to advocate well. Start with the person’s lived experience, a specific need, and a written plan for what happens next. This guide helps families decide <strong>when</strong> to speak up and how to do it with clarity, respect, and staying power.</p>
+              </div>
+              <PrintShareBar title="Be Your Best Advocate" accentColor={purple} />
+            </div>
+
+            <div className="mt-8">
+              <h3 className="text-xl font-bold mb-4" style={{ fontFamily: "'Playfair Display', serif", color: navy }}>When is it time to advocate?</h3>
+              <div className="grid gap-4 lg:grid-cols-3">
+                {advocacyTiming.map(({ title, child, spouse, action, color }) => (
+                  <article key={title} className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5">
+                    <div className="mb-3 h-1.5 w-12 rounded-full" style={{ backgroundColor: color }} />
+                    <h4 className="font-bold text-gray-900 mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>{title}</h4>
+                    <p className="mb-2 text-xs font-bold uppercase tracking-wide text-gray-500">For your child</p>
+                    <p className="text-sm leading-relaxed text-gray-700">{child}</p>
+                    <p className="mb-2 mt-4 text-xs font-bold uppercase tracking-wide text-gray-500">For your spouse</p>
+                    <p className="text-sm leading-relaxed text-gray-700">{spouse}</p>
+                    <div className="mt-4 rounded-xl p-3 text-sm leading-relaxed" style={{ backgroundColor: `${color}10`, color: navy }}><strong>Start here:</strong> {action}</div>
+                  </article>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-10 grid gap-8 lg:grid-cols-[1.25fr_0.75fr]">
+              <div>
+                <h3 className="text-xl font-bold mb-4" style={{ fontFamily: "'Playfair Display', serif", color: navy }}>A practical five-step advocacy plan</h3>
+                <div className="space-y-3">
+                  {advocacyRoadmap.map(({ icon: Icon, title, desc }, index) => (
+                    <div key={title} className="flex gap-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-black/5">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white" style={{ backgroundColor: index % 2 ? orange : purple }}><Icon className="h-5 w-5" /></div>
+                      <div><h4 className="font-bold text-gray-900">{index + 1}. {title}</h4><p className="mt-1 text-sm leading-relaxed text-gray-700">{desc}</p></div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <aside className="rounded-2xl bg-[oklch(0.22_0.06_240)] p-6 text-white shadow-sm">
+                <p className="text-xs font-bold uppercase tracking-wider text-teal-200">Use these words</p>
+                <h3 className="mt-2 text-2xl font-bold" style={{ fontFamily: "'Playfair Display', serif" }}>Calm, clear questions can move a meeting forward.</h3>
+                <ul className="mt-5 space-y-4">
+                  {advocacyPhrases.map(phrase => <li key={phrase} className="flex gap-2 text-sm leading-relaxed text-teal-50"><CheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-teal-300" />{phrase}</li>)}
+                </ul>
+              </aside>
+            </div>
+
+            <div className="mt-8 grid gap-4 md:grid-cols-2">
+              <div className="rounded-2xl border border-orange-200 bg-orange-50 p-5">
+                <h3 className="font-bold text-gray-900">If the first answer is “no”</h3>
+                <p className="mt-2 text-sm leading-relaxed text-gray-700">Ask what information is missing, what policy or plan applies, who can review the decision, and how to request that review in writing. Do not assume a verbal answer is the final answer.</p>
+              </div>
+              <div className="rounded-2xl border border-teal-200 bg-teal-50 p-5">
+                <h3 className="font-bold text-gray-900">Protect your energy, too</h3>
+                <p className="mt-2 text-sm leading-relaxed text-gray-700">Choose the next most important issue, ask someone to attend or take notes, and take breaks. A sustainable advocate is more effective than a burned-out one.</p>
+              </div>
+            </div>
+
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Link href="/iep-analyzer" className="inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-white" style={{ backgroundColor: purple }}>Audit My IEP <ArrowRight className="h-4 w-4" /></Link>
+              <Link href="/education/iep" className="inline-flex items-center justify-center gap-2 rounded-xl border-2 bg-white px-5 py-3 text-sm font-semibold" style={{ borderColor: purple, color: purple }}>Prepare for an IEP Meeting</Link>
+              <Link href="/caregivers/benefits" className="inline-flex items-center justify-center gap-2 rounded-xl border-2 bg-white px-5 py-3 text-sm font-semibold" style={{ borderColor: purple, color: purple }}>Caregiver Benefits Guide</Link>
+              <Link href="/future-planning" className="inline-flex items-center justify-center gap-2 rounded-xl border-2 bg-white px-5 py-3 text-sm font-semibold" style={{ borderColor: purple, color: purple }}>Plan Ahead Together</Link>
+            </div>
+            <p className="mt-5 text-xs leading-relaxed text-gray-500">This guide is educational and is not legal, medical, or financial advice. Formal complaint, appeal, and deadline rules vary by program and location; a qualified advocate or attorney can help with your individual situation.</p>
           </section>
 
           {/* KEY LAWS — ACCORDION */}

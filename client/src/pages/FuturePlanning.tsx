@@ -665,6 +665,7 @@ export default function FuturePlanningPage() {
                   { label: "Advocates & Legal Aid", href: "/advocates", icon: Scale },
                   { label: "Parents & Families Resources", href: "/parents", icon: Baby },
                   { label: "Caregivers Support", href: "/caregivers", icon: Users },
+                  { label: "Veterans Benefits & Back Pay for a Child", href: "/veterans/benefits-back-pay", icon: DollarSign },
                   { label: "Find a Specialist", href: "/directory", icon: UserCheck },
                 ].map(({ label, href, icon: Icon }) => (
                   <Link

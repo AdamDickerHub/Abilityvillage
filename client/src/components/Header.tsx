@@ -505,6 +505,7 @@ export default function Header() {
                     { icon: Globe, label: "Benefits by Country", desc: "Government benefits and programs by region", href: "/resources#benefits", color: "oklch(0.48 0.12 192)" },
                     { icon: Users, label: "Support Groups", desc: "Find local and online support communities", href: "/resources#support-groups", color: "oklch(0.72 0.15 55)" },
                     { icon: Info, label: "Printable Resources", desc: "Flyers, guides, and printable reference sheets", href: "/resources#printables", color: "oklch(0.65 0.15 10)" },
+                    { icon: Globe, label: "Medical Tourism & Care Travel", desc: "Plan specialty care travel, access needs, records, costs, and aftercare", href: "/medical-tourism", color: "oklch(0.48 0.12 192)" },
                   ].map(({ icon: Icon, label, desc, href, color }) => (
                     <Link key={label} href={href} className="group flex gap-3 p-4 rounded-xl hover:bg-gray-50 transition-all duration-200">
                       <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style={{ backgroundColor: `${color}20` }}>
@@ -674,6 +675,7 @@ export default function Header() {
               { href: "/technology/funding", label: "  → Funding AT", icon: Cpu },
               { href: "/technology/schools", label: "  → AT in Schools", icon: Cpu },
               { href: "/resources", label: "Resources", icon: BookOpen },
+              { href: "/medical-tourism", label: "Medical Tourism & Care Travel", icon: Globe },
               { href: "/events", label: "Events & Conferences", icon: Calendar },
               { href: "/grants", label: "Grants & Financial Aid", icon: DollarSign },
               { href: "/planning-ahead", label: "Planning Ahead for Your Child", icon: ClipboardList },

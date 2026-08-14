@@ -13,7 +13,9 @@ describe("Veterans Top 50 Crisis Situations guide", () => {
       expect(await page.getByText("Warning signs for this situation", { exact: true }).count()).toBe(50);
       expect(await page.getByText("How to deal with it", { exact: true }).count()).toBe(50);
       expect(await page.getByText("Afterward and follow up", { exact: true }).count()).toBe(50);
+      expect(await page.getByText("Relevant next supports", { exact: true }).count()).toBe(5);
       expect(await page.getByRole("heading", { name: "Notice. Act. Stabilize. Follow up." }).count()).toBe(1);
+      expect(await page.getByText("Print-ready emergency contact card", { exact: true }).count()).toBe(1);
       expect(await page.getByText("Talking about dying, giving away belongings", { exact: false }).count()).toBe(1);
       expect(await page.getByText("Saying life is not worth living, withdrawing", { exact: false }).count()).toBe(1);
       expect(await page.getByText("An eviction, utility shutoff, benefit deadline", { exact: false }).count()).toBe(1);

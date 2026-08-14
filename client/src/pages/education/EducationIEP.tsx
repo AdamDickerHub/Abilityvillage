@@ -61,6 +61,7 @@ export default function EducationIEP() {
         <h2 className="text-xl font-bold text-indigo-950" style={{ fontFamily: "'Playfair Display', serif" }}>Is your child’s diagnosis enough for an IEP?</h2>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-indigo-900">A medical diagnosis can be important evidence, but an IEP team separately considers educational impact and the need for specialized instruction. Section 504 and benefits programs use different standards as well.</p>
         <a href="/guides/medical-vs-educational-disability" className="mt-4 inline-flex rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-indigo-800 shadow-sm">Read the Medical vs. Educational Disability Parent Guide</a>
+        <a href="/veterans/benefits-back-pay" className="mt-3 inline-flex rounded-xl border border-indigo-200 bg-indigo-800 px-4 py-2.5 text-sm font-semibold text-white shadow-sm sm:ml-3">Explore Veterans Benefits &amp; Back Pay for a Child</a>
       </section>
 
       <section className="mb-10">

@@ -1,4 +1,5 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
+import { Link } from "wouter";
 import { Home, Scale, Briefcase, Building, Heart, Vote, GraduationCap, Globe, CheckCircle, ChevronRight, ExternalLink, Phone, Shield, Users, FileText } from "lucide-react";
 import SEO from "@/components/SEO";
 
@@ -85,6 +86,11 @@ export default function SelfAdvocatesHealthcare() {
               <h4 className="font-semibold text-sm text-gray-900 mb-1">Patient Advocates</h4>
               <p className="text-xs text-gray-500 leading-relaxed">Many hospitals have patient advocates who can help you navigate the system and resolve problems. Ask to speak with the patient advocate.</p>
             </div>
+        </div>
+        <div className="mt-5 rounded-2xl border border-teal-100 bg-teal-50 p-5">
+          <h3 className="font-semibold text-gray-900">Need specialty care beyond your local area?</h3>
+          <p className="mt-1 text-sm leading-relaxed text-gray-700">Our Medical Tourism hub helps you plan a second opinion or coordinated specialty-care trip with access needs, records, cost questions, and follow-up in mind.</p>
+          <Link href="/medical-tourism" className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-700 hover:text-teal-900">Explore Medical Tourism &amp; Care Travel <ChevronRight className="h-4 w-4" /></Link>
         </div>
       </section>
 

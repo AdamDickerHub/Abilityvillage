@@ -278,7 +278,7 @@ export default function CaregiverBenefitsGuidePage() {
           />
 
           {/* Cross-links */}
-          <section className="grid sm:grid-cols-2 gap-4">
+          <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <Link href="/benefits-guide" className="group bg-white rounded-2xl border border-gray-100 p-6 hover:shadow-md hover:-translate-y-0.5 transition-all">
               <DollarSign className="h-6 w-6 mb-3" style={{ color: TEAL }} />
               <h3 className="font-bold text-gray-900 mb-1">Disability Benefits Guide</h3>
@@ -290,6 +290,12 @@ export default function CaregiverBenefitsGuidePage() {
               <h3 className="font-bold text-gray-900 mb-1">Caregivers Hub</h3>
               <p className="text-sm text-gray-500 mb-3">Support, training, burnout prevention, and community for family and professional caregivers.</p>
               <span className="text-sm font-semibold flex items-center gap-1" style={{ color: GREEN }}>Explore Hub <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" /></span>
+            </Link>
+            <Link href="/veterans/benefits-back-pay" className="group bg-white rounded-2xl border border-gray-100 p-6 hover:shadow-md hover:-translate-y-0.5 transition-all">
+              <DollarSign className="h-6 w-6 mb-3" style={{ color: TEAL }} />
+              <h3 className="font-bold text-gray-900 mb-1">Veterans Benefits &amp; Back Pay for a Child</h3>
+              <p className="text-sm text-gray-500 mb-3">A careful planning guide for families using a veteran benefit award or child SSI back pay to support care, access, education, and future needs.</p>
+              <span className="text-sm font-semibold flex items-center gap-1" style={{ color: TEAL }}>Open Guide <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" /></span>
             </Link>
           </section>
 

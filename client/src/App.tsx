@@ -21,6 +21,7 @@ import SelfAdvocatesPage from "./pages/SelfAdvocates";
 import TechnologyPage from "./pages/Technology";
 import ConditionsPage from "./pages/Conditions";
 import ResourcesPage from "./pages/Resources";
+import MedicalTourismPage from "./pages/MedicalTourism";
 import CrisisPage from "./pages/Crisis";
 import ContactPage from "./pages/Contact";
 import AboutPage from "./pages/About";
@@ -352,6 +353,7 @@ function Router() {
       <Route path="/housing/modifications" component={HousingModifications} />
       <Route path="/find-help" component={FindHelp} />
       <Route path="/sponsors" component={Sponsors} />
+      <Route path="/medical-tourism" component={MedicalTourismPage} />
       <Route path="/housing/international" component={HousingInternational} />
       {/* Funding & Grants Hub */}
       <Route path="/funding" component={FundingHub} />

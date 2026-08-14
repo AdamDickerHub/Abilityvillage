@@ -26,11 +26,13 @@
 - [x] Test the updated Tennessee content, official links, mobile card, and responsive layout — TypeScript clean; focused regression passes; desktop and 390px planning-page layouts reviewed
 
 ## Current request: Veterans Benefits & Back Pay for a Child
-- [ ] Verify official VA and Social Security guidance for retroactive payments, child-related funds, and protected benefits accounts
-- [ ] Create a Veterans Benefits & Back Pay family guide with child-centered priorities, spending categories, records, and important cautions
-- [ ] Explain distinctions between unrestricted veteran benefits and program-specific child SSI rules without giving individual legal or tax advice
-- [ ] Link the guide from the Veterans hub and related benefits, education, caregiver, and planning resources
-- [ ] Add regression and responsive verification for the guide and critical official links
+- [x] Verify official VA and Social Security guidance for retroactive payments, child-related funds, and protected benefits accounts
+- [x] Create a Veterans Benefits & Back Pay family guide with child-centered priorities, spending categories, records, and important cautions
+- [x] Explain distinctions between unrestricted veteran benefits and program-specific child SSI rules without giving individual legal or tax advice
+- [x] Link the guide from the Veterans hub and related benefits, education, caregiver, and planning resources
+- [x] Add regression and responsive verification for the guide and critical official links — browser flow passes; desktop and 390px layouts verified
+- [x] Add contextual links to the Veterans Benefits & Back Pay guide from benefits, IEP or education, caregiver, and planning resource pages
+- [x] Extend browser coverage to verify each contextual entry point opens the Veterans Benefits & Back Pay guide
 
 ## Current request: Scoped CMS Editor Access & Phil Invitation
 - [x] Inspect existing CMS roles, editor modules, user-management controls, and login flow
@@ -50,24 +52,28 @@
 - [x] Add per-scenario warning signs, immediate actions, practical response steps, and follow-up guidance for all 50 Veterans crisis items
 - [x] Render expanded warning, response, and follow-up guidance directly on every individual crisis card
 - [x] Add regression coverage confirming representative crisis cards across all five categories expose the expanded guidance structure
-- [ ] Extend browser coverage with representative emotional-crisis and legal/family individual-card guidance assertions
-- [ ] Re-run focused and complete regression coverage after confirming all five crisis categories
-- [ ] Add stronger emergency, support, and related-resource pathways throughout the expanded guide
-- [ ] Preserve and enhance printable rapid-reference content for the expanded scenarios
-- [ ] Add regression and responsive verification for the expanded Veterans crisis guide
+- [x] Extend browser coverage with representative emotional-crisis and legal/family individual-card guidance assertions
+- [x] Re-run focused and complete regression coverage after confirming all five crisis categories — 91 tests across 32 files pass
+- [x] Add stronger emergency, support, and related-resource pathways throughout the expanded guide
+- [x] Preserve and enhance printable rapid-reference content for the expanded scenarios
+- [x] Add regression and responsive verification for the expanded Veterans crisis guide — desktop and 390px layouts verified
 
 ## Current request: Plain-English IEP Summary
 - [x] Inspect the existing IEP analyzer response contract and result layout
 - [x] Generate a concise parent-friendly explanation of what the IEP says, strengths, priority concerns, and next questions
 - [x] Display the plain-English summary prominently in the Audit My IEP results with clear limitations
-- [ ] Add regression and responsive verification for uploaded and pasted IEP plain-English summaries
+- [x] Add regression and responsive verification for uploaded and pasted IEP plain-English summaries — browser coverage passes for both paths; 390px results layout verified in iep-plain-english-summary-visual-verification.md
+- [x] Capture and inspect a desktop viewport of the parent-friendly plain-English IEP summary results layout
+- [x] Confirm the plain-English IEP summary visual-verification record includes both desktop and mobile findings
+- [x] Reconfirm that the plain-English IEP summary verification record explicitly documents both desktop and mobile findings
 
 ## Current request: Be Your Best Advocate Guidance
-- [ ] Review the Advocates hub layout and existing family-advocacy links
-- [ ] Add a substantial Be Your Best Advocate section for advocating for a child or spouse
-- [ ] Cover when to advocate, meeting preparation, communication, escalation, documentation, and advocacy self-care
-- [ ] Cross-link the new guidance to IEP, legal rights, caregiver, and planning tools
-- [ ] Add regression and responsive verification for the Advocates hub addition
+- [x] Review the Advocates hub layout and existing family-advocacy links
+- [x] Add a substantial Be Your Best Advocate section for advocating for a child or spouse
+- [x] Cover when to advocate, meeting preparation, communication, escalation, documentation, and advocacy self-care
+- [x] Cross-link the new guidance to IEP, legal rights, caregiver, and planning tools
+- [x] Add regression and responsive verification for the Advocates hub addition — browser test passes; desktop and phone layouts documented in best-advocate-visual-verification.md
+- [x] Reconfirm the family advocacy desktop-and-mobile verification record is saved
 
 ## Current request: Audit My IEP Upload
 - [x] Inspect existing IEP audit and document-analysis capabilities before adding upload
@@ -78,10 +84,13 @@
 
 ## Current request: Medical Tourism Hub
 - [x] Research authoritative medical-travel safety, continuity-of-care, and accessibility planning guidance
-- [ ] Create a Medical Tourism hub covering common specialty care needs, state-to-state travel, international care planning, and disability accommodations
-- [ ] Add decision checklists for provider verification, medical records, travel support, cost planning, and aftercare
-- [ ] Link the hub from appropriate navigation, directory, healthcare, and travel-related discovery paths
-- [ ] Add regression and responsive verification for the new hub and its critical planning links
+- [x] Create a Medical Tourism hub covering common specialty care needs, state-to-state travel, international care planning, and disability accommodations
+- [x] Add decision checklists for provider verification, medical records, travel support, cost planning, and aftercare
+- [x] Link the hub from appropriate navigation, directory, healthcare, and travel-related discovery paths
+- [x] Add regression and responsive verification for the new hub and its critical planning links — browser test passes; desktop and 390px layouts documented in medical-tourism-visual-verification.md
+- [x] Add inbound Medical Tourism links from relevant directory, healthcare, and discovery-resource surfaces
+- [x] Verify inbound Medical Tourism entry points and reconfirm the saved desktop-and-mobile visual verification record — directory and newly-diagnosed parent entry points pass browser coverage; visual record confirmed saved
+- [x] Add and verify a Medical Tourism entry point from a clearly healthcare-focused page or specialist-discovery surface — Healthcare Decisions & Rights now links to the hub; directory, parent, and healthcare entries pass browser coverage
 
 ## Current request: Veterans Emergency Hotline & Text Lines
 - [x] Verify official Veterans emergency hotline and text-line information
