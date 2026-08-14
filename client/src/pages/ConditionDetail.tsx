@@ -217,6 +217,7 @@ export default function ConditionDetailPage() {
     );
   }
 
+  const conditionDirectoryHref = `/directory?condition=${encodeURIComponent(condition.name)}&type=Professional`;
   const colors = CATEGORY_COLORS[condition.category];
   const categoryLabel = CATEGORY_LABELS[condition.category];
 
@@ -349,7 +350,7 @@ export default function ConditionDetailPage() {
           </div>
           {/* Action buttons row — compact, always visible */}
           <div className="flex items-center gap-2 py-1.5 border-t border-gray-100">
-            <Link href="/directory" className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold text-white transition-all hover:opacity-90 whitespace-nowrap" style={{ backgroundColor: colors.badge }}>
+            <Link href={conditionDirectoryHref} className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold text-white transition-all hover:opacity-90 whitespace-nowrap" style={{ backgroundColor: colors.badge }}>
               <Users className="h-3 w-3" />
               Find Support
             </Link>
@@ -515,7 +516,7 @@ export default function ConditionDetailPage() {
                     ))}
                   </div>
                   <div className="mt-6 p-4 rounded-xl bg-blue-50 border border-blue-100 text-sm text-blue-800">
-                    <strong>Finding a Specialist:</strong> Use our <Link href="/directory" className="underline font-semibold">professional directory</Link> to find qualified diagnosticians in your region.
+                    <strong>Finding a Specialist:</strong> Use our <Link href={conditionDirectoryHref} className="underline font-semibold">professional directory</Link> to find qualified diagnosticians in your region.
                   </div>
                 </div>
               )}
@@ -732,7 +733,7 @@ export default function ConditionDetailPage() {
                       Organizations & Professionals
                     </h2>
                     {relatedListings.length > 6 && (
-                      <Link href="/directory" className="text-xs font-semibold hover:underline" style={{ color: colors.badge }}>
+                      <Link href={conditionDirectoryHref} className="text-xs font-semibold hover:underline" style={{ color: colors.badge }}>
                         View all {relatedListings.length} →
                       </Link>
                     )}
@@ -799,7 +800,7 @@ export default function ConditionDetailPage() {
                     ))}
                   </div>
                   <Link
-                    href="/directory"
+                    href={conditionDirectoryHref}
                     className="mt-5 flex items-center justify-center gap-2 w-full py-3 rounded-xl border-2 text-sm font-semibold transition-all hover:opacity-80"
                     style={{ borderColor: colors.badge, color: colors.badge }}
                   >
@@ -879,7 +880,7 @@ export default function ConditionDetailPage() {
 
                 {/* CTA Buttons */}
                 <div className="mt-5 space-y-2">
-                  <Link href="/directory" className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-white text-sm font-semibold transition-all hover:opacity-90" style={{ backgroundColor: colors.badge }}>
+                  <Link href={conditionDirectoryHref} className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-white text-sm font-semibold transition-all hover:opacity-90" style={{ backgroundColor: colors.badge }}>
                     <Users className="h-4 w-4" /> Find Support Near You
                   </Link>
                   <Link href="/list-your-practice" className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border text-sm font-semibold transition-all hover:bg-gray-50" style={{ borderColor: colors.border, color: colors.text }}>
@@ -1023,7 +1024,7 @@ export default function ConditionDetailPage() {
             Connect with verified professionals, organizations, and caregivers across the USA, Canada, UK, and Europe.
           </p>
           <div className="flex gap-3 justify-center flex-wrap">
-            <Link href="/directory" className="px-6 py-3 rounded-xl bg-white font-bold text-sm transition-all hover:shadow-lg" style={{ color: colors.badge }}>
+            <Link href={conditionDirectoryHref} className="px-6 py-3 rounded-xl bg-white font-bold text-sm transition-all hover:shadow-lg" style={{ color: colors.badge }}>
               Search Directory
             </Link>
             <Link href="/conditions" className="px-6 py-3 rounded-xl border-2 border-white/40 text-white font-bold text-sm hover:bg-white/10 transition-all">

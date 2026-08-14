@@ -1,5 +1,13 @@
 # AbilityHub TODO
 
+## Current request: Condition-to-Professional Directory Discovery
+- [x] Inspect condition-page directory links, URL query handling, search state, and listing-type filters
+- [x] Restore automatic condition filtering when visitors open professional discovery from a condition page
+- [x] Preserve the selected condition when visitors search within the directory
+- [x] Ensure condition discovery includes professional listings and does not default to organization-only results
+- [x] Add browser and responsive regression coverage for condition links, searches, filters, and professional results
+- [x] Add a phone-sized browser regression for the condition-directory flow and re-verify its persistent condition and professional filters
+
 ## Current request: Consistent Community Hub Crisis Guides
 - [x] Review the reference crisis-playbook and audit all Community hubs for current crisis-support coverage
 - [x] Include Medical Tourism in the crisis-guidance audit and implementation, emphasizing specialty-care travel safety and continuity planning

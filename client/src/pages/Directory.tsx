@@ -3,7 +3,7 @@
 */
 import PageLayout from "@/components/PageLayout";
 import { useState, useMemo, lazy, Suspense, useCallback, useEffect, useRef } from "react";
-import { Link, useSearch } from "wouter";
+import { Link, useLocation, useSearch } from "wouter";
 import {
   Search, MapPin, Building2, Globe, Phone,
   ExternalLink, Shield, ChevronRight, Filter, X, Map, List, Loader2, Navigation, Bookmark, PlusCircle, CheckCircle2,
@@ -444,6 +444,7 @@ function ListingCard({ listing, distanceKm, isVerified }: { listing: Listing; di
 
 export default function DirectoryPage() {
   const search = useSearch();
+  const [, setLocation] = useLocation();
   const params = useMemo(() => new URLSearchParams(search), [search]);
   const urlRegion = params.get("region") as RegionKey | null;
   const urlQuery = params.get("q") ?? "";
@@ -451,7 +452,9 @@ export default function DirectoryPage() {
   const urlSpecialty = params.get("specialty") ?? "";
   const urlType = params.get("type") ?? "";
   const urlLocation = params.get("location") ?? "";
-  const urlDiscoveryQuery = urlQuery || urlCondition || urlSpecialty || urlLocation;
+  // A selected condition is its own durable filter, not merely a search term.
+  // This lets visitors refine a search without losing the condition context.
+  const urlDiscoveryQuery = urlQuery || urlSpecialty || urlLocation;
   // state= (US) or province= (CA) from map click; resolve abbreviations to full names
   const urlStateRaw = params.get("state") ?? params.get("province") ?? "";
 
@@ -463,6 +466,7 @@ export default function DirectoryPage() {
     : "";
 
   const [activeRegion, setActiveRegion] = useState<RegionKey>(resolvedInitialRegion);
+  const [conditionFilter, setConditionFilter] = useState(urlCondition);
   // GeoFilter cascading state
   const [geoCountry, setGeoCountry] = useState<string>("");
   const [geoState, setGeoState] = useState<string>(resolvedInitialState);
@@ -481,6 +485,12 @@ export default function DirectoryPage() {
 
   const resolvedInitialCategory = CATEGORIES.find(category => category.toLowerCase() === urlType.toLowerCase()) ?? "all";
   const [activeCategory, setActiveCategory] = useState<string>(resolvedInitialCategory);
+  const initialListingType = urlType === "Organization" || urlType === "Professional"
+    ? urlType
+    : urlCondition
+      ? "Professional"
+      : "all";
+  const [activeListingType, setActiveListingType] = useState<"Organization" | "Professional" | "all">(initialListingType);
 
   // Sync region/query/state if URL params change (e.g. user clicks a map state or Header region link)
   useEffect(() => {
@@ -495,12 +505,20 @@ export default function DirectoryPage() {
       setSearchInput(urlDiscoveryQuery);
       setSearchQuery(urlDiscoveryQuery);
     }
+    setConditionFilter(urlCondition);
     const matchingCategory = CATEGORIES.find(category => category.toLowerCase() === urlType.toLowerCase());
     if (matchingCategory) {
       setActiveCategory(matchingCategory);
     }
+    if (urlType === "Organization" || urlType === "Professional") {
+      setActiveListingType(urlType);
+    } else if (urlCondition) {
+      setActiveListingType("Professional");
+    } else {
+      setActiveListingType("all");
+    }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [urlRegion, urlDiscoveryQuery, urlStateRaw, urlType]);
+  }, [urlRegion, urlDiscoveryQuery, urlStateRaw, urlType, urlCondition]);
 
   const [showFilters, setShowFilters] = useState(false);
   const [viewMode, setViewMode] = useState<"list" | "map">("list");
@@ -546,6 +564,7 @@ export default function DirectoryPage() {
       })();
       const matchCategory = activeCategory === "all" || l.category === activeCategory;
       const q = searchQuery.toLowerCase();
+      const conditionQ = conditionFilter.toLowerCase();
       const matchSearch = !q ||
         l.name.toLowerCase().includes(q) ||
         l.description.toLowerCase().includes(q) ||
@@ -554,7 +573,11 @@ export default function DirectoryPage() {
         l.city.toLowerCase().includes(q) ||
         l.country.toLowerCase().includes(q) ||
         (l.state ?? "").toLowerCase().includes(q);
-      return matchRegion && matchCountry && matchState && matchCategory && matchSearch;
+      const matchCondition = !conditionQ ||
+        (l.conditions ?? []).some(c => c.toLowerCase().includes(conditionQ)) ||
+        l.description.toLowerCase().includes(conditionQ) ||
+        (l.services ?? []).some(s => s.toLowerCase().includes(conditionQ));
+      return matchRegion && matchCountry && matchState && matchCategory && matchSearch && matchCondition;
     });
 
     // If user location is known, sort by distance and optionally filter by radius
@@ -574,7 +597,7 @@ export default function DirectoryPage() {
       }
     }
     return base;
-  }, [activeRegion, geoCountry, geoState, searchQuery, activeCategory, userLocation, radiusKm]);
+  }, [activeRegion, geoCountry, geoState, searchQuery, conditionFilter, activeCategory, userLocation, radiusKm]);
 
   // Pre-compute a distanceKm map for all filtered listings when userLocation is set
   const distanceMap = useMemo<Record<string, number>>(() => {
@@ -597,7 +620,7 @@ export default function DirectoryPage() {
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   // Reset pagination when filters change
-  const prevFilterKey = useMemo(() => `${activeRegion}-${geoCountry}-${geoState}-${activeCategory}-${searchQuery}`, [activeRegion, geoCountry, geoState, activeCategory, searchQuery]);
+  const prevFilterKey = useMemo(() => `${activeRegion}-${geoCountry}-${geoState}-${activeCategory}-${activeListingType}-${conditionFilter}-${searchQuery}`, [activeRegion, geoCountry, geoState, activeCategory, activeListingType, conditionFilter, searchQuery]);
   const [lastFilterKey, setLastFilterKey] = useState(prevFilterKey);
   if (prevFilterKey !== lastFilterKey) {
     setLastFilterKey(prevFilterKey);
@@ -610,7 +633,7 @@ export default function DirectoryPage() {
   const [selectedDbListing, setSelectedDbListing] = useState<any | null>(null);
   const DB_PAGE_SIZE = 20;
   // Reset DB page when filters change
-  const dbFilterKey = useMemo(() => `${activeRegion}-${geoCountry}-${geoState}-${activeCategory}-${searchQuery}`, [activeRegion, geoCountry, geoState, activeCategory, searchQuery]);
+  const dbFilterKey = useMemo(() => `${activeRegion}-${geoCountry}-${geoState}-${activeCategory}-${activeListingType}-${conditionFilter}-${searchQuery}`, [activeRegion, geoCountry, geoState, activeCategory, activeListingType, conditionFilter, searchQuery]);
   const [lastDbFilterKey, setLastDbFilterKey] = useState(dbFilterKey);
   if (dbFilterKey !== lastDbFilterKey) {
     setLastDbFilterKey(dbFilterKey);
@@ -628,9 +651,11 @@ export default function DirectoryPage() {
   }, [geoState]);
   const { data: dbData, isFetching: dbFetching } = trpc.directory.search.useQuery({
     query: searchQuery || undefined,
+    condition: conditionFilter || undefined,
     region: activeRegion !== "all" ? activeRegion : undefined,
     state: dbStateCode,
     category: activeCategory !== "all" ? activeCategory : undefined,
+    type: activeListingType,
     sortBy: dbSortBy,
     limit: DB_PAGE_SIZE,
     offset: dbOffset,
@@ -663,6 +688,22 @@ export default function DirectoryPage() {
   if (activeCategory !== "all") {
     activeFilters.push({ label: `🏷 ${activeCategory}`, onRemove: () => setActiveCategory("all") });
   }
+  if (conditionFilter) {
+    activeFilters.push({
+      label: `Condition: ${conditionFilter}`,
+      onRemove: () => {
+        setConditionFilter("");
+        const nextParams = new URLSearchParams(search);
+        nextParams.delete("condition");
+        nextParams.delete("type");
+        const nextSearch = nextParams.toString();
+        setLocation(`/directory${nextSearch ? `?${nextSearch}` : ""}`);
+      },
+    });
+  }
+  if (activeListingType !== "all") {
+    activeFilters.push({ label: activeListingType, onRemove: () => setActiveListingType("all") });
+  }
   if (searchQuery) {
     activeFilters.push({ label: `🔍 "${searchQuery}"`, onRemove: () => { setSearchInput(""); setSearchQuery(""); } });
   }
@@ -672,6 +713,8 @@ export default function DirectoryPage() {
     setGeoCountry("");
     setGeoState("");
     setActiveCategory("all");
+    setConditionFilter("");
+    setActiveListingType("all");
     setSearchInput("");
     setSearchQuery("");
     setUserLocation(null);
@@ -680,8 +723,10 @@ export default function DirectoryPage() {
 
   return (
     <PageLayout
-      title="Global Disability Directory"
-      subtitle="Real verified organizations and professionals across 100+ countries — sourced from public directories worldwide."
+      title={conditionFilter ? `${conditionFilter} Professionals & Organizations` : "Global Disability Directory"}
+      subtitle={conditionFilter
+        ? `Professional support matched to ${conditionFilter}, with organizations and services available if you broaden the result type.`
+        : "Real verified organizations and professionals across 100+ countries — sourced from public directories worldwide."}
       heroColor="oklch(0.22 0.06 240)"
       badge={`${listings.length.toLocaleString()} Real Verified Listings`}
       breadcrumb={[{ label: "Directory", href: "/directory" }]}
@@ -691,7 +736,7 @@ export default function DirectoryPage() {
         activeRegion={activeRegion}
         geoCountry={geoCountry}
         geoState={geoState}
-        filteredCount={filtered.length}
+        filteredCount={conditionFilter || searchQuery ? dbTotal : filtered.length}
         onRegionChange={(r) => { setActiveRegion(r); setGeoCountry(""); setGeoState(""); }}
         onCountryChange={(c) => { setGeoCountry(c); setGeoState(""); }}
         onStateChange={setGeoState}
@@ -702,7 +747,7 @@ export default function DirectoryPage() {
         <div className="mb-6 bg-white rounded-2xl border border-gray-200 shadow-md p-4">
           <div className="flex items-center gap-2 mb-3">
             <Search className="h-5 w-5 text-teal-600" />
-            <h2 className="text-base font-bold text-gray-900">Search Organizations</h2>
+            <h2 className="text-base font-bold text-gray-900">Search Professionals & Organizations</h2>
             <span className="ml-auto text-xs text-gray-400">{listings.length.toLocaleString()} listings across 100+ countries</span>
           </div>
           <div className="flex gap-3">
@@ -718,7 +763,7 @@ export default function DirectoryPage() {
               <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-2">
                 {searchQuery && (
                   <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-100">
-                    {filtered.length.toLocaleString()} found
+                    {(conditionFilter || searchQuery ? dbTotal : filtered.length).toLocaleString()} found
                   </span>
                 )}
                 {searchInput && (
@@ -754,6 +799,8 @@ export default function DirectoryPage() {
 
             <button
               onClick={() => setShowFilters(!showFilters)}
+              aria-label="Toggle directory filters"
+              aria-expanded={showFilters}
               className={`flex items-center gap-2 px-4 py-3 rounded-xl border text-sm font-medium transition-colors flex-shrink-0 ${
                 showFilters || activeCategory !== "all"
                   ? "border-teal-500 text-teal-700 bg-teal-50"
@@ -770,7 +817,7 @@ export default function DirectoryPage() {
           {/* Submit org link */}
           <div className="mt-3 pt-3 border-t border-gray-100 flex items-center justify-between">
             <div className="flex flex-wrap items-center gap-3">
-              <p className="text-xs text-gray-500">Can't find an organization? Help us grow the directory.</p>
+              <p className="text-xs text-gray-500">Can't find a professional or organization? Help us grow the directory.</p>
               <Link href="/medical-tourism" className="inline-flex items-center gap-1 text-xs font-semibold text-teal-700 hover:text-teal-900">
                 <Globe className="h-3.5 w-3.5" /> Planning care travel? Explore Medical Tourism
               </Link>
@@ -831,6 +878,28 @@ export default function DirectoryPage() {
                   >{cat}</button>
                 ))}
               </div>
+            </div>
+
+            <div>
+              <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Show Results</p>
+              <div className="flex flex-wrap gap-2">
+                {([
+                  { value: "all", label: "All Results" },
+                  { value: "Professional", label: "Professionals" },
+                  { value: "Organization", label: "Organizations" },
+                ] as const).map(({ value, label }) => (
+                  <button
+                    key={value}
+                    onClick={() => setActiveListingType(value)}
+                    className={`text-sm px-3 py-1.5 rounded-full border transition-colors ${
+                      activeListingType === value ? "bg-teal-600 text-white border-teal-600" : "border-gray-200 text-gray-600 hover:border-teal-300"
+                    }`}
+                  >{label}</button>
+                ))}
+              </div>
+              {conditionFilter && activeListingType === "Professional" && (
+                <p className="mt-2 text-xs text-teal-700">Showing professional matches for {conditionFilter}. You can broaden this to all results at any time.</p>
+              )}
             </div>
 
             {/* Distance radius filter — only shown when user location is known */}
@@ -909,7 +978,7 @@ export default function DirectoryPage() {
         )}
 
         {/* No results */}
-        {viewMode === "list" && filtered.length === 0 && (
+        {viewMode === "list" && filtered.length === 0 && dbResults.length === 0 && !dbFetching && (
           <div className="text-center py-16">
             <Globe className="h-12 w-12 text-gray-200 mx-auto mb-4" />
             <h3 className="text-lg font-semibold text-gray-700 mb-2">No listings found</h3>
@@ -938,7 +1007,7 @@ export default function DirectoryPage() {
           <div className="mb-10">
             <div className="flex items-center gap-3 mb-4">
               <h2 className="text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>
-                Featured Organizations
+                {conditionFilter ? "Featured Matches" : "Featured Organizations"}
               </h2>
               <span className="text-xs px-2 py-0.5 rounded-full bg-orange-50 text-orange-700 border border-orange-100 font-semibold">
                 ★ {featured.length} featured
@@ -954,7 +1023,7 @@ export default function DirectoryPage() {
         {viewMode === "list" && visibleRest.length > 0 && (
           <div>
             <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
-              {featured.length > 0 ? "More Organizations" : "All Organizations"}
+              {conditionFilter ? "Additional Matches" : featured.length > 0 ? "More Organizations" : "All Organizations"}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {visibleRest.map(l => <ListingCard key={l.id} listing={l} distanceKm={distanceMap[l.id]} isVerified={claimVerifiedSet.has(l.id)} />)}
@@ -990,7 +1059,7 @@ export default function DirectoryPage() {
             <div className="flex flex-wrap items-center gap-3 mb-3">
               <div className="h-1 w-10 rounded-full" style={{ backgroundColor: "oklch(0.48 0.12 192)" }} />
               <h2 className="text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>
-                Full Directory
+                {conditionFilter ? "Professionals & Organizations" : "Full Directory"}
               </h2>
               <span className="text-xs px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-100 font-semibold">
                 {dbFetching ? "Loading..." : `${dbTotal.toLocaleString()} results`}
@@ -1011,7 +1080,9 @@ export default function DirectoryPage() {
               </div>
             </div>
             <p className="text-sm text-gray-500 mb-5">
-              Professionals and organizations in the Ability Village directory — therapists, doctors, specialists, and support services. Click any card for full details.
+              {conditionFilter
+                ? `Professional matches for ${conditionFilter}, including therapists, doctors, specialists, and support services. Click any card for full details.`
+                : "Professionals and organizations in the Ability Village directory — therapists, doctors, specialists, and support services. Click any card for full details."}
             </p>
             {/* Tasteful sponsor spot — one premium placement above the results grid */}
             <SponsorPlacement
