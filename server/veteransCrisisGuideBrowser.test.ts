@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { chromium } from "playwright-core";
+import { VETERANS_TOP_50 } from "@shared/veteransTop50";
 
 describe("Veterans Top 50 Crisis Situations guide", () => {
   it("renders all fifty crisis situations, their tailored response guidance, immediate support routes, and Veterans hub entry points", async () => {
@@ -26,8 +27,16 @@ describe("Veterans Top 50 Crisis Situations guide", () => {
       expect(await page.locator('a[href="tel:18774243838"]').count()).toBeGreaterThanOrEqual(1);
       expect(await page.getByText("If there is immediate danger, call 911", { exact: false }).count()).toBe(1);
       expect(await page.getByRole("button", { name: "Print this guide" }).count()).toBe(1);
+      const normalizeIssueText = (text: string) => text.trim().replace(/\s+/g, " ").replace(/^(\d+)\./, "$1. ");
+      const fullGuideIssueOrder = (await page.locator('[data-testid="full-guide-top-50-list"] a').allTextContents()).map(normalizeIssueText);
+      expect(fullGuideIssueOrder).toEqual(VETERANS_TOP_50.map(issue => `${issue.number}. ${issue.label}`));
 
       await page.goto("/veterans", { waitUntil: "domcontentloaded" });
+      const hubIssueLinks = page.locator('[data-testid="veterans-hub-top-50-list"] a[href^="/veterans/crisis-situations#"]');
+      expect(await hubIssueLinks.count()).toBe(50);
+      const hubIssueOrder = (await hubIssueLinks.allTextContents()).map(normalizeIssueText);
+      expect(hubIssueOrder).toEqual(VETERANS_TOP_50.map(issue => `${issue.number}. ${issue.label}`));
+      expect(await page.locator('[data-testid="full-veterans-crisis-guide-cta"]').getAttribute("href")).toBe("/veterans/crisis-situations#top-50-issues");
       const crisisGuideCard = page.getByRole("link", { name: /Top 50 Crisis Situations/i });
       expect(await crisisGuideCard.count()).toBeGreaterThanOrEqual(1);
       await crisisGuideCard.first().click();

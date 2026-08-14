@@ -1,8 +1,9 @@
-import { Link } from "wouter";
 import { AlertTriangle, ArrowRight, Building2, Car, CheckCircle2, FileText, HeartHandshake, Home, MessageCircle, Phone, Printer, Scale, ShieldAlert, Stethoscope, Users } from "lucide-react";
 import PageLayout from "@/components/PageLayout";
 import PrintShareBar from "@/components/PrintShareBar";
 import SEO from "@/components/SEO";
+import { Link } from "wouter";
+import { VETERANS_TOP_50 } from "@shared/veteransTop50";
 
 const NAVY = "oklch(0.22 0.06 240)";
 const BLUE = "oklch(0.45 0.12 260)";
@@ -208,6 +209,13 @@ export default function VeteransCrisisSituations() {
               ["3", "Stabilize the moment", "Reduce conflict, focus on essentials, and bring in a trusted person or professional when safe."],
               ["4", "Follow up in writing", "Confirm who is doing what, when the next contact occurs, and what to do if the plan does not work."],
             ].map(([step, title, text]) => <div key={step} className="rounded-xl bg-white p-4 shadow-sm ring-1 ring-blue-100 print:border print:border-slate-200"><span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-blue-700 text-xs font-bold text-white">{step}</span><h3 className="mt-3 font-bold text-slate-900">{title}</h3><p className="mt-1 text-sm leading-relaxed text-slate-600">{text}</p></div>)}</div>
+          </section>
+
+          <section id="top-50-issues" data-testid="full-guide-top-50" className="scroll-mt-28 rounded-2xl border border-blue-200 bg-white p-6 shadow-sm md:p-8 print:border-slate-300">
+            <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between"><div><p className="text-sm font-bold uppercase tracking-[0.14em] text-blue-700">Same order as the Veterans hub</p><h2 className="mt-1 text-3xl font-bold" style={{ fontFamily: "'Playfair Display', serif", color: NAVY }}>Top 50 issues facing Veterans today</h2><p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-700">This is the same numbered list shown on the main Veterans page. Select an issue to jump to the crisis-response category with the closest warning signs, immediate actions, and follow-up steps.</p></div><Link href="/veterans" className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-4 py-2.5 text-sm font-bold text-blue-800 hover:bg-blue-100 print:hidden">Back to Veterans hub <ArrowRight className="h-4 w-4" /></Link></div>
+            <div data-testid="full-guide-top-50-list" className="mt-6 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              {VETERANS_TOP_50.map(issue => <a key={issue.number} href={`#${issue.crisisCategory}`} className="group flex items-start gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700 transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:bg-blue-50"><span className="w-6 shrink-0 font-bold text-blue-800">{issue.number}.</span><span className="flex-1">{issue.label}</span><ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-slate-400 group-hover:text-blue-700" /></a>)}
+            </div>
           </section>
 
           <nav aria-label="Crisis guide categories" className="flex flex-wrap gap-2 print:hidden"><a href="#emergency-hotlines" className="rounded-full border border-red-200 bg-red-50 px-3 py-2 text-xs font-bold text-red-800 transition-colors hover:bg-red-100">Emergency hotlines &amp; text</a>{groups.map(group => <a key={group.id} href={`#${group.id}`} className="rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-blue-300 hover:text-blue-800">{group.title}</a>)}</nav>

@@ -1,5 +1,12 @@
 # AbilityHub TODO
 
+## Current request: Veterans Top 50 Hub-to-Guide Alignment
+- [x] Compare the Top 50 issue labels and order on the Veterans hub with the full Veterans crisis guide
+- [x] Make the Veterans hub Top 50 list match the full crisis guide exactly, including order and issue naming
+- [x] Link each Top 50 hub item to its matching full-guide scenario or category section
+- [x] Add a prominent full Veterans crisis guide destination on the main Veterans hub
+- [x] Add regression and responsive verification for hub-guide order, labels, and links — exact shared-order browser test passes; desktop and 390px hub layouts reviewed
+
 ## Current request: Organization Form Typing & Location Fields
 - [x] Inspect the organization submission form’s input state, focus behavior, and region-country fields
 - [x] Fix the form so users can type continuously in every text input without refocusing
