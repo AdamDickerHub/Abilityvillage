@@ -1534,3 +1534,13 @@
 - [x] Blog grid confirmed: all 11 articles already have cover images from previous sessions
 - [x] Submit sitemap to Google Search Console — intentionally skipped per user instruction; manual path remains search.google.com/search-console → Sitemaps → sitemap.xml
 - [x] Submit sitemap to Google Search Console — skipped per user request (manual step: search.google.com/search-console → Sitemaps → sitemap.xml)
+
+## Current request: Physical Mobile Hamburger Repair
+- [x] Trace why the mobile hamburger trigger is absent on the reported physical-phone layout
+- [x] Restore a persistent, accessible mobile-only navigation trigger that remains visible after load and scroll
+- [x] Verify phone-sized touch open/close behavior, accessible state changes, and no desktop-header regression
+
+## Current request: Mobile Listing Action Alignment
+- [x] Inspect the listing-panel Visit Website, Call Now, and Close action row at the reported phone layout
+- [x] Align all mobile listing actions to consistent equal dimensions, baseline, and spacing
+- [x] Verify the action row does not overlap the floating back-to-top control or mobile hamburger

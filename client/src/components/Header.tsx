@@ -342,6 +342,7 @@ export default function Header() {
                 )}
               </button>
             </div>
+
           </div>
         </div>
 
@@ -594,14 +595,21 @@ export default function Header() {
       </header>
 
       <button
-        className="fixed right-3 top-11 z-[80] flex h-12 w-12 items-center justify-center rounded-xl border border-teal-100 bg-teal-50 p-2 text-teal-800 shadow-lg transition-all duration-150 hover:bg-teal-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 lg:hidden [@media(hover:none)]:flex"
+        type="button"
+        className="fixed inline-flex h-12 w-12 touch-manipulation items-center justify-center rounded-xl border border-teal-100 bg-white text-teal-800 shadow-lg transition-colors duration-150 hover:bg-teal-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 lg:hidden"
+        style={{
+          top: "calc(env(safe-area-inset-top, 0px) + 2.5rem)",
+          right: "max(0.75rem, env(safe-area-inset-right, 0px))",
+          zIndex: 2147483647,
+          pointerEvents: "auto",
+        }}
         onClick={() => (mobileOpen ? closeMobileMenu() : openMobileMenu())}
         aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
         aria-expanded={mobileOpen}
         aria-controls="mobile-navigation"
         title={mobileOpen ? "Close menu" : "Open menu"}
       >
-        {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+        {mobileOpen ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
       </button>
 
       {/* Mobile menu */}
@@ -610,7 +618,7 @@ export default function Header() {
           id="mobile-navigation"
           role="dialog"
           aria-label="Mobile navigation"
-          className={`fixed inset-0 z-40 overflow-y-auto bg-white px-4 pb-8 pt-32 transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none lg:hidden [@media(hover:none)]:block ${mobilePanelVisible ? "translate-x-0 opacity-100" : "translate-x-full opacity-0"}`}
+          className={`fixed inset-0 z-[90] overflow-y-auto bg-white px-4 pb-8 pt-32 transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none lg:hidden [@media(hover:none)]:block ${mobilePanelVisible ? "translate-x-0 opacity-100" : "translate-x-full opacity-0"}`}
         >
           <nav className="space-y-2">
             {[
