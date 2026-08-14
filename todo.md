@@ -56,8 +56,8 @@
 - [x] Prove monitor runs leave public CMS content and outreach-monitor records unchanged as well as directory listings
 - [x] Verify rendered Find Support and Choose Providers Near You destinations for all 120 condition pages against the shared route contract
 - [x] Add rendered DOM verification that visible condition-page support links match the shared contract across the full catalog
-- [ ] Make the weekly built-in monitor run at exactly 3:00 AM America/New_York across daylight-saving changes without affecting the Blog Writer
-- [ ] Document and verify the final built-in monitor job type, paired cron configuration, next run, and unchanged Blog Writer automation
+- [x] Make the weekly built-in monitor run at exactly 3:00 AM America/New_York across daylight-saving changes without affecting the Blog Writer
+- [x] Document and verify the final built-in monitor job type, paired cron configuration, next run, and unchanged Blog Writer automation
 
 ## Current request: Homepage Map and Location Discovery
 - [x] Audit homepage map state/province selection routes and directory query limits for United States and Canada
