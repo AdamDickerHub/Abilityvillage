@@ -37,6 +37,7 @@ import HoneypotField from "@/components/forms/HoneypotField";
 import Footer from "@/components/Footer";
 import { trpc } from "@/lib/trpc";
 import SEO from "@/components/SEO";
+import { LOCATION_HIERARCHY } from "@/data/locationHierarchy";
 
 type Step = 1 | 2 | 3 | 4;
 
@@ -285,8 +286,24 @@ export default function ListYourPractice() {
     },
   });
 
-  const update = (field: keyof FormData, value: unknown) =>
-    setForm(prev => ({ ...prev, [field]: value }));
+  const update = useCallback((field: keyof FormData, value: unknown) => {
+    setForm(prev => {
+      if (prev[field] === value) return prev;
+      return { ...prev, [field]: value };
+    });
+  }, []);
+
+  const updateRegion = useCallback((country: FormData["country"]) => {
+    setForm(prev => ({ ...prev, country, state: "" }));
+    setErrors(prev => {
+      const { country: _country, state: _state, ...remaining } = prev;
+      return remaining;
+    });
+  }, []);
+
+  const locationHierarchy = form.country ? LOCATION_HIERARCHY[form.country] : undefined;
+  const locationLabel = locationHierarchy?.level2Label ?? "State / Province / Country";
+  const locationOptions = locationHierarchy?.level2 ?? [];
 
   const toggleArray = (field: "specialties" | "conditions", val: string) => {
     setForm(prev => {
@@ -310,6 +327,7 @@ export default function ListYourPractice() {
     }
     if (step === 3) {
       if (!form.country) e.country = "Country is required";
+      if (!form.state) e.state = `Please select a ${locationLabel.toLowerCase()}`;
       if (!form.city.trim()) e.city = "City is required";
       if (!form.bio.trim()) e.bio = "Description is required";
       if (form.specialties.length === 0) e.specialties = "Select at least one specialization";
@@ -764,29 +782,43 @@ export default function ListYourPractice() {
                     </h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1.5">Country *</label>
+                        <label htmlFor="listing-region" className="block text-sm font-medium text-gray-700 mb-1.5">Region *</label>
                         <select
+                          id="listing-region"
+                          name="region"
                           value={form.country}
-                          onChange={e => update("country", e.target.value)}
+                          onChange={e => updateRegion(e.target.value as FormData["country"])}
                           className="w-full rounded-xl border px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2"
                           style={{ borderColor: errors.country ? "oklch(0.55 0.20 25)" : "oklch(0.85 0.01 240)" }}
                         >
-                          <option value="">Select country...</option>
+                          <option value="">Select region...</option>
                           {COUNTRIES.map(c => <option key={c.value} value={c.value}>{c.label}</option>)}
                         </select>
+                        <p className="mt-1 text-xs text-gray-500">Choose the broad service region first. The next dropdown will show only valid locations for it.</p>
                         {errors.country && <p className="text-red-500 text-xs mt-1">{errors.country}</p>}
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1.5">State / Province / Region</label>
-                        <Input
+                        <label htmlFor="listing-location" className="block text-sm font-medium text-gray-700 mb-1.5">{locationLabel} *</label>
+                        <select
+                          id="listing-location"
+                          name="state"
                           value={form.state}
                           onChange={e => update("state", e.target.value)}
-                          placeholder="e.g. Ontario, California, England"
-                        />
+                          disabled={!form.country}
+                          className="w-full rounded-xl border px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-400"
+                          style={{ borderColor: errors.state ? "oklch(0.55 0.20 25)" : "oklch(0.85 0.01 240)" }}
+                        >
+                          <option value="">{form.country ? `Select ${locationLabel.toLowerCase()}...` : "Select a region first"}</option>
+                          {locationOptions.map(option => <option key={option.value} value={option.label}>{option.label}</option>)}
+                        </select>
+                        {errors.state && <p className="text-red-500 text-xs mt-1">{errors.state}</p>}
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1.5">City *</label>
+                        <label htmlFor="listing-city" className="block text-sm font-medium text-gray-700 mb-1.5">City *</label>
                         <Input
+                          id="listing-city"
+                          name="city"
+                          autoComplete="address-level2"
                           value={form.city}
                           onChange={e => update("city", e.target.value)}
                           placeholder="e.g. Toronto"
@@ -795,8 +827,11 @@ export default function ListYourPractice() {
                         {errors.city && <p className="text-red-500 text-xs mt-1">{errors.city}</p>}
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1.5">Postal / ZIP Code</label>
+                        <label htmlFor="listing-postal-code" className="block text-sm font-medium text-gray-700 mb-1.5">Postal / ZIP Code</label>
                         <Input
+                          id="listing-postal-code"
+                          name="postalCode"
+                          autoComplete="postal-code"
                           value={form.postalCode}
                           onChange={e => update("postalCode", e.target.value)}
                           placeholder="e.g. M5V 3A8"
@@ -804,8 +839,11 @@ export default function ListYourPractice() {
                       </div>
                     </div>
                     <div className="mt-4">
-                      <label className="block text-sm font-medium text-gray-700 mb-1.5">Street Address</label>
-                      <Input
+                        <label htmlFor="listing-address" className="block text-sm font-medium text-gray-700 mb-1.5">Street Address</label>
+                        <Input
+                          id="listing-address"
+                          name="address"
+                          autoComplete="street-address"
                         value={form.address}
                         onChange={e => update("address", e.target.value)}
                         placeholder="e.g. 123 Main Street, Suite 200"
@@ -901,7 +939,7 @@ export default function ListYourPractice() {
                         { label: "Type", value: form.listingType },
                         { label: "Practice Type", value: PRACTICE_TYPES.find(p => p.value === form.practiceType)?.label },
                         { label: "Email", value: form.email },
-                        { label: "Location", value: [form.city, COUNTRIES.find(c => c.value === form.country)?.label].filter(Boolean).join(", ") || "—" },
+                        { label: "Location", value: [form.city, form.state, COUNTRIES.find(c => c.value === form.country)?.label].filter(Boolean).join(", ") || "—" },
                         { label: "Specializations", value: `${form.specialties.length} selected` },
                         { label: "Conditions", value: `${form.conditions.length} selected` },
                       ].map(({ label, value }) => (

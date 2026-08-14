@@ -53,6 +53,7 @@ import { storagePut } from "./storage";
 import { invokeLLM } from "./_core/llm";
 import { isHoneypotTriggered } from "./_core/antiSpam";
 import { confirmationEmailShell, escapeEmailHtml, sendEmail } from "./_core/email";
+import { requireCmsScope } from "./cmsPermissions";
 
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
   if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN", message: "Admin only" });
@@ -63,6 +64,11 @@ const editorProcedure = protectedProcedure.use(({ ctx, next }) => {
   if (ctx.user.role !== "admin" && ctx.user.role !== "editor") {
     throw new TRPCError({ code: "FORBIDDEN", message: "Editor access required" });
   }
+  return next({ ctx });
+});
+
+const siteContentProcedure = protectedProcedure.use(async ({ ctx, next }) => {
+  await requireCmsScope(ctx.user, "site_content");
   return next({ ctx });
 });
 
@@ -255,7 +261,7 @@ export const appRouter = router({
         return db.select().from(siteContent).where(eq(siteContent.page, input.page));
       }),
 
-    getAll: editorProcedure.query(async () => {
+    getAll: siteContentProcedure.query(async () => {
       const { getDb } = await import("./db");
       const { siteContent } = await import("../drizzle/schema");
       const { asc } = await import("drizzle-orm");
@@ -264,7 +270,7 @@ export const appRouter = router({
       return db.select().from(siteContent).orderBy(asc(siteContent.page), asc(siteContent.label));
     }),
 
-    update: editorProcedure
+    update: siteContentProcedure
       .input(z.object({ contentKey: z.string().min(1).max(128), value: z.string().min(1).max(50_000) }))
       .mutation(async ({ input, ctx }) => {
         const { getDb } = await import("./db");
@@ -277,7 +283,7 @@ export const appRouter = router({
         return { success: true };
       }),
 
-    uploadImage: editorProcedure
+    uploadImage: siteContentProcedure
       .input(z.object({ filename: z.string().max(256), mimeType: z.string().max(64), base64Data: z.string().max(5_000_000) }))
       .mutation(async ({ input }) => {
         if (!input.mimeType.startsWith("image/")) throw new TRPCError({ code: "BAD_REQUEST", message: "Image files only" });

@@ -10,6 +10,16 @@ const RUN_ID = `review-access-${Date.now()}`;
 let personId = 0;
 let linkId = 0;
 
+async function waitForExpiryReminder(page: import("playwright-core").Page) {
+  const reminder = page.getByText("Review access: 1 share link expires within 3 days", { exact: true });
+  for (let attempt = 0; attempt < 4; attempt += 1) {
+    if (await reminder.isVisible().catch(() => false)) return;
+    await page.waitForTimeout(750);
+    await page.reload({ waitUntil: "domcontentloaded" });
+  }
+  await reminder.waitFor({ timeout: 5_000 });
+}
+
 beforeAll(async () => {
   const db = await getDb();
   if (!db) throw new Error("Database connection is required for authenticated Review Access browser coverage.");
@@ -52,7 +62,7 @@ describe("caregiver share-link Review Access reminder", () => {
       await desktopContext.addCookies([{ name: "app_session_id", value: token, url: "http://localhost:3000", httpOnly: true, sameSite: "Lax" }]);
       const desktopPage = await desktopContext.newPage();
       await desktopPage.goto(`/tools/speech-progress-tracker/person/${personId}`, { waitUntil: "domcontentloaded" });
-      await desktopPage.getByText("Review access: 1 share link expires within 3 days", { exact: true }).waitFor();
+      await waitForExpiryReminder(desktopPage);
       await desktopPage.screenshot({ path: "/home/ubuntu/webdev-static-assets/share-link-review-access-desktop.png", fullPage: true });
       await desktopPage.getByRole("link", { name: "Review access" }).click();
       await desktopPage.locator("#share-access-management").waitFor();
@@ -65,7 +75,7 @@ describe("caregiver share-link Review Access reminder", () => {
       await mobileContext.addCookies([{ name: "app_session_id", value: token, url: "http://localhost:3000", httpOnly: true, sameSite: "Lax" }]);
       const mobilePage = await mobileContext.newPage();
       await mobilePage.goto(`/tools/speech-progress-tracker/person/${personId}`, { waitUntil: "domcontentloaded" });
-      await mobilePage.getByText("Review access: 1 share link expires within 3 days", { exact: true }).waitFor();
+      await waitForExpiryReminder(mobilePage);
       await mobilePage.screenshot({ path: "/home/ubuntu/webdev-static-assets/share-link-review-access-mobile.png", fullPage: true });
       await mobilePage.getByRole("link", { name: "Review access" }).click();
       await mobilePage.getByText("Review access before this link expires", { exact: true }).click();

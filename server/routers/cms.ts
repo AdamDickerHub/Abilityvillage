@@ -3,6 +3,7 @@ import { and, asc, desc, eq, isNull, lte, or, sql } from "drizzle-orm";
 import { z } from "zod";
 import {
   cmsAffiliateLinks,
+  cmsEditorPermissions,
   cmsMedia,
   cmsNavigationItems,
   cmsPages,
@@ -21,6 +22,7 @@ import { ENV } from "../_core/env";
 import { invokeLLM } from "../_core/llm";
 import { storagePut } from "../storage";
 import { protectedProcedure, publicProcedure, router } from "../_core/trpc";
+import { CMS_EDITOR_SCOPES, getCmsEditorScopeState, requireCmsScope, type CmsEditorScope } from "../cmsPermissions";
 
 const cmsPageStatus = z.enum(["draft", "review", "published", "scheduled", "archived", "deleted"]);
 const sectionType = z.enum(["hero", "text", "rich_text", "image", "image_text", "video", "cta", "cards", "features", "comparison", "faq", "statistics", "logo_grid", "team", "blog_feed", "resources", "form", "newsletter", "contact", "embed"]);
@@ -57,6 +59,14 @@ const cmsAdminProcedure = protectedProcedure.use(({ ctx, next }) => {
   requireCmsAdmin(ctx.user);
   return next({ ctx });
 });
+const cmsScopeProcedure = (scope: CmsEditorScope) => protectedProcedure.use(async ({ ctx, next }) => {
+  await requireCmsScope(ctx.user, scope);
+  return next({ ctx });
+});
+const cmsPagesProcedure = cmsScopeProcedure("pages");
+const cmsMediaProcedure = cmsScopeProcedure("media");
+const cmsAffiliateProcedure = cmsScopeProcedure("affiliates");
+const cmsAiProcedure = cmsScopeProcedure("ai_drafts");
 
 async function revision(entityType: string, entityId: string | number, action: "created" | "updated" | "published" | "unpublished" | "scheduled" | "deleted" | "restored", snapshot: unknown, userId: number) {
   const db = await getDb();
@@ -165,8 +175,42 @@ export const cmsRouter = router({
     }),
   }),
 
+  permissions: router({
+    mine: cmsAuthorProcedure.query(async ({ ctx }) => getCmsEditorScopeState(ctx.user)),
+    list: cmsAdminProcedure.query(async () => {
+      const db = await getDb();
+      if (!db) return [];
+      const [people, assignments] = await Promise.all([
+        db.select({ id: users.id, name: users.name, email: users.email, role: users.role }).from(users).where(sql`${users.role} IN ('author', 'editor')`).orderBy(asc(users.name)),
+        db.select().from(cmsEditorPermissions),
+      ]);
+      const assignmentsByUser = new Map(assignments.map(item => [item.userId, item]));
+      return people.map(person => {
+        const assignment = assignmentsByUser.get(person.id);
+        return {
+          ...person,
+          scopes: assignment ? (() => { try { const value = JSON.parse(assignment.scopes); return Array.isArray(value) ? value.filter((scope): scope is CmsEditorScope => typeof scope === "string" && (CMS_EDITOR_SCOPES as readonly string[]).includes(scope)) : []; } catch { return []; } })() : (person.role === "editor" ? [...CMS_EDITOR_SCOPES] : ["pages", "media"]),
+          hasCustomPermissions: Boolean(assignment),
+          updatedAt: assignment?.updatedAt ?? null,
+        };
+      });
+    }),
+    save: cmsAdminProcedure.input(z.object({ userId: z.number(), scopes: z.array(z.enum(CMS_EDITOR_SCOPES)).max(CMS_EDITOR_SCOPES.length) })).mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+      const [person] = await db.select({ id: users.id, role: users.role }).from(users).where(eq(users.id, input.userId)).limit(1);
+      if (!person || (person.role !== "editor" && person.role !== "author")) throw new TRPCError({ code: "BAD_REQUEST", message: "Choose an existing author or editor account" });
+      const values = { scopes: JSON.stringify(Array.from(new Set(input.scopes))), updatedByUserId: ctx.user.id };
+      const [existing] = await db.select({ id: cmsEditorPermissions.id }).from(cmsEditorPermissions).where(eq(cmsEditorPermissions.userId, input.userId)).limit(1);
+      if (existing) await db.update(cmsEditorPermissions).set(values).where(eq(cmsEditorPermissions.id, existing.id));
+      else await db.insert(cmsEditorPermissions).values({ userId: input.userId, ...values });
+      await revision("editor_permissions", input.userId, "updated", { userId: input.userId, scopes: input.scopes }, ctx.user.id);
+      return { success: true };
+    }),
+  }),
+
   pages: router({
-    list: cmsAuthorProcedure.input(z.object({ query: z.string().max(128).optional(), includeDeleted: z.boolean().default(false) }).optional()).query(async ({ ctx, input }) => {
+    list: cmsPagesProcedure.input(z.object({ query: z.string().max(128).optional(), includeDeleted: z.boolean().default(false) }).optional()).query(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) return [];
       const conditions = [] as any[];
@@ -176,7 +220,7 @@ export const cmsRouter = router({
       const query = input?.query?.trim().toLowerCase();
       return query ? rows.filter(row => row.title.toLowerCase().includes(query) || row.slug.includes(query)) : rows;
     }),
-    get: cmsAuthorProcedure.input(z.object({ id: z.number() })).query(async ({ ctx, input }) => {
+    get: cmsPagesProcedure.input(z.object({ id: z.number() })).query(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) return null;
       const page = await db.select().from(cmsPages).where(eq(cmsPages.id, input.id)).limit(1);
@@ -184,7 +228,7 @@ export const cmsRouter = router({
       if (record && ctx.user.role === "author" && record.authorUserId !== ctx.user.id) throw new TRPCError({ code: "FORBIDDEN" });
       return record;
     }),
-    save: cmsAuthorProcedure.input(pageInput).mutation(async ({ ctx, input }) => {
+    save: cmsPagesProcedure.input(pageInput).mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
       const requestedStatus = input.status;
@@ -206,7 +250,7 @@ export const cmsRouter = router({
       await revision("page", id, "created", values, ctx.user.id);
       return { id, created: true };
     }),
-    duplicate: cmsEditorProcedure.input(z.object({ id: z.number() })).mutation(async ({ ctx, input }) => {
+    duplicate: cmsPagesProcedure.input(z.object({ id: z.number() })).mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
       const original = await db.select().from(cmsPages).where(eq(cmsPages.id, input.id)).limit(1);
@@ -220,14 +264,14 @@ export const cmsRouter = router({
       await revision("page", newId, "created", { duplicatedFrom: input.id }, ctx.user.id);
       return { id: newId };
     }),
-    softDelete: cmsEditorProcedure.input(z.object({ id: z.number() })).mutation(async ({ ctx, input }) => {
+    softDelete: cmsPagesProcedure.input(z.object({ id: z.number() })).mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
       await db.update(cmsPages).set({ status: "deleted", deletedAt: new Date() }).where(eq(cmsPages.id, input.id));
       await revision("page", input.id, "deleted", { deletedAt: new Date() }, ctx.user.id);
       return { success: true };
     }),
-    restore: cmsEditorProcedure.input(z.object({ id: z.number() })).mutation(async ({ ctx, input }) => {
+    restore: cmsPagesProcedure.input(z.object({ id: z.number() })).mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
       await db.update(cmsPages).set({ status: "draft", deletedAt: null }).where(eq(cmsPages.id, input.id));
@@ -237,12 +281,12 @@ export const cmsRouter = router({
   }),
 
   sections: router({
-    list: cmsAuthorProcedure.input(z.object({ pageId: z.number() })).query(async ({ input }) => {
+    list: cmsPagesProcedure.input(z.object({ pageId: z.number() })).query(async ({ input }) => {
       const db = await getDb();
       if (!db) return [];
       return db.select().from(cmsPageSections).where(eq(cmsPageSections.pageId, input.pageId)).orderBy(asc(cmsPageSections.sortOrder));
     }),
-    replace: cmsEditorProcedure.input(z.object({ pageId: z.number(), sections: z.array(z.object({ id: z.number().optional(), sectionType, visible: z.boolean().default(true), data: z.string().max(100_000) })).max(60) })).mutation(async ({ ctx, input }) => {
+    replace: cmsPagesProcedure.input(z.object({ pageId: z.number(), sections: z.array(z.object({ id: z.number().optional(), sectionType, visible: z.boolean().default(true), data: z.string().max(100_000) })).max(60) })).mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
       const sections = input.sections.map((section, sortOrder) => ({ pageId: input.pageId, sectionType: section.sectionType, visible: section.visible, sortOrder, data: validateSectionData(section.data) }));
@@ -254,7 +298,7 @@ export const cmsRouter = router({
   }),
 
   media: router({
-    list: cmsAuthorProcedure.input(z.object({ query: z.string().max(128).optional(), folder: z.string().max(128).optional() }).optional()).query(async ({ input }) => {
+    list: cmsMediaProcedure.input(z.object({ query: z.string().max(128).optional(), folder: z.string().max(128).optional() }).optional()).query(async ({ input }) => {
       const db = await getDb();
       if (!db) return [];
       const conditions = [isNull(cmsMedia.deletedAt)];
@@ -263,7 +307,7 @@ export const cmsRouter = router({
       const query = input?.query?.trim().toLowerCase();
       return query ? rows.filter(row => `${row.filename} ${row.altText ?? ""} ${row.caption ?? ""}`.toLowerCase().includes(query)) : rows;
     }),
-    upload: cmsAuthorProcedure.input(z.object({ filename: z.string().min(1).max(256), mimeType: z.enum(["image/jpeg", "image/png", "image/webp", "image/gif"]), base64Data: z.string().min(20).max(5_000_000), folder: z.string().max(128).default("general"), altText: z.string().max(512).optional(), caption: z.string().max(2000).optional() })).mutation(async ({ ctx, input }) => {
+    upload: cmsMediaProcedure.input(z.object({ filename: z.string().min(1).max(256), mimeType: z.enum(["image/jpeg", "image/png", "image/webp", "image/gif"]), base64Data: z.string().min(20).max(5_000_000), folder: z.string().max(128).default("general"), altText: z.string().max(512).optional(), caption: z.string().max(2000).optional() })).mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
       const bytes = Buffer.from(input.base64Data, "base64");
@@ -275,7 +319,7 @@ export const cmsRouter = router({
       await revision("media", id, "created", { filename: input.filename, url }, ctx.user.id);
       return { id, key, url };
     }),
-    update: cmsEditorProcedure.input(z.object({ id: z.number(), folder: z.string().max(128).optional(), altText: z.string().max(512).nullable().optional(), caption: z.string().max(2000).nullable().optional(), description: z.string().max(5000).nullable().optional() })).mutation(async ({ ctx, input }) => {
+    update: cmsMediaProcedure.input(z.object({ id: z.number(), folder: z.string().max(128).optional(), altText: z.string().max(512).nullable().optional(), caption: z.string().max(2000).nullable().optional(), description: z.string().max(5000).nullable().optional() })).mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
       const { id, ...update } = input;
@@ -283,7 +327,7 @@ export const cmsRouter = router({
       await revision("media", id, "updated", update, ctx.user.id);
       return { success: true };
     }),
-    remove: cmsEditorProcedure.input(z.object({ id: z.number() })).mutation(async ({ ctx, input }) => {
+    remove: cmsMediaProcedure.input(z.object({ id: z.number() })).mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
       await db.update(cmsMedia).set({ deletedAt: new Date() }).where(eq(cmsMedia.id, input.id));
@@ -381,12 +425,12 @@ export const cmsRouter = router({
   }),
 
   affiliates: router({
-    list: cmsEditorProcedure.query(async () => {
+    list: cmsAffiliateProcedure.query(async () => {
       const db = await getDb();
       if (!db) return [];
       return db.select().from(cmsAffiliateLinks).orderBy(asc(cmsAffiliateLinks.name));
     }),
-    save: cmsEditorProcedure.input(z.object({ id: z.number().optional(), name: z.string().min(1).max(256), destinationUrl: z.string().url().max(1024), affiliateUrl: z.string().url().max(1024), network: z.string().max(128).nullable().optional(), campaign: z.string().max(128).nullable().optional(), active: z.boolean().default(true), notes: z.string().max(5000).nullable().optional() })).mutation(async ({ ctx, input }) => {
+    save: cmsAffiliateProcedure.input(z.object({ id: z.number().optional(), name: z.string().min(1).max(256), destinationUrl: z.string().url().max(1024), affiliateUrl: z.string().url().max(1024), network: z.string().max(128).nullable().optional(), campaign: z.string().max(128).nullable().optional(), active: z.boolean().default(true), notes: z.string().max(5000).nullable().optional() })).mutation(async ({ ctx, input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
       if (input.id) {
@@ -447,7 +491,7 @@ export const cmsRouter = router({
     return db.select({ id: users.id, name: users.name, email: users.email, role: users.role }).from(users).where(sql`${users.role} IN ('author', 'editor', 'admin')`).orderBy(asc(users.name));
   }),
 
-  aiDraft: cmsEditorProcedure.input(z.object({ task: z.enum(["improve", "rewrite", "faq", "seo", "schema", "related"]) , content: z.string().min(10).max(40_000), context: z.string().max(2_000).optional() })).mutation(async ({ input }) => {
+  aiDraft: cmsAiProcedure.input(z.object({ task: z.enum(["improve", "rewrite", "faq", "seo", "schema", "related"]) , content: z.string().min(10).max(40_000), context: z.string().max(2_000).optional() })).mutation(async ({ input }) => {
     const instructions: Record<string, string> = {
       improve: "Improve clarity, accessibility, and structure while retaining factual meaning.",
       rewrite: "Rewrite in plain, compassionate language for families and caregivers.",

@@ -2,7 +2,7 @@ import { Link } from "wouter";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { GraduationCap, BookOpen, School, Users, Globe, ArrowRight, Baby, Cpu, Scale, DollarSign, ClipboardList, Home } from "lucide-react";
-import { Star, FileText, CheckSquare, Brain, Wrench } from "lucide-react";
+import { Star, FileText, CheckSquare, Brain, Wrench, Stethoscope } from "lucide-react";
 import SEO from "@/components/SEO";
 import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
 
@@ -19,6 +19,7 @@ const SUB_PAGES = [
   { icon: Home, title: "Homeschooling", desc: "Homeschooling children with disabilities — legal rights, curriculum options, therapy integration, and support networks.", href: "/education/homeschooling", badge: "Home Learning", color: "oklch(0.55 0.15 10)" },
   { icon: Globe, title: "International Education Rights", desc: "Education rights for children with disabilities in the UK, Canada, Australia, Israel, and worldwide.", href: "/education/international", badge: "Global", color: "oklch(0.48 0.12 145)" },
   { icon: Star, title: "School Options Parent Guide", desc: "A Supportive Minds™ guide to 19 school types, ABA therapy questions, red flags, and a step-by-step decision process for finding the right learning environment for your child.", href: "/education/school-options-guide", badge: "Supportive Minds™", color: "oklch(0.55 0.16 80)" },
+  { icon: Stethoscope, title: "Medical vs. Educational Disability", desc: "A parent-friendly guide to diagnosis, IEP eligibility, Section 504, and choosing school supports based on your child’s needs.", href: "/guides/medical-vs-educational-disability", badge: "Right-Fit Guide", color: "oklch(0.48 0.12 192)" },
   { icon: Star, title: "Questions to Ask a School", desc: "Interactive checklist to compare up to 3 schools — IEP experience, inclusion model, related services, behavior support, staff training, and funding. Answers auto-saved.", href: "/education/school-questions-checklist", badge: "Free Checklist", color: "oklch(0.48 0.12 192)" },
 ];
 
@@ -68,6 +69,9 @@ export default function EducationHub() {
                 </Link>
                 <Link href="/education/504" className="inline-flex items-center gap-2 bg-white/20 text-white px-5 py-3 rounded-xl font-semibold text-sm hover:bg-white/30 transition-colors border border-white/30">
                   <School className="h-4 w-4" /> 504 Plans
+                </Link>
+                <Link href="/guides/medical-vs-educational-disability" className="inline-flex items-center gap-2 bg-white/20 text-white px-5 py-3 rounded-xl font-semibold text-sm hover:bg-white/30 transition-colors border border-white/30">
+                  <Stethoscope className="h-4 w-4" /> Diagnosis vs. School Support
                 </Link>
               </div>
               <div className="flex flex-wrap gap-3 mt-3">
@@ -137,6 +141,7 @@ export default function EducationHub() {
                 { label: "Rate My IEP (AI)", href: "/iep-analyzer", desc: "AI analysis of your IEP document" },
                 { label: "Transition Timeline", href: "/transition-timeline", desc: "Age-by-age planning from birth to adulthood" },
                 { label: "School Options Guide", href: "/education/school-options-guide", desc: "19 school types compared side-by-side" },
+                { label: "Medical vs. Educational Disability", href: "/guides/medical-vs-educational-disability", desc: "Diagnosis, IEP, and 504 explained" },
               ].map(({ label, href, desc }) => (
                 <Link key={href} href={href} className="group flex gap-3 p-3 rounded-xl border border-gray-100 bg-white hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
                   <GraduationCap className="h-4 w-4 shrink-0 mt-0.5" style={{ color: HUB_COLOR }} />

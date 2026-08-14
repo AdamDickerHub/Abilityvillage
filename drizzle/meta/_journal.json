@@ -148,6 +148,13 @@
       "when": 1786545715819,
       "tag": "0020_easy_trauma",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "5",
+      "when": 1786723338828,
+      "tag": "0021_tranquil_firelord",
+      "breakpoints": true
     }
   ]
 }

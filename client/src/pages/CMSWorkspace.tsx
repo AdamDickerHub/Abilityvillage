@@ -27,8 +27,16 @@ import SEO from "@/components/SEO";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
 
-type Tab = "dashboard" | "pages" | "content" | "media" | "navigation" | "seo" | "affiliates" | "forms" | "events" | "workflow" | "ai";
+type Tab = "dashboard" | "pages" | "content" | "media" | "navigation" | "seo" | "affiliates" | "forms" | "events" | "workflow" | "ai" | "access";
 type PageStatus = "draft" | "review" | "published" | "scheduled" | "archived" | "deleted";
+
+const editorScopeOptions = [
+  { id: "pages", label: "Pages & sections", detail: "Create, edit, schedule, and manage CMS pages." },
+  { id: "site_content", label: "Live site content", detail: "Edit approved text and image content blocks." },
+  { id: "media", label: "Media library", detail: "Upload and organize approved images with alt text." },
+  { id: "affiliates", label: "Affiliate links", detail: "Manage approved affiliate destinations and campaigns." },
+  { id: "ai_drafts", label: "AI drafts", detail: "Create private content drafts for review before publishing." },
+] as const;
 
 const statusStyles: Record<PageStatus, string> = {
   draft: "bg-slate-100 text-slate-700",
@@ -132,6 +140,9 @@ export default function CMSWorkspace() {
   const affiliates = trpc.cms.affiliates.list.useQuery(undefined, { enabled: isAuthenticated && canEditor });
   const leads = trpc.cms.leads.useQuery(undefined, { enabled: isAuthenticated && canAdmin });
   const formOverview = trpc.cms.forms.overview.useQuery(undefined, { enabled: isAuthenticated && canAdmin });
+  const myPermissions = trpc.cms.permissions.mine.useQuery(undefined, { enabled: isAuthenticated && canAuthor });
+  const editorPermissions = trpc.cms.permissions.list.useQuery(undefined, { enabled: isAuthenticated && canAdmin });
+  const hasScope = (scope: (typeof editorScopeOptions)[number]["id"]) => canAdmin || Boolean(myPermissions.data?.scopes.includes(scope));
 
   const success = (text: string) => { setError(null); setNotice(text); window.setTimeout(() => setNotice(current => current === text ? null : current), 3200); };
   const failure = (text: string) => { setNotice(null); setError(text); };
@@ -152,6 +163,7 @@ export default function CMSWorkspace() {
   const practiceReview = trpc.cms.forms.reviewPractice.useMutation({ onSuccess: () => { success("Practice submission updated and recorded in the CMS workflow."); void formOverview.refetch(); void leads.refetch(); }, onError: result => failure(result.message) });
   const aiDraft = trpc.cms.aiDraft.useMutation({ onSuccess: result => { setAiOutput(result.draft); success("Review draft ready. It has not been published."); }, onError: result => failure(result.message) });
   const seriesCreate = trpc.cms.eventSeries.createOnline.useMutation({ onSuccess: result => { setSeriesTitle(""); setSeriesDescription(""); setSeriesFirstDate(""); setSeriesRegistrationUrl(""); success(`${result.count} online event occurrences created as one reusable series.`); }, onError: result => failure(result.message) });
+  const editorPermissionSave = trpc.cms.permissions.save.useMutation({ onSuccess: () => { success("Editor access saved."); void editorPermissions.refetch(); }, onError: result => failure(result.message) });
 
   const selectPage = (page: any) => {
     setPageId(page.id);
@@ -193,20 +205,21 @@ export default function CMSWorkspace() {
   if (loading) return <div className="flex min-h-screen items-center justify-center"><Loader2 className="h-8 w-8 animate-spin text-teal-700" /></div>;
   if (!isAuthenticated || !canAuthor) return <div className="min-h-screen bg-slate-50"><Header /><main className="mx-auto flex min-h-[70vh] max-w-xl flex-col items-center justify-center px-5 pt-28 text-center"><ShieldCheck className="mb-4 h-12 w-12 text-teal-700" /><h1 className="font-serif text-3xl font-bold text-slate-900">CMS access required</h1><p className="mt-3 text-slate-600">This workspace is available to approved authors, editors, and administrators.</p><Link href="/" className="mt-6 font-semibold text-teal-700">Return to Ability Village</Link></main></div>;
 
-  const allTabs: { id: Tab; label: string; icon: React.ElementType; editor?: boolean; admin?: boolean }[] = [
+  const allTabs: { id: Tab; label: string; icon: React.ElementType; scope?: (typeof editorScopeOptions)[number]["id"]; editor?: boolean; admin?: boolean }[] = [
     { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
-    { id: "pages", label: "Pages", icon: FileText },
-    { id: "content", label: "Site Content", icon: Pencil, editor: true },
-    { id: "media", label: "Media", icon: FileImage },
+    { id: "pages", label: "Pages", icon: FileText, scope: "pages" },
+    { id: "content", label: "Site Content", icon: Pencil, scope: "site_content" },
+    { id: "media", label: "Media", icon: FileImage, scope: "media" },
     { id: "navigation", label: "Navigation", icon: Menu, admin: true },
     { id: "seo", label: "SEO & Redirects", icon: Link2, admin: true },
-    { id: "affiliates", label: "Affiliate Links", icon: Link2, editor: true },
+    { id: "affiliates", label: "Affiliate Links", icon: Link2, scope: "affiliates" },
     { id: "forms", label: "Forms & Leads", icon: Users, admin: true },
     { id: "events", label: "Event Series", icon: Menu, admin: true },
+    { id: "access", label: "Editor Access", icon: ShieldCheck, admin: true },
     { id: "workflow", label: "Workflow", icon: Users },
-    { id: "ai", label: "AI Drafts", icon: Sparkles, editor: true },
+    { id: "ai", label: "AI Drafts", icon: Sparkles, scope: "ai_drafts" },
   ];
-  const tabs = allTabs.filter(item => (!item.editor || canEditor) && (!item.admin || canAdmin));
+  const tabs = allTabs.filter(item => (!item.editor || canEditor) && (!item.scope || hasScope(item.scope)) && (!item.admin || canAdmin));
 
   return <div className="min-h-screen bg-slate-50">
     <SEO title="Ability Village CMS" description="Secure Ability Village content management workspace." url="/editors" noindex />
@@ -235,15 +248,16 @@ export default function CMSWorkspace() {
               </div>
             </div>
           </div>}
-          {tab === "content" && canEditor && <ContentBlocks blocks={content.data ?? []} drafts={contentDrafts} setDrafts={setContentDrafts} save={(key: string, value: string) => contentSave.mutate({ contentKey: key, value })} pending={contentSave.isPending} />}
-          {tab === "media" && <MediaBlocks rows={media.data ?? []} alt={mediaAlt} folder={mediaFolder} setAlt={setMediaAlt} setFolder={setMediaFolder} onFile={onMediaFile} uploading={mediaUpload.isPending} archive={(id: number) => mediaArchive.mutate({ id })} />}
+          {tab === "content" && hasScope("site_content") && <ContentBlocks blocks={content.data ?? []} drafts={contentDrafts} setDrafts={setContentDrafts} save={(key: string, value: string) => contentSave.mutate({ contentKey: key, value })} pending={contentSave.isPending} />}
+          {tab === "media" && hasScope("media") && <MediaBlocks rows={media.data ?? []} alt={mediaAlt} folder={mediaFolder} setAlt={setMediaAlt} setFolder={setMediaFolder} onFile={onMediaFile} uploading={mediaUpload.isPending} archive={(id: number) => mediaArchive.mutate({ id })} />}
           {tab === "navigation" && canAdmin && <NavigationBlocks rows={navigation.data ?? []} label={navLabel} href={navHref} menu={menu} setLabel={setNavLabel} setHref={setNavHref} setMenu={setMenu} save={() => navigationSave.mutate({ menu, label: navLabel, href: navHref, sortOrder: 0, external: false })} remove={(id: number) => navigationRemove.mutate({ id })} />}
           {tab === "seo" && canAdmin && <SeoBlocks settings={settings.data ?? []} redirects={redirects.data ?? []} settingKey={settingKey} settingGroup={settingGroup} settingLabel={settingLabel} settingValue={settingValue} redirectFrom={redirectFrom} redirectTo={redirectTo} setSettingKey={setSettingKey} setSettingGroup={setSettingGroup} setSettingLabel={setSettingLabel} setSettingValue={setSettingValue} setRedirectFrom={setRedirectFrom} setRedirectTo={setRedirectTo} saveSetting={() => settingSave.mutate({ settingKey, settingGroup, label: settingLabel, value: settingValue })} saveRedirect={() => redirectSave.mutate({ sourcePath: redirectFrom, destinationPath: redirectTo, statusCode: "301" })} removeRedirect={(id: number) => redirectRemove.mutate({ id })} />}
-          {tab === "affiliates" && canEditor && <AffiliateBlocks rows={affiliates.data ?? []} name={affiliateName} destination={affiliateDestination} affiliateUrl={affiliateUrl} network={affiliateNetwork} setName={setAffiliateName} setDestination={setAffiliateDestination} setAffiliateUrl={setAffiliateUrl} setNetwork={setAffiliateNetwork} save={() => affiliateSave.mutate({ name: affiliateName, destinationUrl: affiliateDestination, affiliateUrl, network: affiliateNetwork, campaign: null })} />}
+          {tab === "affiliates" && hasScope("affiliates") && <AffiliateBlocks rows={affiliates.data ?? []} name={affiliateName} destination={affiliateDestination} affiliateUrl={affiliateUrl} network={affiliateNetwork} setName={setAffiliateName} setDestination={setAffiliateDestination} setAffiliateUrl={setAffiliateUrl} setNetwork={setAffiliateNetwork} save={() => affiliateSave.mutate({ name: affiliateName, destinationUrl: affiliateDestination, affiliateUrl, network: affiliateNetwork, campaign: null })} />}
           {tab === "forms" && canAdmin && <FormsLeadsBlocks data={formOverview.data} review={(id: number, status: "approved" | "rejected") => practiceReview.mutate({ id, status })} pending={practiceReview.isPending} />}
           {tab === "events" && canAdmin && <EventSeriesBlocks title={seriesTitle} description={seriesDescription} organizer={seriesOrganizer} firstDate={seriesFirstDate} time={seriesTime} count={seriesCount} interval={seriesInterval} registrationUrl={seriesRegistrationUrl} setTitle={setSeriesTitle} setDescription={setSeriesDescription} setOrganizer={setSeriesOrganizer} setFirstDate={setSeriesFirstDate} setTime={setSeriesTime} setCount={setSeriesCount} setInterval={setSeriesInterval} setRegistrationUrl={setSeriesRegistrationUrl} create={() => seriesCreate.mutate({ title: seriesTitle, description: seriesDescription, organizer: seriesOrganizer || undefined, firstDate: seriesFirstDate, timeDisplay: seriesTime, occurrenceCount: Number(seriesCount), intervalWeeks: Number(seriesInterval), registrationUrl: seriesRegistrationUrl, tags: [], conditions: [], featured: false })} pending={seriesCreate.isPending} />}
+          {tab === "access" && canAdmin && <EditorAccessBlocks people={editorPermissions.data ?? []} save={(userId: number, scopes: string[]) => editorPermissionSave.mutate({ userId, scopes: scopes as (typeof editorScopeOptions)[number]["id"][] })} saving={editorPermissionSave.isPending} />}
           {tab === "workflow" && <WorkflowBlocks canAdmin={canAdmin} leads={leads.data} />}
-          {tab === "ai" && canEditor && <AiBlocks task={aiTask} source={aiSource} output={aiOutput} setTask={setAiTask} setSource={setAiSource} run={() => aiDraft.mutate({ task: aiTask, content: aiSource, context: "Ability Village disability and special needs support website" })} pending={aiDraft.isPending} />}
+          {tab === "ai" && hasScope("ai_drafts") && <AiBlocks task={aiTask} source={aiSource} output={aiOutput} setTask={setAiTask} setSource={setAiSource} run={() => aiDraft.mutate({ task: aiTask, content: aiSource, context: "Ability Village disability and special needs support website" })} pending={aiDraft.isPending} />}
         </section>
       </div>
     </main>
@@ -254,6 +268,17 @@ export default function CMSWorkspace() {
 function Dashboard({ data, loading, canAdmin, leads }: { data: any; loading: boolean; canAdmin: boolean; leads: any }) {
   const stats = [{ label: "Managed pages", value: data?.pages ?? 0, icon: FileText }, { label: "Drafts", value: data?.drafts ?? 0, icon: Pencil }, { label: "Media assets", value: data?.media ?? 0, icon: FileImage }, { label: "Redirects", value: data?.redirects ?? 0, icon: Link2 }, ...(canAdmin ? [{ label: "Pending approvals", value: data?.pendingApprovals ?? 0, icon: ShieldCheck }] : [])];
   return <div className="space-y-6"><div><h2 className="font-serif text-2xl font-bold text-slate-900">CMS dashboard</h2><p className="mt-1 text-sm text-slate-600">Publishing, media, SEO, workflow, and controlled site configuration.</p></div><div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{stats.map(stat => { const Icon = stat.icon; return <Card key={stat.label}><div className="flex items-center justify-between"><div><p className="text-sm text-slate-500">{stat.label}</p><p className="mt-2 text-3xl font-bold text-slate-900">{loading ? "—" : stat.value}</p></div><span className="rounded-xl bg-teal-50 p-3 text-teal-700"><Icon className="h-5 w-5" /></span></div></Card>; })}</div><div className="grid gap-5 lg:grid-cols-2"><Card><h3 className="font-semibold text-slate-900">Publishing lifecycle</h3><p className="mt-2 text-sm leading-relaxed text-slate-600">Authors prepare drafts and request review. Editors manage approved text and images. Administrators control global settings, redirects, navigation, users, and approval queues.</p></Card><Card><h3 className="font-semibold text-slate-900">Forms, leads & analytics</h3><p className="mt-3 text-sm text-slate-600">Subscribers: {canAdmin ? leads?.newsletter ?? 0 : "administrator access required"}</p><Link href="/admin" className="mt-4 inline-flex items-center text-sm font-semibold text-teal-700">Open moderation & analytics <ChevronRight className="h-4 w-4" /></Link></Card></div></div>;
+}
+
+function EditorAccessBlocks({ people, save, saving }: { people: any[]; save: (userId: number, scopes: string[]) => void; saving: boolean }) {
+  return <div className="space-y-6"><div><h2 className="font-serif text-2xl font-bold text-slate-900">Editor access</h2><p className="mt-1 max-w-3xl text-sm leading-relaxed text-slate-600">Assign the exact CMS areas each author or editor can use. Administrators always retain full access. Saving an empty set safely removes a non-administrator’s CMS workspace permissions.</p></div><Card><div className="grid gap-3 md:grid-cols-5">{editorScopeOptions.map(scope => <div key={scope.id} className="rounded-xl bg-slate-50 p-3"><p className="text-sm font-semibold text-slate-900">{scope.label}</p><p className="mt-1 text-xs leading-relaxed text-slate-500">{scope.detail}</p></div>)}</div></Card><div className="space-y-4">{people.map(person => <EditorAccessRow key={person.id} person={person} save={save} saving={saving} />)}{people.length === 0 && <Card><p className="text-sm text-slate-500">No author or editor accounts are available yet.</p></Card>}</div></div>;
+}
+
+function EditorAccessRow({ person, save, saving }: { person: any; save: (userId: number, scopes: string[]) => void; saving: boolean }) {
+  const [scopes, setScopes] = useState<string[]>(person.scopes ?? []);
+  const changed = JSON.stringify([...scopes].sort()) !== JSON.stringify([...(person.scopes ?? [])].sort());
+  const toggle = (scope: string) => setScopes(current => current.includes(scope) ? current.filter(value => value !== scope) : [...current, scope]);
+  return <Card><div className="flex flex-wrap items-start justify-between gap-4"><div><h3 className="font-semibold text-slate-900">{person.name || person.email || `User ${person.id}`}</h3><p className="mt-1 text-sm text-slate-500">{person.email || "No email on file"} · <span className="capitalize">{person.role}</span>{person.hasCustomPermissions ? " · custom access" : " · default access"}</p></div><Button onClick={() => save(person.id, scopes)} disabled={!changed || saving}><Save className="h-4 w-4" />Save access</Button></div><div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">{editorScopeOptions.map(scope => <label key={scope.id} className={`cursor-pointer rounded-xl border p-3 transition ${scopes.includes(scope.id) ? "border-teal-300 bg-teal-50" : "border-slate-200 bg-white"}`}><span className="flex items-start gap-2"><input type="checkbox" checked={scopes.includes(scope.id)} onChange={() => toggle(scope.id)} className="mt-0.5 h-4 w-4 accent-teal-700" /><span><span className="block text-sm font-semibold text-slate-900">{scope.label}</span><span className="mt-1 block text-xs leading-relaxed text-slate-500">{scope.detail}</span></span></span></label>)}</div></Card>;
 }
 
 function ContentBlocks({ blocks, drafts, setDrafts, save, pending }: any) {

@@ -21,6 +21,8 @@ const HUB_BG = "oklch(0.97 0.02 260)";
 const HUB_SECTIONS = [
   { icon: AlertTriangle, title: "Top 50 Crisis Situations", href: "/veterans/crisis-situations", desc: "A rapid-reference guide for safety, emotional crisis, housing loss, legal emergencies, caregiver strain, and urgent VA support.", badge: "Start Here in a Crisis" },
   { icon: Brain, title: "Mental Health", href: "/veterans/mental-health", desc: "PTSD, TBI, depression, MST, suicide prevention, and pathways to VA mental health care.", badge: "Crisis: 988 Press 1" },
+  { icon: DollarSign, title: "Benefits & Back Pay for a Child", href: "/veterans/benefits-back-pay", desc: "A careful family planning guide for retroactive benefits, child needs, SSI dedicated-account rules, records, and future support.", badge: "Plan Before Spending" },
+  { icon: Heart, title: "Medical vs. Educational Disability", href: "/guides/medical-vs-educational-disability", desc: "For veteran families: understand how a child’s diagnosis, IEP, and 504 Plan can fit together.", badge: "Parent Guide" },
   { icon: DollarSign, title: "Benefits & Compensation", href: "/veterans/benefits", desc: "VA disability ratings, pension, GI Bill, healthcare enrollment, home loans, and how to appeal.", badge: "Up to $3,737/mo" },
   { icon: Building2, title: "Housing & Homelessness", href: "/veterans/housing", desc: "HUD-VASH vouchers, adapted housing grants, transitional housing, and emergency resources.", badge: "SAH Grant: $109K" },
   { icon: Car, title: "Transportation", href: "/veterans/transportation", desc: "Free DAV rides, VA travel pay, adaptive vehicle grants, and solutions for older veterans.", badge: "Free Rides Available" },

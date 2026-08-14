@@ -461,6 +461,14 @@ export default function DisabilityBenefitsGuidePage() {
             <p className="text-xs text-gray-400 mt-5">Printed from abilityvillage.com/benefits-guide — Free disability benefits resource. Not legal or financial advice.</p>
           </section>
 
+          <section className="rounded-2xl border border-teal-100 bg-teal-50 p-6 print:hidden">
+            <h2 className="text-xl font-bold text-teal-950">Looking at benefits and school support together?</h2>
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-teal-900">A medical diagnosis, a benefits application, an IEP, and a 504 Plan answer different questions. Use our parent guide to understand how health, school eligibility, access, and family planning can fit together.</p>
+            <Link href="/guides/medical-vs-educational-disability" className="mt-4 inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-teal-800 shadow-sm">
+              Open the parent guide <ArrowRight className="h-4 w-4" />
+            </Link>
+          </section>
+
           {/* Disclaimer */}
           <div className="flex gap-3 p-5 rounded-2xl border border-amber-100 bg-amber-50">
             <AlertCircle className="h-5 w-5 text-amber-600 flex-shrink-0 mt-0.5" />

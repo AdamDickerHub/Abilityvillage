@@ -90,6 +90,7 @@ import VeteransCaregivers from "./pages/veterans/VeteransCaregivers";
 import VeteransInternational from "./pages/veterans/VeteransInternational";
 import VeteransResourcePack from "./pages/veterans/VeteransResourcePack";
 import VeteransCrisisSituations from "./pages/veterans/VeteransCrisisSituations";
+import VeteransBenefitsBackPay from "./pages/veterans/VeteransBenefitsBackPay";
 // Foster Care Hub sub-pages
 import FosterParents from "./pages/foster-care/FosterParents";
 import FosterChildrenDisabilities from "./pages/foster-care/FosterChildrenDisabilities";
@@ -209,6 +210,7 @@ import FactSheetPage from "./pages/FactSheet";
 import DisabilityBenefitsGuidePage from "./pages/DisabilityBenefitsGuide";
 import CaregiverBenefitsGuidePage from "./pages/caregivers/CaregiverBenefitsGuide";
 import VeteransBenefitsGuidePage from "./pages/veterans/VeteransBenefitsGuide";
+import MedicalVsEducationalDisability from "./pages/MedicalVsEducationalDisability";
 function ScrollToTop() {
   const [location] = useLocation();
   useEffect(() => {
@@ -290,6 +292,7 @@ function Router() {
       <Route path="/veterans/international" component={VeteransInternational} />
       <Route path="/veterans/resource-pack" component={VeteransResourcePack} />
       <Route path="/veterans/crisis-situations" component={VeteransCrisisSituations} />
+      <Route path="/veterans/benefits-back-pay" component={VeteransBenefitsBackPay} />
       {/* Foster Care Hub sub-pages */}
       <Route path="/foster-care/parents" component={FosterParents} />
       <Route path="/foster-care/children-disabilities" component={FosterChildrenDisabilities} />
@@ -418,6 +421,7 @@ function Router() {
       <Route path="/benefits-guide" component={DisabilityBenefitsGuidePage} />
       <Route path="/caregivers/benefits-guide" component={CaregiverBenefitsGuidePage} />
       <Route path="/veterans/benefits-guide" component={VeteransBenefitsGuidePage} />
+      <Route path="/guides/medical-vs-educational-disability" component={MedicalVsEducationalDisability} />
       <Route path="/dentistry/sensory-friendly" component={DentrySensoryFriendlyPage} />
       <Route path="/dentistry/sedation" component={DentrySedationPage} />
       <Route path="/dentistry/oral-health" component={DentryOralHealthPage} />

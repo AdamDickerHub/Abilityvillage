@@ -1,5 +1,74 @@
 # AbilityHub TODO
 
+## Current request: Organization Form Typing & Location Fields
+- [x] Inspect the organization submission form’s input state, focus behavior, and region-country fields
+- [x] Fix the form so users can type continuously in every text input without refocusing
+- [x] Replace free-form country input with a country dropdown synchronized to the selected region
+- [x] Reset or validate country appropriately when the user changes region
+- [x] Add browser and responsive regression coverage for typing, location selection, and validation — mobile browser test passes and captured Ontario after a Canada region change
+
+## Current request: Medical vs. Educational Disability Parent Guide
+- [x] Extract and review the supplied Medical vs. Educational Disability Parent Guide
+- [x] Create a public parent guide that explains medical, educational, and benefit-program standards with appropriate limitations
+- [x] Add the guide to the Veterans hub and link it from education, IEP, benefits, and parent-resource areas
+- [x] Add a dedicated benefits-program standards section distinguishing benefits decisions from medical diagnosis, IEP eligibility, and Section 504 access
+- [x] Add regression assertions confirming the guide covers medical, IEP, Section 504, and benefits-program standards
+- [x] Add regression and responsive verification for the guide and contextual links — focused browser test and full suite pass; desktop and 390px layouts reviewed
+- [x] Verify the new guide link and navigation from IEP Guide, Disability Benefits Guide, and Parent Resource Library
+- [x] Capture a responsive contextual-entry verification for a page linking to the guide — IEP page reviewed at 390px with the guide CTA visible and readable
+
+## Current request: Tennessee Waiver & Referral Corrections
+- [ ] Locate all Tennessee DIDD, waiver, waitlist, and directory-card references
+- [ ] Verify current TN DDA, TennCare, ECF CHOICES, Katie Beckett, MAPS, Green Sheet, and referral sources
+- [ ] Replace obsolete Tennessee waiver content with current programs, purpose, and appropriate referral pathways
+- [ ] Remove unsupported Tennessee waitlist claims and correct the mobile directory card agency label
+- [ ] Add the ECF Green Sheet emergent-status pathway and NCSA, Family Voices TN, and Arc Tennessee referrals with clear distinctions
+- [ ] Test the updated Tennessee content, official links, mobile card, and responsive layout
+
+## Current request: Veterans Benefits & Back Pay for a Child
+- [ ] Verify official VA and Social Security guidance for retroactive payments, child-related funds, and protected benefits accounts
+- [ ] Create a Veterans Benefits & Back Pay family guide with child-centered priorities, spending categories, records, and important cautions
+- [ ] Explain distinctions between unrestricted veteran benefits and program-specific child SSI rules without giving individual legal or tax advice
+- [ ] Link the guide from the Veterans hub and related benefits, education, caregiver, and planning resources
+- [ ] Add regression and responsive verification for the guide and critical official links
+
+## Current request: Scoped CMS Editor Access & Phil Invitation
+- [x] Inspect existing CMS roles, editor modules, user-management controls, and login flow
+- [x] Add a secure, server-enforced scoped CMS editor-permission model
+- [x] Add administrator controls to grant or limit individual editors by CMS area
+- [x] Configure Phil Vetrano’s editor access using the new permission model
+- [x] Draft a ready-to-send Phil login and editor onboarding email
+- [x] Add regression and browser verification for scoped editor permissions and admin controls — 85 tests across 29 files pass; TypeScript clean; administrator-only scope management and Phil’s assigned access are covered
+- [x] Add authenticated browser coverage for the administrator Editor Access tab, scope toggles, and save control
+- [x] Add authenticated browser coverage confirming Phil sees only assigned CMS areas and unassigned areas are hidden or blocked
+- [x] Capture desktop and phone verification for the CMS Editor Access administrator panel — findings documented in cms-editor-access-visual-verification.md
+- [x] Capture a phone-sized authenticated administrator view of the CMS Editor Access panel and document the responsive result
+
+## Current request: Expanded Veterans Top 50 Crisis Guide
+- [x] Review the existing Veterans crisis guide and crisis-guide response structures
+- [x] Add warning signs, immediate safety actions, practical response steps, and follow-up guidance to the Top 50 crisis scenarios
+- [x] Add per-scenario warning signs, immediate actions, practical response steps, and follow-up guidance for all 50 Veterans crisis items
+- [x] Render expanded warning, response, and follow-up guidance directly on every individual crisis card
+- [x] Add regression coverage confirming representative crisis cards across all five categories expose the expanded guidance structure
+- [ ] Extend browser coverage with representative emotional-crisis and legal/family individual-card guidance assertions
+- [ ] Re-run focused and complete regression coverage after confirming all five crisis categories
+- [ ] Add stronger emergency, support, and related-resource pathways throughout the expanded guide
+- [ ] Preserve and enhance printable rapid-reference content for the expanded scenarios
+- [ ] Add regression and responsive verification for the expanded Veterans crisis guide
+
+## Current request: Plain-English IEP Summary
+- [x] Inspect the existing IEP analyzer response contract and result layout
+- [x] Generate a concise parent-friendly explanation of what the IEP says, strengths, priority concerns, and next questions
+- [x] Display the plain-English summary prominently in the Audit My IEP results with clear limitations
+- [ ] Add regression and responsive verification for uploaded and pasted IEP plain-English summaries
+
+## Current request: Be Your Best Advocate Guidance
+- [ ] Review the Advocates hub layout and existing family-advocacy links
+- [ ] Add a substantial Be Your Best Advocate section for advocating for a child or spouse
+- [ ] Cover when to advocate, meeting preparation, communication, escalation, documentation, and advocacy self-care
+- [ ] Cross-link the new guidance to IEP, legal rights, caregiver, and planning tools
+- [ ] Add regression and responsive verification for the Advocates hub addition
+
 ## Current request: Audit My IEP Upload
 - [x] Inspect existing IEP audit and document-analysis capabilities before adding upload
 - [x] Add an Audit My IEP step with a clearly labeled document upload control

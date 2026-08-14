@@ -7,7 +7,7 @@ type Role = "user" | "author" | "editor" | "admin";
 function contextFor(role: Role): TrpcContext {
   return {
     user: {
-      id: role === "editor" ? 8430001 : role === "author" ? 8430002 : 1,
+      id: role === "editor" ? 8430003 : role === "author" ? 8430002 : 1,
       openId: `${role}-cms-role-test`,
       email: `${role}@example.com`,
       name: role,
@@ -19,6 +19,19 @@ function contextFor(role: Role): TrpcContext {
     },
     req: { protocol: "https", headers: {} } as TrpcContext["req"],
     res: { clearCookie: () => undefined } as TrpcContext["res"],
+  };
+}
+
+function philEditorContext(): TrpcContext {
+  return {
+    ...contextFor("editor"),
+    user: {
+      ...contextFor("editor").user,
+      id: 8430001,
+      name: "Phil Vetrano",
+      email: "philvetrano13.1@gmail.com",
+      openId: "T8GMrLxQSCbYFRL6v7wZRJ",
+    },
   };
 }
 
@@ -41,5 +54,12 @@ describe("CMS role boundaries", () => {
     const caller = appRouter.createCaller(contextFor("editor"));
     await expect(caller.cms.navigation.list()).rejects.toMatchObject({ code: "FORBIDDEN" });
     await expect(caller.cms.redirects.list()).rejects.toMatchObject({ code: "FORBIDDEN" });
+  });
+
+  it("enforces Phil’s assigned editing areas while withholding unassigned affiliate controls", async () => {
+    const caller = appRouter.createCaller(philEditorContext());
+    await expect(caller.cms.permissions.mine()).resolves.toMatchObject({ scopes: expect.arrayContaining(["pages", "site_content", "media", "ai_drafts"]) });
+    await expect(caller.cms.media.list()).resolves.toBeInstanceOf(Array);
+    await expect(caller.cms.affiliates.list()).rejects.toMatchObject({ code: "FORBIDDEN" });
   });
 });

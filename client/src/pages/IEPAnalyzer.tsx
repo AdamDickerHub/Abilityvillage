@@ -15,7 +15,7 @@ import { conditions } from "@/data/conditions";
 import { trpc } from "@/lib/trpc";
 import {
   ChevronRight, Loader2, AlertTriangle, CheckCircle, Info,
-  Star, HelpCircle, Lightbulb, ArrowRight, RotateCcw, Shield, Upload, FileText, X
+  Star, HelpCircle, Lightbulb, ArrowRight, RotateCcw, Shield, Upload, FileText, X, Sparkles
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -198,6 +198,24 @@ export default function IEPAnalyzerPage() {
                   </div>
                 </div>
               </div>
+
+              {result.plainEnglishSummary && (
+                <section aria-labelledby="plain-english-summary" className="mb-6 overflow-hidden rounded-2xl border border-teal-100 bg-[oklch(0.97_0.02_192)] shadow-sm">
+                  <div className="flex items-center gap-3 border-b border-teal-100 bg-teal-50 px-5 py-4">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-700 text-white"><Sparkles className="h-5 w-5" /></div>
+                    <div><p className="text-xs font-bold uppercase tracking-wider text-teal-700">Parent-friendly guide</p><h3 id="plain-english-summary" className="text-xl font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>In Plain English</h3></div>
+                  </div>
+                  <div className="p-5 md:p-6">
+                    <h4 className="text-lg font-bold text-slate-900">{result.plainEnglishSummary.headline}</h4>
+                    <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-700">{result.plainEnglishSummary.explanation}</p>
+                    <div className="mt-5 grid gap-4 md:grid-cols-2">
+                      <div className="rounded-xl bg-white p-4 ring-1 ring-teal-100"><p className="mb-2 text-xs font-bold uppercase tracking-wide text-teal-700">Good to know</p><ul className="space-y-2">{result.plainEnglishSummary.goodToKnow?.map((item: string, index: number) => <li key={index} className="flex gap-2 text-sm leading-relaxed text-slate-700"><CheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-teal-700" />{item}</li>)}</ul></div>
+                      <div className="rounded-xl bg-white p-4 ring-1 ring-orange-100"><p className="mb-2 text-xs font-bold uppercase tracking-wide text-orange-700">Focus on next</p><ul className="space-y-2">{result.plainEnglishSummary.priorityNextSteps?.map((item: string, index: number) => <li key={index} className="flex gap-2 text-sm leading-relaxed text-slate-700"><ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-orange-600" />{item}</li>)}</ul></div>
+                    </div>
+                    <p className="mt-4 text-xs leading-relaxed text-slate-500">This is an educational summary, not legal or medical advice. Use it to prepare questions and review the original IEP with the school team or a qualified advocate.</p>
+                  </div>
+                </section>
+              )}
 
               {/* Tabs */}
               <div className="flex border-b border-gray-100 mb-6 overflow-x-auto">

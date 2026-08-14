@@ -1156,3 +1156,14 @@ export const cmsAffiliateLinks = mysqlTable("cms_affiliate_links", {
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
 export type CmsAffiliateLink = typeof cmsAffiliateLinks.$inferSelect;
+
+/** Per-editor CMS area assignments. An absent record preserves legacy editor access until an administrator saves a scoped assignment. */
+export const cmsEditorPermissions = mysqlTable("cms_editor_permissions", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull().unique(),
+  scopes: text("scopes").notNull(),
+  updatedByUserId: int("updatedByUserId"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type CmsEditorPermission = typeof cmsEditorPermissions.$inferSelect;

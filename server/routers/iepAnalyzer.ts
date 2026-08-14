@@ -40,8 +40,19 @@ const IEP_ANALYSIS_SCHEMA = {
     missingServices: { type: "array", items: { type: "string" } },
     questionsToAsk: { type: "array", items: { type: "string" } },
     summary: { type: "string", description: "2-3 sentence overall summary of the IEP analysis" },
+    plainEnglishSummary: {
+      type: "object",
+      properties: {
+        headline: { type: "string", description: "A short, calm parent-friendly headline" },
+        explanation: { type: "string", description: "A plain-English explanation of what the IEP says and what it means in everyday terms" },
+        goodToKnow: { type: "array", items: { type: "string" }, description: "Up to 3 clear strengths or useful details" },
+        priorityNextSteps: { type: "array", items: { type: "string" }, description: "Up to 3 practical next steps or questions" },
+      },
+      required: ["headline", "explanation", "goodToKnow", "priorityNextSteps"],
+      additionalProperties: false,
+    },
   },
-  required: ["overallScore", "strengthsCount", "issuesCount", "strengths", "issues", "missingAccommodations", "missingServices", "questionsToAsk", "summary"],
+  required: ["overallScore", "strengthsCount", "issuesCount", "strengths", "issues", "missingAccommodations", "missingServices", "questionsToAsk", "summary", "plainEnglishSummary"],
   additionalProperties: false,
 };
 
@@ -68,8 +79,11 @@ Your job is to analyze IEP documents and identify:
 3. MISSING ACCOMMODATIONS — common accommodations that should be present but aren't
 4. MISSING SERVICES — related services that should be considered
 5. QUESTIONS TO ASK — specific questions parents should raise at the next IEP meeting
+6. PLAIN-ENGLISH PARENT SUMMARY — explain what the IEP says in everyday language, what looks useful, and the most important next questions.
 
 Be specific, practical, and parent-friendly. Focus on actionable recommendations. Score the IEP from 0-100 where 70+ is adequate, 85+ is strong, and below 50 needs significant revision.
+
+For plainEnglishSummary, use calm, supportive language at about a sixth-grade reading level. Spell out or briefly explain jargon such as "accommodation," "related service," or "measurable goal." Do not make legal conclusions, diagnose, or state that a school violated the law. Describe concerns as items to clarify, consider, or discuss with the IEP team.
 
 Common IEP issues to watch for:
 - Goals that are not SMART (Specific, Measurable, Achievable, Relevant, Time-bound)

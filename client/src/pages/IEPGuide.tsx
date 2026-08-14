@@ -272,6 +272,7 @@ export default function IEPGuidePage() {
                 { label: "Understood.org — IEP Guide", url: "https://www.understood.org/en/articles/understanding-individualized-education-programs", desc: "Plain-language IEP guides for parents" },
                 { label: "COPAA — Council of Parent Attorneys", url: "https://www.copaa.org", desc: "Find a special education attorney or advocate" },
                 { label: "Ability Village Advocates", url: "/advocates", desc: "Find IEP advocates and special education attorneys near you" },
+                { label: "Medical vs. Educational Disability", url: "/guides/medical-vs-educational-disability", desc: "Understand diagnosis, IEP eligibility, and 504 access supports" },
               ].map(r => (
                 <a key={r.url} href={r.url.startsWith("/") ? r.url : r.url} target={r.url.startsWith("/") ? "_self" : "_blank"} rel="noopener noreferrer"
                   className="flex flex-col gap-1 rounded-xl bg-white p-3 shadow-sm hover:shadow-md transition-shadow">
