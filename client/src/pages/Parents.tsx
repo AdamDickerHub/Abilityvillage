@@ -129,6 +129,19 @@ export default function ParentsPage() {
               </div>
             </section>
 
+            <section className="rounded-3xl border p-7 md:p-8" style={{ borderColor: "oklch(0.72 0.15 55 / 0.45)", backgroundColor: "oklch(0.98 0.04 80)" }}>
+              <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+                <div>
+                  <p className="text-sm font-semibold uppercase tracking-widest" style={{ color: amber }}>Free private planning tool</p>
+                  <h2 className="mt-2 text-3xl font-bold" style={{ fontFamily: "'Playfair Display', serif", color: navy }}>Build a plan around what matters most right now.</h2>
+                  <p className="mt-2 max-w-2xl text-gray-600">Choose from 50 practical family goals across education, health, benefits, advocacy, independence, caregiver wellbeing, and long-term planning. Your selections save only on your device.</p>
+                </div>
+                <Link href="/parents/top-50-goals" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-white" style={{ backgroundColor: amber }}>
+                  Open Top 50 Family Goals <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </section>
+
           {/* EARLY STEPS — with PrintShareBar */}
           <section>
             <div className="flex items-center gap-3 mb-3">

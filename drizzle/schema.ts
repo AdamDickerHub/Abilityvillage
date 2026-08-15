@@ -594,6 +594,69 @@ export type EventRsvp = typeof eventRsvps.$inferSelect;
 export type InsertEventRsvp = typeof eventRsvps.$inferInsert;
 
 // ─────────────────────────────────────────────────────────────────────────────
+// Moderated stories and inclusive employment opportunities
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** First-person stories remain private until an administrator explicitly approves publication. */
+export const familyStories = mysqlTable("family_stories", {
+  id: int("id").autoincrement().primaryKey(),
+  title: varchar("title", { length: 256 }).notNull(),
+  content: text("content").notNull(),
+  authorRole: mysqlEnum("authorRole", ["parent", "self_advocate", "caregiver", "sibling", "professional", "other"]).notNull(),
+  displayName: varchar("displayName", { length: 128 }).notNull(),
+  identityPreference: mysqlEnum("identityPreference", ["first_name", "pseudonym", "anonymous"]).notNull(),
+  contactEmail: varchar("contactEmail", { length: 320 }).notNull(),
+  condition: varchar("condition", { length: 128 }),
+  lifeStage: varchar("lifeStage", { length: 128 }),
+  region: varchar("region", { length: 128 }),
+  photoPermission: boolean("photoPermission").default(false).notNull(),
+  publicationConsent: boolean("publicationConsent").notNull(),
+  status: mysqlEnum("status", ["pending_review", "approved", "rejected", "removed"]).default("pending_review").notNull(),
+  adminNotes: text("adminNotes"),
+  reviewedByUserId: int("reviewedByUserId"),
+  reviewedAt: timestamp("reviewedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export const storyRemovalRequests = mysqlTable("story_removal_requests", {
+  id: int("id").autoincrement().primaryKey(),
+  storyId: int("storyId").notNull(),
+  requesterEmail: varchar("requesterEmail", { length: 320 }).notNull(),
+  reason: text("reason").notNull(),
+  status: mysqlEnum("status", ["pending_review", "completed", "rejected"]).default("pending_review").notNull(),
+  reviewedByUserId: int("reviewedByUserId"),
+  reviewedAt: timestamp("reviewedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+/** Job and employment-support opportunities are not public until explicitly approved, and expire on their stated date. */
+export const employmentOpportunities = mysqlTable("employment_opportunities", {
+  id: int("id").autoincrement().primaryKey(),
+  organizationName: varchar("organizationName", { length: 256 }).notNull(),
+  title: varchar("title", { length: 256 }).notNull(),
+  description: text("description").notNull(),
+  industry: varchar("industry", { length: 128 }),
+  workArrangement: mysqlEnum("workArrangement", ["on_site", "hybrid", "remote", "flexible"]).notNull(),
+  country: varchar("country", { length: 128 }).notNull(),
+  stateOrProvince: varchar("stateOrProvince", { length: 128 }),
+  city: varchar("city", { length: 128 }),
+  applyUrl: varchar("applyUrl", { length: 1024 }).notNull(),
+  submitterName: varchar("submitterName", { length: 128 }).notNull(),
+  submitterEmail: varchar("submitterEmail", { length: 320 }).notNull(),
+  expiresAt: varchar("expiresAt", { length: 32 }).notNull(),
+  status: mysqlEnum("status", ["pending_review", "approved", "rejected", "expired"]).default("pending_review").notNull(),
+  adminNotes: text("adminNotes"),
+  reviewedByUserId: int("reviewedByUserId"),
+  reviewedAt: timestamp("reviewedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type FamilyStory = typeof familyStories.$inferSelect;
+export type EmploymentOpportunity = typeof employmentOpportunities.$inferSelect;
+
+// ─────────────────────────────────────────────────────────────────────────────
 // SPEECH PROGRESS TRACKER
 // Privacy-first, dignity-first caregiver tool for tracking speech development.
 // All records are private — never publicly indexed or accessible.

@@ -87,6 +87,13 @@ import AdminMigrationAudit from "./pages/AdminMigrationAudit";
 import AdminCanadaCoverage from "./pages/AdminCanadaCoverage";
 import CanadaBenefitsPathways from "./pages/CanadaBenefitsPathways";
 import AdminApprovals from "./pages/AdminApprovals";
+import ReportAbuseNeglect from "./pages/crisis/ReportAbuseNeglect";
+import TopFiftyGoals from "./pages/parents/TopFiftyGoals";
+import FindRepresentatives from "./pages/advocates/FindRepresentatives";
+import EvaluationsAssessments from "./pages/education/EvaluationsAssessments";
+import Stories from "./pages/parents/Stories";
+import Employment from "./pages/Employment";
+import AdminMigrationSubmissions from "./pages/AdminMigrationSubmissions";
 // Veterans Hub sub-pages
 import VeteransMentalHealth from "./pages/veterans/VeteransMentalHealth";
 import VeteransBenefits from "./pages/veterans/VeteransBenefits";
@@ -247,6 +254,7 @@ function Router() {
       <Route path="/resources" component={ResourcesPage} />
       <Route path="/crisis" component={CrisisPage} />
       <Route path="/crisis-support" component={CommunityCrisisGuides} />
+      <Route path="/crisis/report-abuse-neglect" component={ReportAbuseNeglect} />
       <Route path="/contact" component={ContactPage} />
       <Route path="/about" component={AboutPage} />
       <Route path="/list-your-practice" component={ListYourPracticePage} />
@@ -257,6 +265,7 @@ function Router() {
       <Route path="/admin/migration-audit" component={AdminMigrationAudit} />
       <Route path="/admin/canada-coverage" component={AdminCanadaCoverage} />
       <Route path="/admin/approvals" component={AdminApprovals} />
+      <Route path="/admin/migration-submissions" component={AdminMigrationSubmissions} />
       <Route path="/admin/blog" component={AdminBlogPage} />
       <Route path="/admin/cms" component={CMSWorkspacePage} />
       <Route path="/editors" component={CMSWorkspacePage} />
@@ -266,6 +275,7 @@ function Router() {
       <Route path="/claim-listing/:id" component={ClaimListingPage} />
       <Route path="/my-listing" component={MyListingPage} />
       <Route path="/events" component={EventsCalendarPage} />
+      <Route path="/conferences">{() => { if (typeof window !== "undefined") window.location.replace("/events"); return null; }}</Route>
       <Route path="/events/submit" component={EventSubmitPage} />
       <Route path="/events/:id" component={EventDetailPage} />
       <Route path="/future-care-plan" component={FutureCarePage} />
@@ -282,6 +292,7 @@ function Router() {
       <Route path="/letter-of-intent" component={LetterOfIntentPage} />
       <Route path="/professionals" component={ProfessionalsPage} />
       <Route path="/crisis-playbook" component={CrisisPlaybookPage} />
+      <Route path="/critical-incident-report">{() => { if (typeof window !== "undefined") window.location.replace("/crisis/report-abuse-neglect"); return null; }}</Route>
       <Route path="/financial-benefits" component={FinancialBenefitsPage} />
       <Route path="/iep" component={IEPGuidePage} />
       <Route path="/support-groups" component={SupportGroupsPage} />
@@ -301,6 +312,8 @@ function Router() {
       <Route path="/communication-choices">{() => <OriginalSiteMigrationGuide guideKey="communication" />}</Route>
       <Route path="/spelling-typing-to-communicate">{() => <OriginalSiteMigrationGuide guideKey="communication" />}</Route>
       <Route path="/behavioral-assessments">{() => <OriginalSiteMigrationGuide guideKey="assessments" />}</Route>
+      <Route path="/government-reps">{() => { if (typeof window !== "undefined") window.location.replace("/advocates/find-representatives"); return null; }}</Route>
+      <Route path="/top-50-goals">{() => { if (typeof window !== "undefined") window.location.replace("/parents/top-50-goals"); return null; }}</Route>
       <Route path="/community-health-centers">{() => <OriginalSiteMigrationGuide guideKey="community-health-centers" />}</Route>
       <Route path="/readiness">{() => <OriginalSiteMigrationGuide guideKey="readiness" />}</Route>
       <Route path="/international-rights-benefits">{() => <OriginalSiteMigrationGuide guideKey="international-rights-benefits" />}</Route>
@@ -344,6 +357,8 @@ function Router() {
       <Route path="/parents/single-parents" component={ParentsSingleParents} />
       <Route path="/parents/international" component={ParentsInternational} />
       <Route path="/parents/resource-pack" component={ParentsResourcePack} />
+      <Route path="/parents/top-50-goals" component={TopFiftyGoals} />
+      <Route path="/parents/stories" component={Stories} />
       {/* Caregivers Hub sub-pages */}
       <Route path="/caregivers/family" component={CaregiversFamily} />
       <Route path="/caregivers/professional" component={CaregiversProfessional} />
@@ -369,6 +384,7 @@ function Router() {
       <Route path="/advocates/housing" component={AdvocatesHousing} />
       <Route path="/advocates/legal-aid" component={AdvocatesLegalAid} />
       <Route path="/advocates/international" component={AdvocatesInternational} />
+      <Route path="/advocates/find-representatives" component={FindRepresentatives} />
       {/* Housing Hub */}
       <Route path="/housing" component={HousingHub} />
       <Route path="/housing/section-8" component={HousingSection8} />
@@ -381,6 +397,9 @@ function Router() {
       <Route path="/find-help" component={FindHelp} />
       <Route path="/sponsors" component={Sponsors} />
       <Route path="/medical-tourism" component={MedicalTourismPage} />
+      <Route path="/employment" component={Employment} />
+      <Route path="/business-directory">{() => { if (typeof window !== "undefined") window.location.replace("/employment"); return null; }}</Route>
+      <Route path="/store">{() => { if (typeof window !== "undefined") window.location.replace("/technology"); return null; }}</Route>
       <Route path="/housing/international" component={HousingInternational} />
       {/* Funding & Grants Hub */}
       <Route path="/funding" component={FundingHub} />
@@ -402,6 +421,7 @@ function Router() {
       <Route path="/education/vocational" component={EducationVocational} />
       <Route path="/education/homeschooling" component={EducationHomeschooling} />
       <Route path="/education/international" component={EducationInternational} />
+      <Route path="/education/evaluations-assessments" component={EvaluationsAssessments} />
       {/* Assistive Technology Hub sub-pages */}
       <Route path="/technology/aac" component={TechAAC} />
       <Route path="/technology/hearing" component={TechHearing} />
@@ -426,6 +446,7 @@ function Router() {
       <Route path="/tools/speech-progress-tracker/invite/:token" component={SpeechTrackerAcceptInvite} />
       <Route path="/tools/speech-progress-tracker/share/:token" component={SpeechTrackerSharedView} />
       <Route path="/conditions/:slug" component={ConditionDetailPage} />
+      <Route path="/condition/:slug">{({ slug }) => { if (typeof window !== "undefined") window.location.replace(`/conditions/${slug}`); return null; }}</Route>
       <Route path="/conditions/:slug/resource-pack" component={ConditionResourcePackPage} />
       <Route path="/flyer" component={FlyerPage} />
       <Route path="/es" component={SpanishHubPage} />

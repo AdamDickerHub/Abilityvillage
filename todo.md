@@ -1520,6 +1520,16 @@
 - [x] Validate all approval sources, role boundaries, mobile administration, and public-directory non-mutation
 - [x] Add source search, compact pagination, and age-based priority cues so long approval queues remain reviewable
 
+## Current request: Attached Content Migration
+- [x] Extract the attached content requirements and identify requested Ability Village additions
+- [x] Crawl every public Version 1 URL and produce an administrator-only URL-by-URL migration inventory
+- [x] Compare Version 1 pages, downloads, forms, tools, and action steps against Ability Village without treating title similarity as coverage
+- [x] Build verified abuse/neglect reporting, family goals, representative finder, evaluations, event, story, and employment additions where absent
+- [ ] Add contextual product disclosures, consolidated submission routes, and only genuinely missing life-stage content
+- [x] Strengthen source, review-date, jurisdiction, disclaimer, accessibility, and trust safeguards for migrated material
+- [ ] Add the closest URL redirects, canonical route handling, sitemap/SEO updates, and an admin-only final migration acceptance report
+- [ ] Validate the complete migration without changing the current main navigation, homepage, brand, hub hierarchy, or approval requirements
+
 ## Current request: Original-Site Content Migration
 - [x] Inventory every original SpecialNeeds.help page, guide, worksheet, form, and downloadable resource
 - [x] Compare the verified original-site inventory against Ability Village pages, hubs, tools, and resource packs

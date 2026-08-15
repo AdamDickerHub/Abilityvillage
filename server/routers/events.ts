@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { eq, and, like, or, desc, asc, inArray, sql } from "drizzle-orm";
+import { eq, and, like, or, desc, asc, inArray, sql, gte, lt } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 import { router, publicProcedure, protectedProcedure } from "../_core/trpc";
 import { getDb } from "../db";
@@ -24,11 +24,21 @@ export const eventsRouter = router({
     .query(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+      const today = new Date().toISOString().slice(0, 10);
+
+      // Lazy expiration is intentional: the first public or admin read after an
+      // event date marks stale upcoming records as past without a separate job.
+      await db.update(events)
+        .set({ status: "past" })
+        .where(and(eq(events.status, "upcoming"), lt(events.dateStart, today)));
 
       const conditions: ReturnType<typeof eq>[] = [];
 
       if (input.status !== "all") {
         conditions.push(eq(events.status, input.status));
+      }
+      if (input.status === "upcoming") {
+        conditions.push(gte(events.dateStart, today) as ReturnType<typeof eq>);
       }
       if (input.type && input.type !== "all") {
         conditions.push(eq(events.eventType, input.type as typeof events.eventType._.data));
@@ -96,12 +106,14 @@ export const eventsRouter = router({
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
 
+      const today = new Date().toISOString().slice(0, 10);
       return db
         .select()
         .from(events)
         .where(and(
           eq(events.seriesId, input.seriesId),
-          eq(events.status, "upcoming")
+          eq(events.status, "upcoming"),
+          gte(events.dateStart, today)
         ))
         .orderBy(asc(events.dateStart));
     }),
@@ -112,10 +124,11 @@ export const eventsRouter = router({
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
 
+      const today = new Date().toISOString().slice(0, 10);
       return db
         .select()
         .from(events)
-        .where(and(eq(events.featured, true), eq(events.status, "upcoming")))
+        .where(and(eq(events.featured, true), eq(events.status, "upcoming"), gte(events.dateStart, today)))
         .orderBy(asc(events.dateStart))
         .limit(6);
     }),

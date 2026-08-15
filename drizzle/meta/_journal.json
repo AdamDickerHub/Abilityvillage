@@ -169,6 +169,13 @@
       "when": 1786822550596,
       "tag": "0023_tough_shen",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "5",
+      "when": 1786825223596,
+      "tag": "0024_happy_master_mold",
+      "breakpoints": true
     }
   ]
 }
