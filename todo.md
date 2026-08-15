@@ -1557,6 +1557,12 @@
 - [x] Add regression coverage proving legacy routes resolve to approved current destinations and no obsolete legacy pages are exposed
 - [x] Validate and publish the completed legacy cleanup
 
+## Current request: Full-Site Quality Audit & Roadmap
+- [x] Inventory public routes, navigation, key user journeys, and administrator surfaces
+- [x] Audit mobile usability, accessibility, performance, content coverage, form workflows, and moderation reliability
+- [x] Identify and rank practical optimizations and additions by impact, effort, and implementation readiness
+- [x] Deliver a complete evidence-based website audit with a prioritized next-step roadmap
+
 ## Current request: Original-Site Content Migration
 - [x] Inventory every original SpecialNeeds.help page, guide, worksheet, form, and downloadable resource
 - [x] Compare the verified original-site inventory against Ability Village pages, hubs, tools, and resource packs
