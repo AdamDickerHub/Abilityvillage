@@ -9,10 +9,10 @@
 - [x] Add a phone-sized browser regression for the condition-directory flow and re-verify its persistent condition and professional filters
 
 ## Current request: Condition Discovery Enhancements
-- [ ] Define safe, common search synonyms for high-traffic conditions and route them to the correct condition filter
-- [ ] Add a location-first “Find providers near you” path from condition pages without requiring a visitor to share location
-- [ ] Review directory coverage for high-traffic conditions and identify actionable professional-listing gaps
-- [ ] Add browser and responsive regression coverage for synonyms, nearby-provider routing, and coverage-report links
+- [x] Define safe, common search synonyms for high-traffic conditions and route them to the correct condition filter
+- [x] Add a location-first “Find providers near you” path from condition pages without requiring a visitor to share location
+- [x] Review directory coverage for high-traffic conditions and identify actionable professional-listing gaps
+- [x] Add browser and responsive regression coverage for synonyms, nearby-provider routing, and coverage-report links
 
 ## Current request: Consistent Community Hub Crisis Guides
 - [x] Review the reference crisis-playbook and audit all Community hubs for current crisis-support coverage
