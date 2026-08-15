@@ -82,6 +82,8 @@ import PlaybookSeniorPage from "./pages/PlaybookSenior";
 import FeatureRequestsPage from "./pages/FeatureRequests";
 import GetInvolvedPage from "./pages/GetInvolved";
 import { OriginalSiteMigrationGuide } from "./pages/OriginalSiteMigrationGuides";
+import { MensHealthHub, WomensHealthHub } from "./pages/HealthHubs";
+import AdminMigrationAudit from "./pages/AdminMigrationAudit";
 // Veterans Hub sub-pages
 import VeteransMentalHealth from "./pages/veterans/VeteransMentalHealth";
 import VeteransBenefits from "./pages/veterans/VeteransBenefits";
@@ -249,6 +251,7 @@ function Router() {
       <Route path="/blog/:slug" component={BlogPostPage} />
       <Route path="/account" component={AccountPage} />
       <Route path="/admin" component={AdminDashboardPage} />
+      <Route path="/admin/migration-audit" component={AdminMigrationAudit} />
       <Route path="/admin/blog" component={AdminBlogPage} />
       <Route path="/admin/cms" component={CMSWorkspacePage} />
       <Route path="/editors" component={CMSWorkspacePage} />
@@ -295,6 +298,9 @@ function Router() {
       <Route path="/behavioral-assessments">{() => <OriginalSiteMigrationGuide guideKey="assessments" />}</Route>
       <Route path="/community-health-centers">{() => <OriginalSiteMigrationGuide guideKey="community-health-centers" />}</Route>
       <Route path="/readiness">{() => <OriginalSiteMigrationGuide guideKey="readiness" />}</Route>
+      <Route path="/international-rights-benefits">{() => <OriginalSiteMigrationGuide guideKey="international-rights-benefits" />}</Route>
+      <Route path="/mens-health" component={MensHealthHub} />
+      <Route path="/womens-health" component={WomensHealthHub} />
       {/* Veterans Hub sub-pages */}
       <Route path="/veterans/mental-health" component={VeteransMentalHealth} />
       <Route path="/veterans/benefits" component={VeteransBenefits} />

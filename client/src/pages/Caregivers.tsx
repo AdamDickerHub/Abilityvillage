@@ -528,7 +528,7 @@ export default function CaregiversPage() {
           </section>
           <RelatedResources
             currentPage="caregivers"
-            topicTags={["caregivers", "respite", "burnout", "family", "support", "financial", "legal"]}
+            topicTags={["caregivers", "respite", "burnout", "family", "support", "financial", "legal", "health", "mental health"]}
             accentColor="oklch(0.48 0.12 192)"
           />
 

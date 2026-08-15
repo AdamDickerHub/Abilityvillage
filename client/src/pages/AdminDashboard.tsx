@@ -31,6 +31,7 @@ import {
   UserCheck,
   UserX,
   Edit2,
+  ClipboardCheck,
 } from "lucide-react";
 import { Calendar, BarChart2, Lightbulb, Search, MessageSquare, Star, ThumbsUp, ThumbsDown } from "lucide-react";
 import { Download } from "lucide-react";
@@ -287,6 +288,7 @@ export default function AdminDashboard() {
                 </div>
               ))}
             </div>
+            <Link href="/admin/migration-audit" className="mt-5 inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-white/20"><ClipboardCheck className="h-4 w-4" />Review Original-Site Migration Audit</Link>
           </div>
         </section>
 

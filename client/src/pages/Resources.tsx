@@ -43,6 +43,9 @@ const GUIDES = [
   { title: "Behavioral & Developmental Assessments", href: "/behavioral-assessments", icon: CheckSquare, color: "oklch(0.48 0.18 260)", desc: "Prepare for monitoring, screening, and more in-depth developmental or behavioral evaluations.", badge: "New" },
   { title: "Community Health Centers & Low-Cost Care", href: "/community-health-centers", icon: Heart, color: "oklch(0.48 0.12 192)", desc: "Find accessible local care and prepare for health-center appointments and specialty referrals.", badge: "New" },
   { title: "Readiness for Work, Career & Military Life", href: "/readiness", icon: UserCheck, color: "oklch(0.55 0.15 140)", desc: "Connect transition, vocational, employment, self-advocacy, and Veteran readiness pathways.", badge: "New" },
+  { title: "Canada & UK Rights and Benefits", href: "/international-rights-benefits", icon: Globe, color: "oklch(0.48 0.12 192)", desc: "Official starting points for disability rights, benefits, tax, and support pathways in Canada and the United Kingdom.", badge: "New" },
+  { title: "Men’s Health & Disability Support", href: "/mens-health", icon: Heart, color: "oklch(0.46 0.13 235)", desc: "Accessible care, wellbeing, life transitions, and detailed health crisis-support planning.", badge: "New" },
+  { title: "Women’s Health & Disability Support", href: "/womens-health", icon: Heart, color: "oklch(0.58 0.15 345)", desc: "Accessible care, preventive health conversations, autonomy, safety planning, and crisis support.", badge: "New" },
 ];
 
 const CHECKLISTS = [

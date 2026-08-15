@@ -251,9 +251,9 @@ export default function AdvocatesPage() {
             </div>
           </section>
 
-                    <RelatedResources
+          <RelatedResources
             currentPage="advocates"
-            topicTags={["legal", "iep", "rights", "advocacy", "disability", "education", "policy"]}
+            topicTags={["legal", "iep", "rights", "advocacy", "disability", "education", "policy", "health", "mental health"]}
             accentColor="oklch(0.48 0.12 192)"
           />
           {/* ORGANIZATIONS — with OrgFilterBar */}

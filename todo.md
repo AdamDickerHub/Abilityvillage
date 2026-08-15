@@ -1483,3 +1483,12 @@
 - [x] Create only the confirmed missing high-value content and materials in the appropriate Ability Village locations
 - [x] Cross-link migrated content from relevant hubs, guides, tools, navigation, and the Parent Resource Library
 - [x] Validate migrated pages, resource links, and navigation paths; document all gaps found and resolved
+
+## Current request: Migration Follow-Ups and Health Hubs
+- [x] Add print-friendly access for the eight migrated original-site guides
+- [x] Add an administrator migration-audit view that shows completed, intentionally excluded, and future content opportunities
+- [x] Add clearly scoped Canada and UK legal-and-benefits companion pathways to the migrated guide collection
+- [x] Audit existing men’s and women’s health coverage and official crisis-support sources before creating hubs
+- [x] Create detailed Men’s Health and Women’s Health hubs with inclusive language, appropriate health scope, emergency boundaries, and crisis-support routes
+- [x] Cross-link the health hubs from relevant Community, Resources, directory, advocacy, caregiver, and crisis-discovery paths
+- [x] Add regression, print, desktop, and mobile validation for migration follow-ups and both health hubs

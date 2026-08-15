@@ -459,6 +459,8 @@ export default function Header() {
                       { icon: DollarSign, label: "Funding & Grants", href: "/funding", color: "oklch(0.45 0.18 260)", bg: "oklch(0.96 0.03 260)", links: [["Federal Benefits", "/funding/federal"], ["Medicaid Waivers", "/funding/waivers"], ["Grants Database", "/funding/grants"]] },
                       { icon: GraduationCap, label: "Education Hub", href: "/education", color: "oklch(0.48 0.18 260)", bg: "oklch(0.96 0.03 260)", links: [["IEP Guide", "/education/iep"], ["504 Plans", "/education/504"], ["School Options Guide", "/education/school-options-guide"]] },
                       { icon: Star, label: "Volunteers", href: "/volunteers", color: "oklch(0.55 0.15 140)", bg: "oklch(0.96 0.03 140)", links: [["Find Opportunities", "/volunteers"], ["Get Involved", "/get-involved"], ["Events", "/events"]] },
+                      { icon: Heart, label: "Men’s Health", href: "/mens-health", color: "oklch(0.46 0.13 235)", bg: "oklch(0.95 0.03 235)", links: [["Accessible Care", "/mens-health"], ["Crisis Support", "/mens-health/crisis-support"], ["Find Professionals", "/directory?type=Professional"]] },
+                      { icon: Heart, label: "Women’s Health", href: "/womens-health", color: "oklch(0.58 0.15 345)", bg: "oklch(0.97 0.03 345)", links: [["Accessible Care", "/womens-health"], ["Crisis Support", "/womens-health/crisis-support"], ["Find Professionals", "/directory?type=Professional"]] },
                     ].map(({ icon: Icon, label, href, color, bg, links }) => (
                       <div key={label} className="rounded-xl border border-gray-100 bg-white p-3 hover:shadow-md transition-all duration-150 group">
                         <Link href={href} className="flex items-center gap-2 mb-2">
@@ -506,6 +508,9 @@ export default function Header() {
                     { icon: Users, label: "Support Groups", desc: "Find local and online support communities", href: "/resources#support-groups", color: "oklch(0.72 0.15 55)" },
                     { icon: Info, label: "Printable Resources", desc: "Flyers, guides, and printable reference sheets", href: "/resources#printables", color: "oklch(0.65 0.15 10)" },
                     { icon: Globe, label: "Medical Tourism & Care Travel", desc: "Plan specialty care travel, access needs, records, costs, and aftercare", href: "/medical-tourism", color: "oklch(0.48 0.12 192)" },
+                    { icon: Heart, label: "Men’s Health & Disability Support", desc: "Accessible care, wellbeing, life transitions, and safety-support pathways", href: "/mens-health", color: "oklch(0.46 0.13 235)" },
+                    { icon: Heart, label: "Women’s Health & Disability Support", desc: "Accessible care, preventive health, autonomy, and safety-support pathways", href: "/womens-health", color: "oklch(0.58 0.15 345)" },
+                    { icon: Globe, label: "Canada & UK Rights and Benefits", desc: "Country-specific official starting points for rights, benefits, tax, and support", href: "/international-rights-benefits", color: "oklch(0.48 0.12 192)" },
                   ].map(({ icon: Icon, label, desc, href, color }) => (
                     <Link key={label} href={href} className="group flex gap-3 p-4 rounded-xl hover:bg-gray-50 transition-all duration-200">
                       <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style={{ backgroundColor: `${color}20` }}>
@@ -650,6 +655,10 @@ export default function Header() {
               { href: "/caregivers/legal-financial", label: "  → Legal & Financial", icon: HandHeart },
               { href: "/crisis-support", label: "Hub Crisis Support Guides", icon: AlertTriangle },
               { href: "/medical-tourism", label: "Medical Tourism & Care Travel", icon: Globe },
+              { href: "/mens-health", label: "Men’s Health & Disability Support", icon: Heart },
+              { href: "/mens-health/crisis-support", label: "  → Men’s Health Crisis Support", icon: AlertTriangle },
+              { href: "/womens-health", label: "Women’s Health & Disability Support", icon: Heart },
+              { href: "/womens-health/crisis-support", label: "  → Women’s Health Crisis Support", icon: AlertTriangle },
               { href: "/caregivers/paid-programs", label: "  → Getting Paid", icon: HandHeart },
               { href: "/self-advocates", label: "Self-Advocates", icon: UserCheck },
               { href: "/self-advocates/rights", label: "  → Know Your Rights", icon: UserCheck },
@@ -682,6 +691,7 @@ export default function Header() {
               { href: "/taxes", label: "Taxes, Credits & Records", icon: DollarSign },
               { href: "/communication-choices", label: "Communication Choices", icon: MessageCircle },
               { href: "/medical-tourism", label: "Medical Tourism & Care Travel", icon: Globe },
+              { href: "/international-rights-benefits", label: "Canada & UK Rights and Benefits", icon: Globe },
               { href: "/events", label: "Events & Conferences", icon: Calendar },
               { href: "/grants", label: "Grants & Financial Aid", icon: DollarSign },
               { href: "/planning-ahead", label: "Planning Ahead for Your Child", icon: ClipboardList },

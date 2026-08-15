@@ -22,6 +22,7 @@ test("verified original-site migration guides render, cite source context where 
       await page.goto(guide.path, { waitUntil: "domcontentloaded" });
       await page.getByRole("heading", { name: guide.title, exact: true }).waitFor();
       expect(await page.getByText("Continue with Ability Village", { exact: true }).count()).toBe(1);
+      expect(await page.getByRole("button", { name: "Print Guide", exact: true }).count()).toBeGreaterThan(0);
       expect(await page.getByRole("link", { name: guide.related, exact: true }).count()).toBeGreaterThan(0);
       expect(await page.getByRole("link", { name: "Resource Library", exact: true }).count()).toBeGreaterThan(0);
     }

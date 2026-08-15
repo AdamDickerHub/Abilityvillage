@@ -1,6 +1,7 @@
 import { Link } from "wouter";
 import SEO from "@/components/SEO";
 import PageLayout from "@/components/PageLayout";
+import PrintShareBar from "@/components/PrintShareBar";
 import { ArrowRight, CheckCircle2, ExternalLink, Info, ShieldCheck } from "lucide-react";
 
 type Source = { label: string; href: string };
@@ -140,6 +141,24 @@ const guides: Record<string, Guide> = {
     ],
     related: [{ label: "Education: Vocational Pathways", href: "/education/vocational" }, { label: "Self-Advocates: Employment", href: "/self-advocates/employment" }, { label: "Veterans: Employment", href: "/veterans/employment" }, { label: "Transition Timeline", href: "/transition-timeline" }],
   },
+  "international-rights-benefits": {
+    title: "Canada & UK Disability Rights and Benefits Pathways",
+    eyebrow: "Country-specific companion guide",
+    description: "A jurisdiction-aware starting point for disability rights, benefits, tax, and support questions in Canada and the United Kingdom.",
+    scope: "This guide is educational, not legal, tax, benefits, or immigration advice. Programs, eligibility, and complaint procedures vary by province, territory, nation, and individual situation. Use the official source links before taking action.",
+    sections: [
+      { title: "Canada: start with federal rights and benefits", intro: "Canada has federal pathways as well as province- and territory-specific programs.", steps: ["Use Canada.ca’s disability-rights overview to understand the Canadian Charter of Rights and Freedoms, Canadian Human Rights Act, employment, transportation, and federal-service protections.", "Review the Disability Tax Credit and Canada Disability Benefit information directly with Canada Revenue Agency and Service Canada; approval, income, age, and other rules are individual.", "Then check your province or territory for health, income, education, housing, and disability-support programs."] },
+      { title: "United Kingdom: use GOV.UK as the official starting point", intro: "UK benefits and rights routes depend on the nation, benefit, work situation, and individual circumstances.", steps: ["Begin with GOV.UK’s disabled-people portal for benefits, carers, work, education, driving, travel, and Equality Act information.", "Review the Equality Act definition and reasonable-adjustment information before deciding whether a work, education, or service-access concern fits a discrimination pathway.", "Check the relevant nation and local authority for social care, education, housing, and local support; do not assume that a U.S. program or deadline applies in the UK."] },
+      { title: "Prepare before contacting a program", intro: "Clear records and a narrow question make it easier to find the right next step.", steps: ["Keep notices, dates, assessment reports, benefit letters, accessibility requests, and contact names in one secure place.", "Ask the agency what decision is being made, what evidence is needed, the deadline, and how to request an accommodation or accessible format.", "For immediate danger or a health emergency, use local emergency services; this guide is not a crisis response service."] },
+    ],
+    sources: [
+      { label: "Canada.ca: Rights of people with disabilities", href: "https://www.canada.ca/en/canadian-heritage/services/rights-people-disabilities.html" },
+      { label: "Canada Revenue Agency: Disability Tax Credit", href: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit.html" },
+      { label: "GOV.UK: Disabled people", href: "https://www.gov.uk/browse/disabilities" },
+      { label: "GOV.UK: Equality Act disability definition", href: "https://www.gov.uk/definition-of-disability-under-equality-act-2010" },
+    ],
+    related: [{ label: "Legal & Advocacy Navigator", href: "/legal-advocacy" }, { label: "Taxes, Credits & Records", href: "/taxes" }, { label: "Funding: Canada", href: "/funding/canada" }, { label: "Funding: UK & Europe", href: "/funding/uk-europe" }],
+  },
 };
 
 export function OriginalSiteMigrationGuide({ guideKey }: { guideKey: string }) {
@@ -151,6 +170,7 @@ export function OriginalSiteMigrationGuide({ guideKey }: { guideKey: string }) {
       <SEO title={`${guide.title} — Ability Village`} description={guide.description} url={`https://abilityvillage.com${path}`} breadcrumbs={[{ name: "Resources", url: "/resources" }, { name: guide.title, url: path }]} />
       <PageLayout title={guide.title} subtitle={guide.description} badge={guide.eyebrow} section="resources" heroColor="oklch(0.38 0.12 192)" breadcrumb={[{ label: "Resource Library", href: "/resources/parent-library" }]}>
         <div className="container max-w-5xl py-10 md:py-14">
+          <div className="mb-7 print:hidden"><PrintShareBar title={guide.title} pageName="Resources" shareUrl={`https://abilityvillage.com${path}`} /></div>
           <div className="mb-10 flex gap-3 rounded-2xl border border-teal-100 bg-teal-50 p-5 text-sm leading-relaxed text-teal-950">
             <Info className="mt-0.5 h-5 w-5 shrink-0 text-teal-700" />
             <p>{guide.scope}</p>
@@ -187,4 +207,3 @@ export function OriginalSiteMigrationGuide({ guideKey }: { guideKey: string }) {
     </>
   );
 }
-
