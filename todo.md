@@ -1485,6 +1485,13 @@
 - [x] Document the state-by-state reconciliation results and any source-coverage limitations
 - [x] Distinguish national condition-guide totals from actual state-specific condition tags and include full-name state rows in state directory results
 
+## Current request: Canadian Province and Territory Map Metrics
+- [x] Extract live Canadian provincial and territorial professional, organization, and condition-tag totals
+- [x] Normalize Canadian province and territory codes and names for directory and map aggregation
+- [x] Replace static Canadian map labels with live, explicitly labeled regional metrics
+- [x] Add all-region regression coverage and responsive verification for Canadian map hover and selected-region metrics
+- [x] Document the Canadian reconciliation results and any directory source-coverage limitations
+
 ## Current request: Original-Site Content Migration
 - [x] Inventory every original SpecialNeeds.help page, guide, worksheet, form, and downloadable resource
 - [x] Compare the verified original-site inventory against Ability Village pages, hubs, tools, and resource packs

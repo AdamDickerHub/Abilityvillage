@@ -126,7 +126,13 @@ const WorldMap = memo(function WorldMap() {
   });
   const usaMetrics = usMapMetrics?.usa ?? EMPTY_US_MAP_METRICS;
   const stateMetrics = usMapMetrics?.states ?? {};
-  const mapRegionTotal = useCallback((region: string) => region === "usa" ? usaMetrics.total : (REGION_COUNTS[region] ?? 0), [usaMetrics.total]);
+  const canadaMetrics = usMapMetrics?.canada ?? EMPTY_US_MAP_METRICS;
+  const provinceMetrics = usMapMetrics?.provinces ?? {};
+  const mapRegionTotal = useCallback((region: string) => {
+    if (region === "usa") return usaMetrics.total;
+    if (region === "canada") return canadaMetrics.total;
+    return REGION_COUNTS[region] ?? 0;
+  }, [canadaMetrics.total, usaMetrics.total]);
 
   // Build per-country count lookup using ISO3 → listing country name mapping
   const countryOrgCounts = useMemo(() => {
@@ -224,7 +230,7 @@ const WorldMap = memo(function WorldMap() {
                       </div>
                       {countryMatches.map(([iso3, { name, region }]) => {
                         const regionCount = mapRegionTotal(region);
-                        const metrics = iso3 === "USA" ? usaMetrics : undefined;
+                        const metrics = iso3 === "USA" ? usaMetrics : iso3 === "CAN" ? canadaMetrics : undefined;
                         return (
                           <button key={iso3} onClick={() => { setSelectedLocation({ name, region, count: regionCount, type: "country", ...metrics }); setMapSearch(""); }}
                             className="w-full text-left px-4 py-2.5 text-sm hover:bg-teal-50 flex items-center gap-3 transition-colors duration-100">
@@ -235,7 +241,7 @@ const WorldMap = memo(function WorldMap() {
                             </div>
                             {regionCount > 0 && (
                               <span className="shrink-0 text-xs font-semibold px-2 py-0.5 rounded-full" style={{ backgroundColor: "oklch(0.96 0.04 192)", color: "oklch(0.48 0.12 192)" }}>
-                                {iso3 === "USA" ? `${metrics!.professionals.toLocaleString()} professionals` : `${regionCount.toLocaleString()} listings`}
+                                {metrics ? `${metrics.professionals.toLocaleString()} professionals · ${metrics.organizations.toLocaleString()} organizations` : `${regionCount.toLocaleString()} listings`}
                               </span>
                             )}
                           </button>
@@ -273,9 +279,10 @@ const WorldMap = memo(function WorldMap() {
                         <span className="text-[10px] font-bold uppercase tracking-widest text-gray-400">🇨🇦 Canadian Provinces</span>
                       </div>
                       {provMatches.map(([id, name]) => {
-                        const cnt = stateCounts[id] ?? 0;
+                        const metrics = provinceMetrics[id];
+                        const cnt = metrics?.total ?? stateCounts[id] ?? 0;
                         return (
-                          <button key={id} onClick={() => { setSelectedLocation({ name, region: "canada", state: id, count: cnt, type: "province" }); setZoomedRegion("canada"); setMapSearch(""); }}
+                          <button key={id} onClick={() => { setSelectedLocation({ name, region: "canada", state: id, count: cnt, type: "province", ...metrics }); setZoomedRegion("canada"); setMapSearch(""); }}
                             className="w-full text-left px-4 py-2.5 text-sm hover:bg-teal-50 flex items-center gap-3 transition-colors duration-100">
                             <span className="text-base">🇨🇦</span>
                             <div className="flex-1 min-w-0">
@@ -283,7 +290,7 @@ const WorldMap = memo(function WorldMap() {
                               <span className="text-xs text-gray-400 ml-2">{id}</span>
                             </div>
                             <span className="shrink-0 text-xs font-semibold px-2 py-0.5 rounded-full" style={{ backgroundColor: cnt > 0 ? "oklch(0.96 0.04 192)" : "oklch(0.97 0.0 0)", color: cnt > 0 ? "oklch(0.48 0.12 192)" : "oklch(0.6 0.0 0)" }}>
-                              {cnt > 0 ? `${cnt} listings` : "No listings yet"}
+                              {cnt > 0 ? `${metrics?.professionals ?? 0} professionals · ${metrics?.organizations ?? 0} organizations` : "No listings yet"}
                             </span>
                           </button>
                         );
@@ -342,7 +349,11 @@ const WorldMap = memo(function WorldMap() {
                   ? selectedLocation.type === "state"
                     ? `${(selectedLocation.professionals ?? 0).toLocaleString()} professionals · ${(selectedLocation.organizations ?? 0).toLocaleString()} organizations · ${(selectedLocation.conditionTaggedListings ?? 0).toLocaleString()} condition-tagged listing${(selectedLocation.conditionTaggedListings ?? 0) === 1 ? "" : "s"}`
                     : `${(selectedLocation.conditionGuides ?? 120).toLocaleString()} national condition guides · ${(selectedLocation.professionals ?? 0).toLocaleString()} professionals · ${(selectedLocation.organizations ?? 0).toLocaleString()} organizations`
-                  : `${selectedLocation.count.toLocaleString()} resource${selectedLocation.count !== 1 ? "s" : ""} available`
+                  : selectedLocation.type === "province"
+                    ? `${(selectedLocation.professionals ?? 0).toLocaleString()} professionals · ${(selectedLocation.organizations ?? 0).toLocaleString()} organizations · ${(selectedLocation.conditionTaggedListings ?? 0).toLocaleString()} condition-tagged listing${(selectedLocation.conditionTaggedListings ?? 0) === 1 ? "" : "s"}`
+                    : selectedLocation.region === "canada"
+                      ? `${(selectedLocation.conditionTaggedListings ?? 0).toLocaleString()} condition-tagged listing${(selectedLocation.conditionTaggedListings ?? 0) === 1 ? "" : "s"} · ${(selectedLocation.professionals ?? 0).toLocaleString()} professionals · ${(selectedLocation.organizations ?? 0).toLocaleString()} organizations`
+                      : `${selectedLocation.count.toLocaleString()} resource${selectedLocation.count !== 1 ? "s" : ""} available`
                 : "No listings yet — be the first to submit one!"}
               {conditionFilter && <span className="ml-2 text-xs font-semibold px-2 py-0.5 rounded-full bg-teal-100 text-teal-700">Filtered: {conditionFilter.replace(/-/g, " ")}</span>}
             </div>
@@ -380,7 +391,7 @@ const WorldMap = memo(function WorldMap() {
             <span className="min-w-0 text-sm font-semibold" style={{ color: REGION_COLORS[zoomedRegion].fill }}>
               {zoomedRegion === "usa"
                 ? `🇺🇸 United States — ${usaMetrics.conditionGuides} national condition guides · ${usaMetrics.professionals.toLocaleString()} professionals · ${usaMetrics.organizations.toLocaleString()} organizations`
-                : "🇨🇦 Canada — Click a province to browse listings"}
+                : `🇨🇦 Canada — ${canadaMetrics.professionals.toLocaleString()} professionals · ${canadaMetrics.organizations.toLocaleString()} organizations · ${canadaMetrics.conditionTaggedListings.toLocaleString()} condition-tagged listings`}
             </span>
             <button
               onClick={() => navigate(`/directory?region=${zoomedRegion}`)}
@@ -475,10 +486,10 @@ const WorldMap = memo(function WorldMap() {
               <div className="font-semibold">{naTooltip.name}</div>
               <div className="text-xs opacity-80 mt-0.5 space-y-0.5">
                 {(() => {
-                  const cnt = stateCounts[naTooltip.id] ?? 0;
-                  const metrics = zoomedRegion === "usa" ? stateMetrics[naTooltip.id] : undefined;
+                  const metrics = zoomedRegion === "usa" ? stateMetrics[naTooltip.id] : provinceMetrics[naTooltip.id];
+                  const cnt = metrics?.total ?? stateCounts[naTooltip.id] ?? 0;
                   return cnt > 0
-                    ? zoomedRegion === "usa"
+                    ? metrics
                       ? <>
                           <div className="font-semibold opacity-100">🩺 {(metrics?.professionals ?? 0).toLocaleString()} professionals</div>
                           <div className="font-semibold opacity-100">🏢 {(metrics?.organizations ?? 0).toLocaleString()} organizations</div>
@@ -618,15 +629,16 @@ const WorldMap = memo(function WorldMap() {
                 <div className="text-xs opacity-80 mt-1 space-y-0.5">
                   <div>{REGION_LABELS[tooltip.region]?.label}</div>
                   {(() => {
-                    const countryCount = tooltip.iso3 === "USA" ? usaMetrics.organizations : (countryOrgCounts[tooltip.iso3] ?? 0);
+                    const northAmericaMetrics = tooltip.iso3 === "USA" ? usaMetrics : tooltip.iso3 === "CAN" ? canadaMetrics : undefined;
+                    const countryCount = northAmericaMetrics?.organizations ?? (countryOrgCounts[tooltip.iso3] ?? 0);
                     const regionCount = mapRegionTotal(tooltip.region);
                     return (
                       <>
-                        {tooltip.iso3 === "USA" ? (
+                        {northAmericaMetrics ? (
                           <>
-                            <div className="font-semibold opacity-100">🩺 {usaMetrics.professionals.toLocaleString()} professionals</div>
-                            <div className="font-semibold opacity-100">🏢 {usaMetrics.organizations.toLocaleString()} organizations</div>
-                            <div>{usaMetrics.conditionGuides} national condition guides</div>
+                            <div className="font-semibold opacity-100">🩺 {northAmericaMetrics.professionals.toLocaleString()} professionals</div>
+                            <div className="font-semibold opacity-100">🏢 {northAmericaMetrics.organizations.toLocaleString()} organizations</div>
+                            <div>{tooltip.iso3 === "USA" ? `${northAmericaMetrics.conditionGuides} national condition guides` : `${northAmericaMetrics.conditionTaggedListings} condition-tagged listings`}</div>
                           </>
                         ) : countryCount > 0 ? (
                           <div className="font-semibold opacity-100">🏢 {countryCount} organization{countryCount !== 1 ? "s" : ""} in this country</div>

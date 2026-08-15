@@ -12,7 +12,7 @@ import { orgSuggestions, featureRequests } from "../../drizzle/schema";
 import { eq, desc } from "drizzle-orm";
 import { isHoneypotTriggered } from "../_core/antiSpam";
 import { conditions } from "../../client/src/data/conditions";
-import { USA } from "../../client/src/data/locationHierarchy";
+import { CANADA, USA } from "../../client/src/data/locationHierarchy";
 
 const submitOrgSchema = z.object({
   orgName: z.string().min(2).max(256),
@@ -73,7 +73,8 @@ export const directoryRouter = router({
       const hasCondition = normalizedConditionTerms.length > 0;
       const hasRegion = !!(region && region !== "all");
       const normalizedState = state?.trim().toUpperCase();
-      const stateNameByCode = Object.fromEntries(USA.level2.map(({ value, label }) => [value.toUpperCase(), label]));
+      const locationHierarchy = region === "canada" ? CANADA : USA;
+      const stateNameByCode = Object.fromEntries(locationHierarchy.level2.map(({ value, label }) => [value.toUpperCase(), label]));
       const expandedStateName = normalizedState ? stateNameByCode[normalizedState] : undefined;
       const hasState = !!normalizedState;
       const hasCategory = !!(category?.trim() && category !== "all");
@@ -327,14 +328,14 @@ export const directoryRouter = router({
       return result;
     }),
 
-  /** Public: live U.S. and state metrics for the homepage map. */
+  /** Public: live U.S./Canada and state/province metrics for the homepage map. */
   getUsMapMetrics: publicProcedure
     .query(async () => {
       const db = await getDb();
       const empty = { total: 0, professionals: 0, organizations: 0, conditionGuides: conditions.length, conditionTaggedListings: 0 };
-      if (!db) return { usa: empty, states: {} as Record<string, typeof empty> };
+      if (!db) return { usa: empty, states: {} as Record<string, typeof empty>, canada: empty, provinces: {} as Record<string, typeof empty> };
 
-      const [usaRows, stateRows] = await Promise.all([
+      const [usaRows, stateRows, canadaRows, provinceRows] = await Promise.all([
         db.execute(sql`
           SELECT COUNT(*) AS total,
                  SUM(type = 'Professional') AS professionals,
@@ -351,6 +352,24 @@ export const directoryRouter = router({
                  SUM(CASE WHEN conditions IS NOT NULL AND TRIM(conditions) NOT IN ('', '[]', 'null') THEN 1 ELSE 0 END) AS conditionTaggedListings
           FROM directory_listings
           WHERE region = 'usa' AND state IS NOT NULL AND state != ''
+          GROUP BY state
+        `),
+        db.execute(sql`
+          SELECT COUNT(*) AS total,
+                 SUM(type = 'Professional') AS professionals,
+                 SUM(type = 'Organization') AS organizations,
+                 SUM(CASE WHEN conditions IS NOT NULL AND TRIM(conditions) NOT IN ('', '[]', 'null') THEN 1 ELSE 0 END) AS conditionTaggedListings
+          FROM directory_listings
+          WHERE LOWER(region) = 'canada'
+        `),
+        db.execute(sql`
+          SELECT state,
+                 COUNT(*) AS total,
+                 SUM(type = 'Professional') AS professionals,
+                 SUM(type = 'Organization') AS organizations,
+                 SUM(CASE WHEN conditions IS NOT NULL AND TRIM(conditions) NOT IN ('', '[]', 'null') THEN 1 ELSE 0 END) AS conditionTaggedListings
+          FROM directory_listings
+          WHERE LOWER(region) = 'canada' AND state IS NOT NULL AND state != ''
           GROUP BY state
         `),
       ]);
@@ -386,6 +405,36 @@ export const directoryRouter = router({
       for (const { value } of USA.level2) {
         states[value] ??= { ...empty };
       }
-      return { usa: normalize(usaRow), states };
+      const canadaData = (Array.isArray(canadaRows) ? canadaRows[0] : canadaRows) as unknown as Array<Record<string, number | string>>;
+      const canadaRow = canadaData?.[0] ?? {};
+      const provinceCodeByName = {
+        ...Object.fromEntries(CANADA.level2.map(({ value, label }) => [label.toUpperCase(), value])),
+        "NEWFOUNDLAND AND LABRADOR": "NL",
+        "NEWFOUNDLAND & LABRADOR": "NL",
+        "QUEBEC": "QC",
+        "QUÉBEC": "QC",
+      } as Record<string, string>;
+      const provinces: Record<string, ReturnType<typeof normalize>> = {};
+      const provinceData = (Array.isArray(provinceRows) ? provinceRows[0] : provinceRows) as unknown as Array<Record<string, number | string>>;
+      for (const row of provinceData ?? []) {
+        const rawProvince = String(row.state ?? "").trim().toUpperCase();
+        const province = provinceCodeByName[rawProvince] ?? rawProvince;
+        if (!province) continue;
+        const incoming = normalize(row);
+        const existing = provinces[province];
+        provinces[province] = existing
+          ? {
+              total: existing.total + incoming.total,
+              professionals: existing.professionals + incoming.professionals,
+              organizations: existing.organizations + incoming.organizations,
+              conditionGuides: conditions.length,
+              conditionTaggedListings: existing.conditionTaggedListings + incoming.conditionTaggedListings,
+            }
+          : incoming;
+      }
+      for (const { value } of CANADA.level2) {
+        provinces[value] ??= { ...empty };
+      }
+      return { usa: normalize(usaRow), states, canada: normalize(canadaRow), provinces };
     }),
 });
