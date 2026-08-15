@@ -227,6 +227,9 @@ export default function TechnologyPage() {
               <p className="text-gray-600 text-lg mb-8 max-w-2xl">
                 Curated lists of the most effective, widely-used AT devices and apps in each category — with links to learn more or purchase.
               </p>
+              <p className="mb-5 max-w-3xl rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-950">
+                <strong>Affiliate disclosure:</strong> Some Amazon links in this section are affiliate links. Ability Village may earn a commission from qualifying purchases at no added cost to you. Product links are informational and are not medical recommendations.
+              </p>
               <div className="space-y-8">
                 {AT_CATEGORIES.map(({ title, icon: Icon, color, devices }) => (
                   <div key={title} className="p-6 rounded-2xl bg-white border border-gray-100 shadow-sm">
@@ -242,7 +245,7 @@ export default function TechnologyPage() {
                           key={name}
                           href={link}
                           target="_blank"
-                          rel="noopener noreferrer"
+                          rel="noopener noreferrer sponsored"
                           className="group p-4 rounded-xl border border-gray-100 hover:border-gray-300 hover:shadow-sm transition-all"
                         >
                           <div className="flex items-center justify-between mb-2">
@@ -299,6 +302,7 @@ export default function TechnologyPage() {
               <h2 className="text-3xl font-bold mb-8" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
                 Books on Assistive Technology
               </h2>
+              <p className="mb-5 text-sm text-gray-600"><strong>Affiliate disclosure:</strong> Ability Village may earn a commission from qualifying Amazon purchases at no added cost to you.</p>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {AFFILIATE_BOOKS.map(({ title, author, asin, desc }) => (
                   <div key={asin} className="p-5 rounded-2xl bg-white border border-gray-100 shadow-sm">
@@ -309,7 +313,7 @@ export default function TechnologyPage() {
                     <a
                       href={`https://www.amazon.com/dp/${asin}?tag=specialnee06a-20`}
                       target="_blank"
-                      rel="noopener noreferrer"
+                      rel="noopener noreferrer sponsored"
                       className="inline-flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-lg text-white transition-all hover:-translate-y-0.5"
                       style={{ backgroundColor: "oklch(0.72 0.15 55)" }}
                     >
