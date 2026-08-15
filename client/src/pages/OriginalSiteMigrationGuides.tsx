@@ -16,7 +16,7 @@ type Guide = {
   related: Related[];
 };
 
-const guides: Record<string, Guide> = {
+const resourceGuides: Record<string, Guide> = {
   "start-here": {
     title: "Start Here: Your First Support Steps",
     eyebrow: "New to Ability Village",
@@ -96,22 +96,6 @@ const guides: Record<string, Guide> = {
     ],
     related: [{ label: "AAC & Communication Technology", href: "/technology/aac" }, { label: "Speech Progress Tracker", href: "/tools/speech-progress-tracker" }, { label: "Therapist Questions Checklist", href: "/education/therapist-questions-checklist" }, { label: "Assistive Technology Hub", href: "/technology" }],
   },
-  assessments: {
-    title: "Behavioral & Developmental Assessments",
-    eyebrow: "Prepare, participate, and follow up",
-    description: "Understand the difference between ongoing developmental monitoring, screening, and a more in-depth evaluation—and prepare questions that keep strengths and support needs visible.",
-    scope: "This is educational information, not a diagnosis. If you are concerned about safety, regression, or an urgent change in health or behavior, contact an appropriate clinician or emergency service.",
-    sections: [
-      { title: "Know what type of appointment you have", intro: "Different tools answer different questions.", steps: ["Monitoring tracks development over time through observations and conversations.", "Screening is a more formal check that can indicate whether closer evaluation may be helpful; it is not a diagnosis.", "A developmental or behavioral evaluation is more in-depth and may involve multiple trained specialists, interviews, observations, and questionnaires."] },
-      { title: "Prepare a strengths-first snapshot", intro: "Your observations are important data.", steps: ["Bring a short timeline of changes, sleep, communication, sensory needs, health history, school concerns, and strengths.", "Ask what the assessment can and cannot answer, what records are helpful, and when results will be available.", "Ask what supports can be used during the appointment, including breaks, communication accommodations, and sensory needs."] },
-      { title: "Plan the follow-up", intro: "A report should lead to understandable next steps.", steps: ["Request a plain-language explanation of findings, recommendations, and any uncertainty.", "Ask which recommendations need an immediate referral, which can begin at home or school, and what should be monitored.", "Keep a copy of the report for future providers and school discussions."] },
-    ],
-    sources: [
-      { label: "CDC: Learn the Signs. Act Early.", href: "https://www.cdc.gov/act-early/about/index.html" },
-      { label: "CDC: Autism Screening and Diagnosis", href: "https://www.cdc.gov/autism/diagnosis/index.html" },
-    ],
-    related: [{ label: "Early Intervention", href: "/education/early-intervention" }, { label: "Medical vs. Educational Disability", href: "/guides/medical-vs-educational-disability" }, { label: "Parents: Therapy", href: "/parents/therapy" }, { label: "Conditions A–Z", href: "/conditions" }],
-  },
   "community-health-centers": {
     title: "Community Health Centers & Low-Cost Care",
     eyebrow: "Finding accessible local care",
@@ -157,13 +141,24 @@ const guides: Record<string, Guide> = {
       { label: "GOV.UK: Disabled people", href: "https://www.gov.uk/browse/disabilities" },
       { label: "GOV.UK: Equality Act disability definition", href: "https://www.gov.uk/definition-of-disability-under-equality-act-2010" },
     ],
-    related: [{ label: "Legal & Advocacy Navigator", href: "/legal-advocacy" }, { label: "Taxes, Credits & Records", href: "/taxes" }, { label: "Funding: Canada", href: "/funding/canada" }, { label: "Funding: UK & Europe", href: "/funding/uk-europe" }],
+    related: [{ label: "Legal & Advocacy Navigator", href: "/advocates/legal-navigator" }, { label: "Taxes, Credits & Records", href: "/guides/taxes-credits-records" }, { label: "Funding: Canada", href: "/funding/canada" }, { label: "Funding: UK & Europe", href: "/funding/uk-europe" }],
   },
 };
 
-export function OriginalSiteMigrationGuide({ guideKey }: { guideKey: string }) {
-  const guide = guides[guideKey] ?? guides["start-here"];
-  const path = guideKey === "start-here" ? "/start-here" : `/${guideKey}`;
+export const abilityVillageGuidePaths: Record<string, string> = {
+  "start-here": "/guides/getting-started",
+  "how-to-use": "/guides/using-ability-village",
+  "legal-advocacy": "/advocates/legal-navigator",
+  taxes: "/guides/taxes-credits-records",
+  communication: "/guides/communication-choices",
+  "community-health-centers": "/guides/community-health-centers",
+  readiness: "/employment/readiness",
+  "international-rights-benefits": "/guides/international-rights",
+};
+
+export function AbilityVillageResourceGuide({ guideKey }: { guideKey: string }) {
+  const guide = resourceGuides[guideKey] ?? resourceGuides["start-here"];
+  const path = abilityVillageGuidePaths[guideKey] ?? abilityVillageGuidePaths["start-here"];
 
   return (
     <>
@@ -207,3 +202,6 @@ export function OriginalSiteMigrationGuide({ guideKey }: { guideKey: string }) {
     </>
   );
 }
+
+/** @deprecated Internal compatibility alias. Public routes use AbilityVillageResourceGuide. */
+export const OriginalSiteMigrationGuide = AbilityVillageResourceGuide;

@@ -81,7 +81,7 @@ import PlaybookAdultPage from "./pages/PlaybookAdult";
 import PlaybookSeniorPage from "./pages/PlaybookSenior";
 import FeatureRequestsPage from "./pages/FeatureRequests";
 import GetInvolvedPage from "./pages/GetInvolved";
-import { OriginalSiteMigrationGuide } from "./pages/OriginalSiteMigrationGuides";
+import { AbilityVillageResourceGuide } from "./pages/OriginalSiteMigrationGuides";
 import { MensHealthHub, WomensHealthHub } from "./pages/HealthHubs";
 import AdminMigrationAudit from "./pages/AdminMigrationAudit";
 import AdminCanadaCoverage from "./pages/AdminCanadaCoverage";
@@ -235,6 +235,14 @@ function ScrollToTop() {
   return null;
 }
 
+function RedirectTo({ to }: { to: string }) {
+  const [, navigate] = useLocation();
+  useEffect(() => {
+    navigate(to, { replace: true });
+  }, [navigate, to]);
+  return null;
+}
+
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
@@ -275,7 +283,7 @@ function Router() {
       <Route path="/claim-listing/:id" component={ClaimListingPage} />
       <Route path="/my-listing" component={MyListingPage} />
       <Route path="/events" component={EventsCalendarPage} />
-      <Route path="/conferences">{() => { if (typeof window !== "undefined") window.location.replace("/events"); return null; }}</Route>
+      <Route path="/conferences"><RedirectTo to="/events" /></Route>
       <Route path="/events/submit" component={EventSubmitPage} />
       <Route path="/events/:id" component={EventDetailPage} />
       <Route path="/future-care-plan" component={FutureCarePage} />
@@ -287,12 +295,12 @@ function Router() {
       <Route path="/future-care-plan/track" component={FutureCareTrackerPage} />
       <Route path="/grants" component={GrantsPage} />
       <Route path="/planning-ahead" component={AfterParentDiesPage} />
-      <Route path="/after-parent-dies">{() => { if (typeof window !== 'undefined') window.location.replace('/planning-ahead'); return null; }}</Route>
+      <Route path="/after-parent-dies"><RedirectTo to="/planning-ahead" /></Route>
       <Route path="/future-planning" component={FuturePlanningPage} />
       <Route path="/letter-of-intent" component={LetterOfIntentPage} />
       <Route path="/professionals" component={ProfessionalsPage} />
       <Route path="/crisis-playbook" component={CrisisPlaybookPage} />
-      <Route path="/critical-incident-report">{() => { if (typeof window !== "undefined") window.location.replace("/crisis/report-abuse-neglect"); return null; }}</Route>
+      <Route path="/critical-incident-report"><RedirectTo to="/crisis/report-abuse-neglect" /></Route>
       <Route path="/financial-benefits" component={FinancialBenefitsPage} />
       <Route path="/iep" component={IEPGuidePage} />
       <Route path="/support-groups" component={SupportGroupsPage} />
@@ -304,19 +312,35 @@ function Router() {
       <Route path="/playbooks/senior" component={PlaybookSeniorPage} />
       <Route path="/feature-requests" component={FeatureRequestsPage} />
       <Route path="/get-involved" component={GetInvolvedPage} />
-      <Route path="/start-here">{() => <OriginalSiteMigrationGuide guideKey="start-here" />}</Route>
-      <Route path="/how-to-use">{() => <OriginalSiteMigrationGuide guideKey="how-to-use" />}</Route>
-      <Route path="/legal-advocacy">{() => <OriginalSiteMigrationGuide guideKey="legal-advocacy" />}</Route>
-      <Route path="/law">{() => <OriginalSiteMigrationGuide guideKey="legal-advocacy" />}</Route>
-      <Route path="/taxes">{() => <OriginalSiteMigrationGuide guideKey="taxes" />}</Route>
-      <Route path="/communication-choices">{() => <OriginalSiteMigrationGuide guideKey="communication" />}</Route>
-      <Route path="/spelling-typing-to-communicate">{() => <OriginalSiteMigrationGuide guideKey="communication" />}</Route>
-      <Route path="/behavioral-assessments">{() => <OriginalSiteMigrationGuide guideKey="assessments" />}</Route>
-      <Route path="/government-reps">{() => { if (typeof window !== "undefined") window.location.replace("/advocates/find-representatives"); return null; }}</Route>
-      <Route path="/top-50-goals">{() => { if (typeof window !== "undefined") window.location.replace("/parents/top-50-goals"); return null; }}</Route>
-      <Route path="/community-health-centers">{() => <OriginalSiteMigrationGuide guideKey="community-health-centers" />}</Route>
-      <Route path="/readiness">{() => <OriginalSiteMigrationGuide guideKey="readiness" />}</Route>
-      <Route path="/international-rights-benefits">{() => <OriginalSiteMigrationGuide guideKey="international-rights-benefits" />}</Route>
+      <Route path="/guides/getting-started">{() => <AbilityVillageResourceGuide guideKey="start-here" />}</Route>
+      <Route path="/guides/using-ability-village">{() => <AbilityVillageResourceGuide guideKey="how-to-use" />}</Route>
+      <Route path="/advocates/legal-navigator">{() => <AbilityVillageResourceGuide guideKey="legal-advocacy" />}</Route>
+      <Route path="/guides/taxes-credits-records">{() => <AbilityVillageResourceGuide guideKey="taxes" />}</Route>
+      <Route path="/guides/communication-choices">{() => <AbilityVillageResourceGuide guideKey="communication" />}</Route>
+      <Route path="/guides/community-health-centers">{() => <AbilityVillageResourceGuide guideKey="community-health-centers" />}</Route>
+      <Route path="/employment/readiness">{() => <AbilityVillageResourceGuide guideKey="readiness" />}</Route>
+      <Route path="/guides/international-rights">{() => <AbilityVillageResourceGuide guideKey="international-rights-benefits" />}</Route>
+      <Route path="/start-here"><RedirectTo to="/guides/getting-started" /></Route>
+      <Route path="/how-to-use"><RedirectTo to="/guides/using-ability-village" /></Route>
+      <Route path="/legal-advocacy"><RedirectTo to="/advocates/legal-navigator" /></Route>
+      <Route path="/law"><RedirectTo to="/advocates/legal-navigator" /></Route>
+      <Route path="/taxes"><RedirectTo to="/guides/taxes-credits-records" /></Route>
+      <Route path="/communication-choices"><RedirectTo to="/guides/communication-choices" /></Route>
+      <Route path="/spelling-typing-to-communicate"><RedirectTo to="/guides/communication-choices" /></Route>
+      <Route path="/behavioral-assessments"><RedirectTo to="/education/evaluations-assessments" /></Route>
+      <Route path="/government-reps"><RedirectTo to="/advocates/find-representatives" /></Route>
+      <Route path="/top-50-goals"><RedirectTo to="/parents/top-50-goals" /></Route>
+      <Route path="/community-health-centers"><RedirectTo to="/guides/community-health-centers" /></Route>
+      <Route path="/readiness"><RedirectTo to="/employment/readiness" /></Route>
+      <Route path="/international-rights-benefits"><RedirectTo to="/guides/international-rights" /></Route>
+      <Route path="/business-directory"><RedirectTo to="/employment" /></Route>
+      <Route path="/store"><RedirectTo to="/technology" /></Route>
+      <Route path="/donate"><RedirectTo to="/sponsors" /></Route>
+      <Route path="/sponsor"><RedirectTo to="/sponsors" /></Route>
+      <Route path="/register"><RedirectTo to="/account" /></Route>
+      <Route path="/professionals/:specialty">{({ specialty }) => <RedirectTo to={`/directory?type=Professional&specialty=${encodeURIComponent(specialty.replaceAll("-", " "))}`} />}</Route>
+      <Route path="/organization/:slug">{({ slug }) => <RedirectTo to={`/directory?q=${encodeURIComponent(slug.replaceAll("-", " "))}`} />}</Route>
+      <Route path="/condition/:slug/directory/:type">{({ slug, type }) => <RedirectTo to={`/directory?condition=${encodeURIComponent(slug.replaceAll("-", " "))}&type=${encodeURIComponent(type)}`} />}</Route>
       <Route path="/mens-health" component={MensHealthHub} />
       <Route path="/womens-health" component={WomensHealthHub} />
       {/* Veterans Hub sub-pages */}
@@ -446,7 +470,7 @@ function Router() {
       <Route path="/tools/speech-progress-tracker/invite/:token" component={SpeechTrackerAcceptInvite} />
       <Route path="/tools/speech-progress-tracker/share/:token" component={SpeechTrackerSharedView} />
       <Route path="/conditions/:slug" component={ConditionDetailPage} />
-      <Route path="/condition/:slug">{({ slug }) => { if (typeof window !== "undefined") window.location.replace(`/conditions/${slug}`); return null; }}</Route>
+      <Route path="/condition/:slug">{({ slug }) => <RedirectTo to={`/conditions/${slug}`} />}</Route>
       <Route path="/conditions/:slug/resource-pack" component={ConditionResourcePackPage} />
       <Route path="/flyer" component={FlyerPage} />
       <Route path="/es" component={SpanishHubPage} />

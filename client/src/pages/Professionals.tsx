@@ -1,7 +1,7 @@
 /**
  * Professionals Directory — /professionals
  * Full-featured directory of 28,971 healthcare professionals and therapists
- * from the specialneeds.help database, with state selector, condition filter,
+ * from the Ability Village directory dataset, with state selector, condition filter,
  * insurance/telehealth filters, keyword search, and pagination.
  */
 import { useState, useMemo } from "react";

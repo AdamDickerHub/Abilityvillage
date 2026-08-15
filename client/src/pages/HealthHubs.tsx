@@ -37,7 +37,7 @@ const HUBS: Record<HealthHubKey, HealthHubContent> = {
       { label: "Job Accommodation Network", href: "https://askjan.org/" },
     ],
     related: [
-      { label: "Search Accessible Professionals", href: "/directory?type=Professional" }, { label: "Community Health Centers", href: "/community-health-centers" }, { label: "Caregivers Hub", href: "/caregivers" }, { label: "Advocates & Legal", href: "/advocates" },
+      { label: "Search Accessible Professionals", href: "/directory?type=Professional" }, { label: "Community Health Centers", href: "/guides/community-health-centers" }, { label: "Caregivers Hub", href: "/caregivers" }, { label: "Advocates & Legal", href: "/advocates" },
     ],
   },
   "womens-health": {
@@ -59,7 +59,7 @@ const HUBS: Record<HealthHubKey, HealthHubContent> = {
       { label: "RAINN National Sexual Assault Hotline", href: "https://rainn.org/help-and-healing/hotline/" },
     ],
     related: [
-      { label: "Search Accessible Professionals", href: "/directory?type=Professional" }, { label: "Community Health Centers", href: "/community-health-centers" }, { label: "Parents & Families", href: "/parents" }, { label: "Caregivers Hub", href: "/caregivers" },
+      { label: "Search Accessible Professionals", href: "/directory?type=Professional" }, { label: "Community Health Centers", href: "/guides/community-health-centers" }, { label: "Parents & Families", href: "/parents" }, { label: "Caregivers Hub", href: "/caregivers" },
     ],
   },
 };

@@ -1550,6 +1550,13 @@
 - [x] Optimize high-impact mobile image delivery and verify responsive rendering
 - [x] Test, publish, and document the completed optimization work
 
+## Current request: Legacy Route Conversion & Cleanup
+- [x] Inventory every remaining legacy route, page component, label, and legacy-facing navigation or content reference
+- [x] Map each substantive legacy route to an existing current page or build a necessary current replacement without duplicating coverage
+- [x] Remove obsolete legacy-facing content, labels, and navigation while keeping safe redirects for old links
+- [x] Add regression coverage proving legacy routes resolve to approved current destinations and no obsolete legacy pages are exposed
+- [x] Validate and publish the completed legacy cleanup
+
 ## Current request: Original-Site Content Migration
 - [x] Inventory every original SpecialNeeds.help page, guide, worksheet, form, and downloadable resource
 - [x] Compare the verified original-site inventory against Ability Village pages, hubs, tools, and resource packs

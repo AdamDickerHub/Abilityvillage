@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { apsReportingRecords } from "../shared/apsReporting";
 import { familyGoalCategories, familyGoalCount } from "../shared/familyGoals";
 
@@ -41,6 +41,28 @@ describe("Version 1 migration safeguards", () => {
       "/store",
       "/condition/:slug",
     ].forEach(route => expect(app).toContain(route));
+    expect(app).toContain("function RedirectTo");
+    expect(app).toContain("/guides/getting-started");
+    expect(app).toContain("/advocates/legal-navigator");
+    expect(app).toContain("/guides/international-rights");
+  });
+
+  it("keeps current guides canonical and removes public predecessor artifacts from discovery", () => {
+    const sitemap = readFileSync(new URL("../server/sitemap.ts", import.meta.url), "utf8");
+    const header = readFileSync(new URL("../client/src/components/Header.tsx", import.meta.url), "utf8");
+    const guide = readFileSync(new URL("../client/src/pages/OriginalSiteMigrationGuides.tsx", import.meta.url), "utf8");
+    const sourceRoot = new URL("../client/src/", import.meta.url);
+
+    ["/guides/getting-started", "/guides/using-ability-village", "/advocates/legal-navigator", "/guides/taxes-credits-records", "/guides/communication-choices", "/guides/community-health-centers", "/employment/readiness", "/guides/international-rights"].forEach(route => {
+      expect(sitemap).toContain(route);
+    });
+    ["/start-here", "/how-to-use", "/legal-advocacy", "/taxes", "/communication-choices", "/behavioral-assessments", "/community-health-centers", "/readiness", "/international-rights-benefits"].forEach(route => {
+      expect(sitemap).not.toContain(`url: \"${route}\"`);
+    });
+    expect(header).toContain('href: "/guides/getting-started"');
+    expect(header).toContain('href: "/advocates/legal-navigator"');
+    expect(guide).toContain("AbilityVillageResourceGuide");
+    expect(existsSync(new URL("components/LegacyLoginModal.tsx", sourceRoot))).toBe(false);
   });
 
   it("keeps moderation triage and official-source review administrator-controlled", () => {
