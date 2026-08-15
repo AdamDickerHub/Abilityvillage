@@ -10,6 +10,8 @@ The source research used official public sites, including [Government of Canada 
 
 On August 15, 2026, an official-source search intake created **28 private pending-review candidates** for AB, BC, MB, NB, NL, NS, NT, NU, ON, and PE. The search provider rate-limited the remaining QC, SK, and YT source searches; those regions remain visible in the admin coverage panel as coverage/research gaps and can be retried later.
 
+The rate-limit-safe retry completed on August 15, 2026. It added **3 private pending-review candidates for Quebec**, **3 for Saskatchewan**, and **2 for Yukon**. The review queue now contains **36 pending-review candidates across all 13 Canadian provinces and territories**. The public Canadian directory remains at **26 listings**, confirming that the retry created no public listing and performed no contact action.
+
 | Record type | Count after intake | Public effect |
 |---|---:|---|
 | Existing Canadian directory listings | 26 | Unchanged |

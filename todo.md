@@ -1500,6 +1500,11 @@
 - [x] Validate approval safeguards, Canadian resource links, coverage metrics, and responsive admin/public views
 - [x] Reconcile the Canada coverage dashboard’s public listing totals with the same live metric contract used by the map
 
+## Current request: Canadian Discovery Retry
+- [x] Confirm official Quebec, Saskatchewan, and Yukon regional sources and a rate-limit-safe discovery retry plan
+- [x] Create only private pending-review discovery candidates for QC, SK, and YT from official sources
+- [x] Verify public Canadian directory listings remain unchanged and document the retry outcome
+
 ## Current request: Original-Site Content Migration
 - [x] Inventory every original SpecialNeeds.help page, guide, worksheet, form, and downloadable resource
 - [x] Compare the verified original-site inventory against Ability Village pages, hubs, tools, and resource packs
