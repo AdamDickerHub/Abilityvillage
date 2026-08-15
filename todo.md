@@ -1530,6 +1530,19 @@
 - [x] Add the closest URL redirects, canonical route handling, sitemap/SEO updates, and an admin-only final migration acceptance report
 - [x] Validate the complete migration without changing the current main navigation, homepage, brand, hub hierarchy, or approval requirements
 
+## Current request: Version 1 Migration Follow-Up
+- [ ] Audit the new administrator review queues and current story, employment, and safety-resource workflows
+- [ ] Add practical content-quality safeguards and triage support to the administrator review experience
+- [ ] Add clear submission expectations and status information for stories and employment opportunities
+- [ ] Document a safe administrator-controlled process for periodic official-source review without automatic publishing
+- [ ] Test, publish, and document the completed follow-up improvements
+
+## Current request: Universal Submission Approval & Admin Email
+- [x] Inventory every public submission flow, its publication state, administrator queue, and notification recipient
+- [x] Ensure all submissions remain non-public until an administrator explicitly approves them
+- [x] Send an approval-needed email to adam.dicker@gmail.com for every public submission type
+- [x] Add regression tests for approval gating and Adam Dicker notification delivery
+
 ## Current request: Original-Site Content Migration
 - [x] Inventory every original SpecialNeeds.help page, guide, worksheet, form, and downloadable resource
 - [x] Compare the verified original-site inventory against Ability Village pages, hubs, tools, and resource packs

@@ -1,5 +1,6 @@
 import { TRPCError } from "@trpc/server";
 import { ENV } from "./env";
+import { confirmationEmailShell, escapeEmailHtml, sendEmail } from "./email";
 
 export type NotificationPayload = {
   title: string;
@@ -8,6 +9,7 @@ export type NotificationPayload = {
 
 const TITLE_MAX_LENGTH = 1200;
 const CONTENT_MAX_LENGTH = 20000;
+const ADMIN_APPROVAL_EMAIL = "adam.dicker@gmail.com";
 
 const trimValue = (value: string): string => value.trim();
 const isNonEmptyString = (value: unknown): value is string =>
@@ -67,6 +69,19 @@ export async function notifyOwner(
   payload: NotificationPayload
 ): Promise<boolean> {
   const { title, content } = validatePayload(payload);
+
+  // Keep an actionable email trail for submissions requiring administrator
+  // review. This runs independently of the in-product owner notification so a
+  // temporary notification-service failure does not prevent the email attempt.
+  await sendEmail({
+    to: ADMIN_APPROVAL_EMAIL,
+    subject: `[Ability Village review] ${title}`,
+    text: `${content}\n\nReview submissions: https://abilityvillage.com/admin`,
+    html: confirmationEmailShell(
+      "Administrator review needed",
+      `<p><strong>${escapeEmailHtml(title)}</strong></p><p>${escapeEmailHtml(content)}</p><p><a href="https://abilityvillage.com/admin">Open the administrator workspace</a> to review the submission. Items remain non-public unless an administrator explicitly approves them.</p>`
+    ),
+  });
 
   if (!ENV.forgeApiUrl) {
     throw new TRPCError({

@@ -86,7 +86,7 @@ export const eventsRouter = router({
       const [event] = await db
         .select()
         .from(events)
-        .where(eq(events.id, input.id));
+        .where(and(eq(events.id, input.id), inArray(events.status, ["upcoming", "past"])));
 
       if (!event) throw new TRPCError({ code: "NOT_FOUND", message: "Event not found" });
 
@@ -151,6 +151,9 @@ export const eventsRouter = router({
       // Check event exists and is RSVPable (not a webinar)
       const [event] = await db.select().from(events).where(eq(events.id, input.eventId));
       if (!event) throw new TRPCError({ code: "NOT_FOUND", message: "Event not found" });
+      if (event.status !== "upcoming") {
+        throw new TRPCError({ code: "BAD_REQUEST", message: "This event is not accepting RSVPs." });
+      }
       if (event.eventType === "webinar" || event.eventType === "virtual") {
         throw new TRPCError({ code: "BAD_REQUEST", message: "Please register via the event website for webinars" });
       }

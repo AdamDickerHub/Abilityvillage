@@ -4,6 +4,7 @@ import { getDb } from "../db";
 import { professionalReviews } from "../../drizzle/schema";
 import { eq, desc, and, sql, avg } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
+import { notifyOwner } from "../_core/notification";
 
 export const reviewsRouter = router({
   // Get reviews for a listing
@@ -60,6 +61,11 @@ export const reviewsRouter = router({
         rating: input.rating,
         title: input.title ?? null,
         body: input.body,
+        status: "pending",
+      });
+      void notifyOwner({
+        title: "New professional review awaiting approval",
+        content: `A ${input.rating}-star review for listing ${input.listingId} was submitted by ${reviewerName}. It remains private until an administrator approves it.`,
       });
 
       return { success: true };

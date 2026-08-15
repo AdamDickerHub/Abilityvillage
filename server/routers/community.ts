@@ -5,6 +5,7 @@ import { communityQuestions, communityAnswers, communityUpvotes } from "../../dr
 import { eq, desc, and, sql, ne } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 import { isHoneypotTriggered } from "../_core/antiSpam";
+import { notifyOwner } from "../_core/notification";
 
 export const communityRouter = router({
   // List questions with optional filters
@@ -56,7 +57,7 @@ export const communityRouter = router({
       const answers = await db
         .select()
         .from(communityAnswers)
-        .where(eq(communityAnswers.questionId, input.id))
+        .where(and(eq(communityAnswers.questionId, input.id), eq(communityAnswers.status, "approved")))
         .orderBy(desc(communityAnswers.isAccepted), desc(communityAnswers.upvotes), desc(communityAnswers.createdAt));
 
       return { question, answers };
@@ -90,6 +91,11 @@ export const communityRouter = router({
         roleTag: input.roleTag ?? null,
       });
 
+      void notifyOwner({
+        title: "New community question awaiting approval",
+        content: `“${input.title}” was submitted by ${authorName} and remains private until an administrator approves it.`,
+      });
+
       return { id: result.insertId };
     }),
 
@@ -121,12 +127,10 @@ export const communityRouter = router({
         authorName,
         body: input.body,
       });
-
-      // Increment answer count
-      await db
-        .update(communityQuestions)
-        .set({ answerCount: sql`${communityQuestions.answerCount} + 1` })
-        .where(eq(communityQuestions.id, input.questionId));
+      void notifyOwner({
+        title: "New community answer awaiting approval",
+        content: `An answer from ${authorName} was submitted for community question #${input.questionId}. It remains private until an administrator approves it.`,
+      });
 
       return { success: true };
     }),
@@ -223,9 +227,17 @@ export const communityRouter = router({
       if (ctx.user.role !== "admin") throw new Error("Forbidden");
       const db = await getDb();
       if (!db) return;
+      const [answer] = await db.select().from(communityAnswers).where(eq(communityAnswers.id, input.id)).limit(1);
+      if (!answer) throw new TRPCError({ code: "NOT_FOUND", message: "Answer not found" });
       await db.update(communityAnswers)
         .set({ status: input.approve ? "approved" : "removed", updatedAt: new Date() })
         .where(eq(communityAnswers.id, input.id));
+      if (input.approve && answer.status === "pending") {
+        await db
+          .update(communityQuestions)
+          .set({ answerCount: sql`${communityQuestions.answerCount} + 1` })
+          .where(eq(communityQuestions.id, answer.questionId));
+      }
     }),
 
   // Report content (public — no auth required)
@@ -249,6 +261,10 @@ export const communityRouter = router({
         reporterIp: String(ip).slice(0, 64),
         status: "pending",
         createdAt: new Date(),
+      });
+      void notifyOwner({
+        title: "New community content report",
+        content: `A ${input.reason} report was submitted for ${input.contentType} #${input.contentId}. It requires administrator review.`,
       });
       return { success: true };
     }),
