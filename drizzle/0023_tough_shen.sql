@@ -1,0 +1,40 @@
+CREATE TABLE `directory_listing_draft_events` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`draft_id` int NOT NULL,
+	`action` enum('created_from_candidate','edited','ready_for_final_approval','published','discarded') NOT NULL,
+	`actor_user_id` int NOT NULL,
+	`details` text,
+	`created_at` timestamp NOT NULL DEFAULT (now()),
+	CONSTRAINT `directory_listing_draft_events_id` PRIMARY KEY(`id`)
+);
+--> statement-breakpoint
+CREATE TABLE `directory_listing_drafts` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`source_kind` enum('canadian_candidate','org_suggestion','practice_submission','manual') NOT NULL,
+	`source_id` int,
+	`status` enum('draft','ready_for_final_approval','published','discarded') NOT NULL DEFAULT 'draft',
+	`name` varchar(512) NOT NULL,
+	`type` varchar(128) NOT NULL DEFAULT 'Organization',
+	`category` varchar(256),
+	`region` varchar(64) NOT NULL DEFAULT 'usa',
+	`country` varchar(128) NOT NULL DEFAULT 'United States',
+	`state_code` varchar(8),
+	`city` varchar(256),
+	`address` varchar(512),
+	`zip_code` varchar(16),
+	`phone` varchar(64),
+	`email` varchar(320),
+	`website` varchar(1024),
+	`description` text,
+	`services` text,
+	`conditions` text,
+	`source_url` varchar(1024),
+	`source_label` varchar(256),
+	`created_by_user_id` int NOT NULL,
+	`final_approved_by_user_id` int,
+	`final_approved_at` timestamp,
+	`published_listing_id` int,
+	`created_at` timestamp NOT NULL DEFAULT (now()),
+	`updated_at` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `directory_listing_drafts_id` PRIMARY KEY(`id`)
+);

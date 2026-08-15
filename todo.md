@@ -1505,6 +1505,21 @@
 - [x] Create only private pending-review discovery candidates for QC, SK, and YT from official sources
 - [x] Verify public Canadian directory listings remain unchanged and document the retry outcome
 
+## Current request: Candidate Approval-to-Draft Workflow
+- [x] Audit Canadian and U.S. discovery candidate sources, existing listing drafts, and administrator approval controls
+- [x] Create a shared audit-trailed candidate-to-unpublished-draft model for Canadian and U.S. sources
+- [x] Add administrator controls to approve candidates into editable drafts without publishing or contacting them
+- [x] Require a distinct final approval action before an eligible draft can be published to the directory
+- [x] Add role, draft-only, audit-trail, and public-directory non-mutation regression coverage
+
+## Current request: Unified Administrator Approval Workspace
+- [x] Inventory every pending organization, professional, candidate, event, community, CMS, and submission approval source
+- [x] Build a single prioritized approval inbox with counts, filters, source labels, age, and direct review actions
+- [x] Integrate Canadian and U.S. candidate approval-to-draft, draft editing, and distinct final publication approval into the inbox
+- [x] Add a visible approval audit timeline and clear safeguards against automatic contact or publication
+- [x] Validate all approval sources, role boundaries, mobile administration, and public-directory non-mutation
+- [x] Add source search, compact pagination, and age-based priority cues so long approval queues remain reviewable
+
 ## Current request: Original-Site Content Migration
 - [x] Inventory every original SpecialNeeds.help page, guide, worksheet, form, and downloadable resource
 - [x] Compare the verified original-site inventory against Ability Village pages, hubs, tools, and resource packs

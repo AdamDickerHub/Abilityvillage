@@ -50,6 +50,7 @@ import { conditionNewsRouter } from "./routers/conditionNews";
 import { cmsRouter } from "./routers/cms";
 import { therapistComparisonRouter } from "./routers/therapistComparison";
 import { canadaCoverageRouter } from "./routers/canadaCoverage";
+import { approvalsRouter } from "./routers/approvals";
 import { storagePut } from "./storage";
 import { invokeLLM } from "./_core/llm";
 import { isHoneypotTriggered } from "./_core/antiSpam";
@@ -88,6 +89,7 @@ export const appRouter = router({
   cms: cmsRouter,
   therapistComparison: therapistComparisonRouter,
   canadaCoverage: canadaCoverageRouter,
+  approvals: approvalsRouter,
 
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),

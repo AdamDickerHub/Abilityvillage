@@ -86,6 +86,7 @@ import { MensHealthHub, WomensHealthHub } from "./pages/HealthHubs";
 import AdminMigrationAudit from "./pages/AdminMigrationAudit";
 import AdminCanadaCoverage from "./pages/AdminCanadaCoverage";
 import CanadaBenefitsPathways from "./pages/CanadaBenefitsPathways";
+import AdminApprovals from "./pages/AdminApprovals";
 // Veterans Hub sub-pages
 import VeteransMentalHealth from "./pages/veterans/VeteransMentalHealth";
 import VeteransBenefits from "./pages/veterans/VeteransBenefits";
@@ -255,6 +256,7 @@ function Router() {
       <Route path="/admin" component={AdminDashboardPage} />
       <Route path="/admin/migration-audit" component={AdminMigrationAudit} />
       <Route path="/admin/canada-coverage" component={AdminCanadaCoverage} />
+      <Route path="/admin/approvals" component={AdminApprovals} />
       <Route path="/admin/blog" component={AdminBlogPage} />
       <Route path="/admin/cms" component={CMSWorkspacePage} />
       <Route path="/editors" component={CMSWorkspacePage} />

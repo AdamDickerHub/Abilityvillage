@@ -125,7 +125,11 @@ const STATUS_BG: Record<string, string> = {
 
 export default function AdminDashboard() {
   const { user, loading, isAuthenticated } = useAuth();
-  const [activeTab, setActiveTab] = useState<AdminTab>("submissions");
+  const [activeTab, setActiveTab] = useState<AdminTab>(() => {
+    const requested = new URLSearchParams(window.location.search).get("tab") as AdminTab | null;
+    const allowed: AdminTab[] = ["submissions", "users", "blog", "claims", "newsletter", "events", "org-suggestions", "feature-requests", "analytics", "search-analytics", "community-qa", "reviews"];
+    return requested && allowed.includes(requested) ? requested : "submissions";
+  });
   const [showEmailPreview, setShowEmailPreview] = useState(false);
   const [emailHtmlCopied, setEmailHtmlCopied] = useState(false);
   const [qaPage, setQaPage] = useState(0);
@@ -288,7 +292,7 @@ export default function AdminDashboard() {
                 </div>
               ))}
             </div>
-            <div className="mt-5 flex flex-wrap gap-3"><Link href="/admin/migration-audit" className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-white/20"><ClipboardCheck className="h-4 w-4" />Review Original-Site Migration Audit</Link><Link href="/admin/canada-coverage" className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-white/20"><Globe className="h-4 w-4" />Manage Canada Coverage</Link></div>
+            <div className="mt-5 flex flex-wrap gap-3"><Link href="/admin/approvals" className="inline-flex items-center gap-2 rounded-lg border border-teal-200/40 bg-teal-500/20 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-teal-500/30"><ClipboardCheck className="h-4 w-4" />Open Unified Approval Inbox</Link><Link href="/admin/migration-audit" className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-white/20"><ClipboardCheck className="h-4 w-4" />Review Original-Site Migration Audit</Link><Link href="/admin/canada-coverage" className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-white/20"><Globe className="h-4 w-4" />Manage Canada Coverage</Link></div>
           </div>
         </section>
 

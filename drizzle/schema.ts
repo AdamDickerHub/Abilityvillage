@@ -94,6 +94,53 @@ export const canadianDiscoveryCandidates = mysqlTable("canadian_discovery_candid
 export type CanadianDiscoveryCandidate = typeof canadianDiscoveryCandidates.$inferSelect;
 
 /**
+ * Private, editable drafts created from reviewed Canadian candidates or U.S.
+ * organization/professional submissions. Drafts are never queried by the public
+ * directory; only a separate final administrator publication action may create
+ * a directory listing.
+ */
+export const directoryListingDrafts = mysqlTable("directory_listing_drafts", {
+  id: int("id").autoincrement().primaryKey(),
+  sourceKind: mysqlEnum("source_kind", ["canadian_candidate", "org_suggestion", "practice_submission", "manual"]).notNull(),
+  sourceId: int("source_id"),
+  status: mysqlEnum("status", ["draft", "ready_for_final_approval", "published", "discarded"]).default("draft").notNull(),
+  name: varchar("name", { length: 512 }).notNull(),
+  type: varchar("type", { length: 128 }).notNull().default("Organization"),
+  category: varchar("category", { length: 256 }),
+  region: varchar("region", { length: 64 }).notNull().default("usa"),
+  country: varchar("country", { length: 128 }).notNull().default("United States"),
+  stateCode: varchar("state_code", { length: 8 }),
+  city: varchar("city", { length: 256 }),
+  address: varchar("address", { length: 512 }),
+  zipCode: varchar("zip_code", { length: 16 }),
+  phone: varchar("phone", { length: 64 }),
+  email: varchar("email", { length: 320 }),
+  website: varchar("website", { length: 1024 }),
+  description: text("description"),
+  services: text("services"),
+  conditions: text("conditions"),
+  sourceUrl: varchar("source_url", { length: 1024 }),
+  sourceLabel: varchar("source_label", { length: 256 }),
+  createdByUserId: int("created_by_user_id").notNull(),
+  finalApprovedByUserId: int("final_approved_by_user_id"),
+  finalApprovedAt: timestamp("final_approved_at"),
+  publishedListingId: int("published_listing_id"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export const directoryListingDraftEvents = mysqlTable("directory_listing_draft_events", {
+  id: int("id").autoincrement().primaryKey(),
+  draftId: int("draft_id").notNull(),
+  action: mysqlEnum("action", ["created_from_candidate", "edited", "ready_for_final_approval", "published", "discarded"]).notNull(),
+  actorUserId: int("actor_user_id").notNull(),
+  details: text("details"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export type DirectoryListingDraft = typeof directoryListingDrafts.$inferSelect;
+
+/**
  * Practice / professional listing submissions from the "List Your Practice" form.
  * Admin reviews and approves/rejects each submission.
  */
