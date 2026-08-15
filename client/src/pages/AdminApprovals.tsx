@@ -28,6 +28,9 @@ export default function AdminApprovals() {
   const sources = trpc.approvals.listSources.useQuery({ sourceKind }, { enabled: isAdmin });
   const drafts = trpc.approvals.listDrafts.useQuery(undefined, { enabled: isAdmin });
   const events = trpc.approvals.draftEvents.useQuery({ draftId: Number(selectedDraft?.id ?? 0) }, { enabled: isAdmin && !!selectedDraft?.id });
+  const stories = trpc.migrationCommunity.stories.adminList.useQuery(undefined, { enabled: isAdmin });
+  const employment = trpc.migrationCommunity.employment.adminList.useQuery(undefined, { enabled: isAdmin });
+  const removals = trpc.migrationCommunity.stories.adminRemovalRequests.useQuery(undefined, { enabled: isAdmin });
   const refresh = () => { utils.approvals.overview.invalidate(); utils.approvals.listSources.invalidate(); utils.approvals.listDrafts.invalidate(); };
   const createDraft = trpc.approvals.createDraft.useMutation({ onSuccess: (result) => { refresh(); if (result.draftId) setSelectedDraft({ id: result.draftId }); } });
   const updateDraft = trpc.approvals.updateDraft.useMutation({ onSuccess: () => { refresh(); utils.approvals.draftEvents.invalidate(); } });
@@ -48,8 +51,11 @@ export default function AdminApprovals() {
     { label: "Community answers", count: totals?.communityAnswers ?? 0, href: "/admin?tab=community-qa", note: "Public after moderation" },
     { label: "Professional reviews", count: totals?.reviews ?? 0, href: "/admin?tab=reviews", note: "Public after moderation" },
     { label: "Event submissions", count: totals?.events ?? 0, href: "/admin?tab=events", note: "Calendar after approval" },
+    { label: "Family stories", count: (stories.data ?? []).filter(item => item.status === "pending_review").length, href: "/admin/migration-submissions?queue=stories", note: "Consent and privacy review" },
+    { label: "Employment opportunities", count: (employment.data ?? []).filter(item => item.status === "pending_review").length, href: "/admin/migration-submissions?queue=jobs", note: "Accuracy and expiration review" },
+    { label: "Story removal requests", count: (removals.data ?? []).filter(item => item.status === "pending_review").length, href: "/admin/migration-submissions?queue=removals", note: "Private privacy request" },
     { label: "CMS pages and revisions", count: 0, href: "/admin/cms", note: "Open CMS review workspace" },
-  ], [totals]);
+  ], [totals, stories.data, employment.data, removals.data]);
 
   if (loading) return <div className="min-h-screen bg-slate-50"><Header /><main className="pt-[120px] text-center"><Loader2 className="mx-auto h-8 w-8 animate-spin text-teal-700" /></main></div>;
   if (!isAdmin) return <div className="min-h-screen bg-slate-50"><Header /><main className="container max-w-3xl pt-[132px] pb-20"><section className="rounded-2xl border border-amber-200 bg-amber-50 p-7 text-amber-950"><ShieldCheck className="h-7 w-7" /><h1 className="mt-3 text-2xl font-bold">Administrator access required</h1><p className="mt-2">The approval workspace is private because it contains pending submissions and unpublished drafts.</p></section></main><Footer /></div>;

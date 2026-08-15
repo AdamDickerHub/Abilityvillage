@@ -10,6 +10,8 @@
     "check": "tsc --noEmit",
     "format": "prettier --write .",
     "test": "vitest run",
+    "test:full": "vitest run --reporter=verbose",
+    "test:browser": "vitest run server/*Browser.test.ts --reporter=verbose",
     "db:push": "drizzle-kit generate && drizzle-kit migrate"
   },
   "dependencies": {

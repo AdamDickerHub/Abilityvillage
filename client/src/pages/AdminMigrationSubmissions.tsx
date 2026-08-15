@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { Check, Clock3, FileWarning, Search, ShieldCheck, TriangleAlert, X } from "lucide-react";
+import { useSearch } from "wouter";
 import PageLayout from "@/components/PageLayout";
 import { trpc } from "@/lib/trpc";
 
@@ -8,7 +9,9 @@ type Tab = "stories" | "jobs" | "removals";
 const normalized = (value: unknown) => String(value ?? "").toLocaleLowerCase();
 
 export default function AdminMigrationSubmissions() {
-  const [tab, setTab] = useState<Tab>("stories");
+  const queryString = useSearch();
+  const requestedTab = new URLSearchParams(queryString).get("queue");
+  const [tab, setTab] = useState<Tab>(() => requestedTab === "jobs" || requestedTab === "removals" ? requestedTab : "stories");
   const [search, setSearch] = useState("");
   const utils = trpc.useUtils();
   const stories = trpc.migrationCommunity.stories.adminList.useQuery();

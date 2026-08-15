@@ -1543,6 +1543,13 @@
 - [x] Send an approval-needed email to adam.dicker@gmail.com for every public submission type
 - [x] Add regression tests for approval gating and Adam Dicker notification delivery
 
+## Current request: Approval, Regression & Mobile Optimization
+- [x] Audit remaining approval surfaces, the full browser-regression bottleneck, and mobile image-loading behavior
+- [x] Consolidate outstanding approval surfaces into a searchable administrator inbox with actionable triage links
+- [x] Repair the full browser-regression bottleneck and document its stable execution path
+- [x] Optimize high-impact mobile image delivery and verify responsive rendering
+- [x] Test, publish, and document the completed optimization work
+
 ## Current request: Original-Site Content Migration
 - [x] Inventory every original SpecialNeeds.help page, guide, worksheet, form, and downloadable resource
 - [x] Compare the verified original-site inventory against Ability Village pages, hubs, tools, and resource packs

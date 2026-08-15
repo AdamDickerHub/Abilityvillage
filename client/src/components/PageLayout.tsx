@@ -55,7 +55,7 @@ export default function PageLayout({
         <section className="relative py-20 overflow-hidden">
           {heroImage && (
             <div className="absolute inset-0">
-              <img src={heroImage} alt={title} className="w-full h-full object-cover" />
+              <img src={heroImage} alt={title} loading="eager" fetchPriority="high" decoding="async" className="w-full h-full object-cover" />
               {/* Overlay: use a solid color fallback + opacity layer so oklch works */}
               <div className="absolute inset-0" style={{ backgroundColor: heroColor, opacity: 0.88 }} />
             </div>

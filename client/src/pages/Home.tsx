@@ -1002,6 +1002,9 @@ export default function Home() {
             <img
               src={heroContent.image}
               alt="Diverse families and individuals with disabilities supported by Ability Village"
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
               className="w-full h-full object-cover object-center"
             />
             <div className="absolute inset-0" style={{ background: "linear-gradient(105deg, oklch(0.30 0.10 192 / 0.90) 0%, oklch(0.30 0.10 192 / 0.72) 50%, oklch(0.30 0.10 192 / 0.30) 100%)" }} />
@@ -1255,7 +1258,7 @@ export default function Home() {
               {/* Wide featured card — full height image fill */}
               <Link href={serviceAreas[0].href} className="lg:col-span-3 group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1" style={{ minHeight: "300px" }}>
                 <div className="absolute inset-0">
-                  <img src={serviceAreas[0].image} alt={serviceAreas[0].title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <img src={serviceAreas[0].image} alt={serviceAreas[0].title} loading="lazy" decoding="async" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10" />
                 </div>
                 <div className="relative h-full flex flex-col justify-between p-6" style={{ minHeight: "300px" }}>
@@ -1274,7 +1277,7 @@ export default function Home() {
                 {[serviceAreas[1], serviceAreas[2]].map(({ icon: Icon, title, desc, href, image, badge, color }) => (
                   <Link key={title} href={href} className="group relative rounded-2xl overflow-hidden bg-white shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
                     <div className="relative h-full min-h-[120px] overflow-hidden">
-                      <img src={image} alt={title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                      <img src={image} alt={title} loading="lazy" decoding="async" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent" />
                       <span className="absolute top-3 left-3 text-xs font-semibold px-2.5 py-1 rounded-full text-white" style={{ backgroundColor: color }}>{badge}</span>
                       <div className="absolute bottom-0 left-0 right-0 p-4">
@@ -1294,7 +1297,7 @@ export default function Home() {
               {[serviceAreas[3], serviceAreas[4], serviceAreas[5]].map(({ icon: Icon, title, desc, href, image, badge, color }) => (
                 <Link key={title} href={href} className="group relative rounded-2xl overflow-hidden bg-white shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
                   <div className="relative h-52 overflow-hidden">
-                    <img src={image} alt={title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                    <img src={image} alt={title} loading="lazy" decoding="async" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
                     <span className="absolute top-3 left-3 text-xs font-semibold px-2.5 py-1 rounded-full text-white" style={{ backgroundColor: color }}>{badge}</span>
                   </div>
@@ -1322,7 +1325,7 @@ export default function Home() {
               {serviceAreas.slice(6, 10).map(({ icon: Icon, title, desc, href, image, badge, color }) => (
                 <Link key={title} href={href} className="group relative rounded-2xl overflow-hidden bg-white shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
                   <div className="relative h-40 overflow-hidden">
-                    <img src={image} alt={title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                    <img src={image} alt={title} loading="lazy" decoding="async" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
                     <span className="absolute top-3 left-3 text-xs font-semibold px-2 py-0.5 rounded-full text-white" style={{ backgroundColor: color }}>{badge}</span>
                   </div>
@@ -1339,7 +1342,7 @@ export default function Home() {
               {serviceAreas.slice(10).map(({ icon: Icon, title, desc, href, image, badge, color }) => (
                 <Link key={title} href={href} className="group relative rounded-2xl overflow-hidden bg-white shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
                   <div className="relative h-40 overflow-hidden">
-                    <img src={image} alt={title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                    <img src={image} alt={title} loading="lazy" decoding="async" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
                     <span className="absolute top-3 left-3 text-xs font-semibold px-2 py-0.5 rounded-full text-white" style={{ backgroundColor: color }}>{badge}</span>
                   </div>
@@ -1850,7 +1853,7 @@ export default function Home() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               {/* Dentistry */}
               <div className="relative rounded-2xl overflow-hidden group">
-                <img src="/manus-storage/section-dentistry_f5baa58d.jpg" alt="Inclusive dentistry" className="w-full h-72 object-cover transition-transform duration-500 group-hover:scale-105" />
+                <img src="/manus-storage/section-dentistry_f5baa58d.jpg" alt="Inclusive dentistry" loading="lazy" decoding="async" className="w-full h-72 object-cover transition-transform duration-500 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
                 <div className="absolute inset-0 p-8 flex flex-col justify-end">
                   <div className="flex items-center gap-2 mb-3">
@@ -1871,7 +1874,7 @@ export default function Home() {
 
               {/* Technology */}
               <div className="relative rounded-2xl overflow-hidden group">
-                <img src="/manus-storage/section-technology_8c889e01.jpg" alt="Assistive technology" className="w-full h-72 object-cover transition-transform duration-500 group-hover:scale-105" />
+                <img src="/manus-storage/section-technology_8c889e01.jpg" alt="Assistive technology" loading="lazy" decoding="async" className="w-full h-72 object-cover transition-transform duration-500 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
                 <div className="absolute inset-0 p-8 flex flex-col justify-end">
                   <div className="flex items-center gap-2 mb-3">
@@ -1898,7 +1901,7 @@ export default function Home() {
           <div className="container">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               <div>
-                <img src="/manus-storage/section-veterans_7db60993.jpg" alt="Veterans with disabilities" className="w-full rounded-2xl shadow-lg object-cover h-80" />
+                <img src="/manus-storage/section-veterans_7db60993.jpg" alt="Veterans with disabilities" loading="lazy" decoding="async" className="w-full rounded-2xl shadow-lg object-cover h-80" />
               </div>
               <div>
                 <div className="flex items-center gap-3 mb-4">
@@ -1955,7 +1958,7 @@ export default function Home() {
                 </Link>
               </div>
               <div>
-                <img src="/manus-storage/section-foster-care_3706788a.jpg" alt="Foster care support" className="w-full rounded-2xl shadow-lg object-cover h-80" />
+                <img src="/manus-storage/section-foster-care_3706788a.jpg" alt="Foster care support" loading="lazy" decoding="async" className="w-full rounded-2xl shadow-lg object-cover h-80" />
               </div>
             </div>
           </div>
