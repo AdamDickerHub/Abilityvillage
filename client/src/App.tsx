@@ -81,6 +81,7 @@ import PlaybookAdultPage from "./pages/PlaybookAdult";
 import PlaybookSeniorPage from "./pages/PlaybookSenior";
 import FeatureRequestsPage from "./pages/FeatureRequests";
 import GetInvolvedPage from "./pages/GetInvolved";
+import { OriginalSiteMigrationGuide } from "./pages/OriginalSiteMigrationGuides";
 // Veterans Hub sub-pages
 import VeteransMentalHealth from "./pages/veterans/VeteransMentalHealth";
 import VeteransBenefits from "./pages/veterans/VeteransBenefits";
@@ -284,6 +285,16 @@ function Router() {
       <Route path="/playbooks/senior" component={PlaybookSeniorPage} />
       <Route path="/feature-requests" component={FeatureRequestsPage} />
       <Route path="/get-involved" component={GetInvolvedPage} />
+      <Route path="/start-here">{() => <OriginalSiteMigrationGuide guideKey="start-here" />}</Route>
+      <Route path="/how-to-use">{() => <OriginalSiteMigrationGuide guideKey="how-to-use" />}</Route>
+      <Route path="/legal-advocacy">{() => <OriginalSiteMigrationGuide guideKey="legal-advocacy" />}</Route>
+      <Route path="/law">{() => <OriginalSiteMigrationGuide guideKey="legal-advocacy" />}</Route>
+      <Route path="/taxes">{() => <OriginalSiteMigrationGuide guideKey="taxes" />}</Route>
+      <Route path="/communication-choices">{() => <OriginalSiteMigrationGuide guideKey="communication" />}</Route>
+      <Route path="/spelling-typing-to-communicate">{() => <OriginalSiteMigrationGuide guideKey="communication" />}</Route>
+      <Route path="/behavioral-assessments">{() => <OriginalSiteMigrationGuide guideKey="assessments" />}</Route>
+      <Route path="/community-health-centers">{() => <OriginalSiteMigrationGuide guideKey="community-health-centers" />}</Route>
+      <Route path="/readiness">{() => <OriginalSiteMigrationGuide guideKey="readiness" />}</Route>
       {/* Veterans Hub sub-pages */}
       <Route path="/veterans/mental-health" component={VeteransMentalHealth} />
       <Route path="/veterans/benefits" component={VeteransBenefits} />

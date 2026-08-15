@@ -1476,3 +1476,10 @@
 - [x] Add responsive map and server regression coverage for U.S. and state-level count accuracy
 - [x] Normalize full-name U.S. state entries into the same map state totals as postal abbreviations
 - [x] Synchronize stale public Conditions A–Z metadata with the restored 120-guide catalog
+
+## Current request: Original-Site Content Migration
+- [x] Inventory every original SpecialNeeds.help page, guide, worksheet, form, and downloadable resource
+- [x] Compare the verified original-site inventory against Ability Village pages, hubs, tools, and resource packs
+- [x] Create only the confirmed missing high-value content and materials in the appropriate Ability Village locations
+- [x] Cross-link migrated content from relevant hubs, guides, tools, navigation, and the Parent Resource Library
+- [x] Validate migrated pages, resource links, and navigation paths; document all gaps found and resolved

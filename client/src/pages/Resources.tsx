@@ -36,6 +36,13 @@ const GUIDES = [
   { title: "Transition Planning Timeline", href: "/transition-timeline", icon: Calendar, color: "oklch(0.48 0.12 192)", desc: "Age-by-age planning guide from birth to adulthood for families of children with disabilities.", badge: "Tool" },
   { title: "My Disability Toolkit", href: "/toolkit", icon: Cpu, color: "oklch(0.55 0.15 260)", desc: "Personalized resource toolkit built from a 5-question quiz about your situation and needs.", badge: "Tool" },
   { title: "Condition Comparison Tool", href: "/compare", icon: Scale, color: "oklch(0.48 0.12 192)", desc: "Compare two conditions side-by-side across symptoms, treatments, and support resources.", badge: "Tool" },
+  { title: "Start Here: Your First Support Steps", href: "/start-here", icon: Heart, color: "oklch(0.60 0.15 30)", desc: "A calm first path for families, caregivers, and self-advocates after a new diagnosis or major change in support needs.", badge: "New" },
+  { title: "Legal & Advocacy Navigator", href: "/legal-advocacy", icon: Scale, color: "oklch(0.45 0.12 260)", desc: "ADA, IDEA, Section 504, advocacy preparation, and official elected-representative lookup pathways.", badge: "New" },
+  { title: "Taxes, Credits & Records", href: "/taxes", icon: DollarSign, color: "oklch(0.55 0.15 140)", desc: "Organize disability-related records and prepare focused tax questions using current IRS resources.", badge: "New" },
+  { title: "Communication Choices Guide", href: "/communication-choices", icon: Heart, color: "oklch(0.60 0.15 30)", desc: "AAC, communication access, independent expression, and careful questions about spelling methods.", badge: "New" },
+  { title: "Behavioral & Developmental Assessments", href: "/behavioral-assessments", icon: CheckSquare, color: "oklch(0.48 0.18 260)", desc: "Prepare for monitoring, screening, and more in-depth developmental or behavioral evaluations.", badge: "New" },
+  { title: "Community Health Centers & Low-Cost Care", href: "/community-health-centers", icon: Heart, color: "oklch(0.48 0.12 192)", desc: "Find accessible local care and prepare for health-center appointments and specialty referrals.", badge: "New" },
+  { title: "Readiness for Work, Career & Military Life", href: "/readiness", icon: UserCheck, color: "oklch(0.55 0.15 140)", desc: "Connect transition, vocational, employment, self-advocacy, and Veteran readiness pathways.", badge: "New" },
 ];
 
 const CHECKLISTS = [
