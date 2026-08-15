@@ -22,16 +22,16 @@ import SEO from "@/components/SEO";
 
 function ConditionsSEO() {
   useEffect(() => {
-    document.title = `Conditions A–Z — ${conditions.length} Disabilities & Special Needs | Ability Village`;
+    document.title = "Conditions A–Z — 120 Disabilities & Special Needs | Ability Village";
     const setMeta = (name: string, content: string, prop = false) => {
       const attr = prop ? "property" : "name";
       let el = document.querySelector(`meta[${attr}="${name}"]`);
       if (!el) { el = document.createElement("meta"); el.setAttribute(attr, name); document.head.appendChild(el); }
       el.setAttribute("content", content);
     };
-    setMeta("description", `Browse ${conditions.length} disabilities, special needs, and health conditions A–Z. Find symptoms, diagnosis, treatments, and support organizations across USA, Canada, UK, and Europe.`);
+    setMeta("description", "Browse 120 disabilities, special needs, and health conditions A–Z. Find symptoms, diagnosis, treatments, and support organizations across USA, Canada, UK, and Europe.");
     setMeta("og:title", "Conditions A–Z | Ability Village", true);
-    setMeta("og:description", `Browse ${conditions.length} conditions with symptoms, diagnosis, treatment options, and regional support resources.`, true);
+    setMeta("og:description", "Browse 120 conditions with symptoms, diagnosis, treatment options, and regional support resources.", true);
     return () => { document.title = "Ability Village — Your Trusted Source for Disability & Special Needs Support"; };
   }, []);
   return null;
@@ -108,7 +108,7 @@ export default function ConditionsPage() {
     <div className="min-h-screen flex flex-col bg-gray-50">
       <SEO
         title="Conditions A–Z"
-        description={`Browse ${conditions.length} disability and special needs conditions. Find detailed guides, therapies, financial benefits, school rights, and community resources for each condition.`}
+        description="Browse 120+ disability and special needs conditions. Find detailed guides, therapies, financial benefits, school rights, and community resources for each condition."
         url="/conditions"
         keywords="disability conditions, autism, ADHD, down syndrome, cerebral palsy, special needs conditions list"
       />
@@ -130,11 +130,11 @@ export default function ConditionsPage() {
                 Conditions A–Z
               </h1>
               <p className="text-white/80 text-lg max-w-xl leading-relaxed">
-                Comprehensive information on {totalConditions} disabilities and special needs — symptoms, diagnosis, treatment options, and support organizations across four countries.
+                Comprehensive information on {totalConditions}+ disabilities and special needs — symptoms, diagnosis, treatment options, and support organizations across four countries.
               </p>
             </div>
             <div className="grid grid-cols-3 gap-3 flex-shrink-0">
-              {[{ value: `${totalConditions}`, label: "Conditions" }, { value: "7", label: "Categories" }, { value: "4", label: "Countries" }].map(s => (
+              {[{ value: `${totalConditions}+`, label: "Conditions" }, { value: "7", label: "Categories" }, { value: "4", label: "Countries" }].map(s => (
                 <div key={s.label} className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-4 text-center">
                   <div className="text-2xl font-bold text-white">{s.value}</div>
                   <div className="text-white/60 text-xs mt-0.5">{s.label}</div>

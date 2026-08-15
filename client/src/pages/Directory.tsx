@@ -111,17 +111,6 @@ const REGION_FLAT_STATES: Partial<Record<Region, string[]>> = {
   uk: UK_REGIONS,
 };
 
-function regionForCountry(country?: string): RegionKey | null {
-  if (!country) return null;
-  if (country === "United States") return "usa";
-  if (country === "Canada") return "canada";
-  if (country === "United Kingdom") return "uk";
-  for (const [region, countries] of Object.entries(REGION_COUNTRIES) as Array<[RegionKey, CountryData[]]>) {
-    if (countries.some(item => item.name === country)) return region;
-  }
-  return null;
-}
-
 // ── CascadingNav ─────────────────────────────────────────────────────────────
 // Three-level sticky nav: Region tabs → Country pills → State/Province pills
 interface CascadingNavProps {
@@ -129,14 +118,13 @@ interface CascadingNavProps {
   geoCountry: string;
   geoState: string;
   filteredCount: number;
-  regionCounts: Record<string, number>;
   onRegionChange: (r: RegionKey) => void;
   onCountryChange: (c: string) => void;
   onStateChange: (s: string) => void;
 }
 
 function CascadingNav({
-  activeRegion, geoCountry, geoState, filteredCount, regionCounts,
+  activeRegion, geoCountry, geoState, filteredCount,
   onRegionChange, onCountryChange, onStateChange,
 }: CascadingNavProps) {
   // Derive available countries / states for the active region
@@ -182,7 +170,7 @@ function CascadingNav({
                 <>{REGION_LABELS[r].flag}<span className="hidden md:inline ml-1">{REGION_LABELS[r].label}</span></>
               )}
               <span className="text-xs text-gray-400 font-normal hidden lg:inline">
-                ({(r === "all" ? Object.values(regionCounts).reduce((sum, count) => sum + count, 0) : regionCounts[r] ?? 0).toLocaleString()})
+                ({r === "all" ? listings.length : listings.filter(l => l.region === r).length})
               </span>
             </button>
           ))}
@@ -485,11 +473,10 @@ export default function DirectoryPage() {
   const urlSpecialty = params.get("specialty") ?? "";
   const urlType = params.get("type") ?? "";
   const urlLocation = params.get("location") ?? "";
-  const urlPostal = params.get("postal") ?? params.get("zip") ?? "";
   const nearbyRequested = params.get("nearby") === "1";
   // A selected condition is its own durable filter, not merely a search term.
   // This lets visitors refine a search without losing the condition context.
-  const urlDiscoveryQuery = urlQuery || urlSpecialty || urlLocation || urlPostal;
+  const urlDiscoveryQuery = urlQuery || urlSpecialty || urlLocation;
   // state= (US) or province= (CA) from map click; resolve abbreviations to full names
   const urlStateRaw = params.get("state") ?? params.get("province") ?? "";
 
@@ -671,16 +658,6 @@ export default function DirectoryPage() {
   // Fetch claim-verified listing IDs from the DB (approved claims)
   const { data: claimVerifiedIds } = trpc.profile.getVerifiedListingIds.useQuery();
   const claimVerifiedSet = useMemo(() => new Set(claimVerifiedIds ?? []), [claimVerifiedIds]);
-  const { data: directoryRegionCounts = {} } = trpc.directory.getRegionCounts.useQuery();
-  const { data: directoryProfessionalRegionCounts = {} } = trpc.directory.getProfessionalRegionCounts.useQuery();
-  const directoryListingTotal = useMemo(
-    () => Object.values(directoryRegionCounts).reduce((sum, count) => sum + count, 0),
-    [directoryRegionCounts],
-  );
-  const directoryProfessionalTotal = useMemo(
-    () => Object.values(directoryProfessionalRegionCounts).reduce((sum, count) => sum + count, 0),
-    [directoryProfessionalRegionCounts],
-  );
 
   const PAGE_SIZE = 18;
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
@@ -695,56 +672,11 @@ export default function DirectoryPage() {
 
   // ── DB-backed search (39,000+ records from the directory) ──
   const [dbOffset, setDbOffset] = useState(0);
-  const [dbSortBy, setDbSortBy] = useState<"relevance" | "name_asc" | "name_desc" | "newest" | "distance">("relevance");
-  const [proximityPostal, setProximityPostal] = useState(urlPostal);
-  const [proximityOrigin, setProximityOrigin] = useState<string | null>(null);
-  const [proximityMessage, setProximityMessage] = useState<string | null>(null);
+  const [dbSortBy, setDbSortBy] = useState<"relevance" | "name_asc" | "name_desc" | "newest">("relevance");
   const [selectedDbListing, setSelectedDbListing] = useState<any | null>(null);
-  const DB_PAGE_SIZE = 50;
-  const resolvePostalLocation = trpc.directory.resolvePostalLocation.useMutation();
-
-  const applyProximitySort = async () => {
-    const postalCode = proximityPostal.trim();
-    if (!postalCode) {
-      setProximityMessage("Enter a ZIP or postal code to sort professionals by proximity.");
-      return;
-    }
-
-    setProximityMessage(null);
-    try {
-      const resolved = await resolvePostalLocation.mutateAsync({ postalCode });
-      if (!resolved.found || !resolved.country) {
-        setProximityMessage("We could not locate that ZIP or postal code. Check it and try again.");
-        return;
-      }
-      const resolvedRegion = regionForCountry(resolved.country);
-      if (resolvedRegion) {
-        setActiveRegion(resolvedRegion);
-        setGeoCountry(["usa", "canada", "uk"].includes(resolvedRegion) ? "" : resolved.country);
-        setGeoState(resolved.state ? resolveStateName(resolved.state, resolvedRegion) : "");
-      } else {
-        setGeoCountry(resolved.country);
-        setGeoState("");
-      }
-      setActiveListingType("Professional");
-      setProximityOrigin(postalCode);
-      setDbSortBy("distance");
-      setDbOffset(0);
-      setProximityMessage(`Sorting professionals near ${resolved.formattedAddress ?? postalCode}. Distances use the listed city center when an office coordinate is unavailable.`);
-    } catch {
-      setProximityMessage("Distance sorting is temporarily unavailable. You can still use the location filters above.");
-    }
-  };
-
-  const clearProximitySort = () => {
-    setProximityOrigin(null);
-    setProximityPostal("");
-    setProximityMessage(null);
-    setDbSortBy("relevance");
-    setDbOffset(0);
-  };
+  const DB_PAGE_SIZE = 20;
   // Reset DB page when filters change
-  const dbFilterKey = useMemo(() => `${activeRegion}-${geoCountry}-${geoState}-${activeCategory}-${activeListingType}-${conditionFilter}-${searchQuery}-${dbSortBy}-${proximityOrigin}`, [activeRegion, geoCountry, geoState, activeCategory, activeListingType, conditionFilter, searchQuery, dbSortBy, proximityOrigin]);
+  const dbFilterKey = useMemo(() => `${activeRegion}-${geoCountry}-${geoState}-${activeCategory}-${activeListingType}-${conditionFilter}-${searchQuery}`, [activeRegion, geoCountry, geoState, activeCategory, activeListingType, conditionFilter, searchQuery]);
   const [lastDbFilterKey, setLastDbFilterKey] = useState(dbFilterKey);
   if (dbFilterKey !== lastDbFilterKey) {
     setLastDbFilterKey(dbFilterKey);
@@ -760,34 +692,20 @@ export default function DirectoryPage() {
     if (geoState.length <= 3) return geoState.toUpperCase();
     return undefined;
   }, [geoState]);
-  const dbStateTerms = useMemo(() => {
-    if (!geoState) return undefined;
-    const terms = new Set([geoState]);
-    if (dbStateCode) terms.add(dbStateCode);
-    return Array.from(terms);
-  }, [geoState, dbStateCode]);
   const { data: dbData, isFetching: dbFetching } = trpc.directory.search.useQuery({
     query: searchQuery || undefined,
     condition: conditionFilter || undefined,
     conditionTerms: conditionSearchTerms,
     region: activeRegion !== "all" ? activeRegion : undefined,
-    country: geoCountry || undefined,
     state: dbStateCode,
-    stateTerms: dbStateTerms,
     category: activeCategory !== "all" ? activeCategory : undefined,
     type: activeListingType,
     sortBy: dbSortBy,
-    origin: dbSortBy === "distance" ? proximityOrigin ?? undefined : undefined,
     limit: DB_PAGE_SIZE,
     offset: dbOffset,
   }, { keepPreviousData: true } as any);
   const dbResults = dbData?.results ?? [];
   const dbTotal = dbData?.total ?? 0;
-  const dbProximity = dbData?.proximity;
-
-  // Homepage map visitors should land directly on the complete database-backed
-  // professional directory, not a small set of local sample cards.
-  const isLocationDirectoryView = activeRegion !== "all" || Boolean(geoCountry) || Boolean(geoState) || Boolean(searchQuery) || Boolean(conditionFilter) || activeCategory !== "all";
 
   const featured = filtered.filter(l => l.featured);
   const rest = filtered.filter(l => !l.featured);
@@ -852,18 +770,17 @@ export default function DirectoryPage() {
       title={conditionFilter ? `${conditionFilter} Professionals & Organizations` : "Global Disability Directory"}
       subtitle={conditionFilter
         ? `Professional support matched to ${conditionFilter}, with organizations and services available if you broaden the result type.`
-        : `${directoryProfessionalTotal ? `${directoryProfessionalTotal.toLocaleString()} professionals` : "29,000+ professionals"} and ${directoryListingTotal ? `${directoryListingTotal.toLocaleString()} total listings` : "39,000+ directory listings"} across 100+ countries — sourced from public directories worldwide.`}
+        : "Real verified organizations and professionals across 100+ countries — sourced from public directories worldwide."}
       heroColor="oklch(0.22 0.06 240)"
-      badge={directoryListingTotal ? `${directoryListingTotal.toLocaleString()} Directory Listings` : "39,000+ Directory Listings"}
+      badge={`${listings.length.toLocaleString()} Real Verified Listings`}
       breadcrumb={[{ label: "Directory", href: "/directory" }]}
     >
       {/* ── Cascading 3-level sticky nav ── */}
-        <CascadingNav
-          activeRegion={activeRegion}
-          geoCountry={geoCountry}
-          geoState={geoState}
-          filteredCount={isLocationDirectoryView ? dbTotal : filtered.length}
-          regionCounts={activeListingType === "Professional" ? directoryProfessionalRegionCounts : directoryRegionCounts}
+      <CascadingNav
+        activeRegion={activeRegion}
+        geoCountry={geoCountry}
+        geoState={geoState}
+        filteredCount={conditionFilter || searchQuery ? dbTotal : filtered.length}
         onRegionChange={(r) => { setActiveRegion(r); setGeoCountry(""); setGeoState(""); }}
         onCountryChange={(c) => { setGeoCountry(c); setGeoState(""); }}
         onStateChange={setGeoState}
@@ -890,7 +807,7 @@ export default function DirectoryPage() {
           <div className="flex items-center gap-2 mb-3">
             <Search className="h-5 w-5 text-teal-600" />
             <h2 className="text-base font-bold text-gray-900">Search Professionals & Organizations</h2>
-            <span className="ml-auto text-xs text-gray-400">{directoryListingTotal ? `${directoryListingTotal.toLocaleString()} listings` : "39,000+ listings"} across 100+ countries</span>
+            <span className="ml-auto text-xs text-gray-400">{listings.length.toLocaleString()} listings across 100+ countries</span>
           </div>
           <div className="flex gap-3">
             <div className="flex-1 relative">
@@ -899,7 +816,7 @@ export default function DirectoryPage() {
                 type="text"
                 value={searchInput}
                 onChange={e => handleSearchInput(e.target.value)}
-                    placeholder="Search by name, condition, service, city, ZIP/postal code, or country..."
+                placeholder="Search by name, condition, service, city, or country..."
                 className="w-full pl-10 pr-24 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white"
               />
               <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-2">
@@ -1145,7 +1062,7 @@ export default function DirectoryPage() {
         )}
 
         {/* Featured listings (list mode only) */}
-        {viewMode === "list" && !isLocationDirectoryView && visibleFeatured.length > 0 && (
+        {viewMode === "list" && visibleFeatured.length > 0 && (
           <div className="mb-10">
             <div className="flex items-center gap-3 mb-4">
               <h2 className="text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>
@@ -1162,7 +1079,7 @@ export default function DirectoryPage() {
         )}
 
         {/* All other listings (list mode only) */}
-        {viewMode === "list" && !isLocationDirectoryView && visibleRest.length > 0 && (
+        {viewMode === "list" && visibleRest.length > 0 && (
           <div>
             <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
               {conditionFilter ? "Additional Matches" : featured.length > 0 ? "More Organizations" : "All Organizations"}
@@ -1174,7 +1091,7 @@ export default function DirectoryPage() {
         )}
 
         {/* Load More pagination */}
-        {viewMode === "list" && !isLocationDirectoryView && hasMore && (
+        {viewMode === "list" && hasMore && (
           <div className="mt-8 text-center">
             <p className="text-sm text-gray-500 mb-3">
               Showing <strong>{totalVisible.toLocaleString()}</strong> of <strong>{filtered.length.toLocaleString()}</strong> listings
@@ -1188,7 +1105,7 @@ export default function DirectoryPage() {
             </button>
           </div>
         )}
-        {viewMode === "list" && !isLocationDirectoryView && !hasMore && filtered.length > PAGE_SIZE && (
+        {viewMode === "list" && !hasMore && filtered.length > PAGE_SIZE && (
           <div className="mt-6 text-center text-sm text-gray-400">
             All {filtered.length.toLocaleString()} listings shown
           </div>
@@ -1201,82 +1118,30 @@ export default function DirectoryPage() {
             <div className="flex flex-wrap items-center gap-3 mb-3">
               <div className="h-1 w-10 rounded-full" style={{ backgroundColor: "oklch(0.48 0.12 192)" }} />
               <h2 className="text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>
-                {conditionFilter ? "Professionals & Organizations" : isLocationDirectoryView ? "Professional Directory Results" : "Full Directory"}
+                {conditionFilter ? "Professionals & Organizations" : "Full Directory"}
               </h2>
               <span className="text-xs px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-100 font-semibold">
                 {dbFetching ? "Loading..." : `${dbTotal.toLocaleString()} results`}
               </span>
-              {/* ZIP/postal-code distance sorting and sort dropdown */}
-              <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
-                <label htmlFor="directory-proximity-postal" className="sr-only">ZIP or postal code for nearest professionals</label>
-                <input
-                  id="directory-proximity-postal"
-                  value={proximityPostal}
-                  onChange={event => setProximityPostal(event.target.value)}
-                  onKeyDown={event => {
-                    if (event.key === "Enter") {
-                      event.preventDefault();
-                      void applyProximitySort();
-                    }
-                  }}
-                  placeholder="ZIP / postal"
-                  inputMode="text"
-                  autoComplete="postal-code"
-                  className="w-28 rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-xs text-gray-700 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-teal-400"
-                />
-                <button
-                  type="button"
-                  onClick={() => void applyProximitySort()}
-                  disabled={resolvePostalLocation.isPending}
-                  className="inline-flex items-center gap-1 rounded-lg bg-teal-700 px-2.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                  {resolvePostalLocation.isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Navigation className="h-3.5 w-3.5" />}
-                  Nearest
-                </button>
-                <label htmlFor="directory-sort" className="text-xs text-gray-500 font-medium whitespace-nowrap">Sort by:</label>
+              {/* Sort dropdown */}
+              <div className="ml-auto flex items-center gap-2">
+                <label className="text-xs text-gray-500 font-medium whitespace-nowrap">Sort by:</label>
                 <select
-                  id="directory-sort"
                   value={dbSortBy}
-                  onChange={e => {
-                    const value = e.target.value as typeof dbSortBy;
-                    if (value === "distance" && !proximityOrigin) {
-                      setProximityMessage("Enter a ZIP or postal code, then choose Nearest to sort by proximity.");
-                      return;
-                    }
-                    setDbSortBy(value);
-                    setDbOffset(0);
-                  }}
+                  onChange={e => { setDbSortBy(e.target.value as typeof dbSortBy); setDbOffset(0); }}
                   className="text-xs border border-gray-200 rounded-lg px-2.5 py-1.5 bg-white text-gray-700 font-medium focus:outline-none focus:ring-2 focus:ring-teal-400 cursor-pointer"
                 >
                   <option value="relevance">Best Match</option>
-                  <option value="distance" disabled={!proximityOrigin}>Nearest by ZIP/postal code</option>
                   <option value="name_asc">A → Z</option>
                   <option value="name_desc">Z → A</option>
                   <option value="newest">Recently Added</option>
                 </select>
               </div>
             </div>
-            {(proximityMessage || dbProximity) && (
-              <div className={`mb-4 flex flex-wrap items-center gap-2 rounded-xl border px-4 py-3 text-xs leading-relaxed ${dbProximity?.active ? "border-teal-200 bg-teal-50 text-teal-900" : "border-amber-200 bg-amber-50 text-amber-900"}`} aria-live="polite">
-                <Navigation className="h-4 w-4 shrink-0" />
-                <span>
-                  {dbProximity?.active
-                    ? `Nearest-first results from ${dbProximity.origin}. Distance is available for ${(dbProximity.locatedResults ?? 0).toLocaleString()} of ${(dbProximity.totalResults ?? 0).toLocaleString()} professional matches and is estimated from each listed city center.`
-                    : dbProximity?.reason ?? proximityMessage}
-                </span>
-                {proximityOrigin && (
-                  <button type="button" onClick={clearProximitySort} className="ml-auto underline underline-offset-2 hover:text-teal-950">
-                    Clear proximity
-                  </button>
-                )}
-              </div>
-            )}
             <p className="text-sm text-gray-500 mb-5">
               {conditionFilter
                 ? `Professional matches for ${conditionFilter}, including therapists, doctors, specialists, and support services. Click any card for full details.`
-                : isLocationDirectoryView
-                  ? `Showing every paginated professional match for ${geoState || geoCountry || REGION_LABELS[activeRegion]?.label || "your selected location"}. Use Next to browse the complete result set.`
-                  : "Professionals and organizations in the Ability Village directory — therapists, doctors, specialists, and support services. Click any card for full details."}
+                : "Professionals and organizations in the Ability Village directory — therapists, doctors, specialists, and support services. Click any card for full details."}
             </p>
             {/* Tasteful sponsor spot — one premium placement above the results grid */}
             <SponsorPlacement
@@ -1346,11 +1211,6 @@ export default function DirectoryPage() {
                       <div className="flex flex-wrap gap-1.5 text-xs text-gray-500">
                         {r.city && (
                           <span className="flex items-center gap-1"><MapPin className="h-3 w-3" />{r.city}{r.state ? `, ${r.state}` : ""}</span>
-                        )}
-                        {typeof r.distanceKm === "number" && Number.isFinite(r.distanceKm) && (
-                          <span className="flex items-center gap-1 rounded-full border border-indigo-100 bg-indigo-50 px-2 py-0.5 font-semibold text-indigo-700">
-                            <Navigation className="h-3 w-3" />{formatDistance(r.distanceKm, activeRegion)}
-                          </span>
                         )}
                         {r.category && (
                           <span className="px-2 py-0.5 bg-gray-50 rounded-full border border-gray-100">{r.category}</span>

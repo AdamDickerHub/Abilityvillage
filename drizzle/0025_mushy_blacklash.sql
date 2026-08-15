@@ -1,1 +1,0 @@
-ALTER TABLE `condition_monitor_settings` ADD `scheduleCronTaskUidSecondary` varchar(65);

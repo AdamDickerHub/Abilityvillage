@@ -32,7 +32,7 @@ import {
   UserX,
   Edit2,
 } from "lucide-react";
-import { Calendar, BarChart2, Lightbulb, Search, MessageSquare, Star, Target, ThumbsUp, ThumbsDown } from "lucide-react";
+import { Calendar, BarChart2, Lightbulb, Search, MessageSquare, Star, ThumbsUp, ThumbsDown } from "lucide-react";
 import { Download } from "lucide-react";
 import { Send, X as XIcon } from "lucide-react";
 import { conditions as allConditions, CATEGORY_LABELS } from "@/data/conditions";
@@ -287,10 +287,6 @@ export default function AdminDashboard() {
                 </div>
               ))}
             </div>
-            <Link href="/admin/directory-coverage" className="mt-5 inline-flex items-center gap-2 rounded-xl border border-teal-200/30 bg-teal-400/10 px-4 py-2.5 text-sm font-semibold text-teal-100 hover:bg-teal-400/20 transition-colors">
-              <Target className="h-4 w-4" /> Directory Coverage Targets &amp; Verified Listing Review
-              <ChevronRight className="h-4 w-4" />
-            </Link>
           </div>
         </section>
 

@@ -155,34 +155,6 @@
       "when": 1786723338828,
       "tag": "0021_tranquil_firelord",
       "breakpoints": true
-    },
-    {
-      "idx": 22,
-      "version": "5",
-      "when": 1786739358359,
-      "tag": "0022_powerful_rattler",
-      "breakpoints": true
-    },
-    {
-      "idx": 23,
-      "version": "5",
-      "when": 1786743628709,
-      "tag": "0023_hot_iron_lad",
-      "breakpoints": true
-    },
-    {
-      "idx": 24,
-      "version": "5",
-      "when": 1786743656975,
-      "tag": "0024_short_liz_osborn",
-      "breakpoints": true
-    },
-    {
-      "idx": 25,
-      "version": "5",
-      "when": 1786744704887,
-      "tag": "0025_mushy_blacklash",
-      "breakpoints": true
     }
   ]
 }

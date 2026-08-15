@@ -26,7 +26,3 @@
 ## Recommended actions
 
 The first listing-outreach and verification work should prioritize **FASD, PTSD, Cerebral Palsy, and Down Syndrome**. For Cerebral Palsy and Down Syndrome, the large total-match counts combined with almost no `Professional`-typed records also warrant a data-quality audit of existing listings before new outreach. The next review should break these counts down by region and state/province so the directory can target the places where families have the fewest professional options.
-
-## Classification audit outcome
-
-The August 14, 2026 review found **258 Organization / 1 Professional** matches for Cerebral Palsy and **273 Organization / 1 Professional** matches for Down Syndrome. There were no matching records with an empty listing type. Because the records in the potential pool are already explicitly classified as organizations, no automatic type change was made. The new administrator-only review queue permits a change only after a verified record is individually examined and a required evidence note is saved to the audit log.

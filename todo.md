@@ -9,76 +9,10 @@
 - [x] Add a phone-sized browser regression for the condition-directory flow and re-verify its persistent condition and professional filters
 
 ## Current request: Condition Discovery Enhancements
-- [x] Define safe, common search synonyms for high-traffic conditions and route them to the correct condition filter
-- [x] Add a location-first “Find providers near you” path from condition pages without requiring a visitor to share location
-- [x] Review directory coverage for high-traffic conditions and document actionable professional-listing gaps
-- [x] Add browser and responsive regression coverage for synonym matching and nearby-provider routing
-
-## Current request: Priority Coverage and Admin Targets
-- [x] Audit Cerebral Palsy and Down Syndrome directory records for listing-type corrections without changing unverified profiles
-- [x] Create a verified FASD and PTSD outreach-priority brief using official organization sources without publishing new listings
-- [x] Add an administrator coverage dashboard with regional targets and the priority-condition gap summary
-- [x] Add safe classification-review controls for administrators and regression coverage for the new reporting workflow
-
-## Current request: Outreach Priority Sorting and Filtering
-- [x] Add FASD/PTSD condition filters and verified-coverage status filters to the administrator coverage dashboard
-- [x] Add sort controls that rank outreach rows by coverage shortfall, verified professional count, and region
-- [x] Add a concise prioritized-outreach summary that explains the active ranking and zero-coverage regions
-- [x] Add administrator browser regression coverage for the new filter and sort workflow
-- [x] Name the visible zero-verified FASD/PTSD regions in the prioritized-outreach summary
-- [x] Assert filtered outreach table contents and deterministic sort order in the administrator browser regression
-- [x] Keep named zero-coverage regions visible in a compact outreach-summary preview on desktop and mobile
-- [x] Verify the compact named zero-coverage summary at a phone-sized viewport after applying outreach filters
-
-## Current request: Manual-Only Outreach Workspace
-- [x] Make the administrator outreach dashboard explicitly manual-only, with no automatic contact, email, submission, or publication actions
-- [x] Add owner-directed outreach preparation controls that expose official-source links and copyable outreach details without sending anything
-- [x] Verify the manual-only boundary and responsive outreach preparation workflow in the administrator dashboard
-
-## Current request: Long COVID Find Support Verification
-- [x] Verify the Long COVID Find Support route preserves the selected condition and Professional result type on desktop and phone
-- [x] Verify the Long COVID nearby-provider route preserves condition and location-aware professional discovery
-
-## Current request: Weekly All-Condition Directory Regression
-- [x] Select the execution and reporting approach for weekly checks across all 120 condition directory workflows
-- [x] Implement a non-mutating weekly regression runner and durable result reporting
-- [x] Configure and verify the weekly automated condition-directory regression schedule
-- [x] Configure a dedicated audit schedule without replacing the active every-two-days blog writer schedule
-
-## Current request: Weekly Built-In Condition Monitor
-- [x] Define the 120-condition read-only route, professional-filter, nearby-provider, and pagination verification contract
-- [x] Store weekly monitor runs and condition-level failures for administrator review
-- [x] Add a manual run control and a clear monitoring-results view to the administrator dashboard
-- [x] Schedule the non-mutating monitor for Sundays at 3:00 AM Eastern without altering the Blog Writer schedule
-- [x] Add regression coverage proving the monitor does not change listings, public content, or outreach records
-- [x] Verify actual condition-page Find Support and Choose Providers Near You link targets for all 120 guides in the weekly monitor
-- [x] Verify and record pagination availability for condition searches with more than one professional result page
-- [x] Prove monitor runs leave public CMS content and outreach-monitor records unchanged as well as directory listings
-- [x] Verify rendered Find Support and Choose Providers Near You destinations for all 120 condition pages against the shared route contract
-- [x] Add rendered DOM verification that visible condition-page support links match the shared contract across the full catalog
-- [x] Make the weekly built-in monitor run at exactly 3:00 AM America/New_York across daylight-saving changes without affecting the Blog Writer
-- [x] Document and verify the final built-in monitor job type, paired cron configuration, next run, and unchanged Blog Writer automation
-
-## Current request: Homepage Map and Location Discovery
-- [x] Audit homepage map state/province selection routes and directory query limits for United States and Canada
-- [x] Normalize and apply state/province, city, ZIP/postal-code, and country filtering so map selections return complete professional sets
-- [x] Verify representative U.S. state and Canadian province map selections, city searches, and ZIP/postal-code searches return full paginated results
-- [x] Add browser and server regression coverage for homepage-map-to-directory professional discovery
-- [x] Replace stale sticky directory region-tab counts with the same live directory professional counts used by the map and hero
-- [x] Pass a specific country filter from homepage map country selections and verify a non-U.S./Canada country route
-- [x] Add server-side directory location-contract coverage for normalized state/province terms and city/ZIP/postal searches
-- [x] Verify location-selected directory results retain accessible complete-result pagination when a professional total exceeds one page
-- [x] Pass a specific country filter from homepage map country selections and verify a non-U.S./Canada country route
-- [x] Add server-side directory location-contract coverage for normalized state/province terms and city/ZIP/postal searches
-- [x] Verify location-selected directory results retain accessible complete-result pagination when a professional total exceeds one page
-
-## Current request: All-Condition Content and Local Professional Discovery
-- [x] Audit every condition record for core guide content, enriched modules, affiliate recommendations, and condition-aware professional discovery
-- [x] Define and implement a complete reusable baseline for every condition page without fabricating condition-specific facts
-- [x] Ensure all condition pages offer condition-preserving nearby-professional routing based on a visitor’s selected region, country, or state
-- [x] Identify condition-and-region professional coverage gaps and surface clear next actions without publishing unverified profiles
-- [x] Add automated all-condition route, baseline-content, and desktop/mobile nearby-provider regression coverage
-- [x] Apply saved country and state/province selections to nearby-provider routes, with explicit region/country/state regression coverage
+- [ ] Define safe, common search synonyms for high-traffic conditions and route them to the correct condition filter
+- [ ] Add a location-first “Find providers near you” path from condition pages without requiring a visitor to share location
+- [ ] Review directory coverage for high-traffic conditions and identify actionable professional-listing gaps
+- [ ] Add browser and responsive regression coverage for synonyms, nearby-provider routing, and coverage-report links
 
 ## Current request: Consistent Community Hub Crisis Guides
 - [x] Review the reference crisis-playbook and audit all Community hubs for current crisis-support coverage
@@ -1535,18 +1469,10 @@
 - [x] Submit sitemap to Google Search Console — intentionally skipped per user instruction; manual path remains search.google.com/search-console → Sitemaps → sitemap.xml
 - [x] Submit sitemap to Google Search Console — skipped per user request (manual step: search.google.com/search-console → Sitemaps → sitemap.xml)
 
-## Current request: Physical Mobile Hamburger Repair
-- [x] Trace why the mobile hamburger trigger is absent on the reported physical-phone layout
-- [x] Restore a persistent, accessible mobile-only navigation trigger that remains visible after load and scroll
-- [x] Verify phone-sized touch open/close behavior, accessible state changes, and no desktop-header regression
-
-## Current request: Mobile Listing Action Alignment
-- [x] Inspect the listing-panel Visit Website, Call Now, and Close action row at the reported phone layout
-- [x] Align all mobile listing actions to consistent equal dimensions, baseline, and spacing
-- [x] Verify the action row does not overlap the floating back-to-top control or mobile hamburger
-
-## Current request: ZIP-Based Professional Proximity
-- [x] Audit existing directory coordinate coverage, geocoding utilities, and location-sort behavior
-- [x] Add a privacy-conscious ZIP/postal-code entry and nearest-professional sort with clear no-location fallback
-- [x] Calculate and display distance for applicable professional results without changing listing data
-- [x] Add desktop and phone regression coverage for ZIP/postal proximity sorting and accessibility
+## Current request: United States Live Map Totals
+- [x] Audit live U.S. and state-level professional, organization, and condition coverage totals against homepage-map labels
+- [x] Replace any static U.S. and state sample counts with live, explicitly labeled total metrics
+- [x] Verify state click and hover views match the same live totals used by the directory
+- [x] Add responsive map and server regression coverage for U.S. and state-level count accuracy
+- [x] Normalize full-name U.S. state entries into the same map state totals as postal abbreviations
+- [x] Synchronize stale public Conditions A–Z metadata with the restored 120-guide catalog

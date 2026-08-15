@@ -59,7 +59,6 @@ export default function DbListingDetailModal({ listing, onClose }: Props) {
   const fullAddress = [listing.address, listing.city, listing.state, listing.zip, listing.country]
     .filter(Boolean)
     .join(", ");
-  const actionColumns = listing.website && listing.phone ? "grid-cols-3" : "grid-cols-2";
 
   const specialties: string[] = (() => {
     if (!listing.specialties) return [];
@@ -229,13 +228,13 @@ export default function DbListingDetailModal({ listing, onClose }: Props) {
         </div>
 
         {/* Footer actions */}
-        <div className={`grid ${actionColumns} items-stretch gap-3 px-6 pb-6`}>
+        <div className="px-6 pb-6 flex gap-3">
           {listing.website && (
             <a
               href={listing.website.startsWith("http") ? listing.website : `https://${listing.website}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[76px] w-full items-center justify-center rounded-xl px-2 py-3 text-center text-sm font-semibold leading-tight text-white transition-all hover:-translate-y-0.5 hover:opacity-90"
+              className="flex-1 text-center py-3 rounded-xl text-sm font-semibold text-white transition-all hover:opacity-90 hover:-translate-y-0.5"
               style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
             >
               Visit Website
@@ -244,14 +243,14 @@ export default function DbListingDetailModal({ listing, onClose }: Props) {
           {listing.phone && (
             <a
               href={`tel:${listing.phone}`}
-              className="inline-flex min-h-[76px] w-full items-center justify-center rounded-xl border border-teal-200 px-2 py-3 text-center text-sm font-semibold leading-tight text-teal-700 transition-all hover:bg-teal-50"
+              className="flex-1 text-center py-3 rounded-xl text-sm font-semibold text-teal-700 border border-teal-200 hover:bg-teal-50 transition-all"
             >
               Call Now
             </a>
           )}
           <button
             onClick={onClose}
-            className="inline-flex min-h-[76px] w-full items-center justify-center rounded-xl border border-gray-200 px-2 py-3 text-center text-sm font-semibold leading-tight text-gray-600 transition-all hover:bg-gray-50"
+            className="px-5 py-3 rounded-xl text-sm font-semibold text-gray-600 border border-gray-200 hover:bg-gray-50 transition-all"
           >
             Close
           </button>
