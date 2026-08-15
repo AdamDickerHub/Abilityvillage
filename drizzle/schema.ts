@@ -70,6 +70,30 @@ export type OrgSuggestion = typeof orgSuggestions.$inferSelect;
 export type InsertOrgSuggestion = typeof orgSuggestions.$inferInsert;
 
 /**
+ * Candidates discovered from official Canadian service-navigation sources.
+ * They are never public listings: an administrator must independently review
+ * and choose whether to create a separate approved directory entry.
+ */
+export const canadianDiscoveryCandidates = mysqlTable("canadian_discovery_candidates", {
+  id: int("id").autoincrement().primaryKey(),
+  provinceCode: varchar("province_code", { length: 2 }).notNull(),
+  candidateName: varchar("candidate_name", { length: 256 }).notNull(),
+  candidateUrl: varchar("candidate_url", { length: 512 }).notNull(),
+  sourceTitle: varchar("source_title", { length: 256 }).notNull(),
+  sourceUrl: varchar("source_url", { length: 512 }).notNull(),
+  summary: text("summary"),
+  discoveryMethod: varchar("discovery_method", { length: 64 }).default("official_source_search").notNull(),
+  status: mysqlEnum("status", ["pending_review", "reviewed", "dismissed"]).default("pending_review").notNull(),
+  adminNotes: text("admin_notes"),
+  reviewedByUserId: int("reviewed_by_user_id"),
+  reviewedAt: timestamp("reviewed_at"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type CanadianDiscoveryCandidate = typeof canadianDiscoveryCandidates.$inferSelect;
+
+/**
  * Practice / professional listing submissions from the "List Your Practice" form.
  * Admin reviews and approves/rejects each submission.
  */

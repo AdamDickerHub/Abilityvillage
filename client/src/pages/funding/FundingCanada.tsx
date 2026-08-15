@@ -27,6 +27,12 @@ export default function FundingCanada() {
       />
 <HubLayout hubTitle="Canada — Disability Funding by Province" hubTagline="All 13 provinces and territories — RDSP, provincial disability benefits, autism funding, and more" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Globe} navItems={FUNDING_NAV} rootLabel="Funding Hub" rootHref="/funding">
 
+      <section className="mb-10 rounded-2xl border border-teal-200 bg-teal-50 p-6">
+        <h2 className="text-xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Find the official pathway for your province or territory</h2>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-gray-700">Program rules change. Use our province-by-province guide for current official benefits and disability-service navigation links, then confirm your eligibility with the responsible public program.</p>
+        <a href="/guides/canada-benefits" className="mt-4 inline-flex rounded-lg bg-teal-700 px-4 py-2 text-sm font-bold text-white">Open Canada Benefits by Province →</a>
+      </section>
+
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Federal Programs (All Provinces)</h2>
         <p className="text-gray-600 mb-5">Federal disability benefits available to all Canadians.</p>

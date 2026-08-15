@@ -1492,6 +1492,14 @@
 - [x] Add all-region regression coverage and responsive verification for Canadian map hover and selected-region metrics
 - [x] Document the Canadian reconciliation results and any directory source-coverage limitations
 
+## Current request: Canadian Coverage Expansion
+- [x] Audit official Canadian provider discovery sources, approval safeguards, and province/territory benefit programs
+- [x] Create a review-only Canadian provider discovery queue that cannot publish or contact listings automatically
+- [x] Add province/territory-specific Canadian benefits pathways with official source links and clear jurisdiction labels
+- [x] Add an administrator Canada coverage-progress panel with regional gaps, approved/pending discovery, and source status
+- [x] Validate approval safeguards, Canadian resource links, coverage metrics, and responsive admin/public views
+- [x] Reconcile the Canada coverage dashboard’s public listing totals with the same live metric contract used by the map
+
 ## Current request: Original-Site Content Migration
 - [x] Inventory every original SpecialNeeds.help page, guide, worksheet, form, and downloadable resource
 - [x] Compare the verified original-site inventory against Ability Village pages, hubs, tools, and resource packs

@@ -51,6 +51,7 @@ const staticPages = [
   { url: "/funding/federal", priority: "0.7", changefreq: "monthly" },
   { url: "/funding/states", priority: "0.7", changefreq: "monthly" },
   { url: "/funding/canada", priority: "0.7", changefreq: "monthly" },
+  { url: "/guides/canada-benefits", priority: "0.8", changefreq: "monthly" },
   { url: "/funding/uk-europe", priority: "0.7", changefreq: "monthly" },
   { url: "/funding/international", priority: "0.7", changefreq: "monthly" },
   { url: "/funding/grants", priority: "0.7", changefreq: "monthly" },

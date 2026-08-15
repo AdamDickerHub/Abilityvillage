@@ -84,6 +84,8 @@ import GetInvolvedPage from "./pages/GetInvolved";
 import { OriginalSiteMigrationGuide } from "./pages/OriginalSiteMigrationGuides";
 import { MensHealthHub, WomensHealthHub } from "./pages/HealthHubs";
 import AdminMigrationAudit from "./pages/AdminMigrationAudit";
+import AdminCanadaCoverage from "./pages/AdminCanadaCoverage";
+import CanadaBenefitsPathways from "./pages/CanadaBenefitsPathways";
 // Veterans Hub sub-pages
 import VeteransMentalHealth from "./pages/veterans/VeteransMentalHealth";
 import VeteransBenefits from "./pages/veterans/VeteransBenefits";
@@ -252,6 +254,7 @@ function Router() {
       <Route path="/account" component={AccountPage} />
       <Route path="/admin" component={AdminDashboardPage} />
       <Route path="/admin/migration-audit" component={AdminMigrationAudit} />
+      <Route path="/admin/canada-coverage" component={AdminCanadaCoverage} />
       <Route path="/admin/blog" component={AdminBlogPage} />
       <Route path="/admin/cms" component={CMSWorkspacePage} />
       <Route path="/editors" component={CMSWorkspacePage} />
@@ -385,6 +388,7 @@ function Router() {
       <Route path="/funding/able-trusts" component={FundingAbleTrusts} />
       <Route path="/funding/grants" component={FundingGrants} />
       <Route path="/funding/canada" component={FundingCanada} />
+      <Route path="/guides/canada-benefits" component={CanadaBenefitsPathways} />
       <Route path="/funding/uk-europe" component={FundingUKEurope} />
       <Route path="/funding/international" component={FundingInternational} />
       {/* Education Hub */}

@@ -692,6 +692,7 @@ export default function Header() {
               { href: "/communication-choices", label: "Communication Choices", icon: MessageCircle },
               { href: "/medical-tourism", label: "Medical Tourism & Care Travel", icon: Globe },
               { href: "/international-rights-benefits", label: "Canada & UK Rights and Benefits", icon: Globe },
+              { href: "/guides/canada-benefits", label: "Canada Benefits by Province", icon: Globe },
               { href: "/events", label: "Events & Conferences", icon: Calendar },
               { href: "/grants", label: "Grants & Financial Aid", icon: DollarSign },
               { href: "/planning-ahead", label: "Planning Ahead for Your Child", icon: ClipboardList },
