@@ -42,4 +42,19 @@ describe("Version 1 migration safeguards", () => {
       "/condition/:slug",
     ].forEach(route => expect(app).toContain(route));
   });
+
+  it("keeps moderation triage and official-source review administrator-controlled", () => {
+    const moderation = readFileSync(new URL("../client/src/pages/AdminMigrationSubmissions.tsx", import.meta.url), "utf8");
+    const audit = readFileSync(new URL("../client/src/pages/AdminMigrationAudit.tsx", import.meta.url), "utf8");
+    const stories = readFileSync(new URL("../client/src/pages/parents/Stories.tsx", import.meta.url), "utf8");
+    const employment = readFileSync(new URL("../client/src/pages/Employment.tsx", import.meta.url), "utf8");
+
+    expect(moderation).toContain("Review checklist");
+    expect(moderation).toContain("Review note (private)");
+    expect(moderation).toContain("QualityCues");
+    expect(audit).toContain("Official-source review protocol");
+    expect(audit).toContain("No source check automatically changes public content");
+    expect(stories).toContain("What the editor checks:");
+    expect(employment).toContain("For a clearer review:");
+  });
 });

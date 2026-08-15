@@ -1531,11 +1531,11 @@
 - [x] Validate the complete migration without changing the current main navigation, homepage, brand, hub hierarchy, or approval requirements
 
 ## Current request: Version 1 Migration Follow-Up
-- [ ] Audit the new administrator review queues and current story, employment, and safety-resource workflows
-- [ ] Add practical content-quality safeguards and triage support to the administrator review experience
-- [ ] Add clear submission expectations and status information for stories and employment opportunities
-- [ ] Document a safe administrator-controlled process for periodic official-source review without automatic publishing
-- [ ] Test, publish, and document the completed follow-up improvements
+- [x] Audit the new administrator review queues and current story, employment, and safety-resource workflows
+- [x] Add practical content-quality safeguards and triage support to the administrator review experience
+- [x] Add clear submission expectations and status information for stories and employment opportunities
+- [x] Document a safe administrator-controlled process for periodic official-source review without automatic publishing
+- [x] Test, publish, and document the completed follow-up improvements
 
 ## Current request: Universal Submission Approval & Admin Email
 - [x] Inventory every public submission flow, its publication state, administrator queue, and notification recipient
