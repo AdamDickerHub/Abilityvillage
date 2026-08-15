@@ -6,9 +6,11 @@ import { createRoot } from "react-dom/client";
 import superjson from "superjson";
 import App from "./App";
 import { startLogin } from "./const";
+import { initializePerformanceMeasurement } from "./lib/performanceMeasurement";
 import "./index.css";
 
 const queryClient = new QueryClient();
+initializePerformanceMeasurement();
 
 const redirectToLoginIfUnauthorized = (error: unknown) => {
   if (!(error instanceof TRPCClientError)) return;

@@ -52,6 +52,7 @@ test("Community hub crisis guides provide hub-specific plans, anchors, and Medic
 
     await page.setViewportSize({ width: 390, height: 844 });
     await page.getByRole("button", { name: "Open navigation menu" }).click();
+    await page.getByText("Browse all topics & hubs", { exact: true }).click();
     const mobileDirectoryLink = page.getByRole("link", { name: "Hub Crisis Support Guides" });
     await mobileDirectoryLink.waitFor();
     expect(await mobileDirectoryLink.getAttribute("href")).toBe("/crisis-support");

@@ -26,7 +26,7 @@ describe("Speech Progress Tracker first-visit onboarding", () => {
 
       await page.goto("/tools/speech-progress-tracker/dashboard", { waitUntil: "domcontentloaded" });
       await page.getByRole("heading", { name: "Begin with one private profile" }).waitFor();
-      await page.getByRole("button", { name: "Create first profile" }).click();
+      await page.getByTestId("tracker-first-visit-prompt").getByRole("button", { name: "Create first profile" }).click();
       await page.getByRole("heading", { name: "Create a new profile" }).waitFor();
       await page.getByRole("button", { name: "Cancel" }).click();
 

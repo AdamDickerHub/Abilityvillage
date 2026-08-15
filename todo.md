@@ -1563,6 +1563,20 @@
 - [x] Identify and rank practical optimizations and additions by impact, effort, and implementation readiness
 - [x] Deliver a complete evidence-based website audit with a prioritized next-step roadmap
 
+## Current request: Priority Optimization Implementation
+- [x] Audit existing patterns for guided discovery, mobile navigation, approval triage, and analytics measurement
+- [x] Build a public Start with Your Situation route that guides visitors to existing high-intent support paths
+- [x] Add contextual entry points to guided discovery without changing the main navigation hierarchy
+- [x] Simplify mobile discovery using high-intent quick paths and progressive disclosure of deep links
+- [x] Add safe administrator triage acceleration without automated publication or bulk publishing
+- [x] Add privacy-conscious interaction measurement foundations and explain their scope
+- [x] Add regression coverage, validate desktop and phone behavior, and publish the optimization set
+
+## Current request: Persistent Mobile Hamburger Repair
+- [x] Reproduce the reported hamburger failure through phone load, delay, scroll, resize, and touch interaction states
+- [x] Repair the underlying hamburger visibility or touch-interception fault without altering desktop navigation
+- [x] Add physical-phone regression coverage for persistent visibility and repeated open/close interactions
+
 ## Current request: Original-Site Content Migration
 - [x] Inventory every original SpecialNeeds.help page, guide, worksheet, form, and downloadable resource
 - [x] Compare the verified original-site inventory against Ability Village pages, hubs, tools, and resource packs

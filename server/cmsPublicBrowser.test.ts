@@ -46,6 +46,7 @@ describe("public CMS rendering", () => {
       const menuBox = await menuButton.boundingBox();
       if (!menuBox) throw new Error("Mobile navigation trigger has no touch target");
       await mobilePage.touchscreen.tap(menuBox.x + menuBox.width / 2, menuBox.y + menuBox.height / 2);
+      await mobilePage.getByText("Browse all topics & hubs", { exact: true }).click();
       await mobilePage.locator("#mobile-navigation").getByRole("link", { name: label, exact: true }).waitFor();
       await mobile.close();
     } finally {

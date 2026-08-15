@@ -13,6 +13,7 @@ export default function AdminMigrationSubmissions() {
   const requestedTab = new URLSearchParams(queryString).get("queue");
   const [tab, setTab] = useState<Tab>(() => requestedTab === "jobs" || requestedTab === "removals" ? requestedTab : "stories");
   const [search, setSearch] = useState("");
+  const [pendingOnly, setPendingOnly] = useState(true);
   const utils = trpc.useUtils();
   const stories = trpc.migrationCommunity.stories.adminList.useQuery();
   const jobs = trpc.migrationCommunity.employment.adminList.useQuery();
@@ -24,9 +25,18 @@ export default function AdminMigrationSubmissions() {
   const unauthorized = [stories.error, jobs.error, removals.error].some(error => error?.data?.code === "FORBIDDEN");
   const term = search.trim().toLocaleLowerCase();
 
-  const visibleStories = useMemo(() => (stories.data ?? []).filter(story => !term || [story.title, story.content, story.displayName, story.contactEmail, story.authorRole, story.status].some(value => normalized(value).includes(term))), [stories.data, term]);
-  const visibleJobs = useMemo(() => (jobs.data ?? []).filter(job => !term || [job.title, job.description, job.organizationName, job.submitterEmail, job.country, job.status].some(value => normalized(value).includes(term))), [jobs.data, term]);
-  const visibleRemovals = useMemo(() => (removals.data ?? []).filter(request => !term || [request.requesterEmail, request.reason, request.storyId, request.status].some(value => normalized(value).includes(term))), [removals.data, term]);
+  const visibleStories = useMemo(() => [...(stories.data ?? [])].filter(story =>
+    (!pendingOnly || story.status === "pending_review") &&
+    (!term || [story.title, story.content, story.displayName, story.contactEmail, story.authorRole, story.status].some(value => normalized(value).includes(term)))
+  ).sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()), [stories.data, term, pendingOnly]);
+  const visibleJobs = useMemo(() => [...(jobs.data ?? [])].filter(job =>
+    (!pendingOnly || job.status === "pending_review") &&
+    (!term || [job.title, job.description, job.organizationName, job.submitterEmail, job.country, job.status].some(value => normalized(value).includes(term)))
+  ).sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()), [jobs.data, term, pendingOnly]);
+  const visibleRemovals = useMemo(() => [...(removals.data ?? [])].filter(request =>
+    (!pendingOnly || request.status === "pending_review") &&
+    (!term || [request.requesterEmail, request.reason, request.storyId, request.status].some(value => normalized(value).includes(term)))
+  ).sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()), [removals.data, term, pendingOnly]);
   const counts = {
     stories: (stories.data ?? []).filter(item => item.status === "pending_review").length,
     jobs: (jobs.data ?? []).filter(item => item.status === "pending_review").length,
@@ -48,7 +58,7 @@ export default function AdminMigrationSubmissions() {
 
     <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between"><div><h2 className="font-bold text-slate-900">Review checklist</h2><p className="mt-1 text-sm leading-relaxed text-slate-600">Confirm consent and identity preference for stories. For opportunities, check that the application URL, date, description, and organization information are sufficiently clear. Do not approve claims that cannot be supported by the submitted information.</p></div><div className="relative w-full md:max-w-sm"><Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" /><input value={search} onChange={event => setSearch(event.target.value)} placeholder="Search queue" className="w-full rounded-xl border border-slate-300 py-2.5 pl-9 pr-3 text-sm" /></div></div></section>
 
-    <div className="flex flex-wrap gap-2">{([ ["stories", "Stories", counts.stories], ["jobs", "Employment", counts.jobs], ["removals", "Removal requests", counts.removals] ] as const).map(([id, label, count]) => <button key={id} onClick={() => setTab(id)} className={`rounded-xl px-4 py-2 text-sm font-bold ${tab === id ? "bg-slate-900 text-white" : "border border-slate-300 bg-white text-slate-700"}`}>{label} ({count})</button>)}</div>
+    <div className="flex flex-wrap items-center gap-2">{([ ["stories", "Stories", counts.stories], ["jobs", "Employment", counts.jobs], ["removals", "Removal requests", counts.removals] ] as const).map(([id, label, count]) => <button key={id} onClick={() => setTab(id)} className={`rounded-xl px-4 py-2 text-sm font-bold ${tab === id ? "bg-slate-900 text-white" : "border border-slate-300 bg-white text-slate-700"}`}>{label} ({count})</button>)}<span className="mx-1 hidden h-7 border-l border-slate-200 sm:block" /><button onClick={() => setPendingOnly(true)} className={`rounded-xl px-4 py-2 text-sm font-bold ${pendingOnly ? "bg-teal-700 text-white" : "border border-slate-300 bg-white text-slate-700"}`}>Pending first</button><button onClick={() => setPendingOnly(false)} className={`rounded-xl px-4 py-2 text-sm font-bold ${!pendingOnly ? "bg-slate-800 text-white" : "border border-slate-300 bg-white text-slate-700"}`}>All decisions</button><span className="text-xs text-slate-500">Oldest submissions appear first. Every decision remains individual.</span></div>
     {loading && <p className="text-slate-600">Loading moderation queue…</p>}
 
     {tab === "stories" && <section className="space-y-4">{visibleStories.length ? visibleStories.map(story => <article key={story.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><div className="flex flex-wrap items-start justify-between gap-4"><div><p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-700">{story.status.replace("_", " ")} · {story.authorRole.replace("_", " ")}</p><h2 className="mt-1 text-xl font-bold text-slate-900">{story.title}</h2><p className="mt-1 text-sm text-slate-600">Private contact: {story.contactEmail} · Display: {story.identityPreference === "anonymous" ? "Anonymous" : story.displayName}</p></div><ReviewActions pending={updateStory.isPending} onApprove={adminNotes => updateStory.mutate({ id: story.id, status: "approved", adminNotes })} onReject={adminNotes => updateStory.mutate({ id: story.id, status: "rejected", adminNotes })} onRemove={adminNotes => updateStory.mutate({ id: story.id, status: "removed", adminNotes })} /></div><QualityCues cues={[story.publicationConsent ? "Publication consent recorded" : "Consent missing — do not approve", `Identity: ${story.identityPreference.replace("_", " ")}`, `${story.content.length.toLocaleString()} characters`, story.photoPermission ? "Photo permission recorded" : "No photo permission"]} /><p className="mt-4 whitespace-pre-wrap text-sm leading-relaxed text-slate-700">{story.content}</p><p className="mt-3 text-xs text-slate-500">Submitted {new Date(story.createdAt).toLocaleDateString()}{story.adminNotes ? ` · Last review note: ${story.adminNotes}` : ""}</p></article>) : <EmptyQueue search={search} label="stories" />}</section>}

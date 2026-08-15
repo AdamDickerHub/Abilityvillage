@@ -9,7 +9,7 @@ import {
   Users, Heart, HandHeart, Baby, UserCheck, Star, Medal, Cpu, AlertTriangle,
   BookOpen, Calendar, LifeBuoy, Info, Mail, Globe, ChevronDown,
   Menu, X, Phone, Search, Smile, Home, Building2, Accessibility, Bookmark, DollarSign, ClipboardList, FileText, MessageCircle,
-  User, LogOut, Edit2
+  User, LogOut, Edit2, Sparkles
 } from "lucide-react";
 import { GraduationCap, MessageSquare, ArrowLeftRight, Wrench, ArrowRight } from "lucide-react";
 import { Scale } from "lucide-react";
@@ -21,6 +21,15 @@ import { startLogin } from "@/const";
 import { trpc } from "@/lib/trpc";
 
 type MegaPanel = "conditions" | "findHelp" | "community" | "dentistry" | "technology" | "resources" | "futureCare" | "about" | null;
+
+const mobileQuickPaths = [
+  { href: "/start-with-your-situation", label: "Start here", icon: Sparkles },
+  { href: "/directory?type=Professional", label: "Find support", icon: Search },
+  { href: "/education/evaluations-assessments", label: "School & IEP", icon: GraduationCap },
+  { href: "/benefits-guide", label: "Benefits", icon: DollarSign },
+  { href: "/crisis", label: "Crisis support", icon: LifeBuoy },
+  { href: "/events", label: "Events", icon: Calendar },
+];
 
 const conditionCategories = [
   { title: "Neurodevelopmental", icon: Brain, items: [
@@ -174,6 +183,7 @@ export default function Header() {
   const [location] = useLocation();
   const headerRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const mobileCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { bookmarks } = useBookmarksContext();
   const { user, isAuthenticated, logout } = useAuth();
   const { data: cmsMainNavigation = [] } = trpc.cms.navigation.listPublic.useQuery({ menu: "main" });
@@ -188,16 +198,30 @@ export default function Header() {
     setActivePanel(null);
     setMobileOpen(false);
     setMobilePanelVisible(false);
+    if (mobileCloseTimer.current) clearTimeout(mobileCloseTimer.current);
   }, [location]);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = previousOverflow; };
+  }, [mobileOpen]);
+
+  useEffect(() => () => {
+    if (mobileCloseTimer.current) clearTimeout(mobileCloseTimer.current);
+  }, []);
+
   const openMobileMenu = () => {
+    if (mobileCloseTimer.current) clearTimeout(mobileCloseTimer.current);
     setMobileOpen(true);
-    requestAnimationFrame(() => setMobilePanelVisible(true));
+    setMobilePanelVisible(true);
   };
 
   const closeMobileMenu = () => {
     setMobilePanelVisible(false);
-    window.setTimeout(() => setMobileOpen(false), 220);
+    if (mobileCloseTimer.current) clearTimeout(mobileCloseTimer.current);
+    mobileCloseTimer.current = setTimeout(() => setMobileOpen(false), 220);
   };
 
   const openPanel = (panel: MegaPanel) => {
@@ -215,7 +239,7 @@ export default function Header() {
     <>
       <header
         ref={headerRef}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-[220] transition-all duration-300 ${
           scrolled ? "bg-white/95 backdrop-blur-xl shadow-md" : "bg-white shadow-sm"
         }`}
       >
@@ -596,28 +620,44 @@ export default function Header() {
             </div>
           </div>
         )}
+        <button
+          type="button"
+          data-testid="mobile-menu-toggle"
+          className="fixed z-[230] flex h-12 w-12 touch-manipulation items-center justify-center rounded-xl border border-teal-100 bg-teal-50 p-2 text-teal-800 shadow-lg transition-all duration-150 hover:bg-teal-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 lg:hidden pointer-events-auto"
+          style={{ top: "calc(env(safe-area-inset-top, 0px) + 0.75rem)", right: "max(0.75rem, env(safe-area-inset-right, 0px))" }}
+          onClick={() => (mobileOpen ? closeMobileMenu() : openMobileMenu())}
+          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-navigation"
+          title={mobileOpen ? "Close menu" : "Open menu"}
+        >
+          {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+        </button>
       </header>
-
-      <button
-        className="fixed right-3 top-11 z-[80] flex h-12 w-12 items-center justify-center rounded-xl border border-teal-100 bg-teal-50 p-2 text-teal-800 shadow-lg transition-all duration-150 hover:bg-teal-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 lg:hidden [@media(hover:none)]:flex"
-        onClick={() => (mobileOpen ? closeMobileMenu() : openMobileMenu())}
-        aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-        aria-expanded={mobileOpen}
-        aria-controls="mobile-navigation"
-        title={mobileOpen ? "Close menu" : "Open menu"}
-      >
-        {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-      </button>
 
       {/* Mobile menu */}
       {mobileOpen && (
         <div
           id="mobile-navigation"
           role="dialog"
+          aria-modal="true"
           aria-label="Mobile navigation"
-          className={`fixed inset-0 z-40 overflow-y-auto bg-white px-4 pb-8 pt-32 transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none lg:hidden [@media(hover:none)]:block ${mobilePanelVisible ? "translate-x-0 opacity-100" : "translate-x-full opacity-0"}`}
+          className={`fixed inset-0 z-[200] overflow-y-auto bg-white px-4 pb-8 pt-[calc(env(safe-area-inset-top,0px)+4.75rem)] transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none lg:hidden ${mobilePanelVisible ? "translate-x-0 opacity-100" : "translate-x-full opacity-0"}`}
         >
           <nav className="space-y-2">
+            <section aria-label="Popular support paths" className="rounded-2xl border border-teal-100 bg-teal-50 p-3">
+              <p className="px-1 text-xs font-bold uppercase tracking-[0.14em] text-teal-800">Popular paths</p>
+              <div className="mt-3 grid grid-cols-2 gap-2">
+                {mobileQuickPaths.map(({ href, label, icon: Icon }) => (
+                  <Link key={href} href={href} onClick={closeMobileMenu} className="flex min-h-12 items-center gap-2 rounded-xl bg-white px-3 py-2 text-sm font-bold text-slate-800 shadow-sm ring-1 ring-teal-100 transition hover:bg-teal-100">
+                    <Icon className="h-4 w-4 text-teal-700" />{label}
+                  </Link>
+                ))}
+              </div>
+            </section>
+            <details className="group rounded-2xl border border-slate-200 bg-white p-2">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-3 py-3 font-bold text-slate-800 hover:bg-slate-50"><span>Browse all topics &amp; hubs</span><ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" /></summary>
+              <div className="mt-2 space-y-1 border-t border-slate-100 pt-2">
             {[
               { href: "/", label: "Home", icon: Home },
               { href: "/conditions", label: "Conditions", icon: Brain },
@@ -709,12 +749,15 @@ export default function Header() {
               <Link
                 key={href}
                 href={href}
+                onClick={closeMobileMenu}
                 className="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-700 hover:bg-[oklch(0.94_0.04_192)] hover:text-[oklch(0.48_0.12_192)] transition-colors font-medium"
               >
                 <Icon className="h-5 w-5" />
                 {label}
               </Link>
             ))}
+              </div>
+            </details>
 
 
             {/* Saved Resources button in mobile menu */}

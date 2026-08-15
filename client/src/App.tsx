@@ -94,6 +94,7 @@ import EvaluationsAssessments from "./pages/education/EvaluationsAssessments";
 import Stories from "./pages/parents/Stories";
 import Employment from "./pages/Employment";
 import AdminMigrationSubmissions from "./pages/AdminMigrationSubmissions";
+import StartWithYourSituation from "./pages/StartWithYourSituation";
 // Veterans Hub sub-pages
 import VeteransMentalHealth from "./pages/veterans/VeteransMentalHealth";
 import VeteransBenefits from "./pages/veterans/VeteransBenefits";
@@ -312,6 +313,7 @@ function Router() {
       <Route path="/playbooks/senior" component={PlaybookSeniorPage} />
       <Route path="/feature-requests" component={FeatureRequestsPage} />
       <Route path="/get-involved" component={GetInvolvedPage} />
+      <Route path="/start-with-your-situation" component={StartWithYourSituation} />
       <Route path="/guides/getting-started">{() => <AbilityVillageResourceGuide guideKey="start-here" />}</Route>
       <Route path="/guides/using-ability-village">{() => <AbilityVillageResourceGuide guideKey="how-to-use" />}</Route>
       <Route path="/advocates/legal-navigator">{() => <AbilityVillageResourceGuide guideKey="legal-advocacy" />}</Route>

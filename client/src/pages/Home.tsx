@@ -28,6 +28,7 @@ import SEO from "@/components/SEO";
 import { AdSenseBetweenSections } from "@/components/AdSenseUnit";
 import { conditions as allConditions, CATEGORY_LABELS } from "@/data/conditions";
 import { getConditionHub } from "@/data/conditionsExtended";
+import StartWithSituation from "@/components/StartWithSituation";
 
 // ─── DISABILITY AWARENESS DAYS ────────────────────────────────────────────────
 const AWARENESS_MONTHS = [
@@ -1129,6 +1130,11 @@ export default function Home() {
             </div>
           </div>
         </div>
+
+        {/* -- GUIDED START -- */}
+        <section className="bg-[oklch(0.98_0.02_80)] py-10">
+          <div className="container max-w-6xl"><StartWithSituation compact /></div>
+        </section>
 
         {/* -- TRUSTED PARTNERS & ORGANIZATIONS -- */}
         <div className="bg-white border-b border-gray-100 py-6" style={{ overflowX: "clip", overflowY: "visible" }}>
