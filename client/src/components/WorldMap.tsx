@@ -84,7 +84,7 @@ const REGION_COLORS: Record<string, { fill: string; hover: string; stroke: strin
   other:             { fill: "#d8e4ec", hover: "#c0cfd8", stroke: "#b0bec5" },
 };
 
-const EMPTY_US_MAP_METRICS = { total: 0, professionals: 0, organizations: 0, conditionGuides: 120 };
+const EMPTY_US_MAP_METRICS = { total: 0, professionals: 0, organizations: 0, conditionGuides: 120, conditionTaggedListings: 0 };
 
 interface TooltipState {
   region: string;
@@ -113,6 +113,7 @@ const WorldMap = memo(function WorldMap() {
     professionals?: number;
     organizations?: number;
     conditionGuides?: number;
+    conditionTaggedListings?: number;
     type: "country" | "state" | "province";
   } | null>(null);
 
@@ -338,7 +339,9 @@ const WorldMap = memo(function WorldMap() {
             <div className="text-sm text-teal-700">
               {selectedLocation.count > 0
                 ? selectedLocation.region === "usa"
-                  ? `${(selectedLocation.conditionGuides ?? 120).toLocaleString()} condition guides · ${(selectedLocation.professionals ?? 0).toLocaleString()} professionals · ${(selectedLocation.organizations ?? 0).toLocaleString()} organizations`
+                  ? selectedLocation.type === "state"
+                    ? `${(selectedLocation.professionals ?? 0).toLocaleString()} professionals · ${(selectedLocation.organizations ?? 0).toLocaleString()} organizations · ${(selectedLocation.conditionTaggedListings ?? 0).toLocaleString()} condition-tagged listing${(selectedLocation.conditionTaggedListings ?? 0) === 1 ? "" : "s"}`
+                    : `${(selectedLocation.conditionGuides ?? 120).toLocaleString()} national condition guides · ${(selectedLocation.professionals ?? 0).toLocaleString()} professionals · ${(selectedLocation.organizations ?? 0).toLocaleString()} organizations`
                   : `${selectedLocation.count.toLocaleString()} resource${selectedLocation.count !== 1 ? "s" : ""} available`
                 : "No listings yet — be the first to submit one!"}
               {conditionFilter && <span className="ml-2 text-xs font-semibold px-2 py-0.5 rounded-full bg-teal-100 text-teal-700">Filtered: {conditionFilter.replace(/-/g, " ")}</span>}
@@ -376,7 +379,7 @@ const WorldMap = memo(function WorldMap() {
             </button>
             <span className="min-w-0 text-sm font-semibold" style={{ color: REGION_COLORS[zoomedRegion].fill }}>
               {zoomedRegion === "usa"
-                ? `🇺🇸 United States — ${usaMetrics.conditionGuides} condition guides · ${usaMetrics.professionals.toLocaleString()} professionals · ${usaMetrics.organizations.toLocaleString()} organizations`
+                ? `🇺🇸 United States — ${usaMetrics.conditionGuides} national condition guides · ${usaMetrics.professionals.toLocaleString()} professionals · ${usaMetrics.organizations.toLocaleString()} organizations`
                 : "🇨🇦 Canada — Click a province to browse listings"}
             </span>
             <button
@@ -479,7 +482,7 @@ const WorldMap = memo(function WorldMap() {
                       ? <>
                           <div className="font-semibold opacity-100">🩺 {(metrics?.professionals ?? 0).toLocaleString()} professionals</div>
                           <div className="font-semibold opacity-100">🏢 {(metrics?.organizations ?? 0).toLocaleString()} organizations</div>
-                          <div>{metrics?.conditionGuides ?? 120} condition guides</div>
+                          <div>{(metrics?.conditionTaggedListings ?? 0).toLocaleString()} condition-tagged listings</div>
                         </>
                       : <div className="font-semibold opacity-100">📋 {cnt} listing{cnt !== 1 ? "s" : ""} available</div>
                     : <div className="opacity-60">No listings yet</div>;
@@ -623,7 +626,7 @@ const WorldMap = memo(function WorldMap() {
                           <>
                             <div className="font-semibold opacity-100">🩺 {usaMetrics.professionals.toLocaleString()} professionals</div>
                             <div className="font-semibold opacity-100">🏢 {usaMetrics.organizations.toLocaleString()} organizations</div>
-                            <div>{usaMetrics.conditionGuides} condition guides</div>
+                            <div>{usaMetrics.conditionGuides} national condition guides</div>
                           </>
                         ) : countryCount > 0 ? (
                           <div className="font-semibold opacity-100">🏢 {countryCount} organization{countryCount !== 1 ? "s" : ""} in this country</div>

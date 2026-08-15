@@ -72,7 +72,10 @@ export const directoryRouter = router({
       const hasQuery = !!q;
       const hasCondition = normalizedConditionTerms.length > 0;
       const hasRegion = !!(region && region !== "all");
-      const hasState = !!(state?.trim());
+      const normalizedState = state?.trim().toUpperCase();
+      const stateNameByCode = Object.fromEntries(USA.level2.map(({ value, label }) => [value.toUpperCase(), label]));
+      const expandedStateName = normalizedState ? stateNameByCode[normalizedState] : undefined;
+      const hasState = !!normalizedState;
       const hasCategory = !!(category?.trim() && category !== "all");
       const hasType = type !== "all";
 
@@ -92,7 +95,9 @@ export const directoryRouter = router({
         whereParts.push(sql`region = ${region}`);
       }
       if (hasState) {
-        whereParts.push(sql`state = ${state!.toUpperCase()}`);
+        whereParts.push(expandedStateName
+          ? sql`(state = ${normalizedState!} OR state = ${expandedStateName})`
+          : sql`state = ${normalizedState!}`);
       }
       if (hasCategory) {
         whereParts.push(sql`category LIKE ${`%${category}%`}`);
@@ -326,14 +331,15 @@ export const directoryRouter = router({
   getUsMapMetrics: publicProcedure
     .query(async () => {
       const db = await getDb();
-      const empty = { total: 0, professionals: 0, organizations: 0, conditionGuides: conditions.length };
+      const empty = { total: 0, professionals: 0, organizations: 0, conditionGuides: conditions.length, conditionTaggedListings: 0 };
       if (!db) return { usa: empty, states: {} as Record<string, typeof empty> };
 
       const [usaRows, stateRows] = await Promise.all([
         db.execute(sql`
           SELECT COUNT(*) AS total,
                  SUM(type = 'Professional') AS professionals,
-                 SUM(type = 'Organization') AS organizations
+                 SUM(type = 'Organization') AS organizations,
+                 SUM(CASE WHEN conditions IS NOT NULL AND TRIM(conditions) NOT IN ('', '[]', 'null') THEN 1 ELSE 0 END) AS conditionTaggedListings
           FROM directory_listings
           WHERE region = 'usa'
         `),
@@ -341,7 +347,8 @@ export const directoryRouter = router({
           SELECT state,
                  COUNT(*) AS total,
                  SUM(type = 'Professional') AS professionals,
-                 SUM(type = 'Organization') AS organizations
+                 SUM(type = 'Organization') AS organizations,
+                 SUM(CASE WHEN conditions IS NOT NULL AND TRIM(conditions) NOT IN ('', '[]', 'null') THEN 1 ELSE 0 END) AS conditionTaggedListings
           FROM directory_listings
           WHERE region = 'usa' AND state IS NOT NULL AND state != ''
           GROUP BY state
@@ -355,6 +362,7 @@ export const directoryRouter = router({
         professionals: Number(row.professionals ?? 0),
         organizations: Number(row.organizations ?? 0),
         conditionGuides: conditions.length,
+        conditionTaggedListings: Number(row.conditionTaggedListings ?? 0),
       });
       const stateCodeByName = Object.fromEntries(USA.level2.map(({ value, label }) => [label.toUpperCase(), value]));
       const states: Record<string, ReturnType<typeof normalize>> = {};
@@ -371,8 +379,12 @@ export const directoryRouter = router({
               professionals: existing.professionals + incoming.professionals,
               organizations: existing.organizations + incoming.organizations,
               conditionGuides: conditions.length,
+              conditionTaggedListings: existing.conditionTaggedListings + incoming.conditionTaggedListings,
             }
           : incoming;
+      }
+      for (const { value } of USA.level2) {
+        states[value] ??= { ...empty };
       }
       return { usa: normalize(usaRow), states };
     }),

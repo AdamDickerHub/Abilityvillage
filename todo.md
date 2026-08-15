@@ -1477,6 +1477,14 @@
 - [x] Normalize full-name U.S. state entries into the same map state totals as postal abbreviations
 - [x] Synchronize stale public Conditions A–Z metadata with the restored 120-guide catalog
 
+## Current request: Complete U.S. State Map Reconciliation
+- [x] Extract live directory professionals, organizations, and condition-tag totals for all U.S. states
+- [x] Compare all state totals with the homepage map metric contract and identify discrepancies
+- [x] Correct state normalization, aggregation, or display mismatches without altering directory records
+- [x] Add all-state regression coverage and responsive verification for map hover and selected-state metrics
+- [x] Document the state-by-state reconciliation results and any source-coverage limitations
+- [x] Distinguish national condition-guide totals from actual state-specific condition tags and include full-name state rows in state directory results
+
 ## Current request: Original-Site Content Migration
 - [x] Inventory every original SpecialNeeds.help page, guide, worksheet, form, and downloadable resource
 - [x] Compare the verified original-site inventory against Ability Village pages, hubs, tools, and resource packs
