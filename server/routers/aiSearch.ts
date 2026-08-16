@@ -147,6 +147,12 @@ function compact(value: string | null | undefined, maxLength = 180): string {
   return (value ?? "").replace(/\s+/g, " ").trim().slice(0, maxLength);
 }
 
+function csvCell(value: unknown): string {
+  const raw = value instanceof Date ? value.toISOString() : String(value ?? "");
+  const guarded = /^[=+\-@]/.test(raw) ? `'${raw}` : raw;
+  return `"${guarded.replace(/"/g, '""')}"`;
+}
+
 async function buildLiveContentIndex(): Promise<string> {
   const db = await getDb();
   if (!db) return "Live articles, events, and community discussions are temporarily unavailable. Use the public routes above.";
@@ -324,6 +330,62 @@ RESPONSE RULES:
       dueForRetentionReview: rows.filter(row => row.retentionUntil && row.retentionUntil <= now).length,
     };
   }),
+
+  exportInsights: adminProcedure
+    .input(z.object({
+      insightStatus: z.enum(["new", "reviewing", "planned", "addressed", "not_actionable"]).optional(),
+      limit: z.number().int().min(1).max(1000).default(1000),
+    }))
+    .mutation(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Search insights are temporarily unavailable" });
+
+      const fields = {
+        id: searchQueries.id,
+        query: searchQueries.query,
+        sourcePage: searchQueries.sourcePage,
+        resultCount: searchQueries.resultCount,
+        primaryResultHref: searchQueries.primaryResultHref,
+        resultTypes: searchQueries.resultTypes,
+        insightStatus: searchQueries.insightStatus,
+        adminNotes: searchQueries.adminNotes,
+        createdAt: searchQueries.createdAt,
+        reviewedAt: searchQueries.reviewedAt,
+        retentionUntil: searchQueries.retentionUntil,
+      };
+      const rows = input.insightStatus
+        ? await db.select(fields).from(searchQueries).where(eq(searchQueries.insightStatus, input.insightStatus)).orderBy(desc(searchQueries.createdAt)).limit(input.limit)
+        : await db.select(fields).from(searchQueries).orderBy(desc(searchQueries.createdAt)).limit(input.limit);
+
+      const header = [
+        "Search ID",
+        "Search question",
+        "Source page",
+        "Result count",
+        "Primary route",
+        "Result types",
+        "Insight status",
+        "Private admin notes",
+        "Searched at (UTC)",
+        "Reviewed at (UTC)",
+        "Retention review date (UTC)",
+      ];
+      const csv = [header, ...rows.map(row => [
+        row.id,
+        row.query,
+        row.sourcePage,
+        row.resultCount,
+        row.primaryResultHref,
+        row.resultTypes,
+        row.insightStatus,
+        row.adminNotes,
+        row.createdAt,
+        row.reviewedAt,
+        row.retentionUntil,
+      ])].map(line => line.map(csvCell).join(",")).join("\r\n");
+
+      return { csv, rowCount: rows.length };
+    }),
 
   updateInsight: adminProcedure
     .input(z.object({ id: z.number().int().positive(), insightStatus: z.enum(["new", "reviewing", "planned", "addressed", "not_actionable"]), adminNotes: z.string().max(2000).optional() }))

@@ -1587,6 +1587,12 @@
 - [x] Add administrator review controls for search insight status and follow-up decisions without modifying public content automatically
 - [x] Add regression coverage, validate the private workflow, and publish the AI Search Insights improvement
 
+## Current request: AI Search Insights CSV Export
+- [x] Audit current private insight fields, filters, and administrator-only access boundaries for export
+- [x] Add a bounded administrator-only CSV export that includes search demand, route outcomes, review state, notes, and retention-review metadata
+- [x] Add an accessible export control that respects active insight filters and clearly labels the private data scope
+- [x] Add export authorization and CSV-content regression coverage, then validate and publish the workflow
+
 ## Current request: Follow-Up Reminders, Conversion Summary & Quarterly Review
 - [x] Audit individual moderation records, current analytics events, notification delivery, and private search-insight controls
 - [x] Add configurable individual private follow-up reminders without automatic contact, publication, or bulk approval

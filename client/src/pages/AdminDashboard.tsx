@@ -145,6 +145,7 @@ export default function AdminDashboard() {
   const [adminNotes, setAdminNotes] = useState<Record<number, string>>({});
   const [searchInsightStatus, setSearchInsightStatus] = useState<"all" | SearchInsightStatus>("all");
   const [searchInsightNotes, setSearchInsightNotes] = useState<Record<number, string>>({});
+  const [searchInsightExportMessage, setSearchInsightExportMessage] = useState("");
   const [roleChangeConfirm, setRoleChangeConfirm] = useState<number | null>(null);
 
   const { data: submissions, isLoading: subLoading, refetch: refetchSubs } = trpc.practice.getAll.useQuery({}, {
@@ -197,6 +198,19 @@ export default function AdminDashboard() {
       void refetchRecentSearches();
       void refetchSearchInsightSummary();
     },
+  });
+  const exportSearchInsightsMutation = trpc.aiSearch.exportInsights.useMutation({
+    onSuccess: ({ csv, rowCount }) => {
+      const blob = new Blob([`\uFEFF${csv}`], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `ability-village-ai-search-insights-${new Date().toISOString().slice(0, 10)}.csv`;
+      link.click();
+      window.setTimeout(() => URL.revokeObjectURL(url), 0);
+      setSearchInsightExportMessage(`Downloaded ${rowCount} private search insight${rowCount === 1 ? "" : "s"}.`);
+    },
+    onError: () => setSearchInsightExportMessage("The private CSV could not be prepared. Please try again."),
   });
 
   // Community Q&A moderation
@@ -1152,6 +1166,7 @@ export default function AdminDashboard() {
               <div className="mb-6 rounded-2xl border border-teal-100 bg-teal-50 p-4 text-sm text-teal-950">
                 <p className="font-semibold">Private planning workspace</p>
                 <p className="mt-1 leading-relaxed">Search questions and routing outcomes are visible only to administrators. They do not change public content, contact a visitor, or create a listing automatically. Review them carefully because people may share sensitive context in their wording.</p>
+                <p className="mt-2 text-xs leading-relaxed">CSV exports remain private to administrators and omit user IDs, session IDs, regions, and generated response text.</p>
               </div>
               <QuarterlySearchInsightsChecklist />
 
@@ -1196,13 +1211,33 @@ export default function AdminDashboard() {
                 <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
                   <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                     <h3 className="font-semibold text-gray-900 flex items-center gap-2"><Clock className="h-4 w-4 text-orange-500" /> Recent Search Insights</h3>
-                    <label className="text-xs font-medium text-gray-600">Status
-                      <select value={searchInsightStatus} onChange={event => setSearchInsightStatus(event.target.value as "all" | SearchInsightStatus)} className="ml-2 rounded-lg border border-gray-200 bg-white px-2 py-1 text-xs text-gray-800">
-                        <option value="all">All</option>
-                        {SEARCH_INSIGHT_STATUSES.map(status => <option key={status} value={status}>{status.replaceAll("_", " ")}</option>)}
-                      </select>
-                    </label>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <label className="text-xs font-medium text-gray-600">Status
+                        <select value={searchInsightStatus} onChange={event => setSearchInsightStatus(event.target.value as "all" | SearchInsightStatus)} className="ml-2 rounded-lg border border-gray-200 bg-white px-2 py-1 text-xs text-gray-800">
+                          <option value="all">All</option>
+                          {SEARCH_INSIGHT_STATUSES.map(status => <option key={status} value={status}>{status.replaceAll("_", " ")}</option>)}
+                        </select>
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSearchInsightExportMessage("");
+                          exportSearchInsightsMutation.mutate({
+                            insightStatus: searchInsightStatus === "all" ? undefined : searchInsightStatus,
+                            limit: 1000,
+                          });
+                        }}
+                        disabled={exportSearchInsightsMutation.isPending}
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-teal-700 px-2.5 py-1.5 text-xs font-semibold text-white transition hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-60"
+                        aria-describedby="search-insights-export-scope"
+                      >
+                        <Download className="h-3.5 w-3.5" />
+                        {exportSearchInsightsMutation.isPending ? "Preparing…" : "Export CSV"}
+                      </button>
+                    </div>
                   </div>
+                  <p id="search-insights-export-scope" className="mb-3 text-xs text-gray-500">Exports up to 1,000 private insight rows for the selected status and excludes visitor identifiers.</p>
+                  {searchInsightExportMessage && <p role="status" className="mb-3 text-xs font-medium text-teal-800">{searchInsightExportMessage}</p>}
                   {!recentSearches || (recentSearches as any[]).length === 0 ? (
                     <p className="text-sm text-gray-400 text-center py-8">No recent searches yet.</p>
                   ) : (

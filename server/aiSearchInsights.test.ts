@@ -22,9 +22,22 @@ describe("AI Search Insights privacy and planning safeguards", () => {
     expect(routerSource).toContain('insightStatus: z.enum(["new", "reviewing", "planned", "addressed", "not_actionable"])');
   });
 
+  it("exports only bounded, administrator-controlled planning fields and neutralizes spreadsheet formulas", () => {
+    expect(routerSource).toContain('exportInsights: adminProcedure');
+    expect(routerSource).toContain('.mutation(async ({ input }) =>');
+    expect(routerSource).toContain('max(1000)');
+    expect(routerSource).toContain('const guarded = /^[=+\\-@]/.test(raw)');
+    expect(routerSource).toContain('"Private admin notes"');
+    expect(routerSource).not.toContain('sessionId: searchQueries.sessionId');
+  });
+
   it("does not automate public content changes from search demand", () => {
     expect(adminSource).toContain('Private planning workspace');
     expect(adminSource).toContain('They do not change public content');
     expect(adminSource).toContain('Private content-planning note');
+    expect(adminSource).toContain('Export CSV');
+    expect(adminSource).toContain('excludes visitor identifiers');
+    expect(adminSource).toContain('insightStatus: searchInsightStatus === "all" ? undefined : searchInsightStatus');
+    expect(adminSource).toContain('aria-describedby="search-insights-export-scope"');
   });
 });
