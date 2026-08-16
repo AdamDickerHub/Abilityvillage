@@ -28,7 +28,7 @@ export default function BackToTop({
     <button
       onClick={scrollToTop}
       aria-label="Back to top"
-      className="fixed bottom-6 right-6 z-50 w-11 h-11 rounded-full shadow-lg flex items-center justify-center transition-all duration-300"
+      className="fixed bottom-[max(5.75rem,calc(env(safe-area-inset-bottom)+4.5rem))] right-4 z-50 w-11 h-11 rounded-full shadow-lg flex items-center justify-center transition-all duration-300 sm:bottom-6 sm:right-6"
       style={{
         backgroundColor: accentColor,
         opacity: visible ? 1 : 0,

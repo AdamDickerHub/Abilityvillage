@@ -20,7 +20,7 @@ export default function FloatingAskAI() {
     <>
       {/* Floating button */}
       <div
-        className="fixed bottom-4 right-4 z-40 flex items-center gap-2 sm:bottom-6 sm:right-6"
+        className="fixed bottom-[max(1.5rem,env(safe-area-inset-bottom))] right-4 z-40 flex items-center gap-2 sm:bottom-6 sm:right-6"
         style={{ filter: "drop-shadow(0 4px 16px rgba(0,0,0,0.18))" }}
       >
         {/* Label pill — dismissible */}

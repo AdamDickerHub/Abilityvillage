@@ -27,7 +27,7 @@ export default function GlobalBackToTop() {
   return (
     <button
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className="fixed bottom-20 left-4 z-40 flex items-center justify-center w-10 h-10 rounded-full text-white shadow-lg transition-all duration-200 hover:scale-110 hover:shadow-xl"
+      className="fixed bottom-[max(5.75rem,calc(env(safe-area-inset-bottom)+4.5rem))] left-4 z-40 flex items-center justify-center w-10 h-10 rounded-full text-white shadow-lg transition-all duration-200 hover:scale-110 hover:shadow-xl sm:bottom-20"
       style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
       aria-label="Back to top"
       title="Back to top"

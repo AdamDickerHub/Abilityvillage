@@ -1640,6 +1640,11 @@
 - [ ] Verify all Amazon destinations retain the site affiliate tag and any first-party outbound measurement remains consent-aware
 - [ ] Complete cross-hub journey, accessibility, desktop, and phone verification before publishing the standardized ecosystem
 
+## Current request: Hub Mobile Organization Standard
+- [ ] Audit every hub at phone width for content order, readable grouping, action placement, touch targets, and floating-control clearance
+- [ ] Standardize mobile hierarchy, progressive disclosure, and aligned action rows across relevant hub patterns without weakening desktop layouts
+- [ ] Verify every hub at Pixel 9 and desktop widths for equivalent discoverability, accessibility, and cross-hub routing
+
 ## Current request: Follow-Up Reminders, Conversion Summary & Quarterly Review
 - [x] Audit individual moderation records, current analytics events, notification delivery, and private search-insight controls
 - [x] Add configurable individual private follow-up reminders without automatic contact, publication, or bulk approval

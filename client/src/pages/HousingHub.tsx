@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import { Home, Building2, Users, Heart, Shield, Globe, ArrowRight, DollarSign, Baby, Medal, Wrench, MapPin, CheckCircle, AlertTriangle, Clock, Phone, Scale } from "lucide-react";
 import SEO from "@/components/SEO";
 import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
+import HubProductCollection from "@/components/HubProductCollection";
 
 const HUB_COLOR = "oklch(0.48 0.15 145)";
 const HUB_BG = "oklch(0.97 0.02 145)";
@@ -140,8 +141,9 @@ export default function HousingHub() {
         breadcrumbs={[{ name: "Housing Hub", url: "/housing" }]}
       />
       <Header />
-      <main className="flex-1 pt-[88px]">
-        {/* HERO */}
+	      <main className="flex-1 pt-[88px]">
+	        <section className="container pt-8"><HubProductCollection title="Books and practical resources" description="Explore general accessibility, independent-living, and home-safety resources alongside the free housing options, funding, and fair-housing guides in this hub." queries={[{ label: "Accessibility modification resources", query: "home modification accessibility hardware grab bars ramps", note: "General home-accessibility items to explore with qualified installers and support teams." }, { label: "Independent living aids", query: "independent living daily living aids for disabled adults", note: "General tools for routines and accessible home use." }, { label: "Home safety equipment", query: "accessible home organization safety equipment", note: "General resources to consider as part of an individualized home-safety plan." }]} /></section>
+	        {/* HERO */}
         <section className="py-16 lg:py-20" style={{ background: "linear-gradient(135deg, oklch(0.22 0.08 145) 0%, oklch(0.28 0.10 200) 100%)" }}>
           <div className="container">
             <div className="max-w-3xl">
