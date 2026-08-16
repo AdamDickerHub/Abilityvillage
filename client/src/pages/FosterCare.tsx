@@ -23,6 +23,7 @@ const FOSTER_HUB_SECTIONS = [
 import RelatedResources from "@/components/RelatedResources";
 import SEO from "@/components/SEO";
 import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
+import HubProductCollection from "@/components/HubProductCollection";
 
 
 const navy = "oklch(0.22 0.06 240)";
@@ -84,7 +85,8 @@ export default function FosterCarePage() {
     >
         <div className="py-16">
           <div className="container space-y-20">
-            <section>
+	            <HubProductCollection title="Books and practical resources" description="Explore general trauma-informed parenting, foster-family organization, and sensory comfort resources alongside the free placement, rights, school, and support guides in this hub." queries={[{ label: "Trauma-informed parenting books", query: "trauma informed parenting books foster care", note: "General reading to complement individualized support and training." }, { label: "Foster family planners", query: "foster family organization planners", note: "General tools for routines, appointments, and records." }, { label: "Sensory comfort resources", query: "sensory comfort support items children", note: "General comfort items to consider based on each child’s needs and preferences." }]} />
+	            <section>
               <div className="flex items-center gap-3 mb-3">
                 <div className="h-1 w-10 rounded-full" style={{ backgroundColor: FOSTER_HUB_COLOR }} />
                 <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: FOSTER_HUB_COLOR }}>Foster Care Hub — Deep Dive Guides</span>
