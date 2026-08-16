@@ -1739,7 +1739,7 @@
 ## Current request: Six-Item Finalization, One at a Time
 - [x] 1. Review and finalize hub organization and navigation before moving to item 2
 - [x] 2. Review and finalize hub FAQs and trust signals
-- [ ] 3. Review and finalize SEO and search discovery
+- [x] 3. Review and finalize SEO and search discovery
 - [ ] 4. Review and finalize hub book-cover presentation
 - [ ] 5. Review and finalize server rendering
 - [ ] 6. Review and finalize regression coverage
