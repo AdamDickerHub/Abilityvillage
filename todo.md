@@ -1709,6 +1709,22 @@
 - [x] Correct outdated public benefit figures using current official sources or remove unsupported specifics
 - [x] Add visible official-source and review-date context plus accurate HowTo structured data to the high-intent Disability Benefits Guide
 
+## Current request: Indexable Hub FAQs, Trust Cards, Breadcrumbs & Full SSR
+- [x] Inventory every public hub, high-stakes guide, FAQ pattern, and SSR route/data dependency
+- [x] Research and write up to 200 source-reviewed, hub-appropriate FAQ entries without duplicating generic condition content
+- [x] Build a reusable accessible FAQ system with visible sources, appropriate schema, and internal hub links
+- [x] Add accurate author and reviewer profile cards to high-stakes guides without inventing credentials or endorsements
+- [x] Add visible breadcrumb navigation across hubs and guides with matching structured data
+- [ ] Implement full SSR for public routes, dynamic content, canonical metadata, and real 404/noindex responses
+- [ ] Validate source accuracy, raw SSR output, schema, desktop/mobile UX, and full regression coverage before publishing
+
+## Current request: Consistent Hub Section Navigation & Organization
+- [x] Inventory all public hub sections and map each to a logical, visitor-facing navigation label without removing content
+- [x] Build a reusable accessible in-page hub section navigator with anchor-link behavior and responsive desktop/mobile presentation
+- [x] Add section anchors and tailored navigators to every public hub, prioritizing crisis help and practical first steps where applicable
+- [x] Verify anchor targets, existing-content preservation, desktop sidebar behavior, and phone usability across all hubs
+- [x] Reorder Community menu hubs: Parents, Caregivers, Funding, Education, Self-Advocates, Housing, Foster Care, Inclusive Dentistry, Advocates & Legal, then remaining hubs
+
 ## Current request: Follow-Up Reminders, Conversion Summary & Quarterly Review
 - [x] Audit individual moderation records, current analytics events, notification delivery, and private search-insight controls
 - [x] Add configurable individual private follow-up reminders without automatic contact, publication, or bulk approval

@@ -10,6 +10,7 @@ import HubProductCollection from "@/components/HubProductCollection";
 import { ConditionToHubCards } from "@/components/ConditionToHubCards";
 import { AppointmentPreparationCta } from "@/components/AppointmentPreparationCta";
 import { DirectAnswer } from "@/components/DirectAnswer";
+import Breadcrumb from "@/components/Breadcrumb";
 
 
 const HUB_COLOR = "oklch(0.48 0.18 260)";
@@ -36,6 +37,7 @@ export default function EducationHub() {
         description="Education rights for students with disabilities — IEP guides, 504 plans, early intervention, college support, and vocational training."
         url="/education"
         keywords="disability education rights, IEP guide, 504 plan, special education, early intervention"
+        breadcrumbs={[{ name: "Education Hub", url: "/education" }]}
 
         jsonLd={{
           "@context": "https://schema.org",
@@ -53,6 +55,7 @@ export default function EducationHub() {
         <section className="py-16 lg:py-20" style={{ background: `linear-gradient(135deg, oklch(0.22 0.08 260) 0%, oklch(0.28 0.10 200) 100%)` }}>
           <div className="container">
             <div className="max-w-3xl">
+              <Breadcrumb items={[{ name: "Education Hub" }]} variant="light" className="mb-5" />
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-12 h-12 rounded-2xl flex items-center justify-center" style={{ backgroundColor: HUB_COLOR }}>
                   <GraduationCap className="h-6 w-6 text-white" />

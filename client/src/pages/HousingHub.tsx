@@ -6,6 +6,7 @@ import SEO from "@/components/SEO";
 import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
 import HubProductCollection from "@/components/HubProductCollection";
 import { DirectAnswer } from "@/components/DirectAnswer";
+import Breadcrumb from "@/components/Breadcrumb";
 
 const HUB_COLOR = "oklch(0.48 0.15 145)";
 const HUB_BG = "oklch(0.97 0.02 145)";
@@ -147,6 +148,7 @@ export default function HousingHub() {
         <section className="py-16 lg:py-20" style={{ background: "linear-gradient(135deg, oklch(0.22 0.08 145) 0%, oklch(0.28 0.10 200) 100%)" }}>
           <div className="container">
             <div className="max-w-3xl">
+              <Breadcrumb items={[{ name: "Housing Hub" }]} variant="light" className="mb-5" />
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-12 h-12 rounded-2xl flex items-center justify-center" style={{ backgroundColor: HUB_COLOR }}>
                   <Home className="h-6 w-6 text-white" />
