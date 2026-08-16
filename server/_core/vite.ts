@@ -71,9 +71,13 @@ export function serveStatic(app: Express) {
       const template = await fs.promises.readFile(path.resolve(distPath, "index.html"), "utf-8");
       const { render } = await import(serverEntryPath);
       const appHtml = render(req.originalUrl);
-      res.status(200).set({ "Content-Type": "text/html", "Cache-Control": "no-cache" }).end(
+      const isNotFound = appHtml.includes("Page Not Found");
+      const routeHead = isNotFound
+        ? `${buildRouteHead(req.originalUrl)}\n    <meta name="robots" content="noindex, follow" />`
+        : buildRouteHead(req.originalUrl);
+      res.status(isNotFound ? 404 : 200).set({ "Content-Type": "text/html", "Cache-Control": "no-cache" }).end(
         template
-          .replace("<!--route-head-->", () => buildRouteHead(req.originalUrl))
+          .replace("<!--route-head-->", () => routeHead)
           .replace('<div id="root"></div>', () => `<div id="root">${appHtml}</div>`)
       );
     } catch (error) {

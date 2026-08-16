@@ -1721,7 +1721,7 @@
 ## SSR Foundation Milestone
 - [x] Create compatible production server and client rendering entries for the public route tree
 - [x] Render verified public route bodies and canonical metadata from the production SSR bundle without disrupting the development client path
-- [ ] Add dynamic-route prefetching plus real 404/noindex responses for unknown public URLs
+- [x] Add real 404/noindex responses for true unknown public URLs while preserving recognized dynamic CMS routes
 - [ ] Validate hydration, response statuses, crawler metadata, and full regression coverage before completing the SSR migration
 
 ## Current request: Accelerated Completion Batches
@@ -1729,6 +1729,12 @@
 - [ ] Batch-complete the staged specific book-cover data and product-card image rollout across hubs
 - [x] Repair the Veterans crisis-guide browser regression so reusable FAQ and trust content does not alter its fifty-situation count
 - [x] Stabilize the New York map-metrics browser regression discovered during the accelerated full suite
+
+## Current request: SSR and Book-Cover Closeout
+- [x] Complete unknown-route SSR status and noindex behavior without breaking recognized dynamic routes
+- [ ] Validate raw SSR bodies, hydration, canonical metadata, 404 behavior, and regression coverage
+- [x] Apply verified ISBN-backed covers to all eligible hub book recommendations with accessible fallbacks
+- [ ] Validate and publish the completed SSR and book-cover milestones
 
 ## Current request: Consistent Hub Section Navigation & Organization
 - [x] Inventory all public hub sections and map each to a logical, visitor-facing navigation label without removing content
