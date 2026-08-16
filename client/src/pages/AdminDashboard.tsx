@@ -111,7 +111,7 @@ import SEO from "@/components/SEO";
 import FirstMonthPerformanceReview from "@/components/FirstMonthPerformanceReview";
 import { GuidedStartConversionSummary, QuarterlySearchInsightsChecklist } from "@/components/AdminInsightReviewGuides";
 
-type AdminTab = "submissions" | "users" | "blog" | "claims" | "newsletter" | "events" | "org-suggestions" | "feature-requests" | "analytics" | "search-analytics" | "community-qa" | "reviews";
+type AdminTab = "submissions" | "users" | "blog" | "claims" | "newsletter" | "events" | "org-suggestions" | "feature-requests" | "analytics" | "search-analytics" | "resource-proposals" | "community-qa" | "reviews";
 
 const STATUS_COLORS: Record<string, string> = {
   pending: "oklch(0.72 0.15 55)",
@@ -132,7 +132,7 @@ export default function AdminDashboard() {
   const { user, loading, isAuthenticated } = useAuth();
   const [activeTab, setActiveTab] = useState<AdminTab>(() => {
     const requested = new URLSearchParams(window.location.search).get("tab") as AdminTab | null;
-    const allowed: AdminTab[] = ["submissions", "users", "blog", "claims", "newsletter", "events", "org-suggestions", "feature-requests", "analytics", "search-analytics", "community-qa", "reviews"];
+    const allowed: AdminTab[] = ["submissions", "users", "blog", "claims", "newsletter", "events", "org-suggestions", "feature-requests", "analytics", "search-analytics", "resource-proposals", "community-qa", "reviews"];
     return requested && allowed.includes(requested) ? requested : "submissions";
   });
   const [showEmailPreview, setShowEmailPreview] = useState(false);
@@ -360,6 +360,7 @@ export default function AdminDashboard() {
                 { id: "feature-requests" as AdminTab, label: "Feature Requests", icon: Lightbulb, badge: (featureReqs as any[])?.filter((r: any) => r.status === "new").length ?? 0 },
                 { id: "analytics" as AdminTab, label: "Analytics", icon: BarChart2, badge: 0 },
                 { id: "search-analytics" as AdminTab, label: "Search Analytics", icon: Search, badge: 0 },
+                { id: "resource-proposals" as AdminTab, label: "Resource Proposals", icon: Lightbulb, badge: 1 },
                 { id: "community-qa" as AdminTab, label: "Community Q&A", icon: MessageSquare, badge: ((pendingQuestions as any[])?.length ?? 0) + ((pendingAnswers as any[])?.length ?? 0) },
                 { id: "reviews" as AdminTab, label: "Reviews", icon: Star, badge: (pendingReviews as any[])?.length ?? 0 },
               ]).map(tab => (
@@ -1334,6 +1335,80 @@ export default function AdminDashboard() {
                   )}
                 </div>
               </div>
+            </div>
+          )}
+
+          {activeTab === "resource-proposals" && (
+            <div className="space-y-6">
+              <div>
+                <h2 className="text-xl font-bold text-gray-900">Private Resource Proposals</h2>
+                <p className="mt-2 text-sm leading-relaxed text-gray-600">These are internal planning records, not public pages. Reviewing a proposal does not publish content, contact a visitor, change search results, or provide medical, legal, or financial guidance.</p>
+              </div>
+
+              <section className="rounded-3xl border border-amber-200 bg-amber-50 p-5 shadow-sm" aria-labelledby="postpartum-proposal-title">
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                  <div className="max-w-3xl">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="rounded-full bg-white px-2.5 py-1 text-xs font-bold text-amber-800 shadow-sm">Awaiting administrator decision</span>
+                      <span className="rounded-full border border-amber-200 bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-900">Not public</span>
+                    </div>
+                    <h3 id="postpartum-proposal-title" className="mt-3 text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Postpartum Support Quick-Start</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-gray-700">A proposed one-page printable for postpartum people, partners, and family members. It would offer official support routes, crisis direction, and questions for a care conversation without diagnosing a condition, collecting health information, or recommending treatment.</p>
+                  </div>
+                  <Lightbulb className="h-8 w-8 shrink-0 text-amber-700" aria-hidden="true" />
+                </div>
+
+                <div className="mt-5 grid gap-4 md:grid-cols-2">
+                  <div className="rounded-2xl border border-amber-100 bg-white/80 p-4">
+                    <h4 className="font-semibold text-gray-900">Why this is proposed</h4>
+                    <p className="mt-2 text-sm leading-relaxed text-gray-700">Aggregated private search trends identified postpartum as a recurring topic in the current small sample. This is a directional content-planning signal only; it does not establish demand, a diagnosis, or a visitor’s circumstances.</p>
+                  </div>
+                  <div className="rounded-2xl border border-amber-100 bg-white/80 p-4">
+                    <h4 className="font-semibold text-gray-900">Required safeguards</h4>
+                    <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-gray-700">
+                      <li>• Lead with local emergency services for immediate danger and 988 in the U.S. for crisis support.</li>
+                      <li>• Verify official phone numbers, availability, and links again immediately before publication.</li>
+                      <li>• Keep the printable static, account-free, and free of health-information collection.</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="mt-5 rounded-2xl border border-teal-100 bg-teal-50 p-4">
+                  <h4 className="font-semibold text-teal-950">Proposed official starting points</h4>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <a className="rounded-lg bg-white px-3 py-2 text-xs font-semibold text-teal-800 shadow-sm transition hover:bg-teal-100" href="https://mchb.hrsa.gov/programs-impact/national-maternal-mental-health-hotline" target="_blank" rel="noreferrer">National Maternal Mental Health Hotline</a>
+                    <a className="rounded-lg bg-white px-3 py-2 text-xs font-semibold text-teal-800 shadow-sm transition hover:bg-teal-100" href="https://988lifeline.org/" target="_blank" rel="noreferrer">988 Suicide &amp; Crisis Lifeline</a>
+                    <a className="rounded-lg bg-white px-3 py-2 text-xs font-semibold text-teal-800 shadow-sm transition hover:bg-teal-100" href="https://postpartum.net/get-help/" target="_blank" rel="noreferrer">Postpartum Support International</a>
+                  </div>
+                </div>
+
+                <div className="mt-5 rounded-2xl border border-gray-200 bg-white p-4 text-sm leading-relaxed text-gray-700">
+                  <p className="font-semibold text-gray-900">Decision before any public work</p>
+                  <p className="mt-1">Approve, revise, or decline the proposal through the content-planning process. If approved, a separate implementation pass should create the printable, validate the live sources, and add only the cross-links that are approved. No public route, navigation entry, sitemap record, or AI-search result has been created from this proposal.</p>
+                </div>
+              </section>
+
+              <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm" aria-labelledby="recurring-hub-check-title">
+                <div className="flex items-start gap-3">
+                  <Clock className="mt-0.5 h-5 w-5 shrink-0 text-teal-700" aria-hidden="true" />
+                  <div>
+                    <h3 id="recurring-hub-check-title" className="font-semibold text-gray-900">Recurring Public-Hub Check — Owner Decision Needed</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-gray-600">No schedule has been created. Choose the approach that best fits how you want to maintain public hub quality.</p>
+                  </div>
+                </div>
+                <div className="mt-4 grid gap-4 md:grid-cols-2">
+                  <article className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                    <h4 className="font-semibold text-gray-900">Release-time browser check</h4>
+                    <p className="mt-2 text-sm leading-relaxed text-gray-700">Run the existing public-hub smoke suite before major site releases. It verifies that all 15 core hubs render a primary heading and do not redirect public visitors to sign-in.</p>
+                    <p className="mt-3 text-xs font-semibold text-slate-600">Best for: change-focused review with no recurring background task.</p>
+                  </article>
+                  <article className="rounded-2xl border border-teal-200 bg-teal-50 p-4">
+                    <h4 className="font-semibold text-gray-900">Quarterly live-site review</h4>
+                    <p className="mt-2 text-sm leading-relaxed text-gray-700">Set up a quarterly review that opens the live public hubs, records any broken route or sign-in redirect, and returns a private owner-facing summary for follow-up.</p>
+                    <p className="mt-3 text-xs font-semibold text-teal-800">Best for: ongoing review between releases; requires an owner-approved schedule before activation.</p>
+                  </article>
+                </div>
+              </section>
             </div>
           )}
 

@@ -1678,6 +1678,11 @@
 - [x] Add repeatable public-route usability smoke coverage for core hub paths
 - [x] Validate desktop and phone layout, then publish the continued improvements
 
+## Current request: Postpartum Proposal Review & Recurring Hub Check Preparation
+- [x] Add a private administrator review entry for the postpartum support resource proposal
+- [x] Document safe recurring public-hub usability-check options for owner selection without creating a schedule
+- [x] Add focused validation for the administrator-only proposal review path
+
 ## Current request: Follow-Up Reminders, Conversion Summary & Quarterly Review
 - [x] Audit individual moderation records, current analytics events, notification delivery, and private search-insight controls
 - [x] Add configurable individual private follow-up reminders without automatic contact, publication, or bulk approval
