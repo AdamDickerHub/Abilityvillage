@@ -1749,6 +1749,12 @@
 ## Current request: Accelerated Final Validation
 - [x] Complete the final full-suite regression validation and publish without further exploratory review loops
 
+## Current request: Non-Book Hub Product Images
+- [x] Inventory remaining non-book hub recommendation cards and their accurate image categories
+- [x] Source or create appropriate visual assets for all remaining non-book product cards
+- [x] Extend reusable hub product cards with accessible non-book images and fallbacks
+- [x] Validate and publish image loading and desktop/mobile consistency across product-rich hubs
+
 ## Current request: Consistent Hub Section Navigation & Organization
 - [x] Inventory all public hub sections and map each to a logical, visitor-facing navigation label without removing content
 - [x] Build a reusable accessible in-page hub section navigator with anchor-link behavior and responsive desktop/mobile presentation
