@@ -15,6 +15,7 @@ import SEO from "@/components/SEO";
 import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
 import { GuidedStartCta } from "@/components/StartWithSituation";
 import HubProductCollection from "@/components/HubProductCollection";
+import { ConditionToHubCards } from "@/components/ConditionToHubCards";
 import { VETERANS_TOP_50, veteransIssueAnchor } from "@shared/veteransTop50";
 
 
@@ -96,9 +97,11 @@ export default function VeteransPage() {
           <div className="container space-y-20">
             <GuidedStartCta audience="veterans" message="Choose a practical next step for benefits, family caregiving, work and housing, advocacy, or urgent support without losing access to the Veterans-specific guides below." />
 
-            <HubProductCollection title="Books and practical resources" description="Explore general resources for transition planning, daily routines, and home or travel access alongside the benefits and crisis pathways on this hub." queries={[{ label: "Transition and support books", query: "veteran transition disability support books", note: "General reading for service members, veterans, and families navigating transition." }, { label: "Adaptive daily living aids", query: "adaptive daily living aids veterans disability", note: "General-purpose tools to explore for home routines and access." }, { label: "Ergonomic comfort items", query: "ergonomic comfort mobility accessories", note: "Practical comfort items; not a replacement for clinical care or VA guidance." }]} />
+	            <HubProductCollection title="Books and practical resources" description="Explore general resources for transition planning, daily routines, and home or travel access alongside the benefits and crisis pathways on this hub." queries={[{ label: "Transition and support books", query: "veteran transition disability support books", note: "General reading for service members, veterans, and families navigating transition." }, { label: "Adaptive daily living aids", query: "adaptive daily living aids veterans disability", note: "General-purpose tools to explore for home routines and access." }, { label: "Ergonomic comfort items", query: "ergonomic comfort mobility accessories", note: "Practical comfort items; not a replacement for clinical care or VA guidance." }]} />
 
-            {/* HUB NAVIGATION */}
+	            <ConditionToHubCards accentColor={HUB_COLOR} title="Condition guides for common Veteran support needs" description="Use these starting points to organize questions and explore support options. For urgent safety or emotional crisis, use the Veterans crisis guide or call 988 then press 1 in the U.S." conditions={[{ label: "PTSD", href: "/conditions/ptsd", note: "Mental-health information, coping support, and professional discovery." }, { label: "Traumatic Brain Injury", href: "/conditions/traumatic-brain-injury", note: "Rehabilitation, communication, and daily-living support pathways." }, { label: "Amputations", href: "/conditions/amputations", note: "Mobility, prosthetic, home-access, and independence resources." }, { label: "Chronic Pain", href: "/conditions/chronic-pain", note: "Pain-management conversations, access needs, and follow-up planning." }]} />
+
+	            {/* HUB NAVIGATION */}
             <section>
               <div className="flex items-center gap-3 mb-3">
                 <div className="h-1 w-10 rounded-full" style={{ backgroundColor: HUB_COLOR }} />

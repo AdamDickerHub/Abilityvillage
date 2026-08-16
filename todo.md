@@ -1651,7 +1651,7 @@
 - [x] Audit existing hub start paths, appointment-preparation tools, and condition-to-hub discovery patterns
 - [x] Build a private browser-local appointment-preparation worksheet with print and clear informational limits
 - [x] Add audience-appropriate appointment worksheet links from relevant health, therapy, dentistry, and hub pathways
-- [ ] Add adaptive hub start paths and condition-to-hub discovery cards without duplicating existing condition content
+- [x] Add adaptive hub start paths and condition-to-hub discovery cards without duplicating existing condition content
 - [x] Add regression, privacy, print, desktop, and phone validation before publishing the improvements
 
 ## Current request: Follow-Up Reminders, Conversion Summary & Quarterly Review
