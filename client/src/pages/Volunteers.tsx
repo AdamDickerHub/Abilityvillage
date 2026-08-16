@@ -9,6 +9,7 @@ import {
 import RelatedResources from "@/components/RelatedResources";
 import SEO from "@/components/SEO";
 import HubProductCollection from "@/components/HubProductCollection";
+import { GuidedStartCta } from "@/components/StartWithSituation";
 
 const navy = "oklch(0.22 0.06 240)";
 const green = "oklch(0.55 0.15 140)";
@@ -50,9 +51,10 @@ export default function VolunteersPage() {
       heroColor="oklch(0.55 0.15 140)"
       badge="Sports · Buddy Programs · Respite · Pro Bono"
       breadcrumb={[{ label: "Volunteers", href: "/volunteers" }]}
-    >
+	    >
 	      <div className="py-16">
 	        <div className="container space-y-20">
+	          <GuidedStartCta audience="volunteers" message="Start with the kind of contribution that fits—one-to-one connection, sports, respite, transportation, or professional skills—then find the role and organization that match your time." href="#volunteer-roles" actionLabel="Explore volunteer roles" />
 	          <HubProductCollection title="Books and practical resources" description="Explore general disability-inclusion training, volunteer coordination, and communication resources alongside the free role, safety, and organization guides in this hub." queries={[{ label: "Disability inclusion training", query: "disability inclusion training volunteer guide", note: "General books and training resources for learning inclusive volunteer practices." }, { label: "Volunteer coordination", query: "volunteer management organizer nonprofit", note: "General planning resources for organizing volunteer commitments and community work." }, { label: "Inclusive communication", query: "inclusive communication disability guide", note: "General communication resources to explore before supporting a disability organization." }]} />
 
 	          {/* IMPACT STATS */}
@@ -79,8 +81,8 @@ export default function VolunteersPage() {
             </div>
           </section>
 
-          {/* VOLUNTEER ROLES */}
-          <section>
+	          {/* VOLUNTEER ROLES */}
+	          <section id="volunteer-roles">
             <div className="flex items-center gap-3 mb-3">
               <div className="h-1 w-10 rounded-full" style={{ backgroundColor: green }} />
               <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: green }}>Volunteer Roles</span>

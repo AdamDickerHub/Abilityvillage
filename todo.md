@@ -1672,6 +1672,12 @@
 - [x] Validate improved hub journeys at desktop and phone widths before publishing
 - [x] Prevent unauthenticated public Directory visits from being forced into OAuth during map navigation
 
+## Current request: Continued Hub Findability & Resource Prioritization
+- [x] Audit older hubs for a missing clear first-step pathway and standardize only the needed entry points
+- [x] Create a reviewed postpartum support printable-resource proposal with safety, crisis, and scope boundaries
+- [x] Add repeatable public-route usability smoke coverage for core hub paths
+- [x] Validate desktop and phone layout, then publish the continued improvements
+
 ## Current request: Follow-Up Reminders, Conversion Summary & Quarterly Review
 - [x] Audit individual moderation records, current analytics events, notification delivery, and private search-insight controls
 - [x] Add configurable individual private follow-up reminders without automatic contact, publication, or bulk approval

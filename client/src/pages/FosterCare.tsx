@@ -24,6 +24,7 @@ import RelatedResources from "@/components/RelatedResources";
 import SEO from "@/components/SEO";
 import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
 import HubProductCollection from "@/components/HubProductCollection";
+import { GuidedStartCta } from "@/components/StartWithSituation";
 
 
 const navy = "oklch(0.22 0.06 240)";
@@ -82,9 +83,10 @@ export default function FosterCarePage() {
       heroColor="oklch(0.65 0.15 10)"
       badge="Foster Parents · IEP · Adoption · Advocacy"
       breadcrumb={[{ label: "Foster Care", href: "/foster-care" }]}
-    >
-        <div className="py-16">
-          <div className="container space-y-20">
+	    >
+	        <div className="py-16">
+	          <div className="container space-y-20">
+	            <GuidedStartCta audience="foster families" message="Begin with the decision in front of you—becoming licensed, supporting a child’s school or care needs, understanding placement rights, or planning a stable transition." href="/foster-care/parents" actionLabel="Explore foster care paths" />
 	            <HubProductCollection title="Books and practical resources" description="Explore general trauma-informed parenting, foster-family organization, and sensory comfort resources alongside the free placement, rights, school, and support guides in this hub." queries={[{ label: "Trauma-informed parenting books", query: "trauma informed parenting books foster care", note: "General reading to complement individualized support and training." }, { label: "Foster family planners", query: "foster family organization planners", note: "General tools for routines, appointments, and records." }, { label: "Sensory comfort resources", query: "sensory comfort support items children", note: "General comfort items to consider based on each child’s needs and preferences." }]} />
 	            <section>
               <div className="flex items-center gap-3 mb-3">
