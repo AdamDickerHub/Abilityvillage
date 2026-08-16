@@ -176,6 +176,13 @@
       "when": 1786825223596,
       "tag": "0024_happy_master_mold",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "5",
+      "when": 1786838119839,
+      "tag": "0025_lonely_hobgoblin",
+      "breakpoints": true
     }
   ]
 }

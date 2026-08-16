@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { asc, desc, eq } from "drizzle-orm";
-import { router, publicProcedure } from "../_core/trpc";
+import { router, publicProcedure, protectedProcedure } from "../_core/trpc";
+import { TRPCError } from "@trpc/server";
 import { invokeLLM } from "../_core/llm";
 import { getDb } from "../db";
 import { blogPosts, communityQuestions, events, searchQueries } from "../../drizzle/schema";
@@ -9,6 +10,41 @@ import { conditions } from "../../client/src/data/conditions";
 export const AI_RESULT_TYPES = [
   "condition", "hub", "tool", "resource", "planning", "directory", "article", "event", "community",
 ] as const;
+
+const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
+  if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN", message: "Admin only" });
+  return next();
+});
+
+type SearchInsightResponse = {
+  answer: string;
+  results: Array<{ title: string; description: string; href: string; type: (typeof AI_RESULT_TYPES)[number] }>;
+  followUps: string[];
+};
+
+async function recordSearchInsight(input: { query: string; sourcePage?: string; userRegion?: string; sessionId?: string; userId?: number | null; response: SearchInsightResponse }) {
+  try {
+    const db = await getDb();
+    if (!db) return;
+    const retentionUntil = new Date();
+    retentionUntil.setFullYear(retentionUntil.getFullYear() + 1);
+    await db.insert(searchQueries).values({
+      query: input.query.slice(0, 2000),
+      queryNormalized: input.query.toLowerCase().trim().slice(0, 512),
+      sourcePage: input.sourcePage ?? "home",
+      responseSummary: input.response.answer?.slice(0, 512),
+      resultCount: input.response.results?.length ?? 0,
+      primaryResultHref: input.response.results?.[0]?.href ?? null,
+      resultTypes: input.response.results?.map(result => result.type).join(",").slice(0, 256) || null,
+      userId: input.userId ?? null,
+      userRegion: input.userRegion ?? null,
+      sessionId: input.sessionId ?? null,
+      retentionUntil,
+    });
+  } catch (dbError) {
+    console.error("[aiSearch] Failed to track private search insight:", dbError);
+  }
+}
 
 // Condition names and exact slugs are generated from the same source used by the Conditions A–Z page.
 // This prevents condition routing from drifting when new condition pages are added.
@@ -237,28 +273,12 @@ RESPONSE RULES:
         if (!content) throw new Error("No response from LLM");
         const parsed = JSON.parse(typeof content === "string" ? content : JSON.stringify(content));
 
-        try {
-          const db = await getDb();
-          if (db) {
-            await db.insert(searchQueries).values({
-              query: query.slice(0, 2000),
-              queryNormalized: query.toLowerCase().trim().slice(0, 512),
-              sourcePage: sourcePage ?? "home",
-              responseSummary: parsed.answer?.slice(0, 512),
-              resultCount: parsed.results?.length ?? 0,
-              userId: (ctx as any)?.user?.id ?? null,
-              userRegion: userRegion ?? null,
-              sessionId: sessionId ?? null,
-            });
-          }
-        } catch (dbError) {
-          console.error("[aiSearch] Failed to track query:", dbError);
-        }
-
-        return parsed as { answer: string; results: Array<{ title: string; description: string; href: string; type: (typeof AI_RESULT_TYPES)[number] }>; followUps: string[] };
+        const typedResponse = parsed as SearchInsightResponse;
+        await recordSearchInsight({ query, sourcePage, userRegion, sessionId, userId: (ctx as any)?.user?.id ?? null, response: typedResponse });
+        return typedResponse;
       } catch (error) {
         console.error("[aiSearch] LLM error:", error);
-        return {
+        const fallback: SearchInsightResponse = {
           answer: "I’m here to help you find current disability resources across Ability Village. Start with a condition, benefit, school need, housing concern, or type of support.",
           results: [
             { title: "Conditions A–Z", description: "Browse 120+ detailed condition guides", href: "/conditions", type: "condition" as const },
@@ -268,10 +288,12 @@ RESPONSE RULES:
           ],
           followUps: ["What benefits could I explore?", "How do I prepare for an IEP meeting?", "Find autism specialists near me", "What housing options are available?"],
         };
+        await recordSearchInsight({ query, sourcePage, userRegion, sessionId, userId: (ctx as any)?.user?.id ?? null, response: fallback });
+        return fallback;
       }
     }),
 
-  getTopQueries: publicProcedure
+  getTopQueries: adminProcedure
     .input(z.object({ limit: z.number().min(1).max(100).default(50) }))
     .query(async ({ input }) => {
       const db = await getDb();
@@ -282,11 +304,33 @@ RESPONSE RULES:
       return (results[0] as unknown) as Array<{ queryNormalized: string; count: number; lastSearched: Date }>;
     }),
 
-  getRecentSearches: publicProcedure
+  getRecentSearches: adminProcedure
     .input(z.object({ limit: z.number().min(1).max(100).default(50) }))
     .query(async ({ input }) => {
       const db = await getDb();
       if (!db) return [];
       return db.select().from(searchQueries).orderBy(desc(searchQueries.createdAt)).limit(input.limit);
+    }),
+
+  getInsights: adminProcedure.query(async () => {
+    const db = await getDb();
+    if (!db) return { total: 0, pending: 0, noResult: 0, dueForRetentionReview: 0 };
+    const rows = await db.select().from(searchQueries).orderBy(desc(searchQueries.createdAt)).limit(500);
+    const now = new Date();
+    return {
+      total: rows.length,
+      pending: rows.filter(row => row.insightStatus === "new" || row.insightStatus === "reviewing").length,
+      noResult: rows.filter(row => (row.resultCount ?? 0) === 0).length,
+      dueForRetentionReview: rows.filter(row => row.retentionUntil && row.retentionUntil <= now).length,
+    };
+  }),
+
+  updateInsight: adminProcedure
+    .input(z.object({ id: z.number().int().positive(), insightStatus: z.enum(["new", "reviewing", "planned", "addressed", "not_actionable"]), adminNotes: z.string().max(2000).optional() }))
+    .mutation(async ({ input, ctx }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+      await db.update(searchQueries).set({ insightStatus: input.insightStatus, adminNotes: input.adminNotes ?? null, reviewedByUserId: ctx.user.id, reviewedAt: new Date() }).where(eq(searchQueries.id, input.id));
+      return { success: true };
     }),
 });

@@ -25,6 +25,22 @@ export const SITUATION_PATHS: SituationPath[] = [
   { id: "crisis", title: "A crisis or immediate safety concern", description: "Find urgent support and clear next steps now.", href: "/crisis", icon: AlertTriangle, tone: "oklch(0.58 0.20 25)", urgent: true },
 ];
 
+export function GuidedStartCta({ audience, message }: { audience: string; message: string }) {
+  const { trackEvent } = useAnalytics();
+  return (
+    <section aria-label={`Guided support for ${audience}`} className="rounded-3xl border border-teal-100 bg-[oklch(0.98_0.02_80)] p-5 shadow-sm md:p-6">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="max-w-2xl">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-700">Not sure where to begin?</p>
+          <h2 className="mt-1 text-xl font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>Choose your next practical step.</h2>
+          <p className="mt-1 text-sm leading-relaxed text-slate-600">{message}</p>
+        </div>
+        <Link href="/start-with-your-situation" onClick={() => trackEvent("guided_start_opened", { origin: audience })} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-teal-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2">Start with your situation <ArrowRight className="h-4 w-4" /></Link>
+      </div>
+    </section>
+  );
+}
+
 export default function StartWithSituation({ compact = false }: { compact?: boolean }) {
   const { trackEvent } = useAnalytics();
   const paths = compact ? SITUATION_PATHS.slice(0, 6) : SITUATION_PATHS;

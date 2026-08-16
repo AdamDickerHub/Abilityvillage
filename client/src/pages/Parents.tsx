@@ -24,6 +24,7 @@ const PARENTS_HUB_SECTIONS = [
 import RelatedResources from "@/components/RelatedResources";
 import SEO from "@/components/SEO";
 import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
+import { GuidedStartCta } from "@/components/StartWithSituation";
 
 
 const navy = "oklch(0.22 0.06 240)";
@@ -104,6 +105,7 @@ export default function ParentsPage() {
     >
         <div className="py-16">
           <div className="container space-y-20">
+            <GuidedStartCta audience="parents" message="Use a guided starting path for a new diagnosis, school supports, benefits, caregiving, future planning, or finding support near you." />
             <section>
               <div className="flex items-center gap-3 mb-3">
                 <div className="h-1 w-10 rounded-full" style={{ backgroundColor: PARENTS_HUB_COLOR }} />

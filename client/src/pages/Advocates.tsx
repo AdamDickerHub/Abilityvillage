@@ -13,6 +13,7 @@ import SponsorPlacement from "@/components/SponsorPlacement";
 import RelatedResources from "@/components/RelatedResources";
 import SEO from "@/components/SEO";
 import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
+import { GuidedStartCta } from "@/components/StartWithSituation";
 
 
 const navy = "oklch(0.22 0.06 240)";
@@ -104,6 +105,7 @@ export default function AdvocatesPage() {
     >
       <div className="py-16">
         <div className="container space-y-20">
+          <GuidedStartCta audience="advocates" message="Start with the issue in front of you—school supports, benefits, representation, caregiving, or future planning—then move to the relevant guide." />
 
           {/* TYPES OF ADVOCATES */}
           <section>

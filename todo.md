@@ -1572,6 +1572,20 @@
 - [x] Add privacy-conscious interaction measurement foundations and explain their scope
 - [x] Add regression coverage, validate desktop and phone behavior, and publish the optimization set
 
+## Current request: Guided Start, Follow-Up & Performance Review
+- [x] Audit priority hub entry points, private moderation status contracts, and available aggregate performance signals
+- [x] Add contextual Start With Your Situation calls to action to priority public hubs without changing main navigation
+- [ ] Add an individual-only administrator needs-follow-up decision state with private review notes and no automatic publication
+- [ ] Create a clear first-month aggregate performance review reference for administrators without collecting visitor content
+- [ ] Add regression coverage, validate desktop and phone behavior, and publish the completed improvement set
+
+## Current request: AI Search Insights & Content Planning
+- [x] Audit the AI search interface, current query logging, privacy boundaries, and existing admin analytics patterns
+- [x] Store AI search demand and routing outcomes privately with clear retention and no automatic content publication
+- [x] Create a secure administrator Search Insights view showing recurring themes, no-result needs, and content-planning signals
+- [x] Add administrator review controls for search insight status and follow-up decisions without modifying public content automatically
+- [x] Add regression coverage, validate the private workflow, and publish the AI Search Insights improvement
+
 ## Current request: Persistent Mobile Hamburger Repair
 - [x] Reproduce the reported hamburger failure through phone load, delay, scroll, resize, and touch interaction states
 - [x] Repair the underlying hamburger visibility or touch-interception fault without altering desktop navigation

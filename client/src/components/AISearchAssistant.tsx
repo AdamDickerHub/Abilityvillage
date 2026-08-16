@@ -129,6 +129,7 @@ export default function AISearchAssistant({ isOpen, onClose, initialQuery = "" }
               {searchMutation.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : "Search"}
             </button>
           </form>
+          <p className="mt-2 text-xs leading-relaxed text-gray-500">For your privacy, do not include names, addresses, account details, or medical records. Ability Village administrators may review search questions privately to improve guides and resources; searches never publish content automatically.</p>
         </div>
 
         {/* Results */}

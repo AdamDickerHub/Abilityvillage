@@ -5,6 +5,7 @@ import { GraduationCap, BookOpen, School, Users, Globe, ArrowRight, Baby, Cpu, S
 import { Star, FileText, CheckSquare, Brain, Wrench, Stethoscope } from "lucide-react";
 import SEO from "@/components/SEO";
 import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
+import { GuidedStartCta } from "@/components/StartWithSituation";
 
 
 const HUB_COLOR = "oklch(0.48 0.18 260)";
@@ -104,6 +105,8 @@ export default function EducationHub() {
             </div>
           </div>
         </section>
+
+        <section className="container pt-10"><GuidedStartCta audience="education" message="Begin with the school question you need to solve—evaluation, IEP, 504, early intervention, benefits, advocacy, or a future transition." /></section>
 
         <section className="container py-16">
           <div className="mb-8">

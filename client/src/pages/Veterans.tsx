@@ -13,6 +13,7 @@ import {
 import RelatedResources from "@/components/RelatedResources";
 import SEO from "@/components/SEO";
 import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
+import { GuidedStartCta } from "@/components/StartWithSituation";
 import { VETERANS_TOP_50, veteransIssueAnchor } from "@shared/veteransTop50";
 
 
@@ -92,6 +93,7 @@ export default function VeteransPage() {
     >
         <div className="py-16">
           <div className="container space-y-20">
+            <GuidedStartCta audience="veterans" message="Choose a practical next step for benefits, family caregiving, work and housing, advocacy, or urgent support without losing access to the Veterans-specific guides below." />
 
             {/* HUB NAVIGATION */}
             <section>

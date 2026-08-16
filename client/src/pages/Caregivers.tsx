@@ -25,6 +25,7 @@ const CAREGIVERS_HUB_SECTIONS = [
 import RelatedResources from "@/components/RelatedResources";
 import SEO from "@/components/SEO";
 import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
+import { GuidedStartCta } from "@/components/StartWithSituation";
 
 
 const teal = "oklch(0.48 0.12 192)";
@@ -294,6 +295,7 @@ export default function CaregiversPage() {
     >
       <div className="py-16">
         <div className="container space-y-20">
+          <GuidedStartCta audience="caregivers" message="Choose a calm starting point when needs are changing, support is hard to coordinate, or you need to plan the next step without sorting through every resource." />
           <section>
             <div className="flex items-center gap-3 mb-3">
               <div className="h-1 w-10 rounded-full" style={{ backgroundColor: CAREGIVERS_HUB_COLOR }} />

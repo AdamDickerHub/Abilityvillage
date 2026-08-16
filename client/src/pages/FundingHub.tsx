@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
+import { GuidedStartCta } from "@/components/StartWithSituation";
 
 import {
   DollarSign, MapPin, Globe, Building2, Gift, PiggyBank, FileText,
@@ -162,6 +163,8 @@ export default function FundingHub() {
             </div>
           </div>
         </div>
+
+        <section className="container pt-8"><GuidedStartCta audience="funding" message="Choose the support question that is most urgent—benefits, school, caregiving, advocacy, work, housing, or a new diagnosis—before comparing programs." /></section>
 
         {/* IMPORTANT NOTICE */}
         <div className="container py-6">

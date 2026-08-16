@@ -123,6 +123,9 @@ const STATUS_BG: Record<string, string> = {
   rejected: "oklch(0.97 0.04 10)",
 };
 
+const SEARCH_INSIGHT_STATUSES = ["new", "reviewing", "planned", "addressed", "not_actionable"] as const;
+type SearchInsightStatus = (typeof SEARCH_INSIGHT_STATUSES)[number];
+
 export default function AdminDashboard() {
   const { user, loading, isAuthenticated } = useAuth();
   const [activeTab, setActiveTab] = useState<AdminTab>(() => {
@@ -138,6 +141,8 @@ export default function AdminDashboard() {
   const REVIEWS_PAGE_SIZE = 10;
   const [expandedSubmission, setExpandedSubmission] = useState<number | null>(null);
   const [adminNotes, setAdminNotes] = useState<Record<number, string>>({});
+  const [searchInsightStatus, setSearchInsightStatus] = useState<"all" | SearchInsightStatus>("all");
+  const [searchInsightNotes, setSearchInsightNotes] = useState<Record<number, string>>({});
   const [roleChangeConfirm, setRoleChangeConfirm] = useState<number | null>(null);
 
   const { data: submissions, isLoading: subLoading, refetch: refetchSubs } = trpc.practice.getAll.useQuery({}, {
@@ -172,14 +177,25 @@ export default function AdminDashboard() {
   const updateEventStatusMutation = trpc.events.updateStatus.useMutation({ onSuccess: () => refetchEvents() });
   const updateFeatureReqMutation = trpc.directory.updateFeatureRequestStatus.useMutation({ onSuccess: () => refetchFeatureReqs() });
   // Search analytics
-  const { data: topQueries } = trpc.aiSearch.getTopQueries.useQuery(
+  const { data: topQueries, refetch: refetchTopQueries } = trpc.aiSearch.getTopQueries.useQuery(
     { limit: 50 },
     { enabled: isAuthenticated && user?.role === "admin" && activeTab === "search-analytics" }
   );
-  const { data: recentSearches } = trpc.aiSearch.getRecentSearches.useQuery(
-    { limit: 20 },
+  const { data: recentSearches, refetch: refetchRecentSearches } = trpc.aiSearch.getRecentSearches.useQuery(
+    { limit: 50 },
     { enabled: isAuthenticated && user?.role === "admin" && activeTab === "search-analytics" }
   );
+  const { data: searchInsightSummary, refetch: refetchSearchInsightSummary } = trpc.aiSearch.getInsights.useQuery(
+    undefined,
+    { enabled: isAuthenticated && user?.role === "admin" && activeTab === "search-analytics" }
+  );
+  const updateSearchInsightMutation = trpc.aiSearch.updateInsight.useMutation({
+    onSuccess: () => {
+      void refetchTopQueries();
+      void refetchRecentSearches();
+      void refetchSearchInsightSummary();
+    },
+  });
 
   // Community Q&A moderation
   const { data: pendingQuestions, refetch: refetchQuestions } = trpc.community.listPendingQuestions.useQuery(
@@ -1127,8 +1143,26 @@ export default function AdminDashboard() {
 
           {activeTab === "search-analytics" && (
             <div>
-              <h2 className="text-xl font-bold text-gray-900 mb-2">AI Search Analytics</h2>
-              <p className="text-sm text-gray-500 mb-6">Track what visitors are searching for to discover content gaps and popular topics.</p>
+              <h2 className="text-xl font-bold text-gray-900 mb-2">AI Search Insights</h2>
+              <p className="text-sm text-gray-500 mb-4">Review search demand privately to spot recurring needs and decide whether a guide, route, or editorial update is worth planning.</p>
+              <div className="mb-6 rounded-2xl border border-teal-100 bg-teal-50 p-4 text-sm text-teal-950">
+                <p className="font-semibold">Private planning workspace</p>
+                <p className="mt-1 leading-relaxed">Search questions and routing outcomes are visible only to administrators. They do not change public content, contact a visitor, or create a listing automatically. Review them carefully because people may share sensitive context in their wording.</p>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3 md:grid-cols-4 mb-6">
+                {[
+                  { label: "Recent searches", value: searchInsightSummary?.total ?? 0, tone: "bg-slate-50 text-slate-800" },
+                  { label: "Needs review", value: searchInsightSummary?.pending ?? 0, tone: "bg-amber-50 text-amber-900" },
+                  { label: "No result cards", value: searchInsightSummary?.noResult ?? 0, tone: "bg-rose-50 text-rose-900" },
+                  { label: "Retention review due", value: searchInsightSummary?.dueForRetentionReview ?? 0, tone: "bg-violet-50 text-violet-900" },
+                ].map(metric => (
+                  <div key={metric.label} className={`rounded-2xl border border-gray-100 p-4 ${metric.tone}`}>
+                    <p className="text-2xl font-bold">{metric.value}</p>
+                    <p className="mt-1 text-xs font-semibold">{metric.label}</p>
+                  </div>
+                ))}
+              </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {/* Top queries */}
@@ -1153,22 +1187,41 @@ export default function AdminDashboard() {
                   )}
                 </div>
 
-                {/* Recent searches */}
+                {/* Search insights */}
                 <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
-                  <h3 className="font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                    <Clock className="h-4 w-4 text-orange-500" /> Recent Searches
-                  </h3>
+                  <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                    <h3 className="font-semibold text-gray-900 flex items-center gap-2"><Clock className="h-4 w-4 text-orange-500" /> Recent Search Insights</h3>
+                    <label className="text-xs font-medium text-gray-600">Status
+                      <select value={searchInsightStatus} onChange={event => setSearchInsightStatus(event.target.value as "all" | SearchInsightStatus)} className="ml-2 rounded-lg border border-gray-200 bg-white px-2 py-1 text-xs text-gray-800">
+                        <option value="all">All</option>
+                        {SEARCH_INSIGHT_STATUSES.map(status => <option key={status} value={status}>{status.replaceAll("_", " ")}</option>)}
+                      </select>
+                    </label>
+                  </div>
                   {!recentSearches || (recentSearches as any[]).length === 0 ? (
                     <p className="text-sm text-gray-400 text-center py-8">No recent searches yet.</p>
                   ) : (
                     <div className="space-y-2">
-                      {(recentSearches as any[]).map((q: any) => (
-                        <div key={q.id} className="p-2 rounded-lg hover:bg-gray-50">
-                          <p className="text-sm text-gray-800 truncate">{q.query}</p>
-                          <div className="flex items-center gap-2 mt-0.5">
-                            <span className="text-xs text-gray-400">{q.sourcePage}</span>
-                            {q.userRegion && <span className="text-xs text-gray-400">· {q.userRegion}</span>}
-                            <span className="text-xs text-gray-400">· {new Date(q.createdAt).toLocaleDateString()}</span>
+                      {(recentSearches as any[]).filter((q: any) => searchInsightStatus === "all" || q.insightStatus === searchInsightStatus).map((q: any) => (
+                        <div key={q.id} className="rounded-xl border border-gray-100 p-3">
+                          <div className="flex items-start justify-between gap-3">
+                            <div className="min-w-0">
+                              <p className="text-sm font-medium text-gray-900 break-words">{q.query}</p>
+                              <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-500">
+                                <span>{q.sourcePage}</span>
+                                <span>{q.resultCount ?? 0} result cards</span>
+                                {q.primaryResultHref && <span className="truncate max-w-[13rem]">→ {q.primaryResultHref}</span>}
+                                <span>{new Date(q.createdAt).toLocaleDateString()}</span>
+                              </div>
+                            </div>
+                            <select aria-label={`Insight status for search ${q.id}`} value={q.insightStatus ?? "new"} onChange={event => updateSearchInsightMutation.mutate({ id: q.id, insightStatus: event.target.value as SearchInsightStatus, adminNotes: searchInsightNotes[q.id] ?? q.adminNotes ?? undefined })} disabled={updateSearchInsightMutation.isPending} className="shrink-0 rounded-lg border border-gray-200 bg-white px-2 py-1 text-xs font-semibold text-gray-700">
+                              {SEARCH_INSIGHT_STATUSES.map(status => <option key={status} value={status}>{status.replaceAll("_", " ")}</option>)}
+                            </select>
+                          </div>
+                          <textarea aria-label={`Private note for search ${q.id}`} value={searchInsightNotes[q.id] ?? q.adminNotes ?? ""} onChange={event => setSearchInsightNotes(previous => ({ ...previous, [q.id]: event.target.value }))} placeholder="Private content-planning note" className="mt-2 min-h-16 w-full rounded-lg border border-gray-200 p-2 text-xs text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-100" maxLength={2000} />
+                          <div className="mt-2 flex items-center justify-between gap-2">
+                            <span className="text-[11px] text-gray-400">Manual retention review: {q.retentionUntil ? new Date(q.retentionUntil).toLocaleDateString() : "not set"}</span>
+                            <button onClick={() => updateSearchInsightMutation.mutate({ id: q.id, insightStatus: (q.insightStatus ?? "new") as SearchInsightStatus, adminNotes: searchInsightNotes[q.id] ?? q.adminNotes ?? undefined })} disabled={updateSearchInsightMutation.isPending} className="rounded-lg bg-teal-700 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-teal-800 disabled:opacity-50">Save note</button>
                           </div>
                         </div>
                       ))}

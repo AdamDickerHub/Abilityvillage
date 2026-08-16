@@ -1135,6 +1135,16 @@ export const searchQueries = mysqlTable("search_queries", {
   responseSummary: text("responseSummary"),
   // Number of result cards returned
   resultCount: int("resultCount").default(0),
+  // Routing outcome for content-gap review; never exposed publicly.
+  primaryResultHref: varchar("primaryResultHref", { length: 512 }),
+  resultTypes: varchar("resultTypes", { length: 256 }),
+  // Individual administrator review state. These labels never publish or change public content.
+  insightStatus: mysqlEnum("insightStatus", ["new", "reviewing", "planned", "addressed", "not_actionable"]).default("new").notNull(),
+  adminNotes: text("adminNotes"),
+  reviewedByUserId: int("reviewedByUserId"),
+  reviewedAt: timestamp("reviewedAt"),
+  // Retention is reviewed manually by an administrator; no background deletion occurs.
+  retentionUntil: timestamp("retentionUntil"),
   // User info (optional — anonymous searches allowed)
   userId: int("userId"),
   userRegion: varchar("userRegion", { length: 64 }),
