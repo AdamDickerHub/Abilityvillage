@@ -1611,6 +1611,13 @@
 - [x] Identify and rank only genuinely missing hub capabilities, pages, or tools by visitor value, safety, effort, and readiness
 - [x] Deliver an evidence-based hub recommendation list without changing public content
 
+## Current request: Benefits Appeal-Readiness Toolkit
+- [x] Audit existing benefits, funding, advocacy, checklist, local-save, and print patterns plus authoritative appeal-preparation guidance
+- [x] Build a private browser-local benefits appeal-readiness toolkit with records, deadlines, questions, next steps, print, and clear limitations
+- [x] Add safe cross-links from benefits, funding, advocates, caregivers, parent, and resource-library pathways
+- [x] Add privacy, local-save, print, responsive, and informational-scope regression coverage
+- [x] Validate, publish, and document the completed toolkit
+
 ## Current request: Follow-Up Reminders, Conversion Summary & Quarterly Review
 - [x] Audit individual moderation records, current analytics events, notification delivery, and private search-insight controls
 - [x] Add configurable individual private follow-up reminders without automatic contact, publication, or bulk approval

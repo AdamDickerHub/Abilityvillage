@@ -3,6 +3,7 @@ import PageLayout from "@/components/PageLayout";
 import { Link } from "wouter";
 import OrgFilterBar, { OrgItem } from "@/components/OrgFilterBar";
 import PrintShareBar from "@/components/PrintShareBar";
+import { AppealReadinessCta } from "@/components/AppealReadinessCta";
 import {
   ArrowRight, Heart, Users, BookOpen, Home, Calendar,
   DollarSign, Shield, Phone, Globe, Star, CheckCircle,
@@ -296,6 +297,7 @@ export default function CaregiversPage() {
       <div className="py-16">
         <div className="container space-y-20">
           <GuidedStartCta audience="caregivers" message="Choose a calm starting point when needs are changing, support is hard to coordinate, or you need to plan the next step without sorting through every resource." />
+          <AppealReadinessCta />
           <section>
             <div className="flex items-center gap-3 mb-3">
               <div className="h-1 w-10 rounded-full" style={{ backgroundColor: CAREGIVERS_HUB_COLOR }} />

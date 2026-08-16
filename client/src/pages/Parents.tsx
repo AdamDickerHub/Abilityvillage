@@ -4,6 +4,7 @@ import { Link } from "wouter";
 import AccordionList from "@/components/AccordionList";
 import PrintShareBar from "@/components/PrintShareBar";
 import OrgFilterBar, { OrgItem } from "@/components/OrgFilterBar";
+import { AppealReadinessCta } from "@/components/AppealReadinessCta";
 import {
   Baby, Heart, GraduationCap, Users,
   ChevronRight, ArrowRight, Star, Stethoscope, Brain,
@@ -106,6 +107,7 @@ export default function ParentsPage() {
         <div className="py-16">
           <div className="container space-y-20">
             <GuidedStartCta audience="parents" message="Use a guided starting path for a new diagnosis, school supports, benefits, caregiving, future planning, or finding support near you." />
+            <AppealReadinessCta />
             <section>
               <div className="flex items-center gap-3 mb-3">
                 <div className="h-1 w-10 rounded-full" style={{ backgroundColor: PARENTS_HUB_COLOR }} />

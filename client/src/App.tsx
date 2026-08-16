@@ -225,6 +225,7 @@ import DentistryResourcePackPage from "./pages/dentistry/DentistryResourcePack";
 import ParentResourceLibraryPage from "./pages/ParentResourceLibrary";
 import FactSheetPage from "./pages/FactSheet";
 import DisabilityBenefitsGuidePage from "./pages/DisabilityBenefitsGuide";
+import BenefitsAppealReadiness from "./pages/BenefitsAppealReadiness";
 import CaregiverBenefitsGuidePage from "./pages/caregivers/CaregiverBenefitsGuide";
 import VeteransBenefitsGuidePage from "./pages/veterans/VeteransBenefitsGuide";
 import MedicalVsEducationalDisability from "./pages/MedicalVsEducationalDisability";
@@ -496,6 +497,7 @@ function Router() {
       <Route path="/resources/parent-library" component={ParentResourceLibraryPage} />
       <Route path="/about/fact-sheet" component={FactSheetPage} />
       <Route path="/benefits-guide" component={DisabilityBenefitsGuidePage} />
+      <Route path="/benefits/appeal-readiness" component={BenefitsAppealReadiness} />
       <Route path="/caregivers/benefits-guide" component={CaregiverBenefitsGuidePage} />
       <Route path="/veterans/benefits-guide" component={VeteransBenefitsGuidePage} />
       <Route path="/guides/medical-vs-educational-disability" component={MedicalVsEducationalDisability} />
