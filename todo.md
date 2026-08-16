@@ -1784,6 +1784,11 @@
 - [x] Fetch and import the first BabyLoveGrowth batch as unpublished blog drafts
 - [x] Verify imported draft count, provider provenance, and public publication state
 
+## Current request: Automatic BabyLoveGrowth Publishing
+- [x] Change BabyLoveGrowth imports and existing provider drafts to publish automatically with provenance retained
+- [ ] Add BabyLoveGrowth sync to the existing every-two-days blog automation
+- [ ] Validate public visibility, idempotency, and scheduled import behavior before publishing
+
 ## Current request: Consistent Hub Section Navigation & Organization
 - [x] Inventory all public hub sections and map each to a logical, visitor-facing navigation label without removing content
 - [x] Build a reusable accessible in-page hub section navigator with anchor-link behavior and responsive desktop/mobile presentation

@@ -42,6 +42,29 @@ async function providerFetch(path: string) {
   return response.json();
 }
 
+export async function syncBabyLoveGrowth(limit = 20) {
+  const payload = await providerFetch(`/v1/articles?limit=${limit}&offset=0`);
+  const summaries: ProviderArticle[] = Array.isArray(payload) ? payload : payload.articles ?? payload.data ?? [];
+  const existing = await getAllBlogPosts();
+  const existingBySlug = new Map(existing.map(post => [post.slug, post]));
+  let imported = 0;
+  let updated = 0;
+  let skipped = 0;
+  for (const summary of summaries) {
+    if (!summary.id || !summary.slug) { skipped++; continue; }
+    const slug = summary.slug;
+    const article: ProviderArticle = await providerFetch(`/v1/articles/${encodeURIComponent(summary.id)}`);
+    const markdown = article.content_markdown?.trim();
+    if (!article.title?.trim() || !markdown || markdown.length < 200) { skipped++; continue; }
+    const tags = Array.isArray(article.tags) ? article.tags.join(", ") : article.tags ?? "BabyLoveGrowth";
+    const values = { title: article.title.trim(), excerpt: article.meta_description?.trim().slice(0, 500) || markdown.replace(/[#*_`]/g, "").replace(/\s+/g, " ").slice(0, 300), content: markdown, category: categoryFor(article), tags: String(tags).slice(0, 512), author: "BabyLoveGrowth automatic import", coverImage: article.hero_image_url?.slice(0, 512) || null, externalSource: "BabyLoveGrowth", externalArticleId: String(article.id).slice(0, 255), languageCode: article.languageCode?.slice(0, 16) || "en", metaDescription: article.meta_description?.slice(0, 1000) || null, jsonLd: article.jsonLd ? JSON.stringify(article.jsonLd) : null, faqJsonLd: article.faqJsonLd ? JSON.stringify(article.faqJsonLd) : null, published: true, publishedAt: new Date(), readingTime: Math.max(1, Math.ceil(markdown.split(/\s+/).length / 200)), country: "all" as const };
+    const current = existingBySlug.get(slug);
+    if (current) { await updateBlogPost(current.id, values); updated++; }
+    else { await createBlogPost({ slug, ...values }); imported++; }
+  }
+  return { imported, updated, skipped, publishedAutomatically: true };
+}
+
 export const babyLoveGrowthRouter = router({
   preview: protectedProcedure.use(({ ctx, next }) => {
     if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN" });
@@ -56,44 +79,6 @@ export const babyLoveGrowthRouter = router({
     if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN" });
     return next();
   }).input(z.object({ limit: z.number().int().min(1).max(50).default(20) })).mutation(async ({ input }) => {
-    const payload = await providerFetch(`/v1/articles?limit=${input.limit}&offset=0`);
-    const summaries: ProviderArticle[] = Array.isArray(payload) ? payload : payload.articles ?? payload.data ?? [];
-    const existing = await getAllBlogPosts();
-    const existingBySlug = new Map(existing.map(post => [post.slug, post]));
-    let imported = 0;
-    let updated = 0;
-    let skipped = 0;
-
-    for (const summary of summaries) {
-      if (!summary.id || !summary.slug) { skipped++; continue; }
-      const slug = summary.slug;
-      const article: ProviderArticle = await providerFetch(`/v1/articles/${encodeURIComponent(summary.id)}`);
-      const markdown = article.content_markdown?.trim();
-      if (!article.title?.trim() || !markdown || markdown.length < 200) { skipped++; continue; }
-      const tags = Array.isArray(article.tags) ? article.tags.join(", ") : article.tags ?? "BabyLoveGrowth";
-      const values = {
-        title: article.title.trim(),
-        excerpt: article.meta_description?.trim().slice(0, 500) || markdown.replace(/[#*_`]/g, "").replace(/\s+/g, " ").slice(0, 300),
-        content: markdown,
-        category: categoryFor(article),
-        tags: String(tags).slice(0, 512),
-        author: "BabyLoveGrowth import — awaiting Ability Village approval",
-        coverImage: article.hero_image_url?.slice(0, 512) || null,
-        externalSource: "BabyLoveGrowth",
-        externalArticleId: String(article.id).slice(0, 255),
-        languageCode: article.languageCode?.slice(0, 16) || "en",
-        metaDescription: article.meta_description?.slice(0, 1000) || null,
-        jsonLd: article.jsonLd ? JSON.stringify(article.jsonLd) : null,
-        faqJsonLd: article.faqJsonLd ? JSON.stringify(article.faqJsonLd) : null,
-        published: false,
-        publishedAt: null,
-        readingTime: Math.max(1, Math.ceil(markdown.split(/\s+/).length / 200)),
-        country: "all" as const,
-      };
-      const existingPost = existingBySlug.get(slug);
-      if (existingPost) { await updateBlogPost(existingPost.id, values); updated++; }
-      else { await createBlogPost({ slug, ...values }); imported++; }
-    }
-    return { imported, updated, skipped, approvalRequired: true };
+    return syncBabyLoveGrowth(input.limit);
   }),
 });
