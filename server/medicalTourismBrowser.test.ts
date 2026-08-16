@@ -11,10 +11,19 @@ test("Medical Tourism hub presents safe specialty-care travel planning and acces
     await page.getByRole("heading", { name: "Medical Tourism & Specialty Care Travel" }).waitFor();
     expect(await page.getByText("Planned care travel is not an emergency plan", { exact: true }).count()).toBe(1);
     expect(await page.getByText("A five-step medical travel planning path", { exact: true }).count()).toBe(1);
+    expect(await page.getByText("Optional books and practical resources", { exact: true }).count()).toBe(1);
     expect(await page.getByText("Make accessibility part of every booking", { exact: true }).count()).toBe(1);
     expect(await page.getByRole("link", { name: "Find specialty providers" }).getAttribute("href")).toBe("/directory?q=specialist");
     expect(await page.getByRole("link", { name: "Explore inclusive dentistry" }).getAttribute("href")).toBe("/dentistry");
     expect(await page.getByRole("link", { name: "CDC medical tourism guidance" }).getAttribute("href")).toBe("https://wwwnc.cdc.gov/travel/page/medical-tourism");
+
+    const appointment = await page.getByText("Prepare for your next specialty-care or travel-planning visit", { exact: true }).boundingBox();
+    const emergency = await page.getByText("Planned care travel is not an emergency plan", { exact: true }).boundingBox();
+    const planning = await page.getByText("A five-step medical travel planning path", { exact: true }).boundingBox();
+    const products = await page.getByText("Optional books and practical resources", { exact: true }).boundingBox();
+    expect(appointment?.y).toBeLessThan(emergency?.y ?? Number.POSITIVE_INFINITY);
+    expect(emergency?.y).toBeLessThan(planning?.y ?? Number.POSITIVE_INFINITY);
+    expect(planning?.y).toBeLessThan(products?.y ?? Number.POSITIVE_INFINITY);
 
     await page.locator("main").screenshot({ path: "/home/ubuntu/webdev-static-assets/medical-tourism-desktop.png" });
     await page.setViewportSize({ width: 390, height: 844 });

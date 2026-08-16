@@ -1660,6 +1660,18 @@
 - [x] Add audience-appropriate worksheet entry points to Caregivers and Funding
 - [x] Add regression coverage and validate the new discovery entries at desktop and phone widths
 
+## Current request: Education, Advocacy & Printable Resource Prioritization
+- [x] Add an appointment worksheet entry point to Education
+- [x] Add an appointment worksheet entry point to Advocates
+- [x] Review private AI Search Insights and identify the next printable guide priority
+- [x] Add focused regression coverage and validate the new discovery entries
+
+## Current request: All-Hub Organization & Usability Review
+- [x] Audit every public hub for clear starting paths, key resource grouping, urgent-support visibility, cross-link findability, accessibility, and mobile scanability
+- [x] Correct concrete organization or usability issues found during the all-hub review
+- [x] Validate improved hub journeys at desktop and phone widths before publishing
+- [x] Prevent unauthenticated public Directory visits from being forced into OAuth during map navigation
+
 ## Current request: Follow-Up Reminders, Conversion Summary & Quarterly Review
 - [x] Audit individual moderation records, current analytics events, notification delivery, and private search-insight controls
 - [x] Add configurable individual private follow-up reminders without automatic contact, publication, or bulk approval

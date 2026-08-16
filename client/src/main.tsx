@@ -12,13 +12,20 @@ import "./index.css";
 const queryClient = new QueryClient();
 initializePerformanceMeasurement();
 
+const protectedPathPrefixes = ["/account", "/admin", "/editors", "/cms", "/person-hub"];
+
+const isProtectedBrowserPath = () => {
+  if (typeof window === "undefined") return false;
+  return protectedPathPrefixes.some(prefix => window.location.pathname === prefix || window.location.pathname.startsWith(`${prefix}/`));
+};
+
 const redirectToLoginIfUnauthorized = (error: unknown) => {
   if (!(error instanceof TRPCClientError)) return;
   if (typeof window === "undefined") return;
 
   const isUnauthorized = error.message === UNAUTHED_ERR_MSG;
 
-  if (!isUnauthorized) return;
+  if (!isUnauthorized || !isProtectedBrowserPath()) return;
 
   startLogin();
 };

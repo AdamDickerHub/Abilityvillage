@@ -29,7 +29,7 @@ describe("Appointment Preparation Worksheet", () => {
   it("uses one accessible CTA link and exposes it from care-planning entry points", () => {
     expect(cta).toContain('href="/tools/appointment-preparation"');
     expect(cta).toContain("Open worksheet");
-    for (const page of ["client/src/pages/HealthHubs.tsx", "client/src/pages/Dentistry.tsx", "client/src/pages/MedicalTourism.tsx", "client/src/pages/Caregivers.tsx", "client/src/pages/FundingHub.tsx"]) {
+    for (const page of ["client/src/pages/HealthHubs.tsx", "client/src/pages/Dentistry.tsx", "client/src/pages/MedicalTourism.tsx", "client/src/pages/Caregivers.tsx", "client/src/pages/FundingHub.tsx", "client/src/pages/EducationHub.tsx", "client/src/pages/Advocates.tsx"]) {
       expect(read(page)).toContain("AppointmentPreparationCta");
     }
   });
