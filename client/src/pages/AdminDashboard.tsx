@@ -184,6 +184,10 @@ export default function AdminDashboard() {
     { limit: 50 },
     { enabled: isAuthenticated && user?.role === "admin" && activeTab === "search-analytics" }
   );
+  const { data: topicFrequency } = trpc.aiSearch.getTopicFrequency.useQuery(
+    { insightStatus: searchInsightStatus === "all" ? undefined : searchInsightStatus, limit: 10 },
+    { enabled: isAuthenticated && user?.role === "admin" && activeTab === "search-analytics" }
+  );
   const { data: recentSearches, refetch: refetchRecentSearches } = trpc.aiSearch.getRecentSearches.useQuery(
     { limit: 50 },
     { enabled: isAuthenticated && user?.role === "admin" && activeTab === "search-analytics" }
@@ -1196,6 +1200,38 @@ export default function AdminDashboard() {
                   </div>
                 ))}
               </div>
+
+              <section className="mb-6 rounded-2xl border border-teal-100 bg-gradient-to-br from-teal-50 to-white p-5 shadow-sm" aria-labelledby="search-trend-chart-title">
+                <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <h3 id="search-trend-chart-title" className="flex items-center gap-2 font-semibold text-gray-900"><BarChart2 className="h-4 w-4 text-teal-700" /> Top Search Trends</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-gray-600">Exact normalized phrases ranked by aggregate search count for the selected status. This chart contains no visitor identifiers.</p>
+                  </div>
+                  <span className="rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-teal-800 shadow-sm">{searchInsightStatus === "all" ? "All statuses" : searchInsightStatus.replaceAll("_", " ")}</span>
+                </div>
+                {!topicFrequency || topicFrequency.length === 0 ? (
+                  <p className="py-4 text-center text-sm text-gray-500">No aggregate trends are available for this status yet.</p>
+                ) : (() => {
+                  const peak = Math.max(...topicFrequency.map(topic => Number(topic.count) || 0), 1);
+                  return <div className="space-y-3" role="list" aria-label="Ranked aggregate AI search trends">
+                    {topicFrequency.map((topic, index) => {
+                      const count = Number(topic.count) || 0;
+                      const percentage = Math.max(6, Math.round((count / peak) * 100));
+                      return <div key={topic.topic} className="grid grid-cols-[1.5rem_minmax(0,1fr)_2.5rem] items-center gap-2" role="listitem">
+                        <span className="text-right text-xs font-bold text-teal-700">{index + 1}</span>
+                        <div className="min-w-0">
+                          <div className="mb-1 flex items-baseline justify-between gap-3">
+                            <span className="truncate text-sm font-medium text-gray-800" title={topic.topic}>{topic.topic}</span>
+                            <span className="shrink-0 text-[11px] text-gray-500">{topic.lastSearched ? new Date(topic.lastSearched).toLocaleDateString() : ""}</span>
+                          </div>
+                          <div className="h-2 overflow-hidden rounded-full bg-white" aria-hidden="true"><div className="h-full rounded-full bg-teal-600 transition-[width] duration-300" style={{ width: `${percentage}%` }} /></div>
+                        </div>
+                        <span className="text-right text-sm font-bold text-teal-800">{count}</span>
+                      </div>;
+                    })}
+                  </div>;
+                })()}
+              </section>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {/* Top queries */}

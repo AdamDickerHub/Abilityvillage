@@ -1599,6 +1599,12 @@
 - [x] Add an accessible private trend-export control that respects active insight filters and explains its aggregate scope
 - [x] Add regression coverage, validate the private aggregate workflow, and publish the topic-frequency export
 
+## Current request: AI Search Trends Chart
+- [x] Audit current aggregate trend data, chart components, and administrator analytics placement
+- [x] Add a secure administrator-only aggregate trend query that respects the active insight-status filter
+- [x] Add a responsive visual top-search-trends chart with aggregate-only privacy scope
+- [x] Add regression coverage, validate administrator desktop and mobile rendering, and publish the trend chart
+
 ## Current request: Follow-Up Reminders, Conversion Summary & Quarterly Review
 - [x] Audit individual moderation records, current analytics events, notification delivery, and private search-insight controls
 - [x] Add configurable individual private follow-up reminders without automatic contact, publication, or bulk approval

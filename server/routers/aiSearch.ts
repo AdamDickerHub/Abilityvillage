@@ -310,6 +310,25 @@ RESPONSE RULES:
       return (results[0] as unknown) as Array<{ queryNormalized: string; count: number; lastSearched: Date }>;
     }),
 
+  getTopicFrequency: adminProcedure
+    .input(z.object({
+      insightStatus: z.enum(["new", "reviewing", "planned", "addressed", "not_actionable"]).optional(),
+      limit: z.number().int().min(1).max(25).default(10),
+    }))
+    .query(async ({ input }) => {
+      const db = await getDb();
+      if (!db) return [];
+
+      const fields = {
+        topic: searchQueries.queryNormalized,
+        count: count(searchQueries.id),
+        lastSearched: max(searchQueries.createdAt),
+      };
+      return input.insightStatus
+        ? db.select(fields).from(searchQueries).where(eq(searchQueries.insightStatus, input.insightStatus)).groupBy(searchQueries.queryNormalized).orderBy(desc(count(searchQueries.id))).limit(input.limit)
+        : db.select(fields).from(searchQueries).groupBy(searchQueries.queryNormalized).orderBy(desc(count(searchQueries.id))).limit(input.limit);
+    }),
+
   getRecentSearches: adminProcedure
     .input(z.object({ limit: z.number().min(1).max(100).default(50) }))
     .query(async ({ input }) => {

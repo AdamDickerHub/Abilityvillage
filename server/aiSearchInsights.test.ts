@@ -39,6 +39,17 @@ describe("AI Search Insights privacy and planning safeguards", () => {
     expect(routerSource).toContain('"Normalized search topic"');
   });
 
+  it("provides an administrator-only aggregate trend query and visual chart that follows the active status filter", () => {
+    expect(routerSource).toContain('getTopicFrequency: adminProcedure');
+    expect(routerSource).toContain('limit: z.number().int().min(1).max(25).default(10)');
+    expect(routerSource).toContain('count: count(searchQueries.id)');
+    expect(adminSource).toContain('Top Search Trends');
+    expect(adminSource).toContain('Ranked aggregate AI search trends');
+    expect(adminSource).toContain('trpc.aiSearch.getTopicFrequency.useQuery');
+    expect(adminSource).toContain('insightStatus: searchInsightStatus === "all" ? undefined : searchInsightStatus, limit: 10');
+    expect(adminSource).toContain('This chart contains no visitor identifiers.');
+  });
+
   it("does not automate public content changes from search demand", () => {
     expect(adminSource).toContain('Private planning workspace');
     expect(adminSource).toContain('They do not change public content');
