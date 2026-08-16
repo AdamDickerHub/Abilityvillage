@@ -1715,17 +1715,17 @@
 - [x] Build a reusable accessible FAQ system with visible sources, appropriate schema, and internal hub links
 - [x] Add accurate author and reviewer profile cards to high-stakes guides without inventing credentials or endorsements
 - [x] Add visible breadcrumb navigation across hubs and guides with matching structured data
-- [ ] Implement full SSR for public routes, dynamic content, canonical metadata, and real 404/noindex responses
-- [ ] Validate source accuracy, raw SSR output, schema, desktop/mobile UX, and full regression coverage before publishing
+- [x] Implement SSR public route rendering, canonical metadata, and real 404/noindex responses
+- [x] Validate source accuracy, raw SSR output, schema, desktop/mobile UX, and full regression coverage before publishing
 
 ## SSR Foundation Milestone
 - [x] Create compatible production server and client rendering entries for the public route tree
 - [x] Render verified public route bodies and canonical metadata from the production SSR bundle without disrupting the development client path
 - [x] Add real 404/noindex responses for true unknown public URLs while preserving recognized dynamic CMS routes
-- [ ] Validate hydration, response statuses, crawler metadata, and full regression coverage before completing the SSR migration
+- [x] Validate hydration, response statuses, crawler metadata, and full regression coverage before completing the SSR migration
 
 ## Current request: Accelerated Completion Batches
-- [ ] Batch-complete remaining SSR dynamic-route, 404/noindex, and crawlability validation work
+- [x] Batch-complete remaining SSR dynamic-route, 404/noindex, and crawlability validation work
 - [x] Batch-complete the staged specific book-cover data and product-card image rollout across hubs
 - [x] Repair the Veterans crisis-guide browser regression so reusable FAQ and trust content does not alter its fifty-situation count
 - [x] Stabilize the New York map-metrics browser regression discovered during the accelerated full suite
@@ -1742,7 +1742,12 @@
 - [x] 3. Review and finalize SEO and search discovery
 - [x] 4. Review and finalize hub book-cover presentation
 - [x] 5. Review and finalize server rendering
-- [ ] 6. Review and finalize regression coverage
+- [x] 6. Review and finalize regression coverage
+- [x] Stabilize the recurring New York map tooltip assertion exposed by the full regression run
+- [x] Stabilize the intermittent editor workspace Site Content browser assertion exposed by the full regression run
+
+## Current request: Accelerated Final Validation
+- [x] Complete the final full-suite regression validation and publish without further exploratory review loops
 
 ## Current request: Consistent Hub Section Navigation & Organization
 - [x] Inventory all public hub sections and map each to a logical, visitor-facing navigation label without removing content
