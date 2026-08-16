@@ -10,6 +10,7 @@ import {
 import RelatedResources from "@/components/RelatedResources";
 import SEO from "@/components/SEO";
 import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
+import HubProductCollection from "@/components/HubProductCollection";
 
 
 const navy = "oklch(0.22 0.06 240)";
@@ -79,6 +80,8 @@ export default function SelfAdvocatesPage() {
     >
       <div className="py-16">
         <div className="container space-y-20">
+
+          <HubProductCollection title="Books and practical resources" description="Explore general self-advocacy, communication, and independent-living resources alongside the rights, work, and community guides in this hub." queries={[{ label: "Self-advocacy books", query: "self advocacy books for adults with disabilities", note: "General reading for building confidence, communication, and rights awareness." }, { label: "Communication supports", query: "assistive communication devices for adults", note: "General communication tools to explore based on personal preferences and needs." }, { label: "Independent living aids", query: "independent living aids for adults with disabilities", note: "General daily-living tools to consider alongside individualized support planning." }]} />
 
           {/* 4 PILLARS — PrintShareBar */}
           <section>
