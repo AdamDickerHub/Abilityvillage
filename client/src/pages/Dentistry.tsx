@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import SEO from "@/components/SEO";
 import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
+import HubProductCollection from "@/components/HubProductCollection";
 
 const SUB_PAGES = [
   {
@@ -177,10 +178,11 @@ export default function DentistryPage() {
         badge="Sensory-Friendly · Sedation · Pediatric · International"
         breadcrumb={[{ label: "Dentistry", href: "/dentistry" }]}
       >
-        <div className="py-16">
-          <div className="container space-y-20">
+	        <div className="py-16">
+	          <div className="container space-y-20">
+	            <HubProductCollection title="Books and practical resources" description="Explore general sensory-friendly oral-care, visual-preparation, and daily dental-support resources alongside the free checklists and provider guides in this hub." queries={[{ label: "Sensory-friendly oral care", query: "sensory friendly dental care tools disability", note: "General oral-care resources to explore based on individual sensory needs." }, { label: "Dental visit preparation", query: "dental visit visual schedule children special needs", note: "General communication and preparation aids for discussing a dental visit." }, { label: "Daily oral-care support", query: "adaptive toothbrush oral care disability", note: "General daily-living oral-care resources to compare with a dental professional." }]} />
 
-            {/* ── STATS BAR ── */}
+	            {/* ── STATS BAR ── */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               {[
                 { value: "1 in 3", label: "People with disabilities have unmet dental needs" },
