@@ -1786,8 +1786,8 @@
 
 ## Current request: Automatic BabyLoveGrowth Publishing
 - [x] Change BabyLoveGrowth imports and existing provider drafts to publish automatically with provenance retained
-- [ ] Add BabyLoveGrowth sync to the existing every-two-days blog automation
-- [ ] Validate public visibility, idempotency, and scheduled import behavior before publishing
+- [x] Add BabyLoveGrowth sync to the existing every-two-days blog automation
+- [x] Validate public visibility, idempotency, and scheduled import behavior before publishing
 
 ## Current request: Consistent Hub Section Navigation & Organization
 - [x] Inventory all public hub sections and map each to a logical, visitor-facing navigation label without removing content
