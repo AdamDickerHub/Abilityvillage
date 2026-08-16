@@ -109,6 +109,7 @@ function buildCOTWEmailHtml(): string {
 }
 import SEO from "@/components/SEO";
 import FirstMonthPerformanceReview from "@/components/FirstMonthPerformanceReview";
+import { GuidedStartConversionSummary, QuarterlySearchInsightsChecklist } from "@/components/AdminInsightReviewGuides";
 
 type AdminTab = "submissions" | "users" | "blog" | "claims" | "newsletter" | "events" | "org-suggestions" | "feature-requests" | "analytics" | "search-analytics" | "community-qa" | "reviews";
 
@@ -989,6 +990,7 @@ export default function AdminDashboard() {
                 <a href="https://manus.im" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-teal-700 hover:underline">Open Manus Dashboard <ChevronRight className="h-4 w-4" /></a>
               </div>
               <FirstMonthPerformanceReview />
+              <GuidedStartConversionSummary />
             </div>
           )}
 
@@ -1151,6 +1153,7 @@ export default function AdminDashboard() {
                 <p className="font-semibold">Private planning workspace</p>
                 <p className="mt-1 leading-relaxed">Search questions and routing outcomes are visible only to administrators. They do not change public content, contact a visitor, or create a listing automatically. Review them carefully because people may share sensitive context in their wording.</p>
               </div>
+              <QuarterlySearchInsightsChecklist />
 
               <div className="grid grid-cols-2 gap-3 md:grid-cols-4 mb-6">
                 {[

@@ -16,6 +16,8 @@ test("mobile hamburger remains visible and touch-operable after delay, scroll, r
       await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
     };
     await page.waitForTimeout(700);
+    const initialWidth = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }));
+    expect(initialWidth.content).toBeLessThanOrEqual(initialWidth.viewport + 1);
     await page.evaluate(() => window.scrollTo(0, Math.min(document.body.scrollHeight, 900)));
     await page.waitForTimeout(150);
     expect(await toggle.isVisible()).toBe(true);
@@ -35,6 +37,9 @@ test("mobile hamburger remains visible and touch-operable after delay, scroll, r
 
     await page.setViewportSize({ width: 412, height: 915 });
     await page.waitForTimeout(150);
+    const pixelNineWidth = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth, root: document.getElementById("root")?.scrollWidth }));
+    expect(pixelNineWidth.content).toBeLessThanOrEqual(pixelNineWidth.viewport + 1);
+    expect(pixelNineWidth.root).toBeLessThanOrEqual(pixelNineWidth.viewport + 1);
     expect(await toggle.isVisible()).toBe(true);
     await tapToggle();
     await page.getByRole("link", { name: "Start here", exact: true }).click();

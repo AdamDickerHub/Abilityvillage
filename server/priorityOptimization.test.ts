@@ -51,9 +51,20 @@ test("needs-follow-up keeps individual story and employment decisions private an
   const schema = source("drizzle/schema.ts");
   expect(schema).toContain('"needs_follow_up"');
   expect(router).toContain('A private follow-up note is required.');
-  expect(moderation).toContain("Needs follow-up stays private");
+  expect(moderation).toContain("A due date is a private dashboard reminder only.");
   expect(moderation).toContain("It never contacts the submitter or publishes content.");
   expect(moderation).not.toContain("Bulk approve");
+});
+
+test("private follow-up reminders require individual due dates and never contact or publish automatically", () => {
+  const schema = source("drizzle/schema.ts");
+  const router = source("server/routers/migrationCommunity.ts");
+  const moderation = source("client/src/pages/AdminMigrationSubmissions.tsx");
+  expect(schema).toContain('followUpAt: timestamp("followUpAt")');
+  expect(router).toContain("A private follow-up date is required.");
+  expect(moderation).toContain("Follow-ups due");
+  expect(moderation).toContain("It never emails the submitter, publishes content, or triggers a bulk action.");
+  expect(moderation).toContain("A due date is a private dashboard reminder only.");
 });
 
 test("aggregate performance measurement excludes visitor content and reports technical timings only", () => {
@@ -73,4 +84,15 @@ test("the first-month performance review keeps aggregate measurement separate fr
   expect(review).toContain("aggregate_performance");
   expect(review).toContain("raw AI searches, form contents, visitor names, health details, location, or account information");
   expect(review).toContain("not an automated optimization system");
+});
+
+test("guided-start conversion and quarterly search review guides remain aggregate, private, and administrator-controlled", () => {
+  const guides = source("client/src/components/AdminInsightReviewGuides.tsx");
+  const admin = source("client/src/pages/AdminDashboard.tsx");
+  expect(guides).toContain("guided_start_opened");
+  expect(guides).toContain("guided_path_selected");
+  expect(guides).toContain("Quarterly administrator checklist");
+  expect(guides).toContain("never changes public content");
+  expect(admin).toContain("GuidedStartConversionSummary");
+  expect(admin).toContain("QuarterlySearchInsightsChecklist");
 });

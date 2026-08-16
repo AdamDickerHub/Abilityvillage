@@ -995,9 +995,9 @@ export default function Home() {
       />
       <Header />
 
-      <main className="flex-1 pt-[88px]">
+      <main className="flex-1 min-w-0 max-w-full overflow-x-hidden pt-[88px]">
         {/* -- HERO -- */}
-        <section className="relative min-h-[600px] lg:min-h-[680px] flex items-center overflow-hidden">
+        <section className="relative flex min-h-[600px] w-full max-w-full items-center overflow-hidden lg:min-h-[680px]">
           {/* Background image */}
           <div className="absolute inset-0">
             <img
@@ -1137,15 +1137,15 @@ export default function Home() {
         </section>
 
         {/* -- TRUSTED PARTNERS & ORGANIZATIONS -- */}
-        <div className="bg-white border-b border-gray-100 py-6" style={{ overflowX: "clip", overflowY: "visible" }}>
+        <div className="max-w-full overflow-hidden border-b border-gray-100 bg-white py-6">
           <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 text-center mb-5">
             Trusted Organizations &amp; Resources Referenced on This Site
           </p>
           {/* Auto-scrolling logo carousel */}
-          <div className="relative">
+          <div className="relative w-full max-w-full overflow-hidden">
             <div className="absolute left-0 top-0 bottom-0 w-20 z-10 pointer-events-none" style={{ background: "linear-gradient(to right, white, transparent)" }} />
             <div className="absolute right-0 top-0 bottom-0 w-20 z-10 pointer-events-none" style={{ background: "linear-gradient(to left, white, transparent)" }} />
-            <div className="flex gap-12 animate-org-scroll hover:[animation-play-state:paused] items-center" style={{ width: "max-content" }}>
+            <div className="flex w-max max-w-none items-center gap-12 animate-org-scroll hover:[animation-play-state:paused]" style={{ willChange: "transform" }}>
               {([
                 { name: "CDC", full: "Centers for Disease Control & Prevention", url: "https://www.cdc.gov/ncbddd", logo: "/manus-storage/cdc-logo_02604bc6.png", bgWhite: false },
                 { name: "NIH", full: "National Institutes of Health", url: "https://www.nih.gov", logo: "/manus-storage/nih-logo_d167bd3f.png", bgWhite: false },

@@ -1587,6 +1587,19 @@
 - [x] Add administrator review controls for search insight status and follow-up decisions without modifying public content automatically
 - [x] Add regression coverage, validate the private workflow, and publish the AI Search Insights improvement
 
+## Current request: Follow-Up Reminders, Conversion Summary & Quarterly Review
+- [x] Audit individual moderation records, current analytics events, notification delivery, and private search-insight controls
+- [x] Add configurable individual private follow-up reminders without automatic contact, publication, or bulk approval
+- [x] Add guided-start conversion-summary guidance to the private administrator analytics workspace
+- [x] Add a quarterly AI Search Insights content-review checklist with individual decision tracking and no automatic content changes
+- [ ] Add regression coverage, validate privacy boundaries and administrator controls, then publish the completed workflow
+
+## Current request: Pixel 9 Homepage Overflow Repair
+- [x] Reproduce the reported Pixel 9 homepage horizontal overflow and identify the element causing the viewport width expansion
+- [x] Repair mobile width constraints so the homepage and header remain fully visible without altering desktop hierarchy
+- [x] Add Pixel 9 and common-phone regression coverage for horizontal overflow, hamburger reachability, and hero content visibility
+- [x] Validate desktop and phone rendering, then publish the responsive repair
+
 ## Current request: Persistent Mobile Hamburger Repair
 - [x] Reproduce the reported hamburger failure through phone load, delay, scroll, resize, and touch interaction states
 - [x] Repair the underlying hamburger visibility or touch-interception fault without altering desktop navigation
