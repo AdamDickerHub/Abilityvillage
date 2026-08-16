@@ -1772,6 +1772,14 @@
 - [x] Add compact labels optimized for smaller screens
 - [x] Validate desktop and mobile map interaction, then publish
 
+## Current request: Independent Site Recommendations
+- [x] Add map reset-filter, selected-region state, and region totals in the legend
+- [x] Add hub product-filter reset and category-level outbound click measurement
+- [x] Create a public editorial standards page plus private quarterly factual-review checklist
+- [x] Add source-aware helpfulness and correction-report controls to high-stakes guides
+- [x] Build the approval-first BabyLoveGrowth import foundation without activating an automatic sync cadence
+- [x] Validate and publish independent recommendation improvements
+
 ## Current request: Consistent Hub Section Navigation & Organization
 - [x] Inventory all public hub sections and map each to a logical, visitor-facing navigation label without removing content
 - [x] Build a reusable accessible in-page hub section navigator with anchor-link behavior and responsive desktop/mobile presentation

@@ -226,6 +226,7 @@ import DentryInternationalPage from "./pages/dentistry/DentryInternational";
 import DentistryResourcePackPage from "./pages/dentistry/DentistryResourcePack";
 import ParentResourceLibraryPage from "./pages/ParentResourceLibrary";
 import FactSheetPage from "./pages/FactSheet";
+import EditorialStandardsPage from "./pages/EditorialStandards";
 import DisabilityBenefitsGuidePage from "./pages/DisabilityBenefitsGuide";
 import BenefitsAppealReadiness from "./pages/BenefitsAppealReadiness";
 import CaregiverBenefitsGuidePage from "./pages/caregivers/CaregiverBenefitsGuide";
@@ -502,6 +503,7 @@ function Router() {
           <Route path="/housing/provider-checklist" component={HousingProviderChecklist} />
       <Route path="/resources/parent-library" component={ParentResourceLibraryPage} />
       <Route path="/about/fact-sheet" component={FactSheetPage} />
+      <Route path="/about/editorial-standards" component={EditorialStandardsPage} />
       <Route path="/benefits-guide" component={DisabilityBenefitsGuidePage} />
       <Route path="/benefits/appeal-readiness" component={BenefitsAppealReadiness} />
       <Route path="/caregivers/benefits-guide" component={CaregiverBenefitsGuidePage} />

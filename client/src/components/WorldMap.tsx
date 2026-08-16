@@ -516,7 +516,7 @@ const WorldMap = memo(function WorldMap() {
             {REGION_KEYS.map(r => (
               <span key={`legend-${r}`} className="inline-flex items-center gap-1">
                 <span className="h-2.5 w-2.5 rounded-full ring-1 ring-black/10" style={{ backgroundColor: REGION_COLORS[r].fill }} aria-hidden="true" />
-                {REGION_LABELS[r]?.label}
+                {REGION_LABELS[r]?.label} ({mapRegionTotal(r).toLocaleString()})
               </span>
             ))}
           </div>
@@ -537,6 +537,7 @@ const WorldMap = memo(function WorldMap() {
                 <span className="opacity-75">({mapRegionTotal(r)})</span>
               </button>
             ))}
+            {(selectedLocation || conditionFilter || mapSearch) && <button type="button" onClick={() => { setSelectedLocation(null); setConditionFilter(""); setMapSearch(""); setZoomedRegion(null); }} className="rounded-full border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 transition hover:bg-slate-50">Reset map</button>}
           </div>
 
           {/* Real SVG geographic world map */}

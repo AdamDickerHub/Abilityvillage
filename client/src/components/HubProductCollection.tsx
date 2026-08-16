@@ -2,6 +2,7 @@ import { ExternalLink, PackageOpen } from "lucide-react";
 import { useState } from "react";
 import { HUB_BOOK_COVERS } from "@/data/hubBookCovers";
 import { getNonBookProductImage } from "@/data/hubNonBookProductImages";
+import { useAnalytics } from "@/hooks/useAnalytics";
 
 const AFFILIATE_TAG = "specialnee06a-20";
 
@@ -32,6 +33,7 @@ function getQuickStart(query: string) {
 
 export default function HubProductCollection({ title, description, queries }: HubProductCollectionProps) {
   const [filter, setFilter] = useState<ProductFilter>("all");
+  const { trackEvent } = useAnalytics();
   const filteredQueries = queries.filter(item => filter === "all" || getProductType(item.query, Boolean(HUB_BOOK_COVERS[item.query])) === filter);
 
   return (
@@ -46,6 +48,7 @@ export default function HubProductCollection({ title, description, queries }: Hu
             {option === "all" ? "All" : option === "book" ? "Books" : option === "tool" ? "Tools" : "Sensory"}
           </button>
         ))}
+        {filter !== "all" && <button type="button" onClick={() => setFilter("all")} className="rounded-full px-3 py-1.5 text-xs font-bold text-slate-600 underline decoration-slate-300 underline-offset-2 transition hover:text-slate-900">Reset filters</button>}
       </div>
       <div className="grid gap-3 sm:grid-cols-3">
         {filteredQueries.map(item => {
@@ -55,7 +58,7 @@ export default function HubProductCollection({ title, description, queries }: Hu
           const destination = book?.amazonQuery ?? item.query;
           const itemType = getProductType(item.query, Boolean(book));
           const summary = book ? `${book.title} by ${book.author}. ${item.note}` : `${item.label}. ${item.note}`;
-          return <a key={item.query} href={amazonSearchUrl(destination)} target="_blank" rel="noreferrer sponsored" aria-label={`${displayTitle}. ${summary}. Opens Amazon in a new tab.`} className="group relative flex gap-3 overflow-hidden rounded-xl bg-white p-4 shadow-sm ring-1 ring-amber-100 transition hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 focus-visible:ring-offset-2">
+          return <a key={item.query} href={amazonSearchUrl(destination)} target="_blank" rel="noreferrer sponsored" onClick={() => trackEvent("hub_product_opened", { hub_title: title, product_type: itemType })} aria-label={`${displayTitle}. ${summary}. Opens Amazon in a new tab.`} className="group relative flex gap-3 overflow-hidden rounded-xl bg-white p-4 shadow-sm ring-1 ring-amber-100 transition hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 focus-visible:ring-offset-2">
             <div className="flex h-24 w-16 shrink-0 items-center justify-center overflow-hidden rounded-md bg-amber-100 text-amber-800 shadow-sm">
               {book ? <img src={book.coverUrl} alt={`Cover of ${book.title}`} loading="lazy" className="h-full w-full object-cover" onError={(event) => { event.currentTarget.style.display = "none"; }} /> : productImage ? <img src={productImage.src} alt={productImage.alt} loading="lazy" className="h-full w-full object-cover" onError={(event) => { event.currentTarget.style.display = "none"; }} /> : <PackageOpen className="h-5 w-5" aria-hidden="true" />}
             </div>

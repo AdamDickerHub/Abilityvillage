@@ -197,6 +197,13 @@
       "when": 1786839716786,
       "tag": "0027_broad_vermin",
       "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "5",
+      "when": 1786911271095,
+      "tag": "0028_loud_miss_america",
+      "breakpoints": true
     }
   ]
 }

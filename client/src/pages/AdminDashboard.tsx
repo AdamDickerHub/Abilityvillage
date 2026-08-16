@@ -38,6 +38,7 @@ import { Download } from "lucide-react";
 import { Send, X as XIcon } from "lucide-react";
 import { conditions as allConditions, CATEGORY_LABELS } from "@/data/conditions";
 import { getConditionHub } from "@/data/conditionsExtended";
+import BabyLoveGrowthImportPanel from "@/components/BabyLoveGrowthImportPanel";
 
 // ── Condition of the Week email generator ─────────────────────────────────────
 function getISOWeekAdmin(date: Date): number {
@@ -109,7 +110,7 @@ function buildCOTWEmailHtml(): string {
 }
 import SEO from "@/components/SEO";
 import FirstMonthPerformanceReview from "@/components/FirstMonthPerformanceReview";
-import { GuidedStartConversionSummary, QuarterlySearchInsightsChecklist } from "@/components/AdminInsightReviewGuides";
+import { GuidedStartConversionSummary, QuarterlyFactualReviewChecklist, QuarterlySearchInsightsChecklist } from "@/components/AdminInsightReviewGuides";
 
 type AdminTab = "submissions" | "users" | "blog" | "claims" | "newsletter" | "events" | "org-suggestions" | "feature-requests" | "analytics" | "search-analytics" | "resource-proposals" | "community-qa" | "reviews";
 
@@ -604,6 +605,7 @@ export default function AdminDashboard() {
           {/* -- BLOG TAB -- */}
           {activeTab === "blog" && (
             <div>
+              <BabyLoveGrowthImportPanel />
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-4">
                   <span className="text-sm text-gray-500">{posts?.length ?? 0} total posts</span>
@@ -1187,6 +1189,7 @@ export default function AdminDashboard() {
                 <p className="mt-2 text-xs leading-relaxed">CSV exports remain private to administrators and omit user IDs, session IDs, regions, and generated response text.</p>
               </div>
               <QuarterlySearchInsightsChecklist />
+              <QuarterlyFactualReviewChecklist />
 
               <div className="grid grid-cols-2 gap-3 md:grid-cols-4 mb-6">
                 {[

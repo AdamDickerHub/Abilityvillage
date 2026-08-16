@@ -52,6 +52,7 @@ import { therapistComparisonRouter } from "./routers/therapistComparison";
 import { canadaCoverageRouter } from "./routers/canadaCoverage";
 import { approvalsRouter } from "./routers/approvals";
 import { migrationCommunityRouter } from "./routers/migrationCommunity";
+import { babyLoveGrowthRouter } from "./routers/babyLoveGrowth";
 import { storagePut } from "./storage";
 import { invokeLLM } from "./_core/llm";
 import { isHoneypotTriggered } from "./_core/antiSpam";
@@ -92,6 +93,7 @@ export const appRouter = router({
   canadaCoverage: canadaCoverageRouter,
   approvals: approvalsRouter,
   migrationCommunity: migrationCommunityRouter,
+  babyLoveGrowth: babyLoveGrowthRouter,
 
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),
