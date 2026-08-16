@@ -6,6 +6,7 @@ import SEO from "@/components/SEO";
 import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
 import { GuidedStartCta } from "@/components/StartWithSituation";
 import { AppealReadinessCta } from "@/components/AppealReadinessCta";
+import HubProductCollection from "@/components/HubProductCollection";
 
 import {
   DollarSign, MapPin, Globe, Building2, Gift, PiggyBank, FileText,
@@ -165,8 +166,7 @@ export default function FundingHub() {
           </div>
         </div>
 
-        <section className="container pt-8"><GuidedStartCta audience="funding" message="Choose the support question that is most urgent—benefits, school, caregiving, advocacy, work, housing, or a new diagnosis—before comparing programs." /></section>
-        <section className="container pt-6"><AppealReadinessCta /></section>
+        <section className="container pt-8 space-y-6"><GuidedStartCta audience="funding" message="Choose the support question that is most urgent—benefits, school, caregiving, advocacy, work, housing, or a new diagnosis—before comparing programs." /><AppealReadinessCta /><HubProductCollection title="Books and planning resources" description="Explore general benefits, financial-planning, and document-organization resources alongside the free programs, appeal toolkit, and funding guides in this hub." queries={[{ label: "Special needs financial planning", query: "Special Needs Financial Planning Guide Special Needs Trust", note: "General educational reading; consider qualified advice for individual financial decisions." }, { label: "Benefits reference books", query: "Disability Benefits SSI SSDI Reference Book", note: "General program-reference materials to complement official benefit information." }, { label: "Document organizers", query: "Document Organizer Binder Special Needs Care", note: "General record-keeping resources for notices, deadlines, and planning papers." }]} /></section>
 
         {/* IMPORTANT NOTICE */}
         <div className="container py-6">

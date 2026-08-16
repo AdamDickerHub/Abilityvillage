@@ -6,6 +6,7 @@ import { Star, FileText, CheckSquare, Brain, Wrench, Stethoscope } from "lucide-
 import SEO from "@/components/SEO";
 import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
 import { GuidedStartCta } from "@/components/StartWithSituation";
+import HubProductCollection from "@/components/HubProductCollection";
 
 
 const HUB_COLOR = "oklch(0.48 0.18 260)";
@@ -106,7 +107,7 @@ export default function EducationHub() {
           </div>
         </section>
 
-        <section className="container pt-10"><GuidedStartCta audience="education" message="Begin with the school question you need to solve—evaluation, IEP, 504, early intervention, benefits, advocacy, or a future transition." /></section>
+        <section className="container pt-10 space-y-8"><GuidedStartCta audience="education" message="Begin with the school question you need to solve—evaluation, IEP, 504, early intervention, benefits, advocacy, or a future transition." /><HubProductCollection title="Books and practical resources" description="Explore general IEP planning, inclusive classroom, and sensory learning resources alongside the rights, school-choice, and preparation guides in this hub." queries={[{ label: "IEP and advocacy books", query: "special education advocacy IEP guide books", note: "General reading and planning aids for school conversations." }, { label: "Classroom accessibility tools", query: "assistive technology learning tools classroom", note: "General tools to explore with educators and the learner’s support team." }, { label: "Focus and regulation items", query: "sensory focus regulation tools students", note: "Practical items to consider based on individual classroom needs." }]} /></section>
 
         <section className="container py-16">
           <div className="mb-8">
