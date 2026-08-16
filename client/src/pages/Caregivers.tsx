@@ -27,6 +27,7 @@ import RelatedResources from "@/components/RelatedResources";
 import SEO from "@/components/SEO";
 import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
 import { GuidedStartCta } from "@/components/StartWithSituation";
+import HubProductCollection from "@/components/HubProductCollection";
 
 
 const teal = "oklch(0.48 0.12 192)";
@@ -295,10 +296,11 @@ export default function CaregiversPage() {
       breadcrumb={[{ label: "Caregivers", href: "/caregivers" }]}
     >
       <div className="py-16">
-        <div className="container space-y-20">
-          <GuidedStartCta audience="caregivers" message="Choose a calm starting point when needs are changing, support is hard to coordinate, or you need to plan the next step without sorting through every resource." />
-          <AppealReadinessCta />
-          <section>
+	        <div className="container space-y-20">
+	          <GuidedStartCta audience="caregivers" message="Choose a calm starting point when needs are changing, support is hard to coordinate, or you need to plan the next step without sorting through every resource." />
+	          <AppealReadinessCta />
+	          <HubProductCollection title="Books and practical resources" description="Explore general resources for caregiver resilience, home routines, and accessible daily living alongside the free support, respite, and planning guides in this hub." queries={[{ label: "Caregiver resilience books", query: "caregiver burnout self care books", note: "General reading for rest, resilience, and support planning." }, { label: "Home safety and transfer aids", query: "ergonomic mobility transfer aids caregivers", note: "General equipment to explore for safer routines; consider individualized guidance when needed." }, { label: "Daily living support tools", query: "daily living home safety tools caregivers", note: "General-purpose tools for routines and home accessibility." }]} />
+	          <section>
             <div className="flex items-center gap-3 mb-3">
               <div className="h-1 w-10 rounded-full" style={{ backgroundColor: CAREGIVERS_HUB_COLOR }} />
               <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: CAREGIVERS_HUB_COLOR }}>Caregivers Hub — Deep Dive Guides</span>
