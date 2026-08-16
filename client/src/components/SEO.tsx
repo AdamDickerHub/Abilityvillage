@@ -56,8 +56,8 @@ export default function SEO({ title, description, image, url, type = "website", 
     setMeta('meta[name="twitter:title"]', 'name=twitter:title', fullTitle);
     setMeta('meta[name="twitter:description"]', 'name=twitter:description', fullDesc);
     setMeta('meta[name="twitter:image"]', 'name=twitter:image', fullImage);
-    setMeta('meta[name="twitter:site"]', 'name=twitter:site', "@Ability Village");
-    setMeta('meta[name="twitter:creator"]', 'name=twitter:creator', "@Ability Village");
+    setMeta('meta[name="twitter:site"]', 'name=twitter:site', "@AbilityVillage");
+    setMeta('meta[name="twitter:creator"]', 'name=twitter:creator', "@AbilityVillage");
     // Ensure og:image is absolute URL
     const absoluteImage = fullImage.startsWith("http") ? fullImage : `${SITE_URL}${fullImage}`;
     setMeta('meta[property="og:image"]', 'property=og:image', absoluteImage);

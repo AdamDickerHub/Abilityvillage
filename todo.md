@@ -1683,6 +1683,28 @@
 - [x] Document safe recurring public-hub usability-check options for owner selection without creating a schedule
 - [x] Add focused validation for the administrator-only proposal review path
 
+## Current request: Approved Postpartum Resource & Next Proposal
+- [x] Verify current official postpartum support and crisis sources before publication
+- [x] Build a printable, informational postpartum support quick-start resource with clear emergency and privacy boundaries
+- [x] Add the approved resource to relevant Women’s Health, Parents, and Parent Resource Library discovery paths
+- [x] Create the next private administrator-reviewed resource proposal from an aggregated recurring search theme
+- [x] Add regression coverage and validate public and administrator views at desktop and phone widths
+
+## Current request: Segmented Google Search Console Sitemap System
+- [x] Audit all indexable public routes and current sitemap generation
+- [x] Create a sitemap index with separate professional, organization, condition, hub-and-guide, and general-public sitemap endpoints
+- [x] Include the approved postpartum support quick-start resource in the appropriate public content sitemap
+- [x] Validate sitemap XML, public URL response status, and robots discovery for Google Search Console submission
+- [x] Document the Search Console submission URLs and SEO/AEO discovery coverage
+- [x] Correct the Twitter/X metadata handle so shared pages use the valid Ability Village account identifier
+
+## Next request: Verified SEO, AEO, GEO/AIO & Search Experience Optimization
+- [ ] Audit high-intent keyword clusters, on-page metadata, technical SEO, crawlability, speed, mobile UX, and conversion paths after sitemap publication
+- [ ] Expand concise answer, FAQ, HowTo, People Also Ask, voice-query, and featured-snippet coverage where it is factually appropriate
+- [ ] Strengthen factual entity signals, authorship and source transparency, structured content, and clear tables/headings for generative and AI search discovery
+- [ ] Document ethical off-site authority actions for citations, backlinks, reputable datasets, and brand consistency without fabricating mentions or training-data presence
+- [ ] Validate and publish the verified on-site optimization improvements
+
 ## Current request: Follow-Up Reminders, Conversion Summary & Quarterly Review
 - [x] Audit individual moderation records, current analytics events, notification delivery, and private search-insight controls
 - [x] Add configurable individual private follow-up reminders without automatic contact, publication, or bulk approval

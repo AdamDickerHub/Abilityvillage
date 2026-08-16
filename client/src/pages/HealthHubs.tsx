@@ -4,6 +4,7 @@ import PageLayout from "@/components/PageLayout";
 import PrintShareBar from "@/components/PrintShareBar";
 import HubProductCollection from "@/components/HubProductCollection";
 import { AppointmentPreparationCta } from "@/components/AppointmentPreparationCta";
+import { PostpartumSupportCta } from "@/components/PostpartumSupportCta";
 import { AlertTriangle, ArrowRight, CheckCircle2, HeartPulse, MapPin, ShieldCheck, Stethoscope, Users } from "lucide-react";
 
 type HealthHubKey = "mens-health" | "womens-health";
@@ -108,6 +109,8 @@ function HealthHub({ hubKey }: { hubKey: HealthHubKey }) {
             <div className="rounded-2xl bg-slate-950 p-7 text-white"><div className="mb-3 flex items-center gap-2 text-white/80"><Stethoscope className="h-5 w-5" /><span className="text-sm font-semibold uppercase tracking-wide">Prepare for a health visit</span></div><h2 className="mb-4 text-2xl font-bold" style={{ fontFamily: "'Playfair Display', serif" }}>Bring questions that protect access and choice</h2><ul className="space-y-3">{hub.visitQuestions.map(question => <li key={question} className="flex gap-3 text-sm leading-relaxed text-white/85"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: "oklch(0.82 0.14 85)" }} />{question}</li>)}</ul></div>
             <div className="rounded-2xl border border-rose-100 bg-rose-50 p-7"><div className="mb-3 flex items-center gap-2 text-rose-950"><AlertTriangle className="h-5 w-5" /><span className="text-sm font-bold">Crisis and safety support</span></div><p className="mb-5 text-sm leading-relaxed text-rose-900">For immediate danger or a medical emergency, call 911. For emotional crisis support in the U.S., call or text 988. This hub also has a detailed, printable safety guide for non-emergency planning and urgent support decisions.</p><Link href={`${href}/crisis-support`} className="inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-bold text-white" style={{ backgroundColor: hub.accent }}>Open the health crisis guide <ArrowRight className="h-4 w-4" /></Link></div>
           </section>
+
+          {hubKey === "womens-health" && <div className="mb-10"><PostpartumSupportCta audience="family members" /></div>}
 
           <section className="mb-10 rounded-2xl border border-teal-100 bg-teal-50 p-7"><div className="mb-3 flex items-center gap-2 text-teal-950"><HeartPulse className="h-5 w-5" /><h2 className="text-xl font-bold" style={{ fontFamily: "'Playfair Display', serif" }}>Related condition guides</h2></div><p className="mb-5 text-sm leading-relaxed text-teal-900">These guides can help you organize questions and find support. They do not replace personal medical advice or determine what applies to you.</p><div className="grid gap-3 sm:grid-cols-3">{hub.conditions.map(condition => <Link key={condition.href} href={condition.href} className="rounded-xl bg-white p-4 shadow-sm ring-1 ring-teal-100 hover:bg-teal-100"><div className="mb-1 text-sm font-bold text-teal-950">{condition.label}</div><p className="text-xs leading-relaxed text-teal-800">{condition.note}</p></Link>)}</div></section>
 

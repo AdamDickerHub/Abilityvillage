@@ -96,6 +96,7 @@ import Employment from "./pages/Employment";
 import AdminMigrationSubmissions from "./pages/AdminMigrationSubmissions";
 import StartWithYourSituation from "./pages/StartWithYourSituation";
 import AppointmentPreparation from "./pages/tools/AppointmentPreparation";
+import PostpartumSupport from "./pages/womens-health/PostpartumSupport";
 // Veterans Hub sub-pages
 import VeteransMentalHealth from "./pages/veterans/VeteransMentalHealth";
 import VeteransBenefits from "./pages/veterans/VeteransBenefits";
@@ -349,6 +350,7 @@ function Router() {
       <Route path="/mens-health" component={MensHealthHub} />
       <Route path="/tools/appointment-preparation" component={AppointmentPreparation} />
       <Route path="/health/womens"><RedirectTo to="/womens-health" /></Route>
+      <Route path="/womens-health/postpartum-support" component={PostpartumSupport} />
       <Route path="/womens-health" component={WomensHealthHub} />
       {/* Veterans Hub sub-pages */}
       <Route path="/veterans/mental-health" component={VeteransMentalHealth} />
