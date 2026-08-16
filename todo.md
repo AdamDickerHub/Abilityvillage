@@ -1654,6 +1654,12 @@
 - [x] Add adaptive hub start paths and condition-to-hub discovery cards without duplicating existing condition content
 - [x] Add regression, privacy, print, desktop, and phone validation before publishing the improvements
 
+## Current request: Appointment Worksheet Discovery Expansion
+- [x] Add the appointment worksheet to the Parent Resource Library
+- [x] Add the appointment worksheet to the homepage Free Tools area
+- [x] Add audience-appropriate worksheet entry points to Caregivers and Funding
+- [x] Add regression coverage and validate the new discovery entries at desktop and phone widths
+
 ## Current request: Follow-Up Reminders, Conversion Summary & Quarterly Review
 - [x] Audit individual moderation records, current analytics events, notification delivery, and private search-insight controls
 - [x] Add configurable individual private follow-up reminders without automatic contact, publication, or bulk approval

@@ -2012,11 +2012,12 @@ export default function Home() {
             {/* Tier 2 Tools */}
             <div className="mb-8">
               <p className="text-xs font-bold uppercase tracking-widest mb-4" style={{ color: "oklch(0.72 0.15 55)" }}>Planning & Benefits</p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {[
                   { href: "/benefits-calculator", emoji: "💰", title: "Benefits Calculator", desc: "6-step quiz → personalized list of 15–25 benefits you likely qualify for, with amounts and application links.", tags: ["USA", "Canada", "UK", "Europe"] },
                   { href: "/iep-prep", emoji: "📋", title: "IEP Meeting Prep Wizard", desc: "Enter condition, age, and state → get a customized checklist of what to bring, ask, and request.", tags: ["Printable", "Legal Citations", "State-Specific"] },
                   { href: "/transition-timeline", emoji: "📅", title: "Transition Planning Timeline", desc: "Interactive age-based timeline (Birth–22+) with milestones, therapies, benefits, and action steps.", tags: ["Birth to 22+", "6 Life Stages", "Condition Filter"] },
+                  { href: "/tools/appointment-preparation", emoji: "🗓️", title: "Appointment Preparation", desc: "Prepare questions, access needs, records, and a follow-up plan before a health, therapy, school, benefits, or provider visit.", tags: ["Private on Device", "Printable", "No Account"] },
                 ].map(tool => (
                   <Link key={tool.href} href={tool.href} className="group rounded-2xl overflow-hidden hover:-translate-y-1 transition-all duration-300" style={{ backgroundColor: "oklch(0.30 0.06 240)" }}>
                     <div className="p-5">
