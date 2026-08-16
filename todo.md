@@ -1718,6 +1718,12 @@
 - [ ] Implement full SSR for public routes, dynamic content, canonical metadata, and real 404/noindex responses
 - [ ] Validate source accuracy, raw SSR output, schema, desktop/mobile UX, and full regression coverage before publishing
 
+## SSR Foundation Milestone
+- [x] Create compatible production server and client rendering entries for the public route tree
+- [x] Render verified public route bodies and canonical metadata from the production SSR bundle without disrupting the development client path
+- [ ] Add dynamic-route prefetching plus real 404/noindex responses for unknown public URLs
+- [ ] Validate hydration, response statuses, crawler metadata, and full regression coverage before completing the SSR migration
+
 ## Current request: Consistent Hub Section Navigation & Organization
 - [x] Inventory all public hub sections and map each to a logical, visitor-facing navigation label without removing content
 - [x] Build a reusable accessible in-page hub section navigator with anchor-link behavior and responsive desktop/mobile presentation

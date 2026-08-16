@@ -62,13 +62,19 @@ export function serveStatic(app: Express) {
 
   app.use(express.static(distPath, { index: false, redirect: false }));
 
+  const serverEntryPath = path.resolve(import.meta.dirname, "server-ssr", "entry-server.js");
+
   // Preserve the client-rendered application while sending route-aware, crawler-visible
   // head metadata for every public request. Full body SSR remains a separate migration.
   app.use("*", async (req, res, next) => {
     try {
       const template = await fs.promises.readFile(path.resolve(distPath, "index.html"), "utf-8");
+      const { render } = await import(serverEntryPath);
+      const appHtml = render(req.originalUrl);
       res.status(200).set({ "Content-Type": "text/html", "Cache-Control": "no-cache" }).end(
-        template.replace("<!--route-head-->", () => buildRouteHead(req.originalUrl))
+        template
+          .replace("<!--route-head-->", () => buildRouteHead(req.originalUrl))
+          .replace('<div id="root"></div>', () => `<div id="root">${appHtml}</div>`)
       );
     } catch (error) {
       next(error);
