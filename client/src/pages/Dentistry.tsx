@@ -12,6 +12,7 @@ import {
 import SEO from "@/components/SEO";
 import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
 import HubProductCollection from "@/components/HubProductCollection";
+import { AppointmentPreparationCta } from "@/components/AppointmentPreparationCta";
 
 const SUB_PAGES = [
   {
@@ -181,6 +182,7 @@ export default function DentistryPage() {
 	        <div className="py-16">
 	          <div className="container space-y-20">
 	            <HubProductCollection title="Books and practical resources" description="Explore general sensory-friendly oral-care, visual-preparation, and daily dental-support resources alongside the free checklists and provider guides in this hub." queries={[{ label: "Sensory-friendly oral care", query: "sensory friendly dental care tools disability", note: "General oral-care resources to explore based on individual sensory needs." }, { label: "Dental visit preparation", query: "dental visit visual schedule children special needs", note: "General communication and preparation aids for discussing a dental visit." }, { label: "Daily oral-care support", query: "adaptive toothbrush oral care disability", note: "General daily-living oral-care resources to compare with a dental professional." }]} />
+	            <AppointmentPreparationCta audience="dental visit" accent="teal" />
 
 	            {/* ── STATS BAR ── */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">

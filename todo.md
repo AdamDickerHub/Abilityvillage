@@ -1643,8 +1643,16 @@
 ## Current request: Hub Mobile Organization Standard
 - [x] Audit every hub at phone width for content order, readable grouping, action placement, touch targets, and floating-control clearance
 - [x] Repair the legacy Men’s Health mobile path that returned a 404 during all-hub verification
+- [x] Move the compact mobile Ask AI button clear of hub product and worksheet actions on resource-rich pages
 - [x] Standardize mobile hierarchy, progressive disclosure, and aligned action rows across relevant hub patterns without weakening desktop layouts
 - [x] Verify every hub at Pixel 9 and desktop widths for equivalent discoverability, accessibility, and cross-hub routing
+
+## Current request: Hub Start Paths, Appointment Worksheet & Condition Discovery
+- [x] Audit existing hub start paths, appointment-preparation tools, and condition-to-hub discovery patterns
+- [x] Build a private browser-local appointment-preparation worksheet with print and clear informational limits
+- [x] Add audience-appropriate appointment worksheet links from relevant health, therapy, dentistry, and hub pathways
+- [ ] Add adaptive hub start paths and condition-to-hub discovery cards without duplicating existing condition content
+- [x] Add regression, privacy, print, desktop, and phone validation before publishing the improvements
 
 ## Current request: Follow-Up Reminders, Conversion Summary & Quarterly Review
 - [x] Audit individual moderation records, current analytics events, notification delivery, and private search-insight controls

@@ -3,6 +3,7 @@ import SEO from "@/components/SEO";
 import PageLayout from "@/components/PageLayout";
 import PrintShareBar from "@/components/PrintShareBar";
 import HubProductCollection from "@/components/HubProductCollection";
+import { AppointmentPreparationCta } from "@/components/AppointmentPreparationCta";
 import { AlertTriangle, ArrowRight, CheckCircle2, HeartPulse, MapPin, ShieldCheck, Stethoscope, Users } from "lucide-react";
 
 type HealthHubKey = "mens-health" | "womens-health";
@@ -111,6 +112,7 @@ function HealthHub({ hubKey }: { hubKey: HealthHubKey }) {
           <section className="mb-10 rounded-2xl border border-teal-100 bg-teal-50 p-7"><div className="mb-3 flex items-center gap-2 text-teal-950"><HeartPulse className="h-5 w-5" /><h2 className="text-xl font-bold" style={{ fontFamily: "'Playfair Display', serif" }}>Related condition guides</h2></div><p className="mb-5 text-sm leading-relaxed text-teal-900">These guides can help you organize questions and find support. They do not replace personal medical advice or determine what applies to you.</p><div className="grid gap-3 sm:grid-cols-3">{hub.conditions.map(condition => <Link key={condition.href} href={condition.href} className="rounded-xl bg-white p-4 shadow-sm ring-1 ring-teal-100 hover:bg-teal-100"><div className="mb-1 text-sm font-bold text-teal-950">{condition.label}</div><p className="text-xs leading-relaxed text-teal-800">{condition.note}</p></Link>)}</div></section>
 
           <HubProductCollection title="Books and practical resources" description="Explore general books and practical items related to accessible health planning and daily routines." queries={hub.products} />
+          <AppointmentPreparationCta audience="healthcare visit" accent={hubKey === "womens-health" ? "purple" : "blue"} />
 
           <section className="mb-10 rounded-2xl border border-indigo-100 bg-indigo-50 p-7"><div className="mb-4 flex items-center gap-2 text-indigo-950"><HeartPulse className="h-5 w-5" /><h2 className="text-xl font-bold" style={{ fontFamily: "'Playfair Display', serif" }}>Official starting points</h2></div><p className="mb-5 text-sm leading-relaxed text-indigo-900">These sources provide current information. Check them directly before acting on a personal health, benefits, or safety decision.</p><div className="flex flex-wrap gap-3">{hub.official.map(source => <a key={source.href} href={source.href} target="_blank" rel="noreferrer" className="rounded-lg bg-white px-3 py-2 text-sm font-semibold text-indigo-800 shadow-sm ring-1 ring-indigo-100 hover:bg-indigo-100">{source.label}</a>)}</div></section>
 

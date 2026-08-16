@@ -95,6 +95,7 @@ import Stories from "./pages/parents/Stories";
 import Employment from "./pages/Employment";
 import AdminMigrationSubmissions from "./pages/AdminMigrationSubmissions";
 import StartWithYourSituation from "./pages/StartWithYourSituation";
+import AppointmentPreparation from "./pages/tools/AppointmentPreparation";
 // Veterans Hub sub-pages
 import VeteransMentalHealth from "./pages/veterans/VeteransMentalHealth";
 import VeteransBenefits from "./pages/veterans/VeteransBenefits";
@@ -346,6 +347,7 @@ function Router() {
       <Route path="/condition/:slug/directory/:type">{({ slug, type }) => <RedirectTo to={`/directory?condition=${encodeURIComponent(slug.replaceAll("-", " "))}&type=${encodeURIComponent(type)}`} />}</Route>
       <Route path="/health/mens"><RedirectTo to="/mens-health" /></Route>
       <Route path="/mens-health" component={MensHealthHub} />
+      <Route path="/tools/appointment-preparation" component={AppointmentPreparation} />
       <Route path="/health/womens"><RedirectTo to="/womens-health" /></Route>
       <Route path="/womens-health" component={WomensHealthHub} />
       {/* Veterans Hub sub-pages */}
