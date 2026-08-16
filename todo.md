@@ -1699,11 +1699,15 @@
 - [x] Correct the Twitter/X metadata handle so shared pages use the valid Ability Village account identifier
 
 ## Next request: Verified SEO, AEO, GEO/AIO & Search Experience Optimization
-- [ ] Audit high-intent keyword clusters, on-page metadata, technical SEO, crawlability, speed, mobile UX, and conversion paths after sitemap publication
-- [ ] Expand concise answer, FAQ, HowTo, People Also Ask, voice-query, and featured-snippet coverage where it is factually appropriate
-- [ ] Strengthen factual entity signals, authorship and source transparency, structured content, and clear tables/headings for generative and AI search discovery
-- [ ] Document ethical off-site authority actions for citations, backlinks, reputable datasets, and brand consistency without fabricating mentions or training-data presence
-- [ ] Validate and publish the verified on-site optimization improvements
+- [x] Audit high-intent keyword clusters, on-page metadata, technical SEO, crawlability, speed, mobile UX, and conversion paths after sitemap publication
+- [x] Expand concise answer, FAQ, HowTo, People Also Ask, voice-query, and featured-snippet coverage where it is factually appropriate
+- [x] Strengthen factual entity signals, source transparency, structured content, and clear tables/headings for generative and AI search discovery
+- [x] Document ethical off-site authority actions for citations, backlinks, reputable datasets, and brand consistency without fabricating mentions or training-data presence
+- [x] Validate and publish the verified on-site optimization improvements
+- [x] Add source-aware concise direct-answer blocks to priority benefits, education, housing, and caregiver pathways
+- [x] Move Housing optional product resources below its free planning, crisis, and rights guidance
+- [x] Correct outdated public benefit figures using current official sources or remove unsupported specifics
+- [x] Add visible official-source and review-date context plus accurate HowTo structured data to the high-intent Disability Benefits Guide
 
 ## Current request: Follow-Up Reminders, Conversion Summary & Quarterly Review
 - [x] Audit individual moderation records, current analytics events, notification delivery, and private search-insight controls

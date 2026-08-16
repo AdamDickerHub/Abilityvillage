@@ -29,6 +29,7 @@ import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
 import { GuidedStartCta } from "@/components/StartWithSituation";
 import HubProductCollection from "@/components/HubProductCollection";
 import { AppointmentPreparationCta } from "@/components/AppointmentPreparationCta";
+import { DirectAnswer } from "@/components/DirectAnswer";
 
 
 const teal = "oklch(0.48 0.12 192)";
@@ -299,6 +300,7 @@ export default function CaregiversPage() {
       <div className="py-16">
 	        <div className="container space-y-20">
 	          <GuidedStartCta audience="caregivers" message="Choose a calm starting point when needs are changing, support is hard to coordinate, or you need to plan the next step without sorting through every resource." />
+	          <DirectAnswer question="Where should a caregiver begin when support feels overwhelming?" answer="Start with one immediate need: safety, care coordination, respite, benefits, or a school or health appointment. Write down the next practical step, contact the relevant program or care team, and ask a trusted person to share the load. Reach crisis support right away if safety is at risk." sourceLabel="Find caregiver support information from the U.S. Administration for Community Living" sourceHref="https://acl.gov/programs/support-caregivers" accentColor={CAREGIVERS_HUB_COLOR} />
 	          <AppealReadinessCta />
 	          <AppointmentPreparationCta audience="care or support-planning visit" accent="teal" />
 	          <HubProductCollection title="Books and practical resources" description="Explore general resources for caregiver resilience, home routines, and accessible daily living alongside the free support, respite, and planning guides in this hub." queries={[{ label: "Caregiver resilience books", query: "caregiver burnout self care books", note: "General reading for rest, resilience, and support planning." }, { label: "Home safety and transfer aids", query: "ergonomic mobility transfer aids caregivers", note: "General equipment to explore for safer routines; consider individualized guidance when needed." }, { label: "Daily living support tools", query: "daily living home safety tools caregivers", note: "General-purpose tools for routines and home accessibility." }]} />
