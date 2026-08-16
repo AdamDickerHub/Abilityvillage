@@ -1618,6 +1618,14 @@
 - [x] Add privacy, local-save, print, responsive, and informational-scope regression coverage
 - [x] Validate, publish, and document the completed toolkit
 
+## Current request: Complete Hub Standardization
+- [x] Define and audit an adaptive rich-hub standard across Parents, Caregivers, Education, Funding, Advocates, Veterans, Foster Care, Self-Advocates, Housing, Assistive Technology, Dentistry, Medical Tourism, Men’s Health, Women’s Health, and Volunteers
+- [x] Add health-route compatibility redirects and repair any remaining global floating-control overlap with hub actions
+- [ ] Create reusable hub modules for common conditions, appropriate crisis support, practical tools, directory pathways, and cross-hub resource discovery
+- [ ] Apply only audience-appropriate rich-hub components to every relevant hub without duplicating existing guides or making unsupported claims
+- [ ] Add comprehensive regression, accessibility, desktop, mobile, and cross-hub journey verification
+- [ ] Publish the standardized hub ecosystem and document remaining deliberate scope boundaries
+
 ## Current request: Follow-Up Reminders, Conversion Summary & Quarterly Review
 - [x] Audit individual moderation records, current analytics events, notification delivery, and private search-insight controls
 - [x] Add configurable individual private follow-up reminders without automatic contact, publication, or bulk approval

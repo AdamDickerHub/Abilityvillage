@@ -345,6 +345,7 @@ function Router() {
       <Route path="/organization/:slug">{({ slug }) => <RedirectTo to={`/directory?q=${encodeURIComponent(slug.replaceAll("-", " "))}`} />}</Route>
       <Route path="/condition/:slug/directory/:type">{({ slug, type }) => <RedirectTo to={`/directory?condition=${encodeURIComponent(slug.replaceAll("-", " "))}&type=${encodeURIComponent(type)}`} />}</Route>
       <Route path="/mens-health" component={MensHealthHub} />
+      <Route path="/health/womens"><RedirectTo to="/womens-health" /></Route>
       <Route path="/womens-health" component={WomensHealthHub} />
       {/* Veterans Hub sub-pages */}
       <Route path="/veterans/mental-health" component={VeteransMentalHealth} />
