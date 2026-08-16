@@ -1622,29 +1622,29 @@
 - [x] Define and audit an adaptive rich-hub standard across Parents, Caregivers, Education, Funding, Advocates, Veterans, Foster Care, Self-Advocates, Housing, Assistive Technology, Dentistry, Medical Tourism, Men’s Health, Women’s Health, and Volunteers
 - [x] Add health-route compatibility redirects and repair any remaining global floating-control overlap with hub actions
 - [x] Add common-condition discovery and benefits appeal pathways to the Men’s and Women’s Health hubs using existing trusted guides
-- [ ] Create reusable hub modules for common conditions, appropriate crisis support, practical tools, directory pathways, and cross-hub resource discovery
-- [ ] Apply only audience-appropriate rich-hub components to every relevant hub without duplicating existing guides or making unsupported claims
-- [ ] Add comprehensive regression, accessibility, desktop, mobile, and cross-hub journey verification
-- [ ] Publish the standardized hub ecosystem and document remaining deliberate scope boundaries
+- [x] Create reusable hub modules for common conditions, appropriate crisis support, practical tools, directory pathways, and cross-hub resource discovery
+- [x] Apply only audience-appropriate rich-hub components to every relevant hub without duplicating existing guides or making unsupported claims
+- [x] Add comprehensive regression, accessibility, desktop, mobile, and cross-hub journey verification
+- [x] Publish the standardized hub ecosystem and document remaining deliberate scope boundaries
 
 ## Current request: Hub-Specific Products & Sponsor Placements
 - [x] Audit current sponsor placements, Amazon book or product sections, disclosure language, and missing hub-specific collections
-- [ ] Remove any incorrect seller terminology from active hub-planning artifacts and preserve sponsor-supported placement language
+- [x] Remove any incorrect seller terminology from active hub-planning artifacts and preserve sponsor-supported placement language
 - [x] Create a reusable hub-specific product collection with clear affiliate disclosure and ordinary product-action wording
-- [ ] Add only audience-appropriate books, products, and assistive technology collections to each hub without unsupported claims
-- [ ] Validate affiliate disclosures, links, sponsor labels, accessibility, and desktop plus phone layouts before publishing
+- [x] Add only audience-appropriate books, products, and assistive technology collections to each hub without unsupported claims
+- [x] Validate affiliate disclosures, links, sponsor labels, accessibility, and desktop plus phone layouts before publishing
 
 ## Current request: Continued Adaptive Hub Standardization
-- [ ] Complete the remaining audience-fit hub modules and cross-hub resource pathways without duplicating content
-- [ ] Apply sponsor-safe books, practical products, and assistive technology collections wherever existing Amazon patterns support them
-- [ ] Verify all Amazon destinations retain the site affiliate tag and any first-party outbound measurement remains consent-aware
-- [ ] Complete cross-hub journey, accessibility, desktop, and phone verification before publishing the standardized ecosystem
+- [x] Complete the remaining audience-fit hub modules and cross-hub resource pathways without duplicating content
+- [x] Apply sponsor-safe books, practical products, and assistive technology collections wherever existing Amazon patterns support them
+- [x] Verify all Amazon destinations retain the site affiliate tag and any first-party outbound measurement remains consent-aware
+- [x] Complete cross-hub journey, accessibility, desktop, and phone verification before publishing the standardized ecosystem
 
 ## Current request: Hub Mobile Organization Standard
 - [x] Audit every hub at phone width for content order, readable grouping, action placement, touch targets, and floating-control clearance
 - [x] Repair the legacy Men’s Health mobile path that returned a 404 during all-hub verification
-- [ ] Standardize mobile hierarchy, progressive disclosure, and aligned action rows across relevant hub patterns without weakening desktop layouts
-- [ ] Verify every hub at Pixel 9 and desktop widths for equivalent discoverability, accessibility, and cross-hub routing
+- [x] Standardize mobile hierarchy, progressive disclosure, and aligned action rows across relevant hub patterns without weakening desktop layouts
+- [x] Verify every hub at Pixel 9 and desktop widths for equivalent discoverability, accessibility, and cross-hub routing
 
 ## Current request: Follow-Up Reminders, Conversion Summary & Quarterly Review
 - [x] Audit individual moderation records, current analytics events, notification delivery, and private search-insight controls
