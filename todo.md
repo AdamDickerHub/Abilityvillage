@@ -1627,6 +1627,19 @@
 - [ ] Add comprehensive regression, accessibility, desktop, mobile, and cross-hub journey verification
 - [ ] Publish the standardized hub ecosystem and document remaining deliberate scope boundaries
 
+## Current request: Hub-Specific Products & Sponsor Placements
+- [ ] Audit current sponsor placements, Amazon book or product sections, disclosure language, and missing hub-specific collections
+- [ ] Remove any incorrect seller terminology from active hub-planning artifacts and preserve sponsor-supported placement language
+- [x] Create a reusable hub-specific product collection with clear affiliate disclosure and ordinary product-action wording
+- [ ] Add only audience-appropriate books, products, and assistive technology collections to each hub without unsupported claims
+- [ ] Validate affiliate disclosures, links, sponsor labels, accessibility, and desktop plus phone layouts before publishing
+
+## Current request: Continued Adaptive Hub Standardization
+- [ ] Complete the remaining audience-fit hub modules and cross-hub resource pathways without duplicating content
+- [ ] Apply sponsor-safe books, practical products, and assistive technology collections wherever existing Amazon patterns support them
+- [ ] Verify all Amazon destinations retain the site affiliate tag and any first-party outbound measurement remains consent-aware
+- [ ] Complete cross-hub journey, accessibility, desktop, and phone verification before publishing the standardized ecosystem
+
 ## Current request: Follow-Up Reminders, Conversion Summary & Quarterly Review
 - [x] Audit individual moderation records, current analytics events, notification delivery, and private search-insight controls
 - [x] Add configurable individual private follow-up reminders without automatic contact, publication, or bulk approval
