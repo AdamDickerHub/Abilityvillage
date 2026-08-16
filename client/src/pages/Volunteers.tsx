@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import RelatedResources from "@/components/RelatedResources";
 import SEO from "@/components/SEO";
+import HubProductCollection from "@/components/HubProductCollection";
 
 const navy = "oklch(0.22 0.06 240)";
 const green = "oklch(0.55 0.15 140)";
@@ -50,10 +51,11 @@ export default function VolunteersPage() {
       badge="Sports · Buddy Programs · Respite · Pro Bono"
       breadcrumb={[{ label: "Volunteers", href: "/volunteers" }]}
     >
-      <div className="py-16">
-        <div className="container space-y-20">
+	      <div className="py-16">
+	        <div className="container space-y-20">
+	          <HubProductCollection title="Books and practical resources" description="Explore general disability-inclusion training, volunteer coordination, and communication resources alongside the free role, safety, and organization guides in this hub." queries={[{ label: "Disability inclusion training", query: "disability inclusion training volunteer guide", note: "General books and training resources for learning inclusive volunteer practices." }, { label: "Volunteer coordination", query: "volunteer management organizer nonprofit", note: "General planning resources for organizing volunteer commitments and community work." }, { label: "Inclusive communication", query: "inclusive communication disability guide", note: "General communication resources to explore before supporting a disability organization." }]} />
 
-          {/* IMPACT STATS */}
+	          {/* IMPACT STATS */}
           <section>
             <div className="flex items-center gap-3 mb-3">
               <div className="h-1 w-10 rounded-full" style={{ backgroundColor: orange }} />
