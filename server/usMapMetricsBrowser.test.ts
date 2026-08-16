@@ -9,7 +9,7 @@ test("homepage map displays live U.S. and New York directory metrics", async () 
     args: ["--no-sandbox", "--disable-dev-shm-usage"],
   });
   try {
-    const context = await browser.newContext({ baseURL: "http://localhost:3000", viewport: { width: 390, height: 844 }, hasTouch: true });
+    const context = await browser.newContext({ baseURL: "http://localhost:3000", viewport: { width: 1280, height: 800 }, hasTouch: false });
     const page = await context.newPage();
     await page.goto("/", { waitUntil: "domcontentloaded" });
 

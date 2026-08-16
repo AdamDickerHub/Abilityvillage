@@ -1724,6 +1724,12 @@
 - [ ] Add dynamic-route prefetching plus real 404/noindex responses for unknown public URLs
 - [ ] Validate hydration, response statuses, crawler metadata, and full regression coverage before completing the SSR migration
 
+## Current request: Accelerated Completion Batches
+- [ ] Batch-complete remaining SSR dynamic-route, 404/noindex, and crawlability validation work
+- [ ] Batch-complete the staged specific book-cover data and product-card image rollout across hubs
+- [x] Repair the Veterans crisis-guide browser regression so reusable FAQ and trust content does not alter its fifty-situation count
+- [x] Stabilize the New York map-metrics browser regression discovered during the accelerated full suite
+
 ## Current request: Consistent Hub Section Navigation & Organization
 - [x] Inventory all public hub sections and map each to a logical, visitor-facing navigation label without removing content
 - [x] Build a reusable accessible in-page hub section navigator with anchor-link behavior and responsive desktop/mobile presentation

@@ -10,7 +10,7 @@ describe("Veterans Top 50 Crisis Situations guide", () => {
     try {
       await page.goto("/veterans/crisis-situations", { waitUntil: "domcontentloaded" });
       await page.getByRole("heading", { name: "Veterans: Top 50 Crisis Situations" }).waitFor();
-      expect(await page.locator("article").count()).toBe(50);
+      expect(await page.locator('article[id^="issue-"]').count()).toBe(50);
       expect(await page.getByText("Warning signs for this situation", { exact: true }).count()).toBe(50);
       expect(await page.getByText("How to deal with it", { exact: true }).count()).toBe(50);
       expect(await page.getByText("Afterward and follow up", { exact: true }).count()).toBe(50);
