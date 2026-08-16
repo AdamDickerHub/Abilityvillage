@@ -582,13 +582,13 @@ const WorldMap = memo(function WorldMap() {
               })}
 
               {([
-                { region: "usa",             x: 175, y: 175, label: "USA ↗" },
-                { region: "canada",          x: 185, y: 110, label: "Canada ↗" },
-                { region: "uk",              x: 452, y: 128, label: "UK" },
-                { region: "europe",          x: 510, y: 148, label: "Europe" },
-                { region: "africa",          x: 510, y: 295, label: "Africa" },
-                { region: "south-america",   x: 250, y: 320, label: "S. America" },
-                { region: "central-america", x: 215, y: 205, label: "C. America" },
+                { region: "usa",             x: 225, y: 175, label: "United States" },
+                { region: "canada",          x: 220, y: 110, label: "Canada" },
+                { region: "uk",              x: 448, y: 122, label: "United Kingdom" },
+                { region: "europe",          x: 505, y: 137, label: "Europe" },
+                { region: "africa",          x: 510, y: 285, label: "Africa" },
+                { region: "south-america",   x: 270, y: 320, label: "South America" },
+                { region: "central-america", x: 220, y: 210, label: "Central America" },
                 { region: "caribbean",       x: 285, y: 195, label: "Caribbean" },
                 { region: "middle-east",     x: 600, y: 195, label: "Middle East" },
                 { region: "asia-pacific",    x: 770, y: 230, label: "Asia-Pacific" },

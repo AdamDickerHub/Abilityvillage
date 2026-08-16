@@ -1755,6 +1755,17 @@
 - [x] Extend reusable hub product cards with accessible non-book images and fallbacks
 - [x] Validate and publish image loading and desktop/mobile consistency across product-rich hubs
 
+## Current request: Interactive Hub Product Collections
+- [x] Add accessible type filters for books, tools, sensory items, and all recommendations
+- [x] Add concise practical quick-start guidance to non-book product cards
+- [x] Add concise hover and keyboard-focus image summaries for book and non-book recommendations
+- [x] Validate interactive behavior and responsive layouts, then publish
+
+## Current request: Directory Map Region Labels
+- [x] Audit map region mappings, names, and label coordinates against the displayed geography
+- [x] Correct inaccurate region labels and improve placement for unambiguous reading
+- [x] Validate corrected map labels on desktop and mobile before publishing
+
 ## Current request: Consistent Hub Section Navigation & Organization
 - [x] Inventory all public hub sections and map each to a logical, visitor-facing navigation label without removing content
 - [x] Build a reusable accessible in-page hub section navigator with anchor-link behavior and responsive desktop/mobile presentation
