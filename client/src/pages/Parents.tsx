@@ -26,6 +26,7 @@ import RelatedResources from "@/components/RelatedResources";
 import SEO from "@/components/SEO";
 import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
 import { GuidedStartCta } from "@/components/StartWithSituation";
+import HubProductCollection from "@/components/HubProductCollection";
 
 
 const navy = "oklch(0.22 0.06 240)";
@@ -108,6 +109,7 @@ export default function ParentsPage() {
           <div className="container space-y-20">
             <GuidedStartCta audience="parents" message="Use a guided starting path for a new diagnosis, school supports, benefits, caregiving, future planning, or finding support near you." />
             <AppealReadinessCta />
+            <HubProductCollection title="Books and practical resources" description="Explore general education, organization, and sensory-support resources alongside the free guides and planning tools in this hub." queries={[{ label: "IEP and school planning", query: "special education IEP planning workbooks parents", note: "General workbooks and organizers for preparing school conversations." }, { label: "Sensory and calming items", query: "sensory regulation calming aids special needs children", note: "Practical items to explore with your child’s needs and preferences in mind." }, { label: "Parent resilience books", query: "caregiver support resilience self care books parents", note: "General reading for parent and caregiver wellbeing." }]} />
             <section>
               <div className="flex items-center gap-3 mb-3">
                 <div className="h-1 w-10 rounded-full" style={{ backgroundColor: PARENTS_HUB_COLOR }} />
