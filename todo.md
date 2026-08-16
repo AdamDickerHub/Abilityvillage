@@ -1628,7 +1628,7 @@
 - [ ] Publish the standardized hub ecosystem and document remaining deliberate scope boundaries
 
 ## Current request: Hub-Specific Products & Sponsor Placements
-- [ ] Audit current sponsor placements, Amazon book or product sections, disclosure language, and missing hub-specific collections
+- [x] Audit current sponsor placements, Amazon book or product sections, disclosure language, and missing hub-specific collections
 - [ ] Remove any incorrect seller terminology from active hub-planning artifacts and preserve sponsor-supported placement language
 - [x] Create a reusable hub-specific product collection with clear affiliate disclosure and ordinary product-action wording
 - [ ] Add only audience-appropriate books, products, and assistive technology collections to each hub without unsupported claims
@@ -1642,6 +1642,7 @@
 
 ## Current request: Hub Mobile Organization Standard
 - [x] Audit every hub at phone width for content order, readable grouping, action placement, touch targets, and floating-control clearance
+- [x] Repair the legacy Men’s Health mobile path that returned a 404 during all-hub verification
 - [ ] Standardize mobile hierarchy, progressive disclosure, and aligned action rows across relevant hub patterns without weakening desktop layouts
 - [ ] Verify every hub at Pixel 9 and desktop widths for equivalent discoverability, accessibility, and cross-hub routing
 
