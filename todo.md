@@ -1605,6 +1605,12 @@
 - [x] Add a responsive visual top-search-trends chart with aggregate-only privacy scope
 - [x] Add regression coverage, validate administrator desktop and mobile rendering, and publish the trend chart
 
+## Current request: Hub Ecosystem Gap Audit
+- [x] Inventory all public hubs, their subpages, tools, resource packs, crisis support, and discovery entry points
+- [x] Evaluate each hub for practical support-pathway completeness, life-stage coverage, cross-links, and accessibility to key actions
+- [x] Identify and rank only genuinely missing hub capabilities, pages, or tools by visitor value, safety, effort, and readiness
+- [x] Deliver an evidence-based hub recommendation list without changing public content
+
 ## Current request: Follow-Up Reminders, Conversion Summary & Quarterly Review
 - [x] Audit individual moderation records, current analytics events, notification delivery, and private search-insight controls
 - [x] Add configurable individual private follow-up reminders without automatic contact, publication, or bulk approval
