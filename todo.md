@@ -1766,6 +1766,12 @@
 - [x] Correct inaccurate region labels and improve placement for unambiguous reading
 - [x] Validate corrected map labels on desktop and mobile before publishing
 
+## Current request: Interactive World Map Enhancement
+- [x] Add a clear color legend for all map regions
+- [x] Make region labels clickable so they apply the matching directory filter
+- [x] Add compact labels optimized for smaller screens
+- [x] Validate desktop and mobile map interaction, then publish
+
 ## Current request: Consistent Hub Section Navigation & Organization
 - [x] Inventory all public hub sections and map each to a logical, visitor-facing navigation label without removing content
 - [x] Build a reusable accessible in-page hub section navigator with anchor-link behavior and responsive desktop/mobile presentation
