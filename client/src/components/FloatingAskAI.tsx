@@ -24,7 +24,7 @@ export default function FloatingAskAI() {
         style={{ filter: "drop-shadow(0 4px 16px rgba(0,0,0,0.18))" }}
       >
         {/* Label pill — dismissible */}
-        {showLabel && !isOpen && (
+        {false && showLabel && !isOpen && (
           <div
             className="hidden items-center gap-1.5 px-3 py-2 rounded-full text-white text-xs font-semibold animate-in slide-in-from-right-4 duration-300 md:flex"
             style={{ backgroundColor: "oklch(0.48 0.12 192)" }}

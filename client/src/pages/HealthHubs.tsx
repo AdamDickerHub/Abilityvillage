@@ -14,6 +14,7 @@ type HealthHubContent = {
   scope: string;
   focus: { title: string; text: string; points: string[] }[];
   visitQuestions: string[];
+  conditions: { label: string; href: string; note: string }[];
   official: { label: string; href: string }[];
   related: { label: string; href: string }[];
 };
@@ -31,13 +32,18 @@ const HUBS: Record<HealthHubKey, HealthHubContent> = {
       { title: "Work, relationships, and life transitions", text: "Health is connected to housing, employment, family roles, intimacy, transportation, benefits, and support arrangements.", points: ["Bring access and work-accommodation questions to the employment and advocacy guides rather than trying to solve them alone at a medical visit.", "Discuss relationships, sexual health, fertility, caregiving, pain, and mental wellbeing directly with a qualified clinician when relevant to you.", "Use planning resources to prepare for changes in work, military or Veteran life, caregiving, or independent living."] },
     ],
     visitQuestions: ["What accommodations, communication supports, and extra time can this practice provide?", "What symptoms or changes should mean I contact the office, seek urgent care, or call emergency services?", "Which specialists, tests, or community supports are appropriate for my goals and history?", "How will follow-up instructions be available in an accessible format?"],
+    conditions: [
+      { label: "Chronic Pain", href: "/conditions/chronic-pain", note: "Prepare for pain, access, and follow-up conversations." },
+      { label: "Diabetes", href: "/conditions/diabetes", note: "Explore condition guidance and practical support options." },
+      { label: "Anxiety Disorders", href: "/conditions/anxiety-disorders", note: "Find supportive next steps and professional discovery." },
+    ],
     official: [
       { label: "CDC: Disability and Health Care Access", href: "https://www.cdc.gov/disability-and-health/articles-documents/disabilities-health-care-access.html" },
       { label: "988 Suicide & Crisis Lifeline", href: "https://988lifeline.org/" },
       { label: "Job Accommodation Network", href: "https://askjan.org/" },
     ],
     related: [
-      { label: "Search Accessible Professionals", href: "/directory?type=Professional" }, { label: "Community Health Centers", href: "/guides/community-health-centers" }, { label: "Caregivers Hub", href: "/caregivers" }, { label: "Advocates & Legal", href: "/advocates" },
+      { label: "Search Accessible Professionals", href: "/directory?type=Professional" }, { label: "Community Health Centers", href: "/guides/community-health-centers" }, { label: "Benefits & Appeal Planning", href: "/benefits/appeal-readiness" }, { label: "Caregivers Hub", href: "/caregivers" },
     ],
   },
   "womens-health": {
@@ -52,6 +58,11 @@ const HUBS: Record<HealthHubKey, HealthHubContent> = {
       { title: "Mental wellbeing and support across life stages", text: "Life changes, disability access barriers, caregiving, pregnancy, postpartum experiences, menopause, pain, grief, and discrimination can all affect wellbeing.", points: ["Use the directory to find accessible primary care, mental-health professionals, peer support, and specialists in your area.", "Ask for written, plain-language, or accessible follow-up instructions and a clear plan for when to call the office or seek urgent help.", "If emotional safety is at risk in the U.S., call or text 988; use local emergency services for immediate danger."] },
     ],
     visitQuestions: ["Can this practice provide accessible equipment, communication support, extra time, and a sensory-aware appointment?", "How can I raise reproductive, pain, mental-health, or safety concerns confidentially?", "Which preventive, specialist, or community resources are relevant to my health history and goals?", "How will I receive accessible after-visit instructions and follow-up support?"],
+    conditions: [
+      { label: "Chronic Pain", href: "/conditions/chronic-pain", note: "Prepare for pain, access, and follow-up conversations." },
+      { label: "Postpartum Depression", href: "/conditions/postpartum-depression", note: "Explore condition guidance and crisis support when needed." },
+      { label: "Lupus", href: "/conditions/lupus", note: "Find condition resources and specialist discovery routes." },
+    ],
     official: [
       { label: "CDC: Women with Disabilities", href: "https://www.cdc.gov/womens-health/features/women-disabilities.html" },
       { label: "U.S. Office on Women’s Health", href: "https://womenshealth.gov/" },
@@ -59,7 +70,7 @@ const HUBS: Record<HealthHubKey, HealthHubContent> = {
       { label: "RAINN National Sexual Assault Hotline", href: "https://rainn.org/help-and-healing/hotline/" },
     ],
     related: [
-      { label: "Search Accessible Professionals", href: "/directory?type=Professional" }, { label: "Community Health Centers", href: "/guides/community-health-centers" }, { label: "Parents & Families", href: "/parents" }, { label: "Caregivers Hub", href: "/caregivers" },
+      { label: "Search Accessible Professionals", href: "/directory?type=Professional" }, { label: "Community Health Centers", href: "/guides/community-health-centers" }, { label: "Benefits & Appeal Planning", href: "/benefits/appeal-readiness" }, { label: "Caregivers Hub", href: "/caregivers" },
     ],
   },
 };
@@ -92,6 +103,8 @@ function HealthHub({ hubKey }: { hubKey: HealthHubKey }) {
             <div className="rounded-2xl bg-slate-950 p-7 text-white"><div className="mb-3 flex items-center gap-2 text-white/80"><Stethoscope className="h-5 w-5" /><span className="text-sm font-semibold uppercase tracking-wide">Prepare for a health visit</span></div><h2 className="mb-4 text-2xl font-bold" style={{ fontFamily: "'Playfair Display', serif" }}>Bring questions that protect access and choice</h2><ul className="space-y-3">{hub.visitQuestions.map(question => <li key={question} className="flex gap-3 text-sm leading-relaxed text-white/85"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: "oklch(0.82 0.14 85)" }} />{question}</li>)}</ul></div>
             <div className="rounded-2xl border border-rose-100 bg-rose-50 p-7"><div className="mb-3 flex items-center gap-2 text-rose-950"><AlertTriangle className="h-5 w-5" /><span className="text-sm font-bold">Crisis and safety support</span></div><p className="mb-5 text-sm leading-relaxed text-rose-900">For immediate danger or a medical emergency, call 911. For emotional crisis support in the U.S., call or text 988. This hub also has a detailed, printable safety guide for non-emergency planning and urgent support decisions.</p><Link href={`${href}/crisis-support`} className="inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-bold text-white" style={{ backgroundColor: hub.accent }}>Open the health crisis guide <ArrowRight className="h-4 w-4" /></Link></div>
           </section>
+
+          <section className="mb-10 rounded-2xl border border-teal-100 bg-teal-50 p-7"><div className="mb-3 flex items-center gap-2 text-teal-950"><HeartPulse className="h-5 w-5" /><h2 className="text-xl font-bold" style={{ fontFamily: "'Playfair Display', serif" }}>Related condition guides</h2></div><p className="mb-5 text-sm leading-relaxed text-teal-900">These guides can help you organize questions and find support. They do not replace personal medical advice or determine what applies to you.</p><div className="grid gap-3 sm:grid-cols-3">{hub.conditions.map(condition => <Link key={condition.href} href={condition.href} className="rounded-xl bg-white p-4 shadow-sm ring-1 ring-teal-100 hover:bg-teal-100"><div className="mb-1 text-sm font-bold text-teal-950">{condition.label}</div><p className="text-xs leading-relaxed text-teal-800">{condition.note}</p></Link>)}</div></section>
 
           <section className="mb-10 rounded-2xl border border-indigo-100 bg-indigo-50 p-7"><div className="mb-4 flex items-center gap-2 text-indigo-950"><HeartPulse className="h-5 w-5" /><h2 className="text-xl font-bold" style={{ fontFamily: "'Playfair Display', serif" }}>Official starting points</h2></div><p className="mb-5 text-sm leading-relaxed text-indigo-900">These sources provide current information. Check them directly before acting on a personal health, benefits, or safety decision.</p><div className="flex flex-wrap gap-3">{hub.official.map(source => <a key={source.href} href={source.href} target="_blank" rel="noreferrer" className="rounded-lg bg-white px-3 py-2 text-sm font-semibold text-indigo-800 shadow-sm ring-1 ring-indigo-100 hover:bg-indigo-100">{source.label}</a>)}</div></section>
 

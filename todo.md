@@ -1621,6 +1621,7 @@
 ## Current request: Complete Hub Standardization
 - [x] Define and audit an adaptive rich-hub standard across Parents, Caregivers, Education, Funding, Advocates, Veterans, Foster Care, Self-Advocates, Housing, Assistive Technology, Dentistry, Medical Tourism, Men’s Health, Women’s Health, and Volunteers
 - [x] Add health-route compatibility redirects and repair any remaining global floating-control overlap with hub actions
+- [x] Add common-condition discovery and benefits appeal pathways to the Men’s and Women’s Health hubs using existing trusted guides
 - [ ] Create reusable hub modules for common conditions, appropriate crisis support, practical tools, directory pathways, and cross-hub resource discovery
 - [ ] Apply only audience-appropriate rich-hub components to every relevant hub without duplicating existing guides or making unsupported claims
 - [ ] Add comprehensive regression, accessibility, desktop, mobile, and cross-hub journey verification
