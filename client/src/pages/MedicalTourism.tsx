@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import PageLayout from "@/components/PageLayout";
 import PrintShareBar from "@/components/PrintShareBar";
 import SEO from "@/components/SEO";
+import HubProductCollection from "@/components/HubProductCollection";
 import { Accessibility, AlertTriangle, BadgeCheck, ClipboardCheck, FileText, Globe2, HeartHandshake, Hotel, MapPinned, Plane, ShieldCheck, Stethoscope, WalletCards } from "lucide-react";
 
 const navy = "oklch(0.22 0.06 240)";
@@ -75,8 +76,9 @@ export default function MedicalTourismPage() {
         breadcrumb={[{ label: "Medical Tourism", href: "/medical-tourism" }]}
       >
         <div className="py-16">
-          <div className="container space-y-16">
-            <section className="rounded-3xl border border-red-200 bg-red-50 p-6 md:p-8">
+	          <div className="container space-y-16">
+	            <HubProductCollection title="Books and practical resources" description="Explore general travel-planning, records-organization, and accessibility resources alongside the free care-continuity and safety planning guides in this hub." queries={[{ label: "Medical travel planners", query: "medical travel planner organizer", note: "General planning resources to support records, appointments, and travel details." }, { label: "Care record organizers", query: "medical records organizer binder travel", note: "General tools for keeping care summaries, medications, and contacts together." }, { label: "Accessible travel resources", query: "accessible travel equipment organizers", note: "General equipment and organization aids to explore based on individual access needs." }]} />
+	            <section className="rounded-3xl border border-red-200 bg-red-50 p-6 md:p-8">
               <div className="flex gap-4">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-red-600 text-white"><AlertTriangle className="h-5 w-5" /></div>
                 <div>
