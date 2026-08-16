@@ -1593,6 +1593,12 @@
 - [x] Add an accessible export control that respects active insight filters and clearly labels the private data scope
 - [x] Add export authorization and CSV-content regression coverage, then validate and publish the workflow
 
+## Current request: AI Search Topic-Frequency Export
+- [x] Audit normalized AI search fields, active filters, and current private CSV safeguards for aggregate trend export
+- [x] Add a bounded administrator-only topic-frequency CSV export that aggregates normalized search demand without visitor identifiers
+- [x] Add an accessible private trend-export control that respects active insight filters and explains its aggregate scope
+- [x] Add regression coverage, validate the private aggregate workflow, and publish the topic-frequency export
+
 ## Current request: Follow-Up Reminders, Conversion Summary & Quarterly Review
 - [x] Audit individual moderation records, current analytics events, notification delivery, and private search-insight controls
 - [x] Add configurable individual private follow-up reminders without automatic contact, publication, or bulk approval

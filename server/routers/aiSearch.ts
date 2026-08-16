@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { asc, desc, eq } from "drizzle-orm";
+import { asc, count, desc, eq, max } from "drizzle-orm";
 import { router, publicProcedure, protectedProcedure } from "../_core/trpc";
 import { TRPCError } from "@trpc/server";
 import { invokeLLM } from "../_core/llm";
@@ -383,6 +383,33 @@ RESPONSE RULES:
         row.reviewedAt,
         row.retentionUntil,
       ])].map(line => line.map(csvCell).join(",")).join("\r\n");
+
+      return { csv, rowCount: rows.length };
+    }),
+
+  exportTopicFrequency: adminProcedure
+    .input(z.object({
+      insightStatus: z.enum(["new", "reviewing", "planned", "addressed", "not_actionable"]).optional(),
+      limit: z.number().int().min(1).max(500).default(500),
+    }))
+    .mutation(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Search insights are temporarily unavailable" });
+
+      const fields = {
+        topic: searchQueries.queryNormalized,
+        searchCount: count(searchQueries.id),
+        lastSearched: max(searchQueries.createdAt),
+      };
+      const rows = input.insightStatus
+        ? await db.select(fields).from(searchQueries).where(eq(searchQueries.insightStatus, input.insightStatus)).groupBy(searchQueries.queryNormalized).orderBy(desc(count(searchQueries.id))).limit(input.limit)
+        : await db.select(fields).from(searchQueries).groupBy(searchQueries.queryNormalized).orderBy(desc(count(searchQueries.id))).limit(input.limit);
+
+      const header = ["Normalized search topic", "Search count", "Last searched (UTC)", "Insight status filter"];
+      const statusLabel = input.insightStatus ?? "all statuses";
+      const csv = [header, ...rows.map(row => [row.topic, row.searchCount, row.lastSearched, statusLabel])]
+        .map(line => line.map(csvCell).join(","))
+        .join("\r\n");
 
       return { csv, rowCount: rows.length };
     }),

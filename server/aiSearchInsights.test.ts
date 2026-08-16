@@ -31,12 +31,22 @@ describe("AI Search Insights privacy and planning safeguards", () => {
     expect(routerSource).not.toContain('sessionId: searchQueries.sessionId');
   });
 
+  it("exports aggregate topic frequency from normalized phrases without visitor data", () => {
+    expect(routerSource).toContain('exportTopicFrequency: adminProcedure');
+    expect(routerSource).toContain('groupBy(searchQueries.queryNormalized)');
+    expect(routerSource).toContain('searchCount: count(searchQueries.id)');
+    expect(routerSource).toContain('max(500)');
+    expect(routerSource).toContain('"Normalized search topic"');
+  });
+
   it("does not automate public content changes from search demand", () => {
     expect(adminSource).toContain('Private planning workspace');
     expect(adminSource).toContain('They do not change public content');
     expect(adminSource).toContain('Private content-planning note');
     expect(adminSource).toContain('Export CSV');
-    expect(adminSource).toContain('excludes visitor identifiers');
+    expect(adminSource).toContain('Export Trends CSV');
+    expect(adminSource).toContain('aggregate counts only');
+    expect(adminSource).toContain('exclude visitor identifiers');
     expect(adminSource).toContain('insightStatus: searchInsightStatus === "all" ? undefined : searchInsightStatus');
     expect(adminSource).toContain('aria-describedby="search-insights-export-scope"');
   });

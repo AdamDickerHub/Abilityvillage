@@ -212,6 +212,19 @@ export default function AdminDashboard() {
     },
     onError: () => setSearchInsightExportMessage("The private CSV could not be prepared. Please try again."),
   });
+  const exportTopicFrequencyMutation = trpc.aiSearch.exportTopicFrequency.useMutation({
+    onSuccess: ({ csv, rowCount }) => {
+      const blob = new Blob([`\uFEFF${csv}`], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `ability-village-ai-search-topic-trends-${new Date().toISOString().slice(0, 10)}.csv`;
+      link.click();
+      window.setTimeout(() => URL.revokeObjectURL(url), 0);
+      setSearchInsightExportMessage(`Downloaded ${rowCount} aggregate search trend${rowCount === 1 ? "" : "s"}.`);
+    },
+    onError: () => setSearchInsightExportMessage("The private trend CSV could not be prepared. Please try again."),
+  });
 
   // Community Q&A moderation
   const { data: pendingQuestions, refetch: refetchQuestions } = trpc.community.listPendingQuestions.useQuery(
@@ -1234,9 +1247,25 @@ export default function AdminDashboard() {
                         <Download className="h-3.5 w-3.5" />
                         {exportSearchInsightsMutation.isPending ? "Preparing…" : "Export CSV"}
                       </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSearchInsightExportMessage("");
+                          exportTopicFrequencyMutation.mutate({
+                            insightStatus: searchInsightStatus === "all" ? undefined : searchInsightStatus,
+                            limit: 500,
+                          });
+                        }}
+                        disabled={exportTopicFrequencyMutation.isPending}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-teal-200 bg-teal-50 px-2.5 py-1.5 text-xs font-semibold text-teal-800 transition hover:bg-teal-100 disabled:cursor-not-allowed disabled:opacity-60"
+                        aria-describedby="search-insights-export-scope"
+                      >
+                        <BarChart2 className="h-3.5 w-3.5" />
+                        {exportTopicFrequencyMutation.isPending ? "Preparing…" : "Export Trends CSV"}
+                      </button>
                     </div>
                   </div>
-                  <p id="search-insights-export-scope" className="mb-3 text-xs text-gray-500">Exports up to 1,000 private insight rows for the selected status and excludes visitor identifiers.</p>
+                  <p id="search-insights-export-scope" className="mb-3 text-xs text-gray-500">Full exports include up to 1,000 private insight rows for the selected status. Trend exports include up to 500 exact normalized search phrases with aggregate counts only. Both exclude visitor identifiers.</p>
                   {searchInsightExportMessage && <p role="status" className="mb-3 text-xs font-medium text-teal-800">{searchInsightExportMessage}</p>}
                   {!recentSearches || (recentSearches as any[]).length === 0 ? (
                     <p className="text-sm text-gray-400 text-center py-8">No recent searches yet.</p>
