@@ -35,7 +35,7 @@ export function GuidedStartCta({ audience, message }: { audience: string; messag
           <h2 className="mt-1 text-xl font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>Choose your next practical step.</h2>
           <p className="mt-1 text-sm leading-relaxed text-slate-600">{message}</p>
         </div>
-        <Link href="/start-with-your-situation" onClick={() => trackEvent("guided_start_opened", { origin: audience })} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-teal-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2">Start with your situation <ArrowRight className="h-4 w-4" /></Link>
+        <Link href="/start-with-your-situation" onClick={() => trackEvent("guided_start_opened", { origin: audience })} className="mr-16 inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-teal-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2 sm:mr-0">Start with your situation <ArrowRight className="h-4 w-4" /></Link>
       </div>
     </section>
   );

@@ -20,13 +20,13 @@ export default function FloatingAskAI() {
     <>
       {/* Floating button */}
       <div
-        className="fixed bottom-6 right-6 z-40 flex items-center gap-2"
+        className="fixed bottom-4 right-4 z-40 flex items-center gap-2 sm:bottom-6 sm:right-6"
         style={{ filter: "drop-shadow(0 4px 16px rgba(0,0,0,0.18))" }}
       >
         {/* Label pill — dismissible */}
         {showLabel && !isOpen && (
           <div
-            className="flex items-center gap-1.5 px-3 py-2 rounded-full text-white text-xs font-semibold animate-in slide-in-from-right-4 duration-300"
+            className="hidden items-center gap-1.5 px-3 py-2 rounded-full text-white text-xs font-semibold animate-in slide-in-from-right-4 duration-300 md:flex"
             style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
           >
             <span>Ask AI anything</span>
@@ -43,11 +43,11 @@ export default function FloatingAskAI() {
         {/* Main button */}
         <button
           onClick={() => { setIsOpen(true); setShowLabel(false); }}
-          className="w-14 h-14 rounded-full text-white flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95"
+          className="h-12 w-12 rounded-full text-white flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95 sm:h-14 sm:w-14"
           style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
           aria-label="Ask AI"
         >
-          <Sparkles className="h-6 w-6" />
+          <Sparkles className="h-5 w-5 sm:h-6 sm:w-6" />
         </button>
       </div>
 

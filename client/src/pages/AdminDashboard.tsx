@@ -108,6 +108,7 @@ function buildCOTWEmailHtml(): string {
 </body></html>`;
 }
 import SEO from "@/components/SEO";
+import FirstMonthPerformanceReview from "@/components/FirstMonthPerformanceReview";
 
 type AdminTab = "submissions" | "users" | "blog" | "claims" | "newsletter" | "events" | "org-suggestions" | "feature-requests" | "analytics" | "search-analytics" | "community-qa" | "reviews";
 
@@ -987,6 +988,7 @@ export default function AdminDashboard() {
                 <p className="text-sm text-gray-600 mb-3">For detailed page views, session data, and traffic sources, use the Manus Dashboard analytics panel.</p>
                 <a href="https://manus.im" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-teal-700 hover:underline">Open Manus Dashboard <ChevronRight className="h-4 w-4" /></a>
               </div>
+              <FirstMonthPerformanceReview />
             </div>
           )}
 

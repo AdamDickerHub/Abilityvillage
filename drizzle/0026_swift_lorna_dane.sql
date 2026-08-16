@@ -1,0 +1,3 @@
+ALTER TABLE `employment_opportunities` MODIFY COLUMN `status` enum('pending_review','needs_follow_up','approved','rejected','expired') NOT NULL DEFAULT 'pending_review';--> statement-breakpoint
+ALTER TABLE `family_stories` MODIFY COLUMN `status` enum('pending_review','needs_follow_up','approved','rejected','removed') NOT NULL DEFAULT 'pending_review';--> statement-breakpoint
+ALTER TABLE `story_removal_requests` MODIFY COLUMN `status` enum('pending_review','needs_follow_up','completed','rejected') NOT NULL DEFAULT 'pending_review';

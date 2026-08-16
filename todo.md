@@ -1575,9 +1575,10 @@
 ## Current request: Guided Start, Follow-Up & Performance Review
 - [x] Audit priority hub entry points, private moderation status contracts, and available aggregate performance signals
 - [x] Add contextual Start With Your Situation calls to action to priority public hubs without changing main navigation
-- [ ] Add an individual-only administrator needs-follow-up decision state with private review notes and no automatic publication
-- [ ] Create a clear first-month aggregate performance review reference for administrators without collecting visitor content
-- [ ] Add regression coverage, validate desktop and phone behavior, and publish the completed improvement set
+- [x] Add an individual-only administrator needs-follow-up decision state with private review notes and no automatic publication
+- [x] Create a clear first-month aggregate performance review reference for administrators without collecting visitor content
+- [x] Prevent the floating AI label from overlapping contextual guided-start calls to action at phone width
+- [x] Add regression coverage, validate desktop and phone behavior, and publish the completed improvement set
 
 ## Current request: AI Search Insights & Content Planning
 - [x] Audit the AI search interface, current query logging, privacy boundaries, and existing admin analytics patterns
