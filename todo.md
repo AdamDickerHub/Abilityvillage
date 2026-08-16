@@ -1592,7 +1592,7 @@
 - [x] Add configurable individual private follow-up reminders without automatic contact, publication, or bulk approval
 - [x] Add guided-start conversion-summary guidance to the private administrator analytics workspace
 - [x] Add a quarterly AI Search Insights content-review checklist with individual decision tracking and no automatic content changes
-- [ ] Add regression coverage, validate privacy boundaries and administrator controls, then publish the completed workflow
+- [x] Add regression coverage, validate privacy boundaries and administrator controls, then publish the completed workflow
 
 ## Current request: Pixel 9 Homepage Overflow Repair
 - [x] Reproduce the reported Pixel 9 homepage horizontal overflow and identify the element causing the viewport width expansion
