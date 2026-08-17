@@ -2,7 +2,7 @@ import express from "express";
 import { createServer } from "node:http";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { ENV } from "./_core/env";
-import { registerOutrankWebhook } from "./outrankWebhook";
+import { hasValidOutrankToken, registerOutrankWebhook } from "./outrankWebhook";
 
 let server: ReturnType<typeof createServer>;
 let baseUrl = "";
@@ -42,5 +42,11 @@ describe("configured Outrank webhook token", () => {
 
     expect(response.status).toBe(400);
     await expect(response.json()).resolves.toMatchObject({ error: "Malformed Outrank webhook payload." });
+  });
+
+  it("uses constant-time exact matching for Bearer tokens", () => {
+    expect(hasValidOutrankToken("Bearer configured-token", "configured-token")).toBe(true);
+    expect(hasValidOutrankToken("Bearer configured-token-extra", "configured-token")).toBe(false);
+    expect(hasValidOutrankToken("Token configured-token", "configured-token")).toBe(false);
   });
 });
