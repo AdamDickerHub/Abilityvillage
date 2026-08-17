@@ -239,9 +239,21 @@ export default function EventDetail() {
   const tags = parseTags(event.tags);
   const conditions = parseTags(event.conditions);
   const primaryLink = event.registrationUrl || event.website;
+  const eventSummary = [
+    event.description?.replace(/\s+/g, " ").trim(),
+    `${cfg.label}${event.isVirtual ? " virtual" : ""} event${event.dateDisplay ? ` on ${event.dateDisplay}` : ""}`,
+    event.organizer ? `Hosted by ${event.organizer}.` : "",
+  ].filter(Boolean).join(" ").slice(0, 155);
 
   return (
     <div className="min-h-screen flex flex-col bg-gray-50">
+      <SEO
+        title={event.title}
+        description={eventSummary || "Disability and special needs event details, registration information, and community resources."}
+        url={`/events/${event.id}`}
+        type="article"
+        breadcrumbs={[{ name: "Events", url: "/events" }, { name: event.title, url: `/events/${event.id}` }]}
+      />
       <Header />
 
       <main className="flex-1 pt-[88px]">

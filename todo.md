@@ -1832,3 +1832,10 @@
 - [x] Compare managed review-workflow options for sourced professionals and organizations
 - [x] Strengthen the selected candidate-ingestion workflow with provenance, deduplication, and approval safeguards
 - [x] Document the recommended scalable architecture for future directory growth
+
+## Current request: Performance and Technical SEO Remediation
+- [x] Audit production loading, first-content timing, layout shifts, delivered assets, and referenced event metadata
+- [x] Reduce avoidable render-blocking work and stabilize key above-the-fold layout areas
+- [x] Correct event-specific title and description metadata using the actual event content
+- [x] Re-validate live llms.txt and representative public metadata endpoints
+- [ ] Run regression and visual checks, then report all resolved issues and remaining external-measurement limitations
