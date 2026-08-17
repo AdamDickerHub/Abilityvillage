@@ -1785,7 +1785,8 @@
 - [x] Define canonical continent routes and route-safe country links using the existing regional data inventory
 - [x] Build a reusable continent discovery page with country-level professional and organization paths
 - [x] Validate continent pages and country-filtered directory routes on desktop and mobile
-- [ ] Add country filters for professionals, organizations, and support groups across the directory
+- [x] Add country filters for professionals, organizations, and support groups across the directory
+- [x] Add an explicit Support Group filter option that works within country-focused directory results
 - [ ] Develop country-specific resource and support-group discovery coverage before prioritizing any public rollout
 - [x] Define country-routed support-group candidate fields and official-source collection rules
 - [ ] Source support-group candidates for published priority countries into private administrator review
@@ -1819,6 +1820,11 @@
 - [x] Verify llms.txt on the canonical live Ability Village domain and identify any delivery issue
 - [x] Correct llms.txt route content using only confirmed public pages and source-based wording
 - [x] Re-verify the live canonical endpoint after publishing
+
+## Current request: Attached SEO Report Re-Verification
+- [ ] Verify the live llms.txt and event-detail metadata findings reported in the attached SEO audit
+- [ ] Correct any remaining live crawler-guidance or event metadata gaps and re-verify the affected routes
+- [ ] Remove remaining legacy SpecialNeeds.help attribution from public event pages and event records
 
 ## Current request: Country-First Map Routing
 - [x] Audit map and country-link parameters that currently broaden country clicks to a continent filter

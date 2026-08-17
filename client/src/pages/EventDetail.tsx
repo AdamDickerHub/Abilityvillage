@@ -15,6 +15,7 @@ import {
 import SEO from "@/components/SEO";
 import FormSuccessNotice from "@/components/forms/FormSuccessNotice";
 import HoneypotField from "@/components/forms/HoneypotField";
+import { buildEventMetaDescription, getPublicEventDescription } from "@/lib/eventSeo";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 type EventRow = {
@@ -239,17 +240,21 @@ export default function EventDetail() {
   const tags = parseTags(event.tags);
   const conditions = parseTags(event.conditions);
   const primaryLink = event.registrationUrl || event.website;
-  const eventSummary = [
-    event.description?.replace(/\s+/g, " ").trim(),
-    `${cfg.label}${event.isVirtual ? " virtual" : ""} event${event.dateDisplay ? ` on ${event.dateDisplay}` : ""}`,
-    event.organizer ? `Hosted by ${event.organizer}.` : "",
-  ].filter(Boolean).join(" ").slice(0, 155);
+  const publicDescription = getPublicEventDescription(event.description);
+  const eventSummary = buildEventMetaDescription({
+    title: event.title,
+    description: event.description,
+    typeLabel: cfg.label,
+    isVirtual: event.isVirtual,
+    dateDisplay: event.dateDisplay,
+    organizer: event.organizer,
+  });
 
   return (
     <div className="min-h-screen flex flex-col bg-gray-50">
       <SEO
         title={event.title}
-        description={eventSummary || "Disability and special needs event details, registration information, and community resources."}
+        description={eventSummary}
         url={`/events/${event.id}`}
         type="article"
         breadcrumbs={[{ name: "Events", url: "/events" }, { name: event.title, url: `/events/${event.id}` }]}
@@ -422,13 +427,13 @@ export default function EventDetail() {
               </div>
 
               {/* Description */}
-              {event.description && (
+              {publicDescription && (
                 <div className="bg-white rounded-2xl border border-gray-200 p-8 shadow-sm">
                   <h2 className="text-xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
                     About This Event
                   </h2>
                   <div className="prose prose-sm max-w-none text-gray-700 leading-relaxed whitespace-pre-wrap">
-                    {event.description}
+                    {publicDescription}
                   </div>
                 </div>
               )}

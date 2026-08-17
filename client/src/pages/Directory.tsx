@@ -176,7 +176,7 @@ function CascadingNav({
     <div className="bg-white border-b border-gray-100 sticky top-0 z-30 shadow-sm">
       <SEO
         title="Find Professionals & Organizations"
-        description="Search 39,000+ verified disability professionals and organizations worldwide. Filter by condition, region, specialty, and more."
+        description="Search Ability Village’s global disability directory for professionals, organizations, and support groups. Filter by condition, country, region, specialty, and more."
         url="/directory"
         keywords="disability professionals directory, special needs therapists, autism specialists, disability organizations"
       />
