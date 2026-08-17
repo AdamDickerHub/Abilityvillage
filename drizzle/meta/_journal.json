@@ -218,6 +218,13 @@
       "when": 1786933029481,
       "tag": "0030_aberrant_wraith",
       "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "5",
+      "when": 1786998167215,
+      "tag": "0031_stiff_sunfire",
+      "breakpoints": true
     }
   ]
 }

@@ -28,6 +28,7 @@ const mobileQuickPaths = [
   { href: "/directory?type=Professional", label: "Find support", icon: Search },
   { href: "/education/evaluations-assessments", label: "School & IEP", icon: GraduationCap },
   { href: "/benefits-guide", label: "Benefits", icon: DollarSign },
+  { href: "/give", label: "Give", icon: Heart },
   { href: "/crisis", label: "Crisis support", icon: LifeBuoy },
   { href: "/events", label: "Events", icon: Calendar },
 ];
@@ -323,6 +324,13 @@ export default function Header() {
               >
                 <BookOpen className="h-4 w-4" />
                 Blog
+              </Link>
+              <Link
+                href="/give"
+                className="hidden lg:flex items-center gap-1.5 text-sm font-bold px-3 py-2 rounded-lg text-[oklch(0.48_0.12_192)] hover:bg-[oklch(0.96_0.02_192)] transition-all duration-150"
+              >
+                <Heart className="h-4 w-4" />
+                Give
               </Link>
               <Link
               href="/sponsors"

@@ -1364,3 +1364,123 @@ export const cmsEditorPermissions = mysqlTable("cms_editor_permissions", {
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
 export type CmsEditorPermission = typeof cmsEditorPermissions.$inferSelect;
+
+/** Editable fundraising campaigns remain provider-neutral until a verified external fundraising provider is connected. */
+export const fundraisingCampaigns = mysqlTable("fundraising_campaigns", {
+  id: int("id").autoincrement().primaryKey(),
+  slug: varchar("slug", { length: 128 }).notNull().unique(),
+  name: varchar("name", { length: 256 }).notNull(),
+  description: text("description").notNull(),
+  goalCents: int("goalCents"),
+  providerCampaignId: varchar("providerCampaignId", { length: 255 }),
+  providerCampaignUrl: varchar("providerCampaignUrl", { length: 1024 }),
+  donationEmbedUrl: varchar("donationEmbedUrl", { length: 1024 }),
+  campaignKind: mysqlEnum("campaignKind", ["general", "monthly", "peer_to_peer", "tribute", "corporate"]).default("general").notNull(),
+  active: boolean("active").default(true).notNull(),
+  showPublicProgress: boolean("showPublicProgress").default(false).notNull(),
+  sortOrder: int("sortOrder").default(0).notNull(),
+  updatedByUserId: int("updatedByUserId"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type FundraisingCampaign = typeof fundraisingCampaigns.$inferSelect;
+
+/** Donation designations are editable public choices, separate from payment processing. */
+export const fundraisingDesignations = mysqlTable("fundraising_designations", {
+  id: int("id").autoincrement().primaryKey(),
+  slug: varchar("slug", { length: 128 }).notNull().unique(),
+  name: varchar("name", { length: 256 }).notNull(),
+  description: text("description"),
+  active: boolean("active").default(true).notNull(),
+  sortOrder: int("sortOrder").default(0).notNull(),
+  updatedByUserId: int("updatedByUserId"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type FundraisingDesignation = typeof fundraisingDesignations.$inferSelect;
+
+/** Village Builder recognition levels are presentation content only until recurring-giving data is connected. */
+export const fundraisingMonthlyLevels = mysqlTable("fundraising_monthly_levels", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 128 }).notNull(),
+  monthlyAmountCents: int("monthlyAmountCents").notNull(),
+  description: text("description").notNull(),
+  sortOrder: int("sortOrder").default(0).notNull(),
+  active: boolean("active").default(true).notNull(),
+  updatedByUserId: int("updatedByUserId"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type FundraisingMonthlyLevel = typeof fundraisingMonthlyLevels.$inferSelect;
+
+/** Approval-gated public recognition records intentionally omit contact and payment data from public queries. */
+export const villageWallEntries = mysqlTable("village_wall_entries", {
+  id: int("id").autoincrement().primaryKey(),
+  externalDonorId: varchar("externalDonorId", { length: 255 }),
+  externalTransactionId: varchar("externalTransactionId", { length: 255 }),
+  campaignId: int("campaignId"),
+  donorDisplayName: varchar("donorDisplayName", { length: 256 }),
+  organizationOrFamilyName: varchar("organizationOrFamilyName", { length: 256 }),
+  donorLevel: varchar("donorLevel", { length: 128 }),
+  designationId: int("designationId"),
+  tributeType: varchar("tributeType", { length: 128 }),
+  honoreeName: varchar("honoreeName", { length: 256 }),
+  publicMessage: text("publicMessage"),
+  fundraiserName: varchar("fundraiserName", { length: 256 }),
+  displayPermission: boolean("displayPermission").default(false).notNull(),
+  anonymous: boolean("anonymous").default(false).notNull(),
+  featured: boolean("featured").default(false).notNull(),
+  status: mysqlEnum("status", ["pending", "approved", "rejected", "hidden"]).default("pending").notNull(),
+  decisionNote: text("decisionNote"),
+  donationDate: timestamp("donationDate"),
+  approvedByUserId: int("approvedByUserId"),
+  approvedAt: timestamp("approvedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type VillageWallEntry = typeof villageWallEntries.$inferSelect;
+
+/** Page-level support prompts are opt-in and editable; they never trigger a payment themselves. */
+export const fundraisingResourceCtas = mysqlTable("fundraising_resource_ctas", {
+  id: int("id").autoincrement().primaryKey(),
+  pagePath: varchar("pagePath", { length: 512 }).notNull().unique(),
+  headline: varchar("headline", { length: 256 }).notNull(),
+  body: text("body").notNull(),
+  suggestedAmountCents: int("suggestedAmountCents").default(2500).notNull(),
+  designationId: int("designationId"),
+  campaignId: int("campaignId"),
+  placement: mysqlEnum("placement", ["after_content", "sidebar", "footer"]).default("after_content").notNull(),
+  active: boolean("active").default(false).notNull(),
+  updatedByUserId: int("updatedByUserId"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type FundraisingResourceCta = typeof fundraisingResourceCtas.$inferSelect;
+
+/** Public provider configuration excludes credentials; secrets remain server-only environment variables. */
+export const fundraisingProviderSettings = mysqlTable("fundraising_provider_settings", {
+  id: int("id").autoincrement().primaryKey(),
+  provider: mysqlEnum("provider", ["pending", "gofundme_pro"]).default("pending").notNull(),
+  defaultCampaignId: int("defaultCampaignId"),
+  monthlyCampaignId: int("monthlyCampaignId"),
+  peerToPeerCampaignId: int("peerToPeerCampaignId"),
+  tributeCampaignId: int("tributeCampaignId"),
+  corporateCampaignId: int("corporateCampaignId"),
+  legalDisclosure: text("legalDisclosure"),
+  autoApproveVillageWall: boolean("autoApproveVillageWall").default(false).notNull(),
+  updatedByUserId: int("updatedByUserId"),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type FundraisingProviderSetting = typeof fundraisingProviderSettings.$inferSelect;
+
+/** Future webhook event IDs are retained only for idempotency and minimal operational audit trails. */
+export const fundraisingWebhookEvents = mysqlTable("fundraising_webhook_events", {
+  id: int("id").autoincrement().primaryKey(),
+  providerEventId: varchar("providerEventId", { length: 255 }).notNull().unique(),
+  providerEventType: varchar("providerEventType", { length: 128 }).notNull(),
+  status: mysqlEnum("status", ["received", "processed", "ignored", "failed"]).default("received").notNull(),
+  receivedAt: timestamp("receivedAt").defaultNow().notNull(),
+  processedAt: timestamp("processedAt"),
+  errorMessage: text("errorMessage"),
+});
+export type FundraisingWebhookEvent = typeof fundraisingWebhookEvents.$inferSelect;

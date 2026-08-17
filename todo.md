@@ -1796,3 +1796,18 @@
 - [x] Upload the supplied optimized VA and FASD United logo assets to project static storage
 - [x] Replace all homepage carousel references to the legacy VA and NOFAS URLs with the supplied optimized asset URLs
 - [x] Verify the public homepage no longer requests either legacy oversized logo URL
+
+## Current request: GoFundMe Pro-Ready Fundraising & Village Wall
+- [ ] Audit the existing giving, CMS, admin, analytics, email, and payment architecture for reuse
+- [ ] Add an editable fundraising campaign, designation, monthly-level, Village Wall, resource-CTA, provider-settings, and webhook-event data model
+- [ ] Build /give, Build the Village, monthly giving, fundraiser, tribute, corporate giving, impact, and Village Wall public pages in GoFundMe Pro Pending mode
+- [ ] Add a prominent but balanced GIVE navigation entry on desktop and mobile
+- [ ] Create a reusable donation-pending and Support This Resource CTA system with administrator placement controls
+- [ ] Build admin Fundraising settings, campaign management, Village Wall approval, impact, corporate inquiry, and provider configuration controls
+- [ ] Prepare server-side provider adapter, webhook idempotency, analytics events, and donor-email templates without activating donations
+- [ ] Verify accessibility, responsive behavior, privacy boundaries, and that no donation, tax, charity, payment, or fabricated-impact claims are made
+
+## Current request: Sponsors Marketplace Route Mismatch
+- [x] Audit the live /sponsors route, current page source, and current deployment state against the intended Sponsor AbilityVillage marketplace
+- [x] Repair any route, source, data-loading, or deployment mismatch that prevents the intended marketplace from rendering
+- [x] Verify the live Sponsors marketplace presents inventory categories, sponsor onboarding, campaign workflow, and approval-first messaging

@@ -32,6 +32,8 @@ import ListYourPracticePage from "./pages/ListYourPractice";
 import BlogPage from "./pages/Blog";
 import BlogPostPage from "./pages/BlogPost";
 import AccountPage from "./pages/Account";
+import GivePage from "./pages/Give";
+import AdminFundraising from "./pages/AdminFundraising";
 import AdminDashboardPage from "./pages/AdminDashboard";
 import AdminBlogPage from "./pages/AdminBlog";
 import EditorWorkspacePage from "./pages/EditorWorkspace";
@@ -279,7 +281,16 @@ function Router() {
       <Route path="/blog" component={BlogPage} />
       <Route path="/blog/:slug" component={BlogPostPage} />
       <Route path="/account" component={AccountPage} />
+      <Route path="/give" component={GivePage} />
+      <Route path="/give/build-the-village" component={GivePage} />
+      <Route path="/give/monthly" component={GivePage} />
+      <Route path="/give/fundraise" component={GivePage} />
+      <Route path="/give/tribute" component={GivePage} />
+      <Route path="/give/corporate" component={GivePage} />
+      <Route path="/give/impact" component={GivePage} />
+      <Route path="/give/village-wall" component={GivePage} />
       <Route path="/admin" component={AdminDashboardPage} />
+      <Route path="/admin/fundraising" component={AdminFundraising} />
       <Route path="/admin/migration-audit" component={AdminMigrationAudit} />
       <Route path="/admin/canada-coverage" component={AdminCanadaCoverage} />
       <Route path="/admin/approvals" component={AdminApprovals} />
