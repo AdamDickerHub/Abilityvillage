@@ -1790,6 +1790,7 @@
 - [x] Define country-routed support-group candidate fields and official-source collection rules
 - [ ] Source support-group candidates for published priority countries into private administrator review
 - [ ] Validate country routing and source provenance before any support-group publication
+- [ ] Prioritize support-group discovery in countries with the largest existing professional directory coverage and no published local groups
 
 ## Current request: Publish Private Directory Candidates
 - [x] Audit private candidates for required fields, correct country assignment, source provenance, and duplicate public listings
@@ -1825,3 +1826,9 @@
 - [x] Scope directory search language and results to the selected country, with an explicit broaden-search action
 - [x] Publish reviewed support-group candidates with correct country routing and no duplicate public listings
 - [x] Validate the focused Uganda view and representative country behavior on desktop and mobile
+
+## Current request: Firecrawl and Convex Directory Pipeline
+- [x] Inspect available Firecrawl and Convex integrations and current directory pipeline capabilities
+- [x] Compare managed review-workflow options for sourced professionals and organizations
+- [x] Strengthen the selected candidate-ingestion workflow with provenance, deduplication, and approval safeguards
+- [x] Document the recommended scalable architecture for future directory growth

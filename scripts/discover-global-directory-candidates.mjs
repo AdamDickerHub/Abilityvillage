@@ -6,8 +6,10 @@ const MAX_QUERIES = Number(process.env.MAX_QUERIES ?? 6);
 const DELAY_MS = Number(process.env.FIRECRAWL_DELAY_MS ?? 15_000);
 const PROFESSIONAL_TARGET = Number(process.env.PROFESSIONAL_TARGET ?? 100);
 const ONLY_COUNTRY = process.env.ONLY_COUNTRY?.trim().toLowerCase();
+const DISCOVERY_MODE = process.env.DISCOVERY_MODE?.trim().toLowerCase();
 
 const TARGETS = [
+  ["usa", "United States"],
   ["africa", "South Africa"], ["africa", "Kenya"], ["africa", "Nigeria"], ["africa", "Ghana"], ["africa", "Uganda"], ["africa", "Tanzania"], ["africa", "Egypt"], ["africa", "Morocco"],
   ["europe", "United Kingdom"], ["europe", "Ireland"], ["europe", "Germany"], ["europe", "France"], ["europe", "Spain"], ["europe", "Italy"], ["europe", "Netherlands"], ["europe", "Sweden"], ["europe", "Poland"], ["europe", "Romania"], ["europe", "Portugal"], ["europe", "Belgium"],
   ["asia-pacific", "India"], ["asia-pacific", "Philippines"], ["asia-pacific", "Australia"], ["asia-pacific", "New Zealand"],
@@ -84,6 +86,7 @@ const errors = [];
 for (const [region, country] of TARGETS) {
   if (ONLY_COUNTRY && country.toLowerCase() !== ONLY_COUNTRY) continue;
   for (const [candidateType, candidateSubtype, topics] of [["professional", null, professionalTopics], ["organization", null, organizationTopics], ["organization", "support_group", supportGroupTopics]]) {
+    if (DISCOVERY_MODE === "support-groups" && candidateSubtype !== "support_group") continue;
     const countryTopics = candidateType === "professional"
       ? [...topics, ...(countrySpecificProfessionalTopics[country] ?? [])]
       : topics;
