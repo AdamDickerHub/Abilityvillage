@@ -1808,3 +1808,9 @@
 - [x] Audit accurate public routes and site descriptions for crawler guidance
 - [x] Add a public llms.txt with core Ability Village page descriptions and responsible-use guidance
 - [x] Verify llms.txt is publicly reachable and accurately reflects the current site
+
+## Current request: Country-First Map Routing
+- [x] Audit map and country-link parameters that currently broaden country clicks to a continent filter
+- [x] Make every country click across all global regions open country-only directory results first
+- [x] Preserve a separate explicit continent-wide navigation choice
+- [x] Add regression coverage for Uganda and representative country-first map routing

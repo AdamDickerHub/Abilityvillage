@@ -158,18 +158,10 @@ const WorldMap = memo(function WorldMap() {
     setTooltip(null);
   }, []);
 
-  const handleClick = useCallback((region: string) => {
-    if (region === "usa") {
-      setIsZooming(true);
-      setTooltip(null);
-      setTimeout(() => { setZoomedRegion("usa"); setIsZooming(false); }, 320);
-    } else if (region === "canada") {
-      setIsZooming(true);
-      setTooltip(null);
-      setTimeout(() => { setZoomedRegion("canada"); setIsZooming(false); }, 320);
-    } else if (region !== "other") {
-      navigate(`/directory?region=${region}`);
-    }
+  const handleCountryClick = useCallback((iso3: string, region: string) => {
+    if (region === "other") return;
+    const country = ISO3_TO_LISTING_COUNTRY[iso3];
+    if (country) navigate(`/directory?country=${encodeURIComponent(country)}`);
   }, [navigate]);
 
   const REGION_KEYS = [
@@ -570,7 +562,7 @@ const WorldMap = memo(function WorldMap() {
                     onMouseEnter={e => handleMouseEnter(iso3, name, region, e)}
                     onMouseMove={e => handleMouseMove(iso3, name, region, e)}
                     onMouseLeave={handleMouseLeave}
-                    onClick={() => handleClick(region)}
+                    onClick={() => handleCountryClick(iso3, region)}
                     role={isClickable ? "button" : undefined}
                     aria-label={
                       isClickable
