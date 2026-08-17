@@ -56,6 +56,36 @@ For later source-page enrichment, Firecrawl’s official Scrape API can return m
 - **Italian Disability Forum** is an Italian not-for-profit DPO composed exclusively of national organizations of disabled people and their families, with a disability-rights and representative-network role: https://www.edf-feph.org/our-members/italian-disability-forum/.
 - Route each source to Italy only, retain its official source URL, and require duplicate and provenance validation before publication.
 
+## Poland support-network validation
+
+- **Polish Association for People with Intellectual Disability (PSONI)** reports 116 local circles, 420 operated facilities, and support reaching children, adolescents, adults, and seniors with disabilities: https://psoni.org.pl/en/.
+- **Porozumienie AUTYZM-POLSKA** is a Warsaw-based autism organization with a member-organizations area, information center, and registered Polish organization details: https://autyzmpolska.org.pl/.
+- Retain both only as Poland-routed, source-linked support-network candidates until country, provenance, and duplicate checks are complete.
+
+## Australia support-network validation
+
+- **Carers Australia** is a registered national charity with state and territory member organizations, information for carers, a national strategy, and young-carer support: https://www.carersaustralia.com.au/.
+- **Autism Spectrum Australia (Aspect)** describes itself as Australia’s largest autism-specific service provider and offers person-centred, family-focused therapy and adult community supports: https://www.aspect.org.au/.
+- Retain both only as Australia-routed, source-linked support-network candidates until country, provenance, and duplicate checks are complete.
+
+## United Kingdom support-network validation
+
+- **National Autistic Society** is a registered UK charity with branches, social groups, an online community, advice and guidance, and dedicated family support areas: https://www.autism.org.uk/.
+- **Carers UK** supports unpaid carers through expert advice, practical and financial help, online meetups, peer connections, and UK-wide support: https://www.carersuk.org/.
+- Retain both only as United Kingdom-routed, source-linked support-network candidates until country, provenance, and duplicate checks are complete.
+
+## Philippines support-network validation
+
+- **Autism Society Philippines** is a national non-profit with 97 chapters, nearly 13,000 members, and recurring family support-group sessions for parents, siblings, and other family members: http://www.autismsocietyphilippines.org/.
+- **NORFIL Foundation, Inc.** operates an inclusion program reaching children and youth with disabilities, their families, and local governments, and supports local disability-focused non-profits and people’s organizations: https://www.norfil.org/.
+- Retain both only as Philippines-routed, source-linked support-network candidates until country, provenance, and duplicate checks are complete.
+
+## Tanzania support-network validation
+
+- **Connects Autism Tanzania** is a registered Tanzania non-profit supporting people with autism and co-occurring conditions through advocacy, capacity building, community awareness, service-provider connections, local group formation, and family-professional planning: https://connectsautismtanzania.org/.
+- The SHIVYAWATA federation source remains a possible national disability-network lead but requires additional page-level evidence before it can be considered for publication.
+- Retain Connects Autism Tanzania only as a Tanzania-routed, source-linked support-network candidate until country, provenance, and duplicate checks are complete.
+
 ## References
 
 [1]: https://docs.firecrawl.dev/api-reference/endpoint/search "Firecrawl Search API Reference"
