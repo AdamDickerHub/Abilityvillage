@@ -1822,9 +1822,9 @@
 - [x] Re-verify the live canonical endpoint after publishing
 
 ## Current request: Attached SEO Report Re-Verification
-- [ ] Verify the live llms.txt and event-detail metadata findings reported in the attached SEO audit
-- [ ] Correct any remaining live crawler-guidance or event metadata gaps and re-verify the affected routes
-- [ ] Remove remaining legacy SpecialNeeds.help attribution from public event pages and event records
+- [x] Verify the live llms.txt and event-detail metadata findings reported in the attached SEO audit
+- [x] Correct any remaining live crawler-guidance or event metadata gaps and re-verify the affected routes
+- [x] Remove remaining legacy SpecialNeeds.help attribution from public event pages and event records
 
 ## Current request: Puberty and Body-Changes Support Resource
 - [x] Review the attached puberty guide and identify safe, parent-centered additions for the relevant hubs
