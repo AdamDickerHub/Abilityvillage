@@ -23,6 +23,9 @@ const professionalTopics = [
 const organizationTopics = [
   "disability support organization services directory", "autism support organization", "inclusive education organization", "disability rights organization", "parent disability support group",
 ];
+const supportGroupTopics = [
+  "disability peer support group official", "autism parent support group official", "caregiver disability support group official", "disability family support network official",
+];
 const countrySpecificProfessionalTopics = {
   Italy: [
     "Associazione Italiana Terapisti Occupazionali AITO directory",
@@ -80,15 +83,15 @@ const errors = [];
 
 for (const [region, country] of TARGETS) {
   if (ONLY_COUNTRY && country.toLowerCase() !== ONLY_COUNTRY) continue;
-  for (const [candidateType, topics] of [["professional", professionalTopics], ["organization", organizationTopics]]) {
+  for (const [candidateType, candidateSubtype, topics] of [["professional", null, professionalTopics], ["organization", null, organizationTopics], ["organization", "support_group", supportGroupTopics]]) {
     const countryTopics = candidateType === "professional"
       ? [...topics, ...(countrySpecificProfessionalTopics[country] ?? [])]
       : topics;
     for (const topic of countryTopics) {
     if (searches >= MAX_QUERIES) break;
     const [priorRows] = await db.execute(
-      "SELECT COUNT(*) AS total FROM global_discovery_candidates WHERE country = ? AND candidate_type = ?",
-      [country, candidateType],
+      "SELECT COUNT(*) AS total FROM global_discovery_candidates WHERE country = ? AND candidate_type = ? AND (candidate_subtype <=> ?)",
+      [country, candidateType, candidateSubtype],
     );
     if (candidateType === "professional" && Number(priorRows[0]?.total ?? 0) >= PROFESSIONAL_TARGET) break;
     const query = `${country} ${topic} official directory`;
@@ -106,10 +109,10 @@ for (const [region, country] of TARGETS) {
         if (existing.length) { duplicates += 1; continue; }
         await db.execute(
           `INSERT INTO global_discovery_candidates
-            (region, country, candidate_type, candidate_name, candidate_url, source_title, source_url, source_domain, search_query, summary, status)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending_review')`,
+            (region, country, candidate_type, candidate_subtype, candidate_name, candidate_url, source_title, source_url, source_domain, search_query, summary, status)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending_review')`,
           [
-            region, country, candidateType, String(result.title).slice(0, 256), String(result.url).slice(0, 512),
+            region, country, candidateType, candidateSubtype, String(result.title).slice(0, 256), String(result.url).slice(0, 512),
             `Firecrawl research: ${country}`, String(result.url).slice(0, 512), domainFromUrl(result.url), query,
             String(result.description ?? "Candidate discovered through a controlled research query. Verify organizational identity, location, services, and credentials before creating any draft or publishing.").slice(0, 8000),
           ],

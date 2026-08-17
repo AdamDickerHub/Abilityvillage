@@ -8,6 +8,7 @@ export const users = mysqlTable("users", {
   openId: varchar("openId", { length: 64 }).notNull().unique(),
   name: text("name"),
   email: varchar("email", { length: 320 }),
+  avatarUrl: varchar("avatarUrl", { length: 512 }),
   loginMethod: varchar("loginMethod", { length: 64 }),
   role: mysqlEnum("role", ["user", "author", "editor", "admin"]).default("user").notNull(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
@@ -1189,6 +1190,7 @@ export const globalDiscoveryCandidates = mysqlTable("global_discovery_candidates
   country: varchar("country", { length: 128 }).notNull(),
   subdivision: varchar("subdivision", { length: 128 }),
   candidateType: mysqlEnum("candidate_type", ["professional", "organization"]).notNull(),
+  candidateSubtype: varchar("candidate_subtype", { length: 64 }), // e.g. "support_group"; remains private until administrator review
   candidateName: varchar("candidate_name", { length: 256 }).notNull(),
   candidateUrl: varchar("candidate_url", { length: 512 }).notNull().unique(),
   sourceTitle: varchar("source_title", { length: 256 }).notNull(),

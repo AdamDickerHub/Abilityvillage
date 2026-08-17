@@ -1787,6 +1787,9 @@
 - [x] Validate continent pages and country-filtered directory routes on desktop and mobile
 - [ ] Add country filters for professionals, organizations, and support groups across the directory
 - [ ] Develop country-specific resource and support-group discovery coverage before prioritizing any public rollout
+- [x] Define country-routed support-group candidate fields and official-source collection rules
+- [ ] Source support-group candidates for published priority countries into private administrator review
+- [ ] Validate country routing and source provenance before any support-group publication
 
 ## Current request: Publish Private Directory Candidates
 - [x] Audit private candidates for required fields, correct country assignment, source provenance, and duplicate public listings
@@ -1794,3 +1797,9 @@
 - [x] Publish eligible professional and organization candidates with no cross-country leakage
 - [x] Verify representative country-filtered directory results and report any records held for correction
 - [x] Replace the unsupported public directory verified-listings claim with accurate source-based wording
+
+## Current request: Account Profile Photo
+- [x] Audit account profile data, authorization, and existing secure storage utilities
+- [x] Add secure user-owned profile-photo storage and update support
+- [x] Add account-avatar upload, preview, replace, and remove controls
+- [x] Add regression coverage for profile-photo ownership and account-page behavior

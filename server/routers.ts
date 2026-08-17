@@ -720,6 +720,34 @@ export const appRouter = router({
         );
         return { key, url };
       }),
+    uploadAccountAvatar: protectedProcedure
+      .input(z.object({
+        filename: z.string().min(1).max(256),
+        mimeType: z.enum(["image/jpeg", "image/png", "image/webp"]),
+        base64Data: z.string().min(20).max(5_000_000),
+      }))
+      .mutation(async ({ input, ctx }) => {
+        const bytes = Buffer.from(input.base64Data, "base64");
+        if (!bytes.length || bytes.length > 3_500_000) throw new TRPCError({ code: "BAD_REQUEST", message: "Choose a JPG, PNG, or WebP image smaller than 3.5 MB" });
+        const ext = input.mimeType.split("/")[1];
+        const { url } = await storagePut(`account-avatars/${ctx.user.id}/${Date.now()}.${ext}`, bytes, input.mimeType);
+        const { getDb } = await import("./db");
+        const { users } = await import("../drizzle/schema");
+        const { eq } = await import("drizzle-orm");
+        const db = await getDb();
+        if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+        await db.update(users).set({ avatarUrl: url }).where(eq(users.id, ctx.user.id));
+        return { url };
+      }),
+    removeAccountAvatar: protectedProcedure.mutation(async ({ ctx }) => {
+      const { getDb } = await import("./db");
+      const { users } = await import("../drizzle/schema");
+      const { eq } = await import("drizzle-orm");
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+      await db.update(users).set({ avatarUrl: null }).where(eq(users.id, ctx.user.id));
+      return { success: true };
+    }),
     getVerifiedListingIds: publicProcedure.query(async () => {
       return getApprovedClaimListingIds();
     }),
