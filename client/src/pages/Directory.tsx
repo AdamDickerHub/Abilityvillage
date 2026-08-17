@@ -793,9 +793,9 @@ export default function DirectoryPage() {
       title={conditionFilter ? `${conditionFilter} Professionals & Organizations` : "Global Disability Directory"}
       subtitle={conditionFilter
         ? `Professional support matched to ${conditionFilter}, with organizations and services available if you broaden the result type.`
-        : "Real verified organizations and professionals across 100+ countries — sourced from public directories worldwide."}
+        : "Organizations and professionals across 100+ countries — sourced from public directories worldwide."}
       heroColor="oklch(0.22 0.06 240)"
-      badge={`${listings.length.toLocaleString()} Real Verified Listings`}
+      badge={`${listings.length.toLocaleString()} Directory Listings`}
       breadcrumb={[{ label: "Directory", href: "/directory" }]}
     >
       {/* ── Cascading 3-level sticky nav ── */}

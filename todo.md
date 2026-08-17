@@ -1790,3 +1790,4 @@
 - [x] Normalize eligible candidate country routing and prepare them as public directory listings
 - [x] Publish eligible professional and organization candidates with no cross-country leakage
 - [x] Verify representative country-filtered directory results and report any records held for correction
+- [x] Replace the unsupported public directory verified-listings claim with accurate source-based wording
