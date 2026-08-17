@@ -1827,3 +1827,8 @@
 - [ ] Inspect production secret availability and live webhook response behavior without exposing the token
 - [ ] Correct any production-only token configuration or request-handling mismatch while retaining strict authentication
 - [ ] Verify the live endpoint behavior and provide the exact final Outrank test steps
+
+## Current request: Outrank Dashboard Documentation Reconciliation
+- [ ] Review the dashboard-specific Outrank webhook documentation for its exact endpoint, header, and test payload contract
+- [ ] Align the receiver and provider configuration with the documented production contract while preserving strict exact-token checks
+- [ ] Verify the live endpoint accepts the documented test request and provide final setup guidance
