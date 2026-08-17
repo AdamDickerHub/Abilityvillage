@@ -1803,3 +1803,8 @@
 - [x] Add secure user-owned profile-photo storage and update support
 - [x] Add account-avatar upload, preview, replace, and remove controls
 - [x] Add regression coverage for profile-photo ownership and account-page behavior
+
+## Current request: llms.txt
+- [x] Audit accurate public routes and site descriptions for crawler guidance
+- [x] Add a public llms.txt with core Ability Village page descriptions and responsible-use guidance
+- [x] Verify llms.txt is publicly reachable and accurately reflects the current site
