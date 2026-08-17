@@ -1867,6 +1867,11 @@
 - [x] Improve marketplace category discovery and protect sensitive resource placements with strict approval and density safeguards
 - [x] Verify the expanded category inventory and marketplace filtering before publishing
 
+## Current request: Attached Event SEO & Homepage Logo Audit
+- [x] Constrain webinar event titles to concise, distinct search-result-safe lengths across all affected event pages
+- [x] Replace oversized VA and NOFAS homepage logo assets with optimized sub-100KB versions
+- [x] Verify event metadata lengths, homepage image payloads, and affected public routes before publishing
+
 ## Current request: Country-First Map Routing
 - [x] Audit map and country-link parameters that currently broaden country clicks to a continent filter
 - [x] Make every country click across all global regions open country-only directory results first

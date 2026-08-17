@@ -15,7 +15,7 @@ import {
 import SEO from "@/components/SEO";
 import FormSuccessNotice from "@/components/forms/FormSuccessNotice";
 import HoneypotField from "@/components/forms/HoneypotField";
-import { buildEventMetaDescription, getPublicEventDescription } from "@/lib/eventSeo";
+import { buildEventMetaDescription, buildEventMetaTitle, getPublicEventDescription } from "@/lib/eventSeo";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 type EventRow = {
@@ -249,11 +249,12 @@ export default function EventDetail() {
     dateDisplay: event.dateDisplay,
     organizer: event.organizer,
   });
+  const eventMetaTitle = buildEventMetaTitle(event.title, cfg.label);
 
   return (
     <div className="min-h-screen flex flex-col bg-gray-50">
       <SEO
-        title={event.title}
+        title={eventMetaTitle}
         description={eventSummary}
         url={`/events/${event.id}`}
         type="article"
