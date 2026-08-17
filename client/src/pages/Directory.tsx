@@ -115,7 +115,6 @@ const REGION_FLAT_STATES: Partial<Record<Region, string[]>> = {
 // Three-level sticky nav: Region tabs → Country pills → State/Province pills
 interface CascadingNavProps {
   activeRegion: RegionKey;
-  indexableType: "Organization" | "Professional" | "";
   geoCountry: string;
   geoState: string;
   filteredCount: number;
@@ -125,7 +124,7 @@ interface CascadingNavProps {
 }
 
 function CascadingNav({
-  activeRegion, indexableType, geoCountry, geoState, filteredCount,
+  activeRegion, geoCountry, geoState, filteredCount,
   onRegionChange, onCountryChange, onStateChange,
 }: CascadingNavProps) {
   // Derive available countries / states for the active region
@@ -147,10 +146,10 @@ function CascadingNav({
   return (
     <div className="bg-white border-b border-gray-100 sticky top-0 z-30 shadow-sm">
       <SEO
-        title={indexableType === "Professional" ? "Disability Professionals Directory" : indexableType === "Organization" ? "Disability Organizations Directory" : "Find Professionals & Organizations"}
-        description={indexableType === "Professional" ? "Search disability professionals worldwide by specialty, condition, and location through Ability Village." : indexableType === "Organization" ? "Search disability organizations worldwide by service, condition, and location through Ability Village." : "Search 39,000+ disability professionals and organizations worldwide. Filter by condition, region, specialty, and more."}
-        url={indexableType ? `/directory?type=${indexableType}` : "/directory"}
-        keywords={indexableType === "Professional" ? "disability professionals, special needs therapists, autism specialists, disability provider directory" : indexableType === "Organization" ? "disability organizations, special needs organizations, disability support directory" : "disability professionals directory, special needs therapists, autism specialists, disability organizations"}
+        title="Find Professionals & Organizations"
+        description="Search 39,000+ verified disability professionals and organizations worldwide. Filter by condition, region, specialty, and more."
+        url="/directory"
+        keywords="disability professionals directory, special needs therapists, autism specialists, disability organizations"
       />
       {/* Level 1 — Region tabs */}
       <div className="max-w-7xl mx-auto px-4">
@@ -779,7 +778,6 @@ export default function DirectoryPage() {
       {/* ── Cascading 3-level sticky nav ── */}
       <CascadingNav
         activeRegion={activeRegion}
-        indexableType={urlType === "Professional" || urlType === "Organization" ? urlType : ""}
         geoCountry={geoCountry}
         geoState={geoState}
         filteredCount={conditionFilter || searchQuery ? dbTotal : filtered.length}

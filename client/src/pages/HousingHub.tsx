@@ -5,8 +5,6 @@ import { Home, Building2, Users, Heart, Shield, Globe, ArrowRight, DollarSign, B
 import SEO from "@/components/SEO";
 import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
 import HubProductCollection from "@/components/HubProductCollection";
-import { DirectAnswer } from "@/components/DirectAnswer";
-import Breadcrumb from "@/components/Breadcrumb";
 
 const HUB_COLOR = "oklch(0.48 0.15 145)";
 const HUB_BG = "oklch(0.97 0.02 145)";
@@ -144,11 +142,11 @@ export default function HousingHub() {
       />
       <Header />
 	      <main className="flex-1 pt-[88px]">
+	        <section className="container pt-8"><HubProductCollection title="Books and practical resources" description="Explore general accessibility, independent-living, and home-safety resources alongside the free housing options, funding, and fair-housing guides in this hub." queries={[{ label: "Accessibility modification resources", query: "home modification accessibility hardware grab bars ramps", note: "General home-accessibility items to explore with qualified installers and support teams." }, { label: "Independent living aids", query: "independent living daily living aids for disabled adults", note: "General tools for routines and accessible home use." }, { label: "Home safety equipment", query: "accessible home organization safety equipment", note: "General resources to consider as part of an individualized home-safety plan." }]} /></section>
 	        {/* HERO */}
         <section className="py-16 lg:py-20" style={{ background: "linear-gradient(135deg, oklch(0.22 0.08 145) 0%, oklch(0.28 0.10 200) 100%)" }}>
           <div className="container">
             <div className="max-w-3xl">
-              <Breadcrumb items={[{ name: "Housing Hub" }]} variant="light" className="mb-5" />
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-12 h-12 rounded-2xl flex items-center justify-center" style={{ backgroundColor: HUB_COLOR }}>
                   <Home className="h-6 w-6 text-white" />
@@ -202,8 +200,7 @@ export default function HousingHub() {
           </div>
         </div>
 
-	        <div className="container py-16 space-y-20">
-	          <DirectAnswer question="What housing paths can a person with a disability explore?" answer="Housing may include independent living with supports, supported living, group settings, rental assistance, accessible housing programs, and home modifications. Availability and eligibility vary by location, income, support needs, and program rules, so begin with your local housing authority and relevant disability agency." sourceLabel="Explore HUD housing assistance information" sourceHref="https://www.hud.gov/helping-americans" accentColor={HUB_COLOR} />
+        <div className="container py-16 space-y-20">
 
           {/* HUB NAVIGATION */}
           <section>
@@ -482,9 +479,7 @@ export default function HousingHub() {
               ))}
             </div>
           </div>
-
-	          <HubProductCollection title="Books and practical resources" description="Explore general accessibility, independent-living, and home-safety resources after reviewing the free housing options, funding, rights, and crisis guidance in this hub." queries={[{ label: "Accessibility modification resources", query: "home modification accessibility hardware grab bars ramps", note: "General home-accessibility items to explore with qualified installers and support teams." }, { label: "Independent living aids", query: "independent living daily living aids for disabled adults", note: "General tools for routines and accessible home use." }, { label: "Home safety equipment", query: "accessible home organization safety equipment", note: "General resources to consider as part of an individualized home-safety plan." }]} />
-	        </div>
+        </div>
 
         <PeopleAlsoAsk
           accentColor="oklch(0.48 0.15 145)"

@@ -13,8 +13,7 @@ describe("Appointment Preparation Worksheet", () => {
 
   it("registers the canonical public route and sitemap entry", () => {
     expect(app).toContain('path="/tools/appointment-preparation"');
-    expect(sitemap).toContain('url: "/tools/appointment-preparation", priority: "0.8", changefreq: "monthly"');
-    expect(sitemap).toContain('"/sitemap-hubs-guides.xml"');
+    expect(sitemap).toContain('{ url: "/tools/appointment-preparation", priority: "0.8", changefreq: "monthly" }');
   });
 
   it("keeps planning browser-local, printable, and clear about sensitive information", () => {

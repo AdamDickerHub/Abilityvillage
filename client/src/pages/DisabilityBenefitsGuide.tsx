@@ -8,7 +8,6 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
-import { DirectAnswer } from "@/components/DirectAnswer";
 import { Link } from "wouter";
 import {
   DollarSign, Shield, Heart, BookOpen, CheckCircle2, ArrowRight,
@@ -26,12 +25,12 @@ const BENEFITS = [
     color: TEAL,
     title: "SSI — Supplemental Security Income",
     subtitle: "Monthly cash assistance for children and adults with disabilities",
-    amount: "Up to $994/month (2026 federal maximum)",
+    amount: "Up to $943/month (2024)",
     eligibility: "Limited income and resources; disability onset any age for children, before 22 for adults",
     howToApply: "Apply at SSA.gov, call 1-800-772-1213, or visit your local Social Security office",
     keyFacts: [
       "Children with disabilities may qualify if family income/resources are below SSA limits",
-      "Eligibility and payment depend on countable income, resources, living arrangements, and SSA disability rules",
+      "Adults must have income below ~$1,971/month and resources below $2,000",
       "SSI recipients automatically qualify for Medicaid in most states",
       "ABLE accounts and Special Needs Trusts do not count as resources for SSI",
       "SSI payments can be reduced if you have other income or live with family",
@@ -45,7 +44,7 @@ const BENEFITS = [
     color: "oklch(0.45 0.12 260)",
     title: "SSDI — Social Security Disability Insurance",
     subtitle: "Work-based disability benefits for adults with sufficient work history",
-    amount: "Payment varies by the worker's earnings record",
+    amount: "Average $1,537/month (2024); max ~$3,822/month",
     eligibility: "Must have worked and paid Social Security taxes; disability must prevent substantial gainful activity",
     howToApply: "Apply at SSA.gov, call 1-800-772-1213, or visit your local Social Security office",
     keyFacts: [
@@ -83,13 +82,13 @@ const BENEFITS = [
     color: ORANGE,
     title: "ABLE Accounts — Tax-Free Disability Savings",
     subtitle: "Save money without losing SSI or Medicaid eligibility",
-    amount: "Annual contribution limits change; check the official program before acting",
+    amount: "Up to $18,000/year contributions (2024); $100,000 balance before SSI impact",
     eligibility: "Disability onset before age 26; must have a qualifying disability",
     howToApply: "Open an account at your state's ABLE program or ABLEnow.org (available in all states)",
     keyFacts: [
       "Contributions grow tax-free; withdrawals for qualified disability expenses are tax-free",
       "Qualified expenses include education, housing, transportation, AT, health, and employment",
-      "Eligible workers may have an additional ABLE to Work contribution option; confirm the current amount with the program",
+      "ABLE to Work Act: employed ABLE account holders can contribute an additional $14,580/year (2024)",
       "Rollovers from 529 education plans to ABLE accounts are permitted",
       "ABLE accounts do not affect Medicaid eligibility at any balance level",
     ],
@@ -138,17 +137,17 @@ const BENEFITS = [
 
 const STEPS = [
   { step: "1", title: "Apply for SSI/SSDI first", desc: "SSI and SSDI are the foundation. SSI approval automatically qualifies you for Medicaid in most states. Apply at SSA.gov or call 1-800-772-1213. Expect 3–6 months for a decision; appeals can take 1–2 years." },
-  { step: "2", title: "Ask about Medicaid waiver pathways", desc: "Waitlists and eligibility vary by program and state. Contact the relevant state agency early, ask how applications and priority categories work, and keep records of every submission." },
-  { step: "3", title: "Review ABLE options", desc: "ABLE programs may support qualified disability expenses while protecting some public-benefit eligibility. Confirm current eligibility, contribution limits, fees, and tax treatment with the official program before opening an account." },
+  { step: "2", title: "Get on Medicaid waiver waitlists immediately", desc: "HCBS waiver waitlists are often 5–15 years long. Apply the moment your child is diagnosed or you receive a disability determination. Contact your state's developmental disability agency to apply." },
+  { step: "3", title: "Open an ABLE account", desc: "Open an ABLE account as soon as possible to start building tax-free savings without affecting SSI or Medicaid. Contribute any amount — even $25/month adds up. Find your state's program at ABLEnow.org." },
   { step: "4", title: "Create a Special Needs Trust", desc: "Work with a special needs attorney to create an SNT before receiving any inheritance, lawsuit settlement, or large gift. Without an SNT, assets over $2,000 can eliminate SSI and Medicaid benefits." },
   { step: "5", title: "Apply for state programs", desc: "Contact your state's developmental disability agency, vocational rehabilitation office, and housing authority for additional state-specific benefits. Many families leave significant state benefits unclaimed." },
 ];
 
 const PAA_ITEMS = [
   { question: "What is the difference between SSI and SSDI?", answer: "SSI (Supplemental Security Income) is based on financial need — limited income and resources. SSDI (Social Security Disability Insurance) is based on work history — you must have paid Social Security taxes. SSI qualifies you for Medicaid; SSDI qualifies you for Medicare after 24 months. Both can be received simultaneously." },
-  { question: "How much money can a person with a disability receive from SSI?", answer: "For 2026, the federal SSI maximum is $994 per month for an eligible individual and $1,491 for an eligible couple. Actual payments can be lower because SSI considers countable income, living arrangements, and other factors; some states add supplements." },
+  { question: "How much money can a person with a disability receive from SSI?", answer: "The 2024 federal SSI maximum is $943/month for an individual and $1,415/month for a couple. Many states add a supplemental payment on top of the federal amount. Your actual payment may be lower if you have other income, live with family, or receive in-kind support." },
   { question: "Does having a disability automatically qualify you for Medicaid?", answer: "SSI recipients automatically qualify for Medicaid in most states. Others can qualify through Medicaid disability pathways based on income and disability status. The Katie Beckett option allows children with significant disabilities to qualify based on their own income, not their parents'." },
-  { question: "Can I save money without losing my SSI or Medicaid benefits?", answer: "ABLE accounts and special needs trusts can be useful planning tools, but eligibility, contribution limits, withdrawals, trust terms, and public-benefit treatment have important rules. Review current official program information and seek qualified legal or financial guidance for an individual plan." },
+  { question: "Can I save money without losing my SSI or Medicaid benefits?", answer: "Yes, through ABLE accounts and Special Needs Trusts. ABLE accounts allow up to $18,000/year in contributions without affecting SSI or Medicaid. Special Needs Trusts hold unlimited assets without counting toward SSI's $2,000 resource limit. Both tools are essential for long-term financial planning." },
   { question: "What is a Medicaid HCBS waiver and how do I apply?", answer: "HCBS (Home and Community-Based Services) waivers fund personal care, respite, day programs, and supported employment for people who would otherwise need institutional care. Apply through your state's developmental disability agency. Waitlists are often 5–15 years, so apply immediately after diagnosis or disability determination." },
 ];
 
@@ -202,22 +201,12 @@ export default function DisabilityBenefitsGuidePage() {
         ]}
         jsonLd={{
           "@context": "https://schema.org",
-          "@graph": [
-            {
-              "@type": "FAQPage",
-              "mainEntity": PAA_ITEMS.map(item => ({
-                "@type": "Question",
-                "name": item.question,
-                "acceptedAnswer": { "@type": "Answer", "text": item.answer },
-              })),
-            },
-            {
-              "@type": "HowTo",
-              "name": "How to begin organizing disability benefit options",
-              "description": "A general-information planning sequence for identifying benefit programs and official next steps. Eligibility, deadlines, and outcomes vary.",
-              "step": STEPS.map(({ step, title, desc }) => ({ "@type": "HowToStep", "position": Number(step), "name": title, "text": desc })),
-            },
-          ],
+          "@type": "FAQPage",
+          "mainEntity": PAA_ITEMS.map(item => ({
+            "@type": "Question",
+            "name": item.question,
+            "acceptedAnswer": { "@type": "Answer", "text": item.answer },
+          })),
         }}
       />
       <Header />
@@ -253,31 +242,13 @@ export default function DisabilityBenefitsGuidePage() {
 
         <div className="container max-w-4xl py-12 space-y-16">
 
-          <DirectAnswer
-            question="What is the best first step when disability benefits are confusing?"
-            answer="Start by identifying the program that fits the immediate need: SSI or SSDI for federal cash benefits, Medicaid for health coverage and state services, and state agencies for local programs. Gather notices and records, confirm current rules from official sources, and ask about deadlines before making decisions."
-            sourceLabel="Review Social Security Administration benefit information"
-            sourceHref="https://www.ssa.gov/benefits/"
-            accentColor={TEAL}
-          />
-
-          <section className="rounded-2xl border border-teal-100 bg-teal-50 p-5" aria-labelledby="benefits-source-review-title">
-            <h2 id="benefits-source-review-title" className="text-lg font-bold text-teal-950" style={{ fontFamily: "'Playfair Display', serif" }}>Official-source review</h2>
-            <p className="mt-2 text-sm leading-relaxed text-teal-900">Federal SSI and work-activity figures on this page were reviewed against Social Security Administration sources on August 16, 2026. Program rules, state supplements, waiver availability, ABLE limits, and individual eligibility can change; verify details with the official program before acting.</p>
-            <div className="mt-3 flex flex-wrap gap-3">
-              <a href="https://www.ssa.gov/ssi/text-benefits-ussi.htm" target="_blank" rel="noreferrer" className="rounded-lg bg-white px-3 py-2 text-xs font-semibold text-teal-800 shadow-sm ring-1 ring-teal-100 hover:bg-teal-100">SSA SSI benefits</a>
-              <a href="https://www.ssa.gov/oact/cola/sga.html" target="_blank" rel="noreferrer" className="rounded-lg bg-white px-3 py-2 text-xs font-semibold text-teal-800 shadow-sm ring-1 ring-teal-100 hover:bg-teal-100">SSA work-activity amounts</a>
-              <a href="https://www.medicaid.gov/medicaid/by-state/by-state.html" target="_blank" rel="noreferrer" className="rounded-lg bg-white px-3 py-2 text-xs font-semibold text-teal-800 shadow-sm ring-1 ring-teal-100 hover:bg-teal-100">State Medicaid programs</a>
-            </div>
-          </section>
-
           {/* Quick Stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {[
-              { value: "$994/mo", label: "Federal SSI maximum (2026)", color: TEAL },
-              { value: "$1,690/mo", label: "Non-blind SGA amount (2026)", color: "oklch(0.45 0.12 260)" },
-              { value: "Varies", label: "ABLE annual limit", color: ORANGE },
-              { value: "Plan ahead", label: "Trust rules vary", color: "oklch(0.55 0.15 140)" },
+              { value: "$943/mo", label: "Max SSI (2024)", color: TEAL },
+              { value: "$3,822/mo", label: "Max SSDI (2024)", color: "oklch(0.45 0.12 260)" },
+              { value: "$18K/yr", label: "ABLE Contribution", color: ORANGE },
+              { value: "Unlimited", label: "SNT Assets", color: "oklch(0.55 0.15 140)" },
             ].map(({ value, label, color }) => (
               <div key={label} className="bg-white rounded-2xl border border-gray-100 p-4 text-center shadow-sm">
                 <div className="text-xl font-bold mb-1" style={{ color, fontFamily: "'Playfair Display', serif" }}>{value}</div>

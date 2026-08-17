@@ -172,10 +172,6 @@ const WorldMap = memo(function WorldMap() {
     }
   }, [navigate]);
 
-  const applyRegionFilter = useCallback((region: string) => {
-    navigate(`/directory?region=${region}`);
-  }, [navigate]);
-
   const REGION_KEYS = [
     "usa", "canada", "uk", "europe", "africa",
     "south-america", "central-america", "caribbean",
@@ -511,15 +507,6 @@ const WorldMap = memo(function WorldMap() {
         <>
           {/* ── WORLD VIEW ── */}
           {/* Legend / quick-nav buttons */}
-          <div className="mb-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] text-slate-600" aria-label="World map color legend">
-            <span className="font-semibold text-slate-700">Map colors show directory coverage by region:</span>
-            {REGION_KEYS.map(r => (
-              <span key={`legend-${r}`} className="inline-flex items-center gap-1">
-                <span className="h-2.5 w-2.5 rounded-full ring-1 ring-black/10" style={{ backgroundColor: REGION_COLORS[r].fill }} aria-hidden="true" />
-                {REGION_LABELS[r]?.label} ({mapRegionTotal(r).toLocaleString()})
-              </span>
-            ))}
-          </div>
           <div className="flex flex-wrap justify-center gap-2 mb-4">
             {REGION_KEYS.map(r => (
               <button
@@ -537,7 +524,6 @@ const WorldMap = memo(function WorldMap() {
                 <span className="opacity-75">({mapRegionTotal(r)})</span>
               </button>
             ))}
-            {(selectedLocation || conditionFilter || mapSearch) && <button type="button" onClick={() => { setSelectedLocation(null); setConditionFilter(""); setMapSearch(""); setZoomedRegion(null); }} className="rounded-full border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 transition hover:bg-slate-50">Reset map</button>}
           </div>
 
           {/* Real SVG geographic world map */}
@@ -596,26 +582,21 @@ const WorldMap = memo(function WorldMap() {
               })}
 
               {([
-                { region: "usa",             x: 225, y: 175, label: "United States", mobileLabel: "US" },
-                { region: "canada",          x: 220, y: 110, label: "Canada", mobileLabel: "Canada" },
-                { region: "uk",              x: 448, y: 122, label: "United Kingdom", mobileLabel: "UK" },
-                { region: "europe",          x: 505, y: 137, label: "Europe", mobileLabel: "Europe" },
-                { region: "africa",          x: 510, y: 285, label: "Africa", mobileLabel: "Africa" },
-                { region: "south-america",   x: 270, y: 320, label: "South America", mobileLabel: "S. America" },
-                { region: "central-america", x: 220, y: 210, label: "Central America", mobileLabel: "C. America" },
-                { region: "caribbean",       x: 285, y: 195, label: "Caribbean", mobileLabel: "Caribbean" },
-                { region: "middle-east",     x: 600, y: 195, label: "Middle East", mobileLabel: "M. East" },
-                { region: "asia-pacific",    x: 770, y: 230, label: "Asia-Pacific", mobileLabel: "Asia-Pacific" },
-              ] as const).map(({ region, x, y, label, mobileLabel }) => (
-                <g key={`label-${region}`} role="button" tabIndex={0} aria-label={`Show ${REGION_LABELS[region]?.label} directory listings`} onClick={() => applyRegionFilter(region)} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); applyRegionFilter(region); } }} style={{ cursor: "pointer" }}>
-                  <title>{`Filter directory to ${REGION_LABELS[region]?.label}`}</title>
-                  <text x={x} y={y} textAnchor="middle" fontSize="9.5" fontWeight="700" fill="white" className="hidden sm:block"
+                { region: "usa",             x: 175, y: 175, label: "USA ↗" },
+                { region: "canada",          x: 185, y: 110, label: "Canada ↗" },
+                { region: "uk",              x: 452, y: 128, label: "UK" },
+                { region: "europe",          x: 510, y: 148, label: "Europe" },
+                { region: "africa",          x: 510, y: 295, label: "Africa" },
+                { region: "south-america",   x: 250, y: 320, label: "S. America" },
+                { region: "central-america", x: 215, y: 205, label: "C. America" },
+                { region: "caribbean",       x: 285, y: 195, label: "Caribbean" },
+                { region: "middle-east",     x: 600, y: 195, label: "Middle East" },
+                { region: "asia-pacific",    x: 770, y: 230, label: "Asia-Pacific" },
+              ] as const).map(({ region, x, y, label }) => (
+                <g key={`label-${region}`} style={{ pointerEvents: "none" }}>
+                  <text x={x} y={y} textAnchor="middle" fontSize="9.5" fontWeight="700" fill="white"
                     style={{ userSelect: "none" }} paintOrder="stroke" stroke="rgba(0,0,0,0.35)" strokeWidth="2.5">
                     {label}
-                  </text>
-                  <text x={x} y={y} textAnchor="middle" fontSize="8.5" fontWeight="700" fill="white" className="sm:hidden"
-                    style={{ userSelect: "none" }} paintOrder="stroke" stroke="rgba(0,0,0,0.35)" strokeWidth="2.5">
-                    {mobileLabel}
                   </text>
                   <text x={x} y={y + 11} textAnchor="middle" fontSize="8" fontWeight="600"
                     fill="rgba(255,255,255,0.85)" style={{ userSelect: "none" }}

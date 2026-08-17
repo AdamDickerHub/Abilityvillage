@@ -9,7 +9,7 @@ test("homepage map displays live U.S. and New York directory metrics", async () 
     args: ["--no-sandbox", "--disable-dev-shm-usage"],
   });
   try {
-    const context = await browser.newContext({ baseURL: "http://localhost:3000", viewport: { width: 1280, height: 800 }, hasTouch: false });
+    const context = await browser.newContext({ baseURL: "http://localhost:3000", viewport: { width: 390, height: 844 }, hasTouch: true });
     const page = await context.newPage();
     await page.goto("/", { waitUntil: "domcontentloaded" });
 
@@ -19,14 +19,20 @@ test("homepage map displays live U.S. and New York directory metrics", async () 
     await page.locator('path[aria-label^="United States"]').click();
 
     await page.getByText(/United States — 120 national condition guides · .* professionals · .* organizations/).waitFor({ timeout: 30_000 });
+    const newYork = page.locator('path[aria-label^="New York — click to browse listings"]');
+    await newYork.hover();
+    const newYorkTooltip = page.locator("div.fixed.z-50").filter({ hasText: "New York" });
+    await newYorkTooltip.waitFor({ timeout: 30_000 });
+    const tooltipText = await newYorkTooltip.innerText();
+    expect(tooltipText).toMatch(/\d[\d,]* professionals/);
+    expect(tooltipText).toMatch(/\d[\d,]* organizations/);
+    expect(tooltipText).toMatch(/condition-tagged listings/);
+
     const metricsResponse = await page.request.get("/api/trpc/directory.getUsMapMetrics?batch=1&input=%7B%7D");
     expect(metricsResponse.ok()).toBe(true);
     const payload = await metricsResponse.json() as Array<{ result: { data: { json: { states: Record<string, { total: number; professionals: number; organizations: number; conditionTaggedListings: number }> } } } }>;
     const stateMetrics = payload[0]?.result.data.json.states;
     expect(Object.keys(stateMetrics).sort()).toEqual(Object.keys(US_STATES).sort());
-    expect(stateMetrics.NY.total).toBeGreaterThan(0);
-    expect(stateMetrics.NY.professionals).toBeGreaterThanOrEqual(0);
-    expect(stateMetrics.NY.organizations).toBeGreaterThanOrEqual(0);
     for (const state of Object.keys(US_STATES)) {
       const metrics = stateMetrics[state];
       expect(metrics.total).toBe(metrics.professionals + metrics.organizations);

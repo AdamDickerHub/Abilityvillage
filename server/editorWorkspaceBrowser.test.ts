@@ -31,9 +31,7 @@ describe("authenticated editor workspace", () => {
     try {
       await page.goto("/editors", { waitUntil: "domcontentloaded" });
       await page.getByRole("heading", { name: "Content & Administration" }).waitFor();
-      const siteContentButton = page.getByRole("button", { name: "Site Content" });
-      await siteContentButton.waitFor({ state: "visible", timeout: 45_000 });
-      await siteContentButton.click();
+      await page.getByRole("button", { name: "Site Content" }).click();
       const descriptionCard = page.getByRole("heading", { name: description!.label }).locator("xpath=ancestor::section[1]");
       await descriptionCard.getByLabel("Content").fill(updatedDescription);
       await descriptionCard.getByRole("button", { name: "Save live change" }).click();
@@ -46,7 +44,7 @@ describe("authenticated editor workspace", () => {
       await caller.siteContent.update({ contentKey: description!.contentKey, value: description!.value });
       await browser.close();
     }
-  }, 90_000);
+  }, 60_000);
 
   it("shows the approval card and recurring online event-series controls to an administrator", async () => {
     if (!ADMIN_OPEN_ID) return;

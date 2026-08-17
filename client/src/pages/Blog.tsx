@@ -2,7 +2,7 @@
  * Ability Village — Blog / News & Resources
  * Redesigned: sidebar category nav, no horizontal scroll, cleaner title
  */
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import { trpc } from "@/lib/trpc";
 import Header from "@/components/Header";
@@ -55,6 +55,29 @@ const CATEGORY_COLORS: Record<string, string> = {
 function formatDate(date: Date | string | null | undefined): string {
   if (!date) return "";
   return new Date(date).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+}
+
+function SoroBlogWidget() {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.src = "https://app.trysoro.com/api/embed/a71d414f-95d0-4f89-aed1-9047a1106b57";
+    script.defer = true;
+    script.dataset.soroEmbed = "ability-village-blog";
+    document.body.appendChild(script);
+
+    return () => {
+      script.remove();
+      if (containerRef.current) containerRef.current.innerHTML = "";
+    };
+  }, []);
+
+  return (
+    <section className="mb-8" aria-label="Featured blog content">
+      <div id="soro-blog" ref={containerRef} />
+    </section>
+  );
 }
 
 export default function Blog() {
@@ -227,6 +250,8 @@ export default function Blog() {
                   </button>
                 ))}
               </div>
+
+              <SoroBlogWidget />
 
               {/* Section heading */}
               <div className="flex items-center justify-between mb-6">

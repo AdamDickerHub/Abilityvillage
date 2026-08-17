@@ -107,7 +107,6 @@ When a condition is named, use its exact route from the condition index below.
 
 == ASSISTIVE TECHNOLOGY, HEALTH & DAILY LIVING ==
 /technology — Assistive Technology hub. Key pages: /technology/aac, /technology/hearing, /technology/vision, /technology/mobility, /technology/apps, /technology/schools, /technology/funding, /technology/resource-pack.
-/womens-health/postpartum-support — Printable general-information quick-start for official U.S. postpartum support routes, crisis direction, and care-conversation prompts for postpartum people, partners, and families. For immediate danger, direct visitors to local emergency services; in the U.S., crisis support is available at 988.
 /tools/speech-progress-tracker — Speech Progress Tracker for caregivers, families, and speech-language professionals; includes profiles, practice, progress reports, picture naming, audio recording, and time-limited SLP sharing.
 /compare — Compare conditions side by side.
 /toolkit — My Disability Toolkit personalized resource dashboard.

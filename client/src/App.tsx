@@ -96,7 +96,6 @@ import Employment from "./pages/Employment";
 import AdminMigrationSubmissions from "./pages/AdminMigrationSubmissions";
 import StartWithYourSituation from "./pages/StartWithYourSituation";
 import AppointmentPreparation from "./pages/tools/AppointmentPreparation";
-import PostpartumSupport from "./pages/womens-health/PostpartumSupport";
 // Veterans Hub sub-pages
 import VeteransMentalHealth from "./pages/veterans/VeteransMentalHealth";
 import VeteransBenefits from "./pages/veterans/VeteransBenefits";
@@ -226,7 +225,6 @@ import DentryInternationalPage from "./pages/dentistry/DentryInternational";
 import DentistryResourcePackPage from "./pages/dentistry/DentistryResourcePack";
 import ParentResourceLibraryPage from "./pages/ParentResourceLibrary";
 import FactSheetPage from "./pages/FactSheet";
-import EditorialStandardsPage from "./pages/EditorialStandards";
 import DisabilityBenefitsGuidePage from "./pages/DisabilityBenefitsGuide";
 import BenefitsAppealReadiness from "./pages/BenefitsAppealReadiness";
 import CaregiverBenefitsGuidePage from "./pages/caregivers/CaregiverBenefitsGuide";
@@ -351,7 +349,6 @@ function Router() {
       <Route path="/mens-health" component={MensHealthHub} />
       <Route path="/tools/appointment-preparation" component={AppointmentPreparation} />
       <Route path="/health/womens"><RedirectTo to="/womens-health" /></Route>
-      <Route path="/womens-health/postpartum-support" component={PostpartumSupport} />
       <Route path="/womens-health" component={WomensHealthHub} />
       {/* Veterans Hub sub-pages */}
       <Route path="/veterans/mental-health" component={VeteransMentalHealth} />
@@ -503,7 +500,6 @@ function Router() {
           <Route path="/housing/provider-checklist" component={HousingProviderChecklist} />
       <Route path="/resources/parent-library" component={ParentResourceLibraryPage} />
       <Route path="/about/fact-sheet" component={FactSheetPage} />
-      <Route path="/about/editorial-standards" component={EditorialStandardsPage} />
       <Route path="/benefits-guide" component={DisabilityBenefitsGuidePage} />
       <Route path="/benefits/appeal-readiness" component={BenefitsAppealReadiness} />
       <Route path="/caregivers/benefits-guide" component={CaregiverBenefitsGuidePage} />

@@ -19,7 +19,6 @@ import { useBookmarksContext } from "@/contexts/BookmarksContext";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { startLogin } from "@/const";
 import { trpc } from "@/lib/trpc";
-import HubSectionNavigator from "./HubSectionNavigator";
 
 type MegaPanel = "conditions" | "findHelp" | "community" | "dentistry" | "technology" | "resources" | "futureCare" | "about" | null;
 
@@ -30,18 +29,6 @@ const mobileQuickPaths = [
   { href: "/benefits-guide", label: "Benefits", icon: DollarSign },
   { href: "/crisis", label: "Crisis support", icon: LifeBuoy },
   { href: "/events", label: "Events", icon: Calendar },
-];
-
-const priorityHubPaths = [
-  { href: "/parents", label: "Parents", icon: Baby },
-  { href: "/caregivers", label: "Caregivers", icon: HandHeart },
-  { href: "/funding", label: "Funding", icon: DollarSign },
-  { href: "/education", label: "Education", icon: GraduationCap },
-  { href: "/self-advocates", label: "Self-Advocates", icon: UserCheck },
-  { href: "/housing", label: "Housing", icon: Home },
-  { href: "/foster-care", label: "Foster Care", icon: Heart },
-  { href: "/dentistry", label: "Dentistry", icon: Smile },
-  { href: "/advocates", label: "Legal & Advocacy", icon: Scale },
 ];
 
 const conditionCategories = [
@@ -484,17 +471,17 @@ export default function Header() {
                   {/* Hub Grid — 4 columns × 3 rows = 12 hub cards */}
                   <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 mb-5">
                     {[
+                      { icon: Shield, label: "Veterans Hub", href: "/veterans", color: "oklch(0.45 0.12 260)", bg: "oklch(0.95 0.03 260)", links: [["Crisis Situations", "/veterans/crisis-situations"], ["VA Benefits", "/veterans/benefits"], ["Mental Health", "/veterans/mental-health"], ["Housing", "/veterans/housing"]] },
+                      { icon: Heart, label: "Foster Care Hub", href: "/foster-care", color: "oklch(0.65 0.15 10)", bg: "oklch(0.97 0.02 10)", links: [["Becoming a Foster Parent", "/foster-care/parents"], ["Children with Disabilities", "/foster-care/children"], ["Legal Rights", "/foster-care/legal"]] },
                       { icon: Baby, label: "Parents Hub", href: "/parents", color: "oklch(0.72 0.15 55)", bg: "oklch(0.97 0.03 55)", links: [["Newly Diagnosed", "/parents/newly-diagnosed"], ["IEP & School Rights", "/parents/school-rights"], ["Single Parents", "/parents/single-parents"]] },
                       { icon: HandHeart, label: "Caregivers Hub", href: "/caregivers", color: "oklch(0.55 0.15 140)", bg: "oklch(0.96 0.03 140)", links: [["Family Caregiver Guide", "/caregivers/family"], ["Respite Care", "/caregivers/respite"], ["Getting Paid", "/caregivers/getting-paid"]] },
+                      { icon: UserCheck, label: "Self-Advocates", href: "/self-advocates", color: "oklch(0.60 0.15 30)", bg: "oklch(0.97 0.02 30)", links: [["Know Your Rights", "/self-advocates/rights"], ["Employment", "/self-advocates/employment"], ["Housing", "/self-advocates/housing"]] },
+                      { icon: Scale, label: "Advocates & Legal", href: "/advocates", color: "oklch(0.48 0.12 192)", bg: "oklch(0.96 0.02 192)", links: [["IEP Advocacy", "/advocates/iep"], ["ADA / 504 / IDEA", "/advocates/ada"], ["Legal Aid", "/advocates/legal-aid"]] },
+                      { icon: Cpu, label: "Assistive Tech", href: "/technology", color: "oklch(0.55 0.15 260)", bg: "oklch(0.96 0.03 260)", links: [["AAC Devices", "/technology/aac"], ["Hearing & Vision", "/technology/hearing"], ["Apps & Software", "/technology/apps"]] },
+                      { icon: Smile, label: "Dentistry Hub", href: "/dentistry", color: "oklch(0.60 0.15 200)", bg: "oklch(0.96 0.03 200)", links: [["Sensory-Friendly", "/dentistry/sensory-friendly"], ["Sedation Dentistry", "/dentistry/sedation"], ["Insurance & Funding", "/dentistry/insurance"]] },
+                      { icon: Home, label: "Housing Hub", href: "/housing", color: "oklch(0.48 0.15 145)", bg: "oklch(0.96 0.03 145)", links: [["Group Homes", "/housing/group-homes"], ["Section 8 & HUD", "/housing/section-8"], ["Home Modifications", "/housing/modifications"]] },
                       { icon: DollarSign, label: "Funding & Grants", href: "/funding", color: "oklch(0.45 0.18 260)", bg: "oklch(0.96 0.03 260)", links: [["Federal Benefits", "/funding/federal"], ["Medicaid Waivers", "/funding/waivers"], ["Grants Database", "/funding/grants"]] },
                       { icon: GraduationCap, label: "Education Hub", href: "/education", color: "oklch(0.48 0.18 260)", bg: "oklch(0.96 0.03 260)", links: [["IEP Guide", "/education/iep"], ["504 Plans", "/education/504"], ["School Options Guide", "/education/school-options-guide"]] },
-                      { icon: UserCheck, label: "Self-Advocates", href: "/self-advocates", color: "oklch(0.60 0.15 30)", bg: "oklch(0.97 0.02 30)", links: [["Know Your Rights", "/self-advocates/rights"], ["Employment", "/self-advocates/employment"], ["Housing", "/self-advocates/housing"]] },
-                      { icon: Home, label: "Housing Hub", href: "/housing", color: "oklch(0.48 0.15 145)", bg: "oklch(0.96 0.03 145)", links: [["Group Homes", "/housing/group-homes"], ["Section 8 & HUD", "/housing/section-8"], ["Home Modifications", "/housing/modifications"]] },
-                      { icon: Heart, label: "Foster Care Hub", href: "/foster-care", color: "oklch(0.65 0.15 10)", bg: "oklch(0.97 0.02 10)", links: [["Becoming a Foster Parent", "/foster-care/parents"], ["Children with Disabilities", "/foster-care/children"], ["Legal Rights", "/foster-care/legal"]] },
-                      { icon: Smile, label: "Dentistry Hub", href: "/dentistry", color: "oklch(0.60 0.15 200)", bg: "oklch(0.96 0.03 200)", links: [["Sensory-Friendly", "/dentistry/sensory-friendly"], ["Sedation Dentistry", "/dentistry/sedation"], ["Insurance & Funding", "/dentistry/insurance"]] },
-                      { icon: Scale, label: "Advocates & Legal", href: "/advocates", color: "oklch(0.48 0.12 192)", bg: "oklch(0.96 0.02 192)", links: [["IEP Advocacy", "/advocates/iep"], ["ADA / 504 / IDEA", "/advocates/ada"], ["Legal Aid", "/advocates/legal-aid"]] },
-                      { icon: Shield, label: "Veterans Hub", href: "/veterans", color: "oklch(0.45 0.12 260)", bg: "oklch(0.95 0.03 260)", links: [["Crisis Situations", "/veterans/crisis-situations"], ["VA Benefits", "/veterans/benefits"], ["Mental Health", "/veterans/mental-health"], ["Housing", "/veterans/housing"]] },
-                      { icon: Cpu, label: "Assistive Tech", href: "/technology", color: "oklch(0.55 0.15 260)", bg: "oklch(0.96 0.03 260)", links: [["AAC Devices", "/technology/aac"], ["Hearing & Vision", "/technology/hearing"], ["Apps & Software", "/technology/apps"]] },
                       { icon: Star, label: "Volunteers", href: "/volunteers", color: "oklch(0.55 0.15 140)", bg: "oklch(0.96 0.03 140)", links: [["Find Opportunities", "/volunteers"], ["Get Involved", "/get-involved"], ["Events", "/events"]] },
                       { icon: Heart, label: "Men’s Health", href: "/mens-health", color: "oklch(0.46 0.13 235)", bg: "oklch(0.95 0.03 235)", links: [["Accessible Care", "/mens-health"], ["Crisis Support", "/mens-health/crisis-support"], ["Find Professionals", "/directory?type=Professional"]] },
                       { icon: Heart, label: "Women’s Health", href: "/womens-health", color: "oklch(0.58 0.15 345)", bg: "oklch(0.97 0.03 345)", links: [["Accessible Care", "/womens-health"], ["Crisis Support", "/womens-health/crisis-support"], ["Find Professionals", "/directory?type=Professional"]] },
@@ -647,7 +634,6 @@ export default function Header() {
           {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
       </header>
-      <HubSectionNavigator path={location} />
 
       {/* Mobile menu */}
       {mobileOpen && (
@@ -665,16 +651,6 @@ export default function Header() {
                 {mobileQuickPaths.map(({ href, label, icon: Icon }) => (
                   <Link key={href} href={href} onClick={closeMobileMenu} className="flex min-h-12 items-center gap-2 rounded-xl bg-white px-3 py-2 text-sm font-bold text-slate-800 shadow-sm ring-1 ring-teal-100 transition hover:bg-teal-100">
                     <Icon className="h-4 w-4 text-teal-700" />{label}
-                  </Link>
-                ))}
-              </div>
-            </section>
-            <section aria-label="Priority hubs" className="rounded-2xl border border-orange-100 bg-orange-50 p-3">
-              <p className="px-1 text-xs font-bold uppercase tracking-[0.14em] text-orange-800">Priority hubs</p>
-              <div className="mt-3 grid grid-cols-2 gap-2">
-                {priorityHubPaths.map(({ href, label, icon: Icon }) => (
-                  <Link key={href} href={href} onClick={closeMobileMenu} className="flex min-h-12 items-center gap-2 rounded-xl bg-white px-3 py-2 text-sm font-bold text-slate-800 shadow-sm ring-1 ring-orange-100 transition hover:bg-orange-100">
-                    <Icon className="h-4 w-4 text-orange-700" />{label}
                   </Link>
                 ))}
               </div>

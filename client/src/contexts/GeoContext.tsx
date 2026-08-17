@@ -48,7 +48,6 @@ const STORAGE_KEY = "abilityhub_region";
 
 export function GeoProvider({ children }: { children: ReactNode }) {
   const [region, setRegionState] = useState<Region>(() => {
-    if (typeof window === "undefined") return "all";
     const saved = localStorage.getItem(STORAGE_KEY) as Region | null;
     return saved || "all";
   });
@@ -84,7 +83,7 @@ export function GeoProvider({ children }: { children: ReactNode }) {
 
   const setRegion = (r: Region) => {
     setRegionState(r);
-    if (typeof window !== "undefined") localStorage.setItem(STORAGE_KEY, r);
+    localStorage.setItem(STORAGE_KEY, r);
   };
 
   return (

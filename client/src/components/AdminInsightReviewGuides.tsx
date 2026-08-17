@@ -36,12 +36,3 @@ export function QuarterlySearchInsightsChecklist() {
     </section>
   );
 }
-
-export function QuarterlyFactualReviewChecklist() {
-  return (
-    <section className="mb-6 rounded-3xl border border-amber-100 bg-amber-50 p-5 md:p-6">
-      <div className="flex items-start gap-3"><ClipboardCheck className="mt-0.5 h-6 w-6 shrink-0 text-amber-700" /><div><p className="text-xs font-bold uppercase tracking-[0.15em] text-amber-800">Quarterly administrator checklist</p><h3 className="mt-1 text-xl font-bold text-slate-900">Review facts that can change</h3><p className="mt-2 text-sm leading-relaxed text-slate-700">Use this private checklist for high-stakes guide maintenance. Update public pages only after checking the current official source and recording the review in the normal CMS workflow.</p></div></div>
-      <ol className="mt-5 grid gap-3 md:grid-cols-2"><li className="rounded-2xl border border-amber-100 bg-white p-4 text-sm leading-relaxed text-slate-700"><strong className="text-slate-900">1. Crisis contacts.</strong> Recheck crisis lines, emergency instructions, official referral links, and service hours.</li><li className="rounded-2xl border border-amber-100 bg-white p-4 text-sm leading-relaxed text-slate-700"><strong className="text-slate-900">2. Benefits and funding.</strong> Recheck benefit figures, application paths, agency ownership, and program availability.</li><li className="rounded-2xl border border-amber-100 bg-white p-4 text-sm leading-relaxed text-slate-700"><strong className="text-slate-900">3. Public resources.</strong> Recheck official URLs, contact channels, and eligibility language in priority guides.</li><li className="rounded-2xl border border-amber-100 bg-white p-4 text-sm leading-relaxed text-slate-700"><strong className="text-slate-900">4. Corrections.</strong> Review correction reports and feedback signals, then publish only verified changes.</li></ol>
-    </section>
-  );
-}

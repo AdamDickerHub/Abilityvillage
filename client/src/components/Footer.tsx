@@ -1,11 +1,7 @@
 /* Ability Village Footer — Deep navy background, full hub sitemap, social icons */
 import { Link } from "wouter";
-import { useLocation } from "wouter";
 import { Accessibility, Mail, Phone, Heart, Facebook, Twitter, Instagram, Linkedin, Youtube } from "lucide-react";
 import NewsletterSignup from "./NewsletterSignup";
-import HubFaqSection from "./HubFaqSection";
-import AuthorReviewerCards from "./AuthorReviewerCards";
-import GuideFeedback from "./GuideFeedback";
 
 const hubColumns = [
   {
@@ -99,19 +95,13 @@ const hubColumns = [
       ["About Us", "/about"],
       ["Contact Us", "/contact"],
       ["Fact Sheet / Press", "/about/fact-sheet"],
-      ["Editorial Standards", "/about/editorial-standards"],
     ],
   },
 ];
 
 export default function Footer() {
-  const [location] = useLocation();
   return (
-    <>
-      <HubFaqSection path={location} />
-      <AuthorReviewerCards path={location} />
-      <GuideFeedback path={location} />
-      <footer style={{ backgroundColor: "oklch(0.22 0.06 240)" }} className="text-white">
+    <footer style={{ backgroundColor: "oklch(0.22 0.06 240)" }} className="text-white">
       {/* Crisis banner */}
       <div style={{ backgroundColor: "oklch(0.577 0.245 27.325)" }} className="py-3">
         <div className="container flex flex-col sm:flex-row items-center justify-between gap-2 text-sm">
@@ -230,7 +220,6 @@ export default function Footer() {
           </p>
         </div>
       </div>
-      </footer>
-    </>
+    </footer>
   );
 }

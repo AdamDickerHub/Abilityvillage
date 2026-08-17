@@ -38,7 +38,6 @@ import { Download } from "lucide-react";
 import { Send, X as XIcon } from "lucide-react";
 import { conditions as allConditions, CATEGORY_LABELS } from "@/data/conditions";
 import { getConditionHub } from "@/data/conditionsExtended";
-import BabyLoveGrowthImportPanel from "@/components/BabyLoveGrowthImportPanel";
 
 // ── Condition of the Week email generator ─────────────────────────────────────
 function getISOWeekAdmin(date: Date): number {
@@ -110,7 +109,7 @@ function buildCOTWEmailHtml(): string {
 }
 import SEO from "@/components/SEO";
 import FirstMonthPerformanceReview from "@/components/FirstMonthPerformanceReview";
-import { GuidedStartConversionSummary, QuarterlyFactualReviewChecklist, QuarterlySearchInsightsChecklist } from "@/components/AdminInsightReviewGuides";
+import { GuidedStartConversionSummary, QuarterlySearchInsightsChecklist } from "@/components/AdminInsightReviewGuides";
 
 type AdminTab = "submissions" | "users" | "blog" | "claims" | "newsletter" | "events" | "org-suggestions" | "feature-requests" | "analytics" | "search-analytics" | "resource-proposals" | "community-qa" | "reviews";
 
@@ -605,7 +604,6 @@ export default function AdminDashboard() {
           {/* -- BLOG TAB -- */}
           {activeTab === "blog" && (
             <div>
-              <BabyLoveGrowthImportPanel />
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-4">
                   <span className="text-sm text-gray-500">{posts?.length ?? 0} total posts</span>
@@ -1189,7 +1187,6 @@ export default function AdminDashboard() {
                 <p className="mt-2 text-xs leading-relaxed">CSV exports remain private to administrators and omit user IDs, session IDs, regions, and generated response text.</p>
               </div>
               <QuarterlySearchInsightsChecklist />
-              <QuarterlyFactualReviewChecklist />
 
               <div className="grid grid-cols-2 gap-3 md:grid-cols-4 mb-6">
                 {[
@@ -1348,23 +1345,23 @@ export default function AdminDashboard() {
                 <p className="mt-2 text-sm leading-relaxed text-gray-600">These are internal planning records, not public pages. Reviewing a proposal does not publish content, contact a visitor, change search results, or provide medical, legal, or financial guidance.</p>
               </div>
 
-              <section className="rounded-3xl border border-emerald-200 bg-emerald-50 p-5 shadow-sm" aria-labelledby="postpartum-proposal-title">
+              <section className="rounded-3xl border border-amber-200 bg-amber-50 p-5 shadow-sm" aria-labelledby="postpartum-proposal-title">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                   <div className="max-w-3xl">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-full bg-white px-2.5 py-1 text-xs font-bold text-emerald-800 shadow-sm">Approved and published</span>
-                      <span className="rounded-full border border-emerald-200 bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-900">Public resource</span>
+                      <span className="rounded-full bg-white px-2.5 py-1 text-xs font-bold text-amber-800 shadow-sm">Awaiting administrator decision</span>
+                      <span className="rounded-full border border-amber-200 bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-900">Not public</span>
                     </div>
                     <h3 id="postpartum-proposal-title" className="mt-3 text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Postpartum Support Quick-Start</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-gray-700">The approved printable is now available for postpartum people, partners, and family members. It offers official support routes, crisis direction, and questions for a care conversation without diagnosing a condition, collecting health information, or recommending treatment.</p>
+                    <p className="mt-2 text-sm leading-relaxed text-gray-700">A proposed one-page printable for postpartum people, partners, and family members. It would offer official support routes, crisis direction, and questions for a care conversation without diagnosing a condition, collecting health information, or recommending treatment.</p>
                   </div>
                   <Lightbulb className="h-8 w-8 shrink-0 text-amber-700" aria-hidden="true" />
                 </div>
 
                 <div className="mt-5 grid gap-4 md:grid-cols-2">
                   <div className="rounded-2xl border border-amber-100 bg-white/80 p-4">
-                    <h4 className="font-semibold text-gray-900">Why this was approved</h4>
-                    <p className="mt-2 text-sm leading-relaxed text-gray-700">Aggregated private search trends identified postpartum as a recurring topic in the current small sample. The completed resource remains a directional support tool only; it does not establish demand, a diagnosis, or a visitor’s circumstances.</p>
+                    <h4 className="font-semibold text-gray-900">Why this is proposed</h4>
+                    <p className="mt-2 text-sm leading-relaxed text-gray-700">Aggregated private search trends identified postpartum as a recurring topic in the current small sample. This is a directional content-planning signal only; it does not establish demand, a diagnosis, or a visitor’s circumstances.</p>
                   </div>
                   <div className="rounded-2xl border border-amber-100 bg-white/80 p-4">
                     <h4 className="font-semibold text-gray-900">Required safeguards</h4>
@@ -1386,38 +1383,9 @@ export default function AdminDashboard() {
                 </div>
 
                 <div className="mt-5 rounded-2xl border border-gray-200 bg-white p-4 text-sm leading-relaxed text-gray-700">
-                  <p className="font-semibold text-gray-900">Publication record</p>
-                  <p className="mt-1">Official sources were rechecked immediately before publication. The public quick-start is linked from Women’s Health, Parents, and the Parent Resource Library; it is included in the hub-and-guide sitemap and AI search content map. <Link href="/womens-health/postpartum-support" className="font-semibold text-teal-800 underline">Open the published quick-start</Link>.</p>
+                  <p className="font-semibold text-gray-900">Decision before any public work</p>
+                  <p className="mt-1">Approve, revise, or decline the proposal through the content-planning process. If approved, a separate implementation pass should create the printable, validate the live sources, and add only the cross-links that are approved. No public route, navigation entry, sitemap record, or AI-search result has been created from this proposal.</p>
                 </div>
-              </section>
-
-              <section className="rounded-3xl border border-violet-200 bg-violet-50 p-5 shadow-sm" aria-labelledby="adaptive-recreation-proposal-title">
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                  <div className="max-w-3xl">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-full bg-white px-2.5 py-1 text-xs font-bold text-violet-800 shadow-sm">Awaiting administrator decision</span>
-                      <span className="rounded-full border border-violet-200 bg-violet-100 px-2.5 py-1 text-xs font-semibold text-violet-900">Not public</span>
-                    </div>
-                    <h3 id="adaptive-recreation-proposal-title" className="mt-3 text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Local Adaptive Recreation Finder Proposal</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-gray-700">A proposed planning guide that would help families look for local adaptive recreation programs through public parks and recreation departments, disability organizations, inclusive sports programs, and community providers. It would not rate programs, promise availability, collect child information, or present a directory listing as verified.</p>
-                  </div>
-                  <Lightbulb className="h-8 w-8 shrink-0 text-violet-700" aria-hidden="true" />
-                </div>
-                <div className="mt-5 grid gap-4 md:grid-cols-2">
-                  <div className="rounded-2xl border border-violet-100 bg-white/80 p-4">
-                    <h4 className="font-semibold text-gray-900">Why this is proposed</h4>
-                    <p className="mt-2 text-sm leading-relaxed text-gray-700">Aggregated private search trends included repeated interest in finding local adaptive recreation. The current signal is small and directional; it should guide content review, not represent a claim about any visitor or local program.</p>
-                  </div>
-                  <div className="rounded-2xl border border-violet-100 bg-white/80 p-4">
-                    <h4 className="font-semibold text-gray-900">Required safeguards</h4>
-                    <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-gray-700">
-                      <li>• Verify each official directory, program, and local contact before linking.</li>
-                      <li>• Avoid safety, quality, availability, inclusion, or suitability claims about individual programs.</li>
-                      <li>• Keep it general, account-free, and explicit that families should contact providers directly about access needs.</li>
-                    </ul>
-                  </div>
-                </div>
-                <div className="mt-5 rounded-2xl border border-gray-200 bg-white p-4 text-sm leading-relaxed text-gray-700"><p className="font-semibold text-gray-900">Decision before any public work</p><p className="mt-1">Approve, revise, or decline this internal proposal. No public route, navigation entry, sitemap record, or AI-search result has been created from it.</p></div>
               </section>
 
               <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm" aria-labelledby="recurring-hub-check-title">
