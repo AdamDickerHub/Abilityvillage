@@ -1774,6 +1774,7 @@
 - [x] Reach the New Zealand milestone: 100 private professional candidates from 65 source domains, all pending administrator review
 - [x] Reach the Philippines milestone: 106 private professional candidates from 66 source domains, all pending administrator review
 - [x] Reach the Poland milestone: 108 private professional candidates from 95 source domains, all pending administrator review
+- [x] Reach the Portugal milestone: 103 private professional candidates from 78 source domains, all pending administrator review
 - [x] Prepare administrator coverage priorities and validate the review-first workflow
 
 ## Long-term roadmap: Continent and Country Directory Discovery
