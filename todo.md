@@ -1763,6 +1763,8 @@
 - [x] Reach the South Africa milestone: 102 private professional candidates and 5 private organization candidates, all pending administrator review
 - [x] Complete the initial eight-country African baseline: every priority country has at least 100 private professional candidates and zero candidates outside pending administrator review
 - [x] Reach the United Kingdom milestone: 108 private professional candidates and 5 private organization candidates, all pending administrator review
+- [x] Reach the Germany milestone: 102 private professional candidates and 4 private organization candidates, all pending administrator review
+- [x] Reach the France milestone: 101 private professional candidates from 74 source domains, all pending administrator review
 - [x] Prepare administrator coverage priorities and validate the review-first workflow
 
 ## Long-term roadmap: Continent and Country Directory Discovery
