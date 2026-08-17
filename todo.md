@@ -1794,6 +1794,7 @@
 - [x] Publish 19 source-linked United States support groups with zero country-routing mismatches
 - [x] Validate Germany support-group provenance, dismiss 14 off-target results, and publish 2 source-linked national support networks with zero country-routing mismatches
 - [x] Validate and publish 2 source-linked India family-support networks with zero country-routing mismatches
+- [x] Validate and publish the source-linked Italy AIABA autism-family self-help support group with zero country-routing mismatches
 
 ## Current request: Publish Private Directory Candidates
 - [x] Audit private candidates for required fields, correct country assignment, source provenance, and duplicate public listings

@@ -50,6 +50,12 @@ For later source-page enrichment, Firecrawl’s official Scrape API can return m
 - **Nayi Disha Resource Centre** provides support groups, a family-support helpline, resources, and service discovery for families of children with autism, Down syndrome, and other developmental disabilities: https://nayi-disha.org/.
 - Retain both only as India-routed, source-linked support-network candidates until the duplicate, country, and publication checks are complete. Do not rely on third-party directory or social-media results as publication sources.
 
+## Italy support-network validation
+
+- **AIABA ETS (Italian Association for Assistance to Autistic Children)** is a parent-founded Italian non-profit that operates autism services and states that it holds monthly self-help support groups for people living with someone with autism: https://www.aiaba.it/english-version/.
+- **Italian Disability Forum** is an Italian not-for-profit DPO composed exclusively of national organizations of disabled people and their families, with a disability-rights and representative-network role: https://www.edf-feph.org/our-members/italian-disability-forum/.
+- Route each source to Italy only, retain its official source URL, and require duplicate and provenance validation before publication.
+
 ## References
 
 [1]: https://docs.firecrawl.dev/api-reference/endpoint/search "Firecrawl Search API Reference"
