@@ -1784,3 +1784,9 @@
 - [ ] Create continent landing pages with complete country lists and direct country-level discovery paths
 - [ ] Add country filters for professionals, organizations, and support groups across the directory
 - [ ] Develop country-specific resource and support-group discovery coverage before prioritizing any public rollout
+
+## Current request: Publish Private Directory Candidates
+- [x] Audit private candidates for required fields, correct country assignment, source provenance, and duplicate public listings
+- [x] Normalize eligible candidate country routing and prepare them as public directory listings
+- [x] Publish eligible professional and organization candidates with no cross-country leakage
+- [x] Verify representative country-filtered directory results and report any records held for correction
