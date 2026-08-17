@@ -1809,6 +1809,11 @@
 - [x] Add a public llms.txt with core Ability Village page descriptions and responsible-use guidance
 - [x] Verify llms.txt is publicly reachable and accurately reflects the current site
 
+## Current request: Live llms.txt Verification
+- [x] Verify llms.txt on the canonical live Ability Village domain and identify any delivery issue
+- [x] Correct llms.txt route content using only confirmed public pages and source-based wording
+- [x] Re-verify the live canonical endpoint after publishing
+
 ## Current request: Country-First Map Routing
 - [x] Audit map and country-link parameters that currently broaden country clicks to a continent filter
 - [x] Make every country click across all global regions open country-only directory results first
