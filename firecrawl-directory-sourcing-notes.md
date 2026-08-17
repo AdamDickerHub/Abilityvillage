@@ -30,6 +30,12 @@ For later source-page enrichment, Firecrawl’s official Scrape API can return m
 - The Swedish Disability Rights Federation represents the Swedish disability movement: https://www.edf-feph.org/our-members/swedish-disability-rights-federation/
 - Use these professional-body and representative-organization leads only as candidate-source starting points; preserve source URLs and route every result to private administrator review.
 
+## Romania final-gap leads
+
+- EASPD Romania social care fact sheet notes licensed social-service providers and disability-focused services: https://easpd.eu/fileadmin/user_upload/Publications/easpd-romania_fact_sheet.pdf
+- Global Directory records an independent-living provider with regional Romanian teams: https://rehab-lab.org/organizations/motivation-romania
+- Preserve the official source URL for every candidate and keep all results in pending administrator review.
+
 ## References
 
 [1]: https://docs.firecrawl.dev/api-reference/endpoint/search "Firecrawl Search API Reference"
