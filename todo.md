@@ -1727,10 +1727,10 @@
 - [ ] Verify the live article and provide its direct domain link
 
 ## Current request: Location-Aware Condition and Service Discovery
-- [ ] Inspect current condition, country, state or province, city, and service query handling across directory links and search controls
-- [ ] Preserve the selected condition and service context while filtering directory results by country, state or province, and city
-- [ ] Add or correct cross-links for representative Canada anxiety or depression, Florida foster-care, and New York autism discovery journeys
-- [ ] Add regression coverage and verify responsive directory results for the combined filters
+- [x] Inspect current condition, country, state or province, city, and service query handling across directory links and search controls
+- [x] Preserve the selected condition and service context while filtering directory results by country, state or province, and city
+- [x] Add or correct cross-links for representative Canada anxiety or depression, Florida foster-care, and New York autism discovery journeys
+- [x] Add regression coverage and verify responsive directory results for the combined filters
 
 ## Current request: Account-Gated Downloads and Download Tracking
 - [ ] Inventory file and report download paths and confirm an appropriate protected-delivery pattern

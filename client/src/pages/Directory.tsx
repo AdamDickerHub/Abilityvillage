@@ -471,12 +471,15 @@ export default function DirectoryPage() {
   const urlQuery = params.get("q") ?? "";
   const urlCondition = params.get("condition") ?? "";
   const urlSpecialty = params.get("specialty") ?? "";
+  const urlService = params.get("service") ?? urlSpecialty;
   const urlType = params.get("type") ?? "";
   const urlLocation = params.get("location") ?? "";
+  const urlCountry = params.get("country") ?? "";
+  const urlCity = params.get("city") ?? "";
   const nearbyRequested = params.get("nearby") === "1";
   // A selected condition is its own durable filter, not merely a search term.
   // This lets visitors refine a search without losing the condition context.
-  const urlDiscoveryQuery = urlQuery || urlSpecialty || urlLocation;
+  const urlDiscoveryQuery = urlQuery || urlLocation;
   // state= (US) or province= (CA) from map click; resolve abbreviations to full names
   const urlStateRaw = params.get("state") ?? params.get("province") ?? "";
 
@@ -495,8 +498,10 @@ export default function DirectoryPage() {
   const [conditionFilter, setConditionFilter] = useState(urlCondition);
   const [savedLocationSelection] = useState<SavedLocationSelection | null>(readSavedLocationSelection);
   // GeoFilter cascading state
-  const [geoCountry, setGeoCountry] = useState<string>("");
+  const [geoCountry, setGeoCountry] = useState<string>(urlCountry);
   const [geoState, setGeoState] = useState<string>(resolvedInitialState);
+  const [cityFilter, setCityFilter] = useState<string>(urlCity);
+  const [serviceFilter, setServiceFilter] = useState<string>(urlService);
 
   // Debounced search query
   const { trackEvent } = useAnalytics();
@@ -524,11 +529,14 @@ export default function DirectoryPage() {
   useEffect(() => {
     if (urlRegion && VALID_REGIONS.includes(urlRegion)) {
       setActiveRegion(urlRegion);
-      setGeoCountry("");
+      setGeoCountry(urlCountry);
       // Resolve and apply state/province from URL if present, otherwise clear
       const resolved = urlStateRaw ? resolveStateName(urlStateRaw, urlRegion) : "";
       setGeoState(resolved);
     }
+    if (urlCountry) setGeoCountry(urlCountry);
+    setCityFilter(urlCity);
+    setServiceFilter(urlService);
     if (urlDiscoveryQuery) {
       setSearchInput(urlDiscoveryQuery);
       setSearchQuery(urlDiscoveryQuery);
@@ -546,7 +554,7 @@ export default function DirectoryPage() {
       setActiveListingType("all");
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [urlRegion, urlDiscoveryQuery, urlStateRaw, urlType, urlCondition]);
+  }, [urlRegion, urlCountry, urlCity, urlService, urlDiscoveryQuery, urlStateRaw, urlType, urlCondition]);
 
   // Nearby condition searches reuse the visitor's selected country or region.
   // No device location is requested unless the visitor deliberately chooses it on the map.
@@ -593,7 +601,7 @@ export default function DirectoryPage() {
     const base = listings.filter(l => {
       const matchRegion = activeRegion === "all" || l.region === activeRegion;
       // Country filter: match against l.country (for multi-country regions) or l.state (for USA/Canada/UK)
-      const matchCountry = !geoCountry || l.country === geoCountry;
+      const matchCountry = !geoCountry || l.country.toLowerCase() === geoCountry.toLowerCase();
       // State filter: match against l.state (handles both abbreviations like "NY" and full names like "New York")
       const matchState = !geoState || (() => {
         if (!l.state) return false;
@@ -608,6 +616,10 @@ export default function DirectoryPage() {
         return false;
       })();
       const matchCategory = activeCategory === "all" || l.category === activeCategory;
+      const matchListingType = activeListingType === "all" || l.type === activeListingType;
+      const matchCity = !cityFilter || l.city.toLowerCase() === cityFilter.trim().toLowerCase();
+      const serviceText = [l.category, l.description, ...(l.services ?? []), ...(l.conditions ?? [])].join(" ").toLowerCase();
+      const matchService = !serviceFilter || serviceText.includes(serviceFilter.trim().toLowerCase());
       const q = searchQuery.toLowerCase();
       const conditionText = [l.name, l.description, ...(l.conditions ?? []), ...(l.services ?? [])].join(" ").toLowerCase();
       const matchSearch = !q ||
@@ -620,7 +632,7 @@ export default function DirectoryPage() {
         (l.state ?? "").toLowerCase().includes(q);
       const matchCondition = conditionSearchTerms.length === 0 ||
         conditionSearchTerms.some(term => conditionText.includes(term.toLowerCase()));
-      return matchRegion && matchCountry && matchState && matchCategory && matchSearch && matchCondition;
+      return matchRegion && matchCountry && matchState && matchCity && matchCategory && matchListingType && matchService && matchSearch && matchCondition;
     });
 
     // If user location is known, sort by distance and optionally filter by radius
@@ -640,7 +652,7 @@ export default function DirectoryPage() {
       }
     }
     return base;
-  }, [activeRegion, geoCountry, geoState, searchQuery, conditionSearchTerms, activeCategory, userLocation, radiusKm]);
+  }, [activeRegion, geoCountry, geoState, cityFilter, serviceFilter, searchQuery, conditionSearchTerms, activeCategory, activeListingType, userLocation, radiusKm]);
 
   // Pre-compute a distanceKm map for all filtered listings when userLocation is set
   const distanceMap = useMemo<Record<string, number>>(() => {
@@ -663,7 +675,7 @@ export default function DirectoryPage() {
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   // Reset pagination when filters change
-  const prevFilterKey = useMemo(() => `${activeRegion}-${geoCountry}-${geoState}-${activeCategory}-${activeListingType}-${conditionFilter}-${searchQuery}`, [activeRegion, geoCountry, geoState, activeCategory, activeListingType, conditionFilter, searchQuery]);
+  const prevFilterKey = useMemo(() => `${activeRegion}-${geoCountry}-${geoState}-${cityFilter}-${serviceFilter}-${activeCategory}-${activeListingType}-${conditionFilter}-${searchQuery}`, [activeRegion, geoCountry, geoState, cityFilter, serviceFilter, activeCategory, activeListingType, conditionFilter, searchQuery]);
   const [lastFilterKey, setLastFilterKey] = useState(prevFilterKey);
   if (prevFilterKey !== lastFilterKey) {
     setLastFilterKey(prevFilterKey);
@@ -676,7 +688,7 @@ export default function DirectoryPage() {
   const [selectedDbListing, setSelectedDbListing] = useState<any | null>(null);
   const DB_PAGE_SIZE = 20;
   // Reset DB page when filters change
-  const dbFilterKey = useMemo(() => `${activeRegion}-${geoCountry}-${geoState}-${activeCategory}-${activeListingType}-${conditionFilter}-${searchQuery}`, [activeRegion, geoCountry, geoState, activeCategory, activeListingType, conditionFilter, searchQuery]);
+  const dbFilterKey = useMemo(() => `${activeRegion}-${geoCountry}-${geoState}-${cityFilter}-${serviceFilter}-${activeCategory}-${activeListingType}-${conditionFilter}-${searchQuery}`, [activeRegion, geoCountry, geoState, cityFilter, serviceFilter, activeCategory, activeListingType, conditionFilter, searchQuery]);
   const [lastDbFilterKey, setLastDbFilterKey] = useState(dbFilterKey);
   if (dbFilterKey !== lastDbFilterKey) {
     setLastDbFilterKey(dbFilterKey);
@@ -697,7 +709,10 @@ export default function DirectoryPage() {
     condition: conditionFilter || undefined,
     conditionTerms: conditionSearchTerms,
     region: activeRegion !== "all" ? activeRegion : undefined,
+    country: geoCountry || undefined,
     state: dbStateCode,
+    city: cityFilter || undefined,
+    service: serviceFilter || undefined,
     category: activeCategory !== "all" ? activeCategory : undefined,
     type: activeListingType,
     sortBy: dbSortBy,
@@ -729,6 +744,12 @@ export default function DirectoryPage() {
   if (geoState) {
     activeFilters.push({ label: `📌 ${geoState}`, onRemove: () => setGeoState("") });
   }
+  if (cityFilter) {
+    activeFilters.push({ label: `City: ${cityFilter}`, onRemove: () => setCityFilter("") });
+  }
+  if (serviceFilter) {
+    activeFilters.push({ label: `Service: ${serviceFilter}`, onRemove: () => setServiceFilter("") });
+  }
   if (activeCategory !== "all") {
     activeFilters.push({ label: `🏷 ${activeCategory}`, onRemove: () => setActiveCategory("all") });
   }
@@ -756,6 +777,8 @@ export default function DirectoryPage() {
     setActiveRegion("all");
     setGeoCountry("");
     setGeoState("");
+    setCityFilter("");
+    setServiceFilter("");
     setActiveCategory("all");
     setConditionFilter("");
     setActiveListingType("all");
@@ -959,6 +982,17 @@ export default function DirectoryPage() {
               {conditionFilter && activeListingType === "Professional" && (
                 <p className="mt-2 text-xs text-teal-700">Showing professional matches for {conditionFilter}. You can broaden this to all results at any time.</p>
               )}
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-2">
+              <label className="block">
+                <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">City</span>
+                <input value={cityFilter} onChange={(event) => setCityFilter(event.target.value)} placeholder="e.g., Toronto or Miami" className="mt-2 w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+              </label>
+              <label className="block">
+                <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Service or specialty</span>
+                <input value={serviceFilter} onChange={(event) => setServiceFilter(event.target.value)} placeholder="e.g., foster care, ABA, speech" className="mt-2 w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+              </label>
             </div>
 
             {/* Distance radius filter — only shown when user location is known */}

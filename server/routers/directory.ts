@@ -48,7 +48,10 @@ export const directoryRouter = router({
       condition: z.string().max(200).optional(),
       conditionTerms: z.array(z.string().max(200)).max(12).optional(),
       region: z.string().max(64).optional(),
+      country: z.string().max(128).optional(),
       state: z.string().max(8).optional(),
+      city: z.string().max(128).optional(),
+      service: z.string().max(128).optional(),
       category: z.string().max(128).optional(),
       type: z.enum(["Organization", "Professional", "all"]).default("all"),
       sortBy: z.enum(["relevance", "name_asc", "name_desc", "newest"]).default("relevance"),
@@ -59,7 +62,7 @@ export const directoryRouter = router({
       const db = await getDb();
       if (!db) return { results: [], total: 0 };
 
-      const { query, condition, conditionTerms, region, state, category, type, sortBy, limit, offset } = input;
+      const { query, condition, conditionTerms, region, country, state, city, service, category, type, sortBy, limit, offset } = input;
       const q = query?.trim() ? `%${query.trim()}%` : null;
       const normalizedConditionTerms = Array.from(new Set(
         [condition, ...(conditionTerms ?? [])]
@@ -72,11 +75,17 @@ export const directoryRouter = router({
       const hasQuery = !!q;
       const hasCondition = normalizedConditionTerms.length > 0;
       const hasRegion = !!(region && region !== "all");
+      const normalizedCountry = country?.trim();
+      const hasCountry = !!normalizedCountry;
       const normalizedState = state?.trim().toUpperCase();
       const locationHierarchy = region === "canada" ? CANADA : USA;
       const stateNameByCode = Object.fromEntries(locationHierarchy.level2.map(({ value, label }) => [value.toUpperCase(), label]));
       const expandedStateName = normalizedState ? stateNameByCode[normalizedState] : undefined;
       const hasState = !!normalizedState;
+      const normalizedCity = city?.trim();
+      const hasCity = !!normalizedCity;
+      const normalizedService = service?.trim();
+      const hasService = !!normalizedService;
       const hasCategory = !!(category?.trim() && category !== "all");
       const hasType = type !== "all";
 
@@ -95,10 +104,20 @@ export const directoryRouter = router({
       if (hasRegion) {
         whereParts.push(sql`region = ${region}`);
       }
+      if (hasCountry) {
+        whereParts.push(sql`LOWER(country) = LOWER(${normalizedCountry!})`);
+      }
       if (hasState) {
         whereParts.push(expandedStateName
           ? sql`(state = ${normalizedState!} OR state = ${expandedStateName})`
           : sql`state = ${normalizedState!}`);
+      }
+      if (hasCity) {
+        whereParts.push(sql`LOWER(city) = LOWER(${normalizedCity!})`);
+      }
+      if (hasService) {
+        const serviceTerm = `%${normalizedService}%`;
+        whereParts.push(sql`(services LIKE ${serviceTerm} OR specialties LIKE ${serviceTerm} OR category LIKE ${serviceTerm} OR description LIKE ${serviceTerm})`);
       }
       if (hasCategory) {
         whereParts.push(sql`category LIKE ${`%${category}%`}`);
