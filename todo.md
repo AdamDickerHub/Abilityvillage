@@ -1830,6 +1830,7 @@
 - [x] Review the attached puberty guide and identify safe, parent-centered additions for the relevant hubs
 - [x] Create a plain-language puberty, body-changes, hygiene, and communication support guide with clinician and consent safeguards
 - [x] Cross-link the completed resource from relevant family, caregiver, education, self-advocacy, and health hubs
+- [x] Add a direct, prominent Puberty & Body-Changes Support resource link to the Parents hub
 
 ## Current request: Large Image Optimization
 - [ ] Replace the homepage hero with the supplied optimized WebP asset
