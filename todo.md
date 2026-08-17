@@ -1719,12 +1719,12 @@
 
 ## Current request: Soro Blog Widget
 - [x] Add the user-provided Soro blog widget to the public blog page with a safe client-side script lifecycle
-- [ ] Validate the Soro widget’s public-page rendering and publish the integration
+- [x] Validate the Soro widget’s public-page rendering and publish the integration
 
 ## Current request: First Soro Article Publication
-- [ ] Retrieve the first available Soro article and confirm its publishable content and metadata
-- [ ] Publish the first Soro article to Ability Village with provider provenance retained
-- [ ] Verify the live article and provide its direct domain link
+- [x] Retrieve the first available Soro article and confirm its publishable content and metadata
+- [x] Publish the first Soro article to Ability Village with provider provenance retained
+- [x] Verify the live article and provide its direct domain link
 
 ## Current request: Location-Aware Condition and Service Discovery
 - [x] Inspect current condition, country, state or province, city, and service query handling across directory links and search controls
