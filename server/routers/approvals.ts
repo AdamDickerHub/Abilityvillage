@@ -89,6 +89,29 @@ export const approvalsRouter = router({
     return { orgSuggestions: count(org), practiceSubmissions: count(practice), canadianCandidates: count(canada), globalCandidates: count(global), communityQuestions: count(questions), communityAnswers: count(answers), reviews: count(reviews), events: count(events), drafts: count(drafts) };
   }),
 
+  globalCoverage: adminProcedure.query(async () => {
+    const db = await getDb();
+    if (!db) return [];
+    const [rows] = await db.execute(sql`
+      SELECT country, region,
+             SUM(candidate_type = 'professional') AS professionals,
+             SUM(candidate_type = 'organization') AS organizations,
+             COUNT(*) AS total
+      FROM global_discovery_candidates
+      WHERE status = 'pending_review'
+      GROUP BY country, region
+      ORDER BY professionals ASC, organizations ASC, country ASC
+      LIMIT 80
+    `) as unknown as [Record<string, unknown>[], unknown];
+    return rows.map((row) => ({
+      country: String(row.country ?? "Unspecified"),
+      region: String(row.region ?? "global"),
+      professionals: Number(row.professionals ?? 0),
+      organizations: Number(row.organizations ?? 0),
+      total: Number(row.total ?? 0),
+    }));
+  }),
+
   listSources: adminProcedure.input(z.object({ sourceKind: sourceKindSchema })).query(async ({ input }) => {
     const db = await getDb();
     if (!db) return [];

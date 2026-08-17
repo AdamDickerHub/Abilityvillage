@@ -1748,9 +1748,9 @@
 - [x] Verify desktop and mobile routes, visibility, and accessibility for every homepage hub entry
 
 ## Current request: Review-First Directory Expansion
-- [ ] Identify the lowest-coverage provinces, states, and countries in the professional directory
-- [ ] Inspect Firecrawl capabilities and define official-source collection rules before any external data collection
-- [ ] Define or improve a private candidate-ingestion and verification workflow with no automatic public publication
+- [x] Identify the lowest-coverage provinces, states, and countries in the professional directory
+- [x] Inspect Firecrawl capabilities and define official-source collection rules before any external data collection
+- [x] Define or improve a private candidate-ingestion and verification workflow with no automatic public publication
 - [ ] Run a controlled worldwide candidate-sourcing batch for professionals and organizations in underrepresented regions
 - [ ] Target 100 private professional candidates per African country, beginning with Uganda, while collecting all credible organization candidates
 - [x] Reach the initial Uganda milestone: 101 private professional candidates and 28 private organization candidates, all pending administrator review
@@ -1762,7 +1762,7 @@
 - [x] Reach the Nigeria milestone: 104 private professional candidates and 4 private organization candidates, all pending administrator review
 - [x] Reach the South Africa milestone: 102 private professional candidates and 5 private organization candidates, all pending administrator review
 - [x] Complete the initial eight-country African baseline: every priority country has at least 100 private professional candidates and zero candidates outside pending administrator review
-- [ ] Prepare administrator coverage priorities and validate the review-first workflow
+- [x] Prepare administrator coverage priorities and validate the review-first workflow
 
 ## Long-term roadmap: Continent and Country Directory Discovery
 - [ ] Create continent landing pages with complete country lists and direct country-level discovery paths
