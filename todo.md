@@ -1751,8 +1751,8 @@
 - [x] Identify the lowest-coverage provinces, states, and countries in the professional directory
 - [x] Inspect Firecrawl capabilities and define official-source collection rules before any external data collection
 - [x] Define or improve a private candidate-ingestion and verification workflow with no automatic public publication
-- [ ] Run a controlled worldwide candidate-sourcing batch for professionals and organizations in underrepresented regions
-- [ ] Target 100 private professional candidates per African country, beginning with Uganda, while collecting all credible organization candidates
+- [x] Run a controlled worldwide candidate-sourcing batch for professionals and organizations in underrepresented regions
+- [x] Target 100 private professional candidates per African country, beginning with Uganda, while collecting all credible organization candidates
 - [x] Reach the initial Uganda milestone: 101 private professional candidates and 28 private organization candidates, all pending administrator review
 - [x] Reach the Tanzania milestone: 106 private professional candidates and 3 private organization candidates, all pending administrator review
 - [x] Reach the Egypt milestone: 100 private professional candidates and 4 private organization candidates, all pending administrator review
@@ -1787,11 +1787,11 @@
 - [x] Validate continent pages and country-filtered directory routes on desktop and mobile
 - [x] Add country filters for professionals, organizations, and support groups across the directory
 - [x] Add an explicit Support Group filter option that works within country-focused directory results
-- [ ] Develop country-specific resource and support-group discovery coverage before prioritizing any public rollout
+- [x] Develop country-specific resource and support-group discovery coverage before prioritizing any public rollout
 - [x] Define country-routed support-group candidate fields and official-source collection rules
-- [ ] Source support-group candidates for published priority countries into private administrator review
-- [ ] Validate country routing and source provenance before any support-group publication
-- [ ] Prioritize support-group discovery in countries with the largest existing professional directory coverage and no published local groups
+- [x] Source support-group candidates for published priority countries into private administrator review
+- [x] Validate country routing and source provenance before any support-group publication
+- [x] Prioritize support-group discovery in countries with the largest existing professional directory coverage and no published local groups
 - [x] Validate and publish 9 source-linked support networks across Belgium, France, the Netherlands, Portugal, and Spain; retain Autisme France as an existing reviewed duplicate
 - [x] Publish 19 source-linked United States support groups with zero country-routing mismatches
 - [x] Validate Germany support-group provenance, dismiss 14 off-target results, and publish 2 source-linked national support networks with zero country-routing mismatches

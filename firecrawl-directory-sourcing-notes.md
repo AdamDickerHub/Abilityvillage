@@ -99,6 +99,33 @@ For later source-page enrichment, Firecrawl’s official Scrape API can return m
 - **Portugal — FENACERCI:** https://www.fenacerci.pt/ documents a federation-wide network that includes 83 participating organizations, with inclusive-community initiatives and family participation. Qualified as a national intellectual-disability support-network lead.
 - **Portugal — Federação Portuguesa de Autismo (FPDA):** https://www.fpda.pt/ identifies itself as a national autism federation with 13 member associations covering mainland Portugal, the Azores, and Madeira, and describes online sessions and free community resources. Qualified as a national autism-family support network.
 
+## 2026-08-17: First-party African support-network validation
+
+- **Uganda — NUDIPU:** The National Union of Disabled Persons of Uganda describes a nationwide disability-rights mission, 114 district unions, 17 member organizations of persons with disabilities, and beneficiaries across Uganda: https://nudipu.org/.
+- **Uganda — Autism Awareness Uganda:** Its official site identifies a support network for autistic people and carers, including caregiver training, counseling, information and referrals, and community outreach: https://autismawarenessuganda.com/.
+- **Egypt — Egyptian Autistic Society:** Its official site lists family guidance, counseling and support groups, and four specialized centers across Egypt: https://www.autismegypt.org/.
+- **South Africa — Autism South Africa:** Its official site describes ongoing information, guidance, training, and advocacy for autistic children, adults, caregivers, and families nationally: https://www.aut2know.co.za/.
+
+All sources remain subject to the existing review-first, country-routing, and duplicate checks before public publication.
+
+### Publication verification
+
+- After review and duplicate validation, **Autism Awareness Uganda** was published as a Uganda-routed `Support Group`. The public country-focused filter confirmed it at: https://abilityvillage.com/directory?country=Uganda&type=Support%20Group. The page retained the Uganda-only context and showed the source-linked organization among support-group results.
+
+## 2026-08-17: Remaining high-coverage country-gap validation
+
+- **New Zealand — Autism New Zealand:** Its official site says it supports, informs, and educates autistic people and the wider autism community, including people in their support networks: https://autismnz.org.nz/.
+- **United Kingdom — National Autistic Society:** Its official site includes diagnosis guidance, broad advice topics, members’ community access, and an online community for autistic people and families: https://www.autism.org.uk/.
+- **Nigeria — JONAPWD:** Its official site identifies it as a national umbrella organization representing people with disabilities and linking organizations of persons with disabilities across Nigeria: https://www.jonapwd.org/.
+- **Sweden — Autism Sverige:** Its official member information describes strengthening rights, spreading understanding, and providing everyday support for autistic people: https://www.autism.se/.
+- **Ireland — AsIAm:** Its official site identifies it as Ireland’s Autism Charity, with child-and-family programs, adult support and wellbeing spaces, community representation, and an autism information line: https://asiam.ie/.
+- **Morocco — SOS Autisme:** Its official site describes services across the autism spectrum and ages, a family-and-caregiver welcome program, workshops, and a member/family community: https://www.sos-autisme.ma/.
+- **Romania — Autism Romania:** Its official site identifies it as a parent organization defending autistic people’s rights and interests and improving life for autistic children, youth, adults, and their families: https://autismromania.ro/.
+
+The Ghana Federation page did not provide enough first-party support-network evidence in the accessed content, so no Ghana candidate is created from that source in this cohort.
+
+- **Ghana — Autism Awareness Care and Training (AACT):** Its official site states that it supports individuals and families affected by autism, delivers individualized education and care training, and promotes inclusion: https://aactgh.org/. This first-party source is suitable for the Ghana support-group review workflow.
+
 ## References
 
 [1]: https://docs.firecrawl.dev/api-reference/endpoint/search "Firecrawl Search API Reference"
