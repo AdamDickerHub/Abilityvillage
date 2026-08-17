@@ -100,7 +100,7 @@ export default function ParentsPage() {
     <PageLayout section="community"
       title="Parents & Families"
       subtitle="Guides, community, and expert resources for parents raising children with disabilities or special needs — from early intervention through adulthood."
-      heroImage="/manus-storage/section-parents_c076b6d3-optimized_7748d2d3.webp"
+      heroImage="/manus-storage/section-parents_c076b6d3.jpg"
       heroColor="oklch(0.72 0.15 55)"
       badge="Early Intervention · IEP · Benefits · Community"
       breadcrumb={[{ label: "Parents & Families", href: "/parents" }]}
@@ -108,18 +108,6 @@ export default function ParentsPage() {
         <div className="py-16">
           <div className="container space-y-20">
             <GuidedStartCta audience="parents" message="Use a guided starting path for a new diagnosis, school supports, benefits, caregiving, future planning, or finding support near you." />
-            <section className="rounded-3xl border border-teal-200 bg-teal-50 p-7 md:p-8">
-              <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
-                <div>
-                  <p className="text-sm font-semibold uppercase tracking-widest text-teal-800">Body changes, privacy, and communication</p>
-                  <h2 className="mt-2 text-3xl font-bold" style={{ fontFamily: "'Playfair Display', serif", color: navy }}>Puberty support for young people with disabilities</h2>
-                  <p className="mt-2 max-w-2xl text-gray-700">Find practical, dignity-first guidance for hygiene, sensory needs, continence care, communication, privacy, clinician conversations, and urgent health concerns. This is educational support—not a treatment plan.</p>
-                </div>
-                <Link href="/guides/puberty-support" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-teal-700 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-teal-800">
-                  Open Puberty Support Guide <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
-            </section>
             <AppealReadinessCta />
             <HubProductCollection title="Books and practical resources" description="Explore general education, organization, and sensory-support resources alongside the free guides and planning tools in this hub." queries={[{ label: "IEP and school planning", query: "special education IEP planning workbooks parents", note: "General workbooks and organizers for preparing school conversations." }, { label: "Sensory and calming items", query: "sensory regulation calming aids special needs children", note: "Practical items to explore with your child’s needs and preferences in mind." }, { label: "Parent resilience books", query: "caregiver support resilience self care books parents", note: "General reading for parent and caregiver wellbeing." }]} />
             <section>

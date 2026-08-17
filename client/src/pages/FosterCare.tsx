@@ -79,7 +79,7 @@ export default function FosterCarePage() {
     <PageLayout section="community"
       title="Foster Care & Disabilities"
       subtitle="Resources for foster children with disabilities, foster parents, and agencies navigating special needs placements — USA, Canada, and UK."
-      heroImage="/manus-storage/section-foster-care_3706788a-optimized_7c410f82.webp"
+      heroImage="/manus-storage/section-foster-care_3706788a.jpg"
       heroColor="oklch(0.65 0.15 10)"
       badge="Foster Parents · IEP · Adoption · Advocacy"
       breadcrumb={[{ label: "Foster Care", href: "/foster-care" }]}

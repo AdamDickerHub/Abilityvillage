@@ -1,1 +1,0 @@
-ALTER TABLE `global_discovery_candidates` ADD `candidate_subtype` varchar(64);

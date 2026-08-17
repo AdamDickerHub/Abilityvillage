@@ -15,7 +15,6 @@ import {
 import SEO from "@/components/SEO";
 import FormSuccessNotice from "@/components/forms/FormSuccessNotice";
 import HoneypotField from "@/components/forms/HoneypotField";
-import { buildEventMetaDescription, buildEventMetaTitle, getPublicEventDescription } from "@/lib/eventSeo";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 type EventRow = {
@@ -240,26 +239,9 @@ export default function EventDetail() {
   const tags = parseTags(event.tags);
   const conditions = parseTags(event.conditions);
   const primaryLink = event.registrationUrl || event.website;
-  const publicDescription = getPublicEventDescription(event.description);
-  const eventSummary = buildEventMetaDescription({
-    title: event.title,
-    description: event.description,
-    typeLabel: cfg.label,
-    isVirtual: event.isVirtual,
-    dateDisplay: event.dateDisplay,
-    organizer: event.organizer,
-  });
-  const eventMetaTitle = buildEventMetaTitle(event.title, cfg.label);
 
   return (
     <div className="min-h-screen flex flex-col bg-gray-50">
-      <SEO
-        title={eventMetaTitle}
-        description={eventSummary}
-        url={`/events/${event.id}`}
-        type="article"
-        breadcrumbs={[{ name: "Events", url: "/events" }, { name: event.title, url: `/events/${event.id}` }]}
-      />
       <Header />
 
       <main className="flex-1 pt-[88px]">
@@ -428,13 +410,13 @@ export default function EventDetail() {
               </div>
 
               {/* Description */}
-              {publicDescription && (
+              {event.description && (
                 <div className="bg-white rounded-2xl border border-gray-200 p-8 shadow-sm">
                   <h2 className="text-xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
                     About This Event
                   </h2>
                   <div className="prose prose-sm max-w-none text-gray-700 leading-relaxed whitespace-pre-wrap">
-                    {publicDescription}
+                    {event.description}
                   </div>
                 </div>
               )}

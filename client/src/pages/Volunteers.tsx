@@ -47,7 +47,7 @@ export default function VolunteersPage() {
 <PageLayout section="community"
       title="Volunteer with Disability Organizations"
       subtitle="Make a meaningful difference. Find volunteer opportunities with disability organizations in your community — sports coaching, buddy programs, respite care, and more."
-      heroImage="/manus-storage/section-volunteers_521c466e-optimized_0fc70641.webp"
+      heroImage="/manus-storage/section-volunteers_521c466e.jpg"
       heroColor="oklch(0.55 0.15 140)"
       badge="Sports · Buddy Programs · Respite · Pro Bono"
       breadcrumb={[{ label: "Volunteers", href: "/volunteers" }]}

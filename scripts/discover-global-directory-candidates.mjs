@@ -6,10 +6,8 @@ const MAX_QUERIES = Number(process.env.MAX_QUERIES ?? 6);
 const DELAY_MS = Number(process.env.FIRECRAWL_DELAY_MS ?? 15_000);
 const PROFESSIONAL_TARGET = Number(process.env.PROFESSIONAL_TARGET ?? 100);
 const ONLY_COUNTRY = process.env.ONLY_COUNTRY?.trim().toLowerCase();
-const DISCOVERY_MODE = process.env.DISCOVERY_MODE?.trim().toLowerCase();
 
 const TARGETS = [
-  ["usa", "United States"],
   ["africa", "South Africa"], ["africa", "Kenya"], ["africa", "Nigeria"], ["africa", "Ghana"], ["africa", "Uganda"], ["africa", "Tanzania"], ["africa", "Egypt"], ["africa", "Morocco"],
   ["europe", "United Kingdom"], ["europe", "Ireland"], ["europe", "Germany"], ["europe", "France"], ["europe", "Spain"], ["europe", "Italy"], ["europe", "Netherlands"], ["europe", "Sweden"], ["europe", "Poland"], ["europe", "Romania"], ["europe", "Portugal"], ["europe", "Belgium"],
   ["asia-pacific", "India"], ["asia-pacific", "Philippines"], ["asia-pacific", "Australia"], ["asia-pacific", "New Zealand"],
@@ -24,9 +22,6 @@ const professionalTopics = [
 ];
 const organizationTopics = [
   "disability support organization services directory", "autism support organization", "inclusive education organization", "disability rights organization", "parent disability support group",
-];
-const supportGroupTopics = [
-  "disability peer support group official", "autism parent support group official", "caregiver disability support group official", "disability family support network official",
 ];
 const countrySpecificProfessionalTopics = {
   Italy: [
@@ -85,16 +80,15 @@ const errors = [];
 
 for (const [region, country] of TARGETS) {
   if (ONLY_COUNTRY && country.toLowerCase() !== ONLY_COUNTRY) continue;
-  for (const [candidateType, candidateSubtype, topics] of [["professional", null, professionalTopics], ["organization", null, organizationTopics], ["organization", "support_group", supportGroupTopics]]) {
-    if (DISCOVERY_MODE === "support-groups" && candidateSubtype !== "support_group") continue;
+  for (const [candidateType, topics] of [["professional", professionalTopics], ["organization", organizationTopics]]) {
     const countryTopics = candidateType === "professional"
       ? [...topics, ...(countrySpecificProfessionalTopics[country] ?? [])]
       : topics;
     for (const topic of countryTopics) {
     if (searches >= MAX_QUERIES) break;
     const [priorRows] = await db.execute(
-      "SELECT COUNT(*) AS total FROM global_discovery_candidates WHERE country = ? AND candidate_type = ? AND (candidate_subtype <=> ?)",
-      [country, candidateType, candidateSubtype],
+      "SELECT COUNT(*) AS total FROM global_discovery_candidates WHERE country = ? AND candidate_type = ?",
+      [country, candidateType],
     );
     if (candidateType === "professional" && Number(priorRows[0]?.total ?? 0) >= PROFESSIONAL_TARGET) break;
     const query = `${country} ${topic} official directory`;
@@ -112,10 +106,10 @@ for (const [region, country] of TARGETS) {
         if (existing.length) { duplicates += 1; continue; }
         await db.execute(
           `INSERT INTO global_discovery_candidates
-            (region, country, candidate_type, candidate_subtype, candidate_name, candidate_url, source_title, source_url, source_domain, search_query, summary, status)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending_review')`,
+            (region, country, candidate_type, candidate_name, candidate_url, source_title, source_url, source_domain, search_query, summary, status)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending_review')`,
           [
-            region, country, candidateType, candidateSubtype, String(result.title).slice(0, 256), String(result.url).slice(0, 512),
+            region, country, candidateType, String(result.title).slice(0, 256), String(result.url).slice(0, 512),
             `Firecrawl research: ${country}`, String(result.url).slice(0, 512), domainFromUrl(result.url), query,
             String(result.description ?? "Candidate discovered through a controlled research query. Verify organizational identity, location, services, and credentials before creating any draft or publishing.").slice(0, 8000),
           ],

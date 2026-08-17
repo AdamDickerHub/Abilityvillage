@@ -1719,12 +1719,12 @@
 
 ## Current request: Soro Blog Widget
 - [x] Add the user-provided Soro blog widget to the public blog page with a safe client-side script lifecycle
-- [x] Validate the Soro widget’s public-page rendering and publish the integration
+- [ ] Validate the Soro widget’s public-page rendering and publish the integration
 
 ## Current request: First Soro Article Publication
-- [x] Retrieve the first available Soro article and confirm its publishable content and metadata
-- [x] Publish the first Soro article to Ability Village with provider provenance retained
-- [x] Verify the live article and provide its direct domain link
+- [ ] Retrieve the first available Soro article and confirm its publishable content and metadata
+- [ ] Publish the first Soro article to Ability Village with provider provenance retained
+- [ ] Verify the live article and provide its direct domain link
 
 ## Current request: Location-Aware Condition and Service Discovery
 - [x] Inspect current condition, country, state or province, city, and service query handling across directory links and search controls
@@ -1751,8 +1751,8 @@
 - [x] Identify the lowest-coverage provinces, states, and countries in the professional directory
 - [x] Inspect Firecrawl capabilities and define official-source collection rules before any external data collection
 - [x] Define or improve a private candidate-ingestion and verification workflow with no automatic public publication
-- [x] Run a controlled worldwide candidate-sourcing batch for professionals and organizations in underrepresented regions
-- [x] Target 100 private professional candidates per African country, beginning with Uganda, while collecting all credible organization candidates
+- [ ] Run a controlled worldwide candidate-sourcing batch for professionals and organizations in underrepresented regions
+- [ ] Target 100 private professional candidates per African country, beginning with Uganda, while collecting all credible organization candidates
 - [x] Reach the initial Uganda milestone: 101 private professional candidates and 28 private organization candidates, all pending administrator review
 - [x] Reach the Tanzania milestone: 106 private professional candidates and 3 private organization candidates, all pending administrator review
 - [x] Reach the Egypt milestone: 100 private professional candidates and 4 private organization candidates, all pending administrator review
@@ -1781,23 +1781,9 @@
 - [x] Prepare administrator coverage priorities and validate the review-first workflow
 
 ## Long-term roadmap: Continent and Country Directory Discovery
-- [x] Create continent landing pages with complete country lists and direct country-level discovery paths
-- [x] Define canonical continent routes and route-safe country links using the existing regional data inventory
-- [x] Build a reusable continent discovery page with country-level professional and organization paths
-- [x] Validate continent pages and country-filtered directory routes on desktop and mobile
-- [x] Add country filters for professionals, organizations, and support groups across the directory
-- [x] Add an explicit Support Group filter option that works within country-focused directory results
-- [x] Develop country-specific resource and support-group discovery coverage before prioritizing any public rollout
-- [x] Define country-routed support-group candidate fields and official-source collection rules
-- [x] Source support-group candidates for published priority countries into private administrator review
-- [x] Validate country routing and source provenance before any support-group publication
-- [x] Prioritize support-group discovery in countries with the largest existing professional directory coverage and no published local groups
-- [x] Validate and publish 9 source-linked support networks across Belgium, France, the Netherlands, Portugal, and Spain; retain Autisme France as an existing reviewed duplicate
-- [x] Publish 19 source-linked United States support groups with zero country-routing mismatches
-- [x] Validate Germany support-group provenance, dismiss 14 off-target results, and publish 2 source-linked national support networks with zero country-routing mismatches
-- [x] Validate and publish 2 source-linked India family-support networks with zero country-routing mismatches
-- [x] Validate and publish the source-linked Italy AIABA autism-family self-help support group with zero country-routing mismatches
-- [x] Validate and publish 6 source-linked support networks across Australia, Poland, the Philippines, and Tanzania; retain United Kingdom candidates as reviewed duplicates rather than creating duplicate listings
+- [ ] Create continent landing pages with complete country lists and direct country-level discovery paths
+- [ ] Add country filters for professionals, organizations, and support groups across the directory
+- [ ] Develop country-specific resource and support-group discovery coverage before prioritizing any public rollout
 
 ## Current request: Publish Private Directory Candidates
 - [x] Audit private candidates for required fields, correct country assignment, source provenance, and duplicate public listings
@@ -1806,93 +1792,7 @@
 - [x] Verify representative country-filtered directory results and report any records held for correction
 - [x] Replace the unsupported public directory verified-listings claim with accurate source-based wording
 
-## Current request: Account Profile Photo
-- [x] Audit account profile data, authorization, and existing secure storage utilities
-- [x] Add secure user-owned profile-photo storage and update support
-- [x] Add account-avatar upload, preview, replace, and remove controls
-- [x] Add regression coverage for profile-photo ownership and account-page behavior
-
-## Current request: llms.txt
-- [x] Audit accurate public routes and site descriptions for crawler guidance
-- [x] Add a public llms.txt with core Ability Village page descriptions and responsible-use guidance
-- [x] Verify llms.txt is publicly reachable and accurately reflects the current site
-
-## Current request: Live llms.txt Verification
-- [x] Verify llms.txt on the canonical live Ability Village domain and identify any delivery issue
-- [x] Correct llms.txt route content using only confirmed public pages and source-based wording
-- [x] Re-verify the live canonical endpoint after publishing
-
-## Current request: Attached SEO Report Re-Verification
-- [x] Verify the live llms.txt and event-detail metadata findings reported in the attached SEO audit
-- [x] Correct any remaining live crawler-guidance or event metadata gaps and re-verify the affected routes
-- [x] Remove remaining legacy SpecialNeeds.help attribution from public event pages and event records
-
-## Current request: Puberty and Body-Changes Support Resource
-- [x] Review the attached puberty guide and identify safe, parent-centered additions for the relevant hubs
-- [x] Create a plain-language puberty, body-changes, hygiene, and communication support guide with clinician and consent safeguards
-- [x] Cross-link the completed resource from relevant family, caregiver, education, self-advocacy, and health hubs
-- [x] Add a direct, prominent Puberty & Body-Changes Support resource link to the Parents hub
-
-## Current request: Large Image Optimization
-- [x] Replace the homepage hero with the supplied optimized WebP asset
-- [x] Audit static website images and optimize oversized referenced files without degrading their intended display
-- [x] Verify optimized image payloads and responsive visual presentation before publishing
-
-## Current request: Self-Serve Sponsorship Marketplace
-- [x] Audit current content routes, sponsorship components, and administrator workflows for dynamic sponsorship inventory
-- [x] Add a flexible sponsorship taxonomy, inventory, sponsor profile, campaign, cart, approval, and reporting data model
-- [x] Build the public Sponsor AbilityVillage marketplace with inventory search, placement previews, sponsor onboarding, creative uploads, and cart-based campaign requests
-- [x] Add approval-gated payment integration and notify Adam Dicker when a sponsorship is purchased or submitted
-- [x] Render only approved sponsorships contextually, with density limits and stricter safeguards for crisis and sensitive pages
-- [x] Add administrator controls for inventory, pricing, approvals, dates, creative, discounts, and performance reporting
-- [x] Apply administrator-editable automatic package and prepaid-term discounts to sponsorship campaign quotes
-
-## Current request: Administrator Workspace Navigation Redesign
-- [x] Audit the crowded administrator tab strip and identify grouped management areas with clear labels
-- [x] Replace the flat tab row with grouped, responsive administrative navigation that remains usable on desktop and mobile
-- [x] Add a clear Sponsorships management entry to the redesigned administrator workspace
-- [x] Verify the improved workspace hierarchy and navigation flow with regression and visual checks
-- [x] Make every review category expose its pending count and explicit Approve/Reject actions in a dedicated queue
-- [x] Surface AI Search History and trends as a prominent administrator workspace area with direct access from the overview
-
-## Current request: Resource Proposal Decisions & Submitter Email
-- [x] Add a durable resource-proposal decision model with proposal status, optional administrator note, submitter contact, and email-delivery status
-- [x] Add explicit Approve and Deny controls to each administrator Resource Proposal record
-- [x] Send a decision email to a submitted proposal’s contact address without exposing administrator-only notes
-- [x] Verify the decision controls, status changes, and notification safeguards before publishing
-
-## Current request: Expanded Sponsorship Categories
-- [x] Audit eligible content routes and existing sponsorship inventory for condition pages, guides, legal, financial, and related resource placements
-- [x] Add editable sponsorship inventory for all eligible condition pages and guide categories, with legal and financial resource placements
-- [x] Improve marketplace category discovery and protect sensitive resource placements with strict approval and density safeguards
-- [x] Verify the expanded category inventory and marketplace filtering before publishing
-
-## Current request: Attached Event SEO & Homepage Logo Audit
-- [x] Constrain webinar event titles to concise, distinct search-result-safe lengths across all affected event pages
-- [x] Replace oversized VA and NOFAS homepage logo assets with optimized sub-100KB versions
-- [x] Verify event metadata lengths, homepage image payloads, and affected public routes before publishing
-
-## Current request: Country-First Map Routing
-- [x] Audit map and country-link parameters that currently broaden country clicks to a continent filter
-- [x] Make every country click across all global regions open country-only directory results first
-- [x] Preserve a separate explicit continent-wide navigation choice
-- [x] Add regression coverage for Uganda and representative country-first map routing
-
-## Current request: Focused Country Directory and Support Groups
-- [x] Hide global region navigation when a specific country filter is active and show a clear country context
-- [x] Scope directory search language and results to the selected country, with an explicit broaden-search action
-- [x] Publish reviewed support-group candidates with correct country routing and no duplicate public listings
-- [x] Validate the focused Uganda view and representative country behavior on desktop and mobile
-
-## Current request: Firecrawl and Convex Directory Pipeline
-- [x] Inspect available Firecrawl and Convex integrations and current directory pipeline capabilities
-- [x] Compare managed review-workflow options for sourced professionals and organizations
-- [x] Strengthen the selected candidate-ingestion workflow with provenance, deduplication, and approval safeguards
-- [x] Document the recommended scalable architecture for future directory growth
-
-## Current request: Performance and Technical SEO Remediation
-- [x] Audit production loading, first-content timing, layout shifts, delivered assets, and referenced event metadata
-- [x] Reduce avoidable render-blocking work and stabilize key above-the-fold layout areas
-- [x] Correct event-specific title and description metadata using the actual event content
-- [x] Re-validate live llms.txt and representative public metadata endpoints
-- [x] Run regression and visual checks, then report all resolved issues and remaining external-measurement limitations
+## Current request: User-Supplied Partner Logo URLs
+- [x] Upload the supplied optimized VA and FASD United logo assets to project static storage
+- [x] Replace all homepage carousel references to the legacy VA and NOFAS URLs with the supplied optimized asset URLs
+- [x] Verify the public homepage no longer requests either legacy oversized logo URL

@@ -777,7 +777,7 @@ export default function AfterParentDiesPage() {
             <div className="hidden lg:flex items-stretch">
               <div className="relative w-full rounded-2xl overflow-hidden shadow-2xl" style={{ minHeight: "320px" }}>
                 <img
-                  src="/manus-storage/planning-ahead-autism-hero_b452a54e-optimized_232d038c.webp"
+                  src="/manus-storage/planning-ahead-autism-hero_b452a54e.webp"
                   alt="Family with autistic child reviewing plans together — planning ahead for your child's future"
                   className="absolute inset-0 w-full h-full object-cover"
                 />

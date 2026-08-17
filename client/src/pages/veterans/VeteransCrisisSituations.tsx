@@ -224,7 +224,7 @@ function VeteransCrisisPlanWorksheet() {
 export default function VeteransCrisisSituations() {
   return <>
     <SEO title="Veterans Top 50 Crisis Situations" description="Immediate support routes and practical next steps for 50 crisis situations affecting Veterans, families, and caregivers." url="/veterans/crisis-situations" keywords="veteran crisis help, Veterans Crisis Line, veteran emergency resources, veteran homelessness help, VA crisis support" />
-    <PageLayout section="community" title="Veterans: Top 50 Crisis Situations" subtitle="A rapid-reference guide for Veterans, families, caregivers, and friends facing safety, housing, health, legal, or emotional crises." heroImage="/manus-storage/section-veterans_7db60993-optimized_e7710c9a.webp" heroColor={BLUE} badge="Immediate Support · Safety Planning · Veterans Resources" breadcrumb={[{ label: "Veterans", href: "/veterans" }, { label: "Top 50 Crisis Situations", href: "/veterans/crisis-situations" }]}>
+    <PageLayout section="community" title="Veterans: Top 50 Crisis Situations" subtitle="A rapid-reference guide for Veterans, families, caregivers, and friends facing safety, housing, health, legal, or emotional crises." heroImage="/manus-storage/section-veterans_7db60993.jpg" heroColor={BLUE} badge="Immediate Support · Safety Planning · Veterans Resources" breadcrumb={[{ label: "Veterans", href: "/veterans" }, { label: "Top 50 Crisis Situations", href: "/veterans/crisis-situations" }]}>
       <div className="veterans-guide-print-exclude py-12 md:py-16">
         <div className="container max-w-6xl space-y-10">
           <section className="rounded-2xl border-2 border-red-200 bg-red-50 p-5 md:p-7 print:border-slate-300 print:bg-white">

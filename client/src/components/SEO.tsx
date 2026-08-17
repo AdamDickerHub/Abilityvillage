@@ -13,8 +13,8 @@ interface SEOProps {
 }
 
 const DEFAULT_TITLE = "Ability Village | Disability & Special Needs Support";
-const DEFAULT_DESC = "Find source-linked professionals, organizations, and resources for disability and special needs support across 100+ countries and 120+ conditions.";
-const DEFAULT_IMAGE = "https://abilityvillage.com/manus-storage/ability-village-hero-optimized_05e6b5a4.webp";
+const DEFAULT_DESC = "Find verified professionals, organizations, and resources for disability and special needs support across 100+ countries. Covering 120+ conditions worldwide.";
+const DEFAULT_IMAGE = "https://abilityvillage.com/manus-storage/hero-main_4305d6b6.jpg";
 const SITE_URL = "https://abilityvillage.com";
 
 export default function SEO({ title, description, image, url, type = "website", keywords, breadcrumbs, jsonLd, noindex = false }: SEOProps) {

@@ -7,7 +7,6 @@
 import { Bookmark, BookmarkCheck, ExternalLink, Users, Search, ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 import { useBookmarksContext } from "@/contexts/BookmarksContext";
-import SponsorPlacement from "@/components/SponsorPlacement";
 import { useState } from "react";
 
 export interface RelatedProfessional {
@@ -118,7 +117,6 @@ export default function GuideActions({
           Browse the full directory <ArrowRight className="h-4 w-4" />
         </Link>
       </div>
-      <SponsorPlacement context={guideTitle} targetPath={guideHref} />
     </div>
   );
 }

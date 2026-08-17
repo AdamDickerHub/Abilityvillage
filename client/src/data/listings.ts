@@ -57,7 +57,6 @@ export const CATEGORIES = [
   'Early Intervention',
   'Inclusive Dentistry',
   'Coaching',
-  'Support Group',
 ];
 
 export interface RegionInfo {

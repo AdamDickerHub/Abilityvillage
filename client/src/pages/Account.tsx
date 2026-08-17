@@ -2,7 +2,7 @@
  * Ability Village -- Account / Profile Page
  * Shows user profile, saved listings, and account settings
  */
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { useAuth } from "@/_core/hooks/useAuth";
@@ -60,18 +60,6 @@ export default function Account() {
   const { user, loading, isAuthenticated, logout } = useAuth();
   const [activeTab, setActiveTab] = useState<Tab>("saved");
   const [showFirstSignInPrompt, setShowFirstSignInPrompt] = useState(false);
-  const [avatarUrl, setAvatarUrl] = useState<string | null>((user as any)?.avatarUrl ?? null);
-  const avatarInputRef = useRef<HTMLInputElement>(null);
-
-  const avatarUpload = trpc.profile.uploadAccountAvatar.useMutation({ onSuccess: ({ url }) => setAvatarUrl(url) });
-  const avatarRemove = trpc.profile.removeAccountAvatar.useMutation({ onSuccess: () => setAvatarUrl(null) });
-
-  const chooseAvatar = async (file?: File) => {
-    if (!file) return;
-    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 3_500_000) return;
-    const base64 = await new Promise<string>((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(String(reader.result).split(',')[1] ?? ''); reader.onerror = reject; reader.readAsDataURL(file); });
-    avatarUpload.mutate({ filename: file.name, mimeType: file.type as 'image/jpeg' | 'image/png' | 'image/webp', base64Data: base64 });
-  };
 
   useEffect(() => {
     if (!isAuthenticated || !user?.id) return;
@@ -171,12 +159,9 @@ export default function Account() {
               <span className="text-white">My Account</span>
             </div>
             <div className="flex items-center gap-5">
-              <div className="relative shrink-0">
-                <div className="w-16 h-16 overflow-hidden rounded-full flex items-center justify-center text-2xl font-bold text-white" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
-                  {avatarUrl ? <img src={avatarUrl} alt="Your profile" className="w-full h-full object-cover" /> : (user.name ?? user.email ?? "U")[0].toUpperCase()}
-                </div>
-                <input ref={avatarInputRef} className="sr-only" type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => chooseAvatar(e.target.files?.[0])} />
-                <button type="button" onClick={() => avatarInputRef.current?.click()} className="absolute -bottom-1 -right-1 rounded-full bg-white p-1.5 text-teal-700 shadow focus:outline-none focus:ring-2 focus:ring-orange-300" aria-label="Upload or replace profile photo"><Image className="w-3.5 h-3.5" /></button>
+              <div className="w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold text-white"
+                style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
+                {(user.name ?? user.email ?? "U")[0].toUpperCase()}
               </div>
               <div>
                 <h1 className="text-2xl font-bold text-white" style={{ fontFamily: "'Playfair Display', serif" }}>
@@ -189,10 +174,6 @@ export default function Account() {
                     {user.role === "admin" ? <Shield className="w-3 h-3" /> : <Pencil className="w-3 h-3" />} {user.role === "admin" ? "Admin" : "Editor"}
                   </span>
                 )}
-                <div className="mt-2 flex items-center gap-3 text-xs">
-                  <button type="button" onClick={() => avatarInputRef.current?.click()} disabled={avatarUpload.isPending} className="font-semibold text-orange-200 hover:text-white disabled:opacity-60">{avatarUpload.isPending ? 'Uploading…' : avatarUrl ? 'Replace photo' : 'Add photo'}</button>
-                  {avatarUrl && <button type="button" onClick={() => avatarRemove.mutate()} disabled={avatarRemove.isPending} className="text-slate-300 hover:text-white disabled:opacity-60">Remove</button>}
-                </div>
               </div>
             </div>
           </div>

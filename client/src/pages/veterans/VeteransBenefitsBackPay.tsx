@@ -44,7 +44,7 @@ export default function VeteransBenefitsBackPay() {
       section="community"
       title="Veterans Benefits & Back Pay: Supporting Your Child"
       subtitle="Turn a complex award into a careful child-centered plan for care, access, education, stability, and tomorrow."
-      heroImage="/manus-storage/section-veterans_7db60993-optimized_e7710c9a.webp"
+      heroImage="/manus-storage/section-veterans_7db60993.jpg"
       heroColor={blue}
       badge="Benefits Planning · Back Pay · Child Support"
       breadcrumb={[{ label: "Veterans", href: "/veterans" }, { label: "Benefits & Back Pay", href: "/veterans/benefits-back-pay" }]}

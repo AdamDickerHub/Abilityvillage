@@ -111,40 +111,7 @@ import SEO from "@/components/SEO";
 import FirstMonthPerformanceReview from "@/components/FirstMonthPerformanceReview";
 import { GuidedStartConversionSummary, QuarterlySearchInsightsChecklist } from "@/components/AdminInsightReviewGuides";
 
-type AdminTab = "review-center" | "submissions" | "users" | "blog" | "claims" | "newsletter" | "events" | "org-suggestions" | "feature-requests" | "analytics" | "downloads" | "search-analytics" | "resource-proposals" | "community-qa" | "reviews";
-
-const ADMIN_NAV_GROUPS: Array<{ label: string; items: Array<{ id: AdminTab; label: string; icon: React.ComponentType<{ className?: string }> }> }> = [
-  {
-    label: "Review & approvals",
-    items: [
-      { id: "review-center", label: "Review center", icon: ClipboardCheck },
-      { id: "submissions", label: "Practice submissions", icon: Building2 },
-      { id: "claims", label: "Claim requests", icon: Shield },
-      { id: "events", label: "Events", icon: Calendar },
-      { id: "org-suggestions", label: "Organization suggestions", icon: Building2 },
-      { id: "resource-proposals", label: "Resource proposals", icon: Lightbulb },
-      { id: "community-qa", label: "Community Q&A", icon: MessageSquare },
-      { id: "reviews", label: "Directory reviews", icon: Star },
-    ],
-  },
-  {
-    label: "Content & outreach",
-    items: [
-      { id: "blog", label: "Blog posts", icon: BookOpen },
-      { id: "newsletter", label: "Newsletter", icon: Mail },
-      { id: "feature-requests", label: "Feature requests", icon: Lightbulb },
-    ],
-  },
-  {
-    label: "People & insights",
-    items: [
-      { id: "users", label: "Users", icon: Users },
-      { id: "analytics", label: "Analytics", icon: BarChart2 },
-      { id: "downloads", label: "Downloads", icon: Download },
-      { id: "search-analytics", label: "AI search history", icon: Search },
-    ],
-  },
-];
+type AdminTab = "submissions" | "users" | "blog" | "claims" | "newsletter" | "events" | "org-suggestions" | "feature-requests" | "analytics" | "downloads" | "search-analytics" | "resource-proposals" | "community-qa" | "reviews";
 
 const STATUS_COLORS: Record<string, string> = {
   pending: "oklch(0.72 0.15 55)",
@@ -165,8 +132,8 @@ export default function AdminDashboard() {
   const { user, loading, isAuthenticated } = useAuth();
   const [activeTab, setActiveTab] = useState<AdminTab>(() => {
     const requested = new URLSearchParams(window.location.search).get("tab") as AdminTab | null;
-    const allowed: AdminTab[] = ["review-center", "submissions", "users", "blog", "claims", "newsletter", "events", "org-suggestions", "feature-requests", "analytics", "downloads", "search-analytics", "resource-proposals", "community-qa", "reviews"];
-    return requested && allowed.includes(requested) ? requested : "review-center";
+    const allowed: AdminTab[] = ["submissions", "users", "blog", "claims", "newsletter", "events", "org-suggestions", "feature-requests", "analytics", "downloads", "search-analytics", "resource-proposals", "community-qa", "reviews"];
+    return requested && allowed.includes(requested) ? requested : "submissions";
   });
   const [showEmailPreview, setShowEmailPreview] = useState(false);
   const [emailHtmlCopied, setEmailHtmlCopied] = useState(false);
@@ -193,7 +160,7 @@ export default function AdminDashboard() {
     enabled: isAuthenticated && user?.role === "admin" && activeTab === "blog",
   });
   const { data: claims, isLoading: claimsLoading, refetch: refetchClaims } = trpc.claim.getAll.useQuery({ status: "all" }, {
-    enabled: isAuthenticated && user?.role === "admin" && ["review-center", "claims"].includes(activeTab),
+    enabled: isAuthenticated && user?.role === "admin" && activeTab === "claims",
   });
   const { data: subscribers, isLoading: subsLoading } = trpc.newsletter.getAll.useQuery(undefined, {
     enabled: isAuthenticated && user?.role === "admin" && activeTab === "newsletter",
@@ -202,23 +169,16 @@ export default function AdminDashboard() {
     enabled: isAuthenticated && user?.role === "admin",
   });
   const { data: adminEvents, isLoading: eventsLoading, refetch: refetchEvents } = trpc.events.adminList.useQuery(undefined, {
-    enabled: isAuthenticated && user?.role === "admin" && ["review-center", "events"].includes(activeTab),
+    enabled: isAuthenticated && user?.role === "admin" && activeTab === "events",
   });
   const { data: orgSuggestions, isLoading: orgSuggestionsLoading } = trpc.directory.listOrgSuggestions.useQuery({ status: "all" }, {
-    enabled: isAuthenticated && user?.role === "admin" && ["review-center", "org-suggestions"].includes(activeTab),
+    enabled: isAuthenticated && user?.role === "admin" && activeTab === "org-suggestions",
   });
   const { data: featureReqs, isLoading: featureReqsLoading, refetch: refetchFeatureReqs } = trpc.directory.listFeatureRequests.useQuery(undefined, {
     enabled: isAuthenticated && user?.role === "admin" && activeTab === "feature-requests",
   });
-  const { data: resourceProposals, isLoading: resourceProposalsLoading, refetch: refetchResourceProposals } = trpc.resourceProposals.listAdmin.useQuery(undefined, {
-    enabled: isAuthenticated && user?.role === "admin" && ["review-center", "resource-proposals"].includes(activeTab),
-  });
   const updateEventStatusMutation = trpc.events.updateStatus.useMutation({ onSuccess: () => refetchEvents() });
   const updateFeatureReqMutation = trpc.directory.updateFeatureRequestStatus.useMutation({ onSuccess: () => refetchFeatureReqs() });
-  const [resourceProposalNotes, setResourceProposalNotes] = useState<Record<number, string>>({});
-  const decideResourceProposalMutation = trpc.resourceProposals.decide.useMutation({
-    onSuccess: () => void refetchResourceProposals(),
-  });
   // Search analytics
   const { data: topQueries, refetch: refetchTopQueries } = trpc.aiSearch.getTopQueries.useQuery(
     { limit: 50 },
@@ -277,18 +237,18 @@ export default function AdminDashboard() {
   // Community Q&A moderation
   const { data: pendingQuestions, refetch: refetchQuestions } = trpc.community.listPendingQuestions.useQuery(
     undefined,
-    { enabled: isAuthenticated && user?.role === "admin" && ["review-center", "community-qa"].includes(activeTab) }
+    { enabled: isAuthenticated && user?.role === "admin" && activeTab === "community-qa" }
   );
   const { data: pendingAnswers, refetch: refetchAnswers } = trpc.community.listPendingAnswers.useQuery(
     undefined,
-    { enabled: isAuthenticated && user?.role === "admin" && ["review-center", "community-qa"].includes(activeTab) }
+    { enabled: isAuthenticated && user?.role === "admin" && activeTab === "community-qa" }
   );
   const approveQuestionMutation = trpc.community.approveQuestion.useMutation({ onSuccess: () => refetchQuestions() });
   const approveAnswerMutation = trpc.community.approveAnswer.useMutation({ onSuccess: () => refetchAnswers() });
   // Reviews moderation
   const { data: pendingReviews, refetch: refetchReviews } = trpc.reviews.listPendingReviews.useQuery(
     undefined,
-    { enabled: isAuthenticated && user?.role === "admin" && ["review-center", "reviews"].includes(activeTab) }
+    { enabled: isAuthenticated && user?.role === "admin" && activeTab === "reviews" }
   );
   const approveReviewMutation = trpc.reviews.approveReview.useMutation({ onSuccess: () => refetchReviews() });
   const reviewClaimMutation = trpc.claim.review.useMutation({
@@ -342,51 +302,97 @@ export default function AdminDashboard() {
   const rejectedCount = submissions?.filter(s => s.status === "rejected").length ?? 0;
   const publishedPosts = posts?.filter(p => p.published).length ?? 0;
   const draftPosts = posts?.filter(p => !p.published).length ?? 0;
-  const pendingClaimCount = claims?.filter((claim: any) => claim.status === "pending").length ?? 0;
-  const pendingEventCount = (adminEvents as any[])?.filter((event: any) => event.status === "pending_review").length ?? 0;
-  const pendingOrganizationCount = (orgSuggestions as any[])?.filter((suggestion: any) => suggestion.status === "pending").length ?? 0;
-  const pendingFeatureCount = (featureReqs as any[])?.filter((request: any) => request.status === "new").length ?? 0;
-  const pendingCommunityCount = ((pendingQuestions as any[])?.length ?? 0) + ((pendingAnswers as any[])?.length ?? 0);
-  const pendingDirectoryReviewCount = (pendingReviews as any[])?.length ?? 0;
-  const pendingApprovalTotal = pendingCount + pendingClaimCount + pendingEventCount + pendingOrganizationCount + pendingCommunityCount + pendingDirectoryReviewCount;
-  const tabBadges: Partial<Record<AdminTab, number>> = {
-    "review-center": pendingApprovalTotal,
-    submissions: pendingCount,
-    claims: pendingClaimCount,
-    events: pendingEventCount,
-    "org-suggestions": pendingOrganizationCount,
-    "feature-requests": pendingFeatureCount,
-    newsletter: subCount ?? 0,
-    "resource-proposals": resourceProposals?.filter(proposal => proposal.status === "pending").length ?? 0,
-    "community-qa": pendingCommunityCount,
-    reviews: pendingDirectoryReviewCount,
-  };
-  const activeWorkspaceItem = ADMIN_NAV_GROUPS.flatMap(group => group.items).find(item => item.id === activeTab);
 
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.02 80)" }}>
       <Header />
       <main className="flex-1 pt-[88px]">
 
-        <section className="px-4 py-7" style={{ backgroundColor: "oklch(0.22 0.06 240)" }}>
-          <div className="max-w-7xl mx-auto">
-            <div className="flex items-center gap-2 text-sm" style={{ color: "oklch(0.65 0.06 192)" }}><Link href="/" className="hover:text-white transition-colors">Home</Link><ChevronRight className="w-4 h-4" /><span className="text-white">Administration</span></div>
-            <div className="mt-4 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-              <div><div className="flex items-center gap-3"><Shield className="w-7 h-7" style={{ color: "oklch(0.72 0.15 55)" }} /><div><p className="text-xs font-bold uppercase tracking-[0.18em]" style={{ color: "oklch(0.72 0.15 55)" }}>Management workspace</p><h1 className="text-3xl font-bold text-white" style={{ fontFamily: "'Playfair Display', serif" }}>Admin Dashboard</h1></div></div><p className="mt-2 max-w-2xl text-sm" style={{ color: "oklch(0.72 0.04 240)" }}>Review incoming requests first, then manage site operations through grouped, focused work areas.</p></div>
-              <div className="flex flex-wrap gap-2 lg:justify-end"><Link href="/admin/approvals" className="inline-flex items-center gap-2 rounded-lg bg-teal-500 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-600"><ClipboardCheck className="h-4 w-4" />Unified approval inbox{pendingApprovalTotal > 0 ? ` (${pendingApprovalTotal})` : ""}</Link><Link href="/admin/sponsorships" className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 px-4 py-2.5 text-sm font-bold text-white hover:bg-white/20"><Star className="h-4 w-4" />Sponsorships</Link><button onClick={() => setActiveTab("search-analytics")} className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 px-4 py-2.5 text-sm font-bold text-white hover:bg-white/20"><Search className="h-4 w-4" />AI search history</button></div>
+        {/* -- HERO -- */}
+        <section className="py-10 px-4" style={{ backgroundColor: "oklch(0.22 0.06 240)" }}>
+          <div className="max-w-5xl mx-auto">
+            <div className="flex items-center gap-2 text-sm mb-4" style={{ color: "oklch(0.65 0.06 192)" }}>
+              <Link href="/" className="hover:text-white transition-colors">Home</Link>
+              <ChevronRight className="w-4 h-4" />
+              <span className="text-white">Admin Dashboard</span>
             </div>
-            <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">{[{ label: "All pending review", value: pendingApprovalTotal, color: "oklch(0.72 0.15 55)", icon: Clock },{ label: "Approved", value: approvedCount, color: "oklch(0.55 0.15 140)", icon: CheckCircle },{ label: "Rejected", value: rejectedCount, color: "oklch(0.65 0.15 10)", icon: XCircle },{ label: "Total users", value: users?.length ?? "—", color: "oklch(0.48 0.12 192)", icon: Users }].map(({ label, value, color, icon: Icon }) => <div key={label} className="rounded-xl bg-white/10 p-3.5 text-white backdrop-blur-sm"><div className="flex items-center gap-2"><Icon className="h-4 w-4" style={{ color }} /><span className="text-xs font-medium" style={{ color: "oklch(0.80 0.04 240)" }}>{label}</span></div><div className="mt-1 text-2xl font-bold">{value}</div></div>)}</div>
+            <div className="flex items-center gap-3 mb-6">
+              <Shield className="w-8 h-8" style={{ color: "oklch(0.72 0.15 55)" }} />
+              <div>
+                <h1 className="text-3xl font-bold text-white" style={{ fontFamily: "'Playfair Display', serif" }}>
+                  Admin Dashboard
+                </h1>
+                <p className="text-sm mt-0.5" style={{ color: "oklch(0.72 0.04 240)" }}>
+                  Manage submissions, users, and content for Ability Village
+                </p>
+              </div>
+            </div>
+
+            {/* Stats row */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              {[
+                { label: "Pending Review", value: pendingCount, color: "oklch(0.72 0.15 55)", icon: Clock },
+                { label: "Approved", value: approvedCount, color: "oklch(0.55 0.15 140)", icon: CheckCircle },
+                { label: "Rejected", value: rejectedCount, color: "oklch(0.65 0.15 10)", icon: XCircle },
+                { label: "Total Users", value: users?.length ?? "—", color: "oklch(0.48 0.12 192)", icon: Users },
+              ].map(({ label, value, color, icon: Icon }) => (
+                <div key={label} className="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-white">
+                  <div className="flex items-center gap-2 mb-1">
+                    <Icon className="w-4 h-4" style={{ color }} />
+                    <span className="text-xs font-medium" style={{ color: "oklch(0.80 0.04 240)" }}>{label}</span>
+                  </div>
+                  <div className="text-2xl font-bold">{value}</div>
+                </div>
+              ))}
+            </div>
+            <div className="mt-5 flex flex-wrap gap-3"><Link href="/admin/approvals" className="inline-flex items-center gap-2 rounded-lg border border-teal-200/40 bg-teal-500/20 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-teal-500/30"><ClipboardCheck className="h-4 w-4" />Open Unified Approval Inbox</Link><Link href="/admin/migration-audit" className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-white/20"><ClipboardCheck className="h-4 w-4" />Review Original-Site Migration Audit</Link><Link href="/admin/canada-coverage" className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-white/20"><Globe className="h-4 w-4" />Manage Canada Coverage</Link></div>
           </div>
         </section>
 
-        <div className="mx-auto max-w-7xl px-4 py-6">
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[256px_minmax(0,1fr)]">
-            <aside className="hidden lg:block"><nav aria-label="Administrator workspace" className="sticky top-[104px] rounded-2xl border border-gray-200 bg-white p-3 shadow-sm">{ADMIN_NAV_GROUPS.map(group => <div key={group.label} className="mb-5 last:mb-0"><p className="px-3 pb-2 text-[11px] font-bold uppercase tracking-[0.14em] text-gray-400">{group.label}</p><div className="space-y-1">{group.items.map(item => { const Icon = item.icon; const badge = tabBadges[item.id] ?? 0; return <button key={item.id} onClick={() => setActiveTab(item.id)} className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium transition-colors ${activeTab === item.id ? "bg-teal-50 text-teal-800" : "text-gray-600 hover:bg-gray-50"}`}><Icon className="h-4 w-4" /><span className="min-w-0 flex-1 truncate">{item.label}</span>{badge > 0 && <span className="rounded-full bg-orange-500 px-1.5 py-0.5 text-[10px] font-bold text-white">{badge}</span>}</button>; })}</div></div>)}<div className="border-t border-gray-100 pt-3"><Link href="/admin/sponsorships" className="flex items-center gap-3 rounded-lg bg-slate-900 px-3 py-3 text-sm font-bold text-white hover:bg-slate-800"><Star className="h-4 w-4" />Manage sponsorships</Link></div></nav></aside>
-            <section className="min-w-0">
-              <div className="mb-5 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm lg:hidden"><label className="mb-1 block text-xs font-bold uppercase tracking-[0.12em] text-gray-500" htmlFor="admin-workspace-section">Workspace section</label><select id="admin-workspace-section" value={activeTab} onChange={event => setActiveTab(event.target.value as AdminTab)} className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm font-semibold text-gray-800 focus:outline-none focus:ring-2 focus:ring-teal-500">{ADMIN_NAV_GROUPS.map(group => <optgroup key={group.label} label={group.label}>{group.items.map(item => <option key={item.id} value={item.id}>{item.label}{(tabBadges[item.id] ?? 0) > 0 ? ` (${tabBadges[item.id]})` : ""}</option>)}</optgroup>)}</select><Link href="/admin/sponsorships" className="mt-3 flex items-center justify-center gap-2 rounded-lg border border-teal-200 bg-teal-50 px-3 py-2.5 text-sm font-bold text-teal-800"><Star className="h-4 w-4" />Open sponsorships</Link></div>
-              <div className="mb-6 flex flex-col gap-3 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between"><div><p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-700">{activeTab === "review-center" ? "Priority work" : "Workspace section"}</p><h2 className="mt-1 text-2xl font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>{activeWorkspaceItem?.label ?? "Admin dashboard"}</h2></div>{activeTab === "review-center" && <button onClick={() => setActiveTab("search-analytics")} className="inline-flex items-center justify-center gap-2 rounded-lg border border-teal-200 bg-teal-50 px-3 py-2 text-sm font-bold text-teal-800"><Search className="h-4 w-4" />View AI search history</button>}</div>
+        {/* -- TABS -- */}
+        <div className="bg-white border-b border-gray-200 sticky top-[88px] z-10">
+          <div className="max-w-5xl mx-auto px-4">
+            <div className="flex gap-1 py-2">
+              {([
+                { id: "submissions" as AdminTab, label: "Practice Submissions", icon: Building2, badge: pendingCount },
+                { id: "users" as AdminTab, label: "Users", icon: Users, badge: 0 },
+                { id: "blog" as AdminTab, label: "Blog Posts", icon: BookOpen, badge: 0 },
+                { id: "claims" as AdminTab, label: "Claim Requests", icon: Shield, badge: claims?.filter((c: any) => c.status === "pending").length ?? 0 },
+                { id: "newsletter" as AdminTab, label: "Newsletter", icon: Mail, badge: subCount ?? 0 },
+                { id: "events" as AdminTab, label: "Events", icon: Calendar, badge: (adminEvents as any[])?.filter((e: any) => e.status === "pending_review").length ?? 0 },
+                { id: "org-suggestions" as AdminTab, label: "Org Suggestions", icon: Building2, badge: (orgSuggestions as any[])?.filter((s: any) => s.status === "pending").length ?? 0 },
+                { id: "feature-requests" as AdminTab, label: "Feature Requests", icon: Lightbulb, badge: (featureReqs as any[])?.filter((r: any) => r.status === "new").length ?? 0 },
+                { id: "analytics" as AdminTab, label: "Analytics", icon: BarChart2, badge: 0 },
+                { id: "downloads" as AdminTab, label: "Downloads", icon: Download, badge: 0 },
+                { id: "search-analytics" as AdminTab, label: "Search Analytics", icon: Search, badge: 0 },
+                { id: "resource-proposals" as AdminTab, label: "Resource Proposals", icon: Lightbulb, badge: 1 },
+                { id: "community-qa" as AdminTab, label: "Community Q&A", icon: MessageSquare, badge: ((pendingQuestions as any[])?.length ?? 0) + ((pendingAnswers as any[])?.length ?? 0) },
+                { id: "reviews" as AdminTab, label: "Reviews", icon: Star, badge: (pendingReviews as any[])?.length ?? 0 },
+              ]).map(tab => (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200"
+                  style={{
+                    backgroundColor: activeTab === tab.id ? "oklch(0.48 0.12 192 / 0.1)" : "transparent",
+                    color: activeTab === tab.id ? "oklch(0.48 0.12 192)" : "oklch(0.45 0.02 240)",
+                  }}
+                >
+                  <tab.icon className="w-4 h-4" />
+                  {tab.label}
+                  {tab.badge > 0 && (
+                    <span className="px-1.5 py-0.5 rounded-full text-xs font-bold text-white"
+                      style={{ backgroundColor: "oklch(0.72 0.15 55)" }}>
+                      {tab.badge}
+                    </span>
+                  )}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
 
-          {activeTab === "review-center" && <div className="space-y-6"><div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{[{ id: "submissions" as AdminTab, label: "Practice submissions", count: pendingCount, note: "Review listing requests", icon: Building2 },{ id: "claims" as AdminTab, label: "Claim requests", count: pendingClaimCount, note: "Verify ownership claims", icon: Shield },{ id: "events" as AdminTab, label: "Events", count: pendingEventCount, note: "Approve calendar submissions", icon: Calendar },{ id: "org-suggestions" as AdminTab, label: "Organization suggestions", count: pendingOrganizationCount, note: "Review suggested resources", icon: Building2 },{ id: "community-qa" as AdminTab, label: "Community Q&A", count: pendingCommunityCount, note: "Moderate questions and answers", icon: MessageSquare },{ id: "reviews" as AdminTab, label: "Directory reviews", count: pendingDirectoryReviewCount, note: "Approve or reject public reviews", icon: Star }].map(queue => { const Icon = queue.icon; return <div key={queue.id} className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm"><div className="flex items-start justify-between gap-3"><div className="flex items-center gap-2"><span className="rounded-lg bg-teal-50 p-2 text-teal-700"><Icon className="h-4 w-4" /></span><div><h3 className="text-sm font-bold text-slate-900">{queue.label}</h3><p className="text-xs text-gray-500">{queue.note}</p></div></div><span className={`rounded-full px-2 py-1 text-xs font-bold ${queue.count > 0 ? "bg-orange-100 text-orange-800" : "bg-gray-100 text-gray-500"}`}>{queue.count} pending</span></div><button onClick={() => setActiveTab(queue.id)} className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-3 py-2.5 text-sm font-bold text-white hover:bg-slate-800"><ClipboardCheck className="h-4 w-4" />Review, approve & reject</button></div>; })}</div><div className="rounded-2xl border border-teal-200 bg-teal-50 p-5"><div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"><div><p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-700">Decision support</p><h3 className="mt-1 text-lg font-bold text-slate-900">See what visitors are asking for</h3><p className="mt-1 text-sm text-slate-700">AI Search History shows actual searches, recurring topics, and exportable trends so you can prioritize content improvements.</p></div><button onClick={() => setActiveTab("search-analytics")} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-teal-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-800"><Search className="h-4 w-4" />Open AI Search History</button></div></div></div>}
+        <div className="max-w-5xl mx-auto px-4 py-10">
 
           {/* -- SUBMISSIONS TAB -- */}
           {activeTab === "submissions" && (
@@ -1367,19 +1373,48 @@ export default function AdminDashboard() {
                 <p className="mt-2 text-sm leading-relaxed text-gray-600">These are internal planning records, not public pages. Reviewing a proposal does not publish content, contact a visitor, change search results, or provide medical, legal, or financial guidance.</p>
               </div>
 
-              {resourceProposalsLoading && <div className="flex justify-center py-12"><Loader2 className="h-6 w-6 animate-spin text-teal-700" /></div>}
-              {!resourceProposalsLoading && (!resourceProposals || resourceProposals.length === 0) && <div className="rounded-2xl border border-dashed border-gray-300 bg-white p-10 text-center text-sm text-gray-500">No resource proposals are awaiting a decision.</div>}
-              {resourceProposals?.map(proposal => {
-                const isPending = proposal.status === "pending";
-                const isApproved = proposal.status === "approved";
-                const note = resourceProposalNotes[proposal.id] ?? proposal.adminDecisionNote;
-                return <section key={proposal.id} className={`rounded-3xl border p-5 shadow-sm ${isPending ? "border-amber-200 bg-amber-50" : isApproved ? "border-emerald-200 bg-emerald-50" : "border-rose-200 bg-rose-50"}`} aria-labelledby={`resource-proposal-${proposal.id}-title`}>
-                  <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between"><div className="max-w-3xl"><div className="flex flex-wrap items-center gap-2"><span className={`rounded-full bg-white px-2.5 py-1 text-xs font-bold shadow-sm ${isPending ? "text-amber-800" : isApproved ? "text-emerald-800" : "text-rose-800"}`}>{isPending ? "Awaiting administrator decision" : isApproved ? "Approved for content planning" : "Not approved"}</span><span className="rounded-full border border-gray-200 bg-white px-2.5 py-1 text-xs font-semibold text-gray-700">Not public</span></div><h3 id={`resource-proposal-${proposal.id}-title`} className="mt-3 text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>{proposal.title}</h3><p className="mt-2 text-sm leading-relaxed text-gray-700">{proposal.summary}</p></div><Lightbulb className="h-8 w-8 shrink-0 text-amber-700" aria-hidden="true" /></div>
-                  <div className="mt-5 grid gap-4 md:grid-cols-2"><div className="rounded-2xl border border-white/90 bg-white/80 p-4"><h4 className="font-semibold text-gray-900">Why this is proposed</h4><p className="mt-2 text-sm leading-relaxed text-gray-700">{proposal.rationale || "No rationale was supplied."}</p></div><div className="rounded-2xl border border-white/90 bg-white/80 p-4"><h4 className="font-semibold text-gray-900">Required safeguards</h4><p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-gray-700">{proposal.safeguards || "No safeguards were supplied."}</p></div></div>
-                  {proposal.sources.length > 0 && <div className="mt-5 rounded-2xl border border-teal-100 bg-teal-50 p-4"><h4 className="font-semibold text-teal-950">Proposed official starting points</h4><div className="mt-3 flex flex-wrap gap-2">{proposal.sources.map(source => source.url ? <a key={`${source.label}-${source.url}`} className="rounded-lg bg-white px-3 py-2 text-xs font-semibold text-teal-800 shadow-sm transition hover:bg-teal-100" href={source.url} target="_blank" rel="noreferrer">{source.label}</a> : <span key={source.label} className="rounded-lg bg-white px-3 py-2 text-xs font-semibold text-gray-700">{source.label}</span>)}</div></div>}
-                  <div className="mt-5 rounded-2xl border border-gray-200 bg-white p-4"><div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><div><p className="font-semibold text-gray-900">Record a decision</p><p className="mt-1 text-sm text-gray-600">Approval starts a separate content-planning review; it never publishes this proposal automatically.</p></div><p className="text-xs font-semibold text-gray-500">{proposal.submitterEmail ? `Decision email: ${proposal.decisionEmailStatus}` : "Internal proposal — no submitter email"}</p></div><label className="mt-4 block text-xs font-bold uppercase tracking-[0.12em] text-gray-500" htmlFor={`proposal-note-${proposal.id}`}>Optional decision note</label><textarea id={`proposal-note-${proposal.id}`} value={note} onChange={event => setResourceProposalNotes(current => ({ ...current, [proposal.id]: event.target.value }))} disabled={!isPending || decideResourceProposalMutation.isPending} maxLength={2000} placeholder="Internal decision context (not included in submitter email)" className="mt-2 min-h-20 w-full rounded-lg border border-gray-200 p-3 text-sm text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-100 disabled:bg-gray-50" />{isPending ? <div className="mt-3 flex flex-col gap-2 sm:flex-row"><button onClick={() => decideResourceProposalMutation.mutate({ id: proposal.id, decision: "approved", adminDecisionNote: note || undefined })} disabled={decideResourceProposalMutation.isPending} className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-emerald-700 disabled:opacity-50"><CheckCircle className="h-4 w-4" />Approve proposal</button><button onClick={() => decideResourceProposalMutation.mutate({ id: proposal.id, decision: "denied", adminDecisionNote: note || undefined })} disabled={decideResourceProposalMutation.isPending} className="inline-flex items-center justify-center gap-2 rounded-lg bg-rose-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-rose-700 disabled:opacity-50"><XCircle className="h-4 w-4" />Deny proposal</button>{proposal.submitterEmail && <span className="self-center text-xs text-gray-500">A decision email will be sent to the submitter.</span>}</div> : <p className="mt-3 text-sm font-semibold text-gray-700">Decision recorded{proposal.decidedAt ? ` on ${new Date(proposal.decidedAt).toLocaleDateString()}` : ""}.</p>}</div>
-                </section>;
-              })}
+              <section className="rounded-3xl border border-amber-200 bg-amber-50 p-5 shadow-sm" aria-labelledby="postpartum-proposal-title">
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                  <div className="max-w-3xl">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="rounded-full bg-white px-2.5 py-1 text-xs font-bold text-amber-800 shadow-sm">Awaiting administrator decision</span>
+                      <span className="rounded-full border border-amber-200 bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-900">Not public</span>
+                    </div>
+                    <h3 id="postpartum-proposal-title" className="mt-3 text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Postpartum Support Quick-Start</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-gray-700">A proposed one-page printable for postpartum people, partners, and family members. It would offer official support routes, crisis direction, and questions for a care conversation without diagnosing a condition, collecting health information, or recommending treatment.</p>
+                  </div>
+                  <Lightbulb className="h-8 w-8 shrink-0 text-amber-700" aria-hidden="true" />
+                </div>
+
+                <div className="mt-5 grid gap-4 md:grid-cols-2">
+                  <div className="rounded-2xl border border-amber-100 bg-white/80 p-4">
+                    <h4 className="font-semibold text-gray-900">Why this is proposed</h4>
+                    <p className="mt-2 text-sm leading-relaxed text-gray-700">Aggregated private search trends identified postpartum as a recurring topic in the current small sample. This is a directional content-planning signal only; it does not establish demand, a diagnosis, or a visitor’s circumstances.</p>
+                  </div>
+                  <div className="rounded-2xl border border-amber-100 bg-white/80 p-4">
+                    <h4 className="font-semibold text-gray-900">Required safeguards</h4>
+                    <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-gray-700">
+                      <li>• Lead with local emergency services for immediate danger and 988 in the U.S. for crisis support.</li>
+                      <li>• Verify official phone numbers, availability, and links again immediately before publication.</li>
+                      <li>• Keep the printable static, account-free, and free of health-information collection.</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="mt-5 rounded-2xl border border-teal-100 bg-teal-50 p-4">
+                  <h4 className="font-semibold text-teal-950">Proposed official starting points</h4>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <a className="rounded-lg bg-white px-3 py-2 text-xs font-semibold text-teal-800 shadow-sm transition hover:bg-teal-100" href="https://mchb.hrsa.gov/programs-impact/national-maternal-mental-health-hotline" target="_blank" rel="noreferrer">National Maternal Mental Health Hotline</a>
+                    <a className="rounded-lg bg-white px-3 py-2 text-xs font-semibold text-teal-800 shadow-sm transition hover:bg-teal-100" href="https://988lifeline.org/" target="_blank" rel="noreferrer">988 Suicide &amp; Crisis Lifeline</a>
+                    <a className="rounded-lg bg-white px-3 py-2 text-xs font-semibold text-teal-800 shadow-sm transition hover:bg-teal-100" href="https://postpartum.net/get-help/" target="_blank" rel="noreferrer">Postpartum Support International</a>
+                  </div>
+                </div>
+
+                <div className="mt-5 rounded-2xl border border-gray-200 bg-white p-4 text-sm leading-relaxed text-gray-700">
+                  <p className="font-semibold text-gray-900">Decision before any public work</p>
+                  <p className="mt-1">Approve, revise, or decline the proposal through the content-planning process. If approved, a separate implementation pass should create the printable, validate the live sources, and add only the cross-links that are approved. No public route, navigation entry, sitemap record, or AI-search result has been created from this proposal.</p>
+                </div>
+              </section>
 
               <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm" aria-labelledby="recurring-hub-check-title">
                 <div className="flex items-start gap-3">
@@ -1506,8 +1541,6 @@ export default function AdminDashboard() {
               )}
             </div>
           )}
-            </section>
-          </div>
         </div>
       </main>
       <Footer />

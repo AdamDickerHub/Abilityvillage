@@ -401,7 +401,7 @@ const serviceAreas = [
     title: "Professional Directory",
     desc: "Find verified therapists, specialists, educators, social workers, and more across the USA, Canada, UK, Europe, Africa, South America, Middle East, and Asia-Pacific.",
     href: "/directory",
-    image: "/manus-storage/ability-village-hero-optimized_05e6b5a4.webp",
+    image: "/manus-storage/hero-main_4305d6b6.jpg",
     badge: "28,971+ Professionals",
     color: "oklch(0.48 0.12 192)",
   },
@@ -419,7 +419,7 @@ const serviceAreas = [
     title: "Inclusive Dentistry",
     desc: "Sensory-friendly dental practices, sedation dentistry, and oral health resources for people with disabilities.",
     href: "/dentistry",
-    image: "/manus-storage/section-dentistry_f5baa58d-optimized_128a9c25.webp",
+    image: "/manus-storage/section-dentistry_f5baa58d.jpg",
     badge: "Find a Dentist",
     color: "oklch(0.60 0.15 200)",
   },
@@ -428,7 +428,7 @@ const serviceAreas = [
     title: "Foster Care Support",
     desc: "Resources for foster children with disabilities, foster parents, and agencies navigating special needs placements.",
     href: "/foster-care",
-    image: "/manus-storage/section-foster-care_3706788a-optimized_7c410f82.webp",
+    image: "/manus-storage/section-foster-care_3706788a.jpg",
     badge: "Family Support",
     color: "oklch(0.65 0.15 10)",
   },
@@ -437,7 +437,7 @@ const serviceAreas = [
     title: "Advocates & Legal",
     desc: "Disability rights advocates, IEP specialists, legal aid, and organizations fighting for inclusion and equality.",
     href: "/advocates",
-    image: "/manus-storage/section-advocates_a6dce518-optimized_a179e63a.webp",
+    image: "/manus-storage/section-advocates_a6dce518.jpg",
     badge: "Know Your Rights",
     color: "oklch(0.48 0.12 192)",
   },
@@ -446,7 +446,7 @@ const serviceAreas = [
     title: "Caregivers",
     desc: "Support, training, and community for family and professional caregivers. You are not alone in this journey.",
     href: "/caregivers",
-    image: "/manus-storage/section-caregivers_fd2e5261-optimized_22be0546.webp",
+    image: "/manus-storage/section-caregivers_fd2e5261.jpg",
     badge: "Caregiver Resources",
     color: "oklch(0.55 0.15 140)",
   },
@@ -455,7 +455,7 @@ const serviceAreas = [
     title: "Parents & Families",
     desc: "Guides, community, and expert resources for parents raising children with disabilities or special needs.",
     href: "/parents",
-    image: "/manus-storage/section-parents_c076b6d3-optimized_7748d2d3.webp",
+    image: "/manus-storage/section-parents_c076b6d3.jpg",
     badge: "Family Guides",
     color: "oklch(0.72 0.15 55)",
   },
@@ -464,7 +464,7 @@ const serviceAreas = [
     title: "Volunteers",
     desc: "Make a difference. Find volunteer opportunities with disability organizations in your community.",
     href: "/volunteers",
-    image: "/manus-storage/section-volunteers_521c466e-optimized_0fc70641.webp",
+    image: "/manus-storage/section-volunteers_521c466e.jpg",
     badge: "Get Involved",
     color: "oklch(0.55 0.15 140)",
   },
@@ -473,7 +473,7 @@ const serviceAreas = [
     title: "Veterans",
     desc: "VA disability benefits, veteran-specific support programs, and resources for service members with disabilities.",
     href: "/veterans",
-    image: "/manus-storage/section-veterans_7db60993-optimized_e7710c9a.webp",
+    image: "/manus-storage/section-veterans_7db60993.jpg",
     badge: "Veteran Support",
     color: "oklch(0.45 0.12 260)",
   },
@@ -491,7 +491,7 @@ const serviceAreas = [
     title: "Assistive Technology",
     desc: "AAC devices, hearing aids, vision aids, apps, and smart home tools that empower independence.",
     href: "/technology",
-    image: "/manus-storage/section-technology_8c889e01-optimized_acb4891d.webp",
+    image: "/manus-storage/section-technology_8c889e01.jpg",
     badge: "Tech for All",
     color: "oklch(0.48 0.12 192)",
   },
@@ -1007,7 +1007,7 @@ export default function Home() {
     titleHighlight: homeContentByKey["home.hero.titleHighlight"] ?? "Answers, Resources",
     titleSuffix: homeContentByKey["home.hero.titleSuffix"] ?? "and Support",
     description: homeContentByKey["home.hero.description"] ?? "Ability Village is the world's most comprehensive disability and special needs support hub — connecting families, caregivers, veterans, and self-advocates with the answers and resources they need across 100+ countries.",
-    image: homeContentByKey["home.hero.image"] ?? "/manus-storage/ability-village-hero-optimized_05e6b5a4.webp",
+    image: homeContentByKey["home.hero.image"] ?? "/manus-storage/hero-main_4305d6b6.jpg",
   };
 
   // Compute per-state/province listing counts for the map badges
@@ -1188,12 +1188,12 @@ export default function Home() {
               {([
                 { name: "CDC", full: "Centers for Disease Control & Prevention", url: "https://www.cdc.gov/ncbddd", logo: "/manus-storage/cdc-logo_02604bc6.png", bgWhite: false },
                 { name: "NIH", full: "National Institutes of Health", url: "https://www.nih.gov", logo: "/manus-storage/nih-logo_d167bd3f.png", bgWhite: false },
-                { name: "VA", full: "U.S. Dept. of Veterans Affairs", url: "https://www.va.gov", logo: "/manus-storage/va-logo-optimized_f10fb9a7.webp", bgWhite: false },
+                { name: "VA", full: "U.S. Dept. of Veterans Affairs", url: "https://www.va.gov", logo: "/manus-storage/va-logo-user-optimized_4d45df17.webp", bgWhite: false },
                 { name: "WHO", full: "World Health Organization", url: "https://www.who.int/health-topics/disability", logo: "/manus-storage/who-logo_b2d7337c.png", bgWhite: false },
                 { name: "The Arc", full: "The Arc — Intellectual & Developmental Disabilities", url: "https://thearc.org", logo: "/manus-storage/arc-logo_53f240a3.png", bgWhite: false },
                 { name: "ASA", full: "Autism Society of America", url: "https://autismsociety.org", logo: "/manus-storage/asa-logo_aa7fe0ec.png", bgWhite: false },
                 { name: "PSI", full: "Postpartum Support International", url: "https://www.postpartum.net", logo: "/manus-storage/psi-logo_83349015.png", bgWhite: false },
-                { name: "NOFAS", full: "Nat'l Organization on Fetal Alcohol Syndrome", url: "https://www.nofas.org", logo: "/manus-storage/nofas-logo-optimized_3fbfac8e.webp", bgWhite: false },
+                { name: "FASD United", full: "FASD United", url: "https://fasdunited.org", logo: "/manus-storage/fasd-united-logo-user-optimized_c08be8c2.webp", bgWhite: false },
                 { name: "DREDF", full: "Disability Rights Education & Defense Fund", url: "https://dredf.org", logo: "/manus-storage/dredf-logo_027712f6.svg", bgWhite: false },
                 { name: "NDSS", full: "National Down Syndrome Society", url: "https://www.ndss.org", logo: "/manus-storage/ndss-logo_407f6f6b.png", bgWhite: false },
                 { name: "NCSA", full: "National Center for Special Education Advocacy", url: "https://www.ncsautism.org/", logo: "/manus-storage/ncsa-logo_384d3eb8.svg", bgWhite: false },
@@ -1201,12 +1201,12 @@ export default function Home() {
                 // Duplicate set for seamless loop
                 { name: "CDC", full: "Centers for Disease Control & Prevention", url: "https://www.cdc.gov/ncbddd", logo: "/manus-storage/cdc-logo_02604bc6.png", bgWhite: false },
                 { name: "NIH", full: "National Institutes of Health", url: "https://www.nih.gov", logo: "/manus-storage/nih-logo_d167bd3f.png", bgWhite: false },
-                { name: "VA", full: "U.S. Dept. of Veterans Affairs", url: "https://www.va.gov", logo: "/manus-storage/va-logo-optimized_f10fb9a7.webp", bgWhite: false },
+                { name: "VA", full: "U.S. Dept. of Veterans Affairs", url: "https://www.va.gov", logo: "/manus-storage/va-logo-user-optimized_4d45df17.webp", bgWhite: false },
                 { name: "WHO", full: "World Health Organization", url: "https://www.who.int/health-topics/disability", logo: "/manus-storage/who-logo_b2d7337c.png", bgWhite: false },
                 { name: "The Arc", full: "The Arc — Intellectual & Developmental Disabilities", url: "https://thearc.org", logo: "/manus-storage/arc-logo_53f240a3.png", bgWhite: false },
                 { name: "ASA", full: "Autism Society of America", url: "https://autismsociety.org", logo: "/manus-storage/asa-logo_aa7fe0ec.png", bgWhite: false },
                 { name: "PSI", full: "Postpartum Support International", url: "https://www.postpartum.net", logo: "/manus-storage/psi-logo_83349015.png", bgWhite: false },
-                { name: "NOFAS", full: "Nat'l Organization on Fetal Alcohol Syndrome", url: "https://www.nofas.org", logo: "/manus-storage/nofas-logo-optimized_3fbfac8e.webp", bgWhite: false },
+                { name: "FASD United", full: "FASD United", url: "https://fasdunited.org", logo: "/manus-storage/fasd-united-logo-user-optimized_c08be8c2.webp", bgWhite: false },
                 { name: "DREDF", full: "Disability Rights Education & Defense Fund", url: "https://dredf.org", logo: "/manus-storage/dredf-logo_027712f6.svg", bgWhite: false },
                 { name: "NDSS", full: "National Down Syndrome Society", url: "https://www.ndss.org", logo: "/manus-storage/ndss-logo_407f6f6b.png", bgWhite: false },
                 { name: "NCSA", full: "National Center for Special Education Advocacy", url: "https://www.ncsautism.org/", logo: "/manus-storage/ncsa-logo_384d3eb8.svg", bgWhite: false },
@@ -1900,7 +1900,7 @@ export default function Home() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               {/* Dentistry */}
               <div className="relative rounded-2xl overflow-hidden group">
-                <img src="/manus-storage/section-dentistry_f5baa58d-optimized_128a9c25.webp" alt="Inclusive dentistry" loading="lazy" decoding="async" className="w-full h-72 object-cover transition-transform duration-500 group-hover:scale-105" />
+                <img src="/manus-storage/section-dentistry_f5baa58d.jpg" alt="Inclusive dentistry" loading="lazy" decoding="async" className="w-full h-72 object-cover transition-transform duration-500 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
                 <div className="absolute inset-0 p-8 flex flex-col justify-end">
                   <div className="flex items-center gap-2 mb-3">
@@ -1921,7 +1921,7 @@ export default function Home() {
 
               {/* Technology */}
               <div className="relative rounded-2xl overflow-hidden group">
-                <img src="/manus-storage/section-technology_8c889e01-optimized_acb4891d.webp" alt="Assistive technology" loading="lazy" decoding="async" className="w-full h-72 object-cover transition-transform duration-500 group-hover:scale-105" />
+                <img src="/manus-storage/section-technology_8c889e01.jpg" alt="Assistive technology" loading="lazy" decoding="async" className="w-full h-72 object-cover transition-transform duration-500 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
                 <div className="absolute inset-0 p-8 flex flex-col justify-end">
                   <div className="flex items-center gap-2 mb-3">
@@ -1948,7 +1948,7 @@ export default function Home() {
           <div className="container">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               <div>
-                <img src="/manus-storage/section-veterans_7db60993-optimized_e7710c9a.webp" alt="Veterans with disabilities" loading="lazy" decoding="async" className="w-full rounded-2xl shadow-lg object-cover h-80" />
+                <img src="/manus-storage/section-veterans_7db60993.jpg" alt="Veterans with disabilities" loading="lazy" decoding="async" className="w-full rounded-2xl shadow-lg object-cover h-80" />
               </div>
               <div>
                 <div className="flex items-center gap-3 mb-4">
@@ -2005,7 +2005,7 @@ export default function Home() {
                 </Link>
               </div>
               <div>
-                <img src="/manus-storage/section-foster-care_3706788a-optimized_7c410f82.webp" alt="Foster care support" loading="lazy" decoding="async" className="w-full rounded-2xl shadow-lg object-cover h-80" />
+                <img src="/manus-storage/section-foster-care_3706788a.jpg" alt="Foster care support" loading="lazy" decoding="async" className="w-full rounded-2xl shadow-lg object-cover h-80" />
               </div>
             </div>
           </div>

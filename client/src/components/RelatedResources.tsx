@@ -25,15 +25,6 @@ export interface RelatedItem {
 // Master list of all Community pages and key guides
 const allResources: RelatedItem[] = [
   {
-    type: "guide",
-    title: "Puberty & Body-Changes Support",
-    desc: "Dignity-first support for puberty, hygiene, privacy, communication, and clinician conversations.",
-    longDesc: "A parent-centered guide for young people with disabilities, including sensory-aware routines, continence care, body autonomy, urgent-care signals, and medical-decision safeguards.",
-    href: "/guides/puberty-support",
-    icon: Heart,
-    tags: ["parents", "caregivers", "education", "self-advocates", "health", "puberty", "hygiene", "communication", "autonomy"],
-  },
-  {
     type: "page",
     title: "Advocates & Legal Rights",
     desc: "Disability rights advocates, IEP specialists, and legal aid organizations.",

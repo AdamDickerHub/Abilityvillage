@@ -101,7 +101,7 @@ export default function AdvocatesPage() {
     <PageLayout section="community"
       title="Advocates & Legal Rights"
       subtitle="Disability rights advocates, IEP specialists, legal aid, and organizations fighting for inclusion and equality across the USA, Canada, UK, and Europe."
-      heroImage="/manus-storage/section-advocates_a6dce518-optimized_a179e63a.webp"
+      heroImage="/manus-storage/section-advocates_a6dce518.jpg"
       heroColor="oklch(0.48 0.12 192)"
       badge="Legal · IEP · Rights · Policy"
       breadcrumb={[{ label: "Advocates", href: "/advocates" }]}

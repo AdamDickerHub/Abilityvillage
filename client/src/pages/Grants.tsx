@@ -674,7 +674,7 @@ export default function GrantsPage() {
               <div className="relative w-full max-w-md">
                 <div className="absolute -inset-4 rounded-3xl opacity-20" style={{ background: "radial-gradient(circle, oklch(0.7 0.15 160), transparent 70%)" }} />
                 <img
-                  src="/manus-storage/grants-hero_39edefb8-optimized_8b9386a1.webp"
+                  src="/manus-storage/grants-hero_39edefb8.jpg"
                   alt="Father playing basketball with daughter in wheelchair — disability grants and financial assistance"
                   className="relative w-full rounded-2xl shadow-2xl object-cover"
                   style={{ aspectRatio: "4/3" }}

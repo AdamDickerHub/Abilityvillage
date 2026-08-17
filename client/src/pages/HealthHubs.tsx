@@ -47,7 +47,7 @@ const HUBS: Record<HealthHubKey, HealthHubContent> = {
       { label: "Job Accommodation Network", href: "https://askjan.org/" },
     ],
     related: [
-      { label: "Puberty & Body-Changes Support", href: "/guides/puberty-support" }, { label: "Search Accessible Professionals", href: "/directory?type=Professional" }, { label: "Community Health Centers", href: "/guides/community-health-centers" }, { label: "Benefits & Appeal Planning", href: "/benefits/appeal-readiness" }, { label: "Caregivers Hub", href: "/caregivers" },
+      { label: "Search Accessible Professionals", href: "/directory?type=Professional" }, { label: "Community Health Centers", href: "/guides/community-health-centers" }, { label: "Benefits & Appeal Planning", href: "/benefits/appeal-readiness" }, { label: "Caregivers Hub", href: "/caregivers" },
     ],
   },
   "womens-health": {
@@ -75,7 +75,7 @@ const HUBS: Record<HealthHubKey, HealthHubContent> = {
       { label: "RAINN National Sexual Assault Hotline", href: "https://rainn.org/help-and-healing/hotline/" },
     ],
     related: [
-      { label: "Puberty & Body-Changes Support", href: "/guides/puberty-support" }, { label: "Search Accessible Professionals", href: "/directory?type=Professional" }, { label: "Community Health Centers", href: "/guides/community-health-centers" }, { label: "Benefits & Appeal Planning", href: "/benefits/appeal-readiness" }, { label: "Caregivers Hub", href: "/caregivers" },
+      { label: "Search Accessible Professionals", href: "/directory?type=Professional" }, { label: "Community Health Centers", href: "/guides/community-health-centers" }, { label: "Benefits & Appeal Planning", href: "/benefits/appeal-readiness" }, { label: "Caregivers Hub", href: "/caregivers" },
     ],
   },
 };

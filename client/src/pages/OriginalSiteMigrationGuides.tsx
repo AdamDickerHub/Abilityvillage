@@ -2,7 +2,6 @@ import { Link } from "wouter";
 import SEO from "@/components/SEO";
 import PageLayout from "@/components/PageLayout";
 import PrintShareBar from "@/components/PrintShareBar";
-import SponsorPlacement from "@/components/SponsorPlacement";
 import { ArrowRight, CheckCircle2, ExternalLink, Info, ShieldCheck } from "lucide-react";
 
 type Source = { label: string; href: string };
@@ -192,8 +191,6 @@ export function AbilityVillageResourceGuide({ guideKey }: { guideKey: string }) 
             <p className="mb-4 text-sm text-indigo-900">Source links are provided for current details and should be checked directly before acting on a personal decision.</p>
             <div className="flex flex-wrap gap-3">{guide.sources.map(source => <a key={source.href} href={source.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-sm font-semibold text-indigo-800 shadow-sm ring-1 ring-indigo-100 hover:bg-indigo-100"><ExternalLink className="h-4 w-4" />{source.label}</a>)}</div>
           </section>}
-
-          <SponsorPlacement context={guide.title} targetPath={path} className="mt-10" />
 
           <section className="mt-10 rounded-2xl p-7" style={{ background: "linear-gradient(135deg, oklch(0.22 0.08 192), oklch(0.34 0.10 230))" }}>
             <h2 className="mb-3 text-2xl font-bold text-white" style={{ fontFamily: "'Playfair Display', serif" }}>Continue with Ability Village</h2>
