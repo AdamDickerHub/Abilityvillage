@@ -36,6 +36,13 @@ For later source-page enrichment, Firecrawl’s official Scrape API can return m
 - Global Directory records an independent-living provider with regional Romanian teams: https://rehab-lab.org/organizations/motivation-romania
 - Preserve the official source URL for every candidate and keep all results in pending administrator review.
 
+## Germany support-group validation
+
+- A controlled Firecrawl support-group batch returned 14 pending candidates. Validation identified many off-target United States government, social-media, academic, and informational pages; none were published.
+- **BAG SELBSTHILFE e.V.** is Germany’s national umbrella organization for around 120 self-help organizations for people with disabilities, chronic conditions, and their relatives: https://www.bag-selbsthilfe.de/. It is suitable for a private, source-linked review candidate as a national support-group network.
+- **Autismus Deutschland e.V.** is the Federal Association for the Support of People with Autism and provides family-facing services, parent courses, and a regional service map: https://www.autismus.de/. It is suitable for a private, source-linked review candidate as a Germany-routed autism-family support network.
+- Preserve the official source URL, country = Germany, and pending-review status for each qualified candidate. Do not publish generic informational pages or foreign services as German support groups.
+
 ## References
 
 [1]: https://docs.firecrawl.dev/api-reference/endpoint/search "Firecrawl Search API Reference"
