@@ -23,6 +23,14 @@ const professionalTopics = [
 const organizationTopics = [
   "disability support organization services directory", "autism support organization", "inclusive education organization", "disability rights organization", "parent disability support group",
 ];
+const countrySpecificProfessionalTopics = {
+  Italy: [
+    "Associazione Italiana Terapisti Occupazionali AITO directory",
+    "Italian speech language therapist professional association directory",
+    "Italy developmental neuropsychiatry disability clinic directory",
+    "Italian physiotherapy professional association disability rehabilitation directory",
+  ],
+};
 
 if (!process.env.FIRECRAWL_API_KEY) throw new Error("FIRECRAWL_API_KEY is not configured");
 if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is not configured");
@@ -55,7 +63,10 @@ const errors = [];
 for (const [region, country] of TARGETS) {
   if (ONLY_COUNTRY && country.toLowerCase() !== ONLY_COUNTRY) continue;
   for (const [candidateType, topics] of [["professional", professionalTopics], ["organization", organizationTopics]]) {
-    for (const topic of topics) {
+    const countryTopics = candidateType === "professional"
+      ? [...topics, ...(countrySpecificProfessionalTopics[country] ?? [])]
+      : topics;
+    for (const topic of countryTopics) {
     if (searches >= MAX_QUERIES) break;
     const [priorRows] = await db.execute(
       "SELECT COUNT(*) AS total FROM global_discovery_candidates WHERE country = ? AND candidate_type = ?",
