@@ -1819,3 +1819,9 @@
 - [x] Make every country click across all global regions open country-only directory results first
 - [x] Preserve a separate explicit continent-wide navigation choice
 - [x] Add regression coverage for Uganda and representative country-first map routing
+
+## Current request: Focused Country Directory and Support Groups
+- [x] Hide global region navigation when a specific country filter is active and show a clear country context
+- [x] Scope directory search language and results to the selected country, with an explicit broaden-search action
+- [x] Publish reviewed support-group candidates with correct country routing and no duplicate public listings
+- [x] Validate the focused Uganda view and representative country behavior on desktop and mobile

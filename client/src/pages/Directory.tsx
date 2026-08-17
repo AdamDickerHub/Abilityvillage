@@ -127,6 +127,9 @@ function CascadingNav({
   activeRegion, geoCountry, geoState, filteredCount,
   onRegionChange, onCountryChange, onStateChange,
 }: CascadingNavProps) {
+  const focusedCountryRegion = geoCountry
+    ? Object.entries(REGION_COUNTRIES).find(([, values]) => values.some(country => country.name === geoCountry))?.[0] as RegionKey | undefined
+    : undefined;
   // Derive available countries / states for the active region
   const countries: CountryData[] | null = activeRegion !== "all"
     ? (REGION_COUNTRIES[activeRegion as Region] ?? null)
@@ -142,6 +145,32 @@ function CascadingNav({
   const stateList: string[] | null = flatStates ?? countryStates;
 
   const REGION_TABS: RegionKey[] = ["all","usa","canada","uk","europe","africa","south-america","central-america","caribbean","middle-east","asia-pacific"];
+
+  if (geoCountry) {
+    const regionLabel = focusedCountryRegion && focusedCountryRegion !== "all"
+      ? REGION_LABELS[focusedCountryRegion]?.label
+      : undefined;
+    return (
+      <div className="bg-white border-b border-gray-100 sticky top-0 z-30 shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-2 rounded-full bg-teal-50 border border-teal-200 px-3 py-1.5 text-sm font-bold text-teal-800">
+            <MapPin className="h-4 w-4" /> Viewing {geoCountry}
+          </span>
+          <span className="text-sm text-gray-500"><strong className="text-gray-900">{filteredCount.toLocaleString()}</strong> country results</span>
+          <div className="ml-auto flex flex-wrap gap-2">
+            {regionLabel && (
+              <button onClick={() => onRegionChange(focusedCountryRegion!)} className="rounded-lg border border-teal-200 px-3 py-1.5 text-xs font-semibold text-teal-700 hover:bg-teal-50">
+                View all {regionLabel}
+              </button>
+            )}
+            <button onClick={() => onRegionChange("all")} className="rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-50">
+              All countries
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="bg-white border-b border-gray-100 sticky top-0 z-30 shadow-sm">
@@ -502,6 +531,7 @@ export default function DirectoryPage() {
   const [geoState, setGeoState] = useState<string>(resolvedInitialState);
   const [cityFilter, setCityFilter] = useState<string>(urlCity);
   const [serviceFilter, setServiceFilter] = useState<string>(urlService);
+  const isCountryFocused = Boolean(geoCountry);
 
   // Debounced search query
   const { trackEvent } = useAnalytics();
@@ -803,7 +833,7 @@ export default function DirectoryPage() {
         activeRegion={activeRegion}
         geoCountry={geoCountry}
         geoState={geoState}
-        filteredCount={conditionFilter || searchQuery ? dbTotal : filtered.length}
+        filteredCount={geoCountry || conditionFilter || searchQuery ? dbTotal : filtered.length}
         onRegionChange={(r) => { setActiveRegion(r); setGeoCountry(""); setGeoState(""); }}
         onCountryChange={(c) => { setGeoCountry(c); setGeoState(""); }}
         onStateChange={setGeoState}
@@ -829,8 +859,8 @@ export default function DirectoryPage() {
         <div className="mb-6 bg-white rounded-2xl border border-gray-200 shadow-md p-4">
           <div className="flex items-center gap-2 mb-3">
             <Search className="h-5 w-5 text-teal-600" />
-            <h2 className="text-base font-bold text-gray-900">Search Professionals & Organizations</h2>
-            <span className="ml-auto text-xs text-gray-400">{listings.length.toLocaleString()} listings across 100+ countries</span>
+            <h2 className="text-base font-bold text-gray-900">{isCountryFocused ? `Search ${geoCountry} Professionals & Organizations` : "Search Professionals & Organizations"}</h2>
+            <span className="ml-auto text-xs text-gray-400">{isCountryFocused ? `${dbTotal.toLocaleString()} listings in ${geoCountry}` : `${listings.length.toLocaleString()} listings across 100+ countries`}</span>
           </div>
           <div className="flex gap-3">
             <div className="flex-1 relative">
@@ -839,7 +869,7 @@ export default function DirectoryPage() {
                 type="text"
                 value={searchInput}
                 onChange={e => handleSearchInput(e.target.value)}
-                placeholder="Search by name, condition, service, city, or country..."
+                placeholder={isCountryFocused ? `Search within ${geoCountry} by name, condition, service, or city...` : "Search by name, condition, service, city, or country..."}
                 className="w-full pl-10 pr-24 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white"
               />
               <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-2">
