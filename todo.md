@@ -1733,12 +1733,12 @@
 - [x] Add regression coverage and verify responsive directory results for the combined filters
 
 ## Current request: Account-Gated Downloads and Download Tracking
-- [ ] Inventory file and report download paths and confirm an appropriate protected-delivery pattern
-- [ ] Add a secure download-event data model and authenticated server-side download log
-- [ ] Require registration before downloadable files and reports are delivered
-- [ ] Route unauthenticated download requests into a simplified registration flow and return them to the requested resource
-- [ ] Add an administrator download-activity view with account, resource, and timestamp details
-- [ ] Add regression coverage for registration gating, download logging, and administrator access
+- [x] Inventory file and report download paths and confirm an appropriate protected-delivery pattern
+- [x] Add a secure download-event data model and authenticated server-side download log
+- [x] Require registration before downloadable files and reports are delivered
+- [x] Route unauthenticated download requests into a simplified registration flow and return them to the requested resource
+- [x] Add an administrator download-activity view with account, resource, and timestamp details
+- [x] Add regression coverage for registration gating, download logging, and administrator access
 
 ## Current request: Homepage Hub Discovery
 - [x] Audit homepage content against the complete Ability Village hub inventory and identify missing discovery links
