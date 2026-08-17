@@ -12,6 +12,12 @@ For later source-page enrichment, Firecrawl’s official Scrape API can return m
 - European Disability Forum lists the Italian Disability Forum as an Italian disability representative organization: https://www.edf-feph.org/our-members/italian-disability-forum/
 - Use these official or professional-body leads only as candidate-source starting points; preserve source URLs and route every result to private administrator review.
 
+## Netherlands source expansion leads
+
+- World Federation of Occupational Therapists lists Ergotherapie Nederland as the Netherlands member organization: https://wfot.org/member-organisations/the-netherlands-ergotherapie-nederland
+- European Disability Forum lists Ieder(in) as a Dutch umbrella organization of people with disabilities and chronic conditions: https://www.edf-feph.org/our-members/iederin/
+- Use these professional-body and representative-organization leads only as candidate-source starting points; preserve source URLs and route every result to private administrator review.
+
 ## References
 
 [1]: https://docs.firecrawl.dev/api-reference/endpoint/search "Firecrawl Search API Reference"

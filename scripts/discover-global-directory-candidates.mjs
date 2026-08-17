@@ -30,6 +30,12 @@ const countrySpecificProfessionalTopics = {
     "Italy developmental neuropsychiatry disability clinic directory",
     "Italian physiotherapy professional association disability rehabilitation directory",
   ],
+  Netherlands: [
+    "Ergotherapie Nederland occupational therapist directory disability",
+    "Netherlands intellectual disability physician professional association directory",
+    "Dutch speech language therapist professional association disability directory",
+    "Netherlands rehabilitation physician disability clinic directory",
+  ],
 };
 
 if (!process.env.FIRECRAWL_API_KEY) throw new Error("FIRECRAWL_API_KEY is not configured");
