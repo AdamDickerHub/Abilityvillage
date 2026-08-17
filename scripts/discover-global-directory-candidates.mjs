@@ -17,6 +17,8 @@ const professionalTopics = [
   "occupational therapist disability services", "speech language therapist disability services", "physiotherapist disability services", "clinical psychologist disability services",
   "special education professional disability support", "autism specialist therapist", "developmental disability clinician", "behavioral therapist disability support",
   "pediatric rehabilitation professional", "assistive technology specialist", "social worker disability services", "inclusive education specialist",
+  "rehabilitation physician disability services", "audiologist hearing disability services", "pediatrician developmental disability services", "psychotherapist disability support",
+  "orthotist prosthetist mobility disability services", "special needs nurse disability services", "disability employment specialist", "low vision rehabilitation professional",
 ];
 const organizationTopics = [
   "disability support organization services directory", "autism support organization", "inclusive education organization", "disability rights organization", "parent disability support group",
