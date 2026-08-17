@@ -24,6 +24,12 @@ For later source-page enrichment, Firecrawl’s official Scrape API can return m
 - European Social Network lists Romania's Professional Association of Social Assistance (ASSOC): https://www.esn-eu.org/members/professional-association-social-assistance-assoc
 - Use these professional-body leads only as candidate-source starting points; preserve source URLs and route every result to private administrator review.
 
+## Sweden source expansion leads
+
+- World Federation of Occupational Therapists lists the Swedish Association of Occupational Therapists as Sweden's member organization: https://wfot.org/member-organisations/sweden-swedish-association-of-occupational-therapists
+- The Swedish Disability Rights Federation represents the Swedish disability movement: https://www.edf-feph.org/our-members/swedish-disability-rights-federation/
+- Use these professional-body and representative-organization leads only as candidate-source starting points; preserve source URLs and route every result to private administrator review.
+
 ## References
 
 [1]: https://docs.firecrawl.dev/api-reference/endpoint/search "Firecrawl Search API Reference"

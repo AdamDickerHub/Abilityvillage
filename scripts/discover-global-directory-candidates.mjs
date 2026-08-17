@@ -42,6 +42,12 @@ const countrySpecificProfessionalTopics = {
     "Romania rehabilitation medicine disability clinic directory",
     "Romanian speech language therapist professional association directory",
   ],
+  Sweden: [
+    "Swedish Association of Occupational Therapists disability directory",
+    "Sweden Disability Rights Federation member organization directory",
+    "Sweden rehabilitation medicine disability clinic directory",
+    "Sweden speech language therapist professional association directory",
+  ],
 };
 
 if (!process.env.FIRECRAWL_API_KEY) throw new Error("FIRECRAWL_API_KEY is not configured");
