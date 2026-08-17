@@ -1791,6 +1791,7 @@
 - [ ] Source support-group candidates for published priority countries into private administrator review
 - [ ] Validate country routing and source provenance before any support-group publication
 - [ ] Prioritize support-group discovery in countries with the largest existing professional directory coverage and no published local groups
+- [x] Publish 19 source-linked United States support groups with zero country-routing mismatches
 
 ## Current request: Publish Private Directory Candidates
 - [x] Audit private candidates for required fields, correct country assignment, source provenance, and duplicate public listings
@@ -1838,4 +1839,4 @@
 - [x] Reduce avoidable render-blocking work and stabilize key above-the-fold layout areas
 - [x] Correct event-specific title and description metadata using the actual event content
 - [x] Re-validate live llms.txt and representative public metadata endpoints
-- [ ] Run regression and visual checks, then report all resolved issues and remaining external-measurement limitations
+- [x] Run regression and visual checks, then report all resolved issues and remaining external-measurement limitations
