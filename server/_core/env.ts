@@ -11,4 +11,5 @@ export const ENV = {
   supabaseServiceRoleKey: process.env.SUPABASE_SERVICE_ROLE_KEY ?? "",
   resendApiKey: process.env.RESEND_API_KEY ?? "",
   resendFromEmail: process.env.RESEND_FROM_EMAIL ?? "",
+  outrankWebhookToken: process.env.OUTRANK_WEBHOOK_TOKEN ?? "",
 };

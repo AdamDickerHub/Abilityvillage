@@ -12,6 +12,7 @@ import { updateBlogPostCoverImage } from "../db";
 import { registerSitemapRoute } from "../sitemap";
 import { publishBlogPostHandler } from "../scheduledBlogPublish";
 import { registerCmsRedirects } from "../cmsRedirects";
+import { registerOutrankWebhook } from "../outrankWebhook";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -43,6 +44,7 @@ async function startServer() {
   registerCmsRedirects(app);
   registerOAuthRoutes(app);
   registerSitemapRoute(app);
+  registerOutrankWebhook(app);
   // Scheduled endpoints — must be registered BEFORE tRPC to avoid fallthrough
   app.post("/api/scheduled/publish-blog-post", publishBlogPostHandler);
 

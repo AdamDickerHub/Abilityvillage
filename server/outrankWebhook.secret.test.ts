@@ -1,0 +1,40 @@
+import express from "express";
+import { createServer } from "node:http";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { ENV } from "./_core/env";
+import { registerOutrankWebhook } from "./outrankWebhook";
+
+let server: ReturnType<typeof createServer>;
+let baseUrl = "";
+
+beforeAll(async () => {
+  expect(ENV.outrankWebhookToken).toMatch(/.{32,}/);
+  const app = express();
+  app.use(express.json());
+  registerOutrankWebhook(app);
+  server = createServer(app);
+  await new Promise<void>(resolve => server.listen(0, "127.0.0.1", resolve));
+  const address = server.address();
+  if (!address || typeof address === "string") throw new Error("Webhook test server did not start.");
+  baseUrl = `http://127.0.0.1:${address.port}`;
+});
+
+afterAll(async () => {
+  await new Promise<void>(resolve => server.close(() => resolve()));
+});
+
+describe("configured Outrank webhook token", () => {
+  it("authenticates the configured token at the HTTP receiver", async () => {
+    const response = await fetch(`${baseUrl}/api/webhooks/outrank`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${ENV.outrankWebhookToken}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ event_type: "update_article", data: {} }),
+    });
+
+    expect(response.status).toBe(400);
+    await expect(response.json()).resolves.toMatchObject({ error: "Malformed Outrank webhook payload." });
+  });
+});
