@@ -86,6 +86,19 @@ For later source-page enrichment, Firecrawl’s official Scrape API can return m
 - The SHIVYAWATA federation source remains a possible national disability-network lead but requires additional page-level evidence before it can be considered for publication.
 - Retain Connects Autism Tanzania only as a Tanzania-routed, source-linked support-network candidate until country, provenance, and duplicate checks are complete.
 
+## France, Spain, Belgium, and Netherlands support-network cohort
+
+- **France — APF France handicap:** https://www.apf-francehandicap.org/ states that it brings together disabled people, their families, and supportive people; it defends their rights and supports them in daily life throughout France. Qualified as a national disability and family-support network.
+- **France — Autisme France:** https://www.autisme-france.fr/ states that it advises and assists families and that its partner-association network supports approximately 10,000 families with administrative and educational assistance. Qualified as an autism-family support network.
+- **Spain — CERMI:** https://www.cermi.es/ describes itself as Spain’s platform for representation, rights defense, and action for citizens with disabilities. Qualified as a national representative-support network.
+- **Spain — Plena Inclusión España:** https://www.plenainclusion.org/ publishes national content for people with intellectual and developmental disabilities, families, and member organizations. Qualified as a national intellectual-disability and family-support network.
+- **Belgium — Autisme Vlaanderen:** https://autismevlaanderen.be/ states that it shares autism knowledge, connects people, and offers support resources for autistic people and people around them. Qualified as a Belgian autism support network; country route remains Belgium.
+- **Belgium — Inclusion asbl:** https://www.inclusion-asbl.be/ publishes family-oriented activities and rights-defense content for people with intellectual disabilities, relatives, and professionals in the Fédération Wallonie-Bruxelles. Qualified as a Belgian family-support network; country route remains Belgium.
+- **Netherlands — Ieder(in):** https://iederin.nl/ provides national advocacy and accessible-information work concerning people with disabilities or chronic conditions. Qualified as a national representative-support network.
+- **Netherlands — Nederlandse Vereniging voor Autisme:** https://www.autisme.nl/ provides material for autistic people, parents, partners, regional contacts, peer contact, and an activity agenda. Qualified as a national autism family and peer-support network.
+- **Portugal — FENACERCI:** https://www.fenacerci.pt/ documents a federation-wide network that includes 83 participating organizations, with inclusive-community initiatives and family participation. Qualified as a national intellectual-disability support-network lead.
+- **Portugal — Federação Portuguesa de Autismo (FPDA):** https://www.fpda.pt/ identifies itself as a national autism federation with 13 member associations covering mainland Portugal, the Azores, and Madeira, and describes online sessions and free community resources. Qualified as a national autism-family support network.
+
 ## References
 
 [1]: https://docs.firecrawl.dev/api-reference/endpoint/search "Firecrawl Search API Reference"

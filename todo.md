@@ -1792,6 +1792,7 @@
 - [ ] Source support-group candidates for published priority countries into private administrator review
 - [ ] Validate country routing and source provenance before any support-group publication
 - [ ] Prioritize support-group discovery in countries with the largest existing professional directory coverage and no published local groups
+- [x] Validate and publish 9 source-linked support networks across Belgium, France, the Netherlands, Portugal, and Spain; retain Autisme France as an existing reviewed duplicate
 - [x] Publish 19 source-linked United States support groups with zero country-routing mismatches
 - [x] Validate Germany support-group provenance, dismiss 14 off-target results, and publish 2 source-linked national support networks with zero country-routing mismatches
 - [x] Validate and publish 2 source-linked India family-support networks with zero country-routing mismatches
