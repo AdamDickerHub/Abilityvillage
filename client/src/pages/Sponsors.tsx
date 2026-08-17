@@ -49,6 +49,7 @@ export default function Sponsors() {
   const { user, isAuthenticated } = useAuth();
   const [query, setQuery] = useState("");
   const [type, setType] = useState("all");
+  const [focus, setFocus] = useState<"all" | "conditions" | "guides" | "legal-financial">("all");
   const [cartIds, setCartIds] = useState<number[]>([]);
   const [profile, setProfile] = useState<ProfileForm>(emptyProfile);
   const [showProfile, setShowProfile] = useState(false);
@@ -56,14 +57,20 @@ export default function Sponsors() {
   const [billingMonths, setBillingMonths] = useState<1 | 3 | 6 | 12>(1);
   const [creativeName, setCreativeName] = useState("");
   const fileInput = useRef<HTMLInputElement>(null);
-  const inventoryQuery = trpc.sponsorship.listInventory.useQuery({ query: query || undefined });
+  const inventoryQuery = trpc.sponsorship.listInventory.useQuery({ query: query || undefined, includeSensitive: true });
   const workspaceQuery = trpc.sponsorship.myWorkspace.useQuery(undefined, { enabled: Boolean(isAuthenticated) });
   const saveProfile = trpc.sponsorship.saveProfile.useMutation();
   const uploadCreative = trpc.sponsorship.uploadCreative.useMutation();
   const createCampaign = trpc.sponsorship.createCampaign.useMutation();
   const checkoutCampaign = trpc.sponsorshipPayments.createCheckout.useMutation();
 
-  const inventory = (inventoryQuery.data ?? []).filter(item => type === "all" || item.inventoryType === type);
+  const inventory = (inventoryQuery.data ?? []).filter(item => {
+    if (type !== "all" && item.inventoryType !== type) return false;
+    if (focus === "conditions") return item.inventoryType === "condition";
+    if (focus === "guides") return item.inventoryType === "guide";
+    if (focus === "legal-financial") return item.categoryKey === "legal" || item.categoryKey === "financial";
+    return true;
+  });
   const cart = useMemo(() => (inventoryQuery.data ?? []).filter(item => cartIds.includes(item.id)), [inventoryQuery.data, cartIds]);
   const cartTotal = cart.reduce((sum, item) => sum + item.priceCents, 0);
   const types = Array.from(new Set((inventoryQuery.data ?? []).map(item => item.inventoryType)));
@@ -180,13 +187,16 @@ export default function Sponsors() {
                 <label className="relative"><Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" /><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search hubs, conditions, guides, locations, or categories" className="w-full rounded-xl border border-slate-200 py-3 pl-10 pr-4 text-sm outline-none ring-teal-300 focus:ring-2" /></label>
                 <label className="relative"><Filter className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" /><select value={type} onChange={event => setType(event.target.value)} className="w-full appearance-none rounded-xl border border-slate-200 bg-white py-3 pl-10 pr-4 text-sm outline-none ring-teal-300 focus:ring-2"><option value="all">All opportunity types</option>{types.map(item => <option value={item} key={item}>{typeLabels[item] ?? item}</option>)}</select></label>
               </div>
+              <div className="mb-6 flex flex-wrap gap-2" aria-label="Quick sponsorship categories">
+                {([ ["all", "All opportunities"], ["conditions", "All condition pages"], ["guides", "Guide library"], ["legal-financial", "Legal & financial" ] ] as const).map(([value, label]) => <button key={value} onClick={() => setFocus(value)} className={`rounded-full px-4 py-2 text-sm font-bold transition ${focus === value ? "bg-teal-700 text-white" : "border border-teal-100 bg-teal-50 text-teal-800 hover:bg-teal-100"}`}>{label}</button>)}
+              </div>
               {inventoryQuery.isLoading ? <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center text-slate-500">Loading sponsorship opportunities…</div> : inventory.length === 0 ? <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center text-slate-500">No matching opportunities are available at the moment.</div> : <div className="grid gap-4 md:grid-cols-2">
                 {inventory.map(item => {
                   const selected = cartIds.includes(item.id);
                   return <article key={item.id} className={`rounded-2xl border bg-white p-5 transition ${selected ? "border-teal-500 ring-2 ring-teal-100" : "border-slate-200 hover:border-teal-300 hover:shadow-md"}`}>
                     <div className="flex items-start justify-between gap-3"><div><span className="rounded-full bg-teal-50 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-teal-800">Tier {item.tier} · {typeLabels[item.inventoryType] ?? item.inventoryType}</span><h3 className="mt-3 text-lg font-bold">{item.label}</h3></div><span className="text-right text-lg font-bold text-teal-800">{formatMoney(item.priceCents, item.currency)}</span></div>
                     <p className="mt-3 min-h-10 text-sm leading-relaxed text-slate-600">{item.description || `Sponsorship placement on ${item.targetPath}.`}</p>
-                    <div className="mt-4 flex flex-wrap gap-2 text-xs text-slate-600"><span className="rounded-lg bg-slate-100 px-2 py-1">{placementLabels[item.placementType]}</span><span className="rounded-lg bg-slate-100 px-2 py-1">{item.durationDays} days</span>{item.country && <span className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2 py-1"><MapPinned className="h-3 w-3" />{item.country}</span>}{item.sensitive && <span className="rounded-lg bg-amber-100 px-2 py-1 font-semibold text-amber-900">Sensitive placement rules</span>}</div>
+                    <div className="mt-4 flex flex-wrap gap-2 text-xs text-slate-600"><span className="rounded-lg bg-slate-100 px-2 py-1">{placementLabels[item.placementType]}</span><span className="rounded-lg bg-slate-100 px-2 py-1">{item.durationDays} days</span>{item.categoryKey && <span className="rounded-lg bg-slate-100 px-2 py-1 capitalize">{item.categoryKey.replaceAll("-", " ")}</span>}{item.country && <span className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2 py-1"><MapPinned className="h-3 w-3" />{item.country}</span>}{item.sensitive && <span className="rounded-lg bg-amber-100 px-2 py-1 font-semibold text-amber-900">Heightened review required</span>}</div>
                     <div className="mt-5 flex items-center justify-between gap-3"><span className="text-xs text-slate-500">Up to {item.maxSponsors} sponsor{item.maxSponsors === 1 ? "" : "s"}</span><button onClick={() => toggleCart(item.id)} className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition ${selected ? "bg-slate-100 text-slate-700" : "bg-teal-700 text-white hover:bg-teal-800"}`}>{selected ? <><X className="h-4 w-4" />Remove</> : <><ShoppingCart className="h-4 w-4" />Select</>}</button></div>
                   </article>;
                 })}

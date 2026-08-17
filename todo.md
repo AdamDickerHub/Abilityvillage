@@ -1861,6 +1861,12 @@
 - [x] Send a decision email to a submitted proposal’s contact address without exposing administrator-only notes
 - [x] Verify the decision controls, status changes, and notification safeguards before publishing
 
+## Current request: Expanded Sponsorship Categories
+- [x] Audit eligible content routes and existing sponsorship inventory for condition pages, guides, legal, financial, and related resource placements
+- [x] Add editable sponsorship inventory for all eligible condition pages and guide categories, with legal and financial resource placements
+- [x] Improve marketplace category discovery and protect sensitive resource placements with strict approval and density safeguards
+- [x] Verify the expanded category inventory and marketplace filtering before publishing
+
 ## Current request: Country-First Map Routing
 - [x] Audit map and country-link parameters that currently broaden country clicks to a continent filter
 - [x] Make every country click across all global regions open country-only directory results first
