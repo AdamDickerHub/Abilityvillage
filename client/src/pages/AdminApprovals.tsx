@@ -7,11 +7,12 @@ import SEO from "@/components/SEO";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
 
-type SourceKind = "canadian_candidate" | "org_suggestion" | "practice_submission";
+type SourceKind = "canadian_candidate" | "global_candidate" | "org_suggestion" | "practice_submission";
 type Draft = Record<string, any>;
 
 const sourceLabels: Record<SourceKind, { label: string; description: string }> = {
   canadian_candidate: { label: "Canadian official-source candidates", description: "Private candidates from official provincial and territorial service sources." },
+  global_candidate: { label: "Worldwide official-source candidates", description: "Private Firecrawl discoveries from authoritative directories and service sources. Review provenance before creating an editable draft." },
   org_suggestion: { label: "U.S. organization suggestions", description: "Community-submitted U.S. organizations that still need review." },
   practice_submission: { label: "U.S. professional submissions", description: "Submitted practices and professionals awaiting review." },
 };
@@ -47,6 +48,7 @@ export default function AdminApprovals() {
     { label: "Organization suggestions", count: totals?.orgSuggestions ?? 0, href: "/admin?tab=org-suggestions", note: "Needs source and fit review" },
     { label: "Professional submissions", count: totals?.practiceSubmissions ?? 0, href: "/admin?tab=submissions", note: "Needs credentials and listing review" },
     { label: "Canadian source candidates", count: totals?.canadianCandidates ?? 0, href: "/admin/canada-coverage", note: "Private research only" },
+    { label: "Worldwide source candidates", count: totals?.globalCandidates ?? 0, href: "/admin/approvals", note: "Private Firecrawl research only" },
     { label: "Community questions", count: totals?.communityQuestions ?? 0, href: "/admin?tab=community-qa", note: "Public after moderation" },
     { label: "Community answers", count: totals?.communityAnswers ?? 0, href: "/admin?tab=community-qa", note: "Public after moderation" },
     { label: "Professional reviews", count: totals?.reviews ?? 0, href: "/admin?tab=reviews", note: "Public after moderation" },

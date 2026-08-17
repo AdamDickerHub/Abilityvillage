@@ -10,7 +10,7 @@ const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
   return next({ ctx });
 });
 
-const sourceKindSchema = z.enum(["canadian_candidate", "org_suggestion", "practice_submission"]);
+const sourceKindSchema = z.enum(["canadian_candidate", "global_candidate", "org_suggestion", "practice_submission"]);
 const draftInput = z.object({
   name: z.string().min(1).max(512), type: z.string().min(1).max(128), category: z.string().max(256).optional(),
   region: z.string().min(1).max(64), country: z.string().min(1).max(128), stateCode: z.string().max(8).optional(),
@@ -33,6 +33,17 @@ async function getSource(db: NonNullable<Awaited<ReturnType<typeof getDb>>>, sou
       sourceLabel: String(item.source_title ?? "Official Canadian source"), sourceUrl: String(item.source_url ?? item.candidate_url ?? ""),
       name: String(item.candidate_name), type: "Organization", category: "Canadian service navigation", region: "canada", country: "Canada",
       stateCode: String(item.province_code ?? ""), city: "", address: "", zipCode: "", phone: "", email: "", website: String(item.candidate_url ?? ""),
+      description: String(item.summary ?? ""), services: "", conditions: "",
+    };
+  }
+  if (sourceKind === "global_candidate") {
+    const [rows] = await db.execute(sql`SELECT * FROM global_discovery_candidates WHERE id = ${sourceId} LIMIT 1`) as unknown as [Record<string, unknown>[], unknown];
+    const item = rows[0];
+    if (!item) return null;
+    return {
+      sourceLabel: String(item.source_title ?? "Official-source discovery"), sourceUrl: String(item.source_url ?? item.candidate_url ?? ""),
+      name: String(item.candidate_name), type: String(item.candidate_type) === "professional" ? "Professional" : "Organization", category: "Official-source discovery",
+      region: String(item.region ?? "global"), country: String(item.country ?? ""), stateCode: String(item.subdivision ?? ""), city: "", address: "", zipCode: "", phone: "", email: "", website: String(item.candidate_url ?? ""),
       description: String(item.summary ?? ""), services: "", conditions: "",
     };
   }
@@ -63,18 +74,19 @@ export const approvalsRouter = router({
   overview: adminProcedure.query(async () => {
     const db = await getDb();
     if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
-    const [[org], [practice], [canada], [questions], [answers], [reviews], [events], [drafts]] = await Promise.all([
+    const [[org], [practice], [canada], [global], [questions], [answers], [reviews], [events], [drafts]] = await Promise.all([
       db.execute(sql`SELECT COUNT(*) AS total FROM org_suggestions WHERE status = 'pending'`),
       db.execute(sql`SELECT COUNT(*) AS total FROM practice_submissions WHERE status = 'pending'`),
       db.execute(sql`SELECT COUNT(*) AS total FROM canadian_discovery_candidates WHERE status = 'pending_review'`),
+      db.execute(sql`SELECT COUNT(*) AS total FROM global_discovery_candidates WHERE status = 'pending_review'`),
       db.execute(sql`SELECT COUNT(*) AS total FROM community_questions WHERE status = 'pending'`),
       db.execute(sql`SELECT COUNT(*) AS total FROM community_answers WHERE status = 'pending'`),
       db.execute(sql`SELECT COUNT(*) AS total FROM professional_reviews WHERE status = 'pending'`),
       db.execute(sql`SELECT COUNT(*) AS total FROM events WHERE status = 'pending_review'`),
       db.execute(sql`SELECT COUNT(*) AS total FROM directory_listing_drafts WHERE status IN ('draft','ready_for_final_approval')`),
-    ]) as unknown as [[{ total: number | string }[]], [{ total: number | string }[]], [{ total: number | string }[]], [{ total: number | string }[]], [{ total: number | string }[]], [{ total: number | string }[]], [{ total: number | string }[]], [{ total: number | string }[]]];
+    ]) as unknown as [[{ total: number | string }[]], [{ total: number | string }[]], [{ total: number | string }[]], [{ total: number | string }[]], [{ total: number | string }[]], [{ total: number | string }[]], [{ total: number | string }[]], [{ total: number | string }[]], [{ total: number | string }[]]];
     const count = (result: { total: number | string }[]) => Number(result[0]?.total ?? 0);
-    return { orgSuggestions: count(org), practiceSubmissions: count(practice), canadianCandidates: count(canada), communityQuestions: count(questions), communityAnswers: count(answers), reviews: count(reviews), events: count(events), drafts: count(drafts) };
+    return { orgSuggestions: count(org), practiceSubmissions: count(practice), canadianCandidates: count(canada), globalCandidates: count(global), communityQuestions: count(questions), communityAnswers: count(answers), reviews: count(reviews), events: count(events), drafts: count(drafts) };
   }),
 
   listSources: adminProcedure.input(z.object({ sourceKind: sourceKindSchema })).query(async ({ input }) => {
@@ -82,6 +94,10 @@ export const approvalsRouter = router({
     if (!db) return [];
     if (input.sourceKind === "canadian_candidate") {
       const [rows] = await db.execute(sql`SELECT c.*, d.id AS draft_id FROM canadian_discovery_candidates c LEFT JOIN directory_listing_drafts d ON d.source_kind = 'canadian_candidate' AND d.source_id = c.id WHERE c.status = 'pending_review' ORDER BY c.created_at DESC LIMIT 300`) as unknown as [Record<string, unknown>[], unknown];
+      return rows.map((row) => ({ ...row, sourceKind: input.sourceKind, displayName: row.candidate_name, details: row.summary, existingDraftId: row.draft_id }));
+    }
+    if (input.sourceKind === "global_candidate") {
+      const [rows] = await db.execute(sql`SELECT c.*, d.id AS draft_id FROM global_discovery_candidates c LEFT JOIN directory_listing_drafts d ON d.source_kind = 'global_candidate' AND d.source_id = c.id WHERE c.status = 'pending_review' ORDER BY c.created_at ASC LIMIT 300`) as unknown as [Record<string, unknown>[], unknown];
       return rows.map((row) => ({ ...row, sourceKind: input.sourceKind, displayName: row.candidate_name, details: row.summary, existingDraftId: row.draft_id }));
     }
     if (input.sourceKind === "org_suggestion") {
@@ -103,6 +119,7 @@ export const approvalsRouter = router({
     const draftId = Number(result[0].insertId);
     await appendEvent(db, draftId, "created_from_candidate", ctx.user.id, `Private draft created from ${input.sourceKind} #${input.sourceId}. No contact or publication occurred.`);
     if (input.sourceKind === "canadian_candidate") await db.execute(sql`UPDATE canadian_discovery_candidates SET status = 'reviewed', reviewed_by_user_id = ${ctx.user.id}, reviewed_at = NOW() WHERE id = ${input.sourceId}`);
+    if (input.sourceKind === "global_candidate") await db.execute(sql`UPDATE global_discovery_candidates SET status = 'reviewed', reviewed_by_user_id = ${ctx.user.id}, reviewed_at = NOW() WHERE id = ${input.sourceId}`);
     return { draftId, reused: false, notice: "Private editable draft created. It is not public and has not contacted anyone." };
   }),
 

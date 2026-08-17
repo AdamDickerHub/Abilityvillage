@@ -1,0 +1,20 @@
+import { describe, expect, it } from "vitest";
+import { COMMUNITY_HUBS } from "../client/src/data/communityHubs";
+
+describe("COMMUNITY_HUBS", () => {
+  it("contains every public hub once in the required Community menu priority order", () => {
+    expect(COMMUNITY_HUBS.map((hub) => hub.id)).toEqual([
+      "parents", "caregivers", "funding", "education", "self-advocates", "housing", "foster-care", "dentistry", "advocates",
+      "veterans", "technology", "medical-tourism", "mens-health", "womens-health", "volunteers",
+    ]);
+    expect(new Set(COMMUNITY_HUBS.map((hub) => hub.href)).size).toBe(COMMUNITY_HUBS.length);
+  });
+
+  it("provides a direct route, description, and support links for every homepage hub choice", () => {
+    for (const hub of COMMUNITY_HUBS) {
+      expect(hub.href).toMatch(/^\//);
+      expect(hub.description.length).toBeGreaterThan(24);
+      expect(hub.links.length).toBeGreaterThan(1);
+    }
+  });
+});

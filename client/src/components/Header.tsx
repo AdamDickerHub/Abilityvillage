@@ -3,6 +3,7 @@
  * Mega-menu panels: Conditions | Find Help | Community | Dentistry | Technology | Resources | About
  */
 import React, { useState, useEffect, useRef } from "react";
+import { COMMUNITY_HUBS } from "@/data/communityHubs";
 import { Link, useLocation } from "wouter";
 import {
   Brain, Dna, Zap, Eye, HeartPulse, Shield, Activity, Stethoscope,
@@ -470,22 +471,7 @@ export default function Header() {
                 <div>
                   {/* Hub Grid — 4 columns × 3 rows = 12 hub cards */}
                   <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 mb-5">
-                    {[
-                      { icon: Shield, label: "Veterans Hub", href: "/veterans", color: "oklch(0.45 0.12 260)", bg: "oklch(0.95 0.03 260)", links: [["Crisis Situations", "/veterans/crisis-situations"], ["VA Benefits", "/veterans/benefits"], ["Mental Health", "/veterans/mental-health"], ["Housing", "/veterans/housing"]] },
-                      { icon: Heart, label: "Foster Care Hub", href: "/foster-care", color: "oklch(0.65 0.15 10)", bg: "oklch(0.97 0.02 10)", links: [["Becoming a Foster Parent", "/foster-care/parents"], ["Children with Disabilities", "/foster-care/children"], ["Legal Rights", "/foster-care/legal"]] },
-                      { icon: Baby, label: "Parents Hub", href: "/parents", color: "oklch(0.72 0.15 55)", bg: "oklch(0.97 0.03 55)", links: [["Newly Diagnosed", "/parents/newly-diagnosed"], ["IEP & School Rights", "/parents/school-rights"], ["Single Parents", "/parents/single-parents"]] },
-                      { icon: HandHeart, label: "Caregivers Hub", href: "/caregivers", color: "oklch(0.55 0.15 140)", bg: "oklch(0.96 0.03 140)", links: [["Family Caregiver Guide", "/caregivers/family"], ["Respite Care", "/caregivers/respite"], ["Getting Paid", "/caregivers/getting-paid"]] },
-                      { icon: UserCheck, label: "Self-Advocates", href: "/self-advocates", color: "oklch(0.60 0.15 30)", bg: "oklch(0.97 0.02 30)", links: [["Know Your Rights", "/self-advocates/rights"], ["Employment", "/self-advocates/employment"], ["Housing", "/self-advocates/housing"]] },
-                      { icon: Scale, label: "Advocates & Legal", href: "/advocates", color: "oklch(0.48 0.12 192)", bg: "oklch(0.96 0.02 192)", links: [["IEP Advocacy", "/advocates/iep"], ["ADA / 504 / IDEA", "/advocates/ada"], ["Legal Aid", "/advocates/legal-aid"]] },
-                      { icon: Cpu, label: "Assistive Tech", href: "/technology", color: "oklch(0.55 0.15 260)", bg: "oklch(0.96 0.03 260)", links: [["AAC Devices", "/technology/aac"], ["Hearing & Vision", "/technology/hearing"], ["Apps & Software", "/technology/apps"]] },
-                      { icon: Smile, label: "Dentistry Hub", href: "/dentistry", color: "oklch(0.60 0.15 200)", bg: "oklch(0.96 0.03 200)", links: [["Sensory-Friendly", "/dentistry/sensory-friendly"], ["Sedation Dentistry", "/dentistry/sedation"], ["Insurance & Funding", "/dentistry/insurance"]] },
-                      { icon: Home, label: "Housing Hub", href: "/housing", color: "oklch(0.48 0.15 145)", bg: "oklch(0.96 0.03 145)", links: [["Group Homes", "/housing/group-homes"], ["Section 8 & HUD", "/housing/section-8"], ["Home Modifications", "/housing/modifications"]] },
-                      { icon: DollarSign, label: "Funding & Grants", href: "/funding", color: "oklch(0.45 0.18 260)", bg: "oklch(0.96 0.03 260)", links: [["Federal Benefits", "/funding/federal"], ["Medicaid Waivers", "/funding/waivers"], ["Grants Database", "/funding/grants"]] },
-                      { icon: GraduationCap, label: "Education Hub", href: "/education", color: "oklch(0.48 0.18 260)", bg: "oklch(0.96 0.03 260)", links: [["IEP Guide", "/education/iep"], ["504 Plans", "/education/504"], ["School Options Guide", "/education/school-options-guide"]] },
-                      { icon: Star, label: "Volunteers", href: "/volunteers", color: "oklch(0.55 0.15 140)", bg: "oklch(0.96 0.03 140)", links: [["Find Opportunities", "/volunteers"], ["Get Involved", "/get-involved"], ["Events", "/events"]] },
-                      { icon: Heart, label: "Men’s Health", href: "/mens-health", color: "oklch(0.46 0.13 235)", bg: "oklch(0.95 0.03 235)", links: [["Accessible Care", "/mens-health"], ["Crisis Support", "/mens-health/crisis-support"], ["Find Professionals", "/directory?type=Professional"]] },
-                      { icon: Heart, label: "Women’s Health", href: "/womens-health", color: "oklch(0.58 0.15 345)", bg: "oklch(0.97 0.03 345)", links: [["Accessible Care", "/womens-health"], ["Crisis Support", "/womens-health/crisis-support"], ["Find Professionals", "/directory?type=Professional"]] },
-                    ].map(({ icon: Icon, label, href, color, bg, links }) => (
+                    {COMMUNITY_HUBS.map(({ icon: Icon, label, href, color, bg, links }) => (
                       <div key={label} className="rounded-xl border border-gray-100 bg-white p-3 hover:shadow-md transition-all duration-150 group">
                         <Link href={href} className="flex items-center gap-2 mb-2">
                           <div className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: bg }}>

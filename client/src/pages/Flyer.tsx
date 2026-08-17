@@ -3,13 +3,12 @@ import { Link } from "wouter";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
+import ProtectedDownloadButton from "@/components/ProtectedDownloadButton";
 import {
   Download, Printer, Share2, Link2, Check, Mail, FileText,
   QrCode, Globe, Users, BookOpen, Heart, Star, ArrowRight
 } from "lucide-react";
 
-const FLYER_PDF = "/manus-storage/abilityhub-flyer-letter_beba6fa3.pdf";
-const LOI_PDF = "/manus-storage/letter-of-intent-template_4dcd60f1.pdf";
 const SITE_URL = "https://abilityvillage.com";
 
 const stats = [
@@ -23,8 +22,7 @@ const downloads = [
   {
     title: "Ability Village Promotional Flyer",
     desc: "Share Ability Village with your community, school, clinic, or support group. Print-ready Letter size PDF.",
-    href: FLYER_PDF,
-    filename: "Ability Village-Flyer.pdf",
+    resourceKey: "ability-village-flyer" as const,
     icon: FileText,
     color: "oklch(0.48 0.12 192)",
     badge: "Letter / US",
@@ -32,8 +30,7 @@ const downloads = [
   {
     title: "Letter of Intent Template",
     desc: "A 9-section printable template for parents to document their child's care needs for future caregivers.",
-    href: LOI_PDF,
-    filename: "Letter-of-Intent-Template.pdf",
+    resourceKey: "letter-of-intent-template" as const,
     icon: Heart,
     color: "oklch(0.65 0.15 10)",
     badge: "9 Sections",
@@ -135,7 +132,7 @@ export default function FlyerPage() {
             </h2>
             <p className="text-gray-500 text-center mb-10">Print and share these resources at schools, clinics, support groups, and community centers.</p>
             <div className="grid md:grid-cols-2 gap-6">
-              {downloads.map(({ title, desc, href, filename, icon: Icon, color, badge }) => (
+              {downloads.map(({ title, desc, resourceKey, icon: Icon, color, badge }) => (
                 <div key={title} className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm hover:shadow-md transition-all group">
                   <div className="flex items-start gap-4 mb-4">
                     <div className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style={{ backgroundColor: `${color}20` }}>
@@ -150,27 +147,23 @@ export default function FlyerPage() {
                     </div>
                   </div>
                   <div className="flex gap-2">
-                    <a
-                      href={href}
-                      download={filename}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <ProtectedDownloadButton
+                      resourceKey={resourceKey}
+                      sourcePath="/flyer"
                       className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-semibold text-white transition-all hover:-translate-y-0.5"
                       style={{ backgroundColor: color }}
                     >
-                      <Download className="h-4 w-4" />
                       Download PDF
-                    </a>
-                    <a
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    </ProtectedDownloadButton>
+                    <ProtectedDownloadButton
+                      resourceKey={resourceKey}
+                      sourcePath="/flyer"
+                      openInNewTab
                       className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border-2 transition-all hover:-translate-y-0.5"
                       style={{ color, borderColor: `${color}60`, backgroundColor: "white" }}
                     >
-                      <Printer className="h-4 w-4" />
                       Print
-                    </a>
+                    </ProtectedDownloadButton>
                   </div>
                 </div>
               ))}

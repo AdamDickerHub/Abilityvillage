@@ -16,6 +16,7 @@ import {
   UserCheck, Accessibility, Brain, Download, Gavel, UserPlus
 } from "lucide-react";
 import SEO from "@/components/SEO";
+import ProtectedDownloadButton from "@/components/ProtectedDownloadButton";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -848,9 +849,10 @@ export default function AfterParentDiesPage() {
                   <span className="inline-flex items-center gap-1 text-xs font-semibold text-teal-200 mt-2 group-hover:gap-2 transition-all">specialneedsalliance.org <ExternalLink className="h-3 w-3" /></span>
                 </div>
               </a>
-              <a
-                href="/manus-storage/planning-checklist_493caf67.pdf"
-                download="Ability Village-Planning-Checklist.pdf"
+              <ProtectedDownloadButton
+                resourceKey="planning-checklist"
+                sourcePath="/planning/after-parent-dies"
+                hideStateIcon
                 className="flex items-center gap-4 bg-orange-600 hover:bg-orange-700 text-white rounded-xl p-5 transition-all duration-200 group shadow-md"
               >
                 <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
@@ -861,7 +863,7 @@ export default function AfterParentDiesPage() {
                   <p className="text-orange-100 text-sm leading-relaxed">Free printable PDF — bring this to your attorney meeting. Covers SNT, Letter of Intent, guardianship, ABLE, housing waitlists.</p>
                   <span className="inline-flex items-center gap-1 text-xs font-semibold text-orange-200 mt-2 group-hover:gap-2 transition-all">Download PDF <Download className="h-3 w-3" /></span>
                 </div>
-              </a>
+              </ProtectedDownloadButton>
             </div>
 
             <div className="space-y-4">

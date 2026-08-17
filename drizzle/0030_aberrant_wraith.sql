@@ -1,0 +1,1 @@
+ALTER TABLE `directory_listing_drafts` MODIFY COLUMN `source_kind` enum('canadian_candidate','global_candidate','org_suggestion','practice_submission','manual') NOT NULL;

@@ -1,4 +1,4 @@
-import { boolean, int, mysqlEnum, mysqlTable, text, timestamp, varchar } from "drizzle-orm/mysql-core";
+import { boolean, index, int, mysqlEnum, mysqlTable, text, timestamp, varchar } from "drizzle-orm/mysql-core";
 
 /**
  * Core user table backing auth flow.
@@ -101,7 +101,7 @@ export type CanadianDiscoveryCandidate = typeof canadianDiscoveryCandidates.$inf
  */
 export const directoryListingDrafts = mysqlTable("directory_listing_drafts", {
   id: int("id").autoincrement().primaryKey(),
-  sourceKind: mysqlEnum("source_kind", ["canadian_candidate", "org_suggestion", "practice_submission", "manual"]).notNull(),
+  sourceKind: mysqlEnum("source_kind", ["canadian_candidate", "global_candidate", "org_suggestion", "practice_submission", "manual"]).notNull(),
   sourceId: int("source_id"),
   status: mysqlEnum("status", ["draft", "ready_for_final_approval", "published", "discarded"]).default("draft").notNull(),
   name: varchar("name", { length: 512 }).notNull(),
@@ -1158,6 +1158,56 @@ export const searchQueries = mysqlTable("search_queries", {
 
 export type SearchQuery = typeof searchQueries.$inferSelect;
 export type InsertSearchQuery = typeof searchQueries.$inferInsert;
+
+/**
+ * Download events are written only after an authenticated visitor requests one
+ * of Ability Village's protected downloadable files or reports.
+ */
+export const downloadEvents = mysqlTable("download_events", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("user_id").notNull(),
+  resourceKey: varchar("resource_key", { length: 128 }).notNull(),
+  resourceLabel: varchar("resource_label", { length: 256 }).notNull(),
+  sourcePath: varchar("source_path", { length: 512 }).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+}, table => ({
+  userCreatedAtIdx: index("download_events_user_created_at_idx").on(table.userId, table.createdAt),
+  resourceCreatedAtIdx: index("download_events_resource_created_at_idx").on(table.resourceKey, table.createdAt),
+}));
+
+export type DownloadEvent = typeof downloadEvents.$inferSelect;
+export type InsertDownloadEvent = typeof downloadEvents.$inferInsert;
+
+/**
+ * Private, source-linked candidates discovered through approved global research.
+ * These are review records only: a separate administrator draft and final
+ * publication action are required before any directory listing is public.
+ */
+export const globalDiscoveryCandidates = mysqlTable("global_discovery_candidates", {
+  id: int("id").autoincrement().primaryKey(),
+  region: varchar("region", { length: 64 }).notNull(),
+  country: varchar("country", { length: 128 }).notNull(),
+  subdivision: varchar("subdivision", { length: 128 }),
+  candidateType: mysqlEnum("candidate_type", ["professional", "organization"]).notNull(),
+  candidateName: varchar("candidate_name", { length: 256 }).notNull(),
+  candidateUrl: varchar("candidate_url", { length: 512 }).notNull().unique(),
+  sourceTitle: varchar("source_title", { length: 256 }).notNull(),
+  sourceUrl: varchar("source_url", { length: 512 }).notNull(),
+  sourceDomain: varchar("source_domain", { length: 256 }),
+  searchQuery: varchar("search_query", { length: 512 }).notNull(),
+  summary: text("summary"),
+  status: mysqlEnum("status", ["pending_review", "reviewed", "dismissed"]).default("pending_review").notNull(),
+  adminNotes: text("admin_notes"),
+  reviewedByUserId: int("reviewed_by_user_id"),
+  reviewedAt: timestamp("reviewed_at"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+}, table => ({
+  regionStatusIdx: index("global_candidates_region_status_idx").on(table.region, table.status),
+  countryStatusIdx: index("global_candidates_country_status_idx").on(table.country, table.status),
+}));
+
+export type GlobalDiscoveryCandidate = typeof globalDiscoveryCandidates.$inferSelect;
+export type InsertGlobalDiscoveryCandidate = typeof globalDiscoveryCandidates.$inferInsert;
 
 // ─── Content Reports ──────────────────────────────────────────────────────────
 export const contentReports = mysqlTable("content_reports", {

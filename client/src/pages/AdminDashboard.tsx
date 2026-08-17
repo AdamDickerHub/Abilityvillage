@@ -111,7 +111,7 @@ import SEO from "@/components/SEO";
 import FirstMonthPerformanceReview from "@/components/FirstMonthPerformanceReview";
 import { GuidedStartConversionSummary, QuarterlySearchInsightsChecklist } from "@/components/AdminInsightReviewGuides";
 
-type AdminTab = "submissions" | "users" | "blog" | "claims" | "newsletter" | "events" | "org-suggestions" | "feature-requests" | "analytics" | "search-analytics" | "resource-proposals" | "community-qa" | "reviews";
+type AdminTab = "submissions" | "users" | "blog" | "claims" | "newsletter" | "events" | "org-suggestions" | "feature-requests" | "analytics" | "downloads" | "search-analytics" | "resource-proposals" | "community-qa" | "reviews";
 
 const STATUS_COLORS: Record<string, string> = {
   pending: "oklch(0.72 0.15 55)",
@@ -132,7 +132,7 @@ export default function AdminDashboard() {
   const { user, loading, isAuthenticated } = useAuth();
   const [activeTab, setActiveTab] = useState<AdminTab>(() => {
     const requested = new URLSearchParams(window.location.search).get("tab") as AdminTab | null;
-    const allowed: AdminTab[] = ["submissions", "users", "blog", "claims", "newsletter", "events", "org-suggestions", "feature-requests", "analytics", "search-analytics", "resource-proposals", "community-qa", "reviews"];
+    const allowed: AdminTab[] = ["submissions", "users", "blog", "claims", "newsletter", "events", "org-suggestions", "feature-requests", "analytics", "downloads", "search-analytics", "resource-proposals", "community-qa", "reviews"];
     return requested && allowed.includes(requested) ? requested : "submissions";
   });
   const [showEmailPreview, setShowEmailPreview] = useState(false);
@@ -195,6 +195,10 @@ export default function AdminDashboard() {
   const { data: searchInsightSummary, refetch: refetchSearchInsightSummary } = trpc.aiSearch.getInsights.useQuery(
     undefined,
     { enabled: isAuthenticated && user?.role === "admin" && activeTab === "search-analytics" }
+  );
+  const { data: downloadActivity, isLoading: downloadActivityLoading } = trpc.downloads.adminActivity.useQuery(
+    { limit: 100 },
+    { enabled: isAuthenticated && user?.role === "admin" && activeTab === "downloads" }
   );
   const updateSearchInsightMutation = trpc.aiSearch.updateInsight.useMutation({
     onSuccess: () => {
@@ -359,6 +363,7 @@ export default function AdminDashboard() {
                 { id: "org-suggestions" as AdminTab, label: "Org Suggestions", icon: Building2, badge: (orgSuggestions as any[])?.filter((s: any) => s.status === "pending").length ?? 0 },
                 { id: "feature-requests" as AdminTab, label: "Feature Requests", icon: Lightbulb, badge: (featureReqs as any[])?.filter((r: any) => r.status === "new").length ?? 0 },
                 { id: "analytics" as AdminTab, label: "Analytics", icon: BarChart2, badge: 0 },
+                { id: "downloads" as AdminTab, label: "Downloads", icon: Download, badge: 0 },
                 { id: "search-analytics" as AdminTab, label: "Search Analytics", icon: Search, badge: 0 },
                 { id: "resource-proposals" as AdminTab, label: "Resource Proposals", icon: Lightbulb, badge: 1 },
                 { id: "community-qa" as AdminTab, label: "Community Q&A", icon: MessageSquare, badge: ((pendingQuestions as any[])?.length ?? 0) + ((pendingAnswers as any[])?.length ?? 0) },
@@ -1023,6 +1028,29 @@ export default function AdminDashboard() {
               </div>
               <FirstMonthPerformanceReview />
               <GuidedStartConversionSummary />
+            </div>
+          )}
+
+          {activeTab === "downloads" && (
+            <div>
+              <div className="mb-6">
+                <h2 className="text-xl font-bold text-gray-900">Protected Download Activity</h2>
+                <p className="mt-1 text-sm text-gray-500">Account-linked requests for Ability Village files and reports. Timestamps use your browser’s local timezone.</p>
+              </div>
+              {downloadActivityLoading ? (
+                <div className="flex justify-center py-16"><Loader2 className="h-6 w-6 animate-spin text-teal-600" /></div>
+              ) : !downloadActivity?.length ? (
+                <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-10 text-center text-sm text-slate-500">No protected file or report downloads have been recorded yet.</div>
+              ) : (
+                <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+                  <table className="w-full min-w-[760px] text-left text-sm">
+                    <thead className="bg-slate-50 text-xs font-bold uppercase tracking-wide text-slate-500"><tr><th className="px-4 py-3">Account</th><th className="px-4 py-3">Resource</th><th className="px-4 py-3">Source page</th><th className="px-4 py-3">Downloaded</th></tr></thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {downloadActivity.map(item => <tr key={item.id} className="align-top"><td className="px-4 py-3"><p className="font-semibold text-slate-800">{item.userName || "Account holder"}</p><p className="text-xs text-slate-500">{item.userEmail || `User #${item.userId}`}</p></td><td className="px-4 py-3 font-medium text-slate-700">{item.resourceLabel}</td><td className="px-4 py-3 text-slate-600">{item.sourcePath}</td><td className="px-4 py-3 whitespace-nowrap text-slate-600">{new Date(item.createdAt).toLocaleString()}</td></tr>)}
+                    </tbody>
+                  </table>
+                </div>
+              )}
             </div>
           )}
 

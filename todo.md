@@ -1720,3 +1720,42 @@
 ## Current request: Soro Blog Widget
 - [x] Add the user-provided Soro blog widget to the public blog page with a safe client-side script lifecycle
 - [ ] Validate the Soro widget’s public-page rendering and publish the integration
+
+## Current request: First Soro Article Publication
+- [ ] Retrieve the first available Soro article and confirm its publishable content and metadata
+- [ ] Publish the first Soro article to Ability Village with provider provenance retained
+- [ ] Verify the live article and provide its direct domain link
+
+## Current request: Location-Aware Condition and Service Discovery
+- [ ] Inspect current condition, country, state or province, city, and service query handling across directory links and search controls
+- [ ] Preserve the selected condition and service context while filtering directory results by country, state or province, and city
+- [ ] Add or correct cross-links for representative Canada anxiety or depression, Florida foster-care, and New York autism discovery journeys
+- [ ] Add regression coverage and verify responsive directory results for the combined filters
+
+## Current request: Account-Gated Downloads and Download Tracking
+- [ ] Inventory file and report download paths and confirm an appropriate protected-delivery pattern
+- [ ] Add a secure download-event data model and authenticated server-side download log
+- [ ] Require registration before downloadable files and reports are delivered
+- [ ] Route unauthenticated download requests into a simplified registration flow and return them to the requested resource
+- [ ] Add an administrator download-activity view with account, resource, and timestamp details
+- [ ] Add regression coverage for registration gating, download logging, and administrator access
+
+## Current request: Homepage Hub Discovery
+- [x] Audit homepage content against the complete Ability Village hub inventory and identify missing discovery links
+- [x] Mirror the Community menu hub order exactly in the homepage hub directory
+- [x] Add an accessible “What brings you here?” guided path that routes visitors to the relevant hub
+- [x] Add a complete, organized homepage directory of all hubs, including Veterans and Women’s Health
+- [x] Verify desktop and mobile routes, visibility, and accessibility for every homepage hub entry
+
+## Current request: Review-First Directory Expansion
+- [ ] Identify the lowest-coverage provinces, states, and countries in the professional directory
+- [ ] Inspect Firecrawl capabilities and define official-source collection rules before any external data collection
+- [ ] Define or improve a private candidate-ingestion and verification workflow with no automatic public publication
+- [ ] Run a controlled worldwide candidate-sourcing batch for professionals and organizations in underrepresented regions
+- [ ] Target 100 private professional candidates per African country, beginning with Uganda, while collecting all credible organization candidates
+- [ ] Prepare administrator coverage priorities and validate the review-first workflow
+
+## Long-term roadmap: Continent and Country Directory Discovery
+- [ ] Create continent landing pages with complete country lists and direct country-level discovery paths
+- [ ] Add country filters for professionals, organizations, and support groups across the directory
+- [ ] Develop country-specific resource and support-group discovery coverage before prioritizing any public rollout
