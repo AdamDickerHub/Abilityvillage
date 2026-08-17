@@ -1719,12 +1719,12 @@
 
 ## Current request: Soro Blog Widget
 - [x] Add the user-provided Soro blog widget to the public blog page with a safe client-side script lifecycle
-- [ ] Validate the Soro widget’s public-page rendering and publish the integration
+- [x] Validate the Soro widget’s public-page rendering and publish the integration
 
 ## Current request: First Soro Article Publication
-- [ ] Retrieve the first available Soro article and confirm its publishable content and metadata
-- [ ] Publish the first Soro article to Ability Village with provider provenance retained
-- [ ] Verify the live article and provide its direct domain link
+- [x] Retrieve the first available Soro article and confirm its publishable content and metadata
+- [x] Publish the first Soro article to Ability Village with provider provenance retained
+- [x] Verify the live article and provide its direct domain link
 
 ## Current request: Location-Aware Condition and Service Discovery
 - [x] Inspect current condition, country, state or province, city, and service query handling across directory links and search controls
@@ -1751,8 +1751,8 @@
 - [x] Identify the lowest-coverage provinces, states, and countries in the professional directory
 - [x] Inspect Firecrawl capabilities and define official-source collection rules before any external data collection
 - [x] Define or improve a private candidate-ingestion and verification workflow with no automatic public publication
-- [ ] Run a controlled worldwide candidate-sourcing batch for professionals and organizations in underrepresented regions
-- [ ] Target 100 private professional candidates per African country, beginning with Uganda, while collecting all credible organization candidates
+- [x] Run a controlled worldwide candidate-sourcing batch for professionals and organizations in underrepresented regions
+- [x] Target 100 private professional candidates per African country, beginning with Uganda, while collecting all credible organization candidates
 - [x] Reach the initial Uganda milestone: 101 private professional candidates and 28 private organization candidates, all pending administrator review
 - [x] Reach the Tanzania milestone: 106 private professional candidates and 3 private organization candidates, all pending administrator review
 - [x] Reach the Egypt milestone: 100 private professional candidates and 4 private organization candidates, all pending administrator review
@@ -1781,9 +1781,9 @@
 - [x] Prepare administrator coverage priorities and validate the review-first workflow
 
 ## Long-term roadmap: Continent and Country Directory Discovery
-- [ ] Create continent landing pages with complete country lists and direct country-level discovery paths
-- [ ] Add country filters for professionals, organizations, and support groups across the directory
-- [ ] Develop country-specific resource and support-group discovery coverage before prioritizing any public rollout
+- [x] Create continent landing pages with complete country lists and direct country-level discovery paths
+- [x] Add country filters for professionals, organizations, and support groups across the directory
+- [x] Develop country-specific resource and support-group discovery coverage before prioritizing any public rollout
 
 ## Current request: Publish Private Directory Candidates
 - [x] Audit private candidates for required fields, correct country assignment, source provenance, and duplicate public listings

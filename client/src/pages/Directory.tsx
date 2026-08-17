@@ -472,7 +472,7 @@ export default function DirectoryPage() {
   const urlCondition = params.get("condition") ?? "";
   const urlSpecialty = params.get("specialty") ?? "";
   const urlService = params.get("service") ?? urlSpecialty;
-  const urlType = params.get("type") ?? "";
+  const urlType = params.get("type") ?? params.get("category") ?? "";
   const urlLocation = params.get("location") ?? "";
   const urlCountry = params.get("country") ?? "";
   const urlCity = params.get("city") ?? "";

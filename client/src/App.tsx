@@ -10,6 +10,7 @@ import { BookmarksProvider } from "./contexts/BookmarksContext";
 import ConditionDetailPage from "./pages/ConditionDetail";
 import Home from "./pages/Home";
 import DirectoryPage from "./pages/Directory";
+import ContinentDirectory from "./pages/ContinentDirectory";
 import DentistryPage from "./pages/Dentistry";
 import FosterCarePage from "./pages/FosterCare";
 import AdvocatesPage from "./pages/Advocates";
@@ -251,6 +252,12 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/directory/africa" component={ContinentDirectory} />
+      <Route path="/directory/south-america" component={ContinentDirectory} />
+      <Route path="/directory/middle-east" component={ContinentDirectory} />
+      <Route path="/directory/asia-pacific" component={ContinentDirectory} />
+      <Route path="/directory/central-america" component={ContinentDirectory} />
+      <Route path="/directory/caribbean" component={ContinentDirectory} />
       <Route path="/directory" component={DirectoryPage} />
       <Route path="/conditions" component={ConditionsPage} />
       <Route path="/dentistry" component={DentistryPage} />

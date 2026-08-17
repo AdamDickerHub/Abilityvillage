@@ -44,6 +44,7 @@ export const CATEGORIES = [
   'Rehabilitation',
   'Legal Advocate',
   'Caregiver Support',
+  'Support Group',
   'Assistive Technology',
   'Multiple Sclerosis',
   'Muscular Dystrophy',
