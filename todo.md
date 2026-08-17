@@ -1781,7 +1781,10 @@
 - [x] Prepare administrator coverage priorities and validate the review-first workflow
 
 ## Long-term roadmap: Continent and Country Directory Discovery
-- [ ] Create continent landing pages with complete country lists and direct country-level discovery paths
+- [x] Create continent landing pages with complete country lists and direct country-level discovery paths
+- [x] Define canonical continent routes and route-safe country links using the existing regional data inventory
+- [x] Build a reusable continent discovery page with country-level professional and organization paths
+- [x] Validate continent pages and country-filtered directory routes on desktop and mobile
 - [ ] Add country filters for professionals, organizations, and support groups across the directory
 - [ ] Develop country-specific resource and support-group discovery coverage before prioritizing any public rollout
 
