@@ -1826,6 +1826,16 @@
 - [ ] Correct any remaining live crawler-guidance or event metadata gaps and re-verify the affected routes
 - [ ] Remove remaining legacy SpecialNeeds.help attribution from public event pages and event records
 
+## Current request: Puberty and Body-Changes Support Resource
+- [x] Review the attached puberty guide and identify safe, parent-centered additions for the relevant hubs
+- [x] Create a plain-language puberty, body-changes, hygiene, and communication support guide with clinician and consent safeguards
+- [x] Cross-link the completed resource from relevant family, caregiver, education, self-advocacy, and health hubs
+
+## Current request: Large Image Optimization
+- [ ] Replace the homepage hero with the supplied optimized WebP asset
+- [ ] Audit static website images and optimize oversized referenced files without degrading their intended display
+- [ ] Verify optimized image payloads and responsive visual presentation before publishing
+
 ## Current request: Country-First Map Routing
 - [x] Audit map and country-link parameters that currently broaden country clicks to a continent filter
 - [x] Make every country click across all global regions open country-only directory results first

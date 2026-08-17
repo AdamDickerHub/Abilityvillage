@@ -174,7 +174,7 @@ export default function DentistryPage() {
         section="community"
         title="Inclusive Dentistry"
         subtitle="Sensory-friendly dental practices, sedation options, condition-specific oral health guides, and funding resources for people with disabilities across 100+ countries."
-        heroImage="/manus-storage/section-dentistry_f5baa58d.jpg"
+        heroImage="/manus-storage/section-dentistry_f5baa58d-optimized_128a9c25.webp"
         heroColor="oklch(0.48 0.12 192)"
         badge="Sensory-Friendly · Sedation · Pediatric · International"
         breadcrumb={[{ label: "Dentistry", href: "/dentistry" }]}

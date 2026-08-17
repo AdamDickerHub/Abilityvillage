@@ -23,6 +23,7 @@ import TechnologyPage from "./pages/Technology";
 import ConditionsPage from "./pages/Conditions";
 import ResourcesPage from "./pages/Resources";
 import MedicalTourismPage from "./pages/MedicalTourism";
+import PubertySupportGuide from "./pages/PubertySupportGuide";
 import HubCrisisSupport from "./pages/HubCrisisSupport";
 import CommunityCrisisGuides from "./pages/CommunityCrisisGuides";
 import CrisisPage from "./pages/Crisis";
@@ -326,6 +327,7 @@ function Router() {
       <Route path="/guides/community-health-centers">{() => <AbilityVillageResourceGuide guideKey="community-health-centers" />}</Route>
       <Route path="/employment/readiness">{() => <AbilityVillageResourceGuide guideKey="readiness" />}</Route>
       <Route path="/guides/international-rights">{() => <AbilityVillageResourceGuide guideKey="international-rights-benefits" />}</Route>
+      <Route path="/guides/puberty-support" component={PubertySupportGuide} />
       <Route path="/start-here"><RedirectTo to="/guides/getting-started" /></Route>
       <Route path="/how-to-use"><RedirectTo to="/guides/using-ability-village" /></Route>
       <Route path="/legal-advocacy"><RedirectTo to="/advocates/legal-navigator" /></Route>

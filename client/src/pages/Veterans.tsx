@@ -88,7 +88,7 @@ export default function VeteransPage() {
     <PageLayout section="community"
       title="Veterans with Disabilities"
       subtitle="VA disability benefits, veteran-specific support programs, adaptive sports, and resources for service members with disabilities — USA, Canada, and UK."
-      heroImage="/manus-storage/section-veterans_7db60993.jpg"
+      heroImage="/manus-storage/section-veterans_7db60993-optimized_e7710c9a.webp"
       heroColor="oklch(0.45 0.12 260)"
       badge="VA Benefits · PTSD · Adaptive Sports · VSOs"
       breadcrumb={[{ label: "Veterans", href: "/veterans" }]}

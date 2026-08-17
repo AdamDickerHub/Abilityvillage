@@ -401,7 +401,7 @@ const serviceAreas = [
     title: "Professional Directory",
     desc: "Find verified therapists, specialists, educators, social workers, and more across the USA, Canada, UK, Europe, Africa, South America, Middle East, and Asia-Pacific.",
     href: "/directory",
-    image: "/manus-storage/hero-main_4305d6b6.jpg",
+    image: "/manus-storage/ability-village-hero-optimized_05e6b5a4.webp",
     badge: "28,971+ Professionals",
     color: "oklch(0.48 0.12 192)",
   },
@@ -419,7 +419,7 @@ const serviceAreas = [
     title: "Inclusive Dentistry",
     desc: "Sensory-friendly dental practices, sedation dentistry, and oral health resources for people with disabilities.",
     href: "/dentistry",
-    image: "/manus-storage/section-dentistry_f5baa58d.jpg",
+    image: "/manus-storage/section-dentistry_f5baa58d-optimized_128a9c25.webp",
     badge: "Find a Dentist",
     color: "oklch(0.60 0.15 200)",
   },
@@ -428,7 +428,7 @@ const serviceAreas = [
     title: "Foster Care Support",
     desc: "Resources for foster children with disabilities, foster parents, and agencies navigating special needs placements.",
     href: "/foster-care",
-    image: "/manus-storage/section-foster-care_3706788a.jpg",
+    image: "/manus-storage/section-foster-care_3706788a-optimized_7c410f82.webp",
     badge: "Family Support",
     color: "oklch(0.65 0.15 10)",
   },
@@ -437,7 +437,7 @@ const serviceAreas = [
     title: "Advocates & Legal",
     desc: "Disability rights advocates, IEP specialists, legal aid, and organizations fighting for inclusion and equality.",
     href: "/advocates",
-    image: "/manus-storage/section-advocates_a6dce518.jpg",
+    image: "/manus-storage/section-advocates_a6dce518-optimized_a179e63a.webp",
     badge: "Know Your Rights",
     color: "oklch(0.48 0.12 192)",
   },
@@ -446,7 +446,7 @@ const serviceAreas = [
     title: "Caregivers",
     desc: "Support, training, and community for family and professional caregivers. You are not alone in this journey.",
     href: "/caregivers",
-    image: "/manus-storage/section-caregivers_fd2e5261.jpg",
+    image: "/manus-storage/section-caregivers_fd2e5261-optimized_22be0546.webp",
     badge: "Caregiver Resources",
     color: "oklch(0.55 0.15 140)",
   },
@@ -455,7 +455,7 @@ const serviceAreas = [
     title: "Parents & Families",
     desc: "Guides, community, and expert resources for parents raising children with disabilities or special needs.",
     href: "/parents",
-    image: "/manus-storage/section-parents_c076b6d3.jpg",
+    image: "/manus-storage/section-parents_c076b6d3-optimized_7748d2d3.webp",
     badge: "Family Guides",
     color: "oklch(0.72 0.15 55)",
   },
@@ -464,7 +464,7 @@ const serviceAreas = [
     title: "Volunteers",
     desc: "Make a difference. Find volunteer opportunities with disability organizations in your community.",
     href: "/volunteers",
-    image: "/manus-storage/section-volunteers_521c466e.jpg",
+    image: "/manus-storage/section-volunteers_521c466e-optimized_0fc70641.webp",
     badge: "Get Involved",
     color: "oklch(0.55 0.15 140)",
   },
@@ -473,7 +473,7 @@ const serviceAreas = [
     title: "Veterans",
     desc: "VA disability benefits, veteran-specific support programs, and resources for service members with disabilities.",
     href: "/veterans",
-    image: "/manus-storage/section-veterans_7db60993.jpg",
+    image: "/manus-storage/section-veterans_7db60993-optimized_e7710c9a.webp",
     badge: "Veteran Support",
     color: "oklch(0.45 0.12 260)",
   },
@@ -491,7 +491,7 @@ const serviceAreas = [
     title: "Assistive Technology",
     desc: "AAC devices, hearing aids, vision aids, apps, and smart home tools that empower independence.",
     href: "/technology",
-    image: "/manus-storage/section-technology_8c889e01.jpg",
+    image: "/manus-storage/section-technology_8c889e01-optimized_acb4891d.webp",
     badge: "Tech for All",
     color: "oklch(0.48 0.12 192)",
   },
@@ -1007,7 +1007,7 @@ export default function Home() {
     titleHighlight: homeContentByKey["home.hero.titleHighlight"] ?? "Answers, Resources",
     titleSuffix: homeContentByKey["home.hero.titleSuffix"] ?? "and Support",
     description: homeContentByKey["home.hero.description"] ?? "Ability Village is the world's most comprehensive disability and special needs support hub — connecting families, caregivers, veterans, and self-advocates with the answers and resources they need across 100+ countries.",
-    image: homeContentByKey["home.hero.image"] ?? "/manus-storage/hero-main_4305d6b6.jpg",
+    image: homeContentByKey["home.hero.image"] ?? "/manus-storage/ability-village-hero-optimized_05e6b5a4.webp",
   };
 
   // Compute per-state/province listing counts for the map badges
@@ -1900,7 +1900,7 @@ export default function Home() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               {/* Dentistry */}
               <div className="relative rounded-2xl overflow-hidden group">
-                <img src="/manus-storage/section-dentistry_f5baa58d.jpg" alt="Inclusive dentistry" loading="lazy" decoding="async" className="w-full h-72 object-cover transition-transform duration-500 group-hover:scale-105" />
+                <img src="/manus-storage/section-dentistry_f5baa58d-optimized_128a9c25.webp" alt="Inclusive dentistry" loading="lazy" decoding="async" className="w-full h-72 object-cover transition-transform duration-500 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
                 <div className="absolute inset-0 p-8 flex flex-col justify-end">
                   <div className="flex items-center gap-2 mb-3">
@@ -1921,7 +1921,7 @@ export default function Home() {
 
               {/* Technology */}
               <div className="relative rounded-2xl overflow-hidden group">
-                <img src="/manus-storage/section-technology_8c889e01.jpg" alt="Assistive technology" loading="lazy" decoding="async" className="w-full h-72 object-cover transition-transform duration-500 group-hover:scale-105" />
+                <img src="/manus-storage/section-technology_8c889e01-optimized_acb4891d.webp" alt="Assistive technology" loading="lazy" decoding="async" className="w-full h-72 object-cover transition-transform duration-500 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
                 <div className="absolute inset-0 p-8 flex flex-col justify-end">
                   <div className="flex items-center gap-2 mb-3">
@@ -1948,7 +1948,7 @@ export default function Home() {
           <div className="container">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               <div>
-                <img src="/manus-storage/section-veterans_7db60993.jpg" alt="Veterans with disabilities" loading="lazy" decoding="async" className="w-full rounded-2xl shadow-lg object-cover h-80" />
+                <img src="/manus-storage/section-veterans_7db60993-optimized_e7710c9a.webp" alt="Veterans with disabilities" loading="lazy" decoding="async" className="w-full rounded-2xl shadow-lg object-cover h-80" />
               </div>
               <div>
                 <div className="flex items-center gap-3 mb-4">
@@ -2005,7 +2005,7 @@ export default function Home() {
                 </Link>
               </div>
               <div>
-                <img src="/manus-storage/section-foster-care_3706788a.jpg" alt="Foster care support" loading="lazy" decoding="async" className="w-full rounded-2xl shadow-lg object-cover h-80" />
+                <img src="/manus-storage/section-foster-care_3706788a-optimized_7c410f82.webp" alt="Foster care support" loading="lazy" decoding="async" className="w-full rounded-2xl shadow-lg object-cover h-80" />
               </div>
             </div>
           </div>

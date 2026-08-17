@@ -291,7 +291,7 @@ export default function CaregiversPage() {
     <PageLayout section="community"
       title="Caregiver Support"
       subtitle="You are not alone. Ability Village provides resources, community, and support for family and professional caregivers of people with disabilities."
-      heroImage="/manus-storage/section-caregivers_fd2e5261.jpg"
+      heroImage="/manus-storage/section-caregivers_fd2e5261-optimized_22be0546.webp"
       heroColor="oklch(0.48 0.12 192)"
       badge="Family · Professional · Respite"
       breadcrumb={[{ label: "Caregivers", href: "/caregivers" }]}

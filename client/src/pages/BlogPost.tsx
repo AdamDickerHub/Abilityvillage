@@ -284,7 +284,7 @@ export default function BlogPost() {
                     onError={(e) => {
                       // Fallback images keyed by slug for known broken covers
                       const fallbacks: Record<string, string> = {
-                        "disability-benefits-veterans-guide": "/manus-storage/blog-veterans-cover_d2448157.jpg",
+                        "disability-benefits-veterans-guide": "/manus-storage/blog-veterans-cover_d2448157-optimized_a596cc99.webp",
                       };
                       const fb = fallbacks[post.slug];
                       if (fb && e.currentTarget.src !== fb) {

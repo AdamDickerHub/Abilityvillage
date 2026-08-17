@@ -160,7 +160,7 @@ export default function TechnologyPage() {
         section="community"
         title="Assistive Technology"
         subtitle="AAC devices, hearing aids, vision aids, mobility tools, apps, and smart home solutions — curated to empower independence for people with disabilities across 100+ countries."
-        heroImage="/manus-storage/section-technology_8c889e01.jpg"
+        heroImage="/manus-storage/section-technology_8c889e01-optimized_acb4891d.webp"
         heroColor="oklch(0.48 0.12 192)"
         badge="AAC · Mobility · Vision · Hearing · Apps"
         breadcrumb={[{ label: "Assistive Technology", href: "/technology" }]}

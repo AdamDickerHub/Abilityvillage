@@ -100,7 +100,7 @@ export default function ParentsPage() {
     <PageLayout section="community"
       title="Parents & Families"
       subtitle="Guides, community, and expert resources for parents raising children with disabilities or special needs — from early intervention through adulthood."
-      heroImage="/manus-storage/section-parents_c076b6d3.jpg"
+      heroImage="/manus-storage/section-parents_c076b6d3-optimized_7748d2d3.webp"
       heroColor="oklch(0.72 0.15 55)"
       badge="Early Intervention · IEP · Benefits · Community"
       breadcrumb={[{ label: "Parents & Families", href: "/parents" }]}
