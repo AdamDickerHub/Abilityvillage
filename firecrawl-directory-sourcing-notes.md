@@ -18,6 +18,12 @@ For later source-page enrichment, Firecrawl’s official Scrape API can return m
 - European Disability Forum lists Ieder(in) as a Dutch umbrella organization of people with disabilities and chronic conditions: https://www.edf-feph.org/our-members/iederin/
 - Use these professional-body and representative-organization leads only as candidate-source starting points; preserve source URLs and route every result to private administrator review.
 
+## Romania source expansion leads
+
+- World Federation of Occupational Therapists lists the Professional Association of Occupational Therapists from Romania as its Romania member organization: https://wfot.org/member-organisations/romania-professional-association-of-occupational-therapists-from-romania
+- European Social Network lists Romania's Professional Association of Social Assistance (ASSOC): https://www.esn-eu.org/members/professional-association-social-assistance-assoc
+- Use these professional-body leads only as candidate-source starting points; preserve source URLs and route every result to private administrator review.
+
 ## References
 
 [1]: https://docs.firecrawl.dev/api-reference/endpoint/search "Firecrawl Search API Reference"
