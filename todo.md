@@ -1817,3 +1817,13 @@
 - [x] Upsert Outrank articles idempotently by slug while preserving provider provenance and using reviewable draft status by default
 - [x] Configure a dedicated shared webhook token and provide the exact Outrank integration values
 - [x] Test authentication, creation, update, and malformed-payload safeguards before publishing the integration
+
+## Current request: Outrank Test 401 Compatibility
+- [ ] Inspect Outrank’s test-request authentication format and the receiver’s current token handling
+- [ ] Support Outrank’s documented token transport while requiring an exact configured token value
+- [ ] Verify compatible token formats reject wrong tokens and allow the provider test to reach payload validation
+
+## Current request: Outrank Production 401 Investigation
+- [ ] Inspect production secret availability and live webhook response behavior without exposing the token
+- [ ] Correct any production-only token configuration or request-handling mismatch while retaining strict authentication
+- [ ] Verify the live endpoint behavior and provide the exact final Outrank test steps
