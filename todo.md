@@ -1793,6 +1793,7 @@
 - [ ] Prioritize support-group discovery in countries with the largest existing professional directory coverage and no published local groups
 - [x] Publish 19 source-linked United States support groups with zero country-routing mismatches
 - [x] Validate Germany support-group provenance, dismiss 14 off-target results, and publish 2 source-linked national support networks with zero country-routing mismatches
+- [x] Validate and publish 2 source-linked India family-support networks with zero country-routing mismatches
 
 ## Current request: Publish Private Directory Candidates
 - [x] Audit private candidates for required fields, correct country assignment, source provenance, and duplicate public listings

@@ -43,6 +43,13 @@ For later source-page enrichment, Firecrawl’s official Scrape API can return m
 - **Autismus Deutschland e.V.** is the Federal Association for the Support of People with Autism and provides family-facing services, parent courses, and a regional service map: https://www.autismus.de/. It is suitable for a private, source-linked review candidate as a Germany-routed autism-family support network.
 - Preserve the official source URL, country = Germany, and pending-review status for each qualified candidate. Do not publish generic informational pages or foreign services as German support groups.
 
+## India support-network validation
+
+- **Action for Autism (AFA)** identifies itself as a national not-for-profit organization that supports the rights of autistic people and their families, with services, training, advocacy, events, and a parent-child training program: https://www.autism-india.org/.
+- **India Autism Center (IAC)** identifies itself as an Indian not-for-profit providing holistic care, training, research, parent-facing support, and community-oriented services: https://indiaautismcenter.org/.
+- **Nayi Disha Resource Centre** provides support groups, a family-support helpline, resources, and service discovery for families of children with autism, Down syndrome, and other developmental disabilities: https://nayi-disha.org/.
+- Retain both only as India-routed, source-linked support-network candidates until the duplicate, country, and publication checks are complete. Do not rely on third-party directory or social-media results as publication sources.
+
 ## References
 
 [1]: https://docs.firecrawl.dev/api-reference/endpoint/search "Firecrawl Search API Reference"
