@@ -89,6 +89,7 @@ import AdminMigrationAudit from "./pages/AdminMigrationAudit";
 import AdminCanadaCoverage from "./pages/AdminCanadaCoverage";
 import CanadaBenefitsPathways from "./pages/CanadaBenefitsPathways";
 import AdminApprovals from "./pages/AdminApprovals";
+import AdminSponsorships from "./pages/AdminSponsorships";
 import ReportAbuseNeglect from "./pages/crisis/ReportAbuseNeglect";
 import TopFiftyGoals from "./pages/parents/TopFiftyGoals";
 import FindRepresentatives from "./pages/advocates/FindRepresentatives";
@@ -279,6 +280,7 @@ function Router() {
       <Route path="/admin/migration-audit" component={AdminMigrationAudit} />
       <Route path="/admin/canada-coverage" component={AdminCanadaCoverage} />
       <Route path="/admin/approvals" component={AdminApprovals} />
+      <Route path="/admin/sponsorships" component={AdminSponsorships} />
       <Route path="/admin/migration-submissions" component={AdminMigrationSubmissions} />
       <Route path="/admin/blog" component={AdminBlogPage} />
       <Route path="/admin/cms" component={CMSWorkspacePage} />

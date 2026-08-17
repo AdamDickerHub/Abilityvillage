@@ -1366,3 +1366,169 @@ export const cmsEditorPermissions = mysqlTable("cms_editor_permissions", {
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
 export type CmsEditorPermission = typeof cmsEditorPermissions.$inferSelect;
+
+// ─── Sponsorship Marketplace ─────────────────────────────────────────────────
+
+/**
+ * A sponsor’s reusable organization profile. Creative files live in S3; only
+ * references are stored here. Nothing in this table is public until a campaign
+ * placement receives explicit administrator approval.
+ */
+export const sponsorProfiles = mysqlTable("sponsor_profiles", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("user_id").notNull(),
+  organizationName: varchar("organization_name", { length: 256 }).notNull(),
+  contactName: varchar("contact_name", { length: 256 }).notNull(),
+  contactEmail: varchar("contact_email", { length: 320 }).notNull(),
+  phone: varchar("phone", { length: 64 }),
+  websiteUrl: varchar("website_url", { length: 1024 }),
+  country: varchar("country", { length: 128 }),
+  description: text("description"),
+  logoUrl: varchar("logo_url", { length: 1024 }),
+  logoStorageKey: varchar("logo_storage_key", { length: 512 }),
+  status: mysqlEnum("status", ["draft", "pending_review", "approved", "rejected", "suspended"]).default("draft").notNull(),
+  termsAcceptedAt: timestamp("terms_accepted_at"),
+  approvedByUserId: int("approved_by_user_id"),
+  approvedAt: timestamp("approved_at"),
+  adminNotes: text("admin_notes"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+}, table => ({
+  userStatusIdx: index("sponsor_profiles_user_status_idx").on(table.userId, table.status),
+  statusIdx: index("sponsor_profiles_status_idx").on(table.status),
+}));
+export type SponsorProfile = typeof sponsorProfiles.$inferSelect;
+
+/**
+ * Database-backed sellable inventory. A placement resolves by page path and
+ * context, so empty inventory is never rendered and new content can be added
+ * without hard-coding advertising into its component.
+ */
+export const sponsorshipInventory = mysqlTable("sponsorship_inventory", {
+  id: int("id").autoincrement().primaryKey(),
+  slug: varchar("slug", { length: 256 }).notNull().unique(),
+  label: varchar("label", { length: 256 }).notNull(),
+  description: text("description"),
+  tier: mysqlEnum("tier", ["A", "B", "C"]).default("C").notNull(),
+  inventoryType: mysqlEnum("inventory_type", ["sitewide", "landing_page", "hub", "condition", "guide", "crisis_resource", "directory", "directory_category", "geographic", "resource", "tool"]).notNull(),
+  placementType: mysqlEnum("placement_type", ["presented_by", "supporting_partner", "end_of_guide", "sidebar", "featured_resource", "category_sponsor", "hub_sponsor", "site_sponsor"]).notNull(),
+  targetPath: varchar("target_path", { length: 512 }).notNull(),
+  pageType: varchar("page_type", { length: 128 }).notNull(),
+  sectionKey: varchar("section_key", { length: 128 }),
+  conditionKey: varchar("condition_key", { length: 128 }),
+  categoryKey: varchar("category_key", { length: 128 }),
+  country: varchar("country", { length: 128 }),
+  subdivision: varchar("subdivision", { length: 128 }),
+  city: varchar("city", { length: 128 }),
+  sensitive: boolean("sensitive").default(false).notNull(),
+  enabled: boolean("enabled").default(true).notNull(),
+  maxSponsors: int("max_sponsors").default(1).notNull(),
+  durationDays: int("duration_days").default(30).notNull(),
+  priceCents: int("price_cents").notNull(),
+  currency: varchar("currency", { length: 3 }).default("usd").notNull(),
+  configuration: text("configuration"),
+  createdByUserId: int("created_by_user_id"),
+  updatedByUserId: int("updated_by_user_id"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+}, table => ({
+  targetPlacementIdx: index("sponsorship_inventory_target_placement_idx").on(table.targetPath, table.placementType),
+  typeEnabledIdx: index("sponsorship_inventory_type_enabled_idx").on(table.inventoryType, table.enabled),
+  geographicIdx: index("sponsorship_inventory_geographic_idx").on(table.country, table.subdivision, table.city),
+}));
+export type SponsorshipInventoryItem = typeof sponsorshipInventory.$inferSelect;
+
+/**
+ * A sponsorship request is a business workflow record, not a duplicate Stripe
+ * payment ledger. Stripe IDs link an approved checkout to the campaign, while
+ * quote fields preserve the administrator-approved commercial terms.
+ */
+export const sponsorshipCampaigns = mysqlTable("sponsorship_campaigns", {
+  id: int("id").autoincrement().primaryKey(),
+  sponsorProfileId: int("sponsor_profile_id").notNull(),
+  userId: int("user_id").notNull(),
+  name: varchar("name", { length: 256 }).notNull(),
+  status: mysqlEnum("status", ["draft", "pending_payment", "purchased", "pending_approval", "approved", "rejected", "active", "paused", "expired", "cancelled"]).default("draft").notNull(),
+  requestedStartAt: timestamp("requested_start_at"),
+  requestedEndAt: timestamp("requested_end_at"),
+  quoteCents: int("quote_cents").notNull(),
+  discountCents: int("discount_cents").default(0).notNull(),
+  billingMonths: int("billing_months").default(1).notNull(),
+  currency: varchar("currency", { length: 3 }).default("usd").notNull(),
+  discountCode: varchar("discount_code", { length: 64 }),
+  stripeCustomerId: varchar("stripe_customer_id", { length: 256 }),
+  stripeCheckoutSessionId: varchar("stripe_checkout_session_id", { length: 256 }),
+  stripePaymentIntentId: varchar("stripe_payment_intent_id", { length: 256 }),
+  termsAcceptedAt: timestamp("terms_accepted_at"),
+  submittedAt: timestamp("submitted_at"),
+  reviewedByUserId: int("reviewed_by_user_id"),
+  reviewedAt: timestamp("reviewed_at"),
+  adminNotes: text("admin_notes"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+}, table => ({
+  userStatusIdx: index("sponsorship_campaigns_user_status_idx").on(table.userId, table.status),
+  profileStatusIdx: index("sponsorship_campaigns_profile_status_idx").on(table.sponsorProfileId, table.status),
+  approvalIdx: index("sponsorship_campaigns_approval_idx").on(table.status, table.submittedAt),
+}));
+export type SponsorshipCampaign = typeof sponsorshipCampaigns.$inferSelect;
+
+/** A campaign can reserve several inventory slots while receiving one approval decision. */
+export const sponsorshipPlacements = mysqlTable("sponsorship_placements", {
+  id: int("id").autoincrement().primaryKey(),
+  campaignId: int("campaign_id").notNull(),
+  inventoryId: int("inventory_id").notNull(),
+  status: mysqlEnum("status", ["draft", "pending_approval", "approved", "rejected", "active", "expired", "cancelled"]).default("draft").notNull(),
+  headline: varchar("headline", { length: 160 }),
+  shortDescription: varchar("short_description", { length: 320 }),
+  ctaLabel: varchar("cta_label", { length: 80 }),
+  destinationUrl: varchar("destination_url", { length: 1024 }),
+  creativeUrl: varchar("creative_url", { length: 1024 }),
+  creativeStorageKey: varchar("creative_storage_key", { length: 512 }),
+  startAt: timestamp("start_at"),
+  endAt: timestamp("end_at"),
+  approvedByUserId: int("approved_by_user_id"),
+  approvedAt: timestamp("approved_at"),
+  adminNotes: text("admin_notes"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+}, table => ({
+  inventoryStatusDatesIdx: index("sponsorship_placements_inventory_status_dates_idx").on(table.inventoryId, table.status, table.startAt, table.endAt),
+  campaignStatusIdx: index("sponsorship_placements_campaign_status_idx").on(table.campaignId, table.status),
+}));
+export type SponsorshipPlacement = typeof sponsorshipPlacements.$inferSelect;
+
+/** Admin-controlled promotional adjustments; no payment-card or customer data is duplicated locally. */
+export const sponsorshipDiscounts = mysqlTable("sponsorship_discounts", {
+  id: int("id").autoincrement().primaryKey(),
+  code: varchar("code", { length: 64 }).notNull().unique(),
+  description: varchar("description", { length: 256 }),
+  discountType: mysqlEnum("discount_type", ["percent", "fixed"]).notNull(),
+  percentOff: int("percent_off"),
+  amountOffCents: int("amount_off_cents"),
+  minPlacements: int("min_placements"),
+  maxPlacements: int("max_placements"),
+  termMonths: int("term_months"),
+  active: boolean("active").default(true).notNull(),
+  maxRedemptions: int("max_redemptions"),
+  startsAt: timestamp("starts_at"),
+  endsAt: timestamp("ends_at"),
+  createdByUserId: int("created_by_user_id"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+export type SponsorshipDiscount = typeof sponsorshipDiscounts.$inferSelect;
+
+/** Aggregate, privacy-conscious campaign performance counters for the sponsor dashboard. */
+export const sponsorshipMetricsDaily = mysqlTable("sponsorship_metrics_daily", {
+  id: int("id").autoincrement().primaryKey(),
+  placementId: int("placement_id").notNull(),
+  metricDate: timestamp("metric_date").notNull(),
+  impressions: int("impressions").default(0).notNull(),
+  clicks: int("clicks").default(0).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+}, table => ({
+  placementDateIdx: index("sponsorship_metrics_placement_date_idx").on(table.placementId, table.metricDate),
+}));
+export type SponsorshipMetricDaily = typeof sponsorshipMetricsDaily.$inferSelect;

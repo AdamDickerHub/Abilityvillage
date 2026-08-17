@@ -1838,6 +1838,15 @@
 - [x] Audit static website images and optimize oversized referenced files without degrading their intended display
 - [x] Verify optimized image payloads and responsive visual presentation before publishing
 
+## Current request: Self-Serve Sponsorship Marketplace
+- [x] Audit current content routes, sponsorship components, and administrator workflows for dynamic sponsorship inventory
+- [x] Add a flexible sponsorship taxonomy, inventory, sponsor profile, campaign, cart, approval, and reporting data model
+- [x] Build the public Sponsor AbilityVillage marketplace with inventory search, placement previews, sponsor onboarding, creative uploads, and cart-based campaign requests
+- [x] Add approval-gated payment integration and notify Adam Dicker when a sponsorship is purchased or submitted
+- [x] Render only approved sponsorships contextually, with density limits and stricter safeguards for crisis and sensitive pages
+- [x] Add administrator controls for inventory, pricing, approvals, dates, creative, discounts, and performance reporting
+- [x] Apply administrator-editable automatic package and prepaid-term discounts to sponsorship campaign quotes
+
 ## Current request: Country-First Map Routing
 - [x] Audit map and country-link parameters that currently broaden country clicks to a continent filter
 - [x] Make every country click across all global regions open country-only directory results first

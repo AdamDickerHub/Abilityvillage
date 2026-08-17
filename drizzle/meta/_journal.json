@@ -232,6 +232,27 @@
       "when": 1786971812457,
       "tag": "0032_spotty_mockingbird",
       "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "5",
+      "when": 1786983447894,
+      "tag": "0033_worthless_charles_xavier",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "5",
+      "when": 1786985344685,
+      "tag": "0034_milky_silver_samurai",
+      "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "5",
+      "when": 1786985399056,
+      "tag": "0035_reflective_green_goblin",
+      "breakpoints": true
     }
   ]
 }

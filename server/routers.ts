@@ -53,6 +53,8 @@ import { canadaCoverageRouter } from "./routers/canadaCoverage";
 import { approvalsRouter } from "./routers/approvals";
 import { migrationCommunityRouter } from "./routers/migrationCommunity";
 import { downloadsRouter } from "./routers/downloads";
+import { sponsorshipRouter } from "./routers/sponsorship";
+import { sponsorshipPaymentsRouter } from "./routers/sponsorshipPayments";
 import { storagePut } from "./storage";
 import { invokeLLM } from "./_core/llm";
 import { isHoneypotTriggered } from "./_core/antiSpam";
@@ -94,6 +96,8 @@ export const appRouter = router({
   approvals: approvalsRouter,
   migrationCommunity: migrationCommunityRouter,
   downloads: downloadsRouter,
+  sponsorship: sponsorshipRouter,
+  sponsorshipPayments: sponsorshipPaymentsRouter,
 
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),
