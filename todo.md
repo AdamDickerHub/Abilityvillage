@@ -1754,6 +1754,14 @@
 - [ ] Run a controlled worldwide candidate-sourcing batch for professionals and organizations in underrepresented regions
 - [ ] Target 100 private professional candidates per African country, beginning with Uganda, while collecting all credible organization candidates
 - [x] Reach the initial Uganda milestone: 101 private professional candidates and 28 private organization candidates, all pending administrator review
+- [x] Reach the Tanzania milestone: 106 private professional candidates and 3 private organization candidates, all pending administrator review
+- [x] Reach the Egypt milestone: 100 private professional candidates and 4 private organization candidates, all pending administrator review
+- [x] Reach the Ghana milestone: 106 private professional candidates and 4 private organization candidates, all pending administrator review
+- [x] Reach the Kenya milestone: 107 private professional candidates and 4 private organization candidates, all pending administrator review
+- [x] Reach the Morocco milestone: 100 private professional candidates and 4 private organization candidates, all pending administrator review
+- [x] Reach the Nigeria milestone: 104 private professional candidates and 4 private organization candidates, all pending administrator review
+- [x] Reach the South Africa milestone: 102 private professional candidates and 5 private organization candidates, all pending administrator review
+- [x] Complete the initial eight-country African baseline: every priority country has at least 100 private professional candidates and zero candidates outside pending administrator review
 - [ ] Prepare administrator coverage priorities and validate the review-first workflow
 
 ## Long-term roadmap: Continent and Country Directory Discovery
