@@ -1833,9 +1833,9 @@
 - [x] Add a direct, prominent Puberty & Body-Changes Support resource link to the Parents hub
 
 ## Current request: Large Image Optimization
-- [ ] Replace the homepage hero with the supplied optimized WebP asset
-- [ ] Audit static website images and optimize oversized referenced files without degrading their intended display
-- [ ] Verify optimized image payloads and responsive visual presentation before publishing
+- [x] Replace the homepage hero with the supplied optimized WebP asset
+- [x] Audit static website images and optimize oversized referenced files without degrading their intended display
+- [x] Verify optimized image payloads and responsive visual presentation before publishing
 
 ## Current request: Country-First Map Routing
 - [x] Audit map and country-link parameters that currently broaden country clicks to a continent filter
