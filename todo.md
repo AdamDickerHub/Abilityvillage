@@ -1847,6 +1847,14 @@
 - [x] Add administrator controls for inventory, pricing, approvals, dates, creative, discounts, and performance reporting
 - [x] Apply administrator-editable automatic package and prepaid-term discounts to sponsorship campaign quotes
 
+## Current request: Administrator Workspace Navigation Redesign
+- [x] Audit the crowded administrator tab strip and identify grouped management areas with clear labels
+- [x] Replace the flat tab row with grouped, responsive administrative navigation that remains usable on desktop and mobile
+- [x] Add a clear Sponsorships management entry to the redesigned administrator workspace
+- [x] Verify the improved workspace hierarchy and navigation flow with regression and visual checks
+- [x] Make every review category expose its pending count and explicit Approve/Reject actions in a dedicated queue
+- [x] Surface AI Search History and trends as a prominent administrator workspace area with direct access from the overview
+
 ## Current request: Country-First Map Routing
 - [x] Audit map and country-link parameters that currently broaden country clicks to a continent filter
 - [x] Make every country click across all global regions open country-only directory results first
