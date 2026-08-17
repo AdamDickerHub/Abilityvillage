@@ -1,0 +1,20 @@
+CREATE TABLE `resource_proposals` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`title` varchar(256) NOT NULL,
+	`summary` text NOT NULL,
+	`rationale` text,
+	`safeguards` text,
+	`official_sources` text,
+	`source_kind` enum('internal','submitted') NOT NULL DEFAULT 'internal',
+	`submitter_name` varchar(256),
+	`submitter_email` varchar(320),
+	`status` enum('pending','approved','denied') NOT NULL DEFAULT 'pending',
+	`admin_decision_note` text,
+	`decided_by_user_id` int,
+	`decided_at` timestamp,
+	`decision_email_status` enum('not_applicable','pending','sent','failed') NOT NULL DEFAULT 'not_applicable',
+	`decision_email_sent_at` timestamp,
+	`created_at` timestamp NOT NULL DEFAULT (now()),
+	`updated_at` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `resource_proposals_id` PRIMARY KEY(`id`)
+);

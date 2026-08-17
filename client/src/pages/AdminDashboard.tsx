@@ -122,6 +122,7 @@ const ADMIN_NAV_GROUPS: Array<{ label: string; items: Array<{ id: AdminTab; labe
       { id: "claims", label: "Claim requests", icon: Shield },
       { id: "events", label: "Events", icon: Calendar },
       { id: "org-suggestions", label: "Organization suggestions", icon: Building2 },
+      { id: "resource-proposals", label: "Resource proposals", icon: Lightbulb },
       { id: "community-qa", label: "Community Q&A", icon: MessageSquare },
       { id: "reviews", label: "Directory reviews", icon: Star },
     ],
@@ -131,7 +132,6 @@ const ADMIN_NAV_GROUPS: Array<{ label: string; items: Array<{ id: AdminTab; labe
     items: [
       { id: "blog", label: "Blog posts", icon: BookOpen },
       { id: "newsletter", label: "Newsletter", icon: Mail },
-      { id: "resource-proposals", label: "Resource proposals", icon: Lightbulb },
       { id: "feature-requests", label: "Feature requests", icon: Lightbulb },
     ],
   },
@@ -210,8 +210,15 @@ export default function AdminDashboard() {
   const { data: featureReqs, isLoading: featureReqsLoading, refetch: refetchFeatureReqs } = trpc.directory.listFeatureRequests.useQuery(undefined, {
     enabled: isAuthenticated && user?.role === "admin" && activeTab === "feature-requests",
   });
+  const { data: resourceProposals, isLoading: resourceProposalsLoading, refetch: refetchResourceProposals } = trpc.resourceProposals.listAdmin.useQuery(undefined, {
+    enabled: isAuthenticated && user?.role === "admin" && ["review-center", "resource-proposals"].includes(activeTab),
+  });
   const updateEventStatusMutation = trpc.events.updateStatus.useMutation({ onSuccess: () => refetchEvents() });
   const updateFeatureReqMutation = trpc.directory.updateFeatureRequestStatus.useMutation({ onSuccess: () => refetchFeatureReqs() });
+  const [resourceProposalNotes, setResourceProposalNotes] = useState<Record<number, string>>({});
+  const decideResourceProposalMutation = trpc.resourceProposals.decide.useMutation({
+    onSuccess: () => void refetchResourceProposals(),
+  });
   // Search analytics
   const { data: topQueries, refetch: refetchTopQueries } = trpc.aiSearch.getTopQueries.useQuery(
     { limit: 50 },
@@ -350,7 +357,7 @@ export default function AdminDashboard() {
     "org-suggestions": pendingOrganizationCount,
     "feature-requests": pendingFeatureCount,
     newsletter: subCount ?? 0,
-    "resource-proposals": 1,
+    "resource-proposals": resourceProposals?.filter(proposal => proposal.status === "pending").length ?? 0,
     "community-qa": pendingCommunityCount,
     reviews: pendingDirectoryReviewCount,
   };
@@ -1360,48 +1367,19 @@ export default function AdminDashboard() {
                 <p className="mt-2 text-sm leading-relaxed text-gray-600">These are internal planning records, not public pages. Reviewing a proposal does not publish content, contact a visitor, change search results, or provide medical, legal, or financial guidance.</p>
               </div>
 
-              <section className="rounded-3xl border border-amber-200 bg-amber-50 p-5 shadow-sm" aria-labelledby="postpartum-proposal-title">
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                  <div className="max-w-3xl">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-full bg-white px-2.5 py-1 text-xs font-bold text-amber-800 shadow-sm">Awaiting administrator decision</span>
-                      <span className="rounded-full border border-amber-200 bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-900">Not public</span>
-                    </div>
-                    <h3 id="postpartum-proposal-title" className="mt-3 text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Postpartum Support Quick-Start</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-gray-700">A proposed one-page printable for postpartum people, partners, and family members. It would offer official support routes, crisis direction, and questions for a care conversation without diagnosing a condition, collecting health information, or recommending treatment.</p>
-                  </div>
-                  <Lightbulb className="h-8 w-8 shrink-0 text-amber-700" aria-hidden="true" />
-                </div>
-
-                <div className="mt-5 grid gap-4 md:grid-cols-2">
-                  <div className="rounded-2xl border border-amber-100 bg-white/80 p-4">
-                    <h4 className="font-semibold text-gray-900">Why this is proposed</h4>
-                    <p className="mt-2 text-sm leading-relaxed text-gray-700">Aggregated private search trends identified postpartum as a recurring topic in the current small sample. This is a directional content-planning signal only; it does not establish demand, a diagnosis, or a visitor’s circumstances.</p>
-                  </div>
-                  <div className="rounded-2xl border border-amber-100 bg-white/80 p-4">
-                    <h4 className="font-semibold text-gray-900">Required safeguards</h4>
-                    <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-gray-700">
-                      <li>• Lead with local emergency services for immediate danger and 988 in the U.S. for crisis support.</li>
-                      <li>• Verify official phone numbers, availability, and links again immediately before publication.</li>
-                      <li>• Keep the printable static, account-free, and free of health-information collection.</li>
-                    </ul>
-                  </div>
-                </div>
-
-                <div className="mt-5 rounded-2xl border border-teal-100 bg-teal-50 p-4">
-                  <h4 className="font-semibold text-teal-950">Proposed official starting points</h4>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    <a className="rounded-lg bg-white px-3 py-2 text-xs font-semibold text-teal-800 shadow-sm transition hover:bg-teal-100" href="https://mchb.hrsa.gov/programs-impact/national-maternal-mental-health-hotline" target="_blank" rel="noreferrer">National Maternal Mental Health Hotline</a>
-                    <a className="rounded-lg bg-white px-3 py-2 text-xs font-semibold text-teal-800 shadow-sm transition hover:bg-teal-100" href="https://988lifeline.org/" target="_blank" rel="noreferrer">988 Suicide &amp; Crisis Lifeline</a>
-                    <a className="rounded-lg bg-white px-3 py-2 text-xs font-semibold text-teal-800 shadow-sm transition hover:bg-teal-100" href="https://postpartum.net/get-help/" target="_blank" rel="noreferrer">Postpartum Support International</a>
-                  </div>
-                </div>
-
-                <div className="mt-5 rounded-2xl border border-gray-200 bg-white p-4 text-sm leading-relaxed text-gray-700">
-                  <p className="font-semibold text-gray-900">Decision before any public work</p>
-                  <p className="mt-1">Approve, revise, or decline the proposal through the content-planning process. If approved, a separate implementation pass should create the printable, validate the live sources, and add only the cross-links that are approved. No public route, navigation entry, sitemap record, or AI-search result has been created from this proposal.</p>
-                </div>
-              </section>
+              {resourceProposalsLoading && <div className="flex justify-center py-12"><Loader2 className="h-6 w-6 animate-spin text-teal-700" /></div>}
+              {!resourceProposalsLoading && (!resourceProposals || resourceProposals.length === 0) && <div className="rounded-2xl border border-dashed border-gray-300 bg-white p-10 text-center text-sm text-gray-500">No resource proposals are awaiting a decision.</div>}
+              {resourceProposals?.map(proposal => {
+                const isPending = proposal.status === "pending";
+                const isApproved = proposal.status === "approved";
+                const note = resourceProposalNotes[proposal.id] ?? proposal.adminDecisionNote;
+                return <section key={proposal.id} className={`rounded-3xl border p-5 shadow-sm ${isPending ? "border-amber-200 bg-amber-50" : isApproved ? "border-emerald-200 bg-emerald-50" : "border-rose-200 bg-rose-50"}`} aria-labelledby={`resource-proposal-${proposal.id}-title`}>
+                  <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between"><div className="max-w-3xl"><div className="flex flex-wrap items-center gap-2"><span className={`rounded-full bg-white px-2.5 py-1 text-xs font-bold shadow-sm ${isPending ? "text-amber-800" : isApproved ? "text-emerald-800" : "text-rose-800"}`}>{isPending ? "Awaiting administrator decision" : isApproved ? "Approved for content planning" : "Not approved"}</span><span className="rounded-full border border-gray-200 bg-white px-2.5 py-1 text-xs font-semibold text-gray-700">Not public</span></div><h3 id={`resource-proposal-${proposal.id}-title`} className="mt-3 text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>{proposal.title}</h3><p className="mt-2 text-sm leading-relaxed text-gray-700">{proposal.summary}</p></div><Lightbulb className="h-8 w-8 shrink-0 text-amber-700" aria-hidden="true" /></div>
+                  <div className="mt-5 grid gap-4 md:grid-cols-2"><div className="rounded-2xl border border-white/90 bg-white/80 p-4"><h4 className="font-semibold text-gray-900">Why this is proposed</h4><p className="mt-2 text-sm leading-relaxed text-gray-700">{proposal.rationale || "No rationale was supplied."}</p></div><div className="rounded-2xl border border-white/90 bg-white/80 p-4"><h4 className="font-semibold text-gray-900">Required safeguards</h4><p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-gray-700">{proposal.safeguards || "No safeguards were supplied."}</p></div></div>
+                  {proposal.sources.length > 0 && <div className="mt-5 rounded-2xl border border-teal-100 bg-teal-50 p-4"><h4 className="font-semibold text-teal-950">Proposed official starting points</h4><div className="mt-3 flex flex-wrap gap-2">{proposal.sources.map(source => source.url ? <a key={`${source.label}-${source.url}`} className="rounded-lg bg-white px-3 py-2 text-xs font-semibold text-teal-800 shadow-sm transition hover:bg-teal-100" href={source.url} target="_blank" rel="noreferrer">{source.label}</a> : <span key={source.label} className="rounded-lg bg-white px-3 py-2 text-xs font-semibold text-gray-700">{source.label}</span>)}</div></div>}
+                  <div className="mt-5 rounded-2xl border border-gray-200 bg-white p-4"><div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><div><p className="font-semibold text-gray-900">Record a decision</p><p className="mt-1 text-sm text-gray-600">Approval starts a separate content-planning review; it never publishes this proposal automatically.</p></div><p className="text-xs font-semibold text-gray-500">{proposal.submitterEmail ? `Decision email: ${proposal.decisionEmailStatus}` : "Internal proposal — no submitter email"}</p></div><label className="mt-4 block text-xs font-bold uppercase tracking-[0.12em] text-gray-500" htmlFor={`proposal-note-${proposal.id}`}>Optional decision note</label><textarea id={`proposal-note-${proposal.id}`} value={note} onChange={event => setResourceProposalNotes(current => ({ ...current, [proposal.id]: event.target.value }))} disabled={!isPending || decideResourceProposalMutation.isPending} maxLength={2000} placeholder="Internal decision context (not included in submitter email)" className="mt-2 min-h-20 w-full rounded-lg border border-gray-200 p-3 text-sm text-gray-700 focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-100 disabled:bg-gray-50" />{isPending ? <div className="mt-3 flex flex-col gap-2 sm:flex-row"><button onClick={() => decideResourceProposalMutation.mutate({ id: proposal.id, decision: "approved", adminDecisionNote: note || undefined })} disabled={decideResourceProposalMutation.isPending} className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-emerald-700 disabled:opacity-50"><CheckCircle className="h-4 w-4" />Approve proposal</button><button onClick={() => decideResourceProposalMutation.mutate({ id: proposal.id, decision: "denied", adminDecisionNote: note || undefined })} disabled={decideResourceProposalMutation.isPending} className="inline-flex items-center justify-center gap-2 rounded-lg bg-rose-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-rose-700 disabled:opacity-50"><XCircle className="h-4 w-4" />Deny proposal</button>{proposal.submitterEmail && <span className="self-center text-xs text-gray-500">A decision email will be sent to the submitter.</span>}</div> : <p className="mt-3 text-sm font-semibold text-gray-700">Decision recorded{proposal.decidedAt ? ` on ${new Date(proposal.decidedAt).toLocaleDateString()}` : ""}.</p>}</div>
+                </section>;
+              })}
 
               <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm" aria-labelledby="recurring-hub-check-title">
                 <div className="flex items-start gap-3">

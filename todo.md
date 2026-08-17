@@ -1855,6 +1855,12 @@
 - [x] Make every review category expose its pending count and explicit Approve/Reject actions in a dedicated queue
 - [x] Surface AI Search History and trends as a prominent administrator workspace area with direct access from the overview
 
+## Current request: Resource Proposal Decisions & Submitter Email
+- [x] Add a durable resource-proposal decision model with proposal status, optional administrator note, submitter contact, and email-delivery status
+- [x] Add explicit Approve and Deny controls to each administrator Resource Proposal record
+- [x] Send a decision email to a submitted proposal’s contact address without exposing administrator-only notes
+- [x] Verify the decision controls, status changes, and notification safeguards before publishing
+
 ## Current request: Country-First Map Routing
 - [x] Audit map and country-link parameters that currently broaden country clicks to a continent filter
 - [x] Make every country click across all global regions open country-only directory results first

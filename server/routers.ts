@@ -55,6 +55,7 @@ import { migrationCommunityRouter } from "./routers/migrationCommunity";
 import { downloadsRouter } from "./routers/downloads";
 import { sponsorshipRouter } from "./routers/sponsorship";
 import { sponsorshipPaymentsRouter } from "./routers/sponsorshipPayments";
+import { resourceProposalsRouter } from "./routers/resourceProposals";
 import { storagePut } from "./storage";
 import { invokeLLM } from "./_core/llm";
 import { isHoneypotTriggered } from "./_core/antiSpam";
@@ -98,6 +99,7 @@ export const appRouter = router({
   downloads: downloadsRouter,
   sponsorship: sponsorshipRouter,
   sponsorshipPayments: sponsorshipPaymentsRouter,
+  resourceProposals: resourceProposalsRouter,
 
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),

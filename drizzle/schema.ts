@@ -181,6 +181,32 @@ export type PracticeSubmission = typeof practiceSubmissions.$inferSelect;
 export type InsertPracticeSubmission = typeof practiceSubmissions.$inferInsert;
 
 /**
+ * Private resource planning proposals. Proposals remain non-public until a
+ * separately approved content implementation is completed.
+ */
+export const resourceProposals = mysqlTable("resource_proposals", {
+  id: int("id").autoincrement().primaryKey(),
+  title: varchar("title", { length: 256 }).notNull(),
+  summary: text("summary").notNull(),
+  rationale: text("rationale"),
+  safeguards: text("safeguards"),
+  officialSources: text("official_sources"),
+  sourceKind: mysqlEnum("source_kind", ["internal", "submitted"]).default("internal").notNull(),
+  submitterName: varchar("submitter_name", { length: 256 }),
+  submitterEmail: varchar("submitter_email", { length: 320 }),
+  status: mysqlEnum("status", ["pending", "approved", "denied"]).default("pending").notNull(),
+  adminDecisionNote: text("admin_decision_note"),
+  decidedByUserId: int("decided_by_user_id"),
+  decidedAt: timestamp("decided_at"),
+  decisionEmailStatus: mysqlEnum("decision_email_status", ["not_applicable", "pending", "sent", "failed"]).default("not_applicable").notNull(),
+  decisionEmailSentAt: timestamp("decision_email_sent_at"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type ResourceProposal = typeof resourceProposals.$inferSelect;
+
+/**
  * Blog posts for the Disability News & Resources section.
  */
 export const blogPosts = mysqlTable("blog_posts", {
