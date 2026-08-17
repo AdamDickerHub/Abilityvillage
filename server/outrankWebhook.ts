@@ -95,6 +95,10 @@ async function upsertOutrankDraft(article: OutrankArticle) {
 }
 
 export function registerOutrankWebhook(app: Express) {
+  app.get("/api/webhooks/outrank/status", (_req: Request, res: Response) => {
+    return res.status(200).json({ configured: Boolean(ENV.outrankWebhookToken) });
+  });
+
   app.post("/api/webhooks/outrank", async (req: Request, res: Response) => {
     if (!ENV.outrankWebhookToken) {
       return res.status(503).json({ error: "Outrank webhook is not configured." });

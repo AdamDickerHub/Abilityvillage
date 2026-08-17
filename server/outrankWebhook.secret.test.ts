@@ -24,6 +24,12 @@ afterAll(async () => {
 });
 
 describe("configured Outrank webhook token", () => {
+  it("exposes only configuration readiness, never the configured token", async () => {
+    const response = await fetch(`${baseUrl}/api/webhooks/outrank/status`);
+    expect(response.status).toBe(200);
+    await expect(response.json()).resolves.toEqual({ configured: true });
+  });
+
   it("authenticates the configured token at the HTTP receiver", async () => {
     const response = await fetch(`${baseUrl}/api/webhooks/outrank`, {
       method: "POST",
