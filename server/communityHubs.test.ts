@@ -1,5 +1,8 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { COMMUNITY_HUBS } from "../client/src/data/communityHubs";
+
+const homePage = readFileSync(new URL("../client/src/pages/Home.tsx", import.meta.url), "utf8");
 
 describe("COMMUNITY_HUBS", () => {
   it("contains every public hub once in the required Community menu priority order", () => {
@@ -16,5 +19,11 @@ describe("COMMUNITY_HUBS", () => {
       expect(hub.description.length).toBeGreaterThan(24);
       expect(hub.links.length).toBeGreaterThan(1);
     }
+  });
+
+  it("renders each homepage hub choice as a direct link instead of requiring a second open action", () => {
+    expect(homePage).toContain('href={hub.href}');
+    expect(homePage).toContain('aria-label={`Open ${hub.label} hub`}');
+    expect(homePage).not.toContain("setSelectedHubId");
   });
 });

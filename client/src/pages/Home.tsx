@@ -949,37 +949,26 @@ function TrendingSearchesSection() {
 }
 
 function HomepageHubFinder() {
-  const [selectedHubId, setSelectedHubId] = useState(COMMUNITY_HUBS[0]?.id ?? "parents");
-  const selectedHub = COMMUNITY_HUBS.find((hub) => hub.id === selectedHubId) ?? COMMUNITY_HUBS[0];
-  if (!selectedHub) return null;
-
-  const SelectedIcon = selectedHub.icon;
   return (
     <section aria-labelledby="hub-finder-title" className="border-y border-teal-100 bg-[oklch(0.98_0.015_192)] py-14 md:py-18">
       <div className="container">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal-700">Find your starting point</p>
           <h2 id="hub-finder-title" className="mt-3 text-3xl font-bold text-slate-950 md:text-4xl" style={{ fontFamily: "'Playfair Display', serif" }}>What brings you here today?</h2>
-          <p className="mt-3 text-base leading-relaxed text-slate-600">Choose the area that fits best. Every Ability Village hub is listed below in the same order as the Community menu, so you can quickly move to the help that is most relevant to you.</p>
+          <p className="mt-3 text-base leading-relaxed text-slate-600">Choose the area that fits best. Every Ability Village hub is listed below in the same order as the Community menu; select any card to open that hub directly.</p>
         </div>
 
         <div className="mt-8 grid gap-2 sm:grid-cols-3 lg:grid-cols-5" role="list" aria-label="Ability Village support hubs">
           {COMMUNITY_HUBS.map((hub) => {
             const Icon = hub.icon;
-            const active = hub.id === selectedHub.id;
             return (
-              <button key={hub.id} type="button" role="listitem" onClick={() => setSelectedHubId(hub.id)} aria-pressed={active}
-                className={`group flex min-h-22 items-center gap-3 rounded-xl border p-3 text-left transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 ${active ? "border-teal-500 bg-white shadow-md" : "border-white bg-white/70 hover:border-teal-300 hover:bg-white hover:shadow-sm"}`}>
+              <Link key={hub.id} href={hub.href} role="listitem" aria-label={`Open ${hub.label} hub`}
+                className="group flex min-h-22 items-center gap-3 rounded-xl border border-white bg-white/70 p-3 text-left transition-all duration-150 hover:border-teal-300 hover:bg-white hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl" style={{ backgroundColor: hub.bg }}><Icon className="h-5 w-5" style={{ color: hub.color }} aria-hidden="true" /></span>
                 <span className="min-w-0"><span className="block text-sm font-bold leading-tight text-slate-900">{hub.label}</span><span className="mt-1 block text-xs text-slate-500">Explore hub</span></span>
-              </button>
+              </Link>
             );
           })}
-        </div>
-
-        <div aria-live="polite" className="mt-6 rounded-2xl border border-teal-100 bg-white p-5 shadow-sm md:flex md:items-center md:justify-between md:gap-6">
-          <div className="flex gap-4"><span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl" style={{ backgroundColor: selectedHub.bg }}><SelectedIcon className="h-5 w-5" style={{ color: selectedHub.color }} aria-hidden="true" /></span><div><h3 className="font-bold text-slate-950">{selectedHub.label}</h3><p className="mt-1 text-sm leading-relaxed text-slate-600">{selectedHub.description}</p></div></div>
-          <Link href={selectedHub.href} className="mt-4 inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-teal-700 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-teal-800 md:mt-0">Open {selectedHub.label}<ArrowRight className="h-4 w-4" /></Link>
         </div>
       </div>
     </section>

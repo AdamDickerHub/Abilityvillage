@@ -1851,3 +1851,8 @@
 - [x] Restore a consistent table of contents in the hero section of every community hub
 - [x] Restore the prior dashboard-first admin layout and design while retaining current management tools
 - [x] Repair and verify the canonical /guides/puberty-support page and its hub cross-links
+
+## Current request: Homepage Hub Card Routing
+- [x] Inspect the guided-discovery hub cards and their destination paths
+- [x] Ensure every hub card opens its correct Ability Village hub
+- [x] Verify all homepage hub-card destinations on desktop and mobile
