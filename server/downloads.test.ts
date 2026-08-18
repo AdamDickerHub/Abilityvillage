@@ -26,6 +26,7 @@ describe("protected downloads", () => {
       "planning-checklist",
       "ability-village-flyer",
       "letter-of-intent-template",
+      "aac-conversation-checklist",
     ]);
     expect(Object.values(DOWNLOAD_RESOURCES).every((resource) => resource.url.startsWith("/manus-storage/"))).toBe(true);
   });
@@ -45,6 +46,19 @@ describe("protected downloads", () => {
       filename: "Ability-Village-Planning-Checklist.pdf",
       url: DOWNLOAD_RESOURCES["planning-checklist"].url,
     }));
+  });
+
+  it("makes the AAC family-and-school checklist available only through the tracked protected-download allowlist", async () => {
+    const caller = downloadsRouter.createCaller({ user: { id: 72, role: "user" } } as any);
+    const result = await caller.request({ resourceKey: "aac-conversation-checklist", sourcePath: "/blog/what-aac-evidence-says-about-communication-and-access" });
+
+    expect(valuesMock).toHaveBeenCalledWith(expect.objectContaining({
+      userId: 72,
+      resourceKey: "aac-conversation-checklist",
+      resourceLabel: "AAC Conversation Checklist for Families and Schools",
+    }));
+    expect(result.filename).toBe("Ability-Village-AAC-Conversation-Checklist.pdf");
+    expect(result.url).toContain("ability-village-aac-conversation-checklist_");
   });
 
   it("does not permit a non-administrator to request download activity", async () => {

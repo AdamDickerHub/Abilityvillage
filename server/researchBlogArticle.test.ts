@@ -1,5 +1,8 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { getPublishedBlogPosts, getBlogPostBySlug } from "./db";
+
+const blogPostPage = readFileSync(new URL("../client/src/pages/BlogPost.tsx", import.meta.url), "utf8");
 
 describe("Research blog category", () => {
   it("contains the published research-literacy article with source links", async () => {
@@ -22,5 +25,11 @@ describe("Research blog category", () => {
     expect(post?.category).toBe("research");
     expect(post?.content).toContain("American Speech-Language-Hearing Association");
     expect(post?.content).toContain("grants.nih.gov");
+  });
+
+  it("offers the printable AAC checklist from the AAC article through the protected download path", () => {
+    expect(blogPostPage).toContain("aac-conversation-checklist");
+    expect(blogPostPage).toContain("Download & print checklist");
+    expect(blogPostPage).toContain("ProtectedDownloadButton");
   });
 });

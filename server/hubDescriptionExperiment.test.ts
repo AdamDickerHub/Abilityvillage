@@ -39,12 +39,26 @@ describe("homepage hub-description experiment", () => {
     expect(homePage).toContain("Move ${hub.label} later");
   });
 
+  it("lets visitors reset browser-local favorite hubs to alphabetical order", () => {
+    expect(homePage).toContain("resetFavoriteHubsAlphabetically");
+    expect(homePage).toContain("Reset to alphabetical");
+    expect(homePage).toContain("window.localStorage.setItem(favoriteStorageKey");
+  });
+
   it("limits private aggregate report queries to a valid selected date range", () => {
     expect(experimentRouter).toContain("startDate");
     expect(experimentRouter).toContain("endDate");
     expect(experimentRouter).toContain("366 days or fewer");
     expect(experimentReport).toContain("Experiment start date");
     expect(experimentReport).toContain("90 days");
+  });
+
+  it("keeps aggregate CSV exports administrator-only and bound to the selected date range", () => {
+    expect(experimentRouter).toContain("exportCsv: adminProcedure");
+    expect(experimentRouter).toContain("ability-village-hub-description-experiment-");
+    expect(experimentRouter).toContain("open_rate_percent");
+    expect(experimentReport).toContain("Export CSV");
+    expect(experimentReport).toContain("exportCsv.mutate(queryInput)");
   });
 
   it("provides a 30-day, aggregate-only review guide before selecting a permanent variant", () => {

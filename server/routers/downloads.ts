@@ -21,6 +21,11 @@ export const DOWNLOAD_RESOURCES = {
     filename: "Letter-of-Intent-Template.pdf",
     url: "/manus-storage/letter-of-intent-template_4dcd60f1.pdf",
   },
+  "aac-conversation-checklist": {
+    label: "AAC Conversation Checklist for Families and Schools",
+    filename: "Ability-Village-AAC-Conversation-Checklist.pdf",
+    url: "/manus-storage/ability-village-aac-conversation-checklist_e20bc17f.pdf",
+  },
 } as const;
 
 export type DownloadResourceKey = keyof typeof DOWNLOAD_RESOURCES;
@@ -29,6 +34,7 @@ const resourceKeySchema = z.enum([
   "planning-checklist",
   "ability-village-flyer",
   "letter-of-intent-template",
+  "aac-conversation-checklist",
 ]);
 
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {

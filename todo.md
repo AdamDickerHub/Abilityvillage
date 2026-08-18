@@ -1888,3 +1888,9 @@
 - [x] Add browser-local favorite-hub reordering with keyboard-accessible controls
 - [x] Add an administrator-only experiment-report date-range selector for aggregate data
 - [x] Verify AAC article sources, local sorting, filtered aggregates, privacy, and responsive behavior
+
+## Current request: AAC Checklist, Alphabetical Reset, and Experiment Export
+- [x] Add an account-gated downloadable and printable AAC family-and-school conversation checklist to the AAC Research article
+- [x] Add a browser-local reset-to-alphabetical control for favorite hubs
+- [x] Add a private administrator CSV export for the selected aggregate experiment date range
+- [x] Verify download gating, print output, local preference controls, export privacy, and responsive behavior

@@ -22,9 +22,11 @@ import {
   MapPin,
   ExternalLink,
   Building2,
+  FileText,
 } from "lucide-react";
 import { listings, type Listing } from "@/data/listings";
 import SEO from "@/components/SEO";
+import ProtectedDownloadButton from "@/components/ProtectedDownloadButton";
 
 // Map blog categories → listing condition/category keywords for matching
 const CATEGORY_TO_KEYWORDS: Record<string, string[]> = {
@@ -322,6 +324,17 @@ export default function BlogPost() {
                 style={{ fontFamily: "'DM Sans', sans-serif" }}
                 dangerouslySetInnerHTML={{ __html: markdownToHtml(post.content) }}
               />
+
+              {post.slug === "what-aac-evidence-says-about-communication-and-access" && (
+                <aside className="mt-10 rounded-3xl border border-teal-200 bg-teal-50 p-6 shadow-sm print:hidden">
+                  <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex gap-3"><div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-teal-700 text-white"><FileText className="h-5 w-5" /></div><div><h2 className="text-xl font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>Printable AAC conversation checklist</h2><p className="mt-1 max-w-xl text-sm leading-relaxed text-slate-700">Prepare for a family, school, or care-team conversation about communication access, trials, partner support, and practical next steps.</p><p className="mt-2 text-xs font-semibold text-teal-800">A free Ability Village account is required to download, and the download is recorded in your private account activity.</p></div></div>
+                    <ProtectedDownloadButton resourceKey="aac-conversation-checklist" sourcePath={`/blog/${post.slug}`} openInNewTab className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-teal-800">
+                      Download & print checklist
+                    </ProtectedDownloadButton>
+                  </div>
+                </aside>
+              )}
 
               {/* Tags */}
               {post.tags && (

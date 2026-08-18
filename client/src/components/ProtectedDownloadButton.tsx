@@ -5,7 +5,7 @@ import { startLogin } from "@/const";
 import { trpc } from "@/lib/trpc";
 
 type ProtectedDownloadButtonProps = {
-  resourceKey: "planning-checklist" | "ability-village-flyer" | "letter-of-intent-template";
+  resourceKey: "planning-checklist" | "ability-village-flyer" | "letter-of-intent-template" | "aac-conversation-checklist";
   sourcePath: string;
   openInNewTab?: boolean;
   className?: string;
