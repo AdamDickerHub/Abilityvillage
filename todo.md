@@ -1899,3 +1899,9 @@
 - [x] Inventory major sections and anchor targets across every community hub
 - [x] Add a consistent hero-level Explore this hub panel with hub-specific navigation links
 - [x] Verify anchor navigation, accessible focus behavior, and desktop/mobile hierarchy across hubs
+
+## Current request: Community Hub Architecture Inventory and Phased Roadmap
+- [x] Establish the canonical 15-hub inventory and identify inconsistencies in site-wide copy, sitemap, and structured data
+- [x] Map existing pages, tools, downloads, directory pathways, and cross-links into every hub without duplicating content
+- [x] Assess tool-heavy opportunities for Funding, Education, Housing, and Assistive Technology using authoritative source categories
+- [x] Deliver a preservation-first architecture inventory and phased implementation roadmap for approval before broad hub changes
