@@ -33,7 +33,7 @@ import {
   Edit2,
   ClipboardCheck,
 } from "lucide-react";
-import { Calendar, BarChart2, Lightbulb, Search, MessageSquare, Star, ThumbsUp, ThumbsDown } from "lucide-react";
+import { Calendar, BarChart2, CircleDollarSign, Lightbulb, Search, MessageSquare, Star, ThumbsUp, ThumbsDown } from "lucide-react";
 import { Download } from "lucide-react";
 import { Send, X as XIcon } from "lucide-react";
 import { conditions as allConditions, CATEGORY_LABELS } from "@/data/conditions";
@@ -361,7 +361,7 @@ export default function AdminDashboard() {
                 </div>
               ))}
             </div>
-            <div className="mt-5 flex flex-wrap gap-3"><Link href="/admin/approvals" className="inline-flex items-center gap-2 rounded-lg border border-teal-200/40 bg-teal-500/20 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-teal-500/30"><ClipboardCheck className="h-4 w-4" />Open Unified Approval Inbox</Link><Link href="/admin/migration-audit" className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-white/20"><ClipboardCheck className="h-4 w-4" />Review Original-Site Migration Audit</Link><Link href="/admin/canada-coverage" className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-white/20"><Globe className="h-4 w-4" />Manage Canada Coverage</Link></div>
+            <div className="mt-5 flex flex-wrap gap-3"><Link href="/admin/approvals" className="inline-flex items-center gap-2 rounded-lg border border-teal-200/40 bg-teal-500/20 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-teal-500/30"><ClipboardCheck className="h-4 w-4" />Open Unified Approval Inbox</Link><Link href="/admin/sponsorships" className="inline-flex items-center gap-2 rounded-lg border border-orange-200/40 bg-orange-400/15 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-orange-400/25"><CircleDollarSign className="h-4 w-4" />Review Sponsorships</Link><Link href="/admin/migration-audit" className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-white/20"><ClipboardCheck className="h-4 w-4" />Review Original-Site Migration Audit</Link><Link href="/admin/canada-coverage" className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-white/20"><Globe className="h-4 w-4" />Manage Canada Coverage</Link></div>
           </div>
         </section>
 

@@ -9,6 +9,8 @@ describe("administrator dashboard restoration", () => {
     expect(dashboard).toContain("Pending Review");
     expect(dashboard).toContain("Open Unified Approval Inbox");
     expect(dashboard).toContain('href="/admin/approvals"');
+    expect(dashboard).toContain("Review Sponsorships");
+    expect(dashboard).toContain('href="/admin/sponsorships"');
   });
 
   it("keeps the classic management navigation on desktop with an accessible mobile selector", () => {

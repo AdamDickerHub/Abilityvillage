@@ -1181,6 +1181,11 @@ export default function DirectoryPage() {
             <SponsorPlacement
               context="Professional Directory"
               targetAudience="families searching for disability professionals and organizations"
+              targetPath={activeCategory !== "all"
+                ? `/directory?category=${encodeURIComponent(activeCategory)}`
+                : searchQuery.trim()
+                  ? `/directory?q=${encodeURIComponent(searchQuery.trim().toLowerCase())}`
+                  : "/directory"}
               variant="banner"
               className="mb-5"
             />

@@ -193,6 +193,7 @@ import HousingSenior from "./pages/housing/HousingSenior";
 import HousingModifications from "./pages/housing/HousingModifications";
 import FindHelp from "./pages/FindHelp";
 import Sponsors from "./pages/Sponsors";
+import AdminSponsorships from "./pages/AdminSponsorships";
 import HousingInternational from "./pages/housing/HousingInternational";
 import TechSchools from "./pages/technology/TechSchools";
 import TechVisionPage from "./pages/technology/TechVision";
@@ -448,6 +449,7 @@ function Router() {
       <Route path="/housing/modifications" component={HousingModifications} />
       <Route path="/find-help" component={FindHelp} />
       <Route path="/sponsors" component={Sponsors} />
+      <Route path="/admin/sponsorships" component={AdminSponsorships} />
       <Route path="/medical-tourism" component={MedicalTourismPage} />
       <Route path="/employment" component={Employment} />
       <Route path="/business-directory">{() => { if (typeof window !== "undefined") window.location.replace("/employment"); return null; }}</Route>

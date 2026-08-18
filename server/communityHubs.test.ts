@@ -16,6 +16,8 @@ describe("COMMUNITY_HUBS", () => {
   it("provides a direct route, description, and support links for every homepage hub choice", () => {
     for (const hub of COMMUNITY_HUBS) {
       expect(hub.href).toMatch(/^\//);
+      expect(hub.shortDescription.length).toBeGreaterThan(12);
+      expect(hub.shortDescription.length).toBeLessThan(56);
       expect(hub.description.length).toBeGreaterThan(24);
       expect(hub.links.length).toBeGreaterThan(1);
     }
@@ -25,5 +27,12 @@ describe("COMMUNITY_HUBS", () => {
     expect(homePage).toContain('href={hub.href}');
     expect(homePage).toContain('aria-label={`Open ${hub.label} hub`}');
     expect(homePage).not.toContain("setSelectedHubId");
+  });
+
+  it("keeps returning-visitor recall local and visibly signals clickable hub cards", () => {
+    expect(homePage).toContain("abilityvillage.recentHubIds.v1");
+    expect(homePage).toContain("Saved only on this device");
+    expect(homePage).toContain("motion-safe:hover:-translate-y-0.5");
+    expect(homePage).toContain("motion-reduce:transform-none");
   });
 });

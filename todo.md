@@ -1856,3 +1856,16 @@
 - [x] Inspect the guided-discovery hub cards and their destination paths
 - [x] Ensure every hub card opens its correct Ability Village hub
 - [x] Verify all homepage hub-card destinations on desktop and mobile
+
+## Current request: Homepage Hub Finder Enhancements
+- [ ] Add concise scan-friendly descriptions beneath every homepage hub card
+- [ ] Add a browser-local Recently Visited Hubs section for returning visitors
+- [ ] Add subtle accessible hover and focus motion that signals hub cards are clickable
+- [ ] Verify the enhanced hub finder on desktop and mobile
+
+## Current request: Precise Sponsorship Marketplace
+- [x] Audit the current sponsorship inventory, prices, cart rules, and direct ordering flow
+- [x] Separate homepage, individual hub, selected-condition, individual-guide, legal or financial, and directory-specialty placements
+- [x] Restore appropriate placement-specific pricing and prevent blanket all-hub or all-condition selection
+- [x] Enable approval-first self-order directly through the cart for all valid placement choices
+- [x] Verify the corrected marketplace and cart workflow on desktop and mobile
