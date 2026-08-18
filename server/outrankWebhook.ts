@@ -1,11 +1,12 @@
 import type { Express, Request, Response } from "express";
-import { createHash, timingSafeEqual } from "node:crypto";
+import { timingSafeEqual } from "node:crypto";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { ENV } from "./_core/env";
 import { getDb } from "./db";
 import { cmsSettings } from "../drizzle/schema";
 import { createBlogPost, getBlogPostBySlugAdmin, updateBlogPost } from "./db";
+import { hashOutrankToken, OUTRANK_TOKEN_SETTING_KEY } from "./outrankToken";
 
 const articleSchema = z.object({
   id: z.union([z.string(), z.number()]).transform(String),
@@ -75,10 +76,6 @@ export function hasValidOutrankToken(authorization: string | undefined, configur
   return expected.length === actual.length && timingSafeEqual(expected, actual);
 }
 
-function tokenHash(token: string) {
-  return createHash("sha256").update(token).digest("hex");
-}
-
 async function hasDatabaseBackedOutrankToken(authorization: string | undefined) {
   const received = authorization?.startsWith("Bearer ") ? authorization.slice(7).trim() : "";
   if (!received) return false;
@@ -87,11 +84,11 @@ async function hasDatabaseBackedOutrankToken(authorization: string | undefined) 
   const [setting] = await db
     .select({ value: cmsSettings.value })
     .from(cmsSettings)
-    .where(eq(cmsSettings.settingKey, "security.outrankWebhookTokenSha256"))
+    .where(eq(cmsSettings.settingKey, OUTRANK_TOKEN_SETTING_KEY))
     .limit(1);
   if (!setting?.value) return false;
   const expected = Buffer.from(setting.value);
-  const actual = Buffer.from(tokenHash(received));
+  const actual = Buffer.from(hashOutrankToken(received));
   return expected.length === actual.length && timingSafeEqual(expected, actual);
 }
 
@@ -123,15 +120,20 @@ async function upsertOutrankDraft(article: OutrankArticle) {
 }
 
 export function registerOutrankWebhook(app: Express) {
-  app.get("/api/webhooks/outrank/status", (_req: Request, res: Response) => {
-    return res.status(200).json({ configured: Boolean(ENV.outrankWebhookToken) });
+  app.get("/api/webhooks/outrank/status", async (_req: Request, res: Response) => {
+    const db = await getDb();
+    const [setting] = db ? await db
+      .select({ value: cmsSettings.value })
+      .from(cmsSettings)
+      .where(eq(cmsSettings.settingKey, OUTRANK_TOKEN_SETTING_KEY))
+      .limit(1) : [];
+    return res.status(200).json({ configured: Boolean(ENV.outrankWebhookToken || setting?.value) });
   });
 
   app.post("/api/webhooks/outrank", async (req: Request, res: Response) => {
-    if (!ENV.outrankWebhookToken) {
-      return res.status(503).json({ error: "Outrank webhook is not configured." });
-    }
-    const authorizedByEnv = hasValidOutrankToken(req.header("authorization"), ENV.outrankWebhookToken);
+    const authorizedByEnv = ENV.outrankWebhookToken
+      ? hasValidOutrankToken(req.header("authorization"), ENV.outrankWebhookToken)
+      : false;
     const authorizedByStoredHash = authorizedByEnv ? false : await hasDatabaseBackedOutrankToken(req.header("authorization"));
     if (!authorizedByEnv && !authorizedByStoredHash) {
       return res.status(401).json({ error: "Invalid access token." });

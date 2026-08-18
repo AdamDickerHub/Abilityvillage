@@ -34,6 +34,7 @@ import BlogPostPage from "./pages/BlogPost";
 import AccountPage from "./pages/Account";
 import GivePage from "./pages/Give";
 import AdminFundraising from "./pages/AdminFundraising";
+import AdminOutrankIntegration from "./pages/AdminOutrankIntegration";
 import AdminDashboardPage from "./pages/AdminDashboard";
 import AdminBlogPage from "./pages/AdminBlog";
 import EditorWorkspacePage from "./pages/EditorWorkspace";
@@ -292,6 +293,7 @@ function Router() {
       <Route path="/give/village-wall" component={GivePage} />
       <Route path="/admin" component={AdminDashboardPage} />
       <Route path="/admin/fundraising" component={AdminFundraising} />
+      <Route path="/admin/integrations/outrank" component={AdminOutrankIntegration} />
       <Route path="/admin/migration-audit" component={AdminMigrationAudit} />
       <Route path="/admin/canada-coverage" component={AdminCanadaCoverage} />
       <Route path="/admin/approvals" component={AdminApprovals} />

@@ -59,6 +59,7 @@ import { invokeLLM } from "./_core/llm";
 import { isHoneypotTriggered } from "./_core/antiSpam";
 import { confirmationEmailShell, escapeEmailHtml, sendEmail } from "./_core/email";
 import { requireCmsScope } from "./cmsPermissions";
+import { hashOutrankToken, issueOutrankToken, OUTRANK_TOKEN_SETTING_KEY } from "./outrankToken";
 
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
   if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN", message: "Admin only" });
@@ -730,6 +731,50 @@ export const appRouter = router({
   // Admin — user management
   admin: router({
     getUsers: adminProcedure.query(async () => getAllUsers()),
+
+    getOutrankWebhookStatus: adminProcedure.query(async () => {
+      const { getDb } = await import("./db");
+      const { cmsSettings } = await import("../drizzle/schema");
+      const { eq } = await import("drizzle-orm");
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+      const [setting] = await db.select({ value: cmsSettings.value })
+        .from(cmsSettings)
+        .where(eq(cmsSettings.settingKey, OUTRANK_TOKEN_SETTING_KEY))
+        .limit(1);
+      return {
+        configured: Boolean(ENV.outrankWebhookToken || setting?.value),
+        databaseTokenConfigured: Boolean(setting?.value),
+      };
+    }),
+
+    issueOutrankWebhookToken: adminProcedure.mutation(async ({ ctx }) => {
+      const { getDb } = await import("./db");
+      const { cmsSettings } = await import("../drizzle/schema");
+      const { eq } = await import("drizzle-orm");
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+      const token = issueOutrankToken();
+      const value = hashOutrankToken(token);
+      const [existing] = await db.select({ id: cmsSettings.id })
+        .from(cmsSettings)
+        .where(eq(cmsSettings.settingKey, OUTRANK_TOKEN_SETTING_KEY))
+        .limit(1);
+      if (existing) {
+        await db.update(cmsSettings)
+          .set({ value, label: "Outrank webhook token hash", settingGroup: "security", updatedByUserId: ctx.user.id })
+          .where(eq(cmsSettings.id, existing.id));
+      } else {
+        await db.insert(cmsSettings).values({
+          settingKey: OUTRANK_TOKEN_SETTING_KEY,
+          settingGroup: "security",
+          label: "Outrank webhook token hash",
+          value,
+          updatedByUserId: ctx.user.id,
+        });
+      }
+      return { token };
+    }),
 
     updateUserRole: adminProcedure
       .input(z.object({ userId: z.number(), role: z.enum(["user", "editor", "admin"]) }))

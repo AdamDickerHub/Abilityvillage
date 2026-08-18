@@ -1804,8 +1804,8 @@
 - [x] Add a prominent but balanced GIVE navigation entry on desktop and mobile
 - [x] Create a reusable donation-pending and Support This Resource CTA system with administrator placement controls
 - [x] Build admin Fundraising settings, campaign management, Village Wall approval, impact, corporate inquiry, and provider configuration controls
-- [ ] Prepare server-side provider adapter, webhook idempotency, analytics events, and donor-email templates without activating donations
-- [ ] Verify accessibility, responsive behavior, privacy boundaries, and that no donation, tax, charity, payment, or fabricated-impact claims are made
+- [x] Prepare server-side provider adapter, webhook idempotency, analytics events, and donor-email templates without activating donations
+- [x] Verify accessibility, responsive behavior, privacy boundaries, and that no donation, tax, charity, payment, or fabricated-impact claims are made
 
 ## Current request: Sponsors Marketplace Route Mismatch
 - [x] Audit the live /sponsors route, current page source, and current deployment state against the intended Sponsor AbilityVillage marketplace

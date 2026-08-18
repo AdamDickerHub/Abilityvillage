@@ -39,10 +39,10 @@ export function DonationPendingPanel({
       {notice && (
         <div role="status" className="mt-5 flex gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">
           <Info className="mt-0.5 h-4 w-4 shrink-0" />
-          <div><strong>Donations are not active yet.</strong> AbilityVillage is preparing a verified GoFundMe Pro connection. This selection has not processed a payment or stored financial information.</div>
+          <div><strong>Financial contributions are not active yet.</strong> AbilityVillage is preparing a verified GoFundMe Pro connection. This selection has not processed a payment or stored financial information.</div>
         </div>
       )}
-      <p className="mt-4 flex items-center gap-2 text-xs text-slate-500"><CheckCircle2 className="h-3.5 w-3.5 text-[oklch(0.48_0.12_192)]" />Campaign: {campaignSlug.replaceAll("-", " ")} · Donations will be processed by a verified provider once connected.</p>
+      <p className="mt-4 flex items-center gap-2 text-xs text-slate-500"><CheckCircle2 className="h-3.5 w-3.5 text-[oklch(0.48_0.12_192)]" />Planned campaign: {campaignSlug.replaceAll("-", " ")} · No contribution processing is available until a verified provider connection is approved.</p>
     </section>
   );
 }
