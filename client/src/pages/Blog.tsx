@@ -2,7 +2,7 @@
  * Ability Village — Blog / News & Resources
  * Redesigned: sidebar category nav, no horizontal scroll, cleaner title
  */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { trpc } from "@/lib/trpc";
 import Header from "@/components/Header";
@@ -55,29 +55,6 @@ const CATEGORY_COLORS: Record<string, string> = {
 function formatDate(date: Date | string | null | undefined): string {
   if (!date) return "";
   return new Date(date).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
-}
-
-function SoroBlogWidget() {
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const script = document.createElement("script");
-    script.src = "https://app.trysoro.com/api/embed/a71d414f-95d0-4f89-aed1-9047a1106b57";
-    script.defer = true;
-    script.dataset.soroEmbed = "ability-village-blog";
-    document.body.appendChild(script);
-
-    return () => {
-      script.remove();
-      if (containerRef.current) containerRef.current.innerHTML = "";
-    };
-  }, []);
-
-  return (
-    <section className="mb-8" aria-label="Featured blog content">
-      <div id="soro-blog" ref={containerRef} />
-    </section>
-  );
 }
 
 export default function Blog() {
@@ -156,7 +133,7 @@ export default function Blog() {
                   News, Guides & Resources
                 </h1>
                 <p className="text-base max-w-xl leading-relaxed" style={{ color: "oklch(0.78 0.04 240)" }}>
-                  Expert articles on advocacy, legislation, caregiving, assistive technology, and community resources — written for families, caregivers, and professionals.
+                  Practical articles on advocacy, legislation, caregiving, assistive technology, and community resources — written to help families, caregivers, and professionals take informed next steps.
                 </p>
               </div>
               {/* Search */}
@@ -261,7 +238,11 @@ export default function Blog() {
                 ))}
               </div>
 
-              <SoroBlogWidget />
+              <section className="mb-8 rounded-2xl border border-teal-100 bg-teal-50 p-5" aria-label="Ability Village editorial approach">
+                <h2 className="font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>How we publish</h2>
+                <p className="mt-1 text-sm leading-relaxed text-slate-700">Our blog prioritizes useful, source-aware disability guidance. We distinguish general information from professional advice and welcome corrections when information changes.</p>
+                <Link href="/editorial-standards" className="mt-3 inline-flex text-sm font-bold underline" style={{ color: "oklch(0.48 0.12 192)" }}>Read our editorial standards</Link>
+              </section>
 
               {/* Section heading */}
               <div className="flex items-center justify-between mb-6">

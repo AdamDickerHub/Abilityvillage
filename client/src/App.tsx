@@ -28,6 +28,10 @@ import CommunityCrisisGuides from "./pages/CommunityCrisisGuides";
 import CrisisPage from "./pages/Crisis";
 import ContactPage from "./pages/Contact";
 import AboutPage from "./pages/About";
+import PrivacyPolicyPage from "./pages/PrivacyPolicy";
+import TermsOfUsePage from "./pages/TermsOfUse";
+import AccessibilityStatementPage from "./pages/AccessibilityStatement";
+import EditorialStandardsPage from "./pages/EditorialStandards";
 import ListYourPracticePage from "./pages/ListYourPractice";
 import BlogPage from "./pages/Blog";
 import BlogPostPage from "./pages/BlogPost";
@@ -291,6 +295,10 @@ function Router() {
       <Route path="/crisis/report-abuse-neglect" component={ReportAbuseNeglect} />
       <Route path="/contact" component={ContactPage} />
       <Route path="/about" component={AboutPage} />
+      <Route path="/privacy" component={PrivacyPolicyPage} />
+      <Route path="/terms" component={TermsOfUsePage} />
+      <Route path="/accessibility" component={AccessibilityStatementPage} />
+      <Route path="/editorial-standards" component={EditorialStandardsPage} />
       <Route path="/list-your-practice" component={ListYourPracticePage} />
       <Route path="/blog" component={BlogPage} />
       <Route path="/blog/:slug" component={BlogPostPage} />

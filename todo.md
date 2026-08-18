@@ -2003,3 +2003,9 @@
 - [x] Add a signed-in dashboard shortcut to continue with the visitor's most recently visited hub
 - [x] Add motion-safe smooth scrolling for desktop hub-side navigation links
 - [x] Add focused regression coverage and verify editor, signed-in, desktop, and phone behavior
+
+## Current request: AdSense Site Readiness
+- [x] Inspect the AdSense Sites review detail and current integration configuration for the precise issue code or policy label
+- [x] Audit thin, duplicative, weakly differentiated, and low-trust public pages associated with the Low value content finding
+- [x] Strengthen original editorial content, author/reviewer accountability, and public trust signals without fabricating user-generated content or ad performance signals
+- [x] Improve crawlability and quality controls, validate live-facing pages, and document the required manual AdSense resubmission action

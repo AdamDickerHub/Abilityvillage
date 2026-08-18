@@ -204,6 +204,12 @@ export default function AboutPage() {
             <p className="text-sm text-gray-600 leading-relaxed">
               <strong>Accuracy:</strong> While we strive to keep all listings and information accurate and up to date, Ability Village cannot guarantee the accuracy, completeness, or currency of all information. Users should verify information directly with listed professionals and organizations.
             </p>
+            <div className="mt-5 flex flex-wrap gap-3 text-sm font-semibold">
+              <Link href="/editorial-standards" className="underline" style={{ color: "oklch(0.48 0.12 192)" }}>Editorial Standards & Corrections</Link>
+              <Link href="/privacy" className="underline" style={{ color: "oklch(0.48 0.12 192)" }}>Privacy Policy</Link>
+              <Link href="/terms" className="underline" style={{ color: "oklch(0.48 0.12 192)" }}>Terms of Use</Link>
+              <Link href="/accessibility" className="underline" style={{ color: "oklch(0.48 0.12 192)" }}>Accessibility Statement</Link>
+            </div>
           </div>
         </div>
       </div>

@@ -208,9 +208,10 @@ export default function Footer() {
             <span>for the disability community.</span>
           </div>
           <div className="flex items-center gap-4">
-            <Link href="/about#legal" className="hover:text-gray-300 transition-colors">Privacy Policy</Link>
-            <Link href="/about#legal" className="hover:text-gray-300 transition-colors">Terms of Use</Link>
-            <Link href="/about#legal" className="hover:text-gray-300 transition-colors">Accessibility</Link>
+            <Link href="/privacy" className="hover:text-gray-300 transition-colors">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-gray-300 transition-colors">Terms of Use</Link>
+            <Link href="/accessibility" className="hover:text-gray-300 transition-colors">Accessibility</Link>
+            <Link href="/editorial-standards" className="hover:text-gray-300 transition-colors">Editorial Standards</Link>
             <Link href="/sitemap.xml" className="hover:text-gray-300 transition-colors">Sitemap</Link>
           </div>
         </div>

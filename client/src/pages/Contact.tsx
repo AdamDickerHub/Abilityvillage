@@ -98,6 +98,11 @@ export default function ContactPage() {
                   ))}
                 </ul>
               </div>
+              <div className="mt-6 rounded-2xl border border-teal-100 bg-teal-50 p-6">
+                <h3 className="font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Editorial feedback & corrections</h3>
+                <p className="mt-2 text-sm leading-relaxed text-gray-600">Found a broken link, outdated program detail, or information that needs correction? Include the page URL and a source or explanation so our team can review it.</p>
+                <a href="mailto:info@abilityvillage.com?subject=Ability%20Village%20correction%20request" className="mt-3 inline-flex text-sm font-bold underline" style={{ color: "oklch(0.48 0.12 192)" }}>Request a correction</a>
+              </div>
             </div>
 
             {/* Contact form */}
