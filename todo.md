@@ -1995,3 +1995,11 @@
 - [x] Build a responsive shared hub-side navigation that keeps each hub’s links and section labels appropriate
 - [x] Apply the shared side-navigation pattern to all standard and custom community hub layouts without hiding existing content
 - [x] Add focused regression coverage and verify desktop and phone navigation behavior across representative hubs
+
+## Current request: Hub Personalization, Resources, and Editor Controls
+- [x] Review existing editor configuration, resource shelf, user dashboard, account-data, and navigation interaction patterns
+- [x] Add editor controls for hub resource selections and pinned hub-side navigation links
+- [x] Add product-type filtering and signed-in saved-resource lists within hub Resources shelves
+- [x] Add a signed-in dashboard shortcut to continue with the visitor's most recently visited hub
+- [x] Add motion-safe smooth scrolling for desktop hub-side navigation links
+- [x] Add focused regression coverage and verify editor, signed-in, desktop, and phone behavior

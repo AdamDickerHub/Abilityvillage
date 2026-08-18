@@ -232,6 +232,13 @@
       "when": 1787065411224,
       "tag": "0032_wonderful_pandemic",
       "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "5",
+      "when": 1787083389103,
+      "tag": "0033_mean_sunspot",
+      "breakpoints": true
     }
   ]
 }

@@ -5,6 +5,7 @@ import {
   practiceSubmissions, InsertPracticeSubmission,
   blogPosts, InsertBlogPost,
   savedListings, InsertSavedListing,
+  savedHubResources, InsertSavedHubResource, userHubActivity,
 } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
@@ -230,6 +231,51 @@ export async function removeSavedListing(userId: number, listingId: string, list
   if (!db) throw new Error("Database not available");
   await db.delete(savedListings)
     .where(and(eq(savedListings.userId, userId), eq(savedListings.listingId, listingId), eq(savedListings.listingType, listingType)));
+}
+
+// -- SAVED HUB RESOURCE AND CONTINUATION HELPERS ---------------------------------
+
+export async function getSavedHubResources(userId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(savedHubResources).where(eq(savedHubResources.userId, userId)).orderBy(desc(savedHubResources.createdAt));
+}
+
+export async function getSavedHubResource(userId: number, hubKey: string, resourceIndex: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const [saved] = await db.select().from(savedHubResources).where(and(eq(savedHubResources.userId, userId), eq(savedHubResources.hubKey, hubKey), eq(savedHubResources.resourceIndex, resourceIndex))).limit(1);
+  return saved;
+}
+
+export async function saveHubResource(data: InsertSavedHubResource) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const existing = await getSavedHubResource(data.userId, data.hubKey, data.resourceIndex);
+  if (existing) return existing;
+  await db.insert(savedHubResources).values(data);
+  return getSavedHubResource(data.userId, data.hubKey, data.resourceIndex);
+}
+
+export async function removeSavedHubResource(userId: number, hubKey: string, resourceIndex: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.delete(savedHubResources).where(and(eq(savedHubResources.userId, userId), eq(savedHubResources.hubKey, hubKey), eq(savedHubResources.resourceIndex, resourceIndex)));
+}
+
+export async function recordLastVisitedHub(userId: number, hubKey: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const [existing] = await db.select({ id: userHubActivity.id }).from(userHubActivity).where(eq(userHubActivity.userId, userId)).limit(1);
+  if (existing) await db.update(userHubActivity).set({ hubKey, visitedAt: new Date() }).where(eq(userHubActivity.id, existing.id));
+  else await db.insert(userHubActivity).values({ userId, hubKey });
+}
+
+export async function getLastVisitedHub(userId: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const [activity] = await db.select().from(userHubActivity).where(eq(userHubActivity.userId, userId)).limit(1);
+  return activity;
 }
 
 // -- CLAIM REQUEST HELPERS -------------------------------------------------------
