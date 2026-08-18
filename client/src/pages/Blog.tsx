@@ -93,6 +93,15 @@ export default function Blog() {
   const posts = data?.posts ?? [];
   const totalPosts = data?.total ?? 0;
   const totalPages = Math.max(1, Math.ceil(totalPosts / PAGE_SIZE));
+  const categoryCounts = data?.categoryCounts ?? {};
+  const availableCategories = CATEGORIES.filter(category => category.value === "all" || (categoryCounts[category.value] ?? 0) > 0);
+
+  useEffect(() => {
+    if (activeCategory !== "all" && (categoryCounts[activeCategory] ?? 0) === 0) {
+      setActiveCategory("all");
+      setPage(1);
+    }
+  }, [activeCategory, categoryCounts]);
 
   const filtered = posts.filter(post => {
     if (!searchQuery.trim()) return true;
@@ -179,7 +188,7 @@ export default function Blog() {
                   <span className="font-bold text-sm text-gray-800">Browse by Category</span>
                 </div>
                 <nav className="py-2">
-                  {CATEGORIES.map(cat => (
+                  {availableCategories.map(cat => (
                     <button
                       key={cat.value}
                       onClick={() => handleCategoryChange(cat.value)}
@@ -193,6 +202,7 @@ export default function Blog() {
                     >
                       <span className="text-base leading-none">{cat.icon}</span>
                       <span className="flex-1 leading-snug">{cat.label}</span>
+                      {cat.value !== "all" && <span className="text-xs opacity-70">{categoryCounts[cat.value]}</span>}
                       {activeCategory === cat.value && (
                         <ChevronRight className="w-3.5 h-3.5 flex-shrink-0" />
                       )}
@@ -235,7 +245,7 @@ export default function Blog() {
 
               {/* Mobile category pills — no scrollbar, wraps instead */}
               <div className="lg:hidden flex flex-wrap gap-2 mb-6">
-                {CATEGORIES.map(cat => (
+                {availableCategories.map(cat => (
                   <button
                     key={cat.value}
                     onClick={() => handleCategoryChange(cat.value)}

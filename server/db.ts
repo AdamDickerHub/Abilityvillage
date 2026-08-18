@@ -160,17 +160,19 @@ export async function deleteBlogPost(id: number) {
 
 export async function getPublishedBlogPosts(category?: string, page = 1, pageSize = 12) {
   const db = await getDb();
-  if (!db) return { posts: [], total: 0 };
+  if (!db) return { posts: [], total: 0, categoryCounts: {} as Record<string, number> };
   const conditions: any[] = [eq(blogPosts.published, true)];
   if (category && category !== "all") {
     conditions.push(eq(blogPosts.category, category as any));
   }
   const offset = (page - 1) * pageSize;
-  const [posts, totalResult] = await Promise.all([
+  const [posts, totalResult, categoryRows] = await Promise.all([
     db.select().from(blogPosts).where(and(...conditions)).orderBy(desc(blogPosts.publishedAt)).limit(pageSize).offset(offset),
     db.select({ total: count() }).from(blogPosts).where(and(...conditions)),
+    db.select({ category: blogPosts.category, total: count() }).from(blogPosts).where(eq(blogPosts.published, true)).groupBy(blogPosts.category),
   ]);
-  return { posts, total: totalResult[0]?.total ?? 0 };
+  const categoryCounts = Object.fromEntries(categoryRows.map(row => [row.category, Number(row.total)]));
+  return { posts, total: totalResult[0]?.total ?? 0, categoryCounts };
 }
 
 export async function getBlogPostBySlug(slug: string) {

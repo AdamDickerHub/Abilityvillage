@@ -1,4 +1,4 @@
-import { boolean, index, int, mysqlEnum, mysqlTable, text, timestamp, varchar } from "drizzle-orm/mysql-core";
+import { boolean, index, int, mysqlEnum, mysqlTable, text, timestamp, uniqueIndex, varchar } from "drizzle-orm/mysql-core";
 
 /**
  * Core user table backing auth flow.
@@ -1626,3 +1626,23 @@ export const sponsorshipMetricsDaily = mysqlTable("sponsorship_metrics_daily", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
 });
+
+/**
+ * Daily counters only: no visitor, device, IP, session, or account identifier is
+ * retained. This permits an administrator to compare hub-copy variants without
+ * creating a visitor-level engagement profile.
+ */
+export const hubDescriptionExperimentMetrics = mysqlTable("hub_description_experiment_metrics", {
+  id: int("id").autoincrement().primaryKey(),
+  experimentKey: varchar("experiment_key", { length: 96 }).notNull(),
+  variant: varchar("variant", { length: 32 }).notNull(),
+  hubId: varchar("hub_id", { length: 64 }).notNull(),
+  metricDate: varchar("metric_date", { length: 10 }).notNull(),
+  impressions: int("impressions").default(0).notNull(),
+  opens: int("opens").default(0).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+}, table => ({
+  dailyVariantHubUnique: uniqueIndex("hub_description_experiment_daily_unique").on(table.experimentKey, table.variant, table.hubId, table.metricDate),
+  experimentDateIdx: index("hub_description_experiment_date_idx").on(table.experimentKey, table.metricDate),
+}));

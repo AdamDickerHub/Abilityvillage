@@ -1869,3 +1869,10 @@
 - [x] Restore appropriate placement-specific pricing and prevent blanket all-hub or all-condition selection
 - [x] Enable approval-first self-order directly through the cart for all valid placement choices
 - [x] Verify the corrected marketplace and cart workflow on desktop and mobile
+
+## Current request: Blog Filters and Hub Finder Refinements
+- [x] Diagnose and repair the non-working blog category filters
+- [x] Add a visitor-controlled Clear recent hubs action
+- [x] Strengthen hub-card visual category cues while preserving readable contrast
+- [x] Add privacy-safe aggregate A/B measurement for alternate hub-card descriptions
+- [x] Verify filters, hub interactions, privacy boundaries, and responsive behavior

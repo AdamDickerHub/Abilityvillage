@@ -950,7 +950,10 @@ function TrendingSearchesSection() {
 
 function HomepageHubFinder() {
   const recentStorageKey = "abilityvillage.recentHubIds.v1";
+  const experimentStorageKey = "abilityvillage.hubDescriptionVariant.v1";
   const [recentHubIds, setRecentHubIds] = useState<string[]>([]);
+  const [descriptionVariant, setDescriptionVariant] = useState<"concise" | "detailed" | null>(null);
+  const recordExperimentMetric = trpc.hubDescriptionExperiment.record.useMutation();
   useEffect(() => {
     try {
       const stored = JSON.parse(window.localStorage.getItem(recentStorageKey) ?? "[]");
@@ -959,6 +962,31 @@ function HomepageHubFinder() {
       // Recent hub selection is optional and remains local to this browser.
     }
   }, []);
+  useEffect(() => {
+    try {
+      const stored = window.localStorage.getItem(experimentStorageKey);
+      if (stored === "concise" || stored === "detailed") {
+        setDescriptionVariant(stored);
+      } else {
+        const next = Math.random() < 0.5 ? "concise" : "detailed";
+        window.localStorage.setItem(experimentStorageKey, next);
+        setDescriptionVariant(next);
+      }
+    } catch {
+      setDescriptionVariant("concise");
+    }
+  }, []);
+  useEffect(() => {
+    if (!descriptionVariant) return;
+    const dailyKey = `abilityvillage.hubDescriptionImpressions.${new Date().toISOString().slice(0, 10)}`;
+    try {
+      if (window.sessionStorage.getItem(dailyKey)) return;
+      window.sessionStorage.setItem(dailyKey, "1");
+    } catch {
+      // The aggregate metric is optional when session storage is unavailable.
+    }
+    COMMUNITY_HUBS.forEach((hub) => recordExperimentMetric.mutate({ variant: descriptionVariant, hubId: hub.id, metric: "impression" }));
+  }, [descriptionVariant]);
   const recentHubs = recentHubIds.map((id) => COMMUNITY_HUBS.find((hub) => hub.id === id)).filter(Boolean);
   const rememberHub = (id: string) => {
     setRecentHubIds((current) => {
@@ -966,6 +994,10 @@ function HomepageHubFinder() {
       try { window.localStorage.setItem(recentStorageKey, JSON.stringify(next)); } catch { /* local storage unavailable */ }
       return next;
     });
+  };
+  const clearRecentHubs = () => {
+    setRecentHubIds([]);
+    try { window.localStorage.removeItem(recentStorageKey); } catch { /* local storage unavailable */ }
   };
   return (
     <section aria-labelledby="hub-finder-title" className="border-y border-teal-100 bg-[oklch(0.98_0.015_192)] py-14 md:py-18">
@@ -976,16 +1008,16 @@ function HomepageHubFinder() {
           <p className="mt-3 text-base leading-relaxed text-slate-600">Choose the area that fits best. Every Ability Village hub is listed below in the same order as the Community menu; select any card to open that hub directly.</p>
         </div>
 
-        {recentHubs.length > 0 && <div className="mx-auto mt-7 max-w-5xl rounded-2xl border border-teal-100 bg-white/85 p-4 shadow-sm"><div className="flex flex-wrap items-center gap-2"><p className="mr-1 text-sm font-bold text-slate-900">Recently visited</p><span className="mr-2 text-xs text-slate-500">Saved only on this device</span>{recentHubs.map((hub) => hub && <Link key={hub.id} href={hub.href} onClick={() => rememberHub(hub.id)} className="rounded-full border border-teal-200 bg-teal-50 px-3 py-1.5 text-xs font-bold text-teal-800 transition-colors hover:bg-teal-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">{hub.label}</Link>)}</div></div>}
+        {recentHubs.length > 0 && <div className="mx-auto mt-7 max-w-5xl rounded-2xl border border-teal-100 bg-white/85 p-4 shadow-sm"><div className="flex flex-wrap items-center gap-2"><p className="mr-1 text-sm font-bold text-slate-900">Recently visited</p><span className="mr-2 text-xs text-slate-500">Saved only on this device</span>{recentHubs.map((hub) => hub && <Link key={hub.id} href={hub.href} onClick={() => rememberHub(hub.id)} className="rounded-full border border-teal-200 bg-teal-50 px-3 py-1.5 text-xs font-bold text-teal-800 transition-colors hover:bg-teal-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">{hub.label}</Link>)}<button type="button" onClick={clearRecentHubs} className="ml-auto rounded-lg px-2 py-1.5 text-xs font-bold text-slate-500 underline decoration-slate-300 underline-offset-2 transition-colors hover:text-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">Clear recent hubs</button></div></div>}
 
         <div className="mt-8 grid gap-2 sm:grid-cols-3 lg:grid-cols-5" role="list" aria-label="Ability Village support hubs">
           {COMMUNITY_HUBS.map((hub) => {
             const Icon = hub.icon;
             return (
-              <Link key={hub.id} href={hub.href} role="listitem" aria-label={`Open ${hub.label} hub`} onClick={() => rememberHub(hub.id)}
-                className="group flex min-h-24 items-center gap-3 rounded-xl border border-white bg-white/70 p-3 text-left shadow-sm transition-[transform,box-shadow,border-color,background-color] duration-150 motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-md motion-safe:active:scale-[0.98] hover:border-teal-300 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 motion-reduce:transform-none">
+              <Link key={hub.id} href={hub.href} role="listitem" aria-label={`Open ${hub.label} hub`} onClick={() => { rememberHub(hub.id); if (descriptionVariant) recordExperimentMetric.mutate({ variant: descriptionVariant, hubId: hub.id, metric: "open" }); }}
+                className="group flex min-h-24 items-center gap-3 rounded-xl border border-white bg-white/70 p-3 text-left shadow-sm transition-[transform,box-shadow,border-color,background-color] duration-150 motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-md motion-safe:active:scale-[0.98] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 motion-reduce:transform-none" style={{ borderLeftColor: hub.color, borderLeftWidth: "4px" }}>
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl" style={{ backgroundColor: hub.bg }}><Icon className="h-5 w-5" style={{ color: hub.color }} aria-hidden="true" /></span>
-                <span className="min-w-0"><span className="block text-sm font-bold leading-tight text-slate-900">{hub.label}</span><span className="mt-1 block text-xs leading-snug text-slate-500">{hub.shortDescription}</span></span>
+                <span className="min-w-0"><span className="block text-sm font-bold leading-tight text-slate-900">{hub.label}</span><span className="mt-1 block text-xs leading-snug text-slate-500">{descriptionVariant === "detailed" ? hub.description : hub.shortDescription}</span></span>
               </Link>
             );
           })}
