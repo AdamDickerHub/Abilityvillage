@@ -58,6 +58,7 @@ import { sponsorshipRouter } from "./routers/sponsorship";
 import { sponsorshipPaymentsRouter } from "./routers/sponsorshipPayments";
 import { hubDescriptionExperimentRouter } from "./routers/hubDescriptionExperiment";
 import { hubPathwaysRouter } from "./routers/hubPathways";
+import { fundingNotesRouter } from "./routers/fundingNotes";
 import { storagePut } from "./storage";
 import { invokeLLM } from "./_core/llm";
 import { isHoneypotTriggered } from "./_core/antiSpam";
@@ -105,6 +106,7 @@ export const appRouter = router({
   sponsorshipPayments: sponsorshipPaymentsRouter,
   hubDescriptionExperiment: hubDescriptionExperimentRouter,
   hubPathways: hubPathwaysRouter,
+  fundingNotes: fundingNotesRouter,
 
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),

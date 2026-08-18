@@ -25,7 +25,7 @@ export const hubPathwaysRouter = router({
     .input(z.object({ hubKey: hubKeyInput }))
     .query(async ({ input }) => {
       const db = await getDb();
-      if (!db) return { hrefs: [] as string[], recommendedHrefs: [] as string[] };
+      if (!db) return { hrefs: [] as string[], recommendedHrefs: [] as string[], hasSavedRecommendations: false };
       const [setting] = await db.select({ value: cmsSettings.value })
         .from(cmsSettings)
         .where(eq(cmsSettings.settingKey, settingKeyFor(input.hubKey)))
@@ -37,9 +37,9 @@ export const hubPathwaysRouter = router({
       try {
         const hrefs = setting ? orderInput.parse(JSON.parse(setting.value)) : [];
         const recommendedHrefs = recommendationSetting ? recommendationInput.parse(JSON.parse(recommendationSetting.value)) : [];
-        return { hrefs, recommendedHrefs };
+        return { hrefs, recommendedHrefs, hasSavedRecommendations: Boolean(recommendationSetting) };
       } catch {
-        return { hrefs: [] as string[], recommendedHrefs: [] as string[] };
+        return { hrefs: [] as string[], recommendedHrefs: [] as string[], hasSavedRecommendations: Boolean(recommendationSetting) };
       }
     }),
 

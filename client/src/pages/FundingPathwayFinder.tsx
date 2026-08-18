@@ -1,8 +1,11 @@
 import { useMemo, useState } from "react";
 import { Link } from "wouter";
-import { ArrowRight, CheckCircle2, Compass, RefreshCw, ShieldCheck } from "lucide-react";
+import { ArrowRight, CheckCircle2, Compass, Mail, Printer, RefreshCw, ShieldCheck } from "lucide-react";
 import PageLayout from "@/components/PageLayout";
 import SEO from "@/components/SEO";
+import { useAuth } from "@/_core/hooks/useAuth";
+import { startLogin } from "@/const";
+import { trpc } from "@/lib/trpc";
 
 type Region = "us" | "canada" | "uk-europe" | "international" | null;
 type Goal = "benefits" | "home-support" | "grants" | "planning" | null;
@@ -111,23 +114,35 @@ export default function FundingPathwayFinder() {
   const [region, setRegion] = useState<Region>(null);
   const [goal, setGoal] = useState<Goal>(null);
   const [audience, setAudience] = useState<Audience>(null);
+  const [notesOpen, setNotesOpen] = useState(false);
+  const [notes, setNotes] = useState("");
+  const [privacyConfirmed, setPrivacyConfirmed] = useState(false);
   const result = useMemo(() => region && goal && audience ? getRecommendations(region, goal, audience) : null, [region, goal, audience]);
+  const { user } = useAuth();
+  const emailNotes = trpc.fundingNotes.emailToSelf.useMutation();
   const reset = () => { setRegion(null); setGoal(null); setAudience(null); };
+  const pathwayContext = result && region && goal && audience ? `${regions.find((item) => item.id === region)?.label} · ${goals.find((item) => item.id === goal)?.label} · ${audiences.find((item) => item.id === audience)?.label}` : "Funding Pathway Finder";
+  const sendNotes = () => emailNotes.mutate({ notes, privacyConfirmed: true, pathwayContext }, { onSuccess: () => { setNotes(""); setPrivacyConfirmed(false); setNotesOpen(false); } });
 
   return <PageLayout title="Funding Pathway Finder" subtitle="Choose a broad starting point, then open the existing Ability Village guides and official-resource pathways that match your question." section="resources" breadcrumb={[{ label: "Funding & Grants", href: "/funding" }]} badge="Informational planning tool" heroColor="oklch(0.32 0.12 145)">
     <SEO title="Funding Pathway Finder" description="An informational guide to existing Ability Village funding and benefits resources." url="/tools/funding-pathway-finder" />
+    <style>{`@media print { header, footer, .no-print, main > section:first-child, .finder-choices { display: none !important; } main { padding-top: 0 !important; } .finder-results { border: 0 !important; box-shadow: none !important; margin-top: 0 !important; } }`}</style>
     <section className="container py-10 md:py-14">
       <div className="mx-auto max-w-4xl">
         <div className="rounded-2xl border border-emerald-100 bg-emerald-50 p-5 text-sm text-emerald-950"><div className="flex gap-3"><ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" /><p><strong>This finder does not determine eligibility, availability, or funding outcomes.</strong> It does not ask for names, income, diagnoses, or account details. Your selections stay on this page and are not saved.</p></div></div>
-        <div className="mt-8 space-y-8">
+        <div className="finder-choices mt-8 space-y-8">
           <ChoiceGrid label="1. Where are you looking for support?" choices={regions} value={region} onChange={setRegion} />
           <ChoiceGrid label="2. What kind of funding question do you have?" choices={goals} value={goal} onChange={setGoal} />
           <ChoiceGrid label="3. Who is this planning for?" choices={audiences} value={audience} onChange={setAudience} />
         </div>
-        {result && <section aria-live="polite" className="mt-10 rounded-3xl border border-emerald-100 bg-white p-6 shadow-sm md:p-8">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start"><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-700">Suggested starting paths</p><h2 className="mt-2 text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Open the guides that fit your current question</h2></div><button type="button" onClick={reset} className="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-200 px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50"><RefreshCw className="h-4 w-4" /> Start over</button></div>
+        {result && <section aria-live="polite" className="finder-results mt-10 rounded-3xl border border-emerald-100 bg-white p-6 shadow-sm md:p-8">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start"><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-700">Suggested starting paths</p><h2 className="mt-2 text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Open the guides that fit your current question</h2><p className="mt-1 text-xs font-semibold text-gray-500">{pathwayContext}</p></div><div className="no-print flex flex-wrap gap-2"><button type="button" onClick={() => window.print()} className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-200 px-3 py-2 text-sm font-semibold text-emerald-800 hover:bg-emerald-50"><Printer className="h-4 w-4" /> Print results</button><button type="button" onClick={reset} className="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-200 px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50"><RefreshCw className="h-4 w-4" /> Start over</button></div></div>
           <p className="mt-3 text-sm leading-relaxed text-gray-600">{result.note}</p>
           <div className="mt-6 grid gap-3 md:grid-cols-2">{result.items.map((item) => <Link key={item.href} href={item.href} className="group rounded-2xl border border-gray-100 p-5 transition hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-md"><Compass className="h-5 w-5 text-emerald-700" /><h3 className="mt-3 font-bold text-gray-900 group-hover:text-emerald-800">{item.title}</h3><p className="mt-1 text-sm leading-relaxed text-gray-600">{item.detail}</p><span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-emerald-700">Open resource <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span></Link>)}</div>
+          <div className="no-print mt-6 rounded-2xl border border-emerald-100 bg-emerald-50 p-4"><div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center"><div><h3 className="font-bold text-emerald-950">Email a short note to yourself</h3><p className="mt-1 text-sm text-emerald-900">Optional. This sends only the note you choose to your signed-in account email and does not save it in this tool.</p></div><button type="button" onClick={() => user ? setNotesOpen((current) => !current) : startLogin()} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-800"><Mail className="h-4 w-4" /> {user ? "Email my notes" : "Sign in to email notes"}</button></div>
+            {notesOpen && <div className="mt-4 border-t border-emerald-200 pt-4"><label className="text-sm font-bold text-slate-900" htmlFor="funding-email-notes">Notes to include</label><textarea id="funding-email-notes" value={notes} onChange={(event) => setNotes(event.target.value)} maxLength={5000} rows={5} className="mt-2 w-full rounded-xl border border-emerald-200 bg-white p-3 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-200" placeholder="Example: Questions to ask, documents to bring, and next steps. Avoid account numbers or other highly sensitive details." /><label className="mt-3 flex items-start gap-2 text-sm leading-relaxed text-slate-700"><input type="checkbox" checked={privacyConfirmed} onChange={(event) => setPrivacyConfirmed(event.target.checked)} className="mt-1 h-4 w-4 accent-emerald-700" /> <span>I understand that this sends my chosen note to my own account email. I will not include account numbers, Social Security numbers, medical record numbers, or other highly sensitive details, and I will delete the email when I no longer need it.</span></label>{emailNotes.error && <p className="mt-3 text-sm font-semibold text-red-700">{emailNotes.error.message}</p>}<div className="mt-4 flex flex-wrap gap-2"><button type="button" disabled={!notes.trim() || !privacyConfirmed || emailNotes.isPending} onClick={sendNotes} className="rounded-xl bg-emerald-700 px-4 py-2 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-50">{emailNotes.isPending ? "Sending..." : "Send to my email"}</button><button type="button" onClick={() => { setNotesOpen(false); setNotes(""); setPrivacyConfirmed(false); }} className="rounded-xl border border-emerald-200 bg-white px-4 py-2 text-sm font-bold text-slate-700">Cancel</button></div></div>}
+            {emailNotes.isSuccess && <p className="mt-3 text-sm font-semibold text-emerald-900">Your note was sent to your account email. This tool did not save the note.</p>}
+          </div>
         </section>}
       </div>
     </section>

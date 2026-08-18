@@ -1923,3 +1923,9 @@
 - [x] Add a printable funding-meeting preparation checklist and relevant Appeal Toolkit follow-up
 - [x] Add editor-controlled recommended labels for hub pathway links
 - [x] Verify printing, public follow-up, editor labels, privacy, and responsive behavior
+
+## Current request: Funding Notes Email, Printable Results, and Recommended Starter Sets
+- [x] Inspect reusable privacy-confirmed email, finder-result, and hub-pathway configuration patterns
+- [x] Add an explicit-consent meeting-notes email-to-self option and a Funding Finder print action
+- [x] Add editor-adjustable recommended-pathway starter sets for every community hub
+- [x] Verify email consent, printing, editor changes, privacy, and responsive behavior
