@@ -5,6 +5,7 @@ import BackToTop from "@/components/BackToTop";
 import { Link } from "wouter";
 import { ChevronRight, ShieldAlert } from "lucide-react";
 import { ReactNode } from "react";
+import HubHeroTableOfContents, { type HubHeroContentsItem } from "./HubHeroTableOfContents";
 
 interface PageLayoutProps {
   title: string;
@@ -18,6 +19,8 @@ interface PageLayoutProps {
   section?: "community" | "conditions" | "resources";
   badge?: string;
   accentColor?: string;
+  /** Optional in-page navigation shown directly in the hero for hub landing pages. */
+  hubTableOfContents?: HubHeroContentsItem[] | "auto";
   children: ReactNode;
 }
 
@@ -30,6 +33,7 @@ export default function PageLayout({
   section,
   badge,
   accentColor,
+  hubTableOfContents,
   children,
 }: PageLayoutProps) {
   // Build the full breadcrumb trail: Home > [section parent?] > [custom crumbs] > current page
@@ -46,6 +50,14 @@ export default function PageLayout({
   const directCrisisHref = section === "community" && breadcrumb?.[0]?.href
     ? `${breadcrumb[0].href}/crisis-support`
     : "/crisis-support";
+  const primaryHubRoots = new Set([
+    "/parents", "/caregivers", "/foster-care", "/advocates", "/self-advocates", "/veterans", "/volunteers",
+  ]);
+  const effectiveHubContents = hubTableOfContents ?? (
+    section === "community" && breadcrumb?.length === 1 && primaryHubRoots.has(breadcrumb[0]?.href)
+      ? "auto"
+      : undefined
+  );
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -96,9 +108,10 @@ export default function PageLayout({
             )}
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>{title}</h1>
             {subtitle && <p className="text-lg text-white/85 max-w-2xl leading-relaxed">{subtitle}</p>}
+            {effectiveHubContents && <HubHeroTableOfContents items={effectiveHubContents} />}
           </div>
         </section>
-        {children}
+        <div data-hub-content>{children}</div>
       </main>
       <Footer />
       <BackToTop accentColor={accentColor ?? heroColor} />

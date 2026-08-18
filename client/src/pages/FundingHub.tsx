@@ -8,6 +8,7 @@ import { GuidedStartCta } from "@/components/StartWithSituation";
 import { AppealReadinessCta } from "@/components/AppealReadinessCta";
 import HubProductCollection from "@/components/HubProductCollection";
 import { AppointmentPreparationCta } from "@/components/AppointmentPreparationCta";
+import HubHeroTableOfContents from "@/components/HubHeroTableOfContents";
 
 import {
   DollarSign, MapPin, Globe, Building2, Gift, PiggyBank, FileText,
@@ -132,6 +133,7 @@ export default function FundingHub() {
               <p className="text-lg text-green-100 mb-8 leading-relaxed">
                 Billions of dollars in disability funding, grants, and benefits go unclaimed every year because families don't know they exist. This hub covers every funding source — federal, state, provincial, and international — organized so you can find exactly what applies to your situation.
               </p>
+              <HubHeroTableOfContents items="auto" />
               <div className="flex flex-wrap gap-3">
                 <Link href="/funding/federal" className="inline-flex items-center gap-2 bg-white text-gray-900 px-5 py-3 rounded-xl font-semibold text-sm hover:bg-green-50 transition-colors shadow">
                   <Shield className="h-4 w-4" style={{ color: HUB_COLOR }} />

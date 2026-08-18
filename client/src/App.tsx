@@ -233,6 +233,7 @@ import BenefitsAppealReadiness from "./pages/BenefitsAppealReadiness";
 import CaregiverBenefitsGuidePage from "./pages/caregivers/CaregiverBenefitsGuide";
 import VeteransBenefitsGuidePage from "./pages/veterans/VeteransBenefitsGuide";
 import MedicalVsEducationalDisability from "./pages/MedicalVsEducationalDisability";
+import PubertySupportGuide from "./pages/PubertySupportGuide";
 function ScrollToTop() {
   const [location] = useLocation();
   useEffect(() => {
@@ -523,6 +524,7 @@ function Router() {
       <Route path="/caregivers/benefits-guide" component={CaregiverBenefitsGuidePage} />
       <Route path="/veterans/benefits-guide" component={VeteransBenefitsGuidePage} />
       <Route path="/guides/medical-vs-educational-disability" component={MedicalVsEducationalDisability} />
+      <Route path="/guides/puberty-support" component={PubertySupportGuide} />
       <Route path="/dentistry/sensory-friendly" component={DentrySensoryFriendlyPage} />
       <Route path="/dentistry/sedation" component={DentrySedationPage} />
       <Route path="/dentistry/oral-health" component={DentryOralHealthPage} />

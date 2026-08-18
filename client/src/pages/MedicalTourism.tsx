@@ -74,6 +74,7 @@ export default function MedicalTourismPage() {
         subtitle="Plan care travel with disability access, clear records, realistic costs, and a safe path back home."
         heroColor={teal}
         badge="Specialty Care · U.S. Travel · International Planning"
+        hubTableOfContents="auto"
         breadcrumb={[{ label: "Medical Tourism", href: "/medical-tourism" }]}
       >
 	        <div className="py-16">

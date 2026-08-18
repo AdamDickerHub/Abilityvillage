@@ -302,6 +302,22 @@ export default function AdminDashboard() {
   const rejectedCount = submissions?.filter(s => s.status === "rejected").length ?? 0;
   const publishedPosts = posts?.filter(p => p.published).length ?? 0;
   const draftPosts = posts?.filter(p => !p.published).length ?? 0;
+  const adminTabs = [
+    { id: "submissions" as AdminTab, label: "Practice Submissions", icon: Building2, badge: pendingCount },
+    { id: "users" as AdminTab, label: "Users", icon: Users, badge: 0 },
+    { id: "blog" as AdminTab, label: "Blog Posts", icon: BookOpen, badge: 0 },
+    { id: "claims" as AdminTab, label: "Claim Requests", icon: Shield, badge: claims?.filter((c: any) => c.status === "pending").length ?? 0 },
+    { id: "newsletter" as AdminTab, label: "Newsletter", icon: Mail, badge: subCount ?? 0 },
+    { id: "events" as AdminTab, label: "Events", icon: Calendar, badge: (adminEvents as any[])?.filter((e: any) => e.status === "pending_review").length ?? 0 },
+    { id: "org-suggestions" as AdminTab, label: "Org Suggestions", icon: Building2, badge: (orgSuggestions as any[])?.filter((s: any) => s.status === "pending").length ?? 0 },
+    { id: "feature-requests" as AdminTab, label: "Feature Requests", icon: Lightbulb, badge: (featureReqs as any[])?.filter((r: any) => r.status === "new").length ?? 0 },
+    { id: "analytics" as AdminTab, label: "Analytics", icon: BarChart2, badge: 0 },
+    { id: "downloads" as AdminTab, label: "Downloads", icon: Download, badge: 0 },
+    { id: "search-analytics" as AdminTab, label: "Search Analytics", icon: Search, badge: 0 },
+    { id: "resource-proposals" as AdminTab, label: "Resource Proposals", icon: Lightbulb, badge: 1 },
+    { id: "community-qa" as AdminTab, label: "Community Q&A", icon: MessageSquare, badge: ((pendingQuestions as any[])?.length ?? 0) + ((pendingAnswers as any[])?.length ?? 0) },
+    { id: "reviews" as AdminTab, label: "Reviews", icon: Star, badge: (pendingReviews as any[])?.length ?? 0 },
+  ];
 
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.02 80)" }}>
@@ -352,27 +368,18 @@ export default function AdminDashboard() {
         {/* -- TABS -- */}
         <div className="bg-white border-b border-gray-200 sticky top-[88px] z-10">
           <div className="max-w-5xl mx-auto px-4">
-            <div className="flex gap-1 py-2">
-              {([
-                { id: "submissions" as AdminTab, label: "Practice Submissions", icon: Building2, badge: pendingCount },
-                { id: "users" as AdminTab, label: "Users", icon: Users, badge: 0 },
-                { id: "blog" as AdminTab, label: "Blog Posts", icon: BookOpen, badge: 0 },
-                { id: "claims" as AdminTab, label: "Claim Requests", icon: Shield, badge: claims?.filter((c: any) => c.status === "pending").length ?? 0 },
-                { id: "newsletter" as AdminTab, label: "Newsletter", icon: Mail, badge: subCount ?? 0 },
-                { id: "events" as AdminTab, label: "Events", icon: Calendar, badge: (adminEvents as any[])?.filter((e: any) => e.status === "pending_review").length ?? 0 },
-                { id: "org-suggestions" as AdminTab, label: "Org Suggestions", icon: Building2, badge: (orgSuggestions as any[])?.filter((s: any) => s.status === "pending").length ?? 0 },
-                { id: "feature-requests" as AdminTab, label: "Feature Requests", icon: Lightbulb, badge: (featureReqs as any[])?.filter((r: any) => r.status === "new").length ?? 0 },
-                { id: "analytics" as AdminTab, label: "Analytics", icon: BarChart2, badge: 0 },
-                { id: "downloads" as AdminTab, label: "Downloads", icon: Download, badge: 0 },
-                { id: "search-analytics" as AdminTab, label: "Search Analytics", icon: Search, badge: 0 },
-                { id: "resource-proposals" as AdminTab, label: "Resource Proposals", icon: Lightbulb, badge: 1 },
-                { id: "community-qa" as AdminTab, label: "Community Q&A", icon: MessageSquare, badge: ((pendingQuestions as any[])?.length ?? 0) + ((pendingAnswers as any[])?.length ?? 0) },
-                { id: "reviews" as AdminTab, label: "Reviews", icon: Star, badge: (pendingReviews as any[])?.length ?? 0 },
-              ]).map(tab => (
+            <label className="block py-3 md:hidden">
+              <span className="sr-only">Choose an admin workspace</span>
+              <select value={activeTab} onChange={event => setActiveTab(event.target.value as AdminTab)} className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm font-semibold text-gray-800 focus:outline-none focus:ring-2 focus:ring-teal-600">
+                {adminTabs.map(tab => <option key={tab.id} value={tab.id}>{tab.label}{tab.badge > 0 ? ` (${tab.badge})` : ""}</option>)}
+              </select>
+            </label>
+            <div className="hidden gap-1 overflow-x-auto py-2 md:flex" aria-label="Administrator workspace sections">
+              {adminTabs.map(tab => (
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200"
+                  className="flex shrink-0 items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200"
                   style={{
                     backgroundColor: activeTab === tab.id ? "oklch(0.48 0.12 192 / 0.1)" : "transparent",
                     color: activeTab === tab.id ? "oklch(0.48 0.12 192)" : "oklch(0.45 0.02 240)",

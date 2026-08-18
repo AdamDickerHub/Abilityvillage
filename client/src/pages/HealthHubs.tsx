@@ -87,7 +87,7 @@ function HealthHub({ hubKey }: { hubKey: HealthHubKey }) {
   return (
     <>
       <SEO title={`${hub.title} — Ability Village`} description={hub.description} url={`https://abilityvillage.com${href}`} breadcrumbs={[{ name: "Community", url: "/community" }, { name: hub.title, url: href }]} />
-      <PageLayout title={hub.title} subtitle={hub.description} badge={hub.eyebrow} section="community" heroColor={hub.accent} accentColor={hub.accent} breadcrumb={[{ label: hub.title, href }]}> 
+      <PageLayout title={hub.title} subtitle={hub.description} badge={hub.eyebrow} section="community" heroColor={hub.accent} accentColor={hub.accent} hubTableOfContents="auto" breadcrumb={[{ label: hub.title, href }]}> 
         <article className="container max-w-6xl py-10 md:py-14">
           <div className="mb-8 flex flex-col justify-between gap-5 rounded-2xl border border-slate-100 bg-white p-6 shadow-sm md:flex-row md:items-center">
             <div className="flex max-w-3xl gap-3 text-sm leading-relaxed text-slate-700"><ShieldCheck className="mt-0.5 h-5 w-5 shrink-0" style={{ color: hub.accent }} /><p>{hub.scope}</p></div>

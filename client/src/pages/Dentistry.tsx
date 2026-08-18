@@ -177,6 +177,7 @@ export default function DentistryPage() {
         heroImage="/manus-storage/section-dentistry_f5baa58d.jpg"
         heroColor="oklch(0.48 0.12 192)"
         badge="Sensory-Friendly · Sedation · Pediatric · International"
+        hubTableOfContents="auto"
         breadcrumb={[{ label: "Dentistry", href: "/dentistry" }]}
       >
 	        <div className="py-16">

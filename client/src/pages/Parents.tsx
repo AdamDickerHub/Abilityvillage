@@ -103,6 +103,14 @@ export default function ParentsPage() {
       heroImage="/manus-storage/section-parents_c076b6d3.jpg"
       heroColor="oklch(0.72 0.15 55)"
       badge="Early Intervention · IEP · Benefits · Community"
+      hubTableOfContents={[
+        { label: "Parent guides", href: "#parents-guides" },
+        { label: "Family plan", href: "#family-plan" },
+        { label: "Early steps", href: "#early-steps" },
+        { label: "School rights", href: "#school-rights" },
+        { label: "Financial help", href: "#financial-help" },
+        { label: "Support organizations", href: "#parent-support" },
+      ]}
       breadcrumb={[{ label: "Parents & Families", href: "/parents" }]}
     >
         <div className="py-16">
@@ -110,7 +118,17 @@ export default function ParentsPage() {
             <GuidedStartCta audience="parents" message="Use a guided starting path for a new diagnosis, school supports, benefits, caregiving, future planning, or finding support near you." />
             <AppealReadinessCta />
             <HubProductCollection title="Books and practical resources" description="Explore general education, organization, and sensory-support resources alongside the free guides and planning tools in this hub." queries={[{ label: "IEP and school planning", query: "special education IEP planning workbooks parents", note: "General workbooks and organizers for preparing school conversations." }, { label: "Sensory and calming items", query: "sensory regulation calming aids special needs children", note: "Practical items to explore with your child’s needs and preferences in mind." }, { label: "Parent resilience books", query: "caregiver support resilience self care books parents", note: "General reading for parent and caregiver wellbeing." }]} />
-            <section>
+            <section className="rounded-3xl border border-teal-200 bg-teal-50 p-6 md:p-7">
+              <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+                <div>
+                  <p className="text-sm font-semibold uppercase tracking-widest text-teal-800">Puberty & body changes</p>
+                  <h2 className="mt-2 text-2xl font-bold text-teal-950" style={{ fontFamily: "'Playfair Display', serif" }}>Support your child through body changes with dignity and practical preparation.</h2>
+                  <p className="mt-2 max-w-3xl text-sm leading-relaxed text-teal-900">Find plain-language planning steps for communication, consent, privacy, personal care, and when to involve a qualified clinician.</p>
+                </div>
+                <Link href="/guides/puberty-support" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-teal-700 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-800">Open the Puberty Support Guide <ArrowRight className="h-4 w-4" /></Link>
+              </div>
+            </section>
+            <section id="parents-guides" className="scroll-mt-28">
               <div className="flex items-center gap-3 mb-3">
                 <div className="h-1 w-10 rounded-full" style={{ backgroundColor: PARENTS_HUB_COLOR }} />
                 <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: PARENTS_HUB_COLOR }}>Parents Hub — Deep Dive Guides</span>
@@ -135,7 +153,7 @@ export default function ParentsPage() {
               </div>
             </section>
 
-            <section className="rounded-3xl border p-7 md:p-8" style={{ borderColor: "oklch(0.72 0.15 55 / 0.45)", backgroundColor: "oklch(0.98 0.04 80)" }}>
+            <section id="family-plan" className="scroll-mt-28 rounded-3xl border p-7 md:p-8" style={{ borderColor: "oklch(0.72 0.15 55 / 0.45)", backgroundColor: "oklch(0.98 0.04 80)" }}>
               <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
                 <div>
                   <p className="text-sm font-semibold uppercase tracking-widest" style={{ color: amber }}>Free private planning tool</p>
@@ -149,7 +167,7 @@ export default function ParentsPage() {
             </section>
 
           {/* EARLY STEPS — with PrintShareBar */}
-          <section>
+          <section id="early-steps" className="scroll-mt-28">
             <div className="flex items-center gap-3 mb-3">
               <div className="h-1 w-10 rounded-full" style={{ backgroundColor: amber }} />
               <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: amber }}>Where to Start</span>
@@ -210,7 +228,7 @@ export default function ParentsPage() {
           </section>
 
           {/* EDUCATION RIGHTS — ACCORDION */}
-          <section className="rounded-2xl p-8 md:p-10" style={{ backgroundColor: "oklch(0.97 0.02 55)" }}>
+          <section id="school-rights" className="scroll-mt-28 rounded-2xl p-8 md:p-10" style={{ backgroundColor: "oklch(0.97 0.02 55)" }}>
             <div className="flex items-center gap-3 mb-3">
               <div className="h-1 w-10 rounded-full" style={{ backgroundColor: amber }} />
               <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: amber }}>Education Rights</span>
@@ -233,7 +251,7 @@ export default function ParentsPage() {
           </section>
 
           {/* FINANCIAL RESOURCES — ACCORDION */}
-          <section>
+          <section id="financial-help" className="scroll-mt-28">
             <div className="flex items-center gap-3 mb-3">
               <div className="h-1 w-10 rounded-full" style={{ backgroundColor: teal }} />
               <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: teal }}>Financial Support</span>
@@ -253,7 +271,7 @@ export default function ParentsPage() {
             accentColor="oklch(0.48 0.12 192)"
           />
           {/* SUPPORT ORGANIZATIONS — OrgFilterBar */}
-          <section>
+          <section id="parent-support" className="scroll-mt-28">
             <div className="flex items-center gap-3 mb-3">
               <div className="h-1 w-10 rounded-full" style={{ backgroundColor: amber }} />
               <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: amber }}>Organizations</span>

@@ -163,6 +163,7 @@ export default function TechnologyPage() {
         heroImage="/manus-storage/section-technology_8c889e01.jpg"
         heroColor="oklch(0.48 0.12 192)"
         badge="AAC · Mobility · Vision · Hearing · Apps"
+        hubTableOfContents="auto"
         breadcrumb={[{ label: "Assistive Technology", href: "/technology" }]}
       >
         <div className="py-16">

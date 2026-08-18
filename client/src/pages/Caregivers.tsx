@@ -294,6 +294,14 @@ export default function CaregiversPage() {
       heroImage="/manus-storage/section-caregivers_fd2e5261.jpg"
       heroColor="oklch(0.48 0.12 192)"
       badge="Family · Professional · Respite"
+      hubTableOfContents={[
+        { label: "Caregiver guides", href: "#caregiver-guides" },
+        { label: "Respite care", href: "#respite-care" },
+        { label: "Support groups", href: "#caregiver-support" },
+        { label: "Financial help", href: "#caregiver-financial" },
+        { label: "Wellbeing", href: "#caregiver-wellbeing" },
+        { label: "Crisis support", href: "#caregiver-crisis" },
+      ]}
       breadcrumb={[{ label: "Caregivers", href: "/caregivers" }]}
     >
       <div className="py-16">
@@ -307,7 +315,7 @@ export default function CaregiversPage() {
               <div className="h-1 w-10 rounded-full" style={{ backgroundColor: CAREGIVERS_HUB_COLOR }} />
               <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: CAREGIVERS_HUB_COLOR }}>Caregivers Hub — Deep Dive Guides</span>
             </div>
-            <h2 className="text-3xl font-bold mb-3" style={{ fontFamily: "'Playfair Display', serif", color: navy }}>Everything a Caregiver Needs</h2>
+            <h2 id="caregiver-guides" className="scroll-mt-28 text-3xl font-bold mb-3" style={{ fontFamily: "'Playfair Display', serif", color: navy }}>Everything a Caregiver Needs</h2>
             <p className="text-gray-600 mb-6 max-w-2xl">Each section is a comprehensive guide covering every aspect of caregiving — from getting started to sustaining yourself for the long haul.</p>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {CAREGIVERS_HUB_SECTIONS.map(section => {
@@ -388,8 +396,8 @@ export default function CaregiversPage() {
           </section>
 
           {/* -- RESPITE CARE -- */}
-          <section>
-            <div className="flex items-center gap-3 mb-3">
+          <section id="respite-care" className="scroll-mt-28">
+          <div className="flex items-center gap-3 mb-3">
               <div className="h-1 w-10 rounded-full" style={{ backgroundColor: orange }} />
               <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: orange }}>Take a Break</span>
             </div>
@@ -434,7 +442,7 @@ export default function CaregiversPage() {
           </section>
 
           {/* -- SUPPORT GROUPS & ORGANIZATIONS -- */}
-          <section>
+          <section id="caregiver-support" className="scroll-mt-28">
             <div className="flex items-center gap-3 mb-3">
               <div className="h-1 w-10 rounded-full" style={{ backgroundColor: teal }} />
               <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: teal }}>Community</span>
@@ -449,7 +457,7 @@ export default function CaregiversPage() {
           </section>
 
           {/* -- FINANCIAL ASSISTANCE -- */}
-          <section>
+          <section id="caregiver-financial" className="scroll-mt-28">
             <div className="flex items-center gap-3 mb-3">
               <div className="h-1 w-10 rounded-full" style={{ backgroundColor: orange }} />
               <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: orange }}>Financial Support</span>
@@ -484,7 +492,7 @@ export default function CaregiversPage() {
           </section>
 
           {/* -- SELF-CARE -- */}
-          <section>
+          <section id="caregiver-wellbeing" className="scroll-mt-28">
             <div className="flex items-center gap-3 mb-3">
               <div className="h-1 w-10 rounded-full" style={{ backgroundColor: teal }} />
               <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: teal }}>Caregiver Wellbeing</span>
@@ -509,7 +517,7 @@ export default function CaregiversPage() {
           </section>
 
           {/* -- CRISIS RESOURCES -- */}
-          <section className="rounded-2xl p-8" style={{ backgroundColor: "oklch(0.22 0.06 240)" }}>
+          <section id="caregiver-crisis" className="scroll-mt-28 rounded-2xl p-8" style={{ backgroundColor: "oklch(0.22 0.06 240)" }}>
             <div className="flex items-center gap-3 mb-3">
               <LifeBuoy className="h-6 w-6 text-red-400" />
               <span className="text-sm font-semibold uppercase tracking-widest text-red-400">Crisis Support</span>

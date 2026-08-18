@@ -1832,3 +1832,22 @@
 - [ ] Review the dashboard-specific Outrank webhook documentation for its exact endpoint, header, and test payload contract
 - [ ] Align the receiver and provider configuration with the documented production contract while preserving strict exact-token checks
 - [ ] Verify the live endpoint accepts the documented test request and provide final setup guidance
+
+## Current request: Admin Workspace Restoration
+- [x] Compare the current admin workspace against the supplied dashboard reference
+- [x] Restore dashboard-first overview, direct approval access, and readable management navigation
+- [x] Verify the restored admin workspace on desktop and mobile without losing current review or AI-search tools
+
+## Current request: Puberty Support Guide Repair
+- [x] Inspect and repair the canonical /guides/puberty-support route and page rendering
+- [x] Verify the published guide retains its safeguards and relevant hub cross-links
+
+## Current request: Calendar Cleanup
+- [x] Identify the event scheduled for tonight and all passed calendar events
+- [x] Cancel tonight’s event and remove or archive passed events from public visibility
+- [x] Verify the public calendar shows only current and future events
+
+## Current request: Hub, Admin, and Puberty Restoration
+- [x] Restore a consistent table of contents in the hero section of every community hub
+- [x] Restore the prior dashboard-first admin layout and design while retaining current management tools
+- [x] Repair and verify the canonical /guides/puberty-support page and its hub cross-links
