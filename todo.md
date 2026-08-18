@@ -1929,3 +1929,13 @@
 - [x] Add an explicit-consent meeting-notes email-to-self option and a Funding Finder print action
 - [x] Add editor-adjustable recommended-pathway starter sets for every community hub
 - [x] Verify email consent, printing, editor changes, privacy, and responsive behavior
+
+## Current request: Accessibility Widget
+- [x] Add the supplied deferred accessibility widget script to the public document shell
+- [x] Verify the widget integration does not disrupt public page rendering
+
+## Current request: Finish Approved Hub Work and Remaining-Tasks Report
+- [x] Verify the accessibility widget and all fifteen hub entry points render safely
+- [x] Audit every hub against the completed Explore this hub, resource-pathway, and editor-control standards
+- [x] Complete any remaining approved hub-level consistency fixes identified by the audit; shared PageLayout automatic hub navigation already covers the apparent custom-page gaps
+- [x] Deliver a prioritized list of remaining tasks requiring approval, external setup, or future implementation
