@@ -1939,3 +1939,9 @@
 - [x] Audit every hub against the completed Explore this hub, resource-pathway, and editor-control standards
 - [x] Complete any remaining approved hub-level consistency fixes identified by the audit; shared PageLayout automatic hub navigation already covers the apparent custom-page gaps
 - [x] Deliver a prioritized list of remaining tasks requiring approval, external setup, or future implementation
+
+## Current request: Education and Housing Tool MVPs
+- [x] Retrieve and present the current recommended links for Funding, Education, Housing, and Assistive Technology
+- [x] Build a private, printable IEP/504 transition-template MVP with informational safeguards and hub entry points
+- [x] Build a private, printable Housing comparison-planner MVP with informational safeguards and hub entry points
+- [x] Verify both tools, privacy boundaries, printing, and desktop/mobile behavior

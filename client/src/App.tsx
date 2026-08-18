@@ -169,6 +169,8 @@ import TechApps from "./pages/technology/TechApps";
 import FundingHub from "./pages/FundingHub";
 import FundingPathwayFinder from "./pages/FundingPathwayFinder";
 import FundingMeetingChecklist from "./pages/FundingMeetingChecklist";
+import EducationPlanningTemplate from "./pages/EducationPlanningTemplate";
+import HousingComparisonPlanner from "./pages/HousingComparisonPlanner";
 import FundingFederal from "./pages/funding/FundingFederal";
 import FundingStates from "./pages/funding/FundingStates";
 import FundingWaivers from "./pages/funding/FundingWaivers";
@@ -443,6 +445,7 @@ function Router() {
       <Route path="/advocates/find-representatives" component={FindRepresentatives} />
       {/* Housing Hub */}
       <Route path="/housing" component={HousingHub} />
+      <Route path="/tools/housing-comparison-planner" component={HousingComparisonPlanner} />
       <Route path="/housing/section-8" component={HousingSection8} />
       <Route path="/housing/supported-living" component={HousingSupportedLiving} />
       <Route path="/housing/group-homes" component={HousingGroupHomes} />
@@ -463,6 +466,7 @@ function Router() {
       <Route path="/funding" component={FundingHub} />
       <Route path="/tools/funding-pathway-finder" component={FundingPathwayFinder} />
       <Route path="/tools/funding-meeting-checklist" component={FundingMeetingChecklist} />
+      <Route path="/tools/education-planning-template" component={EducationPlanningTemplate} />
       <Route path="/funding/federal" component={FundingFederal} />
       <Route path="/funding/states" component={FundingStates} />
       <Route path="/funding/waivers" component={FundingWaivers} />

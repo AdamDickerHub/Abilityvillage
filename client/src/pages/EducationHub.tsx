@@ -101,6 +101,9 @@ export default function EducationHub() {
                 <Link href="/iep-prep" className="inline-flex items-center gap-1.5 bg-white/10 text-white text-xs px-3 py-1.5 rounded-full hover:bg-white/20 transition-colors border border-white/20">
                   <CheckSquare className="h-3 w-3" /> IEP Meeting Prep
                 </Link>
+                <Link href="/tools/education-planning-template" className="inline-flex items-center gap-1.5 bg-white/10 text-white text-xs px-3 py-1.5 rounded-full hover:bg-white/20 transition-colors border border-white/20">
+                  <CheckSquare className="h-3 w-3" /> IEP/504 Planning Template
+                </Link>
                 <Link href="/iep-analyzer" className="inline-flex items-center gap-1.5 bg-white/10 text-white text-xs px-3 py-1.5 rounded-full hover:bg-white/20 transition-colors border border-white/20">
                   <Brain className="h-3 w-3" /> Rate My IEP (AI)
                 </Link>
