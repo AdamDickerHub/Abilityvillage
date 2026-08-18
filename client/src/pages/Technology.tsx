@@ -7,7 +7,7 @@ import { Link } from "wouter";
 import {
   ArrowRight, CheckCircle, Cpu, Mic, Eye, Ear, Accessibility,
   Smartphone, Home, DollarSign, GraduationCap, Zap, Globe,
-  Star, BookOpen, Users, Lightbulb, Shield
+  Star, BookOpen, Users, Lightbulb, Shield, ClipboardList
 } from "lucide-react";
 import SEO from "@/components/SEO";
 import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
@@ -195,6 +195,9 @@ export default function TechnologyPage() {
               <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: "oklch(0.48 0.12 192)" }}>Start with a functional goal</p>
               <h2 className="mt-2 text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Find the existing guide that matches the task</h2>
               <p className="mt-2 max-w-3xl text-sm leading-relaxed text-gray-600">These pathways organize current guides, product categories, funding resources, and specialist discovery. They support exploration and questions for a qualified team; they do not recommend or prescribe a device.</p>
+              <Link href="/tools/assistive-technology-needs-guide" className="mt-5 inline-flex items-center gap-2 rounded-xl bg-cyan-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-cyan-800">
+                <ClipboardList className="h-4 w-4" /> Use the functional-needs guide
+              </Link>
               <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {FUNCTIONAL_NEEDS.map(({ icon: Icon, title, detail, href }) => (
                   <Link key={href} href={href} className="group rounded-xl border border-cyan-100 bg-white p-4 hover:shadow-md hover:-translate-y-0.5 transition-all">

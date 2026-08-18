@@ -1945,3 +1945,14 @@
 - [x] Build a private, printable IEP/504 transition-template MVP with informational safeguards and hub entry points
 - [x] Build a private, printable Housing comparison-planner MVP with informational safeguards and hub entry points
 - [x] Verify both tools, privacy boundaries, printing, and desktop/mobile behavior
+
+## Current request: Assistive Technology Guide, Parent Language, and Recommended-Link Editor
+- [x] Inspect Assistive Technology resources, Education wording, and existing recommended-link controls
+- [x] Build a private, printable functional-needs Assistive Technology guide with informational safeguards and a hub entry point
+- [x] Refine Education planning template language for parents and add a clear priority-hub recommended-link editor interface
+- [x] Verify guide, parent wording, editor controls, privacy, printing, and responsive behavior
+
+## Current request: Full Attached Hub-Standard Audit
+- [x] Extract the attached global hub framework and per-hub requirements into an auditable checklist
+- [x] Compare all fifteen hubs against the attached checklist without overstating completion
+- [x] Deliver a completed, partial, and missing-work status report with a preservation-first sequence for approval

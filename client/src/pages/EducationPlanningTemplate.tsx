@@ -21,18 +21,18 @@ type EducationPlanDraft = {
 const PLAN_COPY: Record<PlanType, { title: string; summary: string; focus: string[] }> = {
   iep: {
     title: "IEP meeting template",
-    summary: "Organize your priorities, questions, and follow-up notes before an IEP conversation.",
-    focus: ["Current goals and progress data", "Services, supports, and accommodations", "How progress will be reviewed and shared"],
+    summary: "Use this page to put your child’s strengths, your concerns, and your questions in one calm place before the meeting.",
+    focus: ["What your child enjoys and does well", "What is going well and what still feels hard", "How you and the school will check progress together"],
   },
   "504": {
     title: "504 planning template",
-    summary: "Prepare questions about access barriers and the school supports that may help address them.",
-    focus: ["Access barriers in learning and school routines", "Accommodations to discuss with the school team", "How implementation and review will be documented"],
+    summary: "Use this page to describe school-day barriers and prepare questions about access and supports.",
+    focus: ["Where your child is running into a barrier", "Support ideas to talk through with the school", "How the plan will be used and checked"],
   },
   transition: {
     title: "Transition planning template",
-    summary: "Prepare for education, work, independent-living, and agency-connection discussions.",
-    focus: ["Student preferences, strengths, and goals", "Education, employment, and independent-living preparation", "Referrals, timelines, and follow-up contacts"],
+    summary: "Use this page to prepare for conversations about life after high school, work, learning, and daily life.",
+    focus: ["Your young person’s interests, strengths, and hopes", "Preparation for learning, work, and daily living", "Who will do what next and when you will check in"],
   },
 };
 
@@ -94,12 +94,12 @@ export default function EducationPlanningTemplate() {
             <div className="mb-7 rounded-xl border border-blue-100 bg-blue-50 p-4"><h2 className="font-serif text-xl font-bold text-slate-900">{plan.title}</h2><p className="mt-1 text-sm text-slate-600">{plan.summary}</p><ul className="mt-3 grid gap-2 text-sm text-slate-700 md:grid-cols-3">{plan.focus.map((item) => <li key={item} className="flex gap-2"><CheckSquare className="mt-0.5 h-4 w-4 shrink-0 text-teal-700" />{item}</li>)}</ul></div>
 
             <div className="grid gap-5 md:grid-cols-2">
-              <TemplateField label="Strengths and what is working" hint="What should the team build on?" value={form.strengths} onChange={(value) => update("strengths", value)} />
-              <TemplateField label="Main priorities for this meeting" hint="What do you want addressed or clarified?" value={form.priorities} onChange={(value) => update("priorities", value)} />
-              <TemplateField label="Supports or changes to discuss" hint="List ideas to explore; this is not a request or determination." value={form.requests} onChange={(value) => update("requests", value)} />
-              <TemplateField label="Questions for the school team" hint="Ask about data, implementation, timelines, and next steps." value={form.questions} onChange={(value) => update("questions", value)} />
+              <TemplateField label="What is going well for my child?" hint="Think about strengths, interests, progress, people, or routines that are helping." value={form.strengths} onChange={(value) => update("strengths", value)} />
+              <TemplateField label="What feels most important to talk about?" hint="Write the one or two things you most want the team to understand or help clarify." value={form.priorities} onChange={(value) => update("priorities", value)} />
+              <TemplateField label="Ideas for supports to talk through" hint="List possibilities to explore together. This page does not make a request or decide services." value={form.requests} onChange={(value) => update("requests", value)} />
+              <TemplateField label="Questions I want to ask the school team" hint="For example: What does the information show? What happens next? When will we follow up?" value={form.questions} onChange={(value) => update("questions", value)} />
             </div>
-            <div className="mt-5"><TemplateField label="Follow-up record" hint="Document agreed next steps, who will follow up, and when you plan to check in." value={form.followUp} onChange={(value) => update("followUp", value)} /></div>
+            <div className="mt-5"><TemplateField label="What we agree to do next" hint="After the meeting, write the next steps, who will follow up, and when you plan to check in." value={form.followUp} onChange={(value) => update("followUp", value)} /></div>
           </div>
           <p className="mt-6 text-xs leading-relaxed text-slate-500">This planning aid is informational, not legal or educational advice. Consider reviewing questions and documents with the school team, a qualified advocate, or an attorney when appropriate.</p>
         </section>
