@@ -7,6 +7,7 @@ import { ChevronRight, ShieldAlert } from "lucide-react";
 import { ReactNode } from "react";
 import HubHeroTableOfContents, { type HubHeroContentsItem } from "./HubHeroTableOfContents";
 import HubSecondaryNavigation from "./HubSecondaryNavigation";
+import HubFeaturedResource from "./HubFeaturedResource";
 
 interface PageLayoutProps {
   title: string;
@@ -118,6 +119,7 @@ export default function PageLayout({
           </div>
         </section>
         {effectiveSecondaryNavigation && <HubSecondaryNavigation title="On this hub" />}
+        {section === "community" && breadcrumb?.length === 1 && breadcrumb[0]?.href && <HubFeaturedResource hubKey={breadcrumb[0].href} accentColor={accentColor ?? heroColor} />}
         <div data-hub-content>{children}</div>
       </main>
       <Footer />

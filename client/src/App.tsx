@@ -158,6 +158,7 @@ import SelfAdvocatesInternational from "./pages/self-advocates/SelfAdvocatesInte
 import MyLifePlanOrganizer from "./pages/MyLifePlanOrganizer";
 import CaregiverRespitePlanner from "./pages/CaregiverRespitePlanner";
 import FosterCareTransitionPlanner from "./pages/FosterCareTransitionPlanner";
+import IndependentLivingPlanner from "./pages/IndependentLivingPlanner";
 // Advocates & Legal Hub sub-pages
 import AdvocatesIEP from "./pages/advocates/AdvocatesIEP";
 import AdvocatesADA from "./pages/advocates/AdvocatesADA";
@@ -477,6 +478,7 @@ function Router() {
       <Route path="/tools/my-life-plan" component={MyLifePlanOrganizer} />
       <Route path="/tools/caregiver-respite-planner" component={CaregiverRespitePlanner} />
       <Route path="/tools/foster-care-transition-plan" component={FosterCareTransitionPlanner} />
+      <Route path="/tools/independent-living-plan" component={IndependentLivingPlanner} />
       <Route path="/funding/federal" component={FundingFederal} />
       <Route path="/funding/states" component={FundingStates} />
       <Route path="/funding/waivers" component={FundingWaivers} />

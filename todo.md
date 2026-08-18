@@ -1976,3 +1976,10 @@
 - [x] Build a private, printable Foster Care transition-planning tool for life after foster care and link it from Foster Care
 - [x] Extend country-first local directory discovery to Advocates & Legal, Volunteers, and Medical Tourism
 - [x] Add focused regression coverage and verify desktop and phone layouts for both tools and all requested hubs
+
+## Current request: Independent Living, Health Discovery, and Featured Resources
+- [x] Review the Self-Advocates tool patterns, health-hub layouts, and existing editor hub-pathway architecture
+- [x] Build a private, printable Self-Advocates employment-and-housing planning worksheet for independent-living preparation
+- [x] Extend country-first local directory discovery to the Men's Health and Women's Health hubs
+- [x] Add editor-controlled featured-resource cards for all canonical hubs with safe default content and hub-level presentation
+- [x] Add focused regression coverage and verify desktop and phone layouts for the worksheet, health hubs, and editor workflow
