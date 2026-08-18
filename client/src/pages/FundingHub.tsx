@@ -131,8 +131,12 @@ export default function FundingHub() {
               <p className="text-lg text-green-100 mb-8 leading-relaxed">
                 Start with the funding question in front of you, then use the existing guides, preparation tools, and official agency pathways to plan your next step. This hub organizes federal, state or provincial, grant, savings, and international resources without determining eligibility.
               </p>
-              <HubHeroTableOfContents items="auto" />
+              <HubHeroTableOfContents items="auto" hubKey="/funding" />
               <div className="flex flex-wrap gap-3">
+                <Link href="/tools/funding-pathway-finder" className="inline-flex items-center gap-2 bg-white text-gray-900 px-5 py-3 rounded-xl font-semibold text-sm hover:bg-green-50 transition-colors shadow">
+                  <Search className="h-4 w-4" style={{ color: HUB_COLOR }} />
+                  Funding Pathway Finder
+                </Link>
                 <Link href="/funding/federal" className="inline-flex items-center gap-2 bg-white text-gray-900 px-5 py-3 rounded-xl font-semibold text-sm hover:bg-green-50 transition-colors shadow">
                   <Shield className="h-4 w-4" style={{ color: HUB_COLOR }} />
                   Federal Benefits (USA)

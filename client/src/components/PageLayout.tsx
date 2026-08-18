@@ -107,7 +107,7 @@ export default function PageLayout({
             )}
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>{title}</h1>
             {subtitle && <p className="text-lg text-white/85 max-w-2xl leading-relaxed">{subtitle}</p>}
-            {effectiveHubContents && <HubHeroTableOfContents items={effectiveHubContents} />}
+            {effectiveHubContents && <HubHeroTableOfContents items={effectiveHubContents} hubKey={section === "community" && breadcrumb?.length === 1 ? breadcrumb[0]?.href : undefined} />}
           </div>
         </section>
         <div data-hub-content>{children}</div>

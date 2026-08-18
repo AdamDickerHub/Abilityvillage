@@ -1911,3 +1911,9 @@
 - [x] Reorganize existing Funding resources around clear, non-duplicative pathways
 - [x] Reorganize existing Education, Housing, and Assistive Technology resources around clear, non-duplicative pathways
 - [x] Verify hub-count consistency, priority-hub discovery, accessibility, and desktop/mobile layout
+
+## Current request: Funding Tool MVP and Editor-Ordered Hub Pathways
+- [x] Review the revised priority-hub pathways and reusable public-tool and editor-setting patterns
+- [x] Build an informational Funding Pathway Finder MVP using existing verified resources
+- [x] Add secure editor-controlled ordering for hub pathway links with public rendering
+- [x] Verify live pathways, tool safeguards, editor controls, privacy, and responsive behavior

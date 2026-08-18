@@ -25,8 +25,8 @@ describe("hub hero table of contents", () => {
   it("preserves tailored or automatic hero navigation for representative hubs", () => {
     expect(parents).toContain("hubTableOfContents={[");
     expect(parents).toContain('href: "#parents-guides"');
-    expect(funding).toContain('<HubHeroTableOfContents items="auto" />');
-    expect(education).toContain('<HubHeroTableOfContents items="auto" />');
-    expect(housing).toContain('<HubHeroTableOfContents items="auto" />');
+    expect(funding).toContain('<HubHeroTableOfContents items="auto" hubKey="/funding" />');
+    expect(education).toContain('<HubHeroTableOfContents items="auto" hubKey="/education" />');
+    expect(housing).toContain('<HubHeroTableOfContents items="auto" hubKey="/housing" />');
   });
 });

@@ -72,7 +72,7 @@ export default function EducationHub() {
               <p className="text-lg text-blue-100 mb-8 leading-relaxed">
                 From early intervention at birth to college accommodations and vocational training — this hub covers every stage of the educational journey for people with disabilities and their families.
               </p>
-              <HubHeroTableOfContents items="auto" />
+              <HubHeroTableOfContents items="auto" hubKey="/education" />
               <div className="flex flex-wrap gap-3">
                 <Link href="/education/iep" className="inline-flex items-center gap-2 bg-white text-gray-900 px-5 py-3 rounded-xl font-semibold text-sm hover:bg-blue-50 transition-colors shadow">
                   <ClipboardList className="h-4 w-4" style={{ color: HUB_COLOR }} /> IEP Guide

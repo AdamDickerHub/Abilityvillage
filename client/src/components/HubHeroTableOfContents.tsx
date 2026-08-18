@@ -1,4 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { ArrowDown, ArrowUp, Save, Settings2 } from "lucide-react";
+import { useAuth } from "@/_core/hooks/useAuth";
+import { trpc } from "@/lib/trpc";
 
 export type HubHeroContentsItem = {
   label: string;
@@ -9,8 +12,19 @@ function slugify(value: string) {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "").slice(0, 72) || "section";
 }
 
-export default function HubHeroTableOfContents({ items }: { items: HubHeroContentsItem[] | "auto" }) {
+function ordered(items: HubHeroContentsItem[], hrefs: string[]) {
+  const positions = new Map(hrefs.map((href, index) => [href, index]));
+  return [...items].sort((a, b) => (positions.get(a.href) ?? Number.MAX_SAFE_INTEGER) - (positions.get(b.href) ?? Number.MAX_SAFE_INTEGER));
+}
+
+export default function HubHeroTableOfContents({ items, hubKey }: { items: HubHeroContentsItem[] | "auto"; hubKey?: string }) {
   const [autoItems, setAutoItems] = useState<HubHeroContentsItem[]>([]);
+  const { user } = useAuth();
+  const canEdit = user?.role === "admin" || user?.role === "editor";
+  const orderQuery = trpc.hubPathways.getOrder.useQuery({ hubKey: hubKey ?? "/parents" }, { enabled: Boolean(hubKey) });
+  const updateOrder = trpc.hubPathways.updateOrder.useMutation({ onSuccess: () => orderQuery.refetch() });
+  const [editing, setEditing] = useState(false);
+  const [draftOrder, setDraftOrder] = useState<string[] | null>(null);
   useEffect(() => {
     if (items !== "auto") return;
     const seen = new Set<string>();
@@ -30,9 +44,36 @@ export default function HubHeroTableOfContents({ items }: { items: HubHeroConten
     setAutoItems(next);
   }, [items]);
   const resolvedItems = items === "auto" ? autoItems : items;
-  if (!resolvedItems.length) return null;
-  return <nav aria-label="Jump to a section of this hub" className="mt-6 rounded-2xl border border-white/20 bg-slate-950/20 p-3 backdrop-blur-sm">
+  const publicItems = useMemo(() => ordered(resolvedItems, orderQuery.data?.hrefs ?? []), [resolvedItems, orderQuery.data?.hrefs]);
+  const editorItems = useMemo(() => ordered(resolvedItems, draftOrder ?? orderQuery.data?.hrefs ?? []), [resolvedItems, draftOrder, orderQuery.data?.hrefs]);
+  const beginEditing = () => {
+    setDraftOrder(publicItems.map((item) => item.href));
+    setEditing(true);
+  };
+  const move = (href: string, direction: -1 | 1) => setDraftOrder((current) => {
+    const next = [...(current ?? publicItems.map((item) => item.href))];
+    const index = next.indexOf(href);
+    const target = index + direction;
+    if (index < 0 || target < 0 || target >= next.length) return next;
+    [next[index], next[target]] = [next[target], next[index]];
+    return next;
+  });
+  const save = () => {
+    if (!hubKey || !draftOrder) return;
+    updateOrder.mutate({ hubKey, hrefs: draftOrder }, { onSuccess: () => { setEditing(false); window.scrollTo({ top: 0, left: 0, behavior: "instant" }); } });
+  };
+  if (!publicItems.length) return null;
+  return <div className="mt-6">
+    <nav aria-label="Jump to a section of this hub" className="rounded-2xl border border-white/20 bg-slate-950/20 p-3 backdrop-blur-sm">
     <p className="px-2 text-xs font-bold uppercase tracking-[0.15em] text-white/75">Explore this hub</p>
-    <div className="mt-2 flex flex-wrap gap-2">{resolvedItems.map(item => <a key={item.href} href={item.href} className="rounded-xl bg-white/10 px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white">{item.label}</a>)}</div>
-  </nav>;
+    <div className="mt-2 flex flex-wrap gap-2">{publicItems.map(item => <a key={item.href} href={item.href} className="rounded-xl bg-white/10 px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white">{item.label}</a>)}</div>
+    </nav>
+    {canEdit && hubKey && <div className="mt-3 rounded-xl border border-white/20 bg-slate-950/30 p-3 text-white">
+      <div className="flex flex-wrap items-center justify-between gap-2"><p className="text-xs font-semibold text-white/85"><Settings2 className="mr-1 inline h-3.5 w-3.5" /> Editor controls: pathway order</p>{!editing && <button type="button" onClick={beginEditing} className="rounded-lg bg-white/15 px-3 py-1.5 text-xs font-bold hover:bg-white/25">Reorder links</button>}</div>
+      {editing && <div className="mt-3 space-y-2">
+        {editorItems.map((item, index) => <div key={item.href} className="flex items-center justify-between gap-3 rounded-lg bg-white/10 px-3 py-2"><span className="text-xs font-semibold">{item.label}</span><span className="flex gap-1"><button type="button" onClick={() => move(item.href, -1)} disabled={index === 0} aria-label={`Move ${item.label} earlier`} className="rounded p-1 hover:bg-white/20 disabled:opacity-35"><ArrowUp className="h-3.5 w-3.5" /></button><button type="button" onClick={() => move(item.href, 1)} disabled={index === editorItems.length - 1} aria-label={`Move ${item.label} later`} className="rounded p-1 hover:bg-white/20 disabled:opacity-35"><ArrowDown className="h-3.5 w-3.5" /></button></span></div>)}
+        <div className="flex gap-2"><button type="button" onClick={save} disabled={updateOrder.isPending} className="inline-flex items-center gap-1 rounded-lg bg-white px-3 py-2 text-xs font-bold text-slate-900 disabled:opacity-60"><Save className="h-3.5 w-3.5" /> {updateOrder.isPending ? "Saving..." : "Save order"}</button><button type="button" onClick={() => { setEditing(false); setDraftOrder(null); }} className="rounded-lg px-3 py-2 text-xs font-bold text-white/85 hover:bg-white/10">Cancel</button></div>
+      </div>}
+    </div>}
+  </div>;
 }
