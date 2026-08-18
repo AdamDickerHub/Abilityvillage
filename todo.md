@@ -1819,19 +1819,19 @@
 - [x] Test authentication, creation, update, and malformed-payload safeguards before publishing the integration
 
 ## Current request: Outrank Test 401 Compatibility
-- [ ] Inspect Outrank’s test-request authentication format and the receiver’s current token handling
-- [ ] Support Outrank’s documented token transport while requiring an exact configured token value
-- [ ] Verify compatible token formats reject wrong tokens and allow the provider test to reach payload validation
+- [x] Inspect Outrank’s test-request authentication format and the receiver’s current token handling
+- [x] Support Outrank’s documented token transport while requiring an exact configured token value
+- [x] Verify compatible token formats reject wrong tokens and allow the provider test to reach payload validation
 
 ## Current request: Outrank Production 401 Investigation
-- [ ] Inspect production secret availability and live webhook response behavior without exposing the token
-- [ ] Correct any production-only token configuration or request-handling mismatch while retaining strict authentication
-- [ ] Verify the live endpoint behavior and provide the exact final Outrank test steps
+- [x] Inspect production secret availability and live webhook response behavior without exposing the token
+- [x] Correct any production-only token configuration or request-handling mismatch while retaining strict authentication
+- [x] Verify the live endpoint behavior and provide the exact final Outrank test steps
 
 ## Current request: Outrank Dashboard Documentation Reconciliation
-- [ ] Review the dashboard-specific Outrank webhook documentation for its exact endpoint, header, and test payload contract
-- [ ] Align the receiver and provider configuration with the documented production contract while preserving strict exact-token checks
-- [ ] Verify the live endpoint accepts the documented test request and provide final setup guidance
+- [x] Review the dashboard-specific Outrank webhook documentation for its exact endpoint, header, and test payload contract
+- [x] Align the receiver and provider configuration with the documented production contract while preserving strict exact-token checks
+- [x] Verify the live endpoint accepts the documented test request and provide final setup guidance
 
 ## Current request: Admin Workspace Restoration
 - [x] Compare the current admin workspace against the supplied dashboard reference
