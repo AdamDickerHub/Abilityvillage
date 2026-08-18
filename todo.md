@@ -1989,3 +1989,9 @@
 - [x] Ensure all hub book and product collections appear only within dedicated post-hero Resources sections
 - [x] Add visible cover images to newly created book and other resource cards using a reusable component pattern
 - [x] Add focused regression coverage and verify desktop and phone resource ordering across representative hubs
+
+## Current request: Unified Hub-Side Navigation
+- [x] Inspect existing shared and custom hub navigation components and identify the canonical section sources
+- [x] Build a responsive shared hub-side navigation that keeps each hub’s links and section labels appropriate
+- [x] Apply the shared side-navigation pattern to all standard and custom community hub layouts without hiding existing content
+- [x] Add focused regression coverage and verify desktop and phone navigation behavior across representative hubs

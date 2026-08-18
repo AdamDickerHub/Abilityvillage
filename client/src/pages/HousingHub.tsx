@@ -8,6 +8,7 @@ import HubHeroTableOfContents from "@/components/HubHeroTableOfContents";
 import HubSecondaryNavigation from "@/components/HubSecondaryNavigation";
 import HubLocalDiscovery from "@/components/HubLocalDiscovery";
 import HubResourcesShelf from "@/components/HubResourcesShelf";
+import HubContentWithSideNavigation from "@/components/HubContentWithSideNavigation";
 
 const HUB_COLOR = "oklch(0.48 0.15 145)";
 const HUB_BG = "oklch(0.97 0.02 145)";
@@ -194,6 +195,7 @@ export default function HousingHub() {
         </section>
         <HubSecondaryNavigation title="On this hub" />
 	      <HubResourcesShelf hubKey="/housing" accentColor={HUB_COLOR} />
+	      <HubContentWithSideNavigation hubName="Housing Hub" hubHref="/housing">
         <HubLocalDiscovery hubName="housing and independent living" directoryQuery="disability housing supported living fair housing" description="Use location filters to find published local disability-service organizations, then compare the existing housing, funding, and rights pathways in this hub." />
 
         <section id="start-here" className="container py-8">
@@ -535,7 +537,8 @@ export default function HousingHub() {
               🖨️ Get the Housing Resource Pack
             </a>
           </div>
-        </section>
+	        </section>
+	      </HubContentWithSideNavigation>
       </main>
       <Footer />
     </div>

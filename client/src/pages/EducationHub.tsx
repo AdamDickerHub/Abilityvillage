@@ -13,6 +13,7 @@ import HubHeroTableOfContents from "@/components/HubHeroTableOfContents";
 import HubSecondaryNavigation from "@/components/HubSecondaryNavigation";
 import HubLocalDiscovery from "@/components/HubLocalDiscovery";
 import HubResourcesShelf from "@/components/HubResourcesShelf";
+import HubContentWithSideNavigation from "@/components/HubContentWithSideNavigation";
 
 
 const HUB_COLOR = "oklch(0.48 0.18 260)";
@@ -125,6 +126,7 @@ export default function EducationHub() {
         </section>
         <HubSecondaryNavigation title="On this hub" />
 	      <HubResourcesShelf hubKey="/education" accentColor={HUB_COLOR} />
+	      <HubContentWithSideNavigation hubName="Education Hub" hubHref="/education">
         <HubLocalDiscovery hubName="education and school support" directoryCategory="Special Education" directoryQuery="special education IEP 504 advocates" description="Start with local special-education, early-intervention, and school-support listings, then use the guides and planning tools in this hub to prepare questions." />
 
         <section id="start-here" className="container py-8">
@@ -220,6 +222,7 @@ export default function EducationHub() {
             </a>
           </div>
         </section>
+	      </HubContentWithSideNavigation>
       </main>
       <Footer />
     </div>
