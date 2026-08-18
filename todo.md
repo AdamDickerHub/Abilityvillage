@@ -1858,10 +1858,10 @@
 - [x] Verify all homepage hub-card destinations on desktop and mobile
 
 ## Current request: Homepage Hub Finder Enhancements
-- [ ] Add concise scan-friendly descriptions beneath every homepage hub card
-- [ ] Add a browser-local Recently Visited Hubs section for returning visitors
-- [ ] Add subtle accessible hover and focus motion that signals hub cards are clickable
-- [ ] Verify the enhanced hub finder on desktop and mobile
+- [x] Add concise scan-friendly descriptions beneath every homepage hub card
+- [x] Add a browser-local Recently Visited Hubs section for returning visitors
+- [x] Add subtle accessible hover and focus motion that signals hub cards are clickable
+- [x] Verify the enhanced hub finder on desktop and mobile
 
 ## Current request: Precise Sponsorship Marketplace
 - [x] Audit the current sponsorship inventory, prices, cart rules, and direct ordering flow
