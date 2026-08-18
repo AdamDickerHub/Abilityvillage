@@ -137,6 +137,9 @@ export default function FundingHub() {
                   <Search className="h-4 w-4" style={{ color: HUB_COLOR }} />
                   Funding Pathway Finder
                 </Link>
+                <Link href="/tools/funding-meeting-checklist" className="inline-flex items-center gap-2 bg-white/20 text-white px-5 py-3 rounded-xl font-semibold text-sm hover:bg-white/30 transition-colors border border-white/30">
+                  Printable meeting checklist
+                </Link>
                 <Link href="/funding/federal" className="inline-flex items-center gap-2 bg-white text-gray-900 px-5 py-3 rounded-xl font-semibold text-sm hover:bg-green-50 transition-colors shadow">
                   <Shield className="h-4 w-4" style={{ color: HUB_COLOR }} />
                   Federal Benefits (USA)

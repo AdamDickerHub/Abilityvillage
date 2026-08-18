@@ -168,6 +168,7 @@ import TechFunding from "./pages/technology/TechFunding";
 import TechApps from "./pages/technology/TechApps";
 import FundingHub from "./pages/FundingHub";
 import FundingPathwayFinder from "./pages/FundingPathwayFinder";
+import FundingMeetingChecklist from "./pages/FundingMeetingChecklist";
 import FundingFederal from "./pages/funding/FundingFederal";
 import FundingStates from "./pages/funding/FundingStates";
 import FundingWaivers from "./pages/funding/FundingWaivers";
@@ -461,6 +462,7 @@ function Router() {
       {/* Funding & Grants Hub */}
       <Route path="/funding" component={FundingHub} />
       <Route path="/tools/funding-pathway-finder" component={FundingPathwayFinder} />
+      <Route path="/tools/funding-meeting-checklist" component={FundingMeetingChecklist} />
       <Route path="/funding/federal" component={FundingFederal} />
       <Route path="/funding/states" component={FundingStates} />
       <Route path="/funding/waivers" component={FundingWaivers} />

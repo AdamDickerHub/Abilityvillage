@@ -1917,3 +1917,9 @@
 - [x] Build an informational Funding Pathway Finder MVP using existing verified resources
 - [x] Add secure editor-controlled ordering for hub pathway links with public rendering
 - [x] Verify live pathways, tool safeguards, editor controls, privacy, and responsive behavior
+
+## Current request: Funding Checklist, Appeal Follow-Up, and Recommended Pathways
+- [x] Inspect printable planning, Funding Finder, and editor pathway-setting patterns
+- [x] Add a printable funding-meeting preparation checklist and relevant Appeal Toolkit follow-up
+- [x] Add editor-controlled recommended labels for hub pathway links
+- [x] Verify printing, public follow-up, editor labels, privacy, and responsive behavior

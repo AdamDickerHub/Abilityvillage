@@ -30,9 +30,12 @@ const audiences: { id: Exclude<Audience, null>; label: string }[] = [
 
 function getRecommendations(region: Exclude<Region, null>, goal: Exclude<Goal, null>, audience: Exclude<Audience, null>) {
   const shared = [
-    { href: "/benefits-appeal-readiness", title: "Prepare before you apply or ask for review", detail: "Use the existing private checklist to organize notices, records, questions, and deadlines." },
+    { href: "/tools/funding-meeting-checklist", title: "Prepare for a funding meeting", detail: "Print the funding-meeting checklist to organize questions, records, and follow-up without saving personal information." },
     { href: "/funding", title: "Browse the full Funding & Grants Hub", detail: "Compare existing category guides and official-resource pathways." },
   ];
+  const appealFollowUp = goal === "benefits" || goal === "home-support"
+    ? [{ href: "/benefits-appeal-readiness", title: "If you receive a denial or adverse notice", detail: "Use the existing private toolkit to organize the notice, deadline, records, questions, and next actions before requesting review." }]
+    : [];
 
   const audienceNote = audience === "child-family"
     ? "For a child or family, bring current evaluations, school or care records, and questions to the official program or qualified professional."
@@ -45,7 +48,7 @@ function getRecommendations(region: Exclude<Region, null>, goal: Exclude<Goal, n
       note: `${audienceNote} Program availability and rules vary by province or territory.`,
       items: [
         { href: "/funding/canada", title: "Canada funding pathways", detail: "Explore existing RDSP, disability tax credit, provincial, and territory resource guidance." },
-        ...shared,
+        ...appealFollowUp, ...shared,
       ],
     };
   }
@@ -54,7 +57,7 @@ function getRecommendations(region: Exclude<Region, null>, goal: Exclude<Goal, n
       note: `${audienceNote} Eligibility and support vary by country and local authority.`,
       items: [
         { href: "/funding/uk-europe", title: "UK & Europe funding pathways", detail: "Start with the existing country and local-authority guide collection." },
-        ...shared,
+        ...appealFollowUp, ...shared,
       ],
     };
   }
@@ -63,7 +66,7 @@ function getRecommendations(region: Exclude<Region, null>, goal: Exclude<Goal, n
       note: `${audienceNote} Use the country-specific guide as a starting point and confirm details with an official local source.`,
       items: [
         { href: "/funding/international", title: "International funding pathways", detail: "Browse existing country and regional funding-resource starting points." },
-        ...shared,
+        ...appealFollowUp, ...shared,
       ],
     };
   }
@@ -87,7 +90,7 @@ function getRecommendations(region: Exclude<Region, null>, goal: Exclude<Goal, n
     ],
   };
 
-  return { note: `${audienceNote} This guide offers starting paths, not an eligibility decision or financial, legal, or tax advice.`, items: [...US_ITEMS[goal], ...shared] };
+  return { note: `${audienceNote} This guide offers starting paths, not an eligibility decision or financial, legal, or tax advice.`, items: [...US_ITEMS[goal], ...appealFollowUp, ...shared] };
 }
 
 function ChoiceGrid<T extends string>({ label, choices, value, onChange }: { label: string; choices: { id: T; label: string; detail?: string }[]; value: T | null; onChange: (value: T) => void }) {

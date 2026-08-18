@@ -23,8 +23,10 @@ export default function HubHeroTableOfContents({ items, hubKey }: { items: HubHe
   const canEdit = user?.role === "admin" || user?.role === "editor";
   const orderQuery = trpc.hubPathways.getOrder.useQuery({ hubKey: hubKey ?? "/parents" }, { enabled: Boolean(hubKey) });
   const updateOrder = trpc.hubPathways.updateOrder.useMutation({ onSuccess: () => orderQuery.refetch() });
+  const updateRecommendations = trpc.hubPathways.updateRecommendations.useMutation({ onSuccess: () => orderQuery.refetch() });
   const [editing, setEditing] = useState(false);
   const [draftOrder, setDraftOrder] = useState<string[] | null>(null);
+  const [draftRecommendations, setDraftRecommendations] = useState<string[] | null>(null);
   useEffect(() => {
     if (items !== "auto") return;
     const seen = new Set<string>();
@@ -48,6 +50,7 @@ export default function HubHeroTableOfContents({ items, hubKey }: { items: HubHe
   const editorItems = useMemo(() => ordered(resolvedItems, draftOrder ?? orderQuery.data?.hrefs ?? []), [resolvedItems, draftOrder, orderQuery.data?.hrefs]);
   const beginEditing = () => {
     setDraftOrder(publicItems.map((item) => item.href));
+    setDraftRecommendations(orderQuery.data?.recommendedHrefs ?? []);
     setEditing(true);
   };
   const move = (href: string, direction: -1 | 1) => setDraftOrder((current) => {
@@ -58,21 +61,29 @@ export default function HubHeroTableOfContents({ items, hubKey }: { items: HubHe
     [next[index], next[target]] = [next[target], next[index]];
     return next;
   });
-  const save = () => {
+  const toggleRecommendation = (href: string) => setDraftRecommendations((current) => {
+    const next = current ?? orderQuery.data?.recommendedHrefs ?? [];
+    if (next.includes(href)) return next.filter((item) => item !== href);
+    return next.length >= 4 ? next : [...next, href];
+  });
+  const save = async () => {
     if (!hubKey || !draftOrder) return;
-    updateOrder.mutate({ hubKey, hrefs: draftOrder }, { onSuccess: () => { setEditing(false); window.scrollTo({ top: 0, left: 0, behavior: "instant" }); } });
+    await updateOrder.mutateAsync({ hubKey, hrefs: draftOrder });
+    await updateRecommendations.mutateAsync({ hubKey, hrefs: draftRecommendations ?? [] });
+    setEditing(false);
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   };
   if (!publicItems.length) return null;
   return <div className="mt-6">
     <nav aria-label="Jump to a section of this hub" className="rounded-2xl border border-white/20 bg-slate-950/20 p-3 backdrop-blur-sm">
     <p className="px-2 text-xs font-bold uppercase tracking-[0.15em] text-white/75">Explore this hub</p>
-    <div className="mt-2 flex flex-wrap gap-2">{publicItems.map(item => <a key={item.href} href={item.href} className="rounded-xl bg-white/10 px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white">{item.label}</a>)}</div>
+    <div className="mt-2 flex flex-wrap gap-2">{publicItems.map(item => <a key={item.href} href={item.href} className="rounded-xl bg-white/10 px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white">{item.label}{orderQuery.data?.recommendedHrefs?.includes(item.href) && <span className="ml-2 rounded-full bg-amber-300/90 px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-slate-900">Recommended</span>}</a>)}</div>
     </nav>
     {canEdit && hubKey && <div className="mt-3 rounded-xl border border-white/20 bg-slate-950/30 p-3 text-white">
-      <div className="flex flex-wrap items-center justify-between gap-2"><p className="text-xs font-semibold text-white/85"><Settings2 className="mr-1 inline h-3.5 w-3.5" /> Editor controls: pathway order</p>{!editing && <button type="button" onClick={beginEditing} className="rounded-lg bg-white/15 px-3 py-1.5 text-xs font-bold hover:bg-white/25">Reorder links</button>}</div>
+      <div className="flex flex-wrap items-center justify-between gap-2"><p className="text-xs font-semibold text-white/85"><Settings2 className="mr-1 inline h-3.5 w-3.5" /> Editor controls: order &amp; recommendations</p>{!editing && <button type="button" onClick={beginEditing} className="rounded-lg bg-white/15 px-3 py-1.5 text-xs font-bold hover:bg-white/25">Edit pathways</button>}</div>
       {editing && <div className="mt-3 space-y-2">
-        {editorItems.map((item, index) => <div key={item.href} className="flex items-center justify-between gap-3 rounded-lg bg-white/10 px-3 py-2"><span className="text-xs font-semibold">{item.label}</span><span className="flex gap-1"><button type="button" onClick={() => move(item.href, -1)} disabled={index === 0} aria-label={`Move ${item.label} earlier`} className="rounded p-1 hover:bg-white/20 disabled:opacity-35"><ArrowUp className="h-3.5 w-3.5" /></button><button type="button" onClick={() => move(item.href, 1)} disabled={index === editorItems.length - 1} aria-label={`Move ${item.label} later`} className="rounded p-1 hover:bg-white/20 disabled:opacity-35"><ArrowDown className="h-3.5 w-3.5" /></button></span></div>)}
-        <div className="flex gap-2"><button type="button" onClick={save} disabled={updateOrder.isPending} className="inline-flex items-center gap-1 rounded-lg bg-white px-3 py-2 text-xs font-bold text-slate-900 disabled:opacity-60"><Save className="h-3.5 w-3.5" /> {updateOrder.isPending ? "Saving..." : "Save order"}</button><button type="button" onClick={() => { setEditing(false); setDraftOrder(null); }} className="rounded-lg px-3 py-2 text-xs font-bold text-white/85 hover:bg-white/10">Cancel</button></div>
+        {editorItems.map((item, index) => <div key={item.href} className="flex items-center justify-between gap-3 rounded-lg bg-white/10 px-3 py-2"><span className="text-xs font-semibold">{item.label}</span><span className="flex items-center gap-2"><button type="button" onClick={() => toggleRecommendation(item.href)} aria-pressed={draftRecommendations?.includes(item.href)} className={`rounded px-2 py-1 text-[11px] font-bold ${draftRecommendations?.includes(item.href) ? "bg-amber-300 text-slate-900" : "bg-white/10 hover:bg-white/20"}`}>{draftRecommendations?.includes(item.href) ? "Recommended" : "Mark recommended"}</button><span className="flex gap-1"><button type="button" onClick={() => move(item.href, -1)} disabled={index === 0} aria-label={`Move ${item.label} earlier`} className="rounded p-1 hover:bg-white/20 disabled:opacity-35"><ArrowUp className="h-3.5 w-3.5" /></button><button type="button" onClick={() => move(item.href, 1)} disabled={index === editorItems.length - 1} aria-label={`Move ${item.label} later`} className="rounded p-1 hover:bg-white/20 disabled:opacity-35"><ArrowDown className="h-3.5 w-3.5" /></button></span></span></div>)}
+        <div className="flex gap-2"><button type="button" onClick={save} disabled={updateOrder.isPending || updateRecommendations.isPending} className="inline-flex items-center gap-1 rounded-lg bg-white px-3 py-2 text-xs font-bold text-slate-900 disabled:opacity-60"><Save className="h-3.5 w-3.5" /> {updateOrder.isPending || updateRecommendations.isPending ? "Saving..." : "Save changes"}</button><button type="button" onClick={() => { setEditing(false); setDraftOrder(null); setDraftRecommendations(null); }} className="rounded-lg px-3 py-2 text-xs font-bold text-white/85 hover:bg-white/10">Cancel</button></div>
       </div>}
     </div>}
   </div>;
