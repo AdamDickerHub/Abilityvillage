@@ -155,6 +155,7 @@ import SelfAdvocatesHealthcare from "./pages/self-advocates/SelfAdvocatesHealthc
 import SelfAdvocatesVoting from "./pages/self-advocates/SelfAdvocatesVoting";
 import SelfAdvocatesCollege from "./pages/self-advocates/SelfAdvocatesCollege";
 import SelfAdvocatesInternational from "./pages/self-advocates/SelfAdvocatesInternational";
+import MyLifePlanOrganizer from "./pages/MyLifePlanOrganizer";
 // Advocates & Legal Hub sub-pages
 import AdvocatesIEP from "./pages/advocates/AdvocatesIEP";
 import AdvocatesADA from "./pages/advocates/AdvocatesADA";
@@ -471,6 +472,7 @@ function Router() {
       <Route path="/tools/funding-meeting-checklist" component={FundingMeetingChecklist} />
       <Route path="/tools/education-planning-template" component={EducationPlanningTemplate} />
       <Route path="/tools/assistive-technology-needs-guide" component={AssistiveTechnologyNeedsGuide} />
+      <Route path="/tools/my-life-plan" component={MyLifePlanOrganizer} />
       <Route path="/funding/federal" component={FundingFederal} />
       <Route path="/funding/states" component={FundingStates} />
       <Route path="/funding/waivers" component={FundingWaivers} />

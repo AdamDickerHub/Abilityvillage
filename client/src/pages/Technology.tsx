@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import SEO from "@/components/SEO";
 import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
+import HubLocalDiscovery from "@/components/HubLocalDiscovery";
 
 const SUB_PAGES = [
   {
@@ -208,6 +209,8 @@ export default function TechnologyPage() {
                 ))}
               </div>
             </section>
+
+            <HubLocalDiscovery hubName="Assistive Technology" directoryQuery="assistive technology evaluation" description="Find assistive technology services, evaluations, training, and disability support near you." />
 
             {/* ── SUB-PAGE NAVIGATION CARDS ── */}
             <section>

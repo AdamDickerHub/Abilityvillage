@@ -1963,3 +1963,9 @@
 - [x] Add geographic and directory pathways for Funding, Education, Housing, Veterans, and Dentistry
 - [x] Select and scope the next hub-specific tool without starting it prematurely
 - [x] Verify desktop/mobile layout, navigation, geographic discovery, and privacy boundaries
+
+## Current request: My Life Plan, Geographic Discovery Expansion, and Priority-Link Review
+- [x] Inspect Self-Advocates resources, geographic discovery, and priority-hub editor patterns
+- [x] Build a private, print-friendly Self-Advocates My Life Plan Organizer MVP
+- [x] Add geographic and directory pathways for Parents, Caregivers, Foster Care, and Assistive Technology
+- [x] Verify planner, geographic discovery, priority-link editor, privacy, printing, and responsive behavior

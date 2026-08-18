@@ -27,6 +27,7 @@ import SEO from "@/components/SEO";
 import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
 import { GuidedStartCta } from "@/components/StartWithSituation";
 import HubProductCollection from "@/components/HubProductCollection";
+import HubLocalDiscovery from "@/components/HubLocalDiscovery";
 
 
 const navy = "oklch(0.22 0.06 240)";
@@ -114,9 +115,10 @@ export default function ParentsPage() {
       breadcrumb={[{ label: "Parents & Families", href: "/parents" }]}
     >
         <div className="py-16">
-          <div className="container space-y-20">
-            <GuidedStartCta audience="parents" message="Use a guided starting path for a new diagnosis, school supports, benefits, caregiving, future planning, or finding support near you." />
-            <AppealReadinessCta />
+	          <div className="container space-y-20">
+	            <GuidedStartCta audience="parents" message="Use a guided starting path for a new diagnosis, school supports, benefits, caregiving, future planning, or finding support near you." />
+	            <HubLocalDiscovery hubName="Parents and Families" directoryQuery="pediatric disability support" description="Find family support, therapies, school advocacy, and disability resources near you." />
+	            <AppealReadinessCta />
             <HubProductCollection title="Books and practical resources" description="Explore general education, organization, and sensory-support resources alongside the free guides and planning tools in this hub." queries={[{ label: "IEP and school planning", query: "special education IEP planning workbooks parents", note: "General workbooks and organizers for preparing school conversations." }, { label: "Sensory and calming items", query: "sensory regulation calming aids special needs children", note: "Practical items to explore with your child’s needs and preferences in mind." }, { label: "Parent resilience books", query: "caregiver support resilience self care books parents", note: "General reading for parent and caregiver wellbeing." }]} />
             <section className="rounded-3xl border border-teal-200 bg-teal-50 p-6 md:p-7">
               <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
