@@ -50,11 +50,10 @@ export default function PageLayout({
   const directCrisisHref = section === "community" && breadcrumb?.[0]?.href
     ? `${breadcrumb[0].href}/crisis-support`
     : "/crisis-support";
-  const primaryHubRoots = new Set([
-    "/parents", "/caregivers", "/foster-care", "/advocates", "/self-advocates", "/veterans", "/volunteers",
-  ]);
   const effectiveHubContents = hubTableOfContents ?? (
-    section === "community" && breadcrumb?.length === 1 && primaryHubRoots.has(breadcrumb[0]?.href)
+    // Top-level community hubs have a single hub breadcrumb. Subpages carry
+    // additional crumbs and retain their more focused page layouts.
+    section === "community" && breadcrumb?.length === 1
       ? "auto"
       : undefined
   );

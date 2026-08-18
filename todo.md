@@ -1894,3 +1894,8 @@
 - [x] Add a browser-local reset-to-alphabetical control for favorite hubs
 - [x] Add a private administrator CSV export for the selected aggregate experiment date range
 - [x] Verify download gating, print output, local preference controls, export privacy, and responsive behavior
+
+## Current request: Explore This Hub Navigation
+- [x] Inventory major sections and anchor targets across every community hub
+- [x] Add a consistent hero-level Explore this hub panel with hub-specific navigation links
+- [x] Verify anchor navigation, accessible focus behavior, and desktop/mobile hierarchy across hubs

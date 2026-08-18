@@ -15,10 +15,11 @@ describe("hub hero table of contents", () => {
     expect(contents).toContain("heading.classList.add(\"scroll-mt-28\")");
   });
 
-  it("enables the shared control for primary community hubs", () => {
-    expect(layout).toContain('"/parents", "/caregivers", "/foster-care"');
-    expect(layout).toContain('"/advocates", "/self-advocates", "/veterans", "/volunteers"');
+  it("enables the shared control for every top-level community hub", () => {
+    expect(layout).toContain('section === "community" && breadcrumb?.length === 1');
+    expect(layout).not.toContain("primaryHubRoots");
     expect(layout).toContain("effectiveHubContents");
+    expect(layout).toContain("HubHeroTableOfContents");
   });
 
   it("preserves tailored or automatic hero navigation for representative hubs", () => {
