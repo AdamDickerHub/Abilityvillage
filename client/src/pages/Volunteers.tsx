@@ -10,6 +10,7 @@ import RelatedResources from "@/components/RelatedResources";
 import SEO from "@/components/SEO";
 import HubProductCollection from "@/components/HubProductCollection";
 import { GuidedStartCta } from "@/components/StartWithSituation";
+import HubLocalDiscovery from "@/components/HubLocalDiscovery";
 
 const navy = "oklch(0.22 0.06 240)";
 const green = "oklch(0.55 0.15 140)";
@@ -55,6 +56,7 @@ export default function VolunteersPage() {
 	      <div className="py-16">
 	        <div className="container space-y-20">
 	          <GuidedStartCta audience="volunteers" message="Start with the kind of contribution that fits—one-to-one connection, sports, respite, transportation, or professional skills—then find the role and organization that match your time." href="#volunteer-roles" actionLabel="Explore volunteer roles" />
+	          <HubLocalDiscovery hubName="Volunteer Opportunities" directoryQuery="disability organization volunteer opportunities" description="Find disability organizations, inclusive programs, and volunteer opportunities near you." />
 	          <HubProductCollection title="Books and practical resources" description="Explore general disability-inclusion training, volunteer coordination, and communication resources alongside the free role, safety, and organization guides in this hub." queries={[{ label: "Disability inclusion training", query: "disability inclusion training volunteer guide", note: "General books and training resources for learning inclusive volunteer practices." }, { label: "Volunteer coordination", query: "volunteer management organizer nonprofit", note: "General planning resources for organizing volunteer commitments and community work." }, { label: "Inclusive communication", query: "inclusive communication disability guide", note: "General communication resources to explore before supporting a disability organization." }]} />
 
 	          {/* IMPACT STATS */}

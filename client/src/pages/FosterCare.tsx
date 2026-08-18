@@ -88,6 +88,16 @@ export default function FosterCarePage() {
 	        <div className="py-16">
 	        <div className="container space-y-20">
 	          <GuidedStartCta audience="foster families" message="Begin with the decision in front of you—becoming licensed, supporting a child’s school or care needs, understanding placement rights, or planning a stable transition." href="/foster-care/parents" actionLabel="Explore foster care paths" />
+	          <section className="rounded-2xl border border-rose-100 bg-rose-50 p-6 md:p-8">
+	            <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+	              <div>
+	                <p className="text-xs font-semibold uppercase tracking-widest text-rose-800">For young people and supporters</p>
+	                <h2 className="mt-2 text-2xl font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>Prepare for life after foster care, one step at a time.</h2>
+	                <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-700">Use a private, printable worksheet to organize goals, records, housing and daily-life questions, education or work plans, health supports, and next steps.</p>
+	              </div>
+	              <Link href="/tools/foster-care-transition-plan" className="inline-flex shrink-0 items-center justify-center rounded-xl bg-rose-700 px-5 py-3 text-sm font-semibold text-white hover:bg-rose-800">Open the Transition Plan <ArrowRight className="ml-2 h-4 w-4" /></Link>
+	            </div>
+	          </section>
 	          <HubLocalDiscovery hubName="Foster Care" directoryQuery="foster care disability support" description="Find foster-family support, child services, advocacy, and disability resources near you." />
 	          <HubProductCollection title="Books and practical resources" description="Explore general trauma-informed parenting, foster-family organization, and sensory comfort resources alongside the free placement, rights, school, and support guides in this hub." queries={[{ label: "Trauma-informed parenting books", query: "trauma informed parenting books foster care", note: "General reading to complement individualized support and training." }, { label: "Foster family planners", query: "foster family organization planners", note: "General tools for routines, appointments, and records." }, { label: "Sensory comfort resources", query: "sensory comfort support items children", note: "General comfort items to consider based on each child’s needs and preferences." }]} />
 	            <section>

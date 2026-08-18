@@ -115,9 +115,19 @@ export default function ParentsPage() {
       breadcrumb={[{ label: "Parents & Families", href: "/parents" }]}
     >
         <div className="py-16">
-	          <div className="container space-y-20">
-	            <GuidedStartCta audience="parents" message="Use a guided starting path for a new diagnosis, school supports, benefits, caregiving, future planning, or finding support near you." />
-	            <HubLocalDiscovery hubName="Parents and Families" directoryQuery="pediatric disability support" description="Find family support, therapies, school advocacy, and disability resources near you." />
+	        <div className="container space-y-20">
+	          <GuidedStartCta audience="parents" message="Use a guided starting path for a new diagnosis, school supports, benefits, caregiving, future planning, or finding support near you." />
+	          <section className="rounded-2xl border border-emerald-100 bg-emerald-50 p-6 md:p-8">
+	            <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+	              <div>
+	                <p className="text-xs font-semibold uppercase tracking-widest text-emerald-800">For family caregivers</p>
+	                <h2 className="mt-2 text-2xl font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>Plan a little more breathing room.</h2>
+	                <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-700">Use a private, printable worksheet to name what is heavy, think through respite support, and choose manageable next steps.</p>
+	              </div>
+	              <Link href="/tools/caregiver-respite-planner" className="inline-flex shrink-0 items-center justify-center rounded-xl bg-emerald-700 px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-800">Open the Caregiver Plan <ArrowRight className="ml-2 h-4 w-4" /></Link>
+	            </div>
+	          </section>
+	          <HubLocalDiscovery hubName="Parents and Families" directoryQuery="pediatric disability support" description="Find family support, therapies, school advocacy, and disability resources near you." />
 	            <AppealReadinessCta />
             <HubProductCollection title="Books and practical resources" description="Explore general education, organization, and sensory-support resources alongside the free guides and planning tools in this hub." queries={[{ label: "IEP and school planning", query: "special education IEP planning workbooks parents", note: "General workbooks and organizers for preparing school conversations." }, { label: "Sensory and calming items", query: "sensory regulation calming aids special needs children", note: "Practical items to explore with your child’s needs and preferences in mind." }, { label: "Parent resilience books", query: "caregiver support resilience self care books parents", note: "General reading for parent and caregiver wellbeing." }]} />
             <section className="rounded-3xl border border-teal-200 bg-teal-50 p-6 md:p-7">

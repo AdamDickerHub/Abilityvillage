@@ -17,6 +17,7 @@ import { GuidedStartCta } from "@/components/StartWithSituation";
 import { AppealReadinessCta } from "@/components/AppealReadinessCta";
 import HubProductCollection from "@/components/HubProductCollection";
 import { AppointmentPreparationCta } from "@/components/AppointmentPreparationCta";
+import HubLocalDiscovery from "@/components/HubLocalDiscovery";
 
 
 const navy = "oklch(0.22 0.06 240)";
@@ -109,6 +110,7 @@ export default function AdvocatesPage() {
       <div className="py-16">
 	        <div className="container space-y-20">
 	          <GuidedStartCta audience="advocates" message="Start with the issue in front of you—school supports, benefits, representation, caregiving, or future planning—then move to the relevant guide." />
+	          <HubLocalDiscovery hubName="Advocates and Legal Rights" directoryQuery="disability rights advocacy legal aid" description="Find disability-rights organizations, school advocacy, legal-navigation, and family support near you." />
 	          <AppealReadinessCta />
 	          <AppointmentPreparationCta audience="IEP, legal, or benefits meeting" accent="teal" />
 	          <HubProductCollection title="Books and practical resources" description="Explore general rights, IEP, and organization resources alongside the free advocacy, appeal, and legal-navigation guides in this hub." queries={[{ label: "IEP and special education guides", query: "IEP special education advocacy guide books", note: "General reading to help prepare questions and organize school conversations." }, { label: "Rights and advocacy handbooks", query: "disability rights advocacy handbook books", note: "General reference reading; use qualified local help for individual legal advice." }, { label: "Planning and organization tools", query: "advocacy meeting planner document organizer", note: "General tools for meeting notes, records, and follow-up planning." }]} />

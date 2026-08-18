@@ -308,6 +308,16 @@ export default function CaregiversPage() {
       <div className="py-16">
 	        <div className="container space-y-20">
 	          <GuidedStartCta audience="caregivers" message="Choose a calm starting point when needs are changing, support is hard to coordinate, or you need to plan the next step without sorting through every resource." />
+	          <section className="rounded-2xl border border-teal-100 bg-teal-50 p-6 md:p-8">
+	            <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+	              <div>
+	                <p className="text-xs font-semibold uppercase tracking-widest text-teal-800">Private planning tool</p>
+	                <h2 className="mt-2 text-2xl font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>Make a practical plan for rest and respite.</h2>
+	                <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-700">Write down what is taking the most energy, the kind of break that could help, and the next small actions that feel realistic.</p>
+	              </div>
+	              <Link href="/tools/caregiver-respite-planner" className="inline-flex shrink-0 items-center justify-center rounded-xl bg-teal-700 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-800">Open the Caregiver Plan <ArrowRight className="ml-2 h-4 w-4" /></Link>
+	            </div>
+	          </section>
 	          <HubLocalDiscovery hubName="Caregivers" directoryQuery="caregiver respite support" description="Find caregiver support, respite, training, and disability services near you." />
 	          <AppealReadinessCta />
 	          <AppointmentPreparationCta audience="care or support-planning visit" accent="teal" />

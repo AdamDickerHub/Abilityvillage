@@ -1969,3 +1969,10 @@
 - [x] Build a private, print-friendly Self-Advocates My Life Plan Organizer MVP
 - [x] Add geographic and directory pathways for Parents, Caregivers, Foster Care, and Assistive Technology
 - [x] Verify planner, geographic discovery, priority-link editor, privacy, printing, and responsive behavior
+
+## Current request: Caregiver Planning, Foster Transition, and Discovery Expansion
+- [x] Review existing private planning-tool and hub-local-discovery patterns for the requested hubs
+- [x] Build a private, printable caregiver burnout and respite planning tool and link it from Parents and Caregivers
+- [x] Build a private, printable Foster Care transition-planning tool for life after foster care and link it from Foster Care
+- [x] Extend country-first local directory discovery to Advocates & Legal, Volunteers, and Medical Tourism
+- [x] Add focused regression coverage and verify desktop and phone layouts for both tools and all requested hubs

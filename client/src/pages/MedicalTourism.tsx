@@ -4,6 +4,7 @@ import PrintShareBar from "@/components/PrintShareBar";
 import SEO from "@/components/SEO";
 import HubProductCollection from "@/components/HubProductCollection";
 import { AppointmentPreparationCta } from "@/components/AppointmentPreparationCta";
+import HubLocalDiscovery from "@/components/HubLocalDiscovery";
 import { Accessibility, AlertTriangle, BadgeCheck, ClipboardCheck, FileText, Globe2, HeartHandshake, Hotel, MapPinned, Plane, ShieldCheck, Stethoscope, WalletCards } from "lucide-react";
 
 const navy = "oklch(0.22 0.06 240)";
@@ -78,9 +79,10 @@ export default function MedicalTourismPage() {
         breadcrumb={[{ label: "Medical Tourism", href: "/medical-tourism" }]}
       >
 	        <div className="py-16">
-	          <div className="container space-y-16">
-	            <AppointmentPreparationCta audience="specialty-care or travel-planning visit" accent="blue" />
-	            <section className="rounded-3xl border border-red-200 bg-red-50 p-6 md:p-8">
+	        <div className="container space-y-16">
+	          <AppointmentPreparationCta audience="specialty-care or travel-planning visit" accent="blue" />
+	          <HubLocalDiscovery hubName="Specialty Care Travel" directoryQuery="specialty care travel disability support" description="Find local specialists, advocacy, records support, and disability services to help prepare care travel and follow-up plans." />
+	          <section className="rounded-3xl border border-red-200 bg-red-50 p-6 md:p-8">
               <div className="flex gap-4">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-red-600 text-white"><AlertTriangle className="h-5 w-5" /></div>
                 <div>
