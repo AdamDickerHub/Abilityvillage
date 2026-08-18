@@ -950,8 +950,10 @@ function TrendingSearchesSection() {
 
 function HomepageHubFinder() {
   const recentStorageKey = "abilityvillage.recentHubIds.v1";
+  const favoriteStorageKey = "abilityvillage.favoriteHubIds.v1";
   const experimentStorageKey = "abilityvillage.hubDescriptionVariant.v1";
   const [recentHubIds, setRecentHubIds] = useState<string[]>([]);
+  const [favoriteHubIds, setFavoriteHubIds] = useState<string[]>([]);
   const [descriptionVariant, setDescriptionVariant] = useState<"concise" | "detailed" | null>(null);
   const recordExperimentMetric = trpc.hubDescriptionExperiment.record.useMutation();
   useEffect(() => {
@@ -960,6 +962,14 @@ function HomepageHubFinder() {
       if (Array.isArray(stored)) setRecentHubIds(stored.filter((id): id is string => typeof id === "string" && COMMUNITY_HUBS.some((hub) => hub.id === id)).slice(0, 4));
     } catch {
       // Recent hub selection is optional and remains local to this browser.
+    }
+  }, []);
+  useEffect(() => {
+    try {
+      const stored = JSON.parse(window.localStorage.getItem(favoriteStorageKey) ?? "[]");
+      if (Array.isArray(stored)) setFavoriteHubIds(stored.filter((id): id is string => typeof id === "string" && COMMUNITY_HUBS.some((hub) => hub.id === id)).slice(0, 6));
+    } catch {
+      // Favorite selection is optional and remains local to this browser.
     }
   }, []);
   useEffect(() => {
@@ -999,6 +1009,18 @@ function HomepageHubFinder() {
     setRecentHubIds([]);
     try { window.localStorage.removeItem(recentStorageKey); } catch { /* local storage unavailable */ }
   };
+  const toggleFavoriteHub = (id: string) => {
+    setFavoriteHubIds((current) => {
+      const next = current.includes(id) ? current.filter((existing) => existing !== id) : [id, ...current].slice(0, 6);
+      try { window.localStorage.setItem(favoriteStorageKey, JSON.stringify(next)); } catch { /* local storage unavailable */ }
+      return next;
+    });
+  };
+  const clearFavoriteHubs = () => {
+    setFavoriteHubIds([]);
+    try { window.localStorage.removeItem(favoriteStorageKey); } catch { /* local storage unavailable */ }
+  };
+  const favoriteHubs = favoriteHubIds.map((id) => COMMUNITY_HUBS.find((hub) => hub.id === id)).filter(Boolean);
   return (
     <section aria-labelledby="hub-finder-title" className="border-y border-teal-100 bg-[oklch(0.98_0.015_192)] py-14 md:py-18">
       <div className="container">
@@ -1008,17 +1030,21 @@ function HomepageHubFinder() {
           <p className="mt-3 text-base leading-relaxed text-slate-600">Choose the area that fits best. Every Ability Village hub is listed below in the same order as the Community menu; select any card to open that hub directly.</p>
         </div>
 
-        {recentHubs.length > 0 && <div className="mx-auto mt-7 max-w-5xl rounded-2xl border border-teal-100 bg-white/85 p-4 shadow-sm"><div className="flex flex-wrap items-center gap-2"><p className="mr-1 text-sm font-bold text-slate-900">Recently visited</p><span className="mr-2 text-xs text-slate-500">Saved only on this device</span>{recentHubs.map((hub) => hub && <Link key={hub.id} href={hub.href} onClick={() => rememberHub(hub.id)} className="rounded-full border border-teal-200 bg-teal-50 px-3 py-1.5 text-xs font-bold text-teal-800 transition-colors hover:bg-teal-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">{hub.label}</Link>)}<button type="button" onClick={clearRecentHubs} className="ml-auto rounded-lg px-2 py-1.5 text-xs font-bold text-slate-500 underline decoration-slate-300 underline-offset-2 transition-colors hover:text-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">Clear recent hubs</button></div></div>}
+        {(recentHubs.length > 0 || favoriteHubs.length > 0) && <div className="mx-auto mt-7 max-w-5xl rounded-2xl border border-teal-100 bg-white/85 p-4 shadow-sm"><div className="space-y-3">{favoriteHubs.length > 0 && <div className="flex flex-wrap items-center gap-2"><p className="mr-1 text-sm font-bold text-slate-900">Favorite hubs</p><span className="mr-2 text-xs text-slate-500">Saved only on this device</span>{favoriteHubs.map((hub) => hub && <Link key={hub.id} href={hub.href} onClick={() => rememberHub(hub.id)} className="rounded-full border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-900 transition-colors hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">{hub.label}</Link>)}<button type="button" onClick={clearFavoriteHubs} className="ml-auto rounded-lg px-2 py-1.5 text-xs font-bold text-slate-500 underline decoration-slate-300 underline-offset-2 transition-colors hover:text-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">Clear favorites</button></div>}{recentHubs.length > 0 && <div className="flex flex-wrap items-center gap-2"><p className="mr-1 text-sm font-bold text-slate-900">Recently visited</p><span className="mr-2 text-xs text-slate-500">Saved only on this device</span>{recentHubs.map((hub) => hub && <Link key={hub.id} href={hub.href} onClick={() => rememberHub(hub.id)} className="rounded-full border border-teal-200 bg-teal-50 px-3 py-1.5 text-xs font-bold text-teal-800 transition-colors hover:bg-teal-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">{hub.label}</Link>)}<button type="button" onClick={clearRecentHubs} className="ml-auto rounded-lg px-2 py-1.5 text-xs font-bold text-slate-500 underline decoration-slate-300 underline-offset-2 transition-colors hover:text-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">Clear recent hubs</button></div>}</div></div>}
 
         <div className="mt-8 grid gap-2 sm:grid-cols-3 lg:grid-cols-5" role="list" aria-label="Ability Village support hubs">
           {COMMUNITY_HUBS.map((hub) => {
             const Icon = hub.icon;
+            const isFavorite = favoriteHubIds.includes(hub.id);
             return (
-              <Link key={hub.id} href={hub.href} role="listitem" aria-label={`Open ${hub.label} hub`} onClick={() => { rememberHub(hub.id); if (descriptionVariant) recordExperimentMetric.mutate({ variant: descriptionVariant, hubId: hub.id, metric: "open" }); }}
-                className="group flex min-h-24 items-center gap-3 rounded-xl border border-white bg-white/70 p-3 text-left shadow-sm transition-[transform,box-shadow,border-color,background-color] duration-150 motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-md motion-safe:active:scale-[0.98] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 motion-reduce:transform-none" style={{ borderLeftColor: hub.color, borderLeftWidth: "4px" }}>
+              <div key={hub.id} role="listitem" className="relative">
+              <Link href={hub.href} aria-label={`Open ${hub.label} hub`} onClick={() => { rememberHub(hub.id); if (descriptionVariant) recordExperimentMetric.mutate({ variant: descriptionVariant, hubId: hub.id, metric: "open" }); }}
+                className="group flex min-h-24 items-center gap-3 rounded-xl border border-white bg-white/70 p-3 pr-9 text-left shadow-sm transition-[transform,box-shadow,border-color,background-color] duration-150 motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-md motion-safe:active:scale-[0.98] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 motion-reduce:transform-none" style={{ borderLeftColor: hub.color, borderLeftWidth: "4px" }}>
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl" style={{ backgroundColor: hub.bg }}><Icon className="h-5 w-5" style={{ color: hub.color }} aria-hidden="true" /></span>
                 <span className="min-w-0"><span className="block text-sm font-bold leading-tight text-slate-900">{hub.label}</span><span className="mt-1 block text-xs leading-snug text-slate-500">{descriptionVariant === "detailed" ? hub.description : hub.shortDescription}</span></span>
               </Link>
+              <button type="button" aria-label={`${isFavorite ? "Remove" : "Add"} ${hub.label} ${isFavorite ? "from" : "to"} favorite hubs`} aria-pressed={isFavorite} onClick={() => toggleFavoriteHub(hub.id)} className={`absolute right-2 top-2 rounded-full p-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${isFavorite ? "bg-amber-100 text-amber-700" : "bg-white/90 text-slate-400 hover:bg-amber-50 hover:text-amber-700"}`}><Star className="h-3.5 w-3.5" fill={isFavorite ? "currentColor" : "none"} aria-hidden="true" /></button>
+              </div>
             );
           })}
         </div>

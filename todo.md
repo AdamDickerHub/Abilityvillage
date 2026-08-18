@@ -1876,3 +1876,9 @@
 - [x] Strengthen hub-card visual category cues while preserving readable contrast
 - [x] Add privacy-safe aggregate A/B measurement for alternate hub-card descriptions
 - [x] Verify filters, hub interactions, privacy boundaries, and responsive behavior
+
+## Current request: Research Article, Experiment Review, and Favorite Hubs
+- [x] Research and publish a clearly sourced dedicated Research-category blog article
+- [x] Add a browser-local favorite-hub control beside recent hubs
+- [x] Add a 30-day hub-description experiment review guide to the private administrator report
+- [x] Verify blog category restoration, favorite-hub privacy, experiment review guidance, and responsive behavior
