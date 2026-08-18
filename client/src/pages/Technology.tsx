@@ -71,6 +71,13 @@ const SUB_PAGES = [
   },
 ];
 
+const FUNCTIONAL_NEEDS = [
+  { icon: Mic, title: "Communicate", detail: "AAC, speech-generating devices, and communication supports.", href: "/technology/aac" },
+  { icon: Eye, title: "See or hear information", detail: "Vision and hearing technology, access tools, and alerts.", href: "/technology/vision" },
+  { icon: Accessibility, title: "Move and manage daily life", detail: "Mobility, daily-living, environmental, and home supports.", href: "/technology/mobility" },
+  { icon: GraduationCap, title: "Learn, work, or fund technology", detail: "School AT, apps, specialist pathways, and existing funding guides.", href: "/technology/schools" },
+];
+
 const AT_CATEGORIES = [
   {
     title: "Communication (AAC)",
@@ -184,6 +191,21 @@ export default function TechnologyPage() {
               ))}
             </div>
 
+            <section id="start-here" className="rounded-2xl border border-cyan-100 bg-cyan-50 p-6 md:p-8">
+              <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: "oklch(0.48 0.12 192)" }}>Start with a functional goal</p>
+              <h2 className="mt-2 text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Find the existing guide that matches the task</h2>
+              <p className="mt-2 max-w-3xl text-sm leading-relaxed text-gray-600">These pathways organize current guides, product categories, funding resources, and specialist discovery. They support exploration and questions for a qualified team; they do not recommend or prescribe a device.</p>
+              <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {FUNCTIONAL_NEEDS.map(({ icon: Icon, title, detail, href }) => (
+                  <Link key={href} href={href} className="group rounded-xl border border-cyan-100 bg-white p-4 hover:shadow-md hover:-translate-y-0.5 transition-all">
+                    <Icon className="h-5 w-5" style={{ color: "oklch(0.48 0.12 192)" }} />
+                    <h3 className="mt-2 text-sm font-bold text-gray-900 group-hover:text-cyan-700">{title}</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-gray-600">{detail}</p>
+                  </Link>
+                ))}
+              </div>
+            </section>
+
             {/* ── SUB-PAGE NAVIGATION CARDS ── */}
             <section>
               <div className="flex items-center gap-3 mb-2">
@@ -191,7 +213,7 @@ export default function TechnologyPage() {
                 <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: "oklch(0.72 0.15 55)" }}>Explore the Hub</span>
               </div>
               <h2 className="text-3xl font-bold mb-8" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
-                Everything You Need in One Place
+                Explore existing technology guides by need
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {SUB_PAGES.map(({ href, icon: Icon, title, desc, badge, color }) => (

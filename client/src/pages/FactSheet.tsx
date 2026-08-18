@@ -7,6 +7,8 @@ import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import { Link } from "wouter";
 import { CheckCircle2, Globe, Users, BookOpen, Heart, Shield, Star, ExternalLink, Download } from "lucide-react";
+import { COMMUNITY_HUBS } from "@/data/communityHubs";
+import { COMMUNITY_HUB_COUNT } from "@shared/communityHubs";
 
 const TEAL = "oklch(0.48 0.12 192)";
 const ORANGE = "oklch(0.72 0.15 55)";
@@ -19,7 +21,7 @@ const FACTS = [
   { label: "Countries Covered", value: "100+" },
   { label: "Conditions Covered", value: "120+" },
   { label: "Directory Listings", value: "39,500+" },
-  { label: "Community Hubs", value: "11 (Veterans, Foster Care, Parents, Caregivers, Self-Advocates, Advocates, AT, Housing, Education, Funding, Dentistry)" },
+  { label: "Community Hubs", value: `${COMMUNITY_HUB_COUNT} community hubs for distinct audiences and support pathways` },
   { label: "Languages", value: "English and Spanish" },
   { label: "Social Media", value: "@abilityvillage on Facebook, Instagram, Twitter/X, LinkedIn, YouTube" },
 ];
@@ -28,24 +30,12 @@ const STATS = [
   { icon: Globe, value: "100+", label: "Countries Covered", color: TEAL },
   { icon: BookOpen, value: "120+", label: "Conditions with Full Guides", color: ORANGE },
   { icon: Users, value: "39,500+", label: "Directory Listings", color: TEAL },
-  { icon: Heart, value: "11", label: "Community Hubs", color: ORANGE },
+  { icon: Heart, value: String(COMMUNITY_HUB_COUNT), label: "Community Hubs", color: ORANGE },
   { icon: Shield, value: "9", label: "Free Interactive Tools", color: TEAL },
   { icon: Star, value: "10+", label: "Resource Packs", color: ORANGE },
 ];
 
-const HUBS = [
-  { name: "Veterans Hub", url: "/veterans", desc: "VA benefits, PTSD, housing, transportation, employment, and caregiver support for veterans with disabilities." },
-  { name: "Foster Care Hub", url: "/foster-care", desc: "Financial support, IEP rights, trauma-informed care, and transition planning for foster children with disabilities." },
-  { name: "Parents Hub", url: "/parents", desc: "IEP guides, financial assistance, therapy resources, and emotional support for parents of children with disabilities." },
-  { name: "Caregivers Hub", url: "/caregivers", desc: "Respite care, paid caregiver programs, burnout prevention, and legal rights for family and professional caregivers." },
-  { name: "Self-Advocates Hub", url: "/self-advocates", desc: "Employment, housing, voting rights, college resources, and self-advocacy tools for people with disabilities." },
-  { name: "Advocates & Legal Hub", url: "/advocates", desc: "ADA rights, IEP advocacy, disability law, legal aid, and international disability rights resources." },
-  { name: "Assistive Technology Hub", url: "/technology", desc: "AAC devices, hearing aids, vision aids, apps, and smart home tools that empower independence." },
-  { name: "Housing Hub", url: "/housing", desc: "Section 8, supported living, group homes, aging out of foster care, and housing modifications." },
-  { name: "Education Hub", url: "/education", desc: "IEP guides, 504 plans, early intervention, college support, vocational training, and homeschooling resources." },
-  { name: "Funding & Grants Hub", url: "/funding", desc: "Federal and state grants, ABLE accounts, special needs trusts, and international disability funding." },
-  { name: "Dentistry Hub", url: "/dentistry", desc: "Sensory-friendly dentists, sedation dentistry, oral health for specific conditions, and insurance guidance." },
-];
+const HUBS = COMMUNITY_HUBS.map(({ label, href, description }) => ({ name: label, url: href, desc: description }));
 
 const TOOLS = [
   { name: "My Disability Toolkit", url: "/toolkit", desc: "5-question onboarding quiz that builds a personalized resource toolkit." },
@@ -64,7 +54,7 @@ export default function FactSheetPage() {
     <>
       <SEO
         title="About Ability Village — Fact Sheet & Press Kit"
-        description="Key facts about Ability Village: 120+ conditions, 39,500+ directory listings, 100+ countries, 11 community hubs, and 9 free tools for families, caregivers, and veterans."
+        description={`Key facts about Ability Village: 120+ conditions, 39,500+ directory listings, 100+ countries, ${COMMUNITY_HUB_COUNT} community hubs, and free tools for families, caregivers, and veterans.`}
         url="/about/fact-sheet"
         keywords="Ability Village facts, disability resource hub, special needs directory, disability support website"
         breadcrumbs={[
@@ -76,7 +66,7 @@ export default function FactSheetPage() {
           "@type": "AboutPage",
           "name": "About Ability Village — Fact Sheet",
           "url": "https://abilityvillage.com/about/fact-sheet",
-          "description": "Key facts about Ability Village: 120+ conditions, 39,500+ directory listings, 100+ countries, 11 community hubs, and 9 free tools for families, caregivers, and veterans.",
+          "description": `Key facts about Ability Village: 120+ conditions, 39,500+ directory listings, 100+ countries, ${COMMUNITY_HUB_COUNT} community hubs, and free tools for families, caregivers, and veterans.`,
           "mainEntity": {
             "@type": "Organization",
             "@id": "https://abilityvillage.com/#organization",
@@ -164,7 +154,7 @@ export default function FactSheetPage() {
               <p><strong>Ability Village</strong> (abilityvillage.com) is a comprehensive global disability and special needs support hub founded in 2024. The platform serves families, caregivers, veterans, self-advocates, and professionals seeking information, resources, and connections related to disability and special needs.</p>
               <p>The site covers <strong>120+ conditions</strong> with detailed guides including symptoms, diagnosis, treatment, financial benefits, school rights, therapy guides, and daily living tips. Each condition page includes Amazon affiliate book recommendations and a FAQ section optimized for featured snippets.</p>
               <p>The <strong>professional directory</strong> contains over 39,500 listings of therapists, specialists, educators, social workers, and organizations across 100+ countries, searchable by condition, location, and specialty.</p>
-              <p>Ability Village operates <strong>11 community hubs</strong> — each functioning as a standalone resource center for its audience: Veterans, Foster Care, Parents, Caregivers, Self-Advocates, Advocates & Legal, Assistive Technology, Housing, Education, Funding & Grants, and Dentistry.</p>
+              <p>Ability Village operates <strong>{COMMUNITY_HUB_COUNT} community hubs</strong> — each functioning as a structured resource center for a distinct audience or support pathway. The current hub architecture includes family support, caregiving, funding, education, self-advocacy, housing, foster care, dentistry, advocacy, veterans, assistive technology, medical travel, health, and volunteering.</p>
               <p>The platform offers <strong>9 free interactive tools</strong> including an IEP Meeting Prep Wizard, Benefits Eligibility Calculator, AI-powered IEP Analyzer, Condition Comparison Tool, and Transition Planning Timeline.</p>
               <p>Content is available in <strong>English and Spanish</strong>, with the Spanish Hub covering 20+ conditions and key resources for Spanish-speaking families.</p>
             </div>

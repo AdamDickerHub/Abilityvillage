@@ -1,4 +1,5 @@
 import { Express } from "express";
+import { COMMUNITY_HUB_REGISTRY } from "@shared/communityHubs";
 
 const SITE_URL = "https://abilityvillage.com";
 const TODAY = new Date().toISOString().split("T")[0];
@@ -37,17 +38,8 @@ const staticPages = [
   { url: "/", priority: "1.0", changefreq: "weekly" },
   { url: "/conditions", priority: "0.9", changefreq: "weekly" },
   { url: "/directory", priority: "0.9", changefreq: "daily" },
-  { url: "/veterans", priority: "0.8", changefreq: "monthly" },
-  { url: "/foster-care", priority: "0.8", changefreq: "monthly" },
-  { url: "/parents", priority: "0.8", changefreq: "monthly" },
+  ...COMMUNITY_HUB_REGISTRY.map(({ href }) => ({ url: href, priority: "0.8", changefreq: "monthly" })),
   { url: "/parents/single-parents", priority: "0.8", changefreq: "monthly" },
-  { url: "/caregivers", priority: "0.8", changefreq: "monthly" },
-  { url: "/advocates", priority: "0.8", changefreq: "monthly" },
-  { url: "/self-advocates", priority: "0.8", changefreq: "monthly" },
-  { url: "/technology", priority: "0.8", changefreq: "monthly" },
-  { url: "/dentistry", priority: "0.8", changefreq: "monthly" },
-  { url: "/housing", priority: "0.8", changefreq: "monthly" },
-  { url: "/funding", priority: "0.8", changefreq: "monthly" },
   { url: "/funding/federal", priority: "0.7", changefreq: "monthly" },
   { url: "/funding/states", priority: "0.7", changefreq: "monthly" },
   { url: "/funding/canada", priority: "0.7", changefreq: "monthly" },
@@ -57,7 +49,6 @@ const staticPages = [
   { url: "/funding/grants", priority: "0.7", changefreq: "monthly" },
   { url: "/funding/able-trusts", priority: "0.7", changefreq: "monthly" },
   { url: "/funding/waivers", priority: "0.7", changefreq: "monthly" },
-  { url: "/education", priority: "0.8", changefreq: "monthly" },
   { url: "/education/early-intervention", priority: "0.7", changefreq: "monthly" },
   { url: "/education/iep", priority: "0.7", changefreq: "monthly" },
   { url: "/education/504-plan", priority: "0.7", changefreq: "monthly" },
@@ -78,9 +69,7 @@ const staticPages = [
   { url: "/guides/community-health-centers", priority: "0.7", changefreq: "monthly" },
   { url: "/employment/readiness", priority: "0.7", changefreq: "monthly" },
   { url: "/guides/international-rights", priority: "0.7", changefreq: "monthly" },
-  { url: "/mens-health", priority: "0.8", changefreq: "monthly" },
   { url: "/mens-health/crisis-support", priority: "0.7", changefreq: "monthly" },
-  { url: "/womens-health", priority: "0.8", changefreq: "monthly" },
   { url: "/womens-health/crisis-support", priority: "0.7", changefreq: "monthly" },
   { url: "/about/fact-sheet", priority: "0.9", changefreq: "monthly" },
   { url: "/benefits-guide", priority: "0.9", changefreq: "monthly" },

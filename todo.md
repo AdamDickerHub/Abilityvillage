@@ -1905,3 +1905,9 @@
 - [x] Map existing pages, tools, downloads, directory pathways, and cross-links into every hub without duplicating content
 - [x] Assess tool-heavy opportunities for Funding, Education, Housing, and Assistive Technology using authoritative source categories
 - [x] Deliver a preservation-first architecture inventory and phased implementation roadmap for approval before broad hub changes
+
+## Current request: Approved 15-Hub Cleanup and Priority-Hub Organization
+- [x] Centralize the canonical 15-hub registry for the fact sheet, structured data, and sitemap
+- [x] Reorganize existing Funding resources around clear, non-duplicative pathways
+- [x] Reorganize existing Education, Housing, and Assistive Technology resources around clear, non-duplicative pathways
+- [x] Verify hub-count consistency, priority-hub discovery, accessibility, and desktop/mobile layout

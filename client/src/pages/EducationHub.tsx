@@ -28,6 +28,13 @@ const SUB_PAGES = [
   { icon: Star, title: "Questions to Ask a School", desc: "Interactive checklist to compare up to 3 schools — IEP experience, inclusion model, related services, behavior support, staff training, and funding. Answers auto-saved.", href: "/education/school-questions-checklist", badge: "Free Checklist", color: "oklch(0.48 0.12 192)" },
 ];
 
+const EDUCATION_PATHWAYS = [
+  { icon: Baby, title: "Early learning", detail: "Early intervention, evaluations, and first school conversations.", href: "/education/early-intervention" },
+  { icon: ClipboardList, title: "School supports", detail: "IEP, 504, evaluations, accommodations, and meeting preparation.", href: "/education/iep" },
+  { icon: School, title: "Choose and compare schools", detail: "School options, questions to ask, and practical planning resources.", href: "/education/school-options-guide" },
+  { icon: GraduationCap, title: "Prepare for adulthood", detail: "College, vocational training, transition planning, and self-advocacy.", href: "/education/college" },
+];
+
 export default function EducationHub() {
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 260)" }}>
@@ -111,6 +118,23 @@ export default function EducationHub() {
           </div>
         </section>
 
+        <section id="start-here" className="container py-8">
+          <div className="rounded-2xl border border-blue-100 bg-blue-50 p-6 md:p-8">
+            <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: HUB_COLOR }}>Start with the school question you have</p>
+            <h2 className="mt-2 text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Choose an existing education pathway</h2>
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-gray-600">These paths organize the current guides, checklists, and preparation tools already available in this hub. They are informational and do not determine eligibility, accommodations, or legal rights.</p>
+            <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {EDUCATION_PATHWAYS.map(({ icon: Icon, title, detail, href }) => (
+                <Link key={href} href={href} className="group rounded-xl border border-blue-100 bg-white p-4 hover:shadow-md hover:-translate-y-0.5 transition-all">
+                  <Icon className="h-5 w-5" style={{ color: HUB_COLOR }} />
+                  <h3 className="mt-2 text-sm font-bold text-gray-900 group-hover:text-blue-700">{title}</h3>
+                  <p className="mt-1 text-xs leading-relaxed text-gray-600">{detail}</p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section className="container pt-10 space-y-8"><GuidedStartCta audience="education" message="Begin with the school question you need to solve—evaluation, IEP, 504, early intervention, benefits, advocacy, or a future transition." /><AppointmentPreparationCta audience="school meeting or evaluation" accent="blue" /><HubProductCollection title="Books and practical resources" description="Explore general IEP planning, inclusive classroom, and sensory learning resources alongside the rights, school-choice, and preparation guides in this hub." queries={[{ label: "IEP and advocacy books", query: "special education advocacy IEP guide books", note: "General reading and planning aids for school conversations." }, { label: "Classroom accessibility tools", query: "assistive technology learning tools classroom", note: "General tools to explore with educators and the learner’s support team." }, { label: "Focus and regulation items", query: "sensory focus regulation tools students", note: "Practical items to consider based on individual classroom needs." }]} /><ConditionToHubCards accentColor={HUB_COLOR} title="Start with the condition, then plan school support" description="These condition guides pair practical condition information with links to education, family, therapy, and support resources. They do not determine IEP or 504 eligibility." conditions={[{ label: "Dyslexia", href: "/conditions/dyslexia", note: "Reading differences, evaluation conversations, and school accommodations." }, { label: "ADHD", href: "/conditions/adhd", note: "Executive-function support, classroom strategies, and 504 planning." }, { label: "Autism Spectrum Disorder", href: "/conditions/autism-spectrum-disorder", note: "Communication, sensory access, and individualized school planning." }, { label: "Learning Disabilities", href: "/conditions/learning-disabilities", note: "Assessment pathways and learning-support conversations." }]} /></section>
 
         <section className="container py-16">
@@ -119,7 +143,7 @@ export default function EducationHub() {
               <div className="h-1 w-10 rounded-full" style={{ backgroundColor: HUB_COLOR }} />
               <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: HUB_COLOR }}>Explore the Hub</span>
             </div>
-            <h2 className="text-3xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Education Guides by Stage</h2>
+              <h2 className="text-3xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Explore the existing guide library</h2>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
             {SUB_PAGES.map(({ icon: Icon, title, desc, href, badge, color }) => (

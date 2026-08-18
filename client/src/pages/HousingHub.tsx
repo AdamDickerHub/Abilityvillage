@@ -131,6 +131,13 @@ const CRISIS_LINES = [
   { name: "211 (USA)", number: "Dial 211", desc: "Local housing resources, emergency shelter, and rental assistance" },
 ];
 
+const HOUSING_PATHWAYS = [
+  { icon: Home, title: "Compare living options", detail: "Independent, supported, group, family, assisted, and modified-home options.", href: "#housing-options" },
+  { icon: DollarSign, title: "Plan funding routes", detail: "Housing assistance, waivers, modifications, and veteran pathways.", href: "#housing-funding" },
+  { icon: Clock, title: "Prepare for waitlists", detail: "Existing application, record, and follow-up guidance.", href: "#waitlist-planning" },
+  { icon: Scale, title: "Understand fair housing", detail: "Existing reasonable-accommodation and complaint information.", href: "#housing-rights" },
+];
+
 export default function HousingHub() {
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 145)" }}>
@@ -178,6 +185,23 @@ export default function HousingHub() {
                   <Shield className="h-4 w-4" /> Housing Crisis Plan
                 </Link>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="start-here" className="container py-8">
+          <div className="rounded-2xl border border-green-100 p-6 md:p-8" style={{ backgroundColor: HUB_BG }}>
+            <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: HUB_COLOR }}>Start with the housing question you have</p>
+            <h2 className="mt-2 text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Use the housing resources already in this hub</h2>
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-gray-600">Choose a pathway to compare existing options, prepare questions, and find official local programs. This page does not predict availability, waitlist placement, eligibility, or legal outcomes.</p>
+            <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {HOUSING_PATHWAYS.map(({ icon: Icon, title, detail, href }) => (
+                <a key={href} href={href} className="group rounded-xl border border-green-100 bg-white p-4 hover:shadow-md hover:-translate-y-0.5 transition-all">
+                  <Icon className="h-5 w-5" style={{ color: HUB_COLOR }} />
+                  <h3 className="mt-2 text-sm font-bold text-gray-900 group-hover:text-green-700">{title}</h3>
+                  <p className="mt-1 text-xs leading-relaxed text-gray-600">{detail}</p>
+                </a>
+              ))}
             </div>
           </div>
         </section>
@@ -250,7 +274,7 @@ export default function HousingHub() {
           </section>
 
           {/* HOUSING TYPES */}
-          <section>
+          <section id="housing-options">
             <div className="mb-8">
               <div className="flex items-center gap-3 mb-3">
                 <div className="h-1 w-10 rounded-full" style={{ backgroundColor: HUB_COLOR }} />
@@ -299,7 +323,7 @@ export default function HousingHub() {
           </section>
 
           {/* FUNDING PROGRAMS */}
-          <section>
+          <section id="housing-funding">
             <div className="mb-8">
               <div className="flex items-center gap-3 mb-3">
                 <div className="h-1 w-10 rounded-full" style={{ backgroundColor: HUB_COLOR }} />
@@ -323,7 +347,7 @@ export default function HousingHub() {
           </section>
 
           {/* FAIR HOUSING RIGHTS */}
-          <section>
+          <section id="housing-rights">
             <div className="mb-8">
               <div className="flex items-center gap-3 mb-3">
                 <div className="h-1 w-10 rounded-full" style={{ backgroundColor: HUB_COLOR }} />
@@ -359,7 +383,7 @@ export default function HousingHub() {
           </section>
 
           {/* WAITLIST TIPS */}
-          <section>
+          <section id="waitlist-planning">
             <div className="mb-8">
               <div className="flex items-center gap-3 mb-3">
                 <div className="h-1 w-10 rounded-full" style={{ backgroundColor: HUB_COLOR }} />

@@ -1,8 +1,11 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { COMMUNITY_HUBS } from "../client/src/data/communityHubs";
+import { COMMUNITY_HUB_COUNT, COMMUNITY_HUB_REGISTRY } from "../shared/communityHubs";
 
 const homePage = readFileSync(new URL("../client/src/pages/Home.tsx", import.meta.url), "utf8");
+const factSheet = readFileSync(new URL("../client/src/pages/FactSheet.tsx", import.meta.url), "utf8");
+const sitemap = readFileSync(new URL("./sitemap.ts", import.meta.url), "utf8");
 
 describe("COMMUNITY_HUBS", () => {
   it("contains every public hub once in the required Community menu priority order", () => {
@@ -11,6 +14,14 @@ describe("COMMUNITY_HUBS", () => {
       "veterans", "technology", "medical-tourism", "mens-health", "womens-health", "volunteers",
     ]);
     expect(new Set(COMMUNITY_HUBS.map((hub) => hub.href)).size).toBe(COMMUNITY_HUBS.length);
+  });
+
+  it("uses the same fifteen-hub registry for presentation, fact-sheet metadata, and sitemap coverage", () => {
+    expect(COMMUNITY_HUB_COUNT).toBe(15);
+    expect(COMMUNITY_HUB_REGISTRY.map((hub) => hub.href)).toEqual(COMMUNITY_HUBS.map((hub) => hub.href));
+    expect(factSheet).toContain('COMMUNITY_HUB_COUNT');
+    expect(factSheet).not.toContain('11 community hubs');
+    expect(sitemap).toContain('COMMUNITY_HUB_REGISTRY');
   });
 
   it("provides a direct route, description, and support links for every homepage hub choice", () => {

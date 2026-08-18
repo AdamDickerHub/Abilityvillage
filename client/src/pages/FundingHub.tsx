@@ -86,13 +86,11 @@ const SUB_PAGES = [
   },
 ];
 
-const QUICK_FACTS = [
-  { stat: "$1,550/mo", label: "Max SSI payment (2024)", href: "/funding/federal" },
-  { stat: "50+ Types", label: "Medicaid HCBS waivers", href: "/funding/waivers" },
-  { stat: "$18,000/yr", label: "ABLE account limit (2024)", href: "/funding/able-trusts" },
-  { stat: "All 50", label: "US states covered", href: "/funding/states" },
-  { stat: "13", label: "Canadian provinces covered", href: "/funding/canada" },
-  { stat: "100+", label: "Countries with resources", href: "/funding/international" },
+const FUNDING_PATHWAYS = [
+  { icon: Shield, title: "U.S. benefits", detail: "SSI, SSDI, Medicaid, Medicare, CHIP, and federal starting points.", href: "/funding/federal" },
+  { icon: MapPin, title: "State and waiver help", detail: "State programs, HCBS waivers, and location-specific next steps.", href: "/funding/states" },
+  { icon: PiggyBank, title: "Planning and savings", detail: "ABLE accounts, trusts, records, and appeal-readiness resources.", href: "/funding/able-trusts" },
+  { icon: Globe, title: "Canada, UK, and global", detail: "Country and region pathways beyond the United States.", href: "/funding/international" },
 ];
 
 export default function FundingHub() {
@@ -128,10 +126,10 @@ export default function FundingHub() {
                 <span className="text-sm font-semibold uppercase tracking-widest text-green-300">Funding & Grants Hub</span>
               </div>
               <h1 className="text-4xl md:text-5xl font-bold text-white mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
-                Find the Money You're Entitled To
+                Explore Funding and Benefits Pathways
               </h1>
               <p className="text-lg text-green-100 mb-8 leading-relaxed">
-                Billions of dollars in disability funding, grants, and benefits go unclaimed every year because families don't know they exist. This hub covers every funding source — federal, state, provincial, and international — organized so you can find exactly what applies to your situation.
+                Start with the funding question in front of you, then use the existing guides, preparation tools, and official agency pathways to plan your next step. This hub organizes federal, state or provincial, grant, savings, and international resources without determining eligibility.
               </p>
               <HubHeroTableOfContents items="auto" />
               <div className="flex flex-wrap gap-3">
@@ -155,29 +153,39 @@ export default function FundingHub() {
           </div>
         </section>
 
-        {/* QUICK STATS */}
+        {/* PRIMARY PATHWAYS */}
         <div className="py-6 border-b border-green-100" style={{ backgroundColor: HUB_COLOR }}>
           <div className="container">
-            <div className="grid grid-cols-3 md:grid-cols-6 gap-4 text-center text-white">
-              {QUICK_FACTS.map(({ stat, label, href }) => (
-                <Link key={label} href={href} className="group hover:opacity-80 transition-opacity">
-                  <div className="text-xl md:text-2xl font-bold">{stat}</div>
-                  <div className="text-xs text-green-100 mt-0.5 leading-tight">{label}</div>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 text-white">
+              {FUNDING_PATHWAYS.map(({ icon: Icon, title, detail, href }) => (
+                <Link key={href} href={href} className="group rounded-xl border border-white/20 bg-white/10 p-3 hover:bg-white/20 transition-colors">
+                  <div className="flex items-center gap-2 font-semibold text-sm"><Icon className="h-4 w-4" /> {title}</div>
+                  <div className="text-xs text-green-100 mt-1 leading-snug">{detail}</div>
                 </Link>
               ))}
             </div>
           </div>
         </div>
 
-        <section className="container pt-8 space-y-6"><GuidedStartCta audience="funding" message="Choose the support question that is most urgent—benefits, school, caregiving, advocacy, work, housing, or a new diagnosis—before comparing programs." /><AppealReadinessCta /><AppointmentPreparationCta audience="benefits or financial-planning meeting" accent="teal" /><HubProductCollection title="Books and planning resources" description="Explore general benefits, financial-planning, and document-organization resources alongside the free programs, appeal toolkit, and funding guides in this hub." queries={[{ label: "Special needs financial planning", query: "Special Needs Financial Planning Guide Special Needs Trust", note: "General educational reading; consider qualified advice for individual financial decisions." }, { label: "Benefits reference books", query: "Disability Benefits SSI SSDI Reference Book", note: "General program-reference materials to complement official benefit information." }, { label: "Document organizers", query: "Document Organizer Binder Special Needs Care", note: "General record-keeping resources for notices, deadlines, and planning papers." }]} /></section>
+        <section id="prepare" className="container pt-8 space-y-6">
+          <div className="max-w-3xl">
+            <p className="text-sm font-semibold uppercase tracking-widest" style={{ color: HUB_COLOR }}>Prepare before you apply or meet</p>
+            <h2 className="mt-2 text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Use the support tools already in Ability Village</h2>
+            <p className="mt-2 text-sm leading-relaxed text-gray-600">These tools help visitors organize questions, notices, records, and next steps. They do not determine benefits, legal rights, or financial eligibility.</p>
+          </div>
+          <GuidedStartCta audience="funding" message="Choose the support question that is most urgent—benefits, school, caregiving, advocacy, work, housing, or a new diagnosis—before comparing programs." />
+          <AppealReadinessCta />
+          <AppointmentPreparationCta audience="benefits or financial-planning meeting" accent="teal" />
+          <HubProductCollection title="Books and planning resources" description="Explore general benefits, financial-planning, and document-organization resources alongside the free programs, appeal toolkit, and funding guides in this hub." queries={[{ label: "Special needs financial planning", query: "Special Needs Financial Planning Guide Special Needs Trust", note: "General educational reading; consider qualified advice for individual financial decisions." }, { label: "Benefits reference books", query: "Disability Benefits SSI SSDI Reference Book", note: "General program-reference materials to complement official benefit information." }, { label: "Document organizers", query: "Document Organizer Binder Special Needs Care", note: "General record-keeping resources for notices, deadlines, and planning papers." }]} />
+        </section>
 
         {/* IMPORTANT NOTICE */}
         <div className="container py-6">
           <div className="rounded-2xl border-2 border-amber-200 bg-amber-50 p-5 flex gap-4">
             <AlertCircle className="h-6 w-6 text-amber-600 shrink-0 mt-0.5" />
             <div>
-              <h3 className="font-bold text-amber-900 mb-1">Don't Leave Money on the Table</h3>
-              <p className="text-sm text-amber-800">An estimated <strong>$20 billion in SSI/SSDI benefits</strong> go unclaimed annually. Many families don't apply because they assume they won't qualify, or they don't know the program exists. This hub is designed to change that — browse every section to find what applies to your family.</p>
+              <h3 className="font-bold text-amber-900 mb-1">Start with verified program information</h3>
+              <p className="text-sm text-amber-800">Program rules, payments, waitlists, and application processes change. Use this hub to organize official pathways and questions for an agency, advocate, or qualified advisor; it does not predict eligibility or outcomes.</p>
             </div>
           </div>
         </div>
@@ -190,7 +198,7 @@ export default function FundingHub() {
               <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: HUB_COLOR }}>Explore the Hub</span>
             </div>
             <h2 className="text-3xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>
-              Find Funding by Category
+              Explore existing funding resources by category
             </h2>
           </div>
 
