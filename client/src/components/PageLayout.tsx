@@ -8,6 +8,7 @@ import { ReactNode } from "react";
 import HubHeroTableOfContents, { type HubHeroContentsItem } from "./HubHeroTableOfContents";
 import HubSecondaryNavigation from "./HubSecondaryNavigation";
 import HubFeaturedResource from "./HubFeaturedResource";
+import HubResourcesShelf from "./HubResourcesShelf";
 
 interface PageLayoutProps {
   title: string;
@@ -120,6 +121,7 @@ export default function PageLayout({
         </section>
         {effectiveSecondaryNavigation && <HubSecondaryNavigation title="On this hub" />}
         {section === "community" && breadcrumb?.length === 1 && breadcrumb[0]?.href && <HubFeaturedResource hubKey={breadcrumb[0].href} accentColor={accentColor ?? heroColor} />}
+        {section === "community" && breadcrumb?.length === 1 && breadcrumb[0]?.href && <HubResourcesShelf hubKey={breadcrumb[0].href} accentColor={accentColor ?? heroColor} />}
         <div data-hub-content>{children}</div>
       </main>
       <Footer />

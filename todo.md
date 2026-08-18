@@ -1983,3 +1983,9 @@
 - [x] Extend country-first local directory discovery to the Men's Health and Women's Health hubs
 - [x] Add editor-controlled featured-resource cards for all canonical hubs with safe default content and hub-level presentation
 - [x] Add focused regression coverage and verify desktop and phone layouts for the worksheet, health hubs, and editor workflow
+
+## Current request: Hub Resources Layout and Cover Images
+- [x] Inspect shared and custom hub resource rendering to identify any collections placed before the hero
+- [x] Ensure all hub book and product collections appear only within dedicated post-hero Resources sections
+- [x] Add visible cover images to newly created book and other resource cards using a reusable component pattern
+- [x] Add focused regression coverage and verify desktop and phone resource ordering across representative hubs
