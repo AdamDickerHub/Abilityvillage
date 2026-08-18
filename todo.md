@@ -1882,3 +1882,9 @@
 - [x] Add a browser-local favorite-hub control beside recent hubs
 - [x] Add a 30-day hub-description experiment review guide to the private administrator report
 - [x] Verify blog category restoration, favorite-hub privacy, experiment review guidance, and responsive behavior
+
+## Current request: AAC Research, Favorite Sorting, and Experiment Dates
+- [x] Research and publish a clearly sourced Research-category article on communication and AAC evidence
+- [x] Add browser-local favorite-hub reordering with keyboard-accessible controls
+- [x] Add an administrator-only experiment-report date-range selector for aggregate data
+- [x] Verify AAC article sources, local sorting, filtered aggregates, privacy, and responsive behavior

@@ -1,4 +1,4 @@
-import { and, eq, gte, sql } from "drizzle-orm";
+import { and, eq, gte, lte, sql } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { hubDescriptionExperimentMetrics } from "../../drizzle/schema";
@@ -12,6 +12,7 @@ const HUB_IDS = [
 ] as const;
 const variantSchema = z.enum(["concise", "detailed"]);
 const dateKey = () => new Date().toISOString().slice(0, 10);
+const dateKeySchema = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD dates");
 
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
   if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN", message: "Admin only" });
@@ -51,17 +52,27 @@ export const hubDescriptionExperimentRouter = router({
       return { recorded: true };
     }),
 
-  summary: adminProcedure.query(async () => {
+  summary: adminProcedure.input(z.object({
+    startDate: dateKeySchema.optional(),
+    endDate: dateKeySchema.optional(),
+  }).optional()).query(async ({ input }) => {
     const db = await getDb();
     if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
-    const periodStart = new Date();
-    periodStart.setUTCDate(periodStart.getUTCDate() - 29);
-    const startKey = periodStart.toISOString().slice(0, 10);
+    const endKey = input?.endDate ?? dateKey();
+    const defaultStart = new Date(`${endKey}T00:00:00Z`);
+    defaultStart.setUTCDate(defaultStart.getUTCDate() - 29);
+    const startKey = input?.startDate ?? defaultStart.toISOString().slice(0, 10);
+    const startTime = Date.parse(`${startKey}T00:00:00Z`);
+    const endTime = Date.parse(`${endKey}T00:00:00Z`);
+    if (Number.isNaN(startTime) || Number.isNaN(endTime) || startTime > endTime || endTime - startTime > 365 * 24 * 60 * 60 * 1000) {
+      throw new TRPCError({ code: "BAD_REQUEST", message: "Choose a valid date range of 366 days or fewer" });
+    }
     const rows = await db.select().from(hubDescriptionExperimentMetrics)
       .where(and(
         eq(hubDescriptionExperimentMetrics.experimentKey, EXPERIMENT_KEY),
         gte(hubDescriptionExperimentMetrics.metricDate, startKey),
+        lte(hubDescriptionExperimentMetrics.metricDate, endKey),
       ));
-    return { periodStart: startKey, rows };
+    return { periodStart: startKey, periodEnd: endKey, rows };
   }),
 });

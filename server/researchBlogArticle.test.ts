@@ -15,4 +15,12 @@ describe("Research blog category", () => {
     expect(result.total).toBeGreaterThan(0);
     expect(result.categoryCounts.research).toBeGreaterThan(0);
   });
+
+  it("publishes the AAC communication evidence article with authoritative sources", async () => {
+    const post = await getBlogPostBySlug("what-aac-evidence-says-about-communication-and-access");
+    expect(post?.published).toBe(true);
+    expect(post?.category).toBe("research");
+    expect(post?.content).toContain("American Speech-Language-Hearing Association");
+    expect(post?.content).toContain("grants.nih.gov");
+  });
 });

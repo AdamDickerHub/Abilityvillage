@@ -32,6 +32,21 @@ describe("homepage hub-description experiment", () => {
     expect(homePage).toContain("toggleFavoriteHub");
   });
 
+  it("supports local drag-and-drop favorite ordering with keyboard-accessible alternatives", () => {
+    expect(homePage).toContain("draggable");
+    expect(homePage).toContain("moveFavoriteHub");
+    expect(homePage).toContain("Move ${hub.label} earlier");
+    expect(homePage).toContain("Move ${hub.label} later");
+  });
+
+  it("limits private aggregate report queries to a valid selected date range", () => {
+    expect(experimentRouter).toContain("startDate");
+    expect(experimentRouter).toContain("endDate");
+    expect(experimentRouter).toContain("366 days or fewer");
+    expect(experimentReport).toContain("Experiment start date");
+    expect(experimentReport).toContain("90 days");
+  });
+
   it("provides a 30-day, aggregate-only review guide before selecting a permanent variant", () => {
     expect(experimentReport).toContain("30-day review guide");
     expect(experimentReport).toContain("Continue collecting until");

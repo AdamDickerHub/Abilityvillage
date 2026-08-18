@@ -9,7 +9,7 @@ import {
   Search, Brain, Smile, Heart, HandHeart, Baby, UserCheck,
   Star, Medal, Cpu, Users, Globe, ArrowRight, Shield,
   CheckCircle, Building2, Accessibility, BookOpen, LifeBuoy,
-  ChevronRight, Phone, Share2, Check, Link2
+  ChevronRight, Phone, Share2, Check, Link2, GripVertical, ChevronUp, ChevronDown
 } from "lucide-react";
 import {
   Home as HomeIcon, DollarSign, GraduationCap, ClipboardList,
@@ -954,6 +954,7 @@ function HomepageHubFinder() {
   const experimentStorageKey = "abilityvillage.hubDescriptionVariant.v1";
   const [recentHubIds, setRecentHubIds] = useState<string[]>([]);
   const [favoriteHubIds, setFavoriteHubIds] = useState<string[]>([]);
+  const [draggedFavoriteId, setDraggedFavoriteId] = useState<string | null>(null);
   const [descriptionVariant, setDescriptionVariant] = useState<"concise" | "detailed" | null>(null);
   const recordExperimentMetric = trpc.hubDescriptionExperiment.record.useMutation();
   useEffect(() => {
@@ -1020,6 +1021,24 @@ function HomepageHubFinder() {
     setFavoriteHubIds([]);
     try { window.localStorage.removeItem(favoriteStorageKey); } catch { /* local storage unavailable */ }
   };
+  const moveFavoriteHub = (id: string, targetId: string) => {
+    if (id === targetId) return;
+    setFavoriteHubIds((current) => {
+      const fromIndex = current.indexOf(id);
+      const targetIndex = current.indexOf(targetId);
+      if (fromIndex < 0 || targetIndex < 0) return current;
+      const next = [...current];
+      next.splice(fromIndex, 1);
+      next.splice(targetIndex, 0, id);
+      try { window.localStorage.setItem(favoriteStorageKey, JSON.stringify(next)); } catch { /* local storage unavailable */ }
+      return next;
+    });
+  };
+  const moveFavoriteByOffset = (id: string, offset: number) => {
+    const currentIndex = favoriteHubIds.indexOf(id);
+    const targetId = favoriteHubIds[currentIndex + offset];
+    if (targetId) moveFavoriteHub(id, targetId);
+  };
   const favoriteHubs = favoriteHubIds.map((id) => COMMUNITY_HUBS.find((hub) => hub.id === id)).filter(Boolean);
   return (
     <section aria-labelledby="hub-finder-title" className="border-y border-teal-100 bg-[oklch(0.98_0.015_192)] py-14 md:py-18">
@@ -1030,7 +1049,7 @@ function HomepageHubFinder() {
           <p className="mt-3 text-base leading-relaxed text-slate-600">Choose the area that fits best. Every Ability Village hub is listed below in the same order as the Community menu; select any card to open that hub directly.</p>
         </div>
 
-        {(recentHubs.length > 0 || favoriteHubs.length > 0) && <div className="mx-auto mt-7 max-w-5xl rounded-2xl border border-teal-100 bg-white/85 p-4 shadow-sm"><div className="space-y-3">{favoriteHubs.length > 0 && <div className="flex flex-wrap items-center gap-2"><p className="mr-1 text-sm font-bold text-slate-900">Favorite hubs</p><span className="mr-2 text-xs text-slate-500">Saved only on this device</span>{favoriteHubs.map((hub) => hub && <Link key={hub.id} href={hub.href} onClick={() => rememberHub(hub.id)} className="rounded-full border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-900 transition-colors hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">{hub.label}</Link>)}<button type="button" onClick={clearFavoriteHubs} className="ml-auto rounded-lg px-2 py-1.5 text-xs font-bold text-slate-500 underline decoration-slate-300 underline-offset-2 transition-colors hover:text-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">Clear favorites</button></div>}{recentHubs.length > 0 && <div className="flex flex-wrap items-center gap-2"><p className="mr-1 text-sm font-bold text-slate-900">Recently visited</p><span className="mr-2 text-xs text-slate-500">Saved only on this device</span>{recentHubs.map((hub) => hub && <Link key={hub.id} href={hub.href} onClick={() => rememberHub(hub.id)} className="rounded-full border border-teal-200 bg-teal-50 px-3 py-1.5 text-xs font-bold text-teal-800 transition-colors hover:bg-teal-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">{hub.label}</Link>)}<button type="button" onClick={clearRecentHubs} className="ml-auto rounded-lg px-2 py-1.5 text-xs font-bold text-slate-500 underline decoration-slate-300 underline-offset-2 transition-colors hover:text-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">Clear recent hubs</button></div>}</div></div>}
+        {(recentHubs.length > 0 || favoriteHubs.length > 0) && <div className="mx-auto mt-7 max-w-5xl rounded-2xl border border-teal-100 bg-white/85 p-4 shadow-sm"><div className="space-y-3">{favoriteHubs.length > 0 && <div className="flex flex-wrap items-center gap-2"><div className="mr-1"><p className="text-sm font-bold text-slate-900">Favorite hubs</p><span className="text-xs text-slate-500">Saved only on this device · drag to reorder</span></div>{favoriteHubs.map((hub, index) => hub && <div key={hub.id} draggable onDragStart={(event) => { event.dataTransfer.effectAllowed = "move"; setDraggedFavoriteId(hub.id); }} onDragEnd={() => setDraggedFavoriteId(null)} onDragOver={(event) => event.preventDefault()} onDrop={() => { if (draggedFavoriteId) moveFavoriteHub(draggedFavoriteId, hub.id); setDraggedFavoriteId(null); }} className={`inline-flex items-center rounded-full border border-amber-200 bg-amber-50 text-xs font-bold text-amber-900 transition-opacity ${draggedFavoriteId === hub.id ? "opacity-50" : ""}`}><GripVertical className="ml-1 h-3.5 w-3.5 text-amber-600" aria-hidden="true" /><Link href={hub.href} onClick={() => rememberHub(hub.id)} className="px-2 py-1.5 hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">{hub.label}</Link><button type="button" aria-label={`Move ${hub.label} earlier`} disabled={index === 0} onClick={() => moveFavoriteByOffset(hub.id, -1)} className="p-1 text-amber-700 disabled:text-amber-200"><ChevronUp className="h-3.5 w-3.5" /></button><button type="button" aria-label={`Move ${hub.label} later`} disabled={index === favoriteHubs.length - 1} onClick={() => moveFavoriteByOffset(hub.id, 1)} className="mr-1 p-1 text-amber-700 disabled:text-amber-200"><ChevronDown className="h-3.5 w-3.5" /></button></div>)}<button type="button" onClick={clearFavoriteHubs} className="ml-auto rounded-lg px-2 py-1.5 text-xs font-bold text-slate-500 underline decoration-slate-300 underline-offset-2 transition-colors hover:text-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">Clear favorites</button></div>}{recentHubs.length > 0 && <div className="flex flex-wrap items-center gap-2"><p className="mr-1 text-sm font-bold text-slate-900">Recently visited</p><span className="mr-2 text-xs text-slate-500">Saved only on this device</span>{recentHubs.map((hub) => hub && <Link key={hub.id} href={hub.href} onClick={() => rememberHub(hub.id)} className="rounded-full border border-teal-200 bg-teal-50 px-3 py-1.5 text-xs font-bold text-teal-800 transition-colors hover:bg-teal-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">{hub.label}</Link>)}<button type="button" onClick={clearRecentHubs} className="ml-auto rounded-lg px-2 py-1.5 text-xs font-bold text-slate-500 underline decoration-slate-300 underline-offset-2 transition-colors hover:text-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">Clear recent hubs</button></div>}</div></div>}
 
         <div className="mt-8 grid gap-2 sm:grid-cols-3 lg:grid-cols-5" role="list" aria-label="Ability Village support hubs">
           {COMMUNITY_HUBS.map((hub) => {
