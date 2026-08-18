@@ -1956,3 +1956,10 @@
 - [x] Extract the attached global hub framework and per-hub requirements into an auditable checklist
 - [x] Compare all fifteen hubs against the attached checklist without overstating completion
 - [x] Deliver a completed, partial, and missing-work status report with a preservation-first sequence for approval
+
+## Current request: Shared Secondary Navigation and Priority-Hub Geographic Discovery
+- [x] Inspect and repair the AI chat and accessibility widget overlap
+- [x] Implement the approved shared secondary hub navigation pattern
+- [x] Add geographic and directory pathways for Funding, Education, Housing, Veterans, and Dentistry
+- [x] Select and scope the next hub-specific tool without starting it prematurely
+- [x] Verify desktop/mobile layout, navigation, geographic discovery, and privacy boundaries

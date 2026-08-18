@@ -6,6 +6,8 @@ import SEO from "@/components/SEO";
 import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
 import HubProductCollection from "@/components/HubProductCollection";
 import HubHeroTableOfContents from "@/components/HubHeroTableOfContents";
+import HubSecondaryNavigation from "@/components/HubSecondaryNavigation";
+import HubLocalDiscovery from "@/components/HubLocalDiscovery";
 
 const HUB_COLOR = "oklch(0.48 0.15 145)";
 const HUB_BG = "oklch(0.97 0.02 145)";
@@ -191,6 +193,8 @@ export default function HousingHub() {
             </div>
           </div>
         </section>
+        <HubSecondaryNavigation title="On this hub" />
+        <HubLocalDiscovery hubName="housing and independent living" directoryQuery="disability housing supported living fair housing" description="Use location filters to find published local disability-service organizations, then compare the existing housing, funding, and rights pathways in this hub." />
 
         <section id="start-here" className="container py-8">
           <div className="rounded-2xl border border-green-100 p-6 md:p-8" style={{ backgroundColor: HUB_BG }}>

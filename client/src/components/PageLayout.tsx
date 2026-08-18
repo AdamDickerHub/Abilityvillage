@@ -6,6 +6,7 @@ import { Link } from "wouter";
 import { ChevronRight, ShieldAlert } from "lucide-react";
 import { ReactNode } from "react";
 import HubHeroTableOfContents, { type HubHeroContentsItem } from "./HubHeroTableOfContents";
+import HubSecondaryNavigation from "./HubSecondaryNavigation";
 
 interface PageLayoutProps {
   title: string;
@@ -21,6 +22,8 @@ interface PageLayoutProps {
   accentColor?: string;
   /** Optional in-page navigation shown directly in the hero for hub landing pages. */
   hubTableOfContents?: HubHeroContentsItem[] | "auto";
+  /** Sticky compact navigation beneath top-level community hub heroes. */
+  hubSecondaryNavigation?: boolean;
   children: ReactNode;
 }
 
@@ -34,6 +37,7 @@ export default function PageLayout({
   badge,
   accentColor,
   hubTableOfContents,
+  hubSecondaryNavigation,
   children,
 }: PageLayoutProps) {
   // Build the full breadcrumb trail: Home > [section parent?] > [custom crumbs] > current page
@@ -56,6 +60,9 @@ export default function PageLayout({
     section === "community" && breadcrumb?.length === 1
       ? "auto"
       : undefined
+  );
+  const effectiveSecondaryNavigation = hubSecondaryNavigation ?? (
+    section === "community" && breadcrumb?.length === 1
   );
 
   return (
@@ -110,6 +117,7 @@ export default function PageLayout({
             {effectiveHubContents && <HubHeroTableOfContents items={effectiveHubContents} hubKey={section === "community" && breadcrumb?.length === 1 ? breadcrumb[0]?.href : undefined} />}
           </div>
         </section>
+        {effectiveSecondaryNavigation && <HubSecondaryNavigation title="On this hub" />}
         <div data-hub-content>{children}</div>
       </main>
       <Footer />

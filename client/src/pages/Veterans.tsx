@@ -1,5 +1,6 @@
 /* Ability Village Veterans Page — Enhanced */
 import PageLayout from "@/components/PageLayout";
+import HubLocalDiscovery from "@/components/HubLocalDiscovery";
 import { Link } from "wouter";
 import AccordionList from "@/components/AccordionList";
 import PrintShareBar from "@/components/PrintShareBar";
@@ -95,6 +96,7 @@ export default function VeteransPage() {
     >
         <div className="py-16">
           <div className="container space-y-20">
+            <HubLocalDiscovery hubName="veteran disability support" directoryCategory="Veterans Support" directoryQuery="veteran disability VA claims PTSD support" description="Find published Veterans-support organizations and disability-service listings near you, then use the VA, benefits, crisis, and caregiver guides in this hub." />
             <GuidedStartCta audience="veterans" message="Choose a practical next step for benefits, family caregiving, work and housing, advocacy, or urgent support without losing access to the Veterans-specific guides below." />
 
 	            <HubProductCollection title="Books and practical resources" description="Explore general resources for transition planning, daily routines, and home or travel access alongside the benefits and crisis pathways on this hub." queries={[{ label: "Transition and support books", query: "veteran transition disability support books", note: "General reading for service members, veterans, and families navigating transition." }, { label: "Adaptive daily living aids", query: "adaptive daily living aids veterans disability", note: "General-purpose tools to explore for home routines and access." }, { label: "Ergonomic comfort items", query: "ergonomic comfort mobility accessories", note: "Practical comfort items; not a replacement for clinical care or VA guidance." }]} />

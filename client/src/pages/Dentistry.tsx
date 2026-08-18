@@ -3,6 +3,7 @@
  * condition-specific guides, insurance/funding, and sub-page navigation.
  */
 import PageLayout from "@/components/PageLayout";
+import HubLocalDiscovery from "@/components/HubLocalDiscovery";
 import { Link } from "wouter";
 import {
   ArrowRight, CheckCircle, Phone, Smile, Shield, Heart, BookOpen,
@@ -182,6 +183,7 @@ export default function DentistryPage() {
       >
 	        <div className="py-16">
 	          <div className="container space-y-20">
+	            <HubLocalDiscovery hubName="inclusive dental care" directoryCategory="Inclusive Dentistry" directoryQuery="sensory friendly special needs dentist" description="Find published inclusive-dentistry and disability-service listings by country and optional state, province, or city, then use this hub’s preparation and funding resources." />
 	            <HubProductCollection title="Books and practical resources" description="Explore general sensory-friendly oral-care, visual-preparation, and daily dental-support resources alongside the free checklists and provider guides in this hub." queries={[{ label: "Sensory-friendly oral care", query: "sensory friendly dental care tools disability", note: "General oral-care resources to explore based on individual sensory needs." }, { label: "Dental visit preparation", query: "dental visit visual schedule children special needs", note: "General communication and preparation aids for discussing a dental visit." }, { label: "Daily oral-care support", query: "adaptive toothbrush oral care disability", note: "General daily-living oral-care resources to compare with a dental professional." }]} />
 	            <AppointmentPreparationCta audience="dental visit" accent="teal" />
 

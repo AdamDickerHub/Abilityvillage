@@ -10,6 +10,8 @@ import HubProductCollection from "@/components/HubProductCollection";
 import { ConditionToHubCards } from "@/components/ConditionToHubCards";
 import { AppointmentPreparationCta } from "@/components/AppointmentPreparationCta";
 import HubHeroTableOfContents from "@/components/HubHeroTableOfContents";
+import HubSecondaryNavigation from "@/components/HubSecondaryNavigation";
+import HubLocalDiscovery from "@/components/HubLocalDiscovery";
 
 
 const HUB_COLOR = "oklch(0.48 0.18 260)";
@@ -120,6 +122,8 @@ export default function EducationHub() {
             </div>
           </div>
         </section>
+        <HubSecondaryNavigation title="On this hub" />
+        <HubLocalDiscovery hubName="education and school support" directoryCategory="Special Education" directoryQuery="special education IEP 504 advocates" description="Start with local special-education, early-intervention, and school-support listings, then use the guides and planning tools in this hub to prepare questions." />
 
         <section id="start-here" className="container py-8">
           <div className="rounded-2xl border border-blue-100 bg-blue-50 p-6 md:p-8">

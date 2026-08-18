@@ -12,6 +12,8 @@ const PRIORITY_HUBS = [
   { key: "/education", name: "Education", sections: [{ href: "#start-here", label: "Choose an education pathway" }] },
   { key: "/housing", name: "Housing", sections: [{ href: "#start-here", label: "Choose a housing starting point" }, { href: "#housing-options", label: "Housing options" }, { href: "#housing-funding", label: "Funding and benefits" }, { href: "#housing-rights", label: "Housing rights" }, { href: "#waitlist-planning", label: "Waitlist planning" }] },
   { key: "/technology", name: "Assistive Technology", sections: [{ href: "#start-here", label: "Start with a functional goal" }] },
+  { key: "/veterans", name: "Veterans", sections: [{ href: "#hub-explore-every-veterans-topic", label: "Explore Veterans topics" }, { href: "#hub-local-help", label: "Local help and directory" }] },
+  { key: "/dentistry", name: "Inclusive Dentistry", sections: [{ href: "#hub-everything-you-need-in-one-place", label: "Explore dentistry resources" }, { href: "#hub-find-an-inclusive-dentist", label: "Find inclusive dental care" }] },
 ] as const;
 
 export default function EditorHubPathways() {
