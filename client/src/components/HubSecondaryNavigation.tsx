@@ -36,7 +36,7 @@ export default function HubSecondaryNavigation({ title = "On this hub" }: { titl
   if (!items.length) return null;
 
   return (
-    <nav aria-label={`Navigate ${title.toLowerCase()}`} className="sticky top-[88px] z-30 border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur lg:hidden">
+    <nav aria-label={`Navigate ${title.toLowerCase()}`} className="sticky top-[88px] z-30 border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur">
       <div className="container flex items-center gap-3 py-3">
         <span className="hidden shrink-0 items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.14em] text-slate-600 md:flex">
           <Link2 className="h-3.5 w-3.5 text-teal-700" /> {title}

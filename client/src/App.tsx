@@ -28,10 +28,6 @@ import CommunityCrisisGuides from "./pages/CommunityCrisisGuides";
 import CrisisPage from "./pages/Crisis";
 import ContactPage from "./pages/Contact";
 import AboutPage from "./pages/About";
-import PrivacyPolicyPage from "./pages/PrivacyPolicy";
-import TermsOfUsePage from "./pages/TermsOfUse";
-import AccessibilityStatementPage from "./pages/AccessibilityStatement";
-import EditorialStandardsPage from "./pages/EditorialStandards";
 import ListYourPracticePage from "./pages/ListYourPractice";
 import BlogPage from "./pages/Blog";
 import BlogPostPage from "./pages/BlogPost";
@@ -162,7 +158,6 @@ import SelfAdvocatesInternational from "./pages/self-advocates/SelfAdvocatesInte
 import MyLifePlanOrganizer from "./pages/MyLifePlanOrganizer";
 import CaregiverRespitePlanner from "./pages/CaregiverRespitePlanner";
 import FosterCareTransitionPlanner from "./pages/FosterCareTransitionPlanner";
-import IndependentLivingPlanner from "./pages/IndependentLivingPlanner";
 // Advocates & Legal Hub sub-pages
 import AdvocatesIEP from "./pages/advocates/AdvocatesIEP";
 import AdvocatesADA from "./pages/advocates/AdvocatesADA";
@@ -259,6 +254,27 @@ function ScrollToTop() {
   return null;
 }
 
+function CanonicalRoute() {
+  const [location] = useLocation();
+
+  useEffect(() => {
+    const path = (location.split("?")[0] || "/").replace(/\/$/, "") || "/";
+    const canonicalUrl = `https://abilityvillage.com${path}`;
+    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.setAttribute("rel", "canonical");
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute("href", canonicalUrl);
+
+    const ogUrl = document.querySelector('meta[property="og:url"]') as HTMLMetaElement | null;
+    if (ogUrl) ogUrl.setAttribute("content", canonicalUrl);
+  }, [location]);
+
+  return null;
+}
+
 function RedirectTo({ to }: { to: string }) {
   const [, navigate] = useLocation();
   useEffect(() => {
@@ -295,10 +311,6 @@ function Router() {
       <Route path="/crisis/report-abuse-neglect" component={ReportAbuseNeglect} />
       <Route path="/contact" component={ContactPage} />
       <Route path="/about" component={AboutPage} />
-      <Route path="/privacy" component={PrivacyPolicyPage} />
-      <Route path="/terms" component={TermsOfUsePage} />
-      <Route path="/accessibility" component={AccessibilityStatementPage} />
-      <Route path="/editorial-standards" component={EditorialStandardsPage} />
       <Route path="/list-your-practice" component={ListYourPracticePage} />
       <Route path="/blog" component={BlogPage} />
       <Route path="/blog/:slug" component={BlogPostPage} />
@@ -486,7 +498,6 @@ function Router() {
       <Route path="/tools/my-life-plan" component={MyLifePlanOrganizer} />
       <Route path="/tools/caregiver-respite-planner" component={CaregiverRespitePlanner} />
       <Route path="/tools/foster-care-transition-plan" component={FosterCareTransitionPlanner} />
-      <Route path="/tools/independent-living-plan" component={IndependentLivingPlanner} />
       <Route path="/funding/federal" component={FundingFederal} />
       <Route path="/funding/states" component={FundingStates} />
       <Route path="/funding/waivers" component={FundingWaivers} />
@@ -582,6 +593,7 @@ function App() {
               <Toaster />
               <Router />
               <ScrollToTop />
+              <CanonicalRoute />
               <NativeFormFieldFeedback />
               <GeoDetectionToast />
               <FloatingAskAI />

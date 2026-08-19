@@ -1977,35 +1977,8 @@
 - [x] Extend country-first local directory discovery to Advocates & Legal, Volunteers, and Medical Tourism
 - [x] Add focused regression coverage and verify desktop and phone layouts for both tools and all requested hubs
 
-## Current request: Independent Living, Health Discovery, and Featured Resources
-- [x] Review the Self-Advocates tool patterns, health-hub layouts, and existing editor hub-pathway architecture
-- [x] Build a private, printable Self-Advocates employment-and-housing planning worksheet for independent-living preparation
-- [x] Extend country-first local directory discovery to the Men's Health and Women's Health hubs
-- [x] Add editor-controlled featured-resource cards for all canonical hubs with safe default content and hub-level presentation
-- [x] Add focused regression coverage and verify desktop and phone layouts for the worksheet, health hubs, and editor workflow
-
-## Current request: Hub Resources Layout and Cover Images
-- [x] Inspect shared and custom hub resource rendering to identify any collections placed before the hero
-- [x] Ensure all hub book and product collections appear only within dedicated post-hero Resources sections
-- [x] Add visible cover images to newly created book and other resource cards using a reusable component pattern
-- [x] Add focused regression coverage and verify desktop and phone resource ordering across representative hubs
-
-## Current request: Unified Hub-Side Navigation
-- [x] Inspect existing shared and custom hub navigation components and identify the canonical section sources
-- [x] Build a responsive shared hub-side navigation that keeps each hub’s links and section labels appropriate
-- [x] Apply the shared side-navigation pattern to all standard and custom community hub layouts without hiding existing content
-- [x] Add focused regression coverage and verify desktop and phone navigation behavior across representative hubs
-
-## Current request: Hub Personalization, Resources, and Editor Controls
-- [x] Review existing editor configuration, resource shelf, user dashboard, account-data, and navigation interaction patterns
-- [x] Add editor controls for hub resource selections and pinned hub-side navigation links
-- [x] Add product-type filtering and signed-in saved-resource lists within hub Resources shelves
-- [x] Add a signed-in dashboard shortcut to continue with the visitor's most recently visited hub
-- [x] Add motion-safe smooth scrolling for desktop hub-side navigation links
-- [x] Add focused regression coverage and verify editor, signed-in, desktop, and phone behavior
-
-## Current request: AdSense Site Readiness
-- [x] Inspect the AdSense Sites review detail and current integration configuration for the precise issue code or policy label
-- [x] Audit thin, duplicative, weakly differentiated, and low-trust public pages associated with the Low value content finding
-- [x] Strengthen original editorial content, author/reviewer accountability, and public trust signals without fabricating user-generated content or ad performance signals
-- [x] Improve crawlability and quality controls, validate live-facing pages, and document the required manual AdSense resubmission action
+## Current request: Canonicalization Repair
+- [x] Inspect shared canonical metadata generation and reproduce the homepage-canonical issue across reported route families
+- [x] Correct unintended canonical fallbacks for Advocates, Caregivers, Benefits, and affected condition detail pages
+- [x] Validate canonical URLs, page titles, and internal links for all reported priority routes
+- [x] Publish canonical fixes and provide the ordered Search Console indexing follow-up list

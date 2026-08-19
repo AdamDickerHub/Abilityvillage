@@ -17,11 +17,17 @@ const DEFAULT_DESC = "Find verified professionals, organizations, and resources 
 const DEFAULT_IMAGE = "https://abilityvillage.com/manus-storage/hero-main_4305d6b6.jpg";
 const SITE_URL = "https://abilityvillage.com";
 
+function absoluteSiteUrl(url?: string) {
+  if (!url) return SITE_URL;
+  if (url.startsWith("http://") || url.startsWith("https://")) return url;
+  return new URL(url, SITE_URL).toString();
+}
+
 export default function SEO({ title, description, image, url, type = "website", keywords, breadcrumbs, jsonLd, noindex = false }: SEOProps) {
   const fullTitle = title ? `${title} | Ability Village` : DEFAULT_TITLE;
   const fullDesc = description ?? DEFAULT_DESC;
   const fullImage = image ?? DEFAULT_IMAGE;
-  const fullUrl = url ? `${SITE_URL}${url}` : SITE_URL;
+  const fullUrl = absoluteSiteUrl(url);
 
   useEffect(() => { // eslint-disable-line react-hooks/exhaustive-deps
     // Title

@@ -56,6 +56,14 @@ function ConditionSEO({ condition, hub }: { condition: Condition; hub: HubData }
     setMeta("twitter:title", title);
     setMeta("twitter:description", desc);
 
+    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.setAttribute("rel", "canonical");
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute("href", url);
+
     // JSON-LD structured data
     const jsonLd = {
       "@context": "https://schema.org",

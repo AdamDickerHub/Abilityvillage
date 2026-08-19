@@ -223,37 +223,6 @@ export const savedListings = mysqlTable("saved_listings", {
 export type SavedListing = typeof savedListings.$inferSelect;
 export type InsertSavedListing = typeof savedListings.$inferInsert;
 
-/** Authenticated visitor saves for the curated resources displayed inside community hubs. */
-export const savedHubResources = mysqlTable("saved_hub_resources", {
-  id: int("id").autoincrement().primaryKey(),
-  userId: int("userId").notNull(),
-  hubKey: varchar("hubKey", { length: 96 }).notNull(),
-  resourceIndex: int("resourceIndex").notNull(),
-  resourceTitle: varchar("resourceTitle", { length: 256 }).notNull(),
-  resourceKind: mysqlEnum("resourceKind", ["book", "item"]).notNull(),
-  resourceUrl: varchar("resourceUrl", { length: 768 }).notNull(),
-  createdAt: timestamp("createdAt").defaultNow().notNull(),
-}, (table) => ({
-  userHubResourceUnique: uniqueIndex("saved_hub_resources_user_hub_resource_unique").on(table.userId, table.hubKey, table.resourceIndex),
-  userCreatedAtIdx: index("saved_hub_resources_user_created_at_idx").on(table.userId, table.createdAt),
-}));
-
-export type SavedHubResource = typeof savedHubResources.$inferSelect;
-export type InsertSavedHubResource = typeof savedHubResources.$inferInsert;
-
-/** One current continuation point per authenticated visitor. */
-export const userHubActivity = mysqlTable("user_hub_activity", {
-  id: int("id").autoincrement().primaryKey(),
-  userId: int("userId").notNull(),
-  hubKey: varchar("hubKey", { length: 96 }).notNull(),
-  visitedAt: timestamp("visitedAt").defaultNow().onUpdateNow().notNull(),
-}, (table) => ({
-  userUnique: uniqueIndex("user_hub_activity_user_unique").on(table.userId),
-  visitedAtIdx: index("user_hub_activity_visited_at_idx").on(table.visitedAt),
-}));
-
-export type UserHubActivity = typeof userHubActivity.$inferSelect;
-
 /**
  * Claim requests — professionals claiming an existing directory listing to manage it.
  */

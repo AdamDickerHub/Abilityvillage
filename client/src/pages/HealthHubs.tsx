@@ -4,7 +4,6 @@ import PageLayout from "@/components/PageLayout";
 import PrintShareBar from "@/components/PrintShareBar";
 import HubProductCollection from "@/components/HubProductCollection";
 import { AppointmentPreparationCta } from "@/components/AppointmentPreparationCta";
-import HubLocalDiscovery from "@/components/HubLocalDiscovery";
 import { AlertTriangle, ArrowRight, CheckCircle2, HeartPulse, MapPin, ShieldCheck, Stethoscope, Users } from "lucide-react";
 
 type HealthHubKey = "mens-health" | "womens-health";
@@ -88,16 +87,14 @@ function HealthHub({ hubKey }: { hubKey: HealthHubKey }) {
   return (
     <>
       <SEO title={`${hub.title} — Ability Village`} description={hub.description} url={`https://abilityvillage.com${href}`} breadcrumbs={[{ name: "Community", url: "/community" }, { name: hub.title, url: href }]} />
-	      <PageLayout title={hub.title} subtitle={hub.description} badge={hub.eyebrow} section="community" heroColor={hub.accent} accentColor={hub.accent} hubTableOfContents="auto" breadcrumb={[{ label: hub.title, href }]}> 
-	        <article className="container max-w-6xl py-10 md:py-14">
-	          <div className="mb-8 flex flex-col justify-between gap-5 rounded-2xl border border-slate-100 bg-white p-6 shadow-sm md:flex-row md:items-center">
+      <PageLayout title={hub.title} subtitle={hub.description} badge={hub.eyebrow} section="community" heroColor={hub.accent} accentColor={hub.accent} hubTableOfContents="auto" breadcrumb={[{ label: hub.title, href }]}> 
+        <article className="container max-w-6xl py-10 md:py-14">
+          <div className="mb-8 flex flex-col justify-between gap-5 rounded-2xl border border-slate-100 bg-white p-6 shadow-sm md:flex-row md:items-center">
             <div className="flex max-w-3xl gap-3 text-sm leading-relaxed text-slate-700"><ShieldCheck className="mt-0.5 h-5 w-5 shrink-0" style={{ color: hub.accent }} /><p>{hub.scope}</p></div>
             <div className="print:hidden"><PrintShareBar title={hub.title} pageName="Community Health" shareUrl={`https://abilityvillage.com${href}`} accentColor={hub.accent} /></div>
-	          </div>
+          </div>
 
-              <HubLocalDiscovery hubName={hub.title} directoryQuery={hubKey === "mens-health" ? "mens health disability accessible care" : "womens health disability accessible care"} description={hubKey === "mens-health" ? "Find accessible care, mental-health support, peer support, and disability services near you." : "Find accessible care, safety support, mental-health support, and disability services near you."} />
-
-	          <section className="mb-10 grid gap-5 md:grid-cols-3">
+          <section className="mb-10 grid gap-5 md:grid-cols-3">
             {hub.focus.map((area, index) => (
               <div key={area.title} className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
                 <div className="mb-4 flex items-center gap-3"><span className="flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold text-white" style={{ backgroundColor: hub.accent }}>{index + 1}</span><h2 className="text-xl font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>{area.title}</h2></div>
