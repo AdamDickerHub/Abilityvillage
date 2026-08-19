@@ -2029,16 +2029,16 @@
 - [x] Add regression coverage and verify the published Outrank articles on desktop and mobile
 
 ## Current request: Blog Navigation, Trust Signals, and Discovery
-- [ ] Review Blog heading extraction, author metadata, and feed-query patterns
-- [ ] Add a sticky, accessible table of contents panel for long Blog articles with preserved headings
-- [ ] Add transparent Outrank editorial review badges and author-profile presentation without fabricating credentials
-- [ ] Add category filtering and reader-facing sorting controls to the unified Blog feed
-- [ ] Add regression coverage and verify desktop and mobile Blog experiences
+- [x] Review Blog heading extraction, author metadata, and feed-query patterns
+- [x] Add a sticky, accessible table of contents panel for long Blog articles with preserved headings
+- [x] Add transparent Outrank editorial review badges and author-profile presentation without fabricating credentials
+- [x] Add category filtering and reader-facing sorting controls to the unified Blog feed
+- [x] Add regression coverage and verify desktop and mobile Blog experiences
 
 ## Current request: Source-Faithful Outrank Article Layout
-- [ ] Compare the Outrank speech therapy source structure with the live AbilityVillage article
-- [ ] Replace generic article rendering with a source-aware layout that preserves Outrank hierarchy and content blocks
-- [ ] Verify the corrected live article on desktop and mobile before publication
+- [x] Compare the Outrank speech therapy source structure with the live AbilityVillage article
+- [x] Replace generic article rendering with a source-aware layout that preserves Outrank hierarchy and content blocks
+- [x] Verify the corrected live article on desktop and mobile before publication
 
 ## Current request: Secure Outrank API Synchronization
 - [ ] Rotate the API key displayed in the screenshot and collect only the replacement through secure project secret management

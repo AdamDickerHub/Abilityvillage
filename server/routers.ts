@@ -387,8 +387,9 @@ export const appRouter = router({
         category: z.string().optional(),
         page: z.number().min(1).default(1),
         pageSize: z.number().min(1).max(50).default(12),
+        sort: z.enum(["newest", "oldest", "title"]).default("newest"),
       }))
-      .query(async ({ input }) => getPublishedBlogPosts(input.category, input.page, input.pageSize)),
+      .query(async ({ input }) => getPublishedBlogPosts(input.category, input.page, input.pageSize, input.sort)),
 
     getPost: publicProcedure
       .input(z.object({ slug: z.string() }))

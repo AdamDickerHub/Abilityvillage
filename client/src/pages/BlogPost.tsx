@@ -25,6 +25,8 @@ import {
   ExternalLink,
   Building2,
   FileText,
+  ShieldCheck,
+  UserRound,
 } from "lucide-react";
 import { listings, type Listing } from "@/data/listings";
 import SEO from "@/components/SEO";
@@ -250,6 +252,11 @@ export default function BlogPost() {
                   style={{ backgroundColor: CATEGORY_COLORS[post.category] ?? "oklch(0.48 0.12 192)" }}>
                   {post.category.replace("_", " ")}
                 </span>
+                {isOutrankPost && (
+                  <span className="ml-2 inline-flex items-center gap-1 rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-900">
+                    <ShieldCheck className="h-3.5 w-3.5" /> Outrank source article
+                  </span>
+                )}
 
                 {/* Title */}
                 <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6 leading-tight"
@@ -310,6 +317,20 @@ export default function BlogPost() {
 
             {/* -- ARTICLE BODY -- */}
             <article className="max-w-6xl mx-auto px-4 py-12">
+              {richArticle && richArticle.headings.length >= 3 && (
+                <details className="mb-7 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm xl:hidden">
+                  <summary className="cursor-pointer text-sm font-bold text-slate-900">In this article</summary>
+                  <ol className="mt-3 space-y-1 border-l border-teal-100">
+                    {richArticle.headings.map(heading => (
+                      <li key={heading.id}>
+                        <a href={`#${heading.id}`} className={`block rounded-r-lg px-3 py-2 text-sm leading-snug text-slate-600 hover:bg-teal-50 hover:text-teal-900 ${heading.level === 3 ? "ml-3 text-xs" : "font-medium"}`}>
+                          {heading.text}
+                        </a>
+                      </li>
+                    ))}
+                  </ol>
+                </details>
+              )}
               <div className="grid items-start gap-10 xl:grid-cols-[15rem_minmax(0,1fr)]">
                 {richArticle && richArticle.headings.length >= 3 && (
                   <aside className="order-2 hidden xl:order-1 xl:block xl:sticky xl:top-28">
@@ -356,6 +377,26 @@ export default function BlogPost() {
                 style={{ fontFamily: "'DM Sans', sans-serif" }}
                 dangerouslySetInnerHTML={{ __html: richArticle?.html ?? "" }}
               />
+
+              {isOutrankPost && (
+                <aside aria-label="Article source and editorial context" className="mt-10 rounded-3xl border border-teal-200 bg-teal-50/70 p-6">
+                  <div className="flex gap-4">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-teal-700 text-white">
+                      <UserRound className="h-6 w-6" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-bold uppercase tracking-[0.16em] text-teal-800">Author and review context</p>
+                      <h2 className="mt-1 text-xl font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>Outrank content workflow</h2>
+                      <p className="mt-2 text-sm leading-relaxed text-slate-700">This article originated through the Outrank content workflow and was published on Ability Village. Ability Village provides the reader experience, accessibility formatting, related-resource links, and a way to report a correction.</p>
+                      <div className="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
+                        <span className="rounded-full bg-white px-3 py-1 text-teal-900 ring-1 ring-teal-200">Source: Outrank</span>
+                        <span className="rounded-full bg-white px-3 py-1 text-teal-900 ring-1 ring-teal-200">Publication status: live</span>
+                        <Link href="/contact" className="rounded-full bg-white px-3 py-1 text-teal-900 ring-1 ring-teal-200 hover:bg-teal-100">Report a correction</Link>
+                      </div>
+                    </div>
+                  </div>
+                </aside>
+              )}
 
               {post.slug === "what-aac-evidence-says-about-communication-and-access" && (
                 <aside className="mt-10 rounded-3xl border border-teal-200 bg-teal-50 p-6 shadow-sm print:hidden">

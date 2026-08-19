@@ -1,4 +1,4 @@
-import { eq, desc, and, count } from "drizzle-orm";
+import { eq, desc, asc, and, count } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import {
   InsertUser, users,
@@ -159,7 +159,12 @@ export async function deleteBlogPost(id: number) {
   await db.delete(blogPosts).where(eq(blogPosts.id, id));
 }
 
-export async function getPublishedBlogPosts(category?: string, page = 1, pageSize = 12) {
+export async function getPublishedBlogPosts(
+  category?: string,
+  page = 1,
+  pageSize = 12,
+  sort: "newest" | "oldest" | "title" = "newest",
+) {
   const db = await getDb();
   if (!db) return { posts: [], total: 0, categoryCounts: {} as Record<string, number> };
   const conditions: any[] = [eq(blogPosts.published, true)];
@@ -167,8 +172,13 @@ export async function getPublishedBlogPosts(category?: string, page = 1, pageSiz
     conditions.push(eq(blogPosts.category, category as any));
   }
   const offset = (page - 1) * pageSize;
+  const orderBy = sort === "oldest"
+    ? asc(blogPosts.publishedAt)
+    : sort === "title"
+      ? asc(blogPosts.title)
+      : desc(blogPosts.publishedAt);
   const [posts, totalResult, categoryRows] = await Promise.all([
-    db.select().from(blogPosts).where(and(...conditions)).orderBy(desc(blogPosts.publishedAt)).limit(pageSize).offset(offset),
+    db.select().from(blogPosts).where(and(...conditions)).orderBy(orderBy).limit(pageSize).offset(offset),
     db.select({ total: count() }).from(blogPosts).where(and(...conditions)),
     db.select({ category: blogPosts.category, total: count() }).from(blogPosts).where(eq(blogPosts.published, true)).groupBy(blogPosts.category),
   ]);

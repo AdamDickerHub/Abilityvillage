@@ -78,9 +78,10 @@ export default function Blog() {
   const [activeCategory, setActiveCategory] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [page, setPage] = useState(1);
+  const [sort, setSort] = useState<"newest" | "oldest" | "title">("newest");
 
   const { data, isLoading, error } = trpc.blog.getPosts.useQuery(
-    { category: activeCategory === "all" ? undefined : activeCategory, page, pageSize: PAGE_SIZE },
+    { category: activeCategory === "all" ? undefined : activeCategory, page, pageSize: PAGE_SIZE, sort },
     { staleTime: 60_000 }
   );
 
@@ -253,7 +254,7 @@ export default function Blog() {
               </div>
 
               {/* Section heading */}
-              <div className="flex items-center justify-between mb-6">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-6">
                 <div>
                   <h2 className="text-xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>
                     {searchQuery ? `Search: "${searchQuery}"` : activeCategoryLabel}
@@ -266,14 +267,29 @@ export default function Blog() {
                     </p>
                   )}
                 </div>
-                {searchQuery && (
-                  <button
-                    onClick={() => { setSearchQuery(""); setPage(1); }}
-                    className="text-xs text-gray-500 hover:text-gray-800 underline"
-                  >
-                    Clear search
-                  </button>
-                )}
+                <div className="flex flex-wrap items-center gap-3">
+                  <label className="flex items-center gap-2 text-xs font-semibold text-gray-600" htmlFor="blog-sort">
+                    Sort by
+                    <select
+                      id="blog-sort"
+                      value={sort}
+                      onChange={event => { setSort(event.target.value as "newest" | "oldest" | "title"); setPage(1); }}
+                      className="rounded-lg border border-gray-200 bg-white px-2.5 py-2 text-xs font-medium text-gray-700 focus:outline-none focus:ring-2 focus:ring-teal-600"
+                    >
+                      <option value="newest">Newest first</option>
+                      <option value="oldest">Oldest first</option>
+                      <option value="title">Title A–Z</option>
+                    </select>
+                  </label>
+                  {searchQuery && (
+                    <button
+                      onClick={() => { setSearchQuery(""); setPage(1); }}
+                      className="text-xs text-gray-500 hover:text-gray-800 underline"
+                    >
+                      Clear search
+                    </button>
+                  )}
+                </div>
               </div>
 
               {/* Loading */}
