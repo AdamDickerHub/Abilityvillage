@@ -1982,3 +1982,9 @@
 - [x] Correct unintended canonical fallbacks for Advocates, Caregivers, Benefits, and affected condition detail pages
 - [x] Validate canonical URLs, page titles, and internal links for all reported priority routes
 - [x] Publish canonical fixes and provide the ordered Search Console indexing follow-up list
+
+## Current request: Blog Images and Outrank 504 Plan Article
+- [x] Audit all published blog cards for placeholders, missing covers, and broken image sources
+- [x] Locate the Outrank 504 Plan Requirements: A Practical Guide for Families article and verify its draft or publication status
+- [x] Replace placeholder blog images with suitable real, optimized visual assets and persist the correct cover URLs
+- [x] Add regression coverage and verify desktop and phone Blog presentation and the 504 Plan article route

@@ -52,6 +52,23 @@ const CATEGORY_COLORS: Record<string, string> = {
   foster_care: "oklch(0.65 0.15 10)",
 };
 
+const CATEGORY_COVER_IMAGES: Record<string, string> = {
+  research: "/manus-storage/blog-research-literacy-cover_b3e25c86.jpg",
+  education: "/manus-storage/blog-iep-meeting-cover_5f43bb08.jpg",
+  technology: "/manus-storage/blog-aac-devices-cover_b7b32340.jpg",
+  community: "/manus-storage/blog-peer-support-cover_7a42b784.jpg",
+  caregiving: "/manus-storage/blog-peer-support-cover_7a42b784.jpg",
+  advocacy: "/manus-storage/blog-iep-meeting-cover_5f43bb08.jpg",
+  legislation: "/manus-storage/blog-iep-meeting-cover_5f43bb08.jpg",
+  health: "/manus-storage/blog-aac-evidence-cover_1a80a0e3.jpg",
+  veterans: "/manus-storage/blog-peer-support-cover_7a42b784.jpg",
+  foster_care: "/manus-storage/blog-peer-support-cover_7a42b784.jpg",
+};
+
+function blogCoverImage(post: { coverImage?: string | null; category: string }) {
+  return post.coverImage || CATEGORY_COVER_IMAGES[post.category] || CATEGORY_COVER_IMAGES.community;
+}
+
 function formatDate(date: Date | string | null | undefined): string {
   if (!date) return "";
   return new Date(date).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
@@ -330,17 +347,11 @@ export default function Blog() {
                       <div className="rounded-2xl overflow-hidden bg-white shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-gray-100">
                         <div className="grid grid-cols-1 md:grid-cols-2">
                           <div className="relative h-56 md:h-auto overflow-hidden bg-gray-100">
-                            {featured.coverImage ? (
-                              <img
-                                src={featured.coverImage}
-                                alt={featured.title}
-                                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                              />
-                            ) : (
-                              <div className="w-full h-full flex items-center justify-center" style={{ background: `linear-gradient(135deg, ${CATEGORY_COLORS[featured.category] ?? "oklch(0.48 0.12 192)"} 0%, oklch(0.22 0.06 240) 100%)` }}>
-                                <BookOpen className="w-16 h-16 text-white/40" />
-                              </div>
-                            )}
+                            <img
+                              src={blogCoverImage(featured)}
+                              alt={featured.title}
+                              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            />
                             <div className="absolute top-3 left-3 flex gap-2">
                               <span className="px-2.5 py-1 rounded-full text-xs font-semibold text-white uppercase tracking-wide"
                                 style={{ backgroundColor: "oklch(0.72 0.15 55)" }}>
@@ -387,17 +398,11 @@ export default function Blog() {
                         <Link key={post.id} href={`/blog/${post.slug}`} className="group block">
                           <article className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1 h-full flex flex-col border border-gray-100">
                             <div className="relative h-44 overflow-hidden bg-gray-100">
-                              {post.coverImage ? (
-                                <img
-                                  src={post.coverImage}
-                                  alt={post.title}
-                                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                />
-                              ) : (
-                                <div className="w-full h-full flex items-center justify-center" style={{ background: `linear-gradient(135deg, ${CATEGORY_COLORS[post.category] ?? "oklch(0.48 0.12 192)"}33 0%, ${CATEGORY_COLORS[post.category] ?? "oklch(0.48 0.12 192)"}11 100%)` }}>
-                                  <BookOpen className="w-10 h-10" style={{ color: CATEGORY_COLORS[post.category] ?? "oklch(0.48 0.12 192)" }} />
-                                </div>
-                              )}
+                              <img
+                                src={blogCoverImage(post)}
+                                alt={post.title}
+                                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                              />
                               <div className="absolute top-3 left-3">
                                 <span className="px-2.5 py-1 rounded-full text-xs font-semibold text-white uppercase tracking-wide"
                                   style={{ backgroundColor: CATEGORY_COLORS[post.category] ?? "oklch(0.48 0.12 192)" }}>
