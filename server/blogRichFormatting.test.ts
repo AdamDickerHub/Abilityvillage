@@ -17,7 +17,7 @@ describe("Outrank rich article rendering", () => {
     const source = readFileSync(resolve(root, "client/src/pages/BlogPost.tsx"), "utf8");
     expect(source).toContain('parsed.body.querySelector("h1")');
     expect(source).toContain("initialHeading.remove()");
-    expect(source).toContain('parsed.body.querySelectorAll("h2, h3, h4")');
+    expect(source).toContain('parsed.body.querySelectorAll("h2, h3")');
     expect(source).toContain("headingSlug");
     expect(source).toContain('parsed.body.querySelectorAll<HTMLImageElement>("img")');
   });
@@ -28,5 +28,14 @@ describe("Outrank rich article rendering", () => {
     expect(source).toContain("prose-img");
     expect(source).toContain("prose-figcaption");
     expect(source).toContain("prose-blockquote");
+  });
+
+  it("moves authored table-of-contents links into source-aware sticky navigation", () => {
+    const source = readFileSync(resolve(root, "client/src/pages/BlogPost.tsx"), "utf8");
+    expect(source).toContain('heading.textContent?.trim().toLowerCase() === "table of contents"');
+    expect(source).toContain("sourceTocList?.matches");
+    expect(source).toContain("sourceAnchor?.tagName === \"A\"");
+    expect(source).toContain("xl:sticky xl:top-28");
+    expect(source).toContain("!isOutrankPost");
   });
 });

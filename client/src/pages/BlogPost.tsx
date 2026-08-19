@@ -3,7 +3,7 @@
  * Design: Grounded Warmth — Playfair Display headlines, DM Sans body
  */
 import { Link, useParams } from "wouter";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import DOMPurify from "dompurify";
 import { marked } from "marked";
 import { trpc } from "@/lib/trpc";
@@ -107,6 +107,11 @@ export default function BlogPost() {
   );
   const relatedPosts = allPosts?.posts ?? [];
   const related = relatedPosts.filter((p: { slug: string }) => p.slug !== slug).slice(0, 3);
+  const richArticle = useMemo(
+    () => (post ? prepareRichArticleContent(post.content, post.title) : null),
+    [post?.content, post?.title],
+  );
+  const isOutrankPost = post?.author?.trim().toLowerCase() === "outrank";
 
   // SEO meta tag injection
   useEffect(() => {
@@ -304,8 +309,30 @@ export default function BlogPost() {
             )}
 
             {/* -- ARTICLE BODY -- */}
-            <article className="max-w-3xl mx-auto px-4 py-12">
-              {post.excerpt && (
+            <article className="max-w-6xl mx-auto px-4 py-12">
+              <div className="grid items-start gap-10 xl:grid-cols-[15rem_minmax(0,1fr)]">
+                {richArticle && richArticle.headings.length >= 3 && (
+                  <aside className="order-2 hidden xl:order-1 xl:block xl:sticky xl:top-28">
+                    <nav aria-label="Article sections" className="max-h-[calc(100vh-9rem)] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+                      <p className="text-xs font-bold uppercase tracking-[0.16em] text-teal-800">In this article</p>
+                      <ol className="mt-3 space-y-1 border-l border-teal-100">
+                        {richArticle.headings.map(heading => (
+                          <li key={heading.id}>
+                            <a
+                              href={`#${heading.id}`}
+                              className={`block rounded-r-lg px-3 py-2 text-sm leading-snug text-slate-600 transition-colors hover:bg-teal-50 hover:text-teal-900 ${heading.level === 3 ? "ml-3 text-xs" : "font-medium"}`}
+                            >
+                              {heading.text}
+                            </a>
+                          </li>
+                        ))}
+                      </ol>
+                    </nav>
+                  </aside>
+                )}
+
+                <div className="order-1 min-w-0 xl:order-2 xl:max-w-3xl">
+              {post.excerpt && !isOutrankPost && (
                 <p className="text-xl text-gray-600 leading-relaxed mb-8 font-medium border-l-4 pl-6"
                   style={{ borderColor: CATEGORY_COLORS[post.category] ?? "oklch(0.48 0.12 192)" }}>
                   {post.excerpt}
@@ -327,7 +354,7 @@ export default function BlogPost() {
                   prose-table:my-8 prose-table:block prose-table:overflow-x-auto prose-table:border-collapse prose-th:bg-teal-50 prose-th:p-3 prose-th:text-left prose-td:p-3 prose-th:border prose-td:border prose-th:border-slate-200 prose-td:border-slate-200
                   prose-blockquote:rounded-r-xl prose-blockquote:border-l-4 prose-blockquote:border-[oklch(0.48_0.12_192)] prose-blockquote:bg-teal-50/70 prose-blockquote:px-6 prose-blockquote:py-4 prose-blockquote:not-italic prose-blockquote:text-gray-700"
                 style={{ fontFamily: "'DM Sans', sans-serif" }}
-                dangerouslySetInnerHTML={{ __html: renderRichArticleContent(post.content, post.title) }}
+                dangerouslySetInnerHTML={{ __html: richArticle?.html ?? "" }}
               />
 
               {post.slug === "what-aac-evidence-says-about-communication-and-access" && (
@@ -397,6 +424,8 @@ export default function BlogPost() {
                   style={{ color: "oklch(0.48 0.12 192)" }}>
                   <ArrowLeft className="w-4 h-4" /> Back to News & Resources
                 </Link>
+              </div>
+                </div>
               </div>
             </article>
 
@@ -587,13 +616,15 @@ function headingSlug(text: string, usedSlugs: Set<string>) {
  * then sanitize the result. This keeps source hierarchy and media intact while
  * blocking executable or unsafe markup from external article exports.
  */
-export function renderRichArticleContent(content: string, articleTitle: string): string {
+export type ArticleHeading = { id: string; text: string; level: 2 | 3 };
+
+export function prepareRichArticleContent(content: string, articleTitle: string): { html: string; headings: ArticleHeading[] } {
   const rendered = marked.parse(content, { async: false, gfm: true, breaks: false }) as string;
   const safeHtml = DOMPurify.sanitize(rendered, {
     ADD_ATTR: ["id", "target", "rel", "loading", "decoding", "width", "height", "colspan", "rowspan"],
   });
 
-  if (typeof window === "undefined") return safeHtml;
+  if (typeof window === "undefined") return { html: safeHtml, headings: [] };
 
   const parsed = new DOMParser().parseFromString(safeHtml, "text/html");
   const initialHeading = parsed.body.querySelector("h1");
@@ -601,10 +632,27 @@ export function renderRichArticleContent(content: string, articleTitle: string):
     initialHeading.remove();
   }
 
+  const sourceTocHeading = Array.from(parsed.body.querySelectorAll("h2, h3")).find(
+    heading => heading.textContent?.trim().toLowerCase() === "table of contents",
+  );
+  if (sourceTocHeading) {
+    const sourceTocList = sourceTocHeading.nextElementSibling;
+    sourceTocHeading.remove();
+    if (sourceTocList?.matches("ul, ol")) sourceTocList.remove();
+  }
+
   const usedSlugs = new Set<string>();
-  parsed.body.querySelectorAll("h2, h3, h4").forEach(heading => {
+  const headings: ArticleHeading[] = [];
+  parsed.body.querySelectorAll("h2, h3").forEach(heading => {
+    const sourceAnchor = heading.previousElementSibling;
+    if (!heading.id && sourceAnchor?.tagName === "A" && sourceAnchor.id && !sourceAnchor.textContent?.trim()) {
+      heading.id = sourceAnchor.id;
+      sourceAnchor.remove();
+    }
     if (!heading.id) heading.id = headingSlug(heading.textContent ?? "", usedSlugs);
     usedSlugs.add(heading.id);
+    heading.classList.add("scroll-mt-28");
+    headings.push({ id: heading.id, text: heading.textContent?.trim() ?? "Section", level: heading.tagName === "H3" ? 3 : 2 });
   });
 
   parsed.body.querySelectorAll<HTMLAnchorElement>("a[href]").forEach(link => {
@@ -619,5 +667,9 @@ export function renderRichArticleContent(content: string, articleTitle: string):
     image.decoding = "async";
   });
 
-  return parsed.body.innerHTML;
+  return { html: parsed.body.innerHTML, headings };
+}
+
+export function renderRichArticleContent(content: string, articleTitle: string): string {
+  return prepareRichArticleContent(content, articleTitle).html;
 }

@@ -246,6 +246,8 @@ import CaregiverBenefitsGuidePage from "./pages/caregivers/CaregiverBenefitsGuid
 import VeteransBenefitsGuidePage from "./pages/veterans/VeteransBenefitsGuide";
 import MedicalVsEducationalDisability from "./pages/MedicalVsEducationalDisability";
 import PubertySupportGuide from "./pages/PubertySupportGuide";
+import HistoryHub from "./pages/HistoryHub";
+import History911 from "./pages/History911";
 function ScrollToTop() {
   const [location] = useLocation();
   useEffect(() => {
@@ -306,6 +308,8 @@ function Router() {
       <Route path="/self-advocates" component={SelfAdvocatesPage} />
       <Route path="/technology" component={TechnologyPage} />
       <Route path="/resources" component={ResourcesPage} />
+      <Route path="/history" component={HistoryHub} />
+      <Route path="/history/what-was-9-11" component={History911} />
       <Route path="/crisis" component={CrisisPage} />
       <Route path="/crisis-support" component={CommunityCrisisGuides} />
       <Route path="/crisis/report-abuse-neglect" component={ReportAbuseNeglect} />

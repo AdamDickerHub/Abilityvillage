@@ -2027,3 +2027,28 @@
 - [x] Inspect the Blog article renderer against the supplied Outrank Markdown and HTML formats
 - [x] Preserve headings, table of contents, callouts, lists, images, links, and spacing with safe rich rendering
 - [x] Add regression coverage and verify the published Outrank articles on desktop and mobile
+
+## Current request: Blog Navigation, Trust Signals, and Discovery
+- [ ] Review Blog heading extraction, author metadata, and feed-query patterns
+- [ ] Add a sticky, accessible table of contents panel for long Blog articles with preserved headings
+- [ ] Add transparent Outrank editorial review badges and author-profile presentation without fabricating credentials
+- [ ] Add category filtering and reader-facing sorting controls to the unified Blog feed
+- [ ] Add regression coverage and verify desktop and mobile Blog experiences
+
+## Current request: Source-Faithful Outrank Article Layout
+- [ ] Compare the Outrank speech therapy source structure with the live AbilityVillage article
+- [ ] Replace generic article rendering with a source-aware layout that preserves Outrank hierarchy and content blocks
+- [ ] Verify the corrected live article on desktop and mobile before publication
+
+## Current request: Secure Outrank API Synchronization
+- [ ] Rotate the API key displayed in the screenshot and collect only the replacement through secure project secret management
+- [ ] Verify the current Outrank API article-list and article-detail contract before building synchronization
+- [ ] Add idempotent server-side Outrank article synchronization with automatic publication for valid source articles
+- [ ] Validate the integration without exposing article API credentials in source, logs, or public responses
+
+## Current request: Child-Friendly History Hub
+- [x] Review the supplied child-friendly 9/11 resource and define an accessible, age-appropriate teaching scope
+- [x] Build a scalable History Hub with a clear landing page and future-topic structure
+- [x] Create the initial child-friendly 9/11 learning page with supportive framing and clear navigation
+- [x] Integrate History Hub discovery without changing the primary navigation without further approval
+- [x] Add regression coverage and verify desktop and phone presentation

@@ -61,6 +61,8 @@ const staticPages = [
   { url: "/housing/provider-checklist", priority: "0.8", changefreq: "monthly" },
   { url: "/education/resource-pack", priority: "0.7", changefreq: "monthly" },
   { url: "/resources/parent-library", priority: "0.8", changefreq: "monthly" },
+  { url: "/history", priority: "0.7", changefreq: "monthly" },
+  { url: "/history/what-was-9-11", priority: "0.7", changefreq: "monthly" },
   { url: "/guides/getting-started", priority: "0.8", changefreq: "monthly" },
   { url: "/guides/using-ability-village", priority: "0.6", changefreq: "monthly" },
   { url: "/advocates/legal-navigator", priority: "0.8", changefreq: "monthly" },

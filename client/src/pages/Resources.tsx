@@ -7,7 +7,7 @@ import {
   FileText, Download, CheckSquare, BookOpen, Users, Calendar,
   DollarSign, Home, GraduationCap, Shield, Heart, Baby, Smile,
   Cpu, Scale, UserCheck, ArrowRight, Printer, Star, ExternalLink,
-  HandHeart, Globe
+  HandHeart, Globe, Landmark
 } from "lucide-react";
 
 const RESOURCE_PACKS = [
@@ -47,6 +47,7 @@ const GUIDES = [
   { title: "Canada Benefits by Province", href: "/guides/canada-benefits", icon: Globe, color: "oklch(0.48 0.12 192)", desc: "Official benefit and disability-service navigation links for every Canadian province and territory.", badge: "Canada" },
   { title: "Men’s Health & Disability Support", href: "/mens-health", icon: Heart, color: "oklch(0.46 0.13 235)", desc: "Accessible care, wellbeing, life transitions, and detailed health crisis-support planning.", badge: "New" },
   { title: "Women’s Health & Disability Support", href: "/womens-health", icon: Heart, color: "oklch(0.58 0.15 345)", desc: "Accessible care, preventive health conversations, autonomy, safety planning, and crisis support.", badge: "New" },
+  { title: "History Hub", href: "/history", icon: Landmark, color: "oklch(0.28 0.08 250)", desc: "Clear, caring history lessons for children, families, and classrooms. Begin with a gentle guide to understanding 9/11.", badge: "New" },
 ];
 
 const CHECKLISTS = [
