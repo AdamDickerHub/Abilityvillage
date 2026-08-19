@@ -5,7 +5,7 @@ import { z } from "zod";
 import { ENV } from "./_core/env";
 import { getDb } from "./db";
 import { cmsSettings } from "../drizzle/schema";
-import { createBlogPost, getBlogPostBySlugAdmin, updateBlogPost } from "./db";
+import { createBlogPost, getBlogPostBySlugAdmin, recordOutrankDeliveryReceipt, updateBlogPost } from "./db";
 import { hashOutrankToken, OUTRANK_TOKEN_SETTING_KEY } from "./outrankToken";
 
 const articleSchema = z.object({
@@ -92,7 +92,7 @@ async function hasDatabaseBackedOutrankToken(authorization: string | undefined) 
   return expected.length === actual.length && timingSafeEqual(expected, actual);
 }
 
-async function upsertOutrankDraft(article: OutrankArticle) {
+async function upsertOutrankArticle(article: OutrankArticle) {
   const existing = await getBlogPostBySlugAdmin(article.slug);
   const tags = Array.from(new Set(["Outrank", `Outrank ID: ${article.id}`, ...article.tags])).join(", ").slice(0, 500);
   const content = articleContent(article);
@@ -104,19 +104,19 @@ async function upsertOutrankDraft(article: OutrankArticle) {
     tags,
     author: "Outrank",
     coverImage: article.image_url ?? undefined,
-    published: false,
+    published: true,
   };
 
   if (existing) {
     if (existing.author && existing.author !== "Outrank") {
       return { slug: article.slug, action: "conflict" as const, reason: "Existing article is not managed by Outrank." };
     }
-    await updateBlogPost(existing.id, common);
-    return { slug: article.slug, action: "updated_draft" as const };
+    await updateBlogPost(existing.id, { ...common, publishedAt: existing.publishedAt ?? new Date() });
+    return { slug: article.slug, action: "updated_published" as const };
   }
 
-  await createBlogPost({ slug: article.slug, ...common, publishedAt: null });
-  return { slug: article.slug, action: "created_draft" as const };
+  await createBlogPost({ slug: article.slug, ...common, publishedAt: new Date() });
+  return { slug: article.slug, action: "created_published" as const };
 }
 
 export function registerOutrankWebhook(app: Express) {
@@ -141,7 +141,14 @@ export function registerOutrankWebhook(app: Express) {
 
     try {
       const { eventType, articles } = getOutrankArticles(req.body);
-      const results = await Promise.all(articles.map(upsertOutrankDraft));
+      const results = await Promise.all(articles.map(upsertOutrankArticle));
+      await recordOutrankDeliveryReceipt({
+        eventType,
+        articleSlugs: articles.map(article => article.slug).join(","),
+        articleCount: articles.length,
+        outcome: "accepted",
+        summary: `${results.length} Outrank article${results.length === 1 ? "" : "s"} automatically published.`,
+      });
       return res.status(200).json({ received: true, event_type: eventType, results });
     } catch (error) {
       const message = error instanceof z.ZodError
@@ -149,6 +156,7 @@ export function registerOutrankWebhook(app: Express) {
         : error instanceof Error
           ? error.message
           : "Unable to process Outrank webhook.";
+      await recordOutrankDeliveryReceipt({ eventType: "unknown", outcome: "malformed", summary: message });
       return res.status(400).json({ error: message });
     }
   });

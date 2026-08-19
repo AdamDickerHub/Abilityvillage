@@ -5,6 +5,7 @@ import {
   practiceSubmissions, InsertPracticeSubmission,
   blogPosts, InsertBlogPost,
   savedListings, InsertSavedListing,
+  outrankDeliveryReceipts,
 } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
@@ -199,6 +200,32 @@ export async function updateBlogPostCoverImage(slug: string, coverImage: string)
   const db = await getDb();
   if (!db) throw new Error("Database not available");
   await db.update(blogPosts).set({ coverImage }).where(eq(blogPosts.slug, slug));
+}
+
+// -- OUTRANK DELIVERY RECEIPTS --------------------------------------------------
+
+export async function recordOutrankDeliveryReceipt(input: {
+  eventType: string;
+  articleSlugs?: string;
+  articleCount?: number;
+  outcome: "accepted" | "malformed" | "manual_recovery";
+  summary?: string;
+}) {
+  const db = await getDb();
+  if (!db) return;
+  await db.insert(outrankDeliveryReceipts).values({
+    eventType: input.eventType.slice(0, 64),
+    articleSlugs: input.articleSlugs?.slice(0, 1024),
+    articleCount: input.articleCount ?? 0,
+    outcome: input.outcome,
+    summary: input.summary?.slice(0, 512),
+  });
+}
+
+export async function getRecentOutrankDeliveryReceipts(limit = 12) {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(outrankDeliveryReceipts).orderBy(desc(outrankDeliveryReceipts.receivedAt)).limit(limit);
 }
 
 // -- SAVED LISTINGS HELPERS ----------------------------------------------------

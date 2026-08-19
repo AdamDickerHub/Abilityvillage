@@ -2,7 +2,7 @@
  * Ability Village — Blog / News & Resources
  * Redesigned: sidebar category nav, no horizontal scroll, cleaner title
  */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { trpc } from "@/lib/trpc";
 import Header from "@/components/Header";
@@ -74,29 +74,6 @@ function formatDate(date: Date | string | null | undefined): string {
   return new Date(date).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
 }
 
-function SoroBlogWidget() {
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const script = document.createElement("script");
-    script.src = "https://app.trysoro.com/api/embed/a71d414f-95d0-4f89-aed1-9047a1106b57";
-    script.defer = true;
-    script.dataset.soroEmbed = "ability-village-blog";
-    document.body.appendChild(script);
-
-    return () => {
-      script.remove();
-      if (containerRef.current) containerRef.current.innerHTML = "";
-    };
-  }, []);
-
-  return (
-    <section className="mb-8" aria-label="Featured blog content">
-      <div id="soro-blog" ref={containerRef} />
-    </section>
-  );
-}
-
 export default function Blog() {
   const [activeCategory, setActiveCategory] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
@@ -129,9 +106,6 @@ export default function Blog() {
       (post.tags ?? "").toLowerCase().includes(q)
     );
   });
-
-  const featured = page === 1 && !searchQuery.trim() && activeCategory === "all" ? filtered[0] : undefined;
-  const rest = featured ? filtered.slice(1) : filtered;
 
   const handleCategoryChange = (cat: string) => {
     setActiveCategory(cat);
@@ -278,8 +252,6 @@ export default function Blog() {
                 ))}
               </div>
 
-              <SoroBlogWidget />
-
               {/* Section heading */}
               <div className="flex items-center justify-between mb-6">
                 <div>
@@ -341,60 +313,10 @@ export default function Blog() {
 
               {!isLoading && !error && filtered.length > 0 && (
                 <>
-                  {/* Featured article — only on page 1, all-category, no search */}
-                  {featured && (
-                    <Link href={`/blog/${featured.slug}`} className="block group mb-8">
-                      <div className="rounded-2xl overflow-hidden bg-white shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-gray-100">
-                        <div className="grid grid-cols-1 md:grid-cols-2">
-                          <div className="relative h-56 md:h-auto overflow-hidden bg-gray-100">
-                            <img
-                              src={blogCoverImage(featured)}
-                              alt={featured.title}
-                              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                            />
-                            <div className="absolute top-3 left-3 flex gap-2">
-                              <span className="px-2.5 py-1 rounded-full text-xs font-semibold text-white uppercase tracking-wide"
-                                style={{ backgroundColor: "oklch(0.72 0.15 55)" }}>
-                                Featured
-                              </span>
-                              <span className="px-2.5 py-1 rounded-full text-xs font-semibold text-white uppercase tracking-wide"
-                                style={{ backgroundColor: CATEGORY_COLORS[featured.category] ?? "oklch(0.48 0.12 192)" }}>
-                                {featured.category.replace("_", " ")}
-                              </span>
-                            </div>
-                          </div>
-                          <div className="p-6 flex flex-col justify-between">
-                            <div>
-                              <div className="flex items-center gap-2 text-xs text-gray-400 mb-3">
-                                <Clock className="w-3.5 h-3.5" />
-                                <span>{featured.readingTime ?? 5} min read</span>
-                                <span>·</span>
-                                <span>{formatDate(featured.publishedAt)}</span>
-                              </div>
-                              <h2 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-teal-700 transition-colors leading-snug"
-                                style={{ fontFamily: "'Playfair Display', serif" }}>
-                                {featured.title}
-                              </h2>
-                              {featured.excerpt && (
-                                <p className="text-gray-600 text-sm leading-relaxed line-clamp-3">{featured.excerpt}</p>
-                              )}
-                            </div>
-                            <div className="flex items-center justify-between mt-4 pt-4 border-t border-gray-100">
-                              <span className="text-xs text-gray-500">{featured.author ?? "Ability Village Team"}</span>
-                              <span className="inline-flex items-center gap-1 text-sm font-semibold" style={{ color: "oklch(0.48 0.12 192)" }}>
-                                Read article <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </Link>
-                  )}
-
-                  {/* Article grid */}
-                  {rest.length > 0 && (
+                  {/* One chronological first-party feed: no external top section and no duplicated featured entry. */}
+                  {filtered.length > 0 && (
                     <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-                      {rest.map(post => (
+                      {filtered.map(post => (
                         <Link key={post.id} href={`/blog/${post.slug}`} className="group block">
                           <article className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1 h-full flex flex-col border border-gray-100">
                             <div className="relative h-44 overflow-hidden bg-gray-100">

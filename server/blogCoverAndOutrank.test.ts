@@ -9,17 +9,23 @@ describe("Blog cover and Outrank safeguards", () => {
     const source = readFileSync(resolve(root, "client/src/pages/Blog.tsx"), "utf8");
     expect(source).toContain("const CATEGORY_COVER_IMAGES");
     expect(source).toContain("function blogCoverImage");
-    expect(source).toContain("src={blogCoverImage(featured)}");
     expect(source).toContain("src={blogCoverImage(post)}");
-    expect(source).not.toContain("featured.coverImage ? (");
     expect(source).not.toContain("post.coverImage ? (");
   });
 
-  it("keeps incoming Outrank articles as reviewable, unpublished drafts", () => {
+  it("uses one chronological first-party All Articles feed without a separate embedded top-articles block", () => {
+    const source = readFileSync(resolve(root, "client/src/pages/Blog.tsx"), "utf8");
+    expect(source).toContain("One chronological first-party feed");
+    expect(source).toContain("{filtered.map(post => (");
+    expect(source).not.toContain("SoroBlogWidget");
+    expect(source).not.toContain("const featured =");
+  });
+
+  it("automatically publishes valid incoming Outrank articles while keeping manual recovery separately draft-safe", () => {
     const source = readFileSync(resolve(root, "server/outrankWebhook.ts"), "utf8");
     expect(source).toContain("author: \"Outrank\"");
-    expect(source).toContain("published: false");
-    expect(source).toContain("action: \"created_draft\"");
-    expect(source).toContain("action: \"updated_draft\"");
+    expect(source).toContain("published: true");
+    expect(source).toContain("action: \"created_published\"");
+    expect(source).toContain("action: \"updated_published\"");
   });
 });

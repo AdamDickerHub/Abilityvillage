@@ -35,6 +35,8 @@ import {
   getAllNewsletterSubscribers,
   getNewsletterSubscriberCount,
   getUserByEmail,
+  getRecentOutrankDeliveryReceipts,
+  recordOutrankDeliveryReceipt,
 } from "./db";
 import { notifyOwner } from "./_core/notification";
 import { fcpRouter } from "./routers/fcp";
@@ -65,6 +67,7 @@ import { isHoneypotTriggered } from "./_core/antiSpam";
 import { confirmationEmailShell, escapeEmailHtml, sendEmail } from "./_core/email";
 import { requireCmsScope } from "./cmsPermissions";
 import { hashOutrankToken, issueOutrankToken, OUTRANK_TOKEN_SETTING_KEY } from "./outrankToken";
+import { parseOutrankMarkdownDraft } from "./outrankDraftRecovery";
 
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
   if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN", message: "Admin only" });
@@ -785,6 +788,33 @@ export const appRouter = router({
       }
       return { token };
     }),
+
+    getOutrankDeliveryReceipts: adminProcedure.query(async () => getRecentOutrankDeliveryReceipts()),
+
+    importOutrankDraft: adminProcedure
+      .input(z.object({
+        markdown: z.string().min(40).max(250_000),
+        coverImage: z.string().url().max(512).optional(),
+      }))
+      .mutation(async ({ input }) => {
+        const draft = parseOutrankMarkdownDraft(input.markdown, input.coverImage);
+        const existing = await getBlogPostBySlugAdmin(draft.slug);
+        if (existing) {
+          throw new TRPCError({
+            code: "CONFLICT",
+            message: `A Blog post already uses the slug “${draft.slug}”. Review that draft instead of importing a duplicate.`,
+          });
+        }
+        await createBlogPost(draft);
+        await recordOutrankDeliveryReceipt({
+          eventType: "manual_markdown_import",
+          articleSlugs: draft.slug,
+          articleCount: 1,
+          outcome: "manual_recovery",
+          summary: "Administrator imported a Markdown export as an unpublished Outrank draft.",
+        });
+        return { slug: draft.slug, title: draft.title, published: false };
+      }),
 
     updateUserRole: adminProcedure
       .input(z.object({ userId: z.number(), role: z.enum(["user", "editor", "admin"]) }))

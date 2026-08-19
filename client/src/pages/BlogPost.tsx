@@ -4,6 +4,8 @@
  */
 import { Link, useParams } from "wouter";
 import { useEffect } from "react";
+import DOMPurify from "dompurify";
+import { marked } from "marked";
 import { trpc } from "@/lib/trpc";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -319,10 +321,13 @@ export default function BlogPost() {
                   prose-p:text-gray-700 prose-p:leading-relaxed prose-p:mb-5
                   prose-a:text-[oklch(0.48_0.12_192)] prose-a:no-underline hover:prose-a:underline
                   prose-strong:text-gray-900
-                  prose-ul:text-gray-700 prose-li:mb-1
-                  prose-blockquote:border-l-4 prose-blockquote:border-[oklch(0.48_0.12_192)] prose-blockquote:pl-6 prose-blockquote:italic prose-blockquote:text-gray-600"
+                  prose-ul:text-gray-700 prose-ol:text-gray-700 prose-li:mb-1 prose-li:marker:text-teal-700
+                  prose-img:rounded-2xl prose-img:shadow-md prose-img:my-8 prose-img:max-h-[34rem] prose-img:object-contain prose-img:bg-slate-50
+                  prose-figure:my-8 prose-figcaption:text-center prose-figcaption:text-sm prose-figcaption:text-gray-500
+                  prose-table:my-8 prose-table:block prose-table:overflow-x-auto prose-table:border-collapse prose-th:bg-teal-50 prose-th:p-3 prose-th:text-left prose-td:p-3 prose-th:border prose-td:border prose-th:border-slate-200 prose-td:border-slate-200
+                  prose-blockquote:rounded-r-xl prose-blockquote:border-l-4 prose-blockquote:border-[oklch(0.48_0.12_192)] prose-blockquote:bg-teal-50/70 prose-blockquote:px-6 prose-blockquote:py-4 prose-blockquote:not-italic prose-blockquote:text-gray-700"
                 style={{ fontFamily: "'DM Sans', sans-serif" }}
-                dangerouslySetInnerHTML={{ __html: markdownToHtml(post.content) }}
+                dangerouslySetInnerHTML={{ __html: renderRichArticleContent(post.content, post.title) }}
               />
 
               {post.slug === "what-aac-evidence-says-about-communication-and-access" && (
@@ -563,36 +568,56 @@ function RelatedPractices({ post }: { post: { category: string; tags?: string | 
   );
 }
 
+function headingSlug(text: string, usedSlugs: Set<string>) {
+  const base = text
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9\s-]/g, "")
+    .trim()
+    .replace(/\s+/g, "-") || "section";
+  let slug = base;
+  let suffix = 2;
+  while (usedSlugs.has(slug)) slug = `${base}-${suffix++}`;
+  usedSlugs.add(slug);
+  return slug;
+}
+
 /**
- * Minimal Markdown → HTML converter for blog content.
- * Handles headings, bold, italic, links, lists, blockquotes, and paragraphs.
+ * Render first-party and Outrank exports with GitHub-flavored Markdown support,
+ * then sanitize the result. This keeps source hierarchy and media intact while
+ * blocking executable or unsafe markup from external article exports.
  */
-function markdownToHtml(md: string): string {
-  return md
-    // Headings
-    .replace(/^### (.+)$/gm, "<h3>$1</h3>")
-    .replace(/^## (.+)$/gm, "<h2>$1</h2>")
-    .replace(/^# (.+)$/gm, "<h1>$1</h1>")
-    // Bold & italic
-    .replace(/\*\*\*(.+?)\*\*\*/g, "<strong><em>$1</em></strong>")
-    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-    .replace(/\*(.+?)\*/g, "<em>$1</em>")
-    // Links
-    .replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
-    // Blockquotes
-    .replace(/^> (.+)$/gm, "<blockquote>$1</blockquote>")
-    // Unordered lists
-    .replace(/^[-*] (.+)$/gm, "<li>$1</li>")
-    .replace(/((?:<li>[\s\S]*?<\/li>)+)/g, "<ul>$1</ul>")
-    // Horizontal rules
-    .replace(/^---$/gm, "<hr>")
-    // Paragraphs: wrap non-tag lines
-    .split("\n\n")
-    .map(block => {
-      const trimmed = block.trim();
-      if (!trimmed) return "";
-      if (/^<(h[1-6]|ul|ol|blockquote|hr)/.test(trimmed)) return trimmed;
-      return `<p>${trimmed.replace(/\n/g, "<br>")}</p>`;
-    })
-    .join("\n");
+export function renderRichArticleContent(content: string, articleTitle: string): string {
+  const rendered = marked.parse(content, { async: false, gfm: true, breaks: false }) as string;
+  const safeHtml = DOMPurify.sanitize(rendered, {
+    ADD_ATTR: ["id", "target", "rel", "loading", "decoding", "width", "height", "colspan", "rowspan"],
+  });
+
+  if (typeof window === "undefined") return safeHtml;
+
+  const parsed = new DOMParser().parseFromString(safeHtml, "text/html");
+  const initialHeading = parsed.body.querySelector("h1");
+  if (initialHeading?.textContent?.trim().toLowerCase() === articleTitle.trim().toLowerCase()) {
+    initialHeading.remove();
+  }
+
+  const usedSlugs = new Set<string>();
+  parsed.body.querySelectorAll("h2, h3, h4").forEach(heading => {
+    if (!heading.id) heading.id = headingSlug(heading.textContent ?? "", usedSlugs);
+    usedSlugs.add(heading.id);
+  });
+
+  parsed.body.querySelectorAll<HTMLAnchorElement>("a[href]").forEach(link => {
+    const href = link.getAttribute("href") ?? "";
+    if (/^https?:\/\//i.test(href)) {
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    }
+  });
+  parsed.body.querySelectorAll<HTMLImageElement>("img").forEach(image => {
+    image.loading = "lazy";
+    image.decoding = "async";
+  });
+
+  return parsed.body.innerHTML;
 }

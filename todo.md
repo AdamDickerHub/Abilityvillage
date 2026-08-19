@@ -1988,3 +1988,42 @@
 - [x] Locate the Outrank 504 Plan Requirements: A Practical Guide for Families article and verify its draft or publication status
 - [x] Replace placeholder blog images with suitable real, optimized visual assets and persist the correct cover URLs
 - [x] Add regression coverage and verify desktop and phone Blog presentation and the 504 Plan article route
+
+## Current request: Outrank Speech Therapy Article Delivery
+- [x] Check the exact `speech-therapy-exercises` article intake record and webhook delivery evidence
+- [x] Diagnose and correct the missing delivery observability and add a secure manual recovery option
+- [x] Verify the article appears as a reviewable AbilityVillage draft, then publish it after explicit approval
+
+## Current request: Outrank Delivery Observability and Recovery
+- [x] Review the current Outrank webhook behavior and document the gap between successful connectivity tests and article intake
+- [x] Add secure receipt diagnostics for authorized Outrank article webhook attempts without storing authorization tokens or raw sensitive payload data
+- [x] Add an administrator-only draft recovery control for a supplied Outrank article payload while retaining draft-first publishing safeguards
+- [x] Add regression coverage and verify the receipt status and recovery workflow
+
+## Current request: Outrank Manual Recovery and Delivery Diagnosis
+- [x] Inspect live webhook logs and document the non-WordPress AbilityVillage integration model
+- [x] Add an administrator-only manual Outrank article import form that creates reviewable drafts only
+- [x] Validate article import, outgoing cover URL handling, and draft-review visibility without auto-publishing
+- [x] Provide the exact Outrank repair and immediate manual-publish procedure
+
+## Current request: Two Supplied Outrank Article Drafts
+- [x] Validate the supplied Speech Therapy Exercises and 504 Plan Requirements Markdown exports for draft import
+- [x] Import both supplied articles as unpublished Outrank review drafts with source attribution
+- [x] Verify both drafts appear in the administrator Blog review list and document their editor paths
+
+## Current request: Unified Blog Feed and Approved Outrank Publication
+- [x] Inspect featured and All Articles selection logic to identify why top articles are separated from the chronological feed
+- [x] Include top articles once in All Articles by publish date while retaining the top editorial section
+- [x] Publish the explicitly approved Speech Therapy Exercises and 504 Plan Requirements Outrank drafts in the correct chronological position
+- [x] Add regression coverage and verify desktop and phone Blog ordering
+
+## Current request: Automatic Outrank Publication
+- [x] Inspect the existing Outrank draft-first receiver behavior and affected regression coverage
+- [x] Switch valid Outrank article deliveries to automatic public publication while preserving receipt diagnostics
+- [x] Validate automatic publication timestamps, public Blog inclusion, and malformed-delivery safeguards
+- [x] Publish the updated Outrank intake behavior and document the new publication policy
+
+## Current request: Preserve Outrank Article Formatting
+- [x] Inspect the Blog article renderer against the supplied Outrank Markdown and HTML formats
+- [x] Preserve headings, table of contents, callouts, lists, images, links, and spacing with safe rich rendering
+- [x] Add regression coverage and verify the published Outrank articles on desktop and mobile

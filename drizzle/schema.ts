@@ -1646,3 +1646,22 @@ export const hubDescriptionExperimentMetrics = mysqlTable("hub_description_exper
   dailyVariantHubUnique: uniqueIndex("hub_description_experiment_daily_unique").on(table.experimentKey, table.variant, table.hubId, table.metricDate),
   experimentDateIdx: index("hub_description_experiment_date_idx").on(table.experimentKey, table.metricDate),
 }));
+
+/**
+ * Administrative observability only for the Outrank intake. It stores no
+ * authorization header, token, or raw article body; the receipt is sufficient
+ * to distinguish a valid article delivery from a connectivity-only test.
+ */
+export const outrankDeliveryReceipts = mysqlTable("outrank_delivery_receipts", {
+  id: int("id").autoincrement().primaryKey(),
+  eventType: varchar("event_type", { length: 64 }).notNull(),
+  articleSlugs: varchar("article_slugs", { length: 1024 }),
+  articleCount: int("article_count").default(0).notNull(),
+  outcome: mysqlEnum("outcome", ["accepted", "malformed", "manual_recovery"]).notNull(),
+  summary: varchar("summary", { length: 512 }),
+  receivedAt: timestamp("received_at").defaultNow().notNull(),
+}, table => ({
+  receivedAtIdx: index("outrank_delivery_receipts_received_at_idx").on(table.receivedAt),
+}));
+
+export type OutrankDeliveryReceipt = typeof outrankDeliveryReceipts.$inferSelect;
