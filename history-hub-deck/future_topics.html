@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>A Framework for Future Topics</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    .slide-container { width: 1280px; min-height: 720px; background: #E8F3EC; color: #143628; font-family: 'DM Sans', Arial, sans-serif; display: grid; grid-template-columns: 38% 62%; }
+    .left { background: #143628; color: #E8F3EC; padding-top: 58px; padding-left: 70px; padding-right: 48px; }
+    .right { padding-top: 58px; padding-left: 52px; padding-right: 70px; }
+    .eyebrow { color: #F4B6A5; font-size: 14px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .left h1 { margin-top: 18px; font-size: 49px; line-height: .98; letter-spacing: -1.8px; font-weight: 800; }
+    .left p { margin-top: 27px; color: #C7E2CE; font-size: 19px; line-height: 1.45; }
+    .principle { margin-top: 78px; border-top: 2px dashed rgba(232,243,236,.38); padding-top: 19px; }
+    .principle strong { color: #F4B6A5; display: block; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+    .principle span { display: block; margin-top: 9px; font-size: 17px; line-height: 1.32; font-weight: 700; }
+    .right-top { display: flex; justify-content: space-between; align-items: end; border-bottom: 2px dashed #9EBAA8; padding-top: 12px; }
+    .right-top h2 { font-size: 41px; line-height: 1; letter-spacing: -1.4px; font-weight: 800; }
+    .number { color: #6D8375; font-size: 18px; font-weight: 800; }
+    .tracks { margin-top: 34px; border-top: 2px dashed #9EBAA8; }
+    .track { min-height: 150px; display: grid; grid-template-columns: 80px 1fr 190px; column-gap: 18px; align-items: center; border-bottom: 2px dashed #9EBAA8; }
+    .track-no { color: #C85A40; font-size: 34px; font-weight: 800; }
+    .track h3 { font-size: 26px; line-height: 1.05; letter-spacing: -.7px; }
+    .track p { margin-top: 9px; color: #405146; font-size: 15px; line-height: 1.38; }
+    .track-tag { color: #143628; font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; line-height: 1.4; }
+    .track:nth-child(2) .track-no { color: #1F7966; }
+    .track:nth-child(3) .track-no { color: #8D5E45; }
+    .bottom { margin-top: 26px; background: #C85A40; color: #FFF6F0; min-height: 78px; display: flex; align-items: center; padding-left: 22px; padding-right: 22px; font-size: 17px; line-height: 1.3; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="slide-container">
+    <section class="left">
+      <div class="eyebrow">A scalable future</div>
+      <h1>A framework for future topics.</h1>
+      <p>The History Hub can grow without losing its purpose: each new lesson begins with clear language, caring context, and a path for children and adults to learn together.</p>
+      <div class="principle"><strong>Growth principle</strong><span>Build one carefully scoped topic at a time—then test, refine, and add the next.</span></div>
+    </section>
+    <section class="right">
+      <div class="right-top"><h2>Three learning tracks</h2><span class="number">08 / 08</span></div>
+      <div class="tracks">
+        <article class="track"><div class="track-no">01</div><div><h3>People &amp; places</h3><p>Communities, landmarks, migrations, everyday lives, and the people whose choices shaped a place.</p></div><div class="track-tag">Belonging<br>and context</div></article>
+        <article class="track"><div class="track-no">02</div><div><h3>Ideas &amp; inventions</h3><p>Discoveries, tools, art, and change—explained through the questions children already ask about the world.</p></div><div class="track-tag">Curiosity<br>and change</div></article>
+        <article class="track"><div class="track-no">03</div><div><h3>Rights &amp; civic life</h3><p>Fairness, service, voting, laws, and how people work together to improve communities.</p></div><div class="track-tag">Fairness<br>and participation</div></article>
+      </div>
+      <div class="bottom">Every track uses the same clear, child-centered lesson pattern—facts, context, questions, reflection, and trusted next steps.</div>
+    </section>
+  </div>
+</body>
+</html>

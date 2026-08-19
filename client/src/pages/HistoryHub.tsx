@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { BookOpen, CalendarDays, HeartHandshake, Landmark, Lightbulb, ShieldCheck, Sparkles, UsersRound } from "lucide-react";
+import { BookOpen, CalendarDays, ExternalLink, HeartHandshake, Landmark, Lightbulb, ShieldCheck, Sparkles, UsersRound } from "lucide-react";
 import SEO from "@/components/SEO";
 import PageLayout from "@/components/PageLayout";
 
@@ -9,12 +9,39 @@ const futureTopics = [
   { icon: UsersRound, title: "Rights & civic life", text: "Age-appropriate learning about fairness, voting, service, and working together." },
 ];
 
+const historyBooks = [
+  {
+    title: "The Story of the World, Volume 1",
+    author: "Susan Wise Bauer",
+    description: "A family-oriented introduction to ancient history that works well as a read-aloud or independent reference.",
+    image: "/manus-storage/story-of-the-world-cover_1a850f82.jpg",
+    query: "The Story of the World Volume 1 Susan Wise Bauer",
+  },
+  {
+    title: "History Smashers: The Underground Railroad",
+    author: "Kate Messner",
+    description: "A middle-grade book that encourages students to question oversimplified history and examine sources carefully.",
+    image: "/manus-storage/history-smashers-underground-railroad-cover_32edef41.jpg",
+    query: "History Smashers The Underground Railroad Kate Messner",
+  },
+  {
+    title: "History Smashers: The Mayflower",
+    author: "Kate Messner",
+    description: "A child-accessible look at a familiar topic that makes room for more than one perspective and careful questions.",
+    image: "/manus-storage/history-smashers-mayflower-cover_b7c27fee.jpg",
+    query: "History Smashers The Mayflower Kate Messner",
+  },
+];
+
+const amazonHistoryBookUrl = (query: string) => `https://www.amazon.com/s?k=${encodeURIComponent(query)}&tag=specialnee06a-20`;
+
 export default function HistoryHub() {
   return (
     <PageLayout
       title="History Hub"
       subtitle="Clear, caring history lessons for children, families, and classrooms—built one topic at a time."
-      section="resources"
+      section="community"
+      breadcrumb={[{ label: "History Hub", href: "/history" }]}
       badge="Learn together"
       heroColor="oklch(0.28 0.08 250)"
     >
@@ -22,14 +49,14 @@ export default function HistoryHub() {
         title="History Hub — Child-Friendly History Lessons | Ability Village"
         description="A growing collection of clear, caring history lessons for children, families, and classrooms. Begin with a gentle guide to understanding 9/11."
         url="/history"
-        breadcrumbs={[{ name: "Resources", url: "/resources" }, { name: "History Hub", url: "/history" }]}
+        breadcrumbs={[{ name: "Community", url: "/community" }, { name: "History Hub", url: "/history" }]}
       />
 
       <section className="bg-slate-50 py-12">
         <div className="container grid gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-center">
           <div>
             <p className="text-sm font-bold uppercase tracking-[0.18em] text-teal-700">A gentle place to learn</p>
-            <h2 className="mt-3 text-3xl font-bold text-slate-900 md:text-4xl" style={{ fontFamily: "'Playfair Display', serif" }}>
+            <h2 id="learning-promise" className="mt-3 text-3xl font-bold text-slate-900 md:text-4xl" style={{ fontFamily: "'Playfair Display', serif" }}>
               History can be honest, understandable, and hopeful.
             </h2>
             <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-700">
@@ -71,6 +98,33 @@ export default function HistoryHub() {
               </div>
             </div>
           </Link>
+        </div>
+      </section>
+
+      <section id="history-books" className="scroll-mt-32 bg-amber-50 py-14" aria-labelledby="history-book-shelf">
+        <div className="container">
+          <div className="max-w-2xl">
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-amber-800">Books & learning resources</p>
+            <h2 id="history-book-shelf" className="mt-2 text-3xl font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>History books to explore together</h2>
+            <p className="mt-3 text-slate-700">These books offer different ways to learn about people, places, and historical questions. A grown-up can help choose a title that feels right for the child and topic.</p>
+          </div>
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            {historyBooks.map(book => (
+              <article key={book.title} className="overflow-hidden rounded-2xl border border-amber-100 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg">
+                <div className="flex h-64 items-center justify-center bg-stone-100 p-4">
+                  <img src={book.image} alt={`${book.title} book cover`} className="h-full max-w-full rounded-lg object-contain shadow-md" loading="lazy" />
+                </div>
+                <div className="p-5">
+                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-amber-800">Recommended reading</p>
+                  <h3 className="mt-2 text-lg font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>{book.title}</h3>
+                  <p className="mt-1 text-sm font-medium text-slate-500">By {book.author}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-700">{book.description}</p>
+                  <a href={amazonHistoryBookUrl(book.query)} target="_blank" rel="noreferrer sponsored" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-amber-800 hover:underline">Buy Now <ExternalLink className="h-4 w-4" /></a>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p className="mt-5 text-xs leading-relaxed text-slate-500">Ability Village may earn a commission from qualifying purchases at no additional cost to you. Book suggestions are for general learning and are not educational, medical, legal, or professional advice.</p>
         </div>
       </section>
 

@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import { BookOpen, ChevronRight, HeartHandshake, Lightbulb, MapPin, ShieldCheck, UsersRound } from "lucide-react";
 import SEO from "@/components/SEO";
 import PageLayout from "@/components/PageLayout";
+import HistoryKnowledgeCheck from "@/components/HistoryKnowledgeCheck";
 
 const lessons = [
   { id: "what-happened", label: "What happened" },
@@ -79,6 +80,8 @@ export default function History911() {
               <p className="mt-4 leading-relaxed text-slate-700">History can teach us about the harm caused by hatred and violence. It can also teach us to ask careful questions, support one another, and choose understanding over blame.</p>
               <div className="mt-6 rounded-2xl bg-slate-900 p-6 text-white"><Lightbulb className="h-6 w-6 text-amber-300" /><p className="mt-3 text-lg font-bold" style={{ fontFamily: "'Playfair Display', serif" }}>A question to talk about</p><p className="mt-2 leading-relaxed text-slate-200">What is one kind, helpful action that people can take when their community is going through a difficult time?</p></div>
             </section>
+
+            <HistoryKnowledgeCheck />
 
             <section id="grown-ups" className="scroll-mt-28 mt-12 rounded-3xl border border-amber-100 bg-amber-50 p-6 md:p-8">
               <div className="flex gap-3"><UsersRound className="mt-1 h-6 w-6 shrink-0 text-amber-700" /><div><p className="text-sm font-bold uppercase tracking-[0.16em] text-amber-800">For parents and teachers</p><h2 className="mt-2 text-2xl font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>Let children set the pace.</h2></div></div>

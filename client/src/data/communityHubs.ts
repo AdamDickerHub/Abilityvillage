@@ -1,5 +1,5 @@
 import {
-  Accessibility, Baby, DollarSign, Globe, GraduationCap, HandHeart, Heart, House, Medal, Scale, Shield, Smile, Star, Stethoscope, UserCheck,
+  Accessibility, Baby, DollarSign, Globe, GraduationCap, HandHeart, Heart, House, Landmark, Medal, Scale, Shield, Smile, Star, Stethoscope, UserCheck,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { COMMUNITY_HUB_REGISTRY, type CommunityHubRecord } from "@shared/communityHubs";
@@ -31,6 +31,7 @@ const HUB_PRESENTATION: readonly HubPresentation[] = [
   { shortDescription: "Accessible care, wellbeing & safety", description: "Accessible care, wellbeing, life transitions, and safety-support pathways for men with disabilities.", icon: Stethoscope, color: "oklch(0.46 0.13 235)", bg: "oklch(0.95 0.03 235)", links: [["Accessible Care", "/mens-health"], ["Crisis Support", "/mens-health/crisis-support"], ["Find Professionals", "/directory?type=Professional"]] },
   { shortDescription: "Accessible care, autonomy & safety", description: "Accessible preventive care, wellbeing, autonomy, and safety-support pathways for women with disabilities.", icon: Heart, color: "oklch(0.58 0.15 345)", bg: "oklch(0.97 0.03 345)", links: [["Accessible Care", "/womens-health"], ["Crisis Support", "/womens-health/crisis-support"], ["Find Professionals", "/directory?type=Professional"]] },
   { shortDescription: "Inclusive ways to contribute locally", description: "Find inclusive opportunities, contribute skills, and connect with disability organizations.", icon: Star, color: "oklch(0.55 0.15 140)", bg: "oklch(0.96 0.03 140)", links: [["Find Opportunities", "/volunteers"], ["Get Involved", "/get-involved"], ["Events", "/events"]] },
+  { shortDescription: "Clear, caring lessons for young learners", description: "Child-friendly history guides, family learning support, age-aware questions, and book resources.", icon: Landmark, color: "oklch(0.48 0.13 250)", bg: "oklch(0.95 0.03 250)", links: [["What Was 9/11?", "/history/what-was-9-11"], ["History Books", "/history#history-books"], ["Learning Together", "/history#learning-promise"]] },
 ];
 
 if (COMMUNITY_HUB_REGISTRY.length !== HUB_PRESENTATION.length) {

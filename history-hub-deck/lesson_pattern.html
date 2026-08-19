@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>One Repeatable Lesson Pattern</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    .slide-container { width: 1280px; min-height: 720px; background: #E8F3EC; color: #143628; font-family: 'DM Sans', Arial, sans-serif; padding-top: 50px; padding-left: 70px; padding-right: 70px; }
+    .eyebrow { color: #C85A40; font-size: 14px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .heading { margin-top: 14px; display: flex; align-items: end; justify-content: space-between; border-bottom: 2px dashed #9EBAA8; padding-top: 12px; }
+    h1 { font-size: 48px; line-height: 1; letter-spacing: -1.8px; font-weight: 800; }
+    .number { color: #6D8375; font-size: 18px; font-weight: 800; }
+    .intro { margin-top: 22px; color: #2D3748; font-size: 20px; line-height: 1.35; max-width: 885px; }
+    .steps { margin-top: 42px; display: grid; grid-template-columns: repeat(5, 1fr); border-top: 2px dashed #9EBAA8; border-bottom: 2px dashed #9EBAA8; }
+    .step { min-height: 270px; padding-top: 24px; padding-left: 18px; padding-right: 18px; border-right: 2px dashed #9EBAA8; }
+    .step:first-child { padding-left: 0; }
+    .step:last-child { border-right: 0; }
+    .circle { width: 44px; height: 44px; border-radius: 50%; background: #143628; color: #E8F3EC; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 800; }
+    .step:nth-child(2) .circle, .step:nth-child(4) .circle { background: #C85A40; }
+    .label { margin-top: 18px; color: #C85A40; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .step h2 { margin-top: 8px; font-size: 22px; line-height: 1.05; letter-spacing: -.5px; }
+    .step p { margin-top: 12px; color: #405146; font-size: 14px; line-height: 1.42; }
+    .takeaway { margin-top: 28px; display: flex; align-items: center; gap: 18px; }
+    .bar { width: 54px; height: 8px; background: #C85A40; }
+    .takeaway p { color: #143628; font-size: 18px; font-weight: 700; line-height: 1.35; }
+  </style>
+</head>
+<body>
+  <div class="slide-container">
+    <div class="eyebrow">A scalable educational method</div>
+    <div class="heading"><h1>One repeatable lesson pattern</h1><span class="number">03 / 08</span></div>
+    <p class="intro">Every future History topic can follow the same child-centered sequence—helping learners move from facts to context, questions, reflection, and trusted next steps.</p>
+    <section class="steps" aria-label="Five-step learning sequence">
+      <article class="step"><div class="circle">1</div><div class="label">Begin</div><h2>Start with facts</h2><p>Use clear, age-aware language to explain what happened and name the topic without unnecessary detail.</p></article>
+      <article class="step"><div class="circle">2</div><div class="label">Understand</div><h2>Add context</h2><p>Explain why the moment matters, who was affected, and what helps the story make sense.</p></article>
+      <article class="step"><div class="circle">3</div><div class="label">Think</div><h2>Invite questions</h2><p>Make room for children to wonder, ask, disagree respectfully, or pause with a trusted adult.</p></article>
+      <article class="step"><div class="circle">4</div><div class="label">Reflect</div><h2>Connect with care</h2><p>Include helpers, remembrance, fairness, and perspectives that support thoughtful learning.</p></article>
+      <article class="step"><div class="circle">5</div><div class="label">Continue</div><h2>Learn more safely</h2><p>Close with books, sources, and clear adult-support options for the next conversation.</p></article>
+    </section>
+    <div class="takeaway"><div class="bar"></div><p>The sequence stays steady even when the historical topic changes.</p></div>
+  </div>
+</body>
+</html>

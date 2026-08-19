@@ -2052,3 +2052,20 @@
 - [x] Create the initial child-friendly 9/11 learning page with supportive framing and clear navigation
 - [x] Integrate History Hub discovery without changing the primary navigation without further approval
 - [x] Add regression coverage and verify desktop and phone presentation
+
+## Current request: History Hub Learning Check and Presentation
+- [x] Review the child-friendly 9/11 lesson to define an age-appropriate, non-distressing learning interaction
+- [x] Add a browser-local interactive knowledge check with gentle explanatory feedback and no scoring pressure
+- [x] Add regression coverage and verify the activity on desktop and phone layouts
+- [x] Write and generate a presentation deck covering the History Hub structure, learning safeguards, first topic, and future expansion model
+
+## Current request: History Hub Book Resources
+- [x] Select age-appropriate history-learning books with visible cover images for the History Hub
+- [x] Add a dedicated post-introduction History Hub book resource shelf with clear educational context
+- [x] Verify book cover cards, links, and mobile organization without placing resources above the learning content
+
+## Current request: Unified History Community Hub
+- [x] Review the canonical community hub registry, Community menu, and shared hub layout requirements for History integration
+- [x] Add History to the Community navigation and canonical hub architecture without disrupting existing hub order
+- [x] Apply the shared hub navigation and consistent resource organization to the History Hub
+- [x] Validate desktop and phone navigation behavior and update sitemap and hub consistency coverage

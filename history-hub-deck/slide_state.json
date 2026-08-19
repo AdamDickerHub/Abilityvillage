@@ -1,0 +1,122 @@
+{
+  "project_info": {
+    "title": "Ability Village History Hub",
+    "created": 1787167445.167,
+    "last_updated": 1787167621.722,
+    "total_slides": 10
+  },
+  "slides": [
+    {
+      "id": "cover",
+      "state": "edited",
+      "pageNum": 1
+    },
+    {
+      "id": "purpose",
+      "state": "edited",
+      "pageNum": 2
+    },
+    {
+      "id": "hub_model",
+      "state": "edited",
+      "pageNum": 3
+    },
+    {
+      "id": "lesson_pattern",
+      "state": "edited",
+      "pageNum": 4
+    },
+    {
+      "id": "nine_eleven_standard",
+      "state": "edited",
+      "pageNum": 5
+    },
+    {
+      "id": "knowledge_check",
+      "state": "edited",
+      "pageNum": 6
+    },
+    {
+      "id": "book_shelf",
+      "state": "edited",
+      "pageNum": 7
+    },
+    {
+      "id": "navigation",
+      "state": "edited",
+      "pageNum": 8
+    },
+    {
+      "id": "future_topics",
+      "state": "edited",
+      "pageNum": 9
+    },
+    {
+      "id": "closing",
+      "state": "edited",
+      "pageNum": 10
+    }
+  ],
+  "outline": [
+    {
+      "id": "cover",
+      "title": "Ability Village History Hub",
+      "summary": "Cover slide introducing clear, caring history lessons for children, families, and classrooms.",
+      "image_plan": "Use a suitable image if needed"
+    },
+    {
+      "id": "purpose",
+      "title": "A Learning Space for Growing Questions",
+      "summary": "Explain the History Hub’s role as a calm, accessible place to begin learning about complex topics.",
+      "image_plan": "Use a suitable image if needed"
+    },
+    {
+      "id": "hub_model",
+      "title": "A Full Community Hub",
+      "summary": "Show how History fits the same organized community-hub architecture without losing its distinct educational purpose.",
+      "image_plan": "Use a suitable image if needed"
+    },
+    {
+      "id": "lesson_pattern",
+      "title": "One Repeatable Lesson Pattern",
+      "summary": "Present the child-centered lesson sequence that will organize every future History topic.",
+      "image_plan": "Use a suitable image if needed"
+    },
+    {
+      "id": "nine_eleven_standard",
+      "title": "The 9/11 Guide Sets the Standard",
+      "summary": "Summarize the safety, accuracy, fairness, and adult-support framing of the first learning guide.",
+      "image_plan": "Use a suitable image if needed"
+    },
+    {
+      "id": "knowledge_check",
+      "title": "Reflection, Not Performance",
+      "summary": "Describe the browser-local gentle knowledge check and its no-score, supportive feedback design.",
+      "image_plan": "Use a suitable image if needed"
+    },
+    {
+      "id": "book_shelf",
+      "title": "Books Make Learning Tangible",
+      "summary": "Explain the post-introduction History book shelf and its role in family learning and multiple perspectives.",
+      "image_plan": "Use a suitable image if needed"
+    },
+    {
+      "id": "navigation",
+      "title": "Consistency Makes Discovery Easier",
+      "summary": "Show the Community menu entry, Explore this hub links, sticky section navigation, and responsive organization.",
+      "image_plan": "Use a suitable image if needed"
+    },
+    {
+      "id": "future_topics",
+      "title": "A Framework for Future Topics",
+      "summary": "Describe the planned people and places, ideas and inventions, and rights and civic life learning tracks.",
+      "image_plan": "Use a suitable image if needed"
+    },
+    {
+      "id": "closing",
+      "title": "Build Understanding, One Topic at a Time",
+      "summary": "Closing slide reinforcing the History Hub’s clear, caring, child-centered growth model.",
+      "image_plan": "Use a suitable image if needed"
+    }
+  ]
+}

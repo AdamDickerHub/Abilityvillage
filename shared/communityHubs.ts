@@ -25,6 +25,7 @@ export const COMMUNITY_HUB_REGISTRY: readonly CommunityHubRecord[] = [
   { id: "mens-health", label: "Men’s Health", href: "/mens-health" },
   { id: "womens-health", label: "Women’s Health", href: "/womens-health" },
   { id: "volunteers", label: "Volunteers", href: "/volunteers" },
+  { id: "history", label: "History Hub", href: "/history" },
 ];
 
 export const COMMUNITY_HUB_COUNT = COMMUNITY_HUB_REGISTRY.length;

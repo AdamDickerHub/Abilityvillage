@@ -5,12 +5,23 @@ import { describe, expect, it } from "vitest";
 const root = resolve(import.meta.dirname, "..");
 
 describe("child-friendly History Hub", () => {
-  it("keeps the History Hub separate from the canonical community-hub architecture", () => {
+  it("promotes the History Hub into the canonical community-hub architecture", () => {
     const historyHub = readFileSync(resolve(root, "client/src/pages/HistoryHub.tsx"), "utf8");
     const registry = readFileSync(resolve(root, "shared/communityHubs.ts"), "utf8");
     expect(historyHub).toContain('title="History Hub"');
     expect(historyHub).toContain('href="/history/what-was-9-11"');
-    expect(registry).not.toContain('href: "/history"');
+    expect(historyHub).toContain('section="community"');
+    expect(historyHub).toContain('breadcrumb={[{ label: "History Hub", href: "/history" }]}');
+    expect(registry).toContain('href: "/history"');
+  });
+
+  it("shows visible history-learning book covers after the introductory learning content", () => {
+    const historyHub = readFileSync(resolve(root, "client/src/pages/HistoryHub.tsx"), "utf8");
+    expect(historyHub).toContain('id="history-books"');
+    expect(historyHub).toContain("story-of-the-world-cover_1a850f82.jpg");
+    expect(historyHub).toContain("history-smashers-underground-railroad-cover_32edef41.jpg");
+    expect(historyHub).toContain("history-smashers-mayflower-cover_b7c27fee.jpg");
+    expect(historyHub.indexOf('id="history-books"')).toBeGreaterThan(historyHub.indexOf('id="start-here"'));
   });
 
   it("uses supportive, non-graphic and non-discriminatory 9/11 learning framing", () => {
