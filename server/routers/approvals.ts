@@ -146,6 +146,17 @@ export const approvalsRouter = router({
     return { draftId, reused: false, notice: "Private editable draft created. It is not public and has not contacted anyone." };
   }),
 
+  dismissSource: adminProcedure.input(z.object({ sourceKind: sourceKindSchema, sourceId: z.number().int().positive(), adminNotes: z.string().min(1).max(3_000) })).mutation(async ({ input, ctx }) => {
+    const db = await getDb();
+    if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
+    const note = input.adminNotes.trim();
+    if (input.sourceKind === "canadian_candidate") await db.execute(sql`UPDATE canadian_discovery_candidates SET status='dismissed', admin_notes=${note}, reviewed_by_user_id=${ctx.user.id}, reviewed_at=NOW() WHERE id=${input.sourceId} AND status='pending_review'`);
+    if (input.sourceKind === "global_candidate") await db.execute(sql`UPDATE global_discovery_candidates SET status='dismissed', admin_notes=${note}, reviewed_by_user_id=${ctx.user.id}, reviewed_at=NOW() WHERE id=${input.sourceId} AND status='pending_review'`);
+    if (input.sourceKind === "org_suggestion") await db.execute(sql`UPDATE org_suggestions SET status='rejected', adminNotes=${note}, reviewedAt=NOW() WHERE id=${input.sourceId} AND status='pending'`);
+    if (input.sourceKind === "practice_submission") await db.execute(sql`UPDATE practice_submissions SET status='rejected', adminNotes=${note} WHERE id=${input.sourceId} AND status='pending'`);
+    return { success: true };
+  }),
+
   listDrafts: adminProcedure.query(async () => {
     const db = await getDb(); if (!db) return [];
     const [rows] = await db.execute(sql`SELECT * FROM directory_listing_drafts WHERE status IN ('draft','ready_for_final_approval') ORDER BY updated_at DESC LIMIT 300`) as unknown as [Record<string, unknown>[], unknown];

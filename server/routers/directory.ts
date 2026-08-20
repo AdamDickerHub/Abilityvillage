@@ -6,7 +6,7 @@
  */
 import { z } from "zod";
 import { sql } from "drizzle-orm";
-import { publicProcedure, protectedProcedure, router } from "../_core/trpc";
+import { adminProcedure, publicProcedure, protectedProcedure, router } from "../_core/trpc";
 import { getDb } from "../db";
 import { orgSuggestions, featureRequests } from "../../drizzle/schema";
 import { eq, desc } from "drizzle-orm";
@@ -258,7 +258,7 @@ export const directoryRouter = router({
     }),
 
   /** Protected: list all suggestions (admin use) */
-  listOrgSuggestions: protectedProcedure
+  listOrgSuggestions: adminProcedure
     .input(z.object({
       status: z.enum(["pending", "approved", "rejected", "all"]).default("pending"),
     }))
@@ -272,6 +272,26 @@ export const directoryRouter = router({
         .orderBy(desc(orgSuggestions.createdAt))
         .limit(200);
       return rows;
+    }),
+
+  /** Administrator: approve or reject one organization suggestion without publishing it automatically. */
+  reviewOrgSuggestion: adminProcedure
+    .input(z.object({
+      id: z.number().int().positive(),
+      status: z.enum(["approved", "rejected"]),
+      adminNotes: z.string().max(3_000).optional(),
+    }).superRefine((value, ctx) => {
+      if (value.status === "rejected" && !value.adminNotes?.trim()) ctx.addIssue({ code: "custom", path: ["adminNotes"], message: "A rejection note is required." });
+    }))
+    .mutation(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new Error("Database unavailable");
+      await db.update(orgSuggestions).set({
+        status: input.status,
+        adminNotes: input.adminNotes?.trim() || null,
+        reviewedAt: new Date(),
+      }).where(eq(orgSuggestions.id, input.id));
+      return { success: true };
     }),
 
   /** Public: submit a feature request */

@@ -61,6 +61,7 @@ import { sponsorshipPaymentsRouter } from "./routers/sponsorshipPayments";
 import { hubDescriptionExperimentRouter } from "./routers/hubDescriptionExperiment";
 import { hubPathwaysRouter } from "./routers/hubPathways";
 import { fundingNotesRouter } from "./routers/fundingNotes";
+import { resourceProposalsRouter } from "./routers/resourceProposals";
 import { storagePut } from "./storage";
 import { invokeLLM } from "./_core/llm";
 import { isHoneypotTriggered } from "./_core/antiSpam";
@@ -110,6 +111,7 @@ export const appRouter = router({
   hubDescriptionExperiment: hubDescriptionExperimentRouter,
   hubPathways: hubPathwaysRouter,
   fundingNotes: fundingNotesRouter,
+  resourceProposals: resourceProposalsRouter,
 
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),
@@ -261,7 +263,9 @@ export const appRouter = router({
       }),
 
     updateStatus: adminProcedure
-      .input(z.object({ id: z.number(), status: z.enum(["approved","rejected"]), adminNotes: z.string().optional() }))
+      .input(z.object({ id: z.number(), status: z.enum(["approved","rejected"]), adminNotes: z.string().max(3_000).optional() }).superRefine((value, ctx) => {
+        if (value.status === "rejected" && !value.adminNotes?.trim()) ctx.addIssue({ code: "custom", path: ["adminNotes"], message: "A rejection note is required." });
+      }))
       .mutation(async ({ input }) => {
         await updateSubmissionStatus(input.id, input.status, input.adminNotes);
         // Notify owner of status change
@@ -573,7 +577,9 @@ export const appRouter = router({
       }),
 
     review: adminProcedure
-      .input(z.object({ id: z.number(), status: z.enum(["approved", "rejected"]), adminNotes: z.string().optional() }))
+      .input(z.object({ id: z.number(), status: z.enum(["approved", "rejected"]), adminNotes: z.string().max(3_000).optional() }).superRefine((value, ctx) => {
+        if (value.status === "rejected" && !value.adminNotes?.trim()) ctx.addIssue({ code: "custom", path: ["adminNotes"], message: "A rejection note is required." });
+      }))
       .mutation(async ({ input }) => {
         await updateClaimStatus(input.id, input.status, input.adminNotes);
         await notifyOwner({

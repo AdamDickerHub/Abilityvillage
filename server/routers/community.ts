@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { router, publicProcedure, protectedProcedure } from "../_core/trpc";
+import { router, publicProcedure, protectedProcedure, adminProcedure } from "../_core/trpc";
 import { getDb } from "../db";
 import { communityQuestions, communityAnswers, communityUpvotes } from "../../drizzle/schema";
 import { eq, desc, and, sql, ne } from "drizzle-orm";
@@ -190,9 +190,8 @@ export const communityRouter = router({
 
   // ─── Admin procedures ─────────────────────────────────────────────────────
 
-  listPendingQuestions: protectedProcedure
-    .query(async ({ ctx }) => {
-      if (ctx.user.role !== "admin") throw new Error("Forbidden");
+  listPendingQuestions: adminProcedure
+    .query(async () => {
       const db = await getDb();
       if (!db) return [];
       return db.select().from(communityQuestions)
@@ -200,20 +199,20 @@ export const communityRouter = router({
         .orderBy(desc(communityQuestions.createdAt));
     }),
 
-  approveQuestion: protectedProcedure
-    .input(z.object({ id: z.number(), approve: z.boolean() }))
+  approveQuestion: adminProcedure
+    .input(z.object({ id: z.number(), approve: z.boolean(), adminNotes: z.string().max(3_000).optional() }).superRefine((value, ctx) => {
+      if (!value.approve && !value.adminNotes?.trim()) ctx.addIssue({ code: "custom", path: ["adminNotes"], message: "A rejection note is required." });
+    }))
     .mutation(async ({ input, ctx }) => {
-      if (ctx.user.role !== "admin") throw new Error("Forbidden");
       const db = await getDb();
       if (!db) return;
       await db.update(communityQuestions)
-        .set({ status: input.approve ? "active" : "removed", updatedAt: new Date() })
+        .set({ status: input.approve ? "active" : "rejected", adminNotes: input.adminNotes?.trim() || null, reviewedByUserId: ctx.user.id, reviewedAt: new Date(), updatedAt: new Date() })
         .where(eq(communityQuestions.id, input.id));
     }),
 
-  listPendingAnswers: protectedProcedure
-    .query(async ({ ctx }) => {
-      if (ctx.user.role !== "admin") throw new Error("Forbidden");
+  listPendingAnswers: adminProcedure
+    .query(async () => {
       const db = await getDb();
       if (!db) return [];
       return db.select().from(communityAnswers)
@@ -221,16 +220,17 @@ export const communityRouter = router({
         .orderBy(desc(communityAnswers.createdAt));
     }),
 
-  approveAnswer: protectedProcedure
-    .input(z.object({ id: z.number(), approve: z.boolean() }))
+  approveAnswer: adminProcedure
+    .input(z.object({ id: z.number(), approve: z.boolean(), adminNotes: z.string().max(3_000).optional() }).superRefine((value, ctx) => {
+      if (!value.approve && !value.adminNotes?.trim()) ctx.addIssue({ code: "custom", path: ["adminNotes"], message: "A rejection note is required." });
+    }))
     .mutation(async ({ input, ctx }) => {
-      if (ctx.user.role !== "admin") throw new Error("Forbidden");
       const db = await getDb();
       if (!db) return;
       const [answer] = await db.select().from(communityAnswers).where(eq(communityAnswers.id, input.id)).limit(1);
       if (!answer) throw new TRPCError({ code: "NOT_FOUND", message: "Answer not found" });
       await db.update(communityAnswers)
-        .set({ status: input.approve ? "approved" : "removed", updatedAt: new Date() })
+        .set({ status: input.approve ? "approved" : "rejected", adminNotes: input.adminNotes?.trim() || null, reviewedByUserId: ctx.user.id, reviewedAt: new Date(), updatedAt: new Date() })
         .where(eq(communityAnswers.id, input.id));
       if (input.approve && answer.status === "pending") {
         await db

@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { eq, and, like, or, desc, asc, inArray, sql, gte, lt } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
-import { router, publicProcedure, protectedProcedure } from "../_core/trpc";
+import { router, publicProcedure, adminProcedure } from "../_core/trpc";
 import { getDb } from "../db";
 import { events, eventRsvps } from "../../drizzle/schema";
 import { notifyOwner } from "../_core/notification";
@@ -243,6 +243,7 @@ export const eventsRouter = router({
         status: "pending_review",
         source: "submitted",
         submittedBy: ctx.user?.id ?? null,
+        submitterEmail: input.submitterEmail,
       });
 
       // Notify owner
@@ -266,16 +267,18 @@ export const eventsRouter = router({
     }),
 
   // ── Admin: approve/reject submitted event ───────────────────────────────
-  updateStatus: protectedProcedure
+  updateStatus: adminProcedure
     .input(z.object({
       id: z.number().int().positive(),
-      status: z.enum(["upcoming", "past", "cancelled", "pending_review"]),
+      status: z.enum(["upcoming", "past", "cancelled", "pending_review", "rejected"]),
       featured: z.boolean().optional(),
+      adminNotes: z.string().max(3_000).optional(),
+    }).superRefine((value, ctx) => {
+      if (value.status === "rejected" && !value.adminNotes?.trim()) {
+        ctx.addIssue({ code: "custom", path: ["adminNotes"], message: "A rejection note is required." });
+      }
     }))
     .mutation(async ({ input, ctx }) => {
-      if (ctx.user.role !== "admin") {
-        throw new TRPCError({ code: "FORBIDDEN" });
-      }
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
 
@@ -283,6 +286,8 @@ export const eventsRouter = router({
         .set({
           status: input.status,
           ...(input.featured !== undefined ? { featured: input.featured } : {}),
+          ...(input.adminNotes !== undefined ? { adminNotes: input.adminNotes.trim() || null } : {}),
+          ...(input.status !== "pending_review" ? { reviewedByUserId: ctx.user.id, reviewedAt: new Date() } : {}),
         })
         .where(eq(events.id, input.id));
 
@@ -290,11 +295,8 @@ export const eventsRouter = router({
     }),
 
   // ── Admin: get all events including pending ──────────────────────────────
-  adminList: protectedProcedure
-    .query(async ({ ctx }) => {
-      if (ctx.user.role !== "admin") {
-        throw new TRPCError({ code: "FORBIDDEN" });
-      }
+  adminList: adminProcedure
+    .query(async () => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
 

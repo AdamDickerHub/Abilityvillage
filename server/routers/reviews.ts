@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { router, publicProcedure, protectedProcedure } from "../_core/trpc";
+import { router, publicProcedure, protectedProcedure, adminProcedure } from "../_core/trpc";
 import { getDb } from "../db";
 import { professionalReviews } from "../../drizzle/schema";
 import { eq, desc, and, sql, avg } from "drizzle-orm";
@@ -86,9 +86,8 @@ export const reviewsRouter = router({
       return { success: true };
     }),
 
-  listPendingReviews: protectedProcedure
-    .query(async ({ ctx }) => {
-      if (ctx.user.role !== "admin") throw new Error("Forbidden");
+  listPendingReviews: adminProcedure
+    .query(async () => {
       const db = await getDb();
       if (!db) return [];
       return db.select().from(professionalReviews)
@@ -96,14 +95,15 @@ export const reviewsRouter = router({
         .orderBy(desc(professionalReviews.createdAt));
     }),
 
-  approveReview: protectedProcedure
-    .input(z.object({ id: z.number(), approve: z.boolean() }))
+  approveReview: adminProcedure
+    .input(z.object({ id: z.number(), approve: z.boolean(), adminNotes: z.string().max(3_000).optional() }).superRefine((value, ctx) => {
+      if (!value.approve && !value.adminNotes?.trim()) ctx.addIssue({ code: "custom", path: ["adminNotes"], message: "A rejection note is required." });
+    }))
     .mutation(async ({ input, ctx }) => {
-      if (ctx.user.role !== "admin") throw new Error("Forbidden");
       const db = await getDb();
       if (!db) return;
       await db.update(professionalReviews)
-        .set({ status: input.approve ? "approved" : "removed", updatedAt: new Date() })
+        .set({ status: input.approve ? "approved" : "rejected", adminNotes: input.adminNotes?.trim() || null, reviewedByUserId: ctx.user.id, reviewedAt: new Date(), updatedAt: new Date() })
         .where(eq(professionalReviews.id, input.id));
     }),
 });

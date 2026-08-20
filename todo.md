@@ -2041,10 +2041,21 @@
 - [x] Verify the corrected live article on desktop and mobile before publication
 
 ## Current request: Secure Outrank API Synchronization
-- [ ] Rotate the API key displayed in the screenshot and collect only the replacement through secure project secret management
-- [ ] Verify the current Outrank API article-list and article-detail contract before building synchronization
-- [ ] Add idempotent server-side Outrank article synchronization with automatic publication for valid source articles
-- [ ] Validate the integration without exposing article API credentials in source, logs, or public responses
+- [ ] Deferred by user: rotate the API key displayed in the screenshot and collect only the replacement through secure project secret management
+- [ ] Deferred by user: verify the current Outrank API article-list and article-detail contract before building synchronization
+- [ ] Deferred by user: add idempotent server-side Outrank article synchronization with automatic publication for valid source articles
+- [ ] Deferred by user: validate the integration without exposing article API credentials in source, logs, or public responses
+
+## Current request: Unified Administrator Approval Workspace
+- [x] Audit all pending event, resource, directory, sponsorship, and related submission entities and their current approval actions
+- [x] Add consistent approve and reject procedures with optional rejection notes and submitter notifications where applicable
+- [x] Build a fixed admin sidebar with per-queue pending counts and a clear review workspace that removes the oversized scrolling strip
+- [x] Add regression coverage and verify every approval and rejection path on desktop and phone layouts
+
+## Current request: Sponsorship Approval Query Repair
+- [x] Diagnose the failed sponsorship campaign query used by the administrator sidebar
+- [x] Replace the incompatible aggregation with a database-compatible campaign query
+- [x] Add regression coverage and verify the admin workspace no longer logs the sponsorship query error
 
 ## Current request: Child-Friendly History Hub
 - [x] Review the supplied child-friendly 9/11 resource and define an accessible, age-appropriate teaching scope

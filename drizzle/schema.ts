@@ -563,11 +563,15 @@ export const events = mysqlTable("events", {
   // Capacity
   attendeesExpected: varchar("attendeesExpected", { length: 64 }), // e.g. "2,000+"
   // Status
-  status: mysqlEnum("status", ["upcoming", "ongoing", "past", "cancelled", "pending_review"])
+  status: mysqlEnum("status", ["upcoming", "ongoing", "past", "cancelled", "pending_review", "rejected"])
     .default("pending_review").notNull(),
   source: mysqlEnum("source", ["scraped", "submitted", "admin"]).default("admin").notNull(),
   featured: boolean("featured").default(false).notNull(),
   // Metadata
+  submitterEmail: varchar("submitterEmail", { length: 320 }),
+  adminNotes: text("adminNotes"),
+  reviewedByUserId: int("reviewedByUserId"),
+  reviewedAt: timestamp("reviewedAt"),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
   submittedBy: int("submittedBy"), // userId if community-submitted
@@ -575,6 +579,34 @@ export const events = mysqlTable("events", {
 
 export type Event = typeof events.$inferSelect;
 export type InsertEvent = typeof events.$inferInsert;
+
+/**
+ * Private editorial ideas and proposed materials. A proposal remains private
+ * until an administrator individually approves it for a separate publication
+ * workflow; approval never creates a public page automatically.
+ */
+export const resourceProposals = mysqlTable("resource_proposals", {
+  id: int("id").autoincrement().primaryKey(),
+  title: varchar("title", { length: 256 }).notNull(),
+  summary: text("summary").notNull(),
+  rationale: text("rationale"),
+  safeguards: text("safeguards"),
+  officialSources: text("official_sources"),
+  sourceKind: mysqlEnum("source_kind", ["internal", "submitted"]).default("internal").notNull(),
+  submitterName: varchar("submitter_name", { length: 256 }),
+  submitterEmail: varchar("submitter_email", { length: 320 }),
+  status: mysqlEnum("status", ["pending", "approved", "denied"]).default("pending").notNull(),
+  adminDecisionNote: text("admin_decision_note"),
+  decidedByUserId: int("decided_by_user_id"),
+  decidedAt: timestamp("decided_at"),
+  decisionEmailStatus: mysqlEnum("decision_email_status", ["not_applicable", "pending", "sent", "failed"]).default("not_applicable").notNull(),
+  decisionEmailSentAt: timestamp("decision_email_sent_at"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type ResourceProposal = typeof resourceProposals.$inferSelect;
+export type InsertResourceProposal = typeof resourceProposals.$inferInsert;
 
 /**
  * event_rsvps — tracks RSVPs for in-person/hybrid events (not webinars)
@@ -1061,7 +1093,10 @@ export const communityQuestions = mysqlTable("community_questions", {
   upvotes: int("upvotes").default(0).notNull(),
   answerCount: int("answerCount").default(0).notNull(),
   pinned: boolean("pinned").default(false).notNull(),
-  status: mysqlEnum("status", ["pending", "active", "closed", "removed"]).default("pending").notNull(),
+  status: mysqlEnum("status", ["pending", "active", "closed", "removed", "rejected"]).default("pending").notNull(),
+  adminNotes: text("adminNotes"),
+  reviewedByUserId: int("reviewedByUserId"),
+  reviewedAt: timestamp("reviewedAt"),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
@@ -1079,7 +1114,10 @@ export const communityAnswers = mysqlTable("community_answers", {
   body: text("body").notNull(),
   upvotes: int("upvotes").default(0).notNull(),
   isAccepted: boolean("isAccepted").default(false).notNull(),
-  status: mysqlEnum("status", ["pending", "approved", "removed"]).default("pending").notNull(),
+  status: mysqlEnum("status", ["pending", "approved", "removed", "rejected"]).default("pending").notNull(),
+  adminNotes: text("adminNotes"),
+  reviewedByUserId: int("reviewedByUserId"),
+  reviewedAt: timestamp("reviewedAt"),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
@@ -1114,7 +1152,10 @@ export const professionalReviews = mysqlTable("professional_reviews", {
   body: text("body").notNull(),
   helpfulCount: int("helpfulCount").default(0).notNull(),
   verified: boolean("verified").default(false).notNull(),  // verified patient/client
-  status: mysqlEnum("status", ["pending", "approved", "removed"]).default("pending").notNull(),
+  status: mysqlEnum("status", ["pending", "approved", "removed", "rejected"]).default("pending").notNull(),
+  adminNotes: text("adminNotes"),
+  reviewedByUserId: int("reviewedByUserId"),
+  reviewedAt: timestamp("reviewedAt"),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });

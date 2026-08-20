@@ -139,9 +139,11 @@ export const sponsorshipRouter = router({
 
   adminCampaigns: adminProcedure.query(async () => {
     const db = await getDb(); if (!db) return [];
-    return asRows(await db.execute(sql`SELECT c.*,sp.organization_name,sp.contact_name,sp.contact_email,GROUP_CONCAT(i.label SEPARATOR ', ') AS placements FROM sponsorship_campaigns c JOIN sponsor_profiles sp ON sp.id=c.sponsor_profile_id LEFT JOIN sponsorship_placements p ON p.campaign_id=c.id LEFT JOIN sponsorship_inventory i ON i.id=p.inventory_id GROUP BY c.id ORDER BY FIELD(c.status,'pending_approval','purchased','pending_payment','draft','approved','rejected'),c.updated_at DESC`));
+    return asRows(await db.execute(sql`SELECT c.*,sp.organization_name,sp.contact_name,sp.contact_email,(SELECT GROUP_CONCAT(i2.label SEPARATOR ', ') FROM sponsorship_placements p2 LEFT JOIN sponsorship_inventory i2 ON i2.id=p2.inventory_id WHERE p2.campaign_id=c.id) AS placements FROM sponsorship_campaigns c JOIN sponsor_profiles sp ON sp.id=c.sponsor_profile_id ORDER BY FIELD(c.status,'pending_approval','purchased','pending_payment','draft','approved','rejected'),c.updated_at DESC`));
   }),
-  adminReviewCampaign: adminProcedure.input(z.object({ campaignId: z.number().int().positive(), decision: z.enum(["approve", "reject", "pause"]), adminNotes: z.string().max(3000).optional() })).mutation(async ({ input, ctx }) => {
+  adminReviewCampaign: adminProcedure.input(z.object({ campaignId: z.number().int().positive(), decision: z.enum(["approve", "reject", "pause"]), adminNotes: z.string().max(3000).optional() }).superRefine((value, ctx) => {
+    if (value.decision === "reject" && !value.adminNotes?.trim()) ctx.addIssue({ code: "custom", path: ["adminNotes"], message: "A rejection note is required." });
+  })).mutation(async ({ input, ctx }) => {
     const db = await getDb(); if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
     const campaignStatus = input.decision === "approve" ? "approved" : input.decision === "pause" ? "paused" : "rejected";
     const placementStatus = input.decision === "approve" ? "approved" : input.decision === "pause" ? "cancelled" : "rejected";

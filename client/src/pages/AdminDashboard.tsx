@@ -110,8 +110,10 @@ function buildCOTWEmailHtml(): string {
 import SEO from "@/components/SEO";
 import FirstMonthPerformanceReview from "@/components/FirstMonthPerformanceReview";
 import { GuidedStartConversionSummary, QuarterlySearchInsightsChecklist } from "@/components/AdminInsightReviewGuides";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 type AdminTab = "submissions" | "users" | "blog" | "claims" | "newsletter" | "events" | "org-suggestions" | "feature-requests" | "analytics" | "downloads" | "search-analytics" | "resource-proposals" | "community-qa" | "reviews";
+type RejectionPrompt = { title: string; description: string; onConfirm: (note: string) => void };
 
 const STATUS_COLORS: Record<string, string> = {
   pending: "oklch(0.72 0.15 55)",
@@ -130,6 +132,7 @@ type SearchInsightStatus = (typeof SEARCH_INSIGHT_STATUSES)[number];
 
 export default function AdminDashboard() {
   const { user, loading, isAuthenticated } = useAuth();
+  const utils = trpc.useUtils();
   const [activeTab, setActiveTab] = useState<AdminTab>(() => {
     const requested = new URLSearchParams(window.location.search).get("tab") as AdminTab | null;
     const allowed: AdminTab[] = ["submissions", "users", "blog", "claims", "newsletter", "events", "org-suggestions", "feature-requests", "analytics", "downloads", "search-analytics", "resource-proposals", "community-qa", "reviews"];
@@ -147,6 +150,7 @@ export default function AdminDashboard() {
   const [searchInsightNotes, setSearchInsightNotes] = useState<Record<number, string>>({});
   const [searchInsightExportMessage, setSearchInsightExportMessage] = useState("");
   const [roleChangeConfirm, setRoleChangeConfirm] = useState<number | null>(null);
+  const [rejectionPrompt, setRejectionPrompt] = useState<RejectionPrompt | null>(null);
 
   const { data: submissions, isLoading: subLoading, refetch: refetchSubs } = trpc.practice.getAll.useQuery({}, {
     enabled: isAuthenticated && user?.role === "admin",
@@ -160,7 +164,7 @@ export default function AdminDashboard() {
     enabled: isAuthenticated && user?.role === "admin" && activeTab === "blog",
   });
   const { data: claims, isLoading: claimsLoading, refetch: refetchClaims } = trpc.claim.getAll.useQuery({ status: "all" }, {
-    enabled: isAuthenticated && user?.role === "admin" && activeTab === "claims",
+    enabled: isAuthenticated && user?.role === "admin",
   });
   const { data: subscribers, isLoading: subsLoading } = trpc.newsletter.getAll.useQuery(undefined, {
     enabled: isAuthenticated && user?.role === "admin" && activeTab === "newsletter",
@@ -169,15 +173,23 @@ export default function AdminDashboard() {
     enabled: isAuthenticated && user?.role === "admin",
   });
   const { data: adminEvents, isLoading: eventsLoading, refetch: refetchEvents } = trpc.events.adminList.useQuery(undefined, {
-    enabled: isAuthenticated && user?.role === "admin" && activeTab === "events",
+    enabled: isAuthenticated && user?.role === "admin",
   });
   const { data: orgSuggestions, isLoading: orgSuggestionsLoading } = trpc.directory.listOrgSuggestions.useQuery({ status: "all" }, {
-    enabled: isAuthenticated && user?.role === "admin" && activeTab === "org-suggestions",
+    enabled: isAuthenticated && user?.role === "admin",
   });
   const { data: featureReqs, isLoading: featureReqsLoading, refetch: refetchFeatureReqs } = trpc.directory.listFeatureRequests.useQuery(undefined, {
-    enabled: isAuthenticated && user?.role === "admin" && activeTab === "feature-requests",
+    enabled: isAuthenticated && user?.role === "admin",
   });
   const updateEventStatusMutation = trpc.events.updateStatus.useMutation({ onSuccess: () => refetchEvents() });
+  const reviewOrgSuggestionMutation = trpc.directory.reviewOrgSuggestion.useMutation({ onSuccess: () => utils.directory.listOrgSuggestions.invalidate() });
+  const { data: resourceProposals, isLoading: resourceProposalsLoading } = trpc.resourceProposals.adminList.useQuery(undefined, {
+    enabled: isAuthenticated && user?.role === "admin",
+  });
+  const reviewResourceProposalMutation = trpc.resourceProposals.review.useMutation({ onSuccess: () => utils.resourceProposals.adminList.invalidate() });
+  const { data: sponsorshipCampaigns } = trpc.sponsorship.adminCampaigns.useQuery(undefined, {
+    enabled: isAuthenticated && user?.role === "admin",
+  });
   const updateFeatureReqMutation = trpc.directory.updateFeatureRequestStatus.useMutation({ onSuccess: () => refetchFeatureReqs() });
   // Search analytics
   const { data: topQueries, refetch: refetchTopQueries } = trpc.aiSearch.getTopQueries.useQuery(
@@ -237,18 +249,18 @@ export default function AdminDashboard() {
   // Community Q&A moderation
   const { data: pendingQuestions, refetch: refetchQuestions } = trpc.community.listPendingQuestions.useQuery(
     undefined,
-    { enabled: isAuthenticated && user?.role === "admin" && activeTab === "community-qa" }
+    { enabled: isAuthenticated && user?.role === "admin" }
   );
   const { data: pendingAnswers, refetch: refetchAnswers } = trpc.community.listPendingAnswers.useQuery(
     undefined,
-    { enabled: isAuthenticated && user?.role === "admin" && activeTab === "community-qa" }
+    { enabled: isAuthenticated && user?.role === "admin" }
   );
   const approveQuestionMutation = trpc.community.approveQuestion.useMutation({ onSuccess: () => refetchQuestions() });
   const approveAnswerMutation = trpc.community.approveAnswer.useMutation({ onSuccess: () => refetchAnswers() });
   // Reviews moderation
   const { data: pendingReviews, refetch: refetchReviews } = trpc.reviews.listPendingReviews.useQuery(
     undefined,
-    { enabled: isAuthenticated && user?.role === "admin" && activeTab === "reviews" }
+    { enabled: isAuthenticated && user?.role === "admin" }
   );
   const approveReviewMutation = trpc.reviews.approveReview.useMutation({ onSuccess: () => refetchReviews() });
   const reviewClaimMutation = trpc.claim.review.useMutation({
@@ -300,23 +312,30 @@ export default function AdminDashboard() {
   const pendingCount = submissions?.filter(s => s.status === "pending").length ?? 0;
   const approvedCount = submissions?.filter(s => s.status === "approved").length ?? 0;
   const rejectedCount = submissions?.filter(s => s.status === "rejected").length ?? 0;
+  const eventPendingCount = (adminEvents as any[])?.filter((event: any) => event.status === "pending_review").length ?? 0;
+  const orgSuggestionPendingCount = (orgSuggestions as any[])?.filter((suggestion: any) => suggestion.status === "pending").length ?? 0;
+  const resourceProposalPendingCount = (resourceProposals ?? []).filter(proposal => proposal.status === "pending").length;
+  const claimPendingCount = claims?.filter((claim: any) => claim.status === "pending").length ?? 0;
+  const communityPendingCount = ((pendingQuestions as any[])?.length ?? 0) + ((pendingAnswers as any[])?.length ?? 0);
+  const reviewPendingCount = (pendingReviews as any[])?.length ?? 0;
+  const totalPendingApprovalCount = pendingCount + eventPendingCount + orgSuggestionPendingCount + resourceProposalPendingCount + claimPendingCount + communityPendingCount + reviewPendingCount;
   const publishedPosts = posts?.filter(p => p.published).length ?? 0;
   const draftPosts = posts?.filter(p => !p.published).length ?? 0;
   const adminTabs = [
     { id: "submissions" as AdminTab, label: "Practice Submissions", icon: Building2, badge: pendingCount },
+    { id: "events" as AdminTab, label: "Events", icon: Calendar, badge: eventPendingCount },
+    { id: "org-suggestions" as AdminTab, label: "Org Suggestions", icon: Building2, badge: orgSuggestionPendingCount },
+    { id: "resource-proposals" as AdminTab, label: "Resource Proposals", icon: Lightbulb, badge: resourceProposalPendingCount },
+    { id: "claims" as AdminTab, label: "Claim Requests", icon: Shield, badge: claimPendingCount },
+    { id: "community-qa" as AdminTab, label: "Community Q&A", icon: MessageSquare, badge: communityPendingCount },
+    { id: "reviews" as AdminTab, label: "Reviews", icon: Star, badge: reviewPendingCount },
+    { id: "feature-requests" as AdminTab, label: "Feature Requests", icon: Lightbulb, badge: (featureReqs as any[])?.filter((r: any) => r.status === "new").length ?? 0 },
     { id: "users" as AdminTab, label: "Users", icon: Users, badge: 0 },
     { id: "blog" as AdminTab, label: "Blog Posts", icon: BookOpen, badge: 0 },
-    { id: "claims" as AdminTab, label: "Claim Requests", icon: Shield, badge: claims?.filter((c: any) => c.status === "pending").length ?? 0 },
     { id: "newsletter" as AdminTab, label: "Newsletter", icon: Mail, badge: subCount ?? 0 },
-    { id: "events" as AdminTab, label: "Events", icon: Calendar, badge: (adminEvents as any[])?.filter((e: any) => e.status === "pending_review").length ?? 0 },
-    { id: "org-suggestions" as AdminTab, label: "Org Suggestions", icon: Building2, badge: (orgSuggestions as any[])?.filter((s: any) => s.status === "pending").length ?? 0 },
-    { id: "feature-requests" as AdminTab, label: "Feature Requests", icon: Lightbulb, badge: (featureReqs as any[])?.filter((r: any) => r.status === "new").length ?? 0 },
     { id: "analytics" as AdminTab, label: "Analytics", icon: BarChart2, badge: 0 },
     { id: "downloads" as AdminTab, label: "Downloads", icon: Download, badge: 0 },
     { id: "search-analytics" as AdminTab, label: "Search Analytics", icon: Search, badge: 0 },
-    { id: "resource-proposals" as AdminTab, label: "Resource Proposals", icon: Lightbulb, badge: 1 },
-    { id: "community-qa" as AdminTab, label: "Community Q&A", icon: MessageSquare, badge: ((pendingQuestions as any[])?.length ?? 0) + ((pendingAnswers as any[])?.length ?? 0) },
-    { id: "reviews" as AdminTab, label: "Reviews", icon: Star, badge: (pendingReviews as any[])?.length ?? 0 },
   ];
 
   return (
@@ -347,7 +366,7 @@ export default function AdminDashboard() {
             {/* Stats row */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {[
-                { label: "Pending Review", value: pendingCount, color: "oklch(0.72 0.15 55)", icon: Clock },
+                { label: "Pending Approvals", value: totalPendingApprovalCount, color: "oklch(0.72 0.15 55)", icon: Clock },
                 { label: "Approved", value: approvedCount, color: "oklch(0.55 0.15 140)", icon: CheckCircle },
                 { label: "Rejected", value: rejectedCount, color: "oklch(0.65 0.15 10)", icon: XCircle },
                 { label: "Total Users", value: users?.length ?? "—", color: "oklch(0.48 0.12 192)", icon: Users },
@@ -365,41 +384,37 @@ export default function AdminDashboard() {
           </div>
         </section>
 
-        {/* -- TABS -- */}
-        <div className="bg-white border-b border-gray-200 sticky top-[88px] z-10">
-          <div className="max-w-5xl mx-auto px-4">
-            <label className="block py-3 md:hidden">
-              <span className="sr-only">Choose an admin workspace</span>
-              <select value={activeTab} onChange={event => setActiveTab(event.target.value as AdminTab)} className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm font-semibold text-gray-800 focus:outline-none focus:ring-2 focus:ring-teal-600">
+        <div className="mx-auto grid max-w-7xl gap-6 px-4 py-8 lg:grid-cols-[17rem_minmax(0,1fr)] lg:items-start">
+          <aside className="hidden lg:sticky lg:top-[104px] lg:block" aria-label="Administrator workspace navigation">
+            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+              <div className="border-b border-slate-100 bg-slate-950 px-4 py-4 text-white">
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-200">Review queues</p>
+                <p className="mt-1 text-sm text-white/80">Counts update as decisions are saved.</p>
+              </div>
+              <nav className="max-h-[calc(100vh-16rem)] space-y-1 overflow-y-auto p-2">
+                {adminTabs.map(tab => {
+                  const active = activeTab === tab.id;
+                  return <button key={tab.id} onClick={() => setActiveTab(tab.id)} className={`flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-left text-sm font-semibold transition-colors ${active ? "bg-teal-700 text-white" : "text-slate-700 hover:bg-teal-50 hover:text-teal-900"}`} aria-current={active ? "page" : undefined}>
+                    <tab.icon className="h-4 w-4 shrink-0" />
+                    <span className="min-w-0 flex-1 truncate">{tab.label}</span>
+                    {tab.badge > 0 && <span className={`min-w-5 rounded-full px-1.5 py-0.5 text-center text-xs font-bold ${active ? "bg-white text-teal-800" : "bg-amber-100 text-amber-900"}`}>{tab.badge}</span>}
+                  </button>;
+                })}
+              </nav>
+              <div className="border-t border-slate-100 p-2">
+                <Link href="/admin/sponsorships" className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-orange-50 hover:text-orange-900"><CircleDollarSign className="h-4 w-4" /><span className="min-w-0 flex-1 truncate">Sponsorships</span>{(sponsorshipCampaigns ?? []).filter((campaign: any) => campaign.status === "pending_approval").length > 0 && <span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-xs font-bold text-amber-900">{(sponsorshipCampaigns ?? []).filter((campaign: any) => campaign.status === "pending_approval").length}</span>}</Link>
+                <Link href="/admin/migration-submissions" className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-teal-50 hover:text-teal-900"><ClipboardCheck className="h-4 w-4" /><span className="truncate">Stories & employment</span></Link>
+              </div>
+            </div>
+          </aside>
+
+          <div className="min-w-0">
+            <label className="mb-5 block lg:hidden">
+              <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-slate-600">Administrator workspace</span>
+              <select value={activeTab} onChange={event => setActiveTab(event.target.value as AdminTab)} className="w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600">
                 {adminTabs.map(tab => <option key={tab.id} value={tab.id}>{tab.label}{tab.badge > 0 ? ` (${tab.badge})` : ""}</option>)}
               </select>
             </label>
-            <div className="hidden gap-1 overflow-x-auto py-2 md:flex" aria-label="Administrator workspace sections">
-              {adminTabs.map(tab => (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
-                  className="flex shrink-0 items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200"
-                  style={{
-                    backgroundColor: activeTab === tab.id ? "oklch(0.48 0.12 192 / 0.1)" : "transparent",
-                    color: activeTab === tab.id ? "oklch(0.48 0.12 192)" : "oklch(0.45 0.02 240)",
-                  }}
-                >
-                  <tab.icon className="w-4 h-4" />
-                  {tab.label}
-                  {tab.badge > 0 && (
-                    <span className="px-1.5 py-0.5 rounded-full text-xs font-bold text-white"
-                      style={{ backgroundColor: "oklch(0.72 0.15 55)" }}>
-                      {tab.badge}
-                    </span>
-                  )}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="max-w-5xl mx-auto px-4 py-10">
 
           {/* -- SUBMISSIONS TAB -- */}
           {activeTab === "submissions" && (
@@ -471,7 +486,7 @@ export default function AdminDashboard() {
                                 <CheckCircle className="w-3.5 h-3.5" /> Approve
                               </button>
                               <button
-                                onClick={e => { e.stopPropagation(); updateStatusMutation.mutate({ id: sub.id, status: "rejected", adminNotes: adminNotes[sub.id] }); }}
+                                onClick={e => { e.stopPropagation(); setRejectionPrompt({ title: `Reject ${sub.organization ?? `${sub.firstName} ${sub.lastName}`}`, description: "The note is saved to this private listing submission and is required for a rejection.", onConfirm: adminNotes => updateStatusMutation.mutate({ id: sub.id, status: "rejected", adminNotes }) }); }}
                                 disabled={updateStatusMutation.isPending}
                                 className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold text-white transition-colors"
                                 style={{ backgroundColor: "oklch(0.65 0.15 10)" }}
@@ -729,7 +744,7 @@ export default function AdminDashboard() {
                               style={{ backgroundColor: "oklch(0.55 0.15 140)" }}>
                               <CheckCircle className="w-3.5 h-3.5" /> Approve
                             </button>
-                            <button onClick={() => reviewClaimMutation.mutate({ id: claim.id, status: "rejected" })}
+                            <button onClick={() => setRejectionPrompt({ title: `Reject claim for ${claim.listingName}`, description: "The rejection note is retained with the private claim request.", onConfirm: adminNotes => reviewClaimMutation.mutate({ id: claim.id, status: "rejected", adminNotes }) })}
                               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-white text-xs font-semibold"
                               style={{ backgroundColor: "oklch(0.65 0.15 10)" }}>
                               <XCircle className="w-3.5 h-3.5" /> Reject
@@ -926,8 +941,8 @@ export default function AdminDashboard() {
                           <td className="px-5 py-3 font-medium text-gray-900 max-w-xs truncate">{ev.title}</td>
                           <td className="px-5 py-3 text-gray-600 text-xs">{ev.dateStart ? new Date(ev.dateStart).toLocaleDateString() : "—"}</td>
                           <td className="px-5 py-3 text-gray-600 text-xs">{ev.city || ev.country || (ev.isVirtual ? "Virtual" : "—")}</td>
-                          <td className="px-5 py-3"><span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold ${ev.status === "approved" ? "text-green-700 bg-green-50" : ev.status === "rejected" ? "text-red-700 bg-red-50" : "text-yellow-700 bg-yellow-50"}`}>{ev.status}</span></td>
-                          <td className="px-5 py-3">{ev.status === "pending_review" && (<div className="flex gap-2"><button onClick={() => updateEventStatusMutation.mutate({ id: ev.id, status: "upcoming" })} className="text-xs font-semibold text-green-700 bg-green-50 px-2 py-1 rounded-lg hover:bg-green-100 transition-colors flex items-center gap-1"><CheckCircle className="h-3 w-3" /> Approve</button><button onClick={() => updateEventStatusMutation.mutate({ id: ev.id, status: "cancelled" })} className="text-xs font-semibold text-red-700 bg-red-50 px-2 py-1 rounded-lg hover:bg-red-100 transition-colors flex items-center gap-1"><XCircle className="h-3 w-3" /> Reject</button></div>)}</td>
+                          <td className="px-5 py-3"><span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold ${ev.status === "upcoming" ? "text-green-700 bg-green-50" : ev.status === "rejected" ? "text-red-700 bg-red-50" : "text-yellow-700 bg-yellow-50"}`}>{ev.status === "upcoming" ? "approved" : ev.status}</span></td>
+                          <td className="px-5 py-3">{ev.status === "pending_review" && (<div className="flex gap-2"><button onClick={() => updateEventStatusMutation.mutate({ id: ev.id, status: "upcoming" })} disabled={updateEventStatusMutation.isPending} className="text-xs font-semibold text-green-700 bg-green-50 px-2 py-1 rounded-lg hover:bg-green-100 disabled:opacity-60 transition-colors flex items-center gap-1"><CheckCircle className="h-3 w-3" /> Approve</button><button onClick={() => setRejectionPrompt({ title: `Reject event “${ev.title}”`, description: "The reason will be saved with this private event submission.", onConfirm: adminNotes => updateEventStatusMutation.mutate({ id: ev.id, status: "rejected", adminNotes }) })} disabled={updateEventStatusMutation.isPending} className="text-xs font-semibold text-red-700 bg-red-50 px-2 py-1 rounded-lg hover:bg-red-100 disabled:opacity-60 transition-colors flex items-center gap-1"><XCircle className="h-3 w-3" /> Reject</button></div>)}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -958,6 +973,8 @@ export default function AdminDashboard() {
                         {sug.website && <a href={sug.website} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-teal-600 hover:underline"><Globe className="h-3 w-3" />Website</a>}
                         <span>By: {sug.submitterName} ({sug.submitterEmail}) · {new Date(sug.createdAt).toLocaleDateString()}</span>
                       </div>
+                      {sug.status === "pending" && <div className="mt-4 flex flex-wrap gap-2 border-t border-slate-100 pt-4"><button onClick={() => reviewOrgSuggestionMutation.mutate({ id: sug.id, status: "approved" })} disabled={reviewOrgSuggestionMutation.isPending} className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 px-3 py-2 text-xs font-bold text-white disabled:opacity-60"><CheckCircle className="h-3.5 w-3.5" /> Approve</button><button onClick={() => setRejectionPrompt({ title: `Reject ${sug.orgName}`, description: "The reason will be stored with this private organization suggestion.", onConfirm: adminNotes => reviewOrgSuggestionMutation.mutate({ id: sug.id, status: "rejected", adminNotes }) })} disabled={reviewOrgSuggestionMutation.isPending} className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-bold text-rose-800 disabled:opacity-60"><XCircle className="h-3.5 w-3.5" /> Reject</button></div>}
+                      {sug.adminNotes && <p className="mt-3 text-xs text-slate-500"><strong>Decision note:</strong> {sug.adminNotes}</p>}
                     </div>
                   ))}
                 </div>
@@ -1100,7 +1117,7 @@ export default function AdminDashboard() {
                               <ThumbsUp className="h-3.5 w-3.5" /> Approve
                             </button>
                             <button
-                              onClick={() => approveQuestionMutation.mutate({ id: q.id, approve: false })}
+                              onClick={() => setRejectionPrompt({ title: "Reject community question", description: "The reason will be saved with this private moderation decision.", onConfirm: adminNotes => approveQuestionMutation.mutate({ id: q.id, approve: false, adminNotes }) })}
                               disabled={approveQuestionMutation.isPending}
                               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-50 text-red-700 hover:bg-red-100 transition-colors"
                             >
@@ -1143,7 +1160,7 @@ export default function AdminDashboard() {
                               <ThumbsUp className="h-3.5 w-3.5" /> Approve
                             </button>
                             <button
-                              onClick={() => approveAnswerMutation.mutate({ id: a.id, approve: false })}
+                              onClick={() => setRejectionPrompt({ title: "Reject community answer", description: "The reason will be saved with this private moderation decision.", onConfirm: adminNotes => approveAnswerMutation.mutate({ id: a.id, approve: false, adminNotes }) })}
                               disabled={approveAnswerMutation.isPending}
                               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-50 text-red-700 hover:bg-red-100 transition-colors"
                             >
@@ -1196,7 +1213,7 @@ export default function AdminDashboard() {
                             <ThumbsUp className="h-3.5 w-3.5" /> Approve
                           </button>
                           <button
-                            onClick={() => approveReviewMutation.mutate({ id: r.id, approve: false })}
+                            onClick={() => setRejectionPrompt({ title: "Reject professional review", description: "The reason will be saved with this private moderation decision.", onConfirm: adminNotes => approveReviewMutation.mutate({ id: r.id, approve: false, adminNotes }) })}
                             disabled={approveReviewMutation.isPending}
                             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-50 text-red-700 hover:bg-red-100 transition-colors"
                           >
@@ -1376,74 +1393,10 @@ export default function AdminDashboard() {
           {activeTab === "resource-proposals" && (
             <div className="space-y-6">
               <div>
-                <h2 className="text-xl font-bold text-gray-900">Private Resource Proposals</h2>
-                <p className="mt-2 text-sm leading-relaxed text-gray-600">These are internal planning records, not public pages. Reviewing a proposal does not publish content, contact a visitor, change search results, or provide medical, legal, or financial guidance.</p>
+                <h2 className="text-xl font-bold text-gray-900">Resource Proposals</h2>
+                <p className="mt-2 text-sm leading-relaxed text-gray-600">Every proposal stays private until an administrator makes an individual decision. Approval records a content-planning decision only; it does not publish a page, add navigation, or contact a visitor.</p>
               </div>
-
-              <section className="rounded-3xl border border-amber-200 bg-amber-50 p-5 shadow-sm" aria-labelledby="postpartum-proposal-title">
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                  <div className="max-w-3xl">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-full bg-white px-2.5 py-1 text-xs font-bold text-amber-800 shadow-sm">Awaiting administrator decision</span>
-                      <span className="rounded-full border border-amber-200 bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-900">Not public</span>
-                    </div>
-                    <h3 id="postpartum-proposal-title" className="mt-3 text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Postpartum Support Quick-Start</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-gray-700">A proposed one-page printable for postpartum people, partners, and family members. It would offer official support routes, crisis direction, and questions for a care conversation without diagnosing a condition, collecting health information, or recommending treatment.</p>
-                  </div>
-                  <Lightbulb className="h-8 w-8 shrink-0 text-amber-700" aria-hidden="true" />
-                </div>
-
-                <div className="mt-5 grid gap-4 md:grid-cols-2">
-                  <div className="rounded-2xl border border-amber-100 bg-white/80 p-4">
-                    <h4 className="font-semibold text-gray-900">Why this is proposed</h4>
-                    <p className="mt-2 text-sm leading-relaxed text-gray-700">Aggregated private search trends identified postpartum as a recurring topic in the current small sample. This is a directional content-planning signal only; it does not establish demand, a diagnosis, or a visitor’s circumstances.</p>
-                  </div>
-                  <div className="rounded-2xl border border-amber-100 bg-white/80 p-4">
-                    <h4 className="font-semibold text-gray-900">Required safeguards</h4>
-                    <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-gray-700">
-                      <li>• Lead with local emergency services for immediate danger and 988 in the U.S. for crisis support.</li>
-                      <li>• Verify official phone numbers, availability, and links again immediately before publication.</li>
-                      <li>• Keep the printable static, account-free, and free of health-information collection.</li>
-                    </ul>
-                  </div>
-                </div>
-
-                <div className="mt-5 rounded-2xl border border-teal-100 bg-teal-50 p-4">
-                  <h4 className="font-semibold text-teal-950">Proposed official starting points</h4>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    <a className="rounded-lg bg-white px-3 py-2 text-xs font-semibold text-teal-800 shadow-sm transition hover:bg-teal-100" href="https://mchb.hrsa.gov/programs-impact/national-maternal-mental-health-hotline" target="_blank" rel="noreferrer">National Maternal Mental Health Hotline</a>
-                    <a className="rounded-lg bg-white px-3 py-2 text-xs font-semibold text-teal-800 shadow-sm transition hover:bg-teal-100" href="https://988lifeline.org/" target="_blank" rel="noreferrer">988 Suicide &amp; Crisis Lifeline</a>
-                    <a className="rounded-lg bg-white px-3 py-2 text-xs font-semibold text-teal-800 shadow-sm transition hover:bg-teal-100" href="https://postpartum.net/get-help/" target="_blank" rel="noreferrer">Postpartum Support International</a>
-                  </div>
-                </div>
-
-                <div className="mt-5 rounded-2xl border border-gray-200 bg-white p-4 text-sm leading-relaxed text-gray-700">
-                  <p className="font-semibold text-gray-900">Decision before any public work</p>
-                  <p className="mt-1">Approve, revise, or decline the proposal through the content-planning process. If approved, a separate implementation pass should create the printable, validate the live sources, and add only the cross-links that are approved. No public route, navigation entry, sitemap record, or AI-search result has been created from this proposal.</p>
-                </div>
-              </section>
-
-              <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm" aria-labelledby="recurring-hub-check-title">
-                <div className="flex items-start gap-3">
-                  <Clock className="mt-0.5 h-5 w-5 shrink-0 text-teal-700" aria-hidden="true" />
-                  <div>
-                    <h3 id="recurring-hub-check-title" className="font-semibold text-gray-900">Recurring Public-Hub Check — Owner Decision Needed</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-gray-600">No schedule has been created. Choose the approach that best fits how you want to maintain public hub quality.</p>
-                  </div>
-                </div>
-                <div className="mt-4 grid gap-4 md:grid-cols-2">
-                  <article className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-                    <h4 className="font-semibold text-gray-900">Release-time browser check</h4>
-                    <p className="mt-2 text-sm leading-relaxed text-gray-700">Run the existing public-hub smoke suite before major site releases. It verifies that all 15 core hubs render a primary heading and do not redirect public visitors to sign-in.</p>
-                    <p className="mt-3 text-xs font-semibold text-slate-600">Best for: change-focused review with no recurring background task.</p>
-                  </article>
-                  <article className="rounded-2xl border border-teal-200 bg-teal-50 p-4">
-                    <h4 className="font-semibold text-gray-900">Quarterly live-site review</h4>
-                    <p className="mt-2 text-sm leading-relaxed text-gray-700">Set up a quarterly review that opens the live public hubs, records any broken route or sign-in redirect, and returns a private owner-facing summary for follow-up.</p>
-                    <p className="mt-3 text-xs font-semibold text-teal-800">Best for: ongoing review between releases; requires an owner-approved schedule before activation.</p>
-                  </article>
-                </div>
-              </section>
+              {resourceProposalsLoading ? <div className="flex justify-center py-16"><Loader2 className="h-6 w-6 animate-spin text-teal-700" /></div> : !resourceProposals?.length ? <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center"><Lightbulb className="mx-auto h-9 w-9 text-slate-300" /><p className="mt-3 text-sm font-semibold text-slate-700">No resource proposals are waiting for review.</p></div> : <div className="space-y-4">{resourceProposals.map(proposal => <article key={proposal.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><div className="flex flex-wrap items-start justify-between gap-4"><div className="min-w-0 flex-1"><div className="flex flex-wrap items-center gap-2"><span className={`rounded-full px-2.5 py-1 text-xs font-bold ${proposal.status === "pending" ? "bg-amber-100 text-amber-900" : proposal.status === "approved" ? "bg-emerald-100 text-emerald-900" : "bg-rose-100 text-rose-900"}`}>{proposal.status === "denied" ? "rejected" : proposal.status}</span><span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">{proposal.sourceKind === "submitted" ? "Submitted proposal" : "Internal proposal"}</span></div><h3 className="mt-3 text-xl font-bold text-slate-900">{proposal.title}</h3><p className="mt-2 text-sm leading-relaxed text-slate-700">{proposal.summary}</p></div>{proposal.status === "pending" && <div className="flex shrink-0 flex-wrap gap-2"><button onClick={() => reviewResourceProposalMutation.mutate({ id: proposal.id, decision: "approve" })} disabled={reviewResourceProposalMutation.isPending} className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 px-3 py-2 text-xs font-bold text-white disabled:opacity-60"><CheckCircle className="h-3.5 w-3.5" /> Approve</button><button onClick={() => setRejectionPrompt({ title: `Reject “${proposal.title}”`, description: "The rejection reason is saved with this private proposal. It does not publish or change any public content.", onConfirm: adminNotes => reviewResourceProposalMutation.mutate({ id: proposal.id, decision: "reject", adminNotes }) })} disabled={reviewResourceProposalMutation.isPending} className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-bold text-rose-800 disabled:opacity-60"><XCircle className="h-3.5 w-3.5" /> Reject</button></div>}</div><div className="mt-4 grid gap-3 border-t border-slate-100 pt-4 md:grid-cols-2">{proposal.rationale && <div><p className="text-xs font-bold uppercase tracking-wide text-slate-500">Why proposed</p><p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-slate-700">{proposal.rationale}</p></div>}{proposal.safeguards && <div><p className="text-xs font-bold uppercase tracking-wide text-slate-500">Safeguards</p><p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-slate-700">{proposal.safeguards}</p></div>}{proposal.officialSources && <div className="md:col-span-2"><p className="text-xs font-bold uppercase tracking-wide text-slate-500">Official source context</p><p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-slate-700">{proposal.officialSources}</p></div>}</div><p className="mt-4 text-xs text-slate-500">Submitted by {proposal.submitterName || "Ability Village planning"}{proposal.submitterEmail ? ` · ${proposal.submitterEmail}` : ""} · {new Date(proposal.createdAt).toLocaleDateString()}{proposal.adminDecisionNote ? ` · Decision note: ${proposal.adminDecisionNote}` : ""}</p></article>)}</div>}
             </div>
           )}
 
@@ -1480,7 +1433,7 @@ export default function AdminDashboard() {
                             Approve
                           </button>
                           <button
-                            onClick={() => approveQuestionMutation.mutate({ id: q.id, approve: false })}
+                            onClick={() => setRejectionPrompt({ title: "Reject community question", description: "The reason will be saved with this private moderation decision.", onConfirm: adminNotes => approveQuestionMutation.mutate({ id: q.id, approve: false, adminNotes }) })}
                             disabled={approveQuestionMutation.isPending}
                             className="px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-red-500 hover:bg-red-600 disabled:opacity-50 transition-colors"
                           >
@@ -1534,7 +1487,7 @@ export default function AdminDashboard() {
                             Approve
                           </button>
                           <button
-                            onClick={() => approveReviewMutation.mutate({ id: r.id, approve: false })}
+                            onClick={() => setRejectionPrompt({ title: "Reject professional review", description: "The reason will be saved with this private moderation decision.", onConfirm: adminNotes => approveReviewMutation.mutate({ id: r.id, approve: false, adminNotes }) })}
                             disabled={approveReviewMutation.isPending}
                             className="px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-red-500 hover:bg-red-600 disabled:opacity-50 transition-colors"
                           >
@@ -1549,8 +1502,30 @@ export default function AdminDashboard() {
             </div>
           )}
         </div>
+        </div>
       </main>
+      <RejectionNoteDialog prompt={rejectionPrompt} onClose={() => setRejectionPrompt(null)} />
       <Footer />
     </div>
   );
+}
+
+function RejectionNoteDialog({ prompt, onClose }: { prompt: RejectionPrompt | null; onClose: () => void }) {
+  const [note, setNote] = useState("");
+
+  React.useEffect(() => {
+    setNote("");
+  }, [prompt]);
+
+  return <Dialog open={!!prompt} onOpenChange={open => { if (!open) onClose(); }}>
+    <DialogContent>
+      <DialogHeader>
+        <DialogTitle>{prompt?.title ?? "Reject submission"}</DialogTitle>
+        <DialogDescription>{prompt?.description ?? "Add a clear private reason before rejecting this submission."}</DialogDescription>
+      </DialogHeader>
+      <label className="block text-sm font-semibold text-slate-800">Rejection note<textarea value={note} onChange={event => setNote(event.target.value)} placeholder="Explain why this was rejected so the decision is clear." className="mt-2 min-h-28 w-full rounded-lg border border-slate-300 p-3 text-sm font-normal text-slate-800 focus:border-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-100" maxLength={3000} autoFocus /></label>
+      <p className="text-xs text-slate-500">A rejection note is required and is stored with the review decision.</p>
+      <DialogFooter><button type="button" onClick={onClose} className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-bold text-slate-700">Cancel</button><button type="button" disabled={!note.trim()} onClick={() => { prompt?.onConfirm(note.trim()); onClose(); }} className="rounded-lg bg-rose-700 px-4 py-2 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-50">Confirm rejection</button></DialogFooter>
+    </DialogContent>
+  </Dialog>;
 }

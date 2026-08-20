@@ -38,4 +38,10 @@ describe("precise Sponsor AbilityVillage marketplace", () => {
     expect(router).toContain("adminReviewCampaign");
     expect(router).toContain("c.status IN ('approved','active')");
   });
+
+  it("lists administrator campaigns without a strict SQL GROUP BY violation", () => {
+    expect(router).toContain("(SELECT GROUP_CONCAT(i2.label SEPARATOR ', ') FROM sponsorship_placements p2");
+    expect(router).toContain("WHERE p2.campaign_id=c.id) AS placements");
+    expect(router).not.toContain("GROUP_CONCAT(i.label SEPARATOR ', ') AS placements FROM sponsorship_campaigns c");
+  });
 });
