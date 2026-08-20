@@ -4,6 +4,7 @@ import { resolve } from "node:path";
 
 const read = (path: string) => readFileSync(resolve(process.cwd(), path), "utf8");
 const sponsorsPage = read("client/src/pages/Sponsors.tsx");
+const adminSponsorsPage = read("client/src/pages/AdminSponsorships.tsx");
 const router = read("server/routers/sponsorship.ts");
 const paymentRouter = read("server/routers/sponsorshipPayments.ts");
 const webhook = read("server/sponsorshipStripe.ts");
@@ -43,5 +44,16 @@ describe("precise Sponsor AbilityVillage marketplace", () => {
     expect(router).toContain("(SELECT GROUP_CONCAT(i2.label SEPARATOR ', ') FROM sponsorship_placements p2");
     expect(router).toContain("WHERE p2.campaign_id=c.id) AS placements");
     expect(router).not.toContain("GROUP_CONCAT(i.label SEPARATOR ', ') AS placements FROM sponsorship_campaigns c");
+  });
+
+  it("provides searchable, filterable, color-coded, and exportable sponsorship campaign administration", () => {
+    expect(adminSponsorsPage).toContain("Search campaigns");
+    expect(adminSponsorsPage).toContain("Campaign status");
+    expect(adminSponsorsPage).toContain("STATUS_OPTIONS");
+    expect(adminSponsorsPage).toContain("statusMeta");
+    expect(adminSponsorsPage).toContain("Export to CSV");
+    expect(adminSponsorsPage).toContain("exportFilteredCsv");
+    expect(adminSponsorsPage).toContain("CSV export respects the current search and status filter.");
+    expect(adminSponsorsPage).toContain("Rejection note");
   });
 });

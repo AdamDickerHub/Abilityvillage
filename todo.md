@@ -2057,6 +2057,12 @@
 - [x] Replace the incompatible aggregation with a database-compatible campaign query
 - [x] Add regression coverage and verify the admin workspace no longer logs the sponsorship query error
 
+## Current request: Sponsorship Campaign Administration Controls
+- [x] Add an administrator campaign search field and status filter
+- [x] Add clear color-coded sponsorship campaign status badges
+- [x] Add a CSV export covering the currently filtered campaign list
+- [x] Add focused regression and desktop/mobile verification for campaign controls
+
 ## Current request: Child-Friendly History Hub
 - [x] Review the supplied child-friendly 9/11 resource and define an accessible, age-appropriate teaching scope
 - [x] Build a scalable History Hub with a clear landing page and future-topic structure
