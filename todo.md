@@ -2070,9 +2070,9 @@
 - [x] Add focused regression and desktop/mobile verification for campaign details, bulk actions, and pagination
 
 ## Current request: Crawler Sitemap Exposure Repair
-- [ ] Audit live robots.txt, sitemap index, section sitemaps, and crawler response headers
-- [ ] Repair sitemap discovery or XML delivery issues that block clean crawler access
-- [ ] Verify live sitemap XML validity, robots discovery, and representative indexed URLs
+- [x] Audit live robots.txt, sitemap index, section sitemaps, and crawler response headers
+- [x] Repair sitemap discovery or XML delivery issues that block clean crawler access
+- [x] Verify live sitemap XML validity, robots discovery, and representative indexed URLs
 
 ## Current request: Child-Friendly History Hub
 - [x] Review the supplied child-friendly 9/11 resource and define an accessible, age-appropriate teaching scope
