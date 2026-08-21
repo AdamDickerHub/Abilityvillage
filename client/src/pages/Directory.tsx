@@ -145,12 +145,6 @@ function CascadingNav({
 
   return (
     <div className="bg-white border-b border-gray-100 sticky top-0 z-30 shadow-sm">
-      <SEO
-        title="Find Professionals & Organizations"
-        description="Search 39,000+ verified disability professionals and organizations worldwide. Filter by condition, region, specialty, and more."
-        url="/directory"
-        keywords="disability professionals directory, special needs therapists, autism specialists, disability organizations"
-      />
       {/* Level 1 — Region tabs */}
       <div className="max-w-7xl mx-auto px-4">
         <div className="flex items-center gap-0.5 overflow-x-auto scrollbar-none">
@@ -788,15 +782,76 @@ export default function DirectoryPage() {
     setRadiusKm(null);
   };
 
+  const directoryHref = (overrides: Partial<{
+    region: RegionKey;
+    country: string;
+    state: string;
+    city: string;
+    type: "Organization" | "Professional" | "all";
+    condition: string;
+  }> = {}) => {
+    const next = new URLSearchParams();
+    const values = {
+      region: activeRegion,
+      country: geoCountry,
+      state: geoState,
+      city: cityFilter,
+      type: activeListingType,
+      condition: conditionFilter,
+      ...overrides,
+    };
+    if (values.type !== "all") next.set("type", values.type);
+    if (values.condition) next.set("condition", values.condition);
+    if (values.region !== "all") next.set("region", values.region);
+    if (values.country) next.set("country", values.country);
+    if (values.state) next.set("state", values.state);
+    if (values.city) next.set("city", values.city);
+    const query = next.toString();
+    return `/directory${query ? `?${query}` : ""}`;
+  };
+
+  const listingTypeLabel = activeListingType === "Professional"
+    ? "Professionals"
+    : activeListingType === "Organization"
+      ? "Organizations"
+      : "Directory";
+  const directoryBreadcrumb = [
+    { name: "Directory", href: "/directory" },
+    ...(activeListingType === "all" ? [] : [{ name: listingTypeLabel, href: directoryHref({ type: activeListingType, condition: "", region: "all", country: "", state: "", city: "" }) }]),
+    ...(conditionFilter ? [{ name: conditionFilter, href: directoryHref({ region: "all", country: "", state: "", city: "" }) }] : []),
+    ...(activeRegion !== "all" ? [{ name: REGION_LABELS[activeRegion]?.label ?? activeRegion, href: directoryHref({ country: "", state: "", city: "" }) }] : []),
+    ...(geoCountry ? [{ name: geoCountry, href: directoryHref({ state: "", city: "" }) }] : []),
+    ...(geoState ? [{ name: geoState, href: directoryHref({ city: "" }) }] : []),
+    ...(cityFilter ? [{ name: cityFilter, href: directoryHref() }] : []),
+  ];
+  const directoryTitle = conditionFilter
+    ? `${conditionFilter} ${listingTypeLabel}`
+    : activeListingType === "all"
+      ? "Global Disability Directory"
+      : `${listingTypeLabel} Directory`;
+  const directoryCanonicalHref = directoryHref();
+
   return (
-    <PageLayout
-      title={conditionFilter ? `${conditionFilter} Professionals & Organizations` : "Global Disability Directory"}
+    <>
+      <SEO
+        title={directoryTitle}
+        description={conditionFilter
+          ? `Find ${listingTypeLabel.toLowerCase()} who support people with ${conditionFilter}, with location-aware directory filters across Ability Village.`
+          : "Search disability professionals and organizations by condition, region, country, state or province, and city."}
+        url={directoryCanonicalHref}
+        breadcrumbs={[
+          ...directoryBreadcrumb.map(({ name, href }) => ({ name, url: href })),
+          { name: directoryTitle, url: directoryCanonicalHref },
+        ]}
+      />
+      <PageLayout
+      title={directoryTitle}
       subtitle={conditionFilter
         ? `Professional support matched to ${conditionFilter}, with organizations and services available if you broaden the result type.`
         : "Organizations and professionals across 100+ countries — sourced from public directories worldwide."}
       heroColor="oklch(0.22 0.06 240)"
       badge={`${listings.length.toLocaleString()} Directory Listings`}
-      breadcrumb={[{ label: "Directory", href: "/directory" }]}
+      breadcrumb={directoryBreadcrumb.map(({ name, href }) => ({ label: name, href }))}
     >
       {/* ── Cascading 3-level sticky nav ── */}
       <CascadingNav
@@ -1348,7 +1403,8 @@ export default function DirectoryPage() {
         listing={selectedDbListing}
         onClose={() => setSelectedDbListing(null)}
       />
-    </PageLayout>
+      </PageLayout>
+    </>
   );
 }
 // ── Reviews Panel ─────────────────────────────────────────────────────────────

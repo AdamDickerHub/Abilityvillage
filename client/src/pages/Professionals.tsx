@@ -4,10 +4,11 @@
  * from the Ability Village directory dataset, with state selector, condition filter,
  * insurance/telehealth filters, keyword search, and pagination.
  */
-import { useState, useMemo } from "react";
-import { Link } from "wouter";
+import { useState, useMemo, useEffect } from "react";
+import { Link, useSearch } from "wouter";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import Breadcrumb from "@/components/Breadcrumb";
 import { trpc } from "@/lib/trpc";
 import {
   Search, MapPin, Phone, Globe, Star, Shield, ChevronRight,
@@ -63,8 +64,7 @@ function ProfessionalCard({ pro, verified }: { pro: any; verified?: boolean }) {
 
   return (
     <>
-    <SEO title="Find Professionals — Ability Village" description="Find verified disability specialists, therapists, educators, and healthcare providers near you." url="/professionals" />
-<div className="group relative rounded-2xl border border-gray-100 bg-white p-5 shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5">
+	<div className="group relative rounded-2xl border border-gray-100 bg-white p-5 shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5">
       {verified && (
         <div className="absolute top-3 right-3 flex items-center gap-1 rounded-full bg-teal-50 px-2 py-0.5 text-xs font-semibold text-teal-700">
           <Shield className="h-3 w-3" /> Verified
@@ -117,10 +117,12 @@ function ProfessionalCard({ pro, verified }: { pro: any; verified?: boolean }) {
 }
 
 export default function ProfessionalsPage() {
-  const [selectedState, setSelectedState] = useState("NY");
-  const [keyword, setKeyword] = useState("");
-  const [debouncedKeyword, setDebouncedKeyword] = useState("");
-  const [specialty, setSpecialty] = useState("");
+  const search = useSearch();
+  const query = useMemo(() => new URLSearchParams(search), [search]);
+  const [selectedState, setSelectedState] = useState(() => query.get("state") || "NY");
+  const [keyword, setKeyword] = useState(() => query.get("q") || "");
+  const [debouncedKeyword, setDebouncedKeyword] = useState(() => query.get("q") || "");
+  const [specialty, setSpecialty] = useState(() => query.get("specialty") || "");
   const [page, setPage] = useState(0);
   const [showFilters, setShowFilters] = useState(false);
 
@@ -148,15 +150,45 @@ export default function ProfessionalsPage() {
   const totalPages = Math.ceil(total / PAGE_SIZE);
 
   const stateLabel = US_STATES.find(([code]) => code === selectedState)?.[1] ?? selectedState;
+  const specialtyLabel = SPECIALTY_CATEGORIES.find(category => category.value === specialty)?.label;
+  const professionalsHref = useMemo(() => {
+    const params = new URLSearchParams();
+    if (selectedState) params.set("state", selectedState);
+    if (specialty) params.set("specialty", specialty);
+    if (debouncedKeyword) params.set("q", debouncedKeyword);
+    const queryString = params.toString();
+    return `/professionals${queryString ? `?${queryString}` : ""}`;
+  }, [selectedState, specialty, debouncedKeyword]);
+  const professionalBreadcrumbItems = [
+    { name: "Directory", href: "/directory?type=Professional" },
+    { name: "Professionals", href: "/professionals" },
+    ...(selectedState ? [{ name: stateLabel, href: "/professionals" }] : []),
+    ...(specialtyLabel ? [{ name: specialtyLabel, href: selectedState ? `/professionals?state=${encodeURIComponent(selectedState)}` : "/professionals" }] : []),
+    ...(debouncedKeyword ? [{ name: `Search: ${debouncedKeyword}` }] : []),
+  ];
+
+  useEffect(() => {
+    window.history.replaceState(window.history.state, "", professionalsHref);
+  }, [professionalsHref]);
 
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
       <Header />
       <main className="flex-1 pt-[88px]">
+        <SEO
+          title={specialtyLabel ? `${specialtyLabel} Professionals` : "Find Disability Professionals"}
+          description="Find disability specialists, therapists, educators, and healthcare providers with location and specialty filters."
+          url={professionalsHref}
+          breadcrumbs={[
+            ...professionalBreadcrumbItems.map(({ name, href }) => ({ name, url: href ?? professionalsHref })),
+            { name: specialtyLabel ? `${specialtyLabel} Professionals` : "Find Disability Professionals", url: professionalsHref },
+          ]}
+        />
         {/* Hero */}
         <section className="py-12" style={{ backgroundColor: "oklch(0.22 0.06 240)" }}>
           <div className="container">
             <div className="max-w-3xl">
+              <Breadcrumb variant="light" className="mb-5" items={professionalBreadcrumbItems} />
               <div className="flex items-center gap-2 mb-3">
                 <Stethoscope className="h-5 w-5 text-teal-400" />
                 <span className="text-teal-300 text-sm font-semibold uppercase tracking-widest">Professional Directory</span>

@@ -18,6 +18,7 @@ import {
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
+import Breadcrumb from "@/components/Breadcrumb";
 
 
 function ConditionsSEO() {
@@ -116,14 +117,10 @@ export default function ConditionsPage() {
       <Header />
 
       {/* Hero */}
-      <div className="relative overflow-hidden" style={{ background: "linear-gradient(135deg, oklch(0.22 0.06 240) 0%, oklch(0.35 0.12 192) 100%)" }}>
+      <div className="relative overflow-hidden pt-[88px]" style={{ background: "linear-gradient(135deg, oklch(0.22 0.06 240) 0%, oklch(0.35 0.12 192) 100%)" }}>
         <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")" }} />
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-          <nav className="flex items-center gap-2 text-sm text-white/60 mb-5">
-            <Link href="/" className="hover:text-white transition-colors">Home</Link>
-            <ChevronRight className="h-3.5 w-3.5" />
-            <span className="text-white">Conditions A–Z</span>
-          </nav>
+          <Breadcrumb variant="light" className="mb-5" items={[{ name: "Conditions A–Z" }]} />
           <div className="flex flex-col md:flex-row md:items-end gap-8">
             <div className="flex-1">
               <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 leading-tight" style={{ fontFamily: "'Playfair Display', serif" }}>

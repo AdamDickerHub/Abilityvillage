@@ -16,6 +16,7 @@ import { getConditionHub } from "@/data/conditionsExtended";
 import { listings, REGION_LABELS } from "@/data/listings";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import Breadcrumb from "@/components/Breadcrumb";
 import { trpc } from "@/lib/trpc";
 import SponsorPlacement from "@/components/SponsorPlacement";
 import { DollarSign, GraduationCap, Wrench, HelpCircle, Sun, Baby, Newspaper, ChevronUp } from "lucide-react";
@@ -108,7 +109,8 @@ function ConditionSEO({ condition, hub }: { condition: Condition; hub: HubData }
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://abilityvillage.com" },
         { "@type": "ListItem", "position": 2, "name": "Conditions A–Z", "item": "https://abilityvillage.com/conditions" },
-        { "@type": "ListItem", "position": 3, "name": condition.name, "item": url },
+        { "@type": "ListItem", "position": 3, "name": CATEGORY_LABELS[condition.category], "item": `https://abilityvillage.com/conditions#${condition.category}` },
+        { "@type": "ListItem", "position": 4, "name": condition.name, "item": url },
       ],
     };
     if (!bcScriptEl) { bcScriptEl = document.createElement("script"); bcScriptEl.setAttribute("type", "application/ld+json"); bcScriptEl.setAttribute("data-condition-bc-ld", "true"); document.head.appendChild(bcScriptEl); }
@@ -272,17 +274,18 @@ export default function ConditionDetailPage() {
       <Header />
 
       {/* Hero Banner */}
-      <div className="relative overflow-hidden" style={{ background: `linear-gradient(135deg, ${colors.badge} 0%, oklch(0.22 0.06 240) 100%)` }}>
+      <div className="relative overflow-hidden pt-[88px]" style={{ background: `linear-gradient(135deg, ${colors.badge} 0%, oklch(0.22 0.06 240) 100%)` }}>
         <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")" }} />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-          {/* Breadcrumb */}
-          <nav className="flex items-center gap-2 text-sm text-white/70 mb-6">
-            <Link href="/" className="hover:text-white transition-colors">Home</Link>
-            <ChevronRight className="h-3.5 w-3.5" />
-            <Link href="/conditions" className="hover:text-white transition-colors">Conditions A–Z</Link>
-            <ChevronRight className="h-3.5 w-3.5" />
-            <span className="text-white font-medium truncate">{condition.name}</span>
-          </nav>
+          <Breadcrumb
+            variant="light"
+            className="mb-6"
+            items={[
+              { name: "Conditions A–Z", href: "/conditions" },
+              { name: categoryLabel, href: `/conditions#${condition.category}` },
+              { name: condition.name },
+            ]}
+          />
 
           <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
             <div className="flex-1">

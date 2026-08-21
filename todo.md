@@ -2074,6 +2074,12 @@
 - [x] Repair sitemap discovery or XML delivery issues that block clean crawler access
 - [x] Verify live sitemap XML validity, robots discovery, and representative indexed URLs
 
+## Current request: Dynamic Condition and Directory Breadcrumbs
+- [x] Audit condition, professional, and organization route structures plus existing page layouts
+- [x] Build an accessible reusable breadcrumb component with context-aware internal links
+- [x] Integrate dynamic breadcrumbs for condition pages and professional or organization directory discovery paths
+- [x] Add regression coverage and verify desktop and phone breadcrumb layouts
+
 ## Current request: Child-Friendly History Hub
 - [x] Review the supplied child-friendly 9/11 resource and define an accessible, age-appropriate teaching scope
 - [x] Build a scalable History Hub with a clear landing page and future-topic structure
