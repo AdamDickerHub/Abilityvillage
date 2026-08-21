@@ -1,10 +1,17 @@
-import { Express } from "express";
+import { Express, Request, Response } from "express";
+import { sql } from "drizzle-orm";
+import { getDb } from "./db";
 import { COMMUNITY_HUB_REGISTRY } from "@shared/communityHubs";
 
 const SITE_URL = "https://abilityvillage.com";
-const TODAY = new Date().toISOString().split("T")[0];
+const CACHE_TTL_MS = 60 * 60 * 1000;
 
-// All 120 condition slugs
+type SitemapEntry = { loc: string; lastmod?: string; changefreq?: "daily" | "weekly" | "monthly"; priority?: string };
+type SitemapCache = { expiresAt: number; xml: string };
+
+const cache = new Map<string, SitemapCache>();
+
+// All canonical public condition slugs.
 const conditionSlugs = [
   "22q11-deletion-syndrome", "acquired-brain-injury", "adhd", "agenesis-of-corpus-callosum",
   "albinism", "alopecia", "alzheimers-disease", "amputations", "angelman-syndrome",
@@ -29,120 +36,190 @@ const conditionSlugs = [
   "spina-bifida", "spinal-cord-injury", "spinal-muscular-atrophy",
   "stroke", "sturge-weber-syndrome", "tay-sachs-disease", "tourette-syndrome",
   "traumatic-brain-injury", "treacher-collins-syndrome", "tuberous-sclerosis",
-  "turner-syndrome", "visual-impairment", "williams-syndrome",
-  "wolfram-syndrome", "xp-xeroderma-pigmentosum",
+  "turner-syndrome", "visual-impairment", "williams-syndrome", "wolfram-syndrome", "xp-xeroderma-pigmentosum",
 ];
 
-// Static hub and key pages
+// Canonical indexable information, hub, guide, and discovery landing pages. Private account,
+// editor, submission, checkout, preview, and tool-state routes are intentionally excluded.
 const staticPages = [
-  { url: "/", priority: "1.0", changefreq: "weekly" },
-  { url: "/conditions", priority: "0.9", changefreq: "weekly" },
-  { url: "/directory", priority: "0.9", changefreq: "daily" },
-  ...COMMUNITY_HUB_REGISTRY.map(({ href }) => ({ url: href, priority: "0.8", changefreq: "monthly" })),
-  { url: "/parents/single-parents", priority: "0.8", changefreq: "monthly" },
-  { url: "/funding/federal", priority: "0.7", changefreq: "monthly" },
-  { url: "/funding/states", priority: "0.7", changefreq: "monthly" },
-  { url: "/funding/canada", priority: "0.7", changefreq: "monthly" },
-  { url: "/guides/canada-benefits", priority: "0.8", changefreq: "monthly" },
-  { url: "/funding/uk-europe", priority: "0.7", changefreq: "monthly" },
-  { url: "/funding/international", priority: "0.7", changefreq: "monthly" },
-  { url: "/funding/grants", priority: "0.7", changefreq: "monthly" },
-  { url: "/funding/able-trusts", priority: "0.7", changefreq: "monthly" },
-  { url: "/funding/waivers", priority: "0.7", changefreq: "monthly" },
-  { url: "/education/early-intervention", priority: "0.7", changefreq: "monthly" },
-  { url: "/education/iep", priority: "0.7", changefreq: "monthly" },
-  { url: "/education/504-plan", priority: "0.7", changefreq: "monthly" },
-  { url: "/education/college", priority: "0.7", changefreq: "monthly" },
-  { url: "/education/vocational", priority: "0.7", changefreq: "monthly" },
-  { url: "/education/homeschooling", priority: "0.7", changefreq: "monthly" },
-  { url: "/education/school-options-guide", priority: "0.8", changefreq: "monthly" },
-  { url: "/education/school-questions-checklist", priority: "0.8", changefreq: "monthly" },
-  { url: "/education/therapist-questions-checklist", priority: "0.8", changefreq: "monthly" },
-  { url: "/housing/provider-checklist", priority: "0.8", changefreq: "monthly" },
-  { url: "/education/resource-pack", priority: "0.7", changefreq: "monthly" },
-  { url: "/resources/parent-library", priority: "0.8", changefreq: "monthly" },
-  { url: "/history", priority: "0.7", changefreq: "monthly" },
-  { url: "/history/what-was-9-11", priority: "0.7", changefreq: "monthly" },
-  { url: "/guides/getting-started", priority: "0.8", changefreq: "monthly" },
-  { url: "/guides/using-ability-village", priority: "0.6", changefreq: "monthly" },
-  { url: "/advocates/legal-navigator", priority: "0.8", changefreq: "monthly" },
-  { url: "/guides/taxes-credits-records", priority: "0.7", changefreq: "monthly" },
-  { url: "/guides/communication-choices", priority: "0.7", changefreq: "monthly" },
-  { url: "/guides/community-health-centers", priority: "0.7", changefreq: "monthly" },
-  { url: "/employment/readiness", priority: "0.7", changefreq: "monthly" },
-  { url: "/guides/international-rights", priority: "0.7", changefreq: "monthly" },
-  { url: "/mens-health/crisis-support", priority: "0.7", changefreq: "monthly" },
-  { url: "/womens-health/crisis-support", priority: "0.7", changefreq: "monthly" },
-  { url: "/about/fact-sheet", priority: "0.9", changefreq: "monthly" },
-  { url: "/benefits-guide", priority: "0.9", changefreq: "monthly" },
-  { url: "/benefits/appeal-readiness", priority: "0.8", changefreq: "monthly" },
-  { url: "/tools/appointment-preparation", priority: "0.8", changefreq: "monthly" },
-  { url: "/caregivers/benefits-guide", priority: "0.8", changefreq: "monthly" },
-  { url: "/veterans/benefits-guide", priority: "0.9", changefreq: "monthly" },
-  { url: "/veterans/mental-health", priority: "0.7", changefreq: "monthly" },
-  { url: "/veterans/benefits", priority: "0.7", changefreq: "monthly" },
-  { url: "/veterans/housing", priority: "0.7", changefreq: "monthly" },
-  { url: "/veterans/employment", priority: "0.7", changefreq: "monthly" },
-  { url: "/planning-ahead", priority: "0.7", changefreq: "monthly" },
-  { url: "/iep", priority: "0.7", changefreq: "monthly" },
-  { url: "/financial-benefits", priority: "0.7", changefreq: "monthly" },
-  { url: "/crisis-playbook", priority: "0.7", changefreq: "monthly" },
-  { url: "/playbooks", priority: "0.7", changefreq: "monthly" },
-  { url: "/support-groups", priority: "0.7", changefreq: "monthly" },
-  { url: "/crisis/report-abuse-neglect", priority: "0.9", changefreq: "monthly" },
-  { url: "/parents/top-50-goals", priority: "0.8", changefreq: "monthly" },
-  { url: "/advocates/find-representatives", priority: "0.8", changefreq: "monthly" },
-  { url: "/education/evaluations-assessments", priority: "0.8", changefreq: "monthly" },
-  { url: "/events", priority: "0.8", changefreq: "daily" },
-  { url: "/parents/stories", priority: "0.7", changefreq: "weekly" },
-  { url: "/employment", priority: "0.8", changefreq: "weekly" },
-  { url: "/blog", priority: "0.7", changefreq: "weekly" },
-  { url: "/about", priority: "0.5", changefreq: "monthly" },
-  { url: "/contact", priority: "0.5", changefreq: "monthly" },
+  { url: "/", priority: "1.0", changefreq: "weekly" as const },
+  { url: "/conditions", priority: "0.9", changefreq: "weekly" as const },
+  { url: "/directory", priority: "0.9", changefreq: "daily" as const },
+  { url: "/professionals", priority: "0.8", changefreq: "weekly" as const },
+  { url: "/resources", priority: "0.8", changefreq: "weekly" as const },
+  { url: "/support-groups", priority: "0.8", changefreq: "weekly" as const },
+  { url: "/events", priority: "0.8", changefreq: "daily" as const },
+  { url: "/events/calendar", priority: "0.7", changefreq: "daily" as const },
+  { url: "/blog", priority: "0.8", changefreq: "weekly" as const },
+  { url: "/about", priority: "0.6", changefreq: "monthly" as const },
+  { url: "/about/fact-sheet", priority: "0.8", changefreq: "monthly" as const },
+  { url: "/contact", priority: "0.5", changefreq: "monthly" as const },
+  { url: "/privacy", priority: "0.3", changefreq: "monthly" as const },
+  { url: "/terms", priority: "0.3", changefreq: "monthly" as const },
+  { url: "/accessibility", priority: "0.3", changefreq: "monthly" as const },
+  { url: "/editorial-standards", priority: "0.4", changefreq: "monthly" as const },
+  ...COMMUNITY_HUB_REGISTRY.map(({ href }) => ({ url: href, priority: "0.8", changefreq: "monthly" as const })),
+  { url: "/history", priority: "0.7", changefreq: "monthly" as const },
+  { url: "/history/what-was-9-11", priority: "0.7", changefreq: "monthly" as const },
+  { url: "/benefits-guide", priority: "0.9", changefreq: "monthly" as const },
+  { url: "/benefits/appeal-readiness", priority: "0.8", changefreq: "monthly" as const },
+  { url: "/financial-benefits", priority: "0.7", changefreq: "monthly" as const },
+  { url: "/iep", priority: "0.8", changefreq: "monthly" as const },
+  { url: "/education/iep", priority: "0.8", changefreq: "monthly" as const },
+  { url: "/education/504-plan", priority: "0.8", changefreq: "monthly" as const },
+  { url: "/education/school-options-guide", priority: "0.8", changefreq: "monthly" as const },
+  { url: "/education/resource-pack", priority: "0.7", changefreq: "monthly" as const },
+  { url: "/funding/federal", priority: "0.7", changefreq: "monthly" as const },
+  { url: "/funding/states", priority: "0.7", changefreq: "monthly" as const },
+  { url: "/funding/canada", priority: "0.7", changefreq: "monthly" as const },
+  { url: "/funding/grants", priority: "0.7", changefreq: "monthly" as const },
+  { url: "/funding/able-trusts", priority: "0.7", changefreq: "monthly" as const },
+  { url: "/funding/waivers", priority: "0.7", changefreq: "monthly" as const },
+  { url: "/guides/canada-benefits", priority: "0.8", changefreq: "monthly" as const },
+  { url: "/guides/getting-started", priority: "0.8", changefreq: "monthly" as const },
+  { url: "/guides/using-ability-village", priority: "0.6", changefreq: "monthly" as const },
+  { url: "/guides/puberty-support", priority: "0.8", changefreq: "monthly" as const },
+  { url: "/guides/taxes-credits-records", priority: "0.7", changefreq: "monthly" as const },
+  { url: "/guides/communication-choices", priority: "0.7", changefreq: "monthly" as const },
+  { url: "/guides/community-health-centers", priority: "0.7", changefreq: "monthly" as const },
+  { url: "/advocates/legal-navigator", priority: "0.8", changefreq: "monthly" as const },
+  { url: "/advocates/ada", priority: "0.7", changefreq: "monthly" as const },
+  { url: "/advocates/legal-aid", priority: "0.7", changefreq: "monthly" as const },
+  { url: "/advocates/international", priority: "0.7", changefreq: "monthly" as const },
+  { url: "/caregivers/benefits-guide", priority: "0.8", changefreq: "monthly" as const },
+  { url: "/caregivers/burnout", priority: "0.7", changefreq: "monthly" as const },
+  { url: "/caregivers/end-of-life", priority: "0.7", changefreq: "monthly" as const },
+  { url: "/caregivers/international", priority: "0.7", changefreq: "monthly" as const },
+  { url: "/veterans/benefits-guide", priority: "0.9", changefreq: "monthly" as const },
+  { url: "/veterans/mental-health", priority: "0.7", changefreq: "monthly" as const },
+  { url: "/veterans/housing", priority: "0.7", changefreq: "monthly" as const },
+  { url: "/veterans/employment", priority: "0.7", changefreq: "monthly" as const },
+  { url: "/veterans/crisis-situations", priority: "0.8", changefreq: "monthly" as const },
+  { url: "/employment", priority: "0.8", changefreq: "weekly" as const },
+  { url: "/planning-ahead", priority: "0.7", changefreq: "monthly" as const },
+  { url: "/crisis-playbook", priority: "0.7", changefreq: "monthly" as const },
+  { url: "/crisis/report-abuse-neglect", priority: "0.9", changefreq: "monthly" as const },
+  { url: "/resources/parent-library", priority: "0.8", changefreq: "monthly" as const },
+  { url: "/tools/appointment-preparation", priority: "0.7", changefreq: "monthly" as const },
 ];
 
-function buildSitemap(): string {
-  const urls: string[] = [];
+const sections = [
+  { path: "/sitemap-pages.xml", key: "pages" },
+  { path: "/sitemap-conditions.xml", key: "conditions" },
+  { path: "/sitemap-blog.xml", key: "blog" },
+  { path: "/sitemap-events.xml", key: "events" },
+  { path: "/sitemap-directory-professionals.xml", key: "professionals" },
+  { path: "/sitemap-directory-organizations.xml", key: "organizations" },
+] as const;
 
-  // Static pages
-  for (const page of staticPages) {
-    urls.push(`  <url>
-    <loc>${SITE_URL}${page.url}</loc>
-    <lastmod>${TODAY}</lastmod>
-    <changefreq>${page.changefreq}</changefreq>
-    <priority>${page.priority}</priority>
-  </url>`);
-  }
+function xmlEscape(value: string) {
+  return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&apos;");
+}
 
-  // Condition detail pages
-  for (const slug of conditionSlugs) {
-    urls.push(`  <url>
-    <loc>${SITE_URL}/conditions/${slug}</loc>
-    <lastmod>${TODAY}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>`);
-  }
+function toLastMod(value: unknown) {
+  const date = value ? new Date(String(value)) : new Date();
+  return Number.isNaN(date.getTime()) ? new Date().toISOString().slice(0, 10) : date.toISOString().slice(0, 10);
+}
 
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.join("\n")}
-</urlset>`;
+function urlset(entries: SitemapEntry[]) {
+  const body = entries.map(entry => `  <url>\n    <loc>${xmlEscape(entry.loc)}</loc>${entry.lastmod ? `\n    <lastmod>${entry.lastmod}</lastmod>` : ""}${entry.changefreq ? `\n    <changefreq>${entry.changefreq}</changefreq>` : ""}${entry.priority ? `\n    <priority>${entry.priority}</priority>` : ""}\n  </url>`).join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>`;
+}
+
+function sitemapIndex() {
+  const lastmod = toLastMod(new Date());
+  const body = sections.map(section => `  <sitemap>\n    <loc>${SITE_URL}${section.path}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </sitemap>`).join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</sitemapindex>`;
+}
+
+function rawRows(result: unknown): Record<string, unknown>[] {
+  return (result as [Record<string, unknown>[], unknown])[0] ?? [];
+}
+
+async function cachedXml(key: string, build: () => Promise<string>) {
+  const existing = cache.get(key);
+  if (existing && existing.expiresAt > Date.now()) return existing.xml;
+  const xml = await build();
+  cache.set(key, { xml, expiresAt: Date.now() + CACHE_TTL_MS });
+  return xml;
+}
+
+async function buildPagesSitemap() {
+  return urlset(staticPages.map(page => ({ loc: `${SITE_URL}${page.url}`, lastmod: toLastMod(new Date()), priority: page.priority, changefreq: page.changefreq })));
+}
+
+async function buildConditionsSitemap() {
+  return urlset(conditionSlugs.map(slug => ({ loc: `${SITE_URL}/conditions/${slug}`, lastmod: toLastMod(new Date()), priority: "0.8", changefreq: "monthly" as const })));
+}
+
+async function buildBlogSitemap() {
+  const db = await getDb();
+  if (!db) return urlset([]);
+  const rows = rawRows(await db.execute(sql`SELECT slug, COALESCE(updatedAt,publishedAt,createdAt) AS last_modified FROM blog_posts WHERE published=true ORDER BY publishedAt DESC, id DESC`));
+  return urlset(rows.map(row => ({ loc: `${SITE_URL}/blog/${encodeURIComponent(String(row.slug))}`, lastmod: toLastMod(row.last_modified), priority: "0.7", changefreq: "monthly" as const })));
+}
+
+async function buildEventsSitemap() {
+  const db = await getDb();
+  if (!db) return urlset([]);
+  const rows = rawRows(await db.execute(sql`SELECT id, COALESCE(updatedAt,createdAt) AS last_modified FROM events WHERE status IN ('upcoming','ongoing') ORDER BY id DESC`));
+  return urlset(rows.map(row => ({ loc: `${SITE_URL}/events/${Number(row.id)}`, lastmod: toLastMod(row.last_modified), priority: "0.6", changefreq: "weekly" as const })));
+}
+
+async function buildDirectorySitemap(sourceType: "professional" | "organization") {
+  const db = await getDb();
+  if (!db) return urlset([]);
+  const typeLabel = sourceType === "professional" ? "Professional" : "Organization";
+  const rows = rawRows(await db.execute(sql`SELECT DISTINCT region,country,state AS state_code FROM directory_listings WHERE type=${typeLabel} AND country IS NOT NULL AND country <> '' ORDER BY region ASC,country ASC,state ASC`));
+  const entries = rows.map(row => {
+    const target = new URL("/directory", SITE_URL);
+    target.searchParams.set("type", typeLabel);
+    if (row.region) target.searchParams.set("region", String(row.region));
+    if (row.country) target.searchParams.set("country", String(row.country));
+    if (row.state_code) target.searchParams.set("state", String(row.state_code));
+    return { loc: target.toString(), lastmod: toLastMod(new Date()), priority: "0.6", changefreq: "weekly" as const };
+  });
+  return urlset(entries);
+}
+
+function sendXml(res: Response, xml: string) {
+  res.status(200);
+  res.setHeader("Content-Type", "application/xml; charset=utf-8");
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("Cache-Control", "public, max-age=300, s-maxage=3600");
+  res.send(xml);
+}
+
+function sitemapHandler(key: (typeof sections)[number]["key"], builder: () => Promise<string>) {
+  return async (_req: Request, res: Response) => {
+    try {
+      sendXml(res, await cachedXml(key, builder));
+    } catch (error) {
+      console.error(`[sitemap] Failed to generate ${key} sitemap`, error);
+      sendXml(res, urlset([]));
+    }
+  };
 }
 
 export function registerSitemapRoute(app: Express): void {
-  app.get("/sitemap.xml", (_req, res) => {
-    res.setHeader("Content-Type", "application/xml");
-    res.setHeader("Cache-Control", "public, max-age=86400"); // cache 24h
-    res.send(buildSitemap());
-  });
+  const indexHandler = (_req: Request, res: Response) => sendXml(res, sitemapIndex());
+  app.get("/sitemap.xml", indexHandler);
+  app.get("/sitemap-index.xml", indexHandler);
+  app.get("/sitemap-pages.xml", sitemapHandler("pages", buildPagesSitemap));
+  app.get("/sitemap-conditions.xml", sitemapHandler("conditions", buildConditionsSitemap));
+  app.get("/sitemap-blog.xml", sitemapHandler("blog", buildBlogSitemap));
+  app.get("/sitemap-events.xml", sitemapHandler("events", buildEventsSitemap));
+  app.get("/sitemap-directory-professionals.xml", sitemapHandler("professionals", () => buildDirectorySitemap("professional")));
+  app.get("/sitemap-directory-organizations.xml", sitemapHandler("organizations", () => buildDirectorySitemap("organization")));
 
-  // Also serve robots.txt pointing to sitemap
   app.get("/robots.txt", (_req, res) => {
-    res.setHeader("Content-Type", "text/plain");
+    res.setHeader("Content-Type", "text/plain; charset=utf-8");
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("Cache-Control", "public, max-age=300, s-maxage=3600");
     res.send(`User-agent: *
 Allow: /
 
+# Canonical AbilityVillage XML sitemap index
 Sitemap: ${SITE_URL}/sitemap.xml
 `);
   });
