@@ -141,6 +141,13 @@ export const sponsorshipRouter = router({
     const db = await getDb(); if (!db) return [];
     return asRows(await db.execute(sql`SELECT c.*,sp.organization_name,sp.contact_name,sp.contact_email,(SELECT GROUP_CONCAT(i2.label SEPARATOR ', ') FROM sponsorship_placements p2 LEFT JOIN sponsorship_inventory i2 ON i2.id=p2.inventory_id WHERE p2.campaign_id=c.id) AS placements FROM sponsorship_campaigns c JOIN sponsor_profiles sp ON sp.id=c.sponsor_profile_id ORDER BY FIELD(c.status,'pending_approval','purchased','pending_payment','draft','approved','rejected'),c.updated_at DESC`));
   }),
+  adminCampaignDetails: adminProcedure.input(z.object({ campaignId: z.number().int().positive() })).query(async ({ input }) => {
+    const db = await getDb(); if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
+    const campaign = asRows(await db.execute(sql`SELECT c.*,sp.organization_name,sp.contact_name,sp.contact_email,sp.country,sp.phone,sp.website_url,sp.description,sp.logo_url FROM sponsorship_campaigns c JOIN sponsor_profiles sp ON sp.id=c.sponsor_profile_id WHERE c.id=${input.campaignId} LIMIT 1`))[0];
+    if (!campaign) throw new TRPCError({ code: "NOT_FOUND", message: "Sponsorship campaign not found." });
+    const placements = asRows(await db.execute(sql`SELECT p.*,i.label AS inventory_label,i.description AS inventory_description,i.target_path,i.inventory_type,i.placement_type,i.page_type FROM sponsorship_placements p JOIN sponsorship_inventory i ON i.id=p.inventory_id WHERE p.campaign_id=${input.campaignId} ORDER BY p.id ASC`));
+    return { campaign, placements };
+  }),
   adminReviewCampaign: adminProcedure.input(z.object({ campaignId: z.number().int().positive(), decision: z.enum(["approve", "reject", "pause"]), adminNotes: z.string().max(3000).optional() }).superRefine((value, ctx) => {
     if (value.decision === "reject" && !value.adminNotes?.trim()) ctx.addIssue({ code: "custom", path: ["adminNotes"], message: "A rejection note is required." });
   })).mutation(async ({ input, ctx }) => {
@@ -150,5 +157,19 @@ export const sponsorshipRouter = router({
     await db.execute(sql`UPDATE sponsorship_campaigns SET status=${campaignStatus},reviewed_by_user_id=${ctx.user.id},reviewed_at=NOW(),admin_notes=${input.adminNotes || null} WHERE id=${input.campaignId}`);
     await db.execute(sql`UPDATE sponsorship_placements SET status=${placementStatus},approved_by_user_id=${input.decision === "approve" ? ctx.user.id : null},approved_at=${input.decision === "approve" ? new Date() : null},admin_notes=${input.adminNotes || null} WHERE campaign_id=${input.campaignId} AND status IN ('draft','pending_approval')`);
     return { success: true, status: campaignStatus };
+  }),
+  adminBulkReviewCampaigns: adminProcedure.input(z.object({ campaignIds: z.array(z.number().int().positive()).min(1).max(100), decision: z.enum(["approve", "reject"]), adminNotes: z.string().max(3000).optional() }).superRefine((value, ctx) => {
+    if (value.decision === "reject" && !value.adminNotes?.trim()) ctx.addIssue({ code: "custom", path: ["adminNotes"], message: "A rejection note is required." });
+  })).mutation(async ({ input, ctx }) => {
+    const db = await getDb(); if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
+    const campaignIds = Array.from(new Set(input.campaignIds));
+    const idList = sql.join(campaignIds.map(campaignId => sql`${campaignId}`), sql`, `);
+    const eligible = asRows(await db.execute(sql`SELECT id FROM sponsorship_campaigns WHERE id IN (${idList}) AND status IN ('purchased','pending_approval')`));
+    if (eligible.length !== campaignIds.length) throw new TRPCError({ code: "BAD_REQUEST", message: "Bulk decisions can only include campaigns awaiting approval." });
+    const campaignStatus = input.decision === "approve" ? "approved" : "rejected";
+    const placementStatus = input.decision === "approve" ? "approved" : "rejected";
+    await db.execute(sql`UPDATE sponsorship_campaigns SET status=${campaignStatus},reviewed_by_user_id=${ctx.user.id},reviewed_at=NOW(),admin_notes=${input.adminNotes || null} WHERE id IN (${idList}) AND status IN ('purchased','pending_approval')`);
+    await db.execute(sql`UPDATE sponsorship_placements SET status=${placementStatus},approved_by_user_id=${input.decision === "approve" ? ctx.user.id : null},approved_at=${input.decision === "approve" ? new Date() : null},admin_notes=${input.adminNotes || null} WHERE campaign_id IN (${idList}) AND status IN ('draft','pending_approval')`);
+    return { success: true, count: campaignIds.length, status: campaignStatus };
   }),
 });

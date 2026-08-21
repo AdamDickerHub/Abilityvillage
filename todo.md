@@ -2063,6 +2063,12 @@
 - [x] Add a CSV export covering the currently filtered campaign list
 - [x] Add focused regression and desktop/mobile verification for campaign controls
 
+## Current request: Scalable Sponsorship Campaign Workspace
+- [x] Add a campaign detail modal with private review and placement information
+- [x] Add secure bulk approve and reject actions with required rejection notes
+- [x] Add pagination to the filtered sponsorship campaign list
+- [x] Add focused regression and desktop/mobile verification for campaign details, bulk actions, and pagination
+
 ## Current request: Child-Friendly History Hub
 - [x] Review the supplied child-friendly 9/11 resource and define an accessible, age-appropriate teaching scope
 - [x] Build a scalable History Hub with a clear landing page and future-topic structure

@@ -56,4 +56,17 @@ describe("precise Sponsor AbilityVillage marketplace", () => {
     expect(adminSponsorsPage).toContain("CSV export respects the current search and status filter.");
     expect(adminSponsorsPage).toContain("Rejection note");
   });
+
+  it("supports private campaign details, bulk review safeguards, and paginated campaign results", () => {
+    expect(router).toContain("adminCampaignDetails");
+    expect(router).toContain("adminBulkReviewCampaigns");
+    expect(router).toContain("Bulk decisions can only include campaigns awaiting approval.");
+    expect(router).toContain("A rejection note is required.");
+    expect(adminSponsorsPage).toContain("View details");
+    expect(adminSponsorsPage).toContain("Private moderation note");
+    expect(adminSponsorsPage).toContain("Approve selected");
+    expect(adminSponsorsPage).toContain("Reject selected");
+    expect(adminSponsorsPage).toContain("PAGE_SIZE = 12");
+    expect(adminSponsorsPage).toContain("Sponsorship campaign pagination");
+  });
 });
