@@ -17,7 +17,9 @@ import { listings, REGION_LABELS } from "@/data/listings";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Breadcrumb from "@/components/Breadcrumb";
+import RecentlyViewed from "@/components/RecentlyViewed";
 import { trpc } from "@/lib/trpc";
+import { trackRecentlyViewed } from "@/lib/recentlyViewed";
 import SponsorPlacement from "@/components/SponsorPlacement";
 import { DollarSign, GraduationCap, Wrench, HelpCircle, Sun, Baby, Newspaper, ChevronUp } from "lucide-react";
 
@@ -126,6 +128,7 @@ type Tab = "overview" | "symptoms" | "diagnosis" | "treatment" | "financial" | "
 export default function ConditionDetailPage() {
   const params = useParams<{ slug: string }>();
   const slug = params.slug || "";
+  const condition = conditions.find(c => c.slug === slug);
   const [activeTab, setActiveTab] = useState<Tab>("overview");
   const hub = getConditionHub(slug);
   const [scrolled, setScrolled] = useState(false);
@@ -155,6 +158,17 @@ export default function ConditionDetailPage() {
     const validTabs: Tab[] = ["overview","symptoms","diagnosis","treatment","financial","school","therapy","faq","daily-living","books","news"];
     if (hash && validTabs.includes(hash)) setActiveTab(hash);
   }, [slug]);
+
+  useEffect(() => {
+    if (!condition) return;
+    trackRecentlyViewed({
+      id: `condition:${condition.slug}`,
+      kind: "condition",
+      title: condition.name,
+      subtitle: CATEGORY_LABELS[condition.category],
+      href: `/conditions/${condition.slug}`,
+    });
+  }, [condition]);
 
   // Show back-to-top when scrolled past 400px
   useEffect(() => {
@@ -197,9 +211,6 @@ export default function ConditionDetailPage() {
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  // Find condition from data file
-  const condition = conditions.find(c => c.slug === slug);
 
   // Not found state
   if (!condition) {
@@ -286,6 +297,7 @@ export default function ConditionDetailPage() {
               { name: condition.name },
             ]}
           />
+          <RecentlyViewed variant="light" excludeHref={`/conditions/${condition.slug}`} className="mb-6" />
 
           <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
             <div className="flex-1">

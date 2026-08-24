@@ -16,6 +16,8 @@ interface PageLayoutProps {
   /** Pass breadcrumb items AFTER the implicit Home link.
    *  A 'Community' parent is auto-inserted when section === 'community'. */
   breadcrumb?: { label: string; href: string }[];
+  /** Optional private navigation content displayed immediately below the breadcrumb trail. */
+  breadcrumbAccessory?: ReactNode;
   /** When true, inserts a 'Community' breadcrumb segment before the page title */
   section?: "community" | "conditions" | "resources";
   badge?: string;
@@ -33,6 +35,7 @@ export default function PageLayout({
   heroImage,
   heroColor = "oklch(0.48 0.12 192)",
   breadcrumb,
+  breadcrumbAccessory,
   section,
   badge,
   accentColor,
@@ -109,6 +112,7 @@ export default function PageLayout({
                 </span>
               </nav>
             )}
+            {breadcrumbAccessory}
             {badge && (
               <span className="inline-block text-xs font-semibold px-3 py-1 rounded-full text-white mb-4" style={{ backgroundColor: "oklch(0.72 0.15 55)" }}>{badge}</span>
             )}

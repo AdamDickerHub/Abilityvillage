@@ -17,7 +17,9 @@ import { useBookmarksContext } from "@/contexts/BookmarksContext";
 import { trpc } from "@/lib/trpc";
 import { useGeo, type Region } from "@/contexts/GeoContext";
 import SEO from "@/components/SEO";
+import RecentlyViewed from "@/components/RecentlyViewed";
 import { getConditionSearchTerms } from "@shared/conditionSearch";
+import { trackRecentlyViewed, type RecentlyViewedItem } from "@/lib/recentlyViewed";
 
 import { AdSenseInContent } from "@/components/AdSenseUnit";
 import { useAnalytics } from "@/hooks/useAnalytics";
@@ -831,6 +833,25 @@ export default function DirectoryPage() {
       : `${listingTypeLabel} Directory`;
   const directoryCanonicalHref = directoryHref();
 
+  useEffect(() => {
+    trackRecentlyViewed({
+      id: `directory:${directoryCanonicalHref}`,
+      kind: "directory",
+      title: directoryTitle,
+      subtitle: activeRegion !== "all" ? (REGION_LABELS[activeRegion]?.label ?? activeRegion) : "Worldwide directory",
+      href: directoryCanonicalHref,
+    });
+  }, [activeRegion, directoryCanonicalHref, directoryTitle]);
+
+  const openRecentProfile = (item: RecentlyViewedItem) => {
+    const listing = item.data?.listing;
+    if (listing && typeof listing === "object") {
+      setSelectedDbListing(listing);
+      return;
+    }
+    setLocation(item.href);
+  };
+
   return (
     <>
       <SEO
@@ -852,6 +873,7 @@ export default function DirectoryPage() {
       heroColor="oklch(0.22 0.06 240)"
       badge={`${listings.length.toLocaleString()} Directory Listings`}
       breadcrumb={directoryBreadcrumb.map(({ name, href }) => ({ label: name, href }))}
+      breadcrumbAccessory={<RecentlyViewed variant="light" excludeHref={directoryCanonicalHref} className="mb-4" onOpenProfile={openRecentProfile} />}
     >
       {/* ── Cascading 3-level sticky nav ── */}
       <CascadingNav
@@ -1265,7 +1287,17 @@ export default function DirectoryPage() {
                     <div
                       key={r.id}
                       className="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all p-5 flex flex-col gap-3 cursor-pointer group"
-                      onClick={() => setSelectedDbListing(r)}
+                      onClick={() => {
+                        setSelectedDbListing(r);
+                        trackRecentlyViewed({
+                          id: `profile:${r.id}`,
+                          kind: "profile",
+                          title: r.name ?? "Directory profile",
+                          subtitle: [r.type, r.city, r.state].filter(Boolean).join(" · "),
+                          href: `/directory?type=${encodeURIComponent(r.type ?? "Organization")}&q=${encodeURIComponent(r.name ?? "")}`,
+                          data: { listing: r },
+                        });
+                      }}
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex-1 min-w-0">

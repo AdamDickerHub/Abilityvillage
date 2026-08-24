@@ -9,6 +9,8 @@ import { Link, useSearch } from "wouter";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Breadcrumb from "@/components/Breadcrumb";
+import RecentlyViewed from "@/components/RecentlyViewed";
+import { trackRecentlyViewed } from "@/lib/recentlyViewed";
 import { trpc } from "@/lib/trpc";
 import {
   Search, MapPin, Phone, Globe, Star, Shield, ChevronRight,
@@ -171,6 +173,16 @@ export default function ProfessionalsPage() {
     window.history.replaceState(window.history.state, "", professionalsHref);
   }, [professionalsHref]);
 
+  useEffect(() => {
+    trackRecentlyViewed({
+      id: `directory:professionals:${professionalsHref}`,
+      kind: "directory",
+      title: specialtyLabel ? `${specialtyLabel} professionals` : "Professional finder",
+      subtitle: selectedState ? stateLabel : "All locations",
+      href: professionalsHref,
+    });
+  }, [professionalsHref, selectedState, specialtyLabel, stateLabel]);
+
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
       <Header />
@@ -189,6 +201,7 @@ export default function ProfessionalsPage() {
           <div className="container">
             <div className="max-w-3xl">
               <Breadcrumb variant="light" className="mb-5" items={professionalBreadcrumbItems} />
+              <RecentlyViewed variant="light" excludeHref={professionalsHref} className="mb-5" />
               <div className="flex items-center gap-2 mb-3">
                 <Stethoscope className="h-5 w-5 text-teal-400" />
                 <span className="text-teal-300 text-sm font-semibold uppercase tracking-widest">Professional Directory</span>

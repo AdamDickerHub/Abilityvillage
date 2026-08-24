@@ -2080,6 +2080,12 @@
 - [x] Integrate dynamic breadcrumbs for condition pages and professional or organization directory discovery paths
 - [x] Add regression coverage and verify desktop and phone breadcrumb layouts
 
+## Current request: Recently Viewed Navigation
+- [x] Audit existing browser-local history patterns and breadcrumb page layouts
+- [x] Build a private browser-local recent-view storage utility and reusable navigation shelf
+- [x] Track recently viewed conditions and directory profiles or discovery pages below breadcrumbs
+- [x] Add regression coverage and verify desktop and phone layouts
+
 ## Current request: Child-Friendly History Hub
 - [x] Review the supplied child-friendly 9/11 resource and define an accessible, age-appropriate teaching scope
 - [x] Build a scalable History Hub with a clear landing page and future-topic structure
