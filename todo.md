@@ -2118,6 +2118,6 @@
 - [x] Add regression coverage and verify desktop and phone layouts plus external product links
 
 ## Current request: Site-Wide Image Link Previews
-- [ ] Audit Open Graph and Twitter image metadata on the shop and representative public page types
-- [ ] Add a reliable branded preview-image fallback and page-specific image metadata where available
-- [ ] Verify crawler-visible preview metadata, image delivery, and representative public-page coverage
+- [x] Audit Open Graph and Twitter image metadata on the shop and representative public page types
+- [x] Add a reliable branded preview-image fallback and page-specific image metadata where available
+- [x] Verify crawler-visible preview metadata, image delivery, and representative public-page coverage
