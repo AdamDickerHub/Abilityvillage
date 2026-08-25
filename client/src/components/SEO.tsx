@@ -14,7 +14,7 @@ interface SEOProps {
 
 const DEFAULT_TITLE = "Ability Village | Disability & Special Needs Support";
 const DEFAULT_DESC = "Find verified professionals, organizations, and resources for disability and special needs support across 100+ countries. Covering 120+ conditions worldwide.";
-const DEFAULT_IMAGE = "https://abilityvillage.com/manus-storage/hero-main_4305d6b6.jpg";
+const DEFAULT_IMAGE = "https://abilityvillage.com/manus-storage/ability-village-link-preview_aa85d366.jpg";
 const SITE_URL = "https://abilityvillage.com";
 
 function absoluteSiteUrl(url?: string) {
@@ -67,10 +67,12 @@ export default function SEO({ title, description, image, url, type = "website", 
     // Ensure og:image is absolute URL
     const absoluteImage = fullImage.startsWith("http") ? fullImage : `${SITE_URL}${fullImage}`;
     setMeta('meta[property="og:image"]', 'property=og:image', absoluteImage);
+    setMeta('meta[property="og:image:alt"]', 'property=og:image:alt', `${fullTitle} preview`);
     setMeta('meta[property="og:image:width"]', 'property=og:image:width', "1200");
     setMeta('meta[property="og:image:height"]', 'property=og:image:height', "630");
     setMeta('meta[property="og:locale"]', 'property=og:locale', "en_US");
     setMeta('meta[name="twitter:image"]', 'name=twitter:image', absoluteImage);
+    setMeta('meta[name="twitter:image:alt"]', 'name=twitter:image:alt', `${fullTitle} preview`);
 
     // Canonical
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;

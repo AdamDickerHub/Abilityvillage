@@ -33,6 +33,7 @@ export default function MerchandisePage() {
       <SEO
         title="Wear the Message — Ability Village Shirts"
         description="Find Ability Village and community-support shirts with direct purchase links through Polar Magic Designs."
+        image="/manus-storage/ability-village-shop-preview_92b590c7.jpg"
         url="/shop"
         breadcrumbs={[{ name: "Resources", url: "/resources" }, { name: "Wear the Message", url: "/shop" }]}
       />

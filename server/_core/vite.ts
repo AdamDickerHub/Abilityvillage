@@ -7,6 +7,46 @@ import { createServer as createViteServer } from "vite";
 import viteConfig from "../../vite.config";
 
 const CANONICAL_ORIGIN = "https://abilityvillage.com";
+const DEFAULT_PREVIEW_IMAGE = `${CANONICAL_ORIGIN}/manus-storage/ability-village-link-preview_aa85d366.jpg`;
+const SHOP_PREVIEW_IMAGE = `${CANONICAL_ORIGIN}/manus-storage/ability-village-shop-preview_92b590c7.jpg`;
+
+type RoutePreview = {
+  title: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+};
+
+const DEFAULT_PREVIEW: RoutePreview = {
+  title: "Ability Village — Global Disability & Special Needs Support",
+  description: "Your global hub for disability and special needs support. Find professionals, organizations, and resources across 100+ countries covering 120+ conditions.",
+  image: DEFAULT_PREVIEW_IMAGE,
+  imageAlt: "Ability Village community support",
+};
+
+const SECTION_PREVIEWS: Array<{ match: (path: string) => boolean; title: string; description: string; imageAlt: string }> = [
+  { match: (path) => path === "/shop", title: "Wear the Message — Ability Village Shirts", description: "Find Ability Village and community-support shirts with direct purchase links through Polar Magic Designs.", imageAlt: "Ability Village See the Ability shirt" },
+  { match: (path) => path === "/directory" || path.startsWith("/directory/"), title: "Find Disability Support Near You", description: "Search Ability Village for professionals, organizations, and local support resources.", imageAlt: "Ability Village directory discovery" },
+  { match: (path) => path === "/conditions" || path.startsWith("/conditions/"), title: "Conditions A–Z — Ability Village", description: "Explore condition information, practical resources, and local support pathways.", imageAlt: "Ability Village condition resources" },
+  { match: (path) => path === "/resources" || path.startsWith("/resources/"), title: "Resources & Guides — Ability Village", description: "Explore free guides, printable tools, and practical support resources.", imageAlt: "Ability Village guides and resources" },
+  { match: (path) => path === "/blog" || path.startsWith("/blog/"), title: "Blog & Articles — Ability Village", description: "Read practical disability and special needs support articles from Ability Village.", imageAlt: "Ability Village articles and guidance" },
+];
+
+function escapeHtml(value: string) {
+  return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function previewForRoute(requestUrl: string): RoutePreview {
+  const path = requestUrl.split("?")[0]?.replace(/\/$/, "") || "/";
+  const section = SECTION_PREVIEWS.find((entry) => entry.match(path));
+  if (!section) return DEFAULT_PREVIEW;
+  return {
+    title: section.title,
+    description: section.description,
+    image: path === "/shop" ? SHOP_PREVIEW_IMAGE : DEFAULT_PREVIEW_IMAGE,
+    imageAlt: section.imageAlt,
+  };
+}
 
 export function canonicalPath(requestUrl: string) {
   const rawPath = requestUrl.split("?")[0]?.split("#")[0] || "/";
@@ -16,7 +56,18 @@ export function canonicalPath(requestUrl: string) {
 
 export function injectRouteCanonical(template: string, requestUrl: string) {
   const canonical = canonicalPath(requestUrl);
+  const preview = previewForRoute(requestUrl);
   return template
+    .replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(preview.title)}</title>`)
+    .replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${escapeHtml(preview.description)}" />`)
+    .replace(/<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${escapeHtml(preview.title)}" />`)
+    .replace(/<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${escapeHtml(preview.description)}" />`)
+    .replace(/<meta property="og:image" content="[^"]*" \/>/, `<meta property="og:image" content="${preview.image}" />`)
+    .replace(/<meta property="og:image:alt" content="[^"]*" \/>/, `<meta property="og:image:alt" content="${escapeHtml(preview.imageAlt)}" />`)
+    .replace(/<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${escapeHtml(preview.title)}" />`)
+    .replace(/<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${escapeHtml(preview.description)}" />`)
+    .replace(/<meta name="twitter:image" content="[^"]*" \/>/, `<meta name="twitter:image" content="${preview.image}" />`)
+    .replace(/<meta name="twitter:image:alt" content="[^"]*" \/>/, `<meta name="twitter:image:alt" content="${escapeHtml(preview.imageAlt)}" />`)
     .replace(
       /<meta property="og:url" content="[^"]*" \/>/,
       `<meta property="og:url" content="${canonical}" />`,
