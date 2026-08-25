@@ -2109,3 +2109,10 @@
 - [x] Add History to the Community navigation and canonical hub architecture without disrupting existing hub order
 - [x] Apply the shared hub navigation and consistent resource organization to the History Hub
 - [x] Validate desktop and phone navigation behavior and update sitemap and hub consistency coverage
+
+## Current request: Ability Village Shirt Discovery
+- [x] Review the two provided Polar Magic Designs shirt listings and verify public product details
+- [x] Add a clearly discoverable Ability Village merchandise page with product visuals and direct purchase links
+- [x] Link the merchandise page from an appropriate Resources discovery surface without disrupting sponsor or affiliate placements
+- [x] Add an optional, non-blocking shirt-support invitation to the account sign-up flow
+- [x] Add regression coverage and verify desktop and phone layouts plus external product links

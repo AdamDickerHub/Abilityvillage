@@ -22,6 +22,7 @@ import SelfAdvocatesPage from "./pages/SelfAdvocates";
 import TechnologyPage from "./pages/Technology";
 import ConditionsPage from "./pages/Conditions";
 import ResourcesPage from "./pages/Resources";
+import MerchandisePage from "./pages/Merchandise";
 import MedicalTourismPage from "./pages/MedicalTourism";
 import HubCrisisSupport from "./pages/HubCrisisSupport";
 import CommunityCrisisGuides from "./pages/CommunityCrisisGuides";
@@ -308,6 +309,7 @@ function Router() {
       <Route path="/self-advocates" component={SelfAdvocatesPage} />
       <Route path="/technology" component={TechnologyPage} />
       <Route path="/resources" component={ResourcesPage} />
+      <Route path="/shop" component={MerchandisePage} />
       <Route path="/history" component={HistoryHub} />
       <Route path="/history/what-was-9-11" component={History911} />
       <Route path="/crisis" component={CrisisPage} />
@@ -396,7 +398,7 @@ function Router() {
       <Route path="/readiness"><RedirectTo to="/employment/readiness" /></Route>
       <Route path="/international-rights-benefits"><RedirectTo to="/guides/international-rights" /></Route>
       <Route path="/business-directory"><RedirectTo to="/employment" /></Route>
-      <Route path="/store"><RedirectTo to="/technology" /></Route>
+      <Route path="/store"><RedirectTo to="/shop" /></Route>
       <Route path="/donate"><RedirectTo to="/sponsors" /></Route>
       <Route path="/sponsor"><RedirectTo to="/sponsors" /></Route>
       <Route path="/register"><RedirectTo to="/account" /></Route>
@@ -491,7 +493,7 @@ function Router() {
       <Route path="/medical-tourism" component={MedicalTourismPage} />
       <Route path="/employment" component={Employment} />
       <Route path="/business-directory">{() => { if (typeof window !== "undefined") window.location.replace("/employment"); return null; }}</Route>
-      <Route path="/store">{() => { if (typeof window !== "undefined") window.location.replace("/technology"); return null; }}</Route>
+      <Route path="/store">{() => { if (typeof window !== "undefined") window.location.replace("/shop"); return null; }}</Route>
       <Route path="/housing/international" component={HousingInternational} />
       {/* Funding & Grants Hub */}
       <Route path="/funding" component={FundingHub} />

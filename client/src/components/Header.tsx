@@ -10,7 +10,7 @@ import {
   Users, Heart, HandHeart, Baby, UserCheck, Star, Medal, Cpu, AlertTriangle,
   BookOpen, Calendar, LifeBuoy, Info, Mail, Globe, ChevronDown,
   Menu, X, Phone, Search, Smile, Home, Building2, Accessibility, Bookmark, DollarSign, ClipboardList, FileText, MessageCircle,
-  User, LogOut, Edit2, Sparkles
+  User, LogOut, Edit2, Sparkles, ShoppingBag
 } from "lucide-react";
 import { GraduationCap, MessageSquare, ArrowLeftRight, Wrench, ArrowRight } from "lucide-react";
 import { Scale } from "lucide-react";
@@ -525,6 +525,7 @@ export default function Header() {
                     { icon: Globe, label: "Benefits by Country", desc: "Government benefits and programs by region", href: "/resources#benefits", color: "oklch(0.48 0.12 192)" },
                     { icon: Users, label: "Support Groups", desc: "Find local and online support communities", href: "/resources#support-groups", color: "oklch(0.72 0.15 55)" },
                     { icon: Info, label: "Printable Resources", desc: "Flyers, guides, and printable reference sheets", href: "/resources#printables", color: "oklch(0.65 0.15 10)" },
+                    { icon: ShoppingBag, label: "Ability Village Shirts", desc: "Wear an inclusion message and support community-centered work", href: "/shop", color: "oklch(0.72 0.15 55)" },
                     { icon: Globe, label: "Medical Tourism & Care Travel", desc: "Plan specialty care travel, access needs, records, costs, and aftercare", href: "/medical-tourism", color: "oklch(0.48 0.12 192)" },
                     { icon: Heart, label: "Men’s Health & Disability Support", desc: "Accessible care, wellbeing, life transitions, and safety-support pathways", href: "/mens-health", color: "oklch(0.46 0.13 235)" },
                     { icon: Heart, label: "Women’s Health & Disability Support", desc: "Accessible care, preventive health, autonomy, and safety-support pathways", href: "/womens-health", color: "oklch(0.58 0.15 345)" },

@@ -7,7 +7,7 @@ import {
   FileText, Download, CheckSquare, BookOpen, Users, Calendar,
   DollarSign, Home, GraduationCap, Shield, Heart, Baby, Smile,
   Cpu, Scale, UserCheck, ArrowRight, Printer, Star, ExternalLink,
-  HandHeart, Globe, Landmark
+  HandHeart, Globe, Landmark, ShoppingBag
 } from "lucide-react";
 
 const RESOURCE_PACKS = [
@@ -66,6 +66,13 @@ const EVENTS_LINKS = [
   { title: "Community Q&A Board", href: "/community/ask", icon: Users, desc: "Ask questions and get answers from the Ability Village community." },
   { title: "Spanish Hub (Español)", href: "/es", icon: Globe, desc: "Recursos en español para familias con necesidades especiales." },
 ];
+
+const MERCHANDISE_LINK = {
+  title: "Ability Village Shirts",
+  href: "/shop",
+  icon: ShoppingBag,
+  desc: "Wear an inclusion message and explore two community-support shirt designs with direct store links.",
+};
 
 function ResourceCard({ title, href, icon: Icon, color, desc, badge }: { title: string; href: string; icon: any; color: string; desc: string; badge?: string | null }) {
   return (
@@ -177,6 +184,20 @@ export default function ResourcesPage() {
                   <p className="text-xs text-gray-500 leading-relaxed">{desc}</p>
                 </Link>
               ))}
+            </div>
+          </section>
+
+          <section id="shop" className="border-y border-teal-100 py-10">
+            <div className="grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
+              <div>
+                <div className="flex items-center gap-3 mb-2">
+                  <div className="h-1 w-10 rounded-full" style={{ backgroundColor: "oklch(0.72 0.15 55)" }} />
+                  <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: "oklch(0.72 0.15 55)" }}>Wear the message</span>
+                </div>
+                <h2 className="text-2xl font-bold" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>Ability Village Shirts</h2>
+                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-gray-600">Choose a community-support shirt through the external Polar Magic Designs store. Current product listings describe where their support contribution goes.</p>
+              </div>
+              <Link href={MERCHANDISE_LINK.href} className="inline-flex items-center justify-center gap-2 bg-[oklch(0.48_0.12_192)] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[oklch(0.40_0.12_192)]">Shop shirts <ArrowRight className="h-4 w-4" /></Link>
             </div>
           </section>
 

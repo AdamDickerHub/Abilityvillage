@@ -134,6 +134,16 @@ export default function Account() {
             >
               Sign In with Manus
             </button>
+            <section className="mt-8 rounded-xl border border-orange-100 bg-orange-50 p-4 text-left">
+              <div className="flex gap-3">
+                <Heart className="mt-0.5 h-5 w-5 shrink-0 text-orange-600" aria-hidden="true" />
+                <div>
+                  <h2 className="font-bold text-gray-900">Want another way to support the village?</h2>
+                  <p className="mt-1 text-sm leading-relaxed text-gray-600">Optional: explore Ability Village shirts while you are here. This never affects your free account sign-in or registration.</p>
+                  <Link href="/shop" className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-teal-800 hover:text-teal-950">View shirts <ArrowRight className="h-4 w-4" /></Link>
+                </div>
+              </div>
+            </section>
           </div>
         </main>
         <Footer />
