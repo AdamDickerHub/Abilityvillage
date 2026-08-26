@@ -19,6 +19,24 @@ export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
 
 /**
+ * A private discovery preference captured immediately after sign-in. It is never
+ * exposed in public profiles or directory cards; browser-only geocoding converts
+ * the postal code into an approximate origin for nearby-professional results.
+ */
+export const userLocationPreferences = mysqlTable("user_location_preferences", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("user_id").notNull(),
+  countryCode: varchar("country_code", { length: 2 }).notNull(),
+  postalCode: varchar("postal_code", { length: 20 }).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+}, table => ({
+  userUnique: uniqueIndex("user_location_preferences_user_unique").on(table.userId),
+}));
+
+export type UserLocationPreference = typeof userLocationPreferences.$inferSelect;
+
+/**
  * Editor-managed page copy and media. Content keys are controlled by the
  * application so editors can update approved page blocks without editing code.
  */

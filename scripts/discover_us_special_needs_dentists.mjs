@@ -4,9 +4,16 @@ import { join } from "node:path";
 const apiKey = process.env.FIRECRAWL_API_KEY;
 if (!apiKey) throw new Error("FIRECRAWL_API_KEY is required for this review-first discovery run.");
 
-const states = [
+const allStates = [
   ["AL", "Alabama"], ["AK", "Alaska"], ["AZ", "Arizona"], ["AR", "Arkansas"], ["CA", "California"], ["CO", "Colorado"], ["CT", "Connecticut"], ["DE", "Delaware"], ["FL", "Florida"], ["GA", "Georgia"], ["HI", "Hawaii"], ["ID", "Idaho"], ["IL", "Illinois"], ["IN", "Indiana"], ["IA", "Iowa"], ["KS", "Kansas"], ["KY", "Kentucky"], ["LA", "Louisiana"], ["ME", "Maine"], ["MD", "Maryland"], ["MA", "Massachusetts"], ["MI", "Michigan"], ["MN", "Minnesota"], ["MS", "Mississippi"], ["MO", "Missouri"], ["MT", "Montana"], ["NE", "Nebraska"], ["NV", "Nevada"], ["NH", "New Hampshire"], ["NJ", "New Jersey"], ["NM", "New Mexico"], ["NC", "North Carolina"], ["ND", "North Dakota"], ["OH", "Ohio"], ["OK", "Oklahoma"], ["OR", "Oregon"], ["PA", "Pennsylvania"], ["RI", "Rhode Island"], ["SC", "South Carolina"], ["SD", "South Dakota"], ["TN", "Tennessee"], ["TX", "Texas"], ["UT", "Utah"], ["VT", "Vermont"], ["VA", "Virginia"], ["WA", "Washington"], ["WV", "West Virginia"], ["WI", "Wisconsin"], ["WY", "Wyoming"],
 ];
+const requestedCodes = new Set((process.env.STATE_CODES ?? "").split(",").map(value => value.trim().toUpperCase()).filter(Boolean));
+const states = requestedCodes.size > 0
+  ? allStates.filter(([code]) => requestedCodes.has(code))
+  : allStates;
+if (states.length === 0) throw new Error("No valid state codes were selected.");
+const requestDelayMs = Math.max(0, Number(process.env.REQUEST_DELAY_MS ?? "2500"));
+const outputSuffix = (process.env.OUTPUT_SUFFIX ?? "").replace(/[^a-z0-9_-]/gi, "");
 
 const excludedDomains = new Set(["facebook.com", "instagram.com", "linkedin.com", "yelp.com", "healthgrades.com", "zocdoc.com", "mapquest.com", "youtube.com", "x.com", "twitter.com"]);
 const text = (value) => String(value ?? "").replace(/\s+/g, " ").trim();
@@ -60,19 +67,20 @@ const jobs = states.flatMap(([code, state]) => [
 ]);
 const batches = [];
 const failures = [];
-const concurrency = 3;
+const concurrency = Math.max(1, Math.min(Number(process.env.CONCURRENCY ?? "1"), states.length));
 let cursor = 0;
 async function worker() {
   while (cursor < jobs.length) {
     const job = jobs[cursor++];
+    if (requestDelayMs > 0) await new Promise(resolve => setTimeout(resolve, requestDelayMs));
     try { batches.push(...await search(job.query, job.code)); }
     catch (error) { failures.push({ ...job, error: String(error) }); }
   }
 }
-await Promise.all(Array.from({ length: concurrency }, worker));
+await Promise.all(Array.from({ length: Math.min(concurrency, states.length) }, worker));
 const candidates = [...new Map(batches.map((candidate) => [candidate.candidateUrl, candidate])).values()].sort((a, b) => a.candidateName.localeCompare(b.candidateName));
 const outputDir = "/home/ubuntu/dental-discovery-output";
 await mkdir(outputDir, { recursive: true });
-const outputPath = join(outputDir, "us-special-needs-dentistry-firecrawl.json");
+const outputPath = join(outputDir, `us-special-needs-dentistry-firecrawl${outputSuffix ? `-${outputSuffix}` : ""}.json`);
 await writeFile(outputPath, JSON.stringify({ collectedAt: new Date().toISOString(), scope: "U.S. special-needs dentistry; private review candidates only", states: states.map(([code, name]) => ({ code, name })), queries: jobs.map((job) => job.query), candidateCount: candidates.length, failureCount: failures.length, failures, candidates }, null, 2));
 console.log(JSON.stringify({ candidateCount: candidates.length, failureCount: failures.length, output: outputPath }));

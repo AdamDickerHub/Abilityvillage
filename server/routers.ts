@@ -70,7 +70,7 @@ import { confirmationEmailShell, escapeEmailHtml, sendEmail } from "./_core/emai
 import { requireCmsScope } from "./cmsPermissions";
 import { hashOutrankToken, issueOutrankToken, OUTRANK_TOKEN_SETTING_KEY } from "./outrankToken";
 import { parseOutrankMarkdownDraft } from "./outrankDraftRecovery";
-import { contactSubmissions, newsletterSubscribers } from "../drizzle/schema";
+import { contactSubmissions, newsletterSubscribers, userLocationPreferences } from "../drizzle/schema";
 import { eq } from "drizzle-orm";
 
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -800,6 +800,40 @@ export const appRouter = router({
           html: confirmationEmailShell("Please confirm your subscription", `<p>We are sending this reminder because your email address has not been confirmed yet.</p><p><a href="${escapeEmailHtml(confirmUrl)}" style="display:inline-block;border-radius:8px;background:#0d6e6e;padding:10px 14px;color:#ffffff;text-decoration:none;font-weight:700">Confirm subscription</a></p><p>If you did not request these updates, you can ignore this email.</p>`),
         });
         return { success: true, emailDelivered };
+      }),
+  }),
+
+  /** Private account location preference used only for signed-in discovery. */
+  accountLocation: router({
+    get: protectedProcedure.query(async ({ ctx }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Account location storage is unavailable." });
+      const [preference] = await db.select({
+        countryCode: userLocationPreferences.countryCode,
+        postalCode: userLocationPreferences.postalCode,
+        updatedAt: userLocationPreferences.updatedAt,
+      })
+        .from(userLocationPreferences)
+        .where(eq(userLocationPreferences.userId, ctx.user.id))
+        .limit(1);
+      return preference ?? null;
+    }),
+    save: protectedProcedure
+      .input(z.object({
+        countryCode: z.string().trim().regex(/^[A-Za-z]{2}$/, "Use a two-letter country code.").transform(value => value.toUpperCase()),
+        postalCode: z.string().trim().min(2, "Enter your ZIP or postal code.").max(20).regex(/^[A-Za-z0-9 -]+$/, "Use letters, numbers, spaces, or hyphens only."),
+      }))
+      .mutation(async ({ input, ctx }) => {
+        const db = await getDb();
+        if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Account location storage is unavailable." });
+        await db.insert(userLocationPreferences).values({
+          userId: ctx.user.id,
+          countryCode: input.countryCode,
+          postalCode: input.postalCode,
+        }).onDuplicateKeyUpdate({
+          set: { countryCode: input.countryCode, postalCode: input.postalCode },
+        });
+        return { success: true, countryCode: input.countryCode, postalCode: input.postalCode };
       }),
   }),
 

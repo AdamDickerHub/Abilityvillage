@@ -10,18 +10,28 @@ describe("signed-in professional location search", () => {
     expect(router).not.toContain("AS distanceKm");
   });
 
-  it("requires sign-in and explicit browser consent before showing professional distances", () => {
+  it("uses a private signed-in postal preference for browser-local professional distance sorting", () => {
     const directory = readFileSync(new URL("../client/src/pages/Directory.tsx", import.meta.url), "utf8");
+    const account = readFileSync(new URL("../client/src/pages/Account.tsx", import.meta.url), "utf8");
+    const router = readFileSync(new URL("../server/routers.ts", import.meta.url), "utf8");
+    const schema = readFileSync(new URL("../drizzle/schema.ts", import.meta.url), "utf8");
 
     expect(directory).toContain("const { isAuthenticated } = useAuth()");
-    expect(directory).toContain("startLogin()");
-    expect(directory).toContain("navigator.geolocation.getCurrentPosition");
+    expect(directory).toContain("accountLocation.get.useQuery");
+    expect(directory).toContain("activateSavedPostalDistance");
+    expect(directory).toContain("Use saved ZIP");
+    expect(directory).toContain("Your coordinates are not saved");
     expect(directory).toContain("setActiveListingType(\"Professional\")");
     expect(directory).toContain("Distance (nearest first)");
-    expect(directory).toContain("Your coordinates are not saved");
     expect(directory).toContain("loadMapScript");
     expect(directory).toContain("Calculating distance for visible professional results");
     expect(directory).toContain("ability-village-directory-geocode");
     expect(directory).toContain("dbDistanceMap[String(r.id)]");
+    expect(account).toContain("Add your ZIP or postal code");
+    expect(account).toContain("autoComplete=\"postal-code\"");
+    expect(router).toContain("accountLocation: router");
+    expect(router).toContain("countryCode");
+    expect(schema).toContain("user_location_preferences");
+    expect(schema).toContain("postal_code");
   });
 });

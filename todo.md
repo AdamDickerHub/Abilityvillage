@@ -2174,6 +2174,12 @@
 - [x] Add visible distance labels, signed-out fallback location search, and privacy guidance
 - [x] Add regression coverage and verify desktop and phone directory flows
 
+## Current request: Mandatory Account Postal Code and Distance Discovery
+- [x] Audit registration, protected account profile, country, and directory distance data flows
+- [x] Add protected ZIP or postal-code storage with country-aware validation
+- [x] Require a ZIP or postal code during registration and use it for signed-in professional distance sorting
+- [x] Add regression coverage and verify privacy, desktop, and phone flows
+
 ## Current request: Nationwide Special-Needs Dentistry Discovery
 - [ ] Prepare all remaining U.S. states for scalable private special-needs dentistry discovery
 - [ ] Collect and normalize source-supported candidates in private state-by-state review queues

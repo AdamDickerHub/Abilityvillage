@@ -26,6 +26,7 @@ import {
   CheckCircle,
   ArrowRight,
   Pencil,
+  MapPin,
 } from "lucide-react";
 import {
   Calculator,
@@ -60,6 +61,18 @@ export default function Account() {
   const { user, loading, isAuthenticated, logout } = useAuth();
   const [activeTab, setActiveTab] = useState<Tab>("saved");
   const [showFirstSignInPrompt, setShowFirstSignInPrompt] = useState(false);
+  const [countryCode, setCountryCode] = useState("US");
+  const [postalCode, setPostalCode] = useState("");
+  const [locationError, setLocationError] = useState<string | null>(null);
+
+  const accountLocationQuery = trpc.accountLocation.get.useQuery(undefined, { enabled: isAuthenticated });
+  const saveAccountLocation = trpc.accountLocation.save.useMutation({
+    onSuccess: async () => {
+      setLocationError(null);
+      await accountLocationQuery.refetch();
+    },
+    onError: error => setLocationError(error.message),
+  });
 
   useEffect(() => {
     if (!isAuthenticated || !user?.id) return;
@@ -145,6 +158,47 @@ export default function Account() {
               </div>
             </section>
           </div>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
+  if (!accountLocationQuery.isLoading && !accountLocationQuery.data) {
+    return (
+      <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.02 80)" }}>
+        <Header />
+        <main className="flex-1 pt-[88px] flex items-center justify-center px-4 py-10">
+          <section className="w-full max-w-lg rounded-2xl border border-teal-100 bg-white p-6 shadow-sm" aria-labelledby="account-location-heading">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl text-white" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
+              <MapPin className="h-6 w-6" aria-hidden="true" />
+            </div>
+            <p className="mt-5 text-xs font-bold uppercase tracking-wider" style={{ color: "oklch(0.48 0.12 192)" }}>Complete your account</p>
+            <h1 id="account-location-heading" className="mt-1 text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Add your ZIP or postal code</h1>
+            <p className="mt-3 text-sm leading-relaxed text-gray-600">A country and ZIP or postal code are required for Ability Village accounts. They help us show approximate distance and nearby professional results. This information is private to your account and is never shown on your public profile or directory listings.</p>
+            <form
+              className="mt-6 space-y-4"
+              onSubmit={event => {
+                event.preventDefault();
+                setLocationError(null);
+                saveAccountLocation.mutate({ countryCode, postalCode });
+              }}
+            >
+              <div>
+                <label htmlFor="account-country-code" className="text-sm font-semibold text-gray-800">Country code</label>
+                <input id="account-country-code" value={countryCode} onChange={event => setCountryCode(event.target.value.toUpperCase().slice(0, 2))} required minLength={2} maxLength={2} placeholder="US" className="mt-1.5 w-full rounded-xl border border-gray-200 px-3 py-3 text-sm uppercase focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-100" aria-describedby="account-country-help" />
+                <p id="account-country-help" className="mt-1.5 text-xs text-gray-500">Use a two-letter code, such as US, CA, GB, or AU.</p>
+              </div>
+              <div>
+                <label htmlFor="account-postal-code" className="text-sm font-semibold text-gray-800">ZIP or postal code</label>
+                <input id="account-postal-code" value={postalCode} onChange={event => setPostalCode(event.target.value.toUpperCase())} required minLength={2} maxLength={20} autoComplete="postal-code" placeholder="e.g., 10001 or M5V 3A8" className="mt-1.5 w-full rounded-xl border border-gray-200 px-3 py-3 text-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-100" />
+              </div>
+              {locationError && <p className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">{locationError}</p>}
+              <button type="submit" disabled={saveAccountLocation.isPending} className="inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-70" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
+                {saveAccountLocation.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCircle className="h-4 w-4" />} Save location preference
+              </button>
+            </form>
+          </section>
         </main>
         <Footer />
       </div>
@@ -509,6 +563,11 @@ export default function Account() {
                   <div>
                     <label className="text-xs font-medium text-gray-500 uppercase tracking-wide">Account Type</label>
                     <p className="text-sm text-gray-900 mt-1 capitalize">{user.role ?? "user"}</p>
+                  </div>
+                  <div>
+                    <label className="text-xs font-medium text-gray-500 uppercase tracking-wide">Private discovery location</label>
+                    <p className="text-sm text-gray-900 mt-1">{accountLocationQuery.data?.postalCode}, {accountLocationQuery.data?.countryCode}</p>
+                    <p className="mt-1 text-xs text-gray-500">Used only to show approximate professional distance. It is not displayed publicly.</p>
                   </div>
                 </div>
                 <p className="text-xs text-gray-400 mt-4">Profile information is managed through your Manus account.</p>

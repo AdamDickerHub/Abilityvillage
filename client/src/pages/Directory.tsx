@@ -466,6 +466,7 @@ export default function DirectoryPage() {
   const [, setLocation] = useLocation();
   const { region: selectedRegion } = useGeo();
   const { isAuthenticated } = useAuth();
+  const accountLocationQuery = trpc.accountLocation.get.useQuery(undefined, { enabled: isAuthenticated });
   const params = useMemo(() => new URLSearchParams(search), [search]);
   const urlRegion = params.get("region") as RegionKey | null;
   const urlQuery = params.get("q") ?? "";
@@ -583,6 +584,7 @@ export default function DirectoryPage() {
   const { bookmarks, addBookmark, removeBookmark } = useBookmarksContext();
   // User's resolved geolocation for distance sorting
   const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
+  const savedPostalActivationRef = useRef<string | null>(null);
   // Radius filter in km (null = no limit). Only active when userLocation is set.
   const [radiusKm, setRadiusKm] = useState<number | null>(null);
   const nearbyLocationLabel = geoState || geoCountry || (activeRegion !== "all" ? REGION_LABELS[activeRegion]?.label : "your selected location");
@@ -600,25 +602,46 @@ export default function DirectoryPage() {
   }, [isAuthenticated]);
 
   const [locationFeedback, setLocationFeedback] = useState<string | null>(null);
-  const requestProfessionalLocation = useCallback(() => {
+  const activateSavedPostalDistance = useCallback(async () => {
     if (!isAuthenticated) {
       startLogin();
       return;
     }
-    if (!navigator.geolocation) {
-      setLocationFeedback("Location is unavailable in this browser. Use the City filter to search a place instead.");
+    const preference = accountLocationQuery.data;
+    if (!preference) {
+      setLocationFeedback("Add your required ZIP or postal code in Account Settings before using distance sorting.");
+      setLocation("/account");
       return;
     }
-    setLocationFeedback("Requesting your location…");
-    navigator.geolocation.getCurrentPosition(
-      position => {
-        handleUserLocation(position.coords.latitude, position.coords.longitude);
-        setLocationFeedback("Distance is shown from your current location. Your coordinates are not saved.");
-      },
-      () => setLocationFeedback("Location was not shared. You can still search by city, state, or ZIP code."),
-      { enableHighAccuracy: false, timeout: 10_000, maximumAge: 300_000 },
-    );
-  }, [handleUserLocation, isAuthenticated]);
+    setLocationFeedback("Using your saved ZIP or postal code to calculate approximate distance…");
+    try {
+      await loadMapScript();
+      if (!window.google?.maps) throw new Error("Maps unavailable");
+      const geocoder = new window.google.maps.Geocoder();
+      const postalOrigin = `${preference.postalCode}, ${preference.countryCode}`;
+      const coordinates = await new Promise<{ lat: number; lng: number } | null>(resolve => {
+        geocoder.geocode({ address: postalOrigin }, (results, status) => {
+          const location = status === "OK" && results?.[0]?.geometry?.location
+            ? { lat: results[0].geometry.location.lat(), lng: results[0].geometry.location.lng() }
+            : null;
+          resolve(location);
+        });
+      });
+      if (!coordinates) throw new Error("Postal code not found");
+      handleUserLocation(coordinates.lat, coordinates.lng);
+      savedPostalActivationRef.current = `${preference.countryCode}:${preference.postalCode}`;
+      setLocationFeedback("Approximate distances are based on your saved ZIP or postal code. Your coordinates are not saved.");
+    } catch {
+      setLocationFeedback("We could not locate that ZIP or postal code. Update it in Account Settings, or use city and state filters instead.");
+    }
+  }, [accountLocationQuery.data, handleUserLocation, isAuthenticated, setLocation]);
+
+  useEffect(() => {
+    const preference = accountLocationQuery.data;
+    const preferenceKey = preference ? `${preference.countryCode}:${preference.postalCode}` : null;
+    if (!isAuthenticated || !preferenceKey || userLocation || savedPostalActivationRef.current === preferenceKey) return;
+    void activateSavedPostalDistance();
+  }, [accountLocationQuery.data, activateSavedPostalDistance, isAuthenticated, userLocation]);
 
   // Handle region change from GeoFilter — reset country/state
   const handleRegionChange = (r: Region | "all") => {
@@ -1048,12 +1071,12 @@ export default function DirectoryPage() {
             </div>
             <button
               type="button"
-              onClick={requestProfessionalLocation}
+              onClick={activateSavedPostalDistance}
               className={`flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-bold transition-colors flex-shrink-0 ${userLocation && isAuthenticated ? "border-teal-600 bg-teal-600 text-white" : "border-teal-200 bg-teal-50 text-teal-800 hover:bg-teal-100"}`}
-              title={isAuthenticated ? "Show nearby professionals and distance" : "Sign in to show distance from your location"}
+              title={isAuthenticated ? "Show professional distance from your saved ZIP or postal code" : "Sign in to save a ZIP or postal code for distance"}
             >
               <Navigation className="h-4 w-4" />
-              <span className="hidden lg:inline">{userLocation && isAuthenticated ? "Distance on" : isAuthenticated ? "Use my location" : "Sign in for distance"}</span>
+              <span className="hidden lg:inline">{userLocation && isAuthenticated ? "Distance on" : isAuthenticated ? accountLocationQuery.data ? "Use saved ZIP" : "Add ZIP for distance" : "Sign in for distance"}</span>
               <span className="lg:hidden">Near me</span>
             </button>
             {/* Map / List toggle */}
