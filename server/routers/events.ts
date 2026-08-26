@@ -4,7 +4,7 @@ import { TRPCError } from "@trpc/server";
 import { router, publicProcedure, adminProcedure } from "../_core/trpc";
 import { getDb } from "../db";
 import { events, eventRsvps } from "../../drizzle/schema";
-import { notifyOwner } from "../_core/notification";
+import { notifyOwner, sendApplicantDecisionEmail } from "../_core/notification";
 import { isHoneypotTriggered } from "../_core/antiSpam";
 import { confirmationEmailShell, escapeEmailHtml, sendEmail } from "../_core/email";
 
@@ -281,6 +281,8 @@ export const eventsRouter = router({
     .mutation(async ({ input, ctx }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+      const [event] = await db.select().from(events).where(eq(events.id, input.id)).limit(1);
+      if (!event) throw new TRPCError({ code: "NOT_FOUND", message: "Event not found." });
 
       await db.update(events)
         .set({
@@ -291,7 +293,20 @@ export const eventsRouter = router({
         })
         .where(eq(events.id, input.id));
 
-      return { success: true };
+      const isDecision = input.status === "upcoming" || input.status === "rejected";
+      const emailDelivered = event.status === "pending_review" && isDecision && Boolean(event.submitterEmail)
+        ? await sendApplicantDecisionEmail({
+            to: event.submitterEmail!,
+            recipientName: event.organizer ?? "event organizer",
+            submissionLabel: `event submission “${event.title}”`,
+            decision: input.status === "upcoming" ? "approved" : "rejected",
+            nextSteps: input.status === "upcoming"
+              ? `Your event is now approved for the Ability Village calendar. It is scheduled for ${event.dateDisplay ?? event.dateStart}.`
+              : "You may reply with corrected or additional information if you would like the team to reconsider it.",
+            decisionNote: input.adminNotes,
+          })
+        : false;
+      return { success: true, emailDelivered };
     }),
 
   // ── Admin: get all events including pending ──────────────────────────────

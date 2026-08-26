@@ -161,6 +161,7 @@ export default function AdminDashboard() {
   const [roleChangeConfirm, setRoleChangeConfirm] = useState<number | null>(null);
   const [rejectionPrompt, setRejectionPrompt] = useState<RejectionPrompt | null>(null);
   const [expandedContactSubmission, setExpandedContactSubmission] = useState<number | null>(directContactSubmissionId);
+  const [decisionEmailFeedback, setDecisionEmailFeedback] = useState("");
 
   const { data: submissions, isLoading: subLoading, refetch: refetchSubs } = trpc.practice.getAll.useQuery({}, {
     enabled: isAuthenticated && user?.role === "admin",
@@ -191,8 +192,8 @@ export default function AdminDashboard() {
   const { data: featureReqs, isLoading: featureReqsLoading, refetch: refetchFeatureReqs } = trpc.directory.listFeatureRequests.useQuery(undefined, {
     enabled: isAuthenticated && user?.role === "admin",
   });
-  const updateEventStatusMutation = trpc.events.updateStatus.useMutation({ onSuccess: () => refetchEvents() });
-  const reviewOrgSuggestionMutation = trpc.directory.reviewOrgSuggestion.useMutation({ onSuccess: () => utils.directory.listOrgSuggestions.invalidate() });
+  const updateEventStatusMutation = trpc.events.updateStatus.useMutation({ onSuccess: (data) => { refetchEvents(); if (data.emailDelivered !== undefined) setDecisionEmailFeedback(data.emailDelivered ? "Decision saved and the event submitter was emailed." : "Decision saved. The event submitter email could not be delivered."); } });
+  const reviewOrgSuggestionMutation = trpc.directory.reviewOrgSuggestion.useMutation({ onSuccess: (data) => { utils.directory.listOrgSuggestions.invalidate(); if (data.emailDelivered !== undefined) setDecisionEmailFeedback(data.emailDelivered ? "Decision saved and the organization suggester was emailed." : "Decision saved. The organization suggester email could not be delivered."); } });
   const { data: resourceProposals, isLoading: resourceProposalsLoading } = trpc.resourceProposals.adminList.useQuery(undefined, {
     enabled: isAuthenticated && user?.role === "admin",
   });
@@ -200,7 +201,10 @@ export default function AdminDashboard() {
     enabled: isAuthenticated && user?.role === "admin",
   });
   const reviewContactSubmissionMutation = trpc.contact.review.useMutation({
-    onSuccess: () => utils.contact.adminList.invalidate(),
+    onSuccess: (data) => { utils.contact.adminList.invalidate(); setDecisionEmailFeedback(data.emailDelivered ? "Decision saved and a review-outcome email was sent to the applicant." : "Decision saved. The applicant email could not be delivered."); },
+  });
+  const resendNewsletterConfirmationMutation = trpc.newsletter.resendConfirmation.useMutation({
+    onSuccess: (data) => setDecisionEmailFeedback(data.emailDelivered ? "A newsletter confirmation reminder was sent." : "The confirmation reminder could not be delivered."),
   });
   const reviewResourceProposalMutation = trpc.resourceProposals.review.useMutation({ onSuccess: () => utils.resourceProposals.adminList.invalidate() });
   const { data: sponsorshipCampaigns } = trpc.sponsorship.adminCampaigns.useQuery(undefined, {
@@ -284,7 +288,7 @@ export default function AdminDashboard() {
   });
 
   const updateStatusMutation = trpc.practice.updateStatus.useMutation({
-    onSuccess: () => refetchSubs(),
+    onSuccess: (data) => { refetchSubs(); if (data.emailDelivered !== undefined) setDecisionEmailFeedback(data.emailDelivered ? "Decision saved and the listing applicant was emailed." : "Decision saved. The listing applicant email could not be delivered."); },
   });
 
   const updateRoleMutation = trpc.admin.updateUserRole.useMutation({
@@ -433,6 +437,8 @@ export default function AdminDashboard() {
                 {adminTabs.map(tab => <option key={tab.id} value={tab.id}>{tab.label}{tab.badge > 0 ? ` (${tab.badge})` : ""}</option>)}
               </select>
             </label>
+
+            {decisionEmailFeedback && <div className="mb-5 flex items-start justify-between gap-3 rounded-xl border border-teal-100 bg-teal-50 px-4 py-3 text-sm text-teal-900" role="status"><span><strong>Email update:</strong> {decisionEmailFeedback}</span><button type="button" onClick={() => setDecisionEmailFeedback("")} className="shrink-0 text-xs font-bold text-teal-800 underline">Dismiss</button></div>}
 
           {/* -- SUBMISSIONS TAB -- */}
           {activeTab === "submissions" && (
@@ -901,12 +907,20 @@ export default function AdminDashboard() {
               </div>
               {subsLoading && <div className="flex items-center justify-center py-16"><Loader2 className="w-6 h-6 animate-spin" style={{ color: "oklch(0.48 0.12 192)" }} /></div>}
               {!subsLoading && subscribers && (subscribers as any[]).length > 0 && (
-                <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                  <table className="w-full text-sm">
+                <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white p-3 shadow-sm md:p-0">
+                  <div className="space-y-3 md:hidden">
+                    {(subscribers as any[]).map((sub: any) => (
+                      <article key={sub.id} className="rounded-xl border border-slate-200 bg-white p-3">
+                        <div className="flex items-start justify-between gap-3"><div className="min-w-0"><p className="truncate text-sm font-bold text-slate-900">{sub.email}</p><p className="mt-0.5 text-xs text-slate-500">{sub.name ?? "No name provided"} · {(sub.region ?? "all").toUpperCase()}</p></div><span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-bold ${sub.confirmed ? "bg-green-50 text-green-700" : "bg-slate-100 text-slate-600"}`}>{sub.confirmed ? "Confirmed" : "Pending"}</span></div>
+                        <div className="mt-3 flex items-center justify-between gap-3"><span className="text-xs text-slate-500">Subscribed {sub.subscribedAt ? new Date(sub.subscribedAt).toLocaleDateString() : "—"}</span>{!sub.confirmed ? <button type="button" onClick={() => resendNewsletterConfirmationMutation.mutate({ id: sub.id })} disabled={resendNewsletterConfirmationMutation.isPending} className="inline-flex items-center gap-1 rounded-lg border border-teal-200 bg-teal-50 px-2.5 py-1.5 text-xs font-bold text-teal-800 disabled:opacity-60"><Mail className="h-3.5 w-3.5" />Resend confirmation</button> : <span className="text-xs text-slate-400">No action needed</span>}</div>
+                      </article>
+                    ))}
+                  </div>
+                  <table className="hidden w-full text-sm md:table">
                     <thead>
                       <tr className="border-b border-gray-100">
-                        {["Email", "Name", "Region", "Status", "Subscribed"].map(h => (
-                          <th key={h} className="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">{h}</th>
+                        {["Email", "Name", "Region", "Status", "Subscribed", "Action"].map(h => (
+                          <th key={h} className={`text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide ${h === "Action" ? "hidden md:table-cell" : ""}`}>{h}</th>
                         ))}
                       </tr>
                     </thead>
@@ -920,9 +934,13 @@ export default function AdminDashboard() {
                             <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold ${sub.confirmed ? "text-green-700 bg-green-50" : "text-gray-500 bg-gray-100"}`}>
                               {sub.confirmed ? <><CheckCircle className="h-3 w-3" /> Confirmed</> : <><Clock className="h-3 w-3" /> Pending</>}
                             </span>
+                            {!sub.confirmed && <button type="button" onClick={() => resendNewsletterConfirmationMutation.mutate({ id: sub.id })} disabled={resendNewsletterConfirmationMutation.isPending} className="mt-2 inline-flex items-center gap-1 rounded-lg border border-teal-200 bg-teal-50 px-2 py-1 text-xs font-bold text-teal-800 hover:bg-teal-100 disabled:opacity-60 md:hidden"><Mail className="h-3 w-3" />Resend</button>}
                           </td>
                           <td className="px-5 py-3 text-gray-400 text-xs">
                             {sub.subscribedAt ? new Date(sub.subscribedAt).toLocaleDateString() : "—"}
+                          </td>
+                          <td className="hidden px-5 py-3 md:table-cell">
+                            {!sub.confirmed ? <button type="button" onClick={() => resendNewsletterConfirmationMutation.mutate({ id: sub.id })} disabled={resendNewsletterConfirmationMutation.isPending} className="inline-flex items-center gap-1 rounded-lg border border-teal-200 bg-teal-50 px-2.5 py-1.5 text-xs font-bold text-teal-800 hover:bg-teal-100 disabled:opacity-60"><Mail className="h-3.5 w-3.5" />Resend confirmation</button> : <span className="text-xs text-slate-400">No action needed</span>}
                           </td>
                         </tr>
                       ))}

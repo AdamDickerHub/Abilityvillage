@@ -39,7 +39,7 @@ import {
   recordOutrankDeliveryReceipt,
   getDb,
 } from "./db";
-import { notifyOwner } from "./_core/notification";
+import { notifyOwner, sendApplicantDecisionEmail } from "./_core/notification";
 import { fcpRouter } from "./routers/fcp";
 import { eventsRouter } from "./routers/events";
 import { speechRouter } from "./routers/speech";
@@ -70,7 +70,7 @@ import { confirmationEmailShell, escapeEmailHtml, sendEmail } from "./_core/emai
 import { requireCmsScope } from "./cmsPermissions";
 import { hashOutrankToken, issueOutrankToken, OUTRANK_TOKEN_SETTING_KEY } from "./outrankToken";
 import { parseOutrankMarkdownDraft } from "./outrankDraftRecovery";
-import { contactSubmissions } from "../drizzle/schema";
+import { contactSubmissions, newsletterSubscribers } from "../drizzle/schema";
 import { eq } from "drizzle-orm";
 
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -270,13 +270,27 @@ export const appRouter = router({
         if (value.status === "rejected" && !value.adminNotes?.trim()) ctx.addIssue({ code: "custom", path: ["adminNotes"], message: "A rejection note is required." });
       }))
       .mutation(async ({ input }) => {
+        const submission = (await getPracticeSubmissions()).find((item) => item.id === input.id);
+        if (!submission) throw new TRPCError({ code: "NOT_FOUND", message: "Practice submission not found." });
         await updateSubmissionStatus(input.id, input.status, input.adminNotes);
         // Notify owner of status change
         await notifyOwner({
           title: `Submission ${input.status === "approved" ? "Approved" : "Rejected"}`,
           content: `Submission #${input.id} has been ${input.status}. ${input.adminNotes ? `Notes: ${input.adminNotes}` : ""}`,
         });
-        return { success: true };
+        const emailDelivered = submission.status === "pending"
+          ? await sendApplicantDecisionEmail({
+              to: submission.email,
+              recipientName: submission.firstName,
+              submissionLabel: `directory listing submission for ${submission.organization ?? `${submission.firstName} ${submission.lastName}`}`,
+              decision: input.status,
+              nextSteps: input.status === "approved"
+                ? "Your listing has been approved and will now be available in the Ability Village directory."
+                : "You are welcome to reply with corrections or additional details if they would help a future review.",
+              decisionNote: input.adminNotes,
+            })
+          : false;
+        return { success: true, emailDelivered };
       }),
   }),
 
@@ -677,13 +691,37 @@ export const appRouter = router({
       .mutation(async ({ input, ctx }) => {
         const db = await getDb();
         if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Contact submission storage is unavailable." });
+        const [submission] = await db.select().from(contactSubmissions).where(eq(contactSubmissions.id, input.id)).limit(1);
+        if (!submission) throw new TRPCError({ code: "NOT_FOUND", message: "Contact submission not found." });
         await db.update(contactSubmissions).set({
           status: input.status,
           adminNotes: input.adminNotes?.trim() || null,
           reviewedByUserId: ctx.user.id,
           reviewedAt: new Date(),
         }).where(eq(contactSubmissions.id, input.id));
-        return { success: true };
+        const typeLabels: Record<string, string> = {
+          general: "general inquiry",
+          join: "Directory participation request",
+          partner: "partnership or sponsorship inquiry",
+          donate: "support inquiry",
+          media: "media inquiry",
+        };
+        const nextSteps = input.status === "approved"
+          ? submission.type === "join"
+            ? "We have approved your request for directory follow-up. Our team will contact you if any additional listing details are needed; this does not automatically publish a directory profile."
+            : "A member of our team will follow up with any next steps or information needed."
+          : "You are welcome to reply with further context if you believe more information would help our review.";
+        const emailDelivered = submission.status === "pending"
+          ? await sendApplicantDecisionEmail({
+              to: submission.email,
+              recipientName: submission.name,
+              submissionLabel: typeLabels[submission.type] ?? "Ability Village request",
+              decision: input.status,
+              nextSteps,
+              decisionNote: input.adminNotes,
+            })
+          : false;
+        return { success: true, emailDelivered };
       }),
   }),
 
@@ -715,12 +753,14 @@ export const appRouter = router({
           title: "New Newsletter Subscriber",
           content: `${input.email}${input.name ? ` (${input.name})` : ""} subscribed to the newsletter. Region: ${input.region ?? "all"}.`,
         });
-        // Log confirmation email (SMTP would go here)
         const confirmUrl = `https://abilityvillage.com/newsletter/confirm?token=${confirmToken}`;
-        const unsubUrl = `https://abilityvillage.com/newsletter/unsubscribe?token=${unsubscribeToken}`;
-        console.log(`[Newsletter] Confirmation email for ${input.email}: ${confirmUrl}`);
-        console.log(`[Newsletter] Unsubscribe link: ${unsubUrl}`);
-        return { success: true, alreadySubscribed: false };
+        const emailDelivered = await sendEmail({
+          to: input.email,
+          subject: "Confirm your Ability Village newsletter subscription",
+          text: `Thanks for subscribing to Ability Village. Please confirm your email address to receive updates: ${confirmUrl}`,
+          html: confirmationEmailShell("Confirm your subscription", `<p>Thanks for subscribing to Ability Village.</p><p>Please confirm your email address to receive the updates you requested.</p><p><a href="${escapeEmailHtml(confirmUrl)}" style="display:inline-block;border-radius:8px;background:#0d6e6e;padding:10px 14px;color:#ffffff;text-decoration:none;font-weight:700">Confirm subscription</a></p>`),
+        });
+        return { success: true, alreadySubscribed: false, emailDelivered };
       }),
 
     confirm: publicProcedure
@@ -740,6 +780,26 @@ export const appRouter = router({
     getAll: adminProcedure.query(async () => getAllNewsletterSubscribers()),
 
     getCount: adminProcedure.query(async () => getNewsletterSubscriberCount()),
+
+    resendConfirmation: adminProcedure
+      .input(z.object({ id: z.number().int().positive() }))
+      .mutation(async ({ input }) => {
+        const db = await getDb();
+        if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Newsletter storage is unavailable." });
+        const [subscriber] = await db.select().from(newsletterSubscribers).where(eq(newsletterSubscribers.id, input.id)).limit(1);
+        if (!subscriber || subscriber.unsubscribedAt) throw new TRPCError({ code: "NOT_FOUND", message: "Active subscriber not found." });
+        if (subscriber.confirmed) throw new TRPCError({ code: "BAD_REQUEST", message: "This subscriber has already confirmed their address." });
+        const confirmToken = subscriber.confirmToken || crypto.randomUUID();
+        if (!subscriber.confirmToken) await db.update(newsletterSubscribers).set({ confirmToken }).where(eq(newsletterSubscribers.id, input.id));
+        const confirmUrl = `https://abilityvillage.com/newsletter/confirm?token=${confirmToken}`;
+        const emailDelivered = await sendEmail({
+          to: subscriber.email,
+          subject: "Please confirm your Ability Village newsletter subscription",
+          text: `You asked to receive Ability Village updates. Confirm your email address to finish subscribing: ${confirmUrl}`,
+          html: confirmationEmailShell("Please confirm your subscription", `<p>We are sending this reminder because your email address has not been confirmed yet.</p><p><a href="${escapeEmailHtml(confirmUrl)}" style="display:inline-block;border-radius:8px;background:#0d6e6e;padding:10px 14px;color:#ffffff;text-decoration:none;font-weight:700">Confirm subscription</a></p><p>If you did not request these updates, you can ignore this email.</p>`),
+        });
+        return { success: true, emailDelivered };
+      }),
   }),
 
   // Professional profile — edit listing after claim approved

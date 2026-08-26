@@ -2134,3 +2134,9 @@
 - [x] Highlight the target queue and submission in the admin workspace when opened from an email
 - [x] Add regression coverage and verify email and in-admin review guidance
 - [x] Place the received Harbor and Heart directory contact request in the new private direct-review queue
+
+## Current request: Approval Emails and Newsletter Follow-Up
+- [x] Audit approval decisions for submission-specific applicant email coverage
+- [x] Send a clear, polished approval email when an administrator approves a reviewable submission
+- [x] Add safe newsletter confirmation resend controls without administrator-confirming a subscriber address
+- [x] Add regression coverage and verify administrator feedback plus desktop and phone controls

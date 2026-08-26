@@ -11,6 +11,7 @@ import { getDb } from "../db";
 import { orgSuggestions, featureRequests } from "../../drizzle/schema";
 import { eq, desc } from "drizzle-orm";
 import { isHoneypotTriggered } from "../_core/antiSpam";
+import { sendApplicantDecisionEmail } from "../_core/notification";
 import { conditions } from "../../client/src/data/conditions";
 import { CANADA, USA } from "../../client/src/data/locationHierarchy";
 
@@ -286,12 +287,26 @@ export const directoryRouter = router({
     .mutation(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new Error("Database unavailable");
+      const [suggestion] = await db.select().from(orgSuggestions).where(eq(orgSuggestions.id, input.id)).limit(1);
+      if (!suggestion) throw new Error("Organization suggestion not found");
       await db.update(orgSuggestions).set({
         status: input.status,
         adminNotes: input.adminNotes?.trim() || null,
         reviewedAt: new Date(),
       }).where(eq(orgSuggestions.id, input.id));
-      return { success: true };
+      const emailDelivered = suggestion.status === "pending"
+        ? await sendApplicantDecisionEmail({
+            to: suggestion.submitterEmail,
+            recipientName: suggestion.submitterName,
+            submissionLabel: `organization suggestion for ${suggestion.orgName}`,
+            decision: input.status,
+            nextSteps: input.status === "approved"
+              ? "Your suggestion has been approved for our directory process. We may contact the organization for any details needed before a public listing is finalized."
+              : "You are welcome to reply with additional context or corrections if they would help a future review.",
+            decisionNote: input.adminNotes,
+          })
+        : false;
+      return { success: true, emailDelivered };
     }),
 
   /** Public: submit a feature request */

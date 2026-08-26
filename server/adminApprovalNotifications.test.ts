@@ -13,7 +13,7 @@ vi.mock("./_core/env", () => ({
   ENV: { forgeApiUrl: "https://forge.example", forgeApiKey: "test-key" },
 }));
 
-import { notifyOwner } from "./_core/notification";
+import { notifyOwner, sendApplicantDecisionEmail } from "./_core/notification";
 
 describe("universal submission approval safeguards", () => {
   beforeEach(() => {
@@ -70,5 +70,37 @@ describe("universal submission approval safeguards", () => {
     expect(community).toContain('title: "New community answer awaiting approval"');
     expect(events).toContain('inArray(events.status, ["upcoming", "past"])');
     expect(events).toContain('event.status !== "upcoming"');
+  });
+
+  it("sends a polished approval email with a submission-specific next step", async () => {
+    await sendApplicantDecisionEmail({
+      to: "applicant@example.com",
+      recipientName: "Taylor",
+      submissionLabel: "Directory participation request",
+      decision: "approved",
+      nextSteps: "Our team will contact you if any additional listing details are needed.",
+    });
+
+    expect(sendEmailMock).toHaveBeenCalledWith(expect.objectContaining({
+      to: "applicant@example.com",
+      subject: "Good news — your Directory participation request was approved",
+      text: expect.stringContaining("What happens next"),
+      html: expect.stringContaining("Your submission was approved"),
+    }));
+  });
+
+  it("wires decision emails and safe newsletter confirmation resends into review routes", () => {
+    const rootRouter = readFileSync(new URL("./routers.ts", import.meta.url), "utf8");
+    const events = readFileSync(new URL("./routers/events.ts", import.meta.url), "utf8");
+    const directory = readFileSync(new URL("./routers/directory.ts", import.meta.url), "utf8");
+    const dashboard = readFileSync(new URL("../client/src/pages/AdminDashboard.tsx", import.meta.url), "utf8");
+
+    expect(rootRouter).toContain("sendApplicantDecisionEmail");
+    expect(rootRouter).toContain("resendConfirmation");
+    expect(rootRouter).toContain("Confirm your Ability Village newsletter subscription");
+    expect(events).toContain("sendApplicantDecisionEmail");
+    expect(directory).toContain("sendApplicantDecisionEmail");
+    expect(dashboard).toContain("Resend confirmation");
+    expect(dashboard).toContain("Email update:");
   });
 });

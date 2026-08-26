@@ -12,6 +12,15 @@ export type NotificationPayload = {
   };
 };
 
+export type ApplicantDecisionEmail = {
+  to: string;
+  recipientName: string;
+  submissionLabel: string;
+  decision: "approved" | "rejected";
+  nextSteps?: string;
+  decisionNote?: string | null;
+};
+
 const TITLE_MAX_LENGTH = 1200;
 const CONTENT_MAX_LENGTH = 20000;
 const ADMIN_APPROVAL_EMAIL = "adam.dicker@gmail.com";
@@ -151,4 +160,28 @@ export async function notifyOwner(payload: NotificationPayload): Promise<boolean
     console.warn("[Notification] Error calling notification service:", error);
     return false;
   }
+}
+
+/** Sends a respectful outcome email after a human administrator reviews a public submission. */
+export async function sendApplicantDecisionEmail(payload: ApplicantDecisionEmail): Promise<boolean> {
+  const recipientName = payload.recipientName.trim() || "there";
+  const submissionLabel = payload.submissionLabel.trim() || "Ability Village submission";
+  const approved = payload.decision === "approved";
+  const subject = approved
+    ? `Good news — your ${submissionLabel} was approved`
+    : `Update on your ${submissionLabel}`;
+  const nextSteps = payload.nextSteps?.trim();
+  const note = payload.decisionNote?.trim();
+  const text = approved
+    ? `Hi ${recipientName},\n\nGood news — your ${submissionLabel} has been approved by the Ability Village team.${nextSteps ? `\n\nWhat happens next: ${nextSteps}` : ""}\n\nThank you for helping strengthen the Ability Village community.\n\nQuestions? Reply to this email or contact info@abilityvillage.com.`
+    : `Hi ${recipientName},\n\nThank you for your ${submissionLabel}. After review, we are unable to approve it at this time.${note ? `\n\nReason: ${note}` : ""}${nextSteps ? `\n\nNext steps: ${nextSteps}` : ""}\n\nQuestions? Reply to this email or contact info@abilityvillage.com.`;
+  const body = approved
+    ? `<p>Hi ${escapeEmailHtml(recipientName)},</p><p><strong>Good news:</strong> your ${escapeEmailHtml(submissionLabel)} has been approved by the Ability Village team.</p>${nextSteps ? `<div style="margin:20px 0;padding:16px 18px;border:1px solid #cce9e7;border-radius:10px;background:#f0faf9"><strong>What happens next</strong><p style="margin:8px 0 0">${escapeEmailHtml(nextSteps)}</p></div>` : ""}<p>Thank you for helping strengthen the Ability Village community.</p>`
+    : `<p>Hi ${escapeEmailHtml(recipientName)},</p><p>Thank you for your ${escapeEmailHtml(submissionLabel)}. After review, we are unable to approve it at this time.</p>${note ? `<div style="margin:20px 0;padding:16px 18px;border:1px solid #fee2e2;border-radius:10px;background:#fff7f7"><strong>Review note</strong><p style="margin:8px 0 0">${escapeEmailHtml(note)}</p></div>` : ""}${nextSteps ? `<p><strong>Next steps:</strong> ${escapeEmailHtml(nextSteps)}</p>` : ""}`;
+  return sendEmail({
+    to: payload.to,
+    subject,
+    text,
+    html: confirmationEmailShell(approved ? "Your submission was approved" : "Your submission review is complete", body),
+  });
 }
