@@ -9,6 +9,9 @@ import { trpc } from "@/lib/trpc";
 
 type SourceKind = "canadian_candidate" | "global_candidate" | "org_suggestion" | "practice_submission";
 type Draft = Record<string, any>;
+const approvalSearch = typeof window === "undefined" ? new URLSearchParams() : new URLSearchParams(window.location.search);
+const requestedSource = approvalSearch.get("source");
+const requestedQuery = approvalSearch.get("q") ?? "";
 
 const sourceLabels: Record<SourceKind, { label: string; description: string }> = {
   canadian_candidate: { label: "Canadian official-source candidates", description: "Private candidates from official provincial and territorial service sources." },
@@ -21,8 +24,8 @@ export default function AdminApprovals() {
   const { user, loading } = useAuth();
   const isAdmin = user?.role === "admin";
   const utils = trpc.useUtils();
-  const [sourceKind, setSourceKind] = useState<SourceKind>("canadian_candidate");
-  const [query, setQuery] = useState("");
+  const [sourceKind, setSourceKind] = useState<SourceKind>(() => requestedSource === "global_candidate" || requestedSource === "org_suggestion" || requestedSource === "practice_submission" || requestedSource === "canadian_candidate" ? requestedSource : "canadian_candidate");
+  const [query, setQuery] = useState(requestedQuery);
   const [queuePage, setQueuePage] = useState(0);
   const [selectedDraft, setSelectedDraft] = useState<Draft | null>(null);
   const overview = trpc.approvals.overview.useQuery(undefined, { enabled: isAdmin });
@@ -40,7 +43,13 @@ export default function AdminApprovals() {
   const publish = trpc.approvals.publishDraft.useMutation({ onSuccess: () => { refresh(); utils.approvals.draftEvents.invalidate(); } });
   const totals = overview.data;
   const filteredCandidates = useMemo(() => (sources.data ?? [])
-    .filter((candidate: any) => `${candidate.displayName ?? ""} ${candidate.details ?? ""} ${candidate.province_code ?? ""} ${candidate.country ?? ""}`.toLowerCase().includes(query.trim().toLowerCase()))
+    .filter((candidate: any) => {
+      const normalizedQuery = query.trim().toLowerCase();
+      if (!normalizedQuery) return true;
+      const subdivision = String(candidate.subdivision ?? candidate.province_code ?? "").toLowerCase();
+      if (normalizedQuery === "ny") return subdivision === "ny";
+      return `${candidate.displayName ?? ""} ${candidate.details ?? ""} ${subdivision} ${candidate.country ?? ""} ${candidate.search_query ?? ""} ${candidate.source_title ?? ""}`.toLowerCase().includes(normalizedQuery);
+    })
     .sort((a: any, b: any) => new Date(a.created_at ?? a.createdAt ?? 0).getTime() - new Date(b.created_at ?? b.createdAt ?? 0).getTime()), [sources.data, query]);
   const queuePageSize = 10;
   const visibleCandidates = filteredCandidates.slice(queuePage * queuePageSize, (queuePage + 1) * queuePageSize);

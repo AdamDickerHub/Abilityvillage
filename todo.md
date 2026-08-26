@@ -2146,3 +2146,9 @@
 - [x] Add a global pending-submission notification badge to the administrator sidebar navigation
 - [x] Add Contact Submissions status filtering with a direct pending-review view
 - [x] Add regression coverage and verify desktop and phone administrator workflows
+
+## Current request: New York Special-Needs Dentistry Discovery
+- [x] Define source standards and review-first boundaries for New York special-needs dentistry discovery
+- [x] Collect and normalize New York dental candidates with verifiable special-needs, sedation, oral-surgery, and intake or wait-time information
+- [x] Create private administrator review records and enrich the public Dental Hub with clearly scoped discovery guidance
+- [x] Verify provenance, public non-publication before approval, and desktop or phone dental discovery pages

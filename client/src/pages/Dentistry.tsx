@@ -184,6 +184,29 @@ export default function DentistryPage() {
 	        <div className="py-16">
 	          <div className="container space-y-20">
 	            <HubLocalDiscovery hubName="inclusive dental care" directoryCategory="Inclusive Dentistry" directoryQuery="sensory friendly special needs dentist" description="Find published inclusive-dentistry and disability-service listings by country and optional state, province, or city, then use this hub’s preparation and funding resources." />
+	            <section id="new-york-special-needs-dentistry" className="rounded-2xl border border-teal-100 bg-teal-50 p-6 sm:p-8">
+	              <div className="grid gap-8 lg:grid-cols-[1.1fr_.9fr] lg:items-start">
+	                <div>
+	                  <p className="text-sm font-bold uppercase tracking-[0.14em] text-teal-800">New York discovery focus</p>
+	                  <h2 className="mt-2 text-3xl font-bold text-slate-950" style={{ fontFamily: "'Playfair Display', serif" }}>Special-needs dentistry in New York</h2>
+	                  <p className="mt-3 max-w-2xl text-slate-700">Use the New York dental directory to find published listings, then call the office to confirm fit. We are expanding coverage through source review, and every new candidate is checked privately before it can appear publicly.</p>
+	                  <div className="mt-5 flex flex-wrap gap-3">
+	                    <Link href="/directory?region=usa&state=NY&category=Inclusive%20Dentistry" className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-teal-800"><MapPin className="h-4 w-4" />View verified New York listings</Link>
+	                    <Link href="/dentistry/sedation" className="inline-flex items-center gap-2 rounded-xl border border-teal-300 bg-white px-5 py-3 text-sm font-bold text-teal-800 transition hover:bg-teal-100"><Shield className="h-4 w-4" />Review sedation questions</Link>
+	                  </div>
+	                </div>
+	                <div className="rounded-xl bg-white p-5 shadow-sm ring-1 ring-teal-100">
+	                  <h3 className="font-bold text-slate-900">Ask every office before booking</h3>
+	                  <ul className="mt-3 space-y-3 text-sm leading-6 text-slate-700">
+	                    <li><strong>Experience:</strong> Do you support the patient’s communication, sensory, mobility, or medical needs?</li>
+	                    <li><strong>Sedation:</strong> Which options are available, who provides them, and where are they delivered?</li>
+	                    <li><strong>Complex care:</strong> Can you provide extractions or oral surgery, or refer to a hospital-based team?</li>
+	                    <li><strong>Access:</strong> Are you accepting new patients, and what is the current consultation or treatment timeline?</li>
+	                  </ul>
+	                  <p className="mt-4 text-xs leading-5 text-slate-500">Wait times change frequently. Ability Village records only provider-published scheduling information and otherwise labels timing as “call to ask.”</p>
+	                </div>
+	              </div>
+	            </section>
 	            <HubProductCollection title="Books and practical resources" description="Explore general sensory-friendly oral-care, visual-preparation, and daily dental-support resources alongside the free checklists and provider guides in this hub." queries={[{ label: "Sensory-friendly oral care", query: "sensory friendly dental care tools disability", note: "General oral-care resources to explore based on individual sensory needs." }, { label: "Dental visit preparation", query: "dental visit visual schedule children special needs", note: "General communication and preparation aids for discussing a dental visit." }, { label: "Daily oral-care support", query: "adaptive toothbrush oral care disability", note: "General daily-living oral-care resources to compare with a dental professional." }]} />
 	            <AppointmentPreparationCta audience="dental visit" accent="teal" />
 
