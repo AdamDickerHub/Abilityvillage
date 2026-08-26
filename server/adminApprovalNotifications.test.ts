@@ -79,12 +79,13 @@ describe("universal submission approval safeguards", () => {
       submissionLabel: "Directory participation request",
       decision: "approved",
       nextSteps: "Our team will contact you if any additional listing details are needed.",
+      decisionNote: "We are glad to welcome you to the Ability Village community.",
     });
 
     expect(sendEmailMock).toHaveBeenCalledWith(expect.objectContaining({
       to: "applicant@example.com",
       subject: "Good news — your Directory participation request was approved",
-      text: expect.stringContaining("What happens next"),
+      text: expect.stringMatching(/A note from your reviewer[\s\S]*What happens next/),
       html: expect.stringContaining("Your submission was approved"),
     }));
   });
@@ -102,5 +103,17 @@ describe("universal submission approval safeguards", () => {
     expect(directory).toContain("sendApplicantDecisionEmail");
     expect(dashboard).toContain("Resend confirmation");
     expect(dashboard).toContain("Email update:");
+  });
+
+  it("supports personal approval notes, an aggregate pending badge, and a pending Contact Submissions filter", () => {
+    const rootRouter = readFileSync(new URL("./routers.ts", import.meta.url), "utf8");
+    const dashboard = readFileSync(new URL("../client/src/pages/AdminDashboard.tsx", import.meta.url), "utf8");
+
+    expect(rootRouter).toContain("approvalMessage: z.string().max(3000).optional()");
+    expect(rootRouter).toContain('decisionNote: input.status === "approved" ? input.approvalMessage : input.adminNotes');
+    expect(dashboard).toContain("ApprovalMessageDialog");
+    expect(dashboard).toContain("totalPendingApprovalCount} submissions require approval");
+    expect(dashboard).toContain("Pending review");
+    expect(dashboard).toContain("contactStatusFilter");
   });
 });

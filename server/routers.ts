@@ -683,6 +683,7 @@ export const appRouter = router({
         id: z.number().int().positive(),
         status: z.enum(["approved", "rejected"]),
         adminNotes: z.string().max(3000).optional(),
+        approvalMessage: z.string().max(3000).optional(),
       }).superRefine((input, ctx) => {
         if (input.status === "rejected" && !input.adminNotes?.trim()) {
           ctx.addIssue({ code: "custom", path: ["adminNotes"], message: "A denial note is required." });
@@ -718,7 +719,7 @@ export const appRouter = router({
               submissionLabel: typeLabels[submission.type] ?? "Ability Village request",
               decision: input.status,
               nextSteps,
-              decisionNote: input.adminNotes,
+              decisionNote: input.status === "approved" ? input.approvalMessage : input.adminNotes,
             })
           : false;
         return { success: true, emailDelivered };

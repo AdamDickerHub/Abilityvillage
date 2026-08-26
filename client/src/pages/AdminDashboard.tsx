@@ -114,6 +114,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 
 type AdminTab = "submissions" | "users" | "blog" | "claims" | "newsletter" | "events" | "org-suggestions" | "feature-requests" | "analytics" | "downloads" | "search-analytics" | "resource-proposals" | "community-qa" | "reviews" | "contact-submissions";
 type RejectionPrompt = { title: string; description: string; onConfirm: (note: string) => void };
+type ApprovalPrompt = { title: string; description: string; onConfirm: (message: string) => void };
 
 const CONTACT_TYPE_LABELS: Record<string, string> = {
   general: "General Inquiry",
@@ -160,8 +161,10 @@ export default function AdminDashboard() {
   const [searchInsightExportMessage, setSearchInsightExportMessage] = useState("");
   const [roleChangeConfirm, setRoleChangeConfirm] = useState<number | null>(null);
   const [rejectionPrompt, setRejectionPrompt] = useState<RejectionPrompt | null>(null);
+  const [approvalPrompt, setApprovalPrompt] = useState<ApprovalPrompt | null>(null);
   const [expandedContactSubmission, setExpandedContactSubmission] = useState<number | null>(directContactSubmissionId);
   const [decisionEmailFeedback, setDecisionEmailFeedback] = useState("");
+  const [contactStatusFilter, setContactStatusFilter] = useState<"pending" | "approved" | "rejected" | "all">(() => directContactSubmissionId ? "all" : "pending");
 
   const { data: submissions, isLoading: subLoading, refetch: refetchSubs } = trpc.practice.getAll.useQuery({}, {
     enabled: isAuthenticated && user?.role === "admin",
@@ -197,7 +200,7 @@ export default function AdminDashboard() {
   const { data: resourceProposals, isLoading: resourceProposalsLoading } = trpc.resourceProposals.adminList.useQuery(undefined, {
     enabled: isAuthenticated && user?.role === "admin",
   });
-  const { data: contactSubmissions, isLoading: contactSubmissionsLoading } = trpc.contact.adminList.useQuery({ status: "all" }, {
+  const { data: contactSubmissions, isLoading: contactSubmissionsLoading } = trpc.contact.adminList.useQuery({ status: contactStatusFilter }, {
     enabled: isAuthenticated && user?.role === "admin",
   });
   const reviewContactSubmissionMutation = trpc.contact.review.useMutation({
@@ -410,7 +413,7 @@ export default function AdminDashboard() {
           <aside className="hidden lg:sticky lg:top-[104px] lg:block" aria-label="Administrator workspace navigation">
             <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
               <div className="border-b border-slate-100 bg-slate-950 px-4 py-4 text-white">
-                <p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-200">Review queues</p>
+                <div className="flex items-center justify-between gap-3"><p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-200">Review queues</p><span className="rounded-full bg-amber-300 px-2 py-0.5 text-xs font-extrabold text-slate-950" aria-label={`${totalPendingApprovalCount} submissions require approval`}>{totalPendingApprovalCount}</span></div>
                 <p className="mt-1 text-sm text-white/80">Counts update as decisions are saved.</p>
               </div>
               <nav className="max-h-[calc(100vh-16rem)] space-y-1 overflow-y-auto p-2">
@@ -432,7 +435,7 @@ export default function AdminDashboard() {
 
           <div className="min-w-0">
             <label className="mb-5 block lg:hidden">
-              <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-slate-600">Administrator workspace</span>
+              <span className="mb-1 flex items-center justify-between text-xs font-bold uppercase tracking-wide text-slate-600">Administrator workspace <span className="rounded-full bg-amber-100 px-2 py-0.5 text-amber-900">{totalPendingApprovalCount} pending</span></span>
               <select value={activeTab} onChange={event => setActiveTab(event.target.value as AdminTab)} className="w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600">
                 {adminTabs.map(tab => <option key={tab.id} value={tab.id}>{tab.label}{tab.badge > 0 ? ` (${tab.badge})` : ""}</option>)}
               </select>
@@ -612,6 +615,11 @@ export default function AdminDashboard() {
                 <span className="w-fit rounded-full bg-amber-100 px-3 py-1 text-sm font-bold text-amber-900">{contactSubmissionPendingCount} awaiting decision</span>
               </div>
 
+              <div className="mb-4 flex flex-wrap items-center gap-2" aria-label="Filter contact submissions by review status">
+                <span className="mr-1 text-xs font-bold uppercase tracking-wide text-slate-500">Show</span>
+                {(["pending", "approved", "rejected", "all"] as const).map(status => <button key={status} type="button" onClick={() => setContactStatusFilter(status)} className={`rounded-full px-3 py-1.5 text-xs font-bold capitalize transition-colors ${contactStatusFilter === status ? "bg-teal-700 text-white" : "bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-teal-50"}`}>{status === "all" ? "All requests" : status === "pending" ? "Pending review" : status}</button>)}
+              </div>
+
               {contactSubmissionsLoading && <div className="flex justify-center py-16"><Loader2 className="h-6 w-6 animate-spin text-teal-700" /></div>}
               {!contactSubmissionsLoading && contactSubmissions?.length === 0 && (
                 <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
@@ -637,7 +645,7 @@ export default function AdminDashboard() {
                       </div>
                       <div className="flex shrink-0 items-center gap-2" onClick={(event) => event.stopPropagation()}>
                         {submission.status === "pending" && <>
-                          <button onClick={() => reviewContactSubmissionMutation.mutate({ id: submission.id, status: "approved" })} disabled={reviewContactSubmissionMutation.isPending} className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white"><CheckCircle className="h-3.5 w-3.5" />Approve</button>
+                          <button onClick={() => setApprovalPrompt({ title: `Approve ${submission.organization || submission.name}`, description: `Confirm approval and optionally add a personal note for ${submission.name}. This note is included in their approval email.`, onConfirm: (approvalMessage) => reviewContactSubmissionMutation.mutate({ id: submission.id, status: "approved", approvalMessage }) })} disabled={reviewContactSubmissionMutation.isPending} className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white"><CheckCircle className="h-3.5 w-3.5" />Approve</button>
                           <button onClick={() => setRejectionPrompt({ title: `Deny ${submission.organization || submission.name}`, description: "This private denial note is required and will be stored with the contact submission.", onConfirm: (adminNotes) => reviewContactSubmissionMutation.mutate({ id: submission.id, status: "rejected", adminNotes }) })} disabled={reviewContactSubmissionMutation.isPending} className="inline-flex items-center gap-1 rounded-lg bg-red-600 px-3 py-1.5 text-xs font-bold text-white"><XCircle className="h-3.5 w-3.5" />Deny</button>
                         </>}
                         {isExpanded ? <ChevronUp className="h-4 w-4 text-slate-400" /> : <ChevronDown className="h-4 w-4 text-slate-400" />}
@@ -1605,10 +1613,31 @@ export default function AdminDashboard() {
         </div>
         </div>
       </main>
+      <ApprovalMessageDialog prompt={approvalPrompt} onClose={() => setApprovalPrompt(null)} />
       <RejectionNoteDialog prompt={rejectionPrompt} onClose={() => setRejectionPrompt(null)} />
       <Footer />
     </div>
   );
+}
+
+function ApprovalMessageDialog({ prompt, onClose }: { prompt: ApprovalPrompt | null; onClose: () => void }) {
+  const [message, setMessage] = useState("");
+
+  React.useEffect(() => {
+    setMessage("");
+  }, [prompt]);
+
+  return <Dialog open={!!prompt} onOpenChange={open => { if (!open) onClose(); }}>
+    <DialogContent>
+      <DialogHeader>
+        <DialogTitle>{prompt?.title ?? "Approve submission"}</DialogTitle>
+        <DialogDescription>{prompt?.description ?? "Confirm the approval and optionally add a personal note to the applicant’s email."}</DialogDescription>
+      </DialogHeader>
+      <label className="block text-sm font-semibold text-slate-800">Personal message <span className="font-normal text-slate-500">(optional)</span><textarea value={message} onChange={event => setMessage(event.target.value)} placeholder="For example: We are glad to welcome your organization. Our team will follow up about the next step." className="mt-2 min-h-28 w-full rounded-lg border border-slate-300 p-3 text-sm font-normal text-slate-800 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-100" maxLength={3000} autoFocus /></label>
+      <p className="text-xs text-slate-500">This message is included only in the applicant’s approval email. It is not shown publicly.</p>
+      <DialogFooter><button type="button" onClick={onClose} className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-bold text-slate-700">Cancel</button><button type="button" onClick={() => { prompt?.onConfirm(message.trim()); onClose(); }} className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-bold text-white">Approve and email</button></DialogFooter>
+    </DialogContent>
+  </Dialog>;
 }
 
 function RejectionNoteDialog({ prompt, onClose }: { prompt: RejectionPrompt | null; onClose: () => void }) {

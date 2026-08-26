@@ -2140,3 +2140,9 @@
 - [x] Send a clear, polished approval email when an administrator approves a reviewable submission
 - [x] Add safe newsletter confirmation resend controls without administrator-confirming a subscriber address
 - [x] Add regression coverage and verify administrator feedback plus desktop and phone controls
+
+## Current request: Approval Notes, Pending Badge, and Contact Filter
+- [x] Add an optional personalized message field to approval actions and include it in applicant approval emails
+- [x] Add a global pending-submission notification badge to the administrator sidebar navigation
+- [x] Add Contact Submissions status filtering with a direct pending-review view
+- [x] Add regression coverage and verify desktop and phone administrator workflows
