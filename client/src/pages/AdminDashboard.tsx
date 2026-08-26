@@ -112,8 +112,16 @@ import FirstMonthPerformanceReview from "@/components/FirstMonthPerformanceRevie
 import { GuidedStartConversionSummary, QuarterlySearchInsightsChecklist } from "@/components/AdminInsightReviewGuides";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
-type AdminTab = "submissions" | "users" | "blog" | "claims" | "newsletter" | "events" | "org-suggestions" | "feature-requests" | "analytics" | "downloads" | "search-analytics" | "resource-proposals" | "community-qa" | "reviews";
+type AdminTab = "submissions" | "users" | "blog" | "claims" | "newsletter" | "events" | "org-suggestions" | "feature-requests" | "analytics" | "downloads" | "search-analytics" | "resource-proposals" | "community-qa" | "reviews" | "contact-submissions";
 type RejectionPrompt = { title: string; description: string; onConfirm: (note: string) => void };
+
+const CONTACT_TYPE_LABELS: Record<string, string> = {
+  general: "General Inquiry",
+  join: "Join the Directory",
+  partner: "Partnership / Sponsorship",
+  donate: "Donate / Support Us",
+  media: "Press / Media",
+};
 
 const STATUS_COLORS: Record<string, string> = {
   pending: "oklch(0.72 0.15 55)",
@@ -133,9 +141,10 @@ type SearchInsightStatus = (typeof SEARCH_INSIGHT_STATUSES)[number];
 export default function AdminDashboard() {
   const { user, loading, isAuthenticated } = useAuth();
   const utils = trpc.useUtils();
+  const directContactSubmissionId = Number(new URLSearchParams(window.location.search).get("submission")) || null;
   const [activeTab, setActiveTab] = useState<AdminTab>(() => {
     const requested = new URLSearchParams(window.location.search).get("tab") as AdminTab | null;
-    const allowed: AdminTab[] = ["submissions", "users", "blog", "claims", "newsletter", "events", "org-suggestions", "feature-requests", "analytics", "downloads", "search-analytics", "resource-proposals", "community-qa", "reviews"];
+    const allowed: AdminTab[] = ["submissions", "users", "blog", "claims", "newsletter", "events", "org-suggestions", "feature-requests", "analytics", "downloads", "search-analytics", "resource-proposals", "community-qa", "reviews", "contact-submissions"];
     return requested && allowed.includes(requested) ? requested : "submissions";
   });
   const [showEmailPreview, setShowEmailPreview] = useState(false);
@@ -151,6 +160,7 @@ export default function AdminDashboard() {
   const [searchInsightExportMessage, setSearchInsightExportMessage] = useState("");
   const [roleChangeConfirm, setRoleChangeConfirm] = useState<number | null>(null);
   const [rejectionPrompt, setRejectionPrompt] = useState<RejectionPrompt | null>(null);
+  const [expandedContactSubmission, setExpandedContactSubmission] = useState<number | null>(directContactSubmissionId);
 
   const { data: submissions, isLoading: subLoading, refetch: refetchSubs } = trpc.practice.getAll.useQuery({}, {
     enabled: isAuthenticated && user?.role === "admin",
@@ -185,6 +195,12 @@ export default function AdminDashboard() {
   const reviewOrgSuggestionMutation = trpc.directory.reviewOrgSuggestion.useMutation({ onSuccess: () => utils.directory.listOrgSuggestions.invalidate() });
   const { data: resourceProposals, isLoading: resourceProposalsLoading } = trpc.resourceProposals.adminList.useQuery(undefined, {
     enabled: isAuthenticated && user?.role === "admin",
+  });
+  const { data: contactSubmissions, isLoading: contactSubmissionsLoading } = trpc.contact.adminList.useQuery({ status: "all" }, {
+    enabled: isAuthenticated && user?.role === "admin",
+  });
+  const reviewContactSubmissionMutation = trpc.contact.review.useMutation({
+    onSuccess: () => utils.contact.adminList.invalidate(),
   });
   const reviewResourceProposalMutation = trpc.resourceProposals.review.useMutation({ onSuccess: () => utils.resourceProposals.adminList.invalidate() });
   const { data: sponsorshipCampaigns } = trpc.sponsorship.adminCampaigns.useQuery(undefined, {
@@ -315,10 +331,11 @@ export default function AdminDashboard() {
   const eventPendingCount = (adminEvents as any[])?.filter((event: any) => event.status === "pending_review").length ?? 0;
   const orgSuggestionPendingCount = (orgSuggestions as any[])?.filter((suggestion: any) => suggestion.status === "pending").length ?? 0;
   const resourceProposalPendingCount = (resourceProposals ?? []).filter(proposal => proposal.status === "pending").length;
+  const contactSubmissionPendingCount = (contactSubmissions ?? []).filter(submission => submission.status === "pending").length;
   const claimPendingCount = claims?.filter((claim: any) => claim.status === "pending").length ?? 0;
   const communityPendingCount = ((pendingQuestions as any[])?.length ?? 0) + ((pendingAnswers as any[])?.length ?? 0);
   const reviewPendingCount = (pendingReviews as any[])?.length ?? 0;
-  const totalPendingApprovalCount = pendingCount + eventPendingCount + orgSuggestionPendingCount + resourceProposalPendingCount + claimPendingCount + communityPendingCount + reviewPendingCount;
+  const totalPendingApprovalCount = pendingCount + eventPendingCount + orgSuggestionPendingCount + resourceProposalPendingCount + contactSubmissionPendingCount + claimPendingCount + communityPendingCount + reviewPendingCount;
   const publishedPosts = posts?.filter(p => p.published).length ?? 0;
   const draftPosts = posts?.filter(p => !p.published).length ?? 0;
   const adminTabs = [
@@ -326,6 +343,7 @@ export default function AdminDashboard() {
     { id: "events" as AdminTab, label: "Events", icon: Calendar, badge: eventPendingCount },
     { id: "org-suggestions" as AdminTab, label: "Org Suggestions", icon: Building2, badge: orgSuggestionPendingCount },
     { id: "resource-proposals" as AdminTab, label: "Resource Proposals", icon: Lightbulb, badge: resourceProposalPendingCount },
+    { id: "contact-submissions" as AdminTab, label: "Contact Submissions", icon: Mail, badge: contactSubmissionPendingCount },
     { id: "claims" as AdminTab, label: "Claim Requests", icon: Shield, badge: claimPendingCount },
     { id: "community-qa" as AdminTab, label: "Community Q&A", icon: MessageSquare, badge: communityPendingCount },
     { id: "reviews" as AdminTab, label: "Reviews", icon: Star, badge: reviewPendingCount },
@@ -576,6 +594,65 @@ export default function AdminDashboard() {
             </div>
           )}
 
+          {/* -- CONTACT SUBMISSIONS TAB -- */}
+          {activeTab === "contact-submissions" && (
+            <section aria-labelledby="contact-submissions-heading">
+              <div className="mb-5 flex flex-col gap-2 rounded-2xl border border-teal-100 bg-teal-50 p-4 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-800">Direct review queue</p>
+                  <h2 id="contact-submissions-heading" className="mt-1 text-xl font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>Contact submissions</h2>
+                  <p className="mt-1 text-sm text-slate-600">“Join the Directory” messages arrive here. Every email link opens this queue and expands the exact submission.</p>
+                </div>
+                <span className="w-fit rounded-full bg-amber-100 px-3 py-1 text-sm font-bold text-amber-900">{contactSubmissionPendingCount} awaiting decision</span>
+              </div>
+
+              {contactSubmissionsLoading && <div className="flex justify-center py-16"><Loader2 className="h-6 w-6 animate-spin text-teal-700" /></div>}
+              {!contactSubmissionsLoading && contactSubmissions?.length === 0 && (
+                <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
+                  <Mail className="mx-auto h-10 w-10 text-slate-300" />
+                  <h3 className="mt-3 text-lg font-semibold text-slate-700">No contact submissions yet</h3>
+                  <p className="mt-1 text-sm text-slate-500">New messages from the Contact page will appear here with a direct link in the administrator email.</p>
+                </div>
+              )}
+              {!contactSubmissionsLoading && (contactSubmissions ?? []).map((submission) => {
+                const isExpanded = expandedContactSubmission === submission.id;
+                const isTarget = directContactSubmissionId === submission.id;
+                const label = CONTACT_TYPE_LABELS[submission.type] ?? submission.type;
+                return (
+                  <article key={submission.id} className={`mb-3 overflow-hidden rounded-2xl border bg-white shadow-sm ${isTarget ? "border-teal-500 ring-2 ring-teal-200" : "border-slate-100"}`}>
+                    <div className="flex cursor-pointer flex-col gap-3 p-5 sm:flex-row sm:items-center" onClick={() => setExpandedContactSubmission(isExpanded ? null : submission.id)}>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h3 className="font-semibold text-slate-900">{submission.organization || submission.name}</h3>
+                          {isTarget && <span className="rounded-full bg-teal-100 px-2 py-0.5 text-xs font-bold text-teal-800">Opened from email</span>}
+                        </div>
+                        <p className="mt-1 text-sm text-slate-600">{label} · {submission.name} · {submission.email}</p>
+                        <p className="mt-1 text-xs font-medium" style={{ color: STATUS_COLORS[submission.status] ?? STATUS_COLORS.pending }}>{submission.status === "pending" ? "Awaiting your decision" : submission.status === "approved" ? "Approved" : "Denied"} · Submission #{submission.id}</p>
+                      </div>
+                      <div className="flex shrink-0 items-center gap-2" onClick={(event) => event.stopPropagation()}>
+                        {submission.status === "pending" && <>
+                          <button onClick={() => reviewContactSubmissionMutation.mutate({ id: submission.id, status: "approved" })} disabled={reviewContactSubmissionMutation.isPending} className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white"><CheckCircle className="h-3.5 w-3.5" />Approve</button>
+                          <button onClick={() => setRejectionPrompt({ title: `Deny ${submission.organization || submission.name}`, description: "This private denial note is required and will be stored with the contact submission.", onConfirm: (adminNotes) => reviewContactSubmissionMutation.mutate({ id: submission.id, status: "rejected", adminNotes }) })} disabled={reviewContactSubmissionMutation.isPending} className="inline-flex items-center gap-1 rounded-lg bg-red-600 px-3 py-1.5 text-xs font-bold text-white"><XCircle className="h-3.5 w-3.5" />Deny</button>
+                        </>}
+                        {isExpanded ? <ChevronUp className="h-4 w-4 text-slate-400" /> : <ChevronDown className="h-4 w-4 text-slate-400" />}
+                      </div>
+                    </div>
+                    {isExpanded && <div className="border-t border-slate-100 bg-slate-50 p-5">
+                      <dl className="grid gap-4 text-sm sm:grid-cols-2">
+                        <div><dt className="text-xs font-bold uppercase tracking-wide text-slate-500">Review queue</dt><dd className="mt-1 text-slate-900">{submission.type === "join" ? "Directory contact requests" : "Contact submissions"}</dd></div>
+                        <div><dt className="text-xs font-bold uppercase tracking-wide text-slate-500">Submitted</dt><dd className="mt-1 text-slate-900">{new Date(submission.createdAt).toLocaleString()}</dd></div>
+                        {submission.phone && <div><dt className="text-xs font-bold uppercase tracking-wide text-slate-500">Phone</dt><dd className="mt-1 text-slate-900">{submission.phone}</dd></div>}
+                        {submission.organization && <div><dt className="text-xs font-bold uppercase tracking-wide text-slate-500">Organization</dt><dd className="mt-1 text-slate-900">{submission.organization}</dd></div>}
+                      </dl>
+                      <div className="mt-5"><p className="text-xs font-bold uppercase tracking-wide text-slate-500">Message</p><p className="mt-1 whitespace-pre-wrap text-sm leading-6 text-slate-800">{submission.message}</p></div>
+                      {submission.adminNotes && <div className="mt-5 rounded-xl border border-slate-200 bg-white p-3"><p className="text-xs font-bold uppercase tracking-wide text-slate-500">Private decision note</p><p className="mt-1 text-sm text-slate-700">{submission.adminNotes}</p></div>}
+                    </div>}
+                  </article>
+                );
+              })}
+            </section>
+          )}
+
           {/* -- USERS TAB -- */}
           {activeTab === "users" && (
             <div>
@@ -773,6 +850,7 @@ export default function AdminDashboard() {
           {/* -- NEWSLETTER TAB -- */}
           {activeTab === "newsletter" && (
             <div>
+              <div className="mb-4 rounded-xl border border-sky-100 bg-sky-50 px-4 py-3 text-sm text-sky-900"><strong>Newsletter status is not an approval queue.</strong> “Pending” means the subscriber has not completed their own email confirmation yet; do not approve on their behalf.</div>
               <div className="flex items-center gap-4 mb-6">
               <span className="text-sm text-gray-500">{subscribers?.length ?? 0} total subscribers</span>
                 <button
@@ -1004,7 +1082,11 @@ export default function AdminDashboard() {
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="text-xs text-gray-400">{req.submitter_name || req.submitterName || "Anonymous"} · {new Date(req.created_at || req.createdAt).toLocaleDateString()}</span>
                         <div className="flex flex-wrap gap-1 ml-auto">
-                          {(["under_review", "planned", "in_progress", "completed", "declined"] as const).map(s => (
+                          {req.status === "new" && <>
+                            <button onClick={() => updateFeatureReqMutation.mutate({ id: req.id, status: "planned" })} disabled={updateFeatureReqMutation.isPending} className="inline-flex items-center gap-1 rounded-lg bg-emerald-700 px-3 py-1.5 text-xs font-bold text-white disabled:opacity-60"><CheckCircle className="h-3.5 w-3.5" />Approve</button>
+                            <button onClick={() => setRejectionPrompt({ title: `Deny feature request “${req.title}”`, description: "A private denial note is required so the decision is clear to administrators.", onConfirm: adminNotes => updateFeatureReqMutation.mutate({ id: req.id, status: "declined", adminNotes }) })} disabled={updateFeatureReqMutation.isPending} className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-800 disabled:opacity-60"><XCircle className="h-3.5 w-3.5" />Deny</button>
+                          </>}
+                          {req.status !== "new" && (["under_review", "planned", "in_progress", "completed"] as const).map(s => (
                             <button key={s} onClick={() => updateFeatureReqMutation.mutate({ id: req.id, status: s })}
                               className={`text-xs px-2 py-1 rounded-lg border transition-colors ${req.status === s ? "bg-teal-600 text-white border-teal-600" : "border-gray-200 text-gray-600 hover:bg-gray-50"}`}>
                               {s.replace("_", " ")}
@@ -1012,6 +1094,7 @@ export default function AdminDashboard() {
                           ))}
                         </div>
                       </div>
+                      {req.adminNotes && <p className="mt-3 text-xs text-slate-500"><strong>Private decision note:</strong> {req.adminNotes}</p>}
                     </div>
                   ))}
                 </div>

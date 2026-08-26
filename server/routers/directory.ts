@@ -331,11 +331,15 @@ export const directoryRouter = router({
     }),
 
   /** Admin: update feature request status */
-  updateFeatureRequestStatus: protectedProcedure
+  updateFeatureRequestStatus: adminProcedure
     .input(z.object({
       id: z.number(),
       status: z.enum(["new", "under_review", "planned", "in_progress", "completed", "declined"]),
       adminNotes: z.string().max(1000).optional(),
+    }).superRefine((input, ctx) => {
+      if (input.status === "declined" && !input.adminNotes?.trim()) {
+        ctx.addIssue({ code: "custom", path: ["adminNotes"], message: "A denial note is required." });
+      }
     }))
     .mutation(async ({ input }) => {
       const db = await getDb();

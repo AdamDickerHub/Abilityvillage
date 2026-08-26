@@ -17,10 +17,14 @@ test("all primary admin queues enforce and expose rejection notes", () => {
   expect(dashboard).toContain("Reject claim");
   expect(dashboard).toContain("Reject community question");
   expect(dashboard).toContain("Reject professional review");
+  expect(dashboard).toContain('label: "Contact Submissions"');
+  expect(dashboard).toContain('Deny feature request');
+  expect(dashboard).toContain("Newsletter status is not an approval queue.");
   expect(events).toContain('status: z.enum(["upcoming", "past", "cancelled", "pending_review", "rejected"])');
   expect(events).toContain("A rejection note is required.");
   expect(community).toContain('status: input.approve ? "active" : "rejected"');
   expect(community).toContain('status: input.approve ? "approved" : "rejected"');
   expect(reviews).toContain('status: input.approve ? "approved" : "rejected"');
   expect(directory).toContain("reviewOrgSuggestion");
+  expect(directory).toContain("A denial note is required.");
 });

@@ -37,6 +37,7 @@ import {
   getUserByEmail,
   getRecentOutrankDeliveryReceipts,
   recordOutrankDeliveryReceipt,
+  getDb,
 } from "./db";
 import { notifyOwner } from "./_core/notification";
 import { fcpRouter } from "./routers/fcp";
@@ -69,6 +70,8 @@ import { confirmationEmailShell, escapeEmailHtml, sendEmail } from "./_core/emai
 import { requireCmsScope } from "./cmsPermissions";
 import { hashOutrankToken, issueOutrankToken, OUTRANK_TOKEN_SETTING_KEY } from "./outrankToken";
 import { parseOutrankMarkdownDraft } from "./outrankDraftRecovery";
+import { contactSubmissions } from "../drizzle/schema";
+import { eq } from "drizzle-orm";
 
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
   if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN", message: "Admin only" });
@@ -605,6 +608,8 @@ export const appRouter = router({
       }))
       .mutation(async ({ input }) => {
         if (isHoneypotTriggered(input.websiteConfirm)) return { success: true, blocked: true };
+        const db = await getDb();
+        if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Contact submission storage is unavailable." });
         const typeLabels: Record<string, string> = {
           general: "General Inquiry",
           join: "Join the Directory",
@@ -613,6 +618,18 @@ export const appRouter = router({
           media: "Press / Media",
         };
         const label = typeLabels[input.type] ?? input.type;
+        const [created] = await db.insert(contactSubmissions).values({
+          type: input.type,
+          name: input.name,
+          email: input.email,
+          phone: input.phone ?? null,
+          organization: input.organization ?? null,
+          message: input.message,
+        });
+        const submissionId = Number((created as { insertId?: number | string }).insertId);
+        const queueLabel = input.type === "join" ? "Directory contact requests" : "Contact submissions";
+        const itemLabel = `Contact submission #${submissionId} — ${label} from ${input.name}`;
+        const reviewUrl = `https://abilityvillage.com/admin?tab=contact-submissions&submission=${submissionId}`;
         const content = [
           `Type: ${label}`,
           `Name: ${input.name}`,
@@ -621,13 +638,51 @@ export const appRouter = router({
           input.organization ? `Organization: ${input.organization}` : null,
           `\nMessage:\n${input.message}`,
         ].filter(Boolean).join("\n");
-        await notifyOwner({ title: `Ability Village Contact: ${label} from ${input.name}`, content });
+        await notifyOwner({
+          title: `Ability Village Contact: ${label} from ${input.name}`,
+          content,
+          review: { queueLabel, itemLabel, reviewUrl },
+        });
         void sendEmail({
           to: input.email,
           subject: "We received your message — Ability Village",
           text: `Thank you, ${input.name}. We received your ${label.toLowerCase()} message and will respond within one to two business days.`,
           html: confirmationEmailShell("Your message is on its way", `<p>Thank you, ${escapeEmailHtml(input.name)}. We received your <strong>${escapeEmailHtml(label.toLowerCase())}</strong> message.</p><p>Our team will respond within one to two business days.</p>`),
         });
+        return { success: true, submissionId };
+      }),
+
+    adminList: adminProcedure
+      .input(z.object({ status: z.enum(["pending", "approved", "rejected", "all"]).optional() }).optional())
+      .query(async ({ input }) => {
+        const db = await getDb();
+        if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Contact submission storage is unavailable." });
+        const status = input?.status;
+        const rows = await db.select().from(contactSubmissions);
+        return rows
+          .filter((submission) => !status || status === "all" || submission.status === status)
+          .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+      }),
+
+    review: adminProcedure
+      .input(z.object({
+        id: z.number().int().positive(),
+        status: z.enum(["approved", "rejected"]),
+        adminNotes: z.string().max(3000).optional(),
+      }).superRefine((input, ctx) => {
+        if (input.status === "rejected" && !input.adminNotes?.trim()) {
+          ctx.addIssue({ code: "custom", path: ["adminNotes"], message: "A denial note is required." });
+        }
+      }))
+      .mutation(async ({ input, ctx }) => {
+        const db = await getDb();
+        if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Contact submission storage is unavailable." });
+        await db.update(contactSubmissions).set({
+          status: input.status,
+          adminNotes: input.adminNotes?.trim() || null,
+          reviewedByUserId: ctx.user.id,
+          reviewedAt: new Date(),
+        }).where(eq(contactSubmissions.id, input.id));
         return { success: true };
       }),
   }),

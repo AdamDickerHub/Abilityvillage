@@ -70,6 +70,30 @@ export type OrgSuggestion = typeof orgSuggestions.$inferSelect;
 export type InsertOrgSuggestion = typeof orgSuggestions.$inferInsert;
 
 /**
+ * Contact form messages remain private until an administrator records a review
+ * decision. This gives every public contact category, including Join the
+ * Directory, a durable review location and an item-specific administrator URL.
+ */
+export const contactSubmissions = mysqlTable("contact_submissions", {
+  id: int("id").autoincrement().primaryKey(),
+  type: mysqlEnum("type", ["general", "join", "partner", "donate", "media"]).notNull(),
+  name: varchar("name", { length: 256 }).notNull(),
+  email: varchar("email", { length: 320 }).notNull(),
+  phone: varchar("phone", { length: 50 }),
+  organization: varchar("organization", { length: 256 }),
+  message: text("message").notNull(),
+  status: mysqlEnum("status", ["pending", "approved", "rejected"]).default("pending").notNull(),
+  adminNotes: text("admin_notes"),
+  reviewedByUserId: int("reviewed_by_user_id"),
+  reviewedAt: timestamp("reviewed_at"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type ContactSubmission = typeof contactSubmissions.$inferSelect;
+export type InsertContactSubmission = typeof contactSubmissions.$inferInsert;
+
+/**
  * Candidates discovered from official Canadian service-navigation sources.
  * They are never public listings: an administrator must independently review
  * and choose whether to create a separate approved directory entry.

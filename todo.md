@@ -2121,3 +2121,15 @@
 - [x] Audit Open Graph and Twitter image metadata on the shop and representative public page types
 - [x] Add a reliable branded preview-image fallback and page-specific image metadata where available
 - [x] Verify crawler-visible preview metadata, image delivery, and representative public-page coverage
+
+## Current request: Complete Administrator Decision Controls
+- [x] Audit every admin sidebar section to identify reviewable records that lack approve or deny actions
+- [x] Add server-side approval and denial procedures, including durable denial notes where appropriate
+- [x] Add clear approve and deny controls to each reviewable admin queue with shared interaction patterns
+- [x] Add regression coverage and verify desktop and phone decision workflows across all queues
+
+## Current request: Submission Email and Review-Path Clarity
+- [x] Audit administrator notification email templates and the routes they currently provide
+- [x] Add exact queue names, submission identifiers, and direct review links to administrator emails
+- [x] Highlight the target queue and submission in the admin workspace when opened from an email
+- [x] Add regression coverage and verify email and in-admin review guidance

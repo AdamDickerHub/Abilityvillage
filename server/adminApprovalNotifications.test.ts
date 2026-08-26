@@ -33,6 +33,34 @@ describe("universal submission approval safeguards", () => {
     }));
   });
 
+  it("puts the exact review queue, item, and direct review link in administrator emails", async () => {
+    await notifyOwner({
+      title: "Ability Village Contact: Join the Directory from Quianna Taylor",
+      content: "A directory contact request is awaiting review.",
+      review: {
+        queueLabel: "Directory contact requests",
+        itemLabel: "Contact submission #42 — Join the Directory from Quianna Taylor",
+        reviewUrl: "https://abilityvillage.com/admin?tab=contact-submissions&submission=42",
+      },
+    });
+
+    expect(sendEmailMock).toHaveBeenCalledWith(expect.objectContaining({
+      text: expect.stringContaining("Review queue: Directory contact requests"),
+      html: expect.stringContaining("Open this exact submission"),
+    }));
+    expect(sendEmailMock.mock.calls.at(-1)?.[0]?.html).toContain("submission=42");
+  });
+
+  it("routes legacy event and review notifications to their named admin queue instead of the dashboard root", async () => {
+    await notifyOwner({ title: "New Event Submission: Inclusive Art Day", content: "A new event requires review." });
+    expect(sendEmailMock.mock.calls.at(-1)?.[0]?.text).toContain("Review queue: Events");
+    expect(sendEmailMock.mock.calls.at(-1)?.[0]?.text).toContain("tab=events");
+
+    await notifyOwner({ title: "New community question awaiting approval", content: "A community question requires review." });
+    expect(sendEmailMock.mock.calls.at(-1)?.[0]?.text).toContain("Review queue: Community Q&A");
+    expect(sendEmailMock.mock.calls.at(-1)?.[0]?.text).toContain("tab=community-qa");
+  });
+
   it("keeps community contributions and pending events out of public results", () => {
     const community = readFileSync(new URL("./routers/community.ts", import.meta.url), "utf8");
     const events = readFileSync(new URL("./routers/events.ts", import.meta.url), "utf8");
