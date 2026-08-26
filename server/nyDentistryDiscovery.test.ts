@@ -16,11 +16,19 @@ describe("New York special-needs dentistry discovery", () => {
   it("links the Dental Hub to published New York listings while preserving the private review step", () => {
     const dentistry = readFileSync(new URL("../client/src/pages/Dentistry.tsx", import.meta.url), "utf8");
     const approvals = readFileSync(new URL("../client/src/pages/AdminApprovals.tsx", import.meta.url), "utf8");
+    const directory = readFileSync(new URL("../client/src/pages/Directory.tsx", import.meta.url), "utf8");
+    const directoryRouter = readFileSync(new URL("../server/routers/directory.ts", import.meta.url), "utf8");
 
     expect(dentistry).toContain('id="new-york-special-needs-dentistry"');
-    expect(dentistry).toContain("View verified New York listings");
+    expect(dentistry).toContain("View New York dental professionals");
+    expect(dentistry).toContain("Published sedation options");
+    expect(dentistry).toContain("sedation=published");
     expect(dentistry).toContain("call to ask");
     expect(approvals).toContain('normalizedQuery === "ny"');
     expect(approvals).toContain('subdivision === "ny"');
+    expect(directory).toContain('params.get("sedation") === "published"');
+    expect(directory).toContain("Published sedation option");
+    expect(directoryRouter).toContain("sedationOnly: z.boolean()");
+    expect(directoryRouter).toContain("services LIKE '%Published sedation option%'");
   });
 });

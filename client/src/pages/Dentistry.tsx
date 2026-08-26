@@ -191,7 +191,8 @@ export default function DentistryPage() {
 	                  <h2 className="mt-2 text-3xl font-bold text-slate-950" style={{ fontFamily: "'Playfair Display', serif" }}>Special-needs dentistry in New York</h2>
 	                  <p className="mt-3 max-w-2xl text-slate-700">Use the New York dental directory to find published listings, then call the office to confirm fit. We are expanding coverage through source review, and every new candidate is checked privately before it can appear publicly.</p>
 	                  <div className="mt-5 flex flex-wrap gap-3">
-	                    <Link href="/directory?region=usa&state=NY&category=Inclusive%20Dentistry" className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-teal-800"><MapPin className="h-4 w-4" />View verified New York listings</Link>
+	                    <Link href="/directory?region=usa&state=NY&type=Professional&service=special-needs%20dental%20care" className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-teal-800"><MapPin className="h-4 w-4" />View New York dental professionals</Link>
+	                    <Link href="/directory?region=usa&state=NY&type=Professional&service=special-needs%20dental%20care&sedation=published" className="inline-flex items-center gap-2 rounded-xl border border-teal-300 bg-white px-5 py-3 text-sm font-bold text-teal-800 transition hover:bg-teal-100"><Shield className="h-4 w-4" />Published sedation options</Link>
 	                    <Link href="/dentistry/sedation" className="inline-flex items-center gap-2 rounded-xl border border-teal-300 bg-white px-5 py-3 text-sm font-bold text-teal-800 transition hover:bg-teal-100"><Shield className="h-4 w-4" />Review sedation questions</Link>
 	                  </div>
 	                </div>

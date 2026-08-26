@@ -53,9 +53,10 @@ export const directoryRouter = router({
       state: z.string().max(8).optional(),
       city: z.string().max(128).optional(),
       service: z.string().max(128).optional(),
+      sedationOnly: z.boolean().optional().default(false),
       category: z.string().max(128).optional(),
       type: z.enum(["Organization", "Professional", "all"]).default("all"),
-      sortBy: z.enum(["relevance", "name_asc", "name_desc", "newest"]).default("relevance"),
+      sortBy: z.enum(["relevance", "name_asc", "name_desc", "newest", "distance"]).default("relevance"),
       limit: z.number().min(1).max(50).default(20),
       offset: z.number().min(0).default(0),
     }))
@@ -63,7 +64,7 @@ export const directoryRouter = router({
       const db = await getDb();
       if (!db) return { results: [], total: 0 };
 
-      const { query, condition, conditionTerms, region, country, state, city, service, category, type, sortBy, limit, offset } = input;
+      const { query, condition, conditionTerms, region, country, state, city, service, sedationOnly, category, type, sortBy, limit, offset } = input;
       const q = query?.trim() ? `%${query.trim()}%` : null;
       const normalizedConditionTerms = Array.from(new Set(
         [condition, ...(conditionTerms ?? [])]
@@ -87,6 +88,7 @@ export const directoryRouter = router({
       const hasCity = !!normalizedCity;
       const normalizedService = service?.trim();
       const hasService = !!normalizedService;
+      const hasPublishedSedation = sedationOnly === true;
       const hasCategory = !!(category?.trim() && category !== "all");
       const hasType = type !== "all";
 
@@ -120,6 +122,9 @@ export const directoryRouter = router({
         const serviceTerm = `%${normalizedService}%`;
         whereParts.push(sql`(services LIKE ${serviceTerm} OR specialties LIKE ${serviceTerm} OR category LIKE ${serviceTerm} OR description LIKE ${serviceTerm})`);
       }
+      if (hasPublishedSedation) {
+        whereParts.push(sql`services LIKE '%Published sedation option%'`);
+      }
       if (hasCategory) {
         whereParts.push(sql`category LIKE ${`%${category}%`}`);
       }
@@ -145,10 +150,12 @@ export const directoryRouter = router({
         ? sql`ORDER BY name DESC`
         : sortBy === "newest"
         ? sql`ORDER BY id DESC`
+        : sortBy === "distance"
+        ? sql`ORDER BY featured DESC, verified DESC, rating DESC, name ASC`
         : sql`ORDER BY featured DESC, verified DESC, rating DESC, name ASC`;
 
       const rowsResult = await db.execute(
-        sql`SELECT id, sourceId, name, type, category, region, country, state, city, 
+        sql`SELECT id, sourceId, name, type, category, region, country, state, city,
                    address, phone, website, description, services, conditions, 
                    specialties, insurance, languages, rating, reviews, verified, featured
             FROM directory_listings 

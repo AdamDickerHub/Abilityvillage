@@ -15,6 +15,8 @@ import SponsorPlacement from "@/components/SponsorPlacement";
 import DbListingDetailModal from "@/components/DbListingDetailModal";
 import { useBookmarksContext } from "@/contexts/BookmarksContext";
 import { trpc } from "@/lib/trpc";
+import { useAuth } from "@/_core/hooks/useAuth";
+import { startLogin } from "@/const";
 import { useGeo, type Region } from "@/contexts/GeoContext";
 import SEO from "@/components/SEO";
 import RecentlyViewed from "@/components/RecentlyViewed";
@@ -23,6 +25,7 @@ import { trackRecentlyViewed, type RecentlyViewedItem } from "@/lib/recentlyView
 
 import { AdSenseInContent } from "@/components/AdSenseUnit";
 import { useAnalytics } from "@/hooks/useAnalytics";
+import { loadMapScript } from "@/components/Map";
 import {
   AFRICA_COUNTRIES,
   SOUTH_AMERICA_COUNTRIES,
@@ -462,12 +465,14 @@ export default function DirectoryPage() {
   const search = useSearch();
   const [, setLocation] = useLocation();
   const { region: selectedRegion } = useGeo();
+  const { isAuthenticated } = useAuth();
   const params = useMemo(() => new URLSearchParams(search), [search]);
   const urlRegion = params.get("region") as RegionKey | null;
   const urlQuery = params.get("q") ?? "";
   const urlCondition = params.get("condition") ?? "";
   const urlSpecialty = params.get("specialty") ?? "";
   const urlService = params.get("service") ?? urlSpecialty;
+  const urlSedationOnly = params.get("sedation") === "published";
   const urlType = params.get("type") ?? params.get("category") ?? "";
   const urlLocation = params.get("location") ?? "";
   const urlCountry = params.get("country") ?? "";
@@ -498,6 +503,7 @@ export default function DirectoryPage() {
   const [geoState, setGeoState] = useState<string>(resolvedInitialState);
   const [cityFilter, setCityFilter] = useState<string>(urlCity);
   const [serviceFilter, setServiceFilter] = useState<string>(urlService);
+  const [publishedSedationOnly, setPublishedSedationOnly] = useState(urlSedationOnly);
 
   // Debounced search query
   const { trackEvent } = useAnalytics();
@@ -533,6 +539,7 @@ export default function DirectoryPage() {
     if (urlCountry) setGeoCountry(urlCountry);
     setCityFilter(urlCity);
     setServiceFilter(urlService);
+    setPublishedSedationOnly(urlSedationOnly);
     if (urlDiscoveryQuery) {
       setSearchInput(urlDiscoveryQuery);
       setSearchQuery(urlDiscoveryQuery);
@@ -550,7 +557,7 @@ export default function DirectoryPage() {
       setActiveListingType("all");
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [urlRegion, urlCountry, urlCity, urlService, urlDiscoveryQuery, urlStateRaw, urlType, urlCondition]);
+  }, [urlRegion, urlCountry, urlCity, urlService, urlSedationOnly, urlDiscoveryQuery, urlStateRaw, urlType, urlCondition]);
 
   // Nearby condition searches reuse the visitor's selected country or region.
   // No device location is requested unless the visitor deliberately chooses it on the map.
@@ -581,10 +588,37 @@ export default function DirectoryPage() {
   const nearbyLocationLabel = geoState || geoCountry || (activeRegion !== "all" ? REGION_LABELS[activeRegion]?.label : "your selected location");
 
   const handleUserLocation = useCallback((lat: number, lng: number) => {
+    if (!isAuthenticated) {
+      setLocationFeedback("Sign in to show distance from your location. You can still search any city or state.");
+      return;
+    }
     setUserLocation({ lat, lng });
+    setActiveListingType("Professional");
+    setDbSortBy("distance");
     // Switch to list view so the user sees the sorted results
     setViewMode("list");
-  }, []);
+  }, [isAuthenticated]);
+
+  const [locationFeedback, setLocationFeedback] = useState<string | null>(null);
+  const requestProfessionalLocation = useCallback(() => {
+    if (!isAuthenticated) {
+      startLogin();
+      return;
+    }
+    if (!navigator.geolocation) {
+      setLocationFeedback("Location is unavailable in this browser. Use the City filter to search a place instead.");
+      return;
+    }
+    setLocationFeedback("Requesting your location…");
+    navigator.geolocation.getCurrentPosition(
+      position => {
+        handleUserLocation(position.coords.latitude, position.coords.longitude);
+        setLocationFeedback("Distance is shown from your current location. Your coordinates are not saved.");
+      },
+      () => setLocationFeedback("Location was not shared. You can still search by city, state, or ZIP code."),
+      { enableHighAccuracy: false, timeout: 10_000, maximumAge: 300_000 },
+    );
+  }, [handleUserLocation, isAuthenticated]);
 
   // Handle region change from GeoFilter — reset country/state
   const handleRegionChange = (r: Region | "all") => {
@@ -616,6 +650,7 @@ export default function DirectoryPage() {
       const matchCity = !cityFilter || l.city.toLowerCase() === cityFilter.trim().toLowerCase();
       const serviceText = [l.category, l.description, ...(l.services ?? []), ...(l.conditions ?? [])].join(" ").toLowerCase();
       const matchService = !serviceFilter || serviceText.includes(serviceFilter.trim().toLowerCase());
+      const matchPublishedSedation = !publishedSedationOnly || serviceText.includes("published sedation option");
       const q = searchQuery.toLowerCase();
       const conditionText = [l.name, l.description, ...(l.conditions ?? []), ...(l.services ?? [])].join(" ").toLowerCase();
       const matchSearch = !q ||
@@ -628,7 +663,7 @@ export default function DirectoryPage() {
         (l.state ?? "").toLowerCase().includes(q);
       const matchCondition = conditionSearchTerms.length === 0 ||
         conditionSearchTerms.some(term => conditionText.includes(term.toLowerCase()));
-      return matchRegion && matchCountry && matchState && matchCity && matchCategory && matchListingType && matchService && matchSearch && matchCondition;
+      return matchRegion && matchCountry && matchState && matchCity && matchCategory && matchListingType && matchService && matchPublishedSedation && matchSearch && matchCondition;
     });
 
     // If user location is known, sort by distance and optionally filter by radius
@@ -648,7 +683,7 @@ export default function DirectoryPage() {
       }
     }
     return base;
-  }, [activeRegion, geoCountry, geoState, cityFilter, serviceFilter, searchQuery, conditionSearchTerms, activeCategory, activeListingType, userLocation, radiusKm]);
+  }, [activeRegion, geoCountry, geoState, cityFilter, serviceFilter, publishedSedationOnly, searchQuery, conditionSearchTerms, activeCategory, activeListingType, userLocation, radiusKm]);
 
   // Pre-compute a distanceKm map for all filtered listings when userLocation is set
   const distanceMap = useMemo<Record<string, number>>(() => {
@@ -680,11 +715,11 @@ export default function DirectoryPage() {
 
   // ── DB-backed search (39,000+ records from the directory) ──
   const [dbOffset, setDbOffset] = useState(0);
-  const [dbSortBy, setDbSortBy] = useState<"relevance" | "name_asc" | "name_desc" | "newest">("relevance");
+  const [dbSortBy, setDbSortBy] = useState<"relevance" | "name_asc" | "name_desc" | "newest" | "distance">("relevance");
   const [selectedDbListing, setSelectedDbListing] = useState<any | null>(null);
   const DB_PAGE_SIZE = 20;
   // Reset DB page when filters change
-  const dbFilterKey = useMemo(() => `${activeRegion}-${geoCountry}-${geoState}-${cityFilter}-${serviceFilter}-${activeCategory}-${activeListingType}-${conditionFilter}-${searchQuery}`, [activeRegion, geoCountry, geoState, cityFilter, serviceFilter, activeCategory, activeListingType, conditionFilter, searchQuery]);
+  const dbFilterKey = useMemo(() => `${activeRegion}-${geoCountry}-${geoState}-${cityFilter}-${serviceFilter}-${publishedSedationOnly}-${activeCategory}-${activeListingType}-${conditionFilter}-${searchQuery}-${isAuthenticated}-${userLocation?.lat ?? ""}-${userLocation?.lng ?? ""}-${dbSortBy}`, [activeRegion, geoCountry, geoState, cityFilter, serviceFilter, publishedSedationOnly, activeCategory, activeListingType, conditionFilter, searchQuery, isAuthenticated, userLocation, dbSortBy]);
   const [lastDbFilterKey, setLastDbFilterKey] = useState(dbFilterKey);
   if (dbFilterKey !== lastDbFilterKey) {
     setLastDbFilterKey(dbFilterKey);
@@ -709,6 +744,7 @@ export default function DirectoryPage() {
     state: dbStateCode,
     city: cityFilter || undefined,
     service: serviceFilter || undefined,
+    sedationOnly: publishedSedationOnly,
     category: activeCategory !== "all" ? activeCategory : undefined,
     type: activeListingType,
     sortBy: dbSortBy,
@@ -717,6 +753,80 @@ export default function DirectoryPage() {
   }, { keepPreviousData: true } as any);
   const dbResults = dbData?.results ?? [];
   const dbTotal = dbData?.total ?? 0;
+  const [dbDistanceMap, setDbDistanceMap] = useState<Record<string, number>>({});
+
+  useEffect(() => {
+    if (!isAuthenticated || !userLocation || activeListingType !== "Professional") {
+      setDbDistanceMap({});
+      return;
+    }
+
+    const locationRows = dbResults.filter((result: any) => result.city || result.state || result.country);
+    if (locationRows.length === 0) {
+      setDbDistanceMap({});
+      return;
+    }
+
+    let cancelled = false;
+    const resolveVisibleProfessionalDistances = async () => {
+      try {
+        setLocationFeedback("Calculating distance for visible professional results…");
+        await loadMapScript();
+        if (cancelled || !window.google?.maps) return;
+
+        const geocoder = new window.google.maps.Geocoder();
+        const nextDistances: Record<string, number> = {};
+        const coordinateCache: Record<string, { lat: number; lng: number } | null | undefined> = {};
+
+        for (const result of locationRows) {
+          const locationText = [result.city, result.state, result.country].filter(Boolean).join(", ");
+          if (!locationText) continue;
+          let coordinate = coordinateCache[locationText];
+          if (coordinate === undefined) {
+            try {
+              const cached = sessionStorage.getItem(`ability-village-directory-geocode:${locationText}`);
+              coordinate = cached ? JSON.parse(cached) : undefined;
+            } catch {
+              coordinate = undefined;
+            }
+          }
+          if (coordinate === undefined) {
+            coordinate = await new Promise<{ lat: number; lng: number } | null>(resolve => {
+              geocoder.geocode({ address: locationText }, (results, status) => {
+                const location = status === "OK" && results?.[0]?.geometry?.location
+                  ? { lat: results[0].geometry.location.lat(), lng: results[0].geometry.location.lng() }
+                  : null;
+                resolve(location);
+              });
+            });
+            coordinateCache[locationText] = coordinate;
+            try { sessionStorage.setItem(`ability-village-directory-geocode:${locationText}`, JSON.stringify(coordinate)); } catch {}
+          }
+          if (coordinate) {
+            nextDistances[String(result.id)] = haversineKm(userLocation.lat, userLocation.lng, coordinate.lat, coordinate.lng);
+          }
+        }
+        if (!cancelled) {
+          setDbDistanceMap(nextDistances);
+          setLocationFeedback("Approximate distance is shown for visible professional results. Your coordinates are not saved.");
+        }
+      } catch {
+        if (!cancelled) setLocationFeedback("Distance could not be calculated right now. You can still search by city, state, or ZIP code.");
+      }
+    };
+
+    void resolveVisibleProfessionalDistances();
+    return () => { cancelled = true; };
+  }, [activeListingType, dbResults, isAuthenticated, userLocation]);
+
+  const orderedDbResults = useMemo(() => {
+    if (!isAuthenticated || !userLocation || activeListingType !== "Professional") return dbResults;
+    return [...dbResults].sort((left: any, right: any) => {
+      const leftDistance = dbDistanceMap[String(left.id)] ?? Infinity;
+      const rightDistance = dbDistanceMap[String(right.id)] ?? Infinity;
+      return leftDistance - rightDistance;
+    });
+  }, [activeListingType, dbDistanceMap, dbResults, isAuthenticated, userLocation]);
 
   const featured = filtered.filter(l => l.featured);
   const rest = filtered.filter(l => !l.featured);
@@ -745,6 +855,9 @@ export default function DirectoryPage() {
   }
   if (serviceFilter) {
     activeFilters.push({ label: `Service: ${serviceFilter}`, onRemove: () => setServiceFilter("") });
+  }
+  if (publishedSedationOnly) {
+    activeFilters.push({ label: "Published sedation option", onRemove: () => setPublishedSedationOnly(false) });
   }
   if (activeCategory !== "all") {
     activeFilters.push({ label: `🏷 ${activeCategory}`, onRemove: () => setActiveCategory("all") });
@@ -775,6 +888,7 @@ export default function DirectoryPage() {
     setGeoState("");
     setCityFilter("");
     setServiceFilter("");
+    setPublishedSedationOnly(false);
     setActiveCategory("all");
     setConditionFilter("");
     setActiveListingType("all");
@@ -932,6 +1046,16 @@ export default function DirectoryPage() {
                 )}
               </div>
             </div>
+            <button
+              type="button"
+              onClick={requestProfessionalLocation}
+              className={`flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-bold transition-colors flex-shrink-0 ${userLocation && isAuthenticated ? "border-teal-600 bg-teal-600 text-white" : "border-teal-200 bg-teal-50 text-teal-800 hover:bg-teal-100"}`}
+              title={isAuthenticated ? "Show nearby professionals and distance" : "Sign in to show distance from your location"}
+            >
+              <Navigation className="h-4 w-4" />
+              <span className="hidden lg:inline">{userLocation && isAuthenticated ? "Distance on" : isAuthenticated ? "Use my location" : "Sign in for distance"}</span>
+              <span className="lg:hidden">Near me</span>
+            </button>
             {/* Map / List toggle */}
             <div className="flex rounded-xl border border-gray-200 overflow-hidden bg-white shadow-sm flex-shrink-0">
               <button
@@ -961,17 +1085,21 @@ export default function DirectoryPage() {
               aria-label="Toggle directory filters"
               aria-expanded={showFilters}
               className={`flex items-center gap-2 px-4 py-3 rounded-xl border text-sm font-medium transition-colors flex-shrink-0 ${
-                showFilters || activeCategory !== "all"
+                showFilters || activeCategory !== "all" || publishedSedationOnly
                   ? "border-teal-500 text-teal-700 bg-teal-50"
                   : "border-gray-200 text-gray-600 bg-white hover:border-gray-300"
               }`}
             >
               <Filter className="h-4 w-4" />
               <span className="hidden sm:inline">Filters</span>
-              {activeCategory !== "all" && (
-                <span className="ml-1 px-1.5 py-0.5 rounded-full text-xs bg-teal-600 text-white">1</span>
+              {(activeCategory !== "all" || publishedSedationOnly) && (
+                <span className="ml-1 px-1.5 py-0.5 rounded-full text-xs bg-teal-600 text-white">{Number(activeCategory !== "all") + Number(publishedSedationOnly)}</span>
               )}
             </button>
+          </div>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <p className="text-gray-500">Search any city, state, or ZIP code above. Signed-in visitors can optionally show approximate distance for professionals.</p>
+            {locationFeedback && <p className="font-medium text-teal-800" role="status">{locationFeedback}</p>}
           </div>
           {/* Submit org link */}
           <div className="mt-3 pt-3 border-t border-gray-100 flex items-center justify-between">
@@ -1072,6 +1200,18 @@ export default function DirectoryPage() {
               </label>
             </div>
 
+            <div className="rounded-xl border border-teal-100 bg-teal-50 p-4">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <p className="text-sm font-bold text-teal-950">Special-needs dentistry: published sedation options</p>
+                  <p className="mt-1 max-w-2xl text-xs leading-5 text-teal-900">Shows only listings whose reviewed source text specifically mentioned a sedation option. Availability, clinical fit, and current scheduling must still be confirmed with the provider.</p>
+                </div>
+                <button type="button" onClick={() => setPublishedSedationOnly(!publishedSedationOnly)} className={`rounded-lg px-4 py-2 text-xs font-bold transition-colors ${publishedSedationOnly ? "bg-teal-700 text-white" : "border border-teal-300 bg-white text-teal-800 hover:bg-teal-100"}`}>
+                  {publishedSedationOnly ? "Sedation filter on" : "Show published sedation"}
+                </button>
+              </div>
+            </div>
+
             {/* Distance radius filter — only shown when user location is known */}
             {userLocation && (
               <div>
@@ -1164,9 +1304,9 @@ export default function DirectoryPage() {
         {viewMode === "list" && userLocation && (
           <div className="mb-5 flex items-center gap-2 px-4 py-3 rounded-xl bg-teal-50 border border-teal-200 text-sm text-teal-800">
             <Navigation className="h-4 w-4 flex-shrink-0" style={{ color: "oklch(0.48 0.12 192)" }} />
-            <span><strong>Sorted by distance</strong> from your current location</span>
+            <span><strong>Visible professionals sorted by distance</strong> from your current location</span>
             <button
-              onClick={() => setUserLocation(null)}
+              onClick={() => { setUserLocation(null); setDbSortBy("relevance"); setLocationFeedback(null); }}
               className="ml-auto text-xs text-teal-600 hover:text-teal-800 underline"
             >Clear</button>
           </div>
@@ -1246,6 +1386,7 @@ export default function DirectoryPage() {
                   <option value="name_asc">A → Z</option>
                   <option value="name_desc">Z → A</option>
                   <option value="newest">Recently Added</option>
+                  {isAuthenticated && userLocation && <option value="distance">Distance (nearest first)</option>}
                 </select>
               </div>
             </div>
@@ -1280,7 +1421,7 @@ export default function DirectoryPage() {
             ) : (
               <>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                  {dbResults.map((r: any) => {
+                  {orderedDbResults.map((r: any) => {
                     const dbBookmarkId = `db-${r.id}`;
                     const isDbBookmarked = bookmarks.some(b => b.id === dbBookmarkId);
                     return (
@@ -1305,6 +1446,11 @@ export default function DirectoryPage() {
                           <p className="text-xs text-teal-700 font-semibold mt-0.5">{r.type ?? "Organization"}</p>
                         </div>
                         <div className="flex items-center gap-1.5 flex-shrink-0">
+                          {isAuthenticated && typeof dbDistanceMap[String(r.id)] === "number" && Number.isFinite(dbDistanceMap[String(r.id)]) && (
+                            <span className="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full text-indigo-700 bg-indigo-50 border border-indigo-100">
+                              <Navigation className="h-3 w-3" /> {formatDistance(dbDistanceMap[String(r.id)], r.region ?? activeRegion)}
+                            </span>
+                          )}
                           {r.verified && (
                             <span className="flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-full">
                               <Shield className="h-3 w-3" /> Verified

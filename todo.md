@@ -2152,3 +2152,30 @@
 - [x] Collect and normalize New York dental candidates with verifiable special-needs, sedation, oral-surgery, and intake or wait-time information
 - [x] Create private administrator review records and enrich the public Dental Hub with clearly scoped discovery guidance
 - [x] Verify provenance, public non-publication before approval, and desktop or phone dental discovery pages
+
+## Current request: New York Dental Private Draft Approval
+- [x] Create private editable drafts for all currently pending New York dental candidates without public publication
+- [x] Pause the in-progress nationwide collection after preserving the current review-first state
+- [x] Verify the approved New York candidates remain non-public and available for final listing review
+
+## Current request: New York Dental Directory Publication
+- [x] Verify the approved New York dental drafts have source links and safe public listing fields
+- [x] Publish the explicitly approved New York dental drafts as source-based directory listings
+- [x] Verify the filtered New York special-needs dentistry professionals directory and provide its direct link
+
+## Current request: New York Special-Needs Dentistry Sedation Filter
+- [x] Add a dedicated directory filter for source-published sedation options
+- [x] Add a direct New York special-needs dentistry sedation route and Dental Hub entry point
+- [x] Verify result count, explanatory labels, and desktop or phone responsive behavior
+
+## Current request: Signed-In Professional Location Search
+- [x] Audit current directory location controls, sign-in state, and distance ranking behavior
+- [x] Add signed-in opt-in geolocation controls and professional proximity ranking
+- [x] Add visible distance labels, signed-out fallback location search, and privacy guidance
+- [x] Add regression coverage and verify desktop and phone directory flows
+
+## Current request: Nationwide Special-Needs Dentistry Discovery
+- [ ] Prepare all remaining U.S. states for scalable private special-needs dentistry discovery
+- [ ] Collect and normalize source-supported candidates in private state-by-state review queues
+- [ ] Add nationwide Dental Hub and directory discovery routes while keeping candidates non-public until approval
+- [ ] Verify state coverage, provenance, review routes, and responsive public discovery pages

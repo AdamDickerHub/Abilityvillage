@@ -23,6 +23,10 @@ Each candidate summary may state only facts supported by a source page. The coll
 
 The New York batch will use statewide, New York City, Long Island, Hudson Valley, Capital Region, Central New York, and Western New York query variants. Duplicate URLs are removed before private records are created.
 
+## Public directory filter finding — August 26, 2026
+
+The public directory accepts a `service` URL parameter and its database search matches that value against listing services, specialties, categories, and descriptions. A `category=Inclusive Dentistry` URL parameter is not a durable category filter because the public filter contract prioritizes `type`; the New York Dental Hub link should therefore use the explicit professional type plus source-published service terminology. The dedicated sedation view will use a server-side `sedation=published` flag so it returns only listings whose collected service text contains the source-published sedation signal.
+
 ## Reference
 
 [1] [Firecrawl Search API documentation](https://docs.firecrawl.dev/api-reference/endpoint/search)
