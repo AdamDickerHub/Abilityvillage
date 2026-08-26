@@ -7,6 +7,7 @@ const app = readFileSync(resolve(process.cwd(), "client/src/App.tsx"), "utf8");
 const resources = readFileSync(resolve(process.cwd(), "client/src/pages/Resources.tsx"), "utf8");
 const header = readFileSync(resolve(process.cwd(), "client/src/components/Header.tsx"), "utf8");
 const account = readFileSync(resolve(process.cwd(), "client/src/pages/Account.tsx"), "utf8");
+const getInvolved = readFileSync(resolve(process.cwd(), "client/src/pages/GetInvolved.tsx"), "utf8");
 
 describe("Ability Village shirt discovery", () => {
   it("uses managed product assets and preserves the supplied external purchase destinations", () => {
@@ -30,5 +31,13 @@ describe("Ability Village shirt discovery", () => {
     expect(account).toContain('Want another way to support the village?');
     expect(account).toContain('This never affects your free account sign-in or registration.');
     expect(account).toContain('<Link href="/shop"');
+  });
+
+  it("explains on Get Involved how merchandise purchases support Ability Village", () => {
+    expect(getInvolved).toContain("Support through merchandise");
+    expect(getInvolved).toContain("$2.00 from every shirt sold");
+    expect(getInvolved).toContain("free guides, tools, hub resources, and directory-improvement work");
+    expect(getInvolved).toContain('href="/shop"');
+    expect(getInvolved).toContain("Ability Village does not collect payment, size, shipping, or order information");
   });
 });

@@ -1073,10 +1073,10 @@ export default function DirectoryPage() {
               type="button"
               onClick={activateSavedPostalDistance}
               className={`flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-bold transition-colors flex-shrink-0 ${userLocation && isAuthenticated ? "border-teal-600 bg-teal-600 text-white" : "border-teal-200 bg-teal-50 text-teal-800 hover:bg-teal-100"}`}
-              title={isAuthenticated ? "Show professional distance from your saved ZIP or postal code" : "Sign in to save a ZIP or postal code for distance"}
+              title={isAuthenticated ? "Show professional distance from your saved ZIP or postal code" : "Create an account with a ZIP or postal code to see professional distances"}
             >
               <Navigation className="h-4 w-4" />
-              <span className="hidden lg:inline">{userLocation && isAuthenticated ? "Distance on" : isAuthenticated ? accountLocationQuery.data ? "Use saved ZIP" : "Add ZIP for distance" : "Sign in for distance"}</span>
+              <span className="hidden lg:inline">{userLocation && isAuthenticated ? "Distance on" : isAuthenticated ? accountLocationQuery.data ? "Use account ZIP" : "Add ZIP for distance" : "Sign in for distance"}</span>
               <span className="lg:hidden">Near me</span>
             </button>
             {/* Map / List toggle */}
@@ -1121,7 +1121,7 @@ export default function DirectoryPage() {
             </button>
           </div>
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <p className="text-gray-500">Search any city, state, or ZIP code above. Signed-in visitors can optionally show approximate distance for professionals.</p>
+            <p className="text-gray-500">Search any city, state, or ZIP code above. Create or complete an account with a ZIP or postal code to see professional distance labels.</p>
             {locationFeedback && <p className="font-medium text-teal-800" role="status">{locationFeedback}</p>}
           </div>
           {/* Submit org link */}
@@ -1327,7 +1327,7 @@ export default function DirectoryPage() {
         {viewMode === "list" && userLocation && (
           <div className="mb-5 flex items-center gap-2 px-4 py-3 rounded-xl bg-teal-50 border border-teal-200 text-sm text-teal-800">
             <Navigation className="h-4 w-4 flex-shrink-0" style={{ color: "oklch(0.48 0.12 192)" }} />
-            <span><strong>Visible professionals sorted by distance</strong> from your current location</span>
+            <span><strong>Visible professionals sorted by distance</strong> from your saved account ZIP or postal code</span>
             <button
               onClick={() => { setUserLocation(null); setDbSortBy("relevance"); setLocationFeedback(null); }}
               className="ml-auto text-xs text-teal-600 hover:text-teal-800 underline"

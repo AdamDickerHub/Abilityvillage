@@ -2181,7 +2181,13 @@
 - [x] Add regression coverage and verify privacy, desktop, and phone flows
 
 ## Current request: Nationwide Special-Needs Dentistry Discovery
-- [ ] Prepare all remaining U.S. states for scalable private special-needs dentistry discovery
-- [ ] Collect and normalize source-supported candidates in private state-by-state review queues
-- [ ] Add nationwide Dental Hub and directory discovery routes while keeping candidates non-public until approval
-- [ ] Verify state coverage, provenance, review routes, and responsive public discovery pages
+- [x] Paused by user request after the New York pilot was completed and Firecrawl nationwide collection hit rate-limit or timeout issues
+- [x] Preserve the New York public listings and source-published sedation filter while no further nationwide collection runs
+- [x] Keep any future nationwide Dental Hub and state-by-state discovery routes deferred until the user asks to resume
+- [x] Preserve provenance and review-first boundaries for any future nationwide restart
+
+## Current request: Sign-Up Postal Code Clarity and Merchandise Support Explanation
+- [x] Confirm sign-up and account-completion messaging asks only for country plus ZIP or postal code for distance-based professional discovery
+- [x] Ensure signed-out visitors can browse professionals but do not receive account-based exact distance sorting or labels
+- [x] Add a Get Involved section explaining how merchandise purchases support Ability Village and link to the shop
+- [x] Add regression coverage and verify desktop and phone layouts before publishing

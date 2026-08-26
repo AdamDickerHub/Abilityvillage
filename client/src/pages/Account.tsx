@@ -138,7 +138,7 @@ export default function Account() {
               Sign In to Your Account
             </h1>
             <p className="text-gray-600 mb-8">
-              Sign in to access your saved resources, bookmarked organizations, and account settings.
+              Sign in to access saved resources, bookmarked organizations, and professional distance results based on the ZIP or postal code you add during account setup.
             </p>
             <button
               onClick={() => startLogin()}
@@ -175,7 +175,7 @@ export default function Account() {
             </div>
             <p className="mt-5 text-xs font-bold uppercase tracking-wider" style={{ color: "oklch(0.48 0.12 192)" }}>Complete your account</p>
             <h1 id="account-location-heading" className="mt-1 text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Add your ZIP or postal code</h1>
-            <p className="mt-3 text-sm leading-relaxed text-gray-600">A country and ZIP or postal code are required for Ability Village accounts. They help us show approximate distance and nearby professional results. This information is private to your account and is never shown on your public profile or directory listings.</p>
+            <p className="mt-3 text-sm leading-relaxed text-gray-600">A country and ZIP or postal code are required when you create or complete an Ability Village account. We use this private account location to show approximate distance and nearby professional results. Visitors who do not sign in can still browse, but they will not receive account-based distance labels.</p>
             <form
               className="mt-6 space-y-4"
               onSubmit={event => {

@@ -19,8 +19,9 @@ describe("signed-in professional location search", () => {
     expect(directory).toContain("const { isAuthenticated } = useAuth()");
     expect(directory).toContain("accountLocation.get.useQuery");
     expect(directory).toContain("activateSavedPostalDistance");
-    expect(directory).toContain("Use saved ZIP");
-    expect(directory).toContain("Your coordinates are not saved");
+    expect(directory).toContain("Use account ZIP");
+    expect(directory).toContain("saved account ZIP or postal code");
+    expect(directory).toContain("Create or complete an account with a ZIP or postal code to see professional distance labels.");
     expect(directory).toContain("setActiveListingType(\"Professional\")");
     expect(directory).toContain("Distance (nearest first)");
     expect(directory).toContain("loadMapScript");
@@ -28,6 +29,7 @@ describe("signed-in professional location search", () => {
     expect(directory).toContain("ability-village-directory-geocode");
     expect(directory).toContain("dbDistanceMap[String(r.id)]");
     expect(account).toContain("Add your ZIP or postal code");
+    expect(account).toContain("required when you create or complete an Ability Village account");
     expect(account).toContain("autoComplete=\"postal-code\"");
     expect(router).toContain("accountLocation: router");
     expect(router).toContain("countryCode");
