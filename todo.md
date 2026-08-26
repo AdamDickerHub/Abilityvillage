@@ -2133,3 +2133,4 @@
 - [x] Add exact queue names, submission identifiers, and direct review links to administrator emails
 - [x] Highlight the target queue and submission in the admin workspace when opened from an email
 - [x] Add regression coverage and verify email and in-admin review guidance
+- [x] Place the received Harbor and Heart directory contact request in the new private direct-review queue
