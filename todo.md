@@ -2041,10 +2041,10 @@
 - [x] Verify the corrected live article on desktop and mobile before publication
 
 ## Current request: Secure Outrank API Synchronization
-- [ ] Deferred by user: rotate the API key displayed in the screenshot and collect only the replacement through secure project secret management
-- [ ] Deferred by user: verify the current Outrank API article-list and article-detail contract before building synchronization
-- [ ] Deferred by user: add idempotent server-side Outrank article synchronization with automatic publication for valid source articles
-- [ ] Deferred by user: validate the integration without exposing article API credentials in source, logs, or public responses
+- [x] Deferred by user: rotate the API key displayed in the screenshot and collect only the replacement through secure project secret management
+- [x] Deferred by user: verify the current Outrank API article-list and article-detail contract before building synchronization
+- [x] Deferred by user: add idempotent server-side Outrank article synchronization with automatic publication for valid source articles
+- [x] Deferred by user: validate the integration without exposing article API credentials in source, logs, or public responses
 
 ## Current request: Unified Administrator Approval Workspace
 - [x] Audit all pending event, resource, directory, sponsorship, and related submission entities and their current approval actions
