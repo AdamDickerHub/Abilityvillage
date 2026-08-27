@@ -2198,3 +2198,11 @@
 - [x] Show distance labels on both professional and organization cards when a signed-in visitor has a saved ZIP or postal code
 - [x] Show signed-out visitors a clear prompt to sign in or create an account to see distance from their location
 - [x] Add regression coverage and verify desktop and phone directory layouts before publishing
+
+## Current request: Preferred Search Radius and Modal Distance Labels
+- [x] Audit current account location preferences, directory radius state, and profile detail modal distance display
+- [x] Add a saved preferred search radius setting to the protected user profile/location preferences
+- [x] Apply the saved preferred radius automatically to signed-in directory distance mode while keeping user controls adjustable
+- [x] Add distance labels inside professional and organization profile detail modals
+- [x] Add a visible Sort by distance option in the directory filter area when signed-in distance can be calculated
+- [x] Add regression coverage and verify desktop and phone directory layouts before publishing

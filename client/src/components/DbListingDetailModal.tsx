@@ -30,9 +30,12 @@ interface DbListing {
 interface Props {
   listing: DbListing | null;
   onClose: () => void;
+  distanceLabel?: string;
+  showDistancePrompt?: boolean;
+  onSignInForDistance?: () => void;
 }
 
-export default function DbListingDetailModal({ listing, onClose }: Props) {
+export default function DbListingDetailModal({ listing, onClose, distanceLabel, showDistancePrompt, onSignInForDistance }: Props) {
   const { bookmarks, addBookmark, removeBookmark } = useBookmarksContext();
 
   if (!listing) return null;
@@ -102,6 +105,11 @@ export default function DbListingDetailModal({ listing, onClose }: Props) {
                   {listing.category}
                 </span>
               )}
+              {distanceLabel && (
+                <span className="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full text-indigo-700 bg-indigo-50 border border-indigo-100">
+                  <MapPin className="h-3 w-3" /> {distanceLabel}
+                </span>
+              )}
             </div>
             <h2 className="text-xl font-bold text-gray-900 leading-snug" style={{ fontFamily: "'Playfair Display', serif" }}>
               {listing.name}
@@ -151,6 +159,22 @@ export default function DbListingDetailModal({ listing, onClose }: Props) {
                   <MapPin className="h-4 w-4 text-teal-600 flex-shrink-0 mt-0.5" />
                   <span>{fullAddress}</span>
                 </div>
+              )}
+              {distanceLabel && (
+                <div className="flex items-start gap-2.5 rounded-xl border border-indigo-100 bg-indigo-50 px-3 py-2 text-sm text-indigo-800">
+                  <MapPin className="h-4 w-4 flex-shrink-0 mt-0.5" />
+                  <span><strong>{distanceLabel}</strong> from your saved ZIP or postal code.</span>
+                </div>
+              )}
+              {showDistancePrompt && (
+                <button
+                  type="button"
+                  onClick={onSignInForDistance}
+                  className="flex items-start gap-2.5 rounded-xl border border-indigo-100 bg-indigo-50 px-3 py-2 text-left text-sm font-semibold text-indigo-800 hover:bg-indigo-100 transition-colors"
+                >
+                  <MapPin className="h-4 w-4 flex-shrink-0 mt-0.5" />
+                  <span>Sign in and add a ZIP or postal code to see distance from your location.</span>
+                </button>
               )}
               {listing.phone && (
                 <a href={`tel:${listing.phone}`} className="flex items-center gap-2.5 text-sm text-gray-700 hover:text-teal-700 transition-colors">

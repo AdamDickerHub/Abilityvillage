@@ -63,6 +63,7 @@ export default function Account() {
   const [showFirstSignInPrompt, setShowFirstSignInPrompt] = useState(false);
   const [countryCode, setCountryCode] = useState("US");
   const [postalCode, setPostalCode] = useState("");
+  const [preferredRadiusKm, setPreferredRadiusKm] = useState(80);
   const [locationError, setLocationError] = useState<string | null>(null);
 
   const accountLocationQuery = trpc.accountLocation.get.useQuery(undefined, { enabled: isAuthenticated });
@@ -82,6 +83,14 @@ export default function Account() {
       setShowFirstSignInPrompt(true);
     }
   }, [isAuthenticated, user?.id]);
+
+  useEffect(() => {
+    const preference = accountLocationQuery.data;
+    if (!preference) return;
+    setCountryCode(preference.countryCode || "US");
+    setPostalCode(preference.postalCode || "");
+    setPreferredRadiusKm(preference.preferredRadiusKm ?? 80);
+  }, [accountLocationQuery.data?.countryCode, accountLocationQuery.data?.postalCode, accountLocationQuery.data?.preferredRadiusKm]);
 
   const dismissFirstSignInPrompt = () => {
     setShowFirstSignInPrompt(false);
@@ -181,7 +190,7 @@ export default function Account() {
               onSubmit={event => {
                 event.preventDefault();
                 setLocationError(null);
-                saveAccountLocation.mutate({ countryCode, postalCode });
+                saveAccountLocation.mutate({ countryCode, postalCode, preferredRadiusKm });
               }}
             >
               <div>
@@ -192,6 +201,18 @@ export default function Account() {
               <div>
                 <label htmlFor="account-postal-code" className="text-sm font-semibold text-gray-800">ZIP or postal code</label>
                 <input id="account-postal-code" value={postalCode} onChange={event => setPostalCode(event.target.value.toUpperCase())} required minLength={2} maxLength={20} autoComplete="postal-code" placeholder="e.g., 10001 or M5V 3A8" className="mt-1.5 w-full rounded-xl border border-gray-200 px-3 py-3 text-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-100" />
+              </div>
+              <div>
+                <label htmlFor="account-preferred-radius" className="text-sm font-semibold text-gray-800">Preferred search radius</label>
+                <select id="account-preferred-radius" value={preferredRadiusKm} onChange={event => setPreferredRadiusKm(Number(event.target.value))} className="mt-1.5 w-full rounded-xl border border-gray-200 px-3 py-3 text-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-100">
+                  <option value={25}>Within 15 miles / 25 km</option>
+                  <option value={50}>Within 30 miles / 50 km</option>
+                  <option value={80}>Within 50 miles / 80 km</option>
+                  <option value={160}>Within 100 miles / 160 km</option>
+                  <option value={320}>Within 200 miles / 320 km</option>
+                  <option value={500}>Any distance</option>
+                </select>
+                <p className="mt-1.5 text-xs text-gray-500">You can change this later in Account Settings.</p>
               </div>
               {locationError && <p className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">{locationError}</p>}
               <button type="submit" disabled={saveAccountLocation.isPending} className="inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-70" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
@@ -567,8 +588,31 @@ export default function Account() {
                   <div>
                     <label className="text-xs font-medium text-gray-500 uppercase tracking-wide">Private discovery location</label>
                     <p className="text-sm text-gray-900 mt-1">{accountLocationQuery.data?.postalCode}, {accountLocationQuery.data?.countryCode}</p>
-                    <p className="mt-1 text-xs text-gray-500">Used only to show approximate professional distance. It is not displayed publicly.</p>
+                    <p className="mt-1 text-xs text-gray-500">Used only to show approximate professional and organization distance. It is not displayed publicly.</p>
                   </div>
+                  <form
+                    className="rounded-xl border border-teal-100 bg-teal-50 p-4"
+                    onSubmit={event => {
+                      event.preventDefault();
+                      setLocationError(null);
+                      saveAccountLocation.mutate({ countryCode, postalCode, preferredRadiusKm });
+                    }}
+                  >
+                    <label htmlFor="settings-preferred-radius" className="text-xs font-medium text-gray-500 uppercase tracking-wide">Preferred search radius</label>
+                    <select id="settings-preferred-radius" value={preferredRadiusKm} onChange={event => setPreferredRadiusKm(Number(event.target.value))} className="mt-2 w-full rounded-xl border border-teal-200 bg-white px-3 py-3 text-sm font-semibold text-gray-800 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-100">
+                      <option value={25}>Within 15 miles / 25 km</option>
+                      <option value={50}>Within 30 miles / 50 km</option>
+                      <option value={80}>Within 50 miles / 80 km</option>
+                      <option value={160}>Within 100 miles / 160 km</option>
+                      <option value={320}>Within 200 miles / 320 km</option>
+                      <option value={500}>Any distance</option>
+                    </select>
+                    <p className="mt-2 text-xs text-teal-900">The directory applies this automatically when it calculates distance from your saved ZIP or postal code.</p>
+                    {locationError && <p className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">{locationError}</p>}
+                    <button type="submit" disabled={saveAccountLocation.isPending} className="mt-3 inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-70" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
+                      {saveAccountLocation.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCircle className="h-4 w-4" />} Save radius
+                    </button>
+                  </form>
                 </div>
                 <p className="text-xs text-gray-400 mt-4">Profile information is managed through your Manus account.</p>
               </div>

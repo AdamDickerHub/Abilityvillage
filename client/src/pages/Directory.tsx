@@ -279,6 +279,15 @@ type SavedLocationSelection = {
   level3Label?: string;
 };
 
+const RADIUS_PRESETS_KM = [25, 50, 80, 160, 320, 500];
+
+function normalizePreferredRadiusKm(value: unknown): number | null {
+  const numeric = Number(value);
+  if (!Number.isFinite(numeric)) return 80;
+  if (numeric >= 500) return null;
+  return Math.min(500, Math.max(10, Math.round(numeric)));
+}
+
 function readSavedLocationSelection(): SavedLocationSelection | null {
   try {
     const raw = localStorage.getItem("abilityhub_subregion");
@@ -630,6 +639,7 @@ export default function DirectoryPage() {
         });
       });
       if (!coordinates) throw new Error("Postal code not found");
+      setRadiusKm(normalizePreferredRadiusKm(preference.preferredRadiusKm));
       handleUserLocation(coordinates.lat, coordinates.lng);
       savedPostalActivationRef.current = `${preference.countryCode}:${preference.postalCode}`;
       setLocationFeedback("Approximate distances are based on your saved ZIP or postal code. Your coordinates are not saved.");
@@ -905,6 +915,11 @@ export default function DirectoryPage() {
       return leftDistance - rightDistance;
     });
   }, [dbDistanceMap, dbResults, isAuthenticated, userLocation]);
+
+  const selectedDbDistance = selectedDbListing ? dbDistanceMap[String(selectedDbListing.id)] : undefined;
+  const selectedDbDistanceLabel = typeof selectedDbDistance === "number" && Number.isFinite(selectedDbDistance)
+    ? formatDistance(selectedDbDistance, selectedDbListing?.region ?? activeRegion)
+    : undefined;
 
   const featured = filtered.filter(l => l.featured);
   const rest = filtered.filter(l => !l.featured);
@@ -1290,7 +1305,20 @@ export default function DirectoryPage() {
 
             {/* Distance radius filter — only shown when user location is known */}
             {userLocation && (
-              <div>
+              <div className="rounded-xl border border-indigo-100 bg-indigo-50 p-4">
+                <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <p className="text-sm font-bold text-indigo-950">Distance sorting</p>
+                    <p className="mt-1 text-xs leading-5 text-indigo-900">Use your saved account ZIP or postal code to rank nearby professionals and organizations first.</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => { setDbSortBy("distance"); setViewMode("list"); }}
+                    className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-bold transition-colors ${dbSortBy === "distance" ? "bg-indigo-700 text-white" : "border border-indigo-200 bg-white text-indigo-800 hover:bg-indigo-100"}`}
+                  >
+                    <Navigation className="h-3.5 w-3.5" /> Sort by distance
+                  </button>
+                </div>
                 <div className="flex items-center justify-between mb-2">
                   <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Distance Radius</p>
                   <div className="flex items-center gap-2">
@@ -1328,6 +1356,35 @@ export default function DirectoryPage() {
                   <span>{activeRegion === "usa" || activeRegion === "uk" ? "6 mi" : "10 km"}</span>
                   <span className="text-gray-400">Drag to filter</span>
                   <span>Any distance</span>
+                </div>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {RADIUS_PRESETS_KM.map(km => (
+                    <button
+                      key={km}
+                      type="button"
+                      onClick={() => setRadiusKm(km >= 500 ? null : km)}
+                      className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${(radiusKm ?? 500) === km ? "bg-indigo-700 text-white" : "bg-white text-indigo-800 border border-indigo-100 hover:bg-indigo-100"}`}
+                    >
+                      {km >= 500 ? "Any distance" : activeRegion === "usa" || activeRegion === "uk" ? `${Math.round(km * 0.621371)} mi` : `${km} km`}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+            {!userLocation && (
+              <div className="rounded-xl border border-indigo-100 bg-indigo-50 p-4">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <p className="text-sm font-bold text-indigo-950">Sort by distance</p>
+                    <p className="mt-1 max-w-2xl text-xs leading-5 text-indigo-900">Sign in and add your ZIP or postal code to see distance on professionals and organizations, then sort nearby results first.</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={activateSavedPostalDistance}
+                    className="inline-flex items-center gap-2 rounded-lg border border-indigo-200 bg-white px-4 py-2 text-xs font-bold text-indigo-800 hover:bg-indigo-100 transition-colors"
+                  >
+                    <Navigation className="h-3.5 w-3.5" /> {isAuthenticated ? "Use account ZIP" : "Sign in for distance"}
+                  </button>
                 </div>
               </div>
             )}
@@ -1660,6 +1717,9 @@ export default function DirectoryPage() {
       {/* DB Listing Detail Modal */}
       <DbListingDetailModal
         listing={selectedDbListing}
+        distanceLabel={selectedDbDistanceLabel}
+        showDistancePrompt={!isAuthenticated && Boolean(selectedDbListing)}
+        onSignInForDistance={() => startLogin()}
         onClose={() => setSelectedDbListing(null)}
       />
       </PageLayout>

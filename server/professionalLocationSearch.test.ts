@@ -13,6 +13,7 @@ describe("signed-in professional location search", () => {
   it("uses a private signed-in postal preference for browser-local professional distance sorting", () => {
     const directory = readFileSync(new URL("../client/src/pages/Directory.tsx", import.meta.url), "utf8");
     const account = readFileSync(new URL("../client/src/pages/Account.tsx", import.meta.url), "utf8");
+    const detailModal = readFileSync(new URL("../client/src/components/DbListingDetailModal.tsx", import.meta.url), "utf8");
     const router = readFileSync(new URL("../server/routers.ts", import.meta.url), "utf8");
     const schema = readFileSync(new URL("../drizzle/schema.ts", import.meta.url), "utf8");
 
@@ -33,12 +34,23 @@ describe("signed-in professional location search", () => {
     expect(directory).toContain("every professional and organization card");
     expect(directory).toContain("ability-village-directory-geocode");
     expect(directory).toContain("dbDistanceMap[String(r.id)]");
+    expect(directory).toContain("normalizePreferredRadiusKm(preference.preferredRadiusKm)");
+    expect(directory).toContain("Sort by distance");
+    expect(directory).toContain("distanceLabel={selectedDbDistanceLabel}");
+    expect(directory).toContain("showDistancePrompt={!isAuthenticated && Boolean(selectedDbListing)}");
     expect(account).toContain("Add your ZIP or postal code");
     expect(account).toContain("required when you create or complete an Ability Village account");
     expect(account).toContain("autoComplete=\"postal-code\"");
+    expect(account).toContain("Preferred search radius");
+    expect(account).toContain("settings-preferred-radius");
+    expect(detailModal).toContain("distanceLabel?: string");
+    expect(detailModal).toContain("from your saved ZIP or postal code");
+    expect(detailModal).toContain("Sign in and add a ZIP or postal code to see distance from your location.");
     expect(router).toContain("accountLocation: router");
     expect(router).toContain("countryCode");
+    expect(router).toContain("preferredRadiusKm");
     expect(schema).toContain("user_location_preferences");
     expect(schema).toContain("postal_code");
+    expect(schema).toContain("preferred_radius_km");
   });
 });

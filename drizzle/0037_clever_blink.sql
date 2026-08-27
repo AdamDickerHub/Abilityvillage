@@ -1,0 +1,1 @@
+ALTER TABLE `user_location_preferences` ADD `preferred_radius_km` int DEFAULT 80 NOT NULL;
