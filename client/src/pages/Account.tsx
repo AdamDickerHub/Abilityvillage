@@ -3,7 +3,7 @@
  * Shows user profile, saved listings, and account settings
  */
 import React, { useEffect, useState } from "react";
-import { Link } from "wouter";
+import { Link, useSearch } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { startLogin } from "@/const";
@@ -59,11 +59,13 @@ const MY_TOOLS = [
 
 export default function Account() {
   const { user, loading, isAuthenticated, logout } = useAuth();
-  const [activeTab, setActiveTab] = useState<Tab>("saved");
+  const search = useSearch();
+  const [activeTab, setActiveTab] = useState<Tab>(() => new URLSearchParams(search).get("tab") === "settings" ? "settings" : "saved");
   const [showFirstSignInPrompt, setShowFirstSignInPrompt] = useState(false);
   const [countryCode, setCountryCode] = useState("US");
   const [postalCode, setPostalCode] = useState("");
   const [preferredRadiusKm, setPreferredRadiusKm] = useState(80);
+  const [distanceUnit, setDistanceUnit] = useState<"miles" | "kilometers">("miles");
   const [locationError, setLocationError] = useState<string | null>(null);
 
   const accountLocationQuery = trpc.accountLocation.get.useQuery(undefined, { enabled: isAuthenticated });
@@ -85,12 +87,23 @@ export default function Account() {
   }, [isAuthenticated, user?.id]);
 
   useEffect(() => {
+    const params = new URLSearchParams(search);
+    if (params.get("tab") === "settings") {
+      setActiveTab("settings");
+      window.requestAnimationFrame(() => {
+        document.getElementById("location-preferences")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+  }, [search]);
+
+  useEffect(() => {
     const preference = accountLocationQuery.data;
     if (!preference) return;
     setCountryCode(preference.countryCode || "US");
     setPostalCode(preference.postalCode || "");
     setPreferredRadiusKm(preference.preferredRadiusKm ?? 80);
-  }, [accountLocationQuery.data?.countryCode, accountLocationQuery.data?.postalCode, accountLocationQuery.data?.preferredRadiusKm]);
+    setDistanceUnit(preference.distanceUnit === "kilometers" ? "kilometers" : "miles");
+  }, [accountLocationQuery.data?.countryCode, accountLocationQuery.data?.postalCode, accountLocationQuery.data?.preferredRadiusKm, accountLocationQuery.data?.distanceUnit]);
 
   const dismissFirstSignInPrompt = () => {
     setShowFirstSignInPrompt(false);
@@ -190,7 +203,7 @@ export default function Account() {
               onSubmit={event => {
                 event.preventDefault();
                 setLocationError(null);
-                saveAccountLocation.mutate({ countryCode, postalCode, preferredRadiusKm });
+                saveAccountLocation.mutate({ countryCode, postalCode, preferredRadiusKm, distanceUnit });
               }}
             >
               <div>
@@ -213,6 +226,14 @@ export default function Account() {
                   <option value={500}>Any distance</option>
                 </select>
                 <p className="mt-1.5 text-xs text-gray-500">You can change this later in Account Settings.</p>
+              </div>
+              <div>
+                <label htmlFor="account-distance-unit" className="text-sm font-semibold text-gray-800">Preferred distance units</label>
+                <select id="account-distance-unit" value={distanceUnit} onChange={event => setDistanceUnit(event.target.value === "kilometers" ? "kilometers" : "miles")} className="mt-1.5 w-full rounded-xl border border-gray-200 px-3 py-3 text-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-100">
+                  <option value="miles">Miles</option>
+                  <option value="kilometers">Kilometers</option>
+                </select>
+                <p className="mt-1.5 text-xs text-gray-500">Distance labels and directory radius controls will use this unit.</p>
               </div>
               {locationError && <p className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">{locationError}</p>}
               <button type="submit" disabled={saveAccountLocation.isPending} className="inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-70" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
@@ -591,11 +612,12 @@ export default function Account() {
                     <p className="mt-1 text-xs text-gray-500">Used only to show approximate professional and organization distance. It is not displayed publicly.</p>
                   </div>
                   <form
+                    id="location-preferences"
                     className="rounded-xl border border-teal-100 bg-teal-50 p-4"
                     onSubmit={event => {
                       event.preventDefault();
                       setLocationError(null);
-                      saveAccountLocation.mutate({ countryCode, postalCode, preferredRadiusKm });
+                      saveAccountLocation.mutate({ countryCode, postalCode, preferredRadiusKm, distanceUnit });
                     }}
                   >
                     <label htmlFor="settings-preferred-radius" className="text-xs font-medium text-gray-500 uppercase tracking-wide">Preferred search radius</label>
@@ -607,11 +629,16 @@ export default function Account() {
                       <option value={320}>Within 200 miles / 320 km</option>
                       <option value={500}>Any distance</option>
                     </select>
-                    <p className="mt-2 text-xs text-teal-900">The directory applies this automatically when it calculates distance from your saved ZIP or postal code.</p>
-                    {locationError && <p className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">{locationError}</p>}
-                    <button type="submit" disabled={saveAccountLocation.isPending} className="mt-3 inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-70" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
-                      {saveAccountLocation.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCircle className="h-4 w-4" />} Save radius
-                    </button>
+                    <label htmlFor="settings-distance-unit" className="mt-4 block text-xs font-medium text-gray-500 uppercase tracking-wide">Preferred distance units</label>
+                    <select id="settings-distance-unit" value={distanceUnit} onChange={event => setDistanceUnit(event.target.value === "kilometers" ? "kilometers" : "miles")} className="mt-2 w-full rounded-xl border border-teal-200 bg-white px-3 py-3 text-sm font-semibold text-gray-800 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-100">
+                      <option value="miles">Miles</option>
+                      <option value="kilometers">Kilometers</option>
+                    </select>
+	                    <p className="mt-2 text-xs text-teal-900">The directory applies these settings automatically when it calculates distance from your saved ZIP or postal code.</p>
+	                    {locationError && <p className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">{locationError}</p>}
+	                    <button type="submit" disabled={saveAccountLocation.isPending} className="mt-3 inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-70" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
+	                      {saveAccountLocation.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCircle className="h-4 w-4" />} Save distance settings
+	                    </button>
                   </form>
                 </div>
                 <p className="text-xs text-gray-400 mt-4">Profile information is managed through your Manus account.</p>

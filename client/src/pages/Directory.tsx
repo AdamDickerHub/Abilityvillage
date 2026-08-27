@@ -280,6 +280,7 @@ type SavedLocationSelection = {
 };
 
 const RADIUS_PRESETS_KM = [25, 50, 80, 160, 320, 500];
+type DistanceUnit = "miles" | "kilometers";
 
 function normalizePreferredRadiusKm(value: unknown): number | null {
   const numeric = Number(value);
@@ -299,9 +300,9 @@ function readSavedLocationSelection(): SavedLocationSelection | null {
   }
 }
 
-// Format a distance in km to a human-readable string (miles for US/UK, km for CA/EU)
-function formatDistance(km: number, region: string): string {
-  if (region === "usa" || region === "uk") {
+// Format a distance in km using the user's saved preference.
+function formatDistance(km: number, unit: DistanceUnit = "miles"): string {
+  if (unit === "miles") {
     const miles = km * 0.621371;
     if (miles < 1) return `${Math.round(miles * 10) / 10} mi away`;
     if (miles < 10) return `${Math.round(miles * 10) / 10} mi away`;
@@ -310,6 +311,16 @@ function formatDistance(km: number, region: string): string {
   if (km < 1) return `${Math.round(km * 1000)} m away`;
   if (km < 10) return `${Math.round(km * 10) / 10} km away`;
   return `${Math.round(km)} km away`;
+}
+
+function formatRadius(km: number | null, unit: DistanceUnit): string {
+  if (km === null || km >= 500) return "Any distance";
+  return unit === "miles" ? `Within ${Math.round(km * 0.621371)} miles` : `Within ${km} km`;
+}
+
+function formatRadiusPreset(km: number, unit: DistanceUnit): string {
+  if (km >= 500) return "Any distance";
+  return unit === "miles" ? `${Math.round(km * 0.621371)} mi` : `${km} km`;
 }
 
 function listingLocationKey(listing: Pick<Listing, "city" | "state" | "country">): string {
@@ -341,7 +352,7 @@ function getCredentialBadges(listing: Listing): { label: string; color: string; 
   return badges.slice(0, 3);
 }
 
-function ListingCard({ listing, distanceKm, isVerified, showDistancePrompt }: { listing: Listing; distanceKm?: number; isVerified?: boolean; showDistancePrompt?: boolean }) {
+function ListingCard({ listing, distanceKm, isVerified, showDistancePrompt, distanceUnit = "miles", onUpdateLocation }: { listing: Listing; distanceKm?: number; isVerified?: boolean; showDistancePrompt?: boolean; distanceUnit?: DistanceUnit; onUpdateLocation?: () => void }) {
   const { bookmarks, addBookmark, removeBookmark } = useBookmarksContext();
   const bookmarkId = `listing-${listing.id}`;
   const isBookmarked = bookmarks.some(b => b.id === bookmarkId);
@@ -372,9 +383,14 @@ function ListingCard({ listing, distanceKm, isVerified, showDistancePrompt }: { 
                 </span>
               )}
               {distanceKm !== undefined && distanceKm !== Infinity && (
-                <span className="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full text-indigo-700 bg-indigo-50 border border-indigo-100">
+                <span className="inline-flex flex-wrap items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full text-indigo-700 bg-indigo-50 border border-indigo-100">
                   <Navigation className="h-3 w-3" />
-                  {formatDistance(distanceKm, listing.region)}
+                  {formatDistance(distanceKm, distanceUnit)}
+                  {onUpdateLocation && (
+                    <button type="button" onClick={onUpdateLocation} className="ml-1 font-bold underline underline-offset-2 hover:text-indigo-950">
+                      Update Location
+                    </button>
+                  )}
                 </span>
               )}
               {showDistancePrompt && (
@@ -597,9 +613,14 @@ export default function DirectoryPage() {
   const savedPostalActivationRef = useRef<string | null>(null);
   // Radius filter in km (null = no limit). Only active when userLocation is set.
   const [radiusKm, setRadiusKm] = useState<number | null>(null);
+  const [strictRadiusOnly, setStrictRadiusOnly] = useState(false);
   const [visibleCount, setVisibleCount] = useState(STATIC_DIRECTORY_PAGE_SIZE);
   const [staticDistanceVersion, setStaticDistanceVersion] = useState(0);
   const nearbyLocationLabel = geoState || geoCountry || (activeRegion !== "all" ? REGION_LABELS[activeRegion]?.label : "your selected location");
+  const distanceUnit: DistanceUnit = accountLocationQuery.data?.distanceUnit === "kilometers" ? "kilometers" : "miles";
+  const updateLocationFromDirectory = useCallback(() => {
+    setLocation("/account?tab=settings#location-preferences");
+  }, [setLocation]);
 
   const handleUserLocation = useCallback((lat: number, lng: number) => {
     if (!isAuthenticated) {
@@ -701,7 +722,7 @@ export default function DirectoryPage() {
       return matchRegion && matchCountry && matchState && matchCity && matchCategory && matchListingType && matchService && matchPublishedSedation && matchSearch && matchCondition;
     });
 
-    // If user location is known, sort by distance and optionally filter by radius
+    // If user location is known, sort by distance and optionally filter by radius.
     if (userLocation) {
       const cache = (window as any).__abilityHubGeoCache as Record<string, { lat: number; lng: number } | null> | undefined;
       if (cache) {
@@ -710,15 +731,15 @@ export default function DirectoryPage() {
           const dist = pos ? haversineKm(userLocation.lat, userLocation.lng, pos.lat, pos.lng) : Infinity;
           return { l, dist };
         });
-        // Apply radius filter if set
-        const inRadius = radiusKm !== null
+        // Apply the radius only when the user explicitly chooses strict filtering.
+        const inRadius = strictRadiusOnly && radiusKm !== null
           ? withDist.filter(({ dist }) => dist <= radiusKm)
           : withDist;
         return inRadius.sort((a, b) => a.dist - b.dist).map(({ l }) => l);
       }
     }
     return base;
-  }, [activeRegion, geoCountry, geoState, cityFilter, serviceFilter, publishedSedationOnly, searchQuery, conditionSearchTerms, activeCategory, activeListingType, userLocation, radiusKm, staticDistanceVersion]);
+  }, [activeRegion, geoCountry, geoState, cityFilter, serviceFilter, publishedSedationOnly, searchQuery, conditionSearchTerms, activeCategory, activeListingType, userLocation, radiusKm, strictRadiusOnly, staticDistanceVersion]);
 
   useEffect(() => {
     if (!isAuthenticated || !userLocation || viewMode !== "list") return;
@@ -909,16 +930,22 @@ export default function DirectoryPage() {
 
   const orderedDbResults = useMemo(() => {
     if (!isAuthenticated || !userLocation) return dbResults;
-    return [...dbResults].sort((left: any, right: any) => {
+    const visibleResults = strictRadiusOnly && radiusKm !== null
+      ? dbResults.filter((result: any) => {
+          const distance = dbDistanceMap[String(result.id)];
+          return typeof distance === "number" && Number.isFinite(distance) && distance <= radiusKm;
+        })
+      : dbResults;
+    return [...visibleResults].sort((left: any, right: any) => {
       const leftDistance = dbDistanceMap[String(left.id)] ?? Infinity;
       const rightDistance = dbDistanceMap[String(right.id)] ?? Infinity;
       return leftDistance - rightDistance;
     });
-  }, [dbDistanceMap, dbResults, isAuthenticated, userLocation]);
+  }, [dbDistanceMap, dbResults, isAuthenticated, radiusKm, strictRadiusOnly, userLocation]);
 
   const selectedDbDistance = selectedDbListing ? dbDistanceMap[String(selectedDbListing.id)] : undefined;
   const selectedDbDistanceLabel = typeof selectedDbDistance === "number" && Number.isFinite(selectedDbDistance)
-    ? formatDistance(selectedDbDistance, selectedDbListing?.region ?? activeRegion)
+    ? formatDistance(selectedDbDistance, distanceUnit)
     : undefined;
 
   const featured = filtered.filter(l => l.featured);
@@ -948,6 +975,9 @@ export default function DirectoryPage() {
   }
   if (serviceFilter) {
     activeFilters.push({ label: `Service: ${serviceFilter}`, onRemove: () => setServiceFilter("") });
+  }
+  if (strictRadiusOnly && userLocation && radiusKm !== null) {
+    activeFilters.push({ label: formatRadius(radiusKm, distanceUnit), onRemove: () => setStrictRadiusOnly(false) });
   }
   if (publishedSedationOnly) {
     activeFilters.push({ label: "Published sedation option", onRemove: () => setPublishedSedationOnly(false) });
@@ -989,6 +1019,7 @@ export default function DirectoryPage() {
     setSearchQuery("");
     setUserLocation(null);
     setRadiusKm(null);
+    setStrictRadiusOnly(false);
   };
 
   const directoryHref = (overrides: Partial<{
@@ -1321,15 +1352,11 @@ export default function DirectoryPage() {
                 </div>
                 <div className="flex items-center justify-between mb-2">
                   <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Distance Radius</p>
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs font-medium text-teal-700">
-                      {radiusKm === null
-                        ? "Any distance"
-                        : activeRegion === "usa" || activeRegion === "uk"
-                          ? `Within ${Math.round(radiusKm * 0.621371)} miles`
-                          : `Within ${radiusKm} km`}
-                    </span>
-                    {radiusKm !== null && (
+	                  <div className="flex items-center gap-2">
+	                    <span className="text-xs font-medium text-teal-700">
+	                      {formatRadius(radiusKm, distanceUnit)}
+	                    </span>
+	                    {radiusKm !== null && (
                       <button
                         onClick={() => setRadiusKm(null)}
                         className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-teal-50 text-teal-700 border border-teal-200 hover:bg-teal-100 transition-colors"
@@ -1352,25 +1379,47 @@ export default function DirectoryPage() {
                   }}
                   className="w-full h-2 rounded-full accent-teal-600 cursor-pointer"
                 />
-                <div className="flex justify-between text-xs text-gray-400 mt-1">
-                  <span>{activeRegion === "usa" || activeRegion === "uk" ? "6 mi" : "10 km"}</span>
-                  <span className="text-gray-400">Drag to filter</span>
-                  <span>Any distance</span>
-                </div>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {RADIUS_PRESETS_KM.map(km => (
+	                <div className="flex justify-between text-xs text-gray-400 mt-1">
+	                  <span>{distanceUnit === "miles" ? "6 mi" : "10 km"}</span>
+	                  <span className="text-gray-400">Drag to filter</span>
+	                  <span>Any distance</span>
+	                </div>
+	                <div className="mt-3 flex flex-wrap gap-2">
+	                  {RADIUS_PRESETS_KM.map(km => (
                     <button
                       key={km}
                       type="button"
                       onClick={() => setRadiusKm(km >= 500 ? null : km)}
-                      className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${(radiusKm ?? 500) === km ? "bg-indigo-700 text-white" : "bg-white text-indigo-800 border border-indigo-100 hover:bg-indigo-100"}`}
-                    >
-                      {km >= 500 ? "Any distance" : activeRegion === "usa" || activeRegion === "uk" ? `${Math.round(km * 0.621371)} mi` : `${km} km`}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
+	                      className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${(radiusKm ?? 500) === km ? "bg-indigo-700 text-white" : "bg-white text-indigo-800 border border-indigo-100 hover:bg-indigo-100"}`}
+	                    >
+	                      {formatRadiusPreset(km, distanceUnit)}
+	                    </button>
+	                  ))}
+	                </div>
+	                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-indigo-100 bg-white px-3 py-2">
+	                  <div>
+	                    <p className="text-xs font-bold text-indigo-950">Only show results within my saved radius</p>
+	                    <p className="mt-0.5 text-xs text-indigo-800">When on, results outside {formatRadius(radiusKm, distanceUnit).toLowerCase()} are hidden instead of only sorted lower.</p>
+	                  </div>
+	                  <button
+	                    type="button"
+	                    onClick={() => setStrictRadiusOnly(value => !value)}
+	                    className={`inline-flex items-center rounded-full border px-1 py-1 text-xs font-bold transition-colors ${strictRadiusOnly ? "border-indigo-700 bg-indigo-700 text-white" : "border-indigo-200 bg-indigo-50 text-indigo-800"}`}
+	                    aria-pressed={strictRadiusOnly}
+	                  >
+	                    <span className={`mr-2 inline-flex h-5 w-5 rounded-full bg-white shadow-sm transition-transform ${strictRadiusOnly ? "translate-x-5" : "translate-x-0"}`} aria-hidden="true" />
+	                    <span className="px-2">{strictRadiusOnly ? "On" : "Off"}</span>
+	                  </button>
+	                </div>
+	                <button
+	                  type="button"
+	                  onClick={updateLocationFromDirectory}
+	                  className="mt-3 inline-flex items-center gap-2 text-xs font-bold text-indigo-800 underline underline-offset-2 hover:text-indigo-950"
+	                >
+	                  <MapPin className="h-3.5 w-3.5" /> Update Location
+	                </button>
+	              </div>
+	            )}
             {!userLocation && (
               <div className="rounded-xl border border-indigo-100 bg-indigo-50 p-4">
                 <div className="flex flex-wrap items-start justify-between gap-3">
@@ -1437,11 +1486,15 @@ export default function DirectoryPage() {
         {viewMode === "list" && userLocation && (
           <div className="mb-5 flex items-center gap-2 px-4 py-3 rounded-xl bg-teal-50 border border-teal-200 text-sm text-teal-800">
             <Navigation className="h-4 w-4 flex-shrink-0" style={{ color: "oklch(0.48 0.12 192)" }} />
-            <span><strong>Visible directory cards sorted by distance</strong> from your saved account ZIP or postal code</span>
-            <button
-              onClick={() => { setUserLocation(null); setDbSortBy("relevance"); setLocationFeedback(null); }}
-              className="ml-auto text-xs text-teal-600 hover:text-teal-800 underline"
-            >Clear</button>
+	            <span><strong>Visible directory cards sorted by distance</strong> from your saved account ZIP or postal code{strictRadiusOnly && radiusKm !== null ? `; limited to ${formatRadius(radiusKm, distanceUnit).toLowerCase()}` : ""}</span>
+	            <button
+	              onClick={updateLocationFromDirectory}
+	              className="ml-auto text-xs text-teal-600 hover:text-teal-800 underline"
+	            >Update Location</button>
+	            <button
+	              onClick={() => { setUserLocation(null); setDbSortBy("relevance"); setLocationFeedback(null); }}
+	              className="text-xs text-teal-600 hover:text-teal-800 underline"
+	            >Clear</button>
           </div>
         )}
 
@@ -1457,7 +1510,7 @@ export default function DirectoryPage() {
               </span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {visibleFeatured.map(l => <ListingCard key={l.id} listing={l} distanceKm={distanceMap[l.id]} isVerified={claimVerifiedSet.has(l.id)} showDistancePrompt={!isAuthenticated} />)}
+	              {visibleFeatured.map(l => <ListingCard key={l.id} listing={l} distanceKm={distanceMap[l.id]} distanceUnit={distanceUnit} onUpdateLocation={isAuthenticated ? updateLocationFromDirectory : undefined} isVerified={claimVerifiedSet.has(l.id)} showDistancePrompt={!isAuthenticated} />)}
             </div>
           </div>
         )}
@@ -1469,7 +1522,7 @@ export default function DirectoryPage() {
               {conditionFilter ? "Additional Matches" : featured.length > 0 ? "More Organizations" : "All Organizations"}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {visibleRest.map(l => <ListingCard key={l.id} listing={l} distanceKm={distanceMap[l.id]} isVerified={claimVerifiedSet.has(l.id)} showDistancePrompt={!isAuthenticated} />)}
+	              {visibleRest.map(l => <ListingCard key={l.id} listing={l} distanceKm={distanceMap[l.id]} distanceUnit={distanceUnit} onUpdateLocation={isAuthenticated ? updateLocationFromDirectory : undefined} isVerified={claimVerifiedSet.has(l.id)} showDistancePrompt={!isAuthenticated} />)}
             </div>
           </div>
         )}
@@ -1580,9 +1633,12 @@ export default function DirectoryPage() {
                         </div>
                         <div className="flex items-center gap-1.5 flex-shrink-0">
                           {isAuthenticated && typeof dbDistanceMap[String(r.id)] === "number" && Number.isFinite(dbDistanceMap[String(r.id)]) && (
-                            <span className="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full text-indigo-700 bg-indigo-50 border border-indigo-100">
-                              <Navigation className="h-3 w-3" /> {formatDistance(dbDistanceMap[String(r.id)], r.region ?? activeRegion)}
-                            </span>
+	                            <span className="inline-flex flex-wrap items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full text-indigo-700 bg-indigo-50 border border-indigo-100">
+	                              <Navigation className="h-3 w-3" /> {formatDistance(dbDistanceMap[String(r.id)], distanceUnit)}
+	                              <button type="button" onClick={(event) => { event.stopPropagation(); updateLocationFromDirectory(); }} className="ml-1 font-bold underline underline-offset-2 hover:text-indigo-950">
+	                                Update Location
+	                              </button>
+	                            </span>
                           )}
                           {!isAuthenticated && (
                             <button type="button" onClick={(event) => { event.stopPropagation(); startLogin(); }} className="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full text-indigo-700 bg-indigo-50 border border-indigo-100 hover:bg-indigo-100 transition-colors">
@@ -1717,11 +1773,12 @@ export default function DirectoryPage() {
       {/* DB Listing Detail Modal */}
       <DbListingDetailModal
         listing={selectedDbListing}
-        distanceLabel={selectedDbDistanceLabel}
-        showDistancePrompt={!isAuthenticated && Boolean(selectedDbListing)}
-        onSignInForDistance={() => startLogin()}
-        onClose={() => setSelectedDbListing(null)}
-      />
+	        distanceLabel={selectedDbDistanceLabel}
+	        showDistancePrompt={!isAuthenticated && Boolean(selectedDbListing)}
+	        onSignInForDistance={() => startLogin()}
+	        onUpdateLocation={isAuthenticated ? updateLocationFromDirectory : undefined}
+	        onClose={() => setSelectedDbListing(null)}
+	      />
       </PageLayout>
     </>
   );

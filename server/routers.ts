@@ -812,6 +812,7 @@ export const appRouter = router({
         countryCode: userLocationPreferences.countryCode,
         postalCode: userLocationPreferences.postalCode,
         preferredRadiusKm: userLocationPreferences.preferredRadiusKm,
+        distanceUnit: userLocationPreferences.distanceUnit,
         updatedAt: userLocationPreferences.updatedAt,
       })
         .from(userLocationPreferences)
@@ -824,6 +825,7 @@ export const appRouter = router({
         countryCode: z.string().trim().regex(/^[A-Za-z]{2}$/, "Use a two-letter country code.").transform(value => value.toUpperCase()),
         postalCode: z.string().trim().min(2, "Enter your ZIP or postal code.").max(20).regex(/^[A-Za-z0-9 -]+$/, "Use letters, numbers, spaces, or hyphens only."),
         preferredRadiusKm: z.number().int().min(10).max(500).optional().default(80),
+        distanceUnit: z.enum(["miles", "kilometers"]).optional().default("miles"),
       }))
       .mutation(async ({ input, ctx }) => {
         const db = await getDb();
@@ -833,10 +835,11 @@ export const appRouter = router({
           countryCode: input.countryCode,
           postalCode: input.postalCode,
           preferredRadiusKm: input.preferredRadiusKm,
+          distanceUnit: input.distanceUnit,
         }).onDuplicateKeyUpdate({
-          set: { countryCode: input.countryCode, postalCode: input.postalCode, preferredRadiusKm: input.preferredRadiusKm },
+          set: { countryCode: input.countryCode, postalCode: input.postalCode, preferredRadiusKm: input.preferredRadiusKm, distanceUnit: input.distanceUnit },
         });
-        return { success: true, countryCode: input.countryCode, postalCode: input.postalCode, preferredRadiusKm: input.preferredRadiusKm };
+        return { success: true, countryCode: input.countryCode, postalCode: input.postalCode, preferredRadiusKm: input.preferredRadiusKm, distanceUnit: input.distanceUnit };
       }),
   }),
 

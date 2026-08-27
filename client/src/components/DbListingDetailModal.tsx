@@ -33,9 +33,10 @@ interface Props {
   distanceLabel?: string;
   showDistancePrompt?: boolean;
   onSignInForDistance?: () => void;
+  onUpdateLocation?: () => void;
 }
 
-export default function DbListingDetailModal({ listing, onClose, distanceLabel, showDistancePrompt, onSignInForDistance }: Props) {
+export default function DbListingDetailModal({ listing, onClose, distanceLabel, showDistancePrompt, onSignInForDistance, onUpdateLocation }: Props) {
   const { bookmarks, addBookmark, removeBookmark } = useBookmarksContext();
 
   if (!listing) return null;
@@ -161,9 +162,20 @@ export default function DbListingDetailModal({ listing, onClose, distanceLabel, 
                 </div>
               )}
               {distanceLabel && (
-                <div className="flex items-start gap-2.5 rounded-xl border border-indigo-100 bg-indigo-50 px-3 py-2 text-sm text-indigo-800">
-                  <MapPin className="h-4 w-4 flex-shrink-0 mt-0.5" />
-                  <span><strong>{distanceLabel}</strong> from your saved ZIP or postal code.</span>
+                <div className="flex flex-wrap items-start justify-between gap-2.5 rounded-xl border border-indigo-100 bg-indigo-50 px-3 py-2 text-sm text-indigo-800">
+                  <div className="flex items-start gap-2.5">
+                    <MapPin className="h-4 w-4 flex-shrink-0 mt-0.5" />
+                    <span><strong>{distanceLabel}</strong> from your saved ZIP or postal code.</span>
+                  </div>
+                  {onUpdateLocation && (
+                    <button
+                      type="button"
+                      onClick={onUpdateLocation}
+                      className="text-xs font-bold text-indigo-800 underline underline-offset-2 hover:text-indigo-950"
+                    >
+                      Update Location
+                    </button>
+                  )}
                 </div>
               )}
               {showDistancePrompt && (

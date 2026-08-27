@@ -1,0 +1,1 @@
+ALTER TABLE `user_location_preferences` ADD `distance_unit` varchar(16) DEFAULT 'miles' NOT NULL;

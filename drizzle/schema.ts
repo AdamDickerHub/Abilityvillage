@@ -29,6 +29,7 @@ export const userLocationPreferences = mysqlTable("user_location_preferences", {
   countryCode: varchar("country_code", { length: 2 }).notNull(),
   postalCode: varchar("postal_code", { length: 20 }).notNull(),
   preferredRadiusKm: int("preferred_radius_km").default(80).notNull(),
+  distanceUnit: varchar("distance_unit", { length: 16 }).default("miles").notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
 }, table => ({

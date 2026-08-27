@@ -2206,3 +2206,10 @@
 - [x] Add distance labels inside professional and organization profile detail modals
 - [x] Add a visible Sort by distance option in the directory filter area when signed-in distance can be calculated
 - [x] Add regression coverage and verify desktop and phone directory layouts before publishing
+
+## Current request: Distance Units, Strict Radius Toggle, and Inline Location Updates
+- [x] Audit the current account distance preferences, directory radius filtering, and listing-card distance label behavior
+- [x] Add a saved profile setting for preferred distance units, allowing signed-in users to switch between miles and kilometers
+- [x] Add a directory filter toggle that strictly shows only results within the user’s saved search radius when enabled
+- [x] Add quick Update Location controls next to distance labels so users can change ZIP or postal code without leaving the directory
+- [x] Add regression coverage and verify desktop and phone directory layouts before publishing
