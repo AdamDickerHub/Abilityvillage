@@ -28,6 +28,32 @@ interface DirectoryMapProps {
   radiusKm?: number | null;
   /** User's resolved position — used to draw the radius circle */
   userLocation?: { lat: number; lng: number } | null;
+  /** Preferred unit for visible distance labels */
+  distanceUnit?: "miles" | "kilometers";
+}
+
+function listingLocationKey(listing: Pick<Listing, "city" | "state" | "country">): string {
+  return [listing.city, listing.state, listing.country].filter(Boolean).join(", ");
+}
+
+function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): number {
+  const R = 6371;
+  const dLat = ((lat2 - lat1) * Math.PI) / 180;
+  const dLng = ((lng2 - lng1) * Math.PI) / 180;
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos((lat1 * Math.PI) / 180) *
+    Math.cos((lat2 * Math.PI) / 180) *
+    Math.sin(dLng / 2) ** 2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function formatMapDistance(km: number, unit: "miles" | "kilometers" = "miles"): string {
+  if (unit === "miles") {
+    const miles = km * 0.621371;
+    return miles < 10 ? `${Math.round(miles * 10) / 10} mi` : `${Math.round(miles)} mi`;
+  }
+  return km < 10 ? `${Math.round(km * 10) / 10} km` : `${Math.round(km)} km`;
 }
 
 interface GeoCache {
@@ -40,7 +66,7 @@ interface GeoCache {
 const geoCache: GeoCache = {};
 (window as any).__abilityHubGeoCache = geoCache;
 
-export default function DirectoryMap({ listings, activeRegion, onUserLocation, radiusKm, userLocation }: DirectoryMapProps) {
+export default function DirectoryMap({ listings, activeRegion, onUserLocation, radiusKm, userLocation, distanceUnit = "miles" }: DirectoryMapProps) {
   const mapRef = useRef<google.maps.Map | null>(null);
   const markersRef = useRef<google.maps.marker.AdvancedMarkerElement[]>([]);
   const infoWindowRef = useRef<google.maps.InfoWindow | null>(null);
@@ -74,7 +100,7 @@ export default function DirectoryMap({ listings, activeRegion, onUserLocation, r
   }, []);
 
   // Build an HTML info window content for a listing
-  const buildInfoWindowContent = (listing: Listing): string => {
+  const buildInfoWindowContent = (listing: Listing, distanceLabel?: string): string => {
     const verifiedBadge = listing.verified
       ? `<span style="display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px;color:#0d7377;background:#e0f7f7;border:1px solid #b2e8e8;">✓ Verified</span>`
       : "";
@@ -92,6 +118,7 @@ export default function DirectoryMap({ listings, activeRegion, onUserLocation, r
         </div>
         <h3 style="margin:0 0 4px;font-size:15px;font-weight:700;color:#1a2340;font-family:'Playfair Display',serif;line-height:1.3;">${listing.name}</h3>
         <p style="margin:0 0 4px;font-size:12px;color:#6b7280;">${listing.category} · ${listing.city}, ${listing.country}</p>
+        ${distanceLabel ? `<p style="display:inline-flex;align-items:center;gap:4px;margin:0 0 8px;font-size:12px;font-weight:700;color:#3730a3;background:#eef2ff;border:1px solid #c7d2fe;border-radius:999px;padding:3px 8px;">⌖ ${distanceLabel} from your saved location</p>` : ""}
         <p style="margin:0 0 8px;font-size:12px;color:#374151;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">${listing.description}</p>
         <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px;">${conditions}</div>
         <a href="${listing.website}" target="_blank" rel="noopener noreferrer"
@@ -157,16 +184,55 @@ export default function DirectoryMap({ listings, activeRegion, onUserLocation, r
     const infoWindow = infoWindowRef.current;
 
     listingsToShow.forEach(listing => {
-      const key = `${listing.city}, ${listing.country}`;
-      const pos = geoCache[key];
+      const key = listingLocationKey(listing);
+      const legacyKey = `${listing.city}, ${listing.country}`;
+      const pos = geoCache[key] ?? geoCache[legacyKey];
       if (!pos) return;
+
+      const distanceKm = userLocation ? haversineKm(userLocation.lat, userLocation.lng, pos.lat, pos.lng) : null;
+      const distanceLabel = distanceKm !== null && Number.isFinite(distanceKm) ? formatMapDistance(distanceKm, distanceUnit) : undefined;
 
       // Add slight jitter to prevent stacking on exact same city
       const jitter = () => (Math.random() - 0.5) * 0.04;
       const position = { lat: pos.lat + jitter(), lng: pos.lng + jitter() };
 
-      // Custom marker pin element
+      // Custom marker pin element, with optional distance label for professionals.
       const pin = document.createElement("div");
+      pin.style.cssText = "position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;";
+      const pinHead = document.createElement("div");
+      pinHead.style.cssText = `
+        width: 32px; height: 32px; border-radius: 50% 50% 50% 0;
+        transform: rotate(-45deg); cursor: pointer;
+        background: ${listing.featured ? "oklch(0.72 0.15 55)" : "oklch(0.48 0.12 192)"};
+        border: 2px solid white;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        transition: transform 0.15s ease;
+      `;
+      pin.appendChild(pinHead);
+      if (listing.type === "Professional" && distanceLabel) {
+        const label = document.createElement("div");
+        label.textContent = distanceLabel;
+        label.style.cssText = `
+          margin-top: -2px;
+          padding: 3px 7px;
+          border-radius: 999px;
+          background: white;
+          color: #3730a3;
+          border: 1px solid #c7d2fe;
+          box-shadow: 0 2px 8px rgba(15,23,42,0.16);
+          font: 700 11px 'DM Sans', sans-serif;
+          white-space: nowrap;
+        `;
+        pin.appendChild(label);
+      }
+      pin.addEventListener("mouseenter", () => {
+        pinHead.style.transform = "rotate(-45deg) scale(1.2)";
+      });
+      pin.addEventListener("mouseleave", () => {
+        pinHead.style.transform = "rotate(-45deg) scale(1)";
+      });
+      /* Legacy pin styles retained below are intentionally replaced by pinHead. */
+      /*
       pin.style.cssText = `
         width: 32px; height: 32px; border-radius: 50% 50% 50% 0;
         transform: rotate(-45deg); cursor: pointer;
@@ -181,6 +247,7 @@ export default function DirectoryMap({ listings, activeRegion, onUserLocation, r
       pin.addEventListener("mouseleave", () => {
         pin.style.transform = "rotate(-45deg) scale(1)";
       });
+      */
 
       const marker = new window.google.maps.marker.AdvancedMarkerElement({
         map,
@@ -190,21 +257,21 @@ export default function DirectoryMap({ listings, activeRegion, onUserLocation, r
       });
 
       marker.addListener("click", () => {
-        infoWindow.setContent(buildInfoWindowContent(listing));
+        infoWindow.setContent(buildInfoWindowContent(listing, distanceLabel));
         infoWindow.open({ map, anchor: marker });
         setSelectedListing(listing);
       });
 
       markersRef.current.push(marker);
     });
-  }, [clearMarkers]);
+  }, [clearMarkers, distanceUnit, userLocation]);
 
   // Main effect: geocode + place markers whenever listings or map changes
   const handleMapReady = useCallback(async (map: google.maps.Map) => {
     mapRef.current = map;
 
     // Collect unique city+country keys
-    const keys = Array.from(new Set(listings.map(l => `${l.city}, ${l.country}`)));
+    const keys = Array.from(new Set(listings.map(l => listingLocationKey(l))));
 
     // Geocode any uncached keys
     await geocodeBatch(keys, map);
@@ -216,7 +283,7 @@ export default function DirectoryMap({ listings, activeRegion, onUserLocation, r
     const bounds = new window.google.maps.LatLngBounds();
     let hasPoints = false;
     listings.forEach(l => {
-      const pos = geoCache[`${l.city}, ${l.country}`];
+      const pos = geoCache[listingLocationKey(l)] ?? geoCache[`${l.city}, ${l.country}`];
       if (pos) { bounds.extend(pos); hasPoints = true; }
     });
     if (hasPoints) {
@@ -229,8 +296,8 @@ export default function DirectoryMap({ listings, activeRegion, onUserLocation, r
     if (!mapRef.current) return;
     const map = mapRef.current;
 
-    // Check if all keys are already cached
-    const allCached = listings.every(l => `${l.city}, ${l.country}` in geoCache);
+    // Check if all precise city/state/country keys are already cached
+    const allCached = listings.every(l => listingLocationKey(l) in geoCache || `${l.city}, ${l.country}` in geoCache);
     if (!allCached) return; // handleMapReady will handle it
 
     placeMarkers(map, listings);
@@ -264,7 +331,7 @@ export default function DirectoryMap({ listings, activeRegion, onUserLocation, r
     const bounds = new window.google.maps.LatLngBounds();
     let hasPoints = false;
     listings.forEach(l => {
-      const pos = geoCache[`${l.city}, ${l.country}`];
+      const pos = geoCache[listingLocationKey(l)] ?? geoCache[`${l.city}, ${l.country}`];
       if (pos) { bounds.extend(pos); hasPoints = true; }
     });
     if (hasPoints) {

@@ -2213,3 +2213,10 @@
 - [x] Add a directory filter toggle that strictly shows only results within the user’s saved search radius when enabled
 - [x] Add quick Update Location controls next to distance labels so users can change ZIP or postal code without leaving the directory
 - [x] Add regression coverage and verify desktop and phone directory layouts before publishing
+
+## Current request: Saved Searches, Map Distance Labels, and Provider Favorites
+- [x] Audit existing directory filter state, saved listing bookmarks, and map-pin rendering before adding provider discovery shortcuts
+- [x] Add a signed-in save-this-search shortcut that stores favorite filter, radius, distance-unit, and location combinations for easy return
+- [x] Add calculated distance labels directly to professional map pins when distance mode is available
+- [x] Add a clearer favorites/bookmark button to professional cards so users can quickly save nearby providers
+- [x] Add regression coverage and verify desktop and phone directory and map layouts before publishing

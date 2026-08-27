@@ -7,7 +7,7 @@ import { Link, useLocation, useSearch } from "wouter";
 import {
   Search, MapPin, Building2, Globe, Phone,
   ExternalLink, Shield, ChevronRight, Filter, X, Map, List, Loader2, Navigation, Bookmark, PlusCircle, CheckCircle2,
-  Star, MessageSquare, ThumbsUp
+  Star, MessageSquare, ThumbsUp, Trash2
 } from "lucide-react";
 import { listings, CATEGORIES, REGION_LABELS, type Listing } from "@/data/listings";
 import SubmitOrgModal from "@/components/SubmitOrgModal";
@@ -323,6 +323,11 @@ function formatRadiusPreset(km: number, unit: DistanceUnit): string {
   return unit === "miles" ? `${Math.round(km * 0.621371)} mi` : `${km} km`;
 }
 
+function buildSavedSearchLabel(parts: Array<string | null | undefined>): string {
+  const meaningful = parts.filter(Boolean).map(part => String(part).trim()).filter(Boolean);
+  return meaningful.length > 0 ? meaningful.slice(0, 4).join(" · ") : "Directory search";
+}
+
 function listingLocationKey(listing: Pick<Listing, "city" | "state" | "country">): string {
   return [listing.city, listing.state, listing.country].filter(Boolean).join(", ");
 }
@@ -460,14 +465,15 @@ function ListingCard({ listing, distanceKm, isVerified, showDistancePrompt, dist
             )}
             <button
               onClick={toggleBookmark}
-              title={isBookmarked ? "Remove bookmark" : "Save listing"}
-              className={`p-1.5 rounded-lg transition-all duration-150 ${
+              title={isBookmarked ? "Remove favorite provider" : "Favorite this provider"}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition-all duration-150 ${
                 isBookmarked
                   ? "text-orange-500 bg-orange-50 hover:bg-orange-100"
                   : "text-gray-400 hover:text-orange-500 hover:bg-orange-50"
               }`}
             >
               <Bookmark className={`h-3.5 w-3.5 ${isBookmarked ? "fill-current" : ""}`} />
+              <span>{isBookmarked ? "Saved" : "Favorite"}</span>
             </button>
             <a
               href={listing.website}
@@ -492,7 +498,9 @@ export default function DirectoryPage() {
   const [, setLocation] = useLocation();
   const { region: selectedRegion } = useGeo();
   const { isAuthenticated } = useAuth();
+  const trpcUtils = trpc.useUtils();
   const accountLocationQuery = trpc.accountLocation.get.useQuery(undefined, { enabled: isAuthenticated });
+  const savedSearchesQuery = trpc.savedDirectorySearches.getAll.useQuery(undefined, { enabled: isAuthenticated });
   const params = useMemo(() => new URLSearchParams(search), [search]);
   const urlRegion = params.get("region") as RegionKey | null;
   const urlQuery = params.get("q") ?? "";
@@ -863,6 +871,69 @@ export default function DirectoryPage() {
   const dbResults = dbData?.results ?? [];
   const dbTotal = dbData?.total ?? 0;
   const [dbDistanceMap, setDbDistanceMap] = useState<Record<string, number>>({});
+  const saveSearchMutation = trpc.savedDirectorySearches.save.useMutation({
+    onSuccess: () => trpcUtils.savedDirectorySearches.getAll.invalidate(),
+  });
+  const removeSearchMutation = trpc.savedDirectorySearches.remove.useMutation({
+    onSuccess: () => trpcUtils.savedDirectorySearches.getAll.invalidate(),
+  });
+
+  const currentSavedSearchQuery = useMemo(() => {
+    const next = new URLSearchParams();
+    if (activeRegion !== "all") next.set("region", activeRegion);
+    if (geoCountry) next.set("country", geoCountry);
+    if (geoState) next.set("state", geoState);
+    if (cityFilter) next.set("city", cityFilter);
+    if (activeListingType !== "all") next.set("type", activeListingType);
+    if (conditionFilter) next.set("condition", conditionFilter);
+    if (activeCategory !== "all") next.set("category", activeCategory);
+    if (serviceFilter) next.set("service", serviceFilter);
+    if (publishedSedationOnly) next.set("sedation", "published");
+    if (searchQuery) next.set("q", searchQuery);
+    if (dbSortBy === "distance") next.set("sort", "distance");
+    if (strictRadiusOnly && radiusKm !== null) next.set("radiusKm", String(radiusKm));
+    const query = next.toString();
+    return `/directory${query ? `?${query}` : ""}`;
+  }, [activeRegion, geoCountry, geoState, cityFilter, activeListingType, conditionFilter, activeCategory, serviceFilter, publishedSedationOnly, searchQuery, dbSortBy, strictRadiusOnly, radiusKm]);
+
+  const currentSavedSearchLabel = useMemo(() => buildSavedSearchLabel([
+    activeListingType !== "all" ? activeListingType : "Directory",
+    conditionFilter,
+    activeCategory !== "all" ? activeCategory : undefined,
+    serviceFilter,
+    geoState || geoCountry || (activeRegion !== "all" ? REGION_LABELS[activeRegion]?.label : undefined),
+    strictRadiusOnly && userLocation ? formatRadius(radiusKm, distanceUnit) : undefined,
+  ]), [activeListingType, conditionFilter, activeCategory, serviceFilter, geoState, geoCountry, activeRegion, strictRadiusOnly, userLocation, radiusKm, distanceUnit]);
+
+  const savedSearches = savedSearchesQuery.data ?? [];
+  const currentSearchSaved = savedSearches.some(saved => saved.queryString === currentSavedSearchQuery);
+  const handleSaveCurrentSearch = () => {
+    if (!isAuthenticated) {
+      startLogin();
+      return;
+    }
+    if (currentSearchSaved || saveSearchMutation.isPending) return;
+    saveSearchMutation.mutate({
+      label: currentSavedSearchLabel,
+      queryString: currentSavedSearchQuery,
+      filters: {
+        region: activeRegion,
+        country: geoCountry,
+        state: geoState,
+        city: cityFilter,
+        type: activeListingType,
+        category: activeCategory,
+        condition: conditionFilter,
+        service: serviceFilter,
+        query: searchQuery,
+        sedationOnly: publishedSedationOnly,
+        sortBy: dbSortBy,
+        strictRadiusOnly,
+        radiusKm,
+        distanceUnit,
+      },
+    });
+  };
 
   useEffect(() => {
     if (!isAuthenticated || !userLocation) {
@@ -1218,6 +1289,20 @@ export default function DirectoryPage() {
                 <span className="ml-1 px-1.5 py-0.5 rounded-full text-xs bg-teal-600 text-white">{Number(activeCategory !== "all") + Number(publishedSedationOnly)}</span>
               )}
             </button>
+            <button
+              type="button"
+              onClick={handleSaveCurrentSearch}
+              disabled={isAuthenticated && (currentSearchSaved || saveSearchMutation.isPending)}
+              className={`flex items-center gap-2 px-4 py-3 rounded-xl border text-sm font-bold transition-colors flex-shrink-0 ${
+                currentSearchSaved
+                  ? "border-orange-200 text-orange-700 bg-orange-50"
+                  : "border-teal-200 text-teal-800 bg-teal-50 hover:bg-teal-100"
+              } disabled:opacity-70 disabled:cursor-not-allowed`}
+              title={isAuthenticated ? "Save this filter and radius combination" : "Sign in to save this search"}
+            >
+              <Bookmark className={`h-4 w-4 ${currentSearchSaved ? "fill-current" : ""}`} />
+              <span className="hidden sm:inline">{currentSearchSaved ? "Search saved" : "Save this search"}</span>
+            </button>
           </div>
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
             <p className="text-gray-500">Search any city, state, or ZIP code above. Create or complete an account with a ZIP or postal code to see distance labels on professionals and organizations.</p>
@@ -1240,6 +1325,35 @@ export default function DirectoryPage() {
             </button>
           </div>
         </div>
+
+        {isAuthenticated && savedSearches.length > 0 && (
+          <section className="mb-6 rounded-2xl border border-orange-100 bg-orange-50/60 p-4" aria-label="Saved directory searches">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="text-sm font-bold text-orange-950">Saved searches</h2>
+                <p className="text-xs text-orange-800">Return quickly to favorite filter, radius, and distance combinations.</p>
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {savedSearches.slice(0, 8).map(saved => (
+                <span key={saved.id} className="inline-flex items-center overflow-hidden rounded-full border border-orange-200 bg-white text-xs font-semibold text-orange-800 shadow-sm">
+                  <Link href={saved.queryString} className="px-3 py-1.5 hover:bg-orange-50">
+                    {saved.label}
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => removeSearchMutation.mutate({ id: saved.id })}
+                    className="border-l border-orange-100 px-2 py-1.5 text-orange-500 hover:bg-orange-100 hover:text-orange-700"
+                    title={`Remove saved search ${saved.label}`}
+                    aria-label={`Remove saved search ${saved.label}`}
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </button>
+                </span>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* ── Active filter chips ── */}
         {activeFilters.length > 0 && (
@@ -1464,6 +1578,7 @@ export default function DirectoryPage() {
                 onUserLocation={handleUserLocation}
                 radiusKm={radiusKm}
                 userLocation={userLocation}
+                distanceUnit={distanceUnit}
               />
             </Suspense>
           </div>
@@ -1660,14 +1775,15 @@ export default function DirectoryPage() {
                                 addBookmark({ id: dbBookmarkId, type: "listing", title: r.name, subtitle: r.city ? `${r.city}${r.state ? `, ${r.state}` : ""}` : r.category, url: r.website });
                               }
                             }}
-                            title={isDbBookmarked ? "Remove from saved" : "Save for later"}
-                            className={`p-1.5 rounded-lg transition-all duration-150 ${
+                            title={isDbBookmarked ? "Remove favorite provider" : "Favorite this provider"}
+                            className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition-all duration-150 ${
                               isDbBookmarked
                                 ? "text-orange-500 bg-orange-50 hover:bg-orange-100"
                                 : "text-gray-300 hover:text-orange-500 hover:bg-orange-50"
                             }`}
                           >
                             <Bookmark className={`h-3.5 w-3.5 ${isDbBookmarked ? "fill-current" : ""}`} />
+                            <span>{isDbBookmarked ? "Saved" : "Favorite"}</span>
                           </button>
                         </div>
                       </div>

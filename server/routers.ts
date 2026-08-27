@@ -70,7 +70,7 @@ import { confirmationEmailShell, escapeEmailHtml, sendEmail } from "./_core/emai
 import { requireCmsScope } from "./cmsPermissions";
 import { hashOutrankToken, issueOutrankToken, OUTRANK_TOKEN_SETTING_KEY } from "./outrankToken";
 import { parseOutrankMarkdownDraft } from "./outrankDraftRecovery";
-import { contactSubmissions, newsletterSubscribers, userLocationPreferences } from "../drizzle/schema";
+import { contactSubmissions, newsletterSubscribers, savedDirectorySearches, userLocationPreferences } from "../drizzle/schema";
 import { eq } from "drizzle-orm";
 
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -840,6 +840,56 @@ export const appRouter = router({
           set: { countryCode: input.countryCode, postalCode: input.postalCode, preferredRadiusKm: input.preferredRadiusKm, distanceUnit: input.distanceUnit },
         });
         return { success: true, countryCode: input.countryCode, postalCode: input.postalCode, preferredRadiusKm: input.preferredRadiusKm, distanceUnit: input.distanceUnit };
+      }),
+  }),
+
+  /** Private saved directory searches for quick return to common filter/radius combinations. */
+  savedDirectorySearches: router({
+    getAll: protectedProcedure.query(async ({ ctx }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Saved search storage is unavailable." });
+      const rows = await db.select().from(savedDirectorySearches).where(eq(savedDirectorySearches.userId, ctx.user.id));
+      return rows
+        .sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime())
+        .map(row => ({
+          id: row.id,
+          label: row.label,
+          queryString: row.queryString,
+          filters: (() => {
+            try { return JSON.parse(row.filtersJson) as Record<string, unknown>; } catch { return {}; }
+          })(),
+          createdAt: row.createdAt,
+          updatedAt: row.updatedAt,
+        }));
+    }),
+    save: protectedProcedure
+      .input(z.object({
+        label: z.string().trim().min(1).max(160),
+        queryString: z.string().trim().min(1).max(2000),
+        filters: z.record(z.string(), z.unknown()).optional().default({}),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        const db = await getDb();
+        if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Saved search storage is unavailable." });
+        const filtersJson = JSON.stringify(input.filters).slice(0, 8000);
+        const [created] = await db.insert(savedDirectorySearches).values({
+          userId: ctx.user.id,
+          label: input.label,
+          queryString: input.queryString,
+          filtersJson,
+        });
+        const id = Number((created as { insertId?: number | string }).insertId);
+        return { success: true, id };
+      }),
+    remove: protectedProcedure
+      .input(z.object({ id: z.number().int().positive() }))
+      .mutation(async ({ ctx, input }) => {
+        const db = await getDb();
+        if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Saved search storage is unavailable." });
+        const [row] = await db.select().from(savedDirectorySearches).where(eq(savedDirectorySearches.id, input.id)).limit(1);
+        if (!row || row.userId !== ctx.user.id) throw new TRPCError({ code: "NOT_FOUND", message: "Saved search not found." });
+        await db.delete(savedDirectorySearches).where(eq(savedDirectorySearches.id, input.id));
+        return { success: true };
       }),
   }),
 

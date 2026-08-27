@@ -39,6 +39,25 @@ export const userLocationPreferences = mysqlTable("user_location_preferences", {
 export type UserLocationPreference = typeof userLocationPreferences.$inferSelect;
 
 /**
+ * Private saved directory searches for signed-in visitors. These shortcuts store
+ * filter and distance-preference context so a user can return to a useful search
+ * without rebuilding country, state, service, radius, and sort choices.
+ */
+export const savedDirectorySearches = mysqlTable("saved_directory_searches", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("user_id").notNull(),
+  label: varchar("label", { length: 160 }).notNull(),
+  queryString: text("query_string").notNull(),
+  filtersJson: text("filters_json").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+}, table => ({
+  userIdx: index("saved_directory_searches_user_idx").on(table.userId),
+}));
+
+export type SavedDirectorySearch = typeof savedDirectorySearches.$inferSelect;
+
+/**
  * Editor-managed page copy and media. Content keys are controlled by the
  * application so editors can update approved page blocks without editing code.
  */

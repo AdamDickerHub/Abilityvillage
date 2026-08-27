@@ -41,9 +41,18 @@ describe("signed-in professional location search", () => {
     expect(directory).toContain("Only show results within my saved radius");
     expect(directory).toContain("setStrictRadiusOnly");
     expect(directory).toContain("Update Location");
+    expect(directory).toContain("savedDirectorySearches.getAll.useQuery");
+    expect(directory).toContain("Save this search");
+    expect(directory).toContain("Return quickly to favorite filter, radius, and distance combinations.");
+    expect(directory).toContain("Favorite this provider");
+    expect(directory).toContain("Remove favorite provider");
     expect(directory).toContain("distanceLabel={selectedDbDistanceLabel}");
     expect(directory).toContain("showDistancePrompt={!isAuthenticated && Boolean(selectedDbListing)}");
     expect(directory).toContain("onUpdateLocation={isAuthenticated ? updateLocationFromDirectory : undefined}");
+    const map = readFileSync(new URL("../client/src/components/DirectoryMap.tsx", import.meta.url), "utf8");
+    expect(map).toContain("distanceUnit?: \"miles\" | \"kilometers\"");
+    expect(map).toContain("Professional\" && distanceLabel");
+    expect(map).toContain("from your saved location");
     expect(account).toContain("Add your ZIP or postal code");
     expect(account).toContain("required when you create or complete an Ability Village account");
     expect(account).toContain("autoComplete=\"postal-code\"");
