@@ -2220,3 +2220,8 @@
 - [x] Add calculated distance labels directly to professional map pins when distance mode is available
 - [x] Add a clearer favorites/bookmark button to professional cards so users can quickly save nearby providers
 - [x] Add regression coverage and verify desktop and phone directory and map layouts before publishing
+
+## Current request: Mobile Login Visibility
+- [x] Audit the mobile header and hamburger menu to find why sign-in is not visible on phones
+- [x] Make the sign-in/login action clearly visible and reachable in the mobile header or mobile menu
+- [x] Add regression coverage and verify phone-sized layouts before publishing

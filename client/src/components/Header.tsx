@@ -357,6 +357,26 @@ export default function Header() {
 
                 </div>
               )}
+              {isAuthenticated ? (
+                <Link
+                  href="/account"
+                  className="mr-14 inline-flex items-center gap-1.5 rounded-xl border border-teal-100 bg-teal-50 px-3 py-2 text-sm font-bold text-teal-800 shadow-sm transition-colors hover:bg-teal-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 lg:hidden"
+                  aria-label="Open my account"
+                >
+                  <User className="h-4 w-4" />
+                  <span>Account</span>
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => startLogin()}
+                  className="mr-14 inline-flex items-center gap-1.5 rounded-xl border border-teal-100 bg-teal-50 px-3 py-2 text-sm font-bold text-teal-800 shadow-sm transition-colors hover:bg-teal-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 lg:hidden"
+                  aria-label="Sign in to Ability Village"
+                >
+                  <User className="h-4 w-4" />
+                  <span>Sign In</span>
+                </button>
+              )}
               {/* Bookmarks button */}
               <button
                 onClick={() => setSavedPanelOpen(true)}
@@ -640,6 +660,32 @@ export default function Header() {
           className={`fixed inset-0 z-[200] overflow-y-auto bg-white px-4 pb-8 pt-[calc(env(safe-area-inset-top,0px)+4.75rem)] transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none lg:hidden ${mobilePanelVisible ? "translate-x-0 opacity-100" : "translate-x-full opacity-0"}`}
         >
           <nav className="space-y-2">
+            <section aria-label="Account access" className="rounded-2xl border border-teal-100 bg-white p-3 shadow-sm">
+              {isAuthenticated ? (
+                <div className="space-y-2">
+                  <div className="rounded-xl bg-teal-50 px-4 py-3">
+                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-800">Signed in</p>
+                    <p className="mt-1 truncate text-sm font-bold text-slate-900">{user?.name ?? user?.email ?? "My Account"}</p>
+                  </div>
+                  <Link href="/account" onClick={closeMobileMenu} className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-teal-800">
+                    <User className="h-4 w-4" /> My Account
+                  </Link>
+                  {user?.role === "admin" && (
+                    <Link href="/admin" onClick={closeMobileMenu} className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-bold text-teal-900 transition hover:bg-teal-100">
+                      <Shield className="h-4 w-4" /> Admin Dashboard
+                    </Link>
+                  )}
+                </div>
+              ) : (
+                <div className="space-y-2">
+                  <p className="px-1 text-xs font-bold uppercase tracking-[0.14em] text-teal-800">Account</p>
+                  <button type="button" onClick={() => { closeMobileMenu(); startLogin(); }} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-teal-800">
+                    <User className="h-4 w-4" /> Sign In
+                  </button>
+                  <p className="px-1 text-xs leading-5 text-slate-500">Sign in to save searches, favorite providers, and see distance from your ZIP or postal code.</p>
+                </div>
+              )}
+            </section>
             <section aria-label="Popular support paths" className="rounded-2xl border border-teal-100 bg-teal-50 p-3">
               <p className="px-1 text-xs font-bold uppercase tracking-[0.14em] text-teal-800">Popular paths</p>
               <div className="mt-3 grid grid-cols-2 gap-2">
