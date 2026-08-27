@@ -2191,3 +2191,10 @@
 - [x] Ensure signed-out visitors can browse professionals but do not receive account-based exact distance sorting or labels
 - [x] Add a Get Involved section explaining how merchandise purchases support Ability Village and link to the shop
 - [x] Add regression coverage and verify desktop and phone layouts before publishing
+
+## Current request: Compact Directory Location Selector and Card Distances
+- [x] Replace the long region and state/province bars with one compact inline location selector near the directory search area
+- [x] Include Country/Region, State/Province, optional City/ZIP search, and signed-in “Use account ZIP” distance controls in the compact selector
+- [x] Show distance labels on both professional and organization cards when a signed-in visitor has a saved ZIP or postal code
+- [x] Show signed-out visitors a clear prompt to sign in or create an account to see distance from their location
+- [x] Add regression coverage and verify desktop and phone directory layouts before publishing

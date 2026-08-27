@@ -116,22 +116,31 @@ const REGION_FLAT_STATES: Partial<Record<Region, string[]>> = {
   uk: UK_REGIONS,
 };
 
-// ── CascadingNav ─────────────────────────────────────────────────────────────
-// Three-level sticky nav: Region tabs → Country pills → State/Province pills
-interface CascadingNavProps {
+// ── CompactLocationSelector ─────────────────────────────────────────────────
+// One non-intrusive location panel: region, country/state, city or ZIP search, and saved account ZIP distance.
+interface CompactLocationSelectorProps {
   activeRegion: RegionKey;
   geoCountry: string;
   geoState: string;
+  cityFilter: string;
+  searchInput: string;
+  isAuthenticated: boolean;
+  hasAccountLocation: boolean;
+  distanceActive: boolean;
   filteredCount: number;
   onRegionChange: (r: RegionKey) => void;
   onCountryChange: (c: string) => void;
   onStateChange: (s: string) => void;
+  onCityChange: (value: string) => void;
+  onSearchInput: (value: string) => void;
+  onUseAccountZip: () => void;
 }
 
-function CascadingNav({
-  activeRegion, geoCountry, geoState, filteredCount,
-  onRegionChange, onCountryChange, onStateChange,
-}: CascadingNavProps) {
+function CompactLocationSelector({
+  activeRegion, geoCountry, geoState, cityFilter, searchInput,
+  isAuthenticated, hasAccountLocation, distanceActive, filteredCount,
+  onRegionChange, onCountryChange, onStateChange, onCityChange, onSearchInput, onUseAccountZip,
+}: CompactLocationSelectorProps) {
   // Derive available countries / states for the active region
   const countries: CountryData[] | null = activeRegion !== "all"
     ? (REGION_COUNTRIES[activeRegion as Region] ?? null)
@@ -147,128 +156,98 @@ function CascadingNav({
   const stateList: string[] | null = flatStates ?? countryStates;
 
   const REGION_TABS: RegionKey[] = ["all","usa","canada","uk","europe","africa","south-america","central-america","caribbean","middle-east","asia-pacific"];
+  const selectedRegionLabel = activeRegion === "all" ? "All regions" : REGION_LABELS[activeRegion]?.label ?? activeRegion;
 
   return (
-    <div className="bg-white border-b border-gray-100 sticky top-0 z-30 shadow-sm">
-      {/* Level 1 — Region tabs */}
-      <div className="max-w-7xl mx-auto px-4">
-        <div className="flex items-center gap-0.5 overflow-x-auto scrollbar-none">
-          {REGION_TABS.map(r => (
-            <button
-              key={r}
-              onClick={() => onRegionChange(r)}
-              className={`flex-shrink-0 flex items-center gap-1.5 px-3.5 py-3.5 text-sm font-semibold border-b-2 transition-colors ${
-                activeRegion === r
-                  ? "border-teal-600 text-teal-700"
-                  : "border-transparent text-gray-500 hover:text-gray-800"
-              }`}
-            >
-              {r === "all" ? (
-                <><Globe className="h-4 w-4" /><span className="hidden sm:inline">All</span></>
-              ) : (
-                <>{REGION_LABELS[r].flag}<span className="hidden md:inline ml-1">{REGION_LABELS[r].label}</span></>
-              )}
-              <span className="text-xs text-gray-400 font-normal hidden lg:inline">
-                ({r === "all" ? listings.length : listings.filter(l => l.region === r).length})
-              </span>
-            </button>
-          ))}
-          <div className="ml-auto pl-3 text-sm text-gray-500 flex-shrink-0 py-3.5 whitespace-nowrap">
-            <strong className="text-gray-900">{filteredCount.toLocaleString()}</strong> results
+    <section className="mb-6 rounded-2xl border border-teal-100 bg-white p-4 shadow-sm" aria-labelledby="directory-location-heading">
+      <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <div className="flex items-center gap-2">
+            <MapPin className="h-5 w-5 text-teal-700" />
+            <h2 id="directory-location-heading" className="text-base font-bold text-gray-900">Choose your location</h2>
           </div>
+          <p className="mt-1 text-xs leading-relaxed text-gray-500">
+            Narrow results by country, state or province, and city or ZIP. Sign in with a saved ZIP or postal code to see distance on every professional and organization card.
+          </p>
+        </div>
+        <div className="rounded-full bg-teal-50 px-3 py-1 text-xs font-bold text-teal-700">
+          {filteredCount.toLocaleString()} results
         </div>
       </div>
 
-      {/* Level 2 — Country pills (shown when region has countries, or flat states) */}
-      {activeRegion !== "all" && (countries || flatStates) && (
-        <div
-          className="border-t border-gray-50"
-          style={{ backgroundColor: "oklch(0.97 0.01 192)" }}
-        >
-          <div className="max-w-7xl mx-auto px-4 py-2 flex items-center gap-1.5 overflow-x-auto scrollbar-none">
-            <span className="text-xs font-semibold text-teal-700 uppercase tracking-wider flex-shrink-0 mr-1">
-              {countries ? "Country" : "State / Province"}
-            </span>
-            {/* "All" pill */}
-            <button
-              onClick={() => { onCountryChange(""); onStateChange(""); }}
-              className={`flex-shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full border transition-all ${
-                !geoCountry && !geoState
-                  ? "bg-teal-600 text-white border-teal-600"
-                  : "border-gray-200 text-gray-600 hover:border-teal-400 bg-white"
-              }`}
-            >
-              All
-            </button>
-            {/* Country pills */}
-            {countries && countries.map(c => (
-              <button
-                key={c.code}
-                onClick={() => onCountryChange(geoCountry === c.name ? "" : c.name)}
-                className={`flex-shrink-0 flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full border transition-all ${
-                  geoCountry === c.name
-                    ? "bg-teal-600 text-white border-teal-600"
-                    : "border-gray-200 text-gray-600 hover:border-teal-400 bg-white"
-                }`}
-              >
-                <span>{c.flag}</span><span>{c.name}</span>
-              </button>
+      <div className="grid gap-3 lg:grid-cols-[1.05fr_1.05fr_1.05fr_1.1fr_auto] lg:items-end">
+        <label className="block">
+          <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">Country / Region</span>
+          <select
+            value={activeRegion}
+            onChange={(event) => onRegionChange(event.target.value as RegionKey)}
+            className="mt-2 w-full rounded-xl border border-gray-200 bg-white px-3 py-3 text-sm font-semibold text-gray-800 focus:outline-none focus:ring-2 focus:ring-teal-500"
+          >
+            {REGION_TABS.map(r => (
+              <option key={r} value={r}>
+                {r === "all" ? "All regions" : `${REGION_LABELS[r]?.label ?? r}`}
+              </option>
             ))}
-            {/* Flat state pills (USA / Canada / UK) */}
-            {flatStates && flatStates.map(s => (
-              <button
-                key={s}
-                onClick={() => onStateChange(geoState === s ? "" : s)}
-                className={`flex-shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full border transition-all ${
-                  geoState === s
-                    ? "bg-teal-600 text-white border-teal-600"
-                    : "border-gray-200 text-gray-600 hover:border-teal-400 bg-white"
-                }`}
-              >
-                {s}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
+          </select>
+        </label>
 
-      {/* Level 3 — State / Province pills (shown when a country is selected in a multi-country region) */}
-      {stateList && !flatStates && geoCountry && (
-        <div
-          className="border-t border-teal-50"
-          style={{ backgroundColor: "oklch(0.95 0.02 192)" }}
-        >
-          <div className="max-w-7xl mx-auto px-4 py-2 flex items-center gap-1.5 overflow-x-auto scrollbar-none">
-            <span className="text-xs font-semibold text-teal-700 uppercase tracking-wider flex-shrink-0 mr-1">
-              State / Region
-            </span>
-            <button
-              onClick={() => onStateChange("")}
-              className={`flex-shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full border transition-all ${
-                !geoState
-                  ? "bg-teal-700 text-white border-teal-700"
-                  : "border-gray-200 text-gray-600 hover:border-teal-400 bg-white"
-              }`}
+        {countries ? (
+          <label className="block">
+            <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">Country</span>
+            <select
+              value={geoCountry}
+              onChange={(event) => { onCountryChange(event.target.value); onStateChange(""); }}
+              className="mt-2 w-full rounded-xl border border-gray-200 bg-white px-3 py-3 text-sm font-semibold text-gray-800 focus:outline-none focus:ring-2 focus:ring-teal-500"
             >
-              All
-            </button>
-            {stateList.map(s => (
-              <button
-                key={s}
-                onClick={() => onStateChange(geoState === s ? "" : s)}
-                className={`flex-shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full border transition-all ${
-                  geoState === s
-                    ? "bg-teal-700 text-white border-teal-700"
-                    : "border-gray-200 text-gray-600 hover:border-teal-400 bg-white"
-                }`}
-              >
-                {s}
-              </button>
+              <option value="">All countries in {selectedRegionLabel}</option>
+              {countries.map(country => (
+                <option key={country.code} value={country.name}>{country.name}</option>
+              ))}
+            </select>
+          </label>
+        ) : (
+          <div className="hidden lg:block" aria-hidden="true" />
+        )}
+
+        <label className="block">
+          <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">State / Province</span>
+          <select
+            value={geoState}
+            onChange={(event) => onStateChange(event.target.value)}
+            disabled={!stateList}
+            className="mt-2 w-full rounded-xl border border-gray-200 bg-white px-3 py-3 text-sm font-semibold text-gray-800 focus:outline-none focus:ring-2 focus:ring-teal-500 disabled:bg-gray-50 disabled:text-gray-400"
+          >
+            <option value="">{stateList ? "All states / provinces" : countries ? "Choose a country first" : "Not required"}</option>
+            {stateList?.map(state => (
+              <option key={state} value={state}>{state}</option>
             ))}
-          </div>
-        </div>
-      )}
-    </div>
+          </select>
+        </label>
+
+        <label className="block">
+          <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">City or ZIP</span>
+          <input
+            value={cityFilter || searchInput}
+            onChange={(event) => {
+              onCityChange("");
+              onSearchInput(event.target.value);
+            }}
+            placeholder="e.g., Utica or 10001"
+            className="mt-2 w-full rounded-xl border border-gray-200 bg-white px-3 py-3 text-sm font-semibold text-gray-800 focus:outline-none focus:ring-2 focus:ring-teal-500 lg:min-w-[180px]"
+          />
+        </label>
+
+        <button
+          type="button"
+          onClick={onUseAccountZip}
+          className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-bold transition-colors ${distanceActive ? "border-teal-700 bg-teal-700 text-white" : "border-teal-200 bg-teal-50 text-teal-800 hover:bg-teal-100"}`}
+          title={isAuthenticated ? "Use your saved account ZIP or postal code for distance labels" : "Sign in to see distance from your saved ZIP or postal code"}
+        >
+          <Navigation className="h-4 w-4" />
+          {distanceActive ? "Distance on" : isAuthenticated ? hasAccountLocation ? "Use account ZIP" : "Add ZIP for distance" : "Sign in for distance"}
+        </button>
+      </div>
+    </section>
   );
 }
 
@@ -288,6 +267,9 @@ function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): nu
 const DirectoryMap = lazy(() => import("@/components/DirectoryMap"));
 
 type RegionKey = "all" | "usa" | "canada" | "uk" | "europe" | "africa" | "south-america" | "middle-east" | "asia-pacific" | "central-america" | "caribbean";
+
+const STATIC_DIRECTORY_PAGE_SIZE = 18;
+const DB_DIRECTORY_PAGE_SIZE = 20;
 
 type SavedLocationSelection = {
   region: RegionKey;
@@ -321,6 +303,20 @@ function formatDistance(km: number, region: string): string {
   return `${Math.round(km)} km away`;
 }
 
+function listingLocationKey(listing: Pick<Listing, "city" | "state" | "country">): string {
+  return [listing.city, listing.state, listing.country].filter(Boolean).join(", ");
+}
+
+function getCachedListingCoordinate(
+  listing: Pick<Listing, "city" | "state" | "country">,
+  cache: Record<string, { lat: number; lng: number } | null> | undefined,
+): { lat: number; lng: number } | null | undefined {
+  if (!cache) return undefined;
+  const preciseKey = listingLocationKey(listing);
+  const legacyKey = [listing.city, listing.country].filter(Boolean).join(", ");
+  return cache[preciseKey] ?? cache[legacyKey];
+}
+
 // Derive credential badges from category + services
 function getCredentialBadges(listing: Listing): { label: string; color: string; title: string }[] {
   const badges: { label: string; color: string; title: string }[] = [];
@@ -336,7 +332,7 @@ function getCredentialBadges(listing: Listing): { label: string; color: string; 
   return badges.slice(0, 3);
 }
 
-function ListingCard({ listing, distanceKm, isVerified }: { listing: Listing; distanceKm?: number; isVerified?: boolean }) {
+function ListingCard({ listing, distanceKm, isVerified, showDistancePrompt }: { listing: Listing; distanceKm?: number; isVerified?: boolean; showDistancePrompt?: boolean }) {
   const { bookmarks, addBookmark, removeBookmark } = useBookmarksContext();
   const bookmarkId = `listing-${listing.id}`;
   const isBookmarked = bookmarks.some(b => b.id === bookmarkId);
@@ -371,6 +367,11 @@ function ListingCard({ listing, distanceKm, isVerified }: { listing: Listing; di
                   <Navigation className="h-3 w-3" />
                   {formatDistance(distanceKm, listing.region)}
                 </span>
+              )}
+              {showDistancePrompt && (
+                <button type="button" onClick={() => startLogin()} className="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full text-indigo-700 bg-indigo-50 border border-indigo-100 hover:bg-indigo-100 transition-colors">
+                  <Navigation className="h-3 w-3" /> Sign in to see distance
+                </button>
               )}
               <span className="text-xs text-gray-400">
                 {REGION_LABELS[listing.region]?.flag ?? "🌍"} {REGION_LABELS[listing.region]?.label}
@@ -587,6 +588,8 @@ export default function DirectoryPage() {
   const savedPostalActivationRef = useRef<string | null>(null);
   // Radius filter in km (null = no limit). Only active when userLocation is set.
   const [radiusKm, setRadiusKm] = useState<number | null>(null);
+  const [visibleCount, setVisibleCount] = useState(STATIC_DIRECTORY_PAGE_SIZE);
+  const [staticDistanceVersion, setStaticDistanceVersion] = useState(0);
   const nearbyLocationLabel = geoState || geoCountry || (activeRegion !== "all" ? REGION_LABELS[activeRegion]?.label : "your selected location");
 
   const handleUserLocation = useCallback((lat: number, lng: number) => {
@@ -595,7 +598,6 @@ export default function DirectoryPage() {
       return;
     }
     setUserLocation({ lat, lng });
-    setActiveListingType("Professional");
     setDbSortBy("distance");
     // Switch to list view so the user sees the sorted results
     setViewMode("list");
@@ -694,7 +696,7 @@ export default function DirectoryPage() {
       const cache = (window as any).__abilityHubGeoCache as Record<string, { lat: number; lng: number } | null> | undefined;
       if (cache) {
         const withDist = base.map(l => {
-          const pos = cache[`${l.city}, ${l.country}`];
+          const pos = getCachedListingCoordinate(l, cache);
           const dist = pos ? haversineKm(userLocation.lat, userLocation.lng, pos.lat, pos.lng) : Infinity;
           return { l, dist };
         });
@@ -706,7 +708,63 @@ export default function DirectoryPage() {
       }
     }
     return base;
-  }, [activeRegion, geoCountry, geoState, cityFilter, serviceFilter, publishedSedationOnly, searchQuery, conditionSearchTerms, activeCategory, activeListingType, userLocation, radiusKm]);
+  }, [activeRegion, geoCountry, geoState, cityFilter, serviceFilter, publishedSedationOnly, searchQuery, conditionSearchTerms, activeCategory, activeListingType, userLocation, radiusKm, staticDistanceVersion]);
+
+  useEffect(() => {
+    if (!isAuthenticated || !userLocation || viewMode !== "list") return;
+    const visibleStaticListings = filtered.slice(0, visibleCount).filter(l => l.city || l.state || l.country);
+    if (visibleStaticListings.length === 0) return;
+
+    let cancelled = false;
+    const resolveVisibleStaticDistances = async () => {
+      try {
+        await loadMapScript();
+        if (cancelled || !window.google?.maps) return;
+
+        const geocoder = new window.google.maps.Geocoder();
+        const cache = ((window as any).__abilityHubGeoCache ??= {}) as Record<string, { lat: number; lng: number } | null>;
+        let changed = false;
+
+        for (const listing of visibleStaticListings) {
+          const locationText = listingLocationKey(listing);
+          if (!locationText) continue;
+          if (cache[locationText] !== undefined) continue;
+
+          let coordinate: { lat: number; lng: number } | null | undefined;
+          try {
+            const stored = sessionStorage.getItem(`ability-village-directory-geocode:${locationText}`);
+            coordinate = stored ? JSON.parse(stored) : undefined;
+          } catch {
+            coordinate = undefined;
+          }
+
+          if (coordinate === undefined) {
+            coordinate = await new Promise<{ lat: number; lng: number } | null>(resolve => {
+              geocoder.geocode({ address: locationText }, (results, status) => {
+                const location = status === "OK" && results?.[0]?.geometry?.location
+                  ? { lat: results[0].geometry.location.lat(), lng: results[0].geometry.location.lng() }
+                  : null;
+                resolve(location);
+              });
+            });
+            try { sessionStorage.setItem(`ability-village-directory-geocode:${locationText}`, JSON.stringify(coordinate)); } catch {}
+          }
+
+          cache[locationText] = coordinate ?? null;
+          changed = true;
+          await new Promise(resolve => setTimeout(resolve, 90));
+          if (cancelled) return;
+        }
+
+        if (!cancelled && changed) setStaticDistanceVersion(version => version + 1);
+      } catch {
+        if (!cancelled) setLocationFeedback("Distance could not be calculated for every visible card right now. You can still search by city, state, or ZIP code.");
+      }
+    };
+
+    void resolveVisibleStaticDistances();
+    return () => { cancelled = true; };
+  }, [filtered, isAuthenticated, userLocation, viewMode, visibleCount]);
 
   // Pre-compute a distanceKm map for all filtered listings when userLocation is set
   const distanceMap = useMemo<Record<string, number>>(() => {
@@ -715,25 +773,22 @@ export default function DirectoryPage() {
     if (!cache) return {};
     const map: Record<string, number> = {};
     for (const l of filtered) {
-      const pos = cache[`${l.city}, ${l.country}`];
+      const pos = getCachedListingCoordinate(l, cache);
       map[l.id] = pos ? haversineKm(userLocation.lat, userLocation.lng, pos.lat, pos.lng) : Infinity;
     }
     return map;
-  }, [filtered, userLocation]);
+  }, [filtered, userLocation, staticDistanceVersion]);
 
   // Fetch claim-verified listing IDs from the DB (approved claims)
   const { data: claimVerifiedIds } = trpc.profile.getVerifiedListingIds.useQuery();
   const claimVerifiedSet = useMemo(() => new Set(claimVerifiedIds ?? []), [claimVerifiedIds]);
-
-  const PAGE_SIZE = 18;
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   // Reset pagination when filters change
   const prevFilterKey = useMemo(() => `${activeRegion}-${geoCountry}-${geoState}-${cityFilter}-${serviceFilter}-${activeCategory}-${activeListingType}-${conditionFilter}-${searchQuery}`, [activeRegion, geoCountry, geoState, cityFilter, serviceFilter, activeCategory, activeListingType, conditionFilter, searchQuery]);
   const [lastFilterKey, setLastFilterKey] = useState(prevFilterKey);
   if (prevFilterKey !== lastFilterKey) {
     setLastFilterKey(prevFilterKey);
-    setVisibleCount(PAGE_SIZE);
+    setVisibleCount(STATIC_DIRECTORY_PAGE_SIZE);
   }
 
   // ── DB-backed search (39,000+ records from the directory) ──
@@ -779,7 +834,7 @@ export default function DirectoryPage() {
   const [dbDistanceMap, setDbDistanceMap] = useState<Record<string, number>>({});
 
   useEffect(() => {
-    if (!isAuthenticated || !userLocation || activeListingType !== "Professional") {
+    if (!isAuthenticated || !userLocation) {
       setDbDistanceMap({});
       return;
     }
@@ -791,9 +846,9 @@ export default function DirectoryPage() {
     }
 
     let cancelled = false;
-    const resolveVisibleProfessionalDistances = async () => {
+    const resolveVisibleDirectoryDistances = async () => {
       try {
-        setLocationFeedback("Calculating distance for visible professional results…");
+        setLocationFeedback("Calculating distance for visible professional and organization results…");
         await loadMapScript();
         if (cancelled || !window.google?.maps) return;
 
@@ -831,25 +886,25 @@ export default function DirectoryPage() {
         }
         if (!cancelled) {
           setDbDistanceMap(nextDistances);
-          setLocationFeedback("Approximate distance is shown for visible professional results. Your coordinates are not saved.");
+          setLocationFeedback("Approximate distance is shown on visible professional and organization cards. Your coordinates are not saved.");
         }
       } catch {
         if (!cancelled) setLocationFeedback("Distance could not be calculated right now. You can still search by city, state, or ZIP code.");
       }
     };
 
-    void resolveVisibleProfessionalDistances();
+    void resolveVisibleDirectoryDistances();
     return () => { cancelled = true; };
-  }, [activeListingType, dbResults, isAuthenticated, userLocation]);
+  }, [dbResults, isAuthenticated, userLocation]);
 
   const orderedDbResults = useMemo(() => {
-    if (!isAuthenticated || !userLocation || activeListingType !== "Professional") return dbResults;
+    if (!isAuthenticated || !userLocation) return dbResults;
     return [...dbResults].sort((left: any, right: any) => {
       const leftDistance = dbDistanceMap[String(left.id)] ?? Infinity;
       const rightDistance = dbDistanceMap[String(right.id)] ?? Infinity;
       return leftDistance - rightDistance;
     });
-  }, [activeListingType, dbDistanceMap, dbResults, isAuthenticated, userLocation]);
+  }, [dbDistanceMap, dbResults, isAuthenticated, userLocation]);
 
   const featured = filtered.filter(l => l.featured);
   const rest = filtered.filter(l => !l.featured);
@@ -1012,17 +1067,6 @@ export default function DirectoryPage() {
       breadcrumb={directoryBreadcrumb.map(({ name, href }) => ({ label: name, href }))}
       breadcrumbAccessory={<RecentlyViewed variant="light" excludeHref={directoryCanonicalHref} className="mb-4" onOpenProfile={openRecentProfile} />}
     >
-      {/* ── Cascading 3-level sticky nav ── */}
-      <CascadingNav
-        activeRegion={activeRegion}
-        geoCountry={geoCountry}
-        geoState={geoState}
-        filteredCount={conditionFilter || searchQuery ? dbTotal : filtered.length}
-        onRegionChange={(r) => { setActiveRegion(r); setGeoCountry(""); setGeoState(""); }}
-        onCountryChange={(c) => { setGeoCountry(c); setGeoState(""); }}
-        onStateChange={setGeoState}
-      />
-
       <div className="max-w-7xl mx-auto px-4 py-8">
         {nearbyRequested && conditionFilter && (
           <section className="mb-6 rounded-2xl border border-teal-200 bg-teal-50 p-5" aria-label="Nearby provider search">
@@ -1039,6 +1083,25 @@ export default function DirectoryPage() {
             </div>
           </section>
         )}
+
+        <CompactLocationSelector
+          activeRegion={activeRegion}
+          geoCountry={geoCountry}
+          geoState={geoState}
+          cityFilter={cityFilter}
+          searchInput={searchInput}
+          isAuthenticated={isAuthenticated}
+          hasAccountLocation={Boolean(accountLocationQuery.data)}
+          distanceActive={Boolean(userLocation && isAuthenticated)}
+          filteredCount={conditionFilter || searchQuery ? dbTotal : filtered.length}
+          onRegionChange={(r) => { setActiveRegion(r); setGeoCountry(""); setGeoState(""); }}
+          onCountryChange={(c) => { setGeoCountry(c); setGeoState(""); }}
+          onStateChange={setGeoState}
+          onCityChange={setCityFilter}
+          onSearchInput={handleSearchInput}
+          onUseAccountZip={activateSavedPostalDistance}
+        />
+
         {/* ── Prominent Search Bar ── */}
         <div className="mb-6 bg-white rounded-2xl border border-gray-200 shadow-md p-4">
           <div className="flex items-center gap-2 mb-3">
@@ -1046,7 +1109,7 @@ export default function DirectoryPage() {
             <h2 className="text-base font-bold text-gray-900">Search Professionals & Organizations</h2>
             <span className="ml-auto text-xs text-gray-400">{listings.length.toLocaleString()} listings across 100+ countries</span>
           </div>
-          <div className="flex gap-3">
+            <div className="flex gap-3">
             <div className="flex-1 relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
               <input
@@ -1069,16 +1132,6 @@ export default function DirectoryPage() {
                 )}
               </div>
             </div>
-            <button
-              type="button"
-              onClick={activateSavedPostalDistance}
-              className={`flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-bold transition-colors flex-shrink-0 ${userLocation && isAuthenticated ? "border-teal-600 bg-teal-600 text-white" : "border-teal-200 bg-teal-50 text-teal-800 hover:bg-teal-100"}`}
-              title={isAuthenticated ? "Show professional distance from your saved ZIP or postal code" : "Create an account with a ZIP or postal code to see professional distances"}
-            >
-              <Navigation className="h-4 w-4" />
-              <span className="hidden lg:inline">{userLocation && isAuthenticated ? "Distance on" : isAuthenticated ? accountLocationQuery.data ? "Use account ZIP" : "Add ZIP for distance" : "Sign in for distance"}</span>
-              <span className="lg:hidden">Near me</span>
-            </button>
             {/* Map / List toggle */}
             <div className="flex rounded-xl border border-gray-200 overflow-hidden bg-white shadow-sm flex-shrink-0">
               <button
@@ -1121,7 +1174,7 @@ export default function DirectoryPage() {
             </button>
           </div>
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <p className="text-gray-500">Search any city, state, or ZIP code above. Create or complete an account with a ZIP or postal code to see professional distance labels.</p>
+            <p className="text-gray-500">Search any city, state, or ZIP code above. Create or complete an account with a ZIP or postal code to see distance labels on professionals and organizations.</p>
             {locationFeedback && <p className="font-medium text-teal-800" role="status">{locationFeedback}</p>}
           </div>
           {/* Submit org link */}
@@ -1327,7 +1380,7 @@ export default function DirectoryPage() {
         {viewMode === "list" && userLocation && (
           <div className="mb-5 flex items-center gap-2 px-4 py-3 rounded-xl bg-teal-50 border border-teal-200 text-sm text-teal-800">
             <Navigation className="h-4 w-4 flex-shrink-0" style={{ color: "oklch(0.48 0.12 192)" }} />
-            <span><strong>Visible professionals sorted by distance</strong> from your saved account ZIP or postal code</span>
+            <span><strong>Visible directory cards sorted by distance</strong> from your saved account ZIP or postal code</span>
             <button
               onClick={() => { setUserLocation(null); setDbSortBy("relevance"); setLocationFeedback(null); }}
               className="ml-auto text-xs text-teal-600 hover:text-teal-800 underline"
@@ -1347,7 +1400,7 @@ export default function DirectoryPage() {
               </span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {visibleFeatured.map(l => <ListingCard key={l.id} listing={l} distanceKm={distanceMap[l.id]} isVerified={claimVerifiedSet.has(l.id)} />)}
+              {visibleFeatured.map(l => <ListingCard key={l.id} listing={l} distanceKm={distanceMap[l.id]} isVerified={claimVerifiedSet.has(l.id)} showDistancePrompt={!isAuthenticated} />)}
             </div>
           </div>
         )}
@@ -1359,7 +1412,7 @@ export default function DirectoryPage() {
               {conditionFilter ? "Additional Matches" : featured.length > 0 ? "More Organizations" : "All Organizations"}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {visibleRest.map(l => <ListingCard key={l.id} listing={l} distanceKm={distanceMap[l.id]} isVerified={claimVerifiedSet.has(l.id)} />)}
+              {visibleRest.map(l => <ListingCard key={l.id} listing={l} distanceKm={distanceMap[l.id]} isVerified={claimVerifiedSet.has(l.id)} showDistancePrompt={!isAuthenticated} />)}
             </div>
           </div>
         )}
@@ -1371,7 +1424,7 @@ export default function DirectoryPage() {
               Showing <strong>{totalVisible.toLocaleString()}</strong> of <strong>{filtered.length.toLocaleString()}</strong> listings
             </p>
             <button
-              onClick={() => setVisibleCount(c => c + PAGE_SIZE)}
+              onClick={() => setVisibleCount(c => c + STATIC_DIRECTORY_PAGE_SIZE)}
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm text-white transition-all hover:-translate-y-0.5 shadow-sm"
               style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
             >
@@ -1379,7 +1432,7 @@ export default function DirectoryPage() {
             </button>
           </div>
         )}
-        {viewMode === "list" && !hasMore && filtered.length > PAGE_SIZE && (
+        {viewMode === "list" && !hasMore && filtered.length > STATIC_DIRECTORY_PAGE_SIZE && (
           <div className="mt-6 text-center text-sm text-gray-400">
             All {filtered.length.toLocaleString()} listings shown
           </div>
@@ -1409,7 +1462,7 @@ export default function DirectoryPage() {
                   <option value="name_asc">A → Z</option>
                   <option value="name_desc">Z → A</option>
                   <option value="newest">Recently Added</option>
-                  {isAuthenticated && userLocation && <option value="distance">Distance (nearest first)</option>}
+                  {isAuthenticated && userLocation && <option value="distance">Distance from my ZIP</option>}
                 </select>
               </div>
             </div>
@@ -1473,6 +1526,11 @@ export default function DirectoryPage() {
                             <span className="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full text-indigo-700 bg-indigo-50 border border-indigo-100">
                               <Navigation className="h-3 w-3" /> {formatDistance(dbDistanceMap[String(r.id)], r.region ?? activeRegion)}
                             </span>
+                          )}
+                          {!isAuthenticated && (
+                            <button type="button" onClick={(event) => { event.stopPropagation(); startLogin(); }} className="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full text-indigo-700 bg-indigo-50 border border-indigo-100 hover:bg-indigo-100 transition-colors">
+                              <Navigation className="h-3 w-3" /> Sign in to see distance
+                            </button>
                           )}
                           {r.verified && (
                             <span className="flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-full">
