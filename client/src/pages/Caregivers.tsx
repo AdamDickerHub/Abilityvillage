@@ -30,6 +30,8 @@ import { GuidedStartCta } from "@/components/StartWithSituation";
 import HubProductCollection from "@/components/HubProductCollection";
 import { AppointmentPreparationCta } from "@/components/AppointmentPreparationCta";
 import HubLocalDiscovery from "@/components/HubLocalDiscovery";
+import CaregiverStartGuide from "@/components/CaregiverStartGuide";
+import CaregiverQuickActions from "@/components/CaregiverQuickActions";
 
 
 const teal = "oklch(0.48 0.12 192)";
@@ -295,7 +297,9 @@ export default function CaregiversPage() {
       heroImage="/manus-storage/section-caregivers_fd2e5261.jpg"
       heroColor="oklch(0.48 0.12 192)"
       badge="Family · Professional · Respite"
-      hubTableOfContents={[
+	      hubTableOfContents={[
+        { label: "Find your starting point", href: "#start-here" },
+        { label: "Make a plan", href: "#caregiver-practical" },
         { label: "Caregiver guides", href: "#caregiver-guides" },
         { label: "Respite care", href: "#respite-care" },
         { label: "Support groups", href: "#caregiver-support" },
@@ -305,9 +309,11 @@ export default function CaregiversPage() {
       ]}
       breadcrumb={[{ label: "Caregivers", href: "/caregivers" }]}
     >
-      <div className="py-16">
-	        <div className="container space-y-20">
-	          <GuidedStartCta audience="caregivers" message="Choose a calm starting point when needs are changing, support is hard to coordinate, or you need to plan the next step without sorting through every resource." />
+	      <div className="py-16">
+		        <div className="container space-y-20">
+		          <CaregiverStartGuide />
+		          <CaregiverQuickActions />
+		          <GuidedStartCta audience="caregivers" message="Choose a calm starting point when needs are changing, support is hard to coordinate, or you need to plan the next step without sorting through every resource." />
 	          <section className="rounded-2xl border border-teal-100 bg-teal-50 p-6 md:p-8">
 	            <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
 	              <div>

@@ -2303,5 +2303,18 @@
 - [x] Add an accessible inline audio player only to episode cards with publisher-provided direct audio URLs, retaining an original-source listening link
 - [x] Add a source-linked Featured Episodes section to the main homepage with clear show, title, topic, and listening/detail actions
 - [x] Add focused tests and verify the audio controls, episode cards, and homepage section at desktop and phone widths before publishing
+
+## Current request: Newsletter Success Redirect 404
+- [x] Trace the newsletter submission success route and determine why a valid subscription reaches a 404 page
+- [x] Confirm the reported subscriber record is stored once and preserve its selected region without exposing the email publicly
+- [x] Replace the broken redirect with an accessible in-place success state or registered confirmation route
+- [x] Add focused regression coverage and verify newsletter submission feedback on desktop and phone widths before publishing
+
+## Current request: Guided Caregiver Hub
+- [x] Map the supplied caregiver situations, concern categories, and next-step destinations to existing Ability Village hubs, tools, and directory pages
+- [x] Add a privacy-first “What brings you here today?” caregiver pathway with plain-language situation choices and an “I’m not sure” option
+- [x] Add a short “What are you noticing?” follow-up, clear safety framing, and tailored 2–3 next steps without diagnosing or determining eligibility
+- [x] Add plain-language explainers, practical record and appointment checklists, and links to existing caregiver planning, respite, directory, funding, education, housing, advocacy, technology, and future-planning tools
+- [x] Add focused tests and verify the guided Caregiver Hub experience on desktop and phone widths before publishing
 - [x] Verify and complete shared podcast cross-listing so related shows and episodes appear in their relevant hubs as well as the standalone Podcast Library
 - [x] Add focused regression coverage and verify desktop and phone layouts before publishing
