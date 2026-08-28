@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowDown, ArrowUp, Save, Settings2 } from "lucide-react";
+import { ArrowDown, ArrowUp, ChevronDown, Save, Settings2 } from "lucide-react";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
 
@@ -50,6 +50,13 @@ export default function HubHeroTableOfContents({ items, hubKey }: { items: HubHe
   const editorItems = useMemo(() => ordered(resolvedItems, draftOrder ?? orderQuery.data?.hrefs ?? []), [resolvedItems, draftOrder, orderQuery.data?.hrefs]);
   const starterRecommendations = useMemo(() => publicItems.slice(0, 2).map((item) => item.href), [publicItems]);
   const publicRecommendations = orderQuery.data?.hasSavedRecommendations ? orderQuery.data.recommendedHrefs : starterRecommendations;
+  const primaryItems = useMemo(() => {
+    const recommended = publicRecommendations.map((href) => publicItems.find((item) => item.href === href)).filter((item): item is HubHeroContentsItem => Boolean(item));
+    const isSecondary = (item: HubHeroContentsItem) => /^(books|products|podcasts|related resources|people also ask)/i.test(item.label.trim());
+    const candidates = publicItems.filter((item) => !recommended.some((primary) => primary.href === item.href) && !isSecondary(item));
+    return [...recommended.filter((item) => !isSecondary(item)), ...candidates].slice(0, 3);
+  }, [publicItems, publicRecommendations]);
+  const remainingItems = useMemo(() => publicItems.filter((item) => !primaryItems.some((primary) => primary.href === item.href)), [publicItems, primaryItems]);
   const beginEditing = () => {
     setDraftOrder(publicItems.map((item) => item.href));
     setDraftRecommendations(publicRecommendations);
@@ -77,9 +84,12 @@ export default function HubHeroTableOfContents({ items, hubKey }: { items: HubHe
   };
   if (!publicItems.length) return null;
   return <div className="mt-6">
-    <nav aria-label="Jump to a section of this hub" className="border-y border-white/25 py-4">
-    <div className="flex flex-wrap items-baseline justify-between gap-2"><p className="text-xs font-bold uppercase tracking-[0.15em] text-white/75">Explore this hub</p><p className="text-xs text-white/65">Choose a section to jump ahead</p></div>
-    <div className="mt-3 grid border-t border-white/15 sm:grid-cols-2 lg:grid-cols-4">{publicItems.map((item, index) => <a key={item.href} href={item.href} className="group flex min-h-[54px] items-center gap-3 border-b border-r border-white/15 px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white"><span className="text-xs font-bold text-white/55">{String(index + 1).padStart(2, "0")}</span><span className="flex-1">{item.label}</span>{publicRecommendations.includes(item.href) && <span className="text-[10px] font-extrabold uppercase tracking-wide text-amber-200">Top pick</span>}</a>)}</div>
+    <nav aria-label="Choose a starting path in this hub" className="border-y border-white/25 py-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-2"><p className="text-xs font-bold uppercase tracking-[0.15em] text-white/75">Start here</p><p className="text-xs text-white/65">Choose the path closest to your next step</p></div>
+      <div className="mt-3 grid divide-y divide-white/15 border-t border-white/15 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        {primaryItems.map((item, index) => <a key={item.href} href={item.href} className="group flex min-h-[64px] items-center gap-3 px-3 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white"><span className="text-xs font-bold text-white/55">{String(index + 1).padStart(2, "0")}</span><span className="flex-1 leading-snug">{item.label}</span><span className="text-xs font-semibold text-amber-200 group-hover:text-amber-100">Start →</span></a>)}
+      </div>
+      {remainingItems.length > 0 && <details className="group mt-3 border-t border-white/15 pt-3"><summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-white/90 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white"><span>See all {publicItems.length} hub topics</span><ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" /></summary><div className="mt-3 grid gap-x-6 border-t border-white/15 pt-3 sm:grid-cols-2">{remainingItems.map((item) => <a key={item.href} href={item.href} className="border-b border-white/10 py-2 text-sm text-white/80 hover:text-white focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white">{item.label}</a>)}</div></details>}
     </nav>
     {canEdit && hubKey && <div className="mt-3 rounded-xl border border-white/20 bg-slate-950/30 p-3 text-white">
       <div className="flex flex-wrap items-center justify-between gap-2"><p className="text-xs font-semibold text-white/85"><Settings2 className="mr-1 inline h-3.5 w-3.5" /> Editor controls: order &amp; recommendations</p>{!editing && <button type="button" onClick={beginEditing} className="rounded-lg bg-white/15 px-3 py-1.5 text-xs font-bold hover:bg-white/25">Edit pathways</button>}</div>

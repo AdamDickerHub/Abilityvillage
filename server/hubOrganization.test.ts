@@ -8,7 +8,8 @@ describe("structured hub organization", () => {
     const toc = source("../client/src/components/HubHeroTableOfContents.tsx");
     const secondary = source("../client/src/components/HubSecondaryNavigation.tsx");
     expect(toc).toContain('String(index + 1).padStart(2, "0")');
-    expect(toc).toContain("Choose a section to jump ahead");
+    expect(toc).toContain("Choose the path closest to your next step");
+    expect(toc).toContain("See all {publicItems.length} hub topics");
     expect(secondary).toContain("divide-x divide-slate-200");
     expect(secondary).not.toContain("rounded-full border border-slate-200");
   });

@@ -2352,5 +2352,17 @@
 - [x] Simplify the local resource discovery experience into a location-first panel with progressive optional filters and clear search actions
 - [x] Group deep-dive guide links into accessible expandable accordion sections that preserve every guide and direct destination
 - [x] Add focused tests and verify local discovery plus expanded/collapsed guide sections on desktop and phone widths before publishing
+
+## Current request: One Clear Path Across Every Hub
+- [x] Audit Foster Care and shared hub components for remaining bubble-heavy menus, competing calls to action, and dense choice controls
+- [x] Define a single reusable clear-path pattern with a short “Start here” decision, three priority paths, and one supporting resources route
+- [x] Replace remaining bubble groups on all hub landing pages with the shared clear-path pattern while preserving every original resource link
+- [x] Add focused regressions and verify Foster Care plus representative shared and custom hubs at desktop and phone widths before publishing
+
+## Current request: Foster Care Statistic Verification
+- [x] Treat the current “30–40%” disability or chronic-health-condition statement as unverified until an authoritative source supports its exact wording
+- [x] Verify a current, precisely scoped Foster Care statistic against authoritative data and record its definition, population, year, and source URL
+- [x] Replace or remove every public Foster Care statistic that does not match the verified source and add a visible citation
+- [x] Add focused regression coverage and responsive verification before publishing the corrected claim
 - [x] Verify and complete shared podcast cross-listing so related shows and episodes appear in their relevant hubs as well as the standalone Podcast Library
 - [x] Add focused regression coverage and verify desktop and phone layouts before publishing

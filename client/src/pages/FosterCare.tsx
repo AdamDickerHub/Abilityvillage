@@ -12,7 +12,7 @@ const FOSTER_HUB_COLOR = "oklch(0.55 0.15 30)";
 const FOSTER_HUB_BG = "oklch(0.98 0.02 30)";
 const FOSTER_HUB_SECTIONS = [
   { icon: Heart, title: "Becoming a Foster Parent", href: "/foster-care/parents", desc: "Requirements, licensing, home study, training, and what to expect.", badge: "Start Here" },
-  { icon: Baby, title: "Children with Disabilities", href: "/foster-care/children-disabilities", desc: "IEP rights, trauma-informed care, and therapeutic placements.", badge: "30-40% have disabilities" },
+  { icon: Baby, title: "Children with Disabilities", href: "/foster-care/children-disabilities", desc: "IEP rights, trauma-informed care, and therapeutic placements.", badge: "27% reported SHCN" },
   { icon: DollarSign, title: "Financial Support", href: "/foster-care/financial", desc: "Monthly stipends, Medicaid, adoption assistance, and tax benefits.", badge: "Free + Stipend" },
   { icon: Building2, title: "Agencies & Choosing", href: "/foster-care/agencies", desc: "Public vs. private agencies, questions to ask, and red flags.", badge: "Choose Wisely" },
   { icon: Scale, title: "Legal Rights", href: "/foster-care/legal", desc: "ASFA, ICPC, sibling rights, the court process, and your rights.", badge: "Know Your Rights" },
@@ -57,6 +57,12 @@ const fosterOrgs: OrgItem[] = [
   { name: "CASA (Court Appointed Special Advocates)", region: "🇺🇸 USA — DC", desc: "Volunteer advocates appointed by judges to represent the best interests of abused and neglected children in court.", url: "https://casaforchildren.org", tags: ["Advocacy", "Courts"] },
 ];
 
+const fosterTopicGroups = [
+  { title: "Start and prepare", items: FOSTER_HUB_SECTIONS.slice(0, 4) },
+  { title: "Support a child and protect stability", items: FOSTER_HUB_SECTIONS.slice(4, 6) },
+  { title: "Plan permanency and the next chapter", items: FOSTER_HUB_SECTIONS.slice(6) },
+];
+
 export default function FosterCarePage() {
   return (
     <>
@@ -87,17 +93,16 @@ export default function FosterCarePage() {
 	    >
 	        <div className="py-16">
 	        <div className="container space-y-20">
-	          <GuidedStartCta audience="foster families" message="Begin with the decision in front of you—becoming licensed, supporting a child’s school or care needs, understanding placement rights, or planning a stable transition." href="/foster-care/parents" actionLabel="Explore foster care paths" />
-	          <section className="rounded-2xl border border-rose-100 bg-rose-50 p-6 md:p-8">
-	            <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
-	              <div>
-	                <p className="text-xs font-semibold uppercase tracking-widest text-rose-800">For young people and supporters</p>
-	                <h2 className="mt-2 text-2xl font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>Prepare for life after foster care, one step at a time.</h2>
-	                <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-700">Use a private, printable worksheet to organize goals, records, housing and daily-life questions, education or work plans, health supports, and next steps.</p>
-	              </div>
-	              <Link href="/tools/foster-care-transition-plan" className="inline-flex shrink-0 items-center justify-center rounded-xl bg-rose-700 px-5 py-3 text-sm font-semibold text-white hover:bg-rose-800">Open the Transition Plan <ArrowRight className="ml-2 h-4 w-4" /></Link>
-	            </div>
-	          </section>
+          <section className="border-y border-rose-200 bg-rose-50 py-7 md:py-9">
+            <div className="mx-auto max-w-5xl px-1">
+              <p className="text-xs font-semibold uppercase tracking-widest text-rose-800">Choose one place to begin</p>
+              <h2 className="mt-2 text-3xl font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>What is the decision in front of you?</h2>
+              <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-700">Start with one path. The other guides and resources remain available below when you need them.</p>
+              <div className="mt-5 grid divide-y divide-rose-200 border-y border-rose-200 bg-white sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+                {[{ title: "I am becoming a foster parent", detail: "Licensing, training, home study, and agency questions.", href: "/foster-care/parents" }, { title: "I am supporting a child now", detail: "School, care, placement, and advocacy guidance.", href: "/foster-care/children-disabilities" }, { title: "I am planning the next chapter", detail: "Private, printable transition planning for young people and supporters.", href: "/tools/foster-care-transition-plan" }].map((path, index) => <Link key={path.href} href={path.href} className="group px-5 py-5 hover:bg-rose-50"><p className="text-xs font-bold text-rose-700">0{index + 1}</p><h3 className="mt-2 text-base font-bold text-slate-900 group-hover:text-rose-800">{path.title}</h3><p className="mt-1 text-sm leading-relaxed text-slate-600">{path.detail}</p><span className="mt-3 inline-block text-sm font-bold text-rose-800">Start this path →</span></Link>)}
+              </div>
+            </div>
+          </section>
 	          <HubLocalDiscovery hubName="Foster Care" directoryQuery="foster care disability support" description="Find foster-family support, child services, advocacy, and disability resources near you." />
 	          <HubProductCollection title="Books and practical resources" description="Explore general trauma-informed parenting, foster-family organization, and sensory comfort resources alongside the free placement, rights, school, and support guides in this hub." queries={[{ label: "Trauma-informed parenting books", query: "trauma informed parenting books foster care", note: "General reading to complement individualized support and training." }, { label: "Foster family planners", query: "foster family organization planners", note: "General tools for routines, appointments, and records." }, { label: "Sensory comfort resources", query: "sensory comfort support items children", note: "General comfort items to consider based on each child’s needs and preferences." }]} />
 	            <section>
@@ -107,21 +112,8 @@ export default function FosterCarePage() {
               </div>
               <h2 className="text-3xl font-bold mb-3" style={{ fontFamily: "'Playfair Display', serif", color: navy }}>Explore Every Foster Care Topic</h2>
               <p className="text-gray-600 mb-6 max-w-2xl">Each section is a comprehensive guide with real information, real resources, and real support for foster families.</p>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                {FOSTER_HUB_SECTIONS.map(section => {
-                  const Icon = section.icon;
-                  return (
-                    <Link key={section.href} href={section.href} className="group rounded-2xl border border-gray-100 bg-white p-5 shadow-sm hover:shadow-lg transition-all duration-200 hover:-translate-y-1 flex flex-col">
-                      <div className="flex items-start justify-between gap-3 mb-3">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl" style={{ backgroundColor: FOSTER_HUB_BG }}><Icon className="h-5 w-5" style={{ color: FOSTER_HUB_COLOR }} /></div>
-                        <span className="text-xs font-semibold px-2 py-1 rounded-full" style={{ backgroundColor: FOSTER_HUB_BG, color: FOSTER_HUB_COLOR }}>{section.badge}</span>
-                      </div>
-                      <h3 className="font-bold text-gray-900 mb-1 text-sm">{section.title}</h3>
-                      <p className="text-xs text-gray-600 leading-relaxed flex-1 mb-3">{section.desc}</p>
-                      <div className="flex items-center gap-1 text-xs font-semibold" style={{ color: FOSTER_HUB_COLOR }}>Read Guide <ChevronRight className="h-3.5 w-3.5" /></div>
-                    </Link>
-                  );
-                })}
+              <div className="space-y-3">
+                {fosterTopicGroups.map((group, groupIndex) => <details key={group.title} open={groupIndex === 0} className="group rounded-xl border border-rose-100 bg-white"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left focus:outline-none focus:ring-2 focus:ring-rose-600 focus:ring-inset"><span><span className="font-bold text-slate-900">{group.title}</span><span className="ml-2 text-xs text-slate-500">{group.items.length} topics</span></span><ChevronRight className="h-4 w-4 text-rose-700 transition-transform group-open:rotate-90" /></summary><div className="border-t border-rose-100">{group.items.map((section) => { const Icon = section.icon; return <Link key={section.href} href={section.href} className="group/link flex items-start gap-3 border-b border-rose-50 px-5 py-4 last:border-b-0 hover:bg-rose-50"><div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg" style={{ backgroundColor: FOSTER_HUB_BG }}><Icon className="h-4 w-4" style={{ color: FOSTER_HUB_COLOR }} /></div><div className="min-w-0 flex-1"><h3 className="text-sm font-bold text-slate-900 group-hover/link:text-rose-800">{section.title}</h3><p className="mt-0.5 text-xs leading-relaxed text-slate-600">{section.desc}</p></div><span className="shrink-0 text-xs font-bold text-rose-700">Open →</span></Link>; })}</div></details>)}
               </div>
             </section>
 
@@ -136,17 +128,19 @@ export default function FosterCarePage() {
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
               {[
-                { value: "30–40%", label: "of foster children have a disability or chronic health condition" },
+                { value: "27%", label: "reported to have at least one diagnosed special health care need in 2024", source: "Child Trends analysis of 2024 AFCARS data", sourceHref: "https://www.childtrends.org/publications/children-youth-foster-care-special-health-care-need" },
                 { value: "400,000+", label: "children in US foster care at any given time" },
                 { value: "3x", label: "more likely to have a mental health diagnosis than peers" },
                 { value: "7+", label: "average placements experienced by a child in foster care" },
-              ].map(({ value, label }) => (
+              ].map(({ value, label, source, sourceHref }) => (
                 <div key={value} className="flex flex-col items-center text-center p-6 rounded-xl border border-gray-100 bg-white">
                   <div className="text-3xl font-bold mb-2" style={{ color: rose, fontFamily: "'Playfair Display', serif" }}>{value}</div>
                   <div className="text-sm text-gray-600 leading-relaxed">{label}</div>
+                  {source && sourceHref && <a href={sourceHref} target="_blank" rel="noreferrer" className="mt-2 text-xs font-semibold text-teal-700 underline underline-offset-2">Source: {source}</a>}
                 </div>
               ))}
             </div>
+            <p className="mt-4 max-w-3xl text-xs leading-relaxed text-gray-500">This is a national special-health-care-needs measure for children and youth from birth through age 21 in foster care. It should not be read as a universal disability or chronic-health-condition prevalence estimate. AFCARS field terminology includes terms now considered outdated.</p>
           </section>
 
           {/* GUIDE — PrintShareBar */}
