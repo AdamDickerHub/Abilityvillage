@@ -2225,3 +2225,8 @@
 - [x] Audit the mobile header and hamburger menu to find why sign-in is not visible on phones
 - [x] Make the sign-in/login action clearly visible and reachable in the mobile header or mobile menu
 - [x] Add regression coverage and verify phone-sized layouts before publishing
+
+## Current request: Logged-Out Directory Distance Callout
+- [x] Inspect the directory results layout and existing signed-out distance messaging
+- [x] Add a concise non-blocking “Sign in for distance” callout inside directory results for logged-out visitors
+- [x] Add regression coverage and verify desktop and phone directory layouts before publishing

@@ -1613,6 +1613,33 @@ export default function DirectoryPage() {
           </div>
         )}
 
+        {/* Logged-out distance prompt inside results */}
+        {viewMode === "list" && !isAuthenticated && (filtered.length > 0 || dbTotal > 0) && (
+          <section className="mb-6 rounded-2xl border border-indigo-100 bg-indigo-50/80 px-4 py-3" aria-label="Sign in for distance">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-start gap-3">
+                <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white">
+                  <Navigation className="h-4 w-4" />
+                </div>
+                <div>
+                  <h2 className="text-sm font-bold text-indigo-950">Sign in for distance</h2>
+                  <p className="mt-1 text-sm leading-relaxed text-indigo-900">
+                    Create or complete an account with your ZIP or postal code to see approximate distance on every professional and organization card and sort nearby results first.
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => startLogin()}
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-indigo-200 bg-white px-4 py-2.5 text-sm font-bold text-indigo-800 transition-colors hover:bg-indigo-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+              >
+                <Navigation className="h-4 w-4" />
+                Sign in for distance
+              </button>
+            </div>
+          </section>
+        )}
+
         {/* Featured listings (list mode only) */}
         {viewMode === "list" && visibleFeatured.length > 0 && (
           <div className="mb-10">

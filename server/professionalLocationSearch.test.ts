@@ -31,6 +31,7 @@ describe("signed-in professional location search", () => {
     expect(directory).toContain("getCachedListingCoordinate");
     expect(directory).toContain("Approximate distance is shown on visible professional and organization cards");
     expect(directory).toContain("Sign in to see distance");
+    expect(directory).toContain("Create or complete an account with your ZIP or postal code to see approximate distance on every professional and organization card and sort nearby results first.");
     expect(directory).toContain("every professional and organization card");
     expect(directory).toContain("ability-village-directory-geocode");
     expect(directory).toContain("dbDistanceMap[String(r.id)]");
