@@ -252,6 +252,7 @@ import History911 from "./pages/History911";
 import PodcastLibrary, { PodcastShowDetail } from "./pages/PodcastLibrary";
 import PodcastSubmit from "./pages/PodcastSubmit";
 import AdminPodcasts from "./pages/AdminPodcasts";
+import AdminPodcastEpisodes from "./pages/AdminPodcastEpisodes";
 function ScrollToTop() {
   const [location] = useLocation();
   useEffect(() => {
@@ -344,6 +345,7 @@ function Router() {
       <Route path="/admin/migration-submissions" component={AdminMigrationSubmissions} />
       <Route path="/admin/blog" component={AdminBlogPage} />
       <Route path="/admin/podcasts" component={AdminPodcasts} />
+      <Route path="/admin/podcasts/episodes" component={AdminPodcastEpisodes} />
       <Route path="/admin/cms" component={CMSWorkspacePage} />
       <Route path="/editors" component={CMSWorkspacePage} />
       <Route path="/editors/articles" component={AdminBlogPage} />

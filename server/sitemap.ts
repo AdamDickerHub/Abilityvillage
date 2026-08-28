@@ -47,6 +47,7 @@ const staticPages = [
   { url: "/directory", priority: "0.9", changefreq: "daily" as const },
   { url: "/professionals", priority: "0.8", changefreq: "weekly" as const },
   { url: "/resources", priority: "0.8", changefreq: "weekly" as const },
+  { url: "/podcasts", priority: "0.8", changefreq: "weekly" as const },
   { url: "/support-groups", priority: "0.8", changefreq: "weekly" as const },
   { url: "/events", priority: "0.8", changefreq: "daily" as const },
   { url: "/events/calendar", priority: "0.7", changefreq: "daily" as const },
@@ -110,6 +111,7 @@ const sections = [
   { path: "/sitemap-events.xml", key: "events" },
   { path: "/sitemap-directory-professionals.xml", key: "professionals" },
   { path: "/sitemap-directory-organizations.xml", key: "organizations" },
+  { path: "/sitemap-podcasts.xml", key: "podcasts" },
 ] as const;
 
 function xmlEscape(value: string) {
@@ -166,6 +168,13 @@ async function buildEventsSitemap() {
   return urlset(rows.map(row => ({ loc: `${SITE_URL}/events/${Number(row.id)}`, lastmod: toLastMod(row.last_modified), priority: "0.6", changefreq: "weekly" as const })));
 }
 
+async function buildPodcastsSitemap() {
+  const db = await getDb();
+  if (!db) return urlset([]);
+  const rows = rawRows(await db.execute(sql`SELECT slug, COALESCE(updated_at,published_at,created_at) AS last_modified FROM podcast_shows WHERE status='published' ORDER BY updated_at DESC, id DESC`));
+  return urlset(rows.map(row => ({ loc: `${SITE_URL}/podcasts/${encodeURIComponent(String(row.slug))}`, lastmod: toLastMod(row.last_modified), priority: "0.7", changefreq: "weekly" as const })));
+}
+
 async function buildDirectorySitemap(sourceType: "professional" | "organization") {
   const db = await getDb();
   if (!db) return urlset([]);
@@ -211,6 +220,7 @@ export function registerSitemapRoute(app: Express): void {
   app.get("/sitemap-events.xml", sitemapHandler("events", buildEventsSitemap));
   app.get("/sitemap-directory-professionals.xml", sitemapHandler("professionals", () => buildDirectorySitemap("professional")));
   app.get("/sitemap-directory-organizations.xml", sitemapHandler("organizations", () => buildDirectorySitemap("organization")));
+  app.get("/sitemap-podcasts.xml", sitemapHandler("podcasts", buildPodcastsSitemap));
 
   app.get("/robots.txt", (_req, res) => {
     res.setHeader("Content-Type", "text/plain; charset=utf-8");
