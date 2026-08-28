@@ -2346,5 +2346,11 @@
 - [x] Apply the shared organization refinement across hubs while preserving all existing resources, routes, and accessible anchor links
 - [x] Replace the Caregiver Hub’s dense situation and concern chips with a calmer, progressive step form while preserving every current pathway
 - [x] Add focused regression coverage and verify Caregivers plus representative shared/custom hubs on desktop and phone widths before publishing
+
+## Current request: Local Discovery and Deep-Guide Organization
+- [x] Audit shared local-directory discovery panels and deep-dive guide sections to identify repeated fields, dense controls, and cluttered guide lists
+- [x] Simplify the local resource discovery experience into a location-first panel with progressive optional filters and clear search actions
+- [x] Group deep-dive guide links into accessible expandable accordion sections that preserve every guide and direct destination
+- [x] Add focused tests and verify local discovery plus expanded/collapsed guide sections on desktop and phone widths before publishing
 - [x] Verify and complete shared podcast cross-listing so related shows and episodes appear in their relevant hubs as well as the standalone Podcast Library
 - [x] Add focused regression coverage and verify desktop and phone layouts before publishing
