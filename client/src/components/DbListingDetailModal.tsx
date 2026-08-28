@@ -19,6 +19,7 @@ interface DbListing {
   phone?: string;
   email?: string;
   website?: string;
+  sourceUrl?: string;
   category?: string;
   verified?: boolean;
   specialties?: string[];
@@ -209,6 +210,17 @@ export default function DbListingDetailModal({ listing, onClose, distanceLabel, 
                 >
                   <Globe className="h-4 w-4 flex-shrink-0" />
                   <span className="truncate">{listing.website.replace(/^https?:\/\//, "")}</span>
+                </a>
+              )}
+              {listing.sourceUrl && (
+                <a
+                  href={listing.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2.5 text-sm font-semibold text-slate-600 hover:text-teal-800 transition-colors"
+                >
+                  <Shield className="h-4 w-4 text-teal-600 flex-shrink-0" />
+                  <span>Published address source</span>
                 </a>
               )}
             </div>

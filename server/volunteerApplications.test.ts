@@ -40,4 +40,12 @@ describe("volunteer application workflow", () => {
     expect(admin).toContain("Volunteer Applications");
     expect(admin).toContain("Opened from email");
   });
+
+  it("uses visible status tags and status-specific application filters in the private queue", () => {
+    expect(admin).toContain("function VolunteerApplicationStatusTag");
+    expect(admin).toContain("Pending review");
+    expect(admin).toContain("Filter by status");
+    expect(admin).toContain("volunteerStatusCounts");
+    expect(admin).toContain("aria-pressed={volunteerStatusFilter === status}");
+  });
 });

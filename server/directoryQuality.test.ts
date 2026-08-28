@@ -46,4 +46,12 @@ describe("directory quality safeguards", () => {
     expect(directory).toContain("const locationTitle = geoState || geoCountry || cityFilter");
     expect(directory).toContain("Healthcare Professional Directory");
   });
+
+  it("communicates IP location detection without blocking chosen directory filters", () => {
+    expect(directory).toContain("isDetecting");
+    expect(directory).toContain("Finding your approximate location");
+    expect(directory).toContain("Your selected directory filters stay in control.");
+    expect(directory).toContain("role=\"status\"");
+    expect(directory).toContain("motion-reduce:animate-none");
+  });
 });

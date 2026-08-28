@@ -1134,6 +1134,7 @@ export const directoryListings = mysqlTable("directory_listings", {
   phone: varchar("phone", { length: 64 }),
   email: varchar("email", { length: 320 }),
   website: varchar("website", { length: 1024 }),
+  sourceUrl: varchar("sourceUrl", { length: 1024 }),
   description: text("description"),
   // JSON arrays stored as text
   services: text("services"),       // JSON string array

@@ -2270,3 +2270,12 @@
 - [x] Route volunteer sign-up submissions into the private administrator approval workflow with clear queue context and approve or deny actions
 - [x] Send appropriate administrator review notifications and applicant decision emails when volunteer requests are approved or denied
 - [x] Add regression coverage and verify desktop and phone Volunteers page and admin-review layouts before publishing
+
+## Current request: Complete Today’s Remaining Work and Enhance Review Workflows
+- [x] Audit today’s published and in-progress work against the user’s requested directory, dental, Self-Advocates, volunteer, and foster-care outcomes
+- [x] Add visible volunteer-application status tags and practical status filtering controls to the private administrator queue
+- [x] Add an accessible reduced-motion-aware loading state while IP location detection is in progress on the directory page
+- [x] Add an administrator-only bulk source-address import workflow that validates each row, retains its published source URL, and keeps imported addresses private until review
+- [x] Inspect the current volunteer application queue and report whether applications need a decision without automatically approving or denying any application
+- [ ] Configure the user-approved quarterly foster-care source review after the address-import enhancement has been validated and published
+- [x] Add focused regression coverage and verify desktop and phone layouts before publishing

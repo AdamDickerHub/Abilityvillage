@@ -288,6 +288,13 @@
       "when": 1787927859564,
       "tag": "0040_nervous_lifeguard",
       "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "5",
+      "when": 1787930548121,
+      "tag": "0041_skinny_captain_stacy",
+      "breakpoints": true
     }
   ]
 }

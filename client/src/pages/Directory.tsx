@@ -593,7 +593,7 @@ function StaticListingGrid({
 export default function DirectoryPage() {
   const search = useSearch();
   const [, setLocation] = useLocation();
-  const { region: selectedRegion, country: detectedCountry, state: detectedState, city: detectedCity } = useGeo();
+  const { region: selectedRegion, country: detectedCountry, state: detectedState, city: detectedCity, isDetecting } = useGeo();
   const { isAuthenticated } = useAuth();
   const trpcUtils = trpc.useUtils();
   const accountLocationQuery = trpc.accountLocation.get.useQuery(undefined, { enabled: isAuthenticated });
@@ -1327,6 +1327,7 @@ export default function DirectoryPage() {
       breadcrumbAccessory={<RecentlyViewed variant="light" excludeHref={directoryCanonicalHref} className="mb-4" onOpenProfile={openRecentProfile} />}
     >
       <div className="max-w-7xl mx-auto px-4 py-8">
+        {isDetecting && <div role="status" aria-live="polite" className="mb-5 flex items-center gap-3 rounded-2xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-950"><Loader2 className="h-4 w-4 shrink-0 animate-spin text-sky-700 motion-reduce:animate-none" /><span><strong>Finding your approximate location…</strong> Your selected directory filters stay in control.</span></div>}
         {nearbyRequested && conditionFilter && (
           <section className="mb-6 rounded-2xl border border-teal-200 bg-teal-50 p-5" aria-label="Nearby provider search">
             <div className="flex items-start gap-3">

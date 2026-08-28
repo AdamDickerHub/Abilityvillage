@@ -19,6 +19,15 @@ const draftInput = z.object({
   description: z.string().max(8000).optional(), services: z.string().max(8000).optional(), conditions: z.string().max(8000).optional(),
 });
 
+const bulkStreetAddressRow = z.object({
+  draftId: z.number().int().positive(),
+  address: z.string().trim().min(5).max(512).refine((value) => /\d/.test(value), "A numbered street address is required"),
+  city: z.string().trim().min(1).max(256),
+  stateCode: z.string().trim().min(1).max(64),
+  zipCode: z.string().trim().min(2).max(16),
+  sourceUrl: z.string().trim().url().max(1024).refine((value) => /^https?:\/\//i.test(value), "A public http(s) source URL is required"),
+});
+
 async function appendEvent(db: Awaited<ReturnType<typeof getDb>>, draftId: number, action: "created_from_candidate" | "edited" | "ready_for_final_approval" | "published" | "discarded", actorUserId: number, details: string) {
   if (!db) return;
   await db.insert(directoryListingDraftEvents).values({ draftId, action, actorUserId, details });
@@ -171,6 +180,33 @@ export const approvalsRouter = router({
     return { success: true };
   }),
 
+  bulkImportStreetAddresses: adminProcedure.input(z.object({ rows: z.array(bulkStreetAddressRow).min(1).max(100) })).mutation(async ({ input, ctx }) => {
+    const db = await getDb();
+    if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
+
+    const seenDraftIds = new Set<number>();
+    const rows = input.rows.filter((row) => {
+      if (seenDraftIds.has(row.draftId)) return false;
+      seenDraftIds.add(row.draftId);
+      return true;
+    });
+    const imported: number[] = [];
+    const skipped: Array<{ draftId: number; reason: string }> = [];
+
+    for (const row of rows) {
+      const [draftRows] = await db.execute(sql`SELECT id, status FROM directory_listing_drafts WHERE id=${row.draftId} LIMIT 1`) as unknown as [Array<{ id: number; status: string }>, unknown];
+      const draft = draftRows[0];
+      if (!draft || draft.status !== "draft") {
+        skipped.push({ draftId: row.draftId, reason: "Private draft was not found or is no longer editable." });
+        continue;
+      }
+      await db.execute(sql`UPDATE directory_listing_drafts SET address=${row.address}, city=${row.city}, state_code=${row.stateCode}, zip_code=${row.zipCode}, source_url=${row.sourceUrl}, source_label='Published address source (bulk import)' WHERE id=${row.draftId} AND status='draft'`);
+      await appendEvent(db, row.draftId, "edited", ctx.user.id, `Street address imported from published source: ${row.sourceUrl}`);
+      imported.push(row.draftId);
+    }
+    return { imported, skipped, notice: `${imported.length} private draft${imported.length === 1 ? "" : "s"} updated. No listing was published.` };
+  }),
+
   markReady: adminProcedure.input(z.object({ id: z.number().int().positive() })).mutation(async ({ input, ctx }) => {
     const db = await getDb(); if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
     await db.execute(sql`UPDATE directory_listing_drafts SET status='ready_for_final_approval' WHERE id=${input.id} AND status='draft'`);
@@ -183,7 +219,7 @@ export const approvalsRouter = router({
     const [rows] = await db.execute(sql`SELECT * FROM directory_listing_drafts WHERE id=${input.id} AND status='ready_for_final_approval' LIMIT 1`) as unknown as [Record<string, unknown>[], unknown];
     const draft = rows[0];
     if (!draft) throw new TRPCError({ code: "BAD_REQUEST", message: "Draft must be ready for final approval before publishing" });
-    const result = await db.insert(directoryListings).values({ sourceId: `draft-${draft.id}`, sourceType: String(draft.type).toLowerCase() === "professional" ? "professional" : "organization", name: String(draft.name), type: String(draft.type), category: draft.category ? String(draft.category) : null, region: String(draft.region), country: String(draft.country), stateCode: draft.state_code ? String(draft.state_code) : null, city: draft.city ? String(draft.city) : null, address: draft.address ? String(draft.address) : null, zipCode: draft.zip_code ? String(draft.zip_code) : null, phone: draft.phone ? String(draft.phone) : null, email: draft.email ? String(draft.email) : null, website: draft.website ? String(draft.website) : null, description: draft.description ? String(draft.description) : null, services: draft.services ? String(draft.services) : null, conditions: draft.conditions ? String(draft.conditions) : null, verified: false, featured: false });
+    const result = await db.insert(directoryListings).values({ sourceId: `draft-${draft.id}`, sourceType: String(draft.type).toLowerCase() === "professional" ? "professional" : "organization", name: String(draft.name), type: String(draft.type), category: draft.category ? String(draft.category) : null, region: String(draft.region), country: String(draft.country), stateCode: draft.state_code ? String(draft.state_code) : null, city: draft.city ? String(draft.city) : null, address: draft.address ? String(draft.address) : null, zipCode: draft.zip_code ? String(draft.zip_code) : null, phone: draft.phone ? String(draft.phone) : null, email: draft.email ? String(draft.email) : null, website: draft.website ? String(draft.website) : null, sourceUrl: draft.source_url ? String(draft.source_url) : null, description: draft.description ? String(draft.description) : null, services: draft.services ? String(draft.services) : null, conditions: draft.conditions ? String(draft.conditions) : null, verified: false, featured: false });
     const listingId = Number(result[0].insertId);
     await db.execute(sql`UPDATE directory_listing_drafts SET status='published', published_listing_id=${listingId}, final_approved_by_user_id=${ctx.user.id}, final_approved_at=NOW() WHERE id=${input.id} AND status='ready_for_final_approval'`);
     await appendEvent(db, input.id, "published", ctx.user.id, `Final approval explicitly published directory listing #${listingId}.`);

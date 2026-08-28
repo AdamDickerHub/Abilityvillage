@@ -1,0 +1,1 @@
+ALTER TABLE `directory_listings` ADD `sourceUrl` varchar(1024);
