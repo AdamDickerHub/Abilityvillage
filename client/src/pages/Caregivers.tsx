@@ -313,6 +313,10 @@ export default function CaregiversPage() {
 		        <div className="container space-y-20">
 		          <CaregiverStartGuide />
 		          <CaregiverQuickActions />
+		          <section className="grid gap-4 md:grid-cols-2">
+		            <Link href="/tools/care-information-sheet" className="rounded-2xl border border-teal-100 bg-white p-6 text-left hover:border-teal-300"><h2 className="text-xl font-bold text-slate-950" style={{ fontFamily: "'Playfair Display', serif" }}>Create a care-information sheet</h2><p className="mt-2 text-sm leading-6 text-slate-600">Make a private, printable summary for trusted support people.</p><span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-teal-700">Open the sheet <ArrowRight className="h-4 w-4" /></span></Link>
+		            <Link href="/tools/care-team-question-builder" className="rounded-2xl border border-orange-100 bg-white p-6 text-left hover:border-orange-300"><h2 className="text-xl font-bold text-slate-950" style={{ fontFamily: "'Playfair Display', serif" }}>Build questions for the care team</h2><p className="mt-2 text-sm leading-6 text-slate-600">Choose, customize, print, or download questions for an upcoming visit.</p><span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-teal-700">Open question builder <ArrowRight className="h-4 w-4" /></span></Link>
+		          </section>
 		          <GuidedStartCta audience="caregivers" message="Choose a calm starting point when needs are changing, support is hard to coordinate, or you need to plan the next step without sorting through every resource." />
 	          <section className="rounded-2xl border border-teal-100 bg-teal-50 p-6 md:p-8">
 	            <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">

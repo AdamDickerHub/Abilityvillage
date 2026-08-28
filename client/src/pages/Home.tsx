@@ -678,7 +678,7 @@ const recentlyAdded = {
   ],
 };
 
-type RecentTab = "conditions" | "hubs" | "resources";
+type RecentTab = "conditions" | "resources";
 
 function RecentlyAddedSection() {
   const [activeTab, setActiveTab] = useState<RecentTab>("conditions");
@@ -690,7 +690,6 @@ function RecentlyAddedSection() {
 
   const tabs: { id: RecentTab; label: string; count: number }[] = [
     { id: "conditions", label: "New Conditions", count: recentlyAdded.conditions.length },
-    { id: "hubs", label: "New Hubs & Tools", count: recentlyAdded.hubs.length },
     { id: "resources", label: "New Resources", count: recentlyAdded.resources.length },
   ];
 
@@ -708,7 +707,7 @@ function RecentlyAddedSection() {
               Recently Added
             </h2>
             <p className="text-gray-500 mt-2 text-sm max-w-lg">
-              New conditions, hubs, and resources added this month — bookmark what matters to you.
+              New conditions and useful resources added this month — bookmark what matters to you.
             </p>
           </div>
           {/* Tab switcher */}
@@ -781,36 +780,6 @@ function RecentlyAddedSection() {
           </div>
         )}
 
-        {/* Hubs & Tools tab */}
-        {activeTab === "hubs" && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {recentlyAdded.hubs.map(item => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="group bg-white rounded-2xl border border-gray-100 p-5 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200"
-              >
-                <div className="flex items-start gap-3">
-                  <div
-                    className="w-10 h-10 rounded-xl flex-shrink-0 flex items-center justify-center text-xl"
-                    style={{ backgroundColor: `${item.color.replace(')', ' / 0.12)')}` }}
-                  >
-                    {item.icon}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className="font-bold text-sm" style={{ color: "oklch(0.22 0.06 240)" }}>{item.name}</span>
-                      <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full text-white" style={{ backgroundColor: item.color }}>New</span>
-                    </div>
-                    <p className="text-xs text-gray-500 mt-1 leading-relaxed">{item.desc}</p>
-                  </div>
-                  <ChevronRight className="h-4 w-4 text-gray-300 group-hover:text-gray-500 flex-shrink-0 mt-1 transition-colors" />
-                </div>
-              </Link>
-            ))}
-          </div>
-        )}
-
         {/* Resources tab */}
         {activeTab === "resources" && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -844,11 +813,11 @@ function RecentlyAddedSection() {
         {/* View all link */}
         <div className="mt-8 text-center">
           <Link
-            href={activeTab === "conditions" ? "/conditions" : activeTab === "hubs" ? "/community" : "/resources"}
+            href={activeTab === "conditions" ? "/conditions" : "/resources"}
             className="inline-flex items-center gap-2 text-sm font-semibold hover:underline"
             style={{ color: "oklch(0.48 0.12 192)" }}
           >
-            View all {activeTab === "conditions" ? "120+ conditions" : activeTab === "hubs" ? "community hubs" : "resources"}
+            View all {activeTab === "conditions" ? "120+ conditions" : "resources"}
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
@@ -1603,61 +1572,20 @@ export default function Home() {
           </div>
         </section>
 
-        {/* -- COMMUNITY SPOTLIGHT -- */}
-        <section className="py-20 bg-white">
-          <div className="container">
-            <div className="text-center mb-12">
-              <div className="flex items-center justify-center gap-3 mb-4">
-                <div className="h-1 w-12 rounded-full" style={{ backgroundColor: "oklch(0.48 0.12 192)" }} />
-                <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: "oklch(0.48 0.12 192)" }}>Our Community</span>
-                <div className="h-1 w-12 rounded-full" style={{ backgroundColor: "oklch(0.48 0.12 192)" }} />
-              </div>
-              <h2 className="text-4xl font-bold mb-4" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
-                Built for Everyone in the Journey
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              {[
-                { icon: Baby, label: "Parents", sub: "Raising a child with special needs", href: "/parents", color: "oklch(0.72 0.15 55)" },
-                { icon: HandHeart, label: "Caregivers", sub: "Professional & family caregivers", href: "/caregivers", color: "oklch(0.48 0.12 192)" },
-                { icon: UserCheck, label: "Self-Advocates", sub: "People with disabilities speaking up", href: "/self-advocates", color: "oklch(0.60 0.15 30)" },
-                { icon: Users, label: "Advocates", sub: "Legal & disability rights advocates", href: "/advocates", color: "oklch(0.55 0.15 260)" },
-                { icon: Star, label: "Volunteers", sub: "Community supporters & helpers", href: "/volunteers", color: "oklch(0.55 0.15 140)" },
-                { icon: Medal, label: "Veterans", sub: "Service members with disabilities", href: "/veterans", color: "oklch(0.45 0.12 260)" },
-                { icon: Heart, label: "Foster Care", sub: "Children with disabilities in care", href: "/foster-care", color: "oklch(0.65 0.15 10)" },
-                { icon: Building2, label: "Organizations", sub: "Nonprofits & service providers", href: "/directory?type=orgs", color: "oklch(0.48 0.12 192)" },
-              ].map(({ icon: Icon, label, sub, href, color }) => (
-                <Link
-                  key={label}
-                  href={href}
-                  className="group p-5 rounded-2xl border border-gray-100 hover:shadow-md transition-all duration-300 hover:-translate-y-0.5"
-                >
-                  <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-3" style={{ backgroundColor: `${color}15` }}>
-                    <Icon className="h-6 w-6" style={{ color }} />
-                  </div>
-                  <div className="font-bold text-gray-900 group-hover:text-[oklch(0.48_0.12_192)] transition-colors" style={{ fontFamily: "'Playfair Display', serif" }}>{label}</div>
-                  <div className="text-xs text-gray-500 mt-1">{sub}</div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* -- HUB DEEP DIVES -- */}
         <section className="py-20 bg-white">
           <div className="container">
             <div className="text-center mb-12">
               <div className="flex items-center justify-center gap-3 mb-4">
                 <div className="h-1 w-12 rounded-full" style={{ backgroundColor: "oklch(0.72 0.15 55)" }} />
-                <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: "oklch(0.72 0.15 55)" }}>Explore Inside Each Hub</span>
+                <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: "oklch(0.72 0.15 55)" }}>Popular guides and tools</span>
                 <div className="h-1 w-12 rounded-full" style={{ backgroundColor: "oklch(0.72 0.15 55)" }} />
               </div>
               <h2 className="text-4xl font-bold mb-4" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
-                Every Hub Goes Deep
+                Practical next steps, in one place
               </h2>
               <p className="text-gray-500 max-w-2xl mx-auto text-sm">
-                Each hub contains multiple detailed sub-pages covering every aspect of that topic — from financial benefits to legal rights, therapy guides to international resources.
+                Start with a focused guide or tool when you already know the kind of help you want. Use the hub grid above when you want to browse the full topic area.
               </p>
             </div>
 

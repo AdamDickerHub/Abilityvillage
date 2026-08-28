@@ -11,13 +11,13 @@ describe("COMMUNITY_HUBS", () => {
   it("contains every public hub once in the required Community menu priority order", () => {
     expect(COMMUNITY_HUBS.map((hub) => hub.id)).toEqual([
       "parents", "caregivers", "funding", "education", "self-advocates", "housing", "foster-care", "dentistry", "advocates",
-      "veterans", "technology", "medical-tourism", "mens-health", "womens-health", "volunteers",
+      "veterans", "technology", "medical-tourism", "mens-health", "womens-health", "volunteers", "history",
     ]);
     expect(new Set(COMMUNITY_HUBS.map((hub) => hub.href)).size).toBe(COMMUNITY_HUBS.length);
   });
 
-  it("uses the same fifteen-hub registry for presentation, fact-sheet metadata, and sitemap coverage", () => {
-    expect(COMMUNITY_HUB_COUNT).toBe(15);
+  it("uses the same sixteen-hub registry for presentation, fact-sheet metadata, and sitemap coverage", () => {
+    expect(COMMUNITY_HUB_COUNT).toBe(16);
     expect(COMMUNITY_HUB_REGISTRY.map((hub) => hub.href)).toEqual(COMMUNITY_HUBS.map((hub) => hub.href));
     expect(factSheet).toContain('COMMUNITY_HUB_COUNT');
     expect(factSheet).not.toContain('11 community hubs');
@@ -38,6 +38,8 @@ describe("COMMUNITY_HUBS", () => {
     expect(homePage).toContain('href={hub.href}');
     expect(homePage).toContain('aria-label={`Open ${hub.label} hub`}');
     expect(homePage).not.toContain("setSelectedHubId");
+    expect(homePage).not.toContain("recentlyAdded.hubs.map");
+    expect(homePage).not.toContain("COMMUNITY SPOTLIGHT");
   });
 
   it("keeps returning-visitor recall local and visibly signals clickable hub cards", () => {

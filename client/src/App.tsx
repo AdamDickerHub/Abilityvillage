@@ -256,6 +256,8 @@ import AdminPodcastEpisodes from "./pages/AdminPodcastEpisodes";
 import AdminPodcastArtwork from "./pages/AdminPodcastArtwork";
 import PodcastEpisodePage from "./pages/PodcastEpisodePage";
 import NewsletterConfirm from "./pages/NewsletterConfirm";
+import CareInformationSheet from "./pages/CareInformationSheet";
+import CareTeamQuestionBuilder from "./pages/CareTeamQuestionBuilder";
 function ScrollToTop() {
   const [location] = useLocation();
   useEffect(() => {
@@ -324,6 +326,8 @@ function Router() {
       <Route path="/podcasts/:slug" component={PodcastShowDetail} />
       <Route path="/podcasts/:showSlug/episodes/:episodeSlug" component={PodcastEpisodePage} />
       <Route path="/newsletter/confirm" component={NewsletterConfirm} />
+      <Route path="/tools/care-information-sheet" component={CareInformationSheet} />
+      <Route path="/tools/care-team-question-builder" component={CareTeamQuestionBuilder} />
       <Route path="/crisis" component={CrisisPage} />
       <Route path="/crisis-support" component={CommunityCrisisGuides} />
       <Route path="/crisis/report-abuse-neglect" component={ReportAbuseNeglect} />

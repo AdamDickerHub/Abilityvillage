@@ -3,7 +3,7 @@ import { ArrowRight, ClipboardList, FileHeart, UsersRound } from "lucide-react";
 
 const actions = [
   { icon: ClipboardList, title: "Prepare for an appointment", plain: "Keep the most useful details together before you call or visit.", items: ["What changed and when you first noticed it", "Current medicines, allergies, providers, and insurance details", "Your top two or three questions"], href: "/tools/appointment-preparation", label: "Open appointment preparation" },
-  { icon: FileHeart, title: "Make a simple care information sheet", plain: "A one-page summary can make it easier for you or another trusted person to explain everyday needs.", items: ["Contact and care-team information", "Communication, mobility, equipment, and daily-support needs", "Important safety notes and what helps"], href: "/caregivers/family", label: "Use the Family Caregiver Guide" },
+  { icon: FileHeart, title: "Make a simple care information sheet", plain: "A one-page summary can make it easier for you or another trusted person to explain everyday needs.", items: ["Contact and care-team information", "Communication, mobility, equipment, and daily-support needs", "Important safety notes and what helps"], href: "/tools/care-information-sheet", label: "Create a private printable sheet" },
   { icon: UsersRound, title: "Plan for backup help", plain: "Think about what another trusted person would need to know if you need a break or cannot be there.", items: ["Who can be contacted and when", "A short routine, preferences, and supports list", "Where important documents and supplies are kept"], href: "/tools/caregiver-respite-planner", label: "Open the respite planner" },
 ];
 

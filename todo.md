@@ -2316,5 +2316,19 @@
 - [x] Add a short “What are you noticing?” follow-up, clear safety framing, and tailored 2–3 next steps without diagnosing or determining eligibility
 - [x] Add plain-language explainers, practical record and appointment checklists, and links to existing caregiver planning, respite, directory, funding, education, housing, advocacy, technology, and future-planning tools
 - [x] Add focused tests and verify the guided Caregiver Hub experience on desktop and phone widths before publishing
+
+## Current request: Private Caregiver Toolkit
+- [x] Audit the existing caregiver planning tools, protected account storage, and print/download controls for reusable patterns
+- [x] Create protected per-user caregiver-plan storage and a privacy-first save/revisit experience for personalized starting choices
+- [x] Add a printable, browser-generated care-information sheet with editable contacts, care needs, provider, medication, allergy, equipment, communication, mobility, and safety fields
+- [x] Add an interactive care-team follow-up question builder with concern prompts, selected questions, custom questions, copy, print, and download controls
+- [x] Add clear Caregiver Hub and signed-in profile entry points without exposing any private plan information publicly
+- [x] Add focused tests and verify signing in, saving, revisiting, printing, and downloading at desktop and phone widths before publishing
+
+## Current request: Homepage Hub Grid Refresh
+- [x] Audit the homepage for repeated hub collections, overlapping discovery sections, and duplicate hub links
+- [x] Retain one prominent 16-hub selection grid in the approved community-menu order with concise descriptions and direct links
+- [x] Remove duplicate hub listings while preserving distinct discovery, resource, and support content
+- [x] Verify the refreshed homepage at desktop and phone widths before publishing
 - [x] Verify and complete shared podcast cross-listing so related shows and episodes appear in their relevant hubs as well as the standalone Podcast Library
 - [x] Add focused regression coverage and verify desktop and phone layouts before publishing

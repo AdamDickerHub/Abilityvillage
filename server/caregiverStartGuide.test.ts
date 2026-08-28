@@ -9,7 +9,7 @@ describe("guided Caregiver Hub starting point", () => {
     const hub = source("../client/src/pages/Caregivers.tsx");
     expect(guide).toContain("I do not know what is going on");
     expect(guide).toContain("I’m still not sure");
-    expect(guide).toContain("not saved by this guide");
+    expect(guide).toContain("unless you choose to save a private starting plan");
     expect(guide).toContain("local emergency services");
     expect(guide).toContain("/tools/appointment-preparation");
     expect(guide).toContain("/tools/caregiver-respite-planner");

@@ -65,6 +65,7 @@ import { fundingNotesRouter } from "./routers/fundingNotes";
 import { resourceProposalsRouter } from "./routers/resourceProposals";
 import { podcastsRouter } from "./routers/podcasts";
 import { podcastEpisodesRouter } from "./routers/podcastEpisodes";
+import { caregiverToolkitRouter } from "./routers/caregiverToolkit";
 import { storagePut } from "./storage";
 import { invokeLLM } from "./_core/llm";
 import { isHoneypotTriggered } from "./_core/antiSpam";
@@ -119,6 +120,7 @@ export const appRouter = router({
   resourceProposals: resourceProposalsRouter,
   podcasts: podcastsRouter,
   podcastEpisodes: podcastEpisodesRouter,
+  caregiverToolkit: caregiverToolkitRouter,
 
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),

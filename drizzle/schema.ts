@@ -39,6 +39,24 @@ export const userLocationPreferences = mysqlTable("user_location_preferences", {
 export type UserLocationPreference = typeof userLocationPreferences.$inferSelect;
 
 /**
+ * Private caregiver starting-plan choices. These selections are visible only to
+ * the signed-in account owner and are never shown in public profiles, search,
+ * directories, or administrator review queues.
+ */
+export const caregiverStartingPlans = mysqlTable("caregiver_starting_plans", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("user_id").notNull(),
+  situation: varchar("situation", { length: 64 }),
+  concernsJson: text("concerns_json").notNull(),
+  supportNeed: varchar("support_need", { length: 64 }),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+}, table => ({
+  userUnique: uniqueIndex("caregiver_starting_plans_user_unique").on(table.userId),
+}));
+
+export type CaregiverStartingPlan = typeof caregiverStartingPlans.$inferSelect;
+
+/**
  * Private saved directory searches for signed-in visitors. These shortcuts store
  * filter and distance-preference context so a user can return to a useful search
  * without rebuilding country, state, service, radius, and sort choices.

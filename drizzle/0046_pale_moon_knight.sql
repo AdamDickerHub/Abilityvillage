@@ -1,0 +1,1 @@
+ALTER TABLE `caregiver_starting_plans` MODIFY COLUMN `concerns_json` text NOT NULL;
