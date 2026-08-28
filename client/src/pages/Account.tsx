@@ -76,6 +76,8 @@ export default function Account() {
   const [locationError, setLocationError] = useState<string | null>(null);
 
   const accountLocationQuery = trpc.accountLocation.get.useQuery(undefined, { enabled: isAuthenticated });
+  const caregiverPlanQuery = trpc.caregiverToolkit.getStartingPlan.useQuery(undefined, { enabled: isAuthenticated });
+  const medicationChangesQuery = trpc.caregiverToolkit.listMedicationChanges.useQuery(undefined, { enabled: isAuthenticated });
   const saveAccountLocation = trpc.accountLocation.save.useMutation({
     onSuccess: async () => {
       setLocationError(null);
@@ -257,6 +259,8 @@ export default function Account() {
   const dirSaved = savedItems?.filter(i => i.listingType === "directory") ?? [];
   const blogSaved = savedItems?.filter(i => i.listingType === "blog") ?? [];
   const orgSaved = savedItems?.filter(i => i.listingType === "organization") ?? [];
+  const hasCaregiverPlan = Boolean(caregiverPlanQuery.data);
+  const medicationChangeCount = medicationChangesQuery.data?.length ?? 0;
 
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.02 80)" }}>
@@ -443,6 +447,22 @@ export default function Account() {
           {/* SAVED RESOURCES TAB */}
           {activeTab === "saved" && (
             <div>
+              {(hasCaregiverPlan || medicationChangeCount > 0) && (
+                <section aria-labelledby="resume-private-planning" className="mb-8 border-y border-teal-100 bg-teal-50 px-5 py-5">
+                  <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                      <p className="text-xs font-bold uppercase tracking-wider text-teal-800">Private planning</p>
+                      <h2 id="resume-private-planning" className="mt-1 text-xl font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>Resume where you left off</h2>
+                      <p className="mt-1 max-w-2xl text-sm leading-relaxed text-slate-600">Your caregiver choices and medication entries stay private to this account. Choose one place to continue.</p>
+                    </div>
+                    <div className="flex shrink-0 flex-wrap gap-2">
+                      {hasCaregiverPlan && <Link href="/caregivers#start-here" className="inline-flex items-center gap-1.5 rounded-lg bg-teal-700 px-3 py-2 text-sm font-bold text-white hover:bg-teal-800"><Heart className="h-4 w-4" /> Resume plan</Link>}
+                      {medicationChangeCount > 0 && <Link href="/tools/medication-change-tracker" className="inline-flex items-center gap-1.5 rounded-lg border border-teal-200 bg-white px-3 py-2 text-sm font-bold text-teal-800 hover:bg-teal-50"><Pill className="h-4 w-4" /> Medication updates ({medicationChangeCount})</Link>}
+                      <Link href="/tools/care-team-question-builder" className="inline-flex items-center gap-1.5 rounded-lg border border-teal-200 bg-white px-3 py-2 text-sm font-bold text-teal-800 hover:bg-teal-50"><ClipboardList className="h-4 w-4" /> Care-team questions</Link>
+                    </div>
+                  </div>
+                </section>
+              )}
               {savedLoading && (
                 <div className="flex items-center justify-center py-16">
                   <Loader2 className="w-6 h-6 animate-spin" style={{ color: "oklch(0.48 0.12 192)" }} />

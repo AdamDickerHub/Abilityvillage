@@ -14,4 +14,10 @@ The Education Hub now keeps its structured numbered hero contents while reducing
 
 ## Responsive checks
 
-At 390px, Caregivers and Education show readable, stacked numbered hub navigation with no horizontal chip scroller. The detected-location notice is independent of the hub structure and may temporarily overlay part of the hero until dismissed. TypeScript validation and eight focused hub-organization tests passed.
+At 390px, Caregivers and Education show readable, stacked numbered hub navigation with no horizontal chip scroller. TypeScript validation and eight focused hub-organization tests passed.
+
+## Final location and continuity refinement
+
+The visual detected-location toast is now suppressed site-wide so it cannot overlap any hub hero at desktop or phone widths. The detected country remains available in the header location selector, and a screen-reader status message directs users there to make a change. The Foster Care desktop hero was rechecked after this change: its three tailored paths are fully unobstructed.
+
+Signed-in account holders with private caregiver work now see a calm **Resume where you left off** panel within Saved Resources. It links only to the owner’s existing Caregiver Plan, Medication Updates, and care-team question builder; it does not display personal plan or medication details in the account summary.

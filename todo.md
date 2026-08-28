@@ -2364,5 +2364,12 @@
 - [x] Verify a current, precisely scoped Foster Care statistic against authoritative data and record its definition, population, year, and source URL
 - [x] Replace or remove every public Foster Care statistic that does not match the verified source and add a visible citation
 - [x] Add focused regression coverage and responsive verification before publishing the corrected claim
+
+## Current request: Hub Continuity and Hero Clarity
+- [x] Audit the detected-location notice, shared hub-path heading labels, and current private plan/save records for continuity opportunities
+- [x] Move detected-location feedback away from hub hero content so it cannot cover starting paths on phone screens
+- [x] Refine the shared three-path hub labels so each path communicates a clear practical decision before expanding all resources
+- [x] Add signed-in resume links for saved caregiver plans and other available private planning tools without exposing user data
+- [x] Add focused tests and verify representative hub pages at desktop and phone widths before publishing
 - [x] Verify and complete shared podcast cross-listing so related shows and episodes appear in their relevant hubs as well as the standalone Podcast Library
 - [x] Add focused regression coverage and verify desktop and phone layouts before publishing

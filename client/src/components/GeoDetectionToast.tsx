@@ -48,8 +48,9 @@ export default function GeoDetectionToast() {
   const regionInfo = detectedRegion ? REGION_INFO[detectedRegion] : null;
 
   return (
+    <>
     <div
-      className="fixed bottom-6 left-1/2 z-[9999] pointer-events-none"
+      className="hidden"
       style={{ transform: "translateX(-50%)" }}
     >
       <div
@@ -116,5 +117,7 @@ export default function GeoDetectionToast() {
         }
       `}</style>
     </div>
+    <p className="sr-only" role="status">Location set to {country}. You can change it from the location selector in the site header.</p>
+    </>
   );
 }
