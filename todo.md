@@ -2278,4 +2278,5 @@
 - [x] Add an administrator-only bulk source-address import workflow that validates each row, retains its published source URL, and keeps imported addresses private until review
 - [x] Inspect the current volunteer application queue and report whether applications need a decision without automatically approving or denying any application
 - [ ] Configure the user-approved quarterly foster-care source review after the address-import enhancement has been validated and published
+- [ ] Add clear step-by-step action pathways, contact scripts, preparation checklists, and next-step links to the Family Caregiver page so families can act on the guidance
 - [x] Add focused regression coverage and verify desktop and phone layouts before publishing

@@ -11,6 +11,7 @@ import { serveStatic, setupVite } from "./vite";
 import { updateBlogPostCoverImage } from "../db";
 import { registerSitemapRoute } from "../sitemap";
 import { publishBlogPostHandler } from "../scheduledBlogPublish";
+import { fosterCareSourceReviewHandler } from "../scheduledFosterCareSourceReview";
 import { registerCmsRedirects } from "../cmsRedirects";
 import { registerOutrankWebhook } from "../outrankWebhook";
 import { registerFundraisingProviderWebhook } from "../fundraisingProvider";
@@ -53,6 +54,7 @@ async function startServer() {
   registerFundraisingProviderWebhook(app);
   // Scheduled endpoints — must be registered BEFORE tRPC to avoid fallthrough
   app.post("/api/scheduled/publish-blog-post", publishBlogPostHandler);
+  app.post("/api/scheduled/foster-care-source-review", fosterCareSourceReviewHandler);
 
   // tRPC API
   app.use(

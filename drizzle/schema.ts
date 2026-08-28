@@ -234,6 +234,34 @@ export const directoryListingDraftEvents = mysqlTable("directory_listing_draft_e
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
+/** A project-owned monitor for source checks; it never changes public copy automatically. */
+export const fosterCareSourceReviewMonitors = mysqlTable("foster_care_source_review_monitors", {
+  id: int("id").autoincrement().primaryKey(),
+  sourceUrl: varchar("source_url", { length: 1024 }).notNull(),
+  sourceName: varchar("source_name", { length: 256 }).notNull(),
+  expectedStatistic: varchar("expected_statistic", { length: 512 }).notNull(),
+  scheduleCronTaskUid: varchar("schedule_cron_task_uid", { length: 65 }),
+  lastCheckedAt: timestamp("last_checked_at"),
+  lastStatus: mysqlEnum("last_status", ["not_checked", "confirmed", "needs_review", "source_unavailable"]).default("not_checked").notNull(),
+  lastSummary: text("last_summary"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+}, table => ({
+  scheduleTaskUnique: uniqueIndex("foster_care_source_review_task_unique").on(table.scheduleCronTaskUid),
+}));
+
+/** One run per monitor per calendar quarter makes heartbeat retries safe and auditable. */
+export const fosterCareSourceReviewRuns = mysqlTable("foster_care_source_review_runs", {
+  id: int("id").autoincrement().primaryKey(),
+  monitorId: int("monitor_id").notNull(),
+  checkPeriod: varchar("check_period", { length: 16 }).notNull(),
+  status: mysqlEnum("status", ["confirmed", "needs_review", "source_unavailable"]).notNull(),
+  summary: text("summary").notNull(),
+  checkedAt: timestamp("checked_at").defaultNow().notNull(),
+}, table => ({
+  monitorPeriodUnique: uniqueIndex("foster_care_source_review_period_unique").on(table.monitorId, table.checkPeriod),
+}));
+
 export type DirectoryListingDraft = typeof directoryListingDrafts.$inferSelect;
 
 /**
