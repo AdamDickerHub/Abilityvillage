@@ -1,6 +1,7 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Heart, Briefcase, Brain, Scale, DollarSign, BookOpen, Globe, Coffee, ExternalLink, CheckCircle, ChevronRight, AlertTriangle, Phone, Users } from "lucide-react";
 import SEO from "@/components/SEO";
+import { Link } from "wouter";
 
 const CAREGIVERS_NAV: HubNavItem[] = [
   { label: "Caregivers Hub", href: "/caregivers", icon: Home },
@@ -15,6 +16,15 @@ const CAREGIVERS_NAV: HubNavItem[] = [
 ];
 const HUB_COLOR = "oklch(0.48 0.12 192)";
 const HUB_BG = "oklch(0.97 0.02 192)";
+
+const ACTION_STEPS = [
+  { when: "Today", title: "Make a one-page care snapshot", action: "Open a note, binder, or shared folder. Write the person’s diagnoses, communication needs, medications, allergies, daily supports, insurance details, and two emergency contacts.", bring: "Take it to every appointment and update it after medication or care changes.", ask: "“Could you confirm the most important information our family should carry in an emergency?”", href: "/caregivers", link: "Open the Caregivers Hub" },
+  { when: "Within 48 hours", title: "Name the care team and one point person", action: "List each clinician, therapist, school or program contact, and family helper. Add a phone number, the reason they are involved, and the next appointment or deadline. Ask one person to coordinate updates.", bring: "Your care snapshot, calendar, and permission forms already on file.", ask: "“Who is the best person to call first when we need help coordinating care?”", href: "/directory?type=Professional", link: "Find a professional" },
+  { when: "This week", title: "Prepare for the next appointment", action: "Write the three questions that matter most before you go. Bring medication bottles or an updated list, any behavior or symptom notes, and a notebook. Ask for written instructions before leaving.", bring: "A short timeline of changes, questions, and relevant records.", ask: "“What should we do first, who is responsible, and when should we call back?”", href: "/directory?type=Organization", link: "Find local organizations" },
+  { when: "This week", title: "Start the benefits and services checklist", action: "Use one notebook page for every application. Record the program, website or phone number, documents requested, person you spoke with, confirmation number, and next follow-up date. Apply early when programs have waitlists.", bring: "Identification, insurance, income records if requested, diagnoses or assessment records, and contact details for providers.", ask: "“Which program should we apply for first, and what document would delay this application?”", href: "/caregivers/benefits-guide", link: "Open caregiver benefits guidance" },
+  { when: "Before you are exhausted", title: "Create a respite back-up plan", action: "Choose two people or services who could help for a short planned break and one contact for an urgent situation. Share the care snapshot, a routine, medication instructions, and safe ways to communicate with the person receiving care.", bring: "A one-page routine, supervision needs, emergency contacts, and preferred calming supports.", ask: "“What would you need from us to safely provide a short break in care?”", href: "/caregivers/respite", link: "Plan respite care" },
+  { when: "Within two weeks", title: "Ask for legal and financial guidance", action: "Make a list of decisions you already make, documents you have, and questions about benefits, consent, planning, or future support. Speak with a qualified legal professional or local legal-aid service before signing or changing documents.", bring: "Your question list and existing documents only; do not share more personal information than is needed for an initial consultation.", ask: "“What authority or document is appropriate for this situation, and what are the alternatives?”", href: "/caregivers/legal-financial", link: "Explore legal and financial planning" },
+];
 
 export default function CaregiversFamily() {
   return (
@@ -50,53 +60,32 @@ export default function CaregiversFamily() {
         </div>
       </section>
 
-      <section className="mb-10">
-        <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Getting Started — Practical Steps</h2>
-        <p className="text-gray-600 mb-5">When you first take on a caregiving role, these steps will help you get organized.</p>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            <div key="Assess the Person's Needs" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
-              <h4 className="font-semibold text-sm text-gray-900 mb-1">Assess the Person's Needs</h4>
-              <p className="text-xs text-gray-500 leading-relaxed">Create a comprehensive picture of the person's needs: medical conditions, medications, daily care needs, behavioral support needs, communication needs, and safety concerns.</p>
-            </div>
-            <div key="Build a Care Team" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
-              <h4 className="font-semibold text-sm text-gray-900 mb-1">Build a Care Team</h4>
-              <p className="text-xs text-gray-500 leading-relaxed">Identify all the professionals involved in the person's care: doctors, therapists, case managers, and other providers. Get their contact information and understand each person's role.</p>
-            </div>
-            <div key="Organize Medical Information" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
-              <h4 className="font-semibold text-sm text-gray-900 mb-1">Organize Medical Information</h4>
-              <p className="text-xs text-gray-500 leading-relaxed">Create a medical binder or digital folder with: diagnosis history, medication list, insurance information, advance directives, emergency contacts, and care instructions.</p>
-            </div>
-            <div key="Apply for Benefits and Services" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
-              <h4 className="font-semibold text-sm text-gray-900 mb-1">Apply for Benefits and Services</h4>
-              <p className="text-xs text-gray-500 leading-relaxed">Apply for all relevant benefits: Medicaid, SSI, Medicaid waiver programs, state disability services, and caregiver-specific programs. Waitlists can be years long — apply now.</p>
-            </div>
-            <div key="Set Up Legal Documents" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
-              <h4 className="font-semibold text-sm text-gray-900 mb-1">Set Up Legal Documents</h4>
-              <p className="text-xs text-gray-500 leading-relaxed">Ensure appropriate legal documents are in place: power of attorney, healthcare proxy, guardianship (if needed), and advance directives.</p>
-            </div>
-            <div key="Connect with a Case Manager" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
-              <h4 className="font-semibold text-sm text-gray-900 mb-1">Connect with a Case Manager</h4>
-              <p className="text-xs text-gray-500 leading-relaxed">A case manager or social worker can help you navigate the service system, apply for benefits, and coordinate care. Ask your doctor, hospital, or state DD agency for a referral.</p>
-            </div>
+      <section id="action-plan" className="mb-10 scroll-mt-28" aria-labelledby="family-caregiver-action-plan">
+        <div className="rounded-2xl border border-teal-100 bg-teal-50 p-5 sm:p-6">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between"><div><p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-800">Start here</p><h2 id="family-caregiver-action-plan" className="mt-1 text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>A practical plan for your first two weeks</h2><p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-700">You do not need to solve everything at once. Start with the first two steps today, then use one card at a time. Each includes a plain-language action, what to prepare, and words you can use when you call.</p></div><a href="#print" className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-teal-700 px-4 py-2 text-sm font-bold text-white hover:bg-teal-800"><CheckCircle className="h-4 w-4" />Use as a checklist</a></div>
         </div>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {ACTION_STEPS.map((step, index) => <article key={step.title} className="flex h-full flex-col rounded-2xl border border-gray-100 bg-white p-5 shadow-sm"><div className="flex items-center justify-between gap-3"><span className="rounded-full bg-orange-50 px-2.5 py-1 text-xs font-bold text-orange-800">Step {index + 1} · {step.when}</span><CheckCircle className="h-4 w-4 text-teal-700" /></div><h3 className="mt-3 text-base font-bold text-gray-900">{step.title}</h3><div className="mt-3 space-y-3 text-sm leading-relaxed text-gray-600"><p><strong className="text-gray-800">Do this:</strong> {step.action}</p><p><strong className="text-gray-800">Prepare:</strong> {step.bring}</p><p className="rounded-lg bg-slate-50 p-3 text-slate-700"><strong>Try saying:</strong> {step.ask}</p></div><Link href={step.href} className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-teal-700 hover:text-teal-900">{step.link}<ChevronRight className="h-4 w-4" /></Link></article>)}
+        </div>
+        <div id="print" className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-5"><div className="flex gap-3"><AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" /><div><h3 className="font-bold text-amber-950">When you need help sooner</h3><p className="mt-1 text-sm leading-relaxed text-amber-900">If you are overwhelmed, the care situation is becoming unsafe, or you need an urgent back-up, call a trusted provider, local crisis or emergency service, or 211 where available. For immediate danger, call your local emergency number. This page is a planning guide, not medical, legal, or eligibility advice.</p></div></div></div>
       </section>
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Key Resources</h2>
         <p className="text-gray-600 mb-5">Essential resources for family caregivers.</p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            <div key="ARCH National Respite Network" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+            <a key="ARCH National Respite Network" href="https://archrespite.org/caregiver-resources/planning-for-respite/" target="_blank" rel="noreferrer" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm transition hover:border-teal-300">
               <h4 className="font-semibold text-sm text-gray-900 mb-1">ARCH National Respite Network</h4>
-              <p className="text-xs text-gray-500 leading-relaxed">archrrespite.org — Find respite care programs in your area.</p>
-            </div>
-            <div key="Caregiver Action Network" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <p className="text-xs text-gray-500 leading-relaxed">Plan a break before exhaustion; explore respite-planning resources and local options. <span className="font-semibold text-teal-700">Open resource <ExternalLink className="inline h-3 w-3" /></span></p>
+            </a>
+            <a key="Caregiver Action Network" href="https://www.caregiveraction.org/financial-and-legal-tools/" target="_blank" rel="noreferrer" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm transition hover:border-teal-300">
               <h4 className="font-semibold text-sm text-gray-900 mb-1">Caregiver Action Network</h4>
-              <p className="text-xs text-gray-500 leading-relaxed">caregiveraction.org — National organization supporting family caregivers.</p>
-            </div>
-            <div key="Family Caregiver Alliance" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <p className="text-xs text-gray-500 leading-relaxed">Use financial and legal tool guidance to prepare questions before a qualified consultation. <span className="font-semibold text-teal-700">Open resource <ExternalLink className="inline h-3 w-3" /></span></p>
+            </a>
+            <a key="Family Caregiver Alliance" href="https://www.caregiver.org/" target="_blank" rel="noreferrer" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm transition hover:border-teal-300">
               <h4 className="font-semibold text-sm text-gray-900 mb-1">Family Caregiver Alliance</h4>
-              <p className="text-xs text-gray-500 leading-relaxed">caregiver.org — Comprehensive resources, fact sheets, and support for family caregivers.</p>
-            </div>
+              <p className="text-xs text-gray-500 leading-relaxed">Find caregiver education, care-planning, wellness, respite, and legal or financial support resources. <span className="font-semibold text-teal-700">Open resource <ExternalLink className="inline h-3 w-3" /></span></p>
+            </a>
             <div key="AARP Caregiving Resource Center" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
               <h4 className="font-semibold text-sm text-gray-900 mb-1">AARP Caregiving Resource Center</h4>
               <p className="text-xs text-gray-500 leading-relaxed">aarp.org/caregiving — Tools, guides, and community for caregivers.</p>
