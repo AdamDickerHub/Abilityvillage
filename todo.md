@@ -2291,4 +2291,10 @@
 - [x] Add administrator podcast management for curated shows, manual episodes, source-backed RSS import preview, artwork replacement, tags, editorial summaries, and recommendation labels
 - [x] Integrate podcasts into main-site search, source-safe click/view/save/share analytics, sponsor inventory with clear separation, and opt-in future-RSS-import readiness
 - [x] Add focused tests, keyboard-access checks, desktop/mobile verification, sitemap discovery, and publish only after the podcast system is validated
+
+## Current request: Podcast Region Filters, Reviewed RSS Episodes, and Publisher Artwork
+- [x] Add an accessible region filter to the public Podcast Library that works alongside the existing hub, country, audience, and search controls
+- [x] Review an official publisher RSS feed, retain only selected source-backed episode details, and publish those approved episode records without copying transcripts or full show notes
+- [x] Collect only approved publisher artwork, optimize every image below 150 KB, preserve its original source URL, and upload it to the initial public show catalog
+- [x] Add focused regression coverage and verify the updated library, published episodes, and artwork at desktop and phone widths before publishing
 - [x] Add focused regression coverage and verify desktop and phone layouts before publishing

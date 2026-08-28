@@ -25,3 +25,11 @@ The administrator artwork workspace provides a show selector, original publisher
 ## Episode page verification
 
 The initial source-backed episode page at `/podcasts/disability-visibility/episodes/ep-100-podcasting` renders a clear episode title, contributors, concise original summary, relevant hub and topic tags, and one direct publisher listening action. The page uses the `PodcastEpisode` schema type and a canonical URL; it does not embed a copied transcript or a misleading local audio player.
+
+## Region filter, reviewed episodes, and catalog artwork
+
+The Podcast Library filter row now includes a dedicated **All regions** control alongside hub, country, audience, and text search filters. The desktop review confirmed that it is readable and that the initial seven-show catalog displays optimized publisher-sourced cover artwork without obscuring the title, host, save action, or publisher link. The Disability Visibility show page now lists three deliberately selected, source-backed public episodes, each of which opens a canonical AbilityVillage episode page before visitors choose the original publisher listening option.
+
+## Final phone verification
+
+At 390px wide, the five podcast discovery controls stack into distinct, labeled tap targets. All seven artwork-enhanced show cards retain their title, host, tags, saved-resource action, details action, and publisher link without horizontal clipping. The Disability Visibility show page preserves readable episode cards for the three reviewed RSS selections, including the Education and Self-Advocates pathways, and each card remains a direct internal link to the source-attributed episode page.
