@@ -37,13 +37,13 @@ export default function HubSecondaryNavigation({ title = "On this hub" }: { titl
 
   return (
     <nav aria-label={`Navigate ${title.toLowerCase()}`} className="sticky top-[88px] z-30 border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur">
-      <div className="container flex items-center gap-3 py-3">
+      <div className="container flex items-center gap-3 py-2.5">
         <span className="hidden shrink-0 items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.14em] text-slate-600 md:flex">
           <Link2 className="h-3.5 w-3.5 text-teal-700" /> {title}
         </span>
-        <div className="flex min-w-0 gap-2 overflow-x-auto pb-0.5 [scrollbar-width:none]">
+        <div className="flex min-w-0 divide-x divide-slate-200 overflow-x-auto [scrollbar-width:none]">
           {items.map((item) => (
-            <a key={item.href} href={item.href} className="shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition-colors hover:border-teal-300 hover:bg-teal-50 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600">
+            <a key={item.href} href={item.href} className="shrink-0 px-3 py-1 text-xs font-bold text-slate-700 underline-offset-4 transition-colors hover:text-teal-800 hover:underline focus:outline-none focus:ring-2 focus:ring-teal-600">
               {item.label}
             </a>
           ))}

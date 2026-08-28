@@ -13,6 +13,10 @@ describe("guided Caregiver Hub starting point", () => {
     expect(guide).toContain("local emergency services");
     expect(guide).toContain("/tools/appointment-preparation");
     expect(guide).toContain("/tools/caregiver-respite-planner");
+    expect(guide).toContain('id="caregiver-situation"');
+    expect(guide).toContain('<select id="caregiver-need"');
+    expect(guide).toContain('type="checkbox"');
+    expect(guide).not.toContain('rounded-full border px-3 py-2');
     expect(hub).toContain("<CaregiverStartGuide />");
     expect(hub).toContain("<CaregiverQuickActions />");
     expect(hub).toContain("#caregiver-practical");

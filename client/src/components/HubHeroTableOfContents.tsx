@@ -77,9 +77,9 @@ export default function HubHeroTableOfContents({ items, hubKey }: { items: HubHe
   };
   if (!publicItems.length) return null;
   return <div className="mt-6">
-    <nav aria-label="Jump to a section of this hub" className="rounded-2xl border border-white/20 bg-slate-950/20 p-3 backdrop-blur-sm">
-    <p className="px-2 text-xs font-bold uppercase tracking-[0.15em] text-white/75">Explore this hub</p>
-    <div className="mt-2 flex flex-wrap gap-2">{publicItems.map(item => <a key={item.href} href={item.href} className="rounded-xl bg-white/10 px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white">{item.label}{publicRecommendations.includes(item.href) && <span className="ml-2 rounded-full bg-amber-300/90 px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-slate-900">Recommended</span>}</a>)}</div>
+    <nav aria-label="Jump to a section of this hub" className="border-y border-white/25 py-4">
+    <div className="flex flex-wrap items-baseline justify-between gap-2"><p className="text-xs font-bold uppercase tracking-[0.15em] text-white/75">Explore this hub</p><p className="text-xs text-white/65">Choose a section to jump ahead</p></div>
+    <div className="mt-3 grid border-t border-white/15 sm:grid-cols-2 lg:grid-cols-4">{publicItems.map((item, index) => <a key={item.href} href={item.href} className="group flex min-h-[54px] items-center gap-3 border-b border-r border-white/15 px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white"><span className="text-xs font-bold text-white/55">{String(index + 1).padStart(2, "0")}</span><span className="flex-1">{item.label}</span>{publicRecommendations.includes(item.href) && <span className="text-[10px] font-extrabold uppercase tracking-wide text-amber-200">Top pick</span>}</a>)}</div>
     </nav>
     {canEdit && hubKey && <div className="mt-3 rounded-xl border border-white/20 bg-slate-950/30 p-3 text-white">
       <div className="flex flex-wrap items-center justify-between gap-2"><p className="text-xs font-semibold text-white/85"><Settings2 className="mr-1 inline h-3.5 w-3.5" /> Editor controls: order &amp; recommendations</p>{!editing && <button type="button" onClick={beginEditing} className="rounded-lg bg-white/15 px-3 py-1.5 text-xs font-bold hover:bg-white/25">Edit pathways</button>}</div>

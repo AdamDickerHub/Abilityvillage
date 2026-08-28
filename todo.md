@@ -2338,5 +2338,13 @@
 - [x] Add specialist question templates to the care-team question builder while retaining custom questions, copy, print, and download controls
 - [x] Add clear Caregiver Hub and private profile entry points for medication logging and secure caregiver-plan sharing
 - [x] Add focused authorization, share-link, data-isolation, and responsive UI tests before publishing
+
+## Current request: Hub Navigation and Organization Refresh
+- [x] Audit shared HubLayout, PageLayout, Caregiver Hub, and representative hub pages for bubble-heavy navigation and repeated action blocks
+- [x] Replace bubble-heavy section navigation with a compact, structured table of contents that uses plain section links and clear grouping
+- [x] Consolidate repetitive hub callouts into one priority-action panel with aligned actions and clear section hierarchy
+- [x] Apply the shared organization refinement across hubs while preserving all existing resources, routes, and accessible anchor links
+- [x] Replace the Caregiver Hub’s dense situation and concern chips with a calmer, progressive step form while preserving every current pathway
+- [x] Add focused regression coverage and verify Caregivers plus representative shared/custom hubs on desktop and phone widths before publishing
 - [x] Verify and complete shared podcast cross-listing so related shows and episodes appear in their relevant hubs as well as the standalone Podcast Library
 - [x] Add focused regression coverage and verify desktop and phone layouts before publishing

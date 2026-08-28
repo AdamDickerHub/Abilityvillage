@@ -3,7 +3,6 @@ import PageLayout from "@/components/PageLayout";
 import { Link } from "wouter";
 import OrgFilterBar, { OrgItem } from "@/components/OrgFilterBar";
 import PrintShareBar from "@/components/PrintShareBar";
-import { AppealReadinessCta } from "@/components/AppealReadinessCta";
 import {
   ArrowRight, Heart, Users, BookOpen, Home, Calendar,
   DollarSign, Shield, Phone, Globe, Star, CheckCircle,
@@ -26,9 +25,7 @@ const CAREGIVERS_HUB_SECTIONS = [
 import RelatedResources from "@/components/RelatedResources";
 import SEO from "@/components/SEO";
 import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
-import { GuidedStartCta } from "@/components/StartWithSituation";
 import HubProductCollection from "@/components/HubProductCollection";
-import { AppointmentPreparationCta } from "@/components/AppointmentPreparationCta";
 import HubLocalDiscovery from "@/components/HubLocalDiscovery";
 import CaregiverStartGuide from "@/components/CaregiverStartGuide";
 import CaregiverQuickActions from "@/components/CaregiverQuickActions";
@@ -310,27 +307,10 @@ export default function CaregiversPage() {
       breadcrumb={[{ label: "Caregivers", href: "/caregivers" }]}
     >
 	      <div className="py-16">
-		        <div className="container space-y-20">
-		          <CaregiverStartGuide />
-		          <CaregiverQuickActions />
-		          <section className="grid gap-4 md:grid-cols-2">
-		            <Link href="/tools/care-information-sheet" className="rounded-2xl border border-teal-100 bg-white p-6 text-left hover:border-teal-300"><h2 className="text-xl font-bold text-slate-950" style={{ fontFamily: "'Playfair Display', serif" }}>Create a care-information sheet</h2><p className="mt-2 text-sm leading-6 text-slate-600">Make a private, printable summary for trusted support people.</p><span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-teal-700">Open the sheet <ArrowRight className="h-4 w-4" /></span></Link>
-		            <Link href="/tools/care-team-question-builder" className="rounded-2xl border border-orange-100 bg-white p-6 text-left hover:border-orange-300"><h2 className="text-xl font-bold text-slate-950" style={{ fontFamily: "'Playfair Display', serif" }}>Build questions for the care team</h2><p className="mt-2 text-sm leading-6 text-slate-600">Choose, customize, print, or download questions for an upcoming visit.</p><span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-teal-700">Open question builder <ArrowRight className="h-4 w-4" /></span></Link>
-		          </section>
-		          <GuidedStartCta audience="caregivers" message="Choose a calm starting point when needs are changing, support is hard to coordinate, or you need to plan the next step without sorting through every resource." />
-	          <section className="rounded-2xl border border-teal-100 bg-teal-50 p-6 md:p-8">
-	            <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
-	              <div>
-	                <p className="text-xs font-semibold uppercase tracking-widest text-teal-800">Private planning tool</p>
-	                <h2 className="mt-2 text-2xl font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>Make a practical plan for rest and respite.</h2>
-	                <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-700">Write down what is taking the most energy, the kind of break that could help, and the next small actions that feel realistic.</p>
-	              </div>
-	              <Link href="/tools/caregiver-respite-planner" className="inline-flex shrink-0 items-center justify-center rounded-xl bg-teal-700 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-800">Open the Caregiver Plan <ArrowRight className="ml-2 h-4 w-4" /></Link>
-	            </div>
-	          </section>
-	          <HubLocalDiscovery hubName="Caregivers" directoryQuery="caregiver respite support" description="Find caregiver support, respite, training, and disability services near you." />
-	          <AppealReadinessCta />
-	          <AppointmentPreparationCta audience="care or support-planning visit" accent="teal" />
+        <div className="container space-y-16">
+          <CaregiverStartGuide />
+          <CaregiverQuickActions />
+          <HubLocalDiscovery hubName="Caregivers" directoryQuery="caregiver respite support" description="Find caregiver support, respite, training, and disability services near you." />
 	          <HubProductCollection title="Books and practical resources" description="Explore general resources for caregiver resilience, home routines, and accessible daily living alongside the free support, respite, and planning guides in this hub." queries={[{ label: "Caregiver resilience books", query: "caregiver burnout self care books", note: "General reading for rest, resilience, and support planning." }, { label: "Home safety and transfer aids", query: "ergonomic mobility transfer aids caregivers", note: "General equipment to explore for safer routines; consider individualized guidance when needed." }, { label: "Daily living support tools", query: "daily living home safety tools caregivers", note: "General-purpose tools for routines and home accessibility." }]} />
 	          <section>
             <div className="flex items-center gap-3 mb-3">

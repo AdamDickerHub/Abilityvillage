@@ -10,7 +10,6 @@ import HubProductCollection from "@/components/HubProductCollection";
 import { ConditionToHubCards } from "@/components/ConditionToHubCards";
 import { AppointmentPreparationCta } from "@/components/AppointmentPreparationCta";
 import HubHeroTableOfContents from "@/components/HubHeroTableOfContents";
-import HubSecondaryNavigation from "@/components/HubSecondaryNavigation";
 import HubLocalDiscovery from "@/components/HubLocalDiscovery";
 
 
@@ -75,54 +74,13 @@ export default function EducationHub() {
                 From early intervention at birth to college accommodations and vocational training — this hub covers every stage of the educational journey for people with disabilities and their families.
               </p>
               <HubHeroTableOfContents items="auto" hubKey="/education" />
-              <div className="flex flex-wrap gap-3">
-                <Link href="/education/iep" className="inline-flex items-center gap-2 bg-white text-gray-900 px-5 py-3 rounded-xl font-semibold text-sm hover:bg-blue-50 transition-colors shadow">
-                  <ClipboardList className="h-4 w-4" style={{ color: HUB_COLOR }} /> IEP Guide
-                </Link>
-                <Link href="/education/early-intervention" className="inline-flex items-center gap-2 bg-white/20 text-white px-5 py-3 rounded-xl font-semibold text-sm hover:bg-white/30 transition-colors border border-white/30">
-                  <Baby className="h-4 w-4" /> Early Intervention
-                </Link>
-                <Link href="/education/504" className="inline-flex items-center gap-2 bg-white/20 text-white px-5 py-3 rounded-xl font-semibold text-sm hover:bg-white/30 transition-colors border border-white/30">
-                  <School className="h-4 w-4" /> 504 Plans
-                </Link>
-                <Link href="/guides/medical-vs-educational-disability" className="inline-flex items-center gap-2 bg-white/20 text-white px-5 py-3 rounded-xl font-semibold text-sm hover:bg-white/30 transition-colors border border-white/30">
-                  <Stethoscope className="h-4 w-4" /> Diagnosis vs. School Support
-                </Link>
-                <Link href="/education/crisis-support" className="inline-flex items-center gap-2 bg-orange-500 text-white px-5 py-3 rounded-xl font-semibold text-sm hover:bg-orange-600 transition-colors shadow">
-                  <CheckSquare className="h-4 w-4" /> School Crisis Plan
-                </Link>
-              </div>
-              <div className="flex flex-wrap gap-3 mt-3">
-                <Link href="/education/iep#how-to-request" className="inline-flex items-center gap-2 bg-orange-500 text-white px-5 py-3 rounded-xl font-semibold text-sm hover:bg-orange-600 transition-colors shadow">
-                  <FileText className="h-4 w-4" /> Request an IEP
-                </Link>
-              </div>
-              {/* IEP Tools Quick Strip */}
-              <div className="mt-6 flex flex-wrap gap-2 items-center">
-                <span className="text-blue-300 text-xs font-semibold uppercase tracking-widest">Free Tools:</span>
-                <Link href="/iep-prep" className="inline-flex items-center gap-1.5 bg-white/10 text-white text-xs px-3 py-1.5 rounded-full hover:bg-white/20 transition-colors border border-white/20">
-                  <CheckSquare className="h-3 w-3" /> IEP Meeting Prep
-                </Link>
-                <Link href="/tools/education-planning-template" className="inline-flex items-center gap-1.5 bg-white/10 text-white text-xs px-3 py-1.5 rounded-full hover:bg-white/20 transition-colors border border-white/20">
-                  <CheckSquare className="h-3 w-3" /> IEP/504 Planning Template
-                </Link>
-                <Link href="/iep-analyzer" className="inline-flex items-center gap-1.5 bg-white/10 text-white text-xs px-3 py-1.5 rounded-full hover:bg-white/20 transition-colors border border-white/20">
-                  <Brain className="h-3 w-3" /> Rate My IEP (AI)
-                </Link>
-                <Link href="/education/school-questions-checklist" className="inline-flex items-center gap-1.5 bg-white/10 text-white text-xs px-3 py-1.5 rounded-full hover:bg-white/20 transition-colors border border-white/20">
-                  <Wrench className="h-3 w-3" /> School Checklist
-                </Link>
-                <Link href="/education/therapist-questions-checklist" className="inline-flex items-center gap-1.5 bg-white/10 text-white text-xs px-3 py-1.5 rounded-full hover:bg-white/20 transition-colors border border-white/20">
-                  <Wrench className="h-3 w-3" /> Therapist Checklist
-                </Link>
-                <Link href="/transition-timeline" className="inline-flex items-center gap-1.5 bg-white/10 text-white text-xs px-3 py-1.5 rounded-full hover:bg-white/20 transition-colors border border-white/20">
-                  <FileText className="h-3 w-3" /> Transition Timeline
-                </Link>
+              <div className="mt-6 grid border-t border-white/25 sm:grid-cols-2">
+                <Link href="/education/iep" className="group flex items-center justify-between gap-3 border-b border-r border-white/20 px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-white/10"><span><ClipboardList className="mr-2 inline h-4 w-4 text-blue-200" />Start with IEP and 504 support</span><ArrowRight className="h-4 w-4 text-blue-200" /></Link>
+                <Link href="/iep-prep" className="group flex items-center justify-between gap-3 border-b border-r border-white/20 px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-white/10"><span><CheckSquare className="mr-2 inline h-4 w-4 text-blue-200" />Prepare for a school meeting</span><ArrowRight className="h-4 w-4 text-blue-200" /></Link>
               </div>
             </div>
           </div>
         </section>
-        <HubSecondaryNavigation title="On this hub" />
         <HubLocalDiscovery hubName="education and school support" directoryCategory="Special Education" directoryQuery="special education IEP 504 advocates" description="Start with local special-education, early-intervention, and school-support listings, then use the guides and planning tools in this hub to prepare questions." />
 
         <section id="start-here" className="container py-8">
