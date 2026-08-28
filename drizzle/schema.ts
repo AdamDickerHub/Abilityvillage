@@ -57,6 +57,49 @@ export const caregiverStartingPlans = mysqlTable("caregiver_starting_plans", {
 export type CaregiverStartingPlan = typeof caregiverStartingPlans.$inferSelect;
 
 /**
+ * Private, account-scoped medication change notes. This is an organizational
+ * record, not a prescription manager or source of medication advice.
+ */
+export const caregiverMedicationChanges = mysqlTable("caregiver_medication_changes", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("user_id").notNull(),
+  medicationName: varchar("medication_name", { length: 180 }).notNull(),
+  changeType: varchar("change_type", { length: 32 }).notNull(),
+  previousDetails: varchar("previous_details", { length: 240 }),
+  newDetails: varchar("new_details", { length: 240 }),
+  changeDate: timestamp("change_date").notNull(),
+  notes: text("notes"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+}, table => ({
+  ownerCreatedIdx: index("caregiver_medication_changes_owner_created_idx").on(table.userId, table.createdAt),
+}));
+
+/**
+ * Revocable, read-only caregiver-plan links. The original random token is never
+ * persisted: only its SHA-256 hash is stored, so a database read cannot disclose
+ * an active sharing URL.
+ */
+export const caregiverPlanShareLinks = mysqlTable("caregiver_plan_share_links", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("user_id").notNull(),
+  planId: int("plan_id").notNull(),
+  tokenHash: varchar("token_hash", { length: 64 }).notNull(),
+  recipientLabel: varchar("recipient_label", { length: 120 }),
+  expiresAt: timestamp("expires_at").notNull(),
+  revokedAt: timestamp("revoked_at"),
+  lastAccessedAt: timestamp("last_accessed_at"),
+  accessCount: int("access_count").default(0).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+}, table => ({
+  tokenUnique: uniqueIndex("caregiver_plan_share_links_token_unique").on(table.tokenHash),
+  ownerIdx: index("caregiver_plan_share_links_owner_idx").on(table.userId, table.createdAt),
+}));
+
+export type CaregiverMedicationChange = typeof caregiverMedicationChanges.$inferSelect;
+export type CaregiverPlanShareLink = typeof caregiverPlanShareLinks.$inferSelect;
+
+/**
  * Private saved directory searches for signed-in visitors. These shortcuts store
  * filter and distance-preference context so a user can return to a useful search
  * without rebuilding country, state, service, radius, and sort choices.

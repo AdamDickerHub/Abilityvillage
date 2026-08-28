@@ -40,6 +40,8 @@ import {
   Globe,
   FileText,
   ClipboardList,
+  Pill,
+  Share2,
   Zap,
 } from "lucide-react";
 import SEO from "@/components/SEO";
@@ -57,6 +59,8 @@ const MY_TOOLS = [
   { href: "/tools/speech-progress-tracker", icon: Mic, label: "Speech Tracker", desc: "Track speech therapy progress", color: "oklch(0.48 0.12 192)" },
   { href: "/caregivers#start-here", icon: Heart, label: "My Caregiver Starting Plan", desc: "Revisit your private caregiver choices", color: "oklch(0.48 0.12 192)" },
   { href: "/tools/care-team-question-builder", icon: ClipboardList, label: "Care-Team Questions", desc: "Prepare questions for a support visit", color: "oklch(0.72 0.15 55)" },
+  { href: "/tools/medication-change-tracker", icon: Pill, label: "Medication Updates", desc: "Private change history for care visits", color: "oklch(0.60 0.15 30)" },
+  { href: "/caregivers/plan/sharing", icon: Share2, label: "Share Caregiver Plan", desc: "Create revocable read-only links", color: "oklch(0.48 0.12 192)" },
   { href: "/es", icon: Globe, label: "Recursos en Español", desc: "Spanish language resources", color: "oklch(0.55 0.15 140)" },
 ];
 

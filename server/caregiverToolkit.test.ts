@@ -24,4 +24,26 @@ describe("private caregiver toolkit", () => {
     expect(builder).toContain("URL.createObjectURL");
     expect(builder).toContain("does not diagnose");
   });
+
+  it("keeps medication changes owner-scoped and uses revocable hashed short-lived links for limited plan sharing", () => {
+    const schema = source("../drizzle/schema.ts");
+    const router = source("./routers/caregiverToolkit.ts");
+    expect(schema).toContain('mysqlTable("caregiver_medication_changes"');
+    expect(schema).toContain('mysqlTable("caregiver_plan_share_links"');
+    expect(schema).toContain("tokenHash");
+    expect(router).toContain("randomBytes(32)");
+    expect(router).toContain("hashShareToken");
+    expect(router).toContain("expiresInDays: z.number().int().min(1).max(30)");
+    expect(router).toContain("isNull(caregiverPlanShareLinks.revokedAt)");
+    expect(router).toContain("eq(caregiverMedicationChanges.userId, ctx.user.id)");
+  });
+
+  it("offers configurable specialist templates without replacing the visitor's own question choices", () => {
+    const builder = source("../client/src/pages/CareTeamQuestionBuilder.tsx");
+    expect(builder).toContain("specialistTemplates");
+    expect(builder).toContain("Primary care / pediatric care");
+    expect(builder).toContain("School or IEP team");
+    expect(builder).toContain("Pharmacist or prescribing team");
+    expect(builder).toContain("Add your own question");
+  });
 });

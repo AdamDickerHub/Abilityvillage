@@ -258,6 +258,9 @@ import PodcastEpisodePage from "./pages/PodcastEpisodePage";
 import NewsletterConfirm from "./pages/NewsletterConfirm";
 import CareInformationSheet from "./pages/CareInformationSheet";
 import CareTeamQuestionBuilder from "./pages/CareTeamQuestionBuilder";
+import CaregiverMedicationTracker from "./pages/CaregiverMedicationTracker";
+import CaregiverPlanSharing from "./pages/CaregiverPlanSharing";
+import SharedCaregiverPlan from "./pages/SharedCaregiverPlan";
 function ScrollToTop() {
   const [location] = useLocation();
   useEffect(() => {
@@ -328,6 +331,9 @@ function Router() {
       <Route path="/newsletter/confirm" component={NewsletterConfirm} />
       <Route path="/tools/care-information-sheet" component={CareInformationSheet} />
       <Route path="/tools/care-team-question-builder" component={CareTeamQuestionBuilder} />
+      <Route path="/tools/medication-change-tracker" component={CaregiverMedicationTracker} />
+      <Route path="/caregivers/plan/sharing" component={CaregiverPlanSharing} />
+      <Route path="/caregivers/plan/shared/:token" component={SharedCaregiverPlan} />
       <Route path="/crisis" component={CrisisPage} />
       <Route path="/crisis-support" component={CommunityCrisisGuides} />
       <Route path="/crisis/report-abuse-neglect" component={ReportAbuseNeglect} />

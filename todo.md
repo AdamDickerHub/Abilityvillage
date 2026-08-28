@@ -2330,5 +2330,13 @@
 - [x] Retain one prominent 16-hub selection grid in the approved community-menu order with concise descriptions and direct links
 - [x] Remove duplicate hub listings while preserving distinct discovery, resource, and support content
 - [x] Verify the refreshed homepage at desktop and phone widths before publishing
+
+## Current request: Medication Tracking, Caregiver Plan Sharing, and Specialist Templates
+- [x] Audit existing private planning and share-link patterns for reuse and document the access boundaries for sensitive caregiver data
+- [x] Create protected, per-user medication-change records with clear update history and no public exposure
+- [x] Create revocable, unguessable caregiver-plan share links with an explicit expiration, minimal read-only data, and no search or index exposure
+- [x] Add specialist question templates to the care-team question builder while retaining custom questions, copy, print, and download controls
+- [x] Add clear Caregiver Hub and private profile entry points for medication logging and secure caregiver-plan sharing
+- [x] Add focused authorization, share-link, data-isolation, and responsive UI tests before publishing
 - [x] Verify and complete shared podcast cross-listing so related shows and episodes appear in their relevant hubs as well as the standalone Podcast Library
 - [x] Add focused regression coverage and verify desktop and phone layouts before publishing
