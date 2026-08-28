@@ -12,7 +12,6 @@ import SEO from "@/components/SEO";
 import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
 import HubProductCollection from "@/components/HubProductCollection";
 import { GuidedStartCta } from "@/components/StartWithSituation";
-import HubLocalDiscovery from "@/components/HubLocalDiscovery";
 
 
 const navy = "oklch(0.22 0.06 240)";
@@ -93,7 +92,6 @@ export default function SelfAdvocatesPage() {
 	              <Link href="/tools/my-life-plan" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-white" style={{ backgroundColor: coral }}>Open My Life Plan Organizer <ArrowRight className="h-4 w-4" /></Link>
 	            </div>
 	          </section>
-	          <HubLocalDiscovery hubName="Self-Advocates" directoryQuery="self advocacy disability support" description="Find peer support, independent living, rights, and advocacy organizations near you." />
 	          <HubProductCollection title="Books and practical resources" description="Explore general self-advocacy, communication, and independent-living resources alongside the rights, work, and community guides in this hub." queries={[{ label: "Self-advocacy books", query: "self advocacy books for adults with disabilities", note: "General reading for building confidence, communication, and rights awareness." }, { label: "Communication supports", query: "assistive communication devices for adults", note: "General communication tools to explore based on personal preferences and needs." }, { label: "Independent living aids", query: "independent living aids for adults with disabilities", note: "General daily-living tools to consider alongside individualized support planning." }]} />
 
           {/* 4 PILLARS — PrintShareBar */}

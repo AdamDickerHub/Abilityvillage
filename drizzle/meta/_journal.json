@@ -281,6 +281,13 @@
       "when": 1787852725047,
       "tag": "0039_mean_mandarin",
       "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "5",
+      "when": 1787927859564,
+      "tag": "0040_nervous_lifeguard",
+      "breakpoints": true
     }
   ]
 }

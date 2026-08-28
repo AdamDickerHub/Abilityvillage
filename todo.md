@@ -2230,3 +2230,43 @@
 - [x] Inspect the directory results layout and existing signed-out distance messaging
 - [x] Add a concise non-blocking “Sign in for distance” callout inside directory results for logged-out visitors
 - [x] Add regression coverage and verify desktop and phone directory layouts before publishing
+
+## Current request: Directory Blank Cards and Separate Result Sections
+- [x] Audit the database-backed directory cards that are rendering blank or incomplete rows
+- [x] Remove duplicate visible directory cards so the same professional or organization is not shown repeatedly in one result view
+- [x] Add safe field fallbacks or filtering so every visible professional and organization card has a readable name, type, category, location, and action area
+- [x] Enforce exact region, state, province, country, and city filters so selected locations only show listings from that area
+- [x] Split mixed directory results into separate Professionals and Organizations sections when both types are shown
+- [x] Preserve signed-in distance labels, signed-out prompts, favorites, and profile detail actions while fixing the layout
+- [x] Add regression coverage and verify desktop and phone directory layouts before publishing
+- [x] Repair clinic-card title, location, distance, and service layout so provider names remain readable without clipping at desktop and phone widths
+- [x] Prevent repeated city-level distance labels by calculating clinic distance only from a distinct source-backed street address, otherwise clearly suppress the distance label
+- [x] Make the directory title location-aware, using the detected visitor location only when an explicit directory country, state/province, or city filter is not present
+
+## Current request: New York Special-Needs Dentists and Oral Surgeons Filters
+- [x] Confirm the available source-discovery integration and use the existing review-first process for New York-only dentistry and oral-surgery data
+- [x] Audit the existing New York dental directory records for dentist, oral surgeon, sedation, waitlist, and supported-condition signals
+- [x] Add or normalize New York special-needs dentist and oral-surgeon records without duplicating existing public listings
+- [x] Add Dentistry Hub filters and direct directory links for sedation availability, publicly stated waitlist information, oral surgery, and supported conditions
+- [x] Ensure selected New York filters show only New York professionals and do not broaden into other states
+- [x] Add regression coverage and verify desktop and phone Dentistry Hub and directory layouts before publishing
+
+## Current request: Location-Aware Dental Hub Content and Sensory-Friendly Guidance
+- [x] Make the Dental Hub respect the visitor’s selected country or state so unrelated country cards are hidden by default
+- [x] Add an intentional “show more countries” or broaden-view option so visitors can still compare international dental funding when they choose to
+- [x] Make the sensory-friendly dentist guide more obvious from the Dental Hub, including a prominent callout and direct link
+- [x] Preserve Dental Hub sidebar and anchor navigation while adding the more visible sensory-friendly entry point
+- [x] Add regression coverage and verify desktop and phone Dental Hub layouts before publishing
+
+## Current request: Foster-Care Disability Statistic Verification
+- [x] Verify the foster-care disability prevalence statistic against credible published sources before changing site copy
+- [x] Update the visible Foster Care Hub page, related stat cards, and any repeated copy to use the corrected source-supported wording
+- [x] Update page-source metadata, SEO text, or structured source references where the outdated statistic appears
+- [x] Add regression coverage and verify desktop and phone Foster Care Hub layouts before publishing
+
+## Current request: Volunteer Sign-Up Workflow
+- [x] Inspect the existing Volunteers page and administrator review workflow before adding a new public form
+- [x] Add a public volunteer sign-up form with required contact details, availability, interests, accessibility or support notes, and spam protection
+- [x] Route volunteer sign-up submissions into the private administrator approval workflow with clear queue context and approve or deny actions
+- [x] Send appropriate administrator review notifications and applicant decision emails when volunteer requests are approved or denied
+- [x] Add regression coverage and verify desktop and phone Volunteers page and admin-review layouts before publishing

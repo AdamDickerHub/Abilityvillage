@@ -35,7 +35,31 @@ const submitOrgSchema = z.object({
 
 function safeParseJson(val: string | null | undefined, fallback: unknown) {
   if (!val) return fallback;
-  try { return JSON.parse(val); } catch { return fallback; }
+  try { return JSON.parse(val); } catch {
+    const delimitedValues = val.split(";").map(item => item.trim()).filter(Boolean);
+    return delimitedValues.length > 0 ? delimitedValues : fallback;
+  }
+}
+
+function normalizeDirectoryType(value: unknown): "Professional" | "Organization" | null {
+  const normalized = String(value ?? "").trim().toLowerCase();
+  if (["professional", "provider", "clinic", "practice"].includes(normalized)) return "Professional";
+  if (["organization", "organisation", "nonprofit", "non-profit"].includes(normalized)) return "Organization";
+  return null;
+}
+
+function normalizedDirectoryKey(value: unknown): string {
+  return String(value ?? "").trim().toLowerCase().replace(/\s+/g, " ");
+}
+
+function hasMeaningfulDirectoryRecord(row: any, type: "Professional" | "Organization" | null): boolean {
+  return Boolean(
+    type &&
+    normalizedDirectoryKey(row.name) &&
+    normalizedDirectoryKey(row.category) &&
+    normalizedDirectoryKey(row.country) &&
+    (normalizedDirectoryKey(row.city) || normalizedDirectoryKey(row.state) || normalizedDirectoryKey(row.address))
+  );
 }
 
 export const directoryRouter = router({
@@ -112,8 +136,8 @@ export const directoryRouter = router({
       }
       if (hasState) {
         whereParts.push(expandedStateName
-          ? sql`(state = ${normalizedState!} OR state = ${expandedStateName})`
-          : sql`state = ${normalizedState!}`);
+          ? sql`(UPPER(TRIM(state)) = ${normalizedState!} OR LOWER(TRIM(state)) = LOWER(${expandedStateName}))`
+          : sql`UPPER(TRIM(state)) = ${normalizedState!}`);
       }
       if (hasCity) {
         whereParts.push(sql`LOWER(city) = LOWER(${normalizedCity!})`);
@@ -166,30 +190,40 @@ export const directoryRouter = router({
 
       const rawRows = Array.isArray(rowsResult[0]) ? rowsResult[0] : rowsResult;
 
-      const results = rawRows.map((row: any) => ({
-        id: row.id,
-        sourceId: row.sourceId,
-        name: row.name,
-        type: row.type,
-        category: row.category,
-        region: row.region,
-        country: row.country,
-        state: row.state,
-        city: row.city,
-        address: row.address,
-        phone: row.phone,
-        website: row.website,
-        description: row.description,
-        services: safeParseJson(row.services, []),
-        conditions: safeParseJson(row.conditions, []),
-        specialties: safeParseJson(row.specialties, []),
-        insurance: safeParseJson(row.insurance, []),
-        languages: safeParseJson(row.languages, []),
-        rating: row.rating ? parseFloat(row.rating) : null,
-        reviews: row.reviews ?? 0,
-        verified: Boolean(row.verified),
-        featured: Boolean(row.featured),
-      }));
+      const seen = new Set<string>();
+      const results = rawRows.flatMap((row: any) => {
+        const normalizedType = normalizeDirectoryType(row.type);
+        if (!hasMeaningfulDirectoryRecord(row, normalizedType)) return [];
+        const dedupeKey = normalizedDirectoryKey(row.website)
+          ? `website:${normalizedDirectoryKey(row.website)}`
+          : [normalizedType, row.name, row.address, row.city, row.state, row.country].map(normalizedDirectoryKey).join("|");
+        if (seen.has(dedupeKey)) return [];
+        seen.add(dedupeKey);
+        return [{
+          id: row.id,
+          sourceId: row.sourceId,
+          name: String(row.name).trim(),
+          type: normalizedType,
+          category: String(row.category).trim(),
+          region: row.region,
+          country: String(row.country).trim(),
+          state: typeof row.state === "string" ? row.state.trim() : null,
+          city: typeof row.city === "string" ? row.city.trim() : null,
+          address: typeof row.address === "string" ? row.address.trim() : null,
+          phone: row.phone,
+          website: row.website,
+          description: row.description,
+          services: safeParseJson(row.services, []),
+          conditions: safeParseJson(row.conditions, []),
+          specialties: safeParseJson(row.specialties, []),
+          insurance: safeParseJson(row.insurance, []),
+          languages: safeParseJson(row.languages, []),
+          rating: row.rating ? parseFloat(row.rating) : null,
+          reviews: row.reviews ?? 0,
+          verified: Boolean(row.verified),
+          featured: Boolean(row.featured),
+        }];
+      });
 
       return { results, total };
     }),

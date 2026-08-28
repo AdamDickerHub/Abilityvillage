@@ -13,6 +13,8 @@ interface GeoContextValue {
   detectedRegion: Region | null;
   isDetecting: boolean;
   country: string | null;
+  state: string | null;
+  city: string | null;
 }
 
 const GeoContext = createContext<GeoContextValue>({
@@ -21,6 +23,8 @@ const GeoContext = createContext<GeoContextValue>({
   detectedRegion: null,
   isDetecting: false,
   country: null,
+  state: null,
+  city: null,
 });
 
 // Map ISO country codes to Ability Village regions
@@ -54,11 +58,11 @@ export function GeoProvider({ children }: { children: ReactNode }) {
   const [detectedRegion, setDetectedRegion] = useState<Region | null>(null);
   const [isDetecting, setIsDetecting] = useState(false);
   const [country, setCountry] = useState<string | null>(null);
+  const [state, setState] = useState<string | null>(null);
+  const [city, setCity] = useState<string | null>(null);
 
   useEffect(() => {
-    // Only auto-detect if user hasn't manually set a preference
     const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) return;
 
     setIsDetecting(true);
     fetch("https://ipapi.co/json/", { signal: AbortSignal.timeout(4000) })
@@ -68,8 +72,11 @@ export function GeoProvider({ children }: { children: ReactNode }) {
           const detected = mapCountryToRegion(data.country_code);
           setDetectedRegion(detected);
           setCountry(data.country_name || data.country_code);
-          // Auto-apply detected region if it's not "all"
-          if (detected !== "all") {
+          setState(data.region || data.region_code || null);
+          setCity(data.city || null);
+          // Preserve a visitor's manual browsing preference, while always retaining
+          // the detected location for locally relevant headings and suggestions.
+          if (!saved && detected !== "all") {
             setRegionState(detected);
             localStorage.setItem(STORAGE_KEY, detected);
           }
@@ -87,7 +94,7 @@ export function GeoProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <GeoContext.Provider value={{ region, setRegion, detectedRegion, isDetecting, country }}>
+    <GeoContext.Provider value={{ region, setRegion, detectedRegion, isDetecting, country, state, city }}>
       {children}
     </GeoContext.Provider>
   );

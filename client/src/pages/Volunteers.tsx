@@ -11,6 +11,10 @@ import SEO from "@/components/SEO";
 import HubProductCollection from "@/components/HubProductCollection";
 import { GuidedStartCta } from "@/components/StartWithSituation";
 import HubLocalDiscovery from "@/components/HubLocalDiscovery";
+import { useState } from "react";
+import { trpc } from "@/lib/trpc";
+import FormSuccessNotice from "@/components/forms/FormSuccessNotice";
+import HoneypotField from "@/components/forms/HoneypotField";
 
 const navy = "oklch(0.22 0.06 240)";
 const green = "oklch(0.55 0.15 140)";
@@ -41,6 +45,62 @@ const volunteerOrgs: OrgItem[] = [
   { name: "Disability Rights Advocates (Volunteer)", region: "🇺🇸 USA — California", desc: "Law students and attorneys volunteer with DRA on disability rights impact litigation — pro bono legal work with national impact.", url: "https://dralegal.org/get-involved/", tags: ["Legal", "Pro Bono"] },
 ];
 
+const INTEREST_OPTIONS = ["Buddy or companion", "Sports or events", "Respite or family support", "Tutoring or education", "Transportation", "Professional skills", "Advocacy or outreach", "Other community support"];
+
+function VolunteerApplicationForm() {
+  const [submitted, setSubmitted] = useState(false);
+  const [websiteConfirm, setWebsiteConfirm] = useState("");
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [form, setForm] = useState({ name: "", email: "", phone: "", country: "", stateProvince: "", city: "", interests: [] as string[], availability: "", accessibilityNotes: "", experience: "", message: "", privacyConfirmed: false });
+  const submitMutation = trpc.volunteers.submitApplication.useMutation({ onSuccess: () => setSubmitted(true) });
+
+  const toggleInterest = (interest: string) => setForm(current => ({ ...current, interests: current.interests.includes(interest) ? current.interests.filter(item => item !== interest) : [...current.interests, interest] }));
+  const handleSubmit = (event: React.FormEvent) => {
+    event.preventDefault();
+    const nextErrors: Record<string, string> = {};
+    if (!form.name.trim()) nextErrors.name = "Please enter your name.";
+    if (!/^\S+@\S+\.\S+$/.test(form.email)) nextErrors.email = "Enter a valid email address.";
+    if (!form.country.trim()) nextErrors.country = "Please enter your country.";
+    if (form.interests.length === 0) nextErrors.interests = "Choose at least one area of interest.";
+    if (!form.availability.trim()) nextErrors.availability = "Tell us what availability might work for you.";
+    if (!form.privacyConfirmed) nextErrors.privacy = "Please confirm before sending your application.";
+    if (Object.keys(nextErrors).length > 0) return setErrors(nextErrors);
+    setErrors({});
+    submitMutation.mutate({ ...form, privacyConfirmed: true as const, phone: form.phone || undefined, stateProvince: form.stateProvince || undefined, city: form.city || undefined, accessibilityNotes: form.accessibilityNotes || undefined, experience: form.experience || undefined, message: form.message || undefined, websiteConfirm });
+  };
+
+  if (submitted) return <FormSuccessNotice title="Your volunteer application is under review" message="Thank you for offering your time. Your application is private and has been sent to the Ability Village team for review. This does not automatically place you in a volunteer role; we will contact you about next steps." action={<button type="button" onClick={() => setSubmitted(false)} className="rounded-xl bg-emerald-700 px-5 py-3 text-sm font-bold text-white">Submit another application</button>} />;
+
+  return (
+    <form id="volunteer-application" noValidate onSubmit={handleSubmit} className="relative rounded-3xl border border-emerald-100 bg-white p-5 shadow-sm sm:p-8" aria-labelledby="volunteer-application-heading">
+      <HoneypotField value={websiteConfirm} onChange={setWebsiteConfirm} />
+      <div className="mb-7 grid gap-4 md:grid-cols-[1fr_auto] md:items-end">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-700">Volunteer application</p>
+          <h2 id="volunteer-application-heading" className="mt-2 text-3xl font-bold text-slate-950" style={{ fontFamily: "'Playfair Display', serif" }}>Tell us how you would like to help</h2>
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">Applications are private. An administrator reviews each one before any follow-up, and approval does not automatically assign a volunteer role.</p>
+        </div>
+        <a href="mailto:info@abilityvillage.com" className="text-sm font-bold text-emerald-800 underline underline-offset-2">Questions? Email us</a>
+      </div>
+      <div className="grid gap-4 md:grid-cols-2">
+        <label className="block text-sm font-bold text-slate-700">Full name *<input value={form.name} onChange={event => setForm({ ...form, name: event.target.value })} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 font-normal focus:outline-none focus:ring-2 focus:ring-emerald-500" autoComplete="name" aria-invalid={Boolean(errors.name)} />{errors.name && <span className="mt-1 block text-xs font-semibold text-red-600">{errors.name}</span>}</label>
+        <label className="block text-sm font-bold text-slate-700">Email address *<input type="email" value={form.email} onChange={event => setForm({ ...form, email: event.target.value })} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 font-normal focus:outline-none focus:ring-2 focus:ring-emerald-500" autoComplete="email" aria-invalid={Boolean(errors.email)} />{errors.email && <span className="mt-1 block text-xs font-semibold text-red-600">{errors.email}</span>}</label>
+        <label className="block text-sm font-bold text-slate-700">Phone number <span className="font-normal text-slate-500">(optional)</span><input type="tel" value={form.phone} onChange={event => setForm({ ...form, phone: event.target.value })} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 font-normal focus:outline-none focus:ring-2 focus:ring-emerald-500" autoComplete="tel" /></label>
+        <label className="block text-sm font-bold text-slate-700">Country *<input value={form.country} onChange={event => setForm({ ...form, country: event.target.value })} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 font-normal focus:outline-none focus:ring-2 focus:ring-emerald-500" autoComplete="country-name" aria-invalid={Boolean(errors.country)} />{errors.country && <span className="mt-1 block text-xs font-semibold text-red-600">{errors.country}</span>}</label>
+        <label className="block text-sm font-bold text-slate-700">State, province, or region <span className="font-normal text-slate-500">(optional)</span><input value={form.stateProvince} onChange={event => setForm({ ...form, stateProvince: event.target.value })} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 font-normal focus:outline-none focus:ring-2 focus:ring-emerald-500" autoComplete="address-level1" /></label>
+        <label className="block text-sm font-bold text-slate-700">City <span className="font-normal text-slate-500">(optional)</span><input value={form.city} onChange={event => setForm({ ...form, city: event.target.value })} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 font-normal focus:outline-none focus:ring-2 focus:ring-emerald-500" autoComplete="address-level2" /></label>
+      </div>
+      <fieldset className="mt-6"><legend className="text-sm font-bold text-slate-700">How would you like to contribute? *</legend><div className="mt-3 grid gap-2 sm:grid-cols-2">{INTEREST_OPTIONS.map(interest => <label key={interest} className="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-700"><input type="checkbox" checked={form.interests.includes(interest)} onChange={() => toggleInterest(interest)} className="h-4 w-4 accent-emerald-700" />{interest}</label>)}</div>{errors.interests && <span className="mt-1 block text-xs font-semibold text-red-600">{errors.interests}</span>}</fieldset>
+      <label className="mt-6 block text-sm font-bold text-slate-700">Availability *<input value={form.availability} onChange={event => setForm({ ...form, availability: event.target.value })} placeholder="For example: evenings, weekends, one Saturday each month" className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 font-normal focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-invalid={Boolean(errors.availability)} />{errors.availability && <span className="mt-1 block text-xs font-semibold text-red-600">{errors.availability}</span>}</label>
+      <div className="mt-6 grid gap-4 md:grid-cols-2"><label className="block text-sm font-bold text-slate-700">Accessibility or support notes <span className="font-normal text-slate-500">(optional)</span><textarea value={form.accessibilityNotes} onChange={event => setForm({ ...form, accessibilityNotes: event.target.value })} rows={4} className="mt-2 w-full resize-y rounded-xl border border-slate-200 px-4 py-3 font-normal focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Only share details you want the team to consider when communicating with you." /></label><label className="block text-sm font-bold text-slate-700">Relevant experience <span className="font-normal text-slate-500">(optional)</span><textarea value={form.experience} onChange={event => setForm({ ...form, experience: event.target.value })} rows={4} className="mt-2 w-full resize-y rounded-xl border border-slate-200 px-4 py-3 font-normal focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Experience is welcome but not required." /></label></div>
+      <label className="mt-6 block text-sm font-bold text-slate-700">Anything else you would like us to know? <span className="font-normal text-slate-500">(optional)</span><textarea value={form.message} onChange={event => setForm({ ...form, message: event.target.value })} rows={4} className="mt-2 w-full resize-y rounded-xl border border-slate-200 px-4 py-3 font-normal focus:outline-none focus:ring-2 focus:ring-emerald-500" /></label>
+      <label className="mt-6 flex items-start gap-3 rounded-xl bg-emerald-50 p-4 text-sm leading-relaxed text-emerald-950"><input type="checkbox" checked={form.privacyConfirmed} onChange={event => setForm({ ...form, privacyConfirmed: event.target.checked })} className="mt-1 h-4 w-4 shrink-0 accent-emerald-700" />I understand this application is private, will be reviewed by Ability Village, and does not automatically place me in a volunteer role.</label>{errors.privacy && <span className="mt-1 block text-xs font-semibold text-red-600">{errors.privacy}</span>}
+      {submitMutation.error && <p className="mt-4 text-sm font-semibold text-red-700" role="alert">We could not send your application. Please try again or email info@abilityvillage.com.</p>}
+      <button type="submit" disabled={submitMutation.isPending} className="mt-6 inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-70">{submitMutation.isPending ? "Sending application…" : "Send volunteer application"}<ArrowRight className="h-4 w-4" /></button>
+    </form>
+  );
+}
+
 export default function VolunteersPage() {
   return (
     <>
@@ -56,6 +116,7 @@ export default function VolunteersPage() {
 	      <div className="py-16">
 	        <div className="container space-y-20">
 	          <GuidedStartCta audience="volunteers" message="Start with the kind of contribution that fits—one-to-one connection, sports, respite, transportation, or professional skills—then find the role and organization that match your time." href="#volunteer-roles" actionLabel="Explore volunteer roles" />
+	          <VolunteerApplicationForm />
 	          <HubLocalDiscovery hubName="Volunteer Opportunities" directoryQuery="disability organization volunteer opportunities" description="Find disability organizations, inclusive programs, and volunteer opportunities near you." />
 	          <HubProductCollection title="Books and practical resources" description="Explore general disability-inclusion training, volunteer coordination, and communication resources alongside the free role, safety, and organization guides in this hub." queries={[{ label: "Disability inclusion training", query: "disability inclusion training volunteer guide", note: "General books and training resources for learning inclusive volunteer practices." }, { label: "Volunteer coordination", query: "volunteer management organizer nonprofit", note: "General planning resources for organizing volunteer commitments and community work." }, { label: "Inclusive communication", query: "inclusive communication disability guide", note: "General communication resources to explore before supporting a disability organization." }]} />
 
@@ -197,9 +258,9 @@ export default function VolunteersPage() {
               <Link href="/directory?q=volunteer+disability" className="px-8 py-4 rounded-xl text-white font-bold text-sm transition-all hover:-translate-y-0.5 shadow-lg" style={{ backgroundColor: orange }}>
                 Find Opportunities
               </Link>
-              <Link href="/contact" className="px-8 py-4 rounded-xl border-2 border-white text-white font-semibold text-sm hover:bg-white/10 transition-all">
-                Contact Our Team
-              </Link>
+	              <a href="#volunteer-application" className="px-8 py-4 rounded-xl border-2 border-white text-white font-semibold text-sm hover:bg-white/10 transition-all">
+	                Apply to Volunteer
+	              </a>
             </div>
           </section>
 

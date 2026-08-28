@@ -13,8 +13,8 @@ import SEO from "@/components/SEO";
 
 const WAYS = [
   { icon: Users, title: "Volunteer", color: "oklch(0.48 0.12 192)", bg: "oklch(0.97 0.02 192)",
-    desc: "Help moderate content, translate pages, or provide expertise in your field. We especially need volunteers with lived experience of disability.",
-    cta: "Apply to Volunteer", href: "mailto:volunteer@abilityvillage.com" },
+    desc: "Apply to share your time, lived experience, skills, or community connections. Every application is private and reviewed before the team follows up.",
+    cta: "Apply to Volunteer", href: "/volunteers#volunteer-application" },
   { icon: BookOpen, title: "Submit Content", color: "oklch(0.55 0.15 140)", bg: "oklch(0.97 0.02 140)",
     desc: "Write a guide, share a resource, or suggest a condition page. Your expertise helps thousands of families navigate disability.",
     cta: "Submit Content", href: "/feature-requests" },

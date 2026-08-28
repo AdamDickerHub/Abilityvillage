@@ -133,6 +133,39 @@ export type ContactSubmission = typeof contactSubmissions.$inferSelect;
 export type InsertContactSubmission = typeof contactSubmissions.$inferInsert;
 
 /**
+ * Volunteer applications are private applicant records. A submitted application
+ * does not create a public profile or automatically match a volunteer role.
+ * Administrators must record an approval or rejection before any follow-up.
+ */
+export const volunteerApplications = mysqlTable("volunteer_applications", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 256 }).notNull(),
+  email: varchar("email", { length: 320 }).notNull(),
+  phone: varchar("phone", { length: 50 }),
+  country: varchar("country", { length: 128 }).notNull(),
+  stateProvince: varchar("state_province", { length: 128 }),
+  city: varchar("city", { length: 128 }),
+  interests: text("interests").notNull(),
+  availability: varchar("availability", { length: 256 }).notNull(),
+  accessibilityNotes: text("accessibility_notes"),
+  experience: text("experience"),
+  message: text("message"),
+  privacyConfirmed: boolean("privacy_confirmed").default(false).notNull(),
+  status: mysqlEnum("status", ["pending", "approved", "rejected"]).default("pending").notNull(),
+  adminNotes: text("admin_notes"),
+  reviewedByUserId: int("reviewed_by_user_id"),
+  reviewedAt: timestamp("reviewed_at"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+}, table => ({
+  statusCreatedIdx: index("volunteer_applications_status_created_idx").on(table.status, table.createdAt),
+  emailIdx: index("volunteer_applications_email_idx").on(table.email),
+}));
+
+export type VolunteerApplication = typeof volunteerApplications.$inferSelect;
+export type InsertVolunteerApplication = typeof volunteerApplications.$inferInsert;
+
+/**
  * Candidates discovered from official Canadian service-navigation sources.
  * They are never public listings: an administrator must independently review
  * and choose whether to create a separate approved directory entry.

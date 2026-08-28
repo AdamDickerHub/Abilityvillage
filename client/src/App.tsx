@@ -427,6 +427,7 @@ function Router() {
       <Route path="/:hub/crisis-situations" component={HubCrisisSupport} />
       {/* Foster Care Hub sub-pages */}
       <Route path="/foster-care/parents" component={FosterParents} />
+      <Route path="/foster-care/children-with-disabilities"><RedirectTo to="/foster-care/children-disabilities" /></Route>
       <Route path="/foster-care/children-disabilities" component={FosterChildrenDisabilities} />
       <Route path="/foster-care/financial" component={FosterCareFinancial} />
       <Route path="/foster-care/transition" component={FosterCareTransition} />

@@ -112,7 +112,7 @@ import FirstMonthPerformanceReview from "@/components/FirstMonthPerformanceRevie
 import { GuidedStartConversionSummary, QuarterlySearchInsightsChecklist } from "@/components/AdminInsightReviewGuides";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
-type AdminTab = "submissions" | "users" | "blog" | "claims" | "newsletter" | "events" | "org-suggestions" | "feature-requests" | "analytics" | "downloads" | "search-analytics" | "resource-proposals" | "community-qa" | "reviews" | "contact-submissions";
+type AdminTab = "submissions" | "users" | "blog" | "claims" | "newsletter" | "events" | "org-suggestions" | "feature-requests" | "analytics" | "downloads" | "search-analytics" | "resource-proposals" | "community-qa" | "reviews" | "contact-submissions" | "volunteer-applications";
 type RejectionPrompt = { title: string; description: string; onConfirm: (note: string) => void };
 type ApprovalPrompt = { title: string; description: string; onConfirm: (message: string) => void };
 
@@ -143,9 +143,10 @@ export default function AdminDashboard() {
   const { user, loading, isAuthenticated } = useAuth();
   const utils = trpc.useUtils();
   const directContactSubmissionId = Number(new URLSearchParams(window.location.search).get("submission")) || null;
+  const directVolunteerApplicationId = Number(new URLSearchParams(window.location.search).get("application")) || null;
   const [activeTab, setActiveTab] = useState<AdminTab>(() => {
     const requested = new URLSearchParams(window.location.search).get("tab") as AdminTab | null;
-    const allowed: AdminTab[] = ["submissions", "users", "blog", "claims", "newsletter", "events", "org-suggestions", "feature-requests", "analytics", "downloads", "search-analytics", "resource-proposals", "community-qa", "reviews", "contact-submissions"];
+    const allowed: AdminTab[] = ["submissions", "users", "blog", "claims", "newsletter", "events", "org-suggestions", "feature-requests", "analytics", "downloads", "search-analytics", "resource-proposals", "community-qa", "reviews", "contact-submissions", "volunteer-applications"];
     return requested && allowed.includes(requested) ? requested : "submissions";
   });
   const [showEmailPreview, setShowEmailPreview] = useState(false);
@@ -163,8 +164,10 @@ export default function AdminDashboard() {
   const [rejectionPrompt, setRejectionPrompt] = useState<RejectionPrompt | null>(null);
   const [approvalPrompt, setApprovalPrompt] = useState<ApprovalPrompt | null>(null);
   const [expandedContactSubmission, setExpandedContactSubmission] = useState<number | null>(directContactSubmissionId);
+  const [expandedVolunteerApplication, setExpandedVolunteerApplication] = useState<number | null>(directVolunteerApplicationId);
   const [decisionEmailFeedback, setDecisionEmailFeedback] = useState("");
   const [contactStatusFilter, setContactStatusFilter] = useState<"pending" | "approved" | "rejected" | "all">(() => directContactSubmissionId ? "all" : "pending");
+  const [volunteerStatusFilter, setVolunteerStatusFilter] = useState<"pending" | "approved" | "rejected" | "all">(() => directVolunteerApplicationId ? "all" : "pending");
 
   const { data: submissions, isLoading: subLoading, refetch: refetchSubs } = trpc.practice.getAll.useQuery({}, {
     enabled: isAuthenticated && user?.role === "admin",
@@ -205,6 +208,12 @@ export default function AdminDashboard() {
   });
   const reviewContactSubmissionMutation = trpc.contact.review.useMutation({
     onSuccess: (data) => { utils.contact.adminList.invalidate(); setDecisionEmailFeedback(data.emailDelivered ? "Decision saved and a review-outcome email was sent to the applicant." : "Decision saved. The applicant email could not be delivered."); },
+  });
+  const { data: volunteerApplications, isLoading: volunteerApplicationsLoading } = trpc.volunteers.adminListApplications.useQuery({ status: "all" }, {
+    enabled: isAuthenticated && user?.role === "admin",
+  });
+  const reviewVolunteerApplicationMutation = trpc.volunteers.adminReviewApplication.useMutation({
+    onSuccess: (data) => { utils.volunteers.adminListApplications.invalidate(); setDecisionEmailFeedback(data.emailDelivered ? "Decision saved and a review-outcome email was sent to the volunteer applicant." : "Decision saved. The volunteer applicant email could not be delivered."); },
   });
   const resendNewsletterConfirmationMutation = trpc.newsletter.resendConfirmation.useMutation({
     onSuccess: (data) => setDecisionEmailFeedback(data.emailDelivered ? "A newsletter confirmation reminder was sent." : "The confirmation reminder could not be delivered."),
@@ -339,10 +348,12 @@ export default function AdminDashboard() {
   const orgSuggestionPendingCount = (orgSuggestions as any[])?.filter((suggestion: any) => suggestion.status === "pending").length ?? 0;
   const resourceProposalPendingCount = (resourceProposals ?? []).filter(proposal => proposal.status === "pending").length;
   const contactSubmissionPendingCount = (contactSubmissions ?? []).filter(submission => submission.status === "pending").length;
+  const volunteerApplicationPendingCount = (volunteerApplications ?? []).filter(application => application.status === "pending").length;
+  const visibleVolunteerApplications = (volunteerApplications ?? []).filter(application => volunteerStatusFilter === "all" || application.status === volunteerStatusFilter);
   const claimPendingCount = claims?.filter((claim: any) => claim.status === "pending").length ?? 0;
   const communityPendingCount = ((pendingQuestions as any[])?.length ?? 0) + ((pendingAnswers as any[])?.length ?? 0);
   const reviewPendingCount = (pendingReviews as any[])?.length ?? 0;
-  const totalPendingApprovalCount = pendingCount + eventPendingCount + orgSuggestionPendingCount + resourceProposalPendingCount + contactSubmissionPendingCount + claimPendingCount + communityPendingCount + reviewPendingCount;
+  const totalPendingApprovalCount = pendingCount + eventPendingCount + orgSuggestionPendingCount + resourceProposalPendingCount + contactSubmissionPendingCount + volunteerApplicationPendingCount + claimPendingCount + communityPendingCount + reviewPendingCount;
   const publishedPosts = posts?.filter(p => p.published).length ?? 0;
   const draftPosts = posts?.filter(p => !p.published).length ?? 0;
   const adminTabs = [
@@ -351,6 +362,7 @@ export default function AdminDashboard() {
     { id: "org-suggestions" as AdminTab, label: "Org Suggestions", icon: Building2, badge: orgSuggestionPendingCount },
     { id: "resource-proposals" as AdminTab, label: "Resource Proposals", icon: Lightbulb, badge: resourceProposalPendingCount },
     { id: "contact-submissions" as AdminTab, label: "Contact Submissions", icon: Mail, badge: contactSubmissionPendingCount },
+    { id: "volunteer-applications" as AdminTab, label: "Volunteer Applications", icon: Users, badge: volunteerApplicationPendingCount },
     { id: "claims" as AdminTab, label: "Claim Requests", icon: Shield, badge: claimPendingCount },
     { id: "community-qa" as AdminTab, label: "Community Q&A", icon: MessageSquare, badge: communityPendingCount },
     { id: "reviews" as AdminTab, label: "Reviews", icon: Star, badge: reviewPendingCount },
@@ -663,6 +675,39 @@ export default function AdminDashboard() {
                     </div>}
                   </article>
                 );
+              })}
+            </section>
+          )}
+
+          {/* -- VOLUNTEER APPLICATIONS TAB -- */}
+          {activeTab === "volunteer-applications" && (
+            <section aria-labelledby="volunteer-applications-heading">
+              <div className="mb-5 flex flex-col gap-2 rounded-2xl border border-emerald-100 bg-emerald-50 p-4 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-800">Private review queue</p>
+                  <h2 id="volunteer-applications-heading" className="mt-1 text-xl font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>Volunteer applications</h2>
+                  <p className="mt-1 text-sm text-slate-600">Applications stay private. Approval permits a follow-up conversation; it does not automatically place anyone into a volunteer role.</p>
+                </div>
+                <span className="w-fit rounded-full bg-amber-100 px-3 py-1 text-sm font-bold text-amber-900">{volunteerApplicationPendingCount} awaiting decision</span>
+              </div>
+              <div className="mb-4 flex flex-wrap items-center gap-2" aria-label="Filter volunteer applications by review status">
+                <span className="mr-1 text-xs font-bold uppercase tracking-wide text-slate-500">Show</span>
+                {(["pending", "approved", "rejected", "all"] as const).map(status => <button key={status} type="button" onClick={() => setVolunteerStatusFilter(status)} className={`rounded-full px-3 py-1.5 text-xs font-bold capitalize transition-colors ${volunteerStatusFilter === status ? "bg-emerald-700 text-white" : "bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-emerald-50"}`}>{status === "all" ? "All applications" : status === "pending" ? "Pending review" : status}</button>)}
+              </div>
+              {volunteerApplicationsLoading && <div className="flex justify-center py-16"><Loader2 className="h-6 w-6 animate-spin text-emerald-700" /></div>}
+              {!volunteerApplicationsLoading && visibleVolunteerApplications.length === 0 && <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center"><Users className="mx-auto h-10 w-10 text-slate-300" /><h3 className="mt-3 text-lg font-semibold text-slate-700">No volunteer applications yet</h3><p className="mt-1 text-sm text-slate-500">New applications from the Volunteers page will appear here, with a direct link in the administrator email.</p></div>}
+              {!volunteerApplicationsLoading && visibleVolunteerApplications.map(application => {
+                const isExpanded = expandedVolunteerApplication === application.id;
+                const isTarget = directVolunteerApplicationId === application.id;
+                let interests: string[] = [];
+                try { interests = JSON.parse(application.interests) as string[]; } catch { interests = [application.interests]; }
+                return <article key={application.id} className={`mb-3 overflow-hidden rounded-2xl border bg-white shadow-sm ${isTarget ? "border-emerald-500 ring-2 ring-emerald-200" : "border-slate-100"}`}>
+                  <div className="flex cursor-pointer flex-col gap-3 p-5 sm:flex-row sm:items-center" onClick={() => setExpandedVolunteerApplication(isExpanded ? null : application.id)}>
+                    <div className="min-w-0 flex-1"><div className="flex flex-wrap items-center gap-2"><h3 className="font-semibold text-slate-900">{application.name}</h3>{isTarget && <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-800">Opened from email</span>}</div><p className="mt-1 text-sm text-slate-600">{application.email} · {[application.city, application.stateProvince, application.country].filter(Boolean).join(", ")}</p><p className="mt-1 text-xs font-medium" style={{ color: STATUS_COLORS[application.status] ?? STATUS_COLORS.pending }}>{application.status === "pending" ? "Awaiting your decision" : application.status === "approved" ? "Approved" : "Denied"} · Application #{application.id}</p></div>
+                    <div className="flex shrink-0 items-center gap-2" onClick={event => event.stopPropagation()}>{application.status === "pending" && <><button onClick={() => setApprovalPrompt({ title: `Approve ${application.name}`, description: "Confirm this application and optionally add a personal note for the volunteer applicant. Approval does not assign a volunteer role.", onConfirm: adminNotes => reviewVolunteerApplicationMutation.mutate({ id: application.id, status: "approved", adminNotes }) })} disabled={reviewVolunteerApplicationMutation.isPending} className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white"><CheckCircle className="h-3.5 w-3.5" />Approve</button><button onClick={() => setRejectionPrompt({ title: `Deny ${application.name}`, description: "This private denial note is required and will be included in the applicant’s decision email.", onConfirm: adminNotes => reviewVolunteerApplicationMutation.mutate({ id: application.id, status: "rejected", adminNotes }) })} disabled={reviewVolunteerApplicationMutation.isPending} className="inline-flex items-center gap-1 rounded-lg bg-red-600 px-3 py-1.5 text-xs font-bold text-white"><XCircle className="h-3.5 w-3.5" />Deny</button></>}{isExpanded ? <ChevronUp className="h-4 w-4 text-slate-400" /> : <ChevronDown className="h-4 w-4 text-slate-400" />}</div>
+                  </div>
+                  {isExpanded && <div className="border-t border-slate-100 bg-slate-50 p-5"><dl className="grid gap-4 text-sm sm:grid-cols-2"><div><dt className="text-xs font-bold uppercase tracking-wide text-slate-500">Availability</dt><dd className="mt-1 text-slate-900">{application.availability}</dd></div><div><dt className="text-xs font-bold uppercase tracking-wide text-slate-500">Submitted</dt><dd className="mt-1 text-slate-900">{new Date(application.createdAt).toLocaleString()}</dd></div>{application.phone && <div><dt className="text-xs font-bold uppercase tracking-wide text-slate-500">Phone</dt><dd className="mt-1 text-slate-900">{application.phone}</dd></div>}<div><dt className="text-xs font-bold uppercase tracking-wide text-slate-500">Privacy confirmation</dt><dd className="mt-1 text-slate-900">{application.privacyConfirmed ? "Confirmed" : "Not confirmed"}</dd></div></dl><div className="mt-5"><p className="text-xs font-bold uppercase tracking-wide text-slate-500">Areas of interest</p><div className="mt-2 flex flex-wrap gap-2">{interests.map(interest => <span key={interest} className="rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-800">{interest}</span>)}</div></div>{application.accessibilityNotes && <div className="mt-5"><p className="text-xs font-bold uppercase tracking-wide text-slate-500">Accessibility or support notes</p><p className="mt-1 whitespace-pre-wrap text-sm leading-6 text-slate-800">{application.accessibilityNotes}</p></div>}{application.experience && <div className="mt-5"><p className="text-xs font-bold uppercase tracking-wide text-slate-500">Relevant experience</p><p className="mt-1 whitespace-pre-wrap text-sm leading-6 text-slate-800">{application.experience}</p></div>}{application.message && <div className="mt-5"><p className="text-xs font-bold uppercase tracking-wide text-slate-500">Applicant message</p><p className="mt-1 whitespace-pre-wrap text-sm leading-6 text-slate-800">{application.message}</p></div>}{application.adminNotes && <div className="mt-5 rounded-xl border border-slate-200 bg-white p-3"><p className="text-xs font-bold uppercase tracking-wide text-slate-500">Private decision note</p><p className="mt-1 whitespace-pre-wrap text-sm text-slate-700">{application.adminNotes}</p></div>}</div>}
+                </article>;
               })}
             </section>
           )}

@@ -328,12 +328,17 @@ function buildSavedSearchLabel(parts: Array<string | null | undefined>): string 
   return meaningful.length > 0 ? meaningful.slice(0, 4).join(" · ") : "Directory search";
 }
 
-function listingLocationKey(listing: Pick<Listing, "city" | "state" | "country">): string {
-  return [listing.city, listing.state, listing.country].filter(Boolean).join(", ");
+function hasSourceBackedStreetAddress(listing: { address?: unknown }): listing is { address: string } {
+  const address = typeof listing.address === "string" ? listing.address.trim() : "";
+  return address.length >= 6 && /\d/.test(address);
+}
+
+function listingLocationKey(listing: Pick<Listing, "city" | "state" | "country"> & { address?: unknown }): string {
+  return [hasSourceBackedStreetAddress(listing) ? listing.address : "", listing.city, listing.state, listing.country].filter(Boolean).join(", ");
 }
 
 function getCachedListingCoordinate(
-  listing: Pick<Listing, "city" | "state" | "country">,
+  listing: Pick<Listing, "city" | "state" | "country"> & { address?: unknown },
   cache: Record<string, { lat: number; lng: number } | null> | undefined,
 ): { lat: number; lng: number } | null | undefined {
   if (!cache) return undefined;
@@ -403,18 +408,18 @@ function ListingCard({ listing, distanceKm, isVerified, showDistancePrompt, dist
                   <Navigation className="h-3 w-3" /> Sign in to see distance
                 </button>
               )}
-              <span className="text-xs text-gray-400">
-                {REGION_LABELS[listing.region]?.flag ?? "🌍"} {REGION_LABELS[listing.region]?.label}
-              </span>
-            </div>
-            <h3 className="font-bold text-gray-900 text-base leading-tight group-hover:text-teal-700 transition-colors">
+                <span className="text-xs text-gray-400">
+                  {REGION_LABELS[listing.region]?.flag ?? "🌍"} {REGION_LABELS[listing.region]?.label}
+                </span>
+              </div>
+            <h3 className="font-bold text-gray-900 text-base leading-snug break-words group-hover:text-teal-700 transition-colors">
               {listing.name}
             </h3>
           </div>
         </div>
         <div className="flex items-center gap-3 text-xs text-gray-500 mb-3">
           <span className="flex items-center gap-1"><Building2 className="h-3 w-3" />{listing.category}</span>
-          <span className="flex items-center gap-1"><MapPin className="h-3 w-3" />{listing.city}, {listing.country}</span>
+          <span className="flex items-center gap-1"><MapPin className="h-3 w-3" />{[listing.city, listing.state, listing.country].filter(Boolean).join(", ")}</span>
         </div>
         <p className="text-sm text-gray-600 leading-relaxed mb-4 line-clamp-3 flex-1">
           {listing.description}
@@ -493,10 +498,102 @@ function ListingCard({ listing, distanceKm, isVerified, showDistancePrompt, dist
   );
 }
 
+function DbDirectoryCard({
+  listing,
+  distanceKm,
+  distanceUnit,
+  isAuthenticated,
+  onOpen,
+  onUpdateLocation,
+}: {
+  listing: any;
+  distanceKm?: number;
+  distanceUnit: DistanceUnit;
+  isAuthenticated: boolean;
+  onOpen: () => void;
+  onUpdateLocation: () => void;
+}) {
+  const { bookmarks, addBookmark, removeBookmark } = useBookmarksContext();
+  const bookmarkId = `db-${listing.id}`;
+  const isBookmarked = bookmarks.some(bookmark => bookmark.id === bookmarkId);
+  const location = [listing.address, listing.city, listing.state, listing.country].filter(Boolean).join(", ");
+  const hasPreciseDistance = hasSourceBackedStreetAddress(listing) && typeof distanceKm === "number" && Number.isFinite(distanceKm);
+  const publishedServiceHighlights = (Array.isArray(listing.services) ? listing.services : [])
+    .filter((service: unknown) => typeof service === "string" && service.startsWith("Published "))
+    .slice(0, 3) as string[];
+  const publishedConditionHighlights = (Array.isArray(listing.conditions) ? listing.conditions : [])
+    .filter((condition: unknown) => typeof condition === "string" && condition.trim())
+    .slice(0, 2) as string[];
+
+  return (
+    <article className="flex min-w-0 cursor-pointer flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-200 hover:border-teal-200 hover:shadow-md" onClick={onOpen}>
+      <div className="flex min-w-0 flex-col gap-3">
+        <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <div className="min-w-0 flex-1">
+            <p className="text-xs font-bold uppercase tracking-[0.12em] text-teal-700">{listing.type}</p>
+            <h3 className="mt-1 break-words text-base font-bold leading-snug text-slate-950 transition-colors group-hover:text-teal-700">{listing.name}</h3>
+          </div>
+          <div className="flex shrink-0 flex-wrap items-center gap-1.5" onClick={event => event.stopPropagation()}>
+            {hasPreciseDistance && <span className="inline-flex items-center gap-1 rounded-full border border-indigo-100 bg-indigo-50 px-2 py-1 text-xs font-bold text-indigo-700"><Navigation className="h-3 w-3" /> {formatDistance(distanceKm!, distanceUnit)}<button type="button" onClick={onUpdateLocation} className="font-bold underline underline-offset-2 hover:text-indigo-950">Update location</button></span>}
+            {listing.verified && <span className="inline-flex items-center gap-1 rounded-full border border-emerald-100 bg-emerald-50 px-2 py-1 text-xs font-bold text-emerald-700"><Shield className="h-3 w-3" /> Verified</span>}
+            <button type="button" onClick={() => isBookmarked ? removeBookmark(bookmarkId) : addBookmark({ id: bookmarkId, type: "listing", title: listing.name, subtitle: location || listing.category, url: listing.website })} title={isBookmarked ? "Remove favorite provider" : "Favorite this provider"} className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition-colors ${isBookmarked ? "bg-orange-50 text-orange-600 hover:bg-orange-100" : "text-slate-500 hover:bg-orange-50 hover:text-orange-600"}`}><Bookmark className={`h-3.5 w-3.5 ${isBookmarked ? "fill-current" : ""}`} />{isBookmarked ? "Saved" : "Favorite"}</button>
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600">
+          <span className="inline-flex items-center gap-1 rounded-full bg-slate-50 px-2 py-1 font-semibold text-slate-700"><Building2 className="h-3 w-3" />{listing.category}</span>
+          <span className="inline-flex min-w-0 items-center gap-1 break-words text-slate-600"><MapPin className="h-3 w-3 shrink-0" />{location}</span>
+        </div>
+        {(publishedServiceHighlights.length > 0 || publishedConditionHighlights.length > 0) && <div className="flex flex-wrap gap-1.5" aria-label="Source-published listing details">
+          {publishedServiceHighlights.map(service => <span key={service} className="rounded-full border border-teal-100 bg-teal-50 px-2 py-1 text-xs font-semibold text-teal-800">{service.replace(/^Published /, "")}</span>)}
+          {publishedConditionHighlights.map(condition => <span key={condition} className="rounded-full border border-orange-100 bg-orange-50 px-2 py-1 text-xs font-semibold text-orange-800">Supports: {condition}</span>)}
+        </div>}
+        {listing.description && <p className="line-clamp-3 text-sm leading-relaxed text-slate-600">{listing.description}</p>}
+        {!hasPreciseDistance && isAuthenticated && <p className="text-xs leading-relaxed text-slate-500">Distance will appear when a distinct source-backed street address is available for this listing.</p>}
+        {!isAuthenticated && <button type="button" onClick={(event) => { event.stopPropagation(); startLogin(); }} className="w-fit text-xs font-bold text-indigo-700 underline underline-offset-2 hover:text-indigo-950">Sign in to see distance where an address is available</button>}
+        <div className="mt-auto flex items-center gap-2 border-t border-slate-100 pt-3">
+          {listing.phone && <a href={`tel:${listing.phone}`} onClick={event => event.stopPropagation()} className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-teal-700"><Phone className="h-3 w-3" />{listing.phone}</a>}
+          <span className="ml-auto text-xs font-bold text-teal-700">View details <ChevronRight className="inline h-3 w-3" /></span>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function StaticListingGrid({
+  title,
+  items,
+  distanceMap,
+  distanceUnit,
+  isAuthenticated,
+  onUpdateLocation,
+  claimVerifiedSet,
+}: {
+  title: string;
+  items: Listing[];
+  distanceMap: Record<string, number>;
+  distanceUnit: DistanceUnit;
+  isAuthenticated: boolean;
+  onUpdateLocation: () => void;
+  claimVerifiedSet: Set<string>;
+}) {
+  if (items.length === 0) return null;
+  return (
+    <section className="mb-10" aria-label={title}>
+      <div className="mb-4 flex items-center gap-3">
+        <h2 className="text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>{title}</h2>
+        <span className="rounded-full border border-teal-100 bg-teal-50 px-2 py-0.5 text-xs font-bold text-teal-700">{items.length}</span>
+      </div>
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {items.map(listing => <ListingCard key={listing.id} listing={listing} distanceKm={distanceMap[listing.id]} distanceUnit={distanceUnit} onUpdateLocation={isAuthenticated ? onUpdateLocation : undefined} isVerified={claimVerifiedSet.has(listing.id)} showDistancePrompt={!isAuthenticated} />)}
+      </div>
+    </section>
+  );
+}
+
 export default function DirectoryPage() {
   const search = useSearch();
   const [, setLocation] = useLocation();
-  const { region: selectedRegion } = useGeo();
+  const { region: selectedRegion, country: detectedCountry, state: detectedState, city: detectedCity } = useGeo();
   const { isAuthenticated } = useAuth();
   const trpcUtils = trpc.useUtils();
   const accountLocationQuery = trpc.accountLocation.get.useQuery(undefined, { enabled: isAuthenticated });
@@ -508,7 +605,8 @@ export default function DirectoryPage() {
   const urlSpecialty = params.get("specialty") ?? "";
   const urlService = params.get("service") ?? urlSpecialty;
   const urlSedationOnly = params.get("sedation") === "published";
-  const urlType = params.get("type") ?? params.get("category") ?? "";
+  const urlType = params.get("type") ?? "";
+  const urlCategory = params.get("category") ?? "";
   const urlLocation = params.get("location") ?? "";
   const urlCountry = params.get("country") ?? "";
   const urlCity = params.get("city") ?? "";
@@ -552,7 +650,7 @@ export default function DirectoryPage() {
     debounceRef.current = setTimeout(() => setSearchQuery(val), 280);
   };
 
-  const resolvedInitialCategory = CATEGORIES.find(category => category.toLowerCase() === urlType.toLowerCase()) ?? "all";
+  const resolvedInitialCategory = CATEGORIES.find(category => category.toLowerCase() === (urlCategory || urlType).toLowerCase()) ?? "all";
   const [activeCategory, setActiveCategory] = useState<string>(resolvedInitialCategory);
   const initialListingType = urlType === "Organization" || urlType === "Professional"
     ? urlType
@@ -580,7 +678,7 @@ export default function DirectoryPage() {
       setSearchQuery(urlDiscoveryQuery);
     }
     setConditionFilter(urlCondition);
-    const matchingCategory = CATEGORIES.find(category => category.toLowerCase() === urlType.toLowerCase());
+    const matchingCategory = CATEGORIES.find(category => category.toLowerCase() === (urlCategory || urlType).toLowerCase());
     if (matchingCategory) {
       setActiveCategory(matchingCategory);
     }
@@ -592,7 +690,7 @@ export default function DirectoryPage() {
       setActiveListingType("all");
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [urlRegion, urlCountry, urlCity, urlService, urlSedationOnly, urlDiscoveryQuery, urlStateRaw, urlType, urlCondition]);
+  }, [urlRegion, urlCountry, urlCity, urlService, urlSedationOnly, urlDiscoveryQuery, urlStateRaw, urlType, urlCategory, urlCondition]);
 
   // Nearby condition searches reuse the visitor's selected country or region.
   // No device location is requested unless the visitor deliberately chooses it on the map.
@@ -730,11 +828,29 @@ export default function DirectoryPage() {
       return matchRegion && matchCountry && matchState && matchCity && matchCategory && matchListingType && matchService && matchPublishedSedation && matchSearch && matchCondition;
     });
 
-    // If user location is known, sort by distance and optionally filter by radius.
+    const completeAndUnique = base.filter((listing, index, values) => {
+      const name = listing.name?.trim();
+      const category = listing.category?.trim();
+      const country = listing.country?.trim();
+      const type = listing.type?.trim();
+      if (!name || !category || !country || !type || !(listing.city?.trim() || listing.state?.trim() || hasSourceBackedStreetAddress(listing))) return false;
+      const key = listing.website?.trim()
+        ? `website:${listing.website.trim().toLowerCase()}`
+        : [type, name, listing.address, listing.city, listing.state, country].map(part => String(part ?? "").trim().toLowerCase()).join("|");
+      return values.findIndex(candidate => {
+        const candidateKey = candidate.website?.trim()
+          ? `website:${candidate.website.trim().toLowerCase()}`
+          : [candidate.type, candidate.name, candidate.address, candidate.city, candidate.state, candidate.country].map(part => String(part ?? "").trim().toLowerCase()).join("|");
+        return candidateKey === key;
+      }) === index;
+    });
+
+    // If user location is known, sort only listings with a source-backed street address.
     if (userLocation) {
       const cache = (window as any).__abilityHubGeoCache as Record<string, { lat: number; lng: number } | null> | undefined;
       if (cache) {
-        const withDist = base.map(l => {
+        const withDist = completeAndUnique.map(l => {
+          if (!hasSourceBackedStreetAddress(l)) return { l, dist: Infinity };
           const pos = getCachedListingCoordinate(l, cache);
           const dist = pos ? haversineKm(userLocation.lat, userLocation.lng, pos.lat, pos.lng) : Infinity;
           return { l, dist };
@@ -746,12 +862,12 @@ export default function DirectoryPage() {
         return inRadius.sort((a, b) => a.dist - b.dist).map(({ l }) => l);
       }
     }
-    return base;
+    return completeAndUnique;
   }, [activeRegion, geoCountry, geoState, cityFilter, serviceFilter, publishedSedationOnly, searchQuery, conditionSearchTerms, activeCategory, activeListingType, userLocation, radiusKm, strictRadiusOnly, staticDistanceVersion]);
 
   useEffect(() => {
     if (!isAuthenticated || !userLocation || viewMode !== "list") return;
-    const visibleStaticListings = filtered.slice(0, visibleCount).filter(l => l.city || l.state || l.country);
+    const visibleStaticListings = filtered.slice(0, visibleCount).filter(l => hasSourceBackedStreetAddress(l));
     if (visibleStaticListings.length === 0) return;
 
     let cancelled = false;
@@ -941,7 +1057,7 @@ export default function DirectoryPage() {
       return;
     }
 
-    const locationRows = dbResults.filter((result: any) => result.city || result.state || result.country);
+    const locationRows = dbResults.filter((result: any) => hasSourceBackedStreetAddress(result));
     if (locationRows.length === 0) {
       setDbDistanceMap({});
       return;
@@ -959,7 +1075,7 @@ export default function DirectoryPage() {
         const coordinateCache: Record<string, { lat: number; lng: number } | null | undefined> = {};
 
         for (const result of locationRows) {
-          const locationText = [result.city, result.state, result.country].filter(Boolean).join(", ");
+          const locationText = [result.address, result.city, result.state, result.country].filter(Boolean).join(", ");
           if (!locationText) continue;
           let coordinate = coordinateCache[locationText];
           if (coordinate === undefined) {
@@ -1014,6 +1130,22 @@ export default function DirectoryPage() {
     });
   }, [dbDistanceMap, dbResults, isAuthenticated, radiusKm, strictRadiusOnly, userLocation]);
 
+  const readableDbResults = useMemo(() => {
+    const seen = new Set<string>();
+    return orderedDbResults.filter((result: any) => {
+      const type = result.type === "Professional" || result.type === "Organization" ? result.type : null;
+      if (!type || !String(result.name ?? "").trim() || !String(result.category ?? "").trim() || !String(result.country ?? "").trim() || !(String(result.city ?? "").trim() || String(result.state ?? "").trim() || hasSourceBackedStreetAddress(result))) return false;
+      const key = String(result.website ?? "").trim()
+        ? `website:${String(result.website).trim().toLowerCase()}`
+        : [type, result.name, result.address, result.city, result.state, result.country].map(value => String(value ?? "").trim().toLowerCase()).join("|");
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }, [orderedDbResults]);
+  const dbProfessionalResults = readableDbResults.filter((result: any) => result.type === "Professional");
+  const dbOrganizationResults = readableDbResults.filter((result: any) => result.type === "Organization");
+
   const selectedDbDistance = selectedDbListing ? dbDistanceMap[String(selectedDbListing.id)] : undefined;
   const selectedDbDistanceLabel = typeof selectedDbDistance === "number" && Number.isFinite(selectedDbDistance)
     ? formatDistance(selectedDbDistance, distanceUnit)
@@ -1026,6 +1158,10 @@ export default function DirectoryPage() {
   const visibleRest = rest.slice(0, restBudget);
   const totalVisible = visibleFeatured.length + visibleRest.length;
   const hasMore = totalVisible < filtered.length;
+  const visibleFeaturedProfessionals = visibleFeatured.filter(listing => listing.type === "Professional");
+  const visibleFeaturedOrganizations = visibleFeatured.filter(listing => listing.type === "Organization");
+  const visibleRestProfessionals = visibleRest.filter(listing => listing.type === "Professional");
+  const visibleRestOrganizations = visibleRest.filter(listing => listing.type === "Organization");
 
   // Active filter chips for display
   const activeFilters: { label: string; onRemove: () => void }[] = [];
@@ -1135,11 +1271,17 @@ export default function DirectoryPage() {
     ...(geoState ? [{ name: geoState, href: directoryHref({ city: "" }) }] : []),
     ...(cityFilter ? [{ name: cityFilter, href: directoryHref() }] : []),
   ];
+  const locationTitle = geoState || geoCountry || cityFilter || (activeRegion !== "all" ? REGION_LABELS[activeRegion]?.label : null) || detectedState || detectedCity || detectedCountry;
+  const isHealthcareDirectory = urlType.trim().toLowerCase() === "healthcare" || activeCategory === "Rehabilitation" || activeCategory === "Inclusive Dentistry";
   const directoryTitle = conditionFilter
-    ? `${conditionFilter} ${listingTypeLabel}`
-    : activeListingType === "all"
-      ? "Global Disability Directory"
-      : `${listingTypeLabel} Directory`;
+    ? `${locationTitle ? `${locationTitle} ` : ""}${conditionFilter} ${listingTypeLabel}`
+    : isHealthcareDirectory
+      ? `${locationTitle ? `${locationTitle} ` : ""}Healthcare Professional Directory`
+      : locationTitle
+        ? `${locationTitle} ${activeListingType === "Organization" ? "Support Organization Directory" : activeListingType === "Professional" ? "Professional Directory" : "Disability Directory"}`
+        : activeListingType === "all"
+          ? "Global Disability Directory"
+          : `${listingTypeLabel} Directory`;
   const directoryCanonicalHref = directoryHref();
 
   useEffect(() => {
@@ -1210,7 +1352,7 @@ export default function DirectoryPage() {
           isAuthenticated={isAuthenticated}
           hasAccountLocation={Boolean(accountLocationQuery.data)}
           distanceActive={Boolean(userLocation && isAuthenticated)}
-          filteredCount={conditionFilter || searchQuery ? dbTotal : filtered.length}
+          filteredCount={dbTotal + filtered.length}
           onRegionChange={(r) => { setActiveRegion(r); setGeoCountry(""); setGeoState(""); }}
           onCountryChange={(c) => { setGeoCountry(c); setGeoState(""); }}
           onStateChange={setGeoState}
@@ -1640,34 +1782,15 @@ export default function DirectoryPage() {
           </section>
         )}
 
-        {/* Featured listings (list mode only) */}
-        {viewMode === "list" && visibleFeatured.length > 0 && (
-          <div className="mb-10">
-            <div className="flex items-center gap-3 mb-4">
-              <h2 className="text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>
-                {conditionFilter ? "Featured Matches" : "Featured Organizations"}
-              </h2>
-              <span className="text-xs px-2 py-0.5 rounded-full bg-orange-50 text-orange-700 border border-orange-100 font-semibold">
-                ★ {featured.length} featured
-              </span>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-	              {visibleFeatured.map(l => <ListingCard key={l.id} listing={l} distanceKm={distanceMap[l.id]} distanceUnit={distanceUnit} onUpdateLocation={isAuthenticated ? updateLocationFromDirectory : undefined} isVerified={claimVerifiedSet.has(l.id)} showDistancePrompt={!isAuthenticated} />)}
-            </div>
-          </div>
-        )}
-
-        {/* All other listings (list mode only) */}
-        {viewMode === "list" && visibleRest.length > 0 && (
-          <div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
-              {conditionFilter ? "Additional Matches" : featured.length > 0 ? "More Organizations" : "All Organizations"}
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-	              {visibleRest.map(l => <ListingCard key={l.id} listing={l} distanceKm={distanceMap[l.id]} distanceUnit={distanceUnit} onUpdateLocation={isAuthenticated ? updateLocationFromDirectory : undefined} isVerified={claimVerifiedSet.has(l.id)} showDistancePrompt={!isAuthenticated} />)}
-            </div>
-          </div>
-        )}
+        {/* Curated listing results: keep mixed types distinct and correctly labeled. */}
+        {viewMode === "list" && activeListingType !== "all" && visibleFeatured.length > 0 && <StaticListingGrid title={conditionFilter ? "Featured Matches" : `Featured ${activeListingType === "Professional" ? "Professionals" : "Organizations"}`} items={visibleFeatured} distanceMap={distanceMap} distanceUnit={distanceUnit} isAuthenticated={isAuthenticated} onUpdateLocation={updateLocationFromDirectory} claimVerifiedSet={claimVerifiedSet} />}
+        {viewMode === "list" && activeListingType !== "all" && visibleRest.length > 0 && <StaticListingGrid title={conditionFilter ? "Additional Matches" : `More ${activeListingType === "Professional" ? "Professionals" : "Organizations"}`} items={visibleRest} distanceMap={distanceMap} distanceUnit={distanceUnit} isAuthenticated={isAuthenticated} onUpdateLocation={updateLocationFromDirectory} claimVerifiedSet={claimVerifiedSet} />}
+        {viewMode === "list" && activeListingType === "all" && <>
+          <StaticListingGrid title="Featured Professionals" items={visibleFeaturedProfessionals} distanceMap={distanceMap} distanceUnit={distanceUnit} isAuthenticated={isAuthenticated} onUpdateLocation={updateLocationFromDirectory} claimVerifiedSet={claimVerifiedSet} />
+          <StaticListingGrid title="Featured Organizations" items={visibleFeaturedOrganizations} distanceMap={distanceMap} distanceUnit={distanceUnit} isAuthenticated={isAuthenticated} onUpdateLocation={updateLocationFromDirectory} claimVerifiedSet={claimVerifiedSet} />
+          <StaticListingGrid title="Professionals" items={visibleRestProfessionals} distanceMap={distanceMap} distanceUnit={distanceUnit} isAuthenticated={isAuthenticated} onUpdateLocation={updateLocationFromDirectory} claimVerifiedSet={claimVerifiedSet} />
+          <StaticListingGrid title="Organizations" items={visibleRestOrganizations} distanceMap={distanceMap} distanceUnit={distanceUnit} isAuthenticated={isAuthenticated} onUpdateLocation={updateLocationFromDirectory} claimVerifiedSet={claimVerifiedSet} />
+        </>}
 
         {/* Load More pagination */}
         {viewMode === "list" && hasMore && (
@@ -1697,7 +1820,7 @@ export default function DirectoryPage() {
             <div className="flex flex-wrap items-center gap-3 mb-3">
               <div className="h-1 w-10 rounded-full" style={{ backgroundColor: "oklch(0.48 0.12 192)" }} />
               <h2 className="text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>
-                {conditionFilter ? "Professionals & Organizations" : "Full Directory"}
+                {activeListingType === "Professional" ? "Professionals" : activeListingType === "Organization" ? "Organizations" : "Full Directory"}
               </h2>
               <span className="text-xs px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-100 font-semibold">
                 {dbFetching ? "Loading..." : `${dbTotal.toLocaleString()} results`}
@@ -1741,101 +1864,28 @@ export default function DirectoryPage() {
                 <Loader2 className="h-8 w-8 animate-spin text-teal-600" />
                 <span className="ml-3 text-gray-500">Loading directory...</span>
               </div>
-            ) : dbResults.length === 0 && !dbFetching ? (
+            ) : readableDbResults.length === 0 && !dbFetching ? (
               <div className="text-center py-12 text-gray-400">
                 <Building2 className="h-12 w-12 mx-auto mb-3 opacity-30" />
-                <p>No results found in the full directory for your current filters.</p>
+                <p>No complete, location-identified directory records were found for your current filters.</p>
               </div>
             ) : (
               <>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                  {orderedDbResults.map((r: any) => {
-                    const dbBookmarkId = `db-${r.id}`;
-                    const isDbBookmarked = bookmarks.some(b => b.id === dbBookmarkId);
-                    return (
-                    <div
-                      key={r.id}
-                      className="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all p-5 flex flex-col gap-3 cursor-pointer group"
-                      onClick={() => {
-                        setSelectedDbListing(r);
-                        trackRecentlyViewed({
-                          id: `profile:${r.id}`,
-                          kind: "profile",
-                          title: r.name ?? "Directory profile",
-                          subtitle: [r.type, r.city, r.state].filter(Boolean).join(" · "),
-                          href: `/directory?type=${encodeURIComponent(r.type ?? "Organization")}&q=${encodeURIComponent(r.name ?? "")}`,
-                          data: { listing: r },
-                        });
-                      }}
-                    >
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="flex-1 min-w-0">
-                          <h3 className="font-bold text-gray-900 text-sm leading-snug line-clamp-2 group-hover:text-teal-700 transition-colors">{r.name}</h3>
-                          <p className="text-xs text-teal-700 font-semibold mt-0.5">{r.type ?? "Organization"}</p>
-                        </div>
-                        <div className="flex items-center gap-1.5 flex-shrink-0">
-                          {isAuthenticated && typeof dbDistanceMap[String(r.id)] === "number" && Number.isFinite(dbDistanceMap[String(r.id)]) && (
-	                            <span className="inline-flex flex-wrap items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full text-indigo-700 bg-indigo-50 border border-indigo-100">
-	                              <Navigation className="h-3 w-3" /> {formatDistance(dbDistanceMap[String(r.id)], distanceUnit)}
-	                              <button type="button" onClick={(event) => { event.stopPropagation(); updateLocationFromDirectory(); }} className="ml-1 font-bold underline underline-offset-2 hover:text-indigo-950">
-	                                Update Location
-	                              </button>
-	                            </span>
-                          )}
-                          {!isAuthenticated && (
-                            <button type="button" onClick={(event) => { event.stopPropagation(); startLogin(); }} className="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full text-indigo-700 bg-indigo-50 border border-indigo-100 hover:bg-indigo-100 transition-colors">
-                              <Navigation className="h-3 w-3" /> Sign in to see distance
-                            </button>
-                          )}
-                          {r.verified && (
-                            <span className="flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-full">
-                              <Shield className="h-3 w-3" /> Verified
-                            </span>
-                          )}
-                          {/* Save / Favorite button */}
-                          <button
-                            onClick={e => {
-                              e.stopPropagation();
-                              if (isDbBookmarked) {
-                                removeBookmark(dbBookmarkId);
-                              } else {
-                                addBookmark({ id: dbBookmarkId, type: "listing", title: r.name, subtitle: r.city ? `${r.city}${r.state ? `, ${r.state}` : ""}` : r.category, url: r.website });
-                              }
-                            }}
-                            title={isDbBookmarked ? "Remove favorite provider" : "Favorite this provider"}
-                            className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition-all duration-150 ${
-                              isDbBookmarked
-                                ? "text-orange-500 bg-orange-50 hover:bg-orange-100"
-                                : "text-gray-300 hover:text-orange-500 hover:bg-orange-50"
-                            }`}
-                          >
-                            <Bookmark className={`h-3.5 w-3.5 ${isDbBookmarked ? "fill-current" : ""}`} />
-                            <span>{isDbBookmarked ? "Saved" : "Favorite"}</span>
-                          </button>
-                        </div>
+                <div className="space-y-9">
+                  {([
+                    { key: "Professional", label: "Professionals", items: activeListingType === "Organization" ? [] : dbProfessionalResults },
+                    { key: "Organization", label: "Organizations", items: activeListingType === "Professional" ? [] : dbOrganizationResults },
+                  ] as const).map(section => section.items.length > 0 && (
+                    <section key={section.key} aria-labelledby={`directory-${section.key.toLowerCase()}-heading`}>
+                      {activeListingType === "all" && <div className="mb-4 flex items-center gap-3"><h3 id={`directory-${section.key.toLowerCase()}-heading`} className="text-xl font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>{section.label}</h3><span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-600">{section.items.length} on this page</span></div>}
+                      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+                        {section.items.map((listing: any) => <DbDirectoryCard key={listing.id} listing={listing} distanceKm={dbDistanceMap[String(listing.id)]} distanceUnit={distanceUnit} isAuthenticated={isAuthenticated} onUpdateLocation={updateLocationFromDirectory} onOpen={() => {
+                          setSelectedDbListing(listing);
+                          trackRecentlyViewed({ id: `profile:${listing.id}`, kind: "profile", title: listing.name, subtitle: [listing.type, listing.city, listing.state].filter(Boolean).join(" · "), href: `/directory?type=${encodeURIComponent(listing.type)}&q=${encodeURIComponent(listing.name)}`, data: { listing } });
+                        }} />)}
                       </div>
-                      {r.description && (
-                        <p className="text-xs text-gray-600 line-clamp-2 leading-relaxed">{r.description}</p>
-                      )}
-                      <div className="flex flex-wrap gap-1.5 text-xs text-gray-500">
-                        {r.city && (
-                          <span className="flex items-center gap-1"><MapPin className="h-3 w-3" />{r.city}{r.state ? `, ${r.state}` : ""}</span>
-                        )}
-                        {r.category && (
-                          <span className="px-2 py-0.5 bg-gray-50 rounded-full border border-gray-100">{r.category}</span>
-                        )}
-                      </div>
-                      <div className="flex items-center gap-2 mt-auto pt-2 border-t border-gray-50">
-                        {r.phone && (
-                          <a href={`tel:${r.phone}`} onClick={e => e.stopPropagation()} className="flex items-center gap-1 text-xs text-gray-500 hover:text-teal-700 transition-colors">
-                            <Phone className="h-3 w-3" />{r.phone}
-                          </a>
-                        )}
-                        <span className="ml-auto text-xs text-teal-600 font-semibold group-hover:underline">View details →</span>
-                      </div>
-                    </div>
-                    );
-                  })}
+                    </section>
+                  ))}
                 </div>
 
                 {/* DB Pagination */}
@@ -1851,7 +1901,7 @@ export default function DirectoryPage() {
                   )}
                   <span className="text-sm text-gray-500">
                     {dbFetching ? <Loader2 className="h-4 w-4 animate-spin inline" /> : (
-                      <>Showing <strong>{dbOffset + 1}–{Math.min(dbOffset + DB_PAGE_SIZE, dbTotal)}</strong> of <strong>{dbTotal.toLocaleString()}</strong></>
+                      <>Showing <strong>{readableDbResults.length ? dbOffset + 1 : 0}–{dbOffset + readableDbResults.length}</strong> complete records from <strong>{dbTotal.toLocaleString()}</strong> matched records</>
                     )}
                   </span>
                   {dbOffset + DB_PAGE_SIZE < dbTotal && (

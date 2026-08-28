@@ -24,21 +24,21 @@ const HUB_BG = "oklch(0.98 0.02 30)";
 export default function FosterChildrenDisabilities() {
   return (
     <>
-    <SEO title="Fostering Children with Disabilities" description="Guide to fostering children with disabilities — specialized training, Medicaid, and therapeutic foster care." url="/foster-care/children-with-disabilities" 
+    <SEO title="Fostering Children with Disabilities" description="Guide to fostering children with disabilities — specialized training, Medicaid, and therapeutic foster care." url="/foster-care/children-disabilities" 
         breadcrumbs={[
           { name: "Foster Care Hub", url: "https://abilityvillage.com/foster-care" },
-          { name: "Fostering Children with Disabilities", url: "https://abilityvillage.com/foster-care/children-with-disabilities" },
+          { name: "Fostering Children with Disabilities", url: "https://abilityvillage.com/foster-care/children-disabilities" },
         ]}
       />
 <HubLayout hubTitle="Fostering Children with Disabilities" hubTagline="Special needs placements, therapeutic care, IEP rights, and support resources for foster families" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Baby} navItems={FOSTER_NAV} rootLabel="Foster Care Hub" rootHref="/foster-care">
       <div className="prose prose-gray max-w-none mb-10">
-        <p className="text-gray-700 text-lg leading-relaxed">Children with disabilities are <strong>significantly overrepresented in the foster care system</strong>. Studies estimate that <strong>30–60% of children in foster care</strong> have at least one developmental, physical, or mental health disability — compared to about 13% of children in the general population. These children need foster parents who understand their needs, know their rights, and can advocate effectively for them.</p>
+        <p className="text-gray-700 text-lg leading-relaxed">In 2024, <strong>27% of U.S. children and youth in foster care, from birth through age 21, were reported to have at least one diagnosed special health care need</strong> in the Adoption and Foster Care Analysis and Reporting System (AFCARS). This is a specific administrative-data measure, not a universal definition of disability. Children and youth with disabilities or special health care needs may need foster parents who understand their needs, know their rights, and can advocate effectively.</p>
       </div>
 
       {/* Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
         {[
-          { value: "30–60%", label: "Foster children with a disability" },
+          { value: "27%", label: "U.S. foster youth reported with a diagnosed special health care need in 2024" },
           { value: "80%", label: "Have experienced trauma" },
           { value: "50%+", label: "Have mental health diagnoses" },
           { value: "25%", label: "Have a developmental disability" },
@@ -49,6 +49,8 @@ export default function FosterChildrenDisabilities() {
           </div>
         ))}
       </div>
+
+      <p className="-mt-5 mb-10 rounded-xl border border-orange-100 bg-orange-50 px-4 py-3 text-xs leading-relaxed text-gray-700">Source: <a className="font-semibold text-orange-800 underline underline-offset-2" href="https://www.childtrends.org/publications/children-youth-foster-care-special-health-care-need" target="_blank" rel="noreferrer">Child Trends’ 2026 analysis of 2024 AFCARS data</a>. Reporting and definitions vary by state; this statistic is limited to the national U.S. AFCARS measure described above.</p>
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Common Disabilities in Foster Care</h2>

@@ -5,6 +5,8 @@
 import PageLayout from "@/components/PageLayout";
 import HubLocalDiscovery from "@/components/HubLocalDiscovery";
 import { Link } from "wouter";
+import { useMemo, useState } from "react";
+import { useGeo } from "@/contexts/GeoContext";
 import {
   ArrowRight, CheckCircle, Phone, Smile, Shield, Heart, BookOpen,
   Globe, Star, AlertCircle, Lightbulb, ClipboardList, DollarSign,
@@ -153,6 +155,20 @@ const FUNDING_OPTIONS = [
 ];
 
 export default function DentistryPage() {
+  const { country: detectedCountry, state: detectedState } = useGeo();
+  const [showInternationalFunding, setShowInternationalFunding] = useState(false);
+  const localizedFundingOptions = useMemo(() => {
+    if (showInternationalFunding || !detectedCountry) return FUNDING_OPTIONS;
+    const normalizedCountry = detectedCountry.toLowerCase();
+    const matching = FUNDING_OPTIONS.filter(option =>
+      (normalizedCountry.includes("united states") && option.region.includes("USA")) ||
+      (normalizedCountry.includes("canada") && option.region.includes("Canada")) ||
+      ((normalizedCountry.includes("united kingdom") || normalizedCountry.includes("ireland")) && option.region.includes("UK")) ||
+      (normalizedCountry.includes("australia") && option.region.includes("Australia"))
+    );
+    return matching.length > 0 ? matching : FUNDING_OPTIONS;
+  }, [detectedCountry, showInternationalFunding]);
+
   return (
     <>
       <SEO
@@ -183,16 +199,39 @@ export default function DentistryPage() {
       >
 	        <div className="py-16">
 	          <div className="container space-y-20">
-	            <HubLocalDiscovery hubName="inclusive dental care" directoryCategory="Inclusive Dentistry" directoryQuery="sensory friendly special needs dentist" description="Find published inclusive-dentistry and disability-service listings by country and optional state, province, or city, then use this hub’s preparation and funding resources." />
-	            <section id="new-york-special-needs-dentistry" className="rounded-2xl border border-teal-100 bg-teal-50 p-6 sm:p-8">
+	            <section className="overflow-hidden rounded-3xl border border-teal-200 bg-teal-50" aria-labelledby="sensory-dentist-start-heading">
+	              <div className="grid gap-0 lg:grid-cols-[1.2fr_.8fr]">
+	                <div className="p-7 sm:p-9">
+	                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-800">Start here for a calmer visit</p>
+	                  <h2 id="sensory-dentist-start-heading" className="mt-2 text-3xl font-bold leading-tight text-slate-950 sm:text-4xl" style={{ fontFamily: "'Playfair Display', serif" }}>Finding a sensory-friendly dentist</h2>
+	                  <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-700">A good first conversation can help an office prepare for sensory, communication, mobility, behavioral, and medical needs. Use the guide to plan questions, request a low-pressure introduction, and identify practical accommodations before booking.</p>
+	                  <div className="mt-6 flex flex-wrap gap-3">
+	                    <Link href="/dentistry/sensory-friendly" className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-teal-800"><Heart className="h-4 w-4" />Open sensory-friendly dentist guide <ArrowRight className="h-4 w-4" /></Link>
+	                    <Link href="/directory?type=Professional&category=Inclusive%20Dentistry" className="inline-flex items-center gap-2 rounded-xl border border-teal-300 bg-white px-5 py-3 text-sm font-bold text-teal-900 transition-colors hover:bg-teal-100"><MapPin className="h-4 w-4" />Search inclusive dentistry</Link>
+	                  </div>
+	                </div>
+	                <aside className="bg-teal-800 p-7 text-white sm:p-9">
+	                  <h3 className="text-lg font-bold">Ask before you book</h3>
+	                  <ul className="mt-4 space-y-3 text-sm leading-6 text-teal-50">
+	                    <li>Can we schedule a short visit to meet the team and see the space first?</li>
+	                    <li>Which accommodations can you offer for lighting, sound, waits, communication, or movement?</li>
+	                    <li>Who should we speak with about medical history, sedation questions, or complex-care referrals?</li>
+	                  </ul>
+	                  <p className="mt-5 text-xs leading-5 text-teal-100">A listing is not a clinical recommendation. Confirm current services, accessibility, and fit directly with the office.</p>
+	                </aside>
+	              </div>
+	            </section>
+	          <HubLocalDiscovery hubName="inclusive dental care" directoryCategory="Inclusive Dentistry" directoryQuery="sensory friendly special needs dentist" description="Find published inclusive-dentistry and disability-service listings by country and optional state, province, or city, then use this hub’s preparation and funding resources." />
+	          <section id="new-york-special-needs-dentistry" className="rounded-2xl border border-teal-100 bg-teal-50 p-6 sm:p-8">
 	              <div className="grid gap-8 lg:grid-cols-[1.1fr_.9fr] lg:items-start">
 	                <div>
-	                  <p className="text-sm font-bold uppercase tracking-[0.14em] text-teal-800">New York discovery focus</p>
+	                  <p className="text-sm font-bold uppercase tracking-[0.14em] text-teal-800">{detectedState === "New York" ? "Your New York discovery focus" : "New York discovery focus"}</p>
 	                  <h2 className="mt-2 text-3xl font-bold text-slate-950" style={{ fontFamily: "'Playfair Display', serif" }}>Special-needs dentistry in New York</h2>
 	                  <p className="mt-3 max-w-2xl text-slate-700">Use the New York dental directory to find published listings, then call the office to confirm fit. We are expanding coverage through source review, and every new candidate is checked privately before it can appear publicly.</p>
 	                  <div className="mt-5 flex flex-wrap gap-3">
 	                    <Link href="/directory?region=usa&state=NY&type=Professional&service=special-needs%20dental%20care" className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-teal-800"><MapPin className="h-4 w-4" />View New York dental professionals</Link>
 	                    <Link href="/directory?region=usa&state=NY&type=Professional&service=special-needs%20dental%20care&sedation=published" className="inline-flex items-center gap-2 rounded-xl border border-teal-300 bg-white px-5 py-3 text-sm font-bold text-teal-800 transition hover:bg-teal-100"><Shield className="h-4 w-4" />Published sedation options</Link>
+	                    <Link href="/directory?region=usa&state=NY&type=Professional&service=Published%20oral-surgery%20or%20extraction%20service" className="inline-flex items-center gap-2 rounded-xl border border-teal-300 bg-white px-5 py-3 text-sm font-bold text-teal-800 transition hover:bg-teal-100"><Smile className="h-4 w-4" />Published oral-surgery options</Link>
 	                    <Link href="/dentistry/sedation" className="inline-flex items-center gap-2 rounded-xl border border-teal-300 bg-white px-5 py-3 text-sm font-bold text-teal-800 transition hover:bg-teal-100"><Shield className="h-4 w-4" />Review sedation questions</Link>
 	                  </div>
 	                </div>
@@ -345,14 +384,15 @@ export default function DentistryPage() {
                 <div className="h-1 w-10 rounded-full" style={{ backgroundColor: "oklch(0.72 0.15 55)" }} />
                 <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: "oklch(0.72 0.15 55)" }}>Financial Help</span>
               </div>
-              <h2 className="text-3xl font-bold mb-3" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
-                Funding & Insurance by Country
-              </h2>
-              <p className="text-gray-600 text-lg mb-8 max-w-2xl">
-                Dental care for people with disabilities can be expensive, but significant funding exists. Here's what's available in your country.
-              </p>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {FUNDING_OPTIONS.map(({ region, color, options }) => (
+	              <h2 className="text-3xl font-bold mb-3" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
+	                {detectedCountry && !showInternationalFunding ? `Funding & Insurance for ${detectedCountry}` : "Funding & Insurance by Country"}
+	              </h2>
+	              <p className="text-gray-600 text-lg mb-8 max-w-2xl">
+	                Dental care for people with disabilities can be expensive. {detectedCountry && !showInternationalFunding ? "Start with the options most relevant to your detected country, then expand the view if you need to compare other systems." : "Explore the available support pathways and verify eligibility directly with the named program."}
+	              </p>
+	              {detectedCountry && <button type="button" onClick={() => setShowInternationalFunding(value => !value)} className="mb-5 rounded-lg border border-teal-200 bg-teal-50 px-4 py-2 text-sm font-bold text-teal-800 transition-colors hover:bg-teal-100">{showInternationalFunding ? `Show ${detectedCountry} options first` : "Compare international funding options"}</button>}
+	              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+	                {localizedFundingOptions.map(({ region, color, options }) => (
                   <div key={region} className="p-6 rounded-2xl bg-white border border-gray-100 shadow-sm">
                     <h3 className="text-xl font-bold mb-4" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>{region}</h3>
                     <div className="space-y-3">

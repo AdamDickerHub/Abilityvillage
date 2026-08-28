@@ -34,11 +34,11 @@ describe("signed-in professional location search", () => {
     expect(directory).toContain("Create or complete an account with your ZIP or postal code to see approximate distance on every professional and organization card and sort nearby results first.");
     expect(directory).toContain("every professional and organization card");
     expect(directory).toContain("ability-village-directory-geocode");
-    expect(directory).toContain("dbDistanceMap[String(r.id)]");
+    expect(directory).toContain("dbDistanceMap[String(listing.id)]");
     expect(directory).toContain("normalizePreferredRadiusKm(preference.preferredRadiusKm)");
     expect(directory).toContain("Sort by distance");
     expect(directory).toContain("distanceUnit: DistanceUnit");
-    expect(directory).toContain("formatDistance(dbDistanceMap[String(r.id)], distanceUnit)");
+    expect(directory).toContain("formatDistance(distanceKm!, distanceUnit)");
     expect(directory).toContain("Only show results within my saved radius");
     expect(directory).toContain("setStrictRadiusOnly");
     expect(directory).toContain("Update Location");

@@ -70,8 +70,8 @@ import { confirmationEmailShell, escapeEmailHtml, sendEmail } from "./_core/emai
 import { requireCmsScope } from "./cmsPermissions";
 import { hashOutrankToken, issueOutrankToken, OUTRANK_TOKEN_SETTING_KEY } from "./outrankToken";
 import { parseOutrankMarkdownDraft } from "./outrankDraftRecovery";
-import { contactSubmissions, newsletterSubscribers, savedDirectorySearches, userLocationPreferences } from "../drizzle/schema";
-import { eq } from "drizzle-orm";
+import { contactSubmissions, newsletterSubscribers, savedDirectorySearches, userLocationPreferences, volunteerApplications } from "../drizzle/schema";
+import { desc, eq } from "drizzle-orm";
 
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
   if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN", message: "Admin only" });
@@ -290,6 +290,107 @@ export const appRouter = router({
               decisionNote: input.adminNotes,
             })
           : false;
+        return { success: true, emailDelivered };
+      }),
+  }),
+
+  volunteers: router({
+    submitApplication: publicProcedure
+      .input(z.object({
+        name: z.string().trim().min(2).max(256),
+        email: z.string().trim().email().max(320),
+        phone: z.string().trim().max(50).optional(),
+        country: z.string().trim().min(2).max(128),
+        stateProvince: z.string().trim().max(128).optional(),
+        city: z.string().trim().max(128).optional(),
+        interests: z.array(z.string().trim().min(2).max(80)).min(1).max(8),
+        availability: z.string().trim().min(2).max(256),
+        accessibilityNotes: z.string().trim().max(2_000).optional(),
+        experience: z.string().trim().max(2_000).optional(),
+        message: z.string().trim().max(2_000).optional(),
+        privacyConfirmed: z.literal(true),
+        websiteConfirm: z.string().max(512).optional(),
+      }))
+      .mutation(async ({ input }) => {
+        if (isHoneypotTriggered(input.websiteConfirm)) return { success: true, blocked: true };
+        const db = await getDb();
+        if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Volunteer applications are temporarily unavailable." });
+        const result = await db.insert(volunteerApplications).values({
+          name: input.name,
+          email: input.email,
+          phone: input.phone || null,
+          country: input.country,
+          stateProvince: input.stateProvince || null,
+          city: input.city || null,
+          interests: JSON.stringify(input.interests),
+          availability: input.availability,
+          accessibilityNotes: input.accessibilityNotes || null,
+          experience: input.experience || null,
+          message: input.message || null,
+          privacyConfirmed: true,
+          status: "pending",
+        });
+        const applicationId = Number(result[0].insertId);
+        let ownerNotificationDelivered = false;
+        try {
+          ownerNotificationDelivered = await notifyOwner({
+            title: "New volunteer application requires review",
+            content: `${input.name} (${input.email}) applied to volunteer from ${[input.city, input.stateProvince, input.country].filter(Boolean).join(", ")}. Interests: ${input.interests.join(", ")}.`,
+            review: {
+              queueLabel: "Volunteer applications",
+              itemLabel: `${input.name} — volunteer application #${applicationId}`,
+              reviewUrl: `https://abilityvillage.com/admin?tab=volunteer-applications&application=${applicationId}`,
+            },
+          });
+        } catch (error) {
+          console.warn("[Volunteers] Owner notification failed after private application persistence", error);
+        }
+        void sendEmail({
+          to: input.email,
+          subject: "We received your Ability Village volunteer application",
+          text: `Thank you, ${input.name}. Your volunteer application is private and is now under review. This application does not automatically place you in a volunteer role. We will contact you after a team member has reviewed it. Questions? Contact info@abilityvillage.com.`,
+          html: confirmationEmailShell("Your volunteer application is under review", `<p>Thank you, ${escapeEmailHtml(input.name)}. We received your volunteer application.</p><p>Your application is private and is now under review. It does not automatically place you in a volunteer role. A team member will contact you after a review.</p><p>Questions? Contact <a href="mailto:info@abilityvillage.com">info@abilityvillage.com</a>.</p>`),
+        });
+        return { success: true, applicationId, ownerNotificationDelivered };
+      }),
+
+    adminListApplications: adminProcedure
+      .input(z.object({ status: z.enum(["pending", "approved", "rejected", "all"]).default("pending") }))
+      .query(async ({ input }) => {
+        const db = await getDb();
+        if (!db) return [];
+        return db.select().from(volunteerApplications).where(input.status === "all" ? undefined : eq(volunteerApplications.status, input.status)).orderBy(desc(volunteerApplications.createdAt)).limit(250);
+      }),
+
+    adminReviewApplication: adminProcedure
+      .input(z.object({
+        id: z.number().int().positive(),
+        status: z.enum(["approved", "rejected"]),
+        adminNotes: z.string().trim().max(3_000).optional(),
+      }).superRefine((value, ctx) => {
+        if (value.status === "rejected" && !value.adminNotes) ctx.addIssue({ code: "custom", path: ["adminNotes"], message: "A rejection note is required." });
+      }))
+      .mutation(async ({ input, ctx }) => {
+        const db = await getDb();
+        if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Volunteer applications are temporarily unavailable." });
+        const [application] = await db.select().from(volunteerApplications).where(eq(volunteerApplications.id, input.id)).limit(1);
+        if (!application) throw new TRPCError({ code: "NOT_FOUND", message: "Volunteer application not found." });
+        await db.update(volunteerApplications).set({
+          status: input.status,
+          adminNotes: input.adminNotes || null,
+          reviewedByUserId: ctx.user.id,
+          reviewedAt: new Date(),
+        }).where(eq(volunteerApplications.id, input.id));
+        const emailDelivered = application.status === "pending" ? await sendApplicantDecisionEmail({
+          to: application.email,
+          recipientName: application.name,
+          submissionLabel: "Ability Village volunteer application",
+          decision: input.status,
+          decisionNote: input.adminNotes,
+          nextSteps: input.status === "approved"
+            ? "This approval confirms that your application may move forward. It does not automatically assign a role; our team will contact you about appropriate next steps and any program-specific screening or training."
+            : "You may reply with updated information or contact info@abilityvillage.com if you would like to ask about a future application.",
+        }) : false;
         return { success: true, emailDelivered };
       }),
   }),
