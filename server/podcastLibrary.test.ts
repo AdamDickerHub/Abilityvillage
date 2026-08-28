@@ -49,4 +49,16 @@ describe("Podcast Library safeguards", () => {
     expect(library).toContain("countryRegions");
     expect(library).toContain("/episodes/${episode.slug}");
   });
+
+  it("surfaces selected publisher episodes on the homepage and related hubs without duplicating catalog records", () => {
+    const homepage = read("client/src/pages/Home.tsx");
+    const pageLayout = read("client/src/components/PageLayout.tsx");
+    const hubShelf = read("client/src/components/PodcastHubShelf.tsx");
+    const episodeRouter = read("server/routers/podcastEpisodes.ts");
+    expect(homepage).toContain("Featured Episodes");
+    expect(homepage).toContain("Streams from the original publisher feed");
+    expect(pageLayout).toContain("<PodcastHubShelf hub={podcastHub}");
+    expect(hubShelf).toContain("The same source-linked podcast catalog");
+    expect(episodeRouter).toContain("listFeatured");
+  });
 });

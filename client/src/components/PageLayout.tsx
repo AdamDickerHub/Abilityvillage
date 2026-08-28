@@ -7,6 +7,7 @@ import { ChevronRight, ShieldAlert } from "lucide-react";
 import { ReactNode } from "react";
 import HubHeroTableOfContents, { type HubHeroContentsItem } from "./HubHeroTableOfContents";
 import HubSecondaryNavigation from "./HubSecondaryNavigation";
+import PodcastHubShelf from "./PodcastHubShelf";
 
 interface PageLayoutProps {
   title: string;
@@ -67,6 +68,7 @@ export default function PageLayout({
   const effectiveSecondaryNavigation = hubSecondaryNavigation ?? (
     section === "community" && breadcrumb?.length === 1
   );
+  const podcastHub = section === "community" && breadcrumb?.length === 1 ? breadcrumb[0]?.href.replace(/^\//, "") : null;
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -123,6 +125,7 @@ export default function PageLayout({
         </section>
         {effectiveSecondaryNavigation && <HubSecondaryNavigation title="On this hub" />}
         <div data-hub-content>{children}</div>
+        {podcastHub && <PodcastHubShelf hub={podcastHub} />}
       </main>
       <Footer />
       <BackToTop accentColor={accentColor ?? heroColor} />

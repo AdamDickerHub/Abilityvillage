@@ -9,6 +9,7 @@ import Header from "./Header";
 import Footer from "./Footer";
 import { ChevronRight, ChevronDown, Menu, X, Printer, Home, Headphones, ExternalLink } from "lucide-react";
 import { trpc } from "@/lib/trpc";
+import PodcastAudioPlayer from "@/components/PodcastAudioPlayer";
 
 export interface HubNavItem {
   label: string;
@@ -46,6 +47,7 @@ export default function HubLayout({
   const { data: hubPodcasts = [] } = trpc.podcasts.list.useQuery(podcastInput);
   const { data: fallbackPodcasts = [] } = trpc.podcasts.list.useQuery({ featuredOnly: true, limit: 4 }, { enabled: hubPodcasts.length === 0 });
   const podcasts = hubPodcasts.length ? hubPodcasts : fallbackPodcasts;
+  const { data: hubEpisodes = [] } = trpc.podcastEpisodes.listFeatured.useQuery({ hub: podcastHub, limit: 3 });
 
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
@@ -183,6 +185,7 @@ export default function HubLayout({
                       </article>
                     ))}
                   </div>
+                  {hubEpisodes.length > 0 && <div className="mt-6"><h3 className="text-lg font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Featured episodes for this hub</h3><div className="mt-3 grid gap-3 lg:grid-cols-3">{hubEpisodes.map(episode => <article key={episode.id} className="rounded-xl border border-teal-100 bg-teal-50/60 p-4"><p className="text-xs font-bold uppercase tracking-wide" style={{ color: hubColor } as React.CSSProperties}>{episode.showTitle}</p><h4 className="mt-1 font-bold leading-snug text-gray-900">{episode.title}</h4><p className="mt-2 line-clamp-2 text-sm leading-5 text-gray-600">{episode.editorialSummary || episode.publisherSummary}</p><PodcastAudioPlayer audioUrl={episode.audioUrl} episodeTitle={episode.title} /><Link href={`/podcasts/${episode.showSlug}/episodes/${episode.slug}`} className="mt-3 inline-block text-xs font-bold underline" style={{ color: hubColor } as React.CSSProperties}>Episode details</Link></article>)}</div></div>}
                 </section>
               )}
             </div>

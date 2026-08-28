@@ -21,3 +21,7 @@ The official [Disability Visibility Project RSS feed](https://disabilityvisibili
 ## Artwork handling
 
 The initial seven show cards now use compact cover artwork sourced from the respective approved publisher or official listening presence. Each optimized image is under 150 KB and stored in managed project storage; the show record retains the original publisher page in `artwork_source_url`. The artwork is supplementary and does not replace the required source link, show title, host, or editorial context.
+
+## Disability Deep Dive RSS review
+
+The official [Disability Deep Dive RSS feed](https://disabilityrightsflorida.libsyn.com/rss), published by [Disability Rights Florida](https://disabilityrightsflorida.org/podcast), was reviewed for current entries and direct publisher audio enclosures. Three recent episodes were selected and published: **Reid Davenport on “Life After” and the Fight Over Disabled Quality of Life** (August 13, 2026), **Still Here: Disability Culture, Pride, and Fashion as Resistance with Meier Galblum Haigh** (July 30, 2026), and **Who Gets to Be the Hero? Sebastian Grey on Merry Band of Misfits** (July 16, 2026). Each entry keeps the official episode page and the direct audio enclosure; the first entry also carries a visible content note because the publisher discusses assisted dying and systemic abandonment. No transcripts or full publisher notes were copied.

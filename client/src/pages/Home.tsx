@@ -9,7 +9,7 @@ import {
   Search, Brain, Smile, Heart, HandHeart, Baby, UserCheck,
   Star, Medal, Cpu, Users, Globe, ArrowRight, Shield,
   CheckCircle, Building2, Accessibility, BookOpen, LifeBuoy,
-  ChevronRight, Phone, Share2, Check, Link2, GripVertical, ChevronUp, ChevronDown
+  ChevronRight, Phone, Share2, Check, Link2, GripVertical, ChevronUp, ChevronDown, Headphones, ExternalLink
 } from "lucide-react";
 import {
   Home as HomeIcon, DollarSign, GraduationCap, ClipboardList,
@@ -1081,6 +1081,13 @@ function HomepageHubFinder() {
       </div>
     </section>
   );
+}
+
+function FeaturedEpisodesSection() {
+  const { data: episodes = [] } = trpc.podcastEpisodes.listFeatured.useQuery({ limit: 3 });
+  const record = trpc.podcasts.recordEngagement.useMutation();
+  if (!episodes.length) return null;
+  return <section className="border-t border-teal-100 bg-[oklch(0.98_0.015_192)] py-16" aria-labelledby="featured-episodes-heading"><div className="container"><div className="flex flex-wrap items-end justify-between gap-4"><div><p className="flex items-center gap-2 text-sm font-bold uppercase tracking-[0.15em] text-teal-700"><Headphones className="h-4 w-4" />Podcast Library</p><h2 id="featured-episodes-heading" className="mt-2 text-3xl font-bold text-slate-950" style={{ fontFamily: "'Playfair Display', serif" }}>Featured Episodes</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">Listen to selected, source-linked disability conversations directly from their publishers’ public feeds.</p></div><Link href="/podcasts" className="text-sm font-bold text-teal-700 underline">Explore all podcasts →</Link></div><div className="mt-7 grid gap-4 lg:grid-cols-3">{episodes.map((episode) => <article key={episode.id} className="flex min-h-[310px] flex-col rounded-2xl border border-teal-100 bg-white p-5 shadow-sm"><p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-700">{episode.showTitle}</p><h3 className="mt-2 text-xl font-bold leading-tight text-slate-950" style={{ fontFamily: "'Playfair Display', serif" }}>{episode.title}</h3><p className="mt-3 line-clamp-3 text-sm leading-6 text-slate-600">{episode.editorialSummary || episode.publisherSummary}</p>{episode.audioUrl && <div className="mt-4 rounded-xl bg-teal-50 p-3"><audio controls preload="metadata" className="w-full" aria-label={`Play ${episode.title}`} onPlay={() => record.mutate({ episodeId: episode.id, eventType: "listen" })}><source src={episode.audioUrl} type="audio/mpeg" />Your browser does not support audio playback.</audio><p className="mt-1 text-xs text-teal-900">Streams from the original publisher feed.</p></div>}<div className="mt-auto flex items-center gap-3 pt-4"><Link href={`/podcasts/${episode.showSlug}/episodes/${episode.slug}`} className="text-sm font-bold text-teal-700 underline">Episode details</Link><a href={episode.episodeUrl} target="_blank" rel="noreferrer" onClick={() => record.mutate({ episodeId: episode.id, eventType: "listen" })} className="inline-flex items-center gap-1 text-xs font-bold text-slate-600 hover:text-slate-950">Publisher <ExternalLink className="h-3 w-3" /></a></div></article>)}</div></div></section>;
 }
 
 export default function Home() {
@@ -2258,6 +2265,8 @@ export default function Home() {
 
         {/* -- RECENTLY ADDED -- */}
         <RecentlyAddedSection />
+        {/* -- FEATURED PODCAST EPISODES -- */}
+        <FeaturedEpisodesSection />
         {/* -- CONDITION OF THE WEEK -- */}
         <ConditionOfTheWeekSection />
         {/* -- DISABILITY AWARENESS DAYS -- */}

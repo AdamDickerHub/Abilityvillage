@@ -33,3 +33,11 @@ The Podcast Library filter row now includes a dedicated **All regions** control 
 ## Final phone verification
 
 At 390px wide, the five podcast discovery controls stack into distinct, labeled tap targets. All seven artwork-enhanced show cards retain their title, host, tags, saved-resource action, details action, and publisher link without horizontal clipping. The Disability Visibility show page preserves readable episode cards for the three reviewed RSS selections, including the Education and Self-Advocates pathways, and each card remains a direct internal link to the source-attributed episode page.
+
+## Homepage and hub cross-listing verification
+
+The main homepage now renders a clearly labeled **Featured Episodes** section with selected source-linked episode cards, internal detail links, original publisher links, and native audio controls only where an official publisher audio URL exists. The shared PageLayout shelf renders the same master-catalog records in matching top-level hubs. Desktop checks confirmed relevant shelves on Self-Advocates, Parents & Families, and Caregivers, with content mapped by hub tags rather than copied manually into separate pages.
+
+## Featured playback phone verification
+
+At 390px wide, the homepage’s Featured Episodes cards remain vertically readable with a full-width native audio control for publisher-provided audio. The Self-Advocates hub shows the shared source-linked shelf and its matching episodes below the hub’s existing content. The Disability Deep Dive episode page keeps its content note, direct publisher streaming control, source link, and footer clear of the audio-control area. No audio is locally hosted or starts automatically.

@@ -2297,4 +2297,11 @@
 - [x] Review an official publisher RSS feed, retain only selected source-backed episode details, and publish those approved episode records without copying transcripts or full show notes
 - [x] Collect only approved publisher artwork, optimize every image below 150 KB, preserve its original source URL, and upload it to the initial public show catalog
 - [x] Add focused regression coverage and verify the updated library, published episodes, and artwork at desktop and phone widths before publishing
+
+## Current request: New Disability Podcast Feed, Inline Audio, and Homepage Episodes
+- [x] Review an official disability-focused podcast RSS feed and publish only selected current source-backed episodes with concise original summaries
+- [x] Add an accessible inline audio player only to episode cards with publisher-provided direct audio URLs, retaining an original-source listening link
+- [x] Add a source-linked Featured Episodes section to the main homepage with clear show, title, topic, and listening/detail actions
+- [x] Add focused tests and verify the audio controls, episode cards, and homepage section at desktop and phone widths before publishing
+- [x] Verify and complete shared podcast cross-listing so related shows and episodes appear in their relevant hubs as well as the standalone Podcast Library
 - [x] Add focused regression coverage and verify desktop and phone layouts before publishing

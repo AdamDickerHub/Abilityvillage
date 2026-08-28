@@ -1,4 +1,4 @@
-import { and, eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import { z } from "zod";
 import { podcastEpisodes, podcastShows } from "../../drizzle/schema";
 import { getDb } from "../db";
@@ -14,5 +14,17 @@ export const podcastEpisodesRouter = router({
     const [episode] = await db.select().from(podcastEpisodes).where(and(eq(podcastEpisodes.showId, show.id), eq(podcastEpisodes.slug, input.episodeSlug), eq(podcastEpisodes.status, "published"))).limit(1);
     if (!episode) return null;
     return { show: { id: show.id, title: show.title, slug: show.slug, officialUrl: show.officialUrl }, episode: { ...episode, countryTags: parseTags(episode.countryTags), hubTags: parseTags(episode.hubTags), audienceTags: parseTags(episode.audienceTags), topicTags: parseTags(episode.topicTags), conditionTags: parseTags(episode.conditionTags) } };
+  }),
+  listFeatured: publicProcedure.input(z.object({ limit: z.number().int().min(1).max(12).default(3), hub: z.string().max(128).optional() })).query(async ({ input }) => {
+    const db = await getDb(); if (!db) return [];
+    const [episodes, shows] = await Promise.all([
+      db.select().from(podcastEpisodes).where(and(eq(podcastEpisodes.status, "published"), eq(podcastEpisodes.featured, true))).orderBy(desc(podcastEpisodes.publishedAt)),
+      db.select().from(podcastShows).where(eq(podcastShows.status, "published")),
+    ]);
+    const showMap = new Map(shows.map(show => [show.id, show]));
+    return episodes.filter(episode => !input.hub || parseTags(episode.hubTags).some(tag => tag.toLowerCase() === input.hub!.toLowerCase())).slice(0, input.limit).flatMap(episode => {
+      const show = showMap.get(episode.showId); if (!show) return [];
+      return [{ ...episode, hubTags: parseTags(episode.hubTags), topicTags: parseTags(episode.topicTags), showTitle: show.title, showSlug: show.slug }];
+    });
   }),
 });
