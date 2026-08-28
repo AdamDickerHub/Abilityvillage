@@ -165,6 +165,118 @@ export const volunteerApplications = mysqlTable("volunteer_applications", {
 export type VolunteerApplication = typeof volunteerApplications.$inferSelect;
 export type InsertVolunteerApplication = typeof volunteerApplications.$inferInsert;
 
+/** One authoritative catalog of curated podcast shows. Multi-value tag fields are JSON arrays shared by every hub view. */
+export const podcastShows = mysqlTable("podcast_shows", {
+  id: int("id").autoincrement().primaryKey(),
+  slug: varchar("slug", { length: 256 }).notNull().unique(),
+  title: varchar("title", { length: 512 }).notNull(),
+  hostNames: varchar("host_names", { length: 512 }),
+  officialDescription: text("official_description"),
+  editorialSummary: text("editorial_summary"),
+  whyRecommended: text("why_recommended"),
+  officialUrl: varchar("official_url", { length: 1024 }).notNull(),
+  rssUrl: varchar("rss_url", { length: 1024 }),
+  appleUrl: varchar("apple_url", { length: 1024 }),
+  spotifyUrl: varchar("spotify_url", { length: 1024 }),
+  youtubeUrl: varchar("youtube_url", { length: 1024 }),
+  artworkUrl: varchar("artwork_url", { length: 1024 }),
+  sourceUrl: varchar("source_url", { length: 1024 }).notNull(),
+  countryTags: text("country_tags").notNull(),
+  hubTags: text("hub_tags").notNull(),
+  audienceTags: text("audience_tags").notNull(),
+  topicTags: text("topic_tags").notNull(),
+  conditionTags: text("condition_tags").notNull(),
+  resourceTags: text("resource_tags").notNull(),
+  status: mysqlEnum("status", ["draft", "published", "archived"]).default("draft").notNull(),
+  featured: boolean("featured").default(false).notNull(),
+  editorPick: boolean("editor_pick").default(false).notNull(),
+  recommended: boolean("recommended").default(false).notNull(),
+  autoImportFutureEpisodes: boolean("auto_import_future_episodes").default(false).notNull(),
+  manualEpisodeReview: boolean("manual_episode_review").default(true).notNull(),
+  createdByUserId: int("created_by_user_id"),
+  publishedAt: timestamp("published_at"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+}, table => ({
+  statusFeatureIdx: index("podcast_shows_status_feature_idx").on(table.status, table.featured),
+}));
+
+/** Episodes belong to one show but may carry their own independent multi-hub tags. */
+export const podcastEpisodes = mysqlTable("podcast_episodes", {
+  id: int("id").autoincrement().primaryKey(),
+  showId: int("show_id").notNull(),
+  slug: varchar("slug", { length: 256 }).notNull(),
+  title: varchar("title", { length: 512 }).notNull(),
+  guestNames: varchar("guest_names", { length: 512 }),
+  publisherSummary: text("publisher_summary"),
+  editorialSummary: text("editorial_summary"),
+  whyRecommended: text("why_recommended"),
+  audioUrl: varchar("audio_url", { length: 1024 }),
+  episodeUrl: varchar("episode_url", { length: 1024 }).notNull(),
+  transcriptUrl: varchar("transcript_url", { length: 1024 }),
+  artworkUrl: varchar("artwork_url", { length: 1024 }),
+  sourceUrl: varchar("source_url", { length: 1024 }).notNull(),
+  durationSeconds: int("duration_seconds"),
+  publishedAt: timestamp("published_at"),
+  countryTags: text("country_tags").notNull(),
+  hubTags: text("hub_tags").notNull(),
+  audienceTags: text("audience_tags").notNull(),
+  topicTags: text("topic_tags").notNull(),
+  conditionTags: text("condition_tags").notNull(),
+  status: mysqlEnum("status", ["draft", "published", "archived"]).default("draft").notNull(),
+  featured: boolean("featured").default(false).notNull(),
+  editorPick: boolean("editor_pick").default(false).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+}, table => ({
+  showSlugUnique: uniqueIndex("podcast_episodes_show_slug_unique").on(table.showId, table.slug),
+  showStatusIdx: index("podcast_episodes_show_status_idx").on(table.showId, table.status),
+}));
+
+/** Public recommendations stay private until administrator review; no submission is published automatically. */
+export const podcastSubmissions = mysqlTable("podcast_submissions", {
+  id: int("id").autoincrement().primaryKey(),
+  podcastName: varchar("podcast_name", { length: 512 }).notNull(),
+  podcastWebsite: varchar("podcast_website", { length: 1024 }),
+  rssFeedUrl: varchar("rss_feed_url", { length: 1024 }),
+  appleUrl: varchar("apple_url", { length: 1024 }),
+  spotifyUrl: varchar("spotify_url", { length: 1024 }),
+  youtubeUrl: varchar("youtube_url", { length: 1024 }),
+  hostName: varchar("host_name", { length: 512 }),
+  email: varchar("email", { length: 320 }).notNull(),
+  organization: varchar("organization", { length: 512 }),
+  country: varchar("country", { length: 128 }).notNull(),
+  description: text("description").notNull(),
+  primaryAudience: text("primary_audience").notNull(),
+  suggestedHub: varchar("suggested_hub", { length: 128 }),
+  topics: text("topics"),
+  conditions: text("conditions"),
+  communityValue: text("community_value").notNull(),
+  representationConfirmed: boolean("representation_confirmed").default(false).notNull(),
+  status: mysqlEnum("status", ["pending", "approved", "rejected"]).default("pending").notNull(),
+  rejectionNote: text("rejection_note"),
+  adminNotes: text("admin_notes"),
+  reviewedByUserId: int("reviewed_by_user_id"),
+  reviewedAt: timestamp("reviewed_at"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+}, table => ({ statusCreatedIdx: index("podcast_submissions_status_created_idx").on(table.status, table.createdAt) }));
+
+/** Privacy-minimized aggregate interaction records for editorial insight; no audio is stored. */
+export const podcastEngagementEvents = mysqlTable("podcast_engagement_events", {
+  id: int("id").autoincrement().primaryKey(),
+  showId: int("show_id"),
+  episodeId: int("episode_id"),
+  eventType: mysqlEnum("event_type", ["view", "listen", "save", "share", "search"]).notNull(),
+  hubSource: varchar("hub_source", { length: 128 }),
+  countryCode: varchar("country_code", { length: 8 }),
+  searchTerm: varchar("search_term", { length: 256 }),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+}, table => ({ eventCreatedIdx: index("podcast_engagement_event_created_idx").on(table.eventType, table.createdAt) }));
+
+export type PodcastShow = typeof podcastShows.$inferSelect;
+export type PodcastEpisode = typeof podcastEpisodes.$inferSelect;
+
 /**
  * Candidates discovered from official Canadian service-navigation sources.
  * They are never public listings: an administrator must independently review

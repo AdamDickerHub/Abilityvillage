@@ -63,6 +63,7 @@ import { hubDescriptionExperimentRouter } from "./routers/hubDescriptionExperime
 import { hubPathwaysRouter } from "./routers/hubPathways";
 import { fundingNotesRouter } from "./routers/fundingNotes";
 import { resourceProposalsRouter } from "./routers/resourceProposals";
+import { podcastsRouter } from "./routers/podcasts";
 import { storagePut } from "./storage";
 import { invokeLLM } from "./_core/llm";
 import { isHoneypotTriggered } from "./_core/antiSpam";
@@ -115,6 +116,7 @@ export const appRouter = router({
   hubPathways: hubPathwaysRouter,
   fundingNotes: fundingNotesRouter,
   resourceProposals: resourceProposalsRouter,
+  podcasts: podcastsRouter,
 
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),

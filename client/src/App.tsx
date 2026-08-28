@@ -249,6 +249,9 @@ import MedicalVsEducationalDisability from "./pages/MedicalVsEducationalDisabili
 import PubertySupportGuide from "./pages/PubertySupportGuide";
 import HistoryHub from "./pages/HistoryHub";
 import History911 from "./pages/History911";
+import PodcastLibrary, { PodcastShowDetail } from "./pages/PodcastLibrary";
+import PodcastSubmit from "./pages/PodcastSubmit";
+import AdminPodcasts from "./pages/AdminPodcasts";
 function ScrollToTop() {
   const [location] = useLocation();
   useEffect(() => {
@@ -312,6 +315,9 @@ function Router() {
       <Route path="/shop" component={MerchandisePage} />
       <Route path="/history" component={HistoryHub} />
       <Route path="/history/what-was-9-11" component={History911} />
+      <Route path="/podcasts" component={PodcastLibrary} />
+      <Route path="/podcasts/submit" component={PodcastSubmit} />
+      <Route path="/podcasts/:slug" component={PodcastShowDetail} />
       <Route path="/crisis" component={CrisisPage} />
       <Route path="/crisis-support" component={CommunityCrisisGuides} />
       <Route path="/crisis/report-abuse-neglect" component={ReportAbuseNeglect} />
@@ -337,6 +343,7 @@ function Router() {
       <Route path="/admin/approvals" component={AdminApprovals} />
       <Route path="/admin/migration-submissions" component={AdminMigrationSubmissions} />
       <Route path="/admin/blog" component={AdminBlogPage} />
+      <Route path="/admin/podcasts" component={AdminPodcasts} />
       <Route path="/admin/cms" component={CMSWorkspacePage} />
       <Route path="/editors" component={CMSWorkspacePage} />
       <Route path="/editors/articles" component={AdminBlogPage} />

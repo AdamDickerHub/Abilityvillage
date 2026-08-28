@@ -2,7 +2,7 @@
  * SavedResourcesPanel — slide-in drawer showing all bookmarked orgs and guides.
  * Triggered from the nav bookmark icon button.
  */
-import { X, Bookmark, ExternalLink, BookOpen, Trash2, Building2 } from "lucide-react";
+import { X, Bookmark, ExternalLink, BookOpen, Trash2, Building2, Headphones } from "lucide-react";
 import { useBookmarksContext } from "@/contexts/BookmarksContext";
 import { Link } from "wouter";
 
@@ -16,6 +16,7 @@ export default function SavedResourcesPanel({ open, onClose }: SavedResourcesPan
 
   const orgs = bookmarks.filter((b) => b.type === "org");
   const guides = bookmarks.filter((b) => b.type === "guide");
+  const podcasts = bookmarks.filter((b) => b.type === "podcast" || b.type === "episode");
 
   return (
     <>
@@ -180,6 +181,22 @@ export default function SavedResourcesPanel({ open, onClose }: SavedResourcesPan
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
                         </div>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
+              {podcasts.length > 0 && (
+                <section>
+                  <div className="flex items-center gap-2 mb-3">
+                    <Headphones className="h-4 w-4" style={{ color: "oklch(0.48 0.12 192)" }} />
+                    <h3 className="text-xs font-bold uppercase tracking-widest text-gray-500">Listening List ({podcasts.length})</h3>
+                  </div>
+                  <div className="space-y-2">
+                    {podcasts.map((b) => (
+                      <div key={`${b.type}-${b.id}`} className="flex items-start gap-3 p-4 rounded-xl border border-gray-100 bg-gray-50 hover:bg-white hover:shadow-sm transition-all">
+                        <div className="flex-1 min-w-0"><div className="font-semibold text-sm text-gray-900 leading-tight">{b.title}</div>{b.subtitle && <div className="text-xs text-gray-500 mt-0.5">{b.subtitle}</div>}</div>
+                        <div className="flex items-center gap-1 flex-shrink-0">{b.href && <Link href={b.href} onClick={onClose} className="p-1.5 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-200" title="Open podcast"><ExternalLink className="h-3.5 w-3.5" /></Link>}<button onClick={() => removeBookmark(b.id, b.type)} className="p-1.5 rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-50" title="Remove from listening list"><Trash2 className="h-3.5 w-3.5" /></button></div>
                       </div>
                     ))}
                   </div>

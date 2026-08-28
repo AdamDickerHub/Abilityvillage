@@ -8,7 +8,7 @@ import { Link, useLocation } from "wouter";
 import {
   Brain, Dna, Zap, Eye, HeartPulse, Shield, Activity, Stethoscope,
   Users, Heart, HandHeart, Baby, UserCheck, Star, Medal, Cpu, AlertTriangle,
-  BookOpen, Calendar, LifeBuoy, Info, Mail, Globe, ChevronDown,
+  BookOpen, Calendar, LifeBuoy, Info, Mail, Globe, ChevronDown, Headphones,
   Menu, X, Phone, Search, Smile, Home, Building2, Accessibility, Bookmark, DollarSign, ClipboardList, FileText, MessageCircle,
   User, LogOut, Edit2, Sparkles, ShoppingBag
 } from "lucide-react";
@@ -140,14 +140,10 @@ function UserAvatarMenu({ user, logout }: { user: { name?: string | null; email?
               </Link>
             ))}
             {user?.role === "admin" && (
-              <Link
-                href="/admin"
-                onClick={() => setOpen(false)}
-                className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-[oklch(0.97_0.02_192)] hover:text-[oklch(0.48_0.12_192)] transition-colors"
-              >
-                <Shield className="h-4 w-4 flex-shrink-0" />
-                Admin Dashboard
-              </Link>
+              <>
+                <Link href="/admin" onClick={() => setOpen(false)} className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-[oklch(0.97_0.02_192)] hover:text-[oklch(0.48_0.12_192)] transition-colors"><Shield className="h-4 w-4 flex-shrink-0" />Admin Dashboard</Link>
+                <Link href="/admin/podcasts" onClick={() => setOpen(false)} className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-[oklch(0.97_0.02_192)] hover:text-[oklch(0.48_0.12_192)] transition-colors"><Headphones className="h-4 w-4 flex-shrink-0" />Podcast Workspace</Link>
+              </>
             )}
             {(user?.role === "admin" || user?.role === "editor") && (
               <Link
@@ -531,6 +527,7 @@ export default function Header() {
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                   {[
                     { icon: LifeBuoy, label: "Hub Crisis Support Guides", desc: "Hub-specific warning signs, safety plans, emergency contacts, and printable plans", href: "/crisis-support", color: "oklch(0.577 0.245 27.325)" },
+                    { icon: Headphones, label: "Podcast Library", desc: "Source-linked disability, family, caregiving, and access conversations", href: "/podcasts", color: "oklch(0.48 0.12 192)" },
                     { icon: BookOpen, label: "Getting Started", desc: "A calm first path after a new diagnosis or change in support needs", href: "/guides/getting-started", color: "oklch(0.48 0.12 192)" },
                     { icon: Calendar, label: "Events & Conferences", desc: "Disability events, conferences, and webinars", href: "/events", color: "oklch(0.55 0.15 140)" },
                     { icon: DollarSign, label: "Funding & Grants Hub", desc: "SSI, SSDI, Medicaid waivers, state-by-state, ABLE accounts, grants database", href: "/funding", color: "oklch(0.45 0.18 260)" },
