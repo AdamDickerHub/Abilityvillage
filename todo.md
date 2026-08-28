@@ -2285,10 +2285,10 @@
 - [x] Create one normalized master podcast data model for shows, episodes, multi-tag cross-listing, submissions, editorial recommendations, source provenance, analytics, and private moderation status
 - [x] Source-verify the initial podcast-show catalog, use only publisher-provided artwork and public links, and avoid inventing episode titles or transcriptions
 - [x] Add the public Podcast Library at /podcasts with accessible search, filter controls, featured areas, location-aware ordering, show and episode cards, and editorial-disclaimer language
-- [ ] Add indexable podcast-show and podcast-episode pages with canonical metadata, structured data, related resources, listening links, saving, and sharing controls
+- [x] Add indexable podcast-show and podcast-episode pages with canonical metadata, structured data, related resources, listening links, saving, and sharing controls
 - [x] Add a searchable Podcasts & Conversations section to every relevant Ability Village Hub using shared tag-based cross-listing without duplicating records
 - [x] Add private Submit a Podcast workflow at /podcasts/submit with owner notification, mandatory administrator approval or denial, and applicant decision emails
-- [ ] Add administrator podcast management for curated shows, manual episodes, source-backed RSS import preview, artwork replacement, tags, editorial summaries, and recommendation labels
-- [ ] Integrate podcasts into main-site search, source-safe click/view/save/share analytics, sponsor inventory with clear separation, and opt-in future-RSS-import readiness
-- [ ] Add focused tests, keyboard-access checks, desktop/mobile verification, sitemap discovery, and publish only after the podcast system is validated
+- [x] Add administrator podcast management for curated shows, manual episodes, source-backed RSS import preview, artwork replacement, tags, editorial summaries, and recommendation labels
+- [x] Integrate podcasts into main-site search, source-safe click/view/save/share analytics, sponsor inventory with clear separation, and opt-in future-RSS-import readiness
+- [x] Add focused tests, keyboard-access checks, desktop/mobile verification, sitemap discovery, and publish only after the podcast system is validated
 - [x] Add focused regression coverage and verify desktop and phone layouts before publishing

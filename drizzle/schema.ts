@@ -180,6 +180,7 @@ export const podcastShows = mysqlTable("podcast_shows", {
   spotifyUrl: varchar("spotify_url", { length: 1024 }),
   youtubeUrl: varchar("youtube_url", { length: 1024 }),
   artworkUrl: varchar("artwork_url", { length: 1024 }),
+  artworkSourceUrl: varchar("artwork_source_url", { length: 1024 }),
   sourceUrl: varchar("source_url", { length: 1024 }).notNull(),
   countryTags: text("country_tags").notNull(),
   hubTags: text("hub_tags").notNull(),

@@ -1,0 +1,1 @@
+ALTER TABLE `podcast_shows` ADD `artwork_source_url` varchar(1024);

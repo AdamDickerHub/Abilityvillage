@@ -17,3 +17,11 @@ The administrator workspace now presents a compact metrics row for catalog show 
 ## Episode drafting and catalog expansion
 
 The administrator episode workspace presents an empty private-draft list and a source-backed episode form with show selection, publisher episode URL, verification URL, concise publisher summary, and hub, location, audience, topic, and condition tags. It states that full show notes and transcripts must not be copied. The public Library continues to exclude draft episodes and now displays the verified Canadian caregiver series, bringing the initial show catalog to seven.
+
+## Artwork upload verification
+
+The administrator artwork workspace provides a show selector, original publisher-artwork source URL, image chooser, explicit JPEG/PNG/WebP restriction, and a 150 KB maximum-size requirement. The form makes provenance and size constraints visible before upload. Uploaded images are stored separately from the project bundle, while the original publisher source URL is recorded with the catalog record.
+
+## Episode page verification
+
+The initial source-backed episode page at `/podcasts/disability-visibility/episodes/ep-100-podcasting` renders a clear episode title, contributors, concise original summary, relevant hub and topic tags, and one direct publisher listening action. The page uses the `PodcastEpisode` schema type and a canonical URL; it does not embed a copied transcript or a misleading local audio player.

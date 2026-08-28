@@ -34,4 +34,15 @@ describe("Podcast Library safeguards", () => {
     expect(library).toContain("AbilityVillage shares podcasts and episodes as informational resources");
     expect(library).toContain("Visit publisher");
   });
+
+  it("keeps source-verified artwork, RSS review, analytics, and sitemap discovery separated from public unreviewed content", () => {
+    const router = read("server/routers/podcasts.ts");
+    const sitemap = read("server/sitemap.ts");
+    expect(router).toContain("Artwork must be 150 KB or smaller");
+    expect(router).toContain("artworkSourceUrl");
+    expect(router).toContain("eventType: z.enum([\"view\", \"listen\", \"save\", \"share\", \"search\"])");
+    expect(router).toContain("autoImportFutureEpisodes");
+    expect(sitemap).toContain('path: "/sitemap-podcasts.xml"');
+    expect(sitemap).toContain("status='published'");
+  });
 });
