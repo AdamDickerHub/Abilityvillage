@@ -2371,5 +2371,11 @@
 - [x] Refine the shared three-path hub labels so each path communicates a clear practical decision before expanding all resources
 - [x] Add signed-in resume links for saved caregiver plans and other available private planning tools without exposing user data
 - [x] Add focused tests and verify representative hub pages at desktop and phone widths before publishing
+
+## Current request: Scheduled Source-Backed Editorial Article
+- [x] Select a rotation topic distinct from the most recent disability and caregiver content and verify authoritative factual support
+- [x] Write an 800–1,200 word practical SEO article with a clear primary keyword, structured headings, source citations, and accessible action steps
+- [x] Publish the article through the approved scheduled site endpoint and confirm the successful publication response
+- [x] Verify the published route and record the article link for editorial follow-up
 - [x] Verify and complete shared podcast cross-listing so related shows and episodes appear in their relevant hubs as well as the standalone Podcast Library
 - [x] Add focused regression coverage and verify desktop and phone layouts before publishing
