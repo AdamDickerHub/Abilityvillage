@@ -84,6 +84,8 @@ const AT_CATEGORIES = [
     title: "Communication (AAC)",
     icon: Mic,
     color: "oklch(0.48 0.12 192)",
+    image: "/manus-storage/aac-proloquo2go_61dd6de9.webp",
+    imageAlt: "Proloquo2Go AAC communication app visual",
     devices: [
       { name: "Proloquo2Go", type: "App", desc: "Symbol-based AAC app for iPad/iPhone. Most widely used AAC app in schools. $249.99.", link: "https://www.assistiveware.com/products/proloquo2go" },
       { name: "Snap Core First", type: "App", desc: "Symbol-based AAC app with built-in learning path. Available for iPad and Windows.", link: "https://www.tobiidynavox.com/products/snap-core-first" },
@@ -96,6 +98,8 @@ const AT_CATEGORIES = [
     title: "Hearing Technology",
     icon: Ear,
     color: "oklch(0.55 0.15 200)",
+    image: "/manus-storage/hearing-aid_2bf13477.webp",
+    imageAlt: "Behind-the-ear hearing aid visual",
     devices: [
       { name: "Cochlear Nucleus System", type: "Device", desc: "Most widely implanted cochlear implant system. Requires surgery. Covered by Medicare/Medicaid for qualifying patients.", link: "https://www.cochlear.com" },
       { name: "Phonak Naída Paradise", type: "Device", desc: "Powerful BTE hearing aid for severe-to-profound hearing loss. Bluetooth streaming. Rechargeable.", link: "https://www.phonak.com" },
@@ -108,6 +112,8 @@ const AT_CATEGORIES = [
     title: "Vision Technology",
     icon: Eye,
     color: "oklch(0.60 0.15 140)",
+    image: "/manus-storage/vision-orcam_9eba4e17.webp",
+    imageAlt: "Wearable low-vision access device visual",
     devices: [
       { name: "JAWS Screen Reader", type: "Software", desc: "Industry-standard screen reader for Windows. Reads text aloud and supports Braille displays. $90/year.", link: "https://www.freedomscientific.com/products/software/jaws/" },
       { name: "NVDA (Free)", type: "Software", desc: "Free, open-source screen reader for Windows. Comparable to JAWS for most tasks. Widely used globally.", link: "https://www.nvaccess.org" },
@@ -120,6 +126,8 @@ const AT_CATEGORIES = [
     title: "Mobility & Daily Living",
     icon: Accessibility,
     color: "oklch(0.65 0.15 55)",
+    image: "/manus-storage/mobility-permobil_9c4bc25a.webp",
+    imageAlt: "Power wheelchair visual",
     devices: [
       { name: "Permobil M3 Corpus", type: "Device", desc: "Advanced power wheelchair with tilt, recline, and elevating seat. Medicaid-fundable with documentation.", link: "https://www.permobil.com" },
       { name: "Amazon Echo / Alexa", type: "Device", desc: "Voice-controlled smart home hub. Turns lights, locks, and appliances on/off by voice. From $29.99.", link: "https://www.amazon.com/s?k=amazon+echo&tag=specialnee06a-20" },
@@ -260,7 +268,7 @@ export default function TechnologyPage() {
                 <strong>Affiliate disclosure:</strong> Some Amazon links in this section are affiliate links. Ability Village may earn a commission from qualifying purchases at no added cost to you. Product links are informational and are not medical recommendations.
               </p>
               <div className="space-y-8">
-                {AT_CATEGORIES.map(({ title, icon: Icon, color, devices }) => (
+                {AT_CATEGORIES.map(({ title, icon: Icon, color, image, imageAlt, devices }) => (
                   <div key={title} className="p-6 rounded-2xl bg-white border border-gray-100 shadow-sm">
                     <div className="flex items-center gap-3 mb-5">
                       <div className="w-10 h-10 rounded-xl flex items-center justify-center text-white flex-shrink-0" style={{ backgroundColor: color }}>
@@ -277,6 +285,9 @@ export default function TechnologyPage() {
                           rel="noopener noreferrer sponsored"
                           className="group p-4 rounded-xl border border-gray-100 hover:border-gray-300 hover:shadow-sm transition-all"
                         >
+                          <div className="mb-3 flex h-20 items-center justify-center overflow-hidden rounded-lg bg-gray-50">
+                            <img src={image} alt={`${imageAlt}; representative image for the ${title} category`} className="h-full w-full object-contain p-2" loading="lazy" />
+                          </div>
                           <div className="flex items-center justify-between mb-2">
                             <span className="font-semibold text-sm text-gray-900 group-hover:text-[oklch(0.48_0.12_192)] transition-colors">{name}</span>
                             <span className="text-xs px-2 py-0.5 rounded-full font-medium" style={{ backgroundColor: `${color}20`, color }}>{type}</span>
