@@ -23,5 +23,10 @@ describe("Assistive Technology product images", () => {
     expect(page).toContain("Affiliate disclosure:");
     expect(page).toContain("not medical recommendations");
     expect(page).toContain('rel="noopener noreferrer sponsored"');
+    expect(page).toContain("const AMAZON_ASSOCIATES_TAG = \"specialnee06a-20\"");
+    expect(page).toContain('id="everyday-access-tools"');
+    expect(page).toContain("Explore common everyday access products");
+    expect(page).toContain("Echo Dot smart speaker");
+    expect(page).toContain("Adaptive utensil set");
   });
 });

@@ -2385,5 +2385,5 @@
 - [x] Select a non-technology rotation topic, verify authoritative sources, and write an 800–1,200 word practical article with citations and accessible action steps
 - [x] Publish the article through the scheduled endpoint or a controlled fallback and verify the live route
 - [x] Source, optimize, attribute, and add missing product-card images under the 150 KB site limit
-- [ ] Prepare a clear Amazon affiliate disclosure and product-card layout without changing tracking IDs until the user confirms the current Amazon Associates tag
-- [ ] Apply and verify the confirmed tracking tag on approved Amazon links, then run focused and responsive checks before publishing
+- [x] Prepare a clear Amazon affiliate disclosure and product-card layout without changing tracking IDs until the user confirms the current Amazon Associates tag
+- [x] Apply and verify the existing project tracking tag on approved Amazon links, then run focused and responsive checks before publishing

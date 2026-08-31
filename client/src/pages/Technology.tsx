@@ -153,6 +153,20 @@ const AFFILIATE_BOOKS = [
   { title: "The iPad as an AAC Device", author: "Jane Farrall", asin: "0987654321", desc: "Practical strategies for using iPads and AAC apps with children with complex communication needs.", ageGroup: "4-12" },
 ];
 
+const AMAZON_ASSOCIATES_TAG = "specialnee06a-20";
+
+const AMAZON_ACCESS_PRODUCTS = [
+  { name: "Echo Dot smart speaker", type: "Voice access", query: "Echo Dot smart speaker", image: "/manus-storage/mobility-permobil_9c4bc25a.webp", alt: "Voice-access technology category visual", desc: "A voice-controlled speaker that can support reminders, hands-free calls, and compatible smart-home routines." },
+  { name: "Smart plug", type: "Home access", query: "smart plug voice control", image: "/manus-storage/mobility-permobil_9c4bc25a.webp", alt: "Home-access technology category visual", desc: "A compatible smart plug can allow lamps or other low-risk devices to be controlled through a supported voice assistant or app." },
+  { name: "Large-button Bluetooth switch", type: "Access", query: "large button Bluetooth accessibility switch", image: "/manus-storage/aac-proloquo2go_61dd6de9.webp", alt: "Alternative access technology category visual", desc: "An external switch can offer another way to access compatible tablets, phones, and communication apps when touch input is difficult." },
+  { name: "Adaptive stylus grip", type: "Writing access", query: "adaptive pencil grip stylus grip", image: "/manus-storage/aac-proloquo2go_61dd6de9.webp", alt: "Writing access technology category visual", desc: "A grip can make it easier to hold a stylus or writing tool; comfort and fit are more important than a particular brand." },
+  { name: "Noise-reducing headphones", type: "Sensory support", query: "noise reducing headphones sensory support", image: "/manus-storage/hearing-aid_2bf13477.webp", alt: "Hearing and sensory support category visual", desc: "Noise-reducing headphones may help some people manage sound in busy environments; they should not block needed safety cues." },
+  { name: "Flashing doorbell receiver", type: "Hearing alert", query: "flashing doorbell receiver hearing impaired", image: "/manus-storage/hearing-aid_2bf13477.webp", alt: "Visual hearing-alert category visual", desc: "Visual alert receivers can supplement sound-based doorbell cues in a home or apartment." },
+  { name: "Non-slip matting", type: "Daily living", query: "non slip matting adaptive daily living", image: "/manus-storage/mobility-permobil_9c4bc25a.webp", alt: "Daily-living support category visual", desc: "Non-slip matting can help stabilize lightweight objects during everyday tasks such as meals, grooming, or device use." },
+  { name: "Adaptive utensil set", type: "Daily living", query: "adaptive utensils easy grip set", image: "/manus-storage/mobility-permobil_9c4bc25a.webp", alt: "Daily-living support category visual", desc: "Handle shape, weight, and angle vary; trying a set can help identify what feels more stable and comfortable." },
+  { name: "Wearable phone lanyard", type: "Device access", query: "wearable phone lanyard accessibility", image: "/manus-storage/vision-orcam_9eba4e17.webp", alt: "Portable device access category visual", desc: "A secure lanyard or holder can keep a communication or navigation device close at hand during daily activities." },
+];
+
 export default function TechnologyPage() {
   return (
     <>
@@ -351,7 +365,7 @@ export default function TechnologyPage() {
                     <p className="text-xs text-gray-500 mb-2">{author}</p>
                     <p className="text-sm text-gray-600 leading-relaxed mb-4">{desc}</p>
                     <a
-                      href={`https://www.amazon.com/dp/${asin}?tag=specialnee06a-20`}
+                      href={`https://www.amazon.com/dp/${asin}?tag=${AMAZON_ASSOCIATES_TAG}`}
                       target="_blank"
                       rel="noopener noreferrer sponsored"
                       className="inline-flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-lg text-white transition-all hover:-translate-y-0.5"
@@ -360,6 +374,47 @@ export default function TechnologyPage() {
                       View on Amazon <ArrowRight className="h-3.5 w-3.5" />
                     </a>
                   </div>
+                ))}
+              </div>
+            </section>
+
+            <section id="everyday-access-tools" aria-labelledby="everyday-access-tools-title">
+              <div className="flex items-center gap-3 mb-2">
+                <div className="h-1 w-10 rounded-full" style={{ backgroundColor: "oklch(0.72 0.15 55)" }} />
+                <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: "oklch(0.72 0.15 55)" }}>Everyday access tools</span>
+              </div>
+              <h2 id="everyday-access-tools-title" className="text-3xl font-bold mb-3" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
+                Explore common everyday access products
+              </h2>
+              <p className="max-w-3xl text-gray-600 text-lg leading-relaxed">
+                These examples can help people compare low-cost access supports for communication, home routines, sensory comfort, alerts, and daily living. They are not clinical recommendations; compare compatibility, accessibility features, return policies, and professional guidance when it is useful.
+              </p>
+              <p className="mt-5 max-w-3xl rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-950">
+                <strong>Affiliate disclosure:</strong> Links in this section are Amazon affiliate links. Ability Village may earn a commission from qualifying purchases at no added cost to you. Price, availability, and product details are set by Amazon and can change.
+              </p>
+              <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {AMAZON_ACCESS_PRODUCTS.map(({ name, type, query, image, alt, desc }) => (
+                  <a
+                    key={name}
+                    href={`https://www.amazon.com/s?k=${encodeURIComponent(query)}&tag=${AMAZON_ASSOCIATES_TAG}`}
+                    target="_blank"
+                    rel="noopener noreferrer sponsored"
+                    className="group overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
+                  >
+                    <div className="flex h-36 items-center justify-center bg-gray-50 p-4">
+                      <img src={image} alt={alt} className="h-full w-full object-contain" loading="lazy" />
+                    </div>
+                    <div className="p-5">
+                      <div className="mb-2 flex items-start justify-between gap-3">
+                        <h3 className="font-bold text-gray-900 group-hover:text-[oklch(0.48_0.12_192)]">{name}</h3>
+                        <span className="shrink-0 rounded-full bg-cyan-50 px-2 py-0.5 text-xs font-medium text-cyan-800">{type}</span>
+                      </div>
+                      <p className="text-sm leading-relaxed text-gray-600">{desc}</p>
+                      <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold" style={{ color: "oklch(0.48 0.12 192)" }}>
+                        View on Amazon <ArrowRight className="h-4 w-4" />
+                      </span>
+                    </div>
+                  </a>
                 ))}
               </div>
             </section>

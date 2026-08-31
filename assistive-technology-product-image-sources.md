@@ -14,3 +14,9 @@ All local copies are resized without cropping to WebP format and are below Abili
 ## Responsive verification
 
 At desktop width, every existing device/resource card in the four technology categories displays its category’s source-attributed visual above the product name, type, description, and original link. At 390px, the visuals remain contained in their cards and are visually distinct from the product text. The category label and the image alt text make clear that the visual is representative rather than a guarantee that every individual card depicts the exact product configuration.
+
+## Everyday access products
+
+The Assistive Technology Hub now has a dedicated **Everyday access tools** section with nine clearly labelled comparison prompts across voice access, home access, alternative input, writing access, sensory support, hearing alerts, and daily living. The section retains one conspicuous Amazon affiliate disclosure above the cards and uses the existing project Amazon Associates tag `specialnee06a-20`. The cards use source-attributed category visuals, not misleading exact product photography, and each link opens an Amazon search destination so visitors can compare current price, compatibility, and availability.
+
+Desktop and 390px phone reviews confirmed the disclosure remains visible before the cards, images are contained, names and descriptions remain readable, and the external-link actions stay distinct from clinical or funding guidance.
