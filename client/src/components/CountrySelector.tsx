@@ -10,8 +10,10 @@
  */
 import { useState, useRef, useEffect, useCallback } from "react";
 import { Globe, ChevronDown, ChevronRight, Check, MapPin, X, ArrowLeft } from "lucide-react";
+import { useLocation } from "wouter";
 import { useGeo, REGION_INFO, type Region } from "@/contexts/GeoContext";
 import { LOCATION_HIERARCHY } from "@/data/locationHierarchy";
+import { buildDirectoryLocationHref } from "@/lib/directoryLocation";
 
 const REGIONS: Region[] = [
   "all", "usa", "canada", "uk", "europe",
@@ -44,6 +46,7 @@ function buildDisplayFlag(sel: Selection): string {
 
 export default function CountrySelector() {
   const { region, setRegion, isDetecting, country } = useGeo();
+  const [, setLocation] = useLocation();
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState<Step>("region");
   const [draft, setDraft] = useState<Selection>({ region });
@@ -77,15 +80,41 @@ export default function CountrySelector() {
     return () => document.removeEventListener("keydown", handler);
   }, []);
 
+  const applySelection = useCallback((selection: Selection) => {
+    const hierarchy = LOCATION_HIERARCHY[selection.region];
+    setRegion(selection.region);
+    if (selection.region === "all") {
+      localStorage.removeItem("abilityhub_subregion");
+    } else if (selection.level2Label) {
+      localStorage.setItem("abilityhub_subregion", JSON.stringify({
+        region: selection.region,
+        level2: selection.level2Value,
+        level2Label: selection.level2Label,
+        level3: selection.level3Value,
+        level3Label: selection.level3Label,
+      }));
+    } else {
+      localStorage.removeItem("abilityhub_subregion");
+    }
+    setLocation(buildDirectoryLocationHref({
+      region: selection.region,
+      level2Label: selection.level2Label,
+      level2Kind: hierarchy?.level2Label,
+      level3Label: selection.level3Label,
+      level3Kind: hierarchy?.level3Label,
+    }));
+    setOpen(false);
+  }, [setLocation, setRegion]);
+
   const selectRegion = useCallback((r: Region) => {
-    if (r === "all") { setRegion("all"); localStorage.removeItem("abilityhub_subregion"); setOpen(false); return; }
+    if (r === "all") { applySelection({ region: "all" }); return; }
     const hierarchy = LOCATION_HIERARCHY[r];
-    if (!hierarchy) { setRegion(r); setOpen(false); return; }
+    if (!hierarchy) { applySelection({ region: r }); return; }
     setDraft({ region: r });
     setStep("level2");
     setSearch("");
     setTimeout(() => searchRef.current?.focus(), 80);
-  }, [setRegion]);
+  }, [applySelection]);
 
   const selectLevel2 = useCallback((value: string, label: string) => {
     const hierarchy = LOCATION_HIERARCHY[draft.region];
@@ -96,23 +125,19 @@ export default function CountrySelector() {
       setSearch("");
       setTimeout(() => searchRef.current?.focus(), 80);
     } else {
-      setRegion(draft.region);
-      localStorage.setItem("abilityhub_subregion", JSON.stringify({ region: draft.region, level2: value, level2Label: label }));
-      setOpen(false);
+      applySelection({ region: draft.region, level2Value: value, level2Label: label });
     }
-  }, [draft.region, setRegion]);
+  }, [applySelection, draft.region]);
 
   const selectLevel3 = useCallback((value: string, label: string) => {
-    setRegion(draft.region);
-    localStorage.setItem("abilityhub_subregion", JSON.stringify({
+    applySelection({
       region: draft.region,
-      level2: draft.level2Value,
+      level2Value: draft.level2Value,
       level2Label: draft.level2Label,
-      level3: value,
+      level3Value: value,
       level3Label: label,
-    }));
-    setOpen(false);
-  }, [draft, setRegion]);
+    });
+  }, [applySelection, draft]);
 
   const goBack = useCallback(() => {
     if (step === "level3") { setStep("level2"); setSearch(""); }
@@ -243,7 +268,7 @@ export default function CountrySelector() {
             {step === "level2" && (
               <div className="py-1">
                 <button
-                  onClick={() => { setRegion(draft.region); localStorage.removeItem("abilityhub_subregion"); setOpen(false); }}
+                  onClick={() => applySelection({ region: draft.region })}
                   className="w-full flex items-center gap-3 px-3 py-2.5 text-xs text-gray-500 hover:bg-gray-50 transition-colors border-b border-gray-50"
                 >
                   <span className="text-base w-5 text-center">{REGION_INFO[draft.region].flag}</span>
@@ -277,11 +302,7 @@ export default function CountrySelector() {
               <div className="py-1">
                 <button
                   onClick={() => {
-                    if (draft.level2Value && draft.level2Label) {
-                      setRegion(draft.region);
-                      localStorage.setItem("abilityhub_subregion", JSON.stringify({ region: draft.region, level2: draft.level2Value, level2Label: draft.level2Label }));
-                      setOpen(false);
-                    }
+                    if (draft.level2Value && draft.level2Label) applySelection({ region: draft.region, level2Value: draft.level2Value, level2Label: draft.level2Label });
                   }}
                   className="w-full flex items-center gap-3 px-3 py-2.5 text-xs text-gray-500 hover:bg-gray-50 transition-colors border-b border-gray-50"
                 >

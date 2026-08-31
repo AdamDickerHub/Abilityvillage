@@ -8,8 +8,10 @@ describe("directory quality safeguards", () => {
   it("filters state selections exactly and preserves country restrictions", () => {
     expect(router).toContain("UPPER(TRIM(state))");
     expect(router).toContain("LOWER(TRIM(state))");
+    expect(router).toContain('state: z.string().max(128).optional()');
     expect(router).toContain("LOWER(country) = LOWER");
     expect(directory).toContain("matchRegion && matchCountry && matchState && matchCity");
+    expect(directory).toContain('if (activeRegion === "uk") return geoState;');
   });
 
   it("does not show incomplete or duplicate listing records", () => {
@@ -26,6 +28,8 @@ describe("directory quality safeguards", () => {
     expect(directory).toContain("const locationText = [result.address, result.city, result.state, result.country]");
     expect(directory).toContain("filter(l => hasSourceBackedStreetAddress(l))");
     expect(directory).toContain("Distance will appear when a distinct source-backed street address is available for this listing.");
+    expect(directory).toContain("flex max-w-full flex-wrap items-center gap-1.5");
+    expect(directory).toContain("grid min-w-0 grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3");
   });
 
   it("separates mixed directory results into professional and organization sections", () => {
@@ -53,5 +57,24 @@ describe("directory quality safeguards", () => {
     expect(directory).toContain("Your selected directory filters stay in control.");
     expect(directory).toContain("role=\"status\"");
     expect(directory).toContain("motion-reduce:animate-none");
+  });
+
+  it("makes global selector choices authoritative directory locations", () => {
+    const selector = readFileSync(new URL("../client/src/components/CountrySelector.tsx", import.meta.url), "utf8");
+    const locationContract = readFileSync(new URL("../client/src/lib/directoryLocation.ts", import.meta.url), "utf8");
+    expect(selector).toContain("buildDirectoryLocationHref");
+    expect(selector).toContain("setLocation(buildDirectoryLocationHref");
+    expect(directory).toContain("normalizeDirectoryLocationScope");
+    expect(directory).toContain("updateDirectoryLocationScope");
+    expect(directory).toContain('["region", "country", "state", "province", "city", "nearby"]');
+    expect(locationContract).toContain('params.set("state", level2Label.trim())');
+  });
+
+  it("normalizes healthcare into professional-only result labels", () => {
+    const locationContract = readFileSync(new URL("../client/src/lib/directoryLocation.ts", import.meta.url), "utf8");
+    expect(locationContract).toContain('normalized === "professional" || normalized === "healthcare"');
+    expect(directory).toContain('const professionalResultLabel = isHealthcareDirectory ? "Healthcare Professionals" : "Professionals"');
+    expect(directory).toContain('activeListingType === "Professional" ? professionalResultLabel');
+    expect(directory).toContain('activeListingType === "Organization" ? [] : dbProfessionalResults');
   });
 });

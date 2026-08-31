@@ -74,7 +74,7 @@ export const directoryRouter = router({
       conditionTerms: z.array(z.string().max(200)).max(12).optional(),
       region: z.string().max(64).optional(),
       country: z.string().max(128).optional(),
-      state: z.string().max(8).optional(),
+      state: z.string().max(128).optional(),
       city: z.string().max(128).optional(),
       service: z.string().max(128).optional(),
       sedationOnly: z.boolean().optional().default(false),

@@ -2387,3 +2387,11 @@
 - [x] Source, optimize, attribute, and add missing product-card images under the 150 KB site limit
 - [x] Prepare a clear Amazon affiliate disclosure and product-card layout without changing tracking IDs until the user confirms the current Amazon Associates tag
 - [x] Apply and verify the existing project tracking tag on approved Amazon links, then run focused and responsive checks before publishing
+
+## Current request: Directory Location and Healthcare Results Repair
+- [x] Audit the green global location selector, the in-page directory selector, URL updates, and result-query inputs for diverging state
+- [x] Make global location choices apply the same exact country, state/province, and city filters as the in-page directory controls
+- [x] Enforce exact selected-location filtering so Alabama cannot display Canada or any other state in professional or organization result views
+- [x] Correct Healthcare Professionals views so they never use “Featured Organizations” labels or organization-only grouping
+- [x] Restore readable provider-card widths and text wrapping so names and addresses cannot collapse into a one-character column
+- [x] Add focused regression coverage and verify Alabama, Canada, global selector, in-page selector, desktop, and phone states before publishing
