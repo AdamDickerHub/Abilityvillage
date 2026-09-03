@@ -11,6 +11,7 @@ import { ConditionToHubCards } from "@/components/ConditionToHubCards";
 import { AppointmentPreparationCta } from "@/components/AppointmentPreparationCta";
 import HubHeroTableOfContents from "@/components/HubHeroTableOfContents";
 import HubLocalDiscovery from "@/components/HubLocalDiscovery";
+import EducationSchoolSupportTools from "@/components/EducationSchoolSupportTools";
 
 
 const HUB_COLOR = "oklch(0.48 0.18 260)";
@@ -153,6 +154,8 @@ export default function EducationHub() {
             </div>
           </div>
         </section>
+
+        <EducationSchoolSupportTools />
 
         <section className="container pt-10 space-y-8"><GuidedStartCta audience="education" message="Begin with the school question you need to solve—evaluation, IEP, 504, early intervention, benefits, advocacy, or a future transition." /><AppointmentPreparationCta audience="school meeting or evaluation" accent="blue" /><HubProductCollection title="Books and practical resources" description="Explore general IEP planning, inclusive classroom, and sensory learning resources alongside the rights, school-choice, and preparation guides in this hub." queries={[{ label: "IEP and advocacy books", query: "special education advocacy IEP guide books", note: "General reading and planning aids for school conversations." }, { label: "Classroom accessibility tools", query: "assistive technology learning tools classroom", note: "General tools to explore with educators and the learner’s support team." }, { label: "Focus and regulation items", query: "sensory focus regulation tools students", note: "Practical items to consider based on individual classroom needs." }]} /><ConditionToHubCards accentColor={HUB_COLOR} title="Start with the condition, then plan school support" description="These condition guides pair practical condition information with links to education, family, therapy, and support resources. They do not determine IEP or 504 eligibility." conditions={[{ label: "Dyslexia", href: "/conditions/dyslexia", note: "Reading differences, evaluation conversations, and school accommodations." }, { label: "ADHD", href: "/conditions/adhd", note: "Executive-function support, classroom strategies, and 504 planning." }, { label: "Autism Spectrum Disorder", href: "/conditions/autism-spectrum-disorder", note: "Communication, sensory access, and individualized school planning." }, { label: "Learning Disabilities", href: "/conditions/learning-disabilities", note: "Assessment pathways and learning-support conversations." }]} /></section>
 

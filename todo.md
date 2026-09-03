@@ -2409,3 +2409,9 @@
 - [x] Review the Mary school-support documents and extract the requested family guidance
 - [x] Integrate a clear “My child is struggling at school” starting path into the Education Hub
 - [x] Add regression coverage and validate the revised Education Hub on desktop and phone before publishing
+
+## Current request: Education Hub Checklist, Finder, and Family PDF
+- [x] Add a private browser-local interactive progress checklist to the “Where Do I Start?” school-support path
+- [x] Add accessible search and IEP/504/topic filters for the Education Hub’s school-support resources
+- [x] Create and connect a downloadable, print-ready PDF summary of the new family starting path
+- [x] Add focused coverage and validate checklist, search, filters, PDF download, desktop, and phone layouts before publishing
