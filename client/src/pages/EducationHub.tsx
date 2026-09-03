@@ -1,7 +1,7 @@
 import { Link } from "wouter";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { GraduationCap, BookOpen, School, Users, Globe, ArrowRight, Baby, Cpu, Scale, DollarSign, ClipboardList, Home } from "lucide-react";
+import { GraduationCap, BookOpen, School, Users, Globe, ArrowRight, Baby, Cpu, Scale, DollarSign, ClipboardList, Home, AlertTriangle, Mail, ShieldCheck } from "lucide-react";
 import { Star, FileText, CheckSquare, Brain, Wrench, Stethoscope } from "lucide-react";
 import SEO from "@/components/SEO";
 import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
@@ -30,6 +30,7 @@ const SUB_PAGES = [
 ];
 
 const EDUCATION_PATHWAYS = [
+  { icon: AlertTriangle, title: "My child is struggling at school", detail: "Start with the safety, communication, personal-care, and learning concerns you can see today.", href: "#school-support-start" },
   { icon: Baby, title: "Early learning", detail: "Early intervention, evaluations, and first school conversations.", href: "/education/early-intervention" },
   { icon: ClipboardList, title: "School supports", detail: "IEP, 504, evaluations, accommodations, and meeting preparation.", href: "/education/iep" },
   { icon: School, title: "Choose and compare schools", detail: "School options, questions to ask, and practical planning resources.", href: "/education/school-options-guide" },
@@ -75,7 +76,7 @@ export default function EducationHub() {
               </p>
               <HubHeroTableOfContents items="auto" hubKey="/education" />
               <div className="mt-6 grid border-t border-white/25 sm:grid-cols-2">
-                <Link href="/education/iep" className="group flex items-center justify-between gap-3 border-b border-r border-white/20 px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-white/10"><span><ClipboardList className="mr-2 inline h-4 w-4 text-blue-200" />Start with IEP and 504 support</span><ArrowRight className="h-4 w-4 text-blue-200" /></Link>
+                <Link href="#school-support-start" className="group flex items-center justify-between gap-3 border-b border-r border-white/20 px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-white/10"><span><AlertTriangle className="mr-2 inline h-4 w-4 text-blue-200" />My child is struggling at school</span><ArrowRight className="h-4 w-4 text-blue-200" /></Link>
                 <Link href="/iep-prep" className="group flex items-center justify-between gap-3 border-b border-r border-white/20 px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-white/10"><span><CheckSquare className="mr-2 inline h-4 w-4 text-blue-200" />Prepare for a school meeting</span><ArrowRight className="h-4 w-4 text-blue-200" /></Link>
               </div>
             </div>
@@ -83,12 +84,65 @@ export default function EducationHub() {
         </section>
         <HubLocalDiscovery hubName="education and school support" directoryCategory="Special Education" directoryQuery="special education IEP 504 advocates" description="Start with local special-education, early-intervention, and school-support listings, then use the guides and planning tools in this hub to prepare questions." />
 
+        <section id="school-support-start" className="container py-10 scroll-mt-28">
+          <div className="border border-amber-200 bg-amber-50/70 p-6 md:p-8">
+            <div className="max-w-3xl">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-amber-800">
+                <AlertTriangle className="h-4 w-4" /> United States school-support guide
+              </div>
+              <h2 className="mt-3 text-3xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>My child is struggling at school—where do I start?</h2>
+              <p className="mt-3 text-sm leading-relaxed text-gray-700">You do not need to know a diagnosis, an acronym, or the perfect school process before asking for help. Start with what is difficult for your child today, what support would help, who needs to know, and what needs to be put in writing.</p>
+            </div>
+
+            <div className="mt-7 grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+              <div>
+                <ol className="space-y-5" aria-label="First steps when a child is struggling at school">
+                  <li className="grid grid-cols-[2rem_1fr] gap-3 border-t border-amber-200 pt-4 first:border-t-0 first:pt-0">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-amber-600 text-sm font-bold text-white">1</span>
+                    <div><h3 className="font-bold text-gray-900">Start with what you can see—not the label.</h3><p className="mt-1 text-sm leading-relaxed text-gray-700">Write down specific school-day barriers: communication, following instructions, toileting or personal care, eating and drinking, mobility, safety, transitions, sensory needs, learning, regulation, asking for help, or reporting pain. What your child can and cannot do in the school setting is useful information for the school team.</p></div>
+                  </li>
+                  <li className="grid grid-cols-[2rem_1fr] gap-3 border-t border-amber-200 pt-4">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-amber-600 text-sm font-bold text-white">2</span>
+                    <div><h3 className="font-bold text-gray-900">Address immediate safety, health, and personal-care needs.</h3><p className="mt-1 text-sm leading-relaxed text-gray-700">Ask, “What is the plan for meeting this need during the school day?” Clarify who is responsible, when the support happens, what the backup plan is, what supplies are needed, and when a parent will be notified. This can include wandering risk, communication-device access, feeding needs, mobility help, toileting, or inability to communicate pain.</p></div>
+                  </li>
+                  <li className="grid grid-cols-[2rem_1fr] gap-3 border-t border-amber-200 pt-4">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-amber-600 text-sm font-bold text-white">3</span>
+                    <div><h3 className="font-bold text-gray-900">Put your concerns and request in writing.</h3><p className="mt-1 text-sm leading-relaxed text-gray-700">Email the teacher and, when appropriate, the principal or special-education staff. Keep a copy of what you sent and any response. If you are requesting an evaluation, say so clearly; classroom interventions can continue, but they should not become an indefinite substitute for an appropriate evaluation request.</p></div>
+                  </li>
+                  <li className="grid grid-cols-[2rem_1fr] gap-3 border-t border-amber-200 pt-4">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-amber-600 text-sm font-bold text-white">4</span>
+                    <div><h3 className="font-bold text-gray-900">Ask for support now while the school responds.</h3><p className="mt-1 text-sm leading-relaxed text-gray-700">Ask what can be put in place immediately and request a temporary written plan for communication, safety, transitions, regulation, personal care, simplified instructions, or a reliable way to ask for help. A temporary plan does not replace an evaluation, IEP, or 504 process; it gives adults clear responsibilities while that process is underway.</p></div>
+                  </li>
+                </ol>
+              </div>
+
+              <div className="border border-amber-200 bg-white p-5">
+                <div className="flex items-center gap-2 text-sm font-bold text-gray-900"><Mail className="h-4 w-4 text-amber-700" /> Ready-to-adapt school email</div>
+                <p className="mt-2 text-xs leading-relaxed text-gray-600">Use your own words and include only the information needed for the school to understand the concern.</p>
+                <blockquote className="mt-4 border-l-4 border-amber-400 bg-amber-50 p-4 text-sm leading-relaxed text-gray-800">Hello [teacher/administrator], I am concerned that my child’s disability or suspected disability may be affecting their education and functional participation at school. I am seeing [specific observations]. I would like to meet to discuss immediate supports. I am also requesting a comprehensive initial special-education evaluation under IDEA, including all suspected areas of need. Please let me know the next steps and who will respond to this request.</blockquote>
+                <div className="mt-5 border-t border-gray-100 pt-4">
+                  <h3 className="text-sm font-bold text-gray-900">Keep a simple school record</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-gray-700">Track the date, what happened, what your child may have needed, who you contacted, what you requested, the school’s response, and the next follow-up date. Keep emails, notes, evaluations, plans, incident reports, and letters together.</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-8 grid gap-5 border-t border-amber-200 pt-6 md:grid-cols-3">
+              <div><h3 className="flex items-center gap-2 font-bold text-gray-900"><ClipboardList className="h-4 w-4 text-amber-700" /> Evaluation, IEP, or 504?</h3><p className="mt-2 text-sm leading-relaxed text-gray-700">An IEP may be appropriate when an eligible student needs special education and related services. A Section 504 plan may address disability-related access supports. The question is what this individual child needs to access and benefit from school—not the diagnostic label alone.</p><div className="mt-3 flex flex-wrap gap-3 text-sm font-semibold"><Link href="/education/iep" className="text-blue-700 underline underline-offset-4">Explore IEP support</Link><Link href="/education/504" className="text-blue-700 underline underline-offset-4">Understand 504 plans</Link></div></div>
+              <div><h3 className="flex items-center gap-2 font-bold text-gray-900"><ShieldCheck className="h-4 w-4 text-amber-700" /> If the school says “wait and see”</h3><p className="mt-2 text-sm leading-relaxed text-gray-700">Ask whether the district is agreeing to evaluate. If it is refusing an IDEA evaluation request, ask for the decision and explanation in Prior Written Notice. State procedures and timelines can differ, so confirm your local requirements.</p><a href="https://sites.ed.gov/idea/regs/b/e/300.503" target="_blank" rel="noreferrer" className="mt-3 inline-block text-sm font-semibold text-blue-700 underline underline-offset-4">Read IDEA Prior Written Notice guidance</a></div>
+              <div><h3 className="flex items-center gap-2 font-bold text-gray-900"><Users className="h-4 w-4 text-amber-700" /> Get free family support</h3><p className="mt-2 text-sm leading-relaxed text-gray-700">Start with the classroom teacher, then the case manager, principal, special-education staff, district coordinator, or 504 coordinator as needed. Parent Training and Information Centers can help families understand the process and prepare for meetings.</p><div className="mt-3 flex flex-wrap gap-3 text-sm font-semibold"><a href="https://www.parentcenterhub.org/find-your-center/" target="_blank" rel="noreferrer" className="text-blue-700 underline underline-offset-4">Find your Parent Center</a><Link href="/iep-prep" className="text-blue-700 underline underline-offset-4">Prepare for a school meeting</Link></div></div>
+            </div>
+
+            <p className="mt-7 border-t border-amber-200 pt-4 text-xs leading-relaxed text-gray-600">This United States guide provides general educational information. It does not determine eligibility, services, accommodations, or legal rights. State procedures and timelines may differ; confirm next steps with your school district, state education agency, Parent Training and Information Center, or a qualified advocate or attorney when needed.</p>
+          </div>
+        </section>
+
         <section id="start-here" className="container py-8">
           <div className="rounded-2xl border border-blue-100 bg-blue-50 p-6 md:p-8">
             <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: HUB_COLOR }}>Start with the school question you have</p>
             <h2 className="mt-2 text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Choose an existing education pathway</h2>
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-gray-600">These paths organize the current guides, checklists, and preparation tools already available in this hub. They are informational and do not determine eligibility, accommodations, or legal rights.</p>
-            <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {EDUCATION_PATHWAYS.map(({ icon: Icon, title, detail, href }) => (
                 <Link key={href} href={href} className="group rounded-xl border border-blue-100 bg-white p-4 hover:shadow-md hover:-translate-y-0.5 transition-all">
                   <Icon className="h-5 w-5" style={{ color: HUB_COLOR }} />

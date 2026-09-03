@@ -2395,3 +2395,17 @@
 - [x] Correct Healthcare Professionals views so they never use “Featured Organizations” labels or organization-only grouping
 - [x] Restore readable provider-card widths and text wrapping so names and addresses cannot collapse into a one-character column
 - [x] Add focused regression coverage and verify Alabama, Canada, global selector, in-page selector, desktop, and phone states before publishing
+
+## Current request: Source-Grounded ABLE Accounts Article
+- [ ] Publish the prepared 2026 ABLE accounts practical guide through the authorized site publishing route and verify its live URL
+
+## Current request: Fresh Scheduled Editorial Article
+- [x] Verify the scheduled publication authorization and identify that the proposed college-accommodations topic substantially overlaps an already published article
+- [x] Select a non-duplicative topic from the editorial rotation using the recent blog coverage audit
+- [x] Research and draft a 1,194-word source-grounded veterans housing article with official VA and HUD references
+- [ ] Publish and verify the new veterans housing article through the authorized scheduled endpoint
+
+## Current request: Education Hub School-Support Guidance
+- [x] Review the Mary school-support documents and extract the requested family guidance
+- [x] Integrate a clear “My child is struggling at school” starting path into the Education Hub
+- [x] Add regression coverage and validate the revised Education Hub on desktop and phone before publishing
