@@ -31,6 +31,19 @@ describe("Dental and Self-Advocates hub refinements", () => {
     expect(dentistry).toContain("www.nidcr.nih.gov/health-info/developmental-disabilities");
   });
 
+  it("provides concise accessible tooltip examples for common accommodation conversations", () => {
+    expect(dentistry).toContain('from "@/components/ui/tooltip"');
+    expect(dentistry).toContain("const ACCOMMODATION_EXAMPLES");
+    expect(dentistry).toContain("Common accommodation examples");
+    expect(dentistry).toContain("Quieter arrival");
+    expect(dentistry).toContain("Sensory changes");
+    expect(dentistry).toContain("Communication & choice");
+    expect(dentistry).toContain("Break or stop plan");
+    expect(dentistry).toContain("TooltipTrigger asChild");
+    expect(dentistry).toContain('aria-label={`${label}: show example`}');
+    expect(dentistry).toContain("not services every practice can provide");
+  });
+
   it("shows detected-country funding options first and keeps international comparison voluntary", () => {
     expect(dentistry).toContain("const { country: detectedCountry, state: detectedState } = useGeo()");
     expect(dentistry).toContain("localizedFundingOptions");

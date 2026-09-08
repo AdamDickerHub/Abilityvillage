@@ -16,6 +16,7 @@ import SEO from "@/components/SEO";
 import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
 import HubProductCollection from "@/components/HubProductCollection";
 import { AppointmentPreparationCta } from "@/components/AppointmentPreparationCta";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 const SUB_PAGES = [
   {
@@ -129,6 +130,25 @@ const OPEN_DENTAL_CHAIR_STEPS = [
     step: "3",
     title: "Ask about fit, scope, and the next referral",
     description: "Confirm which services the practice currently provides and what happens if the patient needs a setting, specialist, sedation assessment, or hospital-based care that the office does not provide. A useful referral should include a clear handoff, not simply a dead end.",
+  },
+];
+
+const ACCOMMODATION_EXAMPLES = [
+  {
+    label: "Quieter arrival",
+    detail: "Examples to ask about include a first or last appointment, waiting in a car or quiet space, and a shorter check-in process when the office can arrange it.",
+  },
+  {
+    label: "Sensory changes",
+    detail: "Ask whether lighting, noise, scents, tools, or the pace of explanations can be adjusted when clinically appropriate. Sunglasses, headphones, or a familiar comfort item may also help some patients.",
+  },
+  {
+    label: "Communication & choice",
+    detail: "A patient may use AAC, a visual schedule, one-step language, extra processing time, or a simple choice and pause system. Ask what the team can review before the visit.",
+  },
+  {
+    label: "Break or stop plan",
+    detail: "Before treatment starts, agree on how the patient or caregiver can request a pause. The dental team determines when a procedure can safely pause or needs another clinical approach.",
   },
 ];
 
@@ -260,6 +280,29 @@ export default function DentistryPage() {
 	                      </div>
 	                    </article>
 	                  ))}
+	                  <div className="rounded-2xl border border-amber-300 bg-amber-50 p-5">
+	                    <div className="flex items-start justify-between gap-3">
+	                      <div>
+	                        <h3 className="text-base font-bold text-slate-950">Common accommodation examples</h3>
+	                        <p className="mt-1 text-sm leading-6 text-slate-700">Select an example for a quick conversation starter. These are ideas to discuss, not services every practice can provide.</p>
+	                      </div>
+	                      <Lightbulb className="h-5 w-5 shrink-0 text-slate-900" aria-hidden="true" />
+	                    </div>
+	                    <div className="mt-4 flex flex-wrap gap-2" aria-label="Accommodation examples">
+	                      {ACCOMMODATION_EXAMPLES.map(({ label, detail }) => (
+	                        <Tooltip key={label}>
+	                          <TooltipTrigger asChild>
+	                            <button type="button" className="inline-flex items-center gap-1.5 rounded-full border-2 border-slate-800 bg-white px-3 py-2 text-xs font-bold text-slate-950 outline-none transition-colors hover:bg-slate-100 focus-visible:ring-4 focus-visible:ring-slate-900/30 focus-visible:ring-offset-2" aria-label={`${label}: show example`}>
+	                              {label}<span aria-hidden="true">?</span>
+	                            </button>
+	                          </TooltipTrigger>
+	                          <TooltipContent side="bottom" sideOffset={8} className="max-w-xs border border-slate-700 bg-slate-950 px-3 py-2 text-sm leading-5 text-white shadow-lg">
+	                            {detail}
+	                          </TooltipContent>
+	                        </Tooltip>
+	                      ))}
+	                    </div>
+	                  </div>
 	                  <div className="flex flex-wrap gap-3 pt-2">
 	                    <Link href="/dentistry/sensory-friendly" className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-slate-700"><ClipboardList className="h-4 w-4" />Use the dental-visit questions <ArrowRight className="h-4 w-4" /></Link>
 	                    <Link href="/directory?type=Professional&category=Inclusive%20Dentistry" className="inline-flex items-center gap-2 rounded-xl border-2 border-slate-800 bg-white px-5 py-3 text-sm font-bold text-slate-950 transition-colors hover:bg-slate-100"><MapPin className="h-4 w-4" />Find local published listings</Link>

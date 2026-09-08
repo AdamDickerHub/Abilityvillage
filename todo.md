@@ -2436,3 +2436,7 @@
 - [x] Review the uploaded Open Dental Chair Guide and identify appropriate Dental Hub updates
 - [x] Integrate the guide’s applicable family-centered content into existing Dental Hub pathways without presenting individualized clinical advice
 - [x] Add focused coverage, validate desktop and phone layouts, and publish the verified Dental Hub update
+
+## Current request: Dental Preparation Tooltips
+- [x] Add accessible interactive tooltips with concrete common accommodation examples to the Open Dental Chair preparation pathway
+- [x] Add focused coverage, validate the tooltip behavior at desktop and phone widths, and publish the update
