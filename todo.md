@@ -2431,3 +2431,8 @@
 - [x] Audit and correct low-contrast text, tags, links, and card treatments on the Resources & Tools page
 - [x] Add focused regression coverage and validate the revised Resources page at desktop and phone widths before publishing
 - [x] Change the floating accessibility button from blue to a high-contrast orange treatment and validate its visibility
+
+## Current request: Open Dental Chair Guide
+- [x] Review the uploaded Open Dental Chair Guide and identify appropriate Dental Hub updates
+- [x] Integrate the guide’s applicable family-centered content into existing Dental Hub pathways without presenting individualized clinical advice
+- [x] Add focused coverage, validate desktop and phone layouts, and publish the verified Dental Hub update

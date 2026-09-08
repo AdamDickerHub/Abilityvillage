@@ -19,6 +19,18 @@ describe("Dental and Self-Advocates hub refinements", () => {
     expect(dentistry).toContain("Wait times change frequently.");
   });
 
+  it("adds the Open Dental Chair family pathway without presenting it as a clinical recommendation or provider certification", () => {
+    expect(dentistry).toContain('id="open-dental-chair-pathway"');
+    expect(dentistry).toContain("Open the Dental Chair family access pathway");
+    expect(dentistry).toContain("Plan the visit around the person—not just the procedure");
+    expect(dentistry).toContain("not a provider certification or a clinical recommendation");
+    expect(dentistry).toContain("Share what helps before the appointment");
+    expect(dentistry).toContain("Agree on a predictable visit plan");
+    expect(dentistry).toContain("Ask about fit, scope, and the next referral");
+    expect(dentistry).toContain("www.aapd.org/research/oral-health-policies--recommendations/management-of-dental-patients-with-special-health-care-needs");
+    expect(dentistry).toContain("www.nidcr.nih.gov/health-info/developmental-disabilities");
+  });
+
   it("shows detected-country funding options first and keeps international comparison voluntary", () => {
     expect(dentistry).toContain("const { country: detectedCountry, state: detectedState } = useGeo()");
     expect(dentistry).toContain("localizedFundingOptions");

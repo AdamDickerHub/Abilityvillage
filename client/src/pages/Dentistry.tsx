@@ -114,6 +114,24 @@ const PREP_TIPS = [
   { icon: Zap, title: "Desensitization Practice", desc: "Practice at home: let the patient explore a toothbrush, mirror, and dental floss. For young children, play 'dentist' with stuffed animals to normalize the experience." },
 ];
 
+const OPEN_DENTAL_CHAIR_STEPS = [
+  {
+    step: "1",
+    title: "Share what helps before the appointment",
+    description: "Tell the office how the patient communicates, what can be difficult, what supports work, and whether a caregiver or AAC device should be included. A short pre-visit call can prevent the family from repeating the same information at check-in.",
+  },
+  {
+    step: "2",
+    title: "Agree on a predictable visit plan",
+    description: "Ask about a quiet arrival, shorter or longer visit options, a low-pressure introduction, sensory changes, wait-time supports, breaks, and a simple stop or pause signal. Put the plan in writing when possible and check it with the patient in an accessible way.",
+  },
+  {
+    step: "3",
+    title: "Ask about fit, scope, and the next referral",
+    description: "Confirm which services the practice currently provides and what happens if the patient needs a setting, specialist, sedation assessment, or hospital-based care that the office does not provide. A useful referral should include a clear handoff, not simply a dead end.",
+  },
+];
+
 const FUNDING_OPTIONS = [
   {
     region: "🇺🇸 USA",
@@ -220,6 +238,35 @@ export default function DentistryPage() {
 	                  <p className="mt-5 text-xs leading-5 text-teal-100">A listing is not a clinical recommendation. Confirm current services, accessibility, and fit directly with the office.</p>
 	                </aside>
 	              </div>
+	            </section>
+	            <section id="open-dental-chair-pathway" className="rounded-3xl border-2 border-slate-800 bg-white p-7 sm:p-9" aria-labelledby="open-dental-chair-heading">
+	              <div className="grid gap-8 lg:grid-cols-[.82fr_1.18fr] lg:items-start">
+	                <div>
+	                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-800">Open the Dental Chair family access pathway</p>
+	                  <h2 id="open-dental-chair-heading" className="mt-2 text-3xl font-bold leading-tight text-slate-950 sm:text-4xl" style={{ fontFamily: "'Playfair Display', serif" }}>Plan the visit around the person—not just the procedure</h2>
+	                  <p className="mt-4 text-base leading-relaxed text-slate-700">The Open the Dental Chair guide highlights a practical question for every family and dental team: what support will help this person receive safe, effective care? Use this short pathway to prepare for a conversation with an office. It does not replace a dental assessment or the office’s clinical judgment.</p>
+	                  <div className="mt-6 rounded-2xl border border-amber-300 bg-amber-50 p-5">
+	                    <h3 className="font-bold text-slate-950">What this does—and does not—mean</h3>
+	                    <p className="mt-2 text-sm leading-6 text-slate-700">Ability Village shares this family-facing preparation guide; it is not a provider certification or a clinical recommendation. Confirm current services, accessibility, insurance participation, and care fit directly with each office.</p>
+	                  </div>
+	                </div>
+	                <div className="space-y-3">
+	                  {OPEN_DENTAL_CHAIR_STEPS.map(({ step, title, description }) => (
+	                    <article key={step} className="grid grid-cols-[2.6rem_1fr] gap-4 rounded-2xl border border-slate-300 bg-slate-50 p-5">
+	                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-900 text-sm font-bold text-white" aria-hidden="true">{step}</span>
+	                      <div>
+	                        <h3 className="text-base font-bold text-slate-950">{title}</h3>
+	                        <p className="mt-1 text-sm leading-6 text-slate-700">{description}</p>
+	                      </div>
+	                    </article>
+	                  ))}
+	                  <div className="flex flex-wrap gap-3 pt-2">
+	                    <Link href="/dentistry/sensory-friendly" className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-slate-700"><ClipboardList className="h-4 w-4" />Use the dental-visit questions <ArrowRight className="h-4 w-4" /></Link>
+	                    <Link href="/directory?type=Professional&category=Inclusive%20Dentistry" className="inline-flex items-center gap-2 rounded-xl border-2 border-slate-800 bg-white px-5 py-3 text-sm font-bold text-slate-950 transition-colors hover:bg-slate-100"><MapPin className="h-4 w-4" />Find local published listings</Link>
+	                  </div>
+	                </div>
+	              </div>
+	              <p className="mt-7 border-t border-slate-200 pt-5 text-xs leading-5 text-slate-600">For background on individualized care, accommodation, coordination, and referral decisions, review the <a className="font-bold text-slate-900 underline underline-offset-2" href="https://www.aapd.org/research/oral-health-policies--recommendations/management-of-dental-patients-with-special-health-care-needs/" target="_blank" rel="noreferrer">American Academy of Pediatric Dentistry’s guidance for patients with special health care needs</a> and the <a className="font-bold text-slate-900 underline underline-offset-2" href="https://www.nidcr.nih.gov/health-info/developmental-disabilities" target="_blank" rel="noreferrer">National Institute of Dental and Craniofacial Research’s developmental-disabilities oral-health resources</a>.</p>
 	            </section>
 	          <HubLocalDiscovery hubName="inclusive dental care" directoryCategory="Inclusive Dentistry" directoryQuery="sensory friendly special needs dentist" description="Find published inclusive-dentistry and disability-service listings by country and optional state, province, or city, then use this hub’s preparation and funding resources." />
 	          <section id="new-york-special-needs-dentistry" className="rounded-2xl border border-teal-100 bg-teal-50 p-6 sm:p-8">
