@@ -76,22 +76,22 @@ const MERCHANDISE_LINK = {
 
 function ResourceCard({ title, href, icon: Icon, color, desc, badge }: { title: string; href: string; icon: any; color: string; desc: string; badge?: string | null }) {
   return (
-    <Link href={href} className="group block rounded-xl border border-gray-100 bg-white p-5 shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5">
+    <Link href={href} className="group block rounded-xl border-2 border-slate-300 bg-white p-5 shadow-sm outline-none transition-all duration-200 hover:border-slate-700 hover:shadow-md hover:-translate-y-0.5 focus-visible:ring-4 focus-visible:ring-slate-900/30 focus-visible:ring-offset-2">
       <div className="flex items-start gap-3 mb-2">
-        <div className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: `${color}22` }}>
-          <Icon className="h-5 w-5" style={{ color }} />
+        <div className="w-9 h-9 rounded-lg border border-slate-300 bg-slate-100 flex items-center justify-center shrink-0" aria-hidden="true">
+          <Icon className="h-5 w-5 text-slate-900" />
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
-            <h3 className="font-semibold text-gray-900 text-sm group-hover:text-[oklch(0.48_0.12_192)] transition-colors">{title}</h3>
+            <h3 className="font-bold text-slate-950 text-sm underline decoration-slate-300 decoration-2 underline-offset-4 group-hover:decoration-slate-950">{title}</h3>
             {badge && (
-              <span className="text-xs px-2 py-0.5 rounded-full font-semibold" style={{ backgroundColor: `${color}22`, color }}>{badge}</span>
+              <span className="rounded border border-slate-800 bg-slate-900 px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-white">{badge}</span>
             )}
           </div>
-          <p className="text-xs text-gray-500 leading-relaxed mt-0.5">{desc}</p>
+          <p className="text-xs text-slate-700 leading-relaxed mt-1">{desc}</p>
         </div>
       </div>
-      <div className="flex items-center gap-1 text-xs font-semibold mt-2 pl-12" style={{ color }}>
+      <div className="flex items-center gap-1 text-xs font-bold text-slate-900 mt-3 pl-12 underline underline-offset-4">
         View resource <ArrowRight className="h-3 w-3" />
       </div>
     </Link>
@@ -132,8 +132,8 @@ export default function ResourcesPage() {
           {/* HUB RESOURCE PACKS */}
           <section id="resource-packs">
             <div className="flex items-center gap-3 mb-2">
-              <div className="h-1 w-10 rounded-full" style={{ backgroundColor: "oklch(0.72 0.15 55)" }} />
-              <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: "oklch(0.72 0.15 55)" }}>Printable One-Pagers</span>
+                <div className="h-1 w-10 rounded-full bg-slate-900" />
+                <span className="text-xs font-bold uppercase tracking-widest text-slate-800">Printable One-Pagers</span>
             </div>
             <h2 className="text-2xl font-bold mb-1" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>Hub Resource Packs</h2>
             <p className="text-gray-600 mb-6">Printable one-page summaries of key resources for each hub — designed to take to attorney meetings, school meetings, and doctor appointments.</p>
@@ -145,8 +145,8 @@ export default function ResourcesPage() {
           {/* GUIDES & TOOLS */}
           <section id="guides">
             <div className="flex items-center gap-3 mb-2">
-              <div className="h-1 w-10 rounded-full" style={{ backgroundColor: "oklch(0.48 0.12 192)" }} />
-              <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: "oklch(0.48 0.12 192)" }}>Step-by-Step Guides</span>
+                <div className="h-1 w-10 rounded-full bg-slate-900" />
+                <span className="text-xs font-bold uppercase tracking-widest text-slate-800">Step-by-Step Guides</span>
             </div>
             <h2 className="text-2xl font-bold mb-1" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>Guides, Playbooks & Tools</h2>
             <p className="text-gray-600 mb-6">Comprehensive guides for navigating diagnosis, education, benefits, and planning — plus free interactive tools.</p>
@@ -158,8 +158,8 @@ export default function ResourcesPage() {
           {/* INTERACTIVE CHECKLISTS */}
           <section id="printables">
             <div className="flex items-center gap-3 mb-2">
-              <div className="h-1 w-10 rounded-full" style={{ backgroundColor: "oklch(0.55 0.15 140)" }} />
-              <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: "oklch(0.55 0.15 140)" }}>Interactive & Printable</span>
+                <div className="h-1 w-10 rounded-full bg-slate-900" />
+                <span className="text-xs font-bold uppercase tracking-widest text-slate-800">Interactive & Printable</span>
             </div>
             <h2 className="text-2xl font-bold mb-1" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>Interactive Checklists & Printables</h2>
             <p className="text-gray-600 mb-6">Click to check off items, compare providers side-by-side, save your progress, and print a clean summary to take to meetings.</p>
@@ -171,17 +171,17 @@ export default function ResourcesPage() {
           {/* EVENTS & COMMUNITY */}
           <section id="events">
             <div className="flex items-center gap-3 mb-2">
-              <div className="h-1 w-10 rounded-full" style={{ backgroundColor: "oklch(0.60 0.15 30)" }} />
-              <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: "oklch(0.60 0.15 30)" }}>Community</span>
+                <div className="h-1 w-10 rounded-full bg-slate-900" />
+                <span className="text-xs font-bold uppercase tracking-widest text-slate-800">Community</span>
             </div>
             <h2 className="text-2xl font-bold mb-1" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>Events, Support Groups & Community</h2>
             <p className="text-gray-600 mb-6">Free webinars, support groups, and community spaces for families, caregivers, and self-advocates.</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {EVENTS_LINKS.map(({ title, href, icon: Icon, desc }) => (
-                <Link key={href} href={href} className="group block rounded-xl border border-gray-100 bg-white p-5 shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5">
-                  <Icon className="h-6 w-6 mb-3" style={{ color: "oklch(0.48 0.12 192)" }} />
-                  <h3 className="font-semibold text-gray-900 text-sm mb-1 group-hover:text-[oklch(0.48_0.12_192)] transition-colors">{title}</h3>
-                  <p className="text-xs text-gray-500 leading-relaxed">{desc}</p>
+                <Link key={href} href={href} className="group block rounded-xl border-2 border-slate-300 bg-white p-5 shadow-sm outline-none transition-all duration-200 hover:border-slate-700 hover:shadow-md hover:-translate-y-0.5 focus-visible:ring-4 focus-visible:ring-slate-900/30 focus-visible:ring-offset-2">
+                  <Icon className="h-6 w-6 mb-3 text-slate-900" aria-hidden="true" />
+                  <h3 className="font-bold text-slate-950 text-sm mb-1 underline decoration-slate-300 decoration-2 underline-offset-4 group-hover:decoration-slate-950">{title}</h3>
+                  <p className="text-xs text-slate-700 leading-relaxed">{desc}</p>
                 </Link>
               ))}
             </div>
@@ -191,8 +191,8 @@ export default function ResourcesPage() {
             <div className="grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
               <div>
                 <div className="flex items-center gap-3 mb-2">
-                  <div className="h-1 w-10 rounded-full" style={{ backgroundColor: "oklch(0.72 0.15 55)" }} />
-                  <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: "oklch(0.72 0.15 55)" }}>Wear the message</span>
+                  <div className="h-1 w-10 rounded-full bg-slate-900" />
+                  <span className="text-xs font-bold uppercase tracking-widest text-slate-800">Wear the message</span>
                 </div>
                 <h2 className="text-2xl font-bold" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>Ability Village Shirts</h2>
                 <p className="mt-2 max-w-2xl text-sm leading-relaxed text-gray-600">Choose a community-support shirt through the external Polar Magic Designs store. Current product listings describe where their support contribution goes.</p>

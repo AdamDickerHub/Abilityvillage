@@ -2415,3 +2415,19 @@
 - [x] Add accessible search and IEP/504/topic filters for the Education Hub’s school-support resources
 - [x] Create and connect a downloadable, print-ready PDF summary of the new family starting path
 - [x] Add focused coverage and validate checklist, search, filters, PDF download, desktop, and phone layouts before publishing
+
+## Current request: Fresh Scheduled Editorial Publication
+- [x] Audit current article coverage and the authorized publication context before selecting a new rotation topic
+- [x] Research and write a non-duplicative 800–1,200 word practical SEO article using authoritative sources
+- [ ] Publish through the authorized endpoint, verify the successful response, and confirm the live article URL
+
+## Current request: Authorized Foster-Care Article Publication Retry
+- [ ] Publish the validated trauma-informed foster-care article through the authorized scheduled endpoint and verify the live route
+
+## Current request: Ability Village Zoom Background
+- [x] Create and validate a branded Ability Village Zoom background with a QR code directing viewers to https://abilityvillage.com
+
+## Current request: Resources Page Accessibility Contrast
+- [x] Audit and correct low-contrast text, tags, links, and card treatments on the Resources & Tools page
+- [x] Add focused regression coverage and validate the revised Resources page at desktop and phone widths before publishing
+- [x] Change the floating accessibility button from blue to a high-contrast orange treatment and validate its visibility
