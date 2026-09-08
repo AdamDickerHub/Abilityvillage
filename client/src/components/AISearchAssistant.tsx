@@ -7,6 +7,7 @@ import { Search, Sparkles, X, ArrowRight, Loader2, Brain, Users, Globe, Heart, W
 import { Link, useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
 import type { LucideIcon } from "lucide-react";
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 
 interface SearchResult {
   title: string;
@@ -87,24 +88,37 @@ export default function AISearchAssistant({ isOpen, onClose, initialQuery = "" }
     }
   }, [isOpen]);
 
-  if (!isOpen) return null;
-
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4" style={{ backgroundColor: "rgba(0,0,0,0.6)", backdropFilter: "blur(4px)" }} onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div className="w-full max-w-2xl bg-white rounded-2xl shadow-2xl overflow-hidden" style={{ maxHeight: "80vh" }}>
+    <Dialog open={isOpen} onOpenChange={(open) => { if (!open) onClose(); }}>
+      <DialogContent
+        showCloseButton={false}
+        className="max-h-[80vh] w-full max-w-2xl gap-0 overflow-hidden rounded-2xl border-0 bg-white p-0 shadow-2xl sm:max-w-2xl"
+        onOpenAutoFocus={(event) => {
+          event.preventDefault();
+          inputRef.current?.focus();
+        }}
+        onEscapeKeyDown={(event) => {
+          event.preventDefault();
+          onClose();
+        }}
+      >
         {/* Header */}
         <div className="flex items-center gap-3 px-5 py-4 border-b border-gray-100">
           <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ backgroundColor: "oklch(0.94 0.04 192)" }}>
             <Sparkles className="h-4 w-4" style={{ color: "oklch(0.48 0.12 192)" }} />
           </div>
           <div className="flex-1">
-            <p className="text-sm font-semibold text-gray-900">Ask Anything</p>
+            <DialogTitle className="text-base font-bold text-gray-950">Ask Anything</DialogTitle>
             <p className="text-xs text-gray-500">AI-powered search across all of Ability Village</p>
           </div>
-          <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-gray-100 transition-colors">
+          <DialogClose asChild>
+            <button className="rounded-lg p-2 text-gray-700 outline-none transition-colors hover:bg-gray-100 focus-visible:ring-4 focus-visible:ring-teal-700/30" aria-label="Close Ask Anything and return to the page">
             <X className="h-4 w-4 text-gray-500" />
-          </button>
+            </button>
+          </DialogClose>
         </div>
+
+        <DialogDescription className="sr-only">Search Ability Village resources. Press Escape or use Close to return to the page.</DialogDescription>
 
         {/* Search input */}
         <div className="px-5 py-4 border-b border-gray-100">
@@ -129,7 +143,8 @@ export default function AISearchAssistant({ isOpen, onClose, initialQuery = "" }
               {searchMutation.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : "Search"}
             </button>
           </form>
-          <p className="mt-2 text-xs leading-relaxed text-gray-500">For your privacy, do not include names, addresses, account details, or medical records. Ability Village administrators may review search questions privately to improve guides and resources; searches never publish content automatically.</p>
+          <p className="mt-2 text-sm leading-relaxed text-gray-600">For your privacy, do not include names, addresses, account details, or medical records. Ability Village administrators may review search questions privately to improve guides and resources; searches never publish content automatically.</p>
+          <p className="mt-2 text-sm font-medium text-gray-700">Press Escape or use Close to return to the page.</p>
         </div>
 
         {/* Results */}
@@ -238,7 +253,7 @@ export default function AISearchAssistant({ isOpen, onClose, initialQuery = "" }
             </div>
           )}
         </div>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 }

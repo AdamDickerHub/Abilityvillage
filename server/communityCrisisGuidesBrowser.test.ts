@@ -8,7 +8,8 @@ test("Community hub crisis guides provide hub-specific plans, anchors, and Medic
 
   try {
     await page.goto("/crisis-support", { waitUntil: "domcontentloaded" });
-    await page.getByRole("heading", { name: "Community Crisis Support Guides" }).waitFor();
+    await page.getByRole("heading", { name: "If there is immediate danger, call emergency services now." }).waitFor();
+    expect(await page.locator("main > section[role='alert']").count()).toBe(1);
     expect(await page.getByRole("link", { name: "Open guide" }).count()).toBeGreaterThanOrEqual(10);
     expect(await page.getByText("Medical Tourism & Care Travel", { exact: true }).count()).toBeGreaterThan(0);
 

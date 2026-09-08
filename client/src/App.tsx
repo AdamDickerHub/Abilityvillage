@@ -26,7 +26,6 @@ import MerchandisePage from "./pages/Merchandise";
 import MedicalTourismPage from "./pages/MedicalTourism";
 import HubCrisisSupport from "./pages/HubCrisisSupport";
 import CommunityCrisisGuides from "./pages/CommunityCrisisGuides";
-import CrisisPage from "./pages/Crisis";
 import ContactPage from "./pages/Contact";
 import AboutPage from "./pages/About";
 import ListYourPracticePage from "./pages/ListYourPractice";
@@ -334,7 +333,7 @@ function Router() {
       <Route path="/tools/medication-change-tracker" component={CaregiverMedicationTracker} />
       <Route path="/caregivers/plan/sharing" component={CaregiverPlanSharing} />
       <Route path="/caregivers/plan/shared/:token" component={SharedCaregiverPlan} />
-      <Route path="/crisis" component={CrisisPage} />
+      <Route path="/crisis"><RedirectTo to="/crisis-support" /></Route>
       <Route path="/crisis-support" component={CommunityCrisisGuides} />
       <Route path="/crisis/report-abuse-neglect" component={ReportAbuseNeglect} />
       <Route path="/contact" component={ContactPage} />

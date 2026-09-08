@@ -1,7 +1,7 @@
 /* Floating Ask AI Button — appears on all pages, bottom-right corner
  * Opens the AI Search Assistant modal
  */
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Sparkles, X } from "lucide-react";
 import { useLocation } from "wouter";
 import AISearchAssistant from "./AISearchAssistant";
@@ -10,6 +10,12 @@ export default function FloatingAskAI() {
   const [isOpen, setIsOpen] = useState(false);
   const [showLabel, setShowLabel] = useState(true);
   const [location] = useLocation();
+  const triggerRef = useRef<HTMLButtonElement>(null);
+
+  const closeAssistant = () => {
+    setIsOpen(false);
+    window.requestAnimationFrame(() => triggerRef.current?.focus());
+  };
 
   // Don't show on the homepage (it already has the hero search bar)
   // Also don't show on the admin dashboard or account page
@@ -42,10 +48,11 @@ export default function FloatingAskAI() {
 
         {/* Main button */}
         <button
+          ref={triggerRef}
           onClick={() => { setIsOpen(true); setShowLabel(false); }}
-          className="h-12 w-12 rounded-full text-white flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95 sm:h-14 sm:w-14"
+          className="h-12 w-12 rounded-full text-white flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-400 focus-visible:ring-offset-4 sm:h-14 sm:w-14"
           style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
-          aria-label="Ask AI"
+          aria-label="Ask Anything"
         >
           <Sparkles className="h-5 w-5 sm:h-6 sm:w-6" />
         </button>
@@ -54,7 +61,7 @@ export default function FloatingAskAI() {
       {/* AI Search modal */}
       <AISearchAssistant
         isOpen={isOpen}
-        onClose={() => setIsOpen(false)}
+        onClose={closeAssistant}
         initialQuery=""
       />
     </>

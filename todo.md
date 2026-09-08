@@ -2440,3 +2440,9 @@
 ## Current request: Dental Preparation Tooltips
 - [x] Add accessible interactive tooltips with concrete common accommodation examples to the Open Dental Chair preparation pathway
 - [x] Add focused coverage, validate the tooltip behavior at desktop and phone widths, and publish the update
+
+## Current request: Site-Wide Accessibility Remediation
+- [x] Audit and repair the Ask Anything keyboard focus trap so keyboard users can tab through and exit the interaction
+- [x] Establish a site-wide 16px minimum body-text baseline with larger readable text on dark or saturated surfaces
+- [x] Replace the standard crisis-page hero with a direct urgent-support landing so essential help is visible without additional scrolling
+- [x] Add accessibility regression coverage, verify critical keyboard and responsive flows, and publish the completed remediation
