@@ -85,6 +85,17 @@ async function sourceExcerpt(source: { name: string; url: string }) {
   return { ...source, text };
 }
 
+export async function retrieveAvailableSources(sources: ReadonlyArray<{ name: string; url: string }>) {
+  const sourceAttempts = await Promise.allSettled(sources.map(sourceExcerpt));
+  const availableSources = sourceAttempts
+    .filter((attempt): attempt is PromiseFulfilledResult<Awaited<ReturnType<typeof sourceExcerpt>>> => attempt.status === "fulfilled")
+    .map(attempt => attempt.value);
+  if (availableSources.length === 0) {
+    throw new Error("No configured authoritative sources were retrievable");
+  }
+  return availableSources;
+}
+
 type GeneratedArticle = {
   title: string;
   excerpt: string;
@@ -93,13 +104,7 @@ type GeneratedArticle = {
 };
 
 async function generateArticle(recipe: EditorialRecipe): Promise<GeneratedArticle> {
-  const sourceAttempts = await Promise.allSettled(recipe.sources.map(sourceExcerpt));
-  const sources = sourceAttempts
-    .filter((attempt): attempt is PromiseFulfilledResult<Awaited<ReturnType<typeof sourceExcerpt>>> => attempt.status === "fulfilled")
-    .map(attempt => attempt.value);
-  if (sources.length === 0) {
-    throw new Error("No configured authoritative sources were retrievable");
-  }
+  const sources = await retrieveAvailableSources(recipe.sources);
   const sourcePacket = sources.map((source, index) => `SOURCE [${index + 1}] ${source.name}\nURL: ${source.url}\nEXCERPT:\n${source.text}`).join("\n\n");
   const response = await invokeLLM({
     model: "gpt-5-mini",

@@ -2579,5 +2579,5 @@
 - [x] Implement the approved automated publication workflow with duplicate, source, and review safeguards
 - [x] Document and enforce the shared public-source contract for professional-card street address and website details
 - [x] Add positive and negative regression coverage for source-backed professional-card address and website visibility
-- [ ] Validate the automated workflow and eligible professional-card details before publishing
+- [x] Validate the authenticated workflow, mixed-source fallback, and professional-card eligibility safeguards; the next scheduled run will exercise the deployed fallback against live sources
 - [x] Allow the automated writer to skip an inaccessible source while retaining only retrievable authoritative sources and a clear minimum-source safeguard
