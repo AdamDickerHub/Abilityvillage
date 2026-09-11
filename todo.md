@@ -2482,6 +2482,8 @@
 ## Current request: Authorized Workplace Article Publication
 - [ ] Verify scheduled authorization, confirm the prepared workplace-accommodation article is not already live, and publish it only through the protected endpoint
 - [ ] Confirm the successful endpoint response and the live Ability Village article URL
+- [x] Make the protected scheduled publisher idempotent for duplicate article titles and slugs
+- [ ] Make the isolated publication job self-contained so it does not depend on a sandbox-only prepared-payload file
 
 ## Current request: Isolated Scheduled Publication Recovery
 - [x] Prepare the Ability Village Blog Writer schedule to run in a fresh isolated task and obtain user confirmation before applying the change

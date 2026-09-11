@@ -200,6 +200,13 @@ export async function getBlogPostBySlugAdmin(slug: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
+export async function getBlogPostByTitleAdmin(title: string) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(blogPosts).where(eq(blogPosts.title, title)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
 export async function getAllBlogPosts() {
   const db = await getDb();
   if (!db) return [];

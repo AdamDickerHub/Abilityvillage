@@ -10,7 +10,7 @@
  */
 import { Request, Response } from "express";
 import { sdk } from "./_core/sdk";
-import { createBlogPost } from "./db";
+import { createBlogPost, getBlogPostBySlugAdmin, getBlogPostByTitleAdmin } from "./db";
 
 const VALID_CATEGORIES = [
   "advocacy", "legislation", "research", "technology", "caregiving",
@@ -63,6 +63,18 @@ export async function publishBlogPostHandler(req: Request, res: Response) {
     const slug = (rawSlug && typeof rawSlug === "string" && rawSlug.trim())
       ? rawSlug.trim().toLowerCase().replace(/[^a-z0-9-]/g, "-").slice(0, 200)
       : slugify(title.trim()) + "-" + Date.now().toString(36);
+
+    // The platform can retry a cron response and the job may run again after a
+    // timeout. Treat a title or explicit slug already present in the editorial
+    // database as a successful no-op rather than creating duplicate articles.
+    const [existingByTitle, existingBySlug] = await Promise.all([
+      getBlogPostByTitleAdmin(title.trim()),
+      getBlogPostBySlugAdmin(slug),
+    ]);
+    const existing = existingByTitle ?? existingBySlug;
+    if (existing) {
+      return res.json({ ok: true, skipped: "already_exists", slug: existing.slug, title: existing.title });
+    }
 
     const resolvedCountry = VALID_COUNTRIES.includes(country) ? country : "all";
     const resolvedAuthor = (author && typeof author === "string") ? author.trim() : "Ability Village Team";
