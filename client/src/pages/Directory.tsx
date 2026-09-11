@@ -168,7 +168,7 @@ function CompactLocationSelector({
             <h2 id="directory-location-heading" className="text-base font-bold text-gray-900">Choose your location</h2>
           </div>
           <p className="mt-1 text-xs leading-relaxed text-gray-500">
-            Narrow results by country, state or province, and city or ZIP. Sign in with a saved ZIP or postal code to see distance on every professional and organization card.
+            Narrow professionals by country, state or province, and city. Sign in with a saved ZIP or postal code to see source-backed distance labels.
           </p>
         </div>
         <div className="rounded-full bg-teal-50 px-3 py-1 text-xs font-bold text-teal-700">
@@ -226,14 +226,11 @@ function CompactLocationSelector({
         </label>
 
         <label className="block">
-          <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">City or ZIP</span>
+          <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">City</span>
           <input
-            value={cityFilter || searchInput}
-            onChange={(event) => {
-              onCityChange("");
-              onSearchInput(event.target.value);
-            }}
-            placeholder="e.g., Utica or 10001"
+            value={cityFilter}
+            onChange={(event) => onCityChange(event.target.value)}
+            placeholder="e.g., Utica"
             className="mt-2 w-full rounded-xl border border-gray-200 bg-white px-3 py-3 text-sm font-semibold text-gray-800 focus:outline-none focus:ring-2 focus:ring-teal-500 lg:min-w-[180px]"
           />
         </label>
@@ -283,6 +280,30 @@ type SavedLocationSelection = {
 const RADIUS_PRESETS_KM = [25, 50, 80, 160, 320, 500];
 type DistanceUnit = "miles" | "kilometers";
 
+const PROFESSIONAL_FILTER_OPTIONS = [
+  "Dentist", "Oral surgeon", "Dental hygienist", "Physician", "Nurse practitioner",
+  "Psychologist", "Therapist", "Speech-language pathologist", "Occupational therapist",
+  "Physical therapist", "Social worker", "Behavior analyst", "Special educator",
+];
+const CONDITION_FILTER_OPTIONS = [
+  "Autism", "ADHD", "Anxiety", "Cerebral palsy", "Down syndrome", "Epilepsy",
+  "Hearing loss", "Intellectual disability", "Learning disability", "Visual impairment",
+];
+const INSURANCE_FILTER_OPTIONS = ["Medicaid", "Medicare", "Private insurance", "Self-pay"];
+
+function includesPublishedTerm(value: unknown, terms: string[]) {
+  const searchable = Array.isArray(value) ? value.join(" ") : String(value ?? "");
+  const normalized = searchable.toLowerCase();
+  return terms.some(term => normalized.includes(term));
+}
+
+function resolveDirectoryListingType(urlType: string, condition: string): DirectoryListingType {
+  const normalized = normalizeDirectoryListingType(urlType, condition);
+  // Full Directory is a professional discovery view by default. Organizations remain
+  // available only from an explicit organization route; they never leak into healthcare.
+  return normalized === "all" ? "Professional" : normalized;
+}
+
 function normalizePreferredRadiusKm(value: unknown): number | null {
   const numeric = Number(value);
   if (!Number.isFinite(numeric)) return 80;
@@ -329,9 +350,10 @@ function buildSavedSearchLabel(parts: Array<string | null | undefined>): string 
   return meaningful.length > 0 ? meaningful.slice(0, 4).join(" · ") : "Directory search";
 }
 
-function hasSourceBackedStreetAddress(listing: { address?: unknown }): listing is { address: string } {
+function hasSourceBackedStreetAddress(listing: { address?: unknown; sourceUrl?: unknown }): listing is { address: string; sourceUrl: string } {
   const address = typeof listing.address === "string" ? listing.address.trim() : "";
-  return address.length >= 6 && /\d/.test(address);
+  const sourceUrl = typeof listing.sourceUrl === "string" ? listing.sourceUrl.trim() : "";
+  return address.length >= 6 && /\d/.test(address) && /^https?:\/\//i.test(sourceUrl);
 }
 
 function listingLocationKey(listing: Pick<Listing, "city" | "state" | "country"> & { address?: unknown }): string {
@@ -376,6 +398,18 @@ function ListingCard({ listing, distanceKm, isVerified, showDistancePrompt, dist
   };
   const showVerified = listing.verified || isVerified;
   const credentialBadges = getCredentialBadges(listing);
+  const publishedSpecialties = (listing.specialties ?? []).filter(Boolean).slice(0, 3);
+  const sourceBackedAddress = hasSourceBackedStreetAddress(listing)
+    ? [listing.address, listing.city, listing.state, listing.country].filter(Boolean).join(", ")
+    : null;
+  const locality = [listing.city, listing.state, listing.country].filter(Boolean).join(", ");
+  const publishedPracticeAffiliation = [
+    (listing as any).practiceAffiliation,
+    (listing as any).practice_affiliation,
+    (listing as any).organizationName,
+    (listing as any).organization_name,
+    (listing as any).organization,
+  ].find((value): value is string => typeof value === "string" && value.trim().length > 0)?.trim();
   return (
     <div className="group flex w-full min-w-0 flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white transition-all duration-200 hover:border-teal-200 hover:shadow-lg">
       <div className="h-1.5 w-full" style={{ backgroundColor: "oklch(0.48 0.12 192)" }} />
@@ -418,9 +452,10 @@ function ListingCard({ listing, distanceKm, isVerified, showDistancePrompt, dist
             </h3>
           </div>
         </div>
-        <div className="mb-3 flex min-w-0 flex-wrap items-center gap-3 text-xs text-gray-500">
-          <span className="inline-flex min-w-0 items-center gap-1 break-words"><Building2 className="h-3 w-3 shrink-0" />{listing.category}</span>
-          <span className="inline-flex min-w-0 items-center gap-1 break-words"><MapPin className="h-3 w-3 shrink-0" />{[listing.city, listing.state, listing.country].filter(Boolean).join(", ")}</span>
+        <div className="mb-3 flex min-w-0 flex-wrap items-center gap-3 text-xs text-gray-600">
+          <span className="inline-flex min-w-0 items-center gap-1 break-words"><Building2 className="h-3 w-3 shrink-0" />Specialty: {publishedSpecialties.length > 0 ? publishedSpecialties.join(", ") : listing.category}</span>
+          {publishedPracticeAffiliation && <span className="inline-flex min-w-0 items-center gap-1 break-words"><Building2 className="h-3 w-3 shrink-0" />Practice affiliation: {publishedPracticeAffiliation}</span>}
+          <span className="inline-flex min-w-0 items-center gap-1 break-words"><MapPin className="h-3 w-3 shrink-0" />{sourceBackedAddress ? `Published address: ${sourceBackedAddress}` : locality}</span>
         </div>
         <p className="text-sm text-gray-600 leading-relaxed mb-4 line-clamp-3 flex-1">
           {listing.description}
@@ -459,6 +494,9 @@ function ListingCard({ listing, distanceKm, isVerified, showDistancePrompt, dist
             )}
           </div>
           <div className="flex items-center gap-2">
+            {sourceBackedAddress && (listing as any).sourceUrl && (
+              <a href={(listing as any).sourceUrl} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-slate-600 underline underline-offset-2 hover:text-teal-700">Address source</a>
+            )}
             {!showVerified && (
               <Link
                 href={`/claim-listing/${listing.id}`}
@@ -518,7 +556,14 @@ function DbDirectoryCard({
   const bookmarkId = `db-${listing.id}`;
   const isBookmarked = bookmarks.some(bookmark => bookmark.id === bookmarkId);
   const location = [listing.address, listing.city, listing.state, listing.country].filter(Boolean).join(", ");
+  const locality = [listing.city, listing.state, listing.country].filter(Boolean).join(", ");
+  const sourceBackedAddress = hasSourceBackedStreetAddress(listing) ? location : null;
   const hasPreciseDistance = hasSourceBackedStreetAddress(listing) && typeof distanceKm === "number" && Number.isFinite(distanceKm);
+  const publishedSpecialties = (Array.isArray(listing.specialties) ? listing.specialties : [])
+    .filter((specialty: unknown): specialty is string => typeof specialty === "string" && specialty.trim().length > 0)
+    .slice(0, 3);
+  const publishedPracticeAffiliation = [listing.practiceAffiliation, listing.practice_affiliation, listing.organizationName, listing.organization_name, listing.organization]
+    .find((value): value is string => typeof value === "string" && value.trim().length > 0)?.trim();
   const publishedServiceHighlights = (Array.isArray(listing.services) ? listing.services : [])
     .filter((service: unknown) => typeof service === "string" && service.startsWith("Published "))
     .slice(0, 3) as string[];
@@ -541,8 +586,9 @@ function DbDirectoryCard({
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600">
-          <span className="inline-flex items-center gap-1 rounded-full bg-slate-50 px-2 py-1 font-semibold text-slate-700"><Building2 className="h-3 w-3" />{listing.category}</span>
-          <span className="inline-flex min-w-0 items-center gap-1 break-words text-slate-600"><MapPin className="h-3 w-3 shrink-0" />{location}</span>
+          <span className="inline-flex min-w-0 items-center gap-1 break-words rounded-full bg-slate-50 px-2 py-1 font-semibold text-slate-700"><Building2 className="h-3 w-3 shrink-0" />Specialty: {publishedSpecialties.length > 0 ? publishedSpecialties.join(", ") : listing.category}</span>
+          {publishedPracticeAffiliation && <span className="inline-flex min-w-0 items-center gap-1 break-words text-slate-700"><Building2 className="h-3 w-3 shrink-0" />Practice affiliation: {publishedPracticeAffiliation}</span>}
+          <span className="inline-flex min-w-0 items-center gap-1 break-words text-slate-600"><MapPin className="h-3 w-3 shrink-0" />{sourceBackedAddress ? `Published address: ${sourceBackedAddress}` : locality}</span>
         </div>
         {(publishedServiceHighlights.length > 0 || publishedConditionHighlights.length > 0) && <div className="flex flex-wrap gap-1.5" aria-label="Source-published listing details">
           {publishedServiceHighlights.map(service => <span key={service} className="rounded-full border border-teal-100 bg-teal-50 px-2 py-1 text-xs font-semibold text-teal-800">{service.replace(/^Published /, "")}</span>)}
@@ -553,6 +599,7 @@ function DbDirectoryCard({
         {!isAuthenticated && <button type="button" onClick={(event) => { event.stopPropagation(); startLogin(); }} className="w-fit text-xs font-bold text-indigo-700 underline underline-offset-2 hover:text-indigo-950">Sign in to see distance where an address is available</button>}
         <div className="mt-auto flex items-center gap-2 border-t border-slate-100 pt-3">
           {listing.phone && <a href={`tel:${listing.phone}`} onClick={event => event.stopPropagation()} className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-teal-700"><Phone className="h-3 w-3" />{listing.phone}</a>}
+          {sourceBackedAddress && listing.sourceUrl && <a href={listing.sourceUrl} target="_blank" rel="noopener noreferrer" onClick={event => event.stopPropagation()} className="text-xs font-bold text-slate-600 underline underline-offset-2 hover:text-teal-700">Address source</a>}
           <span className="ml-auto text-xs font-bold text-teal-700">View details <ChevronRight className="inline h-3 w-3" /></span>
         </div>
       </div>
@@ -611,6 +658,11 @@ export default function DirectoryPage() {
   const urlLocation = params.get("location") ?? "";
   const urlCountry = params.get("country") ?? "";
   const urlCity = params.get("city") ?? "";
+  const urlProfession = params.get("profession") ?? "";
+  const urlInsurance = params.get("insurance") ?? "";
+  const urlAgeGroup = params.get("ageGroup") ?? "";
+  const urlTelehealth = params.get("telehealth") ?? "";
+  const urlAdaAccessible = params.get("adaAccessible") ?? "";
   const nearbyRequested = params.get("nearby") === "1";
   // A selected condition is its own durable filter, not merely a search term.
   // This lets visitors refine a search without losing the condition context.
@@ -637,6 +689,17 @@ export default function DirectoryPage() {
   const [geoState, setGeoState] = useState<string>(resolvedInitialState);
   const [cityFilter, setCityFilter] = useState<string>(urlLocationScope.city);
   const [serviceFilter, setServiceFilter] = useState<string>(urlService);
+  const [professionFilter, setProfessionFilter] = useState(urlProfession);
+  const [insuranceFilter, setInsuranceFilter] = useState(urlInsurance);
+  const [ageGroupFilter, setAgeGroupFilter] = useState<"" | "children" | "teens" | "adults" | "all_ages">(
+    ["children", "teens", "adults", "all_ages"].includes(urlAgeGroup) ? urlAgeGroup as "children" | "teens" | "adults" | "all_ages" : "",
+  );
+  const [telehealthFilter, setTelehealthFilter] = useState<"" | "yes" | "no">(
+    urlTelehealth === "yes" || urlTelehealth === "no" ? urlTelehealth : "",
+  );
+  const [adaAccessibleFilter, setAdaAccessibleFilter] = useState<"" | "yes" | "no">(
+    urlAdaAccessible === "yes" || urlAdaAccessible === "no" ? urlAdaAccessible : "",
+  );
   const [publishedSedationOnly, setPublishedSedationOnly] = useState(urlSedationOnly);
 
   // Debounced search query
@@ -653,7 +716,7 @@ export default function DirectoryPage() {
 
   const resolvedInitialCategory = CATEGORIES.find(category => category.toLowerCase() === (urlCategory || urlType).toLowerCase()) ?? "all";
   const [activeCategory, setActiveCategory] = useState<string>(resolvedInitialCategory);
-  const initialListingType: DirectoryListingType = normalizeDirectoryListingType(urlType, urlCondition);
+  const initialListingType: DirectoryListingType = resolveDirectoryListingType(urlType, urlCondition);
   const [activeListingType, setActiveListingType] = useState<"Organization" | "Professional" | "all">(initialListingType);
   const conditionSearchTerms = useMemo(() => getConditionSearchTerms(conditionFilter), [conditionFilter]);
 
@@ -666,14 +729,19 @@ export default function DirectoryPage() {
     setCityFilter(urlLocationScope.city);
     setServiceFilter(urlService);
     setPublishedSedationOnly(urlSedationOnly);
+    setProfessionFilter(urlProfession);
+    setInsuranceFilter(urlInsurance);
+    setAgeGroupFilter(["children", "teens", "adults", "all_ages"].includes(urlAgeGroup) ? urlAgeGroup as "children" | "teens" | "adults" | "all_ages" : "");
+    setTelehealthFilter(urlTelehealth === "yes" || urlTelehealth === "no" ? urlTelehealth : "");
+    setAdaAccessibleFilter(urlAdaAccessible === "yes" || urlAdaAccessible === "no" ? urlAdaAccessible : "");
     setSearchInput(urlDiscoveryQuery);
     setSearchQuery(urlDiscoveryQuery);
     setConditionFilter(urlCondition);
     const matchingCategory = CATEGORIES.find(category => category.toLowerCase() === (urlCategory || urlType).toLowerCase());
     setActiveCategory(matchingCategory ?? "all");
-    setActiveListingType(normalizeDirectoryListingType(urlType, urlCondition));
+    setActiveListingType(resolveDirectoryListingType(urlType, urlCondition));
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [urlLocationScope, urlService, urlSedationOnly, urlDiscoveryQuery, urlType, urlCategory, urlCondition]);
+  }, [urlLocationScope, urlService, urlSedationOnly, urlDiscoveryQuery, urlType, urlCategory, urlCondition, urlProfession, urlInsurance, urlAgeGroup, urlTelehealth, urlAdaAccessible]);
 
   // Nearby condition searches reuse the visitor's selected country or region.
   // No device location is requested unless the visitor deliberately chooses it on the map.
@@ -788,6 +856,11 @@ export default function DirectoryPage() {
   };
 
   const filtered = useMemo(() => {
+    const normalizedSearch = searchQuery.trim().toLowerCase();
+    const searchLooksLikeLocation = Boolean(normalizedSearch) && (
+      (/\d/.test(normalizedSearch) && /\b(?:st\.?|street|rd\.?|road|ave\.?|avenue|blvd\.?|boulevard|dr\.?|drive|ln\.?|lane|suite|ste\.?|postal|zip)\b/i.test(normalizedSearch)) ||
+      listings.some(listing => [listing.city, listing.state, listing.country].some(value => value?.trim().toLowerCase() === normalizedSearch))
+    );
     const base = listings.filter(l => {
       const matchRegion = activeRegion === "all" || l.region === activeRegion;
       // Country filter: match against l.country (for multi-country regions) or l.state (for USA/Canada/UK)
@@ -811,19 +884,38 @@ export default function DirectoryPage() {
       const serviceText = [l.category, l.description, ...(l.services ?? []), ...(l.conditions ?? [])].join(" ").toLowerCase();
       const matchService = !serviceFilter || serviceText.includes(serviceFilter.trim().toLowerCase());
       const matchPublishedSedation = !publishedSedationOnly || serviceText.includes("published sedation option");
-      const q = searchQuery.toLowerCase();
+      const insuranceText = (l.insurance ?? []).join(" ").toLowerCase();
+      const matchProfession = !professionFilter || includesPublishedTerm([l.category, ...(l.specialties ?? []), ...(l.services ?? []), l.description], [professionFilter.toLowerCase()]);
+      const matchInsurance = !insuranceFilter || insuranceText.includes(insuranceFilter.toLowerCase());
+      const matchAgeGroup = !ageGroupFilter || (
+        ageGroupFilter === "children" ? includesPublishedTerm([l.description, ...(l.services ?? []), ...(l.specialties ?? [])], ["child", "pediatric"])
+          : ageGroupFilter === "teens" ? includesPublishedTerm([l.description, ...(l.services ?? []), ...(l.specialties ?? [])], ["teen", "adolescent"])
+          : ageGroupFilter === "adults" ? includesPublishedTerm([l.description, ...(l.services ?? []), ...(l.specialties ?? [])], ["adult"])
+          : includesPublishedTerm([l.description, ...(l.services ?? [])], ["all age", "all-age"])
+      );
+      const matchTelehealth = !telehealthFilter || (
+        telehealthFilter === "yes"
+          ? includesPublishedTerm([l.description, ...(l.services ?? [])], ["telehealth", "virtual", "remote"])
+          : includesPublishedTerm([l.description, ...(l.services ?? [])], ["no telehealth", "does not offer telehealth"])
+      );
+      const matchAdaAccessible = !adaAccessibleFilter || (
+        adaAccessibleFilter === "yes"
+          ? includesPublishedTerm([l.description, ...(l.services ?? [])], ["ada accessible", "wheelchair accessible"])
+          : includesPublishedTerm([l.description, ...(l.services ?? [])], ["not ada accessible", "not wheelchair accessible"])
+      );
+      const q = normalizedSearch;
       const conditionText = [l.name, l.description, ...(l.conditions ?? []), ...(l.services ?? [])].join(" ").toLowerCase();
-      const matchSearch = !q ||
+      const matchSearch = !q || (!searchLooksLikeLocation && (
         l.name.toLowerCase().includes(q) ||
         l.description.toLowerCase().includes(q) ||
+        l.category.toLowerCase().includes(q) ||
         (l.conditions ?? []).some(c => c.toLowerCase().includes(q)) ||
         (l.services ?? []).some(s => s.toLowerCase().includes(q)) ||
-        l.city.toLowerCase().includes(q) ||
-        l.country.toLowerCase().includes(q) ||
-        (l.state ?? "").toLowerCase().includes(q);
+        (l.specialties ?? []).some(s => s.toLowerCase().includes(q))
+      ));
       const matchCondition = conditionSearchTerms.length === 0 ||
         conditionSearchTerms.some(term => conditionText.includes(term.toLowerCase()));
-      return matchRegion && matchCountry && matchState && matchCity && matchCategory && matchListingType && matchService && matchPublishedSedation && matchSearch && matchCondition;
+      return matchRegion && matchCountry && matchState && matchCity && matchCategory && matchListingType && matchService && matchPublishedSedation && matchProfession && matchInsurance && matchAgeGroup && matchTelehealth && matchAdaAccessible && matchSearch && matchCondition;
     });
 
     const completeAndUnique = base.filter((listing, index, values) => {
@@ -861,7 +953,7 @@ export default function DirectoryPage() {
       }
     }
     return completeAndUnique;
-  }, [activeRegion, geoCountry, geoState, cityFilter, serviceFilter, publishedSedationOnly, searchQuery, conditionSearchTerms, activeCategory, activeListingType, userLocation, radiusKm, strictRadiusOnly, staticDistanceVersion]);
+  }, [activeRegion, geoCountry, geoState, cityFilter, serviceFilter, publishedSedationOnly, professionFilter, insuranceFilter, ageGroupFilter, telehealthFilter, adaAccessibleFilter, searchQuery, conditionSearchTerms, activeCategory, activeListingType, userLocation, radiusKm, strictRadiusOnly, staticDistanceVersion]);
 
   useEffect(() => {
     if (!isAuthenticated || !userLocation || viewMode !== "list") return;
@@ -937,7 +1029,7 @@ export default function DirectoryPage() {
   const claimVerifiedSet = useMemo(() => new Set(claimVerifiedIds ?? []), [claimVerifiedIds]);
 
   // Reset pagination when filters change
-  const prevFilterKey = useMemo(() => `${activeRegion}-${geoCountry}-${geoState}-${cityFilter}-${serviceFilter}-${activeCategory}-${activeListingType}-${conditionFilter}-${searchQuery}`, [activeRegion, geoCountry, geoState, cityFilter, serviceFilter, activeCategory, activeListingType, conditionFilter, searchQuery]);
+  const prevFilterKey = useMemo(() => `${activeRegion}-${geoCountry}-${geoState}-${cityFilter}-${serviceFilter}-${professionFilter}-${insuranceFilter}-${ageGroupFilter}-${telehealthFilter}-${adaAccessibleFilter}-${activeCategory}-${activeListingType}-${conditionFilter}-${searchQuery}`, [activeRegion, geoCountry, geoState, cityFilter, serviceFilter, professionFilter, insuranceFilter, ageGroupFilter, telehealthFilter, adaAccessibleFilter, activeCategory, activeListingType, conditionFilter, searchQuery]);
   const [lastFilterKey, setLastFilterKey] = useState(prevFilterKey);
   if (prevFilterKey !== lastFilterKey) {
     setLastFilterKey(prevFilterKey);
@@ -950,7 +1042,7 @@ export default function DirectoryPage() {
   const [selectedDbListing, setSelectedDbListing] = useState<any | null>(null);
   const DB_PAGE_SIZE = 20;
   // Reset DB page when filters change
-  const dbFilterKey = useMemo(() => `${activeRegion}-${geoCountry}-${geoState}-${cityFilter}-${serviceFilter}-${publishedSedationOnly}-${activeCategory}-${activeListingType}-${conditionFilter}-${searchQuery}-${isAuthenticated}-${userLocation?.lat ?? ""}-${userLocation?.lng ?? ""}-${dbSortBy}`, [activeRegion, geoCountry, geoState, cityFilter, serviceFilter, publishedSedationOnly, activeCategory, activeListingType, conditionFilter, searchQuery, isAuthenticated, userLocation, dbSortBy]);
+  const dbFilterKey = useMemo(() => `${activeRegion}-${geoCountry}-${geoState}-${cityFilter}-${serviceFilter}-${professionFilter}-${insuranceFilter}-${ageGroupFilter}-${telehealthFilter}-${adaAccessibleFilter}-${publishedSedationOnly}-${activeCategory}-${activeListingType}-${conditionFilter}-${searchQuery}-${isAuthenticated}-${userLocation?.lat ?? ""}-${userLocation?.lng ?? ""}-${dbSortBy}-${strictRadiusOnly}-${radiusKm ?? ""}`, [activeRegion, geoCountry, geoState, cityFilter, serviceFilter, professionFilter, insuranceFilter, ageGroupFilter, telehealthFilter, adaAccessibleFilter, publishedSedationOnly, activeCategory, activeListingType, conditionFilter, searchQuery, isAuthenticated, userLocation, dbSortBy, strictRadiusOnly, radiusKm]);
   const [lastDbFilterKey, setLastDbFilterKey] = useState(dbFilterKey);
   if (dbFilterKey !== lastDbFilterKey) {
     setLastDbFilterKey(dbFilterKey);
@@ -976,16 +1068,30 @@ export default function DirectoryPage() {
     state: dbStateFilter,
     city: cityFilter || undefined,
     service: serviceFilter || undefined,
+    profession: professionFilter || undefined,
+    insurance: insuranceFilter || undefined,
+    ageGroup: ageGroupFilter || undefined,
+    telehealth: telehealthFilter || undefined,
+    adaAccessible: adaAccessibleFilter || undefined,
     sedationOnly: publishedSedationOnly,
     category: activeCategory !== "all" ? activeCategory : undefined,
     type: activeListingType,
     sortBy: dbSortBy,
+    originLat: isAuthenticated && userLocation ? userLocation.lat : undefined,
+    originLng: isAuthenticated && userLocation ? userLocation.lng : undefined,
+    strictRadiusOnly: isAuthenticated && !!userLocation && strictRadiusOnly,
+    radiusKm: isAuthenticated && userLocation && strictRadiusOnly ? radiusKm ?? undefined : undefined,
     limit: DB_PAGE_SIZE,
     offset: dbOffset,
   }, { keepPreviousData: true } as any);
   const dbResults = dbData?.results ?? [];
   const dbTotal = dbData?.total ?? 0;
-  const [dbDistanceMap, setDbDistanceMap] = useState<Record<string, number>>({});
+  const totalMatchedListings = dbData ? dbTotal : filtered.length;
+  const dbDistanceMap = useMemo<Record<string, number>>(() => Object.fromEntries(
+    dbResults.flatMap((result: any) => typeof result.distanceKm === "number" && Number.isFinite(result.distanceKm)
+      ? [[String(result.id), result.distanceKm]]
+      : []),
+  ), [dbResults]);
   const saveSearchMutation = trpc.savedDirectorySearches.save.useMutation({
     onSuccess: () => trpcUtils.savedDirectorySearches.getAll.invalidate(),
   });
@@ -1003,22 +1109,32 @@ export default function DirectoryPage() {
     if (conditionFilter) next.set("condition", conditionFilter);
     if (activeCategory !== "all") next.set("category", activeCategory);
     if (serviceFilter) next.set("service", serviceFilter);
+    if (professionFilter) next.set("profession", professionFilter);
+    if (insuranceFilter) next.set("insurance", insuranceFilter);
+    if (ageGroupFilter) next.set("ageGroup", ageGroupFilter);
+    if (telehealthFilter) next.set("telehealth", telehealthFilter);
+    if (adaAccessibleFilter) next.set("adaAccessible", adaAccessibleFilter);
     if (publishedSedationOnly) next.set("sedation", "published");
     if (searchQuery) next.set("q", searchQuery);
     if (dbSortBy === "distance") next.set("sort", "distance");
     if (strictRadiusOnly && radiusKm !== null) next.set("radiusKm", String(radiusKm));
     const query = next.toString();
     return `/directory${query ? `?${query}` : ""}`;
-  }, [activeRegion, geoCountry, geoState, cityFilter, activeListingType, conditionFilter, activeCategory, serviceFilter, publishedSedationOnly, searchQuery, dbSortBy, strictRadiusOnly, radiusKm]);
+  }, [activeRegion, geoCountry, geoState, cityFilter, activeListingType, conditionFilter, activeCategory, serviceFilter, professionFilter, insuranceFilter, ageGroupFilter, telehealthFilter, adaAccessibleFilter, publishedSedationOnly, searchQuery, dbSortBy, strictRadiusOnly, radiusKm]);
 
   const currentSavedSearchLabel = useMemo(() => buildSavedSearchLabel([
-    activeListingType !== "all" ? activeListingType : "Directory",
+    activeListingType !== "all" ? activeListingType : "Full Directory",
     conditionFilter,
     activeCategory !== "all" ? activeCategory : undefined,
     serviceFilter,
+    professionFilter,
+    insuranceFilter,
+    ageGroupFilter,
+    telehealthFilter ? `Telehealth ${telehealthFilter}` : undefined,
+    adaAccessibleFilter ? `ADA ${adaAccessibleFilter}` : undefined,
     geoState || geoCountry || (activeRegion !== "all" ? REGION_LABELS[activeRegion]?.label : undefined),
     strictRadiusOnly && userLocation ? formatRadius(radiusKm, distanceUnit) : undefined,
-  ]), [activeListingType, conditionFilter, activeCategory, serviceFilter, geoState, geoCountry, activeRegion, strictRadiusOnly, userLocation, radiusKm, distanceUnit]);
+  ]), [activeListingType, conditionFilter, activeCategory, serviceFilter, professionFilter, insuranceFilter, ageGroupFilter, telehealthFilter, adaAccessibleFilter, geoState, geoCountry, activeRegion, strictRadiusOnly, userLocation, radiusKm, distanceUnit]);
 
   const savedSearches = savedSearchesQuery.data ?? [];
   const currentSearchSaved = savedSearches.some(saved => saved.queryString === currentSavedSearchQuery);
@@ -1040,6 +1156,11 @@ export default function DirectoryPage() {
         category: activeCategory,
         condition: conditionFilter,
         service: serviceFilter,
+        profession: professionFilter,
+        insurance: insuranceFilter,
+        ageGroup: ageGroupFilter,
+        telehealth: telehealthFilter,
+        adaAccessible: adaAccessibleFilter,
         query: searchQuery,
         sedationOnly: publishedSedationOnly,
         sortBy: dbSortBy,
@@ -1050,84 +1171,10 @@ export default function DirectoryPage() {
     });
   };
 
-  useEffect(() => {
-    if (!isAuthenticated || !userLocation) {
-      setDbDistanceMap({});
-      return;
-    }
-
-    const locationRows = dbResults.filter((result: any) => hasSourceBackedStreetAddress(result));
-    if (locationRows.length === 0) {
-      setDbDistanceMap({});
-      return;
-    }
-
-    let cancelled = false;
-    const resolveVisibleDirectoryDistances = async () => {
-      try {
-        setLocationFeedback("Calculating distance for visible professional and organization results…");
-        await loadMapScript();
-        if (cancelled || !window.google?.maps) return;
-
-        const geocoder = new window.google.maps.Geocoder();
-        const nextDistances: Record<string, number> = {};
-        const coordinateCache: Record<string, { lat: number; lng: number } | null | undefined> = {};
-
-        for (const result of locationRows) {
-          const locationText = [result.address, result.city, result.state, result.country].filter(Boolean).join(", ");
-          if (!locationText) continue;
-          let coordinate = coordinateCache[locationText];
-          if (coordinate === undefined) {
-            try {
-              const cached = sessionStorage.getItem(`ability-village-directory-geocode:${locationText}`);
-              coordinate = cached ? JSON.parse(cached) : undefined;
-            } catch {
-              coordinate = undefined;
-            }
-          }
-          if (coordinate === undefined) {
-            coordinate = await new Promise<{ lat: number; lng: number } | null>(resolve => {
-              geocoder.geocode({ address: locationText }, (results, status) => {
-                const location = status === "OK" && results?.[0]?.geometry?.location
-                  ? { lat: results[0].geometry.location.lat(), lng: results[0].geometry.location.lng() }
-                  : null;
-                resolve(location);
-              });
-            });
-            coordinateCache[locationText] = coordinate;
-            try { sessionStorage.setItem(`ability-village-directory-geocode:${locationText}`, JSON.stringify(coordinate)); } catch {}
-          }
-          if (coordinate) {
-            nextDistances[String(result.id)] = haversineKm(userLocation.lat, userLocation.lng, coordinate.lat, coordinate.lng);
-          }
-        }
-        if (!cancelled) {
-          setDbDistanceMap(nextDistances);
-          setLocationFeedback("Approximate distance is shown on visible professional and organization cards. Your coordinates are not saved.");
-        }
-      } catch {
-        if (!cancelled) setLocationFeedback("Distance could not be calculated right now. You can still search by city, state, or ZIP code.");
-      }
-    };
-
-    void resolveVisibleDirectoryDistances();
-    return () => { cancelled = true; };
-  }, [dbResults, isAuthenticated, userLocation]);
-
-  const orderedDbResults = useMemo(() => {
-    if (!isAuthenticated || !userLocation) return dbResults;
-    const visibleResults = strictRadiusOnly && radiusKm !== null
-      ? dbResults.filter((result: any) => {
-          const distance = dbDistanceMap[String(result.id)];
-          return typeof distance === "number" && Number.isFinite(distance) && distance <= radiusKm;
-        })
-      : dbResults;
-    return [...visibleResults].sort((left: any, right: any) => {
-      const leftDistance = dbDistanceMap[String(left.id)] ?? Infinity;
-      const rightDistance = dbDistanceMap[String(right.id)] ?? Infinity;
-      return leftDistance - rightDistance;
-    });
-  }, [dbDistanceMap, dbResults, isAuthenticated, radiusKm, strictRadiusOnly, userLocation]);
+  // The server calculates and orders complete database matches before pagination.
+  // Do not re-sort a visible page in the browser; that would make later pages
+  // appear closer than the first page.
+  const orderedDbResults = dbResults;
 
   const readableDbResults = useMemo(() => {
     const seen = new Set<string>();
@@ -1161,6 +1208,13 @@ export default function DirectoryPage() {
   const visibleFeaturedOrganizations = visibleFeatured.filter(listing => listing.type === "Organization");
   const visibleRestProfessionals = visibleRest.filter(listing => listing.type === "Professional");
   const visibleRestOrganizations = visibleRest.filter(listing => listing.type === "Organization");
+  const hasHealthcareProfessionalScope = urlType.trim().toLowerCase() === "healthcare" || activeCategory === "Rehabilitation" || activeCategory === "Inclusive Dentistry";
+  const removeUrlFilter = (key: string) => {
+    const nextParams = new URLSearchParams(search);
+    nextParams.delete(key);
+    const nextSearch = nextParams.toString();
+    setLocation(`/directory${nextSearch ? `?${nextSearch}` : ""}`);
+  };
 
   // Active filter chips for display
   const activeFilters: { label: string; onRemove: () => void }[] = [];
@@ -1204,7 +1258,22 @@ export default function DirectoryPage() {
       },
     });
   }
-  if (activeListingType !== "all") {
+  if (professionFilter) {
+    activeFilters.push({ label: `Profession: ${professionFilter}`, onRemove: () => { setProfessionFilter(""); removeUrlFilter("profession"); } });
+  }
+  if (insuranceFilter) {
+    activeFilters.push({ label: `Insurance: ${insuranceFilter}`, onRemove: () => { setInsuranceFilter(""); removeUrlFilter("insurance"); } });
+  }
+  if (ageGroupFilter) {
+    activeFilters.push({ label: `Ages served: ${ageGroupFilter === "all_ages" ? "All ages" : ageGroupFilter[0].toUpperCase() + ageGroupFilter.slice(1)}`, onRemove: () => { setAgeGroupFilter(""); removeUrlFilter("ageGroup"); } });
+  }
+  if (telehealthFilter) {
+    activeFilters.push({ label: `Telehealth: ${telehealthFilter === "yes" ? "Yes — published" : "No — published"}`, onRemove: () => { setTelehealthFilter(""); removeUrlFilter("telehealth"); } });
+  }
+  if (adaAccessibleFilter) {
+    activeFilters.push({ label: `ADA accessible: ${adaAccessibleFilter === "yes" ? "Yes — published" : "No — published"}`, onRemove: () => { setAdaAccessibleFilter(""); removeUrlFilter("adaAccessible"); } });
+  }
+  if (activeListingType !== "all" && !hasHealthcareProfessionalScope) {
     activeFilters.push({ label: activeListingType, onRemove: () => setActiveListingType("all") });
   }
   if (searchQuery) {
@@ -1220,7 +1289,12 @@ export default function DirectoryPage() {
     setPublishedSedationOnly(false);
     setActiveCategory("all");
     setConditionFilter("");
-    setActiveListingType("all");
+    setProfessionFilter("");
+    setInsuranceFilter("");
+    setAgeGroupFilter("");
+    setTelehealthFilter("");
+    setAdaAccessibleFilter("");
+    setActiveListingType(hasHealthcareProfessionalScope ? "Professional" : "all");
     setSearchInput("");
     setSearchQuery("");
     setUserLocation(null);
@@ -1272,11 +1346,14 @@ export default function DirectoryPage() {
   ];
   const locationTitle = geoState || geoCountry || cityFilter || (activeRegion !== "all" ? REGION_LABELS[activeRegion]?.label : null) || detectedState || detectedCity || detectedCountry;
   const isHealthcareDirectory = urlType.trim().toLowerCase() === "healthcare" || activeCategory === "Rehabilitation" || activeCategory === "Inclusive Dentistry";
+  const isFullDirectory = !conditionFilter && !isHealthcareDirectory && activeListingType === "Professional";
   const professionalResultLabel = isHealthcareDirectory ? "Healthcare Professionals" : "Professionals";
   const directoryTitle = conditionFilter
     ? `${locationTitle ? `${locationTitle} ` : ""}${conditionFilter} ${listingTypeLabel}`
     : isHealthcareDirectory
       ? `${locationTitle ? `${locationTitle} ` : ""}Healthcare Professional Directory`
+      : isFullDirectory
+        ? `${locationTitle ? `${locationTitle} ` : ""}Full Directory`
       : locationTitle
         ? `${locationTitle} ${activeListingType === "Organization" ? "Support Organization Directory" : activeListingType === "Professional" ? "Professional Directory" : "Disability Directory"}`
         : activeListingType === "all"
@@ -1309,7 +1386,9 @@ export default function DirectoryPage() {
         title={directoryTitle}
         description={conditionFilter
           ? `Find ${listingTypeLabel.toLowerCase()} who support people with ${conditionFilter}, with location-aware directory filters across Ability Village.`
-          : "Search disability professionals and organizations by condition, region, country, state or province, and city."}
+          : isHealthcareDirectory || activeListingType === "Professional"
+            ? "Search published disability and healthcare professionals by name, specialty, condition, service, and exact location."
+            : "Search disability organizations by service, condition, and exact location."}
         url={directoryCanonicalHref}
         breadcrumbs={[
           ...directoryBreadcrumb.map(({ name, href }) => ({ name, url: href })),
@@ -1319,10 +1398,12 @@ export default function DirectoryPage() {
       <PageLayout
       title={directoryTitle}
       subtitle={conditionFilter
-        ? `Professional support matched to ${conditionFilter}, with organizations and services available if you broaden the result type.`
-        : "Organizations and professionals across 100+ countries — sourced from public directories worldwide."}
+        ? `Professional support matched to ${conditionFilter}. Use the exact country, state or province, and city controls to narrow the results.`
+        : isHealthcareDirectory || activeListingType === "Professional"
+          ? "Published professionals across 100+ countries. Results match professional details; location controls determine geographic scope."
+          : "Published disability-support organizations across 100+ countries. Use location controls to narrow geographic scope."}
       heroColor="oklch(0.22 0.06 240)"
-      badge={`${listings.length.toLocaleString()} Directory Listings`}
+      badge={`${totalMatchedListings.toLocaleString()} ${activeListingType === "Organization" ? "Organizations" : "Professionals"}`}
       breadcrumb={directoryBreadcrumb.map(({ name, href }) => ({ label: name, href }))}
       breadcrumbAccessory={<RecentlyViewed variant="light" excludeHref={directoryCanonicalHref} className="mb-4" onOpenProfile={openRecentProfile} />}
     >
@@ -1353,7 +1434,7 @@ export default function DirectoryPage() {
           isAuthenticated={isAuthenticated}
           hasAccountLocation={Boolean(accountLocationQuery.data)}
           distanceActive={Boolean(userLocation && isAuthenticated)}
-          filteredCount={dbTotal + filtered.length}
+          filteredCount={totalMatchedListings}
           onRegionChange={(r) => updateDirectoryLocationScope({ region: r })}
           onCountryChange={(country) => updateDirectoryLocationScope({ region: activeRegion, country })}
           onStateChange={(state) => updateDirectoryLocationScope({ region: activeRegion, country: geoCountry, state })}
@@ -1362,12 +1443,26 @@ export default function DirectoryPage() {
           onUseAccountZip={activateSavedPostalDistance}
         />
 
+        <section id="why-use-this-directory" className="mb-6 border-y border-teal-100 bg-teal-50/70 py-5 scroll-mt-28" aria-labelledby="why-use-directory-heading">
+          <div className="mx-auto grid max-w-5xl gap-5 px-5 md:grid-cols-[1fr_1.35fr] md:items-start">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-800">How Ability Village directory results work</p>
+              <h2 id="why-use-directory-heading" className="mt-2 text-2xl font-bold text-slate-950" style={{ fontFamily: "'Playfair Display', serif" }}>Why use this directory?</h2>
+            </div>
+            <div className="space-y-2 text-sm leading-6 text-slate-700">
+              <p><strong>Start with location.</strong> Your country, state or province, and city selections are authoritative. Broaden them only when you choose to.</p>
+              <p><strong>Use published details.</strong> Search and filters match provider names, specialties, services, conditions, and other information recorded in a listing—not streets or location labels.</p>
+              <p><strong>Confirm before deciding.</strong> Listings are a discovery aid, not a clinical recommendation or guarantee of availability, insurance coverage, accessibility, or fit. Contact the provider directly to verify current details.</p>
+            </div>
+          </div>
+        </section>
+
         {/* ── Prominent Search Bar ── */}
         <div className="mb-6 bg-white rounded-2xl border border-gray-200 shadow-md p-4">
           <div className="flex items-center gap-2 mb-3">
             <Search className="h-5 w-5 text-teal-600" />
-            <h2 className="text-base font-bold text-gray-900">Search Professionals & Organizations</h2>
-            <span className="ml-auto text-xs text-gray-400">{listings.length.toLocaleString()} listings across 100+ countries</span>
+            <h2 className="text-base font-bold text-gray-900">{activeListingType === "Organization" ? "Search Organizations" : "Search Professionals"}</h2>
+            <span className="ml-auto text-xs text-gray-400">{totalMatchedListings.toLocaleString()} {activeListingType === "Organization" ? "organizations" : "professionals"}</span>
           </div>
             <div className="flex gap-3">
             <div className="flex-1 relative">
@@ -1376,7 +1471,7 @@ export default function DirectoryPage() {
                 type="text"
                 value={searchInput}
                 onChange={e => handleSearchInput(e.target.value)}
-                placeholder="Search by name, condition, service, city, or country..."
+                placeholder="Search by name, specialty, condition, or service..."
                 className="w-full pl-10 pr-24 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white"
               />
               <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-2">
@@ -1448,13 +1543,16 @@ export default function DirectoryPage() {
             </button>
           </div>
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <p className="text-gray-500">Search any city, state, or ZIP code above. Create or complete an account with a ZIP or postal code to see distance labels on professionals and organizations.</p>
+            <p className="text-gray-500">Use the location controls above to set geography. Search matches published professional details, not street addresses or place names. Create or complete an account with a ZIP or postal code to see available distance labels.</p>
             {locationFeedback && <p className="font-medium text-teal-800" role="status">{locationFeedback}</p>}
           </div>
+          {dbData?.queryRejectedAsLocation && (
+            <p role="status" className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-950">That looks like a location rather than a provider detail. Use the country, state or province, and city controls above to choose where to search.</p>
+          )}
           {/* Submit org link */}
           <div className="mt-3 pt-3 border-t border-gray-100 flex items-center justify-between">
             <div className="flex flex-wrap items-center gap-3">
-              <p className="text-xs text-gray-500">Can't find a professional or organization? Help us grow the directory.</p>
+              <p className="text-xs text-gray-500">Can't find a {activeListingType === "Organization" ? "support organization" : "professional"}? Help us grow the directory.</p>
               <Link href="/medical-tourism" className="inline-flex items-center gap-1 text-xs font-semibold text-teal-700 hover:text-teal-900">
                 <Globe className="h-3.5 w-3.5" /> Planning care travel? Explore Medical Tourism
               </Link>
@@ -1521,69 +1619,60 @@ export default function DirectoryPage() {
           </div>
         )}
 
-        {/* Category filter panel */}
+        {/* Professional-only filters. Location remains above; free-text search never matches addresses. */}
         {showFilters && (
-          <div className="mb-6 p-4 bg-white rounded-xl border border-gray-100 shadow-sm space-y-5">
-            {/* Category filter */}
+          <section className="mb-6 space-y-4 rounded-xl border border-gray-200 bg-white p-4 shadow-sm" aria-labelledby="professional-filter-heading">
             <div>
-              <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Filter by Category</p>
-              <div className="flex flex-wrap gap-2">
-                <button
-                  onClick={() => setActiveCategory("all")}
-                  className={`text-sm px-3 py-1.5 rounded-full border transition-colors ${
-                    activeCategory === "all" ? "bg-teal-600 text-white border-teal-600" : "border-gray-200 text-gray-600 hover:border-teal-300"
-                  }`}
-                >All Categories</button>
-                {CATEGORIES.map(cat => (
-                  <button
-                    key={cat}
-                    onClick={() => setActiveCategory(cat)}
-                    className={`text-sm px-3 py-1.5 rounded-full border transition-colors ${
-                      activeCategory === cat ? "bg-teal-600 text-white border-teal-600" : "border-gray-200 text-gray-600 hover:border-teal-300"
-                    }`}
-                  >{cat}</button>
-                ))}
-              </div>
+              <h2 id="professional-filter-heading" className="text-base font-bold text-slate-950">Healthcare Professional filters</h2>
+              <p className="mt-1 text-sm text-slate-700">Apply one or more published professional details. A selected location remains exact, and organization records are excluded.</p>
             </div>
-
-            <div>
-              <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Show Results</p>
-              <div className="flex flex-wrap gap-2">
-                {([
-                  { value: "all", label: "All Results" },
-                  { value: "Professional", label: "Professionals" },
-                  { value: "Organization", label: "Organizations" },
-                ] as const).map(({ value, label }) => (
-                  <button
-                    key={value}
-                    onClick={() => setActiveListingType(value)}
-                    className={`text-sm px-3 py-1.5 rounded-full border transition-colors ${
-                      activeListingType === value ? "bg-teal-600 text-white border-teal-600" : "border-gray-200 text-gray-600 hover:border-teal-300"
-                    }`}
-                  >{label}</button>
-                ))}
-              </div>
-              {conditionFilter && activeListingType === "Professional" && (
-                <p className="mt-2 text-xs text-teal-700">Showing professional matches for {conditionFilter}. You can broaden this to all results at any time.</p>
-              )}
-            </div>
-
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               <label className="block">
-                <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">City</span>
-                <input value={cityFilter} onChange={(event) => setCityFilter(event.target.value)} placeholder="e.g., Toronto or Miami" className="mt-2 w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Profession</span>
+                <select value={professionFilter} onChange={(event) => setProfessionFilter(event.target.value)} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
+                  <option value="">Any profession</option>
+                  {PROFESSIONAL_FILTER_OPTIONS.map(option => <option key={option} value={option}>{option}</option>)}
+                </select>
               </label>
               <label className="block">
-                <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Service or specialty</span>
-                <input value={serviceFilter} onChange={(event) => setServiceFilter(event.target.value)} placeholder="e.g., foster care, ABA, speech" className="mt-2 w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Condition</span>
+                <select value={conditionFilter} onChange={(event) => setConditionFilter(event.target.value)} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
+                  <option value="">Any condition</option>
+                  {CONDITION_FILTER_OPTIONS.map(option => <option key={option} value={option}>{option}</option>)}
+                </select>
+              </label>
+              <label className="block">
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Insurance</span>
+                <select value={insuranceFilter} onChange={(event) => setInsuranceFilter(event.target.value)} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
+                  <option value="">Any published insurance detail</option>
+                  {INSURANCE_FILTER_OPTIONS.map(option => <option key={option} value={option}>{option}</option>)}
+                </select>
+              </label>
+              <label className="block">
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Ages served</span>
+                <select value={ageGroupFilter} onChange={(event) => setAgeGroupFilter(event.target.value as typeof ageGroupFilter)} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
+                  <option value="">Any ages served</option>
+                  <option value="children">Children</option><option value="teens">Teens</option><option value="adults">Adults</option><option value="all_ages">All ages</option>
+                </select>
+              </label>
+              <label className="block">
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Telehealth</span>
+                <select value={telehealthFilter} onChange={(event) => setTelehealthFilter(event.target.value as typeof telehealthFilter)} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
+                  <option value="">Any published option</option><option value="yes">Yes — published</option><option value="no">No — published</option>
+                </select>
+              </label>
+              <label className="block">
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">ADA accessible</span>
+                <select value={adaAccessibleFilter} onChange={(event) => setAdaAccessibleFilter(event.target.value as typeof adaAccessibleFilter)} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
+                  <option value="">Any published detail</option><option value="yes">Yes — source mentions accessibility</option><option value="no">No — source states unavailable</option>
+                </select>
               </label>
             </div>
-
             <div className="rounded-xl border border-teal-100 bg-teal-50 p-4">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <p className="text-sm font-bold text-teal-950">Special-needs dentistry: published sedation options</p>
-                  <p className="mt-1 max-w-2xl text-xs leading-5 text-teal-900">Shows only listings whose reviewed source text specifically mentioned a sedation option. Availability, clinical fit, and current scheduling must still be confirmed with the provider.</p>
+                  <p className="text-sm font-bold text-teal-950">Dental detail: published sedation option</p>
+                  <p className="mt-1 max-w-2xl text-xs leading-5 text-teal-900">This optional filter shows reviewed listings whose source text explicitly mentioned sedation. Confirm current availability, clinical fit, and scheduling with the provider.</p>
                 </div>
                 <button type="button" onClick={() => setPublishedSedationOnly(!publishedSedationOnly)} className={`rounded-lg px-4 py-2 text-xs font-bold transition-colors ${publishedSedationOnly ? "bg-teal-700 text-white" : "border border-teal-300 bg-white text-teal-800 hover:bg-teal-100"}`}>
                   {publishedSedationOnly ? "Sedation filter on" : "Show published sedation"}
@@ -1597,7 +1686,7 @@ export default function DirectoryPage() {
                 <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <p className="text-sm font-bold text-indigo-950">Distance sorting</p>
-                    <p className="mt-1 text-xs leading-5 text-indigo-900">Use your saved account ZIP or postal code to rank nearby professionals and organizations first.</p>
+                    <p className="mt-1 text-xs leading-5 text-indigo-900">Use your saved account ZIP or postal code to rank the complete matching result set by available source-backed distance before pagination.</p>
                   </div>
                   <button
                     type="button"
@@ -1682,7 +1771,7 @@ export default function DirectoryPage() {
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <p className="text-sm font-bold text-indigo-950">Sort by distance</p>
-                    <p className="mt-1 max-w-2xl text-xs leading-5 text-indigo-900">Sign in and add your ZIP or postal code to see distance on professionals and organizations, then sort nearby results first.</p>
+                    <p className="mt-1 max-w-2xl text-xs leading-5 text-indigo-900">Sign in and add your ZIP or postal code to see available source-backed distance on professionals, then rank the complete matching result set before pagination.</p>
                   </div>
                   <button
                     type="button"
@@ -1694,7 +1783,7 @@ export default function DirectoryPage() {
                 </div>
               </div>
             )}
-          </div>
+          </section>
         )}
 
         {/* Map view */}
@@ -1732,7 +1821,7 @@ export default function DirectoryPage() {
           <div className="text-center py-16">
             <Globe className="h-12 w-12 text-gray-200 mx-auto mb-4" />
             <h3 className="text-lg font-semibold text-gray-700 mb-2">No listings found</h3>
-            <p className="text-gray-500 text-sm mb-4">Try adjusting your search or filters.</p>
+            <p className="text-gray-500 text-sm mb-4">{dbData?.queryRejectedAsLocation ? "Use the location controls above to choose a country, state or province, or city. The search field is only for provider details." : "Try adjusting your search or filters."}</p>
             <button
               onClick={clearAllFilters}
               className="text-sm text-teal-600 hover:underline"

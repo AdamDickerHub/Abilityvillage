@@ -2441,8 +2441,97 @@
 - [x] Add accessible interactive tooltips with concrete common accommodation examples to the Open Dental Chair preparation pathway
 - [x] Add focused coverage, validate the tooltip behavior at desktop and phone widths, and publish the update
 
+## Current request: Dental Professionals Card Location Details
+- [ ] Display each Dental Professionals card’s published source-backed street address when available
+- [ ] Add signed-in ZIP or postal-code distance labels and closest-first ordering for measurable Dental Professionals
+- [ ] Add focused coverage, validate the dental cards and sorting behavior, and publish the update
+
+## Current request: Dental Professionals Filter Dropdowns
+- [ ] Add profession, condition, insurance, age group, telehealth, and ADA-accessibility dropdown filters to the Dental Hub’s Dental Professionals listing
+- [ ] Ensure the Dental Professionals dropdowns apply across all current dental listings and work with location and signed-in nearest-first sorting
+- [ ] Add focused coverage, validate desktop and phone behavior, and publish the Dental Professionals filter update
+
+## Current request: Dental Professionals Specialty and Affiliation
+- [ ] Display each Dental Professionals card’s published name and specialty clearly
+- [ ] Display a source-backed dental practice or organization affiliation when the listing provides one, without inferring missing affiliations
+- [ ] Add focused coverage and validate the revised Dental Professionals cards before publishing
+
+## Current request: Ability Village Start Here and Directory Purpose
+- [ ] Add branded “Start Here” and “Why use this directory?” entry points using Ability Village wording only
+- [ ] Finish and validate the active professional-only Directory and Dental Professionals discovery improvements before publishing
+
+## Current request: Dental Professionals Distance
+- [ ] Add signed-in ZIP or postal-code distance labels to Dental Professionals cards when source-backed addresses are available
+- [ ] Rank measurable Dental Professionals closest-first while retaining undistanced records after them
+- [ ] Add focused coverage, validate the signed-in dental discovery flow, and publish the update
+
 ## Current request: Site-Wide Accessibility Remediation
 - [x] Audit and repair the Ask Anything keyboard focus trap so keyboard users can tab through and exit the interaction
 - [x] Establish a site-wide 16px minimum body-text baseline with larger readable text on dark or saturated surfaces
 - [x] Replace the standard crisis-page hero with a direct urgent-support landing so essential help is visible without additional scrolling
 - [x] Add accessibility regression coverage, verify critical keyboard and responsive flows, and publish the completed remediation
+
+## Current request: New Scheduled Editorial Article
+- [x] Verify this run’s publication authorization and audit recent article coverage before selecting a topic
+- [x] Research and write a non-duplicative 800–1,200 word practical SEO article using authoritative sources
+- [ ] Publish through the authorized endpoint, verify the successful response, and confirm the live article URL
+
+## Current request: Authenticated Editor Publication Fallback
+- [ ] Enable the user-authorized browser session and use the existing editor path to publish the validated workplace-accommodation article
+
+## Current request: Authorized Workplace Article Publication
+- [ ] Verify scheduled authorization, confirm the prepared workplace-accommodation article is not already live, and publish it only through the protected endpoint
+- [ ] Confirm the successful endpoint response and the live Ability Village article URL
+
+## Current request: Isolated Scheduled Publication Recovery
+- [x] Prepare the Ability Village Blog Writer schedule to run in a fresh isolated task and obtain user confirmation before applying the change
+- [ ] Verify the approved isolated scheduled run can publish the validated workplace-accommodation article and report its live URL
+
+## Current request: Professional-Only Healthcare Results
+- [x] Enforce professional-only Healthcare directory results across all states, provinces, countries, and location filters
+- [x] Add regression coverage and validate the Healthcare directory in United States, Canada, and country-level scopes before publishing
+
+## Current request: Healthcare Professionals Filter Dropdowns
+- [x] Replace the current general Healthcare Professionals controls with dropdown filters for profession, condition, insurance, age group, and telehealth
+- [x] Ensure the requested filters work together with exact location scope and professional-only results
+- [x] Add regression coverage and validate the Healthcare Professionals filters on desktop and phone before publishing
+- [x] Add an ADA-accessible Yes/No filter that only uses published listing details and never infers accessibility
+## Current request: Full Directory Exact Professional Scope
+- [x] Use “Full Directory” as the directory-results heading and supporting language
+- [x] When a state, province, country, or city filter is selected, restrict displayed results to professionals in that exact selected scope
+- [x] Add regression coverage and validate New York, city, Canadian, and country-level professional views before publishing
+## Current request: ZIP-Distance Sort Repair
+- [x] Ensure “Distance from my ZIP” orders matching directory professionals by calculated source-backed distance rather than alphabetically when an eligible source-backed provider coordinate is available
+- [x] Add regression coverage and validate the server-side ZIP-distance ordering contract alongside exact location and professional-only filters; live labels remain unavailable until reviewed source-backed provider coordinates are added
+## Current request: Full-Result ZIP-Distance Sorting
+- [x] Move ZIP-distance ordering from the currently viewed page to the complete matching professional result set, preserving privacy and address-source safeguards
+- [x] Validate the full-result server-side ZIP-distance ordering contract with exact location and professional-only scopes; no unproven provider address was used to create a live distance label
+## Current request: Professional Content-Only Directory Search
+- [x] Restrict the main directory search to professional names, specialties, services, descriptions, and conditions rather than street addresses or location fields
+- [x] Validate content-only search together with exact location filters, professional-only results, and full-result ZIP-distance ordering before publishing
+## Current request: Caregivers Hub Search Resources
+- [x] Audit the current Caregivers Hub caregiver search list and identify credible support-resource gaps
+- [x] Research and add source-backed caregiver resources with direct destinations and clear service labels
+- [x] Validate resource links, focused coverage, and responsive Caregivers Hub behavior
+## Current request: Coordinated Discovery Completion
+- [x] Complete the active professional-only Directory and Dental Professionals discovery improvements with exact location behavior
+- [x] Add Ability Village Start Here and directory-purpose entry points without third-party branding
+- [x] Audit empty hub-search paths and confirm the existing private, source-backed, deduplicated approval workflow; Firecrawl remains paused and no candidates were bulk-published
+- [x] Validate the coordinated release across directory, Dental Hub, Caregivers Hub, homepage, desktop, and phone
+
+## Current request: Restore Phil Vetrano Editor Access
+- [x] Verify Phil Vetrano’s account record and the existing editor-menu access condition
+- [x] Restore the verified account to the editor role and expose the editor workspace in the signed-in menu
+- [x] Add targeted regression coverage, validate role-based navigation, and publish the access restoration
+
+## Current request: Temporarily Remove Phil Vetrano Editor Access
+- [x] Verify Phil Vetrano’s currently authorized account records and editor permissions
+- [x] Remove Phil Vetrano’s editor role and scoped editor access so the workspace is not exposed in his menu
+- [x] Validate the access removal and publish the change
+
+## Current release verification finding: Homepage Hub Metrics
+- [x] Align the aggregate homepage hub-metric validator with the canonical community-hub registry so page loads do not emit an “Unknown hub” API error
+
+## Current release verification finding: Directory Search Integrity
+- [x] Reject free-text inputs that are an exact published location term and direct visitors to the authoritative location controls instead
+- [x] Exclude malformed non-numeric database listing rows from displayed results and result counts

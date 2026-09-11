@@ -16,6 +16,7 @@ describe("directory quality safeguards", () => {
 
   it("does not show incomplete or duplicate listing records", () => {
     expect(router).toContain("hasMeaningfulDirectoryRecord");
+    expect(router).toContain("id REGEXP '^[0-9]+$'");
     expect(router).toContain("const seen = new Set<string>();");
     expect(directory).toContain("const completeAndUnique = base.filter");
     expect(directory).toContain("const readableDbResults = useMemo");
@@ -25,9 +26,10 @@ describe("directory quality safeguards", () => {
     expect(directory).toContain("function DbDirectoryCard");
     expect(directory).toContain("break-words text-base font-bold leading-snug");
     expect(directory).toContain("function hasSourceBackedStreetAddress");
-    expect(directory).toContain("const locationText = [result.address, result.city, result.state, result.country]");
-    expect(directory).toContain("filter(l => hasSourceBackedStreetAddress(l))");
     expect(directory).toContain("Distance will appear when a distinct source-backed street address is available for this listing.");
+    expect(directory).toContain("Published address:");
+    expect(directory).toContain("Specialty:");
+    expect(directory).toContain("Practice affiliation:");
     expect(directory).toContain("flex max-w-full flex-wrap items-center gap-1.5");
     expect(directory).toContain("grid min-w-0 grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3");
   });
@@ -76,5 +78,43 @@ describe("directory quality safeguards", () => {
     expect(directory).toContain('const professionalResultLabel = isHealthcareDirectory ? "Healthcare Professionals" : "Professionals"');
     expect(directory).toContain('activeListingType === "Professional" ? professionalResultLabel');
     expect(directory).toContain('activeListingType === "Organization" ? [] : dbProfessionalResults');
+  });
+
+  it("searches professional content rather than streets or location labels", () => {
+    expect(router).toContain("name LIKE ${likeQ} OR description LIKE ${likeQ} OR services LIKE ${likeQ} OR specialties LIKE ${likeQ} OR conditions LIKE ${likeQ} OR category LIKE ${likeQ}");
+    expect(router).not.toContain("address LIKE ${likeQ}");
+    expect(router).not.toContain("city LIKE ${likeQ}");
+    expect(directory).toContain("l.category.toLowerCase().includes(q)");
+    expect(directory).toContain("(l.specialties ?? []).some(s => s.toLowerCase().includes(q))");
+    expect(directory).not.toContain("l.address.toLowerCase().includes(q)");
+    expect(router).toContain("queryRejectedAsLocation: true");
+    expect(directory).toContain("That looks like a location rather than a provider detail.");
+    expect(directory).toContain("searchLooksLikeLocation");
+  });
+
+  it("supports source-published professional dropdown filters in Directory and the Dental launcher", () => {
+    const localDiscovery = readFileSync(new URL("../client/src/components/HubLocalDiscovery.tsx", import.meta.url), "utf8");
+    const dentistry = readFileSync(new URL("../client/src/pages/Dentistry.tsx", import.meta.url), "utf8");
+    expect(router).toContain('profession: z.string().max(128).optional()');
+    expect(router).toContain('insurance: z.string().max(128).optional()');
+    expect(router).toContain('ageGroup: z.enum(["children", "teens", "adults", "all_ages"]).optional()');
+    expect(router).toContain('telehealth: z.enum(["yes", "no"]).optional()');
+    expect(router).toContain('adaAccessible: z.enum(["yes", "no"]).optional()');
+    expect(directory).toContain("Profession");
+    expect(directory).toContain("Ages served");
+    expect(directory).toContain("ADA accessible");
+    expect(localDiscovery).toContain("professionalOnly?: boolean");
+    expect(localDiscovery).toContain('params.set("type", "Professional")');
+    expect(dentistry).toContain("professionalOnly />");
+  });
+
+  it("orders complete database matches by trusted distance before applying the requested page", () => {
+    expect(router).toContain("originLat: z.number().min(-90).max(90).optional()");
+    expect(router).toContain("coordinateSource = 'published_street_address_geocode'");
+    expect(router).toContain("ORDER BY (${distanceKmExpression} IS NULL) ASC, ${distanceKmExpression} ASC, name ASC");
+    expect(router).toContain("LIMIT ${limit} OFFSET ${offset}");
+    expect(directory).toContain("The server calculates and orders complete database matches before pagination.");
+    expect(directory).toContain("originLat: isAuthenticated && userLocation ? userLocation.lat : undefined");
+    expect(directory).not.toContain("Calculating distance for visible professional and organization results");
   });
 });

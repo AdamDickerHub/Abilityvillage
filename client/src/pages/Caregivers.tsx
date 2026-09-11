@@ -129,6 +129,20 @@ const respiteCareTypes = [
 
 const supportGroups: OrgItem[] = [
   {
+    name: "Eldercare Locator",
+    region: "🇺🇸 USA — National",
+    desc: "A public service of the U.S. Administration for Community Living that connects people with local aging and caregiver-support resources, including Area Agencies on Aging.",
+    url: "https://eldercare.acl.gov/",
+    tags: ["Local Referrals", "Government"],
+  },
+  {
+    name: "National Family Caregiver Support Program",
+    region: "🇺🇸 USA — National",
+    desc: "The U.S. Administration for Community Living program funds state and territory caregiver supports such as information, access assistance, training, counseling, support groups, respite, and limited supplemental services.",
+    url: "https://acl.gov/programs/support-caregivers/national-family-caregiver-support-program",
+    tags: ["Government", "Respite"],
+  },
+  {
     name: "ARCH National Respite Network",
     region: "🇺🇸 USA — North Carolina",
     desc: "The national voice for respite care — connects caregivers to local respite programs, training, and advocacy resources across all 50 states.",
@@ -141,6 +155,13 @@ const supportGroups: OrgItem[] = [
     desc: "Peer support, education, and advocacy for family caregivers. Offers online communities, caregiver help desk, and national awareness campaigns.",
     url: "https://caregiveraction.org",
     tags: ["Peer Support", "Advocacy"],
+  },
+  {
+    name: "VA Caregiver Support Program",
+    region: "🇺🇸 USA — Veterans and families",
+    desc: "The U.S. Department of Veterans Affairs program offers caregiver education, coaching, peer support, referrals, and local Caregiver Support Teams for eligible Veterans and their caregivers.",
+    url: "https://www.caregiver.va.gov/",
+    tags: ["Veterans", "Government"],
   },
   {
     name: "Family Caregiver Alliance",
@@ -157,6 +178,13 @@ const supportGroups: OrgItem[] = [
     tags: ["National", "Policy"],
   },
   {
+    name: "Canadian Centre for Caregiving Excellence",
+    region: "🇨🇦 Canada — National",
+    desc: "A national Canadian organization that shares caregiver research, learning resources, and policy work for caregivers and care providers.",
+    url: "https://canadiancaregiving.org/",
+    tags: ["Learning", "National"],
+  },
+  {
     name: "Carers UK",
     region: "🇬🇧 UK — England",
     desc: "Advice, information, and support for unpaid carers in the UK. Includes Carers UK Forum, local carer groups, and benefits guidance.",
@@ -164,11 +192,25 @@ const supportGroups: OrgItem[] = [
     tags: ["Benefits", "Community"],
   },
   {
+    name: "Carers Trust — Local Carer Services",
+    region: "🇬🇧 UK — England, Scotland and Wales",
+    desc: "Search the Carers Trust network for local carer-support and replacement-care services; availability varies by area.",
+    url: "https://carers.org/help-for-carers/carer-services-near-you",
+    tags: ["Local Referrals", "Replacement Care"],
+  },
+  {
     name: "Carers Australia",
     region: "🇦🇺 Australia — Australian Capital Territory",
     desc: "National advocacy and support for Australian carers, with state-based carer associations providing local services and peer support.",
     url: "https://carersaustralia.com.au",
     tags: ["National", "Advocacy"],
+  },
+  {
+    name: "Carer Gateway",
+    region: "🇦🇺 Australia — National",
+    desc: "An Australian Government program offering free online, phone, and in-person support, including planning, counseling, peer support, and connections to local services for unpaid carers.",
+    url: "https://www.carergateway.gov.au/",
+    tags: ["Government", "Local Referrals"],
   },
 ];
 

@@ -672,6 +672,11 @@ export default function Header() {
                       <Shield className="h-4 w-4" /> Admin Dashboard
                     </Link>
                   )}
+                  {(user?.role === "admin" || user?.role === "editor") && (
+                    <Link href="/editors" onClick={closeMobileMenu} className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-bold text-teal-900 transition hover:bg-teal-100">
+                      <Edit2 className="h-4 w-4" /> Editor Workspace
+                    </Link>
+                  )}
                 </div>
               ) : (
                 <div className="space-y-2">

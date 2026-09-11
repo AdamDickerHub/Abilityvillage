@@ -1345,6 +1345,11 @@ export const directoryListings = mysqlTable("directory_listings", {
   // Geo
   lat: varchar("lat", { length: 32 }),
   lng: varchar("lng", { length: 32 }),
+  // Coordinates are derived only from the listing's published street address.
+  // Visitor coordinates are never stored in this table.
+  coordinateSource: varchar("coordinateSource", { length: 64 }),
+  coordinateAddress: varchar("coordinateAddress", { length: 512 }),
+  coordinatesVerifiedAt: timestamp("coordinatesVerifiedAt"),
   // Meta
   rating: varchar("rating", { length: 8 }),
   verified: boolean("verified").default(false).notNull(),

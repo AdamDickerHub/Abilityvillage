@@ -1228,6 +1228,29 @@ export default function Home() {
          </div>
        </section>
 
+        {/* -- ABILITY VILLAGE DIRECTORY START -- */}
+        <section className="border-b border-teal-100 bg-[oklch(0.98_0.015_192)] py-12" aria-labelledby="directory-start-heading">
+          <div className="container max-w-6xl">
+            <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+              <div>
+                <p className="text-sm font-bold uppercase tracking-[0.15em] text-teal-800">Ability Village directory</p>
+                <h2 id="directory-start-heading" className="mt-2 text-3xl font-bold text-slate-950" style={{ fontFamily: "'Playfair Display', serif" }}>Start here when you need local support</h2>
+                <p className="mt-3 max-w-xl text-base leading-7 text-slate-700">Choose an exact country, state or province, and city when you are ready to narrow the Full Directory. Search matches published professional details such as a name, specialty, condition, or service—not street names or place names.</p>
+              </div>
+              <nav aria-label="Directory start options" className="grid gap-4 sm:grid-cols-2">
+                <Link href="/directory" className="group border border-teal-200 bg-white p-5 text-left transition-colors hover:border-teal-500 hover:bg-teal-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-teal-700/25">
+                  <div className="flex items-start justify-between gap-4"><div><p className="text-sm font-bold text-slate-950">Start with the Full Directory</p><p className="mt-2 text-sm leading-6 text-slate-600">Find published professionals, then use location and accessibility filters to refine your choices.</p></div><Search className="h-5 w-5 shrink-0 text-teal-700" /></div>
+                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-teal-800 underline underline-offset-4">Browse professionals <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
+                </Link>
+                <Link href="/directory#why-use-this-directory" className="group border border-slate-300 bg-white p-5 text-left transition-colors hover:border-slate-600 hover:bg-slate-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-slate-700/20">
+                  <div className="flex items-start justify-between gap-4"><div><p className="text-sm font-bold text-slate-950">Why use this directory?</p><p className="mt-2 text-sm leading-6 text-slate-600">Understand what published details mean, how geographic scope works, and what to confirm with a provider.</p></div><LifeBuoy className="h-5 w-5 shrink-0 text-slate-700" /></div>
+                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-slate-800 underline underline-offset-4">How it works <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
+                </Link>
+              </nav>
+            </div>
+          </div>
+        </section>
+
         {/* -- PROFESSIONALS NEAR ME WIDGET -- */}
         <div className="bg-white border-b border-gray-100 py-8">
           <div className="container">

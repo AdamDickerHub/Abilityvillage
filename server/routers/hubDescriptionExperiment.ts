@@ -8,7 +8,7 @@ import { protectedProcedure, publicProcedure, router } from "../_core/trpc";
 const EXPERIMENT_KEY = "homepage_hub_description_v1";
 const HUB_IDS = [
   "parents", "caregivers", "funding", "education", "self-advocates", "housing", "foster-care", "dentistry", "advocates",
-  "veterans", "technology", "medical-tourism", "mens-health", "womens-health", "volunteers",
+  "veterans", "technology", "medical-tourism", "mens-health", "womens-health", "volunteers", "history",
 ] as const;
 const variantSchema = z.enum(["concise", "detailed"]);
 const dateKey = () => new Date().toISOString().slice(0, 10);

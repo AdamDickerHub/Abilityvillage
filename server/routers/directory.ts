@@ -6,6 +6,7 @@
  */
 import { z } from "zod";
 import { sql } from "drizzle-orm";
+import { TRPCError } from "@trpc/server";
 import { adminProcedure, publicProcedure, protectedProcedure, router } from "../_core/trpc";
 import { getDb } from "../db";
 import { orgSuggestions, featureRequests } from "../../drizzle/schema";
@@ -77,19 +78,33 @@ export const directoryRouter = router({
       state: z.string().max(128).optional(),
       city: z.string().max(128).optional(),
       service: z.string().max(128).optional(),
+      profession: z.string().max(128).optional(),
+      insurance: z.string().max(128).optional(),
+      ageGroup: z.enum(["children", "teens", "adults", "all_ages"]).optional(),
+      telehealth: z.enum(["yes", "no"]).optional(),
+      adaAccessible: z.enum(["yes", "no"]).optional(),
       sedationOnly: z.boolean().optional().default(false),
       category: z.string().max(128).optional(),
       type: z.enum(["Organization", "Professional", "all"]).default("all"),
       sortBy: z.enum(["relevance", "name_asc", "name_desc", "newest", "distance"]).default("relevance"),
+      originLat: z.number().min(-90).max(90).optional(),
+      originLng: z.number().min(-180).max(180).optional(),
+      strictRadiusOnly: z.boolean().optional().default(false),
+      radiusKm: z.number().positive().max(5000).optional(),
       limit: z.number().min(1).max(50).default(20),
       offset: z.number().min(0).default(0),
     }))
-    .query(async ({ input }) => {
+    .query(async ({ input, ctx }) => {
       const db = await getDb();
       if (!db) return { results: [], total: 0 };
 
-      const { query, condition, conditionTerms, region, country, state, city, service, sedationOnly, category, type, sortBy, limit, offset } = input;
+      const { query, condition, conditionTerms, region, country, state, city, service, profession, insurance, ageGroup, telehealth, adaAccessible, sedationOnly, category, type, sortBy, originLat, originLng, strictRadiusOnly, radiusKm, limit, offset } = input;
+      const hasDistanceOrigin = Number.isFinite(originLat) && Number.isFinite(originLng);
+      if (hasDistanceOrigin && !ctx.user) {
+        throw new TRPCError({ code: "UNAUTHORIZED", message: "Sign in to sort listings by distance." });
+      }
       const q = query?.trim() ? `%${query.trim()}%` : null;
+      const normalizedFreeText = query?.trim() ?? "";
       const normalizedConditionTerms = Array.from(new Set(
         [condition, ...(conditionTerms ?? [])]
           .map(term => term?.trim())
@@ -112,14 +127,46 @@ export const directoryRouter = router({
       const hasCity = !!normalizedCity;
       const normalizedService = service?.trim();
       const hasService = !!normalizedService;
+      const normalizedProfession = profession?.trim();
+      const hasProfession = !!normalizedProfession;
+      const normalizedInsurance = insurance?.trim();
+      const hasInsurance = !!normalizedInsurance;
       const hasPublishedSedation = sedationOnly === true;
       const hasCategory = !!(category?.trim() && category !== "all");
       const hasType = type !== "all";
+      const streetLikeQuery = /\d/.test(normalizedFreeText) && /\b(?:st\.?|street|rd\.?|road|ave\.?|avenue|blvd\.?|boulevard|dr\.?|drive|ln\.?|lane|suite|ste\.?|postal|zip)\b/i.test(normalizedFreeText);
+      const locationTermQuery = hasQuery && !streetLikeQuery
+        ? await db.execute(sql`SELECT 1 FROM directory_listings WHERE LOWER(TRIM(city)) = LOWER(${normalizedFreeText}) OR LOWER(TRIM(state)) = LOWER(${normalizedFreeText}) OR LOWER(TRIM(country)) = LOWER(${normalizedFreeText}) LIMIT 1`) as unknown as [unknown[], unknown]
+        : [[], null] as unknown as [unknown[], unknown];
+      const exactLocationQuery = streetLikeQuery || locationTermQuery[0].length > 0;
+      if (exactLocationQuery) {
+        return { results: [], total: 0, queryRejectedAsLocation: true };
+      }
+      // Provider coordinates are trusted only when the row explicitly records that
+      // they were derived from that listing's published street address. Visitor
+      // coordinates are received only for this query and are never persisted.
+      const distanceKmExpression = hasDistanceOrigin
+        ? sql`CASE WHEN coordinateSource = 'published_street_address_geocode'
+                    AND coordinateAddress IS NOT NULL
+                    AND lat REGEXP '^-?[0-9]+(\\.[0-9]+)?$'
+                    AND lng REGEXP '^-?[0-9]+(\\.[0-9]+)?$'
+                   THEN 6371.0088 * ACOS(LEAST(1, GREATEST(-1,
+                     COS(RADIANS(${originLat!})) * COS(RADIANS(CAST(lat AS DECIMAL(10,7))))
+                     * COS(RADIANS(CAST(lng AS DECIMAL(10,7))) - RADIANS(${originLng!}))
+                     + SIN(RADIANS(${originLat!})) * SIN(RADIANS(CAST(lat AS DECIMAL(10,7))))
+                   ))) ELSE NULL END`
+        : sql`NULL`;
 
       // Compose WHERE clause pieces
       const whereParts: ReturnType<typeof sql>[] = [];
+      // Historical imports contain a small number of shifted columns. A true directory
+      // listing has a numeric primary key; exclude malformed records before counting,
+      // ordering, or rendering any results.
+      whereParts.push(sql`id REGEXP '^[0-9]+$'`);
       if (hasQuery) {
-        whereParts.push(sql`(name LIKE ${likeQ} OR description LIKE ${likeQ} OR city LIKE ${likeQ} OR address LIKE ${likeQ} OR services LIKE ${likeQ} OR specialties LIKE ${likeQ})`);
+        // Free-text search intentionally excludes address and geographic fields. Location
+        // belongs to the dedicated country/state/city controls, not a provider match.
+        whereParts.push(sql`(name LIKE ${likeQ} OR description LIKE ${likeQ} OR services LIKE ${likeQ} OR specialties LIKE ${likeQ} OR conditions LIKE ${likeQ} OR category LIKE ${likeQ})`);
       }
       if (hasCondition) {
         const conditionPredicates = normalizedConditionTerms.map(term => {
@@ -146,6 +193,38 @@ export const directoryRouter = router({
         const serviceTerm = `%${normalizedService}%`;
         whereParts.push(sql`(services LIKE ${serviceTerm} OR specialties LIKE ${serviceTerm} OR category LIKE ${serviceTerm} OR description LIKE ${serviceTerm})`);
       }
+      if (hasProfession) {
+        const professionTerm = `%${normalizedProfession}%`;
+        whereParts.push(sql`(category LIKE ${professionTerm} OR specialties LIKE ${professionTerm} OR services LIKE ${professionTerm} OR description LIKE ${professionTerm})`);
+      }
+      if (hasInsurance) {
+        const insuranceTerm = `%${normalizedInsurance}%`;
+        whereParts.push(sql`insurance LIKE ${insuranceTerm}`);
+      }
+      if (ageGroup === "children") {
+        whereParts.push(sql`(description LIKE '%child%' OR description LIKE '%pediatric%' OR services LIKE '%child%' OR services LIKE '%pediatric%' OR specialties LIKE '%child%' OR specialties LIKE '%pediatric%')`);
+      }
+      if (ageGroup === "teens") {
+        whereParts.push(sql`(description LIKE '%teen%' OR description LIKE '%adolescent%' OR services LIKE '%teen%' OR services LIKE '%adolescent%' OR specialties LIKE '%teen%' OR specialties LIKE '%adolescent%')`);
+      }
+      if (ageGroup === "adults") {
+        whereParts.push(sql`(description LIKE '%adult%' OR services LIKE '%adult%' OR specialties LIKE '%adult%')`);
+      }
+      if (ageGroup === "all_ages") {
+        whereParts.push(sql`(description LIKE '%all age%' OR description LIKE '%all-age%' OR services LIKE '%all age%' OR services LIKE '%all-age%')`);
+      }
+      if (telehealth === "yes") {
+        whereParts.push(sql`(description LIKE '%telehealth%' OR description LIKE '%virtual visit%' OR description LIKE '%remote visit%' OR services LIKE '%telehealth%' OR services LIKE '%virtual%' OR services LIKE '%remote%')`);
+      }
+      if (telehealth === "no") {
+        whereParts.push(sql`(description LIKE '%no telehealth%' OR description LIKE '%does not offer telehealth%' OR services LIKE '%no telehealth%' OR services LIKE '%does not offer telehealth%')`);
+      }
+      if (adaAccessible === "yes") {
+        whereParts.push(sql`(description LIKE '%ada accessible%' OR description LIKE '%wheelchair accessible%' OR services LIKE '%ada accessible%' OR services LIKE '%wheelchair accessible%')`);
+      }
+      if (adaAccessible === "no") {
+        whereParts.push(sql`(description LIKE '%not ada accessible%' OR description LIKE '%not wheelchair accessible%' OR services LIKE '%not ada accessible%' OR services LIKE '%not wheelchair accessible%')`);
+      }
       if (hasPublishedSedation) {
         whereParts.push(sql`services LIKE '%Published sedation option%'`);
       }
@@ -154,6 +233,9 @@ export const directoryRouter = router({
       }
       if (hasType) {
         whereParts.push(sql`type = ${type}`);
+      }
+      if (strictRadiusOnly && hasDistanceOrigin && radiusKm) {
+        whereParts.push(sql`${distanceKmExpression} <= ${radiusKm}`);
       }
 
       const whereClause = whereParts.length > 0
@@ -174,14 +256,17 @@ export const directoryRouter = router({
         ? sql`ORDER BY name DESC`
         : sortBy === "newest"
         ? sql`ORDER BY id DESC`
+        : sortBy === "distance" && hasDistanceOrigin
+        ? sql`ORDER BY (${distanceKmExpression} IS NULL) ASC, ${distanceKmExpression} ASC, name ASC`
         : sortBy === "distance"
         ? sql`ORDER BY featured DESC, verified DESC, rating DESC, name ASC`
         : sql`ORDER BY featured DESC, verified DESC, rating DESC, name ASC`;
 
       const rowsResult = await db.execute(
-        sql`SELECT id, sourceId, name, type, category, region, country, state, city,
+        sql`SELECT id, sourceId, sourceUrl, name, type, category, region, country, state, city,
                    address, phone, website, description, services, conditions, 
-                   specialties, insurance, languages, rating, reviews, verified, featured
+                   specialties, insurance, languages, rating, reviews, verified, featured,
+                   ${distanceKmExpression} AS distanceKm
             FROM directory_listings 
             ${whereClause}
             ${orderByClause}
@@ -202,6 +287,7 @@ export const directoryRouter = router({
         return [{
           id: row.id,
           sourceId: row.sourceId,
+          sourceUrl: row.sourceUrl,
           name: String(row.name).trim(),
           type: normalizedType,
           category: String(row.category).trim(),
@@ -217,6 +303,7 @@ export const directoryRouter = router({
           conditions: safeParseJson(row.conditions, []),
           specialties: safeParseJson(row.specialties, []),
           insurance: safeParseJson(row.insurance, []),
+          distanceKm: Number.isFinite(Number(row.distanceKm)) ? Number(row.distanceKm) : null,
           languages: safeParseJson(row.languages, []),
           rating: row.rating ? parseFloat(row.rating) : null,
           reviews: row.reviews ?? 0,

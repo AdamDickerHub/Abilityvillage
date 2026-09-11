@@ -2,15 +2,17 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 describe("signed-in professional location search", () => {
-  it("keeps the directory's distance sort compatible with legacy listings that lack stored coordinates", () => {
+  it("orders the complete matching result set by trusted source-backed distance before pagination", () => {
     const router = readFileSync(new URL("../server/routers/directory.ts", import.meta.url), "utf8");
 
     expect(router).toContain('"distance"');
-    expect(router).toContain("ORDER BY featured DESC, verified DESC, rating DESC, name ASC");
-    expect(router).not.toContain("AS distanceKm");
+    expect(router).toContain("coordinateSource = 'published_street_address_geocode'");
+    expect(router).toContain("AS distanceKm");
+    expect(router).toContain("ORDER BY (${distanceKmExpression} IS NULL) ASC, ${distanceKmExpression} ASC, name ASC");
+    expect(router).toContain("LIMIT ${limit} OFFSET ${offset}");
   });
 
-  it("uses a private signed-in postal preference for browser-local professional distance sorting", () => {
+  it("uses a private signed-in postal preference for server-ordered professional distance sorting", () => {
     const directory = readFileSync(new URL("../client/src/pages/Directory.tsx", import.meta.url), "utf8");
     const account = readFileSync(new URL("../client/src/pages/Account.tsx", import.meta.url), "utf8");
     const detailModal = readFileSync(new URL("../client/src/components/DbListingDetailModal.tsx", import.meta.url), "utf8");
@@ -22,19 +24,16 @@ describe("signed-in professional location search", () => {
     expect(directory).toContain("activateSavedPostalDistance");
     expect(directory).toContain("Use account ZIP");
     expect(directory).toContain("saved account ZIP or postal code");
-    expect(directory).toContain("Create or complete an account with a ZIP or postal code to see distance labels on professionals and organizations.");
-    expect(directory).toContain("setActiveListingType(\"Professional\")");
+    expect(directory).toContain("Create or complete an account with a ZIP or postal code to see available distance labels.");
+    expect(directory).toContain('activeListingType === "Professional"');
     expect(directory).toContain("Distance from my ZIP");
     expect(directory).toContain("loadMapScript");
-    expect(directory).toContain("Calculating distance for visible professional and organization results");
-    expect(directory).toContain("visibleStaticListings");
-    expect(directory).toContain("getCachedListingCoordinate");
-    expect(directory).toContain("Approximate distance is shown on visible professional and organization cards");
+    expect(directory).toContain("The server calculates and orders complete database matches before pagination.");
+    expect(directory).toContain("Distance will appear when a distinct source-backed street address is available for this listing.");
     expect(directory).toContain("Sign in to see distance");
-    expect(directory).toContain("Create or complete an account with your ZIP or postal code to see approximate distance on every professional and organization card and sort nearby results first.");
-    expect(directory).toContain("every professional and organization card");
-    expect(directory).toContain("ability-village-directory-geocode");
-    expect(directory).toContain("dbDistanceMap[String(listing.id)]");
+    expect(directory).toContain("rank the complete matching result set by available source-backed distance before pagination");
+    expect(directory).toContain("sourceBackedAddress && listing.sourceUrl");
+    expect(directory).not.toContain("Calculating distance for visible professional and organization results");
     expect(directory).toContain("normalizePreferredRadiusKm(preference.preferredRadiusKm)");
     expect(directory).toContain("Sort by distance");
     expect(directory).toContain("distanceUnit: DistanceUnit");

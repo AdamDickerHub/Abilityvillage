@@ -337,6 +337,13 @@
       "when": 1787943422750,
       "tag": "0047_sleepy_bushwacker",
       "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "5",
+      "when": 1789134793975,
+      "tag": "0048_overconfident_nightmare",
+      "breakpoints": true
     }
   ]
 }
