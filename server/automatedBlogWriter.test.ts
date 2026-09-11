@@ -16,9 +16,10 @@ describe("automated blog writer safeguards", () => {
     expect(entrypoint).toContain('app.post("/api/scheduled/automated-blog-writer", automatedBlogWriterHandler)');
   });
 
-  it("requires reachable supplied sources, references, duplicate checks, and constrained structured output", () => {
+  it("uses only retrievable authoritative sources, references, duplicate checks, and constrained structured output", () => {
     expect(handler).toContain('model: "gpt-5-mini"');
-    expect(handler).toContain("Promise.all(recipe.sources.map(sourceExcerpt))");
+    expect(handler).toContain("Promise.allSettled(recipe.sources.map(sourceExcerpt))");
+    expect(handler).toContain("No configured authoritative sources were retrievable");
     expect(handler).toContain("Writer output omitted required source references");
     expect(handler).toContain("getBlogPostByTitleAdmin(recipe.title)");
     expect(handler).toContain("source_or_writer_unavailable");

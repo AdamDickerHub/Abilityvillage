@@ -93,7 +93,13 @@ type GeneratedArticle = {
 };
 
 async function generateArticle(recipe: EditorialRecipe): Promise<GeneratedArticle> {
-  const sources = await Promise.all(recipe.sources.map(sourceExcerpt));
+  const sourceAttempts = await Promise.allSettled(recipe.sources.map(sourceExcerpt));
+  const sources = sourceAttempts
+    .filter((attempt): attempt is PromiseFulfilledResult<Awaited<ReturnType<typeof sourceExcerpt>>> => attempt.status === "fulfilled")
+    .map(attempt => attempt.value);
+  if (sources.length === 0) {
+    throw new Error("No configured authoritative sources were retrievable");
+  }
   const sourcePacket = sources.map((source, index) => `SOURCE [${index + 1}] ${source.name}\nURL: ${source.url}\nEXCERPT:\n${source.text}`).join("\n\n");
   const response = await invokeLLM({
     model: "gpt-5-mini",
@@ -133,7 +139,7 @@ async function generateArticle(recipe: EditorialRecipe): Promise<GeneratedArticl
   if (article.title.trim() !== recipe.title || article.content.trim().split(/\s+/).length < 800 || article.content.trim().split(/\s+/).length > 1_250) {
     throw new Error("Writer output did not meet the title or length safeguard");
   }
-  if (!article.content.includes("## References") || !recipe.sources.every(source => article.content.includes(source.url))) {
+  if (!article.content.includes("## References") || !sources.every(source => article.content.includes(source.url))) {
     throw new Error("Writer output omitted required source references");
   }
   return article;

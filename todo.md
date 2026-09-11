@@ -2580,3 +2580,4 @@
 - [x] Document and enforce the shared public-source contract for professional-card street address and website details
 - [x] Add positive and negative regression coverage for source-backed professional-card address and website visibility
 - [ ] Validate the automated workflow and eligible professional-card details before publishing
+- [x] Allow the automated writer to skip an inaccessible source while retaining only retrievable authoritative sources and a clear minimum-source safeguard
