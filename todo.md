@@ -2442,28 +2442,28 @@
 - [x] Add focused coverage, validate the tooltip behavior at desktop and phone widths, and publish the update
 
 ## Current request: Dental Professionals Card Location Details
-- [ ] Display each Dental Professionals card’s published source-backed street address when available
-- [ ] Add signed-in ZIP or postal-code distance labels and closest-first ordering for measurable Dental Professionals
-- [ ] Add focused coverage, validate the dental cards and sorting behavior, and publish the update
+- [x] Display each Dental Professionals card’s published source-backed street address when available
+- [x] Add signed-in ZIP or postal-code distance labels and closest-first ordering for measurable Dental Professionals
+- [x] Add focused coverage, validate the dental cards and sorting behavior, and publish the update
 
 ## Current request: Dental Professionals Filter Dropdowns
-- [ ] Add profession, condition, insurance, age group, telehealth, and ADA-accessibility dropdown filters to the Dental Hub’s Dental Professionals listing
-- [ ] Ensure the Dental Professionals dropdowns apply across all current dental listings and work with location and signed-in nearest-first sorting
-- [ ] Add focused coverage, validate desktop and phone behavior, and publish the Dental Professionals filter update
+- [x] Add profession, condition, insurance, age group, telehealth, and ADA-accessibility dropdown filters to the Dental Hub’s Dental Professionals listing
+- [x] Ensure the Dental Professionals dropdowns apply across all current dental listings and work with location and signed-in nearest-first sorting
+- [x] Add focused coverage, validate desktop and phone behavior, and publish the Dental Professionals filter update
 
 ## Current request: Dental Professionals Specialty and Affiliation
-- [ ] Display each Dental Professionals card’s published name and specialty clearly
-- [ ] Display a source-backed dental practice or organization affiliation when the listing provides one, without inferring missing affiliations
-- [ ] Add focused coverage and validate the revised Dental Professionals cards before publishing
+- [x] Display each Dental Professionals card’s published name and specialty clearly
+- [x] Display a source-backed dental practice or organization affiliation when the listing provides one, without inferring missing affiliations
+- [x] Add focused coverage and validate the revised Dental Professionals cards before publishing
 
 ## Current request: Ability Village Start Here and Directory Purpose
-- [ ] Add branded “Start Here” and “Why use this directory?” entry points using Ability Village wording only
-- [ ] Finish and validate the active professional-only Directory and Dental Professionals discovery improvements before publishing
+- [x] Add branded “Start Here” and “Why use this directory?” entry points using Ability Village wording only
+- [x] Finish and validate the active professional-only Directory and Dental Professionals discovery improvements before publishing
 
 ## Current request: Dental Professionals Distance
-- [ ] Add signed-in ZIP or postal-code distance labels to Dental Professionals cards when source-backed addresses are available
-- [ ] Rank measurable Dental Professionals closest-first while retaining undistanced records after them
-- [ ] Add focused coverage, validate the signed-in dental discovery flow, and publish the update
+- [x] Add signed-in ZIP or postal-code distance labels to Dental Professionals cards when source-backed addresses are available
+- [x] Rank measurable Dental Professionals closest-first while retaining undistanced records after them
+- [x] Add focused coverage, validate the signed-in dental discovery flow, and publish the update
 
 ## Current request: Site-Wide Accessibility Remediation
 - [x] Audit and repair the Ask Anything keyboard focus trap so keyboard users can tab through and exit the interaction
