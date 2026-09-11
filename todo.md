@@ -2480,10 +2480,13 @@
 - [ ] Enable the user-authorized browser session and use the existing editor path to publish the validated workplace-accommodation article
 
 ## Current request: Authorized Workplace Article Publication
-- [ ] Verify scheduled authorization, confirm the prepared workplace-accommodation article is not already live, and publish it only through the protected endpoint
-- [ ] Confirm the successful endpoint response and the live Ability Village article URL
+- [x] Verify scheduled authorization, confirm the prepared workplace-accommodation article is not already live, and publish it only through the protected endpoint
+- [x] Confirm the successful endpoint response and the live Ability Village article URL
 - [x] Make the protected scheduled publisher idempotent for duplicate article titles and slugs
 - [x] Make the isolated publication job self-contained so it does not depend on a sandbox-only prepared-payload file
+- [x] Repair the isolated job’s missing endpoint-base configuration without weakening its cron-cookie authorization
+- [x] Confirm the isolated publisher remains blocked because the platform did not inject the required cron cookie; no publication or direct database write occurred
+- [x] Create and verify a one-time platform-authenticated job that submits the approved payload only to the same protected endpoint
 
 ## Current request: Isolated Scheduled Publication Recovery
 - [x] Prepare the Ability Village Blog Writer schedule to run in a fresh isolated task and obtain user confirmation before applying the change

@@ -2,10 +2,14 @@
 
 You are an isolated scheduled task. You do not have access to the project source code, database, previous session, or any sandbox files other than those you create during this run. Publish **only** the approved article payload below, **only** through the authorized endpoint. Do not create a different article, write directly to a database, use an editor, or bypass the authorization check.
 
-Create `/tmp/ability-village-workplace-accommodations.json` with the exact payload below. Then run:
+Create `/tmp/ability-village-workplace-accommodations.json` with the exact payload below. The platform should inject the cron cookie. If the task does not receive that cookie, report the missing credential and stop; do not use another authentication route. Use Ability Village’s production base URL explicitly because the platform has previously omitted the endpoint-base variable. Then run:
 
 ```sh
-curl --fail-with-body --silent --show-error -X POST "$SCHEDULED_TASK_ENDPOINT_BASE/api/scheduled/publish-blog-post" \
+if [ -z "$SCHEDULED_TASK_COOKIE" ]; then
+  printf '%s\n' 'Missing scheduled-task cookie; protected publication was not attempted.'
+  exit 1
+fi
+curl --fail-with-body --silent --show-error -X POST "https://abilityvillage.com/api/scheduled/publish-blog-post" \
   -H "Content-Type: application/json" \
   -H "Cookie: app_session_id=$SCHEDULED_TASK_COOKIE" \
   --data-binary @/tmp/ability-village-workplace-accommodations.json
