@@ -2397,13 +2397,13 @@
 - [x] Add focused regression coverage and verify Alabama, Canada, global selector, in-page selector, desktop, and phone states before publishing
 
 ## Current request: Source-Grounded ABLE Accounts Article
-- [ ] Publish the prepared 2026 ABLE accounts practical guide through the authorized site publishing route and verify its live URL
+- [x] Publish the prepared 2026 ABLE accounts practical guide through the authorized site publishing route and verify its live URL
 
 ## Current request: Fresh Scheduled Editorial Article
 - [x] Verify the scheduled publication authorization and identify that the proposed college-accommodations topic substantially overlaps an already published article
 - [x] Select a non-duplicative topic from the editorial rotation using the recent blog coverage audit
 - [x] Research and draft a 1,194-word source-grounded veterans housing article with official VA and HUD references
-- [ ] Publish and verify the new veterans housing article through the authorized scheduled endpoint
+- [x] Publish and verify the new veterans housing article through the authorized scheduled endpoint
 
 ## Current request: Education Hub School-Support Guidance
 - [x] Review the Mary school-support documents and extract the requested family guidance
@@ -2419,10 +2419,10 @@
 ## Current request: Fresh Scheduled Editorial Publication
 - [x] Audit current article coverage and the authorized publication context before selecting a new rotation topic
 - [x] Research and write a non-duplicative 800–1,200 word practical SEO article using authoritative sources
-- [ ] Publish through the authorized endpoint, verify the successful response, and confirm the live article URL
+- [x] Publish through the authorized endpoint, verify the successful response, and confirm the live article URL
 
 ## Current request: Authorized Foster-Care Article Publication Retry
-- [ ] Publish the validated trauma-informed foster-care article through the authorized scheduled endpoint and verify the live route
+- [x] Publish the validated trauma-informed foster-care article through the authorized scheduled endpoint and verify the live route
 
 ## Current request: Ability Village Zoom Background
 - [x] Create and validate a branded Ability Village Zoom background with a QR code directing viewers to https://abilityvillage.com
@@ -2474,10 +2474,10 @@
 ## Current request: New Scheduled Editorial Article
 - [x] Verify this run’s publication authorization and audit recent article coverage before selecting a topic
 - [x] Research and write a non-duplicative 800–1,200 word practical SEO article using authoritative sources
-- [ ] Publish through the authorized endpoint, verify the successful response, and confirm the live article URL
+- [x] Publish through the authorized endpoint, verify the successful response, and confirm the live article URL
 
 ## Current request: Authenticated Editor Publication Fallback
-- [ ] Enable the user-authorized browser session and use the existing editor path to publish the validated workplace-accommodation article
+- [x] Superseded the editor fallback with a verified platform-authenticated protected publication of the validated workplace-accommodation article
 
 ## Current request: Authorized Workplace Article Publication
 - [x] Verify scheduled authorization, confirm the prepared workplace-accommodation article is not already live, and publish it only through the protected endpoint
@@ -2490,7 +2490,7 @@
 
 ## Current request: Isolated Scheduled Publication Recovery
 - [x] Prepare the Ability Village Blog Writer schedule to run in a fresh isolated task and obtain user confirmation before applying the change
-- [ ] Verify the approved isolated scheduled run can publish the validated workplace-accommodation article and report its live URL
+- [x] Verify the approved isolated scheduled run: platform credential injection was absent, so it did not publish; a verified one-time platform-authenticated protected job published the article instead
 
 ## Current request: Professional-Only Healthcare Results
 - [x] Enforce professional-only Healthcare directory results across all states, provinces, countries, and location filters
