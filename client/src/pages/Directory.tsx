@@ -23,6 +23,7 @@ import SEO from "@/components/SEO";
 import RecentlyViewed from "@/components/RecentlyViewed";
 import { getConditionSearchTerms } from "@shared/conditionSearch";
 import { trackRecentlyViewed, type RecentlyViewedItem } from "@/lib/recentlyViewed";
+import { hasSourceBackedProviderWebsite, hasSourceBackedStreetAddress } from "@/lib/directorySourceProvenance";
 
 import { AdSenseInContent } from "@/components/AdSenseUnit";
 import { useAnalytics } from "@/hooks/useAnalytics";
@@ -350,12 +351,6 @@ function buildSavedSearchLabel(parts: Array<string | null | undefined>): string 
   return meaningful.length > 0 ? meaningful.slice(0, 4).join(" · ") : "Directory search";
 }
 
-function hasSourceBackedStreetAddress(listing: { address?: unknown; sourceUrl?: unknown }): listing is { address: string; sourceUrl: string } {
-  const address = typeof listing.address === "string" ? listing.address.trim() : "";
-  const sourceUrl = typeof listing.sourceUrl === "string" ? listing.sourceUrl.trim() : "";
-  return address.length >= 6 && /\d/.test(address) && /^https?:\/\//i.test(sourceUrl);
-}
-
 function listingLocationKey(listing: Pick<Listing, "city" | "state" | "country"> & { address?: unknown }): string {
   return [hasSourceBackedStreetAddress(listing) ? listing.address : "", listing.city, listing.state, listing.country].filter(Boolean).join(", ");
 }
@@ -402,6 +397,7 @@ function ListingCard({ listing, distanceKm, isVerified, showDistancePrompt, dist
   const sourceBackedAddress = hasSourceBackedStreetAddress(listing)
     ? [listing.address, listing.city, listing.state, listing.country].filter(Boolean).join(", ")
     : null;
+  const sourceBackedWebsite = hasSourceBackedProviderWebsite(listing) ? listing.website.trim() : null;
   const locality = [listing.city, listing.state, listing.country].filter(Boolean).join(", ");
   const publishedPracticeAffiliation = [
     (listing as any).practiceAffiliation,
@@ -519,15 +515,17 @@ function ListingCard({ listing, distanceKm, isVerified, showDistancePrompt, dist
               <Bookmark className={`h-3.5 w-3.5 ${isBookmarked ? "fill-current" : ""}`} />
               <span>{isBookmarked ? "Saved" : "Favorite"}</span>
             </button>
-            <a
-              href={listing.website}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg text-white transition-all hover:opacity-90"
-              style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
-            >
-              Visit <ExternalLink className="h-3 w-3" />
-            </a>
+            {sourceBackedWebsite && (
+              <a
+                href={sourceBackedWebsite}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg text-white transition-all hover:opacity-90"
+                style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
+              >
+                Website <ExternalLink className="h-3 w-3" />
+              </a>
+            )}
           </div>
         </div>
         {/* Reviews */}
@@ -558,6 +556,7 @@ function DbDirectoryCard({
   const location = [listing.address, listing.city, listing.state, listing.country].filter(Boolean).join(", ");
   const locality = [listing.city, listing.state, listing.country].filter(Boolean).join(", ");
   const sourceBackedAddress = hasSourceBackedStreetAddress(listing) ? location : null;
+  const sourceBackedWebsite = hasSourceBackedProviderWebsite(listing) ? listing.website.trim() : null;
   const hasPreciseDistance = hasSourceBackedStreetAddress(listing) && typeof distanceKm === "number" && Number.isFinite(distanceKm);
   const publishedSpecialties = (Array.isArray(listing.specialties) ? listing.specialties : [])
     .filter((specialty: unknown): specialty is string => typeof specialty === "string" && specialty.trim().length > 0)
@@ -600,6 +599,7 @@ function DbDirectoryCard({
         <div className="mt-auto flex items-center gap-2 border-t border-slate-100 pt-3">
           {listing.phone && <a href={`tel:${listing.phone}`} onClick={event => event.stopPropagation()} className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-teal-700"><Phone className="h-3 w-3" />{listing.phone}</a>}
           {sourceBackedAddress && listing.sourceUrl && <a href={listing.sourceUrl} target="_blank" rel="noopener noreferrer" onClick={event => event.stopPropagation()} className="text-xs font-bold text-slate-600 underline underline-offset-2 hover:text-teal-700">Address source</a>}
+          {sourceBackedWebsite && <a href={sourceBackedWebsite} target="_blank" rel="noopener noreferrer" onClick={event => event.stopPropagation()} className="text-xs font-bold text-slate-600 underline underline-offset-2 hover:text-teal-700">Website</a>}
           <span className="ml-auto text-xs font-bold text-teal-700">View details <ChevronRight className="inline h-3 w-3" /></span>
         </div>
       </div>

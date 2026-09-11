@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { hasSourceBackedProviderWebsite, hasSourceBackedStreetAddress } from "../client/src/lib/directorySourceProvenance";
 
 describe("directory quality safeguards", () => {
   const directory = readFileSync(new URL("../client/src/pages/Directory.tsx", import.meta.url), "utf8");
@@ -25,13 +26,31 @@ describe("directory quality safeguards", () => {
   it("keeps clinic cards readable and only derives distance from a source-backed street address", () => {
     expect(directory).toContain("function DbDirectoryCard");
     expect(directory).toContain("break-words text-base font-bold leading-snug");
-    expect(directory).toContain("function hasSourceBackedStreetAddress");
+    expect(directory).toContain("hasSourceBackedStreetAddress");
+    expect(directory).toContain("hasSourceBackedProviderWebsite");
     expect(directory).toContain("Distance will appear when a distinct source-backed street address is available for this listing.");
     expect(directory).toContain("Published address:");
     expect(directory).toContain("Specialty:");
     expect(directory).toContain("Practice affiliation:");
+    expect(directory).toContain("{sourceBackedWebsite && <a href={sourceBackedWebsite}");
+    expect(directory).toContain(">Website</a>");
     expect(directory).toContain("flex max-w-full flex-wrap items-center gap-1.5");
     expect(directory).toContain("grid min-w-0 grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3");
+  });
+
+  it("requires the retained public source page before exposing a provider address or website", () => {
+    const completeRecord = {
+      address: "120 Main Street",
+      sourceUrl: "https://provider.example.org/contact",
+      website: "https://provider.example.org",
+    };
+    expect(hasSourceBackedStreetAddress(completeRecord)).toBe(true);
+    expect(hasSourceBackedProviderWebsite(completeRecord)).toBe(true);
+    expect(hasSourceBackedStreetAddress({ address: "120 Main Street" })).toBe(false);
+    expect(hasSourceBackedProviderWebsite({ address: "120 Main Street", sourceUrl: "https://provider.example.org/contact" })).toBe(false);
+    expect(hasSourceBackedStreetAddress({ address: "Main Street", sourceUrl: "https://provider.example.org/contact" })).toBe(false);
+    expect(directory).toContain("{sourceBackedAddress && (listing as any).sourceUrl && (");
+    expect(directory).toContain("{sourceBackedWebsite && <a href={sourceBackedWebsite}");
   });
 
   it("separates mixed directory results into professional and organization sections", () => {

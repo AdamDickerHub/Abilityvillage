@@ -17,17 +17,18 @@ export default function FloatingAskAI() {
     window.requestAnimationFrame(() => triggerRef.current?.focus());
   };
 
-  // The homepage has its own prominent search control; elsewhere this sits above
-  // and to the left of the external bottom-right accessibility launcher.
-  // Keep it out of account and administrative workflows, where those views have their own controls.
-  const hiddenPaths = ["/", "/account", "/admin"];
+  // This sits above and to the left of the external bottom-right accessibility
+  // launcher on every public page, including the homepage. Keep it out of account
+  // and administrative workflows, where those views have their own controls.
+  const hiddenPaths = ["/account", "/admin"];
   if (hiddenPaths.includes(location)) return null;
+  const isHomepage = location === "/";
 
   return (
     <>
       {/* Floating button */}
       <div
-        className="fixed bottom-[max(5.5rem,calc(env(safe-area-inset-bottom)+4.5rem))] right-24 z-40 flex items-center gap-2 sm:bottom-6 sm:right-28"
+        className={`fixed right-24 z-40 flex items-center gap-2 sm:right-28 ${isHomepage ? "bottom-[max(1rem,env(safe-area-inset-bottom))] sm:bottom-6" : "bottom-[max(5.5rem,calc(env(safe-area-inset-bottom)+4.5rem))] sm:bottom-6"}`}
         style={{ filter: "drop-shadow(0 4px 16px rgba(0,0,0,0.18))" }}
       >
         {/* Label pill — dismissible */}
@@ -51,11 +52,11 @@ export default function FloatingAskAI() {
         <button
           ref={triggerRef}
           onClick={() => { setIsOpen(true); setShowLabel(false); }}
-          className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[oklch(0.34_0.11_192)] bg-white text-[oklch(0.34_0.11_192)] shadow-md transition-all duration-200 hover:scale-110 hover:bg-[oklch(0.97_0.02_192)] active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-400 focus-visible:ring-offset-4 sm:h-14 sm:w-14"
+          className={`flex items-center justify-center rounded-full border-2 border-[oklch(0.34_0.11_192)] bg-white text-[oklch(0.34_0.11_192)] shadow-md transition-all duration-200 hover:scale-110 hover:bg-[oklch(0.97_0.02_192)] active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-400 focus-visible:ring-offset-4 sm:h-14 sm:w-14 ${isHomepage ? "h-10 w-10" : "h-12 w-12"}`}
           aria-label="Ask Anything"
           data-testid="floating-ask-anything"
         >
-          <span aria-hidden="true" className="text-2xl font-extrabold leading-none sm:text-3xl">?</span>
+          <span aria-hidden="true" className={`${isHomepage ? "text-xl" : "text-2xl"} font-extrabold leading-none sm:text-3xl`}>?</span>
         </button>
       </div>
 

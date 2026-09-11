@@ -1123,7 +1123,7 @@ export default function Home() {
             <div className="absolute inset-0" style={{ background: "linear-gradient(105deg, oklch(0.30 0.10 192 / 0.90) 0%, oklch(0.30 0.10 192 / 0.72) 50%, oklch(0.30 0.10 192 / 0.30) 100%)" }} />
           </div>
 
-          <div className="relative container py-20">
+          <div className="relative container py-6 sm:py-20">
             <div className="max-w-2xl">
               {/* Region badges */}
              <div className="flex flex-wrap gap-2 mb-6">

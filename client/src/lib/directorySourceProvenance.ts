@@ -1,0 +1,30 @@
+export type DirectorySourceCandidate = {
+  address?: unknown;
+  sourceUrl?: unknown;
+  website?: unknown;
+};
+
+/**
+ * A public source page must be retained with any displayed numbered service
+ * address. This prevents the directory from presenting imported locality data
+ * as a verified street address.
+ */
+export function hasSourceBackedStreetAddress(
+  listing: DirectorySourceCandidate,
+): listing is DirectorySourceCandidate & { address: string; sourceUrl: string } {
+  const address = typeof listing.address === "string" ? listing.address.trim() : "";
+  const sourceUrl = typeof listing.sourceUrl === "string" ? listing.sourceUrl.trim() : "";
+  return address.length >= 6 && /\d/.test(address) && /^https?:\/\//i.test(sourceUrl);
+}
+
+/**
+ * The same retained public source page is the provenance record for a displayed
+ * provider website. If either the verified address or source record is missing,
+ * the card does not expose the website action.
+ */
+export function hasSourceBackedProviderWebsite(
+  listing: DirectorySourceCandidate,
+): listing is DirectorySourceCandidate & { address: string; sourceUrl: string; website: string } {
+  const website = typeof listing.website === "string" ? listing.website.trim() : "";
+  return hasSourceBackedStreetAddress(listing) && /^https?:\/\//i.test(website);
+}

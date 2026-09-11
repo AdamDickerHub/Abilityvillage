@@ -1,19 +1,22 @@
 # AbilityHub TODO
 
 ## Current request: Middle East Location Symbol
-- [ ] Replace the Middle East location-selector moon marker with the supplied crescent-and-star symbol and verify the selector at desktop and phone widths
+- [x] Replace the Middle East location-selector moon marker with the supplied crescent-and-star symbol and verify the selector at desktop and phone widths
 
 ## Current request: Direct Crisis Guide Landing
-- [ ] Audit every hub and guide crisis-guide link, target route, and urgent-information anchor
-- [ ] Make crisis-guide links land directly at the urgent guide content beneath the persistent site navigation
-- [ ] Validate direct crisis-guide landing behavior on desktop and phone and publish the update
+- [x] Audit every hub and guide crisis-guide link, target route, and urgent-information anchor
+- [x] Make crisis-guide links land directly at the urgent guide content beneath the persistent site navigation
+- [x] Validate direct crisis-guide landing behavior on desktop and phone
+- [x] Correct the invalid representative test route and recheck the valid Women’s Health guide landing
 
 ## Current request: Ask Anything and Accessibility Controls
-- [ ] Verify that Ask Anything is visible and reachable near the page bottom at desktop and phone widths
-- [ ] Ensure Ask Anything and the accessibility launcher have clear, non-overlapping fixed positions and keyboard access
-- [ ] Change the Ask Anything button to a white question-mark control with an accessible high-contrast outline
-- [ ] Verify the revised question-mark control renders reliably in current Chromium, Firefox, and WebKit browser engines
-- [ ] Verify the updated shared interface is responsive at desktop, tablet, and phone widths, correcting any overflow or unreachable control found
+- [x] Verify that Ask Anything is visible and reachable near the page bottom at desktop and phone widths
+- [x] Ensure Ask Anything and the accessibility launcher have clear, non-overlapping fixed positions and keyboard access
+- [x] Change the Ask Anything button to a white question-mark control with an accessible high-contrast outline
+- [x] Verify the revised question-mark control renders reliably in current Chromium, Firefox, and WebKit browser engines
+- [x] Verify the updated shared interface is responsive at desktop, tablet, and phone widths, correcting any overflow or unreachable control found
+- [x] Restore visible Ask Anything access on the homepage if the shared floating-control condition hides it during responsive rendering
+- [x] Move the homepage Ask Anything control clear of the hero search field while retaining its safe separation from the accessibility launcher
 
 ## Current request: Condition-to-Professional Directory Discovery
 - [x] Inspect condition-page directory links, URL query handling, search state, and listing-type filters
@@ -2560,19 +2563,20 @@
 - [x] Compare the user-owned Start Here and Why use this directory structure with the current Ability Village entries
 - [x] Migrate the requested navigation structure and destinations using Ability Village branding and copy only
 - [x] Validate desktop and phone navigation behavior and publish the migration
-- [ ] Move the Ability Village Start Here and Why use this directory entry points into the homepage hero without crowding the primary search
+- [x] Move the Ability Village Start Here and Why use this directory entry points into the homepage hero without crowding the primary search
 
 ## Current request: Hub-Specific Start Here and Purpose
-- [ ] Audit the canonical community-hub registry and existing hub-specific pathways
-- [ ] Add a clear Start Here pathway and Why use this hub explanation for every community hub using its own stated purpose
-- [ ] Validate the shared hub navigation at desktop, tablet, and phone widths before publishing
+- [x] Audit the canonical community-hub registry and existing hub-specific pathways
+- [x] Add a clear Start Here pathway and Why use this hub explanation for every community hub using its own stated purpose
+- [x] Validate the shared hub navigation at desktop, tablet, and phone widths
 
 ## Current request: Recurring Writer, Header Navigation, and Directory Source Audit
-- [ ] Assess safe options to restore automatic protected publishing for the recurring writer after its platform cron credential was not injected
-- [ ] Add the Start Here destination to the shared desktop and mobile navigation
-- [ ] Audit the professional directory for source URLs required before street addresses or distance labels can be shown
+- [x] Assess safe options to restore automatic protected publishing for the recurring writer after its platform cron credential was not injected
+- [x] Add the Start Here destination to the shared desktop and mobile navigation
+- [x] Audit the professional directory for source URLs required before street addresses or distance labels can be shown
 
 ## Current request: Safeguarded Automated Writer and Professional Card Details
 - [x] Implement the approved automated publication workflow with duplicate, source, and review safeguards
-- [ ] Show a professional card’s street address and website only when a matching public source URL verifies those published details
+- [x] Document and enforce the shared public-source contract for professional-card street address and website details
+- [x] Add positive and negative regression coverage for source-backed professional-card address and website visibility
 - [ ] Validate the automated workflow and eligible professional-card details before publishing
