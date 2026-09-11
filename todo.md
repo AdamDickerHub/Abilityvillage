@@ -2483,7 +2483,7 @@
 - [ ] Verify scheduled authorization, confirm the prepared workplace-accommodation article is not already live, and publish it only through the protected endpoint
 - [ ] Confirm the successful endpoint response and the live Ability Village article URL
 - [x] Make the protected scheduled publisher idempotent for duplicate article titles and slugs
-- [ ] Make the isolated publication job self-contained so it does not depend on a sandbox-only prepared-payload file
+- [x] Make the isolated publication job self-contained so it does not depend on a sandbox-only prepared-payload file
 
 ## Current request: Isolated Scheduled Publication Recovery
 - [x] Prepare the Ability Village Blog Writer schedule to run in a fresh isolated task and obtain user confirmation before applying the change
@@ -2537,3 +2537,8 @@
 ## Current release verification finding: Directory Search Integrity
 - [x] Reject free-text inputs that are an exact published location term and direct visitors to the authoritative location controls instead
 - [x] Exclude malformed non-numeric database listing rows from displayed results and result counts
+
+## Current request: User-Owned Start Here Navigation Migration
+- [x] Compare the user-owned Start Here and Why use this directory structure with the current Ability Village entries
+- [x] Migrate the requested navigation structure and destinations using Ability Village branding and copy only
+- [x] Validate desktop and phone navigation behavior and publish the migration

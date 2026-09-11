@@ -1228,25 +1228,41 @@ export default function Home() {
          </div>
        </section>
 
-        {/* -- ABILITY VILLAGE DIRECTORY START -- */}
+        {/* -- ABILITY VILLAGE START HERE + DIRECTORY PURPOSE -- */}
         <section className="border-b border-teal-100 bg-[oklch(0.98_0.015_192)] py-12" aria-labelledby="directory-start-heading">
           <div className="container max-w-6xl">
-            <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+            <div className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:items-end">
               <div>
-                <p className="text-sm font-bold uppercase tracking-[0.15em] text-teal-800">Ability Village directory</p>
-                <h2 id="directory-start-heading" className="mt-2 text-3xl font-bold text-slate-950" style={{ fontFamily: "'Playfair Display', serif" }}>Start here when you need local support</h2>
-                <p className="mt-3 max-w-xl text-base leading-7 text-slate-700">Choose an exact country, state or province, and city when you are ready to narrow the Full Directory. Search matches published professional details such as a name, specialty, condition, or service—not street names or place names.</p>
+                <p className="text-sm font-bold uppercase tracking-[0.15em] text-teal-800">Ability Village Start Here</p>
+                <h2 id="directory-start-heading" className="mt-2 text-3xl font-bold text-slate-950" style={{ fontFamily: "'Playfair Display', serif" }}>Find the next helpful step</h2>
+                <p className="mt-3 max-w-xl text-base leading-7 text-slate-700">Begin with your situation, then follow a clear path to condition information, published professionals, or practical support resources. Every path stays within Ability Village.</p>
               </div>
-              <nav aria-label="Directory start options" className="grid gap-4 sm:grid-cols-2">
+              <nav aria-label="Ability Village Start Here options" className="grid gap-3 sm:grid-cols-3">
+                <Link href="/conditions" className="group border border-teal-200 bg-white p-5 text-left transition-colors hover:border-teal-500 hover:bg-teal-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-teal-700/25">
+                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-teal-800">01 · Understand</p>
+                  <p className="mt-2 text-base font-bold text-slate-950">Find a condition</p>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">Read plain-language condition information and see related resources.</p>
+                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-teal-800 underline underline-offset-4">Browse conditions <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
+                </Link>
                 <Link href="/directory" className="group border border-teal-200 bg-white p-5 text-left transition-colors hover:border-teal-500 hover:bg-teal-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-teal-700/25">
-                  <div className="flex items-start justify-between gap-4"><div><p className="text-sm font-bold text-slate-950">Start with the Full Directory</p><p className="mt-2 text-sm leading-6 text-slate-600">Find published professionals, then use location and accessibility filters to refine your choices.</p></div><Search className="h-5 w-5 shrink-0 text-teal-700" /></div>
+                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-teal-800">02 · Connect</p>
+                  <p className="mt-2 text-base font-bold text-slate-950">Find professionals</p>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">Use the Full Directory and select an exact location when you are ready to narrow results.</p>
                   <span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-teal-800 underline underline-offset-4">Browse professionals <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
                 </Link>
-                <Link href="/directory#why-use-this-directory" className="group border border-slate-300 bg-white p-5 text-left transition-colors hover:border-slate-600 hover:bg-slate-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-slate-700/20">
-                  <div className="flex items-start justify-between gap-4"><div><p className="text-sm font-bold text-slate-950">Why use this directory?</p><p className="mt-2 text-sm leading-6 text-slate-600">Understand what published details mean, how geographic scope works, and what to confirm with a provider.</p></div><LifeBuoy className="h-5 w-5 shrink-0 text-slate-700" /></div>
-                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-slate-800 underline underline-offset-4">How it works <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
+                <Link href="/resources" className="group border border-teal-200 bg-white p-5 text-left transition-colors hover:border-teal-500 hover:bg-teal-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-teal-700/25">
+                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-teal-800">03 · Build support</p>
+                  <p className="mt-2 text-base font-bold text-slate-950">Explore resources</p>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">Find guides, caregiver support, rights information, and community pathways.</p>
+                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-teal-800 underline underline-offset-4">Explore resources <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
                 </Link>
               </nav>
+            </div>
+            <div className="mt-5 border-t border-teal-100 pt-5">
+              <Link href="/directory#why-use-this-directory" className="group inline-flex items-start gap-3 text-left focus:outline-none focus-visible:ring-4 focus-visible:ring-teal-700/25">
+                <LifeBuoy className="mt-0.5 h-5 w-5 shrink-0 text-slate-700" />
+                <span><span className="block text-sm font-bold text-slate-950">Why use this directory?</span><span className="mt-1 block text-sm leading-6 text-slate-600">Learn how published provider details, exact geographic scope, and direct confirmation help you use the Full Directory responsibly.</span><span className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-slate-800 underline underline-offset-4">How the directory works <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span></span>
+              </Link>
             </div>
           </div>
         </section>
