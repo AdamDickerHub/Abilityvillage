@@ -26,6 +26,8 @@ interface PageLayoutProps {
   hubTableOfContents?: HubHeroContentsItem[] | "auto";
   /** Sticky compact navigation beneath top-level community hub heroes. */
   hubSecondaryNavigation?: boolean;
+  /** For urgent deep links, omit the decorative page hero while retaining the persistent site navigation. */
+  skipHero?: boolean;
   children: ReactNode;
 }
 
@@ -41,6 +43,7 @@ export default function PageLayout({
   accentColor,
   hubTableOfContents,
   hubSecondaryNavigation,
+  skipHero = false,
   children,
 }: PageLayoutProps) {
   // Build the full breadcrumb trail: Home > [section parent?] > [custom crumbs] > current page
@@ -55,7 +58,7 @@ export default function PageLayout({
     ...(breadcrumb ?? []),
   ];
   const directCrisisHref = section === "community" && breadcrumb?.[0]?.href
-    ? `${breadcrumb[0].href}/crisis-support`
+    ? `${breadcrumb[0].href}/crisis-support#crisis-guide`
     : "/crisis-support";
   const effectiveHubContents = hubTableOfContents ?? (
     // Top-level community hubs have a single hub breadcrumb. Subpages carry
@@ -74,7 +77,7 @@ export default function PageLayout({
       <Header />
       <main className="flex-1 pt-[88px]">
         {/* Hero banner */}
-        <section className="relative py-20 overflow-hidden">
+        {!skipHero && <section className="relative py-20 overflow-hidden">
           {heroImage && (
             <div className="absolute inset-0">
               <img src={heroImage} alt={title} loading="eager" fetchPriority="high" decoding="async" className="w-full h-full object-cover" />
@@ -121,7 +124,7 @@ export default function PageLayout({
             {subtitle && <p className="text-lg text-white/85 max-w-2xl leading-relaxed">{subtitle}</p>}
             {effectiveHubContents && <HubHeroTableOfContents items={effectiveHubContents} hubKey={section === "community" && breadcrumb?.length === 1 ? breadcrumb[0]?.href : undefined} />}
           </div>
-        </section>
+        </section>}
         <div data-hub-content>{children}</div>
         {podcastHub && <PodcastHubShelf hub={podcastHub} />}
       </main>

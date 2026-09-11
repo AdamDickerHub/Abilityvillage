@@ -1313,6 +1313,37 @@ export const speechAudioRecordings = mysqlTable("speech_audio_recordings", {
 export type SpeechAudioRecording = typeof speechAudioRecordings.$inferSelect;
 export type InsertSpeechAudioRecording = typeof speechAudioRecordings.$inferInsert;
 
+/** Project-owned configuration for the source-constrained automated editorial writer. */
+export const automatedBlogWriters = mysqlTable("automated_blog_writers", {
+  id: int("id").autoincrement().primaryKey(),
+  scheduleCronTaskUid: varchar("schedule_cron_task_uid", { length: 65 }),
+  enabled: boolean("enabled").default(true).notNull(),
+  lastRunAt: timestamp("last_run_at"),
+  lastStatus: mysqlEnum("last_status", ["not_run", "published", "skipped", "source_unavailable", "failed"]).default("not_run").notNull(),
+  lastSummary: text("last_summary"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+}, table => ({
+  scheduleTaskUnique: uniqueIndex("automated_blog_writer_task_unique").on(table.scheduleCronTaskUid),
+}));
+
+/** One completed writer run per UTC day keeps callback retries and duplicate scheduling idempotent. */
+export const automatedBlogWriterRuns = mysqlTable("automated_blog_writer_runs", {
+  id: int("id").autoincrement().primaryKey(),
+  writerId: int("writer_id").notNull(),
+  runKey: varchar("run_key", { length: 16 }).notNull(),
+  topicKey: varchar("topic_key", { length: 96 }).notNull(),
+  status: mysqlEnum("status", ["published", "skipped", "source_unavailable"]).notNull(),
+  articleSlug: varchar("article_slug", { length: 200 }),
+  summary: text("summary").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+}, table => ({
+  writerRunUnique: uniqueIndex("automated_blog_writer_run_unique").on(table.writerId, table.runKey),
+}));
+
+export type AutomatedBlogWriter = typeof automatedBlogWriters.$inferSelect;
+export type AutomatedBlogWriterRun = typeof automatedBlogWriterRuns.$inferSelect;
+
 /**
  * Database-backed directory listings imported from specialneeds.help.
  * Stores all 39,000+ organizations and professionals for scalable search.

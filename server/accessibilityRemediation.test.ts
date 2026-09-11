@@ -15,6 +15,10 @@ test("accessibility remediation keeps a clear dialog exit, readable text tokens,
   expect(assistant).toContain("Press Escape or use Close to return to the page.");
   expect(launcher).toContain("triggerRef.current?.focus()");
   expect(launcher).toContain('aria-label="Ask Anything"');
+  expect(launcher).toContain('data-testid="floating-ask-anything"');
+  expect(launcher).toContain('aria-hidden="true"');
+  expect(launcher).toContain('bg-white');
+  expect(launcher).toContain('>?</span>');
   expect(styles).toContain("--text-sm: 1rem");
   expect(styles).toContain("--av-body-font-size: 1rem");
   expect(styles).toContain("--av-strong-surface-body-font-size: 1.125rem");
@@ -29,6 +33,10 @@ test("accessibility remediation keeps a clear dialog exit, readable text tokens,
   try {
     await page.goto("/resources", { waitUntil: "domcontentloaded" });
     const trigger = page.getByRole("button", { name: "Ask Anything" });
+    expect(await trigger.isVisible()).toBe(true);
+    const desktopTriggerBox = await trigger.boundingBox();
+    expect(desktopTriggerBox).not.toBeNull();
+    expect(desktopTriggerBox!.x + desktopTriggerBox!.width).toBeLessThan(1200);
     await trigger.click();
     await page.getByRole("dialog").waitFor();
     expect(await page.getByRole("textbox").count()).toBe(1);
@@ -36,6 +44,15 @@ test("accessibility remediation keeps a clear dialog exit, readable text tokens,
     await page.waitForTimeout(350);
     expect(await page.getByRole("dialog").count()).toBe(0);
     expect(await page.evaluate(() => document.activeElement?.getAttribute("aria-label"))).toBe("Ask Anything");
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/resources", { waitUntil: "domcontentloaded" });
+    const mobileTrigger = page.getByTestId("floating-ask-anything");
+    expect(await mobileTrigger.isVisible()).toBe(true);
+    const mobileTriggerBox = await mobileTrigger.boundingBox();
+    expect(mobileTriggerBox).not.toBeNull();
+    expect(mobileTriggerBox!.x).toBeGreaterThan(0);
+    expect(mobileTriggerBox!.y + mobileTriggerBox!.height).toBeLessThanOrEqual(844);
 
     await page.goto("/crisis-support", { waitUntil: "domcontentloaded" });
     expect(await page.getByRole("heading", { name: "If there is immediate danger, call emergency services now." }).count()).toBe(1);

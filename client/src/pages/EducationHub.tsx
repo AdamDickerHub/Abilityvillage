@@ -79,7 +79,7 @@ export default function EducationHub() {
               <div className="mt-6 grid border-t border-white/25 sm:grid-cols-3">
                 <Link href="#school-support-start" className="group flex items-center justify-between gap-3 border-b border-r border-white/20 px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-white/10"><span><AlertTriangle className="mr-2 inline h-4 w-4 text-blue-200" />My child is struggling at school</span><ArrowRight className="h-4 w-4 text-blue-200" /></Link>
                 <Link href="/iep-prep" className="group flex items-center justify-between gap-3 border-b border-r border-white/20 px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-white/10"><span><CheckSquare className="mr-2 inline h-4 w-4 text-blue-200" />Prepare for a school meeting</span><ArrowRight className="h-4 w-4 text-blue-200" /></Link>
-                <Link href="/education/crisis-support" className="group flex items-center justify-between gap-3 border-b border-r border-white/20 px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-white/10"><span><ShieldCheck className="mr-2 inline h-4 w-4 text-blue-200" />School Crisis Plan</span><ArrowRight className="h-4 w-4 text-blue-200" /></Link>
+                <Link href="/education/crisis-support#crisis-guide" className="group flex items-center justify-between gap-3 border-b border-r border-white/20 px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-white/10"><span><ShieldCheck className="mr-2 inline h-4 w-4 text-blue-200" />School Crisis Plan</span><ArrowRight className="h-4 w-4 text-blue-200" /></Link>
               </div>
             </div>
           </div>

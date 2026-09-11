@@ -100,7 +100,7 @@ const ALL_REGIONS: { value: Region | "all"; label: string; flag: string }[] = [
   { value: "europe", label: "Europe", flag: "🇪🇺" },
   { value: "africa", label: "Africa", flag: "🌍" },
   { value: "south-america", label: "South America", flag: "🌎" },
-  { value: "middle-east", label: "Middle East", flag: "🌙" },
+  { value: "middle-east", label: "Middle East", flag: "☪" },
   { value: "asia-pacific", label: "Asia-Pacific", flag: "🌏" },
 ];
 
@@ -157,7 +157,7 @@ export default function GeoFilter({
         <SelectContent>
           {ALL_REGIONS.map(r => (
             <SelectItem key={r.value} value={r.value}>
-              <span className="mr-1.5">{r.flag}</span>{r.label}
+              <span className="mr-1.5 inline-flex align-middle">{r.value === "middle-east" ? <img src="/manus-storage/middle-east-crescent-star-marker_65502aed.webp" alt="" aria-hidden="true" className="h-4 w-4 rounded-full object-cover" /> : r.flag}</span>{r.label}
             </SelectItem>
           ))}
         </SelectContent>

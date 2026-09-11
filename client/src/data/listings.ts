@@ -107,7 +107,7 @@ export const REGION_LABELS: Record<string, RegionInfo> = {
     get count() { return _listings.filter(l => l.region === 'south-america').length; },
   },
   'middle-east': {
-    flag: '🌙',
+    flag: '☪',
     label: 'Middle East',
     description: '18 countries across the region',
     get count() { return _listings.filter(l => l.region === 'middle-east').length; },

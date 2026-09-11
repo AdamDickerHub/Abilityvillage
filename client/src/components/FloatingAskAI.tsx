@@ -2,7 +2,7 @@
  * Opens the AI Search Assistant modal
  */
 import { useRef, useState } from "react";
-import { Sparkles, X } from "lucide-react";
+import { X } from "lucide-react";
 import { useLocation } from "wouter";
 import AISearchAssistant from "./AISearchAssistant";
 
@@ -17,8 +17,9 @@ export default function FloatingAskAI() {
     window.requestAnimationFrame(() => triggerRef.current?.focus());
   };
 
-  // Don't show on the homepage (it already has the hero search bar)
-  // Also don't show on the admin dashboard or account page
+  // The homepage has its own prominent search control; elsewhere this sits above
+  // and to the left of the external bottom-right accessibility launcher.
+  // Keep it out of account and administrative workflows, where those views have their own controls.
   const hiddenPaths = ["/", "/account", "/admin"];
   if (hiddenPaths.includes(location)) return null;
 
@@ -50,11 +51,11 @@ export default function FloatingAskAI() {
         <button
           ref={triggerRef}
           onClick={() => { setIsOpen(true); setShowLabel(false); }}
-          className="h-12 w-12 rounded-full text-white flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-400 focus-visible:ring-offset-4 sm:h-14 sm:w-14"
-          style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
+          className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[oklch(0.34_0.11_192)] bg-white text-[oklch(0.34_0.11_192)] shadow-md transition-all duration-200 hover:scale-110 hover:bg-[oklch(0.97_0.02_192)] active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-400 focus-visible:ring-offset-4 sm:h-14 sm:w-14"
           aria-label="Ask Anything"
+          data-testid="floating-ask-anything"
         >
-          <Sparkles className="h-5 w-5 sm:h-6 sm:w-6" />
+          <span aria-hidden="true" className="text-2xl font-extrabold leading-none sm:text-3xl">?</span>
         </button>
       </div>
 

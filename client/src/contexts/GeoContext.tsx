@@ -112,7 +112,7 @@ export const REGION_INFO: Record<Region, { label: string; flag: string; short: s
   europe: { label: "Europe", flag: "🇪🇺", short: "Europe" },
   africa: { label: "Africa", flag: "🌍", short: "Africa" },
   "south-america": { label: "South America", flag: "🌎", short: "S. America" },
-  "middle-east": { label: "Middle East", flag: "🌙", short: "Middle East" },
+  "middle-east": { label: "Middle East", flag: "☪", short: "Middle East" },
   "asia-pacific": { label: "Asia-Pacific", flag: "🌏", short: "Asia-Pacific" },
   "central-america": { label: "Central America", flag: "🌎", short: "C. America" },
   "caribbean": { label: "Caribbean", flag: "🏝️", short: "Caribbean" },

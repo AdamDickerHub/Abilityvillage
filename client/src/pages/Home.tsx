@@ -548,7 +548,7 @@ const regions = [
   { flag: "🇪🇺", name: "Europe", desc: "27+ EU countries + more", href: "/directory?region=europe" },
   { flag: "🌍", name: "Africa", desc: "54 countries across Africa", href: "/directory?region=africa" },
   { flag: "🌎", name: "South America", desc: "12 countries across South America", href: "/directory?region=south-america" },
-  { flag: "🌙", name: "Middle East", desc: "18 countries across the Middle East", href: "/directory?region=middle-east" },
+  { flag: "☪", name: "Middle East", desc: "18 countries across the Middle East", href: "/directory?region=middle-east", usesCrescentStarMarker: true },
   { flag: "🌏", name: "Asia-Pacific", desc: "21 countries across Asia-Pacific", href: "/directory?region=asia-pacific" },
 ];
 
@@ -1134,16 +1134,16 @@ export default function Home() {
                   { label: "🇪🇺 Europe", href: "/directory?region=europe" },
                   { label: "🌍 Africa", href: "/directory?region=africa" },
                   { label: "🌎 South America", href: "/directory?region=south-america" },
-                  { label: "🌙 Middle East", href: "/directory?region=middle-east" },
+                  { label: "Middle East", href: "/directory?region=middle-east", usesCrescentStarMarker: true },
                   { label: "🌏 Asia-Pacific", href: "/directory?region=asia-pacific" },
-                ].map(({ label, href }) => (
+                ].map(({ label, href, usesCrescentStarMarker }) => (
                   <Link
                     key={label}
                     href={href}
                     className="text-xs font-semibold px-3 py-1 rounded-full text-white transition-all duration-200 hover:scale-105 hover:brightness-110 cursor-pointer"
                     style={{ backgroundColor: "oklch(0.48 0.12 192 / 0.7)", backdropFilter: "blur(4px)" }}
                   >
-                    {label}
+                    {usesCrescentStarMarker && <img src="/manus-storage/middle-east-crescent-star-marker_65502aed.webp" alt="" aria-hidden="true" className="mr-1 inline-block h-3.5 w-3.5 rounded-full object-cover align-text-bottom" />}{label}
                   </Link>
                 ))}
              </div>
@@ -1182,6 +1182,17 @@ export default function Home() {
                   Search Directory
                 </button>
               </form>
+
+              <nav aria-label="Homepage starting points" className="mb-6 grid gap-3 sm:grid-cols-2">
+                <Link href="/start-with-your-situation" className="group flex min-h-[72px] items-center justify-between gap-3 rounded-xl border border-white/35 bg-slate-950/25 px-4 py-3 text-white backdrop-blur-sm transition-colors hover:bg-slate-950/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-teal-900">
+                  <span><span className="block text-sm font-bold">Start Here</span><span className="mt-0.5 block text-xs leading-snug text-white/80">Choose the next step that fits your situation.</span></span>
+                  <ArrowRight className="h-5 w-5 shrink-0 text-amber-200 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                </Link>
+                <Link href="/directory#why-use-this-directory" className="group flex min-h-[72px] items-center justify-between gap-3 rounded-xl border border-white/35 bg-slate-950/25 px-4 py-3 text-white backdrop-blur-sm transition-colors hover:bg-slate-950/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-teal-900">
+                  <span><span className="block text-sm font-bold">Why use this directory?</span><span className="mt-0.5 block text-xs leading-snug text-white/80">See how location, published details, and privacy work.</span></span>
+                  <ArrowRight className="h-5 w-5 shrink-0 text-amber-200 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                </Link>
+              </nav>
 
               {/* Quick links */}
               <div className="flex flex-wrap gap-2">
@@ -1554,13 +1565,13 @@ export default function Home() {
 
             {/* North America detail map — clickable US states + Canadian provinces */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="regions-grid">
-              {regions.map(({ flag, name, desc, href }) => (
+              {regions.map(({ flag, name, desc, href, usesCrescentStarMarker }) => (
                 <Link
                   key={name}
                   href={href}
                   className="group p-6 rounded-2xl border-2 border-gray-100 hover:border-[oklch(0.48_0.12_192)] bg-white hover:bg-[oklch(0.97_0.02_192)] transition-all duration-300 text-center"
                 >
-                  <div className="text-5xl mb-3">{flag}</div>
+                  <div className="mb-3 flex h-12 items-center justify-center text-5xl">{usesCrescentStarMarker ? <img src="/manus-storage/middle-east-crescent-star-marker_65502aed.webp" alt="" aria-hidden="true" className="h-12 w-12 rounded-full object-cover" /> : flag}</div>
                   <h3 className="font-bold text-gray-900 text-lg mb-1 group-hover:text-[oklch(0.48_0.12_192)] transition-colors" style={{ fontFamily: "'Playfair Display', serif" }}>{name}</h3>
                   <p className="text-sm text-gray-500 mb-4">{desc}</p>
                   <span className="inline-flex items-center gap-1 text-sm font-semibold" style={{ color: "oklch(0.48 0.12 192)" }}>

@@ -585,7 +585,7 @@ export default function ConditionDetailPage() {
                             <div>
                               <div className="text-sm font-semibold text-gray-900 group-hover:text-teal-700 transition-colors">{r.name}</div>
                               <div className="text-xs text-gray-400 mt-0.5">
-                                {r.region === "USA" ? "🇺🇸" : r.region === "Canada" ? "🇨🇦" : r.region === "UK" ? "🇬🇧" : r.region === "Africa" ? "🌍" : r.region === "South America" ? "🌎" : r.region === "Middle East" ? "🌙" : r.region === "Asia-Pacific" ? "🌏" : "🇪🇺"} {r.region}
+                                {r.region === "USA" ? "🇺🇸" : r.region === "Canada" ? "🇨🇦" : r.region === "UK" ? "🇬🇧" : r.region === "Africa" ? "🌍" : r.region === "South America" ? "🌎" : r.region === "Middle East" ? <img src="/manus-storage/middle-east-crescent-star-marker_65502aed.webp" alt="" aria-hidden="true" className="mr-1 inline-block h-3.5 w-3.5 rounded-full object-cover align-text-bottom" /> : r.region === "Asia-Pacific" ? "🌏" : "🇪🇺"} {r.region}
                               </div>
                             </div>
                             <ExternalLink className="h-3.5 w-3.5 text-gray-300 group-hover:text-teal-500 flex-shrink-0" />
@@ -979,7 +979,7 @@ export default function ConditionDetailPage() {
                         <div>
                           <div className="text-sm font-semibold text-gray-900 group-hover:text-teal-700 transition-colors">{r.name}</div>
                           <div className="text-xs text-gray-400">
-                            {r.region === "USA" ? "🇺🇸" : r.region === "Canada" ? "🇨🇦" : r.region === "UK" ? "🇬🇧" : r.region === "Africa" ? "🌍" : r.region === "South America" ? "🌎" : r.region === "Middle East" ? "🌙" : r.region === "Asia-Pacific" ? "🌏" : "🇪🇺"} {r.region}
+                            {r.region === "USA" ? "🇺🇸" : r.region === "Canada" ? "🇨🇦" : r.region === "UK" ? "🇬🇧" : r.region === "Africa" ? "🌍" : r.region === "South America" ? "🌎" : r.region === "Middle East" ? <img src="/manus-storage/middle-east-crescent-star-marker_65502aed.webp" alt="" aria-hidden="true" className="mr-1 inline-block h-3.5 w-3.5 rounded-full object-cover align-text-bottom" /> : r.region === "Asia-Pacific" ? "🌏" : "🇪🇺"} {r.region}
                           </div>
                         </div>
                         <ExternalLink className="h-3.5 w-3.5 text-gray-300 group-hover:text-teal-500 transition-colors" />

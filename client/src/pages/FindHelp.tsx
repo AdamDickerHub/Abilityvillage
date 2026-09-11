@@ -21,7 +21,7 @@ const REGIONS = [
   { flag: "🇪🇺", label: "Europe", href: "/directory?region=europe", count: "2,800+" },
   { flag: "🌎", label: "Central America", href: "/directory?region=central-america", count: "400+" },
   { flag: "🏝️", label: "Caribbean", href: "/directory?region=caribbean", count: "300+" },
-  { flag: "🌙", label: "Middle East", href: "/directory?region=middle-east", count: "500+" },
+  { flag: "☪", label: "Middle East", href: "/directory?region=middle-east", count: "500+", usesCrescentStarMarker: true },
   { flag: "🌍", label: "Africa", href: "/directory?region=africa", count: "600+" },
   { flag: "🌏", label: "Asia-Pacific", href: "/directory?region=asia-pacific", count: "900+" },
   { flag: "🌎", label: "South America", href: "/directory?region=south-america", count: "700+" },
@@ -200,9 +200,9 @@ export default function FindHelp() {
               </Link>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-              {REGIONS.map(({ flag, label, href, count }) => (
+              {REGIONS.map(({ flag, label, href, count, usesCrescentStarMarker }) => (
                 <Link key={href} href={href} className="group flex flex-col items-center gap-2 p-4 rounded-xl border border-gray-100 bg-white shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 text-center">
-                  <span className="text-3xl">{flag}</span>
+                  <span className="flex h-8 items-center justify-center text-3xl">{usesCrescentStarMarker ? <img src="/manus-storage/middle-east-crescent-star-marker_65502aed.webp" alt="" aria-hidden="true" className="h-8 w-8 rounded-full object-cover" /> : flag}</span>
                   <span className="font-semibold text-sm text-gray-900 group-hover:text-[oklch(0.48_0.12_192)] transition-colors">{label}</span>
                   <span className="text-xs text-gray-400">{count} listings</span>
                 </Link>

@@ -154,7 +154,7 @@ export default function FundingHub() {
                   <Gift className="h-4 w-4" />
                   Grants Database
                 </Link>
-                <Link href="/funding/crisis-support" className="inline-flex items-center gap-2 bg-orange-500 text-white px-5 py-3 rounded-xl font-semibold text-sm hover:bg-orange-600 transition-colors shadow">
+                <Link href="/funding/crisis-support#crisis-guide" className="inline-flex items-center gap-2 bg-orange-500 text-white px-5 py-3 rounded-xl font-semibold text-sm hover:bg-orange-600 transition-colors shadow">
                   <AlertCircle className="h-4 w-4" /> Financial Crisis Plan
                 </Link>
               </div>

@@ -1,5 +1,6 @@
 import { Link, useParams } from "wouter";
 import { AlertTriangle, ArrowRight, CheckCircle2, ClipboardCheck, HeartHandshake, Phone, Printer, ShieldAlert } from "lucide-react";
+import { useLayoutEffect } from "react";
 import PageLayout from "@/components/PageLayout";
 import SEO from "@/components/SEO";
 import { useLocalDraft } from "@/hooks/useLocalDraft";
@@ -12,11 +13,24 @@ export default function HubCrisisSupport() {
   const { hub } = useParams<{ hub: string }>();
   const guide = getHubCrisisGuide(hub);
   const { value: plan, setValue: setPlan, clear, lastSavedAt } = useLocalDraft<CrisisPlanDraft>({ key: `av-hub-crisis-plan:${hub ?? "unknown"}:v1`, initialValue: emptyDraft });
+  const opensAtUrgentInformation = typeof window !== "undefined" && window.location.hash === "#crisis-guide";
+
+  useLayoutEffect(() => {
+    if (window.location.hash !== "#crisis-guide") return;
+    const scrollToGuide = () => document.getElementById("crisis-guide")?.scrollIntoView({ block: "start", behavior: "auto" });
+    scrollToGuide();
+    const frame = window.requestAnimationFrame(scrollToGuide);
+    const retry = window.setTimeout(scrollToGuide, 120);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(retry);
+    };
+  }, [hub]);
 
   if (!guide) return <PageLayout title="Crisis Support" section="community"><div className="container py-16"><h1 className="text-3xl font-bold">Crisis support guide not found</h1><Link href="/crisis-support" className="mt-4 inline-block text-teal-700 underline">View Community crisis guides</Link></div></PageLayout>;
   const update = (key: keyof CrisisPlanDraft, value: string) => setPlan(current => ({ ...current, [key]: value }));
 
-  return <PageLayout title={`${guide.hubName}: Crisis Support & Safety Plan`} subtitle={guide.description} section="community" badge="Safety Planning" heroColor={guide.accent} accentColor={guide.accent} breadcrumb={[{ label: guide.hubName, href: guide.hubPath }]}> 
+  return <PageLayout title={`${guide.hubName}: Crisis Support & Safety Plan`} subtitle={guide.description} section="community" badge="Safety Planning" heroColor={guide.accent} accentColor={guide.accent} breadcrumb={[{ label: guide.hubName, href: guide.hubPath }]} skipHero={opensAtUrgentInformation}> 
     <SEO title={`${guide.hubName} Crisis Support & Safety Plan | Ability Village`} description={`Warning signs, immediate response steps, follow-up support, and a private printable safety plan for ${guide.hubName.toLowerCase()}.`} />
     <style>{`@media print {
       header, footer, main > section:first-child, .hub-crisis-print-exclude, .hub-crisis-plan-actions, .fixed { display: none !important; }
@@ -26,8 +40,8 @@ export default function HubCrisisSupport() {
       .hub-crisis-plan-sheet-two > div:last-child { break-before: avoid-page; break-inside: avoid-page; page-break-before: avoid; page-break-inside: avoid; }
     }`}</style>
     <div className="container py-10 space-y-10">
-      <section className="hub-crisis-print-exclude rounded-2xl border border-red-200 bg-red-50 p-6 print:border-red-300">
-        <div className="flex gap-3"><ShieldAlert className="mt-0.5 h-6 w-6 shrink-0 text-red-700" /><div><p className="text-xs font-bold uppercase tracking-[0.14em] text-red-800">Start with safety</p><h2 className="mt-1 text-2xl font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>If there is immediate danger, call 911 or go to the nearest emergency department.</h2><p className="mt-2 text-sm leading-relaxed text-slate-700">{guide.boundary}</p><div className="mt-4 flex flex-wrap gap-2"><a href="tel:911" className="rounded-xl bg-red-700 px-4 py-2 text-sm font-bold text-white">Call 911</a><a href="tel:988" className="rounded-xl border border-red-300 bg-white px-4 py-2 text-sm font-bold text-red-800">Call or text 988</a><a href="sms:741741?body=HOME" className="rounded-xl border border-red-300 bg-white px-4 py-2 text-sm font-bold text-red-800">Text HOME to 741741</a></div></div></div>
+      <section id="crisis-guide" tabIndex={-1} aria-labelledby="urgent-crisis-guide-heading" className="hub-crisis-print-exclude scroll-mt-28 rounded-2xl border border-red-200 bg-red-50 p-6 outline-none print:border-red-300">
+        <div className="flex gap-3"><ShieldAlert className="mt-0.5 h-6 w-6 shrink-0 text-red-700" /><div><p className="text-xs font-bold uppercase tracking-[0.14em] text-red-800">Start with safety</p><h2 id="urgent-crisis-guide-heading" className="mt-1 text-2xl font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>If there is immediate danger, call 911 or go to the nearest emergency department.</h2><p className="mt-2 text-sm leading-relaxed text-slate-700">{guide.boundary}</p><div className="mt-4 flex flex-wrap gap-2"><a href="tel:911" className="rounded-xl bg-red-700 px-4 py-2 text-sm font-bold text-white">Call 911</a><a href="tel:988" className="rounded-xl border border-red-300 bg-white px-4 py-2 text-sm font-bold text-red-800">Call or text 988</a><a href="sms:741741?body=HOME" className="rounded-xl border border-red-300 bg-white px-4 py-2 text-sm font-bold text-red-800">Text HOME to 741741</a></div></div></div>
       </section>
 
       <section className="hub-crisis-print-exclude grid gap-5 lg:grid-cols-3">

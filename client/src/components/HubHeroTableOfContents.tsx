@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowDown, ArrowUp, ChevronDown, Save, Settings2 } from "lucide-react";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
+import { COMMUNITY_HUBS } from "@/data/communityHubs";
 
 export type HubHeroContentsItem = {
   label: string;
@@ -77,6 +78,7 @@ export default function HubHeroTableOfContents({ items, hubKey }: { items: HubHe
   }, [publicItems, publicRecommendations]);
   const remainingItems = useMemo(() => publicItems.filter((item) => !primaryItems.some((primary) => primary.href === item.href)), [publicItems, primaryItems]);
   const displayedPrimaryItems = useMemo(() => primaryItems.map((item, index) => ({ ...item, label: HUB_PATH_LABELS[hubKey ?? ""]?.[index] ?? item.label })), [hubKey, primaryItems]);
+  const hubPurpose = useMemo(() => COMMUNITY_HUBS.find((hub) => hub.href === hubKey)?.description, [hubKey]);
   const beginEditing = () => {
     setDraftOrder(publicItems.map((item) => item.href));
     setDraftRecommendations(publicRecommendations);
@@ -109,6 +111,7 @@ export default function HubHeroTableOfContents({ items, hubKey }: { items: HubHe
       <div className="mt-3 grid divide-y divide-white/15 border-t border-white/15 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
         {displayedPrimaryItems.map((item, index) => <a key={item.href} href={item.href} className="group flex min-h-[64px] items-center gap-3 px-3 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white"><span className="text-xs font-bold text-white/55">{String(index + 1).padStart(2, "0")}</span><span className="flex-1 leading-snug">{item.label}</span><span className="text-xs font-semibold text-amber-200 group-hover:text-amber-100">Start →</span></a>)}
       </div>
+      {hubPurpose && <div className="mt-3 border-t border-white/15 pt-3 text-sm leading-relaxed text-white/85"><span className="mr-2 font-bold text-white">Why use this hub?</span>{hubPurpose}</div>}
       {remainingItems.length > 0 && <details className="group mt-3 border-t border-white/15 pt-3"><summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-white/90 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white"><span>See all {publicItems.length} hub topics</span><ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" /></summary><div className="mt-3 grid gap-x-6 border-t border-white/15 pt-3 sm:grid-cols-2">{remainingItems.map((item) => <a key={item.href} href={item.href} className="border-b border-white/10 py-2 text-sm text-white/80 hover:text-white focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white">{item.label}</a>)}</div></details>}
     </nav>
     {canEdit && hubKey && <details className="mt-3 border-t border-white/15 pt-3 text-white/85">

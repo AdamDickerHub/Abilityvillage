@@ -15,6 +15,8 @@ test("Community hub crisis guides provide hub-specific plans, anchors, and Medic
 
     await page.goto("/parents/crisis-support", { waitUntil: "domcontentloaded" });
     await page.getByRole("heading", { name: "Parents & Families: Crisis Support & Safety Plan" }).waitFor();
+    expect(await page.locator("#crisis-guide").count()).toBe(1);
+    expect(await page.locator("#crisis-guide").getAttribute("aria-labelledby")).toBe("urgent-crisis-guide-heading");
     const nextStep = page.getByLabel("My next small step");
     await nextStep.fill("Call the Parent Center after lunch.");
     await page.waitForTimeout(450);
@@ -32,18 +34,23 @@ test("Community hub crisis guides provide hub-specific plans, anchors, and Medic
     await page.locator("main").screenshot({ path: "/home/ubuntu/webdev-static-assets/community-crisis-medical-tourism-mobile.png" });
 
     await page.setViewportSize({ width: 1280, height: 720 });
+    await page.goto("/womens-health/crisis-support#crisis-guide", { waitUntil: "domcontentloaded" });
+    await page.getByRole("heading", { name: "If there is immediate danger, call 911 or go to the nearest emergency department." }).waitFor();
+    expect(await page.locator("#crisis-guide").evaluate(element => element.getBoundingClientRect().top)).toBeGreaterThanOrEqual(80);
+    expect(await page.locator("#crisis-guide").evaluate(element => element.getBoundingClientRect().top)).toBeLessThan(260);
+
     await page.goto("/housing", { waitUntil: "domcontentloaded" });
-    expect(await page.getByRole("link", { name: "Housing Crisis Plan" }).getAttribute("href")).toBe("/housing/crisis-support");
+    expect(await page.getByRole("link", { name: "Housing Crisis Plan" }).getAttribute("href")).toBe("/housing/crisis-support#crisis-guide");
     await page.goto("/education", { waitUntil: "domcontentloaded" });
-    expect(await page.getByRole("link", { name: "School Crisis Plan" }).getAttribute("href")).toBe("/education/crisis-support");
+    expect(await page.getByRole("link", { name: "School Crisis Plan" }).getAttribute("href")).toBe("/education/crisis-support#crisis-guide");
     await page.goto("/funding", { waitUntil: "domcontentloaded" });
-    expect(await page.getByRole("link", { name: "Financial Crisis Plan" }).getAttribute("href")).toBe("/funding/crisis-support");
+    expect(await page.getByRole("link", { name: "Financial Crisis Plan" }).getAttribute("href")).toBe("/funding/crisis-support#crisis-guide");
     await page.goto("/medical-tourism", { waitUntil: "domcontentloaded" });
-    expect(await page.getByRole("link", { name: "Build a care-travel crisis plan" }).getAttribute("href")).toBe("/medical-tourism/crisis-support");
+    expect(await page.getByRole("link", { name: "Build a care-travel crisis plan" }).getAttribute("href")).toBe("/medical-tourism/crisis-support#crisis-guide");
     await page.goto("/dentistry", { waitUntil: "domcontentloaded" });
-    expect(await page.getByRole("link", { name: "Find hub-specific crisis support" }).getAttribute("href")).toBe("/dentistry/crisis-support");
+    expect(await page.getByRole("link", { name: "Find hub-specific crisis support" }).getAttribute("href")).toBe("/dentistry/crisis-support#crisis-guide");
     await page.goto("/technology", { waitUntil: "domcontentloaded" });
-    expect(await page.getByRole("link", { name: "Find hub-specific crisis support" }).getAttribute("href")).toBe("/technology/crisis-support");
+    expect(await page.getByRole("link", { name: "Find hub-specific crisis support" }).getAttribute("href")).toBe("/technology/crisis-support#crisis-guide");
 
     await page.goto("/", { waitUntil: "domcontentloaded" });
     await page.getByRole("button", { name: "Resources", exact: true }).hover();

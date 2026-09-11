@@ -15,6 +15,7 @@ import {
 import { GraduationCap, MessageSquare, ArrowLeftRight, Wrench, ArrowRight } from "lucide-react";
 import { Scale } from "lucide-react";
 import CountrySelector from "./CountrySelector";
+import MiddleEastMarker from "./MiddleEastMarker";
 import SavedResourcesPanel from "./SavedResourcesPanel";
 import { useBookmarksContext } from "@/contexts/BookmarksContext";
 import { useAuth } from "@/_core/hooks/useAuth";
@@ -280,6 +281,7 @@ export default function Header() {
 
             {/* Desktop nav */}
             <nav className="hidden lg:flex items-center gap-1">
+              <Link href="/start-with-your-situation" className="px-3 py-2 text-sm font-bold text-[oklch(0.48_0.12_192)] transition hover:text-[oklch(0.34_0.11_192)] hover:underline">Start Here</Link>
               {[
                 { key: "conditions", label: "Conditions" },
                 { key: "findHelp", label: "Find Help" },
@@ -466,8 +468,8 @@ export default function Header() {
                       <span className="text-xs font-bold uppercase tracking-wide text-gray-500">By Region</span>
                     </div>
                     <ul className="space-y-2">
-                      {[["🇺🇸 United States", "/directory?region=usa"], ["🇨🇦 Canada", "/directory?region=canada"], ["🇬🇧 United Kingdom", "/directory?region=uk"], ["🇪🇺 Europe", "/directory?region=europe"], ["🌍 Africa", "/directory?region=africa"], ["🌎 South America", "/directory?region=south-america"], ["🌎 Central America", "/directory?region=central-america"], ["🏝️ Caribbean", "/directory?region=caribbean"], ["🌙 Middle East", "/directory?region=middle-east"], ["🌏 Asia-Pacific", "/directory?region=asia-pacific"], ["All Regions", "/directory"]].map(([label, href]) => (
-                        <li key={label}><Link href={href} className="text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors">{label}</Link></li>
+                      {[["🇺🇸 United States", "/directory?region=usa"], ["🇨🇦 Canada", "/directory?region=canada"], ["🇬🇧 United Kingdom", "/directory?region=uk"], ["🇪🇺 Europe", "/directory?region=europe"], ["🌍 Africa", "/directory?region=africa"], ["🌎 South America", "/directory?region=south-america"], ["🌎 Central America", "/directory?region=central-america"], ["🏝️ Caribbean", "/directory?region=caribbean"], ["Middle East", "/directory?region=middle-east", true], ["🌏 Asia-Pacific", "/directory?region=asia-pacific"], ["All Regions", "/directory"]].map(([label, href, usesCrescentStarMarker]) => (
+                        <li key={String(label)}><Link href={String(href)} className="inline-flex items-center gap-1.5 text-sm text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors">{usesCrescentStarMarker === true && <MiddleEastMarker className="h-4 w-4" />}{String(label)}</Link></li>
                       ))}
                     </ul>
                   </div>
@@ -703,6 +705,7 @@ export default function Header() {
               <div className="mt-2 space-y-1 border-t border-slate-100 pt-2">
             {[
               { href: "/", label: "Home", icon: Home },
+              { href: "/start-with-your-situation", label: "Start Here", icon: Sparkles },
               { href: "/conditions", label: "Conditions", icon: Brain },
               { href: "/directory", label: "Find Help / Directory", icon: Search },
               ...cmsMainNavigation.filter(item => !item.external).map(item => ({ href: item.href, label: item.label, icon: FileText })),

@@ -251,7 +251,7 @@ export default function CountrySelector() {
                       onClick={() => selectRegion(r)}
                       className={`w-full flex items-center gap-3 px-3 py-2.5 text-sm transition-colors ${isActive ? "bg-teal-50 text-teal-700" : "text-gray-700 hover:bg-gray-50"}`}
                     >
-                      <span className="text-base w-5 text-center flex-shrink-0">{info.flag}</span>
+                      <span className="flex w-5 shrink-0 items-center justify-center text-base">{r === "middle-east" ? <img src="/manus-storage/middle-east-crescent-star-marker_65502aed.webp" alt="" aria-hidden="true" className="h-4 w-4 rounded-full object-cover" /> : info.flag}</span>
                       <span className="flex-1 text-left font-medium text-xs">{info.label}</span>
                       {isActive && !hasChildren && <Check className="h-3.5 w-3.5 text-teal-600 flex-shrink-0" />}
                       {hasChildren && <ChevronRight className="h-3.5 w-3.5 text-gray-400 flex-shrink-0" />}
@@ -271,7 +271,7 @@ export default function CountrySelector() {
                   onClick={() => applySelection({ region: draft.region })}
                   className="w-full flex items-center gap-3 px-3 py-2.5 text-xs text-gray-500 hover:bg-gray-50 transition-colors border-b border-gray-50"
                 >
-                  <span className="text-base w-5 text-center">{REGION_INFO[draft.region].flag}</span>
+                  <span className="flex w-5 items-center justify-center text-base">{draft.region === "middle-east" ? <img src="/manus-storage/middle-east-crescent-star-marker_65502aed.webp" alt="" aria-hidden="true" className="h-4 w-4 rounded-full object-cover" /> : REGION_INFO[draft.region].flag}</span>
                   <span className="flex-1 text-left italic">All of {REGION_INFO[draft.region].label}</span>
                 </button>
                 {filteredLevel2.map(item => {
