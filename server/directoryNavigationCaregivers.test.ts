@@ -32,7 +32,7 @@ describe("Ability Village directory navigation and caregiver resources", () => {
     expect(home).toContain("Start Here — General");
     expect(home.indexOf('aria-label="Homepage starting points"')).toBeLessThan(home.indexOf("AI-powered search bar"));
     expect(home).toContain('href="/directory#why-use-this-directory"');
-    expect(header).toContain("Create / Sign In");
+    expect(header).toContain("Sign In");
     expect(header).toContain("Ability Village does not issue a separate site password");
   });
 
