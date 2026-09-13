@@ -3,6 +3,15 @@
 ## Current request: Middle East Location Symbol
 - [x] Replace the Middle East location-selector moon marker with the supplied crescent-and-star symbol and verify the selector at desktop and phone widths
 
+## Current request: Traffic-Prioritized Hero Start Here and Account Access
+- [x] Audit the homepage hero navigation, available hub traffic analytics, and the reported password-blocked access flow
+- [x] Replace the hero Start Here card with an accessible dropdown that prioritizes the highest-traffic Ability Village hubs
+- [ ] Confirm the secure authentication provider’s supported account-creation path and update the guest CTA with only verified wording
+- [ ] Verify the logged-out desktop and phone account-entry flow does not leave visitors at an unavailable-password dead end
+- [x] Position the hero Start Here dropdown and directory-purpose link above the search so both remain visible in standard viewport heights
+- [x] Keep the complete homepage directory search form visible with the hero Start Here controls at standard desktop heights
+- [x] Keep the mobile Ask Anything control clear of the repositioned homepage directory search action
+
 ## Current request: Direct Crisis Guide Landing
 - [x] Audit every hub and guide crisis-guide link, target route, and urgent-information anchor
 - [x] Make crisis-guide links land directly at the urgent guide content beneath the persistent site navigation

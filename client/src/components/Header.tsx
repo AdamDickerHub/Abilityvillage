@@ -348,9 +348,11 @@ export default function Header() {
                   <button
                     onClick={() => startLogin()}
                     className="flex items-center gap-1.5 text-sm font-medium px-3 py-2 rounded-lg text-gray-700 hover:text-[oklch(0.48_0.12_192)] hover:bg-[oklch(0.96_0.02_192)] transition-all duration-150"
+                    aria-label="Create or sign in to an Ability Village account"
+                    title="Create or sign in — Ability Village does not use a separate site password"
                   >
                     <Users className="h-4 w-4" />
-                    Sign In
+                    Create / Sign In
                   </button>
 
                 </div>
@@ -369,10 +371,11 @@ export default function Header() {
                   type="button"
                   onClick={() => startLogin()}
                   className="mr-14 inline-flex items-center gap-1.5 rounded-xl border border-teal-100 bg-teal-50 px-3 py-2 text-sm font-bold text-teal-800 shadow-sm transition-colors hover:bg-teal-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 lg:hidden"
-                  aria-label="Sign in to Ability Village"
+                  aria-label="Create or sign in to Ability Village"
+                  title="Create or sign in — Ability Village does not use a separate site password"
                 >
                   <User className="h-4 w-4" />
-                  <span>Sign In</span>
+                  <span>Create / Sign In</span>
                 </button>
               )}
               {/* Bookmarks button */}
@@ -683,10 +686,10 @@ export default function Header() {
               ) : (
                 <div className="space-y-2">
                   <p className="px-1 text-xs font-bold uppercase tracking-[0.14em] text-teal-800">Account</p>
-                  <button type="button" onClick={() => { closeMobileMenu(); startLogin(); }} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-teal-800">
-                    <User className="h-4 w-4" /> Sign In
+                  <button type="button" onClick={() => { closeMobileMenu(); startLogin(); }} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-teal-800" aria-label="Create or sign in to an Ability Village account">
+                    <User className="h-4 w-4" /> Create / Sign In
                   </button>
-                  <p className="px-1 text-xs leading-5 text-slate-500">Sign in to save searches, favorite providers, and see distance from your ZIP or postal code.</p>
+                  <p className="px-1 text-xs leading-5 text-slate-500">Create a free account or sign in through our secure account service. Ability Village does not issue a separate site password. Signed-in visitors can save searches, favorite providers, and see distance from a ZIP or postal code.</p>
                 </div>
               )}
             </section>

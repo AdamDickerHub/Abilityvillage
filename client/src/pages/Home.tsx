@@ -31,6 +31,17 @@ import { getConditionHub } from "@/data/conditionsExtended";
 import StartWithSituation from "@/components/StartWithSituation";
 import { COMMUNITY_HUBS } from "@/data/communityHubs";
 
+// Ordered by aggregate opening activity recorded in the private hub-description
+// metrics through 2026-09-11. The General route remains first for visitors who
+// do not yet know which hub fits their situation.
+const HERO_START_HERE_HUBS = [
+  { href: "/parents", label: "Start Here for Parents & Families", detail: "Guides and support for families" },
+  { href: "/womens-health", label: "Start Here for Women’s Health", detail: "Health support and practical planning" },
+  { href: "/dentistry", label: "Start Here for Dentistry", detail: "Inclusive dental planning and discovery" },
+  { href: "/education", label: "Start Here for Education", detail: "School, IEP, and 504 pathways" },
+  { href: "/self-advocates", label: "Start Here for Self-Advocates", detail: "Rights, goals, and independent living" },
+] as const;
+
 // ─── DISABILITY AWARENESS DAYS ────────────────────────────────────────────────
 const AWARENESS_MONTHS = [
   { month: 1,  name: "January",   days: [
@@ -1123,10 +1134,10 @@ export default function Home() {
             <div className="absolute inset-0" style={{ background: "linear-gradient(105deg, oklch(0.30 0.10 192 / 0.90) 0%, oklch(0.30 0.10 192 / 0.72) 50%, oklch(0.30 0.10 192 / 0.30) 100%)" }} />
           </div>
 
-          <div className="relative container py-6 sm:py-20">
+          <div className="relative container py-6 sm:py-12 lg:py-14">
             <div className="max-w-2xl">
               {/* Region badges */}
-             <div className="flex flex-wrap gap-2 mb-6">
+             <div className="mb-4 hidden flex-wrap gap-2 sm:flex">
                 {[
                   { label: "🇺🇸 USA", href: "/directory?region=usa" },
                   { label: "🇨🇦 Canada", href: "/directory?region=canada" },
@@ -1148,19 +1159,48 @@ export default function Home() {
                 ))}
              </div>
 
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6" style={{ fontFamily: "'Playfair Display', serif" }}>
+              <h1 className="mb-4 text-4xl font-bold leading-[1.05] text-white md:text-5xl lg:text-[3.25rem]" style={{ fontFamily: "'Playfair Display', serif" }}>
                 {heroContent.titlePrefix}{" "}
                 <span style={{ color: "oklch(0.88 0.12 55)" }}>{heroContent.titleHighlight}</span>{" "}
                 {heroContent.titleSuffix}
               </h1>
-              <p className="text-lg text-gray-200 mb-8 leading-relaxed">
+              <p className="mb-5 text-base leading-relaxed text-gray-200 md:text-lg">
                 {heroContent.description}
               </p>
+
+              <nav aria-label="Homepage starting points" className="relative z-20 mb-4 flex flex-wrap items-start gap-3">
+                <details className="group relative w-full sm:w-auto">
+                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-xl bg-[oklch(0.72_0.15_55)] px-4 py-2.5 text-sm font-bold text-white shadow-lg transition-colors hover:bg-[oklch(0.68_0.15_55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-teal-900 [&::-webkit-details-marker]:hidden">
+                    <Star className="h-4 w-4" aria-hidden="true" />
+                    Start Here
+                    <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" aria-hidden="true" />
+                  </summary>
+                  <div className="absolute left-0 top-[calc(100%+0.5rem)] z-30 w-full min-w-[300px] overflow-hidden rounded-xl border border-slate-200 bg-white py-1 shadow-xl sm:w-[390px]">
+                    <Link href="/start-with-your-situation" className="flex items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-orange-50 focus:outline-none focus-visible:bg-orange-50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-orange-600">
+                      <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-orange-100 text-xs font-extrabold text-orange-800">1</span>
+                      <span><span className="block text-sm font-bold text-slate-950">Start Here — General</span><span className="mt-0.5 block text-xs leading-5 text-slate-600">Choose a first step based on your situation.</span></span>
+                    </Link>
+                    <div className="mx-4 border-t border-slate-100" />
+                    {HERO_START_HERE_HUBS.map((hub, index) => (
+                      <Link key={hub.href} href={hub.href} className="flex items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-teal-50 focus:outline-none focus-visible:bg-teal-50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-700">
+                        <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-teal-100 text-xs font-extrabold text-teal-800">{index + 2}</span>
+                        <span><span className="block text-sm font-bold text-slate-950">{hub.label}</span><span className="mt-0.5 block text-xs leading-5 text-slate-600">{hub.detail}</span></span>
+                      </Link>
+                    ))}
+                    <div className="mx-4 border-t border-slate-100" />
+                    <Link href="/community" className="flex items-center justify-between gap-3 px-4 py-3 text-sm font-bold text-teal-800 underline underline-offset-4 hover:bg-teal-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-700">Explore all community hubs <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+                  </div>
+                </details>
+                <Link href="/directory#why-use-this-directory" className="group flex min-h-11 items-center justify-between gap-3 rounded-xl border border-white/35 bg-slate-950/25 px-4 py-2.5 text-white backdrop-blur-sm transition-colors hover:bg-slate-950/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-teal-900">
+                  <span><span className="block text-sm font-bold">Why use this directory?</span><span className="mt-0.5 block text-xs leading-snug text-white/80">See how location, published details, and privacy work.</span></span>
+                  <ArrowRight className="h-5 w-5 shrink-0 text-amber-200 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                </Link>
+              </nav>
 
               {/* AI-powered search bar */}
               <form
                 onSubmit={(e) => { e.preventDefault(); if (searchQuery.trim()) { setAiInitialQuery(searchQuery); setAiSearchOpen(true); } }}
-                className="flex flex-col sm:flex-row gap-3 mb-8"
+                className="mb-5 flex flex-col gap-3 sm:flex-row"
               >
                 <div className="flex-1 relative">
                   <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
@@ -1182,17 +1222,6 @@ export default function Home() {
                   Search Directory
                 </button>
               </form>
-
-              <nav aria-label="Homepage starting points" className="mb-6 grid gap-3 sm:grid-cols-2">
-                <Link href="/start-with-your-situation" className="group flex min-h-[72px] items-center justify-between gap-3 rounded-xl border border-white/35 bg-slate-950/25 px-4 py-3 text-white backdrop-blur-sm transition-colors hover:bg-slate-950/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-teal-900">
-                  <span><span className="block text-sm font-bold">Start Here</span><span className="mt-0.5 block text-xs leading-snug text-white/80">Choose the next step that fits your situation.</span></span>
-                  <ArrowRight className="h-5 w-5 shrink-0 text-amber-200 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                </Link>
-                <Link href="/directory#why-use-this-directory" className="group flex min-h-[72px] items-center justify-between gap-3 rounded-xl border border-white/35 bg-slate-950/25 px-4 py-3 text-white backdrop-blur-sm transition-colors hover:bg-slate-950/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-teal-900">
-                  <span><span className="block text-sm font-bold">Why use this directory?</span><span className="mt-0.5 block text-xs leading-snug text-white/80">See how location, published details, and privacy work.</span></span>
-                  <ArrowRight className="h-5 w-5 shrink-0 text-amber-200 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                </Link>
-              </nav>
 
               {/* Quick links */}
               <div className="flex flex-wrap gap-2">
