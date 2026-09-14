@@ -106,7 +106,7 @@ export default function HubHeroTableOfContents({ items, hubKey }: { items: HubHe
   };
   if (!publicItems.length) return null;
   return <div className="mt-6">
-    <nav aria-label="Choose a starting path in this hub" className="border-y border-white/25 py-4">
+    <nav data-testid="hub-hero-start-paths" aria-label="Choose a starting path in this hub" className="border-y border-white/25 py-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2"><p className="text-xs font-bold uppercase tracking-[0.15em] text-white/75">Start here</p><p className="text-xs text-white/65">Choose the path closest to your next step</p></div>
       <div className="mt-3 grid divide-y divide-white/15 border-t border-white/15 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
         {displayedPrimaryItems.map((item, index) => <a key={item.href} href={item.href} className="group flex min-h-[64px] items-center gap-3 px-3 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white"><span className="text-xs font-bold text-white/55">{String(index + 1).padStart(2, "0")}</span><span className="flex-1 leading-snug">{item.label}</span><span className="text-xs font-semibold text-amber-200 group-hover:text-amber-100">Start →</span></a>)}

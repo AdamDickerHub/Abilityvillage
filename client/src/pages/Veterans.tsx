@@ -9,15 +9,15 @@ import {
   Shield, Star, Heart, Users, ChevronRight, ArrowRight, Phone,
 } from "lucide-react";
 import {
-  Brain, DollarSign, Car, Briefcase, Scale, Globe, Building2, AlertTriangle, ExternalLink
+  Brain, DollarSign, Car, Briefcase, Scale, Globe, Building2, AlertTriangle, ExternalLink, FileText
 } from "lucide-react";
 import RelatedResources from "@/components/RelatedResources";
 import SEO from "@/components/SEO";
 import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
-import { GuidedStartCta } from "@/components/StartWithSituation";
 import HubProductCollection from "@/components/HubProductCollection";
 import { ConditionToHubCards } from "@/components/ConditionToHubCards";
 import { VETERANS_TOP_50, veteransIssueAnchor } from "@shared/veteransTop50";
+import { VETERANS_TRANSITION_GUIDES } from "@/pages/veterans/VeteransTransitionGuide";
 
 
 const HUB_COLOR = "oklch(0.45 0.12 260)";
@@ -28,13 +28,13 @@ const HUB_SECTIONS = [
   { icon: Brain, title: "Mental Health", href: "/veterans/mental-health", desc: "PTSD, TBI, depression, MST, suicide prevention, and pathways to VA mental health care.", badge: "Crisis: 988 Press 1" },
   { icon: DollarSign, title: "Benefits & Back Pay for a Child", href: "/veterans/benefits-back-pay", desc: "A careful family planning guide for retroactive benefits, child needs, SSI dedicated-account rules, records, and future support.", badge: "Plan Before Spending" },
   { icon: Heart, title: "Medical vs. Educational Disability", href: "/guides/medical-vs-educational-disability", desc: "For veteran families: understand how a child’s diagnosis, IEP, and 504 Plan can fit together.", badge: "Parent Guide" },
-  { icon: DollarSign, title: "Benefits & Compensation", href: "/veterans/benefits", desc: "VA disability ratings, pension, GI Bill, healthcare enrollment, home loans, and how to appeal.", badge: "Up to $3,737/mo" },
-  { icon: Building2, title: "Housing & Homelessness", href: "/veterans/housing", desc: "HUD-VASH vouchers, adapted housing grants, transitional housing, and emergency resources.", badge: "SAH Grant: $109K" },
+  { icon: DollarSign, title: "Benefits & Compensation", href: "/veterans/benefits", desc: "General VA disability, pension, education, healthcare, home-loan, and decision-review information; verify current rules with VA.", badge: "Official VA Links" },
+  { icon: Building2, title: "Housing & Homelessness", href: "/veterans/housing", desc: "HUD-VASH, adapted-housing questions, transitional housing, and emergency-resource pathways.", badge: "Housing Pathways" },
   { icon: Car, title: "Transportation", href: "/veterans/transportation", desc: "Free DAV rides, VA travel pay, adaptive vehicle grants, and solutions for older veterans.", badge: "Free Rides Available" },
   { icon: Briefcase, title: "Employment", href: "/veterans/employment", desc: "VR&E vocational rehab, job placement programs, federal hiring advantages, and business resources.", badge: "Chapter 31 VR&E" },
   { icon: Scale, title: "Legal Rights", href: "/veterans/legal", desc: "VSOs, discharge upgrades, benefits appeals, SCRA protections, and free legal aid.", badge: "Free VSO Help" },
   { icon: Heart, title: "Women Veterans", href: "/veterans/women", desc: "Women's health, MST resources, housing, employment, and organizations for women veterans.", badge: "Call: 1-855-829-6636" },
-  { icon: Users, title: "Caregiver Support", href: "/veterans/caregivers", desc: "PCAFC stipend, CHAMPVA health coverage, respite care, and support for those caring for veterans.", badge: "Stipend: $2,700+/mo" },
+  { icon: Users, title: "Caregiver Support", href: "/veterans/caregivers", desc: "Caregiver-program, respite, family, and health-coverage questions for those supporting Veterans.", badge: "Family Support" },
   { icon: Globe, title: "International Resources", href: "/veterans/international", desc: "UK, Canada, Australia, New Zealand, and Israel veteran support systems and crisis lines.", badge: "Global Coverage" },
 ];
 
@@ -43,19 +43,17 @@ const blue = "oklch(0.45 0.12 260)";
 const orange = "oklch(0.72 0.15 55)";
 
 const vaPrograms = [
-  { step: "1", title: "File Your Disability Claim", desc: "File online at va.gov/disability, by mail, in person at a VA regional office, or with the help of a VSO (Veterans Service Organization). Gather service records, medical evidence, and buddy statements." },
-  { step: "2", title: "Attend Your C&P Exam", desc: "A Compensation & Pension exam assesses your disability. Prepare by reviewing your medical records, describing your worst days, and bringing a buddy or advocate. Do not minimize your symptoms." },
-  { step: "3", title: "Understand Your Rating", desc: "Ratings range from 0–100% in 10% increments. Combined ratings use the 'whole person' method — not simple addition. A 70%+ rating with unemployability can qualify you for TDIU." },
-  { step: "4", title: "Appeal if Denied", desc: "You have 3 appeal options: Supplemental Claim (new evidence), Higher-Level Review (senior reviewer), or Board of Veterans' Appeals. Use a VSO or disability attorney — it's free under the fee cap." },
+  { step: "1", title: "List what needs support", desc: "Write down conditions, injuries, exposures, and daily-life barriers in your own words. Note where service and current records may be located." },
+  { step: "2", title: "Review VA’s current instructions", desc: "Use the official VA filing and evidence pages to understand the current process, forms, deadlines, and available next steps." },
+  { step: "3", title: "Talk with accredited help", desc: "Use VA’s directory to find an accredited representative or a Veterans Service Organization before relying on paid claims assistance." },
+  { step: "4", title: "Keep your documents and notices", desc: "Save submitted evidence, appointment information, decision letters, and follow-up questions in one secure place. Ask VA or an accredited representative about any deadline." },
 ];
 
 const disabilityRatings = [
-  { label: "10–20% Rating", desc: "Eligible for disability compensation payments. At 10%, approximately $175/month (2024 rate). No healthcare or education benefits at this tier alone." },
-  { label: "30–40% Rating", desc: "Compensation increases significantly. Eligible to add dependents (spouse, children, parents) to your compensation rate. Access to VA healthcare priority group 1." },
-  { label: "50–60% Rating", desc: "Substantial monthly compensation. Eligible for VA dental care. Spouse may qualify for Civilian Health and Medical Program (CHAMPVA) if veteran is 100% P&T." },
-  { label: "70–90% Rating", desc: "High-tier compensation. May qualify for Total Disability Individual Unemployability (TDIU) if unable to maintain substantially gainful employment." },
-  { label: "100% Rating (Schedular)", desc: "Maximum compensation — approximately $3,737/month for a single veteran (2024). Full VA healthcare, dental, and CHAMPVA for dependents." },
-  { label: "100% P&T (Permanent & Total)", desc: "Permanent and Total designation means the disability is unlikely to improve. Dependents qualify for DEA education benefits and Survivors Benefit Plan (SBP)." },
+  { label: "Read the decision closely", desc: "A VA decision can address each condition, service connection, an evaluation, effective date, and evidence considered. Keep a copy and note the date on the letter." },
+  { label: "Separate programs have separate rules", desc: "Health care, compensation, education, caregiver, family, housing, and state programs may use different requirements. Do not assume one VA decision settles another program." },
+  { label: "Ask before a deadline passes", desc: "If a letter is unclear or you disagree with a decision, consult VA’s current review options and an accredited representative promptly. Ability Village cannot advise on an individual appeal." },
+  { label: "Review when circumstances change", desc: "A new condition, dependent, move, change in work, or change in care needs may create questions for a program administrator or local Veterans service office." },
 ];
 
 const veteranOrgs: OrgItem[] = [
@@ -71,17 +69,17 @@ export default function VeteransPage() {
   return (
     <>
       <SEO
-        title="Veterans Disability Hub"
-        description="Comprehensive resources for veterans with disabilities — VA benefits, mental health, housing, transportation, employment, legal aid, and caregiver support."
+        title="Veterans Benefits and Transition Hub"
+        description="Practical Veterans transition and benefits resources, including official VA links, DD-214 guidance, health-care enrollment, claims navigation, state and local support, crisis resources, and caregiver help."
         url="/veterans"
         keywords="veterans disability benefits, VA disability, veteran mental health, veteran housing, PTSD resources"
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "FAQPage",
           "mainEntity": [
-            { "@type": "Question", "name": "How do I apply for VA disability benefits?", "acceptedAnswer": { "@type": "Answer", "text": "File a claim online at VA.gov, by mail, or at a VA regional office. You'll need service records, medical evidence, and a nexus statement connecting your disability to service. A VSO (Veterans Service Organization) can help you file for free and maximize your rating." } },
+            { "@type": "Question", "name": "How do I begin a VA disability claim?", "acceptedAnswer": { "@type": "Answer", "text": "Review VA’s current filing and evidence guidance, organize records and evidence locations, and consider speaking with a VA-accredited representative or VSO. Ability Village does not determine eligibility or predict an outcome." } },
             { "@type": "Question", "name": "What is a VA disability rating and how is it calculated?", "acceptedAnswer": { "@type": "Answer", "text": "A VA disability rating is a percentage (0–100%) reflecting how much your service-connected condition affects your ability to work and function. Multiple ratings are combined using VA's 'whole person' formula, not simple addition. Higher ratings mean higher monthly tax-free compensation." } },
-            { "@type": "Question", "name": "Can veterans get free mental health care through the VA?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. All veterans who served on active duty are eligible for free VA mental health services, including PTSD treatment, substance use counseling, and crisis support, regardless of discharge status or income. Call the Veterans Crisis Line at 988, then press 1." } },
+            { "@type": "Question", "name": "How do I find VA mental health support?", "acceptedAnswer": { "@type": "Answer", "text": "VA provides mental health services and has eligibility pathways that can vary. Review current VA guidance or contact VA to discuss what applies. For urgent emotional crisis in the U.S., call or text 988 and press 1 for the Veterans Crisis Line." } },
             { "@type": "Question", "name": "What housing benefits are available for disabled veterans?", "acceptedAnswer": { "@type": "Answer", "text": "Disabled veterans may qualify for HUD-VASH vouchers (Section 8 for homeless veterans), SAH/SHA grants for home modifications up to $109,000, and VA home loan benefits with no down payment. Contact your local VA regional office to apply." } },
           ]
         }}
@@ -96,23 +94,56 @@ export default function VeteransPage() {
     >
         <div className="py-16">
           <div className="container space-y-20">
-            <HubLocalDiscovery hubName="veteran disability support" directoryCategory="Veterans Support" directoryQuery="veteran disability VA claims PTSD support" description="Find published Veterans-support organizations and disability-service listings near you, then use the VA, benefits, crisis, and caregiver guides in this hub." />
-            <GuidedStartCta audience="veterans" message="Choose a practical next step for benefits, family caregiving, work and housing, advocacy, or urgent support without losing access to the Veterans-specific guides below." />
+                <section data-testid="veterans-transition-navigator" className="border-y border-slate-200 py-10 md:py-12">
+                  <div className="max-w-3xl">
+                    <p className="mb-2 text-sm font-semibold uppercase tracking-widest" style={{ color: HUB_COLOR }}>Your practical starting point</p>
+                    <h2 className="text-3xl font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>Start with the stage you are in</h2>
+                    <p className="mt-3 text-lg leading-relaxed text-slate-700">Whether you are still serving, newly separated, organizing a DD-214, exploring a first claim, or setting up care, these guides turn the supplied Veterans materials into clear next steps and official source links.</p>
+                  </div>
+                  <div className="mt-7 grid gap-x-8 border-t border-slate-200 md:grid-cols-2">
+                    {VETERANS_TRANSITION_GUIDES.map((guide, index) => (
+                      <Link key={guide.slug} href={`/veterans/${guide.slug}`} className="group flex items-start gap-4 border-b border-slate-200 py-5 text-left">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white" style={{ backgroundColor: HUB_COLOR }}>{index + 1}</span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-sm font-semibold uppercase tracking-wide text-slate-500">{guide.eyebrow}</span>
+                          <span className="mt-1 block text-lg font-bold text-slate-900 group-hover:text-[oklch(0.45_0.12_260)]">{guide.title}</span>
+                          <span className="mt-1 block text-sm leading-relaxed text-slate-600">{guide.description}</span>
+                        </span>
+                        <ChevronRight className="mt-5 h-5 w-5 shrink-0 text-slate-400 group-hover:text-[oklch(0.45_0.12_260)]" />
+                      </Link>
+                    ))}
+                  </div>
+                  <div className="mt-6 flex flex-col gap-3 rounded-2xl bg-slate-50 p-5 sm:flex-row sm:items-center sm:justify-between">
+                    <div><h3 className="font-bold text-slate-900">Need state or local help too?</h3><p className="mt-1 text-sm leading-relaxed text-slate-600">Choose a state for its official Veterans agency and documented local service-office locator.</p></div>
+                    <Link href="/veterans/state-benefits" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold text-white" style={{ backgroundColor: HUB_COLOR }}>Open 50-state navigator <ArrowRight className="h-4 w-4" /></Link>
+                  </div>
+                </section>
 
-	            <HubProductCollection title="Books and practical resources" description="Explore general resources for transition planning, daily routines, and home or travel access alongside the benefits and crisis pathways on this hub." queries={[{ label: "Transition and support books", query: "veteran transition disability support books", note: "General reading for service members, veterans, and families navigating transition." }, { label: "Adaptive daily living aids", query: "adaptive daily living aids veterans disability", note: "General-purpose tools to explore for home routines and access." }, { label: "Ergonomic comfort items", query: "ergonomic comfort mobility accessories", note: "Practical comfort items; not a replacement for clinical care or VA guidance." }]} />
-
-	            <ConditionToHubCards accentColor={HUB_COLOR} title="Condition guides for common Veteran support needs" description="Use these starting points to organize questions and explore support options. For urgent safety or emotional crisis, use the Veterans crisis guide or call 988 then press 1 in the U.S." conditions={[{ label: "PTSD", href: "/conditions/ptsd", note: "Mental-health information, coping support, and professional discovery." }, { label: "Traumatic Brain Injury", href: "/conditions/traumatic-brain-injury", note: "Rehabilitation, communication, and daily-living support pathways." }, { label: "Amputations", href: "/conditions/amputations", note: "Mobility, prosthetic, home-access, and independence resources." }, { label: "Chronic Pain", href: "/conditions/chronic-pain", note: "Pain-management conversations, access needs, and follow-up planning." }]} />
+                <section data-testid="veterans-priority-actions" className="grid gap-x-8 border-y border-slate-200 md:grid-cols-2">
+                  {[
+                    { title: "Find my state and local Veterans office", description: "Open official state-benefits and local-service links for any U.S. state.", href: "/veterans/state-benefits", label: "State and local help" },
+                    { title: "Organize a first VA disability claim", description: "Build a private record and question list, then review current VA instructions and accredited help.", href: "/veterans/first-va-claim", label: "Claims starting point" },
+                    { title: "Understand VA health care", description: "Review enrollment, eligibility questions, care-team planning, and community-care verification.", href: "/veterans/va-healthcare", label: "Health-care guide" },
+                    { title: "Need urgent support now?", description: "Open the Veterans crisis guide for immediate safety, emotional crisis, housing, legal, and caregiver situations.", href: "/veterans/crisis-situations#top-50-issues", label: "Urgent support" },
+                  ].map((action, index) => (
+                    <Link key={action.href} href={action.href} className="group flex gap-4 border-b border-slate-200 py-5 text-left md:[&:nth-last-child(-n+2)]:border-b-0">
+                      <span className="mt-0.5 text-sm font-bold" style={{ color: HUB_COLOR }}>0{index + 1}</span>
+                      <span className="min-w-0 flex-1"><span className="block text-xs font-semibold uppercase tracking-wide text-slate-500">{action.label}</span><span className="mt-1 block text-lg font-bold text-slate-900 group-hover:text-[oklch(0.45_0.12_260)]">{action.title}</span><span className="mt-1 block text-sm leading-relaxed text-slate-600">{action.description}</span></span>
+                      <ArrowRight className="mt-6 h-5 w-5 shrink-0 text-slate-400 group-hover:text-[oklch(0.45_0.12_260)]" />
+                    </Link>
+                  ))}
+                </section>
 
 	            {/* HUB NAVIGATION */}
             <section>
               <div className="flex items-center gap-3 mb-3">
                 <div className="h-1 w-10 rounded-full" style={{ backgroundColor: HUB_COLOR }} />
-                <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: HUB_COLOR }}>Veterans Hub — Deep Dive Guides</span>
+                <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: HUB_COLOR }}>Keep exploring</span>
               </div>
               <h2 className="text-3xl font-bold mb-3" style={{ fontFamily: "'Playfair Display', serif", color: navy }}>
-                Explore Every Veterans Topic
+                Find the support area that fits your next question
               </h2>
-              <p className="text-gray-600 mb-6 max-w-2xl">Each section below is a comprehensive guide with real information, real resources, and real crisis lines. This hub is designed to be everything a veteran needs in one place.</p>
+              <p className="text-gray-600 mb-6 max-w-2xl">Use these additional pathways for crisis support, housing, transportation, work, caregiving, mental health, and international resources. Always verify program rules with the agency that administers them.</p>
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {HUB_SECTIONS.map(section => {
                   const Icon = section.icon;
@@ -160,31 +191,36 @@ export default function VeteransPage() {
               </div>
             </section>
 
-          {/* VA PROGRAMS GUIDE — PrintShareBar */}
-          <section>
-            <div className="flex items-center gap-3 mb-3">
-              <div className="h-1 w-10 rounded-full" style={{ backgroundColor: orange }} />
-              <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: orange }}>VA Benefits Guide</span>
-            </div>
-            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-3">
-              <h2 className="text-3xl font-bold" style={{ fontFamily: "'Playfair Display', serif", color: navy }}>
-                How to File a VA Disability Claim
-              </h2>
-              <PrintShareBar title="How to File a VA Disability Claim" accentColor={blue} />
-            </div>
-            <p className="text-gray-600 text-lg leading-relaxed mb-8 max-w-2xl">
-              The VA disability claims process can be complex. This 4-step guide will help you navigate it effectively and maximize your rating.
-            </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-              {vaPrograms.map(({ step, title, desc }) => (
-                <div key={step} className="flex flex-col p-6 rounded-xl border border-gray-100 bg-white hover:shadow-md transition-all duration-200">
-                  <div className="w-9 h-9 rounded-full flex items-center justify-center text-white font-bold text-sm mb-4" style={{ backgroundColor: blue }}>{step}</div>
-                  <h3 className="font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>{title}</h3>
-                  <p className="text-sm text-gray-600 leading-relaxed">{desc}</p>
-                </div>
-              ))}
-            </div>
-          </section>
+	          {/* VA PROGRAMS GUIDE — PrintShareBar */}
+	          <section>
+	            <div className="flex items-center gap-3 mb-3">
+	              <div className="h-1 w-10 rounded-full" style={{ backgroundColor: orange }} />
+	              <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: orange }}>First-claim orientation</span>
+	            </div>
+	            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-3">
+	              <h2 className="text-3xl font-bold" style={{ fontFamily: "'Playfair Display', serif", color: navy }}>
+	                Organize a first VA disability claim
+	              </h2>
+	              <PrintShareBar title="First VA Disability Claim Orientation" accentColor={blue} />
+	            </div>
+	            <p className="text-gray-600 text-lg leading-relaxed mb-8 max-w-2xl">
+	              This short orientation can help you organize questions, records, and official sources. It cannot predict eligibility, ratings, or claim outcomes.
+	            </p>
+	            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+	              {vaPrograms.map(({ step, title, desc }) => (
+	                <div key={step} className="flex flex-col p-6 rounded-xl border border-gray-100 bg-white hover:shadow-md transition-all duration-200">
+	                  <div className="w-9 h-9 rounded-full flex items-center justify-center text-white font-bold text-sm mb-4" style={{ backgroundColor: blue }}>{step}</div>
+	                  <h3 className="font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>{title}</h3>
+	                  <p className="text-sm text-gray-600 leading-relaxed">{desc}</p>
+	                </div>
+	              ))}
+	            </div>
+	            <div className="mt-6 flex flex-wrap gap-3">
+	              <Link href="/veterans/first-va-claim" className="inline-flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-bold text-white" style={{ backgroundColor: blue }}>Open first-claim guide <ArrowRight className="h-4 w-4" /></Link>
+	              <a href="https://www.va.gov/disability/how-to-file-claim/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-4 py-3 text-sm font-bold text-blue-900">VA filing instructions <ExternalLink className="h-4 w-4" /></a>
+	              <a href="https://www.va.gov/get-help-from-accredited-representative/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-4 py-3 text-sm font-bold text-blue-900">Find accredited help <ExternalLink className="h-4 w-4" /></a>
+	            </div>
+	          </section>
 
           {/* DISABILITY RATINGS — ACCORDION */}
           <section className="rounded-2xl p-8 md:p-10" style={{ backgroundColor: "oklch(0.97 0.02 260)" }}>
@@ -193,15 +229,15 @@ export default function VeteransPage() {
               <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: blue }}>Rating Tiers</span>
             </div>
             <h2 className="text-3xl font-bold mb-3" style={{ fontFamily: "'Playfair Display', serif", color: navy }}>
-              Understanding VA Disability Ratings
+              Understanding a VA Decision
             </h2>
             <p className="text-gray-600 text-lg leading-relaxed mb-6 max-w-2xl">
-              Your disability rating determines your monthly compensation and access to benefits. Tap each tier to see what it unlocks.
+              VA decisions can be important, but different programs have different rules. Use this overview to organize questions and verify the current guidance for the program you are considering.
             </p>
             <AccordionList items={disabilityRatings} accentColor={blue} showCheck={false} />
             <div className="mt-6">
               <a href="https://www.va.gov/disability/compensation-rates/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-white font-semibold text-sm" style={{ backgroundColor: blue }}>
-                View 2024 VA Compensation Rates <ArrowRight className="h-4 w-4" />
+                View current VA compensation rates <ExternalLink className="h-4 w-4" />
               </a>
             </div>
           </section>
@@ -218,7 +254,7 @@ export default function VeteransPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {[
                 { title: "Veterans Crisis Line", desc: "Call 988, press 1. Text 838255. Chat at veteranscrisisline.net. Available 24/7 — confidential support for veterans, service members, and their families.", urgent: true },
-                { title: "VA Mental Health Services", desc: "VA provides PTSD treatment, substance use disorder programs, MST counseling, and Vet Centers in every state. No copay for mental health care related to service.", urgent: false },
+                { title: "VA Mental Health Services", desc: "Review VA mental-health and Vet Center information, then contact VA to understand current eligibility, care options, and any cost questions that apply to you.", urgent: false },
                 { title: "Make the Connection", desc: "VA's peer-to-peer resource connecting veterans with others who've experienced similar challenges — mental health, relationships, and transition.", urgent: false },
                 { title: "Give an Hour", desc: "Free mental health care from volunteer licensed providers for military families — no insurance required, no copay.", urgent: false },
               ].map(({ title, desc, urgent }) => (
@@ -281,30 +317,38 @@ export default function VeteransPage() {
             <OrgFilterBar orgs={veteranOrgs} accentColor={blue} />
           </section>
 
-          {/* DIRECTORY */}
-          <section>
-            <div className="flex items-center gap-3 mb-3">
-              <div className="h-1 w-10 rounded-full" style={{ backgroundColor: blue }} />
-              <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: blue }}>Find Local Help</span>
-            </div>
-            <h2 className="text-3xl font-bold mb-3" style={{ fontFamily: "'Playfair Display', serif", color: navy }}>
-              Find Veteran Services Near You
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {[
-                { label: "VA-Accredited Claims Agents", href: "/directory?q=va+claims+agent" },
-                { label: "PTSD Therapists", href: "/directory?q=ptsd+therapist+veteran" },
-                { label: "Veteran Service Organizations", href: "/directory?q=veteran+service+organization" },
-                { label: "Adaptive Sports Programs", href: "/directory?q=adaptive+sports+veteran" },
-              ].map(({ label, href }) => (
-                <Link key={label} href={href} className="group flex items-center gap-3 p-5 rounded-xl border-2 border-gray-100 hover:border-[oklch(0.45_0.12_260)] bg-white hover:bg-[oklch(0.97_0.02_260)] transition-all duration-200">
-                  <Shield className="h-4 w-4 flex-shrink-0" style={{ color: blue }} />
-                  <span className="font-semibold text-sm text-gray-800 group-hover:text-[oklch(0.45_0.12_260)] transition-colors">{label}</span>
-                  <ChevronRight className="h-4 w-4 ml-auto text-gray-400" />
-                </Link>
-              ))}
-            </div>
-          </section>
+	          {/* DIRECTORY */}
+	          <section>
+	            <div className="flex items-center gap-3 mb-3">
+	              <div className="h-1 w-10 rounded-full" style={{ backgroundColor: blue }} />
+	              <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: blue }}>Find Local Help</span>
+	            </div>
+	            <h2 className="text-3xl font-bold mb-3" style={{ fontFamily: "'Playfair Display', serif", color: navy }}>
+	              Find official and community support near you
+	            </h2>
+	            <p className="text-gray-600 text-lg leading-relaxed mb-6 max-w-3xl">Begin with the 50-state navigator for official state and documented local Veterans-service links. Then explore Ability Village’s published local directory for additional community-support listings. These are different tools: program rules and eligibility must be confirmed with the administering agency.</p>
+	            <div className="mb-6 grid gap-3 sm:grid-cols-2">
+	              <Link href="/veterans/state-benefits" className="flex items-center justify-between rounded-xl p-5 text-white" style={{ backgroundColor: HUB_COLOR }}><span><span className="block text-sm font-semibold uppercase tracking-wide text-blue-100">Official starting point</span><span className="mt-1 block text-lg font-bold">Choose a state and local office</span></span><ArrowRight className="h-5 w-5" /></Link>
+	              <a href="https://www.va.gov/get-help-from-accredited-representative/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between rounded-xl border border-blue-200 bg-white p-5 text-blue-900"><span><span className="block text-sm font-semibold uppercase tracking-wide text-blue-700">Claims and benefits help</span><span className="mt-1 block text-lg font-bold">Find VA-accredited help</span></span><ExternalLink className="h-5 w-5" /></a>
+	            </div>
+	            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+	              {[
+	                { label: "VA-Accredited Claims Agents", href: "/directory?q=va+claims+agent" },
+	                { label: "PTSD Therapists", href: "/directory?q=ptsd+therapist+veteran" },
+	                { label: "Veteran Service Organizations", href: "/directory?q=veteran+service+organization" },
+	                { label: "Adaptive Sports Programs", href: "/directory?q=adaptive+sports+veteran" },
+	              ].map(({ label, href }) => (
+	                <Link key={label} href={href} className="group flex items-center gap-3 p-5 rounded-xl border-2 border-gray-100 hover:border-[oklch(0.45_0.12_260)] bg-white hover:bg-[oklch(0.97_0.02_260)] transition-all duration-200">
+	                  <Shield className="h-4 w-4 flex-shrink-0" style={{ color: blue }} />
+	                  <span className="font-semibold text-sm text-gray-800 group-hover:text-[oklch(0.45_0.12_260)] transition-colors">{label}</span>
+	                  <ChevronRight className="h-4 w-4 ml-auto text-gray-400" />
+	                </Link>
+	              ))}
+	            </div>
+	            <div className="mt-6">
+	              <HubLocalDiscovery hubName="veteran disability support" directoryCategory="Veterans Support" directoryQuery="veteran disability VA claims PTSD support" description="Search published Veterans-support listings near you. This directory is for discovery; use the official state navigator for state-administered benefits and local Veterans-service offices." />
+	            </div>
+	          </section>
 
           {/* CTA */}
           {/* Resource Pack CTA */}
@@ -321,10 +365,10 @@ export default function VeteransPage() {
           <PeopleAlsoAsk
             accentColor="oklch(0.45 0.12 260)"
             items={[
-              { question: "How do I apply for VA disability benefits?", answer: "File a claim online at VA.gov, by mail, or at a VA regional office. You'll need service records, medical evidence, and a nexus statement connecting your disability to service. A VSO (Veterans Service Organization) can help you file for free and maximize your rating." },
-              { question: "What is a VA disability rating and how is it calculated?", answer: "A VA disability rating is a percentage (0–100%) reflecting how much your service-connected condition affects your ability to work and function. Multiple ratings are combined using VA's 'whole person' formula, not simple addition. Higher ratings mean higher monthly tax-free compensation." },
-              { question: "Can veterans get free mental health care through the VA?", answer: "Yes. All veterans who served on active duty are eligible for free VA mental health services, including PTSD treatment, substance use counseling, and crisis support, regardless of discharge status or income. Call the Veterans Crisis Line at 988, then press 1." },
-              { question: "What housing benefits are available for disabled veterans?", answer: "Disabled veterans may qualify for HUD-VASH vouchers (Section 8 for homeless veterans), SAH/SHA grants for home modifications up to $109,000, and VA home loan benefits with no down payment. Contact your local VA regional office to apply." },
+              { question: "How do I begin a VA disability claim?", answer: "Review VA’s current filing and evidence guidance, organize records and questions, and consider VA-accredited help. Ability Village does not determine eligibility or predict an outcome." },
+              { question: "What should I look for in a VA decision?", answer: "A decision may address claimed conditions, service connection, evaluations, effective dates, and evidence considered. Keep the letter and verify current review options with VA or an accredited representative if you have questions." },
+              { question: "How do I find VA mental health support?", answer: "VA has mental-health services and eligibility pathways that can vary. Review current VA guidance or contact VA to discuss what applies. In urgent emotional crisis in the U.S., call or text 988 and press 1." },
+              { question: "What housing benefits might be available to Veterans with disabilities?", answer: "VA, HUD, and state or local programs may have different housing, accessibility, homelessness-prevention, or case-management pathways. Use the Veterans Housing guide and confirm current rules with the administering agency." },
               { question: "What is the Veterans Crisis Line?", answer: "The Veterans Crisis Line is a free, confidential 24/7 crisis support service for veterans, service members, and their families. Call 988 and press 1, text 838255, or chat online at VeteransCrisisLine.net. Trained VA responders are available around the clock." },
             ]}
           />

@@ -54,6 +54,16 @@ test("accessibility remediation keeps a clear dialog exit, readable text tokens,
     expect(mobileTriggerBox!.x).toBeGreaterThan(0);
     expect(mobileTriggerBox!.y + mobileTriggerBox!.height).toBeLessThanOrEqual(844);
 
+    await page.goto("/veterans", { waitUntil: "domcontentloaded" });
+    const hubStartPaths = page.getByTestId("hub-hero-start-paths");
+    await hubStartPaths.waitFor();
+    await page.waitForTimeout(150);
+    const hubTrigger = page.getByTestId("floating-ask-anything");
+    expect(await hubTrigger.isDisabled()).toBe(true);
+    await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
+    await page.waitForTimeout(100);
+    expect(await hubTrigger.isDisabled()).toBe(false);
+
     await page.goto("/crisis-support", { waitUntil: "domcontentloaded" });
     expect(await page.getByRole("heading", { name: "If there is immediate danger, call emergency services now." }).count()).toBe(1);
     expect(await page.locator("main > section[role='alert']").count()).toBe(1);

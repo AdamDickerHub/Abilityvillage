@@ -114,6 +114,8 @@ import VeteransInternational from "./pages/veterans/VeteransInternational";
 import VeteransResourcePack from "./pages/veterans/VeteransResourcePack";
 import VeteransCrisisSituations from "./pages/veterans/VeteransCrisisSituations";
 import VeteransBenefitsBackPay from "./pages/veterans/VeteransBenefitsBackPay";
+import VeteransTransitionGuide from "./pages/veterans/VeteransTransitionGuide";
+import VeteransStateBenefitsNavigator from "./pages/veterans/VeteransStateBenefitsNavigator";
 // Foster Care Hub sub-pages
 import FosterParents from "./pages/foster-care/FosterParents";
 import FosterChildrenDisabilities from "./pages/foster-care/FosterChildrenDisabilities";
@@ -447,6 +449,13 @@ function Router() {
       <Route path="/veterans/resource-pack" component={VeteransResourcePack} />
       <Route path="/veterans/crisis-situations" component={VeteransCrisisSituations} />
       <Route path="/veterans/benefits-back-pay" component={VeteransBenefitsBackPay} />
+      <Route path="/veterans/before-discharge" component={() => <VeteransTransitionGuide slug="before-discharge" />} />
+      <Route path="/veterans/after-discharge" component={() => <VeteransTransitionGuide slug="after-discharge" />} />
+      <Route path="/veterans/dd214" component={() => <VeteransTransitionGuide slug="dd214" />} />
+      <Route path="/veterans/first-va-claim" component={() => <VeteransTransitionGuide slug="first-va-claim" />} />
+      <Route path="/veterans/va-healthcare" component={() => <VeteransTransitionGuide slug="va-healthcare" />} />
+      <Route path="/veterans/benefits-review" component={() => <VeteransTransitionGuide slug="benefits-review" />} />
+      <Route path="/veterans/state-benefits" component={VeteransStateBenefitsNavigator} />
       <Route path="/:hub/crisis-support" component={HubCrisisSupport} />
       <Route path="/:hub/crisis-situations" component={HubCrisisSupport} />
       {/* Foster Care Hub sub-pages */}
