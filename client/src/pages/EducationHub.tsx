@@ -60,26 +60,26 @@ export default function EducationHub() {
       />
       <Header />
       <main className="flex-1 pt-[88px]">
-        <section className="py-16 lg:py-20" style={{ background: `linear-gradient(135deg, oklch(0.22 0.08 260) 0%, oklch(0.28 0.10 200) 100%)` }}>
+        <section className="border-b border-slate-200 bg-slate-50 py-10 lg:py-12">
           <div className="container">
-            <div className="max-w-3xl">
+            <div className="max-w-6xl border-l-4 pl-5 md:pl-7" style={{ borderLeftColor: HUB_COLOR }}>
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-12 rounded-2xl flex items-center justify-center" style={{ backgroundColor: HUB_COLOR }}>
+                <div className="flex h-11 w-11 items-center justify-center rounded-md" style={{ backgroundColor: HUB_COLOR }}>
                   <GraduationCap className="h-6 w-6 text-white" />
                 </div>
-                <span className="text-sm font-semibold uppercase tracking-widest text-blue-300">Education Hub</span>
+                <span className="text-sm font-bold uppercase tracking-widest text-indigo-800">Education Hub</span>
               </div>
-              <h1 className="text-4xl md:text-5xl font-bold text-white mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
+              <h1 className="mb-4 max-w-3xl text-4xl font-bold leading-tight text-slate-950 md:text-5xl" style={{ fontFamily: "'Playfair Display', serif" }}>
                 Every Child Deserves the Right Education
               </h1>
-              <p className="text-lg text-blue-100 mb-8 leading-relaxed">
+              <p className="mb-6 max-w-3xl text-lg leading-relaxed text-slate-700">
                 From early intervention at birth to college accommodations and vocational training — this hub covers every stage of the educational journey for people with disabilities and their families.
               </p>
               <HubHeroTableOfContents items="auto" hubKey="/education" />
-              <div className="mt-6 grid border-t border-white/25 sm:grid-cols-3">
-                <Link href="#school-support-start" className="group flex items-center justify-between gap-3 border-b border-r border-white/20 px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-white/10"><span><AlertTriangle className="mr-2 inline h-4 w-4 text-blue-200" />My child is struggling at school</span><ArrowRight className="h-4 w-4 text-blue-200" /></Link>
-                <Link href="/iep-prep" className="group flex items-center justify-between gap-3 border-b border-r border-white/20 px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-white/10"><span><CheckSquare className="mr-2 inline h-4 w-4 text-blue-200" />Prepare for a school meeting</span><ArrowRight className="h-4 w-4 text-blue-200" /></Link>
-                <Link href="/education/crisis-support#crisis-guide" className="group flex items-center justify-between gap-3 border-b border-r border-white/20 px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-white/10"><span><ShieldCheck className="mr-2 inline h-4 w-4 text-blue-200" />School Crisis Plan</span><ArrowRight className="h-4 w-4 text-blue-200" /></Link>
+              <div className="mt-5 grid border border-slate-200 bg-white sm:grid-cols-3 sm:divide-x sm:divide-slate-200">
+                <Link href="#school-support-start" className="group flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3 text-sm font-bold text-slate-800 hover:bg-indigo-50 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-700 sm:border-b-0"><span><AlertTriangle className="mr-2 inline h-4 w-4 text-indigo-800" />My child is struggling at school</span><ArrowRight className="h-4 w-4 text-indigo-800" /></Link>
+                <Link href="/iep-prep" className="group flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3 text-sm font-bold text-slate-800 hover:bg-indigo-50 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-700 sm:border-b-0"><span><CheckSquare className="mr-2 inline h-4 w-4 text-indigo-800" />Prepare for a school meeting</span><ArrowRight className="h-4 w-4 text-indigo-800" /></Link>
+                <Link href="/education/crisis-support#crisis-guide" className="group flex items-center justify-between gap-3 px-4 py-3 text-sm font-bold text-red-900 hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-red-700"><span><ShieldCheck className="mr-2 inline h-4 w-4 text-red-800" />School Crisis Plan</span><ArrowRight className="h-4 w-4 text-red-800" /></Link>
               </div>
             </div>
           </div>

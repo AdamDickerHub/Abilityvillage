@@ -118,43 +118,43 @@ export default function FundingHub() {
       <Header />
       <main className="flex-1 pt-[88px]">
         {/* HERO */}
-        <section className="py-16 lg:py-20" style={{ background: `linear-gradient(135deg, oklch(0.22 0.08 145) 0%, oklch(0.28 0.10 200) 100%)` }}>
+        <section className="border-b border-slate-200 bg-slate-50 py-10 lg:py-12">
           <div className="container">
-            <div className="max-w-3xl">
+            <div className="max-w-6xl border-l-4 pl-5 md:pl-7" style={{ borderLeftColor: HUB_COLOR }}>
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-12 rounded-2xl flex items-center justify-center" style={{ backgroundColor: "oklch(0.48 0.18 145)" }}>
+                <div className="flex h-11 w-11 items-center justify-center rounded-md" style={{ backgroundColor: HUB_COLOR }}>
                   <DollarSign className="h-6 w-6 text-white" />
                 </div>
-                <span className="text-sm font-semibold uppercase tracking-widest text-green-300">Funding & Grants Hub</span>
+                <span className="text-sm font-bold uppercase tracking-widest text-teal-800">Funding & Grants Hub</span>
               </div>
-              <h1 className="text-4xl md:text-5xl font-bold text-white mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
+              <h1 className="mb-4 max-w-3xl text-4xl font-bold leading-tight text-slate-950 md:text-5xl" style={{ fontFamily: "'Playfair Display', serif" }}>
                 Explore Funding and Benefits Pathways
               </h1>
-              <p className="text-lg text-green-100 mb-8 leading-relaxed">
+              <p className="mb-6 max-w-3xl text-lg leading-relaxed text-slate-700">
                 Start with the funding question in front of you, then use the existing guides, preparation tools, and official agency pathways to plan your next step. This hub organizes federal, state or provincial, grant, savings, and international resources without determining eligibility.
               </p>
               <HubHeroTableOfContents items="auto" hubKey="/funding" />
-              <div className="flex flex-wrap gap-3">
-                <Link href="/tools/funding-pathway-finder" className="inline-flex items-center gap-2 bg-white text-gray-900 px-5 py-3 rounded-xl font-semibold text-sm hover:bg-green-50 transition-colors shadow">
+              <div className="mt-5 flex flex-wrap gap-2">
+                <Link href="/tools/funding-pathway-finder" className="inline-flex items-center gap-2 rounded-md bg-teal-800 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2">
                   <Search className="h-4 w-4" style={{ color: HUB_COLOR }} />
                   Funding Pathway Finder
                 </Link>
-                <Link href="/tools/funding-meeting-checklist" className="inline-flex items-center gap-2 bg-white/20 text-white px-5 py-3 rounded-xl font-semibold text-sm hover:bg-white/30 transition-colors border border-white/30">
+                <Link href="/tools/funding-meeting-checklist" className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2">
                   Printable meeting checklist
                 </Link>
-                <Link href="/funding/federal" className="inline-flex items-center gap-2 bg-white text-gray-900 px-5 py-3 rounded-xl font-semibold text-sm hover:bg-green-50 transition-colors shadow">
+                <Link href="/funding/federal" className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2">
                   <Shield className="h-4 w-4" style={{ color: HUB_COLOR }} />
                   Federal Benefits (USA)
                 </Link>
-                <Link href="/funding/states" className="inline-flex items-center gap-2 bg-white/20 text-white px-5 py-3 rounded-xl font-semibold text-sm hover:bg-white/30 transition-colors border border-white/30">
-                  <MapPin className="h-4 w-4" />
+                <Link href="/funding/states" className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2">
+                  <MapPin className="h-4 w-4 text-teal-800" />
                   Find My State
                 </Link>
-                <Link href="/funding/grants" className="inline-flex items-center gap-2 bg-white/20 text-white px-5 py-3 rounded-xl font-semibold text-sm hover:bg-white/30 transition-colors border border-white/30">
-                  <Gift className="h-4 w-4" />
+                <Link href="/funding/grants" className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2">
+                  <Gift className="h-4 w-4 text-teal-800" />
                   Grants Database
                 </Link>
-                <Link href="/funding/crisis-support#crisis-guide" className="inline-flex items-center gap-2 bg-orange-500 text-white px-5 py-3 rounded-xl font-semibold text-sm hover:bg-orange-600 transition-colors shadow">
+                <Link href="/funding/crisis-support#crisis-guide" className="inline-flex items-center gap-2 rounded-md border border-red-700 bg-red-50 px-4 py-2.5 text-sm font-bold text-red-900 hover:bg-red-100 focus:outline-none focus:ring-2 focus:ring-red-700 focus:ring-offset-2">
                   <AlertCircle className="h-4 w-4" /> Financial Crisis Plan
                 </Link>
               </div>

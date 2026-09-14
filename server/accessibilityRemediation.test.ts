@@ -73,7 +73,50 @@ test("accessibility remediation keeps a clear dialog exit, readable text tokens,
 
     await page.goto("/crisis", { waitUntil: "domcontentloaded" });
     await page.waitForURL("**/crisis-support");
+
+    const registry = read("shared/communityHubs.ts");
+    const hubRoutes = [...registry.matchAll(/href: "([^"]+)"/g)].map((match) => match[1]);
+    expect(hubRoutes).toHaveLength(16);
+
+    await page.setViewportSize({ width: 768, height: 1024 });
+    for (const hubRoute of hubRoutes) {
+      await page.goto(hubRoute, { waitUntil: "domcontentloaded" });
+      const hero = page.getByTestId("hub-hero-start-paths");
+      await hero.waitFor();
+      const topicSummary = hero.locator("summary");
+      if (await topicSummary.count()) {
+        await topicSummary.click();
+        expect(await hero.locator("details").getAttribute("open")).not.toBeNull();
+      }
+      const pathLinks = hero.getByRole("link");
+      expect(await pathLinks.count()).toBeGreaterThanOrEqual(3);
+      const firstPath = pathLinks.first();
+      expect(await firstPath.isVisible()).toBe(true);
+      await firstPath.focus();
+      expect(await page.evaluate(() => document.activeElement?.tagName)).toBe("A");
+
+      const hrefs = await pathLinks.evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+      for (const href of hrefs) {
+        expect(href).toBeTruthy();
+        if (href?.startsWith("#")) {
+          await hero.locator(`a[href="${href}"]`).first().evaluate((link) => (link as HTMLAnchorElement).click());
+          expect(new URL(page.url()).hash).toBe(href);
+          expect(await page.locator(href).count()).toBeGreaterThan(0);
+        } else if (href?.startsWith("/")) {
+          const target = await context.newPage();
+          await target.goto(href, { waitUntil: "domcontentloaded" });
+          expect(await target.getByText(/Page not found/i).count()).toBe(0);
+          await target.close();
+        }
+      }
+    }
+
+    await page.goto("/veterans", { waitUntil: "domcontentloaded" });
+    const topics = page.locator("[data-testid='hub-hero-start-paths'] summary");
+    await topics.focus();
+    await page.keyboard.press("Enter");
+    expect(await page.locator("[data-testid='hub-hero-start-paths'] details").getAttribute("open")).not.toBeNull();
   } finally {
     await browser.close();
   }
-}, 60_000);
+}, 120_000);

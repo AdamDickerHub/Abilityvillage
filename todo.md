@@ -18,6 +18,14 @@
 - [x] Verify fresh-session first-visit reliability for the production civilian-transition detail route without a cache-busting parameter
 - [x] Verify the plain production civilian-transition library route in the same fresh-session test
 
+## Current request: Community Hub Hero Readability Redesign
+- [x] Audit the shared hub-hero title, purpose, Start Here paths, topic links, contrast, and responsive layout
+- [x] Redesign the shared hub hero into a calmer, high-contrast, easy-to-scan layout with clear primary actions
+- [x] Click each rendered expanded-topic link on every canonical hub and verify its URL/hash and target section update
+- [x] Assert that authorized editor order and recommendation changes can be retrieved exactly after saving
+- [x] Add explicit tablet-width and keyboard-navigation verification for the redesigned Start Here and topic-link controls
+- [x] Move the Housing Hub resource shelf below the hero so no hub displays books or products above its primary navigation
+
 ## Current request: Veterans Benefits Navigator and Transition Guides
 - [x] Extract the supplied transition, DD-214, claims, health-care, missed-benefits, and 50-state navigator materials
 - [x] Add a clear Veterans Hub pathway that organizes the supplied materials by service-transition stage and benefit task

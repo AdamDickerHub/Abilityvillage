@@ -152,48 +152,48 @@ export default function HousingHub() {
       />
       <Header />
 	      <main className="flex-1 pt-[88px]">
-	        <section className="container pt-8"><HubProductCollection title="Books and practical resources" description="Explore general accessibility, independent-living, and home-safety resources alongside the free housing options, funding, and fair-housing guides in this hub." queries={[{ label: "Accessibility modification resources", query: "home modification accessibility hardware grab bars ramps", note: "General home-accessibility items to explore with qualified installers and support teams." }, { label: "Independent living aids", query: "independent living daily living aids for disabled adults", note: "General tools for routines and accessible home use." }, { label: "Home safety equipment", query: "accessible home organization safety equipment", note: "General resources to consider as part of an individualized home-safety plan." }]} /></section>
 	        {/* HERO */}
-        <section className="py-16 lg:py-20" style={{ background: "linear-gradient(135deg, oklch(0.22 0.08 145) 0%, oklch(0.28 0.10 200) 100%)" }}>
+        <section className="border-b border-slate-200 bg-slate-50 py-10 lg:py-12">
           <div className="container">
-            <div className="max-w-3xl">
+            <div className="max-w-6xl border-l-4 pl-5 md:pl-7" style={{ borderLeftColor: HUB_COLOR }}>
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-12 rounded-2xl flex items-center justify-center" style={{ backgroundColor: HUB_COLOR }}>
+                <div className="flex h-11 w-11 items-center justify-center rounded-md" style={{ backgroundColor: HUB_COLOR }}>
                   <Home className="h-6 w-6 text-white" />
                 </div>
-                <span className="text-sm font-semibold uppercase tracking-widest text-green-300">Housing Hub</span>
+                <span className="text-sm font-bold uppercase tracking-widest text-teal-800">Housing Hub</span>
               </div>
-              <h1 className="text-4xl md:text-5xl font-bold text-white mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
+              <h1 className="mb-4 max-w-3xl text-4xl font-bold leading-tight text-slate-950 md:text-5xl" style={{ fontFamily: "'Playfair Display', serif" }}>
                 Everyone Deserves a Safe Place to Call Home
               </h1>
-              <p className="text-lg text-green-100 mb-8 leading-relaxed">
+              <p className="mb-6 max-w-3xl text-lg leading-relaxed text-slate-700">
                 From Section 8 vouchers to supported living, veterans housing to aging out of foster care — this hub covers every housing option for people with disabilities and those who support them, across the USA and worldwide.
               </p>
               <HubHeroTableOfContents items="auto" hubKey="/housing" />
-              <div className="flex flex-wrap gap-3">
-                <Link href="/housing/section-8" className="inline-flex items-center gap-2 bg-white text-gray-900 px-5 py-3 rounded-xl font-semibold text-sm hover:bg-green-50 transition-colors shadow">
+              <div className="mt-5 flex flex-wrap gap-2">
+                <Link href="/housing/section-8" className="inline-flex items-center gap-2 rounded-md bg-teal-800 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2">
                   <Building2 className="h-4 w-4" style={{ color: HUB_COLOR }} /> Section 8 & HUD
                 </Link>
-                <Link href="/housing/veterans" className="inline-flex items-center gap-2 bg-white/20 text-white px-5 py-3 rounded-xl font-semibold text-sm hover:bg-white/30 transition-colors border border-white/30">
-                  <Medal className="h-4 w-4" /> Veterans Housing
+                <Link href="/housing/veterans" className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2">
+                  <Medal className="h-4 w-4 text-teal-800" /> Veterans Housing
                 </Link>
-                <Link href="/housing/modifications" className="inline-flex items-center gap-2 bg-white/20 text-white px-5 py-3 rounded-xl font-semibold text-sm hover:bg-white/30 transition-colors border border-white/30">
-                  <Wrench className="h-4 w-4" /> Home Modifications
+                <Link href="/housing/modifications" className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2">
+                  <Wrench className="h-4 w-4 text-teal-800" /> Home Modifications
                 </Link>
-                <Link href="/housing/aging-out" className="inline-flex items-center gap-2 bg-white/20 text-white px-5 py-3 rounded-xl font-semibold text-sm hover:bg-white/30 transition-colors border border-white/30">
-                  <Baby className="h-4 w-4" /> Aging Out of Foster Care
+                <Link href="/housing/aging-out" className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2">
+                  <Baby className="h-4 w-4 text-teal-800" /> Aging Out of Foster Care
                 </Link>
-                <Link href="/housing/crisis-support#crisis-guide" className="inline-flex items-center gap-2 bg-red-600 text-white px-5 py-3 rounded-xl font-semibold text-sm hover:bg-red-500 transition-colors shadow">
+                <Link href="/housing/crisis-support#crisis-guide" className="inline-flex items-center gap-2 rounded-md border border-red-700 bg-red-50 px-4 py-2.5 text-sm font-bold text-red-900 hover:bg-red-100 focus:outline-none focus:ring-2 focus:ring-red-700 focus:ring-offset-2">
                   <Shield className="h-4 w-4" /> Housing Crisis Plan
                 </Link>
-                <Link href="/tools/housing-comparison-planner" className="inline-flex items-center gap-2 bg-white/20 text-white px-5 py-3 rounded-xl font-semibold text-sm hover:bg-white/30 transition-colors border border-white/30">
-                  <Home className="h-4 w-4" /> Compare Housing Options
+                <Link href="/tools/housing-comparison-planner" className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2">
+                  <Home className="h-4 w-4 text-teal-800" /> Compare Housing Options
                 </Link>
               </div>
             </div>
           </div>
         </section>
         <HubSecondaryNavigation title="On this hub" />
+	      <section className="container pt-8"><HubProductCollection title="Books and practical resources" description="Explore general accessibility, independent-living, and home-safety resources alongside the free housing options, funding, and fair-housing guides in this hub." queries={[{ label: "Accessibility modification resources", query: "home modification accessibility hardware grab bars ramps", note: "General home-accessibility items to explore with qualified installers and support teams." }, { label: "Independent living aids", query: "independent living daily living aids for disabled adults", note: "General tools for routines and accessible home use." }, { label: "Home safety equipment", query: "accessible home organization safety equipment", note: "General resources to consider as part of an individualized home-safety plan." }]} /></section>
         <HubLocalDiscovery hubName="housing and independent living" directoryQuery="disability housing supported living fair housing" description="Use location filters to find published local disability-service organizations, then compare the existing housing, funding, and rights pathways in this hub." />
 
         <section id="start-here" className="container py-8">

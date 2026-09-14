@@ -76,53 +76,48 @@ export default function PageLayout({
     <div className="min-h-screen flex flex-col">
       <Header />
       <main className="flex-1 pt-[88px]">
-        {/* Hero banner */}
-        {!skipHero && <section className="relative py-20 overflow-hidden">
+        {/* Shared hub header: content is always on a solid light surface, never on a photo overlay. */}
+        {!skipHero && <section className="relative overflow-hidden border-b border-slate-200 bg-slate-50 py-9 md:py-12">
           {heroImage && (
-            <div className="absolute inset-0">
-              <img src={heroImage} alt={title} loading="eager" fetchPriority="high" decoding="async" className="w-full h-full object-cover" />
-              {/* Overlay: use a solid color fallback + opacity layer so oklch works */}
-              <div className="absolute inset-0" style={{ backgroundColor: heroColor, opacity: 0.88 }} />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 hidden w-[38%] overflow-hidden lg:block">
+              <img src={heroImage} alt="" loading="eager" fetchPriority="high" decoding="async" className="h-full w-full object-cover opacity-20 grayscale" />
+              <div className="absolute inset-0 bg-gradient-to-r from-slate-50 via-slate-50/80 to-slate-50/20" />
             </div>
           )}
-          {!heroImage && (
-            <div className="absolute inset-0" style={{ backgroundColor: heroColor }} />
-          )}
           <div className="relative container">
-            {section === "community" && title !== "Community Crisis Support Guides" && (
-              <Link href={directCrisisHref} className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-white/20">
-                <ShieldAlert className="h-3.5 w-3.5" /> Find hub-specific crisis support
-              </Link>
-            )}
-            {/* Breadcrumb nav — always shown when there are crumbs */}
-            {allCrumbs.length > 0 && (
-              <nav aria-label="Breadcrumb" className="flex items-center flex-wrap gap-1.5 text-sm text-white/70 mb-4">
-                <Link href="/" className="hover:text-white transition-colors">Home</Link>
-                {allCrumbs.map(({ label, href }, i) => (
-                  <span key={label} className="flex items-center gap-1.5">
-                    <ChevronRight className="h-3.5 w-3.5 opacity-60" />
-                    {/* Last crumb is the current page — render as plain text */}
-                    {i === allCrumbs.length - 1 && !breadcrumb?.length ? (
-                      <span className="text-white font-medium">{label}</span>
-                    ) : (
-                      <Link href={href} className="hover:text-white transition-colors">{label}</Link>
-                    )}
+            <div className="max-w-6xl border-l-4 pl-5 md:pl-7" style={{ borderLeftColor: accentColor ?? heroColor }}>
+              {section === "community" && title !== "Community Crisis Support Guides" && (
+                <Link href={directCrisisHref} className="mb-4 inline-flex items-center gap-2 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm font-bold text-red-900 transition-colors hover:bg-red-100 focus:outline-none focus:ring-2 focus:ring-red-700 focus:ring-offset-2">
+                  <ShieldAlert className="h-4 w-4" /> Crisis support: go directly to urgent information
+                </Link>
+              )}
+              {allCrumbs.length > 0 && (
+                <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-1.5 text-sm text-slate-600">
+                  <Link href="/" className="font-medium underline decoration-slate-300 underline-offset-4 hover:text-slate-950 focus:outline-none focus:ring-2 focus:ring-teal-700">Home</Link>
+                  {allCrumbs.map(({ label, href }, i) => (
+                    <span key={label} className="flex items-center gap-1.5">
+                      <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+                      {i === allCrumbs.length - 1 && !breadcrumb?.length ? (
+                        <span className="font-medium text-slate-800">{label}</span>
+                      ) : (
+                        <Link href={href} className="font-medium underline decoration-slate-300 underline-offset-4 hover:text-slate-950 focus:outline-none focus:ring-2 focus:ring-teal-700">{label}</Link>
+                      )}
+                    </span>
+                  ))}
+                  <span className="flex items-center gap-1.5">
+                    <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+                    <span className="font-medium text-slate-800">{title}</span>
                   </span>
-                ))}
-                {/* Current page title as final non-linked segment */}
-                <span className="flex items-center gap-1.5">
-                  <ChevronRight className="h-3.5 w-3.5 opacity-60" />
-                  <span className="text-white font-medium">{title}</span>
-                </span>
-              </nav>
-            )}
-            {breadcrumbAccessory}
-            {badge && (
-              <span className="inline-block text-xs font-semibold px-3 py-1 rounded-full text-white mb-4" style={{ backgroundColor: "oklch(0.72 0.15 55)" }}>{badge}</span>
-            )}
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>{title}</h1>
-            {subtitle && <p className="text-lg text-white/85 max-w-2xl leading-relaxed">{subtitle}</p>}
-            {effectiveHubContents && <HubHeroTableOfContents items={effectiveHubContents} hubKey={section === "community" && breadcrumb?.length === 1 ? breadcrumb[0]?.href : undefined} />}
+                </nav>
+              )}
+              {breadcrumbAccessory}
+              {badge && (
+                <span className="mb-4 inline-block rounded-md bg-amber-100 px-3 py-1 text-xs font-bold uppercase tracking-wide text-amber-950">{badge}</span>
+              )}
+              <h1 className="max-w-3xl text-4xl font-bold leading-tight text-slate-950 md:text-5xl" style={{ fontFamily: "'Playfair Display', serif" }}>{title}</h1>
+              {subtitle && <p className="mt-4 max-w-3xl text-lg leading-relaxed text-slate-700">{subtitle}</p>}
+              {effectiveHubContents && <HubHeroTableOfContents items={effectiveHubContents} hubKey={section === "community" && breadcrumb?.length === 1 ? breadcrumb[0]?.href : undefined} />}
+            </div>
           </div>
         </section>}
         <div data-hub-content>{children}</div>
