@@ -18,6 +18,7 @@ import HubProductCollection from "@/components/HubProductCollection";
 import { ConditionToHubCards } from "@/components/ConditionToHubCards";
 import { VETERANS_TOP_50, veteransIssueAnchor } from "@shared/veteransTop50";
 import { VETERANS_TRANSITION_GUIDES } from "@/pages/veterans/VeteransTransitionGuide";
+import { CIVILIAN_GUIDE_PATHWAYS, VETERANS_CIVILIAN_GUIDES } from "@/data/veteransCivilianGuides";
 
 
 const HUB_COLOR = "oklch(0.45 0.12 260)";
@@ -116,6 +117,27 @@ export default function VeteransPage() {
                   <div className="mt-6 flex flex-col gap-3 rounded-2xl bg-slate-50 p-5 sm:flex-row sm:items-center sm:justify-between">
                     <div><h3 className="font-bold text-slate-900">Need state or local help too?</h3><p className="mt-1 text-sm leading-relaxed text-slate-600">Choose a state for its official Veterans agency and documented local service-office locator.</p></div>
                     <Link href="/veterans/state-benefits" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold text-white" style={{ backgroundColor: HUB_COLOR }}>Open 50-state navigator <ArrowRight className="h-4 w-4" /></Link>
+                  </div>
+	                </section>
+
+                <section data-testid="veterans-civilian-transition-pathway" className="border-y border-slate-200 py-10 md:py-12">
+                  <div className="max-w-3xl">
+                    <p className="mb-2 text-sm font-semibold uppercase tracking-widest" style={{ color: HUB_COLOR }}>Civilian transition and work</p>
+                    <h2 className="text-3xl font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>What comes next outside the military?</h2>
+                    <p className="mt-3 text-lg leading-relaxed text-slate-700">Start with the question that feels most urgent—what fits, how to explain your experience, how to navigate work, or how to choose training. These guides do not promise a job or decide what is right for you; they provide practical reflection prompts and documented resource links.</p>
+                  </div>
+                  <div className="mt-7 grid gap-x-8 border-t border-slate-200 md:grid-cols-2">
+                    {CIVILIAN_GUIDE_PATHWAYS.map((pathway, index) => (
+                      <Link key={pathway.id} href={`/veterans/civilian-transition#${VETERANS_CIVILIAN_GUIDES.find((guide) => guide.pathway === pathway.id)?.slug ?? ""}`} className="group flex items-start gap-4 border-b border-slate-200 py-5 text-left">
+                        <span className="mt-0.5 text-sm font-bold" style={{ color: HUB_COLOR }}>0{index + 1}</span>
+                        <span className="min-w-0 flex-1"><span className="block text-lg font-bold text-slate-900 group-hover:text-[oklch(0.45_0.12_260)]">{pathway.label}</span><span className="mt-1 block text-sm leading-relaxed text-slate-600">{pathway.description}</span></span>
+                        <ArrowRight className="mt-2 h-5 w-5 shrink-0 text-slate-400 group-hover:text-[oklch(0.45_0.12_260)]" />
+                      </Link>
+                    ))}
+                  </div>
+                  <div className="mt-6 flex flex-col gap-3 rounded-2xl bg-slate-50 p-5 sm:flex-row sm:items-center sm:justify-between">
+                    <div><h3 className="font-bold text-slate-900">18 civilian-transition guides, organized in four paths</h3><p className="mt-1 text-sm leading-relaxed text-slate-600">Search the complete library, open the original supplied guide, and use the linked official or recognized starting points when you are ready.</p></div>
+                    <Link href="/veterans/civilian-transition" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold text-white" style={{ backgroundColor: HUB_COLOR }}>Open civilian transition library <ArrowRight className="h-4 w-4" /></Link>
                   </div>
                 </section>
 

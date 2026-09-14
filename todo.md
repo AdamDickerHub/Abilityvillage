@@ -6,8 +6,16 @@
 - [x] Add search and category filters to the 50-State Veterans Benefits Navigator
 - [x] Add focused regression coverage and verify comparison and filters at desktop and phone widths
 - [x] Publish the enhanced Veterans state navigator
-- [ ] Deploy the Veterans navigator search, filter, and comparison enhancement in a new checkpoint
-- [ ] Recheck the live 50-State Veterans Benefits Navigator after deployment
+- [x] Deploy the Veterans navigator search, filter, and comparison enhancement in a new checkpoint
+- [x] Recheck the live client-rendered 50-State Veterans Benefits Navigator after deployment
+
+## Current request: Veterans Civilian Transition and Employment Guides
+- [x] Extract and deduplicate the supplied civilian identity, skills, resume, networking, work, training, and entrepreneurship guides
+- [x] Organize the materials into clear Veterans Hub pathways for transition, purpose, employment, and workplace support
+- [x] Add readable public guide-detail views for the civilian-transition materials, with source links and non-individualized boundaries
+- [x] Add focused regression coverage and verify the expanded Veterans Hub at desktop and phone widths
+- [x] Add focused desktop and phone verification for a public civilian-transition guide-detail route
+- [ ] Publish the civilian-transition Veterans Hub update and recheck its live route
 
 ## Current request: Veterans Benefits Navigator and Transition Guides
 - [x] Extract the supplied transition, DD-214, claims, health-care, missed-benefits, and 50-state navigator materials

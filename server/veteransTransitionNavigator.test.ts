@@ -3,6 +3,7 @@ import { chromium } from "playwright-core";
 import { VETERANS_STATE_NAVIGATOR } from "../client/src/data/veteransStateNavigator";
 import { getVeteransHelpCategories, matchesVeteransStateSearch } from "../client/src/lib/veteransStateNavigator";
 import { VETERANS_TRANSITION_GUIDES } from "../client/src/pages/veterans/VeteransTransitionGuide";
+import { CIVILIAN_GUIDE_PATHWAYS, VETERANS_CIVILIAN_GUIDES } from "../client/src/data/veteransCivilianGuides";
 
 describe("Veterans transition and state benefits navigator", () => {
   it("keeps every supplied transition guide and a complete source-linked 50-state navigator", () => {
@@ -31,6 +32,19 @@ describe("Veterans transition and state benefits navigator", () => {
     expect(alaska && getVeteransHelpCategories(alaska)).toContain("Tribal Veteran support");
   });
 
+  it("organizes the supplied civilian-transition materials into four distinct pathways", () => {
+    expect(VETERANS_CIVILIAN_GUIDES).toHaveLength(18);
+    expect(new Set(VETERANS_CIVILIAN_GUIDES.map((guide) => guide.slug)).size).toBe(18);
+    expect(CIVILIAN_GUIDE_PATHWAYS.map((pathway) => pathway.id)).toEqual(["fit", "translate", "work", "training"]);
+    for (const guide of VETERANS_CIVILIAN_GUIDES) {
+      expect(CIVILIAN_GUIDE_PATHWAYS.some((pathway) => pathway.id === guide.pathway)).toBe(true);
+      expect(guide.downloadUrl).toMatch(/^\/manus-storage\/Ability_Village_Veterans_Guide_6/);
+      expect(guide.sourceLinks.length).toBeGreaterThan(0);
+      expect(guide.sourceLinks.every((source) => source.href.startsWith("https://"))).toBe(true);
+    }
+    expect(VETERANS_CIVILIAN_GUIDES.filter((guide) => guide.slug === "fitting-in")).toHaveLength(1);
+  });
+
   it("renders the hub pathway, source-boundary language, and selected state links", async () => {
     const browser = await chromium.launch({ executablePath: "/usr/bin/chromium", headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
     const context = await browser.newContext({ baseURL: "http://localhost:3000" });
@@ -49,6 +63,29 @@ describe("Veterans transition and state benefits navigator", () => {
       expect(await priorityActions.locator('a[href="/veterans/crisis-situations#top-50-issues"]').count()).toBe(1);
       expect(await page.getByText("use the official state navigator for state-administered benefits", { exact: false }).count()).toBe(1);
       expect(await page.locator('a[href="https://www.va.gov/get-help-from-accredited-representative/"]').count()).toBeGreaterThanOrEqual(2);
+
+      const civilianPathway = page.locator('[data-testid="veterans-civilian-transition-pathway"]');
+      await civilianPathway.waitFor();
+      expect(await civilianPathway.getByRole("heading", { name: "What comes next outside the military?" }).count()).toBe(1);
+      expect(await civilianPathway.locator('a[href="/veterans/civilian-transition"]').count()).toBe(1);
+
+      await page.goto("/veterans/civilian-transition", { waitUntil: "domcontentloaded" });
+      await page.getByRole("heading", { name: "Build your next civilian chapter, one practical step at a time" }).waitFor();
+      expect(await page.getByText("18 guides shown", { exact: true }).count()).toBe(1);
+      await page.getByLabel("Search civilian transition guides").fill("résumé");
+      expect(await page.getByText("1 guides shown", { exact: true }).count()).toBe(1);
+      expect(await page.getByRole("heading", { name: "Turn Military Experience Into a Civilian Résumé" }).count()).toBe(1);
+      await page.getByLabel("Search civilian transition guides").fill("");
+      await page.getByRole("button", { name: "All guides", exact: true }).click();
+      await page.getByRole("button", { name: "Build the next chapter", exact: true }).click();
+      expect(await page.getByText("3 guides shown", { exact: true }).count()).toBe(1);
+      expect(await page.locator('a[href*="Ability_Village_Veterans_Guide_6U_Working_for_Yourself"]').count()).toBe(1);
+      await page.getByRole("button", { name: "All guides", exact: true }).click();
+      await page.locator('a[href="/veterans/civilian-transition/civilian-resume"]').click();
+      await page.getByRole("heading", { name: "Turn Military Experience Into a Civilian Résumé" }).waitFor();
+      expect(await page.getByRole("heading", { name: "Use it to organize your next conversation and next step" }).count()).toBe(1);
+      expect(await page.locator('a[href*="Ability_Village_Veterans_Guide_6E_Turn_Military_Experience"]').count()).toBe(1);
+      expect(await page.getByText("do not determine individual job fit", { exact: false }).count()).toBe(1);
 
       await page.goto("/veterans/first-va-claim", { waitUntil: "domcontentloaded" });
       await page.getByRole("heading", { name: "Filing Your First VA Disability Claim" }).waitFor();
