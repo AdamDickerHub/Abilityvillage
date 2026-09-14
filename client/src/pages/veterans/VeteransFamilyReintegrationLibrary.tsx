@@ -1,0 +1,105 @@
+import { useMemo, useState } from "react";
+import { Link } from "wouter";
+import { AlertTriangle, ArrowRight, Download, ExternalLink, FileText, Search, Shield } from "lucide-react";
+import Footer from "@/components/Footer";
+import Header from "@/components/Header";
+import SEO from "@/components/SEO";
+import {
+  FAMILY_REINTEGRATION_PATHWAYS,
+  VETERANS_FAMILY_REINTEGRATION_GUIDES,
+  type FamilyReintegrationAudience,
+  type FamilyReintegrationPathway,
+} from "@/data/veteransFamilyReintegrationGuides";
+
+type AudienceFilter = FamilyReintegrationAudience | "all";
+
+function GuideCard({ guide }: { guide: (typeof VETERANS_FAMILY_REINTEGRATION_GUIDES)[number] }) {
+  return <article id={guide.slug} className="flex flex-col border border-slate-200 bg-white p-5">
+    <div className="flex items-start gap-3">
+      <FileText className="mt-0.5 h-5 w-5 shrink-0 text-blue-800" aria-hidden="true" />
+      <div className="min-w-0">
+        <p className="text-xs font-bold uppercase tracking-wide text-slate-500">For {guide.audience}</p>
+        <h3 className="mt-1 text-xl font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>{guide.title}</h3>
+        <p className="mt-2 text-sm leading-relaxed text-slate-600">{guide.description}</p>
+      </div>
+    </div>
+    {guide.sourceLinks.length > 0 && <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2">
+      {guide.sourceLinks.map((source) => <a key={source.href} href={source.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm font-semibold text-blue-900 underline underline-offset-4"><ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />{source.label}</a>)}
+    </div>}
+    <div className="mt-5 grid gap-2 sm:grid-cols-2">
+      <Link href={`/veterans/family-reintegration/${guide.slug}`} className="inline-flex items-center justify-center gap-2 bg-blue-900 px-4 py-3 text-sm font-bold text-white"><FileText className="h-4 w-4" aria-hidden="true" />Read guide online</Link>
+      <a href={guide.downloadUrl} download className="inline-flex items-center justify-center gap-2 border border-blue-900 px-4 py-3 text-sm font-bold text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-800"><Download className="h-4 w-4" aria-hidden="true" />Download original</a>
+    </div>
+  </article>;
+}
+
+export default function VeteransFamilyReintegrationLibrary() {
+  const [query, setQuery] = useState("");
+  const [activePathway, setActivePathway] = useState<FamilyReintegrationPathway | "all">("all");
+  const [activeAudience, setActiveAudience] = useState<AudienceFilter>("all");
+  const normalizedQuery = query.trim().toLowerCase();
+
+  const visibleGuides = useMemo(() => VETERANS_FAMILY_REINTEGRATION_GUIDES.filter((guide) => {
+    const matchesPathway = activePathway === "all" || guide.pathway === activePathway;
+    const matchesAudience = activeAudience === "all" || guide.audience === activeAudience;
+    const matchesQuery = !normalizedQuery || `${guide.title} ${guide.description} ${guide.audience}`.toLowerCase().includes(normalizedQuery);
+    return matchesPathway && matchesAudience && matchesQuery;
+  }), [activeAudience, activePathway, normalizedQuery]);
+
+  const standardPathways = FAMILY_REINTEGRATION_PATHWAYS.filter((pathway) => pathway.id !== "safety");
+  const urgentPathway = FAMILY_REINTEGRATION_PATHWAYS.find((pathway) => pathway.id === "safety");
+  const visibleUrgentGuides = visibleGuides.filter((guide) => guide.pathway === "safety");
+
+  return <>
+    <SEO title="Family, Relationships and Coming Home Guides | Ability Village Veterans Hub" description="Veterans and spouse or family guides for coming home, reconnecting, household changes, caregiving, health, community, separation concerns, and urgent support." url="/veterans/family-reintegration" breadcrumbs={[{ name: "Veterans Hub", url: "https://abilityvillage.com/veterans" }, { name: "Family, relationships and coming home", url: "https://abilityvillage.com/veterans/family-reintegration" }]} />
+    <Header />
+    <main className="min-h-screen pt-[88px]">
+      <section className="border-b border-blue-950 py-12 md:py-16" style={{ background: "linear-gradient(135deg, oklch(0.20 0.10 260), oklch(0.37 0.11 260))" }}>
+        <div className="container max-w-5xl">
+          <nav className="mb-5 flex flex-wrap items-center gap-2 text-sm text-white/75" aria-label="Breadcrumb"><Link href="/" className="hover:text-white">Home</Link><span>/</span><Link href="/veterans" className="hover:text-white">Veterans Hub</Link><span>/</span><span className="text-white">Family and reintegration</span></nav>
+          <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-blue-100">Veterans Hub · Family and reintegration</p>
+          <h1 className="max-w-4xl text-4xl font-bold text-white md:text-5xl" style={{ fontFamily: "'Playfair Display', serif" }}>Find the right guide for coming home, together</h1>
+          <p className="mt-5 max-w-3xl text-lg leading-relaxed text-white/85">Choose a situation and the perspective that fits: Veteran or spouse/family. These supplied guides offer general planning and conversation prompts; they do not diagnose, decide a relationship outcome, or provide individual medical, legal, financial, or benefits advice.</p>
+        </div>
+      </section>
+
+      <div className="container max-w-5xl py-10 md:py-14">
+        <section data-testid="family-reintegration-immediate-help" className="border border-red-300 bg-red-50 p-5 md:p-6" aria-labelledby="family-immediate-help-heading">
+          <div className="flex gap-3"><AlertTriangle className="mt-0.5 h-6 w-6 shrink-0 text-red-800" aria-hidden="true" /><div><p className="text-sm font-bold uppercase tracking-widest text-red-900">Immediate help</p><h2 id="family-immediate-help-heading" className="mt-1 text-2xl font-bold text-slate-950" style={{ fontFamily: "'Playfair Display', serif" }}>If someone is in immediate danger, call 911.</h2><p className="mt-2 max-w-3xl leading-relaxed text-slate-800">For urgent support related to a Veteran or someone who supports them, contact the Veterans Crisis Line: dial <strong>988, then press 1</strong>; text <strong>838255</strong>; or use its online chat. It is free and confidential, 24/7.</p><a href="https://www.veteranscrisisline.net/" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 bg-red-800 px-4 py-3 text-sm font-bold text-white"><ExternalLink className="h-4 w-4" aria-hidden="true" />Open Veterans Crisis Line</a></div></div>
+        </section>
+
+        <section className="mt-10 border-y border-slate-200 py-7" aria-labelledby="find-family-guide-heading">
+          <p className="text-sm font-semibold uppercase tracking-widest text-blue-800">Find your next guide</p>
+          <h2 id="find-family-guide-heading" className="mt-2 text-3xl font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>Start with the situation and perspective that fit</h2>
+          <div className="mt-6 grid gap-3 md:grid-cols-[1fr_auto]">
+            <label className="relative block"><span className="sr-only">Search family reintegration guides</span><Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500" aria-hidden="true" /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search returning home, parenting, caregiving, separation…" className="h-12 w-full border border-slate-300 bg-white pl-12 pr-4 text-slate-900 outline-none focus-visible:ring-2 focus-visible:ring-blue-800" /></label>
+            <span aria-live="polite" className="flex items-center text-sm font-semibold text-slate-600">{visibleGuides.length} guides shown</span>
+          </div>
+          <div className="mt-5 grid gap-5 lg:grid-cols-2">
+            <fieldset><legend className="text-sm font-bold text-slate-800">Situation</legend><div className="mt-2 flex flex-wrap gap-2" aria-label="Filter guides by situation"><button type="button" onClick={() => setActivePathway("all")} aria-pressed={activePathway === "all"} className={`border px-3 py-2 text-sm font-semibold ${activePathway === "all" ? "border-blue-900 bg-blue-900 text-white" : "border-slate-300 bg-white text-slate-700"}`}>All situations</button>{FAMILY_REINTEGRATION_PATHWAYS.map((pathway) => <button key={pathway.id} type="button" onClick={() => setActivePathway(pathway.id)} aria-pressed={activePathway === pathway.id} className={`border px-3 py-2 text-sm font-semibold ${activePathway === pathway.id ? "border-blue-900 bg-blue-900 text-white" : "border-slate-300 bg-white text-slate-700"}`}>{pathway.label}</button>)}</div></fieldset>
+            <fieldset><legend className="text-sm font-bold text-slate-800">Perspective</legend><div className="mt-2 flex flex-wrap gap-2" aria-label="Filter guides by audience"><button type="button" onClick={() => setActiveAudience("all")} aria-pressed={activeAudience === "all"} className={`border px-3 py-2 text-sm font-semibold ${activeAudience === "all" ? "border-blue-900 bg-blue-900 text-white" : "border-slate-300 bg-white text-slate-700"}`}>All perspectives</button>{(["Veteran", "Spouse or family"] as const).map((audience) => <button key={audience} type="button" onClick={() => setActiveAudience(audience)} aria-pressed={activeAudience === audience} className={`border px-3 py-2 text-sm font-semibold ${activeAudience === audience ? "border-blue-900 bg-blue-900 text-white" : "border-slate-300 bg-white text-slate-700"}`}>{audience}</button>)}</div></fieldset>
+          </div>
+        </section>
+
+        <div className="mt-10 space-y-12">
+          {standardPathways.map((pathway, groupIndex) => {
+            const guides = visibleGuides.filter((guide) => guide.pathway === pathway.id);
+            if (!guides.length) return null;
+            return <section key={pathway.id} data-testid={`family-pathway-${pathway.id}`} aria-labelledby={`${pathway.id}-heading`}>
+              <div className="mb-5 border-l-4 border-blue-800 pl-4"><p className="text-sm font-semibold uppercase tracking-widest text-blue-800">Path {String(groupIndex + 1).padStart(2, "0")}</p><h2 id={`${pathway.id}-heading`} className="mt-1 text-3xl font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>{pathway.label}</h2><p className="mt-2 max-w-3xl leading-relaxed text-slate-600">{pathway.description}</p></div>
+              <div className="grid gap-4 md:grid-cols-2">{guides.map((guide) => <GuideCard key={guide.slug} guide={guide} />)}</div>
+            </section>;
+          })}
+          {!!visibleUrgentGuides.length && urgentPathway && <section data-testid="family-pathway-safety" className="border-t-4 border-red-700 bg-red-50 px-5 py-8 md:px-7" aria-labelledby="safety-heading">
+            <div className="mb-5 flex items-start gap-3"><AlertTriangle className="mt-1 h-6 w-6 shrink-0 text-red-800" aria-hidden="true" /><div><p className="text-sm font-bold uppercase tracking-widest text-red-900">Urgent pathway</p><h2 id="safety-heading" className="mt-1 text-3xl font-bold text-slate-950" style={{ fontFamily: "'Playfair Display', serif" }}>{urgentPathway.label}</h2><p className="mt-2 max-w-3xl leading-relaxed text-slate-700">{urgentPathway.description} Immediate danger is an emergency: call 911. For Veterans Crisis Line support, dial 988 then press 1, text 838255, or open the crisis line.</p></div></div>
+            <div className="grid gap-4 md:grid-cols-2">{visibleUrgentGuides.map((guide) => <GuideCard key={guide.slug} guide={guide} />)}</div>
+          </section>}
+          {!visibleGuides.length && <section className="border-y border-slate-200 py-10 text-center"><h2 className="text-2xl font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>No guides match these filters</h2><p className="mt-2 text-slate-600">Try a different search phrase, situation, or perspective.</p></section>}
+        </div>
+
+        <section className="mt-12 border-y border-slate-200 py-8"><div className="flex flex-col justify-between gap-5 md:flex-row md:items-center"><div><p className="text-sm font-semibold uppercase tracking-widest text-blue-800">Need help with another transition task?</p><h2 className="mt-1 text-2xl font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>Return to the Veterans Hub for benefits, care, state and local resources, civilian transition, and urgent support.</h2></div><Link href="/veterans" className="inline-flex shrink-0 items-center justify-center gap-2 bg-blue-900 px-5 py-3 text-sm font-bold text-white"><Shield className="h-4 w-4" aria-hidden="true" />Veterans Hub <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></div></section>
+      </div>
+    </main>
+    <Footer />
+  </>;
+}

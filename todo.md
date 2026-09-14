@@ -18,6 +18,13 @@
 - [x] Verify fresh-session first-visit reliability for the production civilian-transition detail route without a cache-busting parameter
 - [x] Verify the plain production civilian-transition library route in the same fresh-session test
 
+## Current request: Veterans Family Reintegration Guides
+- [x] Extract and deduplicate the supplied Veteran and family guides on returning home, relationships, caregiving roles, substance use, reconnection, and crisis safety
+- [x] Organize the materials into clear Veterans Hub pathways for Veterans, spouses or families, relationship support, and urgent safety
+- [x] Add readable public guide-detail pages and original downloadable resources with source-aware safety and non-individualized boundaries
+- [x] Add focused regression coverage and verify the expanded family-reintegration pathway at desktop and phone widths
+- [ ] Publish the Veterans family-reintegration update and verify its live routes
+
 ## Current request: Community Hub Hero Readability Redesign
 - [x] Audit the shared hub-hero title, purpose, Start Here paths, topic links, contrast, and responsive layout
 - [x] Redesign the shared hub hero into a calmer, high-contrast, easy-to-scan layout with clear primary actions

@@ -4,6 +4,7 @@ import { VETERANS_STATE_NAVIGATOR } from "../client/src/data/veteransStateNaviga
 import { getVeteransHelpCategories, matchesVeteransStateSearch } from "../client/src/lib/veteransStateNavigator";
 import { VETERANS_TRANSITION_GUIDES } from "../client/src/pages/veterans/VeteransTransitionGuide";
 import { CIVILIAN_GUIDE_PATHWAYS, VETERANS_CIVILIAN_GUIDES } from "../client/src/data/veteransCivilianGuides";
+import { FAMILY_REINTEGRATION_PATHWAYS, VETERANS_FAMILY_REINTEGRATION_GUIDES } from "../client/src/data/veteransFamilyReintegrationGuides";
 
 describe("Veterans transition and state benefits navigator", () => {
   it("keeps every supplied transition guide and a complete source-linked 50-state navigator", () => {
@@ -45,6 +46,23 @@ describe("Veterans transition and state benefits navigator", () => {
     expect(VETERANS_CIVILIAN_GUIDES.filter((guide) => guide.slug === "fitting-in")).toHaveLength(1);
   });
 
+  it("keeps the 21 unique supplied family-reintegration guides distinct, audience-labelled, downloadable, and source-bounded", () => {
+    expect(VETERANS_FAMILY_REINTEGRATION_GUIDES).toHaveLength(21);
+    expect(new Set(VETERANS_FAMILY_REINTEGRATION_GUIDES.map((guide) => guide.slug)).size).toBe(21);
+    expect(FAMILY_REINTEGRATION_PATHWAYS.map((pathway) => pathway.id)).toEqual(["reconnect", "household", "coping", "safety"]);
+    expect(new Set(VETERANS_FAMILY_REINTEGRATION_GUIDES.map((guide) => guide.audience))).toEqual(new Set(["Veteran", "Spouse or family"]));
+    for (const guide of VETERANS_FAMILY_REINTEGRATION_GUIDES) {
+      expect(FAMILY_REINTEGRATION_PATHWAYS.some((pathway) => pathway.id === guide.pathway)).toBe(true);
+      expect(guide.downloadUrl).toMatch(/^\/manus-storage\/Ability_Village_Veterans_Guide_7/);
+      expect(guide.sourceLinks.every((source) => source.href.startsWith("https://"))).toBe(true);
+    }
+    expect(VETERANS_FAMILY_REINTEGRATION_GUIDES.filter((guide) => guide.slug === "coming-home-changed-us-too")).toHaveLength(1);
+    expect(VETERANS_FAMILY_REINTEGRATION_GUIDES.filter((guide) => guide.slug === "health-disability-changing-roles-at-home")).toHaveLength(1);
+    expect(VETERANS_FAMILY_REINTEGRATION_GUIDES.filter((guide) => guide.slug === "crisis-suicide-risk-family-safety-veteran")).toHaveLength(1);
+    expect(VETERANS_FAMILY_REINTEGRATION_GUIDES.filter((guide) => guide.pathway === "safety")).toHaveLength(4);
+    expect(VETERANS_FAMILY_REINTEGRATION_GUIDES.filter((guide) => guide.hasImmediateHelp)).toHaveLength(11);
+  });
+
   it("renders the hub pathway, source-boundary language, and selected state links", async () => {
     const browser = await chromium.launch({ executablePath: "/usr/bin/chromium", headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
     const context = await browser.newContext({ baseURL: "http://localhost:3000" });
@@ -52,6 +70,13 @@ describe("Veterans transition and state benefits navigator", () => {
     try {
       await page.goto("/veterans", { waitUntil: "domcontentloaded" });
       await page.locator('[data-testid="veterans-transition-navigator"]').waitFor();
+      await page.setViewportSize({ width: 390, height: 844 });
+      const floatingAskAnything = page.locator('[data-testid="floating-ask-anything"]');
+      expect(await floatingAskAnything.isDisabled()).toBe(true);
+      await page.locator('[data-testid="veterans-transition-navigator"]').scrollIntoViewIfNeeded();
+      await page.waitForTimeout(150);
+      expect(await floatingAskAnything.isEnabled()).toBe(true);
+      await page.setViewportSize({ width: 1280, height: 720 });
       expect(await page.getByRole("heading", { name: "Start with the stage you are in" }).count()).toBe(1);
       expect(await page.locator('[data-testid="veterans-transition-navigator"] a[href^="/veterans/"]').count()).toBeGreaterThanOrEqual(7);
       expect(await page.getByText("official source links", { exact: false }).count()).toBe(1);
@@ -68,6 +93,43 @@ describe("Veterans transition and state benefits navigator", () => {
       await civilianPathway.waitFor();
       expect(await civilianPathway.getByRole("heading", { name: "What comes next outside the military?" }).count()).toBe(1);
       expect(await civilianPathway.locator('a[href="/veterans/civilian-transition"]').count()).toBe(1);
+
+      const familyPathway = page.locator('[data-testid="veterans-family-reintegration-pathway"]');
+      await familyPathway.waitFor();
+      expect(await familyPathway.getByRole("heading", { name: "Find support for the changes that happen at home" }).count()).toBe(1);
+      expect(await familyPathway.locator('a[href="/veterans/family-reintegration"]').count()).toBe(1);
+      expect(await familyPathway.getByText("Immediate danger: call 911", { exact: false }).count()).toBe(1);
+
+      await page.goto("/veterans/family-reintegration", { waitUntil: "domcontentloaded" });
+      await page.getByRole("heading", { name: "Find the right guide for coming home, together" }).waitFor();
+      expect(await page.getByText("21 guides shown", { exact: true }).count()).toBe(1);
+      expect(await page.locator('[data-testid="family-reintegration-immediate-help"]').count()).toBe(1);
+      expect(await page.getByText("If someone is in immediate danger, call 911.", { exact: true }).count()).toBe(1);
+      expect(await page.locator('a[href="https://www.veteranscrisisline.net/"]').count()).toBeGreaterThanOrEqual(1);
+      await page.getByRole("button", { name: "Spouse or family", exact: true }).click();
+      expect(await page.getByText("11 guides shown", { exact: true }).count()).toBe(1);
+      await page.getByRole("button", { name: "Separation and urgent safety", exact: true }).click();
+      expect(await page.getByText("2 guides shown", { exact: true }).count()).toBe(1);
+      await page.getByRole("button", { name: "All situations", exact: true }).click();
+      await page.getByRole("button", { name: "All perspectives", exact: true }).click();
+      await page.getByLabel("Search family reintegration guides").fill("caregiving");
+      expect(await page.getByText("1 guides shown", { exact: true }).count()).toBe(1);
+      expect(await page.getByRole("heading", { name: "When Family Roles Become Caregiving Roles" }).count()).toBe(1);
+      await page.getByLabel("Search family reintegration guides").fill("");
+      await page.locator('a[href="/veterans/family-reintegration/when-family-roles-become-caregiving-roles"]').click();
+      await page.getByRole("heading", { name: "When Family Roles Become Caregiving Roles" }).waitFor();
+      expect(await page.getByRole("heading", { name: "Use it to organize one next conversation and next step" }).count()).toBe(1);
+      expect(await page.locator('a[href*="Ability_Village_Veterans_Guide_7F_F_When_Family_Roles_Become_Caregiving_Roles"]').count()).toBe(1);
+      expect(await page.locator('a[href="https://www.caregiver.va.gov/"]').count()).toBe(1);
+      expect(await page.locator('[data-testid="family-guide-immediate-help"]').count()).toBe(0);
+
+      await page.goto("/veterans/family-reintegration/crisis-suicide-risk-family-safety-family", { waitUntil: "domcontentloaded" });
+      await page.locator('[data-testid="family-guide-immediate-help"]').waitFor();
+      expect(await page.getByRole("heading", { name: "Crisis, Suicide Risk and Family Safety" }).count()).toBe(1);
+      expect(await page.getByText("If someone is in immediate danger, call 911.", { exact: true }).count()).toBe(1);
+      expect(await page.getByText("988, then press 1", { exact: false }).count()).toBeGreaterThanOrEqual(1);
+      expect(await page.locator('a[href="https://www.veteranscrisisline.net/"]').count()).toBeGreaterThanOrEqual(2);
+      expect(await page.locator("body").innerText()).not.toContain("lethal means");
 
       await page.goto("/veterans/civilian-transition", { waitUntil: "domcontentloaded" });
       await page.getByRole("heading", { name: "Build your next civilian chapter, one practical step at a time" }).waitFor();
@@ -124,5 +186,5 @@ describe("Veterans transition and state benefits navigator", () => {
     } finally {
       await browser.close();
     }
-  }, 45_000);
+  }, 60_000);
 });

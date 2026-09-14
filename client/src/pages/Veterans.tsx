@@ -19,6 +19,7 @@ import { ConditionToHubCards } from "@/components/ConditionToHubCards";
 import { VETERANS_TOP_50, veteransIssueAnchor } from "@shared/veteransTop50";
 import { VETERANS_TRANSITION_GUIDES } from "@/pages/veterans/VeteransTransitionGuide";
 import { CIVILIAN_GUIDE_PATHWAYS, VETERANS_CIVILIAN_GUIDES } from "@/data/veteransCivilianGuides";
+import { FAMILY_REINTEGRATION_PATHWAYS, VETERANS_FAMILY_REINTEGRATION_GUIDES } from "@/data/veteransFamilyReintegrationGuides";
 
 
 const HUB_COLOR = "oklch(0.45 0.12 260)";
@@ -71,7 +72,7 @@ export default function VeteransPage() {
     <>
       <SEO
         title="Veterans Benefits and Transition Hub"
-        description="Practical Veterans transition and benefits resources, including official VA links, DD-214 guidance, health-care enrollment, claims navigation, state and local support, crisis resources, and caregiver help."
+        description="Practical Veterans transition, family-reintegration, and benefits resources, including official VA links, DD-214 guidance, health-care enrollment, claims navigation, state and local support, crisis resources, caregiver help, and coming-home guides for Veterans and families."
         url="/veterans"
         keywords="veterans disability benefits, VA disability, veteran mental health, veteran housing, PTSD resources"
         jsonLd={{
@@ -138,6 +139,29 @@ export default function VeteransPage() {
                   <div className="mt-6 flex flex-col gap-3 rounded-2xl bg-slate-50 p-5 sm:flex-row sm:items-center sm:justify-between">
                     <div><h3 className="font-bold text-slate-900">18 civilian-transition guides, organized in four paths</h3><p className="mt-1 text-sm leading-relaxed text-slate-600">Search the complete library, open the original supplied guide, and use the linked official or recognized starting points when you are ready.</p></div>
                     <Link href="/veterans/civilian-transition" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold text-white" style={{ backgroundColor: HUB_COLOR }}>Open civilian transition library <ArrowRight className="h-4 w-4" /></Link>
+                  </div>
+                </section>
+
+                <section data-testid="veterans-family-reintegration-pathway" className="border-y border-slate-200 py-10 md:py-12">
+                  <div className="max-w-3xl">
+                    <p className="mb-2 text-sm font-semibold uppercase tracking-widest" style={{ color: HUB_COLOR }}>Family, relationships and coming home</p>
+                    <h2 className="text-3xl font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>Find support for the changes that happen at home</h2>
+                    <p className="mt-3 text-lg leading-relaxed text-slate-700">Choose a situation, then choose the perspective that fits: Veteran or spouse/family. These 21 supplied guides cover returning home, parenting, relationships, household roles, caregiving, community, substance-use concerns, separation, and urgent safety. They offer general planning prompts and support routes, not diagnoses or individual medical, legal, financial, benefits, or relationship advice.</p>
+                  </div>
+                  <div className="mt-7 grid gap-x-8 border-t border-slate-200 md:grid-cols-2">
+                    {FAMILY_REINTEGRATION_PATHWAYS.map((pathway, index) => {
+                      const isUrgent = pathway.id === "safety";
+                      const firstGuide = VETERANS_FAMILY_REINTEGRATION_GUIDES.find((guide) => guide.pathway === pathway.id);
+                      return <Link key={pathway.id} href={`/veterans/family-reintegration#${firstGuide?.slug ?? ""}`} className={`group flex items-start gap-4 border-b py-5 text-left ${isUrgent ? "border-red-200 bg-red-50 px-4 md:col-span-2" : "border-slate-200"}`}>
+                        <span className={`mt-0.5 text-sm font-bold ${isUrgent ? "text-red-800" : "text-[oklch(0.45_0.12_260)]"}`}>0{index + 1}</span>
+                        <span className="min-w-0 flex-1"><span className="block text-lg font-bold text-slate-900 group-hover:text-[oklch(0.45_0.12_260)]">{pathway.label}</span><span className="mt-1 block text-sm leading-relaxed text-slate-600">{pathway.description}</span>{isUrgent && <span className="mt-2 block text-sm font-semibold text-red-900">Immediate danger: call 911. Veterans Crisis Line: 988 then press 1, text 838255, or chat.</span>}</span>
+                        <ArrowRight className={`mt-2 h-5 w-5 shrink-0 ${isUrgent ? "text-red-700" : "text-slate-400 group-hover:text-[oklch(0.45_0.12_260)]"}`} />
+                      </Link>;
+                    })}
+                  </div>
+                  <div className="mt-6 flex flex-col gap-3 bg-slate-50 p-5 sm:flex-row sm:items-center sm:justify-between">
+                    <div><h3 className="font-bold text-slate-900">21 Veteran and family guides, organized by situation</h3><p className="mt-1 text-sm leading-relaxed text-slate-600">Search by topic, filter to the Veteran or spouse/family perspective, read a short online starting point, or download the supplied original guide.</p></div>
+                    <Link href="/veterans/family-reintegration" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold text-white" style={{ backgroundColor: HUB_COLOR }}>Open family and reintegration guides <ArrowRight className="h-4 w-4" /></Link>
                   </div>
                 </section>
 
