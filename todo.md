@@ -11,7 +11,7 @@
 - [x] Audit the current Veterans Hub’s duplicated and secondary pathways against the new transition and 50-state navigator content
 - [x] Reorganize the Veterans Hub so staged transition guides, state/local navigation, crisis support, and deeper topics have a clear priority order
 - [x] Validate the upgraded Veterans Hub at desktop and phone widths
-- [ ] Publish the validated Veterans Hub reorganization and recheck the live Veterans Hub and 50-state navigator routes
+- [x] Confirm deployment propagation and recheck the published Veterans Hub and 50-state navigator routes
 
 ## Current request: Middle East Location Symbol
 - [x] Replace the Middle East location-selector moon marker with the supplied crescent-and-star symbol and verify the selector at desktop and phone widths
