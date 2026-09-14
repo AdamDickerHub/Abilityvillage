@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { chromium } from "playwright-core";
 import { VETERANS_STATE_NAVIGATOR } from "../client/src/data/veteransStateNavigator";
+import { getVeteransHelpCategories, matchesVeteransStateSearch } from "../client/src/lib/veteransStateNavigator";
 import { VETERANS_TRANSITION_GUIDES } from "../client/src/pages/veterans/VeteransTransitionGuide";
 
 describe("Veterans transition and state benefits navigator", () => {
@@ -24,6 +25,10 @@ describe("Veterans transition and state benefits navigator", () => {
       benefitsUrl: "https://veterans.ny.gov/",
       localHelpUrl: "https://veterans.ny.gov/office-locations",
     });
+    const newYork = VETERANS_STATE_NAVIGATOR.find((entry) => entry.state === "New York");
+    const alaska = VETERANS_STATE_NAVIGATOR.find((entry) => entry.state === "Alaska");
+    expect(newYork && matchesVeteransStateSearch(newYork, "county")).toBe(true);
+    expect(alaska && getVeteransHelpCategories(alaska)).toContain("Tribal Veteran support");
   });
 
   it("renders the hub pathway, source-boundary language, and selected state links", async () => {
@@ -52,11 +57,32 @@ describe("Veterans transition and state benefits navigator", () => {
 
       await page.goto("/veterans/state-benefits", { waitUntil: "domcontentloaded" });
       await page.getByRole("heading", { name: "50-State Veterans Benefits Navigator" }).waitFor();
-      await page.getByLabel("Choose your state").selectOption("New York");
+      await page.locator("#veterans-state").selectOption("New York");
       const result = page.locator('[data-testid="veterans-state-navigator-result"]');
       await result.waitFor();
       expect(await result.locator('a[href="https://veterans.ny.gov/"]').count()).toBe(1);
       expect(await result.locator('a[href="https://veterans.ny.gov/office-locations"]').count()).toBe(1);
+
+      await page.getByLabel("Search by state or help model").fill("new york");
+      const matchingResults = page.getByLabel("Matching state results");
+      expect(await matchingResults.getByRole("button", { name: /New York/ }).count()).toBe(1);
+      expect(await matchingResults.getByRole("button", { name: /Texas/ }).count()).toBe(0);
+      await page.getByLabel("Clear state navigator search").click();
+
+      await page.getByRole("button", { name: "Tribal Veteran support", exact: true }).click();
+      expect(await matchingResults.getByRole("button", { name: /Alaska/ }).count()).toBe(1);
+      expect(await matchingResults.getByRole("button", { name: /New York/ }).count()).toBe(0);
+      await page.getByRole("button", { name: "All help models" }).click();
+
+      await page.getByLabel("First state").selectOption("New York");
+      await page.getByLabel("Second state").selectOption("Texas");
+      const comparison = page.locator('[data-testid="veterans-state-comparison"]');
+      await comparison.waitFor();
+      expect(await comparison.getByRole("columnheader", { name: "New York" }).count()).toBe(1);
+      expect(await comparison.getByRole("columnheader", { name: "Texas" }).count()).toBe(1);
+      expect(await comparison.locator('a[href="https://veterans.ny.gov/office-locations"]').count()).toBe(1);
+      expect(await comparison.locator('a[href="https://tvc.texas.gov/claims/resources/"]').count()).toBe(1);
+      expect(await page.getByText("does not compare benefit amounts, eligibility", { exact: false }).count()).toBe(1);
       expect(await page.getByText("Links in this navigator were reviewed in September 2026", { exact: false }).count()).toBe(1);
     } finally {
       await browser.close();

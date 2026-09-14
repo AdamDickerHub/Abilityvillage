@@ -1,5 +1,14 @@
 # AbilityHub TODO
 
+## Current request: Veterans State Comparison and Navigator Usability
+- [x] Audit the documented state navigator fields and identify only comparison-ready source-backed information
+- [x] Add an accessible two-state comparison tool without inventing benefit eligibility or amounts
+- [x] Add search and category filters to the 50-State Veterans Benefits Navigator
+- [x] Add focused regression coverage and verify comparison and filters at desktop and phone widths
+- [x] Publish the enhanced Veterans state navigator
+- [ ] Deploy the Veterans navigator search, filter, and comparison enhancement in a new checkpoint
+- [ ] Recheck the live 50-State Veterans Benefits Navigator after deployment
+
 ## Current request: Veterans Benefits Navigator and Transition Guides
 - [x] Extract the supplied transition, DD-214, claims, health-care, missed-benefits, and 50-state navigator materials
 - [x] Add a clear Veterans Hub pathway that organizes the supplied materials by service-transition stage and benefit task
