@@ -15,7 +15,8 @@
 - [x] Add readable public guide-detail views for the civilian-transition materials, with source links and non-individualized boundaries
 - [x] Add focused regression coverage and verify the expanded Veterans Hub at desktop and phone widths
 - [x] Add focused desktop and phone verification for a public civilian-transition guide-detail route
-- [ ] Publish the civilian-transition Veterans Hub update and recheck its live route
+- [x] Verify fresh-session first-visit reliability for the production civilian-transition detail route without a cache-busting parameter
+- [x] Verify the plain production civilian-transition library route in the same fresh-session test
 
 ## Current request: Veterans Benefits Navigator and Transition Guides
 - [x] Extract the supplied transition, DD-214, claims, health-care, missed-benefits, and 50-state navigator materials
