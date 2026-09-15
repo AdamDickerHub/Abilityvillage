@@ -43,14 +43,21 @@ export default function AboutPage() {
                 <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: "oklch(0.72 0.15 55)" }}>Our Mission</span>
               </div>
               <h2 className="text-4xl font-bold mb-6" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
-                Connecting Every Person to the Support They Deserve
+                Ability Village Mission Statement
               </h2>
               <p className="text-gray-600 leading-relaxed mb-4">
-                Ability Village was born from a simple but powerful belief: that every person with a disability or special need — and every family, caregiver, and professional who supports them — deserves access to the best possible resources, regardless of where they live.
+                Ability Village exists to make support easier to find, understand, and use.
+              </p>
+              <p className="text-gray-600 leading-relaxed mb-4">
+                Our mission is to connect people with disabilities, neurodivergent individuals, veterans, families, caregivers, educators, and communities with practical, trustworthy, and accessible resources that support independence, dignity, informed choice, and quality of life.
+              </p>
+              <p className="text-gray-600 leading-relaxed mb-4">
+                We believe no one should have to navigate complicated systems alone. By bringing together resources for disability, education, healthcare, caregiving, veteran support, employment, accessibility, family needs, and community services, Ability Village helps people understand their options and take meaningful next steps.
               </p>
               <p className="text-gray-600 leading-relaxed mb-6">
-                We started as a US-focused directory and have grown into a truly international hub covering the USA, Canada, UK, and Europe — with plans to expand further. We cover not just the directory, but dentistry, foster care, advocacy, caregiving, veterans support, assistive technology, and much more.
+                We are committed to seeing the whole person, respecting individual differences, supporting families and caregivers, recognizing underlying needs, and providing information that is useful in real life — not just another list of referrals.
               </p>
+              <p className="font-semibold text-lg leading-relaxed mb-6" style={{ color: "oklch(0.38 0.12 192)" }}>One community. Many needs. A clearer path forward.</p>
               <div className="grid grid-cols-2 gap-4">
                 {[["28,971+", "Professionals"], ["10,533+", "Organizations"], ["120+", "Conditions"], ["100+", "Countries"]].map(([val, label]) => (
                   <div key={label} className="p-4 rounded-xl" style={{ backgroundColor: "oklch(0.97 0.02 80)" }}>

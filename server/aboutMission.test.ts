@@ -1,0 +1,24 @@
+import { chromium } from "playwright-core";
+import { describe, expect, it } from "vitest";
+
+describe("Ability Village About mission statement", () => {
+  it("renders the supplied mission statement without clipping at desktop and phone widths", async () => {
+    const browser = await chromium.launch({ executablePath: "/usr/bin/chromium", headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
+    const context = await browser.newContext({ baseURL: "http://localhost:3000" });
+    const page = await context.newPage();
+
+    try {
+      await page.goto("/about", { waitUntil: "domcontentloaded" });
+      await page.getByRole("heading", { name: "Ability Village Mission Statement" }).waitFor();
+      expect(await page.getByText("Ability Village exists to make support easier to find, understand, and use.", { exact: true }).isVisible()).toBe(true);
+      expect(await page.getByText("One community. Many needs. A clearer path forward.", { exact: true }).isVisible()).toBe(true);
+
+      await page.setViewportSize({ width: 390, height: 844 });
+      expect(await page.getByRole("heading", { name: "Ability Village Mission Statement" }).isVisible()).toBe(true);
+      expect(await page.getByText("We are committed to seeing the whole person, respecting individual differences, supporting families and caregivers, recognizing underlying needs, and providing information that is useful in real life — not just another list of referrals.", { exact: true }).isVisible()).toBe(true);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    } finally {
+      await browser.close();
+    }
+  }, 45_000);
+});

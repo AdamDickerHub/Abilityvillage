@@ -1,5 +1,10 @@
 # AbilityHub TODO
 
+## Current request: About Page Mission Statement
+- [x] Add the supplied Ability Village mission statement to the About page in a clear, accessible mission section
+- [x] Add focused regression coverage and verify the mission statement at desktop and phone widths
+- [ ] Publish and recheck the updated About page on the live Ability Village domain
+
 ## Current request: Whole-Person Support Philosophy
 - [x] Add the supplied whole-person support philosophy, No Wrong Door approach, practical-help commitments, and veteran/family-inclusive language to the public Resource Alignment Policy
 - [x] Verify the expanded policy’s readability and responsive layout alongside the in-progress resource-governance enhancements
