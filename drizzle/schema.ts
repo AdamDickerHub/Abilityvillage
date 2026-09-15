@@ -907,6 +907,31 @@ export type ResourceProposal = typeof resourceProposals.$inferSelect;
 export type InsertResourceProposal = typeof resourceProposals.$inferInsert;
 
 /**
+ * Private visitor and staff concerns about a named resource or its presentation.
+ * Records are never exposed through a public query; authorized editors use the
+ * review queue to document a decision and any follow-up.
+ */
+export const resourceConcerns = mysqlTable("resource_concerns", {
+  id: int("id").autoincrement().primaryKey(),
+  resourceName: varchar("resource_name", { length: 256 }).notNull(),
+  resourceReference: varchar("resource_reference", { length: 1024 }),
+  concernType: mysqlEnum("concern_type", ["accuracy", "accessibility", "representation", "safety_respect", "sponsorship_disclosure", "other"]).notNull(),
+  message: text("message").notNull(),
+  submitterName: varchar("submitter_name", { length: 256 }),
+  submitterEmail: varchar("submitter_email", { length: 320 }),
+  status: mysqlEnum("status", ["new", "reviewing", "resolved", "not_actionable"]).default("new").notNull(),
+  editorNotes: text("editor_notes"),
+  reviewedByUserId: int("reviewed_by_user_id"),
+  reviewedAt: timestamp("reviewed_at"),
+  resolvedAt: timestamp("resolved_at"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});
+
+export type ResourceConcern = typeof resourceConcerns.$inferSelect;
+export type InsertResourceConcern = typeof resourceConcerns.$inferInsert;
+
+/**
  * event_rsvps — tracks RSVPs for in-person/hybrid events (not webinars)
  */
 export const eventRsvps = mysqlTable("event_rsvps", {

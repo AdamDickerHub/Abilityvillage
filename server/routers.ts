@@ -63,6 +63,7 @@ import { hubDescriptionExperimentRouter } from "./routers/hubDescriptionExperime
 import { hubPathwaysRouter } from "./routers/hubPathways";
 import { fundingNotesRouter } from "./routers/fundingNotes";
 import { resourceProposalsRouter } from "./routers/resourceProposals";
+import { resourceConcernsRouter } from "./routers/resourceConcerns";
 import { podcastsRouter } from "./routers/podcasts";
 import { podcastEpisodesRouter } from "./routers/podcastEpisodes";
 import { caregiverToolkitRouter } from "./routers/caregiverToolkit";
@@ -118,6 +119,7 @@ export const appRouter = router({
   hubPathways: hubPathwaysRouter,
   fundingNotes: fundingNotesRouter,
   resourceProposals: resourceProposalsRouter,
+  resourceConcerns: resourceConcernsRouter,
   podcasts: podcastsRouter,
   podcastEpisodes: podcastEpisodesRouter,
   caregiverToolkit: caregiverToolkitRouter,

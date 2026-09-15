@@ -11,6 +11,7 @@ import {
   Video, Calendar, ChevronRight, Phone, Mail, Star, List, Map as MapIcon
 } from "lucide-react";
 import SEO from "@/components/SEO";
+import { ResourceReviewMeta } from "@/components/ResourceReviewMeta";
 
 type GroupType = "parent" | "caregiver" | "self-advocate" | "sibling" | "professional" | "condition-specific";
 type GroupFormat = "online" | "in-person" | "both";
@@ -268,6 +269,7 @@ export default function SupportGroupsPage() {
               <h2 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
                 <Star className="h-5 w-5 text-yellow-500" /> Featured Organizations
               </h2>
+              <p className="mb-4 max-w-3xl text-sm leading-relaxed text-slate-600">Featured organizations are selected using the <Link href="/resource-standards" className="font-semibold text-teal-800 underline underline-offset-4">Resource Alignment Policy</Link>. A featured selection is not a guarantee of any outside organization’s services or availability.</p>
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {featured.map(g => {
                   const FormatIcon = FORMAT_ICONS[g.format];
@@ -288,6 +290,7 @@ export default function SupportGroupsPage() {
                         <ExternalLink className="h-4 w-4 text-gray-400 shrink-0 group-hover:text-purple-500 transition-colors" />
                       </div>
                       <p className="text-xs text-gray-600 leading-relaxed">{g.summary}</p>
+                      <div className="mt-3"><ResourceReviewMeta compact /></div>
                     </a>
                   );
                 })}

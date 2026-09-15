@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import { Download, Printer, ExternalLink, BookOpen, FileText, Star, ChevronRight, Search, Filter } from "lucide-react";
 import { useState } from "react";
+import { ResourceReviewMeta } from "@/components/ResourceReviewMeta";
 
 const TEAL = "oklch(0.48 0.12 192)";
 const ORANGE = "oklch(0.72 0.15 55)";
@@ -153,6 +154,7 @@ export default function ParentResourceLibrary() {
                   </div>
                   <h3 className="font-bold text-gray-900 text-sm mb-2 leading-snug group-hover:text-gray-700" style={{ fontFamily: "'Playfair Display', serif" }}>{r.title}</h3>
                   <p className="text-xs text-gray-500 leading-relaxed flex-1">{r.description}</p>
+                  <div className="mt-3 min-h-4">{r.featured && <ResourceReviewMeta compact />}</div>
                   <div className="flex items-center gap-1 mt-3 text-xs font-semibold" style={{ color: TYPE_COLORS[r.type] }}>
                     Open <ChevronRight className="h-3 w-3 group-hover:translate-x-1 transition-transform" />
                   </div>

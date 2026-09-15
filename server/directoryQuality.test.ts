@@ -23,6 +23,15 @@ describe("directory quality safeguards", () => {
     expect(directory).toContain("const readableDbResults = useMemo");
   });
 
+  it("excludes legacy Autism Speaks imports from all public directory pathways", () => {
+    expect(router).toContain("const publicAutismSpeaksExclusion");
+    expect(router).toContain("LOWER(name) NOT LIKE '%autism speaks%'");
+    expect(router).toContain("LOWER(COALESCE(website, '')) NOT LIKE '%autismspeaks.org%'");
+    expect(router).toContain("whereParts.push(publicAutismSpeaksExclusion);");
+    expect(router).toContain("WHERE id = \${input.id} AND \${publicAutismSpeaksExclusion} LIMIT 1");
+    expect(router).toContain("WHERE \${publicAutismSpeaksExclusion} GROUP BY region");
+  });
+
   it("keeps clinic cards readable and only derives distance from a source-backed street address", () => {
     expect(directory).toContain("function DbDirectoryCard");
     expect(directory).toContain("break-words text-base font-bold leading-snug");

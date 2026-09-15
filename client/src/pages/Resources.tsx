@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
+import { ResourceReviewMeta } from "@/components/ResourceReviewMeta";
 import {
   FileText, Download, CheckSquare, BookOpen, Users, Calendar,
   DollarSign, Home, GraduationCap, Shield, Heart, Baby, Smile,
@@ -89,6 +90,7 @@ function ResourceCard({ title, href, icon: Icon, color, desc, badge }: { title: 
             )}
           </div>
           <p className="text-xs text-slate-700 leading-relaxed mt-1">{desc}</p>
+          {badge === "Featured" && <div className="mt-3"><ResourceReviewMeta compact /></div>}
         </div>
       </div>
       <div className="flex items-center gap-1 text-xs font-bold text-slate-900 mt-3 pl-12 underline underline-offset-4">

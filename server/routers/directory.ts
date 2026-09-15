@@ -63,6 +63,13 @@ function hasMeaningfulDirectoryRecord(row: any, type: "Professional" | "Organiza
   );
 }
 
+// Ability Village's public Resource Alignment Policy excludes Autism Speaks from
+// directory discovery. Keep any legacy import rows out of public search, direct
+// detail responses, and public counts without destructively purging audit history.
+const publicAutismSpeaksExclusion = sql`LOWER(name) NOT LIKE '%autism speaks%'
+  AND LOWER(COALESCE(website, '')) NOT LIKE '%autismspeaks.org%'
+  AND LOWER(COALESCE(sourceUrl, '')) NOT LIKE '%autismspeaks.org%'`;
+
 export const directoryRouter = router({
   /**
    * Search the DB-backed directory of 39,000+ organizations and professionals.
@@ -163,6 +170,7 @@ export const directoryRouter = router({
       // listing has a numeric primary key; exclude malformed records before counting,
       // ordering, or rendering any results.
       whereParts.push(sql`id REGEXP '^[0-9]+$'`);
+      whereParts.push(publicAutismSpeaksExclusion);
       if (hasQuery) {
         // Free-text search intentionally excludes address and geographic fields. Location
         // belongs to the dedicated country/state/city controls, not a provider match.
@@ -323,7 +331,7 @@ export const directoryRouter = router({
       if (!db) return null;
 
       const result = await db.execute(
-        sql`SELECT * FROM directory_listings WHERE id = ${input.id} LIMIT 1`
+        sql`SELECT * FROM directory_listings WHERE id = ${input.id} AND ${publicAutismSpeaksExclusion} LIMIT 1`
       ) as any;
       const rows = Array.isArray(result[0]) ? result[0] : result;
       if (!rows[0]) return null;
@@ -348,7 +356,7 @@ export const directoryRouter = router({
       if (!db) return {};
 
       const result = await db.execute(
-        sql`SELECT region, COUNT(*) as cnt FROM directory_listings GROUP BY region`
+        sql`SELECT region, COUNT(*) as cnt FROM directory_listings WHERE ${publicAutismSpeaksExclusion} GROUP BY region`
       ) as any;
       const rows = Array.isArray(result[0]) ? result[0] : result;
 
@@ -501,7 +509,7 @@ export const directoryRouter = router({
       const rows = await db.execute(sql`
         SELECT state, COUNT(*) as cnt
         FROM directory_listings
-        WHERE state IS NOT NULL AND state != ''
+        WHERE state IS NOT NULL AND state != '' AND ${publicAutismSpeaksExclusion}
         GROUP BY state
       `);
       const result: Record<string, number> = {};
@@ -528,7 +536,7 @@ export const directoryRouter = router({
                  SUM(type = 'Organization') AS organizations,
                  SUM(CASE WHEN conditions IS NOT NULL AND TRIM(conditions) NOT IN ('', '[]', 'null') THEN 1 ELSE 0 END) AS conditionTaggedListings
           FROM directory_listings
-          WHERE region = 'usa'
+          WHERE region = 'usa' AND ${publicAutismSpeaksExclusion}
         `),
         db.execute(sql`
           SELECT state,
@@ -537,7 +545,7 @@ export const directoryRouter = router({
                  SUM(type = 'Organization') AS organizations,
                  SUM(CASE WHEN conditions IS NOT NULL AND TRIM(conditions) NOT IN ('', '[]', 'null') THEN 1 ELSE 0 END) AS conditionTaggedListings
           FROM directory_listings
-          WHERE region = 'usa' AND state IS NOT NULL AND state != ''
+          WHERE region = 'usa' AND state IS NOT NULL AND state != '' AND ${publicAutismSpeaksExclusion}
           GROUP BY state
         `),
         db.execute(sql`
@@ -546,7 +554,7 @@ export const directoryRouter = router({
                  SUM(type = 'Organization') AS organizations,
                  SUM(CASE WHEN conditions IS NOT NULL AND TRIM(conditions) NOT IN ('', '[]', 'null') THEN 1 ELSE 0 END) AS conditionTaggedListings
           FROM directory_listings
-          WHERE LOWER(region) = 'canada'
+          WHERE LOWER(region) = 'canada' AND ${publicAutismSpeaksExclusion}
         `),
         db.execute(sql`
           SELECT state,
@@ -555,7 +563,7 @@ export const directoryRouter = router({
                  SUM(type = 'Organization') AS organizations,
                  SUM(CASE WHEN conditions IS NOT NULL AND TRIM(conditions) NOT IN ('', '[]', 'null') THEN 1 ELSE 0 END) AS conditionTaggedListings
           FROM directory_listings
-          WHERE LOWER(region) = 'canada' AND state IS NOT NULL AND state != ''
+          WHERE LOWER(region) = 'canada' AND state IS NOT NULL AND state != '' AND ${publicAutismSpeaksExclusion}
           GROUP BY state
         `),
       ]);

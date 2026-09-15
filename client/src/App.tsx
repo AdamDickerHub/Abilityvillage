@@ -23,6 +23,7 @@ import TechnologyPage from "./pages/Technology";
 import ConditionsPage from "./pages/Conditions";
 import ResourcesPage from "./pages/Resources";
 import ResourceSelectionStandards from "./pages/ResourceSelectionStandards";
+import ResourceConcerns from "./pages/ResourceConcerns";
 import MerchandisePage from "./pages/Merchandise";
 import MedicalTourismPage from "./pages/MedicalTourism";
 import HubCrisisSupport from "./pages/HubCrisisSupport";
@@ -39,6 +40,7 @@ import AdminOutrankIntegration from "./pages/AdminOutrankIntegration";
 import AdminDashboardPage from "./pages/AdminDashboard";
 import AdminBlogPage from "./pages/AdminBlog";
 import EditorWorkspacePage from "./pages/EditorWorkspace";
+import EditorResourceConcerns from "./pages/EditorResourceConcerns";
 import EditorHubPathways from "./pages/EditorHubPathways";
 import CMSWorkspacePage from "./pages/CMSWorkspace";
 import CMSPublicPage, { CMSPreviewPage } from "./pages/CMSPublicPage";
@@ -328,6 +330,7 @@ function Router() {
       <Route path="/technology" component={TechnologyPage} />
       <Route path="/resources" component={ResourcesPage} />
       <Route path="/resource-standards" component={ResourceSelectionStandards} />
+      <Route path="/resource-concerns" component={ResourceConcerns} />
       <Route path="/shop" component={MerchandisePage} />
       <Route path="/history" component={HistoryHub} />
       <Route path="/history/what-was-9-11" component={History911} />
@@ -373,6 +376,7 @@ function Router() {
       <Route path="/editors" component={CMSWorkspacePage} />
       <Route path="/editors/articles" component={AdminBlogPage} />
       <Route path="/editors/hub-pathways" component={EditorHubPathways} />
+      <Route path="/editors/resource-concerns" component={EditorResourceConcerns} />
       <Route path="/cms-preview/:id" component={CMSPreviewPage} />
       <Route path="/claim-listing" component={ClaimListingPage} />
       <Route path="/claim-listing/:id" component={ClaimListingPage} />

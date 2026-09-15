@@ -6,6 +6,7 @@ import { useEffect } from "react";
 import { ExternalLink, HeartHandshake, Star } from "lucide-react";
 import { useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
+import { Link } from "wouter";
 
 interface SponsorPlacementProps {
   context?: string;
@@ -42,11 +43,12 @@ export default function SponsorPlacement({ context, sponsor, targetPath, variant
   // Unused inventory deliberately leaves no placeholder, border, or layout gap.
   if (!partner) return null;
   const isSidebar = variant === "sidebar";
+  const isPaidPlacement = Boolean(active);
   return (
     <aside className={`rounded-2xl border border-teal-100 bg-gradient-to-br from-teal-50 to-white p-5 ${isSidebar ? "text-center" : ""} ${className}`} aria-label="Supporting partner">
       <div className={`mb-3 flex items-center gap-2 ${isSidebar ? "justify-center" : ""}`}>
         {variant === "banner" ? <HeartHandshake className="h-4 w-4 text-teal-700" /> : <Star className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />}
-        <span className="text-xs font-bold uppercase tracking-wide text-teal-800">{variant === "banner" ? "Presented with support from" : "Supporting partner"}{context ? ` · ${context}` : ""}</span>
+        <span className="text-xs font-bold uppercase tracking-wide text-teal-800">{isPaidPlacement ? "Sponsored placement" : variant === "banner" ? "Presented with support from" : "Supporting partner"}{context ? ` · ${context}` : ""}</span>
       </div>
       <div className={`flex gap-4 ${isSidebar ? "flex-col items-center" : "items-start"}`}>
         {partner.logoUrl && <img src={partner.logoUrl} alt={`${partner.name} logo`} className="h-14 w-14 shrink-0 rounded-xl border border-teal-100 bg-white object-contain p-1" />}
@@ -57,6 +59,7 @@ export default function SponsorPlacement({ context, sponsor, targetPath, variant
           <a href={partner.ctaHref} onClick={() => { if (active?.id) recordMetric.mutate({ placementId: Number(active.id), action: "click" }); }} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-teal-700 px-3 py-2 text-xs font-bold text-white transition hover:-translate-y-0.5 hover:bg-teal-800">
             {partner.ctaLabel}<ExternalLink className="h-3 w-3" />
           </a>
+          <p className="mt-3 text-xs leading-relaxed text-slate-600">{isPaidPlacement ? <>Disclosure: this is a paid sponsorship placement. Payment does not determine Ability Village’s editorial recommendations or resource selection. </> : <>Partner information is distinct from Ability Village’s editorial recommendations. </>}<Link href="/resource-standards#sponsorship-disclosure" className="font-bold text-teal-800 underline underline-offset-2">Read the disclosure standard</Link>.</p>
         </div>
       </div>
     </aside>

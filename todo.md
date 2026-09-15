@@ -1,5 +1,29 @@
 # AbilityHub TODO
 
+## Current request: Whole-Person Support Philosophy
+- [x] Add the supplied whole-person support philosophy, No Wrong Door approach, practical-help commitments, and veteran/family-inclusive language to the public Resource Alignment Policy
+- [x] Verify the expanded policy’s readability and responsive layout alongside the in-progress resource-governance enhancements
+- [ ] Publish and recheck the expanded policy on the live Ability Village domain
+
+## Current request: Resource Review, Concern Queue & Sponsorship Disclosure
+- [x] Add a clear public last-reviewed date to all editor-featured resource cards and recommendations without inventing historical review dates
+- [x] Create a protected editor resource-concern queue with review states, private notes, and resolution tracking
+- [x] Add a sponsorship-disclosure standard and reusable public disclosure treatment for partner or sponsored pages
+- [x] Add focused server and browser regression coverage for public dates, editor review controls, permissions, and sponsorship disclosures
+- [x] Verify the public and protected editor workflows at desktop and phone widths
+- [ ] Publish and recheck the governance enhancements on the live custom domain
+- [x] Add focused authenticated editor-queue regression coverage for status transitions, required closure notes, reviewer attribution, and resolution timestamps
+- [x] Verify the authenticated editor resource-concern workflow at desktop and phone widths, including private notes and closing decisions
+- [x] Perform controlled authenticated desktop and phone browser verification of the resource-concern queue, including a private note and a closing decision
+- [x] Add controlled authenticated browser regression coverage for the editor resource-concern UI flow and its updated status display
+- [x] Complete real authenticated browser verification of the editor queue’s private-note and closing-decision controls at desktop and phone widths
+- [x] Capture and document real authenticated visual confirmation of editor status and timestamp updates in the concern queue
+- [x] Remove any remaining Autism Speaks records from active public directory discovery and document the audit result
+- [x] Submit and close one clearly labeled internal verification concern through the real private editor queue, then confirm its status and timestamps at desktop and phone widths
+- [x] Recheck the real resolved internal verification record at authenticated phone width, confirming its private note and review/closure timestamps remain visible
+- [x] Support a safe status query in the private editor concern queue so authorized editors can link directly to New, Reviewing, Resolved, No action, or All views
+- [x] Perform a real authenticated compact-browser verification of the resolved internal concern, confirming the note and review/closure timestamps in the actual UI
+
 ## Current request: Resource Recommendation & Organizational Alignment Policy
 - [x] Publish the supplied Ability Village Resource Recommendation & Organizational Alignment Policy as a clear public page
 - [x] Link the policy from the site footer alongside other trust and governance information
