@@ -3,7 +3,7 @@
 ## Current request: Whole-Person Support Philosophy
 - [x] Add the supplied whole-person support philosophy, No Wrong Door approach, practical-help commitments, and veteran/family-inclusive language to the public Resource Alignment Policy
 - [x] Verify the expanded policy’s readability and responsive layout alongside the in-progress resource-governance enhancements
-- [ ] Publish and recheck the expanded policy on the live Ability Village domain
+- [x] Publish and recheck the expanded policy on the live Ability Village domain
 
 ## Current request: Resource Review, Concern Queue & Sponsorship Disclosure
 - [x] Add a clear public last-reviewed date to all editor-featured resource cards and recommendations without inventing historical review dates
@@ -11,7 +11,7 @@
 - [x] Add a sponsorship-disclosure standard and reusable public disclosure treatment for partner or sponsored pages
 - [x] Add focused server and browser regression coverage for public dates, editor review controls, permissions, and sponsorship disclosures
 - [x] Verify the public and protected editor workflows at desktop and phone widths
-- [ ] Publish and recheck the governance enhancements on the live custom domain
+- [x] Publish and recheck the governance enhancements on the live custom domain
 - [x] Add focused authenticated editor-queue regression coverage for status transitions, required closure notes, reviewer attribution, and resolution timestamps
 - [x] Verify the authenticated editor resource-concern workflow at desktop and phone widths, including private notes and closing decisions
 - [x] Perform controlled authenticated desktop and phone browser verification of the resource-concern queue, including a private note and a closing decision
