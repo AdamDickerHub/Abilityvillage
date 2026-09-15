@@ -1,5 +1,12 @@
 # AbilityHub TODO
 
+## Current request: Values-Aligned Autism Resource Recommendations
+- [x] Audit every public Autism Speaks reference and determine whether it is featured, recommended, directory-only, or context-specific
+- [x] Remove Autism Speaks from featured or trusted autism-resource presentation and replace it with source-backed autistic-led, disability-led, civil-rights, caregiver, communication, independence, accessibility, and practical-support resources where appropriate
+- [x] Add clear editorial resource-selection principles that distinguish contextual links from Ability Village recommendations or endorsements
+- [x] Add focused regression coverage and verify updated autism-resource paths at desktop and phone widths
+- [ ] Publish and verify the values-aligned autism-resource update
+
 ## Current request: Veterans State Comparison and Navigator Usability
 - [x] Audit the documented state navigator fields and identify only comparison-ready source-backed information
 - [x] Add an accessible two-state comparison tool without inventing benefit eligibility or amounts
@@ -23,7 +30,7 @@
 - [x] Organize the materials into clear Veterans Hub pathways for Veterans, spouses or families, relationship support, and urgent safety
 - [x] Add readable public guide-detail pages and original downloadable resources with source-aware safety and non-individualized boundaries
 - [x] Add focused regression coverage and verify the expanded family-reintegration pathway at desktop and phone widths
-- [ ] Publish the Veterans family-reintegration update and verify its live routes
+- [x] Publish the Veterans family-reintegration update and verify its live routes
 
 ## Current request: Community Hub Hero Readability Redesign
 - [x] Audit the shared hub-hero title, purpose, Start Here paths, topic links, contrast, and responsive layout

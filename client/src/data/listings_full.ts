@@ -23,27 +23,6 @@ export interface Listing {
 
 export const listings: Listing[] = [
   {
-    "id": "us001",
-    "name": "Autism Speaks",
-    "type": "Organization",
-    "category": "Autism Support",
-    "region": "usa",
-    "country": "United States",
-    "city": "New York",
-    "state": "NY",
-    "phone": "888-288-4762",
-    "website": "https://www.autismspeaks.org",
-    "description": "Leading autism science and advocacy organization. Funds research, advocates for rights, and provides resources for families.",
-    "conditions": [
-      "Autism",
-      "ASD"
-    ],
-    "verified": true,
-    "featured": true,
-    "rating": 4.8,
-    "reviews": 312
-  },
-  {
     "id": "us002",
     "name": "National Down Syndrome Society",
     "type": "Organization",

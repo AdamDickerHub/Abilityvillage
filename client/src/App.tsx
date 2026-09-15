@@ -22,6 +22,7 @@ import SelfAdvocatesPage from "./pages/SelfAdvocates";
 import TechnologyPage from "./pages/Technology";
 import ConditionsPage from "./pages/Conditions";
 import ResourcesPage from "./pages/Resources";
+import ResourceSelectionStandards from "./pages/ResourceSelectionStandards";
 import MerchandisePage from "./pages/Merchandise";
 import MedicalTourismPage from "./pages/MedicalTourism";
 import HubCrisisSupport from "./pages/HubCrisisSupport";
@@ -326,6 +327,7 @@ function Router() {
       <Route path="/self-advocates" component={SelfAdvocatesPage} />
       <Route path="/technology" component={TechnologyPage} />
       <Route path="/resources" component={ResourcesPage} />
+      <Route path="/resource-standards" component={ResourceSelectionStandards} />
       <Route path="/shop" component={MerchandisePage} />
       <Route path="/history" component={HistoryHub} />
       <Route path="/history/what-was-9-11" component={History911} />

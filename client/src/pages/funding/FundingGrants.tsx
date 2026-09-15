@@ -22,7 +22,6 @@ const HUB_BG = "oklch(0.98 0.02 30)";
 
 const GRANTS = [
   // Autism
-  { name: "Autism Speaks Family Services Grant", amount: "Up to $1,000", condition: "Autism", type: "Emergency/Family", region: "USA", desc: "Emergency financial assistance for families affected by autism. Covers therapy, respite care, safety equipment, and crisis situations.", url: "autismspeaks.org/family-services-grant" },
   { name: "ACT Today! (Autism Care and Treatment Today)", amount: "Varies", condition: "Autism", type: "Treatment", region: "USA", desc: "Grants for autism treatment, therapy, and assistive technology for families who cannot afford services.", url: "act-today.org" },
   { name: "Generation Rescue Family Grant", amount: "Up to $3,000", condition: "Autism", type: "Treatment", region: "USA", desc: "Biomedical treatment grants for children with autism whose families demonstrate financial need.", url: "generationrescue.org" },
   { name: "Autism Care Today Quarterly Assistance Program", amount: "Up to $1,000/quarter", condition: "Autism", type: "Ongoing", region: "USA", desc: "Quarterly financial assistance for autism-related expenses including therapy, supplements, and medical equipment.", url: "autismcaretoday.org" },
@@ -151,4 +150,3 @@ export default function FundingGrants() {
     </>
   );
 }
-

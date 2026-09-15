@@ -206,12 +206,6 @@ const GOV_PROGRAMS: GovProgram[] = [
     description: "Find your state's Parent Training and Information Center — free advocacy, IEP support, and resource navigation.",
   },
   {
-    name: "Autism Speaks Resource Guide",
-    url: "https://www.autismspeaks.org/resource-guide",
-    description: "Search by state for grants, therapy resources, financial assistance, recreation, housing, and transition services.",
-    covers: ["Grants", "Therapy resources", "Financial assistance", "Recreation", "Housing", "Transition services"],
-  },
-  {
     name: "Family Voices",
     url: "https://familyvoices.org",
     description: "Provides family support, healthcare navigation, and resources in every state for children with special health needs.",
@@ -898,7 +892,7 @@ export default function GrantsPage() {
                 {
                   icon: Globe,
                   title: "Check state-specific programs",
-                  desc: "Many states have Medicaid waivers, ABLE accounts, and autism-specific programs not listed here. Use the Autism Speaks Resource Guide to search by state.",
+                  desc: "Many states have Medicaid waivers, ABLE accounts, and disability-specific programs not listed here. Start with your state Medicaid agency, ABLE program, and Parent Training and Information Center for local navigation help.",
                 },
                 {
                   icon: Mic,

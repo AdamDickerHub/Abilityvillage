@@ -31,7 +31,7 @@ async function searchFirecrawl(query: string, limit = 5): Promise<FirecrawlResul
 
 // Trusted news domains for disability/health news
 const TRUSTED_DOMAINS = [
-  "autismspeaks.org", "autism.org", "cdc.gov", "nih.gov", "nimh.nih.gov",
+  "autism.org", "cdc.gov", "nih.gov", "nimh.nih.gov",
   "aaidd.org", "ndss.org", "epilepsy.com", "nami.org", "chadd.org",
   "adaa.org", "cerebralpalsy.org", "mda.org", "spinabifidaassociation.org",
   "fraxa.org", "rett.org", "disabilityrightsadvocates.org", "understood.org",

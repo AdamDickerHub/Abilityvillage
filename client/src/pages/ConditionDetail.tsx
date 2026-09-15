@@ -592,6 +592,12 @@ export default function ConditionDetailPage() {
                           </a>
                         ))}
                       </div>
+                      {condition.slug === "autism-spectrum-disorder" && (
+                        <div className="mt-5 border-t border-slate-200 pt-5">
+                          <p className="text-sm leading-relaxed text-slate-600">Ability Village presents multiple community, family, civil-rights, and practical-support perspectives. A resource link may be useful without representing an overall endorsement.</p>
+                          <Link href="/resource-standards" className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-teal-800 underline underline-offset-4">How Ability Village selects resources <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>

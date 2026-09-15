@@ -182,9 +182,9 @@ export default function DentrySensoryFriendly() {
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>How to Find a Sensory-Friendly Dentist</h2>
         <p className="text-gray-600 mb-5">Resources and strategies for finding the right dental provider.</p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            <div key="Autism Speaks Dental Provider Directory" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
-              <h4 className="font-semibold text-sm text-gray-900 mb-1">Autism Speaks Dental Provider Directory</h4>
-              <p className="text-xs text-gray-500 leading-relaxed">autismspeaks.org — Dental provider directory with sensory-friendly practices. Search by location.</p>
+            <div key="Ability Village Disability-Aware Dental Directory" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <h4 className="font-semibold text-sm text-gray-900 mb-1">Ability Village Disability-Aware Dental Directory</h4>
+              <p className="text-xs text-gray-500 leading-relaxed">Search local dental professionals here, then ask directly about sensory accommodations, communication needs, anesthesia options, and wait times.</p>
             </div>
             <div key="Special Care Dentistry Association (SCDA)" className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
               <h4 className="font-semibold text-sm text-gray-900 mb-1">Special Care Dentistry Association (SCDA)</h4>

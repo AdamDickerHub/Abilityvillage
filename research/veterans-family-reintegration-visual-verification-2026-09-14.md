@@ -16,3 +16,7 @@ The focused browser regression also confirmed that the floating Ask Anything but
 ## Automated validation
 
 `pnpm exec tsc --noEmit` completed successfully. `pnpm exec vitest run server/veteransTransitionNavigator.test.ts` completed successfully with four passing tests. The suite asserts 21 distinct records, the four pathways, Veteran and spouse/family audience filters, managed downloads, readable public guide routes, the Veterans Hub entry, urgent-help messaging, source links, and the phone floating-control safeguard.
+
+## Published-route check
+
+The published checkpoint is `1506dc5e`. After deployment, HTTPS checks returned `200` without redirects for the Veterans Hub, the family-reintegration library, the representative Veteran and spouse/family detail routes, and the urgent-safety detail route on `https://abilityvillage.com`. A fresh production rendering check also confirmed the library’s 21-guide count, Veteran and spouse/family labels, general-information boundaries, and immediate-help treatment; it confirmed the two representative non-urgent detail pages and that the urgent-safety detail page opens with its immediate-help panel before the guide content. The sandbox browser timed out before rendering configured production domains despite these successful deployed responses and production rendering checks; local browser rendering and focused Playwright coverage were successful.

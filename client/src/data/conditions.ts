@@ -80,7 +80,7 @@ export const conditions: Condition[] = [
       "Family support and parent training"
     ],
     resources: [
-      { name: "Autism Speaks", url: "https://www.autismspeaks.org", region: "USA" },
+      { name: "Autistic Self Advocacy Network (ASAN)", url: "https://autisticadvocacy.org/", region: "USA" },
       { name: "Autism Society of America", url: "https://www.autism-society.org", region: "USA" },
       { name: "Autism Ontario", url: "https://www.autismontario.com", region: "Canada" },
       { name: "National Autistic Society", url: "https://www.autism.org.uk", region: "UK" },
@@ -1882,8 +1882,7 @@ export const conditions: Condition[] = [
       "Parent education"
     ],
     resources: [
-      { name: "Hyperlexia Network", url: "https://www.hyperlexia.net", region: "USA" },
-      { name: "Autism Speaks", url: "https://www.autismspeaks.org", region: "USA" }
+      { name: "Hyperlexia Network", url: "https://www.hyperlexia.net", region: "USA" }
     ],
     relatedConditions: ["autism-spectrum-disorder", "speech-language-disorders", "intellectual-disability"]
   },
@@ -3294,7 +3293,7 @@ export const conditions: Condition[] = [
     symptoms: ["Loss of previously acquired language skills", "Loss of social skills", "Loss of bowel or bladder control", "Loss of play skills", "Loss of motor skills", "Seizures (in many cases)", "Behavioral changes", "Regression to earlier developmental level"],
     diagnosis: ["Developmental history (regression after normal development)", "Autism diagnostic tools (ADOS-2, ADI-R)", "EEG (to rule out Landau-Kleffner)", "MRI brain", "Metabolic and genetic testing"],
     treatments: ["ABA therapy", "Speech-language therapy", "Occupational therapy", "Seizure management", "Behavioral support", "Special education", "Family support", "Psychiatric medications if needed"],
-    resources: [{ name: "Autism Speaks (CDD resources)", url: "https://www.autismspeaks.org", region: "USA" }, { name: "National Autistic Society UK", url: "https://www.autism.org.uk", region: "UK" }],
+    resources: [{ name: "National Autistic Society UK", url: "https://www.autism.org.uk", region: "UK" }],
     relatedConditions: ["autism-spectrum-disorder", "epilepsy", "rett-syndrome", "intellectual-disability"]
   },
   {

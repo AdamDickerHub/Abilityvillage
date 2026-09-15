@@ -126,7 +126,7 @@ const PLANNING_STEPS: PlanningStep[] = [
     resources: [
       { label: "Letter of Intent Template (The Arc)", url: "https://thearc.org/resources/letter-of-intent" },
       { label: "My Life, My Plan (AAIDD)", url: "https://www.aaidd.org" },
-      { label: "Autism Speaks Future Planning Guide", url: "https://www.autismspeaks.org/tool-kit/transition-tool-kit" },
+      { label: "The Arc — Future Planning", url: "https://thearc.org/our-initiatives/future-planning" },
     ],
   },
   {
@@ -311,7 +311,6 @@ const PLANNING_STEPS: PlanningStep[] = [
     resources: [
       { label: "Special Needs Financial Planning (NAPFA)", url: "https://www.napfa.org" },
       { label: "Special Needs Alliance", url: "https://www.specialneedsalliance.org" },
-      { label: "Autism Speaks Financial Planning", url: "https://www.autismspeaks.org/financial-planning" },
     ],
   },
 ];
@@ -631,7 +630,6 @@ export default function FuturePlanningPage() {
                   { name: "NAELA", role: "Elder & Disability Law", url: "https://www.naela.org", desc: "National Academy of Elder Law Attorneys — specialists in disability and elder law." },
                   { name: "NAPFA", role: "Fee-Only Financial Planners", url: "https://www.napfa.org", desc: "Find a fee-only financial planner with special needs planning expertise." },
                   { name: "The Arc", role: "Future Planning Support", url: "https://thearc.org/our-initiatives/future-planning", desc: "Local Arc chapters offer future planning workshops, resources, and referrals." },
-                  { name: "Autism Speaks", role: "Financial Planning Guides", url: "https://www.autismspeaks.org/financial-planning", desc: "Free financial planning resources and guides specifically for autism families." },
                   { name: "Easterseals", role: "Planning & Benefits Navigation", url: "https://www.easterseals.com", desc: "Local Easterseals offices offer benefits counseling and future planning support." },
                 ].map(org => (
                   <div key={org.name} className="bg-white/10 backdrop-blur-sm rounded-xl p-4">
