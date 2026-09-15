@@ -1,5 +1,11 @@
 # AbilityHub TODO
 
+## Current request: Justin Gonyea Hero Image
+- [x] Upload the supplied Justin Gonyea image to managed storage and add it as a clearly labeled accessible hero-image choice
+- [x] Make the Justin Gonyea hero image live in the appropriate public hero selection with a responsive, respectful crop
+- [x] Add focused regression coverage and verify the live hero image at desktop and phone widths
+- [ ] Publish and recheck the Justin Gonyea hero image on the live Ability Village domain
+
 ## Current request: About Page Mission Statement
 - [x] Add the supplied Ability Village mission statement to the About page in a clear, accessible mission section
 - [x] Add focused regression coverage and verify the mission statement at desktop and phone widths

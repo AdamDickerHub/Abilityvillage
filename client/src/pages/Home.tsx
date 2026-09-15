@@ -30,6 +30,7 @@ import { conditions as allConditions, CATEGORY_LABELS } from "@/data/conditions"
 import { getConditionHub } from "@/data/conditionsExtended";
 import StartWithSituation from "@/components/StartWithSituation";
 import { COMMUNITY_HUBS } from "@/data/communityHubs";
+import { getHomeHeroImageChoice } from "@/data/homeHeroImages";
 
 // Ordered by aggregate opening activity recorded in the private hub-description
 // metrics through 2026-09-11. The General route remains first for visitors who
@@ -1093,6 +1094,7 @@ export default function Home() {
     description: homeContentByKey["home.hero.description"] ?? "Ability Village is the world's most comprehensive disability and special needs support hub — connecting families, caregivers, veterans, and self-advocates with the answers and resources they need across 100+ countries.",
     image: homeContentByKey["home.hero.image"] ?? "/manus-storage/hero-main_4305d6b6.jpg",
   };
+  const heroImageChoice = getHomeHeroImageChoice(heroContent.image);
 
   // Compute per-state/province listing counts for the map badges
   const stateCounts = useMemo(() => {
@@ -1125,11 +1127,12 @@ export default function Home() {
           <div className="absolute inset-0">
             <img
               src={heroContent.image}
-              alt="Diverse families and individuals with disabilities supported by Ability Village"
+              alt={heroImageChoice?.alt ?? "Ability Village community support"}
               loading="eager"
               fetchPriority="high"
               decoding="async"
               className="w-full h-full object-cover object-center"
+              style={{ objectPosition: heroImageChoice?.objectPosition }}
             />
             <div className="absolute inset-0" style={{ background: "linear-gradient(105deg, oklch(0.30 0.10 192 / 0.90) 0%, oklch(0.30 0.10 192 / 0.72) 50%, oklch(0.30 0.10 192 / 0.30) 100%)" }} />
           </div>

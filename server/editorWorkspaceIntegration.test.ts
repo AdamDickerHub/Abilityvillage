@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { appRouter } from "./routers";
 import type { TrpcContext } from "./_core/context";
+import { HOME_HERO_IMAGE_CHOICES } from "../client/src/data/homeHeroImages";
 
 const TINY_PNG = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScL5+wAAAABJRU5ErkJggg==";
 
@@ -13,6 +14,15 @@ function editorContext(): TrpcContext {
 }
 
 describe("editor workspace integration", () => {
+  it("includes Justin Gonyea as an accessible selectable homepage hero option", () => {
+    expect(HOME_HERO_IMAGE_CHOICES).toContainEqual(expect.objectContaining({
+      label: "Justin Gonyea · Bocce athlete",
+      value: "/manus-storage/justin-gonyea-bocce-hero_71b3d42f.jpeg",
+      alt: "Justin Gonyea standing outdoors in a blue polo shirt with a red-ribbon medal",
+      objectPosition: "50% top",
+    }));
+  });
+
   it("uploads an image, saves a live content block, and exposes the update publicly", async () => {
     const caller = appRouter.createCaller(editorContext());
     const blocks = await caller.siteContent.getAll();
