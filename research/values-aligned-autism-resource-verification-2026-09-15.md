@@ -19,3 +19,9 @@ The values-aligned autism-resource changes were reviewed locally at 1280×720 de
 ## Audit exception
 
 The broader pre-existing `server/conditionDirectoryBrowser.test.ts` was also run during validation and timed out waiting for its directory headings. Development logs showed no route or runtime failure associated with this release; they did show a pre-existing duplicate `Canada` React-key warning. Because this test concerns directory filtering beyond the values-aligned resource change, it was not used to claim validation of this release. The focused new regression and TypeScript check passed.
+
+## Production verification
+
+Published version `adbd6e82` was verified after deployment propagation on `https://abilityvillage.com`. The new `/resource-standards` page rendered its full resource-selection standards, including its distinction between contextual links and recommendations. The live `/support-groups` page rendered 26 groups, included Autistic Self Advocacy Network, and did not include Autism Speaks. The initial post-checkpoint request briefly reached the prior client bundle; the subsequent production browser check confirmed the new release after the deployment-complete notification.
+
+The final production recheck covered every primary changed surface. `/conditions/autism-spectrum-disorder` displayed Autistic Self Advocacy Network, Autism Society, Autism Ontario, National Autistic Society, and Autism Europe in its regional-support list without Autism Speaks. `/crisis-playbook` rendered the National Autistic Society meltdown resource and the Autism Society first-responder initiative after the respective scenarios were expanded. `/grants` displayed the revised state-specific-program guidance directing visitors to state Medicaid agencies, ABLE programs, and Parent Training and Information Centers instead of Autism Speaks. The live standards and support-group checks remain as documented above.

@@ -5,7 +5,8 @@
 - [x] Remove Autism Speaks from featured or trusted autism-resource presentation and replace it with source-backed autistic-led, disability-led, civil-rights, caregiver, communication, independence, accessibility, and practical-support resources where appropriate
 - [x] Add clear editorial resource-selection principles that distinguish contextual links from Ability Village recommendations or endorsements
 - [x] Add focused regression coverage and verify updated autism-resource paths at desktop and phone widths
-- [ ] Publish and verify the values-aligned autism-resource update
+- [x] Publish and verify the values-aligned autism-resource update
+- [x] Recheck every changed public autism-resource surface on the live custom domain after deployment propagation, including replacement links within expanded resource areas
 
 ## Current request: Veterans State Comparison and Navigator Usability
 - [x] Audit the documented state navigator fields and identify only comparison-ready source-backed information
