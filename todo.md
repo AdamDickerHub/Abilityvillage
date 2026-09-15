@@ -4,7 +4,7 @@
 - [x] Publish the supplied Ability Village Resource Recommendation & Organizational Alignment Policy as a clear public page
 - [x] Link the policy from the site footer alongside other trust and governance information
 - [x] Add focused route, content, and footer-link regression coverage and verify desktop and phone layouts
-- [ ] Publish and recheck the live organizational-alignment policy page and footer link
+- [x] Publish and recheck the live organizational-alignment policy page and footer link
 
 ## Current request: Values-Aligned Autism Resource Recommendations
 - [x] Audit every public Autism Speaks reference and determine whether it is featured, recommended, directory-only, or context-specific
