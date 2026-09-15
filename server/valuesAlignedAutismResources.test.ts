@@ -12,17 +12,17 @@ describe("values-aligned autism resource presentation", () => {
     expect(listings.some((listing) => /autism speaks/i.test(listing.name) || /autismspeaks\.org/i.test(listing.website))).toBe(false);
   });
 
-  it("renders the public selection standard and autism resources without an Autism Speaks recommendation", async () => {
+  it("renders the public policy, footer link, and autism resources without an Autism Speaks recommendation", async () => {
     const browser = await chromium.launch({ executablePath: "/usr/bin/chromium", headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
     const context = await browser.newContext({ baseURL: "http://localhost:3000" });
     const page = await context.newPage();
     try {
       await page.goto("/resource-standards", { waitUntil: "domcontentloaded" });
-      await page.getByRole("heading", { name: "How we select and present resources" }).waitFor();
-      expect(await page.getByRole("heading", { name: "A link can be useful without being an Ability Village recommendation" }).count()).toBe(1);
-      expect(await page.locator('a[href="https://autisticadvocacy.org/"]').count()).toBe(1);
-      expect(await page.locator('a[href="https://communicationfirst.org/aboutus/"]').count()).toBe(1);
-      expect(await page.locator('a[href="https://dredf.org/"]').count()).toBe(1);
+      await page.getByRole("heading", { name: "Resource Recommendation & Organizational Alignment Policy" }).waitFor();
+      expect(await page.getByRole("heading", { name: "What we consider before a prominent recommendation" }).count()).toBe(1);
+      expect(await page.getByRole("heading", { name: "A specific resource can be evaluated separately" }).count()).toBe(1);
+      expect(await page.getByRole("link", { name: "Resource Alignment Policy" }).count()).toBe(1);
+      expect(await page.getByText("Financial support or sponsorship never automatically guarantees editorial endorsement or preferred resource status.", { exact: true }).count()).toBe(1);
 
       await page.goto("/conditions/autism-spectrum-disorder", { waitUntil: "domcontentloaded" });
       await page.getByRole("heading", { name: "Autism Spectrum Disorder (ASD)", exact: true }).waitFor();

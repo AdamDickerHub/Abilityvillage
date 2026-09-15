@@ -90,7 +90,7 @@ const hubColumns = [
       ["Picture Naming Practice", "/tools/speech-progress-tracker"],
       ["Blog & Articles", "/blog"],
       ["Support Groups", "/support-groups"],
-      ["How We Select Resources", "/resource-standards"],
+      ["Resource Alignment Policy", "/resource-standards"],
       ["Life Stage Playbooks", "/playbooks"],
       ["Crisis Playbook", "/crisis-playbook"],
       ["About Us", "/about"],
