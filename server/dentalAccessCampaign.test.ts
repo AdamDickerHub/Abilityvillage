@@ -7,6 +7,7 @@ const page = readFileSync(resolve(root, "client/src/pages/DentalAccessPetition.t
 const app = readFileSync(resolve(root, "client/src/App.tsx"), "utf8");
 const router = readFileSync(resolve(root, "server/routers/dentalAccess.ts"), "utf8");
 const schema = readFileSync(resolve(root, "drizzle/schema.ts"), "utf8");
+const dentistry = readFileSync(resolve(root, "client/src/pages/Dentistry.tsx"), "utf8");
 
 describe("Dental Access for Every Ability campaign", () => {
   it("registers the requested public petition and protected editor-review routes", () => {
@@ -43,5 +44,20 @@ describe("Dental Access for Every Ability campaign", () => {
     const guardMatches = router.match(/isHoneypotTriggered\(input\.websiteConfirm\)/g) ?? [];
     expect(guardMatches).toHaveLength(3);
     expect(page).toContain("HoneypotField");
+  });
+
+  it("provides campaign sharing actions and a special-needs dentistry petition card", () => {
+    expect(page).toContain("Dental Access for Every Ability Petition — Special-Needs Dental Care");
+    expect(page).toContain("special needs dentistry petition, inclusive dental care");
+    expect(page).toContain('image="/manus-storage/dental-access-petition-special-needs_f8f8c8fb.jpg"');
+    expect(page).toContain("Share the petition for special-needs dental care");
+    expect(page).toContain("facebook.com/sharer/sharer.php");
+    expect(page).toContain("x.com/intent/post");
+    expect(page).toContain("linkedin.com/sharing/share-offsite");
+    expect(page).toContain("Copy petition link");
+    expect(dentistry).toContain("Dental Access petition");
+    expect(dentistry).toContain("Special-needs dentistry should be easier to find.");
+    expect(dentistry).toContain("dental-access-petition-special-needs_f8f8c8fb.jpg");
+    expect(dentistry).toContain("A wheelchair user, caregiver, and dentist preparing together");
   });
 });

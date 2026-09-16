@@ -246,20 +246,19 @@ export default function DentistryPage() {
 		                  <div className="mt-6 flex flex-wrap gap-3">
 		                    <Link href="/dentistry/sensory-friendly" className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-teal-800"><Heart className="h-4 w-4" />Open sensory-friendly dentist guide <ArrowRight className="h-4 w-4" /></Link>
 		                    <Link href="/directory?type=Professional&category=Inclusive%20Dentistry" className="inline-flex items-center gap-2 rounded-xl border border-teal-300 bg-white px-5 py-3 text-sm font-bold text-teal-900 transition-colors hover:bg-teal-100"><MapPin className="h-4 w-4" />Search inclusive dentistry</Link>
-		                    <Link href="/petiton_for_dental_care" className="inline-flex items-center gap-2 rounded-xl border border-teal-300 bg-white px-5 py-3 text-sm font-bold text-teal-900 transition-colors hover:bg-teal-100"><Users className="h-4 w-4" />Dental Access campaign</Link>
-		                  </div>
-	                </div>
-	                <aside className="bg-teal-800 p-7 text-white sm:p-9">
-	                  <h3 className="text-lg font-bold">Ask before you book</h3>
-	                  <ul className="mt-4 space-y-3 text-sm leading-6 text-teal-50">
-	                    <li>Can we schedule a short visit to meet the team and see the space first?</li>
-	                    <li>Which accommodations can you offer for lighting, sound, waits, communication, or movement?</li>
-	                    <li>Who should we speak with about medical history, sedation questions, or complex-care referrals?</li>
-	                  </ul>
-	                  <p className="mt-5 text-xs leading-5 text-teal-100">A listing is not a clinical recommendation. Confirm current services, accessibility, and fit directly with the office.</p>
-	                </aside>
-	              </div>
-	            </section>
+                  </div>
+                </div>
+                <Link href="/petiton_for_dental_care" className="group relative isolate min-h-[330px] overflow-hidden bg-slate-950 p-7 text-white sm:p-9" aria-label="Open the Dental Access for Every Ability petition for special-needs dental care">
+                  <img src="/manus-storage/dental-access-petition-special-needs_f8f8c8fb.jpg" alt="A wheelchair user, caregiver, and dentist preparing together for an inclusive dental visit" className="absolute inset-0 -z-10 h-full w-full object-cover object-right" />
+                  <div className="absolute inset-0 -z-10 bg-gradient-to-r from-slate-950 via-slate-950/85 to-slate-950/35" aria-hidden="true" />
+                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-100">Dental Access petition</p>
+                  <h3 className="mt-2 max-w-sm text-2xl font-bold leading-tight">Special-needs dentistry should be easier to find.</h3>
+                  <p className="mt-4 max-w-sm text-sm leading-6 text-slate-100">Support the Dental Access for Every Ability petition for more inclusive dental care, stronger provider support, and clearer pathways for families.</p>
+                  <span className="mt-6 inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-teal-900 transition-colors group-hover:bg-teal-50"><Users className="h-4 w-4" />Open the petition <ArrowRight className="h-4 w-4" /></span>
+                  <p className="mt-5 max-w-sm text-xs leading-5 text-slate-200">Signing is optional. The petition shows only an aggregate supporter count publicly.</p>
+                </Link>
+              </div>
+            </section>
 	            <section id="open-dental-chair-pathway" className="rounded-3xl border-2 border-slate-800 bg-white p-7 sm:p-9" aria-labelledby="open-dental-chair-heading">
 	              <div className="grid gap-8 lg:grid-cols-[.82fr_1.18fr] lg:items-start">
 	                <div>
