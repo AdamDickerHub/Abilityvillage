@@ -3,6 +3,7 @@ export type HomeHeroImageChoice = {
   label: string;
   alt: string;
   objectPosition?: string;
+  transform?: string;
 };
 
 export const HOME_HERO_IMAGE_CHOICES: readonly HomeHeroImageChoice[] = [
@@ -16,6 +17,7 @@ export const HOME_HERO_IMAGE_CHOICES: readonly HomeHeroImageChoice[] = [
     label: "Justin Gonyea · Bocce athlete",
     alt: "Justin Gonyea standing outdoors in a blue polo shirt with a red-ribbon medal",
     objectPosition: "50% top",
+    transform: "translateX(7%) scale(1.23)",
   },
 ] as const;
 

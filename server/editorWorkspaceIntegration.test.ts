@@ -20,6 +20,7 @@ describe("editor workspace integration", () => {
       value: "/manus-storage/justin-gonyea-bocce-hero_71b3d42f.jpeg",
       alt: "Justin Gonyea standing outdoors in a blue polo shirt with a red-ribbon medal",
       objectPosition: "50% top",
+      transform: "translateX(7%) scale(1.23)",
     }));
   });
 

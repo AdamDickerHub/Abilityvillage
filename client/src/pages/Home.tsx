@@ -1132,7 +1132,10 @@ export default function Home() {
               fetchPriority="high"
               decoding="async"
               className="w-full h-full object-cover object-center"
-              style={{ objectPosition: heroImageChoice?.objectPosition }}
+              style={{
+                objectPosition: heroImageChoice?.objectPosition,
+                transform: heroImageChoice?.transform,
+              }}
             />
             <div className="absolute inset-0" style={{ background: "linear-gradient(105deg, oklch(0.30 0.10 192 / 0.90) 0%, oklch(0.30 0.10 192 / 0.72) 50%, oklch(0.30 0.10 192 / 0.30) 100%)" }} />
           </div>
