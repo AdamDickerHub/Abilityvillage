@@ -551,9 +551,25 @@ export const dentalAccessProfessionalFeedback = mysqlTable("dental_access_profes
   statusCreatedIdx: index("dental_access_professional_feedback_status_created_idx").on(table.status, table.createdAt),
 }));
 
+/**
+ * Anonymous interaction signals for the Dental Access campaign. These rows do
+ * not contain account IDs, names, email addresses, IP addresses, message text,
+ * or third-party sharing outcomes. Public reporting is aggregate only.
+ */
+export const dentalPetitionShareActivity = mysqlTable("dental_petition_share_activity", {
+  id: int("id").autoincrement().primaryKey(),
+  actionType: mysqlEnum("action_type", [
+    "email", "facebook", "x", "linkedin", "copy_link", "caption_copy", "flyer_download",
+  ]).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+}, table => ({
+  actionCreatedIdx: index("dental_petition_share_activity_action_created_idx").on(table.actionType, table.createdAt),
+}));
+
 export type DentalPetitionSignature = typeof dentalPetitionSignatures.$inferSelect;
 export type DentalAccessStory = typeof dentalAccessStories.$inferSelect;
 export type DentalAccessProfessionalFeedback = typeof dentalAccessProfessionalFeedback.$inferSelect;
+export type DentalPetitionShareActivity = typeof dentalPetitionShareActivity.$inferSelect;
 
 /**
  * Blog posts for the Disability News & Resources section.

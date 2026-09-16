@@ -60,4 +60,18 @@ describe("Dental Access for Every Ability campaign", () => {
     expect(dentistry).toContain("dental-access-petition-special-needs_f8f8c8fb.jpg");
     expect(dentistry).toContain("A wheelchair user, caregiver, and dentist preparing together");
   });
+
+  it("offers copy-ready captions, an approved offline flyer, and aggregate-only interaction reporting", () => {
+    expect(page).toContain("Ready-to-copy captions");
+    expect(page).toContain("Community newsletter or group");
+    expect(page).toContain("Download the campaign flyer");
+    expect(page).toContain("Download flyer (PDF)");
+    expect(page).toContain('flyerDownloadUrl = "/api/downloads/dental-access-petition-flyer"');
+    expect(page).toContain("Aggregate campaign activity");
+    expect(page).toContain("They do not show names, contact information, message contents");
+    expect(router).toContain("publicActivitySummary");
+    expect(router).toContain("recordShareActivity");
+    expect(schema).toContain('mysqlTable("dental_petition_share_activity"');
+    expect(schema).toContain('"caption_copy", "flyer_download"');
+  });
 });

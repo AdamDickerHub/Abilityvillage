@@ -6,6 +6,7 @@ import {
   dentalAccessProfessionalFeedback,
   dentalAccessStories,
   dentalPetitionSignatures,
+  dentalPetitionShareActivity,
 } from "../../drizzle/schema";
 import { confirmationEmailShell, escapeEmailHtml, sendEmail } from "../_core/email";
 import { notifyOwner } from "../_core/notification";
@@ -46,6 +47,10 @@ const professionalRoles = [
   "other",
 ] as const;
 
+const shareActivityTypes = [
+  "email", "facebook", "x", "linkedin", "copy_link", "caption_copy", "flyer_download",
+] as const;
+
 const editorProcedure = protectedProcedure.use(({ ctx, next }) => {
   if (ctx.user.role !== "admin" && ctx.user.role !== "editor") {
     throw new TRPCError({ code: "FORBIDDEN", message: "Editor access required" });
@@ -63,8 +68,34 @@ async function signatureCount() {
   return Number(result?.total ?? 0);
 }
 
+async function shareActivitySummary() {
+  const db = await getDb();
+  if (!db) return { shareActions: 0, flyerDownloads: 0, totalInteractions: 0 };
+  const rows = await db
+    .select({ actionType: dentalPetitionShareActivity.actionType, total: count() })
+    .from(dentalPetitionShareActivity)
+    .groupBy(dentalPetitionShareActivity.actionType);
+  const totals = Object.fromEntries(rows.map(row => [row.actionType, Number(row.total ?? 0)]));
+  const flyerDownloads = Number(totals.flyer_download ?? 0);
+  const shareActions = shareActivityTypes
+    .filter(action => action !== "flyer_download")
+    .reduce((sum, action) => sum + Number(totals[action] ?? 0), 0);
+  return { shareActions, flyerDownloads, totalInteractions: shareActions + flyerDownloads };
+}
+
 export const dentalAccessRouter = router({
   publicSummary: publicProcedure.query(async () => ({ signatureCount: await signatureCount() })),
+
+  publicActivitySummary: publicProcedure.query(shareActivitySummary),
+
+  recordShareActivity: publicProcedure
+    .input(z.object({ actionType: z.enum(shareActivityTypes) }))
+    .mutation(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Campaign activity is temporarily unavailable." });
+      await db.insert(dentalPetitionShareActivity).values({ actionType: input.actionType });
+      return shareActivitySummary();
+    }),
 
   signPetition: publicProcedure
     .input(z.object({

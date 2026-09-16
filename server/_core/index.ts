@@ -17,6 +17,7 @@ import { registerCmsRedirects } from "../cmsRedirects";
 import { registerOutrankWebhook } from "../outrankWebhook";
 import { registerFundraisingProviderWebhook } from "../fundraisingProvider";
 import { registerSponsorshipStripeWebhook } from "../sponsorshipStripe";
+import { registerPetitionFlyerDownload } from "../petitionFlyerDownload";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -53,6 +54,7 @@ async function startServer() {
   registerSitemapRoute(app);
   registerOutrankWebhook(app);
   registerFundraisingProviderWebhook(app);
+  registerPetitionFlyerDownload(app);
   // Scheduled endpoints — must be registered BEFORE tRPC to avoid fallthrough
   app.post("/api/scheduled/publish-blog-post", publishBlogPostHandler);
   app.post("/api/scheduled/automated-blog-writer", automatedBlogWriterHandler);

@@ -1,10 +1,24 @@
 import { describe, expect, it, vi } from "vitest";
 
 const harness = vi.hoisted(() => {
-  const state = { hasSignature: false, signatureValues: [] as Array<Record<string, unknown>>, storyValues: [] as Array<Record<string, unknown>> };
+  const state = {
+    hasSignature: false,
+    signatureValues: [] as Array<Record<string, unknown>>,
+    storyValues: [] as Array<Record<string, unknown>>,
+    activityValues: [] as Array<Record<string, unknown>>,
+  };
   const db = {
     select: vi.fn((projection: Record<string, unknown>) => ({
       from: vi.fn(() => {
+        if ("actionType" in projection) {
+          return {
+            groupBy: vi.fn(async () => Object.entries(state.activityValues.reduce<Record<string, number>>((totals, value) => {
+              const actionType = String(value.actionType);
+              totals[actionType] = (totals[actionType] ?? 0) + 1;
+              return totals;
+            }, {})).map(([actionType, total]) => ({ actionType, total }))),
+          };
+        }
         if ("total" in projection) return Promise.resolve([{ total: state.hasSignature ? 1 : 0 }]);
         return {
           where: vi.fn(() => ({
@@ -18,10 +32,12 @@ const harness = vi.hoisted(() => {
         if ("emailHash" in table) {
           state.hasSignature = true;
           state.signatureValues.push(values);
+        } else if ("actionType" in table) {
+          state.activityValues.push(values);
         } else {
           state.storyValues.push(values);
         }
-        return [{ insertId: state.signatureValues.length + state.storyValues.length }];
+        return [{ insertId: state.signatureValues.length + state.storyValues.length + state.activityValues.length }];
       }),
     })),
   };
@@ -83,5 +99,19 @@ describe("Dental Access petition router", () => {
   it("keeps campaign review access restricted to editors and administrators", async () => {
     const visitorCaller = dentalAccessRouter.createCaller(visitorContext);
     await expect(visitorCaller.editorSummary()).rejects.toMatchObject({ code: "FORBIDDEN" });
+  });
+
+  it("records only anonymous campaign action categories and reports aggregate activity", async () => {
+    harness.state.activityValues.length = 0;
+    const caller = dentalAccessRouter.createCaller(publicContext);
+
+    await caller.recordShareActivity({ actionType: "facebook" });
+    const result = await caller.recordShareActivity({ actionType: "flyer_download" });
+
+    expect(harness.state.activityValues).toEqual([
+      { actionType: "facebook" },
+      { actionType: "flyer_download" },
+    ]);
+    expect(result).toEqual({ shareActions: 1, flyerDownloads: 1, totalInteractions: 2 });
   });
 });

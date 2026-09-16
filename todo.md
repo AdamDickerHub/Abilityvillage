@@ -1,5 +1,16 @@
 # AbilityHub TODO
 
+## Current request: Dental Petition Captions, Flyer & Share Activity
+- [x] Add ready-to-copy platform-specific petition captions for email, Facebook, X, LinkedIn, and community sharing without overstating campaign outcomes
+- [x] Create an accessible downloadable Dental Access campaign flyer using the approved petition graphic, campaign link, and action-focused offline-sharing copy
+- [x] Add an aggregate-only petition share-activity dashboard that records intentional share actions and flyer downloads without storing visitor identities or message contents
+- [x] Add clear disclosure that counts are interaction signals, not verified external social-network reposts or impressions
+- [x] Add focused server and browser coverage for captions, flyer download, aggregate-only share events, privacy boundaries, and responsive layout
+- [x] Create and upload a distinct print-ready campaign flyer that visibly includes the petition URL and offline-sharing call to action
+- [x] Add an exercised browser regression for caption copying, flyer download, activity disclosure, and phone-width responsive behavior
+- [x] Ensure the flyer action delivers the PDF as a browser download rather than relying on a cross-origin storage redirect
+- [ ] Publish and recheck the petition sharing enhancements on the live Ability Village domain
+
 ## Current request: Dental Petition Share Graphic
 - [x] Upload the supplied Dental Access petition graphic to managed storage as the campaign’s social-sharing asset
 - [x] Replace the petition page Open Graph and social-preview image with the supplied campaign graphic while retaining accurate special-needs dental-care metadata

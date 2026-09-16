@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "wouter";
-import { AlertTriangle, ArrowRight, Building2, Check, CheckCircle2, ClipboardCheck, HeartHandshake, Link2, Mail, MapPin, MessageSquareHeart, Search, Send, ShieldCheck, Stethoscope, Users } from "lucide-react";
+import { AlertTriangle, ArrowRight, BarChart3, Building2, Check, CheckCircle2, ClipboardCheck, Download, HeartHandshake, Link2, Mail, MapPin, MessageSquareHeart, Search, Send, ShieldCheck, Stethoscope, Users } from "lucide-react";
 import { FaFacebookF, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
 import PageLayout from "@/components/PageLayout";
 import SEO from "@/components/SEO";
@@ -105,21 +105,76 @@ function ProfessionalForm() {
   return <form noValidate onSubmit={handleSubmit} className="relative space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7"><HoneypotField value={form.websiteConfirm} onChange={value => update("websiteConfirm", value)} /><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-teal-800">Dental professionals—we need you</p><h3 className="mt-1 font-serif text-2xl font-bold text-slate-950">Tell us what would help you say “yes, we can help.”</h3><p className="mt-2 text-sm leading-6 text-slate-600">This is a private feedback form, not a public practice listing or certification.</p></div><div className="grid gap-4 sm:grid-cols-2"><Input label="Your name" name="professional-name" value={form.name} onChange={value => update("name", value)} error={errors.name} required /><Input label="Email address" name="professional-email" value={form.email} onChange={value => update("email", value)} error={errors.email} required type="email" /><Input label="Organization or practice" name="professional-organization" value={form.organization} onChange={value => update("organization", value)} placeholder="Optional" /><Select label="Role or setting" name="professional-role" value={form.professionalRole} onChange={value => update("professionalRole", value)} error={errors.professionalRole} options={professionalRoleOptions} required /><Input label="Country or region" name="professional-country" value={form.country} onChange={value => update("country", value)} placeholder="Optional" /><Input label="State, province, or territory" name="professional-state" value={form.stateProvince} onChange={value => update("stateProvince", value)} placeholder="Optional" /></div><label className="block"><span className="mb-2 block text-sm font-bold text-slate-800">What barriers make it harder to serve more patients? *</span><textarea required rows={6} value={form.barriers} onChange={event => update("barriers", event.target.value)} aria-invalid={Boolean(errors.barriers)} aria-describedby={errors.barriers ? "professional-barriers-error" : undefined} placeholder="For example: reimbursement, staffing, training, equipment, hospital access, sedation capacity, referral networks, or appointment-time constraints." className={`w-full resize-y rounded-xl border bg-white px-4 py-3 text-sm leading-6 text-slate-950 outline-none focus:ring-4 ${errors.barriers ? "border-red-400 focus:ring-red-100" : "border-slate-300 focus:border-teal-700 focus:ring-teal-100"}`} /></label><ErrorText id="professional-barriers-error">{errors.barriers}</ErrorText><label className="block"><span className="mb-2 block text-sm font-bold text-slate-800">What support would help?</span><textarea rows={4} value={form.supportNeeded} onChange={event => update("supportNeeded", event.target.value)} placeholder="Optional" className="w-full resize-y rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm leading-6 text-slate-950 outline-none focus:border-teal-700 focus:ring-4 focus:ring-teal-100" /></label><label className="flex items-start gap-3 text-sm leading-6 text-slate-700"><input type="checkbox" checked={form.listingInterest} onChange={event => update("listingInterest", event.target.checked)} className="mt-1 h-4 w-4 accent-teal-700" /><span>I would like to learn about listing my practice in Ability Village’s directory.</span></label><label className={`flex items-start gap-3 rounded-xl border p-4 text-sm leading-6 ${errors.consent ? "border-red-400 bg-red-50" : "border-slate-200 bg-slate-50"}`}><input type="checkbox" checked={form.consent} onChange={event => update("consent", event.target.checked)} className="mt-1 h-4 w-4 accent-teal-700" /><span>I understand this response is private, is reviewed by Ability Village, and does not automatically create a listing or public endorsement.</span></label><ErrorText id="professional-consent-error">{errors.consent}</ErrorText>{errors.form && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm font-semibold text-red-700">{errors.form}</p>}<button disabled={submit.isPending} type="submit" className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-teal-800 disabled:opacity-60">{submit.isPending ? "Sending…" : <><Stethoscope className="h-4 w-4" />Share professional feedback</>}</button></form>;
 }
 
+type ShareActionType = "email" | "facebook" | "x" | "linkedin" | "copy_link" | "caption_copy" | "flyer_download";
+
+const petitionCaptionTemplates = [
+  {
+    id: "email",
+    label: "Email to family or community",
+    text: "I am sharing Ability Village’s Dental Access for Every Ability petition. It calls for practical improvements that can help people with disabilities and special healthcare needs find respectful, accessible dental care. Please read and share if this matters to you:",
+  },
+  {
+    id: "facebook",
+    label: "Facebook",
+    text: "Dental care should be accessible care. Please support the Dental Access for Every Ability petition for people with disabilities, families, caregivers, and dental teams working toward more inclusive care.",
+  },
+  {
+    id: "x",
+    label: "X",
+    text: "No one should have to delay dental care because the right support is too hard to find. Support the Dental Access for Every Ability petition for inclusive special-needs dentistry.",
+  },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    text: "Accessible dentistry takes training, time, staffing, referral networks, and practical support. I am sharing Ability Village’s Dental Access for Every Ability petition for people with disabilities and special healthcare needs.",
+  },
+  {
+    id: "community",
+    label: "Community newsletter or group",
+    text: "Please consider sharing the Dental Access for Every Ability petition with your community. The campaign invites families, caregivers, dental professionals, educators, healthcare organizations, and advocates to support more inclusive dental care.",
+  },
+] as const;
+
 function PetitionShareActions() {
   const [copied, setCopied] = useState(false);
+  const [copiedCaption, setCopiedCaption] = useState<string | null>(null);
+  const recordedActions = useRef(new Set<ShareActionType>());
+  const activity = trpc.dentalAccess.publicActivitySummary.useQuery();
+  const recordActivity = trpc.dentalAccess.recordShareActivity.useMutation({
+    onSuccess: () => void activity.refetch(),
+  });
   const petitionUrl = "https://abilityvillage.com/petiton_for_dental_care";
+  const flyerPreviewUrl = "/manus-storage/dental-access-petition-share-graphic_00303700.png";
+  const flyerDownloadUrl = "/api/downloads/dental-access-petition-flyer";
   const shareText = "Support the Dental Access for Every Ability petition for inclusive special-needs dental care.";
   const encodedUrl = encodeURIComponent(petitionUrl);
   const encodedText = encodeURIComponent(shareText);
+  const recordAction = (actionType: ShareActionType) => {
+    if (recordedActions.current.has(actionType)) return;
+    recordedActions.current.add(actionType);
+    recordActivity.mutate({ actionType });
+  };
   const copyLink = async () => {
     try {
       await navigator.clipboard.writeText(petitionUrl);
+      recordAction("copy_link");
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2200);
     } catch {
       setCopied(false);
     }
   };
+  const copyCaption = async (id: string, text: string) => {
+    try {
+      await navigator.clipboard.writeText(`${text}\n\n${petitionUrl}`);
+      recordAction("caption_copy");
+      setCopiedCaption(id);
+      window.setTimeout(() => setCopiedCaption(null), 2200);
+    } catch {
+      setCopiedCaption(null);
+    }
+  };
+  const summary = activity.data ?? { shareActions: 0, flyerDownloads: 0, totalInteractions: 0 };
 
   return <section aria-labelledby="share-petition-heading" className="border-y border-slate-200 py-10">
     <div className="max-w-3xl">
@@ -127,13 +182,36 @@ function PetitionShareActions() {
       <h2 id="share-petition-heading" className="mt-2 font-serif text-3xl font-bold text-slate-950">Share the petition for special-needs dental care</h2>
       <p className="mt-3 text-sm leading-7 text-slate-700">Share the campaign with families, caregivers, dental teams, advocates, and community organizations. Each option opens a draft message or copies the petition link; it does not post anything automatically.</p>
     </div>
-    <div className="mt-6 flex flex-wrap gap-3">
-      <a href={`mailto:?subject=${encodeURIComponent("Support the Dental Access for Every Ability petition")}&body=${encodeURIComponent(`${shareText}\n\n${petitionUrl}`)}`} className="inline-flex items-center gap-2 rounded-xl border-2 border-teal-800 bg-white px-4 py-3 text-sm font-bold text-teal-900 hover:bg-teal-50"><Mail className="h-4 w-4" />Email</a>
-      <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`} target="_blank" rel="noreferrer" aria-label="Share the Dental Access petition on Facebook" className="inline-flex items-center gap-2 rounded-xl bg-[#1877f2] px-4 py-3 text-sm font-bold text-white hover:bg-[#166fe5]"><FaFacebookF className="h-4 w-4" aria-hidden="true" />Facebook</a>
-      <a href={`https://x.com/intent/post?text=${encodedText}&url=${encodedUrl}`} target="_blank" rel="noreferrer" aria-label="Share the Dental Access petition on X" className="inline-flex items-center gap-2 rounded-xl bg-slate-950 px-4 py-3 text-sm font-bold text-white hover:bg-slate-800"><FaXTwitter className="h-4 w-4" aria-hidden="true" />X</a>
-      <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`} target="_blank" rel="noreferrer" aria-label="Share the Dental Access petition on LinkedIn" className="inline-flex items-center gap-2 rounded-xl bg-[#0a66c2] px-4 py-3 text-sm font-bold text-white hover:bg-[#095cae]"><FaLinkedinIn className="h-4 w-4" aria-hidden="true" />LinkedIn</a>
-      <button type="button" onClick={() => void copyLink()} className="inline-flex items-center gap-2 rounded-xl border-2 border-slate-800 bg-white px-4 py-3 text-sm font-bold text-slate-900 hover:bg-slate-100" aria-live="polite">{copied ? <Check className="h-4 w-4 text-teal-700" /> : <Link2 className="h-4 w-4" />}{copied ? "Link copied" : "Copy petition link"}</button>
+    <div className="mt-7 grid gap-7 lg:grid-cols-[1.1fr_.9fr]">
+      <div>
+        <div className="flex flex-wrap gap-3">
+          <a onClick={() => recordAction("email")} href={`mailto:?subject=${encodeURIComponent("Support the Dental Access for Every Ability petition")}&body=${encodeURIComponent(`${shareText}\n\n${petitionUrl}`)}`} className="inline-flex items-center gap-2 rounded-xl border-2 border-teal-800 bg-white px-4 py-3 text-sm font-bold text-teal-900 hover:bg-teal-50"><Mail className="h-4 w-4" />Email</a>
+          <a onClick={() => recordAction("facebook")} href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`} target="_blank" rel="noreferrer" aria-label="Share the Dental Access petition on Facebook" className="inline-flex items-center gap-2 rounded-xl bg-[#1877f2] px-4 py-3 text-sm font-bold text-white hover:bg-[#166fe5]"><FaFacebookF className="h-4 w-4" aria-hidden="true" />Facebook</a>
+          <a onClick={() => recordAction("x")} href={`https://x.com/intent/post?text=${encodedText}&url=${encodedUrl}`} target="_blank" rel="noreferrer" aria-label="Share the Dental Access petition on X" className="inline-flex items-center gap-2 rounded-xl bg-slate-950 px-4 py-3 text-sm font-bold text-white hover:bg-slate-800"><FaXTwitter className="h-4 w-4" aria-hidden="true" />X</a>
+          <a onClick={() => recordAction("linkedin")} href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`} target="_blank" rel="noreferrer" aria-label="Share the Dental Access petition on LinkedIn" className="inline-flex items-center gap-2 rounded-xl bg-[#0a66c2] px-4 py-3 text-sm font-bold text-white hover:bg-[#095cae]"><FaLinkedinIn className="h-4 w-4" aria-hidden="true" />LinkedIn</a>
+          <button type="button" onClick={() => void copyLink()} className="inline-flex items-center gap-2 rounded-xl border-2 border-slate-800 bg-white px-4 py-3 text-sm font-bold text-slate-900 hover:bg-slate-100" aria-live="polite">{copied ? <Check className="h-4 w-4 text-teal-700" /> : <Link2 className="h-4 w-4" />}{copied ? "Link copied" : "Copy petition link"}</button>
+        </div>
+        <div className="mt-7 border-t border-slate-200 pt-6">
+          <h3 className="text-lg font-bold text-slate-950">Ready-to-copy captions</h3>
+          <p className="mt-2 text-sm leading-6 text-slate-700">Choose a starting point, personalize it if helpful, and add the petition link. Captions describe the campaign without promising a specific service, funding outcome, or provider availability.</p>
+          <div className="mt-4 grid gap-3">
+            {petitionCaptionTemplates.map(caption => <article key={caption.id} className="border border-slate-200 bg-slate-50 p-4">
+              <div className="flex items-center justify-between gap-3"><h4 className="text-sm font-bold text-slate-950">{caption.label}</h4><button type="button" onClick={() => void copyCaption(caption.id, caption.text)} className="shrink-0 rounded-lg border border-teal-700 bg-white px-3 py-2 text-xs font-bold text-teal-800 hover:bg-teal-50" aria-live="polite">{copiedCaption === caption.id ? "Copied" : "Copy caption"}</button></div>
+              <p className="mt-3 text-sm leading-6 text-slate-700">{caption.text}</p>
+            </article>)}
+          </div>
+        </div>
+      </div>
+      <aside className="border border-teal-200 bg-teal-50 p-5">
+        <img src={flyerPreviewUrl} alt="Dental Access for Every Ability flyer inviting people to sign the petition for inclusive special-needs dental care" className="mx-auto h-60 w-60 max-w-full object-contain" />
+        <h3 className="mt-5 text-xl font-bold text-slate-950">Download the campaign flyer</h3>
+        <p className="mt-2 text-sm leading-6 text-slate-700">Save or print the approved campaign graphic for offline sharing with families, care teams, community groups, and local advocates.</p>
+        <a href={flyerDownloadUrl} download="ability-village-dental-access-petition-flyer.pdf" onClick={() => recordAction("flyer_download")} className="mt-5 inline-flex items-center gap-2 rounded-xl bg-teal-700 px-4 py-3 text-sm font-bold text-white hover:bg-teal-800"><Download className="h-4 w-4" />Download flyer (PDF)</a>
+      </aside>
     </div>
+    <section aria-labelledby="share-activity-heading" className="mt-8 border-l-4 border-amber-500 bg-amber-50 p-5">
+      <div className="flex items-start gap-3"><BarChart3 className="mt-0.5 h-5 w-5 shrink-0 text-amber-900" /><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-amber-900">Aggregate campaign activity</p><h3 id="share-activity-heading" className="mt-1 text-xl font-bold text-slate-950">Interaction signals from this page</h3><div aria-live="polite" className="mt-4 grid gap-3 sm:grid-cols-3"><div><p className="text-3xl font-bold text-slate-950">{summary.shareActions.toLocaleString()}</p><p className="text-xs font-semibold text-slate-700">Share or caption actions</p></div><div><p className="text-3xl font-bold text-slate-950">{summary.flyerDownloads.toLocaleString()}</p><p className="text-xs font-semibold text-slate-700">Flyer downloads</p></div><div><p className="text-3xl font-bold text-slate-950">{summary.totalInteractions.toLocaleString()}</p><p className="text-xs font-semibold text-slate-700">Total recorded actions</p></div></div><p className="mt-4 text-xs leading-5 text-slate-700">These counts reflect intentional buttons or downloads recorded on this page. They do not show names, contact information, message contents, whether a post was published, or external social-network reposts, impressions, or reach.</p></div></div>
+    </section>
   </section>;
 }
 
