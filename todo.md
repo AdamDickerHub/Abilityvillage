@@ -9,7 +9,8 @@
 - [x] Create and upload a distinct print-ready campaign flyer that visibly includes the petition URL and offline-sharing call to action
 - [x] Add an exercised browser regression for caption copying, flyer download, activity disclosure, and phone-width responsive behavior
 - [x] Ensure the flyer action delivers the PDF as a browser download rather than relying on a cross-origin storage redirect
-- [ ] Publish and recheck the petition sharing enhancements on the live Ability Village domain
+- [x] Confirm the correct production flyer route returns a PDF attachment; the earlier HTML response came from an outdated non-existent path
+- [x] Publish and recheck the petition sharing enhancements on the live Ability Village domain
 
 ## Current request: Dental Petition Share Graphic
 - [x] Upload the supplied Dental Access petition graphic to managed storage as the campaign’s social-sharing asset
