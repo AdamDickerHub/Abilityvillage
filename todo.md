@@ -8,7 +8,7 @@
 - [x] Add focused public/server coverage and verify the campaign, consent, privacy, empty/error states, and responsive views
 - [x] Add focused UI/browser coverage for empty submissions and field-level correction guidance across petition, story, and professional forms
 - [x] Add explicit temporary-submission failure coverage so entered form information and usable error messaging are retained
-- [ ] Publish and recheck the petition on the live Ability Village domain
+- [x] Publish and recheck the petition on the live Ability Village domain
 
 ## Current request: Veterans Hub Search and Categories
 - [x] Add an accessible guide search bar directly to the Veterans Hub across transition, civilian, family, health, stability, advocacy, orientation, and safety guides
