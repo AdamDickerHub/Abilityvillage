@@ -87,7 +87,10 @@ export const directoryRouter = router({
       service: z.string().max(128).optional(),
       profession: z.string().max(128).optional(),
       insurance: z.string().max(128).optional(),
-      ageGroup: z.enum(["children", "teens", "adults", "all_ages"]).optional(),
+      language: z.string().max(128).optional(),
+      ageGroup: z.enum(["children", "teens", "adolescents", "adults", "seniors", "all_ages"]).optional(),
+      visitType: z.enum(["in_office", "telehealth"]).optional(),
+      availability: z.enum(["accepting_new_patients", "waitlist"]).optional(),
       telehealth: z.enum(["yes", "no"]).optional(),
       adaAccessible: z.enum(["yes", "no"]).optional(),
       sedationOnly: z.boolean().optional().default(false),
@@ -105,7 +108,7 @@ export const directoryRouter = router({
       const db = await getDb();
       if (!db) return { results: [], total: 0 };
 
-      const { query, condition, conditionTerms, region, country, state, city, service, profession, insurance, ageGroup, telehealth, adaAccessible, sedationOnly, category, type, sortBy, originLat, originLng, strictRadiusOnly, radiusKm, limit, offset } = input;
+      const { query, condition, conditionTerms, region, country, state, city, service, profession, insurance, language, ageGroup, visitType, availability, telehealth, adaAccessible, sedationOnly, category, type, sortBy, originLat, originLng, strictRadiusOnly, radiusKm, limit, offset } = input;
       const hasDistanceOrigin = Number.isFinite(originLat) && Number.isFinite(originLng);
       if (hasDistanceOrigin && !ctx.user) {
         throw new TRPCError({ code: "UNAUTHORIZED", message: "Sign in to sort listings by distance." });
@@ -138,6 +141,8 @@ export const directoryRouter = router({
       const hasProfession = !!normalizedProfession;
       const normalizedInsurance = insurance?.trim();
       const hasInsurance = !!normalizedInsurance;
+      const normalizedLanguage = language?.trim();
+      const hasLanguage = !!normalizedLanguage;
       const hasPublishedSedation = sedationOnly === true;
       const hasCategory = !!(category?.trim() && category !== "all");
       const hasType = type !== "all";
@@ -166,10 +171,12 @@ export const directoryRouter = router({
 
       // Compose WHERE clause pieces
       const whereParts: ReturnType<typeof sql>[] = [];
-      // Historical imports contain a small number of shifted columns. A true directory
-      // listing has a numeric primary key; exclude malformed records before counting,
-      // ordering, or rendering any results.
+      // Historical imports contain a small number of shifted columns. A true public
+      // directory listing has a numeric primary key, name, category, country, and at
+      // least one location value. Apply this before counting, ordering, or rendering
+      // so sparse source-detail filters cannot report records the UI must suppress.
       whereParts.push(sql`id REGEXP '^[0-9]+$'`);
+      whereParts.push(sql`TRIM(COALESCE(name, '')) <> '' AND TRIM(COALESCE(category, '')) <> '' AND TRIM(COALESCE(country, '')) <> '' AND (TRIM(COALESCE(city, '')) <> '' OR TRIM(COALESCE(state, '')) <> '' OR TRIM(COALESCE(address, '')) <> '')`);
       whereParts.push(publicAutismSpeaksExclusion);
       if (hasQuery) {
         // Free-text search intentionally excludes address and geographic fields. Location
@@ -206,17 +213,28 @@ export const directoryRouter = router({
         whereParts.push(sql`(category LIKE ${professionTerm} OR specialties LIKE ${professionTerm} OR services LIKE ${professionTerm} OR description LIKE ${professionTerm})`);
       }
       if (hasInsurance) {
-        const insuranceTerm = `%${normalizedInsurance}%`;
-        whereParts.push(sql`insurance LIKE ${insuranceTerm}`);
+        if (normalizedInsurance === "__unknown__") {
+          whereParts.push(sql`(insurance IS NULL OR TRIM(insurance) = '' OR TRIM(insurance) IN ('[]', 'null'))`);
+        } else {
+          const insuranceTerm = `%${normalizedInsurance}%`;
+          whereParts.push(sql`insurance LIKE ${insuranceTerm}`);
+        }
+      }
+      if (hasLanguage) {
+        const languageTerm = `%${normalizedLanguage}%`;
+        whereParts.push(sql`languages LIKE ${languageTerm}`);
       }
       if (ageGroup === "children") {
         whereParts.push(sql`(description LIKE '%child%' OR description LIKE '%pediatric%' OR services LIKE '%child%' OR services LIKE '%pediatric%' OR specialties LIKE '%child%' OR specialties LIKE '%pediatric%')`);
       }
-      if (ageGroup === "teens") {
+      if (ageGroup === "teens" || ageGroup === "adolescents") {
         whereParts.push(sql`(description LIKE '%teen%' OR description LIKE '%adolescent%' OR services LIKE '%teen%' OR services LIKE '%adolescent%' OR specialties LIKE '%teen%' OR specialties LIKE '%adolescent%')`);
       }
       if (ageGroup === "adults") {
         whereParts.push(sql`(description LIKE '%adult%' OR services LIKE '%adult%' OR specialties LIKE '%adult%')`);
+      }
+      if (ageGroup === "seniors") {
+        whereParts.push(sql`(description LIKE '%senior%' OR description LIKE '%geriatric%' OR description LIKE '%older adult%' OR services LIKE '%senior%' OR services LIKE '%geriatric%' OR specialties LIKE '%senior%' OR specialties LIKE '%geriatric%')`);
       }
       if (ageGroup === "all_ages") {
         whereParts.push(sql`(description LIKE '%all age%' OR description LIKE '%all-age%' OR services LIKE '%all age%' OR services LIKE '%all-age%')`);
@@ -226,6 +244,18 @@ export const directoryRouter = router({
       }
       if (telehealth === "no") {
         whereParts.push(sql`(description LIKE '%no telehealth%' OR description LIKE '%does not offer telehealth%' OR services LIKE '%no telehealth%' OR services LIKE '%does not offer telehealth%')`);
+      }
+      if (visitType === "telehealth") {
+        whereParts.push(sql`(description LIKE '%telehealth%' OR description LIKE '%virtual visit%' OR description LIKE '%remote visit%' OR services LIKE '%telehealth%' OR services LIKE '%virtual%' OR services LIKE '%remote%')`);
+      }
+      if (visitType === "in_office") {
+        whereParts.push(sql`(description LIKE '%in-office%' OR description LIKE '%in office%' OR services LIKE '%in-office%' OR services LIKE '%in office%')`);
+      }
+      if (availability === "accepting_new_patients") {
+        whereParts.push(sql`(description LIKE '%accepting new patient%' OR services LIKE '%accepting new patient%')`);
+      }
+      if (availability === "waitlist") {
+        whereParts.push(sql`(description LIKE '%waitlist%' OR services LIKE '%waitlist%')`);
       }
       if (adaAccessible === "yes") {
         whereParts.push(sql`(description LIKE '%ada accessible%' OR description LIKE '%wheelchair accessible%' OR services LIKE '%ada accessible%' OR services LIKE '%wheelchair accessible%')`);

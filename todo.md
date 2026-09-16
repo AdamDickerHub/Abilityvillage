@@ -1,5 +1,12 @@
 # AbilityHub TODO
 
+## Current request: Healthcare Directory Filter Parity
+- [x] Compare Ability Village’s healthcare directory filters with the prior specialneeds.manus.space directory and identify each relevant missing choice
+- [x] Map the retained filter choices to published professional data and preserve exact location, professional-only, and search-by-professional behavior
+- [x] Implement the complete accessible filter set in the current directory design without changing existing directory routes or visual hierarchy
+- [x] Add focused filter regression coverage and verify filter combinations at desktop and phone widths
+- [ ] Publish and recheck the live healthcare directory filters on the Ability Village domain
+
 ## Current request: Site-wide Resource Hub Naming
 - [x] Define the canonical public Resource Hub names for all existing community hubs while preserving their current routes
 - [x] Update hub titles, shared navigation, footer, home and discovery cards, cross-hub links, guide returns, breadcrumbs, and relevant metadata to use the canonical Resource Hub names

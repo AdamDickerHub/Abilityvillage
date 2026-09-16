@@ -18,6 +18,7 @@ describe("directory quality safeguards", () => {
   it("does not show incomplete or duplicate listing records", () => {
     expect(router).toContain("hasMeaningfulDirectoryRecord");
     expect(router).toContain("id REGEXP '^[0-9]+$'");
+    expect(router).toContain("TRIM(COALESCE(name, '')) <> ''");
     expect(router).toContain("const seen = new Set<string>();");
     expect(directory).toContain("const completeAndUnique = base.filter");
     expect(directory).toContain("const readableDbResults = useMemo");
@@ -125,7 +126,7 @@ describe("directory quality safeguards", () => {
     const dentistry = readFileSync(new URL("../client/src/pages/Dentistry.tsx", import.meta.url), "utf8");
     expect(router).toContain('profession: z.string().max(128).optional()');
     expect(router).toContain('insurance: z.string().max(128).optional()');
-    expect(router).toContain('ageGroup: z.enum(["children", "teens", "adults", "all_ages"]).optional()');
+    expect(router).toContain('ageGroup: z.enum(["children", "teens", "adolescents", "adults", "seniors", "all_ages"]).optional()');
     expect(router).toContain('telehealth: z.enum(["yes", "no"]).optional()');
     expect(router).toContain('adaAccessible: z.enum(["yes", "no"]).optional()');
     expect(directory).toContain("Profession");

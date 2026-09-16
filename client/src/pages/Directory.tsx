@@ -28,6 +28,7 @@ import { hasSourceBackedProviderWebsite, hasSourceBackedStreetAddress } from "@/
 import { AdSenseInContent } from "@/components/AdSenseUnit";
 import { useAnalytics } from "@/hooks/useAnalytics";
 import { loadMapScript } from "@/components/Map";
+import { conditions } from "@/data/conditions";
 import {
   AFRICA_COUNTRIES,
   SOUTH_AMERICA_COUNTRIES,
@@ -281,16 +282,67 @@ type SavedLocationSelection = {
 const RADIUS_PRESETS_KM = [25, 50, 80, 160, 320, 500];
 type DistanceUnit = "miles" | "kilometers";
 
-const PROFESSIONAL_FILTER_OPTIONS = [
-  "Dentist", "Oral surgeon", "Dental hygienist", "Physician", "Nurse practitioner",
-  "Psychologist", "Therapist", "Speech-language pathologist", "Occupational therapist",
-  "Physical therapist", "Social worker", "Behavior analyst", "Special educator",
-];
-const CONDITION_FILTER_OPTIONS = [
-  "Autism", "ADHD", "Anxiety", "Cerebral palsy", "Down syndrome", "Epilepsy",
-  "Hearing loss", "Intellectual disability", "Learning disability", "Visual impairment",
-];
-const INSURANCE_FILTER_OPTIONS = ["Medicaid", "Medicare", "Private insurance", "Self-pay"];
+// Retain the former SpecialNeeds.help professional choices so visitors do not lose
+// a discovery path during the Ability Village directory migration. The current
+// interface is intentionally more compact, but every option still matches only
+// source-published listing details.
+const LEGACY_PROFESSION_FILTER_OPTIONS = [
+  "Acupuncturist", "Allergist / Immunologist", "Cardiologist", "Chiropractor", "Clinic/center",
+  "Clinic/center, Physical Therapy", "Coach / Consultant", "Counselor", "Dentist", "Dermatology",
+  "Dermatology, Pediatric Dermatology", "Dermatology, Procedural Dermatology", "Diagnostic Lab",
+  "Educator / Tutor", "Emergency Medicine", "ENT Specialist", "Gastroenterologist", "Genetics Clinic",
+  "Hospice / Palliative Care", "Hospital", "Imaging Center", "Massage Therapist",
+  "Medical Genetics, Clinical Genetics (m.d.)", "Naturopathic Doctor", "Neurologist", "Nurse Practitioner / PA",
+  "Nutritionist / Dietitian", "OB/GYN", "Occupational Therapist", "Occupational Therapy Assistant",
+  "Occupational Therapy Assistant, Feeding, Eating & Swallowing", "Oncologist", "Ophthalmologist", "Optometrist",
+  "Otolaryngology, Pediatric Otolaryngology", "Pain Medicine, Interventional Pain Medicine", "Pediatric Genetics Clinic",
+  "Pediatric Medical Geneticist", "Pediatrician", "Pharmacist", "Physical Therapist", "Physical Therapy Assistant",
+  "Primary Care Physician", "Psychiatrist", "Psychologist", "Reading Specialist (special Education)", "Rheumatologist",
+  "Sleep Clinic", "Social Worker", "Specialist", "Specialist/technologist, Audiology Assistant",
+  "Substance Abuse Counselor", "Surgeon", "Urologist",
+] as const;
+const ABILITY_VILLAGE_PROFESSION_FILTER_OPTIONS = [
+  "Oral surgeon", "Dental hygienist", "Physician", "Nurse practitioner", "Therapist",
+  "Speech-language pathologist", "Behavior analyst", "Special educator",
+] as const;
+const PROFESSIONAL_FILTER_OPTIONS = Array.from(new Set([
+  ...LEGACY_PROFESSION_FILTER_OPTIONS,
+  ...ABILITY_VILLAGE_PROFESSION_FILTER_OPTIONS,
+])).sort((a, b) => a.localeCompare(b));
+const CONDITION_FILTER_OPTIONS = Array.from(new Set(conditions.map(condition => condition.name)))
+  .sort((a, b) => a.localeCompare(b));
+const INSURANCE_FILTER_OPTIONS = [
+  { value: "__unknown__", label: "Not listed" },
+  { value: "Aetna", label: "Aetna" }, { value: "Anthem BCBS", label: "Anthem BCBS" },
+  { value: "Child Health Plus", label: "Child Health Plus" }, { value: "Cigna", label: "Cigna" },
+  { value: "Emblem Health", label: "Emblem Health" }, { value: "Empire BlueCross BlueShield", label: "Empire BlueCross BlueShield" },
+  { value: "Fidelis Care", label: "Fidelis Care" }, { value: "Healthfirst", label: "Healthfirst" },
+  { value: "Medicaid", label: "Medicaid" }, { value: "Medicare", label: "Medicare" },
+  { value: "Oscar Health", label: "Oscar Health" }, { value: "Oxford", label: "Oxford" },
+  { value: "UnitedHealthcare", label: "UnitedHealthcare" }, { value: "Private insurance", label: "Private insurance" },
+  { value: "Self-pay", label: "Self-pay" },
+] as const;
+const LANGUAGE_FILTER_OPTIONS = ["English"] as const;
+const AGE_GROUP_FILTER_OPTIONS = [
+  { value: "children", label: "Children" }, { value: "adolescents", label: "Adolescents" },
+  { value: "adults", label: "Adults" }, { value: "seniors", label: "Seniors" },
+] as const;
+const VISIT_TYPE_FILTER_OPTIONS = [
+  { value: "in_office", label: "In-office — source mentions" },
+  { value: "telehealth", label: "Telehealth / remote — source mentions" },
+] as const;
+const AVAILABILITY_FILTER_OPTIONS = [
+  { value: "accepting_new_patients", label: "Accepting new patients — source mentions" },
+  { value: "waitlist", label: "Waitlist — source mentions" },
+] as const;
+type AgeGroupFilter = "" | "children" | "teens" | "adolescents" | "adults" | "seniors" | "all_ages";
+type VisitTypeFilter = "" | "in_office" | "telehealth";
+type AvailabilityFilter = "" | "accepting_new_patients" | "waitlist";
+
+function normalizeAgeGroupFilter(value: string): AgeGroupFilter {
+  if (value === "teens") return "adolescents";
+  return ["children", "adolescents", "adults", "seniors", "all_ages"].includes(value) ? value as AgeGroupFilter : "";
+}
 
 function includesPublishedTerm(value: unknown, terms: string[]) {
   const searchable = Array.isArray(value) ? value.join(" ") : String(value ?? "");
@@ -660,7 +712,10 @@ export default function DirectoryPage() {
   const urlCity = params.get("city") ?? "";
   const urlProfession = params.get("profession") ?? "";
   const urlInsurance = params.get("insurance") ?? "";
+  const urlLanguage = params.get("language") ?? "";
   const urlAgeGroup = params.get("ageGroup") ?? "";
+  const urlVisitType = params.get("visitType") ?? "";
+  const urlAvailability = params.get("availability") ?? "";
   const urlTelehealth = params.get("telehealth") ?? "";
   const urlAdaAccessible = params.get("adaAccessible") ?? "";
   const nearbyRequested = params.get("nearby") === "1";
@@ -691,8 +746,13 @@ export default function DirectoryPage() {
   const [serviceFilter, setServiceFilter] = useState<string>(urlService);
   const [professionFilter, setProfessionFilter] = useState(urlProfession);
   const [insuranceFilter, setInsuranceFilter] = useState(urlInsurance);
-  const [ageGroupFilter, setAgeGroupFilter] = useState<"" | "children" | "teens" | "adults" | "all_ages">(
-    ["children", "teens", "adults", "all_ages"].includes(urlAgeGroup) ? urlAgeGroup as "children" | "teens" | "adults" | "all_ages" : "",
+  const [languageFilter, setLanguageFilter] = useState(urlLanguage);
+  const [ageGroupFilter, setAgeGroupFilter] = useState<AgeGroupFilter>(normalizeAgeGroupFilter(urlAgeGroup));
+  const [visitTypeFilter, setVisitTypeFilter] = useState<VisitTypeFilter>(
+    urlVisitType === "in_office" || urlVisitType === "telehealth" ? urlVisitType : urlTelehealth === "yes" ? "telehealth" : "",
+  );
+  const [availabilityFilter, setAvailabilityFilter] = useState<AvailabilityFilter>(
+    urlAvailability === "accepting_new_patients" || urlAvailability === "waitlist" ? urlAvailability : "",
   );
   const [telehealthFilter, setTelehealthFilter] = useState<"" | "yes" | "no">(
     urlTelehealth === "yes" || urlTelehealth === "no" ? urlTelehealth : "",
@@ -731,7 +791,10 @@ export default function DirectoryPage() {
     setPublishedSedationOnly(urlSedationOnly);
     setProfessionFilter(urlProfession);
     setInsuranceFilter(urlInsurance);
-    setAgeGroupFilter(["children", "teens", "adults", "all_ages"].includes(urlAgeGroup) ? urlAgeGroup as "children" | "teens" | "adults" | "all_ages" : "");
+    setLanguageFilter(urlLanguage);
+    setAgeGroupFilter(normalizeAgeGroupFilter(urlAgeGroup));
+    setVisitTypeFilter(urlVisitType === "in_office" || urlVisitType === "telehealth" ? urlVisitType : urlTelehealth === "yes" ? "telehealth" : "");
+    setAvailabilityFilter(urlAvailability === "accepting_new_patients" || urlAvailability === "waitlist" ? urlAvailability : "");
     setTelehealthFilter(urlTelehealth === "yes" || urlTelehealth === "no" ? urlTelehealth : "");
     setAdaAccessibleFilter(urlAdaAccessible === "yes" || urlAdaAccessible === "no" ? urlAdaAccessible : "");
     setSearchInput(urlDiscoveryQuery);
@@ -741,7 +804,7 @@ export default function DirectoryPage() {
     setActiveCategory(matchingCategory ?? "all");
     setActiveListingType(resolveDirectoryListingType(urlType, urlCondition));
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [urlLocationScope, urlService, urlSedationOnly, urlDiscoveryQuery, urlType, urlCategory, urlCondition, urlProfession, urlInsurance, urlAgeGroup, urlTelehealth, urlAdaAccessible]);
+  }, [urlLocationScope, urlService, urlSedationOnly, urlDiscoveryQuery, urlType, urlCategory, urlCondition, urlProfession, urlInsurance, urlLanguage, urlAgeGroup, urlVisitType, urlAvailability, urlTelehealth, urlAdaAccessible]);
 
   // Nearby condition searches reuse the visitor's selected country or region.
   // No device location is requested unless the visitor deliberately chooses it on the map.
@@ -886,12 +949,29 @@ export default function DirectoryPage() {
       const matchPublishedSedation = !publishedSedationOnly || serviceText.includes("published sedation option");
       const insuranceText = (l.insurance ?? []).join(" ").toLowerCase();
       const matchProfession = !professionFilter || includesPublishedTerm([l.category, ...(l.specialties ?? []), ...(l.services ?? []), l.description], [professionFilter.toLowerCase()]);
-      const matchInsurance = !insuranceFilter || insuranceText.includes(insuranceFilter.toLowerCase());
+      const matchInsurance = !insuranceFilter || (
+        insuranceFilter === "__unknown__"
+          ? (l.insurance ?? []).filter(Boolean).length === 0
+          : insuranceText.includes(insuranceFilter.toLowerCase())
+      );
+      const languageText = (l.languages ?? []).join(" ").toLowerCase();
+      const matchLanguage = !languageFilter || languageText.includes(languageFilter.toLowerCase());
       const matchAgeGroup = !ageGroupFilter || (
         ageGroupFilter === "children" ? includesPublishedTerm([l.description, ...(l.services ?? []), ...(l.specialties ?? [])], ["child", "pediatric"])
-          : ageGroupFilter === "teens" ? includesPublishedTerm([l.description, ...(l.services ?? []), ...(l.specialties ?? [])], ["teen", "adolescent"])
+          : ageGroupFilter === "adolescents" || ageGroupFilter === "teens" ? includesPublishedTerm([l.description, ...(l.services ?? []), ...(l.specialties ?? [])], ["teen", "adolescent"])
           : ageGroupFilter === "adults" ? includesPublishedTerm([l.description, ...(l.services ?? []), ...(l.specialties ?? [])], ["adult"])
+          : ageGroupFilter === "seniors" ? includesPublishedTerm([l.description, ...(l.services ?? []), ...(l.specialties ?? [])], ["senior", "geriatric", "older adult"])
           : includesPublishedTerm([l.description, ...(l.services ?? [])], ["all age", "all-age"])
+      );
+      const matchVisitType = !visitTypeFilter || (
+        visitTypeFilter === "telehealth"
+          ? includesPublishedTerm([l.description, ...(l.services ?? [])], ["telehealth", "virtual", "remote"])
+          : includesPublishedTerm([l.description, ...(l.services ?? [])], ["in-office", "in office"])
+      );
+      const matchAvailability = !availabilityFilter || (
+        availabilityFilter === "accepting_new_patients"
+          ? includesPublishedTerm([l.description, ...(l.services ?? [])], ["accepting new patient"])
+          : includesPublishedTerm([l.description, ...(l.services ?? [])], ["waitlist"])
       );
       const matchTelehealth = !telehealthFilter || (
         telehealthFilter === "yes"
@@ -915,7 +995,7 @@ export default function DirectoryPage() {
       ));
       const matchCondition = conditionSearchTerms.length === 0 ||
         conditionSearchTerms.some(term => conditionText.includes(term.toLowerCase()));
-      return matchRegion && matchCountry && matchState && matchCity && matchCategory && matchListingType && matchService && matchPublishedSedation && matchProfession && matchInsurance && matchAgeGroup && matchTelehealth && matchAdaAccessible && matchSearch && matchCondition;
+      return matchRegion && matchCountry && matchState && matchCity && matchCategory && matchListingType && matchService && matchPublishedSedation && matchProfession && matchInsurance && matchLanguage && matchAgeGroup && matchVisitType && matchAvailability && matchTelehealth && matchAdaAccessible && matchSearch && matchCondition;
     });
 
     const completeAndUnique = base.filter((listing, index, values) => {
@@ -953,7 +1033,7 @@ export default function DirectoryPage() {
       }
     }
     return completeAndUnique;
-  }, [activeRegion, geoCountry, geoState, cityFilter, serviceFilter, publishedSedationOnly, professionFilter, insuranceFilter, ageGroupFilter, telehealthFilter, adaAccessibleFilter, searchQuery, conditionSearchTerms, activeCategory, activeListingType, userLocation, radiusKm, strictRadiusOnly, staticDistanceVersion]);
+  }, [activeRegion, geoCountry, geoState, cityFilter, serviceFilter, publishedSedationOnly, professionFilter, insuranceFilter, languageFilter, ageGroupFilter, visitTypeFilter, availabilityFilter, telehealthFilter, adaAccessibleFilter, searchQuery, conditionSearchTerms, activeCategory, activeListingType, userLocation, radiusKm, strictRadiusOnly, staticDistanceVersion]);
 
   useEffect(() => {
     if (!isAuthenticated || !userLocation || viewMode !== "list") return;
@@ -1029,7 +1109,7 @@ export default function DirectoryPage() {
   const claimVerifiedSet = useMemo(() => new Set(claimVerifiedIds ?? []), [claimVerifiedIds]);
 
   // Reset pagination when filters change
-  const prevFilterKey = useMemo(() => `${activeRegion}-${geoCountry}-${geoState}-${cityFilter}-${serviceFilter}-${professionFilter}-${insuranceFilter}-${ageGroupFilter}-${telehealthFilter}-${adaAccessibleFilter}-${activeCategory}-${activeListingType}-${conditionFilter}-${searchQuery}`, [activeRegion, geoCountry, geoState, cityFilter, serviceFilter, professionFilter, insuranceFilter, ageGroupFilter, telehealthFilter, adaAccessibleFilter, activeCategory, activeListingType, conditionFilter, searchQuery]);
+  const prevFilterKey = useMemo(() => `${activeRegion}-${geoCountry}-${geoState}-${cityFilter}-${serviceFilter}-${professionFilter}-${insuranceFilter}-${languageFilter}-${ageGroupFilter}-${visitTypeFilter}-${availabilityFilter}-${telehealthFilter}-${adaAccessibleFilter}-${activeCategory}-${activeListingType}-${conditionFilter}-${searchQuery}`, [activeRegion, geoCountry, geoState, cityFilter, serviceFilter, professionFilter, insuranceFilter, languageFilter, ageGroupFilter, visitTypeFilter, availabilityFilter, telehealthFilter, adaAccessibleFilter, activeCategory, activeListingType, conditionFilter, searchQuery]);
   const [lastFilterKey, setLastFilterKey] = useState(prevFilterKey);
   if (prevFilterKey !== lastFilterKey) {
     setLastFilterKey(prevFilterKey);
@@ -1042,7 +1122,7 @@ export default function DirectoryPage() {
   const [selectedDbListing, setSelectedDbListing] = useState<any | null>(null);
   const DB_PAGE_SIZE = 20;
   // Reset DB page when filters change
-  const dbFilterKey = useMemo(() => `${activeRegion}-${geoCountry}-${geoState}-${cityFilter}-${serviceFilter}-${professionFilter}-${insuranceFilter}-${ageGroupFilter}-${telehealthFilter}-${adaAccessibleFilter}-${publishedSedationOnly}-${activeCategory}-${activeListingType}-${conditionFilter}-${searchQuery}-${isAuthenticated}-${userLocation?.lat ?? ""}-${userLocation?.lng ?? ""}-${dbSortBy}-${strictRadiusOnly}-${radiusKm ?? ""}`, [activeRegion, geoCountry, geoState, cityFilter, serviceFilter, professionFilter, insuranceFilter, ageGroupFilter, telehealthFilter, adaAccessibleFilter, publishedSedationOnly, activeCategory, activeListingType, conditionFilter, searchQuery, isAuthenticated, userLocation, dbSortBy, strictRadiusOnly, radiusKm]);
+  const dbFilterKey = useMemo(() => `${activeRegion}-${geoCountry}-${geoState}-${cityFilter}-${serviceFilter}-${professionFilter}-${insuranceFilter}-${languageFilter}-${ageGroupFilter}-${visitTypeFilter}-${availabilityFilter}-${telehealthFilter}-${adaAccessibleFilter}-${publishedSedationOnly}-${activeCategory}-${activeListingType}-${conditionFilter}-${searchQuery}-${isAuthenticated}-${userLocation?.lat ?? ""}-${userLocation?.lng ?? ""}-${dbSortBy}-${strictRadiusOnly}-${radiusKm ?? ""}`, [activeRegion, geoCountry, geoState, cityFilter, serviceFilter, professionFilter, insuranceFilter, languageFilter, ageGroupFilter, visitTypeFilter, availabilityFilter, telehealthFilter, adaAccessibleFilter, publishedSedationOnly, activeCategory, activeListingType, conditionFilter, searchQuery, isAuthenticated, userLocation, dbSortBy, strictRadiusOnly, radiusKm]);
   const [lastDbFilterKey, setLastDbFilterKey] = useState(dbFilterKey);
   if (dbFilterKey !== lastDbFilterKey) {
     setLastDbFilterKey(dbFilterKey);
@@ -1070,7 +1150,10 @@ export default function DirectoryPage() {
     service: serviceFilter || undefined,
     profession: professionFilter || undefined,
     insurance: insuranceFilter || undefined,
+    language: languageFilter || undefined,
     ageGroup: ageGroupFilter || undefined,
+    visitType: visitTypeFilter || undefined,
+    availability: availabilityFilter || undefined,
     telehealth: telehealthFilter || undefined,
     adaAccessible: adaAccessibleFilter || undefined,
     sedationOnly: publishedSedationOnly,
@@ -1111,7 +1194,10 @@ export default function DirectoryPage() {
     if (serviceFilter) next.set("service", serviceFilter);
     if (professionFilter) next.set("profession", professionFilter);
     if (insuranceFilter) next.set("insurance", insuranceFilter);
+    if (languageFilter) next.set("language", languageFilter);
     if (ageGroupFilter) next.set("ageGroup", ageGroupFilter);
+    if (visitTypeFilter) next.set("visitType", visitTypeFilter);
+    if (availabilityFilter) next.set("availability", availabilityFilter);
     if (telehealthFilter) next.set("telehealth", telehealthFilter);
     if (adaAccessibleFilter) next.set("adaAccessible", adaAccessibleFilter);
     if (publishedSedationOnly) next.set("sedation", "published");
@@ -1120,7 +1206,7 @@ export default function DirectoryPage() {
     if (strictRadiusOnly && radiusKm !== null) next.set("radiusKm", String(radiusKm));
     const query = next.toString();
     return `/directory${query ? `?${query}` : ""}`;
-  }, [activeRegion, geoCountry, geoState, cityFilter, activeListingType, conditionFilter, activeCategory, serviceFilter, professionFilter, insuranceFilter, ageGroupFilter, telehealthFilter, adaAccessibleFilter, publishedSedationOnly, searchQuery, dbSortBy, strictRadiusOnly, radiusKm]);
+  }, [activeRegion, geoCountry, geoState, cityFilter, activeListingType, conditionFilter, activeCategory, serviceFilter, professionFilter, insuranceFilter, languageFilter, ageGroupFilter, visitTypeFilter, availabilityFilter, telehealthFilter, adaAccessibleFilter, publishedSedationOnly, searchQuery, dbSortBy, strictRadiusOnly, radiusKm]);
 
   const currentSavedSearchLabel = useMemo(() => buildSavedSearchLabel([
     activeListingType !== "all" ? activeListingType : "Full Directory",
@@ -1129,12 +1215,15 @@ export default function DirectoryPage() {
     serviceFilter,
     professionFilter,
     insuranceFilter,
+    languageFilter,
     ageGroupFilter,
+    visitTypeFilter ? `Visit ${visitTypeFilter.replace("_", " ")}` : undefined,
+    availabilityFilter ? availabilityFilter.replaceAll("_", " ") : undefined,
     telehealthFilter ? `Telehealth ${telehealthFilter}` : undefined,
     adaAccessibleFilter ? `ADA ${adaAccessibleFilter}` : undefined,
     geoState || geoCountry || (activeRegion !== "all" ? REGION_LABELS[activeRegion]?.label : undefined),
     strictRadiusOnly && userLocation ? formatRadius(radiusKm, distanceUnit) : undefined,
-  ]), [activeListingType, conditionFilter, activeCategory, serviceFilter, professionFilter, insuranceFilter, ageGroupFilter, telehealthFilter, adaAccessibleFilter, geoState, geoCountry, activeRegion, strictRadiusOnly, userLocation, radiusKm, distanceUnit]);
+  ]), [activeListingType, conditionFilter, activeCategory, serviceFilter, professionFilter, insuranceFilter, languageFilter, ageGroupFilter, visitTypeFilter, availabilityFilter, telehealthFilter, adaAccessibleFilter, geoState, geoCountry, activeRegion, strictRadiusOnly, userLocation, radiusKm, distanceUnit]);
 
   const savedSearches = savedSearchesQuery.data ?? [];
   const currentSearchSaved = savedSearches.some(saved => saved.queryString === currentSavedSearchQuery);
@@ -1158,7 +1247,10 @@ export default function DirectoryPage() {
         service: serviceFilter,
         profession: professionFilter,
         insurance: insuranceFilter,
+        language: languageFilter,
         ageGroup: ageGroupFilter,
+        visitType: visitTypeFilter,
+        availability: availabilityFilter,
         telehealth: telehealthFilter,
         adaAccessible: adaAccessibleFilter,
         query: searchQuery,
@@ -1262,10 +1354,23 @@ export default function DirectoryPage() {
     activeFilters.push({ label: `Profession: ${professionFilter}`, onRemove: () => { setProfessionFilter(""); removeUrlFilter("profession"); } });
   }
   if (insuranceFilter) {
-    activeFilters.push({ label: `Insurance: ${insuranceFilter}`, onRemove: () => { setInsuranceFilter(""); removeUrlFilter("insurance"); } });
+    const insuranceLabel = INSURANCE_FILTER_OPTIONS.find(option => option.value === insuranceFilter)?.label ?? insuranceFilter;
+    activeFilters.push({ label: `Insurance: ${insuranceLabel}`, onRemove: () => { setInsuranceFilter(""); removeUrlFilter("insurance"); } });
+  }
+  if (languageFilter) {
+    activeFilters.push({ label: `Language: ${languageFilter}`, onRemove: () => { setLanguageFilter(""); removeUrlFilter("language"); } });
   }
   if (ageGroupFilter) {
-    activeFilters.push({ label: `Ages served: ${ageGroupFilter === "all_ages" ? "All ages" : ageGroupFilter[0].toUpperCase() + ageGroupFilter.slice(1)}`, onRemove: () => { setAgeGroupFilter(""); removeUrlFilter("ageGroup"); } });
+    const ageLabel = AGE_GROUP_FILTER_OPTIONS.find(option => option.value === ageGroupFilter)?.label ?? "All ages";
+    activeFilters.push({ label: `Ages served: ${ageLabel}`, onRemove: () => { setAgeGroupFilter(""); removeUrlFilter("ageGroup"); } });
+  }
+  if (visitTypeFilter) {
+    const visitLabel = VISIT_TYPE_FILTER_OPTIONS.find(option => option.value === visitTypeFilter)?.label ?? visitTypeFilter;
+    activeFilters.push({ label: `Visit: ${visitLabel}`, onRemove: () => { setVisitTypeFilter(""); removeUrlFilter("visitType"); } });
+  }
+  if (availabilityFilter) {
+    const availabilityLabel = AVAILABILITY_FILTER_OPTIONS.find(option => option.value === availabilityFilter)?.label ?? availabilityFilter;
+    activeFilters.push({ label: `Availability: ${availabilityLabel}`, onRemove: () => { setAvailabilityFilter(""); removeUrlFilter("availability"); } });
   }
   if (telehealthFilter) {
     activeFilters.push({ label: `Telehealth: ${telehealthFilter === "yes" ? "Yes — published" : "No — published"}`, onRemove: () => { setTelehealthFilter(""); removeUrlFilter("telehealth"); } });
@@ -1291,7 +1396,10 @@ export default function DirectoryPage() {
     setConditionFilter("");
     setProfessionFilter("");
     setInsuranceFilter("");
+    setLanguageFilter("");
     setAgeGroupFilter("");
+    setVisitTypeFilter("");
+    setAvailabilityFilter("");
     setTelehealthFilter("");
     setAdaAccessibleFilter("");
     setActiveListingType(hasHealthcareProfessionalScope ? "Professional" : "all");
@@ -1645,20 +1753,35 @@ export default function DirectoryPage() {
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Insurance</span>
                 <select value={insuranceFilter} onChange={(event) => setInsuranceFilter(event.target.value)} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
                   <option value="">Any published insurance detail</option>
-                  {INSURANCE_FILTER_OPTIONS.map(option => <option key={option} value={option}>{option}</option>)}
+                  {INSURANCE_FILTER_OPTIONS.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
                 </select>
               </label>
               <label className="block">
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Ages served</span>
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Language</span>
+                <select value={languageFilter} onChange={(event) => setLanguageFilter(event.target.value)} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
+                  <option value="">Any published language</option>
+                  {LANGUAGE_FILTER_OPTIONS.map(option => <option key={option} value={option}>{option}</option>)}
+                </select>
+              </label>
+              <label className="block">
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Age group</span>
                 <select value={ageGroupFilter} onChange={(event) => setAgeGroupFilter(event.target.value as typeof ageGroupFilter)} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
-                  <option value="">Any ages served</option>
-                  <option value="children">Children</option><option value="teens">Teens</option><option value="adults">Adults</option><option value="all_ages">All ages</option>
+                  <option value="">Any age group</option>
+                  {AGE_GROUP_FILTER_OPTIONS.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
                 </select>
               </label>
               <label className="block">
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Telehealth</span>
-                <select value={telehealthFilter} onChange={(event) => setTelehealthFilter(event.target.value as typeof telehealthFilter)} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
-                  <option value="">Any published option</option><option value="yes">Yes — published</option><option value="no">No — published</option>
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Visit type</span>
+                <select value={visitTypeFilter} onChange={(event) => setVisitTypeFilter(event.target.value as VisitTypeFilter)} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
+                  <option value="">Any published visit type</option>
+                  {VISIT_TYPE_FILTER_OPTIONS.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
+                </select>
+              </label>
+              <label className="block">
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Availability</span>
+                <select value={availabilityFilter} onChange={(event) => setAvailabilityFilter(event.target.value as AvailabilityFilter)} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
+                  <option value="">Any published availability detail</option>
+                  {AVAILABILITY_FILTER_OPTIONS.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
                 </select>
               </label>
               <label className="block">
