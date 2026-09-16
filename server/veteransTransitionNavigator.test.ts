@@ -102,6 +102,26 @@ describe("Veterans transition and state benefits navigator", () => {
       expect(await floatingAskAnything.isEnabled()).toBe(true);
       await page.setViewportSize({ width: 1280, height: 720 });
       expect(await page.getByRole("heading", { name: "Start with the stage you are in" }).count()).toBe(1);
+
+      const guideFinder = page.locator('[data-testid="veterans-hub-guide-finder"]');
+      await guideFinder.waitFor();
+      expect(await guideFinder.getByRole("heading", { name: "Start with your question, not a long list" }).count()).toBe(1);
+      expect(await guideFinder.locator('[data-testid="veterans-hub-guide-finder-total"]').innerText()).toContain("There are 94 guides across the Veterans Hub.");
+      await guideFinder.getByLabel("Search all Veterans guides").fill("housing stability");
+      expect(await guideFinder.getByText("1 matching guide", { exact: true }).count()).toBe(1);
+      expect(await guideFinder.locator('a[href="/veterans/everyday-support/housing-stability"]').count()).toBe(1);
+      await guideFinder.getByLabel("Clear Veterans guide search and category").click();
+      await guideFinder.getByRole("button", { name: "Family & coming home", exact: true }).click();
+      expect(await guideFinder.getByText("21 matching guides", { exact: true }).count()).toBe(1);
+      expect(await guideFinder.locator('[data-testid="veterans-hub-guide-finder-urgent-results"]').count()).toBe(1);
+      await guideFinder.getByRole("button", { name: "Urgent & safety", exact: true }).click();
+      expect(await guideFinder.getByText("17 matching guides", { exact: true }).count()).toBe(1);
+      expect(await guideFinder.locator('[data-testid="veterans-hub-guide-finder-standard-results"]').count()).toBe(0);
+      await guideFinder.getByRole("button", { name: "All guide categories", exact: true }).click();
+      await guideFinder.getByLabel("Search all Veterans guides").fill("not-a-real-guide-topic");
+      expect(await guideFinder.getByRole("heading", { name: "No guides match that search" }).count()).toBe(1);
+      await guideFinder.getByLabel("Clear Veterans guide search and category").click();
+
       expect(await page.locator('[data-testid="veterans-transition-navigator"] a[href^="/veterans/"]').count()).toBeGreaterThanOrEqual(7);
       expect(await page.getByText("official source links", { exact: false }).count()).toBe(1);
       const priorityActions = page.locator('[data-testid="veterans-priority-actions"]');

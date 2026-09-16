@@ -16,6 +16,7 @@ import SEO from "@/components/SEO";
 import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
 import HubProductCollection from "@/components/HubProductCollection";
 import { ConditionToHubCards } from "@/components/ConditionToHubCards";
+import VeteransHubGuideFinder from "@/components/VeteransHubGuideFinder";
 import { VETERANS_TOP_50, veteransIssueAnchor } from "@shared/veteransTop50";
 import { VETERANS_TRANSITION_GUIDES } from "@/pages/veterans/VeteransTransitionGuide";
 import { CIVILIAN_GUIDE_PATHWAYS, VETERANS_CIVILIAN_GUIDES } from "@/data/veteransCivilianGuides";
@@ -95,9 +96,10 @@ export default function VeteransPage() {
       badge="VA Benefits · PTSD · Adaptive Sports · VSOs"
       breadcrumb={[{ label: "Veterans", href: "/veterans" }]}
     >
-        <div className="py-16">
-          <div className="container space-y-20">
-                <section data-testid="veterans-transition-navigator" className="border-y border-slate-200 py-10 md:py-12">
+	        <div className="py-16">
+	          <div className="container space-y-20">
+	                <VeteransHubGuideFinder />
+	                <section data-testid="veterans-transition-navigator" className="border-y border-slate-200 py-10 md:py-12">
                   <div className="max-w-3xl">
                     <p className="mb-2 text-sm font-semibold uppercase tracking-widest" style={{ color: HUB_COLOR }}>Your practical starting point</p>
                     <h2 className="text-3xl font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>Start with the stage you are in</h2>
