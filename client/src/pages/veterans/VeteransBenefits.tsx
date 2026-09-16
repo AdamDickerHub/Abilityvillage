@@ -7,7 +7,7 @@ import SEO from "@/components/SEO";
 
 
 const VETERANS_NAV: HubNavItem[] = [
-  { label: "Veterans Hub", href: "/veterans", icon: Home },
+  { label: "Veterans Resource Hub", href: "/veterans", icon: Home },
   { label: "Mental Health", href: "/veterans/mental-health", icon: Brain },
   { label: "Benefits & Compensation", href: "/veterans/benefits", icon: DollarSign },
   { label: "Housing & Homelessness", href: "/veterans/housing", icon: Building2 },
@@ -25,9 +25,9 @@ const HUB_BG = "oklch(0.97 0.02 260)";
 export default function VeteransBenefits() {
   return (
     <>
-    <SEO title="VA Benefits — Veterans Hub" description="Complete guide to VA disability benefits — compensation ratings, how to apply, and appeals." url="/veterans/benefits" 
+    <SEO title="VA Benefits — Veterans Resource Hub" description="Complete guide to VA disability benefits — compensation ratings, how to apply, and appeals." url="/veterans/benefits" 
         breadcrumbs={[
-          { name: "Veterans Hub", url: "https://abilityvillage.com/veterans" },
+          { name: "Veterans Resource Hub", url: "https://abilityvillage.com/veterans" },
           { name: "VA Benefits", url: "https://abilityvillage.com/veterans/benefits" },
         ]}
       />
@@ -38,7 +38,7 @@ export default function VeteransBenefits() {
       hubBg={HUB_BG}
       hubIcon={DollarSign}
       navItems={VETERANS_NAV}
-      rootLabel="Veterans Hub"
+      rootLabel="Veterans Resource Hub"
       rootHref="/veterans"
     >
       <div className="prose prose-gray max-w-none mb-8">
@@ -266,7 +266,7 @@ export default function VeteransBenefits() {
         guideId="veterans-benefits"
         guideTitle="Veterans Benefits Guide"
         guideHref="/veterans/benefits"
-        hubName="Veterans Hub"
+        hubName="Veterans Resource Hub"
         accentColor="oklch(0.45 0.12 260)"
     relatedProfessionals={[
       { label: "Veterans Service Officer (VSO)", searchQuery: "veterans service officer VSO", description: "Free help filing VA disability claims" },

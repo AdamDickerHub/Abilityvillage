@@ -119,14 +119,14 @@ export default function VeteransTransitionGuide({ slug }: { slug: string }) {
 
   return (
     <>
-      <SEO title={`${guide.title} | Ability Village Veterans Hub`} description={guide.description} url={`/veterans/${guide.slug}`} breadcrumbs={[{ name: "Veterans Hub", url: "https://abilityvillage.com/veterans" }, { name: guide.title, url: `https://abilityvillage.com/veterans/${guide.slug}` }]} />
+      <SEO title={`${guide.title} | Ability Village Veterans Resource Hub`} description={guide.description} url={`/veterans/${guide.slug}`} breadcrumbs={[{ name: "Veterans Resource Hub", url: "https://abilityvillage.com/veterans" }, { name: guide.title, url: `https://abilityvillage.com/veterans/${guide.slug}` }]} />
       <Header />
       <main className="min-h-screen pt-[88px]">
         <section className="py-12 md:py-16" style={{ background: "linear-gradient(135deg, oklch(0.2 0.1 260), oklch(0.31 0.1 245))" }}>
           <div className="container max-w-4xl">
             <nav className="mb-5 flex items-center gap-1.5 text-sm text-white/70" aria-label="Breadcrumb">
               <Link href="/" className="hover:text-white">Home</Link><ChevronRight className="h-3.5 w-3.5" />
-              <Link href="/veterans" className="hover:text-white">Veterans Hub</Link><ChevronRight className="h-3.5 w-3.5" />
+              <Link href="/veterans" className="hover:text-white">Veterans Resource Hub</Link><ChevronRight className="h-3.5 w-3.5" />
               <span className="text-white">{guide.title}</span>
             </nav>
             <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-blue-100">{guide.eyebrow}</p>
@@ -158,7 +158,7 @@ export default function VeteransTransitionGuide({ slug }: { slug: string }) {
             <h2 className="mb-5 text-3xl font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>Verify with the agency that administers the program</h2>
             <div className="grid gap-3 sm:grid-cols-2">{guide.officialLinks.map((source) => source.href.startsWith("/") ? <Link key={source.label} href={source.href} className="group flex items-center justify-between rounded-xl border border-blue-100 bg-white p-4 font-semibold text-blue-900 hover:bg-blue-50"><span>{source.label}</span><ArrowRight className="h-4 w-4" /></Link> : <a key={source.label} href={source.href} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between rounded-xl border border-blue-100 bg-white p-4 font-semibold text-blue-900 hover:bg-blue-50"><span>{source.label}</span><ExternalLink className="h-4 w-4" /></a>)}</div>
           </section>
-          <div className="mt-10 flex flex-wrap gap-3"><Link href="/veterans" className="inline-flex items-center gap-2 rounded-xl bg-blue-900 px-5 py-3 font-semibold text-white"><Shield className="h-4 w-4" />Back to Veterans Hub</Link><Link href="/veterans/state-benefits" className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-5 py-3 font-semibold text-blue-900">Find state and local help <ArrowRight className="h-4 w-4" /></Link></div>
+          <div className="mt-10 flex flex-wrap gap-3"><Link href="/veterans" className="inline-flex items-center gap-2 rounded-xl bg-blue-900 px-5 py-3 font-semibold text-white"><Shield className="h-4 w-4" />Back to Veterans Resource Hub</Link><Link href="/veterans/state-benefits" className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-5 py-3 font-semibold text-blue-900">Find state and local help <ArrowRight className="h-4 w-4" /></Link></div>
         </div>
       </main>
       <Footer />

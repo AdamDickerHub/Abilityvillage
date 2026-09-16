@@ -3,7 +3,7 @@ import { Home, Building2, Users, Heart, Medal, Wrench, Globe, CheckCircle, Exter
 import SEO from "@/components/SEO";
 
 const HOUSING_NAV: HubNavItem[] = [
-  { label: "Housing Hub", href: "/housing", icon: Home },
+  { label: "Housing Resource Hub", href: "/housing", icon: Home },
   { label: "Section 8 & HUD", href: "/housing/section-8", icon: Building2 },
   { label: "Supported Living", href: "/housing/supported-living", icon: Home },
   { label: "Group Homes", href: "/housing/group-homes", icon: Users },
@@ -21,11 +21,11 @@ export default function HousingAgingOut() {
     <>
     <SEO title="Aging Out of Foster Care Housing" description="Housing resources for youth aging out of foster care — transitional housing, rapid rehousing, and independent living." url="/housing/aging-out" 
         breadcrumbs={[
-          { name: "Housing Hub", url: "https://abilityvillage.com/housing" },
+          { name: "Housing Resource Hub", url: "https://abilityvillage.com/housing" },
           { name: "Aging Out of Foster Care Housing", url: "https://abilityvillage.com/housing/aging-out" },
         ]}
       />
-<HubLayout hubTitle="Housing for Youth Aging Out of Foster Care" hubTagline="Housing options, financial assistance, and support for young people with disabilities transitioning out of foster care" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Heart} navItems={HOUSING_NAV} rootLabel="Housing Hub" rootHref="/housing">
+<HubLayout hubTitle="Housing for Youth Aging Out of Foster Care" hubTagline="Housing options, financial assistance, and support for young people with disabilities transitioning out of foster care" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Heart} navItems={HOUSING_NAV} rootLabel="Housing Resource Hub" rootHref="/housing">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>The Housing Crisis for Youth Aging Out</h2>

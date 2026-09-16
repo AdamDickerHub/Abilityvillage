@@ -21,7 +21,7 @@ export default function FundingWaivers() {
     <>
     <SEO title="Medicaid Waivers — Funding Hub" description="Guide to Medicaid HCBS waivers — eligibility, services covered, waitlists, and how to apply." url="/funding/waivers" 
         breadcrumbs={[
-          { name: "Funding & Grants Hub", url: "https://abilityvillage.com/funding" },
+          { name: "Funding & Grants Resource Hub", url: "https://abilityvillage.com/funding" },
           { name: "Medicaid Waivers", url: "https://abilityvillage.com/funding/waivers" },
         ]}
       />

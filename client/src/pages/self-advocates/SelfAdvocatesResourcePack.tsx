@@ -9,9 +9,9 @@ const HUB_COLOR = "oklch(0.48 0.12 192)";
 export default function ResourcePack() {
   return (
     <>
-      <SEO title="Self-Advocates Resource Pack" description="A printable resource pack for Self-Advocates Hub." url="https://abilityvillage.com/self-advocates/resource-pack" 
+      <SEO title="Self-Advocates Resource Pack" description="A printable resource pack for Self-Advocates Resource Hub." url="https://abilityvillage.com/self-advocates/resource-pack" 
         breadcrumbs={[
-          { name: "Self-Advocates Hub", url: "https://abilityvillage.com/self-advocates" },
+          { name: "Self-Advocates Resource Hub", url: "https://abilityvillage.com/self-advocates" },
           { name: "Self-Advocates Resource Pack", url: "https://abilityvillage.com/self-advocates/resource-pack" },
         ]}
       />
@@ -20,7 +20,7 @@ export default function ResourcePack() {
         <div className="py-10" style={{ backgroundColor: HUB_COLOR }}>
           <div className="container">
             <Link href="/self-advocates" className="inline-flex items-center gap-2 text-white/80 hover:text-white text-sm mb-4 transition-colors">
-              <ArrowLeft className="h-4 w-4" />Back to Self-Advocates Hub
+              <ArrowLeft className="h-4 w-4" />Back to Self-Advocates Resource Hub
             </Link>
             <div className="flex items-start justify-between flex-wrap gap-4">
               <div>
@@ -207,9 +207,9 @@ export default function ResourcePack() {
             </div>
           </section>
           <div className="rounded-2xl p-6 text-center print:hidden" style={{ backgroundColor: HUB_COLOR }}>
-            <h3 className="text-xl font-bold text-white mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Explore the Full Self-Advocates Hub</h3>
+            <h3 className="text-xl font-bold text-white mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Explore the Full Self-Advocates Resource Hub</h3>
             <Link href="/self-advocates" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white font-semibold text-sm transition-all hover:bg-gray-50">
-              <span style={{ color: HUB_COLOR }}>Go to Self-Advocates Hub →</span>
+              <span style={{ color: HUB_COLOR }}>Go to Self-Advocates Resource Hub →</span>
             </Link>
           </div>
         </div>

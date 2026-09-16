@@ -1,4 +1,4 @@
-/* Ability Village — Inclusive Dentistry Hub
+/* Ability Village — Inclusive Dentistry Resource Hub
  * Comprehensive content covering sensory-friendly care, sedation, oral health,
  * condition-specific guides, insurance/funding, and sub-page navigation.
  */
@@ -210,11 +210,11 @@ export default function DentistryPage() {
   return (
     <>
       <SEO
-        title="Inclusive Dentistry Hub — Ability Village"
+        title="Dentistry Resource Hub — Ability Village"
         description="Find sensory-friendly dentists, sedation options, and oral health guides for people with disabilities. Covers autism, Down syndrome, cerebral palsy, and more."
         url="/dentistry"
         keywords="sensory-friendly dentist, disability dentistry, sedation dentistry, special needs dental care, autism dentist"
-        breadcrumbs={[{ name: "Dentistry", url: "/dentistry" }]}
+        breadcrumbs={[{ name: "Dentistry Resource Hub", url: "/dentistry" }]}
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "FAQPage",
@@ -227,13 +227,13 @@ export default function DentistryPage() {
       />
       <PageLayout
         section="community"
-        title="Inclusive Dentistry"
+        title="Dentistry Resource Hub"
         subtitle="Sensory-friendly dental practices, sedation options, condition-specific oral health guides, and funding resources for people with disabilities across 100+ countries."
         heroImage="/manus-storage/section-dentistry_f5baa58d.jpg"
         heroColor="oklch(0.48 0.12 192)"
         badge="Sensory-Friendly · Sedation · Pediatric · International"
         hubTableOfContents="auto"
-        breadcrumb={[{ label: "Dentistry", href: "/dentistry" }]}
+        breadcrumb={[{ label: "Dentistry Resource Hub", href: "/dentistry" }]}
       >
 	        <div className="py-16">
 	          <div className="container space-y-20">

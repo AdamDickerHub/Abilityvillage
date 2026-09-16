@@ -3,7 +3,7 @@ import { Home, Baby, BookOpen, Brain, DollarSign, Heart, Users, Scale, Globe, Ex
 import SEO from "@/components/SEO";
 
 const PARENTS_NAV: HubNavItem[] = [
-  { label: "Parents Hub", href: "/parents", icon: Home },
+  { label: "Parents Resource Hub", href: "/parents", icon: Home },
   { label: "Newly Diagnosed", href: "/parents/newly-diagnosed", icon: Baby },
   { label: "School & IEP Rights", href: "/parents/school-rights", icon: BookOpen },
   { label: "Therapy Guide", href: "/parents/therapy", icon: Brain },
@@ -19,13 +19,13 @@ const HUB_BG = "oklch(0.97 0.02 140)";
 export default function ParentsInternational() {
   return (
     <>
-    <SEO title="International Parent Resources — Parents Hub" description="Parenting a child with a disability in Canada, UK, Australia, and globally." url="/parents/international" 
+    <SEO title="International Parent Resources — Parents Resource Hub" description="Parenting a child with a disability in Canada, UK, Australia, and globally." url="/parents/international" 
         breadcrumbs={[
-          { name: "Parents Hub", url: "https://abilityvillage.com/parents" },
+          { name: "Parents Resource Hub", url: "https://abilityvillage.com/parents" },
           { name: "International Parent Resources", url: "https://abilityvillage.com/parents/international" },
         ]}
       />
-<HubLayout hubTitle="International Resources for Parents" hubTagline="Support systems for parents of children with disabilities in Canada, UK, Australia, and around the world" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Globe} navItems={PARENTS_NAV} rootLabel="Parents Hub" rootHref="/parents">
+<HubLayout hubTitle="International Resources for Parents" hubTagline="Support systems for parents of children with disabilities in Canada, UK, Australia, and around the world" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Globe} navItems={PARENTS_NAV} rootLabel="Parents Resource Hub" rootHref="/parents">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>🇨🇦 Canada</h2>

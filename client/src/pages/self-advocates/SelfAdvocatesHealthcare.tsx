@@ -4,7 +4,7 @@ import { Home, Scale, Briefcase, Building, Heart, Vote, GraduationCap, Globe, Ch
 import SEO from "@/components/SEO";
 
 const SA_NAV: HubNavItem[] = [
-  { label: "Self-Advocates Hub", href: "/self-advocates", icon: Home },
+  { label: "Self-Advocates Resource Hub", href: "/self-advocates", icon: Home },
   { label: "Know Your Rights", href: "/self-advocates/rights", icon: Scale },
   { label: "Employment", href: "/self-advocates/employment", icon: Briefcase },
   { label: "Housing", href: "/self-advocates/housing", icon: Building },
@@ -19,13 +19,13 @@ const BG = "oklch(0.97 0.02 192)";
 export default function SelfAdvocatesHealthcare() {
   return (
     <>
-    <SEO title="Healthcare Self-Advocacy — Self-Advocates Hub" description="How to advocate for yourself in healthcare settings — patient rights, communication, and getting the care you need." url="/self-advocates/healthcare" 
+    <SEO title="Healthcare Self-Advocacy — Self-Advocates Resource Hub" description="How to advocate for yourself in healthcare settings — patient rights, communication, and getting the care you need." url="/self-advocates/healthcare" 
         breadcrumbs={[
-          { name: "Self-Advocates Hub", url: "https://abilityvillage.com/self-advocates" },
+          { name: "Self-Advocates Resource Hub", url: "https://abilityvillage.com/self-advocates" },
           { name: "Healthcare Self-Advocacy", url: "https://abilityvillage.com/self-advocates/healthcare" },
         ]}
       />
-<HubLayout hubTitle="Healthcare Decisions & Rights" hubTagline="Your right to make your own healthcare decisions, informed consent, and navigating the medical system" hubColor={COLOR} hubBg={BG} hubIcon={Heart} navItems={SA_NAV} rootLabel="Self-Advocates Hub" rootHref="/self-advocates">
+<HubLayout hubTitle="Healthcare Decisions & Rights" hubTagline="Your right to make your own healthcare decisions, informed consent, and navigating the medical system" hubColor={COLOR} hubBg={BG} hubIcon={Heart} navItems={SA_NAV} rootLabel="Self-Advocates Resource Hub" rootHref="/self-advocates">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Your Healthcare Rights</h2>

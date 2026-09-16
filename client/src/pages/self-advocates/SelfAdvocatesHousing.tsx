@@ -3,7 +3,7 @@ import { Home, Scale, Briefcase, Building, Heart, Vote, GraduationCap, Globe, Ch
 import SEO from "@/components/SEO";
 
 const SA_NAV: HubNavItem[] = [
-  { label: "Self-Advocates Hub", href: "/self-advocates", icon: Home },
+  { label: "Self-Advocates Resource Hub", href: "/self-advocates", icon: Home },
   { label: "Know Your Rights", href: "/self-advocates/rights", icon: Scale },
   { label: "Employment", href: "/self-advocates/employment", icon: Briefcase },
   { label: "Housing", href: "/self-advocates/housing", icon: Building },
@@ -20,11 +20,11 @@ export default function SelfAdvocatesHousing() {
     <>
     <SEO title="Housing for Self-Advocates" description="Housing rights and resources for people with disabilities — Section 8, supported living, and independent living." url="/self-advocates/housing" 
         breadcrumbs={[
-          { name: "Self-Advocates Hub", url: "https://abilityvillage.com/self-advocates" },
+          { name: "Self-Advocates Resource Hub", url: "https://abilityvillage.com/self-advocates" },
           { name: "Housing for Self-Advocates", url: "https://abilityvillage.com/self-advocates/housing" },
         ]}
       />
-<HubLayout hubTitle="Housing Rights for Self-Advocates" hubTagline="Fair housing rights, finding accessible housing, Section 8 vouchers, and living independently" hubColor={COLOR} hubBg={BG} hubIcon={Building} navItems={SA_NAV} rootLabel="Self-Advocates Hub" rootHref="/self-advocates">
+<HubLayout hubTitle="Housing Rights for Self-Advocates" hubTagline="Fair housing rights, finding accessible housing, Section 8 vouchers, and living independently" hubColor={COLOR} hubBg={BG} hubIcon={Building} navItems={SA_NAV} rootLabel="Self-Advocates Resource Hub" rootHref="/self-advocates">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Your Housing Rights</h2>

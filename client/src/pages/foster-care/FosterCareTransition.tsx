@@ -3,7 +3,7 @@ import { Home, Heart, DollarSign, Scale, Users, Globe, BookOpen, Baby, Building2
 import SEO from "@/components/SEO";
 
 const FOSTER_NAV: HubNavItem[] = [
-  { label: "Foster Care Hub", href: "/foster-care", icon: Home },
+  { label: "Foster Care Resource Hub", href: "/foster-care", icon: Home },
   { label: "Becoming a Foster Parent", href: "/foster-care/parents", icon: Heart },
   { label: "Children with Disabilities", href: "/foster-care/children-disabilities", icon: Baby },
   { label: "Financial Support", href: "/foster-care/financial", icon: DollarSign },
@@ -22,13 +22,13 @@ const HUB_BG = "oklch(0.98 0.02 30)";
 export default function FosterCareTransition() {
   return (
     <>
-    <SEO title="Aging Out of Foster Care — Foster Care Hub" description="Resources for youth aging out of foster care — housing, education, employment, and independent living." url="/foster-care/transition" 
+    <SEO title="Aging Out of Foster Care — Foster Care Resource Hub" description="Resources for youth aging out of foster care — housing, education, employment, and independent living." url="/foster-care/transition" 
         breadcrumbs={[
-          { name: "Foster Care Hub", url: "https://abilityvillage.com/foster-care" },
+          { name: "Foster Care Resource Hub", url: "https://abilityvillage.com/foster-care" },
           { name: "Aging Out of Foster Care", url: "https://abilityvillage.com/foster-care/transition" },
         ]}
       />
-<HubLayout hubTitle="Aging Out & Transition from Foster Care" hubTagline="Independent living, extended foster care, education vouchers, housing, and support for youth transitioning out of the system" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={BookOpen} navItems={FOSTER_NAV} rootLabel="Foster Care Hub" rootHref="/foster-care">
+<HubLayout hubTitle="Aging Out & Transition from Foster Care" hubTagline="Independent living, extended foster care, education vouchers, housing, and support for youth transitioning out of the system" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={BookOpen} navItems={FOSTER_NAV} rootLabel="Foster Care Resource Hub" rootHref="/foster-care">
 
       <div className="prose prose-gray max-w-none mb-10">
         <p className="text-gray-700 text-lg leading-relaxed">Each year, approximately <strong>20,000 young people "age out" of foster care</strong> in the United States — meaning they leave the system at age 18 (or older in states with extended care) without being reunified with family or adopted. Without support, these young adults face disproportionate rates of homelessness, unemployment, incarceration, and poverty. This guide covers every resource available to help them succeed.</p>

@@ -24,7 +24,7 @@ type HealthHubContent = {
 
 const HUBS: Record<HealthHubKey, HealthHubContent> = {
   "mens-health": {
-    title: "Men’s Health & Disability Support",
+    title: "Men’s Health Resource Hub",
     eyebrow: "Accessible, person-centered health navigation",
     description: "A practical hub for men and people who use men’s health services to prepare for accessible care, support mental wellbeing, understand life-stage questions, and find the next right resource.",
     accent: "oklch(0.46 0.13 235)",
@@ -47,11 +47,11 @@ const HUBS: Record<HealthHubKey, HealthHubContent> = {
       { label: "Job Accommodation Network", href: "https://askjan.org/" },
     ],
     related: [
-      { label: "Search Accessible Professionals", href: "/directory?type=Professional" }, { label: "Community Health Centers", href: "/guides/community-health-centers" }, { label: "Benefits & Appeal Planning", href: "/benefits/appeal-readiness" }, { label: "Caregivers Hub", href: "/caregivers" },
+      { label: "Search Accessible Professionals", href: "/directory?type=Professional" }, { label: "Community Health Centers", href: "/guides/community-health-centers" }, { label: "Benefits & Appeal Planning", href: "/benefits/appeal-readiness" }, { label: "Caregivers Resource Hub", href: "/caregivers" },
     ],
   },
   "womens-health": {
-    title: "Women’s Health & Disability Support",
+    title: "Women’s Health Resource Hub",
     eyebrow: "Accessible, person-centered health navigation",
     description: "A practical hub for women and people who use women’s health services to prepare for accessible care, preventive health conversations, life-stage changes, safety planning, and support.",
     accent: "oklch(0.58 0.15 345)",
@@ -75,7 +75,7 @@ const HUBS: Record<HealthHubKey, HealthHubContent> = {
       { label: "RAINN National Sexual Assault Hotline", href: "https://rainn.org/help-and-healing/hotline/" },
     ],
     related: [
-      { label: "Search Accessible Professionals", href: "/directory?type=Professional" }, { label: "Community Health Centers", href: "/guides/community-health-centers" }, { label: "Benefits & Appeal Planning", href: "/benefits/appeal-readiness" }, { label: "Caregivers Hub", href: "/caregivers" },
+      { label: "Search Accessible Professionals", href: "/directory?type=Professional" }, { label: "Community Health Centers", href: "/guides/community-health-centers" }, { label: "Benefits & Appeal Planning", href: "/benefits/appeal-readiness" }, { label: "Caregivers Resource Hub", href: "/caregivers" },
     ],
   },
 };

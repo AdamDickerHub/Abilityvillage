@@ -144,11 +144,11 @@ export default function HousingHub() {
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 145)" }}>
       <SEO
-        title="Disability Housing Hub — Ability Village"
+        title="Housing Resource Hub — Ability Village"
         description="Complete housing guide for people with disabilities — Section 8, supported living, group homes, home modifications, veteran housing, and Fair Housing rights."
         url="/housing"
         keywords="disability housing, Section 8 disability, supported living, group homes, veteran housing, home modifications"
-        breadcrumbs={[{ name: "Housing Hub", url: "/housing" }]}
+        breadcrumbs={[{ name: "Housing Resource Hub", url: "/housing" }]}
       />
       <Header />
 	      <main className="flex-1 pt-[88px]">
@@ -160,7 +160,7 @@ export default function HousingHub() {
                 <div className="flex h-11 w-11 items-center justify-center rounded-md" style={{ backgroundColor: HUB_COLOR }}>
                   <Home className="h-6 w-6 text-white" />
                 </div>
-                <span className="text-sm font-bold uppercase tracking-widest text-teal-800">Housing Hub</span>
+                <span className="text-sm font-bold uppercase tracking-widest text-teal-800">Housing Resource Hub</span>
               </div>
               <h1 className="mb-4 max-w-3xl text-4xl font-bold leading-tight text-slate-950 md:text-5xl" style={{ fontFamily: "'Playfair Display', serif" }}>
                 Everyone Deserves a Safe Place to Call Home
@@ -493,10 +493,10 @@ export default function HousingHub() {
             <h3 className="text-lg font-bold text-gray-900 mb-4">Related Resources</h3>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
               {[
-                { label: "Funding & Grants Hub", href: "/funding", desc: "Section 8, HUD grants, state housing programs" },
-                { label: "Veterans Hub", href: "/veterans", desc: "HUD-VASH, SSVF, VA housing programs" },
-                { label: "Foster Care Hub", href: "/foster-care", desc: "Aging out, transitional housing" },
-                { label: "Caregivers Hub", href: "/caregivers", desc: "Caregiver housing and respite resources" },
+                { label: "Funding & Grants Resource Hub", href: "/funding", desc: "Section 8, HUD grants, state housing programs" },
+                { label: "Veterans Resource Hub", href: "/veterans", desc: "HUD-VASH, SSVF, VA housing programs" },
+                { label: "Foster Care Resource Hub", href: "/foster-care", desc: "Aging out, transitional housing" },
+                { label: "Caregivers Resource Hub", href: "/caregivers", desc: "Caregiver housing and respite resources" },
                 { label: "Self-Advocates: Housing", href: "/self-advocates/housing", desc: "Know your housing rights" },
                 { label: "Advocates & Legal", href: "/advocates", desc: "Fair Housing Act, housing discrimination" },
                 { label: "Funding: State-by-State", href: "/funding/states", desc: "State housing waiver programs" },

@@ -18,7 +18,7 @@ const hubColumns = [
   {
     title: "Funding & Benefits",
     links: [
-      ["Funding & Grants Hub", "/funding"],
+      ["Funding & Grants Resource Hub", "/funding"],
       ["Federal Benefits (SSI/SSDI)", "/funding/federal"],
       ["State-by-State Guide", "/funding/states"],
       ["Medicaid Waivers", "/funding/waivers"],
@@ -34,7 +34,7 @@ const hubColumns = [
   {
     title: "Education",
     links: [
-      ["Education Hub", "/education"],
+      ["Education Resource Hub", "/education"],
       ["Early Intervention", "/education/early-intervention"],
       ["IEP Guide", "/education/iep"],
       ["504 Plan Guide", "/education/504-plan"],
@@ -47,24 +47,24 @@ const hubColumns = [
   {
     title: "Community",
     links: [
-      ["Parents & Families", "/parents"],
+      ["Parents Resource Hub", "/parents"],
       ["Newly Diagnosed", "/parents/newly-diagnosed"],
-      ["Caregivers", "/caregivers"],
+      ["Caregivers Resource Hub", "/caregivers"],
       ["Caregiver Burnout", "/caregivers/burnout"],
-      ["Self-Advocates", "/self-advocates"],
+      ["Self-Advocates Resource Hub", "/self-advocates"],
       ["Know Your Rights", "/self-advocates/rights"],
-      ["Advocates & Legal", "/advocates"],
+      ["Advocates & Legal Resource Hub", "/advocates"],
       ["ADA Rights", "/advocates/ada"],
     ],
   },
   {
     title: "Veterans & Housing",
     links: [
-      ["Veterans Hub", "/veterans"],
+      ["Veterans Resource Hub", "/veterans"],
       ["VA Benefits", "/veterans/benefits"],
       ["Veteran Mental Health", "/veterans/mental-health"],
       ["Veteran Housing", "/veterans/housing"],
-      ["Housing Hub", "/housing"],
+      ["Housing Resource Hub", "/housing"],
       ["Section 8 & HUD", "/housing/section-8"],
       ["Supported Living", "/housing/supported-living"],
       ["Home Modifications", "/housing/modifications"],
@@ -73,13 +73,13 @@ const hubColumns = [
   {
     title: "Foster Care & Planning",
     links: [
-      ["Foster Care Hub", "/foster-care"],
+      ["Foster Care Resource Hub", "/foster-care"],
       ["Becoming a Foster Parent", "/foster-care/foster-parents"],
       ["Foster Care Financial", "/foster-care/financial"],
       ["Foster Care Legal", "/foster-care/legal"],
       ["Planning Ahead", "/planning-ahead"],
-      ["Dentistry Hub", "/dentistry"],
-      ["Assistive Technology", "/technology"],
+      ["Dentistry Resource Hub", "/dentistry"],
+      ["Assistive Technology Resource Hub", "/technology"],
       ["Crisis Support", "/crisis"],
     ],
   },

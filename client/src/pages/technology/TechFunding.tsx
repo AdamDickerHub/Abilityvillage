@@ -3,7 +3,7 @@ import { Home, MessageSquare, Ear, Eye, Accessibility, Smartphone, DollarSign, G
 import SEO from "@/components/SEO";
 
 const TECH_NAV: HubNavItem[] = [
-  { label: "Assistive Technology Hub", href: "/technology", icon: Home },
+  { label: "Assistive Technology Resource Hub", href: "/technology", icon: Home },
   { label: "AAC Devices", href: "/technology/aac", icon: MessageSquare },
   { label: "Hearing Aids & Cochlear", href: "/technology/hearing", icon: Ear },
   { label: "Vision Aids", href: "/technology/vision", icon: Eye },
@@ -19,13 +19,13 @@ const BG = "oklch(0.97 0.02 192)";
 export default function TechFunding() {
   return (
     <>
-    <SEO title="AT Funding — Assistive Technology Hub" description="How to fund assistive technology — Medicaid, vocational rehab, grants, and insurance." url="/technology/funding" 
+    <SEO title="AT Funding — Assistive Technology Resource Hub" description="How to fund assistive technology — Medicaid, vocational rehab, grants, and insurance." url="/technology/funding" 
         breadcrumbs={[
-          { name: "Assistive Technology Hub", url: "https://abilityvillage.com/technology" },
+          { name: "Assistive Technology Resource Hub", url: "https://abilityvillage.com/technology" },
           { name: "AT Funding", url: "https://abilityvillage.com/technology/funding" },
         ]}
       />
-<HubLayout hubTitle="Funding Assistive Technology" hubTagline="How to pay for AT devices and services — Medicaid, insurance, vocational rehabilitation, and grants" hubColor={COLOR} hubBg={BG} hubIcon={DollarSign} navItems={TECH_NAV} rootLabel="Assistive Technology Hub" rootHref="/technology">
+<HubLayout hubTitle="Funding Assistive Technology" hubTagline="How to pay for AT devices and services — Medicaid, insurance, vocational rehabilitation, and grants" hubColor={COLOR} hubBg={BG} hubIcon={DollarSign} navItems={TECH_NAV} rootLabel="Assistive Technology Resource Hub" rootHref="/technology">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Medicaid and Insurance Funding</h2>

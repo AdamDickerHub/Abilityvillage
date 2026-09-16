@@ -104,14 +104,14 @@ function VolunteerApplicationForm() {
 export default function VolunteersPage() {
   return (
     <>
-    <SEO title="Volunteers — Ability Village" description="Volunteer with disability organizations and make a difference in your community." url="/volunteers" />
-<PageLayout section="community"
-      title="Volunteer with Disability Organizations"
+    <SEO title="Volunteers Resource Hub — Ability Village" description="Volunteer with disability organizations and make a difference in your community." url="/volunteers" />
+	<PageLayout section="community"
+      title="Volunteers Resource Hub"
       subtitle="Make a meaningful difference. Find volunteer opportunities with disability organizations in your community — sports coaching, buddy programs, respite care, and more."
       heroImage="/manus-storage/section-volunteers_521c466e.jpg"
       heroColor="oklch(0.55 0.15 140)"
       badge="Sports · Buddy Programs · Respite · Pro Bono"
-      breadcrumb={[{ label: "Volunteers", href: "/volunteers" }]}
+      breadcrumb={[{ label: "Volunteers Resource Hub", href: "/volunteers" }]}
 	    >
 	      <div className="py-16">
 	        <div className="container space-y-20">

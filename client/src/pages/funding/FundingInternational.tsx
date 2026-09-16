@@ -21,7 +21,7 @@ export default function FundingInternational() {
     <>
     <SEO title="International Disability Funding" description="Disability financial support in UK, Australia, and globally." url="/funding/international" 
         breadcrumbs={[
-          { name: "Funding & Grants Hub", url: "https://abilityvillage.com/funding" },
+          { name: "Funding & Grants Resource Hub", url: "https://abilityvillage.com/funding" },
           { name: "International Disability Funding", url: "https://abilityvillage.com/funding/international" },
         ]}
       />

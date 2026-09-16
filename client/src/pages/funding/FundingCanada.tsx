@@ -21,7 +21,7 @@ export default function FundingCanada() {
     <>
     <SEO title="Canadian Disability Funding — Funding Hub" description="Disability funding and financial support in Canada — ODSP, DTC, RDSP, and provincial programs." url="/funding/canada" 
         breadcrumbs={[
-          { name: "Funding & Grants Hub", url: "https://abilityvillage.com/funding" },
+          { name: "Funding & Grants Resource Hub", url: "https://abilityvillage.com/funding" },
           { name: "Canadian Disability Funding", url: "https://abilityvillage.com/funding/canada" },
         ]}
       />

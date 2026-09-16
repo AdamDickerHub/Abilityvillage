@@ -3,7 +3,7 @@ import { Home, Scale, Briefcase, Building, Heart, Vote, GraduationCap, Globe, Ch
 import SEO from "@/components/SEO";
 
 const SA_NAV: HubNavItem[] = [
-  { label: "Self-Advocates Hub", href: "/self-advocates", icon: Home },
+  { label: "Self-Advocates Resource Hub", href: "/self-advocates", icon: Home },
   { label: "Know Your Rights", href: "/self-advocates/rights", icon: Scale },
   { label: "Employment", href: "/self-advocates/employment", icon: Briefcase },
   { label: "Housing", href: "/self-advocates/housing", icon: Building },
@@ -20,11 +20,11 @@ export default function SelfAdvocatesVoting() {
     <>
     <SEO title="Voting Rights for People with Disabilities" description="Your right to vote with a disability — accessible voting, voter ID, and how to register." url="/self-advocates/voting" 
         breadcrumbs={[
-          { name: "Self-Advocates Hub", url: "https://abilityvillage.com/self-advocates" },
+          { name: "Self-Advocates Resource Hub", url: "https://abilityvillage.com/self-advocates" },
           { name: "Voting Rights for People with Disabilities", url: "https://abilityvillage.com/self-advocates/voting" },
         ]}
       />
-<HubLayout hubTitle="Voting Rights for People with Disabilities" hubTagline="Your right to vote, accessible voting options, and how to register and cast your ballot" hubColor={COLOR} hubBg={BG} hubIcon={Vote} navItems={SA_NAV} rootLabel="Self-Advocates Hub" rootHref="/self-advocates">
+<HubLayout hubTitle="Voting Rights for People with Disabilities" hubTagline="Your right to vote, accessible voting options, and how to register and cast your ballot" hubColor={COLOR} hubBg={BG} hubIcon={Vote} navItems={SA_NAV} rootLabel="Self-Advocates Resource Hub" rootHref="/self-advocates">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Your Voting Rights</h2>

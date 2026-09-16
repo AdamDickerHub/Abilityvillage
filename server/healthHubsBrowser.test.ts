@@ -2,8 +2,8 @@ import { expect, test } from "vitest";
 import { chromium } from "playwright-core";
 
 const hubs = [
-  { path: "/mens-health", title: "Men’s Health & Disability Support", crisis: "/mens-health/crisis-support" },
-  { path: "/womens-health", title: "Women’s Health & Disability Support", crisis: "/womens-health/crisis-support" },
+  { path: "/mens-health", title: "Men’s Health Resource Hub", crisis: "/mens-health/crisis-support#crisis-guide" },
+  { path: "/womens-health", title: "Women’s Health Resource Hub", crisis: "/womens-health/crisis-support#crisis-guide" },
 ];
 
 test("health hubs, printable migration guides, and health crisis routes remain accessible on a phone viewport", async () => {
@@ -29,13 +29,13 @@ test("health hubs, printable migration guides, and health crisis routes remain a
     expect(await page.getByText("Canada: start with federal rights and benefits", { exact: true }).count()).toBeGreaterThan(0);
 
     await page.goto("/resources", { waitUntil: "domcontentloaded" });
-    expect(await page.getByRole("link", { name: /Men’s Health & Disability Support/ }).count()).toBeGreaterThan(0);
-    expect(await page.getByRole("link", { name: /Women’s Health & Disability Support/ }).count()).toBeGreaterThan(0);
+    expect(await page.getByRole("link", { name: /Men’s Health Resource Hub/ }).count()).toBeGreaterThan(0);
+    expect(await page.getByRole("link", { name: /Women’s Health Resource Hub/ }).count()).toBeGreaterThan(0);
     expect(await page.getByRole("link", { name: /Canada & UK Rights and Benefits/ }).count()).toBeGreaterThan(0);
 
     await page.goto("/resources/parent-library", { waitUntil: "domcontentloaded" });
-    expect(await page.getByRole("link", { name: /Men’s Health & Disability Support/ }).count()).toBeGreaterThan(0);
-    expect(await page.getByRole("link", { name: /Women’s Health & Disability Support/ }).count()).toBeGreaterThan(0);
+    expect(await page.getByRole("link", { name: /Men’s Health Resource Hub/ }).count()).toBeGreaterThan(0);
+    expect(await page.getByRole("link", { name: /Women’s Health Resource Hub/ }).count()).toBeGreaterThan(0);
 
     await page.goto("/caregivers", { waitUntil: "domcontentloaded" });
     expect(await page.locator('a[href="/mens-health"]').count()).toBeGreaterThan(0);

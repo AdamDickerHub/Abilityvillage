@@ -11,7 +11,7 @@ import {
 import SEO from "@/components/SEO";
 
 const VETERANS_NAV: HubNavItem[] = [
-  { label: "Veterans Hub", href: "/veterans", icon: Home },
+  { label: "Veterans Resource Hub", href: "/veterans", icon: Home },
   { label: "Mental Health", href: "/veterans/mental-health", icon: Brain },
   { label: "Benefits & Compensation", href: "/veterans/benefits", icon: DollarSign },
   { label: "Housing & Homelessness", href: "/veterans/housing", icon: Building2 },
@@ -29,9 +29,9 @@ const HUB_BG = "oklch(0.97 0.02 260)";
 export default function VeteransMentalHealth() {
   return (
     <>
-    <SEO title="Veteran Mental Health — Veterans Hub" description="Mental health resources for veterans — PTSD treatment, suicide prevention, and VA mental health services." url="/veterans/mental-health" 
+    <SEO title="Veteran Mental Health — Veterans Resource Hub" description="Mental health resources for veterans — PTSD treatment, suicide prevention, and VA mental health services." url="/veterans/mental-health" 
         breadcrumbs={[
-          { name: "Veterans Hub", url: "https://abilityvillage.com/veterans" },
+          { name: "Veterans Resource Hub", url: "https://abilityvillage.com/veterans" },
           { name: "Veteran Mental Health", url: "https://abilityvillage.com/veterans/mental-health" },
         ]}
       />
@@ -42,7 +42,7 @@ export default function VeteransMentalHealth() {
       hubBg={HUB_BG}
       hubIcon={Brain}
       navItems={VETERANS_NAV}
-      rootLabel="Veterans Hub"
+      rootLabel="Veterans Resource Hub"
       rootHref="/veterans"
     >
       {/* CRISIS BANNER */}
@@ -381,7 +381,7 @@ export default function VeteransMentalHealth() {
         guideId="veterans-mental-health"
         guideTitle="Veterans Mental Health"
         guideHref="/veterans/mental-health"
-        hubName="Veterans Hub"
+        hubName="Veterans Resource Hub"
         accentColor="oklch(0.45 0.12 260)"
     relatedProfessionals={[
       { label: "VA Mental Health Therapist", searchQuery: "VA mental health therapist", description: "Therapists specializing in veteran PTSD and trauma" },

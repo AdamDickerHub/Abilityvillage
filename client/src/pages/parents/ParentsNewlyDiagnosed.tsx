@@ -3,7 +3,7 @@ import { Home, Baby, BookOpen, Brain, DollarSign, Heart, Users, Scale, Globe, Ex
 import SEO from "@/components/SEO";
 
 const PARENTS_NAV: HubNavItem[] = [
-  { label: "Parents Hub", href: "/parents", icon: Home },
+  { label: "Parents Resource Hub", href: "/parents", icon: Home },
   { label: "Newly Diagnosed", href: "/parents/newly-diagnosed", icon: Baby },
   { label: "School & IEP Rights", href: "/parents/school-rights", icon: BookOpen },
   { label: "Therapy Guide", href: "/parents/therapy", icon: Brain },
@@ -19,13 +19,13 @@ const HUB_BG = "oklch(0.97 0.02 140)";
 export default function ParentsNewlyDiagnosed() {
   return (
     <>
-    <SEO title="Newly Diagnosed Guide — Parents Hub" description="What to do when your child is newly diagnosed with a disability — first steps, therapies, and building your support team." url="/parents/newly-diagnosed" 
+    <SEO title="Newly Diagnosed Guide — Parents Resource Hub" description="What to do when your child is newly diagnosed with a disability — first steps, therapies, and building your support team." url="/parents/newly-diagnosed" 
         breadcrumbs={[
-          { name: "Parents Hub", url: "https://abilityvillage.com/parents" },
+          { name: "Parents Resource Hub", url: "https://abilityvillage.com/parents" },
           { name: "Newly Diagnosed Guide", url: "https://abilityvillage.com/parents/newly-diagnosed" },
         ]}
       />
-<HubLayout hubTitle="Your Child Was Just Diagnosed" hubTagline="First steps, building your team, understanding the diagnosis, and navigating the emotional journey" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Baby} navItems={PARENTS_NAV} rootLabel="Parents Hub" rootHref="/parents">
+<HubLayout hubTitle="Your Child Was Just Diagnosed" hubTagline="First steps, building your team, understanding the diagnosis, and navigating the emotional journey" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Baby} navItems={PARENTS_NAV} rootLabel="Parents Resource Hub" rootHref="/parents">
 
       <div className="rounded-2xl border border-amber-100 bg-amber-50 p-5 mb-8">
         <p className="text-amber-800 text-sm leading-relaxed"><strong>You are not alone.</strong> A diagnosis can feel overwhelming, frightening, and isolating — but it is also the beginning of understanding your child more deeply and getting them the support they need. Thousands of families have walked this path before you. This guide will help you take the right first steps.</p>
@@ -139,7 +139,7 @@ export default function ParentsNewlyDiagnosed() {
             { title: "Family Voices", url: "https://familyvoices.org", desc: "National organization supporting families of children with special health care needs." },
             { title: "Parent Training & Information Centers (PTI)", url: "https://parentcenterhub.org", desc: "Free training and information for parents of children with disabilities in every state." },
             { title: "Ability Village Conditions A-Z", url: "/conditions", desc: "Detailed guides for 120+ conditions including symptoms, treatments, financial benefits, and school rights." },
-            { title: "Medical Tourism & Care Travel", url: "/medical-tourism", desc: "A planning guide for families seeking a specialty second opinion or coordinated care beyond their local area." },
+            { title: "Medical Tourism Resource Hub", url: "/medical-tourism", desc: "A planning guide for families seeking a specialty second opinion or coordinated care beyond their local area." },
           ].map(r => (
             <a key={r.title} href={r.url} target={r.url.startsWith('/') ? '_self' : '_blank'} rel="noopener noreferrer" className="flex items-start gap-3 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm hover:shadow-md transition-all group">
               <ExternalLink className="h-4 w-4 shrink-0 mt-0.5 text-gray-400 group-hover:text-gray-600" />

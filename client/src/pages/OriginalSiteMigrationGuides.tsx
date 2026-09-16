@@ -94,7 +94,7 @@ const resourceGuides: Record<string, Guide> = {
       { label: "ASHA: Facilitated Communication Position Statement", href: "https://www.asha.org/policy/ps2018-00352/" },
       { label: "ASHA: Rapid Prompting Method Position Statement", href: "https://www.asha.org/policy/ps2018-00351/" },
     ],
-    related: [{ label: "AAC & Communication Technology", href: "/technology/aac" }, { label: "Speech Progress Tracker", href: "/tools/speech-progress-tracker" }, { label: "Therapist Questions Checklist", href: "/education/therapist-questions-checklist" }, { label: "Assistive Technology Hub", href: "/technology" }],
+    related: [{ label: "AAC & Communication Technology", href: "/technology/aac" }, { label: "Speech Progress Tracker", href: "/tools/speech-progress-tracker" }, { label: "Therapist Questions Checklist", href: "/education/therapist-questions-checklist" }, { label: "Assistive Technology Resource Hub", href: "/technology" }],
   },
   "community-health-centers": {
     title: "Community Health Centers & Low-Cost Care",
@@ -104,10 +104,10 @@ const resourceGuides: Record<string, Guide> = {
     sections: [
       { title: "Start with an official health-center search", intro: "HRSA’s locator can help identify funded health centers in U.S. states, territories, and the District of Columbia.", steps: ["Search by your area, then confirm current services, hours, accessibility, and new-patient availability directly with the center.", "Ask about primary care, behavioral health, dental, pharmacy, care coordination, language access, and referral options.", "Ask how sliding fees, insurance, Medicaid, or self-pay arrangements work before scheduling."] },
       { title: "Prepare an access request", intro: "Make the appointment experience more workable from the start.", steps: ["Share communication, mobility, sensory, interpreter, caregiver, and scheduling needs when you book.", "Ask whether forms are available in accessible formats and whether a support person can join.", "Bring medication lists, insurance information, a short health history, and questions in a format that works for you."] },
-      { title: "Connect specialty care", intro: "Primary care can be a useful starting point even when a specialist is needed.", steps: ["Ask what referral, care-coordination, and telehealth options are available.", "Use Ability Village’s directory to search providers by ZIP/postal code and nearest-first sorting when appropriate.", "For care travel, use the Medical Tourism & Care Travel hub to plan records, accessibility, and follow-up."] },
+      { title: "Connect specialty care", intro: "Primary care can be a useful starting point even when a specialist is needed.", steps: ["Ask what referral, care-coordination, and telehealth options are available.", "Use Ability Village’s directory to search providers by ZIP/postal code and nearest-first sorting when appropriate.", "For care travel, use the Medical Tourism Resource Hub hub to plan records, accessibility, and follow-up."] },
     ],
     sources: [{ label: "HRSA: Find a Health Center", href: "https://findahealthcenter.hrsa.gov/" }],
-    related: [{ label: "Search Professionals", href: "/directory" }, { label: "Medical Tourism & Care Travel", href: "/medical-tourism" }, { label: "Healthcare for Self-Advocates", href: "/self-advocates/healthcare" }, { label: "Benefits Guide", href: "/benefits-guide" }],
+    related: [{ label: "Search Professionals", href: "/directory" }, { label: "Medical Tourism Resource Hub", href: "/medical-tourism" }, { label: "Healthcare for Self-Advocates", href: "/self-advocates/healthcare" }, { label: "Benefits Guide", href: "/benefits-guide" }],
   },
   readiness: {
     title: "Readiness for Work, Career & Military Life",

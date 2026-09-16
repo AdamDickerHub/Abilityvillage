@@ -3,7 +3,7 @@ import { Home, Heart, Briefcase, Brain, Scale, DollarSign, BookOpen, Globe, Coff
 import SEO from "@/components/SEO";
 
 const CAREGIVERS_NAV: HubNavItem[] = [
-  { label: "Caregivers Hub", href: "/caregivers", icon: Home },
+  { label: "Caregivers Resource Hub", href: "/caregivers", icon: Home },
   { label: "Family Caregiver Guide", href: "/caregivers/family", icon: Heart },
   { label: "Professional Caregivers", href: "/caregivers/professional", icon: Briefcase },
   { label: "Burnout & Self-Care", href: "/caregivers/burnout", icon: Brain },
@@ -19,13 +19,13 @@ const HUB_BG = "oklch(0.97 0.02 192)";
 export default function CaregiversProfessional() {
   return (
     <>
-    <SEO title="Professional Caregivers — Caregivers Hub" description="Resources for professional caregivers — DSP, HHA, CNA, and RBT training, certification, and career development." url="/caregivers/professional" 
+    <SEO title="Professional Caregivers — Caregivers Resource Hub" description="Resources for professional caregivers — DSP, HHA, CNA, and RBT training, certification, and career development." url="/caregivers/professional" 
         breadcrumbs={[
-          { name: "Caregivers Hub", url: "https://abilityvillage.com/caregivers" },
+          { name: "Caregivers Resource Hub", url: "https://abilityvillage.com/caregivers" },
           { name: "Professional Caregivers", url: "https://abilityvillage.com/caregivers/professional" },
         ]}
       />
-<HubLayout hubTitle="Professional Caregiver Resources" hubTagline="Training, certification, career development, and support for paid caregivers and direct support professionals" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Briefcase} navItems={CAREGIVERS_NAV} rootLabel="Caregivers Hub" rootHref="/caregivers">
+<HubLayout hubTitle="Professional Caregiver Resources" hubTagline="Training, certification, career development, and support for paid caregivers and direct support professionals" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Briefcase} navItems={CAREGIVERS_NAV} rootLabel="Caregivers Resource Hub" rootHref="/caregivers">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Roles and Credentials</h2>

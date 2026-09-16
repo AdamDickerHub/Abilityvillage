@@ -196,7 +196,7 @@ export default function DisabilityBenefitsGuidePage() {
         url="https://abilityvillage.com/benefits-guide"
         keywords="disability benefits guide, SSI disability, SSDI, Medicaid waiver, ABLE account, special needs trust, disability financial assistance"
         breadcrumbs={[
-          { name: "Funding & Grants Hub", url: "https://abilityvillage.com/funding" },
+          { name: "Funding & Grants Resource Hub", url: "https://abilityvillage.com/funding" },
           { name: "Disability Benefits Guide", url: "https://abilityvillage.com/benefits-guide" },
         ]}
         jsonLd={{
@@ -345,7 +345,7 @@ export default function DisabilityBenefitsGuidePage() {
             </Link>
             <Link href="/funding" className="group bg-white rounded-2xl border border-gray-100 p-6 hover:shadow-md hover:-translate-y-0.5 transition-all">
               <Users className="h-6 w-6 mb-3" style={{ color: TEAL }} />
-              <h3 className="font-bold text-gray-900 mb-1">Funding & Grants Hub</h3>
+              <h3 className="font-bold text-gray-900 mb-1">Funding & Grants Resource Hub</h3>
               <p className="text-sm text-gray-500 mb-3">Explore grants, state programs, and international funding sources.</p>
               <span className="text-sm font-semibold flex items-center gap-1" style={{ color: TEAL }}>Explore Funding <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" /></span>
             </Link>

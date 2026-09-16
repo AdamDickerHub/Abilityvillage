@@ -3,7 +3,7 @@ import { Home, Brain, DollarSign, Building2, Car, Briefcase, Scale, Heart, Users
 import SEO from "@/components/SEO";
 
 const VETERANS_NAV: HubNavItem[] = [
-  { label: "Veterans Hub", href: "/veterans", icon: Home },
+  { label: "Veterans Resource Hub", href: "/veterans", icon: Home },
   { label: "Mental Health", href: "/veterans/mental-health", icon: Brain },
   { label: "Benefits & Compensation", href: "/veterans/benefits", icon: DollarSign },
   { label: "Housing & Homelessness", href: "/veterans/housing", icon: Building2 },
@@ -20,13 +20,13 @@ const HUB_BG = "oklch(0.97 0.02 260)";
 export default function VeteransCaregivers() {
   return (
     <>
-    <SEO title="Caregivers of Veterans — Veterans Hub" description="Support for caregivers of veterans — PCAFC stipends, respite care, and mental health resources." url="/veterans/caregivers" 
+    <SEO title="Caregivers of Veterans — Veterans Resource Hub" description="Support for caregivers of veterans — PCAFC stipends, respite care, and mental health resources." url="/veterans/caregivers" 
         breadcrumbs={[
-          { name: "Veterans Hub", url: "https://abilityvillage.com/veterans" },
+          { name: "Veterans Resource Hub", url: "https://abilityvillage.com/veterans" },
           { name: "Caregivers of Veterans", url: "https://abilityvillage.com/veterans/caregivers" },
         ]}
       />
-<HubLayout hubTitle="Veteran Caregiver Support" hubTagline="Benefits, respite care, training, mental health support, and community for those caring for veterans with disabilities" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Users} navItems={VETERANS_NAV} rootLabel="Veterans Hub" rootHref="/veterans">
+<HubLayout hubTitle="Veteran Caregiver Support" hubTagline="Benefits, respite care, training, mental health support, and community for those caring for veterans with disabilities" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Users} navItems={VETERANS_NAV} rootLabel="Veterans Resource Hub" rootHref="/veterans">
 
       <div className="prose prose-gray max-w-none mb-10">
         <p className="text-gray-700 text-lg leading-relaxed">More than <strong>5.5 million Americans serve as caregivers for veterans</strong>. They help with daily activities, manage complex medical needs, provide emotional support, and often sacrifice their own careers, health, and wellbeing. The VA and other organizations offer significant support specifically for veteran caregivers — but many caregivers don't know these benefits exist.</p>

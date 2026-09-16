@@ -3,7 +3,7 @@ import { Home, Heart, Briefcase, Brain, Scale, DollarSign, BookOpen, Globe, Coff
 import SEO from "@/components/SEO";
 
 const CAREGIVERS_NAV: HubNavItem[] = [
-  { label: "Caregivers Hub", href: "/caregivers", icon: Home },
+  { label: "Caregivers Resource Hub", href: "/caregivers", icon: Home },
   { label: "Family Caregiver Guide", href: "/caregivers/family", icon: Heart },
   { label: "Professional Caregivers", href: "/caregivers/professional", icon: Briefcase },
   { label: "Burnout & Self-Care", href: "/caregivers/burnout", icon: Brain },
@@ -21,11 +21,11 @@ export default function CaregiversLegalFinancial() {
     <>
     <SEO title="Caregiver Legal & Financial Rights" description="Legal protections and financial benefits for caregivers — FMLA, Medicaid self-direction, caregiver tax credits." url="/caregivers/legal-financial" 
         breadcrumbs={[
-          { name: "Caregivers Hub", url: "https://abilityvillage.com/caregivers" },
+          { name: "Caregivers Resource Hub", url: "https://abilityvillage.com/caregivers" },
           { name: "Caregiver Legal & Financial Rights", url: "https://abilityvillage.com/caregivers/legal-financial" },
         ]}
       />
-<HubLayout hubTitle="Legal & Financial Planning for Caregivers" hubTagline="Power of attorney, guardianship, benefits planning, and protecting your financial future as a caregiver" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Scale} navItems={CAREGIVERS_NAV} rootLabel="Caregivers Hub" rootHref="/caregivers">
+<HubLayout hubTitle="Legal & Financial Planning for Caregivers" hubTagline="Power of attorney, guardianship, benefits planning, and protecting your financial future as a caregiver" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Scale} navItems={CAREGIVERS_NAV} rootLabel="Caregivers Resource Hub" rootHref="/caregivers">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Essential Legal Documents</h2>

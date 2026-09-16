@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 const root = resolve(import.meta.dirname, "..");
 const read = (relativePath: string) => readFileSync(resolve(root, relativePath), "utf8");
 
-describe("Education Hub school-support starting pathway", () => {
+describe("Education Resource Hub school-support starting pathway", () => {
   const source = read("client/src/pages/EducationHub.tsx");
 
   it("gives families an immediate, child-centered school-support entry point", () => {

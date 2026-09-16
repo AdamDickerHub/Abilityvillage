@@ -106,7 +106,7 @@ import Employment from "./pages/Employment";
 import AdminMigrationSubmissions from "./pages/AdminMigrationSubmissions";
 import StartWithYourSituation from "./pages/StartWithYourSituation";
 import AppointmentPreparation from "./pages/tools/AppointmentPreparation";
-// Veterans Hub sub-pages
+// Veterans Resource Hub sub-pages
 import VeteransMentalHealth from "./pages/veterans/VeteransMentalHealth";
 import VeteransBenefits from "./pages/veterans/VeteransBenefits";
 import VeteransHousing from "./pages/veterans/VeteransHousing";
@@ -127,7 +127,7 @@ import VeteransFamilyReintegrationLibrary from "./pages/veterans/VeteransFamilyR
 import VeteransFamilyReintegrationGuide from "./pages/veterans/VeteransFamilyReintegrationGuide";
 import VeteransExtendedSupportLibrary from "./pages/veterans/VeteransExtendedSupportLibrary";
 import VeteransExtendedSupportGuide from "./pages/veterans/VeteransExtendedSupportGuide";
-// Foster Care Hub sub-pages
+// Foster Care Resource Hub sub-pages
 import FosterParents from "./pages/foster-care/FosterParents";
 import FosterChildrenDisabilities from "./pages/foster-care/FosterChildrenDisabilities";
 import FosterCareFinancial from "./pages/foster-care/FosterCareFinancial";
@@ -136,7 +136,7 @@ import FosterCareLegal from "./pages/foster-care/FosterCareLegal";
 import FosterCareAdoption from "./pages/foster-care/FosterCareAdoption";
 import FosterCareAgencies from "./pages/foster-care/FosterCareAgencies";
 import FosterCareInternational from "./pages/foster-care/FosterCareInternational";
-// Parents Hub sub-pages
+// Parents Resource Hub sub-pages
 import FosterCareSupport from "./pages/foster-care/FosterCareSupport";
 import FosterCareTrauma from "./pages/foster-care/FosterCareTrauma";
 import FosterCareMentalHealth from "./pages/foster-care/FosterCareMentalHealth";
@@ -150,7 +150,7 @@ import ParentsSiblings from "./pages/parents/ParentsSiblings";
 import ParentsSingleParents from "./pages/parents/ParentsSingleParents";
 import ParentsInternational from "./pages/parents/ParentsInternational";
 import ParentsResourcePack from "./pages/parents/ParentsResourcePack";
-// Caregivers Hub sub-pages
+// Caregivers Resource Hub sub-pages
 import CaregiversFamily from "./pages/caregivers/CaregiversFamily";
 import CaregiversProfessional from "./pages/caregivers/CaregiversProfessional";
 import CaregiversBurnout from "./pages/caregivers/CaregiversBurnout";
@@ -160,7 +160,7 @@ import CaregiversPaidPrograms from "./pages/caregivers/CaregiversPaidPrograms";
 import CaregiversEndOfLife from "./pages/caregivers/CaregiversEndOfLife";
 import CaregiversInternational from "./pages/caregivers/CaregiversInternational";
 import CaregiversResourcePack from "./pages/caregivers/CaregiversResourcePack";
-// Self-Advocates Hub sub-pages
+// Self-Advocates Resource Hub sub-pages
 import SelfAdvocatesRights from "./pages/self-advocates/SelfAdvocatesRights";
 import SelfAdvocatesEmployment from "./pages/self-advocates/SelfAdvocatesEmployment";
 import SelfAdvocatesHousing from "./pages/self-advocates/SelfAdvocatesHousing";
@@ -171,14 +171,14 @@ import SelfAdvocatesInternational from "./pages/self-advocates/SelfAdvocatesInte
 import MyLifePlanOrganizer from "./pages/MyLifePlanOrganizer";
 import CaregiverRespitePlanner from "./pages/CaregiverRespitePlanner";
 import FosterCareTransitionPlanner from "./pages/FosterCareTransitionPlanner";
-// Advocates & Legal Hub sub-pages
+// Advocates & Legal Resource Hub sub-pages
 import AdvocatesIEP from "./pages/advocates/AdvocatesIEP";
 import AdvocatesADA from "./pages/advocates/AdvocatesADA";
 import AdvocatesEmployment from "./pages/advocates/AdvocatesEmployment";
 import AdvocatesHousing from "./pages/advocates/AdvocatesHousing";
 import AdvocatesLegalAid from "./pages/advocates/AdvocatesLegalAid";
 import AdvocatesInternational from "./pages/advocates/AdvocatesInternational";
-// Assistive Technology Hub sub-pages
+// Assistive Technology Resource Hub sub-pages
 import TechAAC from "./pages/technology/TechAAC";
 import TechHearing from "./pages/technology/TechHearing";
 import TechFunding from "./pages/technology/TechFunding";
@@ -452,7 +452,7 @@ function Router() {
       <Route path="/tools/appointment-preparation" component={AppointmentPreparation} />
       <Route path="/health/womens"><RedirectTo to="/womens-health" /></Route>
       <Route path="/womens-health" component={WomensHealthHub} />
-      {/* Veterans Hub sub-pages */}
+      {/* Veterans Resource Hub sub-pages */}
       <Route path="/veterans/mental-health" component={VeteransMentalHealth} />
       <Route path="/veterans/benefits" component={VeteransBenefits} />
       <Route path="/veterans/housing" component={VeteransHousing} />
@@ -480,7 +480,7 @@ function Router() {
       <Route path="/veterans/everyday-support/:slug" component={VeteransExtendedSupportGuide} />
       <Route path="/:hub/crisis-support" component={HubCrisisSupport} />
       <Route path="/:hub/crisis-situations" component={HubCrisisSupport} />
-      {/* Foster Care Hub sub-pages */}
+      {/* Foster Care Resource Hub sub-pages */}
       <Route path="/foster-care/parents" component={FosterParents} />
       <Route path="/foster-care/children-with-disabilities"><RedirectTo to="/foster-care/children-disabilities" /></Route>
       <Route path="/foster-care/children-disabilities" component={FosterChildrenDisabilities} />
@@ -490,7 +490,7 @@ function Router() {
       <Route path="/foster-care/adoption" component={FosterCareAdoption} />
       <Route path="/foster-care/agencies" component={FosterCareAgencies} />
       <Route path="/foster-care/international" component={FosterCareInternational} />
-      {/* Parents Hub sub-pages */}
+      {/* Parents Resource Hub sub-pages */}
       <Route path="/foster-care/support" component={FosterCareSupport} />
       <Route path="/foster-care/trauma" component={FosterCareTrauma} />
       <Route path="/foster-care/mental-health" component={FosterCareMentalHealth} />
@@ -506,7 +506,7 @@ function Router() {
       <Route path="/parents/resource-pack" component={ParentsResourcePack} />
       <Route path="/parents/top-50-goals" component={TopFiftyGoals} />
       <Route path="/parents/stories" component={Stories} />
-      {/* Caregivers Hub sub-pages */}
+      {/* Caregivers Resource Hub sub-pages */}
       <Route path="/caregivers/family" component={CaregiversFamily} />
       <Route path="/caregivers/professional" component={CaregiversProfessional} />
       <Route path="/caregivers/burnout" component={CaregiversBurnout} />
@@ -516,7 +516,7 @@ function Router() {
       <Route path="/caregivers/end-of-life" component={CaregiversEndOfLife} />
       <Route path="/caregivers/international" component={CaregiversInternational} />
       <Route path="/caregivers/resource-pack" component={CaregiversResourcePack} />
-      {/* Self-Advocates Hub sub-pages */}
+      {/* Self-Advocates Resource Hub sub-pages */}
       <Route path="/self-advocates/rights" component={SelfAdvocatesRights} />
       <Route path="/self-advocates/employment" component={SelfAdvocatesEmployment} />
       <Route path="/self-advocates/housing" component={SelfAdvocatesHousing} />
@@ -524,7 +524,7 @@ function Router() {
       <Route path="/self-advocates/voting" component={SelfAdvocatesVoting} />
       <Route path="/self-advocates/college" component={SelfAdvocatesCollege} />
       <Route path="/self-advocates/international" component={SelfAdvocatesInternational} />
-      {/* Advocates & Legal Hub sub-pages */}
+      {/* Advocates & Legal Resource Hub sub-pages */}
       <Route path="/advocates/iep" component={AdvocatesIEP} />
       <Route path="/advocates/ada" component={AdvocatesADA} />
       <Route path="/advocates/employment" component={AdvocatesEmployment} />
@@ -532,7 +532,7 @@ function Router() {
       <Route path="/advocates/legal-aid" component={AdvocatesLegalAid} />
       <Route path="/advocates/international" component={AdvocatesInternational} />
       <Route path="/advocates/find-representatives" component={FindRepresentatives} />
-      {/* Housing Hub */}
+      {/* Housing Resource Hub */}
       <Route path="/housing" component={HousingHub} />
       <Route path="/tools/housing-comparison-planner" component={HousingComparisonPlanner} />
       <Route path="/housing/section-8" component={HousingSection8} />
@@ -551,7 +551,7 @@ function Router() {
       <Route path="/business-directory">{() => { if (typeof window !== "undefined") window.location.replace("/employment"); return null; }}</Route>
       <Route path="/store">{() => { if (typeof window !== "undefined") window.location.replace("/shop"); return null; }}</Route>
       <Route path="/housing/international" component={HousingInternational} />
-      {/* Funding & Grants Hub */}
+      {/* Funding & Grants Resource Hub */}
       <Route path="/funding" component={FundingHub} />
       <Route path="/tools/funding-pathway-finder" component={FundingPathwayFinder} />
       <Route path="/tools/funding-meeting-checklist" component={FundingMeetingChecklist} />
@@ -569,7 +569,7 @@ function Router() {
       <Route path="/guides/canada-benefits" component={CanadaBenefitsPathways} />
       <Route path="/funding/uk-europe" component={FundingUKEurope} />
       <Route path="/funding/international" component={FundingInternational} />
-      {/* Education Hub */}
+      {/* Education Resource Hub */}
       <Route path="/education" component={EducationHub} />
       <Route path="/education/early-intervention" component={EducationEarlyIntervention} />
       <Route path="/education/iep" component={EducationIEP} />
@@ -579,7 +579,7 @@ function Router() {
       <Route path="/education/homeschooling" component={EducationHomeschooling} />
       <Route path="/education/international" component={EducationInternational} />
       <Route path="/education/evaluations-assessments" component={EvaluationsAssessments} />
-      {/* Assistive Technology Hub sub-pages */}
+      {/* Assistive Technology Resource Hub sub-pages */}
       <Route path="/technology/aac" component={TechAAC} />
       <Route path="/technology/hearing" component={TechHearing} />
       <Route path="/technology/funding" component={TechFunding} />

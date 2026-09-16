@@ -3,7 +3,7 @@ import { GraduationCap, Baby, ClipboardList, School, Cpu, Home, Globe, CheckCirc
 import SEO from "@/components/SEO";
 
 const EDUCATION_NAV: HubNavItem[] = [
-  { label: "Education Hub", href: "/education", icon: GraduationCap },
+  { label: "Education Resource Hub", href: "/education", icon: GraduationCap },
   { label: "Early Intervention (0–3)", href: "/education/early-intervention", icon: Baby },
   { label: "IEP Guide", href: "/education/iep", icon: ClipboardList },
   { label: "504 Plans", href: "/education/504", icon: School },
@@ -20,11 +20,11 @@ export default function EducationHomeschooling() {
     <>
     <SEO title="Homeschooling with a Disability" description="Guide to homeschooling a child with a disability — legal requirements, curriculum, and support resources." url="/education/homeschooling" 
         breadcrumbs={[
-          { name: "Education Hub", url: "https://abilityvillage.com/education" },
+          { name: "Education Resource Hub", url: "https://abilityvillage.com/education" },
           { name: "Homeschooling with a Disability", url: "https://abilityvillage.com/education/homeschooling" },
         ]}
       />
-<HubLayout hubTitle="Homeschooling Children with Disabilities" hubTagline="Legal considerations, curriculum options, therapies, socialization, and resources for homeschooling families" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Home} navItems={EDUCATION_NAV} rootLabel="Education Hub" rootHref="/education">
+<HubLayout hubTitle="Homeschooling Children with Disabilities" hubTagline="Legal considerations, curriculum options, therapies, socialization, and resources for homeschooling families" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Home} navItems={EDUCATION_NAV} rootLabel="Education Resource Hub" rootHref="/education">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Legal Considerations</h2>

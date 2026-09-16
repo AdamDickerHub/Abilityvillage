@@ -14,7 +14,7 @@ describe("structured hub organization", () => {
     expect(secondary).not.toContain("rounded-full border border-slate-200");
   });
 
-  it("keeps the Education Hub’s quick paths structured and removes its duplicate tool-pill strip", () => {
+  it("keeps the Education Resource Hub’s quick paths structured and removes its duplicate tool-pill strip", () => {
     const education = source("../client/src/pages/EducationHub.tsx");
     expect(education).toContain("Start with IEP and 504 support");
     expect(education).toContain("Prepare for a school meeting");

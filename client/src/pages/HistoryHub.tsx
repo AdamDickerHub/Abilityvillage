@@ -38,18 +38,18 @@ const amazonHistoryBookUrl = (query: string) => `https://www.amazon.com/s?k=${en
 export default function HistoryHub() {
   return (
     <PageLayout
-      title="History Hub"
+      title="History Resource Hub"
       subtitle="Clear, caring history lessons for children, families, and classrooms—built one topic at a time."
       section="community"
-      breadcrumb={[{ label: "History Hub", href: "/history" }]}
+      breadcrumb={[{ label: "History Resource Hub", href: "/history" }]}
       badge="Learn together"
       heroColor="oklch(0.28 0.08 250)"
     >
       <SEO
-        title="History Hub — Child-Friendly History Lessons | Ability Village"
+        title="History Resource Hub — Child-Friendly History Lessons | Ability Village"
         description="A growing collection of clear, caring history lessons for children, families, and classrooms. Begin with a gentle guide to understanding 9/11."
         url="/history"
-        breadcrumbs={[{ name: "Community", url: "/community" }, { name: "History Hub", url: "/history" }]}
+        breadcrumbs={[{ name: "Community", url: "/community" }, { name: "History Resource Hub", url: "/history" }]}
       />
 
       <section className="bg-slate-50 py-12">

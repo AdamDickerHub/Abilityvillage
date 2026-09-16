@@ -1,4 +1,4 @@
-/* Ability Village — Assistive Technology Hub
+/* Ability Village — Assistive Technology Resource Hub
  * Comprehensive content covering AAC, hearing, vision, mobility, apps, smart home,
  * funding, and school AT — with real guides and affiliate product recommendations.
  */
@@ -171,7 +171,7 @@ export default function TechnologyPage() {
   return (
     <>
       <SEO
-        title="Assistive Technology Hub — Ability Village"
+        title="Assistive Technology Resource Hub — Ability Village"
         description="AAC devices, hearing aids, screen readers, mobility aids, and apps that empower independence for people with disabilities. Funding guides and school AT resources."
         url="/technology"
         keywords="assistive technology, AAC devices, hearing aids, screen readers, disability technology, communication devices"
@@ -188,13 +188,13 @@ export default function TechnologyPage() {
       />
       <PageLayout
         section="community"
-        title="Assistive Technology"
+        title="Assistive Technology Resource Hub"
         subtitle="AAC devices, hearing aids, vision aids, mobility tools, apps, and smart home solutions — curated to empower independence for people with disabilities across 100+ countries."
         heroImage="/manus-storage/section-technology_8c889e01.jpg"
         heroColor="oklch(0.48 0.12 192)"
         badge="AAC · Mobility · Vision · Hearing · Apps"
         hubTableOfContents="auto"
-        breadcrumb={[{ label: "Assistive Technology", href: "/technology" }]}
+        breadcrumb={[{ label: "Assistive Technology Resource Hub", href: "/technology" }]}
       >
         <div className="py-16">
           <div className="container space-y-20">

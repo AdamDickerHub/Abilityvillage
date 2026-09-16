@@ -39,17 +39,17 @@ const PROFESSIONAL_TYPES = [
 ];
 
 const HUBS = [
-  { icon: Medal, label: "Veterans Hub", desc: "Mental health, benefits, housing, transportation", href: "/veterans", color: "oklch(0.45 0.12 260)" },
-  { icon: Baby, label: "Foster Care Hub", desc: "Becoming a foster parent, legal rights, financial support", href: "/foster-care", color: "oklch(0.65 0.15 30)" },
-  { icon: Heart, label: "Parents Hub", desc: "Newly diagnosed, IEP, therapy, financial resources", href: "/parents", color: "oklch(0.55 0.15 10)" },
-  { icon: HandHeart, label: "Caregivers Hub", desc: "Family caregivers, burnout, respite, legal & financial", href: "/caregivers", color: "oklch(0.55 0.15 140)" },
-  { icon: UserCheck, label: "Self-Advocates Hub", desc: "Know your rights, employment, housing, healthcare", href: "/self-advocates", color: "oklch(0.48 0.12 192)" },
-  { icon: Scale, label: "Advocates & Legal", desc: "IEP advocacy, ADA, employment rights, legal aid", href: "/advocates", color: "oklch(0.45 0.14 260)" },
-  { icon: Cpu, label: "Assistive Tech Hub", desc: "AAC devices, hearing aids, apps, funding AT", href: "/technology", color: "oklch(0.50 0.14 192)" },
-  { icon: Smile, label: "Dentistry Hub", desc: "Sensory-friendly, sedation, autism & dentistry", href: "/dentistry", color: "oklch(0.60 0.15 200)" },
-  { icon: Home, label: "Housing Hub", desc: "Section 8, supported living, veterans housing, modifications", href: "/housing", color: "oklch(0.48 0.15 145)" },
-  { icon: DollarSign, label: "Funding & Grants Hub", desc: "SSI, SSDI, Medicaid waivers, state-by-state, grants", href: "/funding", color: "oklch(0.45 0.18 260)" },
-  { icon: GraduationCap, label: "Education Hub", desc: "Early intervention, IEP, 504 plans, college, vocational", href: "/education", color: "oklch(0.48 0.18 260)" },
+  { icon: Medal, label: "Veterans Resource Hub", desc: "Mental health, benefits, housing, transportation", href: "/veterans", color: "oklch(0.45 0.12 260)" },
+  { icon: Baby, label: "Foster Care Resource Hub", desc: "Becoming a foster parent, legal rights, financial support", href: "/foster-care", color: "oklch(0.65 0.15 30)" },
+  { icon: Heart, label: "Parents Resource Hub", desc: "Newly diagnosed, IEP, therapy, financial resources", href: "/parents", color: "oklch(0.55 0.15 10)" },
+  { icon: HandHeart, label: "Caregivers Resource Hub", desc: "Family caregivers, burnout, respite, legal & financial", href: "/caregivers", color: "oklch(0.55 0.15 140)" },
+  { icon: UserCheck, label: "Self-Advocates Resource Hub", desc: "Know your rights, employment, housing, healthcare", href: "/self-advocates", color: "oklch(0.48 0.12 192)" },
+  { icon: Scale, label: "Advocates & Legal Resource Hub", desc: "IEP advocacy, ADA, employment rights, legal aid", href: "/advocates", color: "oklch(0.45 0.14 260)" },
+  { icon: Cpu, label: "Assistive Technology Resource Hub", desc: "AAC devices, hearing aids, apps, funding AT", href: "/technology", color: "oklch(0.50 0.14 192)" },
+  { icon: Smile, label: "Dentistry Resource Hub", desc: "Sensory-friendly, sedation, autism & dentistry", href: "/dentistry", color: "oklch(0.60 0.15 200)" },
+  { icon: Home, label: "Housing Resource Hub", desc: "Section 8, supported living, veterans housing, modifications", href: "/housing", color: "oklch(0.48 0.15 145)" },
+  { icon: DollarSign, label: "Funding & Grants Resource Hub", desc: "SSI, SSDI, Medicaid waivers, state-by-state, grants", href: "/funding", color: "oklch(0.45 0.18 260)" },
+  { icon: GraduationCap, label: "Education Resource Hub", desc: "Early intervention, IEP, 504 plans, college, vocational", href: "/education", color: "oklch(0.48 0.18 260)" },
   { icon: BookOpen, label: "Life Stage Playbooks", desc: "Step-by-step guides from birth through senior years", href: "/playbooks", color: "oklch(0.55 0.15 200)" },
 ];
 

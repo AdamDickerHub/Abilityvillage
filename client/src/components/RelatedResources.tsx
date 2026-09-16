@@ -26,7 +26,7 @@ export interface RelatedItem {
 const allResources: RelatedItem[] = [
   {
     type: "page",
-    title: "Advocates & Legal Rights",
+    title: "Advocates & Legal Resource Hub",
     desc: "Disability rights advocates, IEP specialists, and legal aid organizations.",
     longDesc: "Find disability rights attorneys, IEP advocates, legal aid societies, and organizations that fight for inclusion and equality. Includes guides on the ADA, IDEA, Equality Act, and how to file complaints with the Office for Civil Rights.",
     href: "/advocates",
@@ -35,7 +35,7 @@ const allResources: RelatedItem[] = [
   },
   {
     type: "page",
-    title: "Parents & Families",
+    title: "Parents Resource Hub",
     desc: "Guides, community, and expert resources for parents raising children with disabilities.",
     longDesc: "Step-by-step guides for parents navigating a new diagnosis, understanding IEP and 504 plans, accessing financial assistance, and connecting with other families. Covers USA, Canada, UK, and Australia.",
     href: "/parents",
@@ -44,7 +44,7 @@ const allResources: RelatedItem[] = [
   },
   {
     type: "page",
-    title: "Caregivers",
+    title: "Caregivers Resource Hub",
     desc: "Support, training, and community for family and professional caregivers.",
     longDesc: "Comprehensive resources for family and professional caregivers — respite care options, financial programs (Medicaid waivers, Carer's Allowance), support organizations, and self-care strategies to prevent burnout.",
     href: "/caregivers",
@@ -53,7 +53,7 @@ const allResources: RelatedItem[] = [
   },
   {
     type: "page",
-    title: "Volunteers",
+    title: "Volunteers Resource Hub",
     desc: "Find volunteer opportunities with disability organizations in your community.",
     longDesc: "Discover meaningful volunteer roles with Special Olympics, Best Buddies, Mencap, L'Arche, and hundreds of local disability organizations. Includes a 4-step guide to getting started and a breakdown of time commitments.",
     href: "/volunteers",
@@ -62,7 +62,7 @@ const allResources: RelatedItem[] = [
   },
   {
     type: "page",
-    title: "Veterans",
+    title: "Veterans Resource Hub",
     desc: "VA disability benefits, veteran-specific support programs, and resources.",
     longDesc: "Navigate VA disability ratings, PTSD and mental health services, adaptive sports programs, and veteran-specific organizations in the USA, Canada, and UK. Includes a step-by-step VA disability claim guide.",
     href: "/veterans",
@@ -71,7 +71,7 @@ const allResources: RelatedItem[] = [
   },
   {
     type: "page",
-    title: "Self-Advocates",
+    title: "Self-Advocates Resource Hub",
     desc: "Resources by and for people with disabilities. Your voice matters.",
     longDesc: "Empowerment tools, legal rights guides, workplace accommodation resources, and organizations run by and for people with disabilities — including ASAN, SABE, NAD, and NFB. Covers the ADA, Equality Act, and CRPD.",
     href: "/self-advocates",
@@ -80,7 +80,7 @@ const allResources: RelatedItem[] = [
   },
   {
     type: "page",
-    title: "Foster Care Support",
+    title: "Foster Care Resource Hub",
     desc: "Resources for foster children with disabilities and foster parents.",
     longDesc: "Guides for foster parents navigating special needs placements, federal and state programs (IDEA, Title IV-E), foster parent rights, and organizations supporting children with disabilities in the foster care system.",
     href: "/foster-care",
@@ -107,7 +107,7 @@ const allResources: RelatedItem[] = [
   },
   {
     type: "guide",
-    title: "Inclusive Dentistry",
+    title: "Dentistry Resource Hub",
     desc: "Sensory-friendly dental practices and oral health resources for people with disabilities.",
     longDesc: "Find sensory-friendly dentists, sedation dentistry providers, and dental practices experienced with patients with autism, Down syndrome, cerebral palsy, and other disabilities across the USA, Canada, and UK.",
     href: "/dentistry",
@@ -116,7 +116,7 @@ const allResources: RelatedItem[] = [
   },
   {
     type: "page",
-    title: "Men’s Health & Disability Support",
+    title: "Men’s Health Resource Hub",
     desc: "Accessible care, wellbeing, life transitions, and health crisis-support planning.",
     longDesc: "A person-centered hub for men and people using men’s health services, including accessible health-visit preparation, emotional wellbeing, safety support, and local professional discovery.",
     href: "/mens-health",
@@ -125,7 +125,7 @@ const allResources: RelatedItem[] = [
   },
   {
     type: "page",
-    title: "Women’s Health & Disability Support",
+    title: "Women’s Health Resource Hub",
     desc: "Accessible care, autonomy, safety planning, and health crisis-support pathways.",
     longDesc: "A person-centered hub for women and people using women’s health services, including accessible health-visit preparation, preventive-care conversations, autonomy, safety, and local professional discovery.",
     href: "/womens-health",
@@ -134,7 +134,7 @@ const allResources: RelatedItem[] = [
   },
   {
     type: "guide",
-    title: "Assistive Technology",
+    title: "Assistive Technology Resource Hub",
     desc: "AAC devices, hearing aids, vision aids, apps, and smart home tools.",
     longDesc: "Explore AAC communication devices, hearing aids, screen readers, vision aids, smart home adaptations, and apps that empower independence for people with physical, sensory, and cognitive disabilities.",
     href: "/technology",

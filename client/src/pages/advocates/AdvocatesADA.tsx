@@ -3,7 +3,7 @@ import { Home, Scale, GraduationCap, Briefcase, Building, Globe, FileText, Check
 import SEO from "@/components/SEO";
 
 const ADV_NAV: HubNavItem[] = [
-  { label: "Advocates & Legal Hub", href: "/advocates", icon: Home },
+  { label: "Advocates & Legal Resource Hub", href: "/advocates", icon: Home },
   { label: "IEP Advocacy", href: "/advocates/iep", icon: GraduationCap },
   { label: "ADA / 504 / IDEA", href: "/advocates/ada", icon: Scale },
   { label: "Employment Rights", href: "/advocates/employment", icon: Briefcase },
@@ -19,11 +19,11 @@ export default function AdvocatesADA() {
     <>
     <SEO title="ADA Rights & Accommodations — Advocates Hub" description="Know your rights under the Americans with Disabilities Act — reasonable accommodations, accessibility, and enforcement." url="/advocates/ada" 
         breadcrumbs={[
-          { name: "Advocates & Legal Hub", url: "https://abilityvillage.com/advocates" },
+          { name: "Advocates & Legal Resource Hub", url: "https://abilityvillage.com/advocates" },
           { name: "ADA Rights & Accommodations", url: "https://abilityvillage.com/advocates/ada" },
         ]}
       />
-<HubLayout hubTitle="ADA / Section 504 / IDEA" hubTagline="Understanding the three core US disability rights laws and how they protect you in every area of life" hubColor={COLOR} hubBg={BG} hubIcon={Scale} navItems={ADV_NAV} rootLabel="Advocates & Legal Hub" rootHref="/advocates">
+<HubLayout hubTitle="ADA / Section 504 / IDEA" hubTagline="Understanding the three core US disability rights laws and how they protect you in every area of life" hubColor={COLOR} hubBg={BG} hubIcon={Scale} navItems={ADV_NAV} rootLabel="Advocates & Legal Resource Hub" rootHref="/advocates">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Americans with Disabilities Act (ADA)</h2>

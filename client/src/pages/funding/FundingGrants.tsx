@@ -79,7 +79,7 @@ export default function FundingGrants() {
     <>
     <SEO title="Disability Grants — Funding Hub" description="Grants for people with disabilities and their families — equipment, therapy, education, and housing grants." url="/funding/grants" 
         breadcrumbs={[
-          { name: "Funding & Grants Hub", url: "https://abilityvillage.com/funding" },
+          { name: "Funding & Grants Resource Hub", url: "https://abilityvillage.com/funding" },
           { name: "Disability Grants", url: "https://abilityvillage.com/funding/grants" },
         ]}
       />
@@ -144,7 +144,7 @@ export default function FundingGrants() {
         </div>
       </div>
 
-      <GuideActions guideId="funding-grants" guideTitle="Grants & Scholarships Database" guideHref="/funding/grants" hubName="Funding & Grants Hub" accentColor={HUB_COLOR} relatedProfessionals={[{ label: "Grant Writer", searchQuery: "grant writer disability nonprofit", description: "Professional grant writers for disability organizations" }, { label: "Benefits Counselor", searchQuery: "benefits counselor disability", description: "Counselors who identify available funding sources" }]} />
+      <GuideActions guideId="funding-grants" guideTitle="Grants & Scholarships Database" guideHref="/funding/grants" hubName="Funding & Grants Resource Hub" accentColor={HUB_COLOR} relatedProfessionals={[{ label: "Grant Writer", searchQuery: "grant writer disability nonprofit", description: "Professional grant writers for disability organizations" }, { label: "Benefits Counselor", searchQuery: "benefits counselor disability", description: "Counselors who identify available funding sources" }]} />
       <RelatedGuides accentColor={HUB_COLOR} guides={[{ title: "Federal Benefits (SSI/SSDI)", description: "Federal programs that provide ongoing financial support.", href: "/funding/federal" }, { title: "State-by-State Funding", description: "State-specific grants and programs.", href: "/funding/states" }, { title: "ABLE Accounts & Trusts", description: "Tax-advantaged savings for people with disabilities.", href: "/funding/able-trusts" }, { title: "Veterans Benefits", description: "VA grants and financial benefits for veterans.", href: "/veterans/benefits" }]} />
     </HubLayout>
     </>

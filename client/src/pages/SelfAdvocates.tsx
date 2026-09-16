@@ -56,7 +56,7 @@ export default function SelfAdvocatesPage() {
   return (
     <>
       <SEO
-        title="Self-Advocates Hub"
+        title="Self-Advocates Resource Hub — Ability Village"
         description="Resources by and for people with disabilities. Find tools to advocate for yourself, know your rights, and access workplace accommodations."
         url="/self-advocates"
         keywords="disability self-advocacy, self-advocate resources, disability rights, workplace accommodations"
@@ -72,12 +72,12 @@ export default function SelfAdvocatesPage() {
         }}
       />
     <PageLayout section="community"
-      title="Self-Advocates"
+      title="Self-Advocates Resource Hub"
       subtitle="Resources by and for people with disabilities. Your voice matters — find tools, rights information, and community to advocate for yourself and others."
       heroImage="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=1200&q=80"
       heroColor="oklch(0.60 0.15 30)"
       badge="Rights · Workplace · Community · Leadership"
-      breadcrumb={[{ label: "Self-Advocates", href: "/self-advocates" }]}
+      breadcrumb={[{ label: "Self-Advocates Resource Hub", href: "/self-advocates" }]}
     >
 	      <div className="py-16">
 	        <div className="container space-y-20">

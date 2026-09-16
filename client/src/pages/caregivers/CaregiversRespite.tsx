@@ -3,7 +3,7 @@ import { Home, Heart, Briefcase, Brain, Scale, DollarSign, BookOpen, Globe, Coff
 import SEO from "@/components/SEO";
 
 const CAREGIVERS_NAV: HubNavItem[] = [
-  { label: "Caregivers Hub", href: "/caregivers", icon: Home },
+  { label: "Caregivers Resource Hub", href: "/caregivers", icon: Home },
   { label: "Family Caregiver Guide", href: "/caregivers/family", icon: Heart },
   { label: "Professional Caregivers", href: "/caregivers/professional", icon: Briefcase },
   { label: "Burnout & Self-Care", href: "/caregivers/burnout", icon: Brain },
@@ -19,13 +19,13 @@ const HUB_BG = "oklch(0.97 0.02 192)";
 export default function CaregiversRespite() {
   return (
     <>
-    <SEO title="Respite Care — Caregivers Hub" description="Find respite care for caregivers — short-term relief, emergency respite, and funded respite programs." url="/caregivers/respite" 
+    <SEO title="Respite Care — Caregivers Resource Hub" description="Find respite care for caregivers — short-term relief, emergency respite, and funded respite programs." url="/caregivers/respite" 
         breadcrumbs={[
-          { name: "Caregivers Hub", url: "https://abilityvillage.com/caregivers" },
+          { name: "Caregivers Resource Hub", url: "https://abilityvillage.com/caregivers" },
           { name: "Respite Care", url: "https://abilityvillage.com/caregivers/respite" },
         ]}
       />
-<HubLayout hubTitle="Respite Care Guide" hubTagline="Finding, funding, and using respite care — temporary relief for caregivers" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Coffee} navItems={CAREGIVERS_NAV} rootLabel="Caregivers Hub" rootHref="/caregivers">
+<HubLayout hubTitle="Respite Care Guide" hubTagline="Finding, funding, and using respite care — temporary relief for caregivers" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Coffee} navItems={CAREGIVERS_NAV} rootLabel="Caregivers Resource Hub" rootHref="/caregivers">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>What is Respite Care?</h2>

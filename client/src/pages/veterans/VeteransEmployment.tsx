@@ -3,7 +3,7 @@ import { Home, Brain, DollarSign, Building2, Car, Briefcase, Scale, Heart, Users
 import SEO from "@/components/SEO";
 
 const VETERANS_NAV: HubNavItem[] = [
-  { label: "Veterans Hub", href: "/veterans", icon: Home },
+  { label: "Veterans Resource Hub", href: "/veterans", icon: Home },
   { label: "Mental Health", href: "/veterans/mental-health", icon: Brain },
   { label: "Benefits & Compensation", href: "/veterans/benefits", icon: DollarSign },
   { label: "Housing & Homelessness", href: "/veterans/housing", icon: Building2 },
@@ -20,13 +20,13 @@ const HUB_BG = "oklch(0.97 0.02 260)";
 export default function VeteransEmployment() {
   return (
     <>
-    <SEO title="Veteran Employment — Veterans Hub" description="Employment resources for veterans with disabilities — VR&E, USERRA, Schedule A, and hiring programs." url="/veterans/employment" 
+    <SEO title="Veteran Employment — Veterans Resource Hub" description="Employment resources for veterans with disabilities — VR&E, USERRA, Schedule A, and hiring programs." url="/veterans/employment" 
         breadcrumbs={[
-          { name: "Veterans Hub", url: "https://abilityvillage.com/veterans" },
+          { name: "Veterans Resource Hub", url: "https://abilityvillage.com/veterans" },
           { name: "Veteran Employment", url: "https://abilityvillage.com/veterans/employment" },
         ]}
       />
-<HubLayout hubTitle="Veteran Employment & Career Resources" hubTagline="Vocational rehabilitation, hiring preferences, job training, entrepreneurship, and workplace accommodations for veterans with disabilities" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Briefcase} navItems={VETERANS_NAV} rootLabel="Veterans Hub" rootHref="/veterans">
+<HubLayout hubTitle="Veteran Employment & Career Resources" hubTagline="Vocational rehabilitation, hiring preferences, job training, entrepreneurship, and workplace accommodations for veterans with disabilities" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Briefcase} navItems={VETERANS_NAV} rootLabel="Veterans Resource Hub" rootHref="/veterans">
 
       <div className="prose prose-gray max-w-none mb-10">
         <p className="text-gray-700 text-lg leading-relaxed">Veterans with service-connected disabilities face unique challenges in the civilian workforce — but also have access to powerful programs that can fund education, provide job training, offer hiring preferences, and support entrepreneurship. This guide covers every employment resource available to disabled veterans.</p>

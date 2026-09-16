@@ -35,12 +35,12 @@ test("Medical Tourism hub presents safe specialty-care travel planning and acces
     expect(await directoryTravelLink.getAttribute("href")).toBe("/medical-tourism");
 
     await page.goto("/parents/newly-diagnosed", { waitUntil: "domcontentloaded" });
-    const parentTravelLink = page.getByRole("link", { name: "Medical Tourism & Care Travel" });
+    const parentTravelLink = page.getByRole("link", { name: "Medical Tourism Resource Hub" });
     await parentTravelLink.waitFor();
     expect(await parentTravelLink.getAttribute("href")).toBe("/medical-tourism");
 
     await page.goto("/self-advocates/healthcare", { waitUntil: "domcontentloaded" });
-    const healthcareTravelLink = page.getByRole("link", { name: "Explore Medical Tourism & Care Travel" });
+    const healthcareTravelLink = page.getByRole("link", { name: "Explore Medical Tourism Resource Hub" });
     await healthcareTravelLink.waitFor();
     expect(await healthcareTravelLink.getAttribute("href")).toBe("/medical-tourism");
   } finally {

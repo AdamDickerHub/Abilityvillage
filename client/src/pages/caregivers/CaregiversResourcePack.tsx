@@ -15,7 +15,7 @@ export default function CaregiversResourcePack() {
         url="https://abilityvillage.com/caregivers/resource-pack"
       
         breadcrumbs={[
-          { name: "Caregivers Hub", url: "https://abilityvillage.com/caregivers" },
+          { name: "Caregivers Resource Hub", url: "https://abilityvillage.com/caregivers" },
           { name: "Caregivers Resource Pack", url: "https://abilityvillage.com/caregivers/resource-pack" },
         ]}
       />
@@ -25,7 +25,7 @@ export default function CaregiversResourcePack() {
         <div className="py-10" style={{ backgroundColor: HUB_COLOR }}>
           <div className="container">
             <Link href="/caregivers" className="inline-flex items-center gap-2 text-white/80 hover:text-white text-sm mb-4 transition-colors">
-              <ArrowLeft className="h-4 w-4" />Back to Caregivers Hub
+              <ArrowLeft className="h-4 w-4" />Back to Caregivers Resource Hub
             </Link>
             <div className="flex items-start justify-between flex-wrap gap-4">
               <div>
@@ -169,7 +169,7 @@ export default function CaregiversResourcePack() {
                   { title: "211 — Local Resources", contact: "Call 211 or visit 211.org", url: "https://211.org" },
                   { title: "988 Mental Health Crisis Line", contact: "Call or text 988", url: "https://988lifeline.org" },
                   { title: "AARP Caregiving Center", contact: "aarp.org/caregiving", url: "https://aarp.org/caregiving" },
-                  { title: "Ability Village Caregivers Hub", contact: "abilityvillage.com/caregivers", url: "/caregivers" },
+                  { title: "Ability Village Caregivers Resource Hub", contact: "abilityvillage.com/caregivers", url: "/caregivers" },
                 ].map(c => (
                   <a key={c.title} href={c.url} target={c.url.startsWith('/') ? '_self' : '_blank'} rel="noopener noreferrer" className="flex items-start gap-2 group">
                     <ExternalLink className="h-3.5 w-3.5 shrink-0 mt-0.5 text-gray-400 group-hover:text-gray-600" />
@@ -220,11 +220,11 @@ export default function CaregiversResourcePack() {
 
           {/* CTA */}
           <div className="rounded-2xl p-6 text-center print:hidden" style={{ backgroundColor: HUB_COLOR }}>
-            <h3 className="text-xl font-bold text-white mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Explore the Full Caregivers Hub</h3>
-            <p className="text-white/80 text-sm mb-4">This resource pack is a summary. The full Caregivers Hub has 8 comprehensive guides covering every aspect of family and professional caregiving.</p>
+            <h3 className="text-xl font-bold text-white mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Explore the Full Caregivers Resource Hub</h3>
+            <p className="text-white/80 text-sm mb-4">This resource pack is a summary. The full Caregivers Resource Hub has 8 comprehensive guides covering every aspect of family and professional caregiving.</p>
             <Link href="/caregivers" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white font-semibold text-sm transition-all hover:bg-gray-50">
               <Heart className="h-4 w-4" style={{ color: HUB_COLOR }} />
-              <span style={{ color: HUB_COLOR }}>Go to Caregivers Hub</span>
+              <span style={{ color: HUB_COLOR }}>Go to Caregivers Resource Hub</span>
             </Link>
           </div>
         </div>

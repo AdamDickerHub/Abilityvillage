@@ -3,7 +3,7 @@ import { Home, Baby, BookOpen, Brain, DollarSign, Heart, Users, Scale, Globe, Ex
 import SEO from "@/components/SEO";
 
 const PARENTS_NAV: HubNavItem[] = [
-  { label: "Parents Hub", href: "/parents", icon: Home },
+  { label: "Parents Resource Hub", href: "/parents", icon: Home },
   { label: "Newly Diagnosed", href: "/parents/newly-diagnosed", icon: Baby },
   { label: "School & IEP Rights", href: "/parents/school-rights", icon: BookOpen },
   { label: "Therapy Guide", href: "/parents/therapy", icon: Brain },
@@ -19,13 +19,13 @@ const HUB_BG = "oklch(0.97 0.02 140)";
 export default function ParentsTherapy() {
   return (
     <>
-    <SEO title="Therapy Guide for Parents — Parents Hub" description="Guide to therapies for children with disabilities — ABA, speech, OT, PT, and how to access them." url="/parents/therapy" 
+    <SEO title="Therapy Guide for Parents — Parents Resource Hub" description="Guide to therapies for children with disabilities — ABA, speech, OT, PT, and how to access them." url="/parents/therapy" 
         breadcrumbs={[
-          { name: "Parents Hub", url: "https://abilityvillage.com/parents" },
+          { name: "Parents Resource Hub", url: "https://abilityvillage.com/parents" },
           { name: "Therapy Guide for Parents", url: "https://abilityvillage.com/parents/therapy" },
         ]}
       />
-<HubLayout hubTitle="Therapy Guide for Parents" hubTagline="Speech, OT, PT, ABA, and other therapies — how to find them, what to expect, and how to maximize progress" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Brain} navItems={PARENTS_NAV} rootLabel="Parents Hub" rootHref="/parents">
+<HubLayout hubTitle="Therapy Guide for Parents" hubTagline="Speech, OT, PT, ABA, and other therapies — how to find them, what to expect, and how to maximize progress" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Brain} navItems={PARENTS_NAV} rootLabel="Parents Resource Hub" rootHref="/parents">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Types of Therapy</h2>

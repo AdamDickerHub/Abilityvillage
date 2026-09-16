@@ -5,7 +5,7 @@ import SEO from "@/components/SEO";
 import { Link } from "wouter";
 
 const HOUSING_NAV: HubNavItem[] = [
-  { label: "Housing Hub", href: "/housing", icon: Home },
+  { label: "Housing Resource Hub", href: "/housing", icon: Home },
   { label: "Housing Provider Checklist", href: "/housing/provider-checklist", icon: Check },
 ];
 const HUB_COLOR = "oklch(0.48 0.12 192)";
@@ -184,7 +184,7 @@ export default function HousingProviderChecklist() {
         description="Interactive checklist to evaluate and compare up to 3 group homes or supported living facilities for a person with a disability. Covers licensing, staffing, daily life, medical supports, funding, and resident rights."
         url="/housing/provider-checklist"
         breadcrumbs={[
-          { name: "Housing Hub", url: "https://abilityvillage.com/housing" },
+          { name: "Housing Resource Hub", url: "https://abilityvillage.com/housing" },
           { name: "Housing Provider Checklist", url: "https://abilityvillage.com/housing/provider-checklist" },
         ]}
       />
@@ -195,7 +195,7 @@ export default function HousingProviderChecklist() {
         hubBg={HUB_BG}
         hubIcon={Home}
         navItems={HOUSING_NAV}
-        rootLabel="Housing Hub"
+        rootLabel="Housing Resource Hub"
         rootHref="/housing"
       >
         {/* Intro */}
@@ -407,7 +407,7 @@ export default function HousingProviderChecklist() {
           <h3 className="font-bold text-gray-900 mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>Related Resources</h3>
           <div className="grid sm:grid-cols-2 gap-3">
             {[
-              { title: "Housing Hub", href: "/housing", desc: "Group homes, supported living, Section 8, and housing waitlists for people with disabilities." },
+              { title: "Housing Resource Hub", href: "/housing", desc: "Group homes, supported living, Section 8, and housing waitlists for people with disabilities." },
               { title: "Disability Benefits Guide", href: "/benefits-guide", desc: "SSI, SSDI, Medicaid HCBS waivers, and state programs that fund residential supports." },
               { title: "Questions to Ask a Dentist", href: "/dentistry/sensory-friendly", desc: "Compare up to 3 dental offices for sensory-friendly care and Medicaid acceptance." },
               { title: "Parent Resource Library", href: "/resources/parent-library", desc: "All free guides, resource packs, and interactive tools in one place." },

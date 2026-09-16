@@ -173,7 +173,7 @@ const SCENARIOS: CrisisScenario[] = [
     intro: "When a caregiver is suddenly unavailable, having a backup plan in place is the difference between a crisis and a managed transition.",
     earlyWarnings: ["No backup caregiver identified", "Caregiver illness or hospitalization", "Single-caregiver household with no support network", "No emergency contact list for the person", "No one else trained in the person's care needs"],
     preventionTips: ["Identify and train at least two backup caregivers", "Create a care manual with routines, medications, and preferences", "Connect with a respite care agency", "Build a Circle of Support", "Keep emergency contacts updated"],
-    resources: [{ label: "ARCH Respite Locator", url: "https://archrespite.org/respitelocator", org: "ARCH" }, { label: "Ability Village Caregivers Hub", url: "/caregivers", org: "Ability Village" }] },
+    resources: [{ label: "ARCH Respite Locator", url: "https://archrespite.org/respitelocator", org: "ARCH" }, { label: "Ability Village Caregivers Resource Hub", url: "/caregivers", org: "Ability Village" }] },
   { n: 28, slug: "sibling-impact", title: "Sibling mental health crisis", group: "Caregiver & Family Crises",
     intro: "Siblings of individuals with disabilities often experience anxiety, depression, and guilt that goes unrecognized. Their needs matter too.",
     earlyWarnings: ["Withdrawal from family activities", "Academic decline", "Expressed resentment or guilt", "Anxiety or depression symptoms", "Feeling overlooked or invisible"],

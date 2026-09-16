@@ -4,7 +4,7 @@ import SEO from "@/components/SEO";
 import { Link } from "wouter";
 
 const TECH_NAV: HubNavItem[] = [
-  { label: "Assistive Technology Hub", href: "/technology" },
+  { label: "Assistive Technology Resource Hub", href: "/technology" },
   { label: "AAC Devices", href: "/technology/aac" },
   { label: "Hearing Technology", href: "/technology/hearing" },
   { label: "Vision Technology", href: "/technology/vision" },
@@ -56,7 +56,7 @@ export default function TechAAC() {
           { name: "AAC Devices", url: "/technology/aac" },
         ]}
       />
-      <HubLayout hubTitle="AAC Devices & Communication Technology" hubTagline="Augmentative and Alternative Communication — from low-tech picture boards to high-tech speech-generating devices with eye gaze control" hubColor="oklch(0.48 0.12 192)" hubBg="oklch(0.97 0.02 192)" hubIcon={MessageSquare} navItems={TECH_NAV} rootLabel="Assistive Technology Hub" rootHref="/technology">
+      <HubLayout hubTitle="AAC Devices & Communication Technology" hubTagline="Augmentative and Alternative Communication — from low-tech picture boards to high-tech speech-generating devices with eye gaze control" hubColor="oklch(0.48 0.12 192)" hubBg="oklch(0.97 0.02 192)" hubIcon={MessageSquare} navItems={TECH_NAV} rootLabel="Assistive Technology Resource Hub" rootHref="/technology">
 
         {/* What is AAC */}
         <section className="mb-12">

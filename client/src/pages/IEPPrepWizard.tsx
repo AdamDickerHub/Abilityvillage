@@ -182,7 +182,7 @@ export default function IEPPrepWizardPage() {
         description="Enter your child's condition, age, and state to get a customized IEP meeting checklist: what to bring, questions to ask, accommodations to request, and your legal rights."
         url="https://abilityvillage.com/iep-prep"
         breadcrumbs={[
-          { name: "Education Hub", url: "https://abilityvillage.com/education" },
+          { name: "Education Resource Hub", url: "https://abilityvillage.com/education" },
           { name: "IEP Meeting Prep Wizard", url: "https://abilityvillage.com/iep-prep" },
         ]}
         jsonLd={{
@@ -216,7 +216,7 @@ export default function IEPPrepWizardPage() {
             <nav className="flex items-center gap-1.5 text-sm mb-5" style={{ color: "oklch(0.65 0.06 192)" }}>
               <Link href="/" className="hover:text-white transition-colors">Home</Link>
               <ChevronRight className="w-3.5 h-3.5" />
-              <Link href="/education" className="hover:text-white transition-colors">Education Hub</Link>
+              <Link href="/education" className="hover:text-white transition-colors">Education Resource Hub</Link>
               <ChevronRight className="w-3.5 h-3.5" />
               <span className="text-white">IEP Prep Wizard</span>
             </nav>

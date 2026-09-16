@@ -9,9 +9,9 @@ const HUB_COLOR = "oklch(0.48 0.12 192)";
 export default function ResourcePack() {
   return (
     <>
-      <SEO title="Assistive Technology Resource Pack" description="A printable resource pack for Assistive Technology Hub." url="https://abilityvillage.com/technology/resource-pack" 
+      <SEO title="Assistive Technology Resource Pack" description="A printable resource pack for Assistive Technology Resource Hub." url="https://abilityvillage.com/technology/resource-pack" 
         breadcrumbs={[
-          { name: "Assistive Technology Hub", url: "https://abilityvillage.com/technology" },
+          { name: "Assistive Technology Resource Hub", url: "https://abilityvillage.com/technology" },
           { name: "Assistive Technology Resource Pack", url: "https://abilityvillage.com/technology/resource-pack" },
         ]}
       />
@@ -20,7 +20,7 @@ export default function ResourcePack() {
         <div className="py-10" style={{ backgroundColor: HUB_COLOR }}>
           <div className="container">
             <Link href="/technology" className="inline-flex items-center gap-2 text-white/80 hover:text-white text-sm mb-4 transition-colors">
-              <ArrowLeft className="h-4 w-4" />Back to Assistive Technology Hub
+              <ArrowLeft className="h-4 w-4" />Back to Assistive Technology Resource Hub
             </Link>
             <div className="flex items-start justify-between flex-wrap gap-4">
               <div>
@@ -207,9 +207,9 @@ export default function ResourcePack() {
             </div>
           </section>
           <div className="rounded-2xl p-6 text-center print:hidden" style={{ backgroundColor: HUB_COLOR }}>
-            <h3 className="text-xl font-bold text-white mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Explore the Full Assistive Technology Hub</h3>
+            <h3 className="text-xl font-bold text-white mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Explore the Full Assistive Technology Resource Hub</h3>
             <Link href="/technology" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white font-semibold text-sm transition-all hover:bg-gray-50">
-              <span style={{ color: HUB_COLOR }}>Go to Assistive Technology Hub →</span>
+              <span style={{ color: HUB_COLOR }}>Go to Assistive Technology Resource Hub →</span>
             </Link>
           </div>
         </div>

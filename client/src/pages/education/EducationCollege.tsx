@@ -3,7 +3,7 @@ import { GraduationCap, Baby, ClipboardList, School, Cpu, Home, Globe, CheckCirc
 import SEO from "@/components/SEO";
 
 const EDUCATION_NAV: HubNavItem[] = [
-  { label: "Education Hub", href: "/education", icon: GraduationCap },
+  { label: "Education Resource Hub", href: "/education", icon: GraduationCap },
   { label: "Early Intervention (0–3)", href: "/education/early-intervention", icon: Baby },
   { label: "IEP Guide", href: "/education/iep", icon: ClipboardList },
   { label: "504 Plans", href: "/education/504", icon: School },
@@ -18,13 +18,13 @@ const HUB_BG = "oklch(0.97 0.02 260)";
 export default function EducationCollege() {
   return (
     <>
-    <SEO title="College with a Disability — Education Hub" description="Guide to college for students with disabilities — disability services, accommodations, and financial aid." url="/education/college" 
+    <SEO title="College with a Disability — Education Resource Hub" description="Guide to college for students with disabilities — disability services, accommodations, and financial aid." url="/education/college" 
         breadcrumbs={[
-          { name: "Education Hub", url: "https://abilityvillage.com/education" },
+          { name: "Education Resource Hub", url: "https://abilityvillage.com/education" },
           { name: "College with a Disability", url: "https://abilityvillage.com/education/college" },
         ]}
       />
-<HubLayout hubTitle="College & Higher Education with a Disability" hubTagline="Your rights in college, disability services, accommodations, financial aid, and succeeding academically" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={GraduationCap} navItems={EDUCATION_NAV} rootLabel="Education Hub" rootHref="/education">
+<HubLayout hubTitle="College & Higher Education with a Disability" hubTagline="Your rights in college, disability services, accommodations, financial aid, and succeeding academically" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={GraduationCap} navItems={EDUCATION_NAV} rootLabel="Education Resource Hub" rootHref="/education">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Your Rights in College</h2>

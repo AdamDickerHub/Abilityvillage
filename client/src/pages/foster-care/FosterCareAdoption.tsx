@@ -3,7 +3,7 @@ import { Home, Heart, DollarSign, Scale, Users, Globe, BookOpen, Baby, Building2
 import SEO from "@/components/SEO";
 
 const FOSTER_NAV: HubNavItem[] = [
-  { label: "Foster Care Hub", href: "/foster-care", icon: Home },
+  { label: "Foster Care Resource Hub", href: "/foster-care", icon: Home },
   { label: "Becoming a Foster Parent", href: "/foster-care/parents", icon: Heart },
   { label: "Children with Disabilities", href: "/foster-care/children-disabilities", icon: Baby },
   { label: "Financial Support", href: "/foster-care/financial", icon: DollarSign },
@@ -22,13 +22,13 @@ const HUB_BG = "oklch(0.98 0.02 30)";
 export default function FosterCareAdoption() {
   return (
     <>
-    <SEO title="Adopting from Foster Care — Foster Care Hub" description="Guide to adopting a child with disabilities from foster care — the process, financial support, and post-adoption resources." url="/foster-care/adoption" 
+    <SEO title="Adopting from Foster Care — Foster Care Resource Hub" description="Guide to adopting a child with disabilities from foster care — the process, financial support, and post-adoption resources." url="/foster-care/adoption" 
         breadcrumbs={[
-          { name: "Foster Care Hub", url: "https://abilityvillage.com/foster-care" },
+          { name: "Foster Care Resource Hub", url: "https://abilityvillage.com/foster-care" },
           { name: "Adopting from Foster Care", url: "https://abilityvillage.com/foster-care/adoption" },
         ]}
       />
-<HubLayout hubTitle="Foster-to-Adopt" hubTagline="Adopting from foster care — the process, costs, subsidies, legal steps, and what to expect" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Users} navItems={FOSTER_NAV} rootLabel="Foster Care Hub" rootHref="/foster-care">
+<HubLayout hubTitle="Foster-to-Adopt" hubTagline="Adopting from foster care — the process, costs, subsidies, legal steps, and what to expect" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Users} navItems={FOSTER_NAV} rootLabel="Foster Care Resource Hub" rootHref="/foster-care">
 
       <div className="prose prose-gray max-w-none mb-10">
         <p className="text-gray-700 text-lg leading-relaxed">Adopting from foster care is one of the most meaningful ways to build a family. There are over <strong>100,000 children in the U.S. foster care system waiting to be adopted</strong> — children whose parental rights have been legally terminated and who need a permanent, loving family. This guide covers everything you need to know about the foster-to-adopt process.</p>

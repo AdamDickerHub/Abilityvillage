@@ -3,7 +3,7 @@ import { Smile, Search, Heart, BookOpen, DollarSign, Globe, CheckCircle, Externa
 import SEO from "@/components/SEO";
 
 const DENTISTRY_NAV: HubNavItem[] = [
-  { label: "Dentistry Hub", href: "/dentistry", icon: Smile },
+  { label: "Dentistry Resource Hub", href: "/dentistry", icon: Smile },
   { label: "Find a Sensory-Friendly Dentist", href: "/dentistry/sensory-friendly", icon: Search },
   { label: "Sedation Dentistry", href: "/dentistry/sedation", icon: Heart },
   { label: "Oral Health by Condition", href: "/dentistry/oral-health", icon: BookOpen },
@@ -16,13 +16,13 @@ const HUB_BG = "oklch(0.97 0.02 200)";
 export default function DentrySedation() {
   return (
     <>
-    <SEO title="Sedation Dentistry — Dentistry Hub" description="Types of dental sedation, who is a candidate, how to access it, and what to expect for people with disabilities." url="/dentistry/sedation" 
+    <SEO title="Sedation Dentistry — Dentistry Resource Hub" description="Types of dental sedation, who is a candidate, how to access it, and what to expect for people with disabilities." url="/dentistry/sedation" 
         breadcrumbs={[
-          { name: "Dentistry Hub", url: "https://abilityvillage.com/dentistry" },
+          { name: "Dentistry Resource Hub", url: "https://abilityvillage.com/dentistry" },
           { name: "Sedation Dentistry", url: "https://abilityvillage.com/dentistry/sedation" },
         ]}
       />
-<HubLayout hubTitle="Sedation Dentistry for People with Disabilities" hubTagline="Types of dental sedation, who is a candidate, how to access it, and what to expect" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Heart} navItems={DENTISTRY_NAV} rootLabel="Dentistry Hub" rootHref="/dentistry">
+<HubLayout hubTitle="Sedation Dentistry for People with Disabilities" hubTagline="Types of dental sedation, who is a candidate, how to access it, and what to expect" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Heart} navItems={DENTISTRY_NAV} rootLabel="Dentistry Resource Hub" rootHref="/dentistry">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Types of Dental Sedation</h2>

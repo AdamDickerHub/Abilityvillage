@@ -4,7 +4,7 @@ import SEO from "@/components/SEO";
 import { Link } from "wouter";
 
 const CAREGIVERS_NAV: HubNavItem[] = [
-  { label: "Caregivers Hub", href: "/caregivers", icon: Home },
+  { label: "Caregivers Resource Hub", href: "/caregivers", icon: Home },
   { label: "Family Caregiver Guide", href: "/caregivers/family", icon: Heart },
   { label: "Professional Caregivers", href: "/caregivers/professional", icon: Briefcase },
   { label: "Burnout & Self-Care", href: "/caregivers/burnout", icon: Brain },
@@ -18,7 +18,7 @@ const HUB_COLOR = "oklch(0.48 0.12 192)";
 const HUB_BG = "oklch(0.97 0.02 192)";
 
 const ACTION_STEPS = [
-  { when: "Today", title: "Make a one-page care snapshot", action: "Open a note, binder, or shared folder. Write the person’s diagnoses, communication needs, medications, allergies, daily supports, insurance details, and two emergency contacts.", bring: "Take it to every appointment and update it after medication or care changes.", ask: "“Could you confirm the most important information our family should carry in an emergency?”", href: "/caregivers", link: "Open the Caregivers Hub" },
+  { when: "Today", title: "Make a one-page care snapshot", action: "Open a note, binder, or shared folder. Write the person’s diagnoses, communication needs, medications, allergies, daily supports, insurance details, and two emergency contacts.", bring: "Take it to every appointment and update it after medication or care changes.", ask: "“Could you confirm the most important information our family should carry in an emergency?”", href: "/caregivers", link: "Open the Caregivers Resource Hub" },
   { when: "Within 48 hours", title: "Name the care team and one point person", action: "List each clinician, therapist, school or program contact, and family helper. Add a phone number, the reason they are involved, and the next appointment or deadline. Ask one person to coordinate updates.", bring: "Your care snapshot, calendar, and permission forms already on file.", ask: "“Who is the best person to call first when we need help coordinating care?”", href: "/directory?type=Professional", link: "Find a professional" },
   { when: "This week", title: "Prepare for the next appointment", action: "Write the three questions that matter most before you go. Bring medication bottles or an updated list, any behavior or symptom notes, and a notebook. Ask for written instructions before leaving.", bring: "A short timeline of changes, questions, and relevant records.", ask: "“What should we do first, who is responsible, and when should we call back?”", href: "/directory?type=Organization", link: "Find local organizations" },
   { when: "This week", title: "Start the benefits and services checklist", action: "Use one notebook page for every application. Record the program, website or phone number, documents requested, person you spoke with, confirmation number, and next follow-up date. Apply early when programs have waitlists.", bring: "Identification, insurance, income records if requested, diagnoses or assessment records, and contact details for providers.", ask: "“Which program should we apply for first, and what document would delay this application?”", href: "/caregivers/benefits-guide", link: "Open caregiver benefits guidance" },
@@ -29,13 +29,13 @@ const ACTION_STEPS = [
 export default function CaregiversFamily() {
   return (
     <>
-    <SEO title="Family Caregiver Guide — Caregivers Hub" description="Complete guide for family caregivers of people with disabilities — getting started, legal rights, and financial support." url="/caregivers/family" 
+    <SEO title="Family Caregiver Guide — Caregivers Resource Hub" description="Complete guide for family caregivers of people with disabilities — getting started, legal rights, and financial support." url="/caregivers/family" 
         breadcrumbs={[
-          { name: "Caregivers Hub", url: "https://abilityvillage.com/caregivers" },
+          { name: "Caregivers Resource Hub", url: "https://abilityvillage.com/caregivers" },
           { name: "Family Caregiver Guide", url: "https://abilityvillage.com/caregivers/family" },
         ]}
       />
-<HubLayout hubTitle="Family Caregiver Guide" hubTagline="Everything you need to know as a family member caring for someone with a disability" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Heart} navItems={CAREGIVERS_NAV} rootLabel="Caregivers Hub" rootHref="/caregivers">
+<HubLayout hubTitle="Family Caregiver Guide" hubTagline="Everything you need to know as a family member caring for someone with a disability" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Heart} navItems={CAREGIVERS_NAV} rootLabel="Caregivers Resource Hub" rootHref="/caregivers">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Understanding Your Role</h2>

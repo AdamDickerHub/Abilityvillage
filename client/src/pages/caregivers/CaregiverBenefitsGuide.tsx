@@ -150,7 +150,7 @@ export default function CaregiverBenefitsGuidePage() {
         url="https://abilityvillage.com/caregivers/benefits-guide"
         keywords="caregiver benefits, FMLA caregiver, Medicaid self-direction, get paid to care for family member, respite care funding, caregiver tax credit"
         breadcrumbs={[
-          { name: "Caregivers Hub", url: "https://abilityvillage.com/caregivers" },
+          { name: "Caregivers Resource Hub", url: "https://abilityvillage.com/caregivers" },
           { name: "Caregiver Benefits Guide", url: "https://abilityvillage.com/caregivers/benefits-guide" },
         ]}
         jsonLd={{
@@ -172,7 +172,7 @@ export default function CaregiverBenefitsGuidePage() {
             <nav className="flex items-center gap-1.5 text-sm mb-5" style={{ color: "oklch(0.70 0.06 140)" }}>
               <Link href="/" className="hover:text-white transition-colors">Home</Link>
               <ChevronRight className="w-3.5 h-3.5" />
-              <Link href="/caregivers" className="hover:text-white transition-colors">Caregivers Hub</Link>
+              <Link href="/caregivers" className="hover:text-white transition-colors">Caregivers Resource Hub</Link>
               <ChevronRight className="w-3.5 h-3.5" />
               <span className="text-white">Benefits Guide</span>
             </nav>
@@ -287,7 +287,7 @@ export default function CaregiverBenefitsGuidePage() {
             </Link>
             <Link href="/caregivers" className="group bg-white rounded-2xl border border-gray-100 p-6 hover:shadow-md hover:-translate-y-0.5 transition-all">
               <Users className="h-6 w-6 mb-3" style={{ color: GREEN }} />
-              <h3 className="font-bold text-gray-900 mb-1">Caregivers Hub</h3>
+              <h3 className="font-bold text-gray-900 mb-1">Caregivers Resource Hub</h3>
               <p className="text-sm text-gray-500 mb-3">Support, training, burnout prevention, and community for family and professional caregivers.</p>
               <span className="text-sm font-semibold flex items-center gap-1" style={{ color: GREEN }}>Explore Hub <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" /></span>
             </Link>

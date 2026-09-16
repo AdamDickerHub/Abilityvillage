@@ -154,7 +154,7 @@ export const HUB_CRISIS_GUIDES: HubCrisisGuide[] = [
     resources: [{ label: "Poison Control", href: "tel:18002221222", note: "Medication or exposure guidance: 1-800-222-1222." }, { label: "Find urgent dental care", href: "https://www.mouthhealthy.org/", note: "American Dental Association oral-health information." }, crisisLine, community211],
   },
   {
-    slug: "medical-tourism", hubName: "Medical Tourism & Care Travel", hubPath: "/medical-tourism", accent: "oklch(0.48 0.12 192)",
+    slug: "medical-tourism", hubName: "Medical Tourism Resource Hub", hubPath: "/medical-tourism", accent: "oklch(0.48 0.12 192)",
     description: "A specialty-care travel safety and continuity plan for urgent travel disruption, care changes, records access, and post-travel support.",
     boundary: "Medical tourism is not emergency care. If someone is in immediate danger or has a serious acute symptom, use local emergency services first. Do not travel for care until an urgent condition is stabilized.",
     warningSigns: ["A traveler becomes acutely ill, loses access to medication, equipment, communication, or a safe place to stay.", "A provider cancels, changes the plan, requests unexpected payment, or cannot meet disability accommodations.", "There is no clear follow-up, records-transfer, companion, transport, or contingency plan."],
@@ -167,7 +167,7 @@ export const HUB_CRISIS_GUIDES: HubCrisisGuide[] = [
     resources: [community211, { label: "CDC Travelers’ Health", href: "https://wwwnc.cdc.gov/travel", note: "Travel health information and preparation guidance." }, { label: "U.S. State Department travel emergency help", href: "https://travel.state.gov/", note: "Emergency assistance and international travel resources for U.S. citizens." }, crisisLine],
   },
   {
-    slug: "mens-health", hubName: "Men’s Health & Disability Support", hubPath: "/mens-health", accent: "oklch(0.46 0.13 235)",
+    slug: "mens-health", hubName: "Men’s Health Resource Hub", hubPath: "/mens-health", accent: "oklch(0.46 0.13 235)",
     description: "A person-centered safety and support guide for men and people using men’s health services when physical health, emotional wellbeing, access, safety, or support needs change quickly.",
     boundary: "Call 911 for immediate danger or a medical emergency. In the U.S., call or text 988 when emotional safety is at risk. This guide supports planning and connection; it does not diagnose or replace emergency or clinical direction.",
     warningSigns: ["Severe emotional distress, hopelessness, substance-use risk, isolation, or a sense that you cannot stay safe.", "New or rapidly worsening symptoms, a fall, severe pain, breathing difficulty, chest symptoms, or inability to access essential medication or care.", "A relationship, work, housing, caregiving, or access barrier creates immediate safety, coercion, or support-continuity risk."],
@@ -180,7 +180,7 @@ export const HUB_CRISIS_GUIDES: HubCrisisGuide[] = [
     resources: [crisisLine, { label: "Find local help: 211", href: "https://www.211.org/", note: "Local health, housing, food, transport, and support referrals." }, { label: "SAMHSA treatment locator", href: "https://findtreatment.gov/", note: "Mental-health and substance-use treatment locator." }, community211],
   },
   {
-    slug: "womens-health", hubName: "Women’s Health & Disability Support", hubPath: "/womens-health", accent: "oklch(0.58 0.15 345)",
+    slug: "womens-health", hubName: "Women’s Health Resource Hub", hubPath: "/womens-health", accent: "oklch(0.58 0.15 345)",
     description: "A person-centered safety and support guide for women and people using women’s health services when health, autonomy, access, emotional wellbeing, or relationship safety changes quickly.",
     boundary: "Call 911 for immediate danger or a medical emergency. In the U.S., call or text 988 when emotional safety is at risk. This guide supports planning; it does not replace emergency, clinical, legal, or survivor-advocacy direction.",
     warningSigns: ["Severe emotional distress, escalating fear, thoughts of self-harm, or feeling unable to remain safe.", "New or rapidly worsening symptoms, a serious pregnancy or postpartum concern, severe pain, bleeding, breathing difficulty, or inability to access urgent care.", "Someone controls communication, medication, money, transportation, care decisions, sexual boundaries, or the ability to leave safely."],

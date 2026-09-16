@@ -3,7 +3,7 @@ import { Home, Scale, Briefcase, Building, Heart, Vote, GraduationCap, Globe, Ch
 import SEO from "@/components/SEO";
 
 const SA_NAV: HubNavItem[] = [
-  { label: "Self-Advocates Hub", href: "/self-advocates", icon: Home },
+  { label: "Self-Advocates Resource Hub", href: "/self-advocates", icon: Home },
   { label: "Know Your Rights", href: "/self-advocates/rights", icon: Scale },
   { label: "Employment", href: "/self-advocates/employment", icon: Briefcase },
   { label: "Housing", href: "/self-advocates/housing", icon: Building },
@@ -20,11 +20,11 @@ export default function SelfAdvocatesInternational() {
     <>
     <SEO title="International Self-Advocacy Resources" description="Self-advocacy resources for people with disabilities in Canada, UK, Australia, and globally." url="/self-advocates/international" 
         breadcrumbs={[
-          { name: "Self-Advocates Hub", url: "https://abilityvillage.com/self-advocates" },
+          { name: "Self-Advocates Resource Hub", url: "https://abilityvillage.com/self-advocates" },
           { name: "International Self-Advocacy Resources", url: "https://abilityvillage.com/self-advocates/international" },
         ]}
       />
-<HubLayout hubTitle="International Disability Rights" hubTagline="Disability rights in Canada, UK, Australia, and the global framework under the CRPD" hubColor={COLOR} hubBg={BG} hubIcon={Globe} navItems={SA_NAV} rootLabel="Self-Advocates Hub" rootHref="/self-advocates">
+<HubLayout hubTitle="International Disability Rights" hubTagline="Disability rights in Canada, UK, Australia, and the global framework under the CRPD" hubColor={COLOR} hubBg={BG} hubIcon={Globe} navItems={SA_NAV} rootLabel="Self-Advocates Resource Hub" rootHref="/self-advocates">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>UN Convention on the Rights of Persons with Disabilities (CRPD)</h2>

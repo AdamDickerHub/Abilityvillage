@@ -5,7 +5,7 @@ import SEO from "@/components/SEO";
 
 
 const FOSTER_NAV: HubNavItem[] = [
-  { label: "Foster Care Hub", href: "/foster-care", icon: Home },
+  { label: "Foster Care Resource Hub", href: "/foster-care", icon: Home },
   { label: "Becoming a Foster Parent", href: "/foster-care/parents", icon: Heart },
   { label: "Children with Disabilities", href: "/foster-care/children-disabilities", icon: Baby },
   { label: "Financial Support", href: "/foster-care/financial", icon: DollarSign },
@@ -26,11 +26,11 @@ export default function FosterChildrenDisabilities() {
     <>
     <SEO title="Fostering Children with Disabilities" description="Guide to fostering children with disabilities — specialized training, Medicaid, and therapeutic foster care." url="/foster-care/children-disabilities" 
         breadcrumbs={[
-          { name: "Foster Care Hub", url: "https://abilityvillage.com/foster-care" },
+          { name: "Foster Care Resource Hub", url: "https://abilityvillage.com/foster-care" },
           { name: "Fostering Children with Disabilities", url: "https://abilityvillage.com/foster-care/children-disabilities" },
         ]}
       />
-<HubLayout hubTitle="Fostering Children with Disabilities" hubTagline="Special needs placements, therapeutic care, IEP rights, and support resources for foster families" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Baby} navItems={FOSTER_NAV} rootLabel="Foster Care Hub" rootHref="/foster-care">
+<HubLayout hubTitle="Fostering Children with Disabilities" hubTagline="Special needs placements, therapeutic care, IEP rights, and support resources for foster families" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Baby} navItems={FOSTER_NAV} rootLabel="Foster Care Resource Hub" rootHref="/foster-care">
       <div className="prose prose-gray max-w-none mb-10">
         <p className="text-gray-700 text-lg leading-relaxed">In 2024, <strong>27% of U.S. children and youth in foster care, from birth through age 21, were reported to have at least one diagnosed special health care need</strong> in the Adoption and Foster Care Analysis and Reporting System (AFCARS). This is a specific administrative-data measure, not a universal definition of disability. Children and youth with disabilities or special health care needs may need foster parents who understand their needs, know their rights, and can advocate effectively.</p>
       </div>

@@ -3,7 +3,7 @@ import { Home, Building2, Users, Heart, Medal, Wrench, Globe, CheckCircle, Exter
 import SEO from "@/components/SEO";
 
 const HOUSING_NAV: HubNavItem[] = [
-  { label: "Housing Hub", href: "/housing", icon: Home },
+  { label: "Housing Resource Hub", href: "/housing", icon: Home },
   { label: "Section 8 & HUD", href: "/housing/section-8", icon: Building2 },
   { label: "Supported Living", href: "/housing/supported-living", icon: Home },
   { label: "Group Homes", href: "/housing/group-homes", icon: Users },
@@ -19,13 +19,13 @@ const HUB_BG = "oklch(0.97 0.02 145)";
 export default function HousingVeterans() {
   return (
     <>
-    <SEO title="Veterans Housing — Housing Hub" description="Housing resources for veterans with disabilities — HUD-VASH, VA adapted housing grants, and transitional housing." url="/housing/veterans" 
+    <SEO title="Veterans Housing — Housing Resource Hub" description="Housing resources for veterans with disabilities — HUD-VASH, VA adapted housing grants, and transitional housing." url="/housing/veterans" 
         breadcrumbs={[
-          { name: "Housing Hub", url: "https://abilityvillage.com/housing" },
+          { name: "Housing Resource Hub", url: "https://abilityvillage.com/housing" },
           { name: "Veterans Housing", url: "https://abilityvillage.com/housing/veterans" },
         ]}
       />
-<HubLayout hubTitle="Veterans Housing Programs" hubTagline="VA housing benefits, HUD-VASH, adapted housing grants, and resources for homeless veterans" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Medal} navItems={HOUSING_NAV} rootLabel="Housing Hub" rootHref="/housing">
+<HubLayout hubTitle="Veterans Housing Programs" hubTagline="VA housing benefits, HUD-VASH, adapted housing grants, and resources for homeless veterans" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Medal} navItems={HOUSING_NAV} rootLabel="Housing Resource Hub" rootHref="/housing">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>VA Home Loan Benefit</h2>

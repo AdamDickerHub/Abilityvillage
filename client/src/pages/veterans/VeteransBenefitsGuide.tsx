@@ -171,7 +171,7 @@ export default function VeteransBenefitsGuidePage() {
         url="https://abilityvillage.com/veterans/benefits-guide"
         keywords="VA disability compensation, VA pension, Aid and Attendance, CHAMPVA, GI Bill, veterans benefits guide, 100% P&T veteran"
         breadcrumbs={[
-          { name: "Veterans Hub", url: "https://abilityvillage.com/veterans" },
+          { name: "Veterans Resource Hub", url: "https://abilityvillage.com/veterans" },
           { name: "Veterans Benefits Guide", url: "https://abilityvillage.com/veterans/benefits-guide" },
         ]}
         jsonLd={{
@@ -193,7 +193,7 @@ export default function VeteransBenefitsGuidePage() {
             <nav className="flex items-center gap-1.5 text-sm mb-5" style={{ color: "oklch(0.65 0.06 240)" }}>
               <Link href="/" className="hover:text-white transition-colors">Home</Link>
               <ChevronRight className="w-3.5 h-3.5" />
-              <Link href="/veterans" className="hover:text-white transition-colors">Veterans Hub</Link>
+              <Link href="/veterans" className="hover:text-white transition-colors">Veterans Resource Hub</Link>
               <ChevronRight className="w-3.5 h-3.5" />
               <span className="text-white">Benefits Guide</span>
             </nav>
@@ -310,7 +310,7 @@ export default function VeteransBenefitsGuidePage() {
           <section className="grid sm:grid-cols-2 gap-4">
             <Link href="/veterans" className="group bg-white rounded-2xl border border-gray-100 p-6 hover:shadow-md hover:-translate-y-0.5 transition-all">
               <Shield className="h-6 w-6 mb-3" style={{ color: NAVY }} />
-              <h3 className="font-bold text-gray-900 mb-1">Veterans Hub</h3>
+              <h3 className="font-bold text-gray-900 mb-1">Veterans Resource Hub</h3>
               <p className="text-sm text-gray-500 mb-3">Mental health, housing, transportation, crisis resources, and comprehensive veteran support.</p>
               <span className="text-sm font-semibold flex items-center gap-1" style={{ color: NAVY }}>Explore Hub <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" /></span>
             </Link>

@@ -138,8 +138,8 @@ export default function EducationSchoolSupportTools() {
           </div>
           <p className="mt-3 text-sm leading-relaxed text-gray-600">Search by a question or narrow the list by topic. Resources explain options and prepare conversations; they do not determine eligibility or legal rights.</p>
 
-          <div className="relative mt-5"><Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500" aria-hidden="true" /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search evaluation, IEP, 504, communication…" aria-label="Search Education Hub resources" className="w-full border border-blue-200 bg-white py-3 pl-10 pr-4 text-sm text-gray-900 outline-none ring-blue-600 placeholder:text-gray-500 focus:ring-2" /></div>
-          <div className="mt-3 flex flex-wrap gap-2" aria-label="Filter Education Hub resources by topic">
+          <div className="relative mt-5"><Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500" aria-hidden="true" /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search evaluation, IEP, 504, communication…" aria-label="Search Education Resource Hub resources" className="w-full border border-blue-200 bg-white py-3 pl-10 pr-4 text-sm text-gray-900 outline-none ring-blue-600 placeholder:text-gray-500 focus:ring-2" /></div>
+          <div className="mt-3 flex flex-wrap gap-2" aria-label="Filter Education Resource Hub resources by topic">
             {RESOURCE_TOPICS.map((item) => <button key={item.id} type="button" aria-pressed={topic === item.id} onClick={() => setTopic(item.id)} className={`border px-3 py-1.5 text-xs font-semibold ${topic === item.id ? "border-blue-700 bg-blue-700 text-white" : "border-blue-200 bg-white text-blue-800 hover:bg-blue-100"}`}>{item.label}</button>)}
           </div>
 

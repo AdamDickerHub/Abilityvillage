@@ -3,7 +3,7 @@ import { Home, Scale, GraduationCap, Briefcase, Building, Globe, FileText, Check
 import SEO from "@/components/SEO";
 
 const ADV_NAV: HubNavItem[] = [
-  { label: "Advocates & Legal Hub", href: "/advocates", icon: Home },
+  { label: "Advocates & Legal Resource Hub", href: "/advocates", icon: Home },
   { label: "IEP Advocacy", href: "/advocates/iep", icon: GraduationCap },
   { label: "ADA / 504 / IDEA", href: "/advocates/ada", icon: Scale },
   { label: "Employment Rights", href: "/advocates/employment", icon: Briefcase },
@@ -19,11 +19,11 @@ export default function AdvocatesInternational() {
     <>
     <SEO title="International Disability Rights" description="Disability rights laws and advocacy resources in Canada, UK, Australia, and globally." url="/advocates/international" 
         breadcrumbs={[
-          { name: "Advocates & Legal Hub", url: "https://abilityvillage.com/advocates" },
+          { name: "Advocates & Legal Resource Hub", url: "https://abilityvillage.com/advocates" },
           { name: "International Disability Rights", url: "https://abilityvillage.com/advocates/international" },
         ]}
       />
-<HubLayout hubTitle="International Disability Rights" hubTagline="Disability rights frameworks in Canada, UK, Australia, and the global CRPD" hubColor={COLOR} hubBg={BG} hubIcon={Globe} navItems={ADV_NAV} rootLabel="Advocates & Legal Hub" rootHref="/advocates">
+<HubLayout hubTitle="International Disability Rights" hubTagline="Disability rights frameworks in Canada, UK, Australia, and the global CRPD" hubColor={COLOR} hubBg={BG} hubIcon={Globe} navItems={ADV_NAV} rootLabel="Advocates & Legal Resource Hub" rootHref="/advocates">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>UN CRPD — The Global Framework</h2>

@@ -107,7 +107,7 @@ export default function VeteransHubGuideFinder() {
   return (
     <section data-testid="veterans-hub-guide-finder" className="border-y border-slate-200 py-10 md:py-12" aria-labelledby="veterans-guide-finder-heading">
       <div className="max-w-3xl">
-        <p className="text-sm font-semibold uppercase tracking-widest text-blue-800">Find a guide across the Veterans Hub</p>
+        <p className="text-sm font-semibold uppercase tracking-widest text-blue-800">Find a guide across the Veterans Resource Hub</p>
         <h2 id="veterans-guide-finder-heading" className="mt-2 text-3xl font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>Start with your question, not a long list</h2>
         <p className="mt-3 text-lg leading-relaxed text-slate-700">Search the transition, civilian work, family, health, household-stability, advocacy, and safety guides in one place. Results open the existing readable guide page, where the original supplied document and source links remain available.</p>
       </div>
@@ -132,7 +132,7 @@ export default function VeteransHubGuideFinder() {
         </div>
       </fieldset>
 
-      {!finderActive ? <p data-testid="veterans-hub-guide-finder-total" className="mt-6 text-sm leading-relaxed text-slate-600" aria-live="polite">Search a word or choose a category to see matching guides. There are {HUB_GUIDES.length} guides across the Veterans Hub.</p> : <div className="mt-8" aria-live="polite">
+      {!finderActive ? <p data-testid="veterans-hub-guide-finder-total" className="mt-6 text-sm leading-relaxed text-slate-600" aria-live="polite">Search a word or choose a category to see matching guides. There are {HUB_GUIDES.length} guides across the Veterans Resource Hub.</p> : <div className="mt-8" aria-live="polite">
         <p className="border-b border-slate-200 pb-3 text-sm font-semibold text-slate-700">{matchingGuides.length} {matchingGuides.length === 1 ? "matching guide" : "matching guides"}</p>
         {urgentGuides.length > 0 && <section data-testid="veterans-hub-guide-finder-urgent-results" className="border-b border-red-200 bg-red-50 px-5 py-6" aria-labelledby="veterans-guide-finder-urgent-heading">
           <div className="flex items-start gap-3"><AlertTriangle className="mt-1 h-5 w-5 shrink-0 text-red-800" aria-hidden="true" /><div><p className="text-xs font-bold uppercase tracking-widest text-red-900">Urgent or safety-aware result</p><h3 id="veterans-guide-finder-urgent-heading" className="mt-1 text-2xl font-bold text-slate-950" style={{ fontFamily: "'Playfair Display', serif" }}>These guides are kept separate</h3><p className="mt-1 text-sm leading-relaxed text-slate-700">Immediate danger is an emergency: call 911. These results can be opened without first navigating ordinary planning topics.</p></div></div>

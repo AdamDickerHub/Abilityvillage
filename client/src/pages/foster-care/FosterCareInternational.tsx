@@ -3,7 +3,7 @@ import { Home, Heart, DollarSign, Scale, Users, Globe, BookOpen, Baby, Building2
 import SEO from "@/components/SEO";
 
 const FOSTER_NAV: HubNavItem[] = [
-  { label: "Foster Care Hub", href: "/foster-care", icon: Home },
+  { label: "Foster Care Resource Hub", href: "/foster-care", icon: Home },
   { label: "Becoming a Foster Parent", href: "/foster-care/parents", icon: Heart },
   { label: "Children with Disabilities", href: "/foster-care/children-disabilities", icon: Baby },
   { label: "Financial Support", href: "/foster-care/financial", icon: DollarSign },
@@ -22,13 +22,13 @@ const HUB_BG = "oklch(0.98 0.02 30)";
 export default function FosterCareInternational() {
   return (
     <>
-    <SEO title="International Foster Care — Foster Care Hub" description="Foster care resources and international adoption information for families worldwide." url="/foster-care/international" 
+    <SEO title="International Foster Care — Foster Care Resource Hub" description="Foster care resources and international adoption information for families worldwide." url="/foster-care/international" 
         breadcrumbs={[
-          { name: "Foster Care Hub", url: "https://abilityvillage.com/foster-care" },
+          { name: "Foster Care Resource Hub", url: "https://abilityvillage.com/foster-care" },
           { name: "International Foster Care", url: "https://abilityvillage.com/foster-care/international" },
         ]}
       />
-<HubLayout hubTitle="International Foster Care Systems" hubTagline="How foster care works in Canada, UK, Australia, Europe, and around the world" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Globe} navItems={FOSTER_NAV} rootLabel="Foster Care Hub" rootHref="/foster-care">
+<HubLayout hubTitle="International Foster Care Systems" hubTagline="How foster care works in Canada, UK, Australia, Europe, and around the world" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Globe} navItems={FOSTER_NAV} rootLabel="Foster Care Resource Hub" rootHref="/foster-care">
 
       <div className="prose prose-gray max-w-none mb-10">
         <p className="text-gray-700 text-lg leading-relaxed">Foster care exists in some form in most countries, but the systems, terminology, financial support, and legal frameworks vary enormously. This guide provides an overview of foster care in major English-speaking countries and key international frameworks.</p>

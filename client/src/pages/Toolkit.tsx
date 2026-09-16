@@ -104,22 +104,22 @@ function buildRecommendations(answers: ToolkitAnswers): Recommendation[] {
 
   // Role-based
   if (role === "parent" || role === "foster") {
-    recs.push({ title: "Parents & Families Hub", description: "Newly diagnosed guide, school rights, therapy, financial assistance, siblings support, and single parent resources.", href: "/parents", icon: Baby, color: "oklch(0.72 0.15 55)", priority: 9 });
+    recs.push({ title: "Parents Resource Hub", description: "Newly diagnosed guide, school rights, therapy, financial assistance, siblings support, and single parent resources.", href: "/parents", icon: Baby, color: "oklch(0.72 0.15 55)", priority: 9 });
   }
   if (role === "caregiver") {
-    recs.push({ title: "Caregivers Hub", description: "Family caregiver guide, burnout prevention, respite care, legal rights, and paid caregiver programs.", href: "/caregivers", icon: HandHeart, color: "oklch(0.55 0.15 140)", priority: 9 });
+    recs.push({ title: "Caregivers Resource Hub", description: "Family caregiver guide, burnout prevention, respite care, legal rights, and paid caregiver programs.", href: "/caregivers", icon: HandHeart, color: "oklch(0.55 0.15 140)", priority: 9 });
   }
   if (role === "veteran") {
-    recs.push({ title: "Veterans Hub", description: "VA disability benefits, mental health, housing, employment, legal rights, and women veteran resources.", href: "/veterans", icon: Medal, color: "oklch(0.45 0.12 260)", priority: 9 });
+    recs.push({ title: "Veterans Resource Hub", description: "VA disability benefits, mental health, housing, employment, legal rights, and women veteran resources.", href: "/veterans", icon: Medal, color: "oklch(0.45 0.12 260)", priority: 9 });
   }
   if (role === "self") {
-    recs.push({ title: "Self-Advocates Hub", description: "Know your rights, employment, housing, healthcare, college, and voting resources.", href: "/self-advocates", icon: UserCheck, color: "oklch(0.60 0.15 30)", priority: 9 });
+    recs.push({ title: "Self-Advocates Resource Hub", description: "Know your rights, employment, housing, healthcare, college, and voting resources.", href: "/self-advocates", icon: UserCheck, color: "oklch(0.60 0.15 30)", priority: 9 });
   }
   if (role === "advocate" || role === "educator") {
-    recs.push({ title: "Advocates & Legal Hub", description: "ADA rights, IEP advocacy, legal aid, employment rights, and housing rights.", href: "/advocates", icon: Scale, color: "oklch(0.55 0.15 260)", priority: 9 });
+    recs.push({ title: "Advocates & Legal Resource Hub", description: "ADA rights, IEP advocacy, legal aid, employment rights, and housing rights.", href: "/advocates", icon: Scale, color: "oklch(0.55 0.15 260)", priority: 9 });
   }
   if (role === "foster") {
-    recs.push({ title: "Foster Care Hub", description: "Becoming a foster parent, children with disabilities, financial support, legal rights, and transition planning.", href: "/foster-care", icon: Heart, color: "oklch(0.65 0.15 10)", priority: 8 });
+    recs.push({ title: "Foster Care Resource Hub", description: "Becoming a foster parent, children with disabilities, financial support, legal rights, and transition planning.", href: "/foster-care", icon: Heart, color: "oklch(0.65 0.15 10)", priority: 8 });
   }
 
   // Age-based
@@ -141,22 +141,22 @@ function buildRecommendations(answers: ToolkitAnswers): Recommendation[] {
 
   // Top need
   if (topNeed === "funding") {
-    recs.push({ title: "Funding & Grants Hub", description: "SSI, SSDI, Medicaid waivers, ABLE accounts, state grants, and international benefits.", href: "/funding", icon: DollarSign, color: "oklch(0.48 0.12 192)", badge: "Your Priority", priority: 10 });
+    recs.push({ title: "Funding & Grants Resource Hub", description: "SSI, SSDI, Medicaid waivers, ABLE accounts, state grants, and international benefits.", href: "/funding", icon: DollarSign, color: "oklch(0.48 0.12 192)", badge: "Your Priority", priority: 10 });
     if (country === "usa") recs.push({ title: "Federal Benefits Guide", description: "SSI, SSDI, Medicaid, Medicare, CHIP, and other federal programs explained.", href: "/funding/federal", icon: DollarSign, color: "oklch(0.48 0.12 192)", priority: 8 });
     if (country === "canada") recs.push({ title: "Canadian Disability Benefits", description: "DTC, RDSP, CPP-D, provincial programs, and ODSP explained.", href: "/funding/canada", icon: DollarSign, color: "oklch(0.48 0.12 192)", priority: 8 });
     if (country === "uk") recs.push({ title: "UK & Europe Benefits", description: "PIP, ESA, DLA, Universal Credit, and EU disability benefits.", href: "/funding/uk-europe", icon: DollarSign, color: "oklch(0.48 0.12 192)", priority: 8 });
   }
   if (topNeed === "school") {
-    recs.push({ title: "Education Hub", description: "IEP, 504 plans, early intervention, college disability services, and vocational training.", href: "/education", icon: GraduationCap, color: "oklch(0.60 0.15 30)", badge: "Your Priority", priority: 10 });
+    recs.push({ title: "Education Resource Hub", description: "IEP, 504 plans, early intervention, college disability services, and vocational training.", href: "/education", icon: GraduationCap, color: "oklch(0.60 0.15 30)", badge: "Your Priority", priority: 10 });
   }
   if (topNeed === "therapy") {
     recs.push({ title: "Find a Therapist", description: "Search 29,000+ verified therapists, specialists, and educators in your area.", href: "/directory", icon: Users, color: "oklch(0.55 0.15 260)", badge: "Your Priority", priority: 10 });
   }
   if (topNeed === "housing") {
-    recs.push({ title: "Housing Hub", description: "Section 8, supported living, group homes, home modifications, and veteran housing.", href: "/housing", icon: HomeIcon, color: "oklch(0.55 0.15 140)", badge: "Your Priority", priority: 10 });
+    recs.push({ title: "Housing Resource Hub", description: "Section 8, supported living, group homes, home modifications, and veteran housing.", href: "/housing", icon: HomeIcon, color: "oklch(0.55 0.15 140)", badge: "Your Priority", priority: 10 });
   }
   if (topNeed === "legal") {
-    recs.push({ title: "Advocates & Legal Hub", description: "ADA rights, IEP advocacy, legal aid, employment rights, and housing rights.", href: "/advocates", icon: Scale, color: "oklch(0.55 0.15 260)", badge: "Your Priority", priority: 10 });
+    recs.push({ title: "Advocates & Legal Resource Hub", description: "ADA rights, IEP advocacy, legal aid, employment rights, and housing rights.", href: "/advocates", icon: Scale, color: "oklch(0.55 0.15 260)", badge: "Your Priority", priority: 10 });
   }
   if (topNeed === "community") {
     recs.push({ title: "Support Groups", description: "Find local and online support groups for 120+ conditions worldwide.", href: "/support-groups", icon: Users, color: "oklch(0.60 0.15 30)", badge: "Your Priority", priority: 10 });

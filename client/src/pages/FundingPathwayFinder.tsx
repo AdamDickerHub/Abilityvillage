@@ -34,7 +34,7 @@ const audiences: { id: Exclude<Audience, null>; label: string }[] = [
 function getRecommendations(region: Exclude<Region, null>, goal: Exclude<Goal, null>, audience: Exclude<Audience, null>) {
   const shared = [
     { href: "/tools/funding-meeting-checklist", title: "Prepare for a funding meeting", detail: "Print the funding-meeting checklist to organize questions, records, and follow-up without saving personal information." },
-    { href: "/funding", title: "Browse the full Funding & Grants Hub", detail: "Compare existing category guides and official-resource pathways." },
+    { href: "/funding", title: "Browse the full Funding & Grants Resource Hub", detail: "Compare existing category guides and official-resource pathways." },
   ];
   const appealFollowUp = goal === "benefits" || goal === "home-support"
     ? [{ href: "/benefits-appeal-readiness", title: "If you receive a denial or adverse notice", detail: "Use the existing private toolkit to organize the notice, deadline, records, questions, and next actions before requesting review." }]

@@ -73,7 +73,7 @@ export default function VeteransPage() {
   return (
     <>
       <SEO
-        title="Veterans Benefits and Transition Hub"
+        title="Veterans Resource Hub | Benefits, Transition & Support"
         description="Practical Veterans transition, family-reintegration, and benefits resources, including official VA links, DD-214 guidance, health-care enrollment, claims navigation, state and local support, crisis resources, caregiver help, and coming-home guides for Veterans and families."
         url="/veterans"
         keywords="veterans disability benefits, VA disability, veteran mental health, veteran housing, PTSD resources"
@@ -89,12 +89,12 @@ export default function VeteransPage() {
         }}
       />
     <PageLayout section="community"
-      title="Veterans with Disabilities"
+      title="Veterans Resource Hub"
       subtitle="VA disability benefits, veteran-specific support programs, adaptive sports, and resources for service members with disabilities — USA, Canada, and UK."
       heroImage="/manus-storage/section-veterans_7db60993.jpg"
       heroColor="oklch(0.45 0.12 260)"
       badge="VA Benefits · PTSD · Adaptive Sports · VSOs"
-      breadcrumb={[{ label: "Veterans", href: "/veterans" }]}
+      breadcrumb={[{ label: "Veterans Resource Hub", href: "/veterans" }]}
     >
 	        <div className="py-16">
 	          <div className="container space-y-20">

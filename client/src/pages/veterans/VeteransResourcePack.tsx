@@ -15,7 +15,7 @@ export default function VeteransResourcePack() {
         url="https://abilityvillage.com/veterans/resource-pack"
       
         breadcrumbs={[
-          { name: "Veterans Hub", url: "https://abilityvillage.com/veterans" },
+          { name: "Veterans Resource Hub", url: "https://abilityvillage.com/veterans" },
           { name: "Veterans Resource Pack", url: "https://abilityvillage.com/veterans/resource-pack" },
         ]}
       />
@@ -25,7 +25,7 @@ export default function VeteransResourcePack() {
         <div className="py-10" style={{ backgroundColor: HUB_COLOR }}>
           <div className="container">
             <Link href="/veterans" className="inline-flex items-center gap-2 text-white/80 hover:text-white text-sm mb-4 transition-colors">
-              <ArrowLeft className="h-4 w-4" />Back to Veterans Hub
+              <ArrowLeft className="h-4 w-4" />Back to Veterans Resource Hub
             </Link>
             <div className="flex items-start justify-between flex-wrap gap-4">
               <div>
@@ -220,11 +220,11 @@ export default function VeteransResourcePack() {
 
           {/* CTA */}
           <div className="rounded-2xl p-6 text-center print:hidden" style={{ backgroundColor: HUB_COLOR }}>
-            <h3 className="text-xl font-bold text-white mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Explore the Full Veterans Hub</h3>
-            <p className="text-white/80 text-sm mb-4">This resource pack is a summary. The full Veterans Hub has 9 comprehensive guides covering every aspect of veteran disability support.</p>
+            <h3 className="text-xl font-bold text-white mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Explore the Full Veterans Resource Hub</h3>
+            <p className="text-white/80 text-sm mb-4">This resource pack is a summary. The full Veterans Resource Hub has 9 comprehensive guides covering every aspect of veteran disability support.</p>
             <Link href="/veterans" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white font-semibold text-sm transition-all hover:bg-gray-50">
               <Medal className="h-4 w-4" style={{ color: HUB_COLOR }} />
-              <span style={{ color: HUB_COLOR }}>Go to Veterans Hub</span>
+              <span style={{ color: HUB_COLOR }}>Go to Veterans Resource Hub</span>
             </Link>
           </div>
         </div>

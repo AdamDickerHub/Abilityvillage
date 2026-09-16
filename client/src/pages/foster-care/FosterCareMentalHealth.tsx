@@ -3,7 +3,7 @@ import { Home, Heart, DollarSign, Scale, Users, Globe, BookOpen, Baby, Building2
 import SEO from "@/components/SEO";
 
 const FOSTER_NAV: HubNavItem[] = [
-  { label: "Foster Care Hub", href: "/foster-care", icon: Home },
+  { label: "Foster Care Resource Hub", href: "/foster-care", icon: Home },
   { label: "Becoming a Foster Parent", href: "/foster-care/parents", icon: Heart },
   { label: "Children with Disabilities", href: "/foster-care/children-disabilities", icon: Baby },
   { label: "Financial Support", href: "/foster-care/financial", icon: DollarSign },
@@ -24,11 +24,11 @@ export default function FosterCareMentalHealth() {
     <>
     <SEO title="Child Mental Health in Foster Care" description="Mental health resources for children in foster care — common diagnoses, therapy, and crisis support." url="/foster-care/mental-health" 
         breadcrumbs={[
-          { name: "Foster Care Hub", url: "https://abilityvillage.com/foster-care" },
+          { name: "Foster Care Resource Hub", url: "https://abilityvillage.com/foster-care" },
           { name: "Child Mental Health in Foster Care", url: "https://abilityvillage.com/foster-care/mental-health" },
         ]}
       />
-<HubLayout hubTitle="Child Mental Health in Foster Care" hubTagline="Common diagnoses, accessing therapy, medication decisions, crisis resources, and supporting mental wellness" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Stethoscope} navItems={FOSTER_NAV} rootLabel="Foster Care Hub" rootHref="/foster-care">
+<HubLayout hubTitle="Child Mental Health in Foster Care" hubTagline="Common diagnoses, accessing therapy, medication decisions, crisis resources, and supporting mental wellness" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Stethoscope} navItems={FOSTER_NAV} rootLabel="Foster Care Resource Hub" rootHref="/foster-care">
 
       <div className="prose prose-gray max-w-none mb-10">
         <p className="text-gray-700 text-lg leading-relaxed">More than <strong>50% of children in foster care</strong> have a diagnosable mental health condition — compared to about 20% of children in the general population. Many have never received appropriate treatment. As a foster parent, you are often the first person to recognize a child's mental health needs and advocate for appropriate services.</p>

@@ -1,5 +1,18 @@
 # AbilityHub TODO
 
+## Current request: Site-wide Resource Hub Naming
+- [x] Define the canonical public Resource Hub names for all existing community hubs while preserving their current routes
+- [x] Update hub titles, shared navigation, footer, home and discovery cards, cross-hub links, guide returns, breadcrumbs, and relevant metadata to use the canonical Resource Hub names
+- [x] Add focused regression coverage and verify renamed hub navigation, headings, and metadata at desktop and phone widths
+- [ ] Publish and recheck the site-wide Resource Hub naming update on the live Ability Village domain
+- [x] Finish the remaining Veterans subpage, library, and detail-page parent-hub labels in metadata, breadcrumbs, return links, and navigation without changing routes
+- [x] Complete a final audit for old canonical public hub labels, then rerun focused tests and desktop plus 390px checks
+
+## Current request: Veterans Resource Hub Naming
+- [x] Rename the public Veterans Hub title, primary navigation label, and page metadata to Veterans Resource Hub without changing existing URLs
+- [x] Add focused coverage and verify renamed public navigation, page heading, and metadata at desktop and phone widths
+- [ ] Publish and recheck the renamed Veterans Resource Hub on the live Ability Village domain
+
 ## Current request: Dental Petition Captions, Flyer & Share Activity
 - [x] Add ready-to-copy platform-specific petition captions for email, Facebook, X, LinkedIn, and community sharing without overstating campaign outcomes
 - [x] Create an accessible downloadable Dental Access campaign flyer using the approved petition graphic, campaign link, and action-focused offline-sharing copy

@@ -51,13 +51,13 @@ export default function VeteransFamilyReintegrationLibrary() {
   const visibleUrgentGuides = visibleGuides.filter((guide) => guide.pathway === "safety");
 
   return <>
-    <SEO title="Family, Relationships and Coming Home Guides | Ability Village Veterans Hub" description="Veterans and spouse or family guides for coming home, reconnecting, household changes, caregiving, health, community, separation concerns, and urgent support." url="/veterans/family-reintegration" breadcrumbs={[{ name: "Veterans Hub", url: "https://abilityvillage.com/veterans" }, { name: "Family, relationships and coming home", url: "https://abilityvillage.com/veterans/family-reintegration" }]} />
+    <SEO title="Family, Relationships and Coming Home Guides | Ability Village Veterans Resource Hub" description="Veterans and spouse or family guides for coming home, reconnecting, household changes, caregiving, health, community, separation concerns, and urgent support." url="/veterans/family-reintegration" breadcrumbs={[{ name: "Veterans Resource Hub", url: "https://abilityvillage.com/veterans" }, { name: "Family, relationships and coming home", url: "https://abilityvillage.com/veterans/family-reintegration" }]} />
     <Header />
     <main className="min-h-screen pt-[88px]">
       <section className="border-b border-blue-950 py-12 md:py-16" style={{ background: "linear-gradient(135deg, oklch(0.20 0.10 260), oklch(0.37 0.11 260))" }}>
         <div className="container max-w-5xl">
-          <nav className="mb-5 flex flex-wrap items-center gap-2 text-sm text-white/75" aria-label="Breadcrumb"><Link href="/" className="hover:text-white">Home</Link><span>/</span><Link href="/veterans" className="hover:text-white">Veterans Hub</Link><span>/</span><span className="text-white">Family and reintegration</span></nav>
-          <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-blue-100">Veterans Hub · Family and reintegration</p>
+          <nav className="mb-5 flex flex-wrap items-center gap-2 text-sm text-white/75" aria-label="Breadcrumb"><Link href="/" className="hover:text-white">Home</Link><span>/</span><Link href="/veterans" className="hover:text-white">Veterans Resource Hub</Link><span>/</span><span className="text-white">Family and reintegration</span></nav>
+          <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-blue-100">Veterans Resource Hub · Family and reintegration</p>
           <h1 className="max-w-4xl text-4xl font-bold text-white md:text-5xl" style={{ fontFamily: "'Playfair Display', serif" }}>Find the right guide for coming home, together</h1>
           <p className="mt-5 max-w-3xl text-lg leading-relaxed text-white/85">Choose a situation and the perspective that fits: Veteran or spouse/family. These supplied guides offer general planning and conversation prompts; they do not diagnose, decide a relationship outcome, or provide individual medical, legal, financial, or benefits advice.</p>
         </div>
@@ -97,7 +97,7 @@ export default function VeteransFamilyReintegrationLibrary() {
           {!visibleGuides.length && <section className="border-y border-slate-200 py-10 text-center"><h2 className="text-2xl font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>No guides match these filters</h2><p className="mt-2 text-slate-600">Try a different search phrase, situation, or perspective.</p></section>}
         </div>
 
-        <section className="mt-12 border-y border-slate-200 py-8"><div className="flex flex-col justify-between gap-5 md:flex-row md:items-center"><div><p className="text-sm font-semibold uppercase tracking-widest text-blue-800">Need help with another transition task?</p><h2 className="mt-1 text-2xl font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>Return to the Veterans Hub for benefits, care, state and local resources, civilian transition, and urgent support.</h2></div><Link href="/veterans" className="inline-flex shrink-0 items-center justify-center gap-2 bg-blue-900 px-5 py-3 text-sm font-bold text-white"><Shield className="h-4 w-4" aria-hidden="true" />Veterans Hub <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></div></section>
+        <section className="mt-12 border-y border-slate-200 py-8"><div className="flex flex-col justify-between gap-5 md:flex-row md:items-center"><div><p className="text-sm font-semibold uppercase tracking-widest text-blue-800">Need help with another transition task?</p><h2 className="mt-1 text-2xl font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>Return to the Veterans Resource Hub for benefits, care, state and local resources, civilian transition, and urgent support.</h2></div><Link href="/veterans" className="inline-flex shrink-0 items-center justify-center gap-2 bg-blue-900 px-5 py-3 text-sm font-bold text-white"><Shield className="h-4 w-4" aria-hidden="true" />Veterans Resource Hub <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></div></section>
       </div>
     </main>
     <Footer />

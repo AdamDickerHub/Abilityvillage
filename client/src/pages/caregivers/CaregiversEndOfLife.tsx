@@ -3,7 +3,7 @@ import { Home, Heart, Briefcase, Brain, Scale, DollarSign, BookOpen, Globe, Coff
 import SEO from "@/components/SEO";
 
 const CAREGIVERS_NAV: HubNavItem[] = [
-  { label: "Caregivers Hub", href: "/caregivers", icon: Home },
+  { label: "Caregivers Resource Hub", href: "/caregivers", icon: Home },
   { label: "Family Caregiver Guide", href: "/caregivers/family", icon: Heart },
   { label: "Professional Caregivers", href: "/caregivers/professional", icon: Briefcase },
   { label: "Burnout & Self-Care", href: "/caregivers/burnout", icon: Brain },
@@ -19,13 +19,13 @@ const HUB_BG = "oklch(0.97 0.02 192)";
 export default function CaregiversEndOfLife() {
   return (
     <>
-    <SEO title="End of Life Care — Caregivers Hub" description="Guide for caregivers navigating end of life care for a loved one with a disability — hospice, advance directives, and grief support." url="/caregivers/end-of-life" 
+    <SEO title="End of Life Care — Caregivers Resource Hub" description="Guide for caregivers navigating end of life care for a loved one with a disability — hospice, advance directives, and grief support." url="/caregivers/end-of-life" 
         breadcrumbs={[
-          { name: "Caregivers Hub", url: "https://abilityvillage.com/caregivers" },
+          { name: "Caregivers Resource Hub", url: "https://abilityvillage.com/caregivers" },
           { name: "End of Life Care", url: "https://abilityvillage.com/caregivers/end-of-life" },
         ]}
       />
-<HubLayout hubTitle="End of Life Planning for Caregivers" hubTagline="Advance directives, hospice care, grief support, and planning for the end of life with dignity" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={BookOpen} navItems={CAREGIVERS_NAV} rootLabel="Caregivers Hub" rootHref="/caregivers">
+<HubLayout hubTitle="End of Life Planning for Caregivers" hubTagline="Advance directives, hospice care, grief support, and planning for the end of life with dignity" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={BookOpen} navItems={CAREGIVERS_NAV} rootLabel="Caregivers Resource Hub" rootHref="/caregivers">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Advance Care Planning</h2>

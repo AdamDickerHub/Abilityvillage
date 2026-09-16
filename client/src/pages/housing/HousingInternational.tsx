@@ -3,7 +3,7 @@ import { Home, Building2, Users, Heart, Medal, Wrench, Globe, CheckCircle, Exter
 import SEO from "@/components/SEO";
 
 const HOUSING_NAV: HubNavItem[] = [
-  { label: "Housing Hub", href: "/housing", icon: Home },
+  { label: "Housing Resource Hub", href: "/housing", icon: Home },
   { label: "Section 8 & HUD", href: "/housing/section-8", icon: Building2 },
   { label: "Supported Living", href: "/housing/supported-living", icon: Home },
   { label: "Group Homes", href: "/housing/group-homes", icon: Users },
@@ -21,11 +21,11 @@ export default function HousingInternational() {
     <>
     <SEO title="International Disability Housing" description="Disability housing resources in Canada, UK, Australia, and globally." url="/housing/international" 
         breadcrumbs={[
-          { name: "Housing Hub", url: "https://abilityvillage.com/housing" },
+          { name: "Housing Resource Hub", url: "https://abilityvillage.com/housing" },
           { name: "International Disability Housing", url: "https://abilityvillage.com/housing/international" },
         ]}
       />
-<HubLayout hubTitle="International Disability Housing" hubTagline="Housing rights and programs for people with disabilities in Canada, UK, Australia, and globally" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Globe} navItems={HOUSING_NAV} rootLabel="Housing Hub" rootHref="/housing">
+<HubLayout hubTitle="International Disability Housing" hubTagline="Housing rights and programs for people with disabilities in Canada, UK, Australia, and globally" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Globe} navItems={HOUSING_NAV} rootLabel="Housing Resource Hub" rootHref="/housing">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>🇨🇦 Canada</h2>

@@ -81,7 +81,7 @@ export default function ParentsPage() {
   return (
     <>
       <SEO
-        title="Parents & Families Hub"
+        title="Parents Resource Hub — Ability Village"
         description="Guides for parents raising children with disabilities — newly diagnosed, school rights, therapy, financial assistance, and emotional support."
         url="/parents"
         keywords="parents special needs child, disability parenting guide, IEP parents, autism parenting resources"
@@ -99,7 +99,7 @@ export default function ParentsPage() {
         }}
       />
     <PageLayout section="community"
-      title="Parents & Families"
+      title="Parents Resource Hub"
       subtitle="Guides, community, and expert resources for parents raising children with disabilities or special needs — from early intervention through adulthood."
       heroImage="/manus-storage/section-parents_c076b6d3.jpg"
       heroColor="oklch(0.72 0.15 55)"
@@ -112,7 +112,7 @@ export default function ParentsPage() {
         { label: "Financial help", href: "#financial-help" },
         { label: "Support organizations", href: "#parent-support" },
       ]}
-      breadcrumb={[{ label: "Parents & Families", href: "/parents" }]}
+      breadcrumb={[{ label: "Parents Resource Hub", href: "/parents" }]}
     >
         <div className="py-16">
 	        <div className="container space-y-20">
@@ -143,7 +143,7 @@ export default function ParentsPage() {
             <section id="parents-guides" className="scroll-mt-28">
               <div className="flex items-center gap-3 mb-3">
                 <div className="h-1 w-10 rounded-full" style={{ backgroundColor: PARENTS_HUB_COLOR }} />
-                <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: PARENTS_HUB_COLOR }}>Parents Hub — Deep Dive Guides</span>
+                <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: PARENTS_HUB_COLOR }}>Parents Resource Hub — Deep Dive Guides</span>
               </div>
               <h2 className="text-3xl font-bold mb-3" style={{ fontFamily: "'Playfair Display', serif", color: navy }}>Explore Every Parents Topic</h2>
               <p className="text-gray-600 mb-6 max-w-2xl">Each section is a comprehensive guide built for parents raising children with disabilities — from the day of diagnosis through adulthood.</p>

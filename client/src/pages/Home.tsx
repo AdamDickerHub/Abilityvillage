@@ -36,11 +36,11 @@ import { getHomeHeroImageChoice } from "@/data/homeHeroImages";
 // metrics through 2026-09-11. The General route remains first for visitors who
 // do not yet know which hub fits their situation.
 const HERO_START_HERE_HUBS = [
-  { href: "/parents", label: "Start Here for Parents & Families", detail: "Guides and support for families" },
-  { href: "/womens-health", label: "Start Here for Women’s Health", detail: "Health support and practical planning" },
-  { href: "/dentistry", label: "Start Here for Dentistry", detail: "Inclusive dental planning and discovery" },
-  { href: "/education", label: "Start Here for Education", detail: "School, IEP, and 504 pathways" },
-  { href: "/self-advocates", label: "Start Here for Self-Advocates", detail: "Rights, goals, and independent living" },
+  { href: "/parents", label: "Start Here: Parents Resource Hub", detail: "Guides and support for families" },
+  { href: "/womens-health", label: "Start Here: Women’s Health Resource Hub", detail: "Health support and practical planning" },
+  { href: "/dentistry", label: "Start Here: Dentistry Resource Hub", detail: "Inclusive dental planning and discovery" },
+  { href: "/education", label: "Start Here: Education Resource Hub", detail: "School, IEP, and 504 pathways" },
+  { href: "/self-advocates", label: "Start Here: Self-Advocates Resource Hub", detail: "Rights, goals, and independent living" },
 ] as const;
 
 // ─── DISABILITY AWARENESS DAYS ────────────────────────────────────────────────
@@ -428,7 +428,7 @@ const serviceAreas = [
   },
   {
     icon: Smile,
-    title: "Inclusive Dentistry",
+    title: "Dentistry Resource Hub",
     desc: "Sensory-friendly dental practices, sedation dentistry, and oral health resources for people with disabilities.",
     href: "/dentistry",
     image: "/manus-storage/section-dentistry_f5baa58d.jpg",
@@ -437,7 +437,7 @@ const serviceAreas = [
   },
   {
     icon: Heart,
-    title: "Foster Care Support",
+    title: "Foster Care Resource Hub",
     desc: "Resources for foster children with disabilities, foster parents, and agencies navigating special needs placements.",
     href: "/foster-care",
     image: "/manus-storage/section-foster-care_3706788a.jpg",
@@ -446,7 +446,7 @@ const serviceAreas = [
   },
   {
     icon: Users,
-    title: "Advocates & Legal",
+    title: "Advocates & Legal Resource Hub",
     desc: "Disability rights advocates, IEP specialists, legal aid, and organizations fighting for inclusion and equality.",
     href: "/advocates",
     image: "/manus-storage/section-advocates_a6dce518.jpg",
@@ -455,7 +455,7 @@ const serviceAreas = [
   },
   {
     icon: HandHeart,
-    title: "Caregivers",
+    title: "Caregivers Resource Hub",
     desc: "Support, training, and community for family and professional caregivers. You are not alone in this journey.",
     href: "/caregivers",
     image: "/manus-storage/section-caregivers_fd2e5261.jpg",
@@ -464,7 +464,7 @@ const serviceAreas = [
   },
   {
     icon: Baby,
-    title: "Parents & Families",
+    title: "Parents Resource Hub",
     desc: "Guides, community, and expert resources for parents raising children with disabilities or special needs.",
     href: "/parents",
     image: "/manus-storage/section-parents_c076b6d3.jpg",
@@ -473,7 +473,7 @@ const serviceAreas = [
   },
   {
     icon: Star,
-    title: "Volunteers",
+    title: "Volunteers Resource Hub",
     desc: "Make a difference. Find volunteer opportunities with disability organizations in your community.",
     href: "/volunteers",
     image: "/manus-storage/section-volunteers_521c466e.jpg",
@@ -482,7 +482,7 @@ const serviceAreas = [
   },
   {
     icon: Medal,
-    title: "Veterans",
+    title: "Veterans Resource Hub",
     desc: "VA disability benefits, veteran-specific support programs, and resources for service members with disabilities.",
     href: "/veterans",
     image: "/manus-storage/section-veterans_7db60993.jpg",
@@ -491,7 +491,7 @@ const serviceAreas = [
   },
   {
     icon: UserCheck,
-    title: "Self-Advocates",
+    title: "Self-Advocates Resource Hub",
     desc: "Resources by and for people with disabilities. Your voice matters — find tools to advocate for yourself.",
     href: "/self-advocates",
     image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80",
@@ -500,7 +500,7 @@ const serviceAreas = [
   },
   {
     icon: Cpu,
-    title: "Assistive Technology",
+    title: "Assistive Technology Resource Hub",
     desc: "AAC devices, hearing aids, vision aids, apps, and smart home tools that empower independence.",
     href: "/technology",
     image: "/manus-storage/section-technology_8c889e01.jpg",
@@ -509,7 +509,7 @@ const serviceAreas = [
   },
   {
     icon: HomeIcon,
-    title: "Disability Housing",
+    title: "Housing Resource Hub",
     desc: "Section 8, supported living, group homes, veteran housing, senior housing, and home modification grants.",
     href: "/housing",
     image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80",
@@ -518,7 +518,7 @@ const serviceAreas = [
   },
   {
     icon: DollarSign,
-    title: "Funding & Grants",
+    title: "Funding & Grants Resource Hub",
     desc: "SSI, SSDI, Medicaid waivers, ABLE accounts, special needs trusts, and state-by-state funding guides.",
     href: "/funding",
     image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&q=80",
@@ -527,7 +527,7 @@ const serviceAreas = [
   },
   {
     icon: GraduationCap,
-    title: "Education Hub",
+    title: "Education Resource Hub",
     desc: "IEP guides, 504 plans, early intervention, college disability services, and vocational training.",
     href: "/education",
     image: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&q=80",
@@ -673,10 +673,10 @@ const recentlyAdded = {
     { name: "Nonverbal Learning Disability", slug: "nonverbal-learning-disability", desc: "Visual-spatial processing disorder — social skills training, OT, and workplace accommodations.", date: "Aug 2026", color: "oklch(0.55 0.15 260)" },
   ],
   hubs: [
-    { name: "Funding & Grants Hub", href: "/funding", desc: "SSI, SSDI, Medicaid waivers, ABLE accounts, and state-by-state funding guides.", icon: "💰", color: "oklch(0.55 0.15 140)" },
-    { name: "Education Hub", href: "/education", desc: "IEP guides, 504 plans, early intervention, college support, and vocational training.", icon: "🎓", color: "oklch(0.48 0.12 192)" },
-    { name: "Housing Hub", href: "/housing", desc: "Section 8, supported living, group homes, veteran housing, and home modifications.", icon: "🏠", color: "oklch(0.60 0.15 30)" },
-    { name: "Veterans Hub", href: "/veterans", desc: "VA benefits, mental health, transportation, employment, and legal resources.", icon: "🎖️", color: "oklch(0.45 0.12 260)" },
+    { name: "Funding & Grants Resource Hub", href: "/funding", desc: "SSI, SSDI, Medicaid waivers, ABLE accounts, and state-by-state funding guides.", icon: "💰", color: "oklch(0.55 0.15 140)" },
+    { name: "Education Resource Hub", href: "/education", desc: "IEP guides, 504 plans, early intervention, college support, and vocational training.", icon: "🎓", color: "oklch(0.48 0.12 192)" },
+    { name: "Housing Resource Hub", href: "/housing", desc: "Section 8, supported living, group homes, veteran housing, and home modifications.", icon: "🏠", color: "oklch(0.60 0.15 30)" },
+    { name: "Veterans Resource Hub", href: "/veterans", desc: "VA benefits, mental health, transportation, employment, and legal resources.", icon: "🎖️", color: "oklch(0.45 0.12 260)" },
     { name: "Planning Ahead", href: "/planning-ahead", desc: "Special Needs Trusts, Letter of Intent, guardianship, ABLE accounts, and more.", icon: "📋", color: "oklch(0.65 0.15 10)" },
     { name: "Speech Progress Tracker", href: "/tools/speech-progress-tracker", desc: "Track word development, upload audio recordings, and share reports with SLPs.", icon: "🎤", color: "oklch(0.72 0.15 55)" },
   ],
@@ -1683,7 +1683,7 @@ export default function Home() {
                       <DollarSign className="h-4 w-4 text-white" />
                     </div>
                     <div>
-                      <h3 className="font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Funding & Grants Hub</h3>
+                      <h3 className="font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Funding & Grants Resource Hub</h3>
                       <p className="text-xs text-gray-500">8 detailed guides</p>
                     </div>
                   </div>
@@ -1712,7 +1712,7 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Education Hub */}
+              {/* Education Resource Hub */}
               <div className="rounded-2xl border border-gray-100 overflow-hidden hover:shadow-lg transition-all duration-300">
                 <div className="p-5 border-b border-gray-50" style={{ background: "linear-gradient(135deg, oklch(0.60 0.15 30 / 0.08), oklch(0.60 0.15 30 / 0.03))" }}>
                   <div className="flex items-center gap-3 mb-2">
@@ -1720,7 +1720,7 @@ export default function Home() {
                       <GraduationCap className="h-4 w-4 text-white" />
                     </div>
                     <div>
-                      <h3 className="font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Education Hub</h3>
+                      <h3 className="font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Education Resource Hub</h3>
                       <p className="text-xs text-gray-500">7 detailed guides</p>
                     </div>
                   </div>
@@ -1743,12 +1743,12 @@ export default function Home() {
                 </div>
                 <div className="px-4 pb-4">
                   <Link href="/education" className="inline-flex items-center gap-1.5 text-xs font-semibold" style={{ color: "oklch(0.60 0.15 30)" }}>
-                    View Education Hub <ArrowRight className="h-3.5 w-3.5" />
+                    View Education Resource Hub <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
               </div>
 
-              {/* Veterans Hub */}
+              {/* Veterans Resource Hub */}
               <div className="rounded-2xl border border-gray-100 overflow-hidden hover:shadow-lg transition-all duration-300">
                 <div className="p-5 border-b border-gray-50" style={{ background: "linear-gradient(135deg, oklch(0.45 0.12 260 / 0.08), oklch(0.45 0.12 260 / 0.03))" }}>
                   <div className="flex items-center gap-3 mb-2">
@@ -1756,7 +1756,7 @@ export default function Home() {
                       <Medal className="h-4 w-4 text-white" />
                     </div>
                     <div>
-                      <h3 className="font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Veterans Hub</h3>
+                      <h3 className="font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Veterans Resource Hub</h3>
                       <p className="text-xs text-gray-500">9 detailed guides</p>
                     </div>
                   </div>
@@ -1781,12 +1781,12 @@ export default function Home() {
                 </div>
                 <div className="px-4 pb-4">
                   <Link href="/veterans" className="inline-flex items-center gap-1.5 text-xs font-semibold" style={{ color: "oklch(0.45 0.12 260)" }}>
-                    View Veterans Hub <ArrowRight className="h-3.5 w-3.5" />
+                    View Veterans Resource Hub <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
               </div>
 
-              {/* Parents Hub */}
+              {/* Parents Resource Hub */}
               <div className="rounded-2xl border border-gray-100 overflow-hidden hover:shadow-lg transition-all duration-300">
                 <div className="p-5 border-b border-gray-50" style={{ background: "linear-gradient(135deg, oklch(0.72 0.15 55 / 0.08), oklch(0.72 0.15 55 / 0.03))" }}>
                   <div className="flex items-center gap-3 mb-2">
@@ -1794,7 +1794,7 @@ export default function Home() {
                       <Baby className="h-4 w-4 text-white" />
                     </div>
                     <div>
-                      <h3 className="font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Parents & Families Hub</h3>
+                      <h3 className="font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Parents Resource Hub</h3>
                       <p className="text-xs text-gray-500">8 detailed guides</p>
                     </div>
                   </div>
@@ -1818,12 +1818,12 @@ export default function Home() {
                 </div>
                 <div className="px-4 pb-4">
                   <Link href="/parents" className="inline-flex items-center gap-1.5 text-xs font-semibold" style={{ color: "oklch(0.72 0.15 55)" }}>
-                    View Parents Hub <ArrowRight className="h-3.5 w-3.5" />
+                    View Parents Resource Hub <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
               </div>
 
-              {/* Caregivers Hub */}
+              {/* Caregivers Resource Hub */}
               <div className="rounded-2xl border border-gray-100 overflow-hidden hover:shadow-lg transition-all duration-300">
                 <div className="p-5 border-b border-gray-50" style={{ background: "linear-gradient(135deg, oklch(0.55 0.15 140 / 0.08), oklch(0.55 0.15 140 / 0.03))" }}>
                   <div className="flex items-center gap-3 mb-2">
@@ -1831,7 +1831,7 @@ export default function Home() {
                       <HandHeart className="h-4 w-4 text-white" />
                     </div>
                     <div>
-                      <h3 className="font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Caregivers Hub</h3>
+                      <h3 className="font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Caregivers Resource Hub</h3>
                       <p className="text-xs text-gray-500">8 detailed guides</p>
                     </div>
                   </div>
@@ -1855,12 +1855,12 @@ export default function Home() {
                 </div>
                 <div className="px-4 pb-4">
                   <Link href="/caregivers" className="inline-flex items-center gap-1.5 text-xs font-semibold" style={{ color: "oklch(0.55 0.15 140)" }}>
-                    View Caregivers Hub <ArrowRight className="h-3.5 w-3.5" />
+                    View Caregivers Resource Hub <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
               </div>
 
-              {/* Housing Hub */}
+              {/* Housing Resource Hub */}
               <div className="rounded-2xl border border-gray-100 overflow-hidden hover:shadow-lg transition-all duration-300">
                 <div className="p-5 border-b border-gray-50" style={{ background: "linear-gradient(135deg, oklch(0.55 0.15 140 / 0.08), oklch(0.55 0.15 140 / 0.03))" }}>
                   <div className="flex items-center gap-3 mb-2">
@@ -1868,7 +1868,7 @@ export default function Home() {
                       <HomeIcon className="h-4 w-4 text-white" />
                     </div>
                     <div>
-                      <h3 className="font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Housing Hub</h3>
+                      <h3 className="font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Housing Resource Hub</h3>
                       <p className="text-xs text-gray-500">8 detailed guides</p>
                     </div>
                   </div>
@@ -1892,7 +1892,7 @@ export default function Home() {
                 </div>
                 <div className="px-4 pb-4">
                   <Link href="/housing" className="inline-flex items-center gap-1.5 text-xs font-semibold" style={{ color: "oklch(0.55 0.15 140)" }}>
-                    View Housing Hub <ArrowRight className="h-3.5 w-3.5" />
+                    View Housing Resource Hub <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
               </div>
@@ -1900,7 +1900,7 @@ export default function Home() {
 
             {/* Second row: Foster Care, Advocates, Self-Advocates */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
-              {/* Foster Care Hub */}
+              {/* Foster Care Resource Hub */}
               <div className="rounded-2xl border border-gray-100 overflow-hidden hover:shadow-lg transition-all duration-300">
                 <div className="p-5 border-b border-gray-50" style={{ background: "linear-gradient(135deg, oklch(0.65 0.15 10 / 0.08), oklch(0.65 0.15 10 / 0.03))" }}>
                   <div className="flex items-center gap-3 mb-2">
@@ -1908,7 +1908,7 @@ export default function Home() {
                       <Heart className="h-4 w-4 text-white" />
                     </div>
                     <div>
-                      <h3 className="font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Foster Care Hub</h3>
+                      <h3 className="font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Foster Care Resource Hub</h3>
                       <p className="text-xs text-gray-500">8 detailed guides</p>
                     </div>
                   </div>
@@ -1932,7 +1932,7 @@ export default function Home() {
                 </div>
                 <div className="px-4 pb-4">
                   <Link href="/foster-care" className="inline-flex items-center gap-1.5 text-xs font-semibold" style={{ color: "oklch(0.65 0.15 10)" }}>
-                    View Foster Care Hub <ArrowRight className="h-3.5 w-3.5" />
+                    View Foster Care Resource Hub <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
               </div>
@@ -1972,7 +1972,7 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Self-Advocates Hub */}
+              {/* Self-Advocates Resource Hub */}
               <div className="rounded-2xl border border-gray-100 overflow-hidden hover:shadow-lg transition-all duration-300">
                 <div className="p-5 border-b border-gray-50" style={{ background: "linear-gradient(135deg, oklch(0.60 0.15 30 / 0.08), oklch(0.60 0.15 30 / 0.03))" }}>
                   <div className="flex items-center gap-3 mb-2">
@@ -1980,7 +1980,7 @@ export default function Home() {
                       <UserCheck className="h-4 w-4 text-white" />
                     </div>
                     <div>
-                      <h3 className="font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Self-Advocates Hub</h3>
+                      <h3 className="font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Self-Advocates Resource Hub</h3>
                       <p className="text-xs text-gray-500">7 detailed guides</p>
                     </div>
                   </div>
@@ -2003,7 +2003,7 @@ export default function Home() {
                 </div>
                 <div className="px-4 pb-4">
                   <Link href="/self-advocates" className="inline-flex items-center gap-1.5 text-xs font-semibold" style={{ color: "oklch(0.60 0.15 30)" }}>
-                    View Self-Advocates Hub <ArrowRight className="h-3.5 w-3.5" />
+                    View Self-Advocates Resource Hub <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
               </div>

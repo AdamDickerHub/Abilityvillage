@@ -3,7 +3,7 @@ import { Home, Brain, DollarSign, Building2, Car, Briefcase, Scale, Heart, Users
 import SEO from "@/components/SEO";
 
 const VETERANS_NAV: HubNavItem[] = [
-  { label: "Veterans Hub", href: "/veterans", icon: Home },
+  { label: "Veterans Resource Hub", href: "/veterans", icon: Home },
   { label: "Mental Health", href: "/veterans/mental-health", icon: Brain },
   { label: "Benefits & Compensation", href: "/veterans/benefits", icon: DollarSign },
   { label: "Housing & Homelessness", href: "/veterans/housing", icon: Building2 },
@@ -20,13 +20,13 @@ const HUB_BG = "oklch(0.97 0.02 260)";
 export default function VeteransLegal() {
   return (
     <>
-    <SEO title="Veteran Legal Resources — Veterans Hub" description="Legal resources for veterans — VA appeals, discharge upgrades, and free legal aid." url="/veterans/legal" 
+    <SEO title="Veteran Legal Resources — Veterans Resource Hub" description="Legal resources for veterans — VA appeals, discharge upgrades, and free legal aid." url="/veterans/legal" 
         breadcrumbs={[
-          { name: "Veterans Hub", url: "https://abilityvillage.com/veterans" },
+          { name: "Veterans Resource Hub", url: "https://abilityvillage.com/veterans" },
           { name: "Veteran Legal Resources", url: "https://abilityvillage.com/veterans/legal" },
         ]}
       />
-<HubLayout hubTitle="Veteran Legal Rights & Resources" hubTagline="VA appeals, discharge upgrades, benefits denials, employment rights, and free legal assistance for veterans" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Scale} navItems={VETERANS_NAV} rootLabel="Veterans Hub" rootHref="/veterans">
+<HubLayout hubTitle="Veteran Legal Rights & Resources" hubTagline="VA appeals, discharge upgrades, benefits denials, employment rights, and free legal assistance for veterans" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Scale} navItems={VETERANS_NAV} rootLabel="Veterans Resource Hub" rootHref="/veterans">
 
       <div className="prose prose-gray max-w-none mb-10">
         <p className="text-gray-700 text-lg leading-relaxed">Veterans have extensive legal rights — but navigating the VA system, appealing denied claims, and understanding employment protections can be overwhelming. This guide covers the key legal rights of veterans with disabilities and where to get free legal help.</p>

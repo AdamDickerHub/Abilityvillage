@@ -55,7 +55,7 @@ export default function MedicalTourismPage() {
   return (
     <>
       <SEO
-        title="Medical Tourism & Specialty Care Travel Planning"
+        title="Medical Tourism Resource Hub | Specialty Care Travel Planning"
         description="Plan specialty care travel across U.S. states or internationally with disability access, records, cost, coverage, and aftercare checklists."
         url="/medical-tourism"
         keywords="medical tourism disability, specialty care travel, accessible medical travel, second opinion travel, pediatric specialty travel"
@@ -71,12 +71,12 @@ export default function MedicalTourismPage() {
       />
       <PageLayout
         section="resources"
-        title="Medical Tourism & Specialty Care Travel"
+        title="Medical Tourism Resource Hub"
         subtitle="Plan care travel with disability access, clear records, realistic costs, and a safe path back home."
         heroColor={teal}
         badge="Specialty Care · U.S. Travel · International Planning"
         hubTableOfContents="auto"
-        breadcrumb={[{ label: "Medical Tourism", href: "/medical-tourism" }]}
+        breadcrumb={[{ label: "Medical Tourism Resource Hub", href: "/medical-tourism" }]}
       >
 	        <div className="py-16">
 	        <div className="container space-y-16">

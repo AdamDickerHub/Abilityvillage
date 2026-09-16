@@ -3,7 +3,7 @@ import { Home, Baby, BookOpen, Brain, DollarSign, Heart, Users, Scale, Globe, Ex
 import SEO from "@/components/SEO";
 
 const PARENTS_NAV: HubNavItem[] = [
-  { label: "Parents Hub", href: "/parents", icon: Home },
+  { label: "Parents Resource Hub", href: "/parents", icon: Home },
   { label: "Newly Diagnosed", href: "/parents/newly-diagnosed", icon: Baby },
   { label: "School & IEP Rights", href: "/parents/school-rights", icon: BookOpen },
   { label: "Therapy Guide", href: "/parents/therapy", icon: Brain },
@@ -19,13 +19,13 @@ const HUB_BG = "oklch(0.97 0.02 140)";
 export default function ParentsEmotional() {
   return (
     <>
-    <SEO title="Emotional Support for Parents — Parents Hub" description="Emotional support and mental health resources for parents of children with disabilities." url="/parents/emotional" 
+    <SEO title="Emotional Support for Parents — Parents Resource Hub" description="Emotional support and mental health resources for parents of children with disabilities." url="/parents/emotional" 
         breadcrumbs={[
-          { name: "Parents Hub", url: "https://abilityvillage.com/parents" },
+          { name: "Parents Resource Hub", url: "https://abilityvillage.com/parents" },
           { name: "Emotional Support for Parents", url: "https://abilityvillage.com/parents/emotional" },
         ]}
       />
-<HubLayout hubTitle="Emotional Support for Parents" hubTagline="Grief, burnout, self-care, finding community, and caring for yourself while caring for your child" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Heart} navItems={PARENTS_NAV} rootLabel="Parents Hub" rootHref="/parents">
+<HubLayout hubTitle="Emotional Support for Parents" hubTagline="Grief, burnout, self-care, finding community, and caring for yourself while caring for your child" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Heart} navItems={PARENTS_NAV} rootLabel="Parents Resource Hub" rootHref="/parents">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>The Emotional Journey</h2>

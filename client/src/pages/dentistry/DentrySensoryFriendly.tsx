@@ -4,7 +4,7 @@ import { Smile, Search, Heart, BookOpen, DollarSign, Globe, CheckCircle, Externa
 import SEO from "@/components/SEO";
 
 const DENTISTRY_NAV: HubNavItem[] = [
-  { label: "Dentistry Hub", href: "/dentistry", icon: Smile },
+  { label: "Dentistry Resource Hub", href: "/dentistry", icon: Smile },
   { label: "Find a Sensory-Friendly Dentist", href: "/dentistry/sensory-friendly", icon: Search },
   { label: "Sedation Dentistry", href: "/dentistry/sedation", icon: Heart },
   { label: "Oral Health by Condition", href: "/dentistry/oral-health", icon: BookOpen },
@@ -141,11 +141,11 @@ export default function DentrySensoryFriendly() {
     <>
     <SEO title="Finding a Sensory-Friendly Dentist" description="How to find a dentist who specializes in treating patients with autism, sensory sensitivities, and dental anxiety." url="/dentistry/sensory-friendly" 
         breadcrumbs={[
-          { name: "Dentistry Hub", url: "https://abilityvillage.com/dentistry" },
+          { name: "Dentistry Resource Hub", url: "https://abilityvillage.com/dentistry" },
           { name: "Finding a Sensory-Friendly Dentist", url: "https://abilityvillage.com/dentistry/sensory-friendly" },
         ]}
       />
-<HubLayout hubTitle="Finding a Sensory-Friendly Dentist" hubTagline="How to find a dentist who specializes in treating patients with autism, sensory sensitivities, and anxiety" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Search} navItems={DENTISTRY_NAV} rootLabel="Dentistry Hub" rootHref="/dentistry">
+<HubLayout hubTitle="Finding a Sensory-Friendly Dentist" hubTagline="How to find a dentist who specializes in treating patients with autism, sensory sensitivities, and anxiety" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Search} navItems={DENTISTRY_NAV} rootLabel="Dentistry Resource Hub" rootHref="/dentistry">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>What Makes a Dentist Sensory-Friendly?</h2>

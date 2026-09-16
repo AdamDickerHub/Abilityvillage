@@ -5,7 +5,7 @@ import SEO from "@/components/SEO";
 import { Link } from "wouter";
 
 const EDUCATION_NAV: HubNavItem[] = [
-  { label: "Education Hub", href: "/education", icon: Brain },
+  { label: "Education Resource Hub", href: "/education", icon: Brain },
   { label: "School Options Guide", href: "/education/school-options-guide", icon: Brain },
   { label: "School Questions Checklist", href: "/education/school-questions-checklist", icon: Check },
   { label: "Therapist Questions Checklist", href: "/education/therapist-questions-checklist", icon: Heart },
@@ -242,7 +242,7 @@ export default function TherapistQuestionsChecklist() {
         description="Compare up to three speech, occupational, physical, and ABA therapists with questions, provider-answer notes, decision ratings, and practical guidance."
         url="/education/therapist-questions-checklist"
         breadcrumbs={[
-          { name: "Education Hub", url: "https://abilityvillage.com/education" },
+          { name: "Education Resource Hub", url: "https://abilityvillage.com/education" },
           { name: "Questions to Ask a Therapist", url: "https://abilityvillage.com/education/therapist-questions-checklist" },
         ]}
       />
@@ -253,7 +253,7 @@ export default function TherapistQuestionsChecklist() {
         hubBg={HUB_BG}
         hubIcon={Heart}
         navItems={EDUCATION_NAV}
-        rootLabel="Education Hub"
+        rootLabel="Education Resource Hub"
         rootHref="/education"
       >
         <div className="mb-6 p-5 rounded-2xl border border-red-100 bg-red-50">

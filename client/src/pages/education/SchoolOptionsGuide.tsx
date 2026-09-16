@@ -1,5 +1,5 @@
 /* Ability Village — Supportive Minds™ School Options Parent Guide
-   Education Hub sub-page
+   Education Resource Hub sub-page
    Content used with permission from Supportive Minds™
 */
 import { Link } from "wouter";
@@ -149,7 +149,7 @@ export default function SchoolOptionsGuide() {
         description="A parent guide to 19 school types, ABA therapy questions, red flags, and a step-by-step decision process for children with disabilities."
         url="https://abilityvillage.com/education/school-options-guide"
         breadcrumbs={[
-          { name: "Education Hub", url: "https://abilityvillage.com/education" },
+          { name: "Education Resource Hub", url: "https://abilityvillage.com/education" },
           { name: "School Options Parent Guide", url: "https://abilityvillage.com/education/school-options-guide" },
         ]}
         jsonLd={{
@@ -192,12 +192,12 @@ export default function SchoolOptionsGuide() {
         <div className="py-10 print:py-4" style={{ backgroundColor: HUB_COLOR }}>
           <div className="container max-w-4xl">
             <Link href="/education" className="inline-flex items-center gap-2 text-white/80 hover:text-white text-sm mb-4 transition-colors print:hidden">
-              <ArrowLeft className="h-4 w-4" /> Back to Education Hub
+              <ArrowLeft className="h-4 w-4" /> Back to Education Resource Hub
             </Link>
             <div className="flex items-start justify-between flex-wrap gap-4">
               <div>
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold mb-3 text-white/90 border border-white/20" style={{ backgroundColor: "rgba(255,255,255,0.15)" }}>
-                  📚 Education Hub Guide
+                  📚 Education Resource Hub Guide
                 </div>
                 <h1 className="text-3xl md:text-4xl font-bold text-white mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
                   Finding the Right Learning Environment for Your Child
@@ -489,7 +489,7 @@ export default function SchoolOptionsGuide() {
             </div>
           </section>
 
-          {/* Related Education Hub links */}
+          {/* Related Education Resource Hub links */}
           {/* Affiliate Books */}
           <section className="print:hidden">
             <div className="flex items-center gap-3 mb-5">
@@ -532,7 +532,7 @@ export default function SchoolOptionsGuide() {
             <p className="text-xs text-gray-400 mt-3 text-center">As an Amazon Associate, Ability Village earns from qualifying purchases. This helps keep our resources free.</p>
           </section>
           <section className="print:hidden">
-            <h3 className="font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>More from the Education Hub</h3>
+            <h3 className="font-bold text-gray-900 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>More from the Education Resource Hub</h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {[
                 { label: "IEP Meeting Prep Wizard", href: "/iep-prep", icon: BookOpen },

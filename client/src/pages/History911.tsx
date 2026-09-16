@@ -30,7 +30,7 @@ export default function History911() {
       title="What Was 9/11?"
       subtitle="A child-friendly history guide about September 11, 2001—shared gently, without graphic details."
       section="resources"
-      breadcrumb={[{ label: "History Hub", href: "/history" }]}
+      breadcrumb={[{ label: "History Resource Hub", href: "/history" }]}
       badge="Ages 7–12 with a trusted adult"
       heroColor="oklch(0.22 0.06 240)"
     >
@@ -38,7 +38,7 @@ export default function History911() {
         title="What Was 9/11? A Child-Friendly History Guide | Ability Village"
         description="A calm, age-appropriate introduction to 9/11 for children, families, and educators, focused on facts, helpers, remembrance, and thoughtful questions."
         url="/history/what-was-9-11"
-        breadcrumbs={[{ name: "Resources", url: "/resources" }, { name: "History Hub", url: "/history" }, { name: "What Was 9/11?", url: "/history/what-was-9-11" }]}
+        breadcrumbs={[{ name: "Resources", url: "/resources" }, { name: "History Resource Hub", url: "/history" }, { name: "What Was 9/11?", url: "/history/what-was-9-11" }]}
       />
 
       <section className="border-b border-amber-100 bg-amber-50 py-6">
@@ -98,7 +98,7 @@ export default function History911() {
               </div>
             </section>
 
-            <div className="mt-12 border-t border-slate-200 pt-6"><Link href="/history" className="inline-flex items-center gap-2 text-sm font-bold text-teal-800 hover:underline"><ChevronRight className="h-4 w-4 rotate-180" /> Back to the History Hub</Link></div>
+            <div className="mt-12 border-t border-slate-200 pt-6"><Link href="/history" className="inline-flex items-center gap-2 text-sm font-bold text-teal-800 hover:underline"><ChevronRight className="h-4 w-4 rotate-180" /> Back to the History Resource Hub</Link></div>
           </article>
         </div>
       </section>

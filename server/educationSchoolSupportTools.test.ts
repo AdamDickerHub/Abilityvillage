@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 const root = resolve(import.meta.dirname, "..");
 const read = (relativePath: string) => readFileSync(resolve(root, relativePath), "utf8");
 
-describe("Education Hub checklist, finder, and printable family guide", () => {
+describe("Education Resource Hub checklist, finder, and printable family guide", () => {
   const tools = read("client/src/components/EducationSchoolSupportTools.tsx");
   const hub = read("client/src/pages/EducationHub.tsx");
 
@@ -18,8 +18,8 @@ describe("Education Hub checklist, finder, and printable family guide", () => {
   });
 
   it("provides accessible search and topic filters across IEP and 504 resources", () => {
-    expect(tools).toContain('aria-label="Search Education Hub resources"');
-    expect(tools).toContain('aria-label="Filter Education Hub resources by topic"');
+    expect(tools).toContain('aria-label="Search Education Resource Hub resources"');
+    expect(tools).toContain('aria-label="Filter Education Resource Hub resources by topic"');
     expect(tools).toContain('id: "iep"');
     expect(tools).toContain('id: "504"');
     expect(tools).toContain('href: "/education/iep"');

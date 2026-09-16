@@ -3,7 +3,7 @@ import { Home, Baby, BookOpen, Brain, DollarSign, Heart, Users, Scale, Globe, Ex
 import SEO from "@/components/SEO";
 
 const PARENTS_NAV: HubNavItem[] = [
-  { label: "Parents Hub", href: "/parents", icon: Home },
+  { label: "Parents Resource Hub", href: "/parents", icon: Home },
   { label: "Newly Diagnosed", href: "/parents/newly-diagnosed", icon: Baby },
   { label: "School & IEP Rights", href: "/parents/school-rights", icon: BookOpen },
   { label: "Therapy Guide", href: "/parents/therapy", icon: Brain },
@@ -19,13 +19,13 @@ const HUB_BG = "oklch(0.97 0.02 140)";
 export default function ParentsSchoolRights() {
   return (
     <>
-    <SEO title="School Rights for Parents — Parents Hub" description="Your child's school rights — IDEA, IEP, 504 plans, and how to advocate for your child in school." url="/parents/school-rights" 
+    <SEO title="School Rights for Parents — Parents Resource Hub" description="Your child's school rights — IDEA, IEP, 504 plans, and how to advocate for your child in school." url="/parents/school-rights" 
         breadcrumbs={[
-          { name: "Parents Hub", url: "https://abilityvillage.com/parents" },
+          { name: "Parents Resource Hub", url: "https://abilityvillage.com/parents" },
           { name: "School Rights for Parents", url: "https://abilityvillage.com/parents/school-rights" },
         ]}
       />
-<HubLayout hubTitle="School Rights & IEP Guide" hubTagline="IDEA, IEP, 504 Plans, your rights as a parent, and how to advocate for your child at school" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={BookOpen} navItems={PARENTS_NAV} rootLabel="Parents Hub" rootHref="/parents">
+<HubLayout hubTitle="School Rights & IEP Guide" hubTagline="IDEA, IEP, 504 Plans, your rights as a parent, and how to advocate for your child at school" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={BookOpen} navItems={PARENTS_NAV} rootLabel="Parents Resource Hub" rootHref="/parents">
 
       <div className="prose prose-gray max-w-none mb-10">
         <p className="text-gray-700 text-lg leading-relaxed">Every child with a disability has the right to a <strong>Free Appropriate Public Education (FAPE)</strong> in the Least Restrictive Environment (LRE) under the Individuals with Disabilities Education Act (IDEA). Understanding your rights is the most powerful tool you have as a parent.</p>

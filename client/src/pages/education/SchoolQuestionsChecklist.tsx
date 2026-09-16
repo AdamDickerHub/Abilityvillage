@@ -5,7 +5,7 @@ import SEO from "@/components/SEO";
 import { Link } from "wouter";
 
 const EDUCATION_NAV: HubNavItem[] = [
-  { label: "Education Hub", href: "/education", icon: BookOpen },
+  { label: "Education Resource Hub", href: "/education", icon: BookOpen },
   { label: "School Options Guide", href: "/education/school-options-guide", icon: BookOpen },
   { label: "School Questions Checklist", href: "/education/school-questions-checklist", icon: Check },
 ];
@@ -188,7 +188,7 @@ export default function SchoolQuestionsChecklist() {
         description="Interactive checklist to evaluate and compare up to 3 schools for a child with special needs. Covers IEP experience, inclusion, related services, behavior support, and more."
         url="/education/school-questions-checklist"
         breadcrumbs={[
-          { name: "Education Hub", url: "https://abilityvillage.com/education" },
+          { name: "Education Resource Hub", url: "https://abilityvillage.com/education" },
           { name: "Questions to Ask a School", url: "https://abilityvillage.com/education/school-questions-checklist" },
         ]}
       />
@@ -199,7 +199,7 @@ export default function SchoolQuestionsChecklist() {
         hubBg={HUB_BG}
         hubIcon={BookOpen}
         navItems={EDUCATION_NAV}
-        rootLabel="Education Hub"
+        rootLabel="Education Resource Hub"
         rootHref="/education"
       >
         {/* Intro */}

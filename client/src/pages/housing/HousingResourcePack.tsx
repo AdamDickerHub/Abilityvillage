@@ -9,9 +9,9 @@ const HUB_COLOR = "oklch(0.48 0.15 145)";
 export default function ResourcePack() {
   return (
     <>
-      <SEO title="Housing Resource Pack — Ability Village" description="A printable resource pack for Housing Hub." url="https://abilityvillage.com/housing/resource-pack" 
+      <SEO title="Housing Resource Pack — Ability Village" description="A printable resource pack for Housing Resource Hub." url="https://abilityvillage.com/housing/resource-pack" 
         breadcrumbs={[
-          { name: "Housing Hub", url: "https://abilityvillage.com/housing" },
+          { name: "Housing Resource Hub", url: "https://abilityvillage.com/housing" },
           { name: "Housing Resource Pack", url: "https://abilityvillage.com/housing/resource-pack" },
         ]}
       />
@@ -20,7 +20,7 @@ export default function ResourcePack() {
         <div className="py-10" style={{ backgroundColor: HUB_COLOR }}>
           <div className="container">
             <Link href="/housing" className="inline-flex items-center gap-2 text-white/80 hover:text-white text-sm mb-4 transition-colors">
-              <ArrowLeft className="h-4 w-4" />Back to Housing Hub
+              <ArrowLeft className="h-4 w-4" />Back to Housing Resource Hub
             </Link>
             <div className="flex items-start justify-between flex-wrap gap-4">
               <div>
@@ -207,9 +207,9 @@ export default function ResourcePack() {
             </div>
           </section>
           <div className="rounded-2xl p-6 text-center print:hidden" style={{ backgroundColor: HUB_COLOR }}>
-            <h3 className="text-xl font-bold text-white mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Explore the Full Housing Hub</h3>
+            <h3 className="text-xl font-bold text-white mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Explore the Full Housing Resource Hub</h3>
             <Link href="/housing" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white font-semibold text-sm transition-all hover:bg-gray-50">
-              <span style={{ color: HUB_COLOR }}>Go to Housing Hub →</span>
+              <span style={{ color: HUB_COLOR }}>Go to Housing Resource Hub →</span>
             </Link>
           </div>
         </div>

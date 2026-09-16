@@ -9,9 +9,9 @@ const HUB_COLOR = "oklch(0.48 0.18 260)";
 export default function ResourcePack() {
   return (
     <>
-      <SEO title="Education Resource Pack — Ability Village" description="A printable resource pack for Education Hub." url="https://abilityvillage.com/education/resource-pack" 
+      <SEO title="Education Resource Pack — Ability Village" description="A printable resource pack for Education Resource Hub." url="https://abilityvillage.com/education/resource-pack" 
         breadcrumbs={[
-          { name: "Education Hub", url: "https://abilityvillage.com/education" },
+          { name: "Education Resource Hub", url: "https://abilityvillage.com/education" },
           { name: "Education Resource Pack", url: "https://abilityvillage.com/education/resource-pack" },
         ]}
       />
@@ -20,7 +20,7 @@ export default function ResourcePack() {
         <div className="py-10" style={{ backgroundColor: HUB_COLOR }}>
           <div className="container">
             <Link href="/education" className="inline-flex items-center gap-2 text-white/80 hover:text-white text-sm mb-4 transition-colors">
-              <ArrowLeft className="h-4 w-4" />Back to Education Hub
+              <ArrowLeft className="h-4 w-4" />Back to Education Resource Hub
             </Link>
             <div className="flex items-start justify-between flex-wrap gap-4">
               <div>
@@ -207,9 +207,9 @@ export default function ResourcePack() {
             </div>
           </section>
           <div className="rounded-2xl p-6 text-center print:hidden" style={{ backgroundColor: HUB_COLOR }}>
-            <h3 className="text-xl font-bold text-white mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Explore the Full Education Hub</h3>
+            <h3 className="text-xl font-bold text-white mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Explore the Full Education Resource Hub</h3>
             <Link href="/education" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white font-semibold text-sm transition-all hover:bg-gray-50">
-              <span style={{ color: HUB_COLOR }}>Go to Education Hub →</span>
+              <span style={{ color: HUB_COLOR }}>Go to Education Resource Hub →</span>
             </Link>
           </div>
         </div>

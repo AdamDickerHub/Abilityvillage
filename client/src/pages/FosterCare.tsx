@@ -67,7 +67,7 @@ export default function FosterCarePage() {
   return (
     <>
       <SEO
-        title="Foster Care & Disability Hub"
+        title="Foster Care Resource Hub — Ability Village"
         description="Resources for foster children with disabilities and foster parents. Financial support, IEP rights, transition planning, and international foster care."
         url="/foster-care"
         keywords="foster care disability, foster children special needs, IEP foster care, foster parent resources"
@@ -84,12 +84,12 @@ export default function FosterCarePage() {
         }}
       />
     <PageLayout section="community"
-      title="Foster Care & Disabilities"
+      title="Foster Care Resource Hub"
       subtitle="Resources for foster children with disabilities, foster parents, and agencies navigating special needs placements — USA, Canada, and UK."
       heroImage="/manus-storage/section-foster-care_3706788a.jpg"
       heroColor="oklch(0.65 0.15 10)"
       badge="Foster Parents · IEP · Adoption · Advocacy"
-      breadcrumb={[{ label: "Foster Care", href: "/foster-care" }]}
+      breadcrumb={[{ label: "Foster Care Resource Hub", href: "/foster-care" }]}
 	    >
 	        <div className="py-16">
 	        <div className="container space-y-20">
@@ -108,7 +108,7 @@ export default function FosterCarePage() {
 	            <section>
               <div className="flex items-center gap-3 mb-3">
                 <div className="h-1 w-10 rounded-full" style={{ backgroundColor: FOSTER_HUB_COLOR }} />
-                <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: FOSTER_HUB_COLOR }}>Foster Care Hub — Deep Dive Guides</span>
+                <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: FOSTER_HUB_COLOR }}>Foster Care Resource Hub — Deep Dive Guides</span>
               </div>
               <h2 className="text-3xl font-bold mb-3" style={{ fontFamily: "'Playfair Display', serif", color: navy }}>Explore Every Foster Care Topic</h2>
               <p className="text-gray-600 mb-6 max-w-2xl">Each section is a comprehensive guide with real information, real resources, and real support for foster families.</p>

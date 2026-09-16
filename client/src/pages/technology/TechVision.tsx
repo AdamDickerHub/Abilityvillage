@@ -43,7 +43,7 @@ const FUNDING_TIPS = [
 ];
 
 const TECH_NAV: HubNavItem[] = [
-  { label: "Assistive Technology Hub", href: "/technology" },
+  { label: "Assistive Technology Resource Hub", href: "/technology" },
   { label: "AAC Devices", href: "/technology/aac" },
   { label: "Hearing Technology", href: "/technology/hearing" },
   { label: "Vision Technology", href: "/technology/vision" },

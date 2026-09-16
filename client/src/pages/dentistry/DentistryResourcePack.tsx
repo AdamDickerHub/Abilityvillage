@@ -11,7 +11,7 @@ export default function DentistryResourcePack() {
     <>
       <SEO title="Dentistry Resource Pack — Ability Village" description="A printable resource pack for inclusive dentistry and dental care for people with disabilities." url="https://abilityvillage.com/dentistry/resource-pack" 
         breadcrumbs={[
-          { name: "Dentistry Hub", url: "https://abilityvillage.com/dentistry" },
+          { name: "Dentistry Resource Hub", url: "https://abilityvillage.com/dentistry" },
           { name: "Dentistry Resource Pack", url: "https://abilityvillage.com/dentistry/resource-pack" },
         ]}
       />
@@ -20,7 +20,7 @@ export default function DentistryResourcePack() {
         <div className="py-10" style={{ backgroundColor: HUB_COLOR }}>
           <div className="container">
             <Link href="/dentistry" className="inline-flex items-center gap-2 text-white/80 hover:text-white text-sm mb-4 transition-colors">
-              <ArrowLeft className="h-4 w-4" />Back to Dentistry Hub
+              <ArrowLeft className="h-4 w-4" />Back to Dentistry Resource Hub
             </Link>
             <div className="flex items-start justify-between flex-wrap gap-4">
               <div>
@@ -128,9 +128,9 @@ export default function DentistryResourcePack() {
           </section>
 
           <div className="rounded-2xl p-6 text-center print:hidden" style={{ backgroundColor: HUB_COLOR }}>
-            <h3 className="text-xl font-bold text-white mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Explore the Full Dentistry Hub</h3>
+            <h3 className="text-xl font-bold text-white mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Explore the Full Dentistry Resource Hub</h3>
             <Link href="/dentistry" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white font-semibold text-sm transition-all hover:bg-gray-50">
-              <span style={{ color: HUB_COLOR }}>Go to Dentistry Hub →</span>
+              <span style={{ color: HUB_COLOR }}>Go to Dentistry Resource Hub →</span>
             </Link>
           </div>
         </div>

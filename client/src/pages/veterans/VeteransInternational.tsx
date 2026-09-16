@@ -3,7 +3,7 @@ import { Home, Brain, DollarSign, Building2, Car, Briefcase, Scale, Heart, Users
 import SEO from "@/components/SEO";
 
 const VETERANS_NAV: HubNavItem[] = [
-  { label: "Veterans Hub", href: "/veterans", icon: Home },
+  { label: "Veterans Resource Hub", href: "/veterans", icon: Home },
   { label: "Mental Health", href: "/veterans/mental-health", icon: Brain },
   { label: "Benefits & Compensation", href: "/veterans/benefits", icon: DollarSign },
   { label: "Housing & Homelessness", href: "/veterans/housing", icon: Building2 },
@@ -22,11 +22,11 @@ export default function VeteransInternational() {
     <>
     <SEO title="International Veteran Resources" description="Veteran disability resources in Canada, UK, Australia, and globally." url="/veterans/international" 
         breadcrumbs={[
-          { name: "Veterans Hub", url: "https://abilityvillage.com/veterans" },
+          { name: "Veterans Resource Hub", url: "https://abilityvillage.com/veterans" },
           { name: "International Veteran Resources", url: "https://abilityvillage.com/veterans/international" },
         ]}
       />
-<HubLayout hubTitle="International Veteran Resources" hubTagline="Veteran benefits and support systems in Canada, UK, Australia, and around the world" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Globe} navItems={VETERANS_NAV} rootLabel="Veterans Hub" rootHref="/veterans">
+<HubLayout hubTitle="International Veteran Resources" hubTagline="Veteran benefits and support systems in Canada, UK, Australia, and around the world" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Globe} navItems={VETERANS_NAV} rootLabel="Veterans Resource Hub" rootHref="/veterans">
 
       <div className="prose prose-gray max-w-none mb-10">
         <p className="text-gray-700 text-lg leading-relaxed">Veterans around the world face similar challenges — transitioning to civilian life, managing service-related injuries and mental health conditions, and accessing the benefits they earned. This guide covers the veteran support systems in major countries.</p>

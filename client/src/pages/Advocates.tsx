@@ -84,7 +84,7 @@ export default function AdvocatesPage() {
   return (
     <>
       <SEO
-        title="Disability Advocates & Legal Rights Hub"
+        title="Advocates & Legal Resource Hub — Ability Village"
         description="Disability rights advocates, IEP specialists, and legal aid. Know your rights under ADA, IDEA, and international disability law."
         url="/advocates"
         keywords="disability rights advocacy, IEP advocate, ADA rights, disability legal aid, IDEA rights"
@@ -100,12 +100,12 @@ export default function AdvocatesPage() {
         }}
       />
     <PageLayout section="community"
-      title="Advocates & Legal Rights"
+      title="Advocates & Legal Resource Hub"
       subtitle="Disability rights advocates, IEP specialists, legal aid, and organizations fighting for inclusion and equality across the USA, Canada, UK, and Europe."
       heroImage="/manus-storage/section-advocates_a6dce518.jpg"
       heroColor="oklch(0.48 0.12 192)"
       badge="Legal · IEP · Rights · Policy"
-      breadcrumb={[{ label: "Advocates", href: "/advocates" }]}
+      breadcrumb={[{ label: "Advocates & Legal Resource Hub", href: "/advocates" }]}
     >
       <div className="py-16">
 	        <div className="container space-y-20">

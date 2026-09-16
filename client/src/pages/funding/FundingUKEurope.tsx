@@ -21,7 +21,7 @@ export default function FundingUKEurope() {
     <>
     <SEO title="UK & European Disability Funding" description="Disability financial support in the UK, EU, and Europe — PIP, DLA, and European programs." url="/funding/uk-europe" 
         breadcrumbs={[
-          { name: "Funding & Grants Hub", url: "https://abilityvillage.com/funding" },
+          { name: "Funding & Grants Resource Hub", url: "https://abilityvillage.com/funding" },
           { name: "UK & European Disability Funding", url: "https://abilityvillage.com/funding/uk-europe" },
         ]}
       />

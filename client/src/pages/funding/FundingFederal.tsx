@@ -25,7 +25,7 @@ export default function FundingFederal() {
     <>
     <SEO title="Federal Disability Benefits — Funding Hub" description="Federal disability benefits in the USA — SSI, SSDI, Medicaid, Medicare, and ABLE accounts." url="/funding/federal" 
         breadcrumbs={[
-          { name: "Funding & Grants Hub", url: "https://abilityvillage.com/funding" },
+          { name: "Funding & Grants Resource Hub", url: "https://abilityvillage.com/funding" },
           { name: "Federal Disability Benefits", url: "https://abilityvillage.com/funding/federal" },
         ]}
       />
@@ -236,7 +236,7 @@ export default function FundingFederal() {
         guideId="funding-federal"
         guideTitle="Federal Disability Benefits (USA)"
         guideHref="/funding/federal"
-        hubName="Funding & Grants Hub"
+        hubName="Funding & Grants Resource Hub"
         accentColor={HUB_COLOR}
         relatedProfessionals={[
           { label: "SSI/SSDI Benefits Counselor", searchQuery: "SSI SSDI benefits counselor disability", description: "Counselors who help navigate federal benefits" },

@@ -19,12 +19,12 @@ export default function VeteransCivilianTransitionGuide({ slug }: { slug: string
   const prompts = pathwayPrompts[guide.pathway];
 
   return <>
-    <SEO title={`${guide.title} | Ability Village Veterans Hub`} description={guide.description} url={`/veterans/civilian-transition/${guide.slug}`} breadcrumbs={[{ name: "Veterans Hub", url: "https://abilityvillage.com/veterans" }, { name: "Civilian transition", url: "https://abilityvillage.com/veterans/civilian-transition" }, { name: guide.title, url: `https://abilityvillage.com/veterans/civilian-transition/${guide.slug}` }]} />
+    <SEO title={`${guide.title} | Ability Village Veterans Resource Hub`} description={guide.description} url={`/veterans/civilian-transition/${guide.slug}`} breadcrumbs={[{ name: "Veterans Resource Hub", url: "https://abilityvillage.com/veterans" }, { name: "Civilian transition", url: "https://abilityvillage.com/veterans/civilian-transition" }, { name: guide.title, url: `https://abilityvillage.com/veterans/civilian-transition/${guide.slug}` }]} />
     <Header />
     <main className="min-h-screen pt-[88px]">
       <section className="py-12 md:py-16" style={{ background: "linear-gradient(135deg, oklch(0.20 0.10 260), oklch(0.37 0.11 260))" }}>
         <div className="container max-w-4xl">
-          <nav className="mb-5 flex flex-wrap items-center gap-2 text-sm text-white/75" aria-label="Breadcrumb"><Link href="/" className="hover:text-white">Home</Link><span>/</span><Link href="/veterans" className="hover:text-white">Veterans Hub</Link><span>/</span><Link href="/veterans/civilian-transition" className="hover:text-white">Civilian transition</Link></nav>
+          <nav className="mb-5 flex flex-wrap items-center gap-2 text-sm text-white/75" aria-label="Breadcrumb"><Link href="/" className="hover:text-white">Home</Link><span>/</span><Link href="/veterans" className="hover:text-white">Veterans Resource Hub</Link><span>/</span><Link href="/veterans/civilian-transition" className="hover:text-white">Civilian transition</Link></nav>
           <p className="text-sm font-semibold uppercase tracking-widest text-blue-100">{pathway?.label ?? "Civilian transition"}</p>
           <h1 className="mt-3 text-4xl font-bold text-white md:text-5xl" style={{ fontFamily: "'Playfair Display', serif" }}>{guide.title}</h1>
           <p className="mt-5 max-w-3xl text-lg leading-relaxed text-white/85">{guide.description}</p>
@@ -42,7 +42,7 @@ export default function VeteransCivilianTransitionGuide({ slug }: { slug: string
 
         <section className="mt-10" aria-labelledby="source-heading"><p className="text-sm font-semibold uppercase tracking-widest text-blue-800">Source-linked next steps</p><h2 id="source-heading" className="mt-2 text-3xl font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>Verify details with the organization that administers the program</h2><p className="mt-3 max-w-3xl leading-relaxed text-slate-600">These resources support general learning and planning. They do not determine individual job fit, program eligibility, workplace rights, health needs, or benefit outcomes.</p><div className="mt-5 grid gap-3 sm:grid-cols-2">{guide.sourceLinks.map((source) => <a key={source.href} href={source.href} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between border border-slate-200 bg-white p-4 font-semibold text-blue-900 underline underline-offset-4"><span>{source.label}</span><ExternalLink className="h-4 w-4" /></a>)}</div></section>
 
-        <div className="mt-12 flex flex-wrap gap-3"><Link href="/veterans/civilian-transition" className="inline-flex items-center gap-2 border border-blue-900 px-5 py-3 text-sm font-bold text-blue-900"><ArrowLeft className="h-4 w-4" />All civilian transition guides</Link><Link href="/veterans" className="inline-flex items-center gap-2 bg-blue-900 px-5 py-3 text-sm font-bold text-white"><Shield className="h-4 w-4" />Veterans Hub</Link></div>
+        <div className="mt-12 flex flex-wrap gap-3"><Link href="/veterans/civilian-transition" className="inline-flex items-center gap-2 border border-blue-900 px-5 py-3 text-sm font-bold text-blue-900"><ArrowLeft className="h-4 w-4" />All civilian transition guides</Link><Link href="/veterans" className="inline-flex items-center gap-2 bg-blue-900 px-5 py-3 text-sm font-bold text-white"><Shield className="h-4 w-4" />Veterans Resource Hub</Link></div>
       </div>
     </main>
     <Footer />

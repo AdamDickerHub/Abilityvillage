@@ -3,7 +3,7 @@ import { Home, Building2, Users, Heart, Medal, Wrench, Globe, CheckCircle, Exter
 import SEO from "@/components/SEO";
 
 const HOUSING_NAV: HubNavItem[] = [
-  { label: "Housing Hub", href: "/housing", icon: Home },
+  { label: "Housing Resource Hub", href: "/housing", icon: Home },
   { label: "Section 8 & HUD", href: "/housing/section-8", icon: Building2 },
   { label: "Supported Living", href: "/housing/supported-living", icon: Home },
   { label: "Group Homes", href: "/housing/group-homes", icon: Users },
@@ -21,11 +21,11 @@ export default function HousingGroupHomes() {
     <>
     <SEO title="Group Homes & Residential Programs" description="Guide to group homes and residential programs for people with disabilities — types, funding, and how to find them." url="/housing/group-homes" 
         breadcrumbs={[
-          { name: "Housing Hub", url: "https://abilityvillage.com/housing" },
+          { name: "Housing Resource Hub", url: "https://abilityvillage.com/housing" },
           { name: "Group Homes & Residential Programs", url: "https://abilityvillage.com/housing/group-homes" },
         ]}
       />
-<HubLayout hubTitle="Group Homes & Residential Facilities" hubTagline="Understanding group homes, ICFs, and residential facilities — rights, quality indicators, and alternatives" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Users} navItems={HOUSING_NAV} rootLabel="Housing Hub" rootHref="/housing">
+<HubLayout hubTitle="Group Homes & Residential Facilities" hubTagline="Understanding group homes, ICFs, and residential facilities — rights, quality indicators, and alternatives" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Users} navItems={HOUSING_NAV} rootLabel="Housing Resource Hub" rootHref="/housing">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Types of Residential Settings</h2>

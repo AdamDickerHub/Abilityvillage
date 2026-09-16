@@ -161,7 +161,7 @@ export default function IEPAnalyzerPage() {
             <nav className="flex items-center gap-1.5 text-sm mb-5" style={{ color: "oklch(0.65 0.06 192)" }}>
               <Link href="/" className="hover:text-white transition-colors">Home</Link>
               <ChevronRight className="w-3.5 h-3.5" />
-              <Link href="/education" className="hover:text-white transition-colors">Education Hub</Link>
+              <Link href="/education" className="hover:text-white transition-colors">Education Resource Hub</Link>
               <ChevronRight className="w-3.5 h-3.5" />
               <span className="text-white">Rate My IEP</span>
             </nav>

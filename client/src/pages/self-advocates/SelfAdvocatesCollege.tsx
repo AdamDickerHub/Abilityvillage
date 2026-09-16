@@ -3,7 +3,7 @@ import { Home, Scale, Briefcase, Building, Heart, Vote, GraduationCap, Globe, Ch
 import SEO from "@/components/SEO";
 
 const SA_NAV: HubNavItem[] = [
-  { label: "Self-Advocates Hub", href: "/self-advocates", icon: Home },
+  { label: "Self-Advocates Resource Hub", href: "/self-advocates", icon: Home },
   { label: "Know Your Rights", href: "/self-advocates/rights", icon: Scale },
   { label: "Employment", href: "/self-advocates/employment", icon: Briefcase },
   { label: "Housing", href: "/self-advocates/housing", icon: Building },
@@ -20,11 +20,11 @@ export default function SelfAdvocatesCollege() {
     <>
     <SEO title="College Resources for Self-Advocates" description="Guide to college for students with disabilities — disability services, accommodations, and self-advocacy." url="/self-advocates/college" 
         breadcrumbs={[
-          { name: "Self-Advocates Hub", url: "https://abilityvillage.com/self-advocates" },
+          { name: "Self-Advocates Resource Hub", url: "https://abilityvillage.com/self-advocates" },
           { name: "College Resources for Self-Advocates", url: "https://abilityvillage.com/self-advocates/college" },
         ]}
       />
-<HubLayout hubTitle="College & Higher Education" hubTagline="Your rights in college, disability services, accommodations, and succeeding in higher education" hubColor={COLOR} hubBg={BG} hubIcon={GraduationCap} navItems={SA_NAV} rootLabel="Self-Advocates Hub" rootHref="/self-advocates">
+<HubLayout hubTitle="College & Higher Education" hubTagline="Your rights in college, disability services, accommodations, and succeeding in higher education" hubColor={COLOR} hubBg={BG} hubIcon={GraduationCap} navItems={SA_NAV} rootLabel="Self-Advocates Resource Hub" rootHref="/self-advocates">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Your Rights in College</h2>

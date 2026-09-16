@@ -3,7 +3,7 @@ import { Home, Heart, DollarSign, Scale, Users, Globe, BookOpen, Baby, Building2
 import SEO from "@/components/SEO";
 
 const FOSTER_NAV: HubNavItem[] = [
-  { label: "Foster Care Hub", href: "/foster-care", icon: Home },
+  { label: "Foster Care Resource Hub", href: "/foster-care", icon: Home },
   { label: "Becoming a Foster Parent", href: "/foster-care/parents", icon: Heart },
   { label: "Children with Disabilities", href: "/foster-care/children-disabilities", icon: Baby },
   { label: "Financial Support", href: "/foster-care/financial", icon: DollarSign },
@@ -24,11 +24,11 @@ export default function FosterCareFinancial() {
     <>
     <SEO title="Foster Care Financial Support" description="Financial support for foster parents — stipends, Medicaid, adoption assistance, and tax benefits." url="/foster-care/financial" 
         breadcrumbs={[
-          { name: "Foster Care Hub", url: "https://abilityvillage.com/foster-care" },
+          { name: "Foster Care Resource Hub", url: "https://abilityvillage.com/foster-care" },
           { name: "Foster Care Financial Support", url: "https://abilityvillage.com/foster-care/financial" },
         ]}
       />
-<HubLayout hubTitle="Foster Care Financial Support" hubTagline="Monthly stipends, clothing allowances, Medicaid, adoption subsidies, tax benefits, and state-by-state guides" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={DollarSign} navItems={FOSTER_NAV} rootLabel="Foster Care Hub" rootHref="/foster-care">
+<HubLayout hubTitle="Foster Care Financial Support" hubTagline="Monthly stipends, clothing allowances, Medicaid, adoption subsidies, tax benefits, and state-by-state guides" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={DollarSign} navItems={FOSTER_NAV} rootLabel="Foster Care Resource Hub" rootHref="/foster-care">
 
       <div className="prose prose-gray max-w-none mb-10">
         <p className="text-gray-700 text-lg leading-relaxed">Foster parents should <strong>never be out of pocket for the basic care of a foster child</strong>. The foster care system provides financial support specifically designed to cover the costs of caring for a child. This guide explains every financial benefit available — from monthly stipends to tax credits to adoption subsidies.</p>

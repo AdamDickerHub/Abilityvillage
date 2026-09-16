@@ -11,7 +11,7 @@ test("Community hub crisis guides provide hub-specific plans, anchors, and Medic
     await page.getByRole("heading", { name: "If there is immediate danger, call emergency services now." }).waitFor();
     expect(await page.locator("main > section[role='alert']").count()).toBe(1);
     expect(await page.getByRole("link", { name: "Open guide" }).count()).toBeGreaterThanOrEqual(10);
-    expect(await page.getByText("Medical Tourism & Care Travel", { exact: true }).count()).toBeGreaterThan(0);
+    expect(await page.getByText("Medical Tourism Resource Hub", { exact: true }).count()).toBeGreaterThan(0);
 
     await page.goto("/parents/crisis-support", { waitUntil: "domcontentloaded" });
     await page.getByRole("heading", { name: "Parents & Families: Crisis Support & Safety Plan" }).waitFor();
@@ -26,7 +26,7 @@ test("Community hub crisis guides provide hub-specific plans, anchors, and Medic
     await page.locator("main").screenshot({ path: "/home/ubuntu/webdev-static-assets/community-crisis-parents-desktop.png" });
 
     await page.goto("/medical-tourism/crisis-support#travel-disruption", { waitUntil: "domcontentloaded" });
-    await page.getByRole("heading", { name: "Medical Tourism & Care Travel: Crisis Support & Safety Plan" }).waitFor();
+    await page.getByRole("heading", { name: "Medical Tourism Resource Hub: Crisis Support & Safety Plan" }).waitFor();
     expect(await page.locator("#travel-disruption").count()).toBe(1);
     expect(await page.getByText("Medical tourism is not emergency care.", { exact: false }).count()).toBeGreaterThan(0);
     expect(await page.getByRole("link", { name: "CDC Travelers’ Health" }).getAttribute("href")).toBe("https://wwwnc.cdc.gov/travel");
@@ -64,7 +64,7 @@ test("Community hub crisis guides provide hub-specific plans, anchors, and Medic
     const mobileDirectoryLink = page.getByRole("link", { name: "Hub Crisis Support Guides" });
     await mobileDirectoryLink.waitFor();
     expect(await mobileDirectoryLink.getAttribute("href")).toBe("/crisis-support");
-    expect(await page.getByRole("link", { name: "Medical Tourism & Care Travel" }).last().getAttribute("href")).toBe("/medical-tourism");
+    expect(await page.getByRole("link", { name: "Medical Tourism Resource Hub" }).last().getAttribute("href")).toBe("/medical-tourism");
 
     await page.goto("/parents/crisis-support", { waitUntil: "domcontentloaded" });
     await page.emulateMedia({ media: "print" });

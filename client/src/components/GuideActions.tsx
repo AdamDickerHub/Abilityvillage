@@ -22,7 +22,7 @@ interface GuideActionsProps {
   guideTitle: string;
   /** Current page URL for the bookmark href */
   guideHref: string;
-  /** Hub name for the bookmark subtitle (e.g. "Veterans Hub") */
+  /** Hub name for the bookmark subtitle (e.g. "Veterans Resource Hub") */
   hubName: string;
   /** Accent color for buttons and highlights */
   accentColor: string;

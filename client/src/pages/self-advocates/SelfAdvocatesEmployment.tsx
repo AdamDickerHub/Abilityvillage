@@ -3,7 +3,7 @@ import { Home, Scale, Briefcase, Building, Heart, Vote, GraduationCap, Globe, Ch
 import SEO from "@/components/SEO";
 
 const SA_NAV: HubNavItem[] = [
-  { label: "Self-Advocates Hub", href: "/self-advocates", icon: Home },
+  { label: "Self-Advocates Resource Hub", href: "/self-advocates", icon: Home },
   { label: "Know Your Rights", href: "/self-advocates/rights", icon: Scale },
   { label: "Employment", href: "/self-advocates/employment", icon: Briefcase },
   { label: "Housing", href: "/self-advocates/housing", icon: Building },
@@ -20,11 +20,11 @@ export default function SelfAdvocatesEmployment() {
     <>
     <SEO title="Employment for Self-Advocates" description="Employment rights and resources for people with disabilities — ADA, vocational rehab, and job accommodations." url="/self-advocates/employment" 
         breadcrumbs={[
-          { name: "Self-Advocates Hub", url: "https://abilityvillage.com/self-advocates" },
+          { name: "Self-Advocates Resource Hub", url: "https://abilityvillage.com/self-advocates" },
           { name: "Employment for Self-Advocates", url: "https://abilityvillage.com/self-advocates/employment" },
         ]}
       />
-<HubLayout hubTitle="Employment Rights for Self-Advocates" hubTagline="Your rights at work, requesting accommodations, disclosing your disability, and finding employment support" hubColor={COLOR} hubBg={BG} hubIcon={Briefcase} navItems={SA_NAV} rootLabel="Self-Advocates Hub" rootHref="/self-advocates">
+<HubLayout hubTitle="Employment Rights for Self-Advocates" hubTagline="Your rights at work, requesting accommodations, disclosing your disability, and finding employment support" hubColor={COLOR} hubBg={BG} hubIcon={Briefcase} navItems={SA_NAV} rootLabel="Self-Advocates Resource Hub" rootHref="/self-advocates">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Your Employment Rights</h2>

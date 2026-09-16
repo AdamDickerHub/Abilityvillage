@@ -180,7 +180,7 @@ const HEALTH_GUIDES: VeteransExtendedSupportGuide[] = HEALTH_PAIRS.flatMap((guid
 export const VETERANS_EXTENDED_SUPPORT_GUIDES: VeteransExtendedSupportGuide[] = [
   {
     slug: "veterans-hub-start-here",
-    title: "Veterans Hub: Start Here",
+    title: "Veterans Resource Hub: Start Here",
     description: "Use a practical hub map to decide whether transition, health, family, stability, advocacy, or urgent support is the most useful next door.",
     pathway: "orientation",
     audience: "Shared",
@@ -189,7 +189,7 @@ export const VETERANS_EXTENDED_SUPPORT_GUIDES: VeteransExtendedSupportGuide[] = 
   },
   {
     slug: "veterans-hub-master-directory",
-    title: "Veterans Hub: Master Guide and Resource Directory",
+    title: "Veterans Resource Hub: Master Guide and Resource Directory",
     description: "See how the transition, career, family, health, stability, advocacy, and safety guides fit together without needing to read everything.",
     pathway: "orientation",
     audience: "Shared",

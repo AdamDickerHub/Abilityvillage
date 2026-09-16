@@ -314,7 +314,7 @@ export default function CaregiversPage() {
   return (
     <>
       <SEO
-        title="Caregivers Hub"
+        title="Caregivers Resource Hub — Ability Village"
         description="Support and resources for family and professional caregivers. Burnout prevention, respite care, legal rights, and financial assistance."
         url="/caregivers"
         keywords="disability caregiver support, caregiver burnout, respite care, paid caregiver programs"
@@ -331,7 +331,7 @@ export default function CaregiversPage() {
         }}
       />
     <PageLayout section="community"
-      title="Caregiver Support"
+      title="Caregivers Resource Hub"
       subtitle="You are not alone. Ability Village provides resources, community, and support for family and professional caregivers of people with disabilities."
       heroImage="/manus-storage/section-caregivers_fd2e5261.jpg"
       heroColor="oklch(0.48 0.12 192)"
@@ -346,7 +346,7 @@ export default function CaregiversPage() {
         { label: "Wellbeing", href: "#caregiver-wellbeing" },
         { label: "Crisis support", href: "#caregiver-crisis" },
       ]}
-      breadcrumb={[{ label: "Caregivers", href: "/caregivers" }]}
+      breadcrumb={[{ label: "Caregivers Resource Hub", href: "/caregivers" }]}
     >
 	      <div className="py-16">
         <div className="container space-y-16">
@@ -357,7 +357,7 @@ export default function CaregiversPage() {
 	          <section>
             <div className="flex items-center gap-3 mb-3">
               <div className="h-1 w-10 rounded-full" style={{ backgroundColor: CAREGIVERS_HUB_COLOR }} />
-              <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: CAREGIVERS_HUB_COLOR }}>Caregivers Hub — Deep Dive Guides</span>
+              <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: CAREGIVERS_HUB_COLOR }}>Caregivers Resource Hub — Deep Dive Guides</span>
             </div>
             <h2 id="caregiver-guides" className="scroll-mt-28 text-3xl font-bold mb-3" style={{ fontFamily: "'Playfair Display', serif", color: navy }}>Everything a Caregiver Needs</h2>
             <p className="text-gray-600 mb-6 max-w-2xl">Each section is a comprehensive guide covering every aspect of caregiving — from getting started to sustaining yourself for the long haul.</p>

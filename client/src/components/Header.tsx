@@ -494,7 +494,7 @@ export default function Header() {
                     <div className="mt-4 pt-4 border-t border-gray-200">
                       <p className="text-xs font-bold uppercase tracking-wide text-gray-500 mb-2">Also Explore</p>
                       <ul className="space-y-1.5">
-                        {[["💰 Funding & Grants Hub", "/funding"], ["🎓 Education Hub", "/education"], ["🏠 Housing Hub", "/housing"], ["📋 All Professionals", "/professionals"]].map(([label, href]) => (
+                        {[["💰 Funding & Grants Resource Hub", "/funding"], ["🎓 Education Resource Hub", "/education"], ["🏠 Housing Resource Hub", "/housing"], ["📋 All Professionals", "/professionals"]].map(([label, href]) => (
                           <li key={label}><Link href={href} className="text-xs text-gray-600 hover:text-[oklch(0.48_0.12_192)] transition-colors">{label}</Link></li>
                         ))}
                       </ul>
@@ -543,8 +543,8 @@ export default function Header() {
                     { icon: Headphones, label: "Podcast Library", desc: "Source-linked disability, family, caregiving, and access conversations", href: "/podcasts", color: "oklch(0.48 0.12 192)" },
                     { icon: BookOpen, label: "Getting Started", desc: "A calm first path after a new diagnosis or change in support needs", href: "/guides/getting-started", color: "oklch(0.48 0.12 192)" },
                     { icon: Calendar, label: "Events & Conferences", desc: "Disability events, conferences, and webinars", href: "/events", color: "oklch(0.55 0.15 140)" },
-                    { icon: DollarSign, label: "Funding & Grants Hub", desc: "SSI, SSDI, Medicaid waivers, state-by-state, ABLE accounts, grants database", href: "/funding", color: "oklch(0.45 0.18 260)" },
-                    { icon: GraduationCap, label: "Education Hub", desc: "Early intervention, IEP, 504 plans, college, vocational training, homeschooling", href: "/education", color: "oklch(0.48 0.18 260)" },
+                    { icon: DollarSign, label: "Funding & Grants Resource Hub", desc: "SSI, SSDI, Medicaid waivers, state-by-state, ABLE accounts, grants database", href: "/funding", color: "oklch(0.45 0.18 260)" },
+                    { icon: GraduationCap, label: "Education Resource Hub", desc: "Early intervention, IEP, 504 plans, college, vocational training, homeschooling", href: "/education", color: "oklch(0.48 0.18 260)" },
                     { icon: DollarSign, label: "Grants & Financial Aid", desc: "National grants and financial assistance for autism families", href: "/grants", color: "oklch(0.55 0.15 140)" },
                     { icon: Heart, label: "Planning Ahead for Your Child", desc: "Legal protection, financial security, housing, and what to do when a parent can no longer provide care", href: "/planning-ahead", color: "oklch(0.55 0.15 10)" },
                     { icon: ClipboardList, label: "Future Planning Guide", desc: "SNT, Letter of Intent, guardianship, ABLE accounts, housing waitlists", href: "/future-planning", color: "oklch(0.48 0.12 260)" },
@@ -556,9 +556,9 @@ export default function Header() {
                     { icon: Users, label: "Support Groups", desc: "Find local and online support communities", href: "/resources#support-groups", color: "oklch(0.72 0.15 55)" },
                     { icon: Info, label: "Printable Resources", desc: "Flyers, guides, and printable reference sheets", href: "/resources#printables", color: "oklch(0.65 0.15 10)" },
                     { icon: ShoppingBag, label: "Ability Village Shirts", desc: "Wear an inclusion message and support community-centered work", href: "/shop", color: "oklch(0.72 0.15 55)" },
-                    { icon: Globe, label: "Medical Tourism & Care Travel", desc: "Plan specialty care travel, access needs, records, costs, and aftercare", href: "/medical-tourism", color: "oklch(0.48 0.12 192)" },
-                    { icon: Heart, label: "Men’s Health & Disability Support", desc: "Accessible care, wellbeing, life transitions, and safety-support pathways", href: "/mens-health", color: "oklch(0.46 0.13 235)" },
-                    { icon: Heart, label: "Women’s Health & Disability Support", desc: "Accessible care, preventive health, autonomy, and safety-support pathways", href: "/womens-health", color: "oklch(0.58 0.15 345)" },
+                    { icon: Globe, label: "Medical Tourism Resource Hub", desc: "Plan specialty care travel, access needs, records, costs, and aftercare", href: "/medical-tourism", color: "oklch(0.48 0.12 192)" },
+                    { icon: Heart, label: "Men’s Health Resource Hub", desc: "Accessible care, wellbeing, life transitions, and safety-support pathways", href: "/mens-health", color: "oklch(0.46 0.13 235)" },
+                    { icon: Heart, label: "Women’s Health Resource Hub", desc: "Accessible care, preventive health, autonomy, and safety-support pathways", href: "/womens-health", color: "oklch(0.58 0.15 345)" },
                     { icon: Globe, label: "Canada & UK Rights and Benefits", desc: "Country-specific official starting points for rights, benefits, tax, and support", href: "/guides/international-rights", color: "oklch(0.48 0.12 192)" },
                   ].map(({ icon: Icon, label, desc, href, color }) => (
                     <Link key={label} href={href} className="group flex gap-3 p-4 rounded-xl hover:bg-gray-50 transition-all duration-200">
@@ -752,10 +752,10 @@ export default function Header() {
               { href: "/caregivers/respite", label: "  → Respite Care", icon: HandHeart },
               { href: "/caregivers/legal-financial", label: "  → Legal & Financial", icon: HandHeart },
               { href: "/crisis-support", label: "Hub Crisis Support Guides", icon: AlertTriangle },
-              { href: "/medical-tourism", label: "Medical Tourism & Care Travel", icon: Globe },
-              { href: "/mens-health", label: "Men’s Health & Disability Support", icon: Heart },
+              { href: "/medical-tourism", label: "Medical Tourism Resource Hub", icon: Globe },
+              { href: "/mens-health", label: "Men’s Health Resource Hub", icon: Heart },
               { href: "/mens-health/crisis-support", label: "  → Men’s Health Crisis Support", icon: AlertTriangle },
-              { href: "/womens-health", label: "Women’s Health & Disability Support", icon: Heart },
+              { href: "/womens-health", label: "Women’s Health Resource Hub", icon: Heart },
               { href: "/womens-health/crisis-support", label: "  → Women’s Health Crisis Support", icon: AlertTriangle },
               { href: "/caregivers/paid-programs", label: "  → Getting Paid", icon: HandHeart },
               { href: "/self-advocates", label: "Self-Advocates", icon: UserCheck },
@@ -788,7 +788,7 @@ export default function Header() {
               { href: "/advocates/legal-navigator", label: "Legal & Advocacy Navigator", icon: Shield },
               { href: "/guides/taxes-credits-records", label: "Taxes, Credits & Records", icon: DollarSign },
               { href: "/guides/communication-choices", label: "Communication Choices", icon: MessageCircle },
-              { href: "/medical-tourism", label: "Medical Tourism & Care Travel", icon: Globe },
+              { href: "/medical-tourism", label: "Medical Tourism Resource Hub", icon: Globe },
               { href: "/guides/international-rights", label: "Canada & UK Rights and Benefits", icon: Globe },
               { href: "/guides/canada-benefits", label: "Canada Benefits by Province", icon: Globe },
               { href: "/events", label: "Events & Conferences", icon: Calendar },

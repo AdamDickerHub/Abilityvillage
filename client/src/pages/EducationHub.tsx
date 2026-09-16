@@ -42,7 +42,7 @@ export default function EducationHub() {
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 260)" }}>
       <SEO
-        title="Disability Education Hub"
+        title="Education Resource Hub — Ability Village"
         description="Education rights for students with disabilities — IEP guides, 504 plans, early intervention, college support, and vocational training."
         url="/education"
         keywords="disability education rights, IEP guide, 504 plan, special education, early intervention"
@@ -67,7 +67,7 @@ export default function EducationHub() {
                 <div className="flex h-11 w-11 items-center justify-center rounded-md" style={{ backgroundColor: HUB_COLOR }}>
                   <GraduationCap className="h-6 w-6 text-white" />
                 </div>
-                <span className="text-sm font-bold uppercase tracking-widest text-indigo-800">Education Hub</span>
+                <span className="text-sm font-bold uppercase tracking-widest text-indigo-800">Education Resource Hub</span>
               </div>
               <h1 className="mb-4 max-w-3xl text-4xl font-bold leading-tight text-slate-950 md:text-5xl" style={{ fontFamily: "'Playfair Display', serif" }}>
                 Every Child Deserves the Right Education
@@ -187,11 +187,11 @@ export default function EducationHub() {
             <h3 className="text-xl font-bold text-gray-900 mb-4">Related Resources</h3>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
               {[
-                { label: "Advocates & Legal Hub", href: "/advocates", desc: "IEP advocacy and disability rights law" },
-                { label: "Funding & Grants Hub", href: "/funding", desc: "Education grants and scholarships" },
+                { label: "Advocates & Legal Resource Hub", href: "/advocates", desc: "IEP advocacy and disability rights law" },
+                { label: "Funding & Grants Resource Hub", href: "/funding", desc: "Education grants and scholarships" },
                 { label: "Assistive Tech Hub", href: "/technology", desc: "AT for learning and communication" },
                 { label: "Playbooks by Life Stage", href: "/playbooks", desc: "Age-by-age educational roadmaps" },
-                { label: "Parents Hub", href: "/parents", desc: "School rights and advocacy for parents" },
+                { label: "Parents Resource Hub", href: "/parents", desc: "School rights and advocacy for parents" },
                 { label: "Self-Advocates: College", href: "/self-advocates/college", desc: "College resources for self-advocates" },
                 { label: "Speech Progress Tracker", href: "/tools/speech-progress-tracker", desc: "Track communication progress" },
                 { label: "Conditions A–Z", href: "/conditions", desc: "Condition-specific education resources" },

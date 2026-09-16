@@ -637,7 +637,7 @@ export default function ConditionDetailPage() {
                       <DollarSign className="h-4 w-4" style={{ color: colors.badge }} />
                       Explore More Funding Resources
                     </h3>
-                    <p className="text-sm text-gray-600 mb-4">Find detailed funding guides for your region in our Funding & Grants Hub.</p>
+                    <p className="text-sm text-gray-600 mb-4">Find detailed funding guides for your region in our Funding & Grants Resource Hub.</p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {[
                         { label: "Federal Benefits (SSI, SSDI, Medicaid)", href: "/funding/federal", flag: "🇺🇸" },

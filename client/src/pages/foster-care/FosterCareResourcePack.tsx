@@ -17,7 +17,7 @@ export default function FosterCareResourcePack() {
         url="https://abilityvillage.com/foster-care/resource-pack"
       
         breadcrumbs={[
-          { name: "Foster Care Hub", url: "https://abilityvillage.com/foster-care" },
+          { name: "Foster Care Resource Hub", url: "https://abilityvillage.com/foster-care" },
           { name: "Foster Care Resource Pack", url: "https://abilityvillage.com/foster-care/resource-pack" },
         ]}
       />
@@ -27,7 +27,7 @@ export default function FosterCareResourcePack() {
         <div className="py-10" style={{ backgroundColor: HUB_COLOR }}>
           <div className="container">
             <Link href="/foster-care" className="inline-flex items-center gap-2 text-white/80 hover:text-white text-sm mb-4 transition-colors">
-              <ArrowLeft className="h-4 w-4" />Back to Foster Care Hub
+              <ArrowLeft className="h-4 w-4" />Back to Foster Care Resource Hub
             </Link>
             <div className="flex items-start justify-between flex-wrap gap-4">
               <div>
@@ -171,7 +171,7 @@ export default function FosterCareResourcePack() {
                   { title: "988 Mental Health Crisis Line", contact: "Call or text 988", url: "https://988lifeline.org" },
                   { title: "Adoption Assistance Program", contact: "childwelfare.gov/topics/adoption/", url: "https://childwelfare.gov/topics/adoption/" },
                   { title: "National Alliance on Mental Illness (NAMI)", contact: "1-800-950-6264", url: "https://nami.org" },
-                  { title: "Ability Village Foster Care Hub", contact: "abilityvillage.com/foster-care", url: "/foster-care" },
+                  { title: "Ability Village Foster Care Resource Hub", contact: "abilityvillage.com/foster-care", url: "/foster-care" },
                 ].map(c => (
                   <a key={c.title} href={c.url.startsWith('/') ? c.url : c.url} target={c.url.startsWith('/') ? '_self' : '_blank'} rel="noopener noreferrer" className="flex items-start gap-2 group">
                     <ExternalLink className="h-3.5 w-3.5 shrink-0 mt-0.5 text-gray-400 group-hover:text-gray-600" />
@@ -222,11 +222,11 @@ export default function FosterCareResourcePack() {
 
           {/* CTA */}
           <div className="rounded-2xl p-6 text-center print:hidden" style={{ backgroundColor: HUB_COLOR }}>
-            <h3 className="text-xl font-bold text-white mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Explore the Full Foster Care Hub</h3>
-            <p className="text-white/80 text-sm mb-4">This resource pack is a summary. The full Foster Care Hub has 11 comprehensive guides covering every aspect of foster care.</p>
+            <h3 className="text-xl font-bold text-white mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Explore the Full Foster Care Resource Hub</h3>
+            <p className="text-white/80 text-sm mb-4">This resource pack is a summary. The full Foster Care Resource Hub has 11 comprehensive guides covering every aspect of foster care.</p>
             <Link href="/foster-care" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white font-semibold text-sm transition-all hover:bg-gray-50">
               <Heart className="h-4 w-4" style={{ color: HUB_COLOR }} />
-              <span style={{ color: HUB_COLOR }}>Go to Foster Care Hub</span>
+              <span style={{ color: HUB_COLOR }}>Go to Foster Care Resource Hub</span>
             </Link>
           </div>
         </div>

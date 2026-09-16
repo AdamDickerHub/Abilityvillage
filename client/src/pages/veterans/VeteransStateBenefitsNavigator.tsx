@@ -40,12 +40,12 @@ export default function VeteransStateBenefitsNavigator() {
 
   return (
     <>
-      <SEO title="50-State Veterans Benefits Navigator | Ability Village" description="Find the official state Veterans agency and a documented local Veteran service locator for every U.S. state." url="/veterans/state-benefits" breadcrumbs={[{ name: "Veterans Hub", url: "https://abilityvillage.com/veterans" }, { name: "50-State Benefits Navigator", url: "https://abilityvillage.com/veterans/state-benefits" }]} />
+      <SEO title="50-State Veterans Benefits Navigator | Ability Village Veterans Resource Hub" description="Find the official state Veterans agency and a documented local Veteran service locator for every U.S. state." url="/veterans/state-benefits" breadcrumbs={[{ name: "Veterans Resource Hub", url: "https://abilityvillage.com/veterans" }, { name: "50-State Benefits Navigator", url: "https://abilityvillage.com/veterans/state-benefits" }]} />
       <Header />
       <main className="min-h-screen pt-[88px]">
         <section className="py-12 md:py-16" style={{ background: "linear-gradient(135deg, oklch(0.2 0.1 260), oklch(0.31 0.1 245))" }}>
           <div className="container max-w-4xl">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-blue-100">Veterans Hub · 50-state resource</p>
+            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-blue-100">Veterans Resource Hub · 50-state resource</p>
             <h1 className="mb-4 text-4xl font-bold text-white md:text-5xl" style={{ fontFamily: "'Playfair Display', serif" }}>50-State Veterans Benefits Navigator</h1>
             <p className="max-w-3xl text-lg leading-relaxed text-white/85">Choose a state to open two starting points: the official state Veterans agency and the closest documented local, county, parish, regional, or Tribal-service locator.</p>
           </div>
@@ -142,7 +142,7 @@ export default function VeteransStateBenefitsNavigator() {
           </section>
 
           <p className="mt-8 text-sm leading-relaxed text-slate-600">Links in this navigator were reviewed in {VETERANS_STATE_NAVIGATOR_LAST_REVIEWED}. Addresses, office coverage, program rules, eligibility, and benefits can change. Verify details with the linked agency before acting. Ability Village does not determine eligibility or provide legal, medical, tax, or benefits advice.</p>
-          <div className="mt-8"><Link href="/veterans" className="inline-flex items-center gap-2 font-semibold text-blue-900 hover:underline">Back to Veterans Hub <ArrowRight className="h-4 w-4" /></Link></div>
+          <div className="mt-8"><Link href="/veterans" className="inline-flex items-center gap-2 font-semibold text-blue-900 hover:underline">Back to Veterans Resource Hub <ArrowRight className="h-4 w-4" /></Link></div>
         </div>
       </main>
       <Footer />

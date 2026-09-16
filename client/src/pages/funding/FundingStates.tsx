@@ -88,7 +88,7 @@ export default function FundingStates() {
     <>
     <SEO title="State Disability Benefits — Funding Hub" description="State-by-state disability benefits, Medicaid waivers, and DD agency resources." url="/funding/states" 
         breadcrumbs={[
-          { name: "Funding & Grants Hub", url: "https://abilityvillage.com/funding" },
+          { name: "Funding & Grants Resource Hub", url: "https://abilityvillage.com/funding" },
           { name: "State Disability Benefits", url: "https://abilityvillage.com/funding/states" },
         ]}
       />
@@ -198,7 +198,7 @@ export default function FundingStates() {
         guideId="funding-states"
         guideTitle="State-by-State Disability Funding"
         guideHref="/funding/states"
-        hubName="Funding & Grants Hub"
+        hubName="Funding & Grants Resource Hub"
         accentColor={HUB_COLOR}
         relatedProfessionals={[
           { label: "State DD Case Manager", searchQuery: "developmental disabilities case manager", description: "Case managers who navigate state DD services" },

@@ -24,7 +24,7 @@ export default function FundingAbleTrusts() {
     <>
     <SEO title="ABLE Accounts & Special Needs Trusts" description="Guide to ABLE accounts and special needs trusts — how they work, eligibility, and how to set them up." url="/funding/able-trusts" 
         breadcrumbs={[
-          { name: "Funding & Grants Hub", url: "https://abilityvillage.com/funding" },
+          { name: "Funding & Grants Resource Hub", url: "https://abilityvillage.com/funding" },
           { name: "ABLE Accounts & Special Needs Trusts", url: "https://abilityvillage.com/funding/able-trusts" },
         ]}
       />
@@ -118,7 +118,7 @@ export default function FundingAbleTrusts() {
         </div>
       </section>
 
-      <GuideActions guideId="funding-able-trusts" guideTitle="ABLE Accounts & Special Needs Trusts" guideHref="/funding/able-trusts" hubName="Funding & Grants Hub" accentColor={HUB_COLOR} relatedProfessionals={[{ label: "Special Needs Financial Planner", searchQuery: "special needs financial planner", description: "Financial planners specializing in disability planning" }, { label: "Special Needs Attorney", searchQuery: "special needs trust attorney", description: "Attorneys who draft special needs trusts" }]} />
+      <GuideActions guideId="funding-able-trusts" guideTitle="ABLE Accounts & Special Needs Trusts" guideHref="/funding/able-trusts" hubName="Funding & Grants Resource Hub" accentColor={HUB_COLOR} relatedProfessionals={[{ label: "Special Needs Financial Planner", searchQuery: "special needs financial planner", description: "Financial planners specializing in disability planning" }, { label: "Special Needs Attorney", searchQuery: "special needs trust attorney", description: "Attorneys who draft special needs trusts" }]} />
       <RelatedGuides accentColor={HUB_COLOR} guides={[{ title: "Federal Benefits (SSI/SSDI)", description: "Understanding SSI resource limits and how ABLE accounts help.", href: "/funding/federal" }, { title: "Future Care Planning", description: "Comprehensive guide to planning for your child's future.", href: "/future-care-plan" }, { title: "Letter of Intent", description: "Document your wishes for your child's future care.", href: "/letter-of-intent" }, { title: "Planning Ahead", description: "Financial and legal planning for when you are no longer able to care for your loved one.", href: "/planning-ahead" }]} />
     </HubLayout>
     </>

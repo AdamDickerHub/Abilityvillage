@@ -99,7 +99,7 @@ export default function FundingHub() {
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 145)" }}>
       <SEO
-        title="Disability Funding & Grants Hub"
+        title="Funding & Grants Resource Hub — Ability Village"
         description="Find financial assistance for disabilities — SSI, SSDI, Medicaid waivers, ABLE accounts, special needs trusts, grants, and state-by-state funding guides."
         url="/funding"
         keywords="disability funding, SSI disability, Medicaid waiver, ABLE account, special needs grants"
@@ -125,7 +125,7 @@ export default function FundingHub() {
                 <div className="flex h-11 w-11 items-center justify-center rounded-md" style={{ backgroundColor: HUB_COLOR }}>
                   <DollarSign className="h-6 w-6 text-white" />
                 </div>
-                <span className="text-sm font-bold uppercase tracking-widest text-teal-800">Funding & Grants Hub</span>
+                <span className="text-sm font-bold uppercase tracking-widest text-teal-800">Funding & Grants Resource Hub</span>
               </div>
               <h1 className="mb-4 max-w-3xl text-4xl font-bold leading-tight text-slate-950 md:text-5xl" style={{ fontFamily: "'Playfair Display', serif" }}>
                 Explore Funding and Benefits Pathways

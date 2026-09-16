@@ -3,7 +3,7 @@ import { Home, Heart, DollarSign, Scale, Users, Globe, BookOpen, Baby, Building2
 import SEO from "@/components/SEO";
 
 const FOSTER_NAV: HubNavItem[] = [
-  { label: "Foster Care Hub", href: "/foster-care", icon: Home },
+  { label: "Foster Care Resource Hub", href: "/foster-care", icon: Home },
   { label: "Becoming a Foster Parent", href: "/foster-care/parents", icon: Heart },
   { label: "Children with Disabilities", href: "/foster-care/children-disabilities", icon: Baby },
   { label: "Financial Support", href: "/foster-care/financial", icon: DollarSign },
@@ -24,11 +24,11 @@ export default function FosterCareSupport() {
     <>
     <SEO title="Foster Care Support & Respite Care" description="Support groups, respite care, and community resources for foster families." url="/foster-care/support" 
         breadcrumbs={[
-          { name: "Foster Care Hub", url: "https://abilityvillage.com/foster-care" },
+          { name: "Foster Care Resource Hub", url: "https://abilityvillage.com/foster-care" },
           { name: "Foster Care Support & Respite Care", url: "https://abilityvillage.com/foster-care/support" },
         ]}
       />
-<HubLayout hubTitle="Foster Parent Support & Respite Care" hubTagline="Support groups, respite care, crisis support, peer networks, and self-care resources for foster families" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={HandHeart} navItems={FOSTER_NAV} rootLabel="Foster Care Hub" rootHref="/foster-care">
+<HubLayout hubTitle="Foster Parent Support & Respite Care" hubTagline="Support groups, respite care, crisis support, peer networks, and self-care resources for foster families" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={HandHeart} navItems={FOSTER_NAV} rootLabel="Foster Care Resource Hub" rootHref="/foster-care">
 
       <div className="prose prose-gray max-w-none mb-10">
         <p className="text-gray-700 text-lg leading-relaxed">Fostering is one of the most rewarding — and most demanding — things a person can do. <strong>You cannot pour from an empty cup.</strong> Foster parents who take care of themselves, build support networks, and use respite care are more effective caregivers and less likely to experience burnout or placement disruption. This guide covers every support resource available to you.</p>

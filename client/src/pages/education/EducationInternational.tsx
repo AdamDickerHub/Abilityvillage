@@ -3,7 +3,7 @@ import { GraduationCap, Baby, ClipboardList, School, Cpu, Home, Globe, CheckCirc
 import SEO from "@/components/SEO";
 
 const EDUCATION_NAV: HubNavItem[] = [
-  { label: "Education Hub", href: "/education", icon: GraduationCap },
+  { label: "Education Resource Hub", href: "/education", icon: GraduationCap },
   { label: "Early Intervention (0–3)", href: "/education/early-intervention", icon: Baby },
   { label: "IEP Guide", href: "/education/iep", icon: ClipboardList },
   { label: "504 Plans", href: "/education/504", icon: School },
@@ -20,11 +20,11 @@ export default function EducationInternational() {
     <>
     <SEO title="International Special Education Rights" description="Special education rights and resources in Canada, UK, Australia, and globally." url="/education/international" 
         breadcrumbs={[
-          { name: "Education Hub", url: "https://abilityvillage.com/education" },
+          { name: "Education Resource Hub", url: "https://abilityvillage.com/education" },
           { name: "International Special Education Rights", url: "https://abilityvillage.com/education/international" },
         ]}
       />
-<HubLayout hubTitle="International Special Education" hubTagline="Special education rights and systems in Canada, UK, Australia, and globally" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Globe} navItems={EDUCATION_NAV} rootLabel="Education Hub" rootHref="/education">
+<HubLayout hubTitle="International Special Education" hubTagline="Special education rights and systems in Canada, UK, Australia, and globally" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Globe} navItems={EDUCATION_NAV} rootLabel="Education Resource Hub" rootHref="/education">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>🇨🇦 Canada</h2>

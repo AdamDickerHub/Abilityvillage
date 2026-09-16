@@ -4,7 +4,7 @@ import SEO from "@/components/SEO";
 import { Link } from "wouter";
 
 const TECH_NAV: HubNavItem[] = [
-  { label: "Assistive Technology Hub", href: "/technology" },
+  { label: "Assistive Technology Resource Hub", href: "/technology" },
   { label: "AAC Devices", href: "/technology/aac" },
   { label: "Hearing Technology", href: "/technology/hearing" },
   { label: "Vision Technology", href: "/technology/vision" },
@@ -58,7 +58,7 @@ export default function TechHearing() {
           { name: "Hearing Technology", url: "/technology/hearing" },
         ]}
       />
-      <HubLayout hubTitle="Hearing Technology" hubTagline="Hearing aids, cochlear implants, captioning tools, alerting systems, and resources for the Deaf and hard of hearing community" hubColor="oklch(0.55 0.15 200)" hubBg="oklch(0.97 0.02 200)" hubIcon={Ear} navItems={TECH_NAV} rootLabel="Assistive Technology Hub" rootHref="/technology">
+      <HubLayout hubTitle="Hearing Technology" hubTagline="Hearing aids, cochlear implants, captioning tools, alerting systems, and resources for the Deaf and hard of hearing community" hubColor="oklch(0.55 0.15 200)" hubBg="oklch(0.97 0.02 200)" hubIcon={Ear} navItems={TECH_NAV} rootLabel="Assistive Technology Resource Hub" rootHref="/technology">
 
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-3" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>Hearing Aids</h2>

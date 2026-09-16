@@ -46,9 +46,9 @@ const GUIDES = [
   { title: "Readiness for Work, Career & Military Life", href: "/employment/readiness", icon: UserCheck, color: "oklch(0.55 0.15 140)", desc: "Connect transition, vocational, employment, self-advocacy, and Veteran readiness pathways.", badge: "New" },
   { title: "Canada & UK Rights and Benefits", href: "/guides/international-rights", icon: Globe, color: "oklch(0.48 0.12 192)", desc: "Official starting points for disability rights, benefits, tax, and support pathways in Canada and the United Kingdom.", badge: "New" },
   { title: "Canada Benefits by Province", href: "/guides/canada-benefits", icon: Globe, color: "oklch(0.48 0.12 192)", desc: "Official benefit and disability-service navigation links for every Canadian province and territory.", badge: "Canada" },
-  { title: "Men’s Health & Disability Support", href: "/mens-health", icon: Heart, color: "oklch(0.46 0.13 235)", desc: "Accessible care, wellbeing, life transitions, and detailed health crisis-support planning.", badge: "New" },
-  { title: "Women’s Health & Disability Support", href: "/womens-health", icon: Heart, color: "oklch(0.58 0.15 345)", desc: "Accessible care, preventive health conversations, autonomy, safety planning, and crisis support.", badge: "New" },
-  { title: "History Hub", href: "/history", icon: Landmark, color: "oklch(0.28 0.08 250)", desc: "Clear, caring history lessons for children, families, and classrooms. Begin with a gentle guide to understanding 9/11.", badge: "New" },
+  { title: "Men’s Health Resource Hub", href: "/mens-health", icon: Heart, color: "oklch(0.46 0.13 235)", desc: "Accessible care, wellbeing, life transitions, and detailed health crisis-support planning.", badge: "New" },
+  { title: "Women’s Health Resource Hub", href: "/womens-health", icon: Heart, color: "oklch(0.58 0.15 345)", desc: "Accessible care, preventive health conversations, autonomy, safety planning, and crisis support.", badge: "New" },
+  { title: "History Resource Hub", href: "/history", icon: Landmark, color: "oklch(0.28 0.08 250)", desc: "Clear, caring history lessons for children, families, and classrooms. Begin with a gentle guide to understanding 9/11.", badge: "New" },
 ];
 
 const CHECKLISTS = [

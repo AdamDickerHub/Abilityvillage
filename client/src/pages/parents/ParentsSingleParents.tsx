@@ -4,7 +4,7 @@ import SEO from "@/components/SEO";
 import { Link } from "wouter";
 
 const PARENTS_NAV: HubNavItem[] = [
-  { label: "Parents Hub", href: "/parents", icon: Home },
+  { label: "Parents Resource Hub", href: "/parents", icon: Home },
   { label: "Newly Diagnosed", href: "/parents/newly-diagnosed", icon: Baby },
   { label: "School & IEP Rights", href: "/parents/school-rights", icon: BookOpen },
   { label: "Therapy Guide", href: "/parents/therapy", icon: Brain },
@@ -132,7 +132,7 @@ export default function ParentsSingleParents() {
         description="Comprehensive guide for single parents raising children with disabilities — financial benefits, respite care, legal rights, future planning, and emotional support."
         url="/parents/single-parents"
         breadcrumbs={[
-          { name: "Parents Hub", url: "https://abilityvillage.com/parents" },
+          { name: "Parents Resource Hub", url: "https://abilityvillage.com/parents" },
           { name: "Single Parent Resources", url: "https://abilityvillage.com/parents/single-parents" },
         ]}
       />
@@ -143,7 +143,7 @@ export default function ParentsSingleParents() {
         hubBg={HUB_BG}
         hubIcon={Heart}
         navItems={PARENTS_NAV}
-        rootLabel="Parents Hub"
+        rootLabel="Parents Resource Hub"
         rootHref="/parents"
       >
         {/* URGENT CALLOUT */}

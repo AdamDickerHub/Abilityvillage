@@ -3,7 +3,7 @@ import { Home, Heart, Briefcase, Brain, Scale, DollarSign, BookOpen, Globe, Coff
 import SEO from "@/components/SEO";
 
 const CAREGIVERS_NAV: HubNavItem[] = [
-  { label: "Caregivers Hub", href: "/caregivers", icon: Home },
+  { label: "Caregivers Resource Hub", href: "/caregivers", icon: Home },
   { label: "Family Caregiver Guide", href: "/caregivers/family", icon: Heart },
   { label: "Professional Caregivers", href: "/caregivers/professional", icon: Briefcase },
   { label: "Burnout & Self-Care", href: "/caregivers/burnout", icon: Brain },
@@ -21,11 +21,11 @@ export default function CaregiversBurnout() {
     <>
     <SEO title="Caregiver Burnout & Self-Care" description="Recognize and prevent caregiver burnout — self-care strategies, mental health resources, and support for family caregivers." url="/caregivers/burnout" 
         breadcrumbs={[
-          { name: "Caregivers Hub", url: "https://abilityvillage.com/caregivers" },
+          { name: "Caregivers Resource Hub", url: "https://abilityvillage.com/caregivers" },
           { name: "Caregiver Burnout & Self-Care", url: "https://abilityvillage.com/caregivers/burnout" },
         ]}
       />
-<HubLayout hubTitle="Caregiver Burnout & Self-Care" hubTagline="Recognizing burnout, preventing it, and rebuilding your wellbeing as a caregiver" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Brain} navItems={CAREGIVERS_NAV} rootLabel="Caregivers Hub" rootHref="/caregivers">
+<HubLayout hubTitle="Caregiver Burnout & Self-Care" hubTagline="Recognizing burnout, preventing it, and rebuilding your wellbeing as a caregiver" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Brain} navItems={CAREGIVERS_NAV} rootLabel="Caregivers Resource Hub" rootHref="/caregivers">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Understanding Caregiver Burnout</h2>

@@ -3,7 +3,7 @@ import { Home, Building2, Users, Heart, Medal, Wrench, Globe, CheckCircle, Exter
 import SEO from "@/components/SEO";
 
 const HOUSING_NAV: HubNavItem[] = [
-  { label: "Housing Hub", href: "/housing", icon: Home },
+  { label: "Housing Resource Hub", href: "/housing", icon: Home },
   { label: "Section 8 & HUD", href: "/housing/section-8", icon: Building2 },
   { label: "Supported Living", href: "/housing/supported-living", icon: Home },
   { label: "Group Homes", href: "/housing/group-homes", icon: Users },
@@ -19,13 +19,13 @@ const HUB_BG = "oklch(0.97 0.02 145)";
 export default function HousingSupportedLiving() {
   return (
     <>
-    <SEO title="Supported Living — Housing Hub" description="Supported living arrangements for people with disabilities — independent living with support services." url="/housing/supported-living" 
+    <SEO title="Supported Living — Housing Resource Hub" description="Supported living arrangements for people with disabilities — independent living with support services." url="/housing/supported-living" 
         breadcrumbs={[
-          { name: "Housing Hub", url: "https://abilityvillage.com/housing" },
+          { name: "Housing Resource Hub", url: "https://abilityvillage.com/housing" },
           { name: "Supported Living", url: "https://abilityvillage.com/housing/supported-living" },
         ]}
       />
-<HubLayout hubTitle="Supported Living for People with Disabilities" hubTagline="Living in your own home with individualized support — what it is, how to access it, and how it differs from group homes" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Home} navItems={HOUSING_NAV} rootLabel="Housing Hub" rootHref="/housing">
+<HubLayout hubTitle="Supported Living for People with Disabilities" hubTagline="Living in your own home with individualized support — what it is, how to access it, and how it differs from group homes" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Home} navItems={HOUSING_NAV} rootLabel="Housing Resource Hub" rootHref="/housing">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>What is Supported Living?</h2>

@@ -3,7 +3,7 @@ import { Smile, Search, Heart, BookOpen, DollarSign, Globe, CheckCircle, Externa
 import SEO from "@/components/SEO";
 
 const DENTISTRY_NAV: HubNavItem[] = [
-  { label: "Dentistry Hub", href: "/dentistry", icon: Smile },
+  { label: "Dentistry Resource Hub", href: "/dentistry", icon: Smile },
   { label: "Find a Sensory-Friendly Dentist", href: "/dentistry/sensory-friendly", icon: Search },
   { label: "Sedation Dentistry", href: "/dentistry/sedation", icon: Heart },
   { label: "Oral Health by Condition", href: "/dentistry/oral-health", icon: BookOpen },
@@ -16,13 +16,13 @@ const HUB_BG = "oklch(0.97 0.02 200)";
 export default function DentryInternational() {
   return (
     <>
-    <SEO title="International Dental Care — Dentistry Hub" description="Dental care rights and resources for people with disabilities in Canada, UK, Australia, and globally." url="/dentistry/international" 
+    <SEO title="International Dental Care — Dentistry Resource Hub" description="Dental care rights and resources for people with disabilities in Canada, UK, Australia, and globally." url="/dentistry/international" 
         breadcrumbs={[
-          { name: "Dentistry Hub", url: "https://abilityvillage.com/dentistry" },
+          { name: "Dentistry Resource Hub", url: "https://abilityvillage.com/dentistry" },
           { name: "International Dental Care", url: "https://abilityvillage.com/dentistry/international" },
         ]}
       />
-<HubLayout hubTitle="International Dental Care for People with Disabilities" hubTagline="Dental care rights and resources for people with disabilities in Canada, UK, Australia, and globally" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Globe} navItems={DENTISTRY_NAV} rootLabel="Dentistry Hub" rootHref="/dentistry">
+<HubLayout hubTitle="International Dental Care for People with Disabilities" hubTagline="Dental care rights and resources for people with disabilities in Canada, UK, Australia, and globally" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Globe} navItems={DENTISTRY_NAV} rootLabel="Dentistry Resource Hub" rootHref="/dentistry">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>🇨🇦 Canada</h2>

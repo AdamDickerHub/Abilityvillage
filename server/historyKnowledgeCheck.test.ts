@@ -5,7 +5,7 @@ import path from "node:path";
 const readProjectFile = (relativePath: string) =>
   fs.readFileSync(path.resolve(process.cwd(), relativePath), "utf8");
 
-describe("History Hub knowledge check", () => {
+describe("History Resource Hub knowledge check", () => {
   it("uses a browser-local, no-score learning interaction with explanatory feedback", () => {
     const component = readProjectFile("client/src/components/HistoryKnowledgeCheck.tsx");
     expect(component).toContain("There is no score.");

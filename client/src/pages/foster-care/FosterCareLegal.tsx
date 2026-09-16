@@ -3,7 +3,7 @@ import { Home, Heart, DollarSign, Scale, Users, Globe, BookOpen, Baby, Building2
 import SEO from "@/components/SEO";
 
 const FOSTER_NAV: HubNavItem[] = [
-  { label: "Foster Care Hub", href: "/foster-care", icon: Home },
+  { label: "Foster Care Resource Hub", href: "/foster-care", icon: Home },
   { label: "Becoming a Foster Parent", href: "/foster-care/parents", icon: Heart },
   { label: "Children with Disabilities", href: "/foster-care/children-disabilities", icon: Baby },
   { label: "Financial Support", href: "/foster-care/financial", icon: DollarSign },
@@ -22,13 +22,13 @@ const HUB_BG = "oklch(0.98 0.02 30)";
 export default function FosterCareLegal() {
   return (
     <>
-    <SEO title="Foster Care Legal Rights — Foster Care Hub" description="Legal rights of foster parents and foster children — ICPC, ASFA, and navigating the child welfare system." url="/foster-care/legal" 
+    <SEO title="Foster Care Legal Rights — Foster Care Resource Hub" description="Legal rights of foster parents and foster children — ICPC, ASFA, and navigating the child welfare system." url="/foster-care/legal" 
         breadcrumbs={[
-          { name: "Foster Care Hub", url: "https://abilityvillage.com/foster-care" },
+          { name: "Foster Care Resource Hub", url: "https://abilityvillage.com/foster-care" },
           { name: "Foster Care Legal Rights", url: "https://abilityvillage.com/foster-care/legal" },
         ]}
       />
-<HubLayout hubTitle="Legal Rights in Foster Care" hubTagline="Rights of foster parents, foster children, birth families, and how the court process works" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Scale} navItems={FOSTER_NAV} rootLabel="Foster Care Hub" rootHref="/foster-care">
+<HubLayout hubTitle="Legal Rights in Foster Care" hubTagline="Rights of foster parents, foster children, birth families, and how the court process works" hubColor={HUB_COLOR} hubBg={HUB_BG} hubIcon={Scale} navItems={FOSTER_NAV} rootLabel="Foster Care Resource Hub" rootHref="/foster-care">
 
       <div className="prose prose-gray max-w-none mb-10">
         <p className="text-gray-700 text-lg leading-relaxed">The foster care system is governed by a complex web of federal and state laws. Understanding your legal rights — and the rights of the children in your care — is essential for effective advocacy. This guide covers the key laws, the court process, and what you can do when things go wrong.</p>

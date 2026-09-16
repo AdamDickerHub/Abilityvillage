@@ -106,7 +106,7 @@ describe("Veterans transition and state benefits navigator", () => {
       const guideFinder = page.locator('[data-testid="veterans-hub-guide-finder"]');
       await guideFinder.waitFor();
       expect(await guideFinder.getByRole("heading", { name: "Start with your question, not a long list" }).count()).toBe(1);
-      expect(await guideFinder.locator('[data-testid="veterans-hub-guide-finder-total"]').innerText()).toContain("There are 94 guides across the Veterans Hub.");
+      expect(await guideFinder.locator('[data-testid="veterans-hub-guide-finder-total"]').innerText()).toContain("There are 94 guides across the Veterans Resource Hub.");
       await guideFinder.getByLabel("Search all Veterans guides").fill("housing stability");
       expect(await guideFinder.getByText("1 matching guide", { exact: true }).count()).toBe(1);
       expect(await guideFinder.locator('a[href="/veterans/everyday-support/housing-stability"]').count()).toBe(1);

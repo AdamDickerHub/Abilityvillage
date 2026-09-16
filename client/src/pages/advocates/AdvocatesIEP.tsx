@@ -3,7 +3,7 @@ import { Home, Scale, GraduationCap, Briefcase, Building, Globe, FileText, Check
 import SEO from "@/components/SEO";
 
 const ADV_NAV: HubNavItem[] = [
-  { label: "Advocates & Legal Hub", href: "/advocates", icon: Home },
+  { label: "Advocates & Legal Resource Hub", href: "/advocates", icon: Home },
   { label: "IEP Advocacy", href: "/advocates/iep", icon: GraduationCap },
   { label: "ADA / 504 / IDEA", href: "/advocates/ada", icon: Scale },
   { label: "Employment Rights", href: "/advocates/employment", icon: Briefcase },
@@ -19,11 +19,11 @@ export default function AdvocatesIEP() {
     <>
     <SEO title="IEP Advocacy — Advocates Hub" description="How to advocate for your child's IEP — IDEA rights, dispute resolution, and getting the services your child needs." url="/advocates/iep" 
         breadcrumbs={[
-          { name: "Advocates & Legal Hub", url: "https://abilityvillage.com/advocates" },
+          { name: "Advocates & Legal Resource Hub", url: "https://abilityvillage.com/advocates" },
           { name: "IEP Advocacy", url: "https://abilityvillage.com/advocates/iep" },
         ]}
       />
-<HubLayout hubTitle="IEP Advocacy Guide" hubTagline="How to advocate effectively at IEP meetings, what to look for in an IEP, and when to escalate" hubColor={COLOR} hubBg={BG} hubIcon={GraduationCap} navItems={ADV_NAV} rootLabel="Advocates & Legal Hub" rootHref="/advocates">
+<HubLayout hubTitle="IEP Advocacy Guide" hubTagline="How to advocate effectively at IEP meetings, what to look for in an IEP, and when to escalate" hubColor={COLOR} hubBg={BG} hubIcon={GraduationCap} navItems={ADV_NAV} rootLabel="Advocates & Legal Resource Hub" rootHref="/advocates">
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Understanding the IEP</h2>
