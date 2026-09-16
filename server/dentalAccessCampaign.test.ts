@@ -49,7 +49,7 @@ describe("Dental Access for Every Ability campaign", () => {
   it("provides campaign sharing actions and a special-needs dentistry petition card", () => {
     expect(page).toContain("Dental Access for Every Ability Petition — Special-Needs Dental Care");
     expect(page).toContain("special needs dentistry petition, inclusive dental care");
-    expect(page).toContain('image="/manus-storage/dental-access-petition-special-needs_f8f8c8fb.jpg"');
+    expect(page).toContain('image="/manus-storage/dental-access-petition-share-graphic_00303700.png"');
     expect(page).toContain("Share the petition for special-needs dental care");
     expect(page).toContain("facebook.com/sharer/sharer.php");
     expect(page).toContain("x.com/intent/post");
