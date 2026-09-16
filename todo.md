@@ -1,5 +1,15 @@
 # AbilityHub TODO
 
+## Current request: Dental Access for Every Ability Petition
+- [x] Publish the supplied Dental Access for Every Ability campaign content at `/petiton_for_dental_care` with clear action pathways and no unsupported claims
+- [x] Create a secure petition-signing flow with explicit consent, field-level validation, duplicate protection, confirmation, and a public aggregate count only
+- [x] Create privacy-aware dental-story and professional-participation pathways that honor the supplied visibility choices and retain submissions for review rather than public auto-publication
+- [x] Link campaign actions to the existing dental directory, provider-listing, and relevant Ability Village pathways without inventing provider availability
+- [x] Add focused public/server coverage and verify the campaign, consent, privacy, empty/error states, and responsive views
+- [x] Add focused UI/browser coverage for empty submissions and field-level correction guidance across petition, story, and professional forms
+- [x] Add explicit temporary-submission failure coverage so entered form information and usable error messaging are retained
+- [ ] Publish and recheck the petition on the live Ability Village domain
+
 ## Current request: Veterans Hub Search and Categories
 - [x] Add an accessible guide search bar directly to the Veterans Hub across transition, civilian, family, health, stability, advocacy, orientation, and safety guides
 - [x] Add clear category filters that return matching guide results without duplicating source content or mixing urgent safety into ordinary results

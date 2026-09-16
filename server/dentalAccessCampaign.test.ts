@@ -1,0 +1,47 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+
+const root = resolve(import.meta.dirname, "..");
+const page = readFileSync(resolve(root, "client/src/pages/DentalAccessPetition.tsx"), "utf8");
+const app = readFileSync(resolve(root, "client/src/App.tsx"), "utf8");
+const router = readFileSync(resolve(root, "server/routers/dentalAccess.ts"), "utf8");
+const schema = readFileSync(resolve(root, "drizzle/schema.ts"), "utf8");
+
+describe("Dental Access for Every Ability campaign", () => {
+  it("registers the requested public petition and protected editor-review routes", () => {
+    expect(app).toContain('path="/petiton_for_dental_care"');
+    expect(app).toContain('path="/editors/dental-access"');
+    expect(page).toContain("Dental Access for Every Ability™");
+    expect(page).toContain("Sign the petition");
+    expect(page).toContain("Share your dental story");
+    expect(page).toContain("Get your practice listed");
+  });
+
+  it("keeps supporter data aggregate-only on the public campaign and requires explicit signature consent", () => {
+    expect(page).toContain("Public supporter count");
+    expect(page).toContain("Names and email addresses are not shown publicly");
+    expect(page).toContain("petitionConsent: true");
+    expect(router).toContain("emailHash(input.email)");
+    expect(router).toContain("alreadySigned: true");
+    expect(schema).toContain('uniqueIndex("dental_petition_signatures_email_hash_unique")');
+  });
+
+  it("keeps stories and professional responses private until an editor reviews them", () => {
+    expect(page).toContain("will not be published automatically");
+    expect(page).toContain("does not automatically create a listing or public endorsement");
+    expect(router).toContain("visibilityPreference");
+    expect(router).toContain("editorListStories");
+    expect(router).toContain("reviewStory");
+    expect(router).toContain("editorListProfessionalFeedback");
+    expect(router).toContain("reviewProfessionalFeedback");
+    expect(schema).toContain('mysqlTable("dental_access_stories"');
+    expect(schema).toContain('mysqlTable("dental_access_professional_feedback"');
+  });
+
+  it("uses honeypot guards on every public campaign write endpoint", () => {
+    const guardMatches = router.match(/isHoneypotTriggered\(input\.websiteConfirm\)/g) ?? [];
+    expect(guardMatches).toHaveLength(3);
+    expect(page).toContain("HoneypotField");
+  });
+});

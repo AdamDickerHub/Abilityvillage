@@ -478,6 +478,84 @@ export type PracticeSubmission = typeof practiceSubmissions.$inferSelect;
 export type InsertPracticeSubmission = typeof practiceSubmissions.$inferInsert;
 
 /**
+ * Private petition records for the Dental Access for Every Ability campaign.
+ * Only an aggregate total is public; names, email addresses, and locations are
+ * never rendered on the campaign page.
+ */
+export const dentalPetitionSignatures = mysqlTable("dental_petition_signatures", {
+  id: int("id").autoincrement().primaryKey(),
+  fullName: varchar("full_name", { length: 256 }).notNull(),
+  email: varchar("email", { length: 320 }).notNull(),
+  emailHash: varchar("email_hash", { length: 64 }).notNull(),
+  supporterType: mysqlEnum("supporter_type", [
+    "individual", "family_or_caregiver", "dental_professional", "educator", "healthcare_professional", "advocate", "community_member", "other",
+  ]).notNull(),
+  country: varchar("country", { length: 128 }),
+  stateProvince: varchar("state_province", { length: 128 }),
+  consentedAt: timestamp("consented_at").defaultNow().notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+}, table => ({
+  emailHashUnique: uniqueIndex("dental_petition_signatures_email_hash_unique").on(table.emailHash),
+  createdIdx: index("dental_petition_signatures_created_idx").on(table.createdAt),
+}));
+
+/**
+ * Stories are private submissions. A visibility preference expresses the
+ * submitter's permission, but no story is publicly displayed without a
+ * separate editor decision.
+ */
+export const dentalAccessStories = mysqlTable("dental_access_stories", {
+  id: int("id").autoincrement().primaryKey(),
+  firstName: varchar("first_name", { length: 128 }),
+  email: varchar("email", { length: 320 }).notNull(),
+  supporterType: mysqlEnum("supporter_type", [
+    "individual", "parent_or_caregiver", "guardian", "foster_family", "dental_professional", "dental_hygienist", "healthcare_worker", "advocate", "other",
+  ]).notNull(),
+  country: varchar("country", { length: 128 }),
+  stateProvince: varchar("state_province", { length: 128 }),
+  story: text("story").notNull(),
+  visibilityPreference: mysqlEnum("visibility_preference", ["private", "anonymous", "first_name_only", "public"]).notNull(),
+  contactPermission: boolean("contact_permission").default(false).notNull(),
+  status: mysqlEnum("status", ["pending_review", "reviewing", "approved", "not_approved"]).default("pending_review").notNull(),
+  editorNotes: text("editor_notes"),
+  reviewedByUserId: int("reviewed_by_user_id"),
+  reviewedAt: timestamp("reviewed_at"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+}, table => ({
+  statusCreatedIdx: index("dental_access_stories_status_created_idx").on(table.status, table.createdAt),
+}));
+
+/**
+ * Private feedback from dental professionals about the conditions that help or
+ * limit inclusive care. It is a survey response, not a public provider listing.
+ */
+export const dentalAccessProfessionalFeedback = mysqlTable("dental_access_professional_feedback", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 256 }).notNull(),
+  email: varchar("email", { length: 320 }).notNull(),
+  organization: varchar("organization", { length: 256 }),
+  professionalRole: mysqlEnum("professional_role", ["dentist", "dental_hygienist", "clinic", "hospital_program", "university_clinic", "community_health_center", "other"]).notNull(),
+  country: varchar("country", { length: 128 }),
+  stateProvince: varchar("state_province", { length: 128 }),
+  barriers: text("barriers").notNull(),
+  supportNeeded: text("support_needed"),
+  listingInterest: boolean("listing_interest").default(false).notNull(),
+  status: mysqlEnum("status", ["pending_review", "reviewing", "reviewed"]).default("pending_review").notNull(),
+  editorNotes: text("editor_notes"),
+  reviewedByUserId: int("reviewed_by_user_id"),
+  reviewedAt: timestamp("reviewed_at"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+}, table => ({
+  statusCreatedIdx: index("dental_access_professional_feedback_status_created_idx").on(table.status, table.createdAt),
+}));
+
+export type DentalPetitionSignature = typeof dentalPetitionSignatures.$inferSelect;
+export type DentalAccessStory = typeof dentalAccessStories.$inferSelect;
+export type DentalAccessProfessionalFeedback = typeof dentalAccessProfessionalFeedback.$inferSelect;
+
+/**
  * Blog posts for the Disability News & Resources section.
  */
 export const blogPosts = mysqlTable("blog_posts", {

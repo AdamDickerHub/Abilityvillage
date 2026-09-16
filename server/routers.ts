@@ -67,6 +67,7 @@ import { resourceConcernsRouter } from "./routers/resourceConcerns";
 import { podcastsRouter } from "./routers/podcasts";
 import { podcastEpisodesRouter } from "./routers/podcastEpisodes";
 import { caregiverToolkitRouter } from "./routers/caregiverToolkit";
+import { dentalAccessRouter } from "./routers/dentalAccess";
 import { storagePut } from "./storage";
 import { invokeLLM } from "./_core/llm";
 import { isHoneypotTriggered } from "./_core/antiSpam";
@@ -123,6 +124,7 @@ export const appRouter = router({
   podcasts: podcastsRouter,
   podcastEpisodes: podcastEpisodesRouter,
   caregiverToolkit: caregiverToolkitRouter,
+  dentalAccess: dentalAccessRouter,
 
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),

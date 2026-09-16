@@ -12,6 +12,7 @@ import Home from "./pages/Home";
 import DirectoryPage from "./pages/Directory";
 import ContinentDirectory from "./pages/ContinentDirectory";
 import DentistryPage from "./pages/Dentistry";
+import DentalAccessPetition from "./pages/DentalAccessPetition";
 import FosterCarePage from "./pages/FosterCare";
 import AdvocatesPage from "./pages/Advocates";
 import CaregiversPage from "./pages/Caregivers";
@@ -41,6 +42,7 @@ import AdminDashboardPage from "./pages/AdminDashboard";
 import AdminBlogPage from "./pages/AdminBlog";
 import EditorWorkspacePage from "./pages/EditorWorkspace";
 import EditorResourceConcerns from "./pages/EditorResourceConcerns";
+import EditorDentalAccessCampaign from "./pages/EditorDentalAccessCampaign";
 import EditorHubPathways from "./pages/EditorHubPathways";
 import CMSWorkspacePage from "./pages/CMSWorkspace";
 import CMSPublicPage, { CMSPreviewPage } from "./pages/CMSPublicPage";
@@ -322,6 +324,7 @@ function Router() {
       <Route path="/directory" component={DirectoryPage} />
       <Route path="/conditions" component={ConditionsPage} />
       <Route path="/dentistry" component={DentistryPage} />
+      <Route path="/petiton_for_dental_care" component={DentalAccessPetition} />
       <Route path="/foster-care" component={FosterCarePage} />
       <Route path="/advocates" component={AdvocatesPage} />
       <Route path="/caregivers" component={CaregiversPage} />
@@ -379,6 +382,7 @@ function Router() {
       <Route path="/editors/articles" component={AdminBlogPage} />
       <Route path="/editors/hub-pathways" component={EditorHubPathways} />
       <Route path="/editors/resource-concerns" component={EditorResourceConcerns} />
+      <Route path="/editors/dental-access" component={EditorDentalAccessCampaign} />
       <Route path="/cms-preview/:id" component={CMSPreviewPage} />
       <Route path="/claim-listing" component={ClaimListingPage} />
       <Route path="/claim-listing/:id" component={ClaimListingPage} />

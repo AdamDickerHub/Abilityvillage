@@ -243,10 +243,11 @@ export default function DentistryPage() {
 	                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-800">Start here for a calmer visit</p>
 	                  <h2 id="sensory-dentist-start-heading" className="mt-2 text-3xl font-bold leading-tight text-slate-950 sm:text-4xl" style={{ fontFamily: "'Playfair Display', serif" }}>Finding a sensory-friendly dentist</h2>
 	                  <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-700">A good first conversation can help an office prepare for sensory, communication, mobility, behavioral, and medical needs. Use the guide to plan questions, request a low-pressure introduction, and identify practical accommodations before booking.</p>
-	                  <div className="mt-6 flex flex-wrap gap-3">
-	                    <Link href="/dentistry/sensory-friendly" className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-teal-800"><Heart className="h-4 w-4" />Open sensory-friendly dentist guide <ArrowRight className="h-4 w-4" /></Link>
-	                    <Link href="/directory?type=Professional&category=Inclusive%20Dentistry" className="inline-flex items-center gap-2 rounded-xl border border-teal-300 bg-white px-5 py-3 text-sm font-bold text-teal-900 transition-colors hover:bg-teal-100"><MapPin className="h-4 w-4" />Search inclusive dentistry</Link>
-	                  </div>
+		                  <div className="mt-6 flex flex-wrap gap-3">
+		                    <Link href="/dentistry/sensory-friendly" className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-teal-800"><Heart className="h-4 w-4" />Open sensory-friendly dentist guide <ArrowRight className="h-4 w-4" /></Link>
+		                    <Link href="/directory?type=Professional&category=Inclusive%20Dentistry" className="inline-flex items-center gap-2 rounded-xl border border-teal-300 bg-white px-5 py-3 text-sm font-bold text-teal-900 transition-colors hover:bg-teal-100"><MapPin className="h-4 w-4" />Search inclusive dentistry</Link>
+		                    <Link href="/petiton_for_dental_care" className="inline-flex items-center gap-2 rounded-xl border border-teal-300 bg-white px-5 py-3 text-sm font-bold text-teal-900 transition-colors hover:bg-teal-100"><Users className="h-4 w-4" />Dental Access campaign</Link>
+		                  </div>
 	                </div>
 	                <aside className="bg-teal-800 p-7 text-white sm:p-9">
 	                  <h3 className="text-lg font-bold">Ask before you book</h3>
