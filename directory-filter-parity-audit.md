@@ -37,3 +37,15 @@ After that safeguard, the development availability URL correctly reports zero re
 Once settled, the direct Autism Spectrum Disorder filter returned 65 complete healthcare-professional matches. The resulting cards remained professional-only and included source-published autism-relevant specialty or description details. This verifies the expanded condition menu uses the existing canonical/synonym matching rather than a short hard-coded subset.
 
 Desktop and 390px phone visual reviews confirm that the healthcare directory retains its existing hierarchy, location selector, readable header, and responsive hero presentation. The dedicated browser regression additionally opens the full filter panel at each viewport, verifies the restored choices, confirms a selected professional filter becomes an active chip, and checks that the phone root does not overflow horizontally.
+
+## Production verification
+
+After checkpoint `a05a870b` propagated, the live Ability Village condition URL preserved its Autism Spectrum Disorder filter through the breadcrumb, page title, active chip, and healthcare-professional result section. The live query completed with 207 complete professional matches and rendered source-published autism-relevant provider cards, confirming production delivery of the updated directory query path.
+
+The first production panel check immediately after checkpoint publication still exposed the prior compact filter choices, even though the condition-query result had updated. The release therefore remains under propagation verification; the live filter-menu parity task will stay open until the expanded choice set is confirmed from the custom domain.
+
+A fresh cache-busting production request after the initial delay still returned the compact professional, condition, insurance, and ADA-only menu. This confirms the client-bundle propagation is lagging independently of the updated server query. No completion claim is being made until the live client bundle is confirmed to expose the expanded controls.
+
+After the extended propagation window, a newly opened cache-busting production route temporarily rendered as an unhydrated blank shell after initial HTML content. This is being treated as a transient deployment/client-bundle state; the filter release remains pending final live confirmation.
+
+The freshly hydrated production route now confirms the complete filter panel is live: 63 professional choices, 120 condition choices, 17 insurance choices, English language, four age groups, both visit types, both source-published availability choices, and ADA accessibility. The live panel is expanded and the full choice inventory matches the completed Ability Village implementation.
