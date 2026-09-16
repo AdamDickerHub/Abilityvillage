@@ -3,7 +3,8 @@
 ## Current request: Justin Gonyea Hero Image
 - [x] Shift Justin Gonyea’s live homepage hero focal point rightward so the headline does not cover him
 - [x] Verify the adjusted Justin hero crop and readable text separation at desktop and phone widths
-- [ ] Publish and recheck the right-shifted Justin hero on the live Ability Village domain
+- [x] Publish and recheck the right-shifted Justin hero on the live Ability Village domain
+- [x] Confirm the production hero image’s computed style includes the intended rightward transform, then record the live verification
 - [x] Upload the supplied Justin Gonyea image to managed storage and add it as a clearly labeled accessible hero-image choice
 - [x] Make the Justin Gonyea hero image live in the appropriate public hero selection with a responsive, respectful crop
 - [x] Add focused regression coverage and verify the live hero image at desktop and phone widths
