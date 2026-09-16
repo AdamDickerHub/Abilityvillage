@@ -4,7 +4,7 @@
 - [x] Upload the supplied Dental Access petition graphic to managed storage as the campaign’s social-sharing asset
 - [x] Replace the petition page Open Graph and social-preview image with the supplied campaign graphic while retaining accurate special-needs dental-care metadata
 - [x] Add focused metadata coverage and verify the petition page’s responsive layout remains unchanged
-- [ ] Publish and confirm the live petition route serves the supplied share graphic in social metadata
+- [x] Publish and confirm the live petition route serves the supplied share graphic in social metadata
 
 ## Current request: Dental Petition Promotion Card
 - [x] Make the Dentistry Hub campaign card explicitly identify the Dental Access petition
