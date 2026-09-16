@@ -6,7 +6,10 @@
 - [x] Add accessible email, Facebook, X, LinkedIn, and copy-link petition sharing actions with clear special-needs dental-care campaign language
 - [x] Update the petition page title, description, keywords, and sharing metadata to clearly identify the special-needs dental-care petition
 - [x] Add focused coverage and verify the revised petition card at desktop and phone widths
-- [ ] Publish and recheck the revised petition card on the live Ability Village domain
+- [x] Verify the live Dentistry Hub card shows the special-needs dentistry visual, explicit Dental Access petition label, and working petition link
+- [x] Record a direct production DOM check of the Dentistry Hub card’s special-needs dentistry image source and descriptive alternative text
+- [x] Confirm the live petition route serves the updated SEO title, description, keywords, and social-preview image metadata
+- [x] Publish and recheck the revised petition card on the live Ability Village domain
 
 ## Current request: Dental Access for Every Ability Petition
 - [x] Publish the supplied Dental Access for Every Ability campaign content at `/petiton_for_dental_care` with clear action pathways and no unsupported claims
