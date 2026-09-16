@@ -15,3 +15,7 @@ The Veterans Hub now includes one accessible guide finder before its existing st
 ## Automated validation
 
 `pnpm exec tsc --noEmit` completed successfully. `pnpm exec vitest run server/veteransTransitionNavigator.test.ts` completed successfully with five passing tests. The focused browser flow verifies the 94-guide total, housing search result, family and urgent category filters, separated urgent result area, no-result state, clear control, and all pre-existing Veterans Hub regression checks.
+
+## Production verification
+
+Published version `4a3a8fbf` was rechecked on `https://abilityvillage.com/veterans` after the deployment-complete notification. The live page now renders the **Search all Veterans guides** control, all six category choices, the `94 guides across the Veterans Hub` status, and the direct urgent-help message before ordinary hub pathways. The first two production checks reached the prior cached client bundle; the final cache-busting check returned the new guide-finder content from the live deployment.

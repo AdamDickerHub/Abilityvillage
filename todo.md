@@ -5,7 +5,7 @@
 - [x] Add clear category filters that return matching guide results without duplicating source content or mixing urgent safety into ordinary results
 - [x] Link matching results to their existing readable public guide pages with pathway and audience context
 - [x] Add focused regression coverage and verify search, filters, empty states, and safety treatment at desktop and phone widths
-- [ ] Publish and recheck the Veterans Hub search and category filters on the live Ability Village domain
+- [x] Publish and recheck the Veterans Hub search and category filters on the live Ability Village domain
 
 ## Current request: Veterans Hub Content Expansion and Flow
 - [x] Inventory, extract, deduplicate, and safety-classify the supplied Veterans DOCX and ZIP materials
