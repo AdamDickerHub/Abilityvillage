@@ -20,6 +20,7 @@ import { VETERANS_TOP_50, veteransIssueAnchor } from "@shared/veteransTop50";
 import { VETERANS_TRANSITION_GUIDES } from "@/pages/veterans/VeteransTransitionGuide";
 import { CIVILIAN_GUIDE_PATHWAYS, VETERANS_CIVILIAN_GUIDES } from "@/data/veteransCivilianGuides";
 import { FAMILY_REINTEGRATION_PATHWAYS, VETERANS_FAMILY_REINTEGRATION_GUIDES } from "@/data/veteransFamilyReintegrationGuides";
+import { VETERANS_EXTENDED_SUPPORT_GUIDES, VETERANS_EXTENDED_SUPPORT_PATHWAYS } from "@/data/veteransExtendedSupportGuides";
 
 
 const HUB_COLOR = "oklch(0.45 0.12 260)";
@@ -121,7 +122,30 @@ export default function VeteransPage() {
                   </div>
 	                </section>
 
-                <section data-testid="veterans-civilian-transition-pathway" className="border-y border-slate-200 py-10 md:py-12">
+	                <section data-testid="veterans-everyday-support-pathway" className="border-y border-slate-200 py-10 md:py-12">
+	                  <div className="max-w-3xl">
+	                    <p className="mb-2 text-sm font-semibold uppercase tracking-widest" style={{ color: HUB_COLOR }}>Health, household stability and getting unstuck</p>
+	                    <h2 className="text-3xl font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>When the next question is about everyday life, care, money, housing, or a system problem</h2>
+	                    <p className="mt-3 text-lg leading-relaxed text-slate-700">Use the situation that fits—health and care changes, money and housing pressure, a record or VA navigation problem, or urgent support. Health guides retain separate Veteran and family perspectives. These resources organize questions and official next doors; they do not diagnose, determine eligibility, or replace medical, legal, financial, benefits, or crisis professionals.</p>
+	                  </div>
+	                  <div className="mt-7 grid gap-x-8 border-t border-slate-200 md:grid-cols-2">
+	                    {VETERANS_EXTENDED_SUPPORT_PATHWAYS.map((pathway, index) => {
+	                      const isUrgent = pathway.id === "safety";
+	                      const firstGuide = VETERANS_EXTENDED_SUPPORT_GUIDES.find((guide) => guide.pathway === pathway.id);
+	                      return <Link key={pathway.id} href={`/veterans/everyday-support#${firstGuide?.slug ?? ""}`} className={`group flex items-start gap-4 border-b py-5 text-left ${isUrgent ? "border-red-200 bg-red-50 px-4 md:col-span-2" : "border-slate-200"}`}>
+	                        <span className={`mt-0.5 text-sm font-bold ${isUrgent ? "text-red-800" : "text-[oklch(0.45_0.12_260)]"}`}>0{index + 1}</span>
+	                        <span className="min-w-0 flex-1"><span className="block text-lg font-bold text-slate-900 group-hover:text-[oklch(0.45_0.12_260)]">{pathway.label}</span><span className="mt-1 block text-sm leading-relaxed text-slate-600">{pathway.description}</span>{isUrgent && <span className="mt-2 block text-sm font-semibold text-red-900">Immediate danger: call 911. Veterans Crisis Line: 988 then press 1, text 838255, or chat.</span>}</span>
+	                        <ArrowRight className={`mt-2 h-5 w-5 shrink-0 ${isUrgent ? "text-red-700" : "text-slate-400 group-hover:text-[oklch(0.45_0.12_260)]"}`} />
+	                      </Link>;
+	                    })}
+	                  </div>
+	                  <div className="mt-6 flex flex-col gap-3 bg-slate-50 p-5 sm:flex-row sm:items-center sm:justify-between">
+	                    <div><h3 className="font-bold text-slate-900">49 new health, stability, advocacy, orientation and safety guides</h3><p className="mt-1 text-sm leading-relaxed text-slate-600">Search by situation or perspective, read a short online starting point, or download the supplied original guide. Urgent and survivor-first safety routes remain visibly separate.</p></div>
+	                    <Link href="/veterans/everyday-support" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold text-white" style={{ backgroundColor: HUB_COLOR }}>Open health, stability and advocacy guides <ArrowRight className="h-4 w-4" /></Link>
+	                  </div>
+	                </section>
+
+	                <section data-testid="veterans-civilian-transition-pathway" className="border-y border-slate-200 py-10 md:py-12">
                   <div className="max-w-3xl">
                     <p className="mb-2 text-sm font-semibold uppercase tracking-widest" style={{ color: HUB_COLOR }}>Civilian transition and work</p>
                     <h2 className="text-3xl font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>What comes next outside the military?</h2>
@@ -165,13 +189,13 @@ export default function VeteransPage() {
                   </div>
                 </section>
 
-                <section data-testid="veterans-priority-actions" className="grid gap-x-8 border-y border-slate-200 md:grid-cols-2">
-                  {[
-                    { title: "Find my state and local Veterans office", description: "Open official state-benefits and local-service links for any U.S. state.", href: "/veterans/state-benefits", label: "State and local help" },
-                    { title: "Organize a first VA disability claim", description: "Build a private record and question list, then review current VA instructions and accredited help.", href: "/veterans/first-va-claim", label: "Claims starting point" },
-                    { title: "Understand VA health care", description: "Review enrollment, eligibility questions, care-team planning, and community-care verification.", href: "/veterans/va-healthcare", label: "Health-care guide" },
-                    { title: "Need urgent support now?", description: "Open the Veterans crisis guide for immediate safety, emotional crisis, housing, legal, and caregiver situations.", href: "/veterans/crisis-situations#top-50-issues", label: "Urgent support" },
-                  ].map((action, index) => (
+	                <section data-testid="veterans-priority-actions" className="grid gap-x-8 border-y border-slate-200 md:grid-cols-2">
+	                  {[
+	                    { title: "Need help now?", description: "Open fast official routes for immediate safety, emotional crisis, housing loss, substance-use concerns, and urgent basic needs.", href: "/veterans/everyday-support/need-help-now", label: "Urgent support" },
+	                    { title: "Find my state and local Veterans office", description: "Open official state-benefits and local-service links for any U.S. state.", href: "/veterans/state-benefits", label: "State and local help" },
+	                    { title: "Organize a first VA disability claim", description: "Build a private record and question list, then review current VA instructions and accredited help.", href: "/veterans/first-va-claim", label: "Claims starting point" },
+	                    { title: "Understand VA health care", description: "Review enrollment, eligibility questions, care-team planning, and community-care verification.", href: "/veterans/va-healthcare", label: "Health-care guide" },
+	                  ].map((action, index) => (
                     <Link key={action.href} href={action.href} className="group flex gap-4 border-b border-slate-200 py-5 text-left md:[&:nth-last-child(-n+2)]:border-b-0">
                       <span className="mt-0.5 text-sm font-bold" style={{ color: HUB_COLOR }}>0{index + 1}</span>
                       <span className="min-w-0 flex-1"><span className="block text-xs font-semibold uppercase tracking-wide text-slate-500">{action.label}</span><span className="mt-1 block text-lg font-bold text-slate-900 group-hover:text-[oklch(0.45_0.12_260)]">{action.title}</span><span className="mt-1 block text-sm leading-relaxed text-slate-600">{action.description}</span></span>

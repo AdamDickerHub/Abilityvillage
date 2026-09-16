@@ -1,5 +1,14 @@
 # AbilityHub TODO
 
+## Current request: Veterans Hub Content Expansion and Flow
+- [x] Inventory, extract, deduplicate, and safety-classify the supplied Veterans DOCX and ZIP materials
+- [x] Stage unique source documents in managed storage and preserve original downloads
+- [x] Design a clear situation-first Veterans Hub flow that incorporates all supplied pillars without duplicating existing Veterans libraries
+- [x] Build readable Veterans resource pages, library pathways, and only necessary cross-links to related Ability Village hubs
+- [x] Reorganize the Veterans Hub around immediate safety, transition, health, purpose, financial stability, family safety, and deeper support pathways
+- [x] Add focused regression coverage and verify key Veteran, family, health, financial, and urgent-safety routes at desktop and phone widths
+- [ ] Publish and verify the expanded Veterans Hub on the live Ability Village domain
+
 ## Current request: Justin Gonyea Hero Image
 - [x] Shift Justin Gonyea’s live homepage hero focal point rightward so the headline does not cover him
 - [x] Verify the adjusted Justin hero crop and readable text separation at desktop and phone widths

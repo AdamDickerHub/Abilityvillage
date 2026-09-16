@@ -123,6 +123,8 @@ import VeteransCivilianTransitionLibrary from "./pages/veterans/VeteransCivilian
 import VeteransCivilianTransitionGuide from "./pages/veterans/VeteransCivilianTransitionGuide";
 import VeteransFamilyReintegrationLibrary from "./pages/veterans/VeteransFamilyReintegrationLibrary";
 import VeteransFamilyReintegrationGuide from "./pages/veterans/VeteransFamilyReintegrationGuide";
+import VeteransExtendedSupportLibrary from "./pages/veterans/VeteransExtendedSupportLibrary";
+import VeteransExtendedSupportGuide from "./pages/veterans/VeteransExtendedSupportGuide";
 // Foster Care Hub sub-pages
 import FosterParents from "./pages/foster-care/FosterParents";
 import FosterChildrenDisabilities from "./pages/foster-care/FosterChildrenDisabilities";
@@ -470,6 +472,8 @@ function Router() {
       <Route path="/veterans/civilian-transition/:slug">{({ slug }) => <VeteransCivilianTransitionGuide slug={slug} />}</Route>
       <Route path="/veterans/family-reintegration" component={VeteransFamilyReintegrationLibrary} />
       <Route path="/veterans/family-reintegration/:slug">{({ slug }) => <VeteransFamilyReintegrationGuide slug={slug} />}</Route>
+      <Route path="/veterans/everyday-support" component={VeteransExtendedSupportLibrary} />
+      <Route path="/veterans/everyday-support/:slug" component={VeteransExtendedSupportGuide} />
       <Route path="/:hub/crisis-support" component={HubCrisisSupport} />
       <Route path="/:hub/crisis-situations" component={HubCrisisSupport} />
       {/* Foster Care Hub sub-pages */}

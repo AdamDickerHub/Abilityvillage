@@ -5,6 +5,7 @@ import { getVeteransHelpCategories, matchesVeteransStateSearch } from "../client
 import { VETERANS_TRANSITION_GUIDES } from "../client/src/pages/veterans/VeteransTransitionGuide";
 import { CIVILIAN_GUIDE_PATHWAYS, VETERANS_CIVILIAN_GUIDES } from "../client/src/data/veteransCivilianGuides";
 import { FAMILY_REINTEGRATION_PATHWAYS, VETERANS_FAMILY_REINTEGRATION_GUIDES } from "../client/src/data/veteransFamilyReintegrationGuides";
+import { VETERANS_EXTENDED_SUPPORT_GUIDES, VETERANS_EXTENDED_SUPPORT_PATHWAYS } from "../client/src/data/veteransExtendedSupportGuides";
 
 describe("Veterans transition and state benefits navigator", () => {
   it("keeps every supplied transition guide and a complete source-linked 50-state navigator", () => {
@@ -63,6 +64,29 @@ describe("Veterans transition and state benefits navigator", () => {
     expect(VETERANS_FAMILY_REINTEGRATION_GUIDES.filter((guide) => guide.hasImmediateHelp)).toHaveLength(11);
   });
 
+  it("organizes the 49 new supplied health, stability, advocacy, orientation, and safety guides without duplicate originals", () => {
+    expect(VETERANS_EXTENDED_SUPPORT_GUIDES).toHaveLength(49);
+    expect(new Set(VETERANS_EXTENDED_SUPPORT_GUIDES.map((guide) => guide.slug)).size).toBe(49);
+    expect(new Set(VETERANS_EXTENDED_SUPPORT_GUIDES.map((guide) => guide.downloadUrl)).size).toBe(49);
+    expect(VETERANS_EXTENDED_SUPPORT_PATHWAYS.map((pathway) => pathway.id)).toEqual(["orientation", "health", "stability", "advocacy", "safety"]);
+    expect(VETERANS_EXTENDED_SUPPORT_GUIDES.filter((guide) => guide.pathway === "health")).toHaveLength(26);
+    expect(VETERANS_EXTENDED_SUPPORT_GUIDES.filter((guide) => guide.pathway === "stability")).toHaveLength(10);
+    expect(VETERANS_EXTENDED_SUPPORT_GUIDES.filter((guide) => guide.pathway === "advocacy")).toHaveLength(9);
+    expect(VETERANS_EXTENDED_SUPPORT_GUIDES.filter((guide) => guide.pathway === "orientation")).toHaveLength(3);
+    expect(VETERANS_EXTENDED_SUPPORT_GUIDES.filter((guide) => guide.pathway === "safety")).toHaveLength(1);
+    expect(VETERANS_EXTENDED_SUPPORT_GUIDES.filter((guide) => guide.audience === "Veteran")).toHaveLength(13);
+    expect(VETERANS_EXTENDED_SUPPORT_GUIDES.filter((guide) => guide.audience === "Family")).toHaveLength(14);
+    expect(VETERANS_EXTENDED_SUPPORT_GUIDES.filter((guide) => guide.hasImmediateHelp)).toHaveLength(6);
+    for (const guide of VETERANS_EXTENDED_SUPPORT_GUIDES) {
+      expect(VETERANS_EXTENDED_SUPPORT_PATHWAYS.some((pathway) => pathway.id === guide.pathway)).toBe(true);
+      expect(guide.downloadUrl).toMatch(/^\/manus-storage\//);
+      expect(guide.sourceLinks.every((source) => source.href.startsWith("https://"))).toBe(true);
+    }
+    expect(VETERANS_EXTENDED_SUPPORT_GUIDES.filter((guide) => guide.slug === "tbi-concussion-head-injury-veteran")).toHaveLength(1);
+    expect(VETERANS_EXTENDED_SUPPORT_GUIDES.filter((guide) => guide.slug === "tbi-concussion-head-injury-family")).toHaveLength(1);
+    expect(VETERANS_EXTENDED_SUPPORT_GUIDES.filter((guide) => guide.slug === "sexual-domestic-abuse-rebuilding-safety")).toHaveLength(1);
+  });
+
   it("renders the hub pathway, source-boundary language, and selected state links", async () => {
     const browser = await chromium.launch({ executablePath: "/usr/bin/chromium", headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
     const context = await browser.newContext({ baseURL: "http://localhost:3000" });
@@ -85,9 +109,15 @@ describe("Veterans transition and state benefits navigator", () => {
       expect(await priorityActions.locator('a[href="/veterans/state-benefits"]').count()).toBe(1);
       expect(await priorityActions.locator('a[href="/veterans/first-va-claim"]').count()).toBe(1);
       expect(await priorityActions.locator('a[href="/veterans/va-healthcare"]').count()).toBe(1);
-      expect(await priorityActions.locator('a[href="/veterans/crisis-situations#top-50-issues"]').count()).toBe(1);
+      expect(await priorityActions.locator('a[href="/veterans/everyday-support/need-help-now"]').count()).toBe(1);
       expect(await page.getByText("use the official state navigator for state-administered benefits", { exact: false }).count()).toBe(1);
       expect(await page.locator('a[href="https://www.va.gov/get-help-from-accredited-representative/"]').count()).toBeGreaterThanOrEqual(2);
+
+      const everydayPathway = page.locator('[data-testid="veterans-everyday-support-pathway"]');
+      await everydayPathway.waitFor();
+      expect(await everydayPathway.getByRole("heading", { name: "When the next question is about everyday life, care, money, housing, or a system problem" }).count()).toBe(1);
+      expect(await everydayPathway.locator('a[href="/veterans/everyday-support"]').count()).toBe(1);
+      expect(await everydayPathway.getByText("Immediate danger: call 911", { exact: false }).count()).toBe(1);
 
       const civilianPathway = page.locator('[data-testid="veterans-civilian-transition-pathway"]');
       await civilianPathway.waitFor();
@@ -130,6 +160,32 @@ describe("Veterans transition and state benefits navigator", () => {
       expect(await page.getByText("988, then press 1", { exact: false }).count()).toBeGreaterThanOrEqual(1);
       expect(await page.locator('a[href="https://www.veteranscrisisline.net/"]').count()).toBeGreaterThanOrEqual(2);
       expect(await page.locator("body").innerText()).not.toContain("lethal means");
+
+      await page.goto("/veterans/everyday-support", { waitUntil: "domcontentloaded" });
+      await page.getByRole("heading", { name: "Health, stability and getting unstuck—one next question at a time" }).waitFor();
+      expect(await page.getByText("49 guides shown", { exact: true }).count()).toBe(1);
+      expect(await page.locator('[data-testid="extended-veterans-immediate-help"]').count()).toBe(1);
+      expect(await page.locator('[data-testid="extended-veterans-urgent-guides"]').count()).toBe(1);
+      await page.getByRole("button", { name: "Veteran", exact: true }).click();
+      expect(await page.getByRole("heading", { name: "Sleep" }).count()).toBe(1);
+      await page.getByRole("button", { name: "All perspectives", exact: true }).click();
+      await page.getByLabel("Search Veterans everyday-support guides").fill("housing stability");
+      expect(await page.getByText("1 guides shown", { exact: true }).count()).toBe(1);
+      expect(await page.getByRole("heading", { name: "Housing Stability" }).count()).toBe(1);
+      await page.getByLabel("Search Veterans everyday-support guides").fill("");
+      await page.locator('a[href="/veterans/everyday-support/tbi-concussion-head-injury-veteran"]').click();
+      await page.getByRole("heading", { name: "TBI, Concussion and Head Injury" }).waitFor();
+      expect(await page.getByRole("heading", { name: "Prepare the next useful question" }).count()).toBe(1);
+      expect(await page.locator('a[href*="Ability_Village_Veterans_Guide_8D_V_TBI_Concussion_and_Head_Injury"]').count()).toBe(1);
+      expect(await page.locator('a[href="https://www.va.gov/health-care/"]').count()).toBe(1);
+      await page.goto("/veterans/everyday-support/sexual-domestic-abuse-rebuilding-safety", { waitUntil: "domcontentloaded" });
+      await page.getByRole("heading", { name: "Sexual Abuse, Domestic Abuse and Rebuilding Safety" }).waitFor();
+      expect(await page.getByText("If someone is in immediate danger, call 911.", { exact: true }).count()).toBe(1);
+      expect(await page.locator('a[href="https://www.veteranscrisisline.net/"]').count()).toBeGreaterThanOrEqual(1);
+      expect(await page.locator('a[href="https://www.thehotline.org/"]').count()).toBe(1);
+      expect(await page.locator('a[href="https://rainn.org/"]').count()).toBe(1);
+      expect(await page.locator('a[href="https://safehelpline.org/"]').count()).toBe(1);
+      expect(await page.locator("body").innerText()).not.toContain("strangulation");
 
       await page.goto("/veterans/civilian-transition", { waitUntil: "domcontentloaded" });
       await page.getByRole("heading", { name: "Build your next civilian chapter, one practical step at a time" }).waitFor();
