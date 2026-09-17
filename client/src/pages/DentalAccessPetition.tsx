@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "wouter";
-import { AlertTriangle, ArrowRight, BarChart3, Building2, Check, CheckCircle2, ClipboardCheck, Download, HeartHandshake, Link2, Mail, MapPin, MessageSquareHeart, Search, Send, ShieldCheck, Stethoscope, Users } from "lucide-react";
+import { AlertTriangle, ArrowRight, BarChart3, Building2, Check, CheckCircle2, ClipboardCheck, Code2, Copy, Download, HeartHandshake, Link2, Mail, MapPin, MessageSquareHeart, Search, Send, ShieldCheck, Stethoscope, Users } from "lucide-react";
 import { FaFacebookF, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
 import PageLayout from "@/components/PageLayout";
 import SEO from "@/components/SEO";
@@ -257,6 +257,51 @@ function PetitionShareActions() {
   </section>;
 }
 
+const PETITION_EMBED_URL = "https://abilityvillage.com/embed/dental-access-petition";
+const PETITION_EMBED_CODE = `<iframe
+  src="${PETITION_EMBED_URL}"
+  title="Dental Access for Every Ability petition"
+  width="100%"
+  height="480"
+  style="border: 0; max-width: 680px; width: 100%;"
+  loading="lazy"
+  referrerpolicy="strict-origin-when-cross-origin"
+></iframe>`;
+
+function PetitionEmbedCode() {
+  const [copied, setCopied] = useState(false);
+  const copyEmbedCode = async () => {
+    try {
+      await navigator.clipboard.writeText(PETITION_EMBED_CODE);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  return <section aria-labelledby="embed-petition-heading" className="border-y border-slate-200 py-10">
+    <div className="grid gap-7 lg:grid-cols-[1fr_.9fr] lg:items-start">
+      <div>
+        <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-teal-800"><Code2 className="h-4 w-4" aria-hidden="true" />Bring the campaign to your community</p>
+        <h2 id="embed-petition-heading" className="mt-2 font-serif text-3xl font-bold text-slate-950 sm:text-4xl">Add the petition to your website</h2>
+        <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-700">Copy this code into a webpage, newsletter resource page, or partner site. The compact card shows the current public supporter total and sends visitors to the official Ability Village petition to read and sign securely.</p>
+        <p className="mt-3 text-sm leading-6 text-slate-700">The embed displays only public campaign information. It never collects names, email addresses, or signatures on another website.</p>
+      </div>
+      <aside className="rounded-2xl border border-teal-200 bg-teal-50 p-5">
+        <h3 className="font-bold text-slate-950">How it works</h3>
+        <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-6 text-slate-700"><li>Copy the complete iframe below.</li><li>Paste it into the HTML or embed block on your website.</li><li>Visitors select <strong>Read &amp; sign the petition</strong> to open the official petition in a new tab.</li></ol>
+        <a href={PETITION_EMBED_URL} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-teal-800 underline underline-offset-4 hover:text-teal-950">Preview the embed <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
+      </aside>
+    </div>
+    <div className="mt-7 overflow-hidden rounded-2xl border border-slate-300 bg-slate-950">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700 px-4 py-3"><p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-200">Website embed code</p><button type="button" onClick={() => void copyEmbedCode()} className="inline-flex min-h-9 items-center gap-2 rounded-lg bg-amber-400 px-3 py-2 text-xs font-bold text-slate-950 transition-colors hover:bg-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white" aria-live="polite">{copied ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}{copied ? "Embed code copied" : "Copy embed code"}</button></div>
+      <pre className="max-h-72 overflow-auto p-4 text-left text-xs leading-6 text-teal-100"><code>{PETITION_EMBED_CODE}</code></pre>
+    </div>
+    <p className="mt-3 text-xs leading-5 text-slate-600">The card is responsive up to 680 pixels wide. Keep the recommended 480-pixel height so it has room to reflow on phone screens.</p>
+  </section>;
+}
+
 export default function DentalAccessPetition() {
   const summary = trpc.dentalAccess.publicSummary.useQuery();
   const supporterCount = summary.data?.signatureCount ?? 0;
@@ -303,6 +348,8 @@ export default function DentalAccessPetition() {
         <section id="sign" className="scroll-mt-28 grid gap-8 bg-slate-100 p-5 sm:p-8 lg:grid-cols-[.8fr_1.2fr]"><div><p className="text-xs font-bold uppercase tracking-[0.18em] text-teal-800">Sign the petition</p><h2 className="mt-2 font-serif text-3xl font-bold text-slate-950">A person’s disability or communication method should never determine whether their pain is taken seriously.</h2><p className="mt-4 text-sm leading-7 text-slate-700">We believe families should not have to call dozens of offices, wait until a preventable problem becomes an emergency, or navigate this search alone. Dental professionals should have the training, staffing, reimbursement, referral networks, and support that help them serve people well.</p></div><PetitionForm onSigned={() => void summary.refetch()} /></section>
 
         <PetitionShareActions />
+
+        <PetitionEmbedCode />
 
         <section id="story" className="scroll-mt-28 grid gap-8 lg:grid-cols-[.8fr_1.2fr]"><div><p className="text-xs font-bold uppercase tracking-[0.18em] text-teal-800">The Dental Access Story Project</p><h2 className="mt-2 font-serif text-3xl font-bold text-slate-950">Numbers show a gap. Stories show what the gap means.</h2><p className="mt-4 text-sm leading-7 text-slate-700">Share the search, travel, wait, accommodation, insurance, communication, or care experience that matters to you. Good experiences are welcome too: a practice that listened and adapted can teach others what accessible dental care can look like.</p><div className="mt-6 rounded-2xl border border-teal-200 bg-teal-50 p-5"><h3 className="font-bold text-slate-950">Your privacy—your choice</h3><p className="mt-2 text-sm leading-6 text-slate-700">Choose private, anonymous, first-name-only, or public permission. Every story is held for separate review and is never published automatically.</p></div></div><StoryForm /></section>
 

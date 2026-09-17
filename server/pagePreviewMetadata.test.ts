@@ -34,6 +34,15 @@ describe("crawler-visible page preview images", () => {
     expect(page).toContain('Dental Access for Every Ability Petition — Special-Needs Dental Care');
   });
 
+  it("delivers a no-index, self-contained preview for the embeddable petition action card", () => {
+    const page = injectRouteCanonical(baseDocument, "/embed/dental-access-petition?utm_source=partner");
+    const image = "https://abilityvillage.com/manus-storage/pasted_file_vJxVZ1_image_d13d7d57.png";
+    expect(page).toContain("Embed the Dental Access for Every Ability Petition | Ability Village");
+    expect(page).toContain(`<meta property="og:image" content="${image}" />`);
+    expect(page).toContain('<meta name="robots" content="noindex, follow" />');
+    expect(page).toContain('<link rel="canonical" href="https://abilityvillage.com/embed/dental-access-petition" />');
+  });
+
   it("rewrites title, description, Open Graph, Twitter, image, and canonical tags before application delivery", () => {
     for (const selector of [
       'meta property="og:title"',

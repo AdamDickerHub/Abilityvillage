@@ -13,6 +13,7 @@ import DirectoryPage from "./pages/Directory";
 import ContinentDirectory from "./pages/ContinentDirectory";
 import DentistryPage from "./pages/Dentistry";
 import DentalAccessPetition from "./pages/DentalAccessPetition";
+import DentalAccessPetitionEmbed from "./pages/DentalAccessPetitionEmbed";
 import FosterCarePage from "./pages/FosterCare";
 import AdvocatesPage from "./pages/Advocates";
 import CaregiversPage from "./pages/Caregivers";
@@ -281,6 +282,18 @@ function ScrollToTop() {
   return null;
 }
 
+/** Third-party iframe cards must remain compact and cannot carry sitewide floating controls. */
+function SiteOverlays() {
+  const [location] = useLocation();
+  if (location.startsWith("/embed/")) return null;
+  return <>
+    <NativeFormFieldFeedback />
+    <GeoDetectionToast />
+    <FloatingAskAI />
+    <GlobalBackToTop />
+  </>;
+}
+
 function CanonicalRoute() {
   const [location] = useLocation();
 
@@ -325,6 +338,7 @@ function Router() {
       <Route path="/conditions" component={ConditionsPage} />
       <Route path="/dentistry" component={DentistryPage} />
       <Route path="/petiton_for_dental_care" component={DentalAccessPetition} />
+      <Route path="/embed/dental-access-petition" component={DentalAccessPetitionEmbed} />
       <Route path="/foster-care" component={FosterCarePage} />
       <Route path="/advocates" component={AdvocatesPage} />
       <Route path="/caregivers" component={CaregiversPage} />
@@ -656,10 +670,7 @@ function App() {
               <Router />
               <ScrollToTop />
               <CanonicalRoute />
-              <NativeFormFieldFeedback />
-              <GeoDetectionToast />
-              <FloatingAskAI />
-              <GlobalBackToTop />
+              <SiteOverlays />
             </TooltipProvider>
           </BookmarksProvider>
         </GeoProvider>

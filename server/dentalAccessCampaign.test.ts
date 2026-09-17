@@ -8,6 +8,7 @@ const app = readFileSync(resolve(root, "client/src/App.tsx"), "utf8");
 const router = readFileSync(resolve(root, "server/routers/dentalAccess.ts"), "utf8");
 const schema = readFileSync(resolve(root, "drizzle/schema.ts"), "utf8");
 const dentistry = readFileSync(resolve(root, "client/src/pages/Dentistry.tsx"), "utf8");
+const petitionEmbed = readFileSync(resolve(root, "client/src/pages/DentalAccessPetitionEmbed.tsx"), "utf8");
 
 describe("Dental Access for Every Ability campaign", () => {
   it("registers the requested public petition and protected editor-review routes", () => {
@@ -87,5 +88,16 @@ describe("Dental Access for Every Ability campaign", () => {
     expect(router).toContain("recordShareActivity");
     expect(schema).toContain('mysqlTable("dental_petition_share_activity"');
     expect(schema).toContain('"caption_copy", "flyer_download"');
+  });
+
+  it("offers a safe, copyable partner-site petition card that directs signatures to the official form", () => {
+    expect(app).toContain('path="/embed/dental-access-petition"');
+    expect(page).toContain('PETITION_EMBED_URL = "https://abilityvillage.com/embed/dental-access-petition"');
+    expect(page).toContain("Copy embed code");
+    expect(page).toContain("The embed displays only public campaign information");
+    expect(page).toContain('height="480"');
+    expect(petitionEmbed).toContain('target="_blank"');
+    expect(petitionEmbed).toContain('href={`${PETITION_URL}#sign`}');
+    expect(petitionEmbed).toContain("Names stay private");
   });
 });

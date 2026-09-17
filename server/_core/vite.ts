@@ -18,6 +18,7 @@ type RoutePreview = {
   imageAlt: string;
   imageWidth: number;
   imageHeight: number;
+  robots?: string;
 };
 
 const DEFAULT_PREVIEW: RoutePreview = {
@@ -38,6 +39,16 @@ const PETITION_PREVIEW: RoutePreview = {
   imageHeight: 1254,
 };
 
+const PETITION_EMBED_PREVIEW: RoutePreview = {
+  title: "Embed the Dental Access for Every Ability Petition | Ability Village",
+  description: "An embeddable Ability Village action card for the Dental Access for Every Ability petition.",
+  image: PETITION_PREVIEW_IMAGE,
+  imageAlt: "Sign the petition to help special-needs children and adults get the dental care they deserve",
+  imageWidth: 1254,
+  imageHeight: 1254,
+  robots: "noindex, follow",
+};
+
 const SECTION_PREVIEWS: Array<{ match: (path: string) => boolean; title: string; description: string; imageAlt: string }> = [
   { match: (path) => path === "/shop", title: "Wear the Message — Ability Village Shirts", description: "Find Ability Village and community-support shirts with direct purchase links through Polar Magic Designs.", imageAlt: "Ability Village See the Ability shirt" },
   { match: (path) => path === "/directory" || path.startsWith("/directory/"), title: "Find Disability Support Near You", description: "Search Ability Village for professionals, organizations, and local support resources.", imageAlt: "Ability Village directory discovery" },
@@ -53,6 +64,7 @@ function escapeHtml(value: string) {
 function previewForRoute(requestUrl: string): RoutePreview {
   const path = requestUrl.split("?")[0]?.replace(/\/$/, "") || "/";
   if (path === "/petiton_for_dental_care") return PETITION_PREVIEW;
+  if (path === "/embed/dental-access-petition") return PETITION_EMBED_PREVIEW;
   const section = SECTION_PREVIEWS.find((entry) => entry.match(path));
   if (!section) return DEFAULT_PREVIEW;
   return {
@@ -87,6 +99,7 @@ export function injectRouteCanonical(template: string, requestUrl: string) {
     .replace(/<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${escapeHtml(preview.description)}" />`)
     .replace(/<meta name="twitter:image" content="[^"]*" \/>/, `<meta name="twitter:image" content="${preview.image}" />`)
     .replace(/<meta name="twitter:image:alt" content="[^"]*" \/>/, `<meta name="twitter:image:alt" content="${escapeHtml(preview.imageAlt)}" />`)
+    .replace(/<meta name="robots" content="[^"]*" \/>/, `<meta name="robots" content="${preview.robots ?? "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"}" />`)
     .replace(
       /<meta property="og:url" content="[^"]*" \/>/,
       `<meta property="og:url" content="${canonical}" />`,
