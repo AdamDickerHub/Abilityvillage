@@ -19,3 +19,9 @@ TypeScript passed. Focused tests passed: 18 assertions across the supporter-list
 ## Editor access correction
 
 A follow-up privacy check found the legacy Dental Access editor page also rendered signer names, email addresses, and locations. That duplicate access was removed before release. The editor workspace now exposes only the aggregate signature count and makes clear that supporter details are administrator-only. Its former signer-list tRPC procedure was removed entirely; focused coverage verifies that neither the UI nor server router retains an editor signer-list path. Administrators continue to access the dedicated list at `/admin/petition-supporters`.
+
+## Production verification
+
+On September 17, 2026, the live custom-domain route `https://abilityvillage.com/admin/petition-supporters` was verified after deployment propagation. Server-delivered metadata now marks the private route `noindex, nofollow` with its canonical private route URL before the client loads. A production 390 × 844 unauthenticated-browser check received the administrator-access-required state, exposed no supporter contact links in the page main content, and had no horizontal overflow.
+
+The verified access boundary means petition signer details remain available only after an administrator authenticates. The dedicated production route, Admin Dashboard navigation, and mobile privacy behavior are live.
