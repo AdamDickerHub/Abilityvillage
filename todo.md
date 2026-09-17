@@ -11,7 +11,7 @@
 - [x] Define accurate match-count semantics for every directory filter option and its active context
 - [x] Display source-backed matching counts beside each available directory filter choice without changing current filter routes or layout
 - [x] Add focused count correctness and responsive filter-panel regression coverage
-- [ ] Publish and verify the live filter-choice counts on the Ability Village domain
+- [x] Publish and verify the live filter-choice counts on the Ability Village domain
 
 ## Current request: Site-wide Resource Hub Naming
 - [x] Define the canonical public Resource Hub names for all existing community hubs while preserving their current routes
