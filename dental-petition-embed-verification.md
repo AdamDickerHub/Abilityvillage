@@ -15,3 +15,9 @@ The recommended snippet is a responsive iframe capped at 680 pixels wide with a 
 At 390 × 844, the standalone card responsively converts to a vertical presentation: the supplied campaign image remains fully recognizable, the title wraps naturally, the supporter/privacy indicators remain legible, and the primary action remains comfortably tappable. The card had no horizontal overflow and is visually suitable for the provided iframe dimensions.
 
 The mobile petition page continues to retain its accessible existing header and campaign hero. The new embed installation area is further down the campaign page and does not crowd the initial action pathways.
+
+## Production verification
+
+On September 17, 2026, production propagation was confirmed on `abilityvillage.com`. The public petition page displayed the embed installation section and successfully copied the expected responsive iframe snippet. The public embed route returned crawler-visible `noindex, follow` metadata and its own canonical URL.
+
+A live partner-site iframe simulation loaded the production widget, displayed the compact campaign card without site chrome, and directed its action to `https://abilityvillage.com/petiton_for_dental_care#sign` in a new tab. A live 390 × 844 mobile check confirmed the standalone widget had no horizontal overflow. The widget uses only the aggregate public supporter count and keeps the official signature form, names, and email addresses on Ability Village.

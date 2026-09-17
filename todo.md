@@ -5,7 +5,7 @@
 - [x] Add a copyable iframe snippet and clear installation guidance to the public petition page
 - [x] Add a public embed route with uncluttered iframe presentation and crawler-safe no-index metadata
 - [x] Add focused browser and crawler-metadata coverage, then verify desktop and phone views before publishing
-- [ ] Publish and verify the public embed code, iframe route, and petition-page copy interaction on the live Ability Village domain
+- [x] Publish and verify the public embed code, iframe route, and petition-page copy interaction on the live Ability Village domain
 
 ## Current request: Dental Petition Discovery and Social Preview
 - [x] Set the supplied petition artwork as the crawler-visible Open Graph and Twitter image for the public petition route
