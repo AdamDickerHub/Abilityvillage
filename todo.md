@@ -4,7 +4,10 @@
 - [x] Set the supplied petition artwork as the crawler-visible Open Graph and Twitter image for the public petition route
 - [x] Add a clear petition pathway to the Dentistry Resource Hub and a prominent, dismissible homepage notification
 - [x] Add focused metadata and discoverability regression coverage with desktop and phone verification
-- [ ] Publish and recheck the social metadata and petition discovery paths on the live Ability Village domain
+- [x] Publish and recheck the social metadata on the live Ability Village domain
+- [x] Verify the live homepage petition notification, destination, dismissal behavior, and mobile layout
+- [x] Verify the live Dentistry Resource Hub’s mobile Start Here petition path reaches the campaign callout and direct petition CTA
+- [x] Record the completed mobile callout interaction in production verification and close the release
 
 ## Current request: Dental Petition Evidence Statistics
 - [x] Verify the supplied dental-access statistics against credible sources and replace unsupported universal wording with source-scoped findings
