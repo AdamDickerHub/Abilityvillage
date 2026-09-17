@@ -43,6 +43,45 @@ const professionalRoleOptions = [
   ["other", "Another dental resource"],
 ] as const;
 
+const accessEvidence = [
+  {
+    value: "30.2%",
+    title: "reported no special help or accommodations",
+    detail: "In CareQuest Institute’s State of Oral Health Equity in America survey, 30.2% of adults reporting a disability said the dental office where they receive care did not provide special help and/or accommodations for their dental visit.",
+    source: 1,
+  },
+  {
+    value: "20%",
+    title: "had an unmet dental need",
+    detail: "In a Massachusetts survey of 1,128 children with special health care needs, 20% had an unmet dental need. The researchers found that barriers differed by medical diagnosis.",
+    source: 2,
+  },
+  {
+    value: "10% / 70%",
+    title: "often treated / rarely or never treated",
+    detail: "The American Academy of Pediatric Dentistry cites surveyed general dentists: 10% reported treating patients with special health care needs often or very often, while 70% reported rarely or never doing so.",
+    source: 3,
+  },
+] as const;
+
+const accessEvidenceSources = [
+  {
+    id: 1,
+    label: "CareQuest Institute for Oral Health, Exploring Oral Health and Care Access among Adults with Disabilities (State of Oral Health Equity in America survey, 2024 data; report published 2025).",
+    href: "https://carequest.org/resource/exploring-oral-health-and-care-access-among-adults-with-disabilities/",
+  },
+  {
+    id: 2,
+    label: "Nelson et al., Unmet dental needs and barriers to care for children with significant special health care needs (Pediatric Dentistry, 2011).",
+    href: "https://pubmed.ncbi.nlm.nih.gov/21406145/",
+  },
+  {
+    id: 3,
+    label: "American Academy of Pediatric Dentistry, Policy on Transitioning from a Pediatric-centered to an Adult-centered Dental Home for Individuals with Special Health Care Needs (revised 2016).",
+    href: "https://www.aapd.org/research/oral-health-policies--recommendations/transitioning-from-a-pediatric-centered-to-an-adult-centered-dental-home-for-individuals-with-special-health-care-needs/",
+  },
+] as const;
+
 function ErrorText({ id, children }: { id: string; children?: string }) {
   return children ? <p id={id} role="alert" className="mt-1.5 text-xs font-semibold text-red-700">{children}</p> : null;
 }
@@ -232,6 +271,29 @@ export default function DentalAccessPetition() {
         <section aria-labelledby="action-heading"><p className="text-xs font-bold uppercase tracking-[0.18em] text-teal-800">Four ways to take action</p><h2 id="action-heading" className="mt-2 font-serif text-3xl font-bold text-slate-950 sm:text-4xl">Find care. Share your story. Help change the system.</h2><div className="mt-7 grid gap-px overflow-hidden border border-slate-200 bg-slate-200 md:grid-cols-2 lg:grid-cols-4">{[[ClipboardCheck, "Sign the petition", "Add your name in support of better dental access.", "#sign"], [MessageSquareHeart, "Share your dental story", "Tell us what made care hard—or what finally helped.", "#story"], [MapPin, "Find dental care", "Search published inclusive-dentistry resources and verify fit directly.", "/directory?type=Professional&category=Inclusive%20Dentistry"], [Stethoscope, "Get your practice listed", "Help families find your practice through the separate review-first listing path.", "/list-your-practice"]].map(([Icon, title, detail, href]) => typeof Icon === "function" ? <a key={title as string} href={href as string} className="group bg-white p-6 hover:bg-teal-50"><Icon className="h-6 w-6 text-teal-800" /><h3 className="mt-5 text-lg font-bold text-slate-950">{title as string}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{detail as string}</p><span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-teal-800">Open <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></span></a> : null)}</div></section>
 
         <section className="grid gap-8 lg:grid-cols-[.9fr_1.1fr]" aria-labelledby="problem-heading"><div><p className="text-xs font-bold uppercase tracking-[0.18em] text-teal-800">The problem</p><h2 id="problem-heading" className="mt-2 font-serif text-3xl font-bold text-slate-950 sm:text-4xl">Finding a dentist should not become a full-time job.</h2><p className="mt-4 text-base leading-7 text-slate-700">Some people need sensory accommodations, accessible treatment rooms, communication support, caregiver participation, more time, gradual introductions, medical coordination, or a discussion of sedation or hospital-based care. When an office cannot meet a need, the search can become longer and more stressful.</p><div className="mt-6 border-l-4 border-amber-500 bg-amber-50 p-5"><div className="flex gap-3"><AlertTriangle className="h-5 w-5 shrink-0 text-amber-800" /><p className="text-sm leading-6 text-slate-800">Dental pain, swelling, or a possible infection can need prompt professional assessment. This campaign does not provide urgent dental or medical care. For an emergency, call local emergency services or seek urgent professional help.</p></div></div></div><div className="grid gap-3 sm:grid-cols-2">{["Sensory or communication accommodations", "Wheelchair-accessible treatment settings", "A lower-pressure introduction or additional time", "A practice prepared for complex health needs", "Insurance or Medicaid navigation questions", "A discussion of sedation or hospital-based dentistry when clinically appropriate"].map(item => <div key={item} className="flex gap-3 border-b border-slate-200 py-4 text-sm leading-6 text-slate-700"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-700" />{item}</div>)}</div></section>
+
+        <section aria-labelledby="evidence-heading" className="border-y border-slate-200 py-10 sm:py-12">
+          <div className="max-w-4xl">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal-800">Why this petition matters</p>
+            <h2 id="evidence-heading" className="mt-2 font-serif text-3xl font-bold text-slate-950 sm:text-4xl">The dental-access gap is documented—and solvable.</h2>
+            <p className="mt-4 text-base leading-7 text-slate-700">People’s experiences are not statistics, but credible surveys help show why practical accommodations, provider preparation, and coordinated transitions matter. The findings below are presented with their original population and context rather than as universal rates.</p>
+          </div>
+          <div className="mt-7 grid gap-4 md:grid-cols-3">
+            {accessEvidence.map(({ value, title, detail, source }) => <article key={title} className="rounded-2xl border border-slate-300 bg-white p-6 shadow-sm">
+              <p className="font-serif text-4xl font-bold text-teal-800">{value}</p>
+              <h3 className="mt-3 text-lg font-bold leading-6 text-slate-950">{title}</h3>
+              <p className="mt-3 text-sm leading-6 text-slate-700">{detail} <a href="#evidence-sources" className="font-bold text-teal-800 underline underline-offset-2" aria-label={`Read source ${source} in the evidence references`}>[{source}]</a></p>
+            </article>)}
+          </div>
+          <aside className="mt-5 rounded-2xl border-l-4 border-amber-500 bg-amber-50 p-5">
+            <h3 className="text-base font-bold text-slate-950">Children and adults can face different access barriers.</h3>
+            <p className="mt-2 text-sm leading-6 text-slate-700">The American Academy of Pediatric Dentistry notes that transitioning a young person with special health care needs to an adult dental home at the age of majority can be challenging. The policy identifies a lack of trained providers as one reason adult oral-health care is often difficult to access, and calls for coordinated transition planning and appropriate care arrangements. <a href="#evidence-sources" className="font-bold text-teal-800 underline underline-offset-2" aria-label="Read source 3 in the evidence references">[3]</a></p>
+          </aside>
+          <div id="evidence-sources" className="mt-7 scroll-mt-28 border-t border-slate-200 pt-6">
+            <h3 className="text-lg font-bold text-slate-950">Evidence references</h3>
+            <ol className="mt-4 space-y-3 text-sm leading-6 text-slate-700">{accessEvidenceSources.map(({ id, label, href }) => <li key={id} className="flex gap-2"><span className="font-bold text-slate-950">[{id}]</span><a href={href} target="_blank" rel="noreferrer" className="text-teal-800 underline underline-offset-2 hover:text-teal-950">{label}</a></li>)}</ol>
+          </div>
+        </section>
 
         <section aria-labelledby="petition-heading"><div className="max-w-4xl"><p className="text-xs font-bold uppercase tracking-[0.18em] text-teal-800">Our national petition</p><h2 id="petition-heading" className="mt-2 font-serif text-3xl font-bold text-slate-950 sm:text-4xl">We are asking leaders to treat accessible dental care as a healthcare-access issue.</h2><p className="mt-4 text-base leading-7 text-slate-700">The petition calls on policymakers, Medicaid agencies, insurers, dental associations, schools, hospital systems, community organizations, and local leaders to work together on practical access barriers. It is an invitation to improve systems, not a promise that any particular provider, service, funding source, or wait time will be available.</p></div><div className="mt-8 grid border-y border-slate-200 md:grid-cols-2">{campaignRequests.map(([title, detail], index) => <article key={title} className={`p-6 ${index < 2 ? "border-b md:border-b-0" : ""} ${index % 2 === 0 ? "md:border-r" : ""} border-slate-200`}><p className="text-xs font-bold uppercase tracking-[0.16em] text-teal-800">0{index + 1}</p><h3 className="mt-2 text-xl font-bold text-slate-950">{title}</h3><p className="mt-3 text-sm leading-6 text-slate-600">{detail}</p></article>)}</div></section>
 

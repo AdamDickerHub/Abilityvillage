@@ -61,6 +61,18 @@ describe("Dental Access for Every Ability campaign", () => {
     expect(dentistry).toContain("A wheelchair user, caregiver, and dentist preparing together");
   });
 
+  it("presents source-scoped dental-access evidence with direct references", () => {
+    expect(page).toContain("The dental-access gap is documented—and solvable.");
+    expect(page).toContain("30.2% of adults reporting a disability");
+    expect(page).toContain("Massachusetts survey of 1,128 children with special health care needs");
+    expect(page).toContain("10% reported treating patients with special health care needs often or very often");
+    expect(page).toContain("transitioning a young person with special health care needs to an adult dental home");
+    expect(page).toContain("carequest.org/resource/exploring-oral-health-and-care-access-among-adults-with-disabilities/");
+    expect(page).toContain("pubmed.ncbi.nlm.nih.gov/21406145/");
+    expect(page).toContain("aapd.org/research/oral-health-policies--recommendations/transitioning-from-a-pediatric-centered-to-an-adult-centered-dental-home-for-individuals-with-special-health-care-needs/");
+    expect(page).toContain('id="evidence-sources"');
+  });
+
   it("offers copy-ready captions, an approved offline flyer, and aggregate-only interaction reporting", () => {
     expect(page).toContain("Ready-to-copy captions");
     expect(page).toContain("Community newsletter or group");
