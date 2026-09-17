@@ -4,7 +4,7 @@
 - [x] Verify the supplied dental-access statistics against credible sources and replace unsupported universal wording with source-scoped findings
 - [x] Add an accessible evidence section with direct public-health, peer-reviewed, and professional-policy references to the Dental Access petition
 - [x] Add focused evidence-section regression coverage and verify the updated petition at desktop and phone widths
-- [ ] Publish and recheck the cited dental-access evidence on the live Ability Village domain
+- [x] Publish and recheck the cited dental-access evidence on the live Ability Village domain
 
 ## Current request: Healthcare Directory Filter Parity
 - [x] Compare Ability Village’s healthcare directory filters with the prior specialneeds.manus.space directory and identify each relevant missing choice

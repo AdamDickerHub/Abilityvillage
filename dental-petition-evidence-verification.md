@@ -26,3 +26,7 @@ Preview screenshots were captured at 1440 × 900 and 390 × 844. They confirm th
 ## Browser environment note
 
 The separate persistent Sandbox browser returned a blank document for the temporary preview URL without console output. This browser-specific preview limitation was not used as evidence of a site defect because the WebDev screenshot tool rendered the page successfully and the local Chromium browser suite exercised the evidence section directly at `http://localhost:3000`.
+
+## Production verification
+
+On September 17, 2026, the production custom-domain route `https://abilityvillage.com/petiton_for_dental_care` was rendered in Chromium at both 1440 × 900 and 390 × 844. The live page exposed the **“The dental-access gap is documented—and solvable.”** heading, all three source-scoped values (**30.2%**, **20%**, and **10% / 70%**), and all three reference links. The CareQuest and PubMed links matched the intended source URLs. At 390 px, the evidence heading remained visible and the page had no horizontal overflow.
