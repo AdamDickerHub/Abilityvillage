@@ -32,6 +32,18 @@ describe("directory filter parity", () => {
     expect(router).toContain("type = ${type}");
   });
 
+  it("computes source-backed option counts from the same complete public professional-record safeguards used by the directory", () => {
+    expect(router).toContain("getFilterCounts: publicProcedure");
+    expect(router).toContain("Each facet excludes only its own active value");
+    expect(router).toContain("getFacetCountSet");
+    expect(router).toContain("TRIM(COALESCE(name, '')) <> ''");
+    expect(router).toContain("publicAutismSpeaksExclusion");
+    expect(router).toContain("type: \"Professional\" as const");
+    expect(directory).toContain("filterOptionLabel");
+    expect(directory).toContain("trpc.directory.getFilterCounts.useQuery");
+    expect(directory).toContain("Counts show complete professional records matching your location and other active filters");
+  });
+
   it("preserves exact location, professional-only, and no-address-search safeguards", () => {
     expect(directory).toContain('activeListingType === "Professional"');
     expect(directory).toContain("matchRegion && matchCountry && matchState && matchCity");

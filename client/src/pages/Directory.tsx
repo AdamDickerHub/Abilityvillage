@@ -339,6 +339,11 @@ type AgeGroupFilter = "" | "children" | "teens" | "adolescents" | "adults" | "se
 type VisitTypeFilter = "" | "in_office" | "telehealth";
 type AvailabilityFilter = "" | "accepting_new_patients" | "waitlist";
 
+function filterOptionLabel(label: string, count: number | undefined, isLoading: boolean): string {
+  if (typeof count === "number") return `${label} (${count.toLocaleString()})`;
+  return isLoading ? `${label} (loading…)` : label;
+}
+
 function normalizeAgeGroupFilter(value: string): AgeGroupFilter {
   if (value === "teens") return "adolescents";
   return ["children", "adolescents", "adults", "seniors", "all_ages"].includes(value) ? value as AgeGroupFilter : "";
@@ -1167,6 +1172,38 @@ export default function DirectoryPage() {
     limit: DB_PAGE_SIZE,
     offset: dbOffset,
   }, { keepPreviousData: true } as any);
+  const filterCountInput = useMemo(() => ({
+    query: searchQuery || undefined,
+    condition: conditionFilter || undefined,
+    conditionTerms: conditionSearchTerms,
+    region: activeRegion !== "all" ? activeRegion : undefined,
+    country: geoCountry || undefined,
+    state: dbStateFilter,
+    city: cityFilter || undefined,
+    service: serviceFilter || undefined,
+    profession: professionFilter || undefined,
+    insurance: insuranceFilter || undefined,
+    language: languageFilter || undefined,
+    ageGroup: ageGroupFilter || undefined,
+    visitType: visitTypeFilter || undefined,
+    availability: availabilityFilter || undefined,
+    telehealth: telehealthFilter || undefined,
+    adaAccessible: adaAccessibleFilter || undefined,
+    sedationOnly: publishedSedationOnly,
+    category: activeCategory !== "all" ? activeCategory : undefined,
+    type: "Professional" as const,
+    sortBy: dbSortBy,
+    originLat: isAuthenticated && userLocation ? userLocation.lat : undefined,
+    originLng: isAuthenticated && userLocation ? userLocation.lng : undefined,
+    strictRadiusOnly: isAuthenticated && !!userLocation && strictRadiusOnly,
+    radiusKm: isAuthenticated && userLocation && strictRadiusOnly ? radiusKm ?? undefined : undefined,
+    limit: DB_PAGE_SIZE,
+    offset: 0,
+  }), [searchQuery, conditionFilter, conditionSearchTerms, activeRegion, geoCountry, dbStateFilter, cityFilter, serviceFilter, professionFilter, insuranceFilter, languageFilter, ageGroupFilter, visitTypeFilter, availabilityFilter, telehealthFilter, adaAccessibleFilter, publishedSedationOnly, activeCategory, dbSortBy, isAuthenticated, userLocation, strictRadiusOnly, radiusKm]);
+  const { data: filterCounts, isFetching: filterCountsFetching } = trpc.directory.getFilterCounts.useQuery(
+    filterCountInput,
+    { enabled: showFilters && activeListingType !== "Organization", staleTime: 30_000, keepPreviousData: true } as any,
+  );
   const dbResults = dbData?.results ?? [];
   const dbTotal = dbData?.total ?? 0;
   const totalMatchedListings = dbData ? dbTotal : filtered.length;
@@ -1732,62 +1769,62 @@ export default function DirectoryPage() {
           <section className="mb-6 space-y-4 rounded-xl border border-gray-200 bg-white p-4 shadow-sm" aria-labelledby="professional-filter-heading">
             <div>
               <h2 id="professional-filter-heading" className="text-base font-bold text-slate-950">Healthcare Professional filters</h2>
-              <p className="mt-1 text-sm text-slate-700">Apply one or more published professional details. A selected location remains exact, and organization records are excluded.</p>
+              <p className="mt-1 text-sm text-slate-700">Apply one or more published professional details. Counts show complete professional records matching your location and other active filters before you choose an option.</p>
             </div>
             <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               <label className="block">
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Profession</span>
                 <select value={professionFilter} onChange={(event) => setProfessionFilter(event.target.value)} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
-                  <option value="">Any profession</option>
-                  {PROFESSIONAL_FILTER_OPTIONS.map(option => <option key={option} value={option}>{option}</option>)}
+                  <option value="">{filterOptionLabel("Any profession", filterCounts?.profession.total, filterCountsFetching)}</option>
+                  {PROFESSIONAL_FILTER_OPTIONS.map(option => <option key={option} value={option}>{filterOptionLabel(option, filterCounts?.profession.values[option], filterCountsFetching)}</option>)}
                 </select>
               </label>
               <label className="block">
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Condition</span>
                 <select value={conditionFilter} onChange={(event) => setConditionFilter(event.target.value)} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
-                  <option value="">Any condition</option>
-                  {CONDITION_FILTER_OPTIONS.map(option => <option key={option} value={option}>{option}</option>)}
+                  <option value="">{filterOptionLabel("Any condition", filterCounts?.condition.total, filterCountsFetching)}</option>
+                  {CONDITION_FILTER_OPTIONS.map(option => <option key={option} value={option}>{filterOptionLabel(option, filterCounts?.condition.values[option], filterCountsFetching)}</option>)}
                 </select>
               </label>
               <label className="block">
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Insurance</span>
                 <select value={insuranceFilter} onChange={(event) => setInsuranceFilter(event.target.value)} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
-                  <option value="">Any published insurance detail</option>
-                  {INSURANCE_FILTER_OPTIONS.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
+                  <option value="">{filterOptionLabel("Any published insurance detail", filterCounts?.insurance.total, filterCountsFetching)}</option>
+                  {INSURANCE_FILTER_OPTIONS.map(option => <option key={option.value} value={option.value}>{filterOptionLabel(option.label, filterCounts?.insurance.values[option.value], filterCountsFetching)}</option>)}
                 </select>
               </label>
               <label className="block">
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Language</span>
                 <select value={languageFilter} onChange={(event) => setLanguageFilter(event.target.value)} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
-                  <option value="">Any published language</option>
-                  {LANGUAGE_FILTER_OPTIONS.map(option => <option key={option} value={option}>{option}</option>)}
+                  <option value="">{filterOptionLabel("Any published language", filterCounts?.language.total, filterCountsFetching)}</option>
+                  {LANGUAGE_FILTER_OPTIONS.map(option => <option key={option} value={option}>{filterOptionLabel(option, filterCounts?.language.values[option], filterCountsFetching)}</option>)}
                 </select>
               </label>
               <label className="block">
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Age group</span>
                 <select value={ageGroupFilter} onChange={(event) => setAgeGroupFilter(event.target.value as typeof ageGroupFilter)} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
-                  <option value="">Any age group</option>
-                  {AGE_GROUP_FILTER_OPTIONS.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
+                  <option value="">{filterOptionLabel("Any age group", filterCounts?.ageGroup.total, filterCountsFetching)}</option>
+                  {AGE_GROUP_FILTER_OPTIONS.map(option => <option key={option.value} value={option.value}>{filterOptionLabel(option.label, filterCounts?.ageGroup.values[option.value], filterCountsFetching)}</option>)}
                 </select>
               </label>
               <label className="block">
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Visit type</span>
                 <select value={visitTypeFilter} onChange={(event) => setVisitTypeFilter(event.target.value as VisitTypeFilter)} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
-                  <option value="">Any published visit type</option>
-                  {VISIT_TYPE_FILTER_OPTIONS.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
+                  <option value="">{filterOptionLabel("Any published visit type", filterCounts?.visitType.total, filterCountsFetching)}</option>
+                  {VISIT_TYPE_FILTER_OPTIONS.map(option => <option key={option.value} value={option.value}>{filterOptionLabel(option.label, filterCounts?.visitType.values[option.value], filterCountsFetching)}</option>)}
                 </select>
               </label>
               <label className="block">
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Availability</span>
                 <select value={availabilityFilter} onChange={(event) => setAvailabilityFilter(event.target.value as AvailabilityFilter)} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
-                  <option value="">Any published availability detail</option>
-                  {AVAILABILITY_FILTER_OPTIONS.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
+                  <option value="">{filterOptionLabel("Any published availability detail", filterCounts?.availability.total, filterCountsFetching)}</option>
+                  {AVAILABILITY_FILTER_OPTIONS.map(option => <option key={option.value} value={option.value}>{filterOptionLabel(option.label, filterCounts?.availability.values[option.value], filterCountsFetching)}</option>)}
                 </select>
               </label>
               <label className="block">
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">ADA accessible</span>
                 <select value={adaAccessibleFilter} onChange={(event) => setAdaAccessibleFilter(event.target.value as typeof adaAccessibleFilter)} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
-                  <option value="">Any published detail</option><option value="yes">Yes — source mentions accessibility</option><option value="no">No — source states unavailable</option>
+                  <option value="">{filterOptionLabel("Any published detail", filterCounts?.adaAccessible.total, filterCountsFetching)}</option><option value="yes">{filterOptionLabel("Yes — source mentions accessibility", filterCounts?.adaAccessible.values.yes, filterCountsFetching)}</option><option value="no">{filterOptionLabel("No — source states unavailable", filterCounts?.adaAccessible.values.no, filterCountsFetching)}</option>
                 </select>
               </label>
             </div>
@@ -1798,7 +1835,7 @@ export default function DirectoryPage() {
                   <p className="mt-1 max-w-2xl text-xs leading-5 text-teal-900">This optional filter shows reviewed listings whose source text explicitly mentioned sedation. Confirm current availability, clinical fit, and scheduling with the provider.</p>
                 </div>
                 <button type="button" onClick={() => setPublishedSedationOnly(!publishedSedationOnly)} className={`rounded-lg px-4 py-2 text-xs font-bold transition-colors ${publishedSedationOnly ? "bg-teal-700 text-white" : "border border-teal-300 bg-white text-teal-800 hover:bg-teal-100"}`}>
-                  {publishedSedationOnly ? "Sedation filter on" : "Show published sedation"}
+                  {publishedSedationOnly ? "Sedation filter on" : filterOptionLabel("Show published sedation", filterCounts?.sedation.values.published, filterCountsFetching)}
                 </button>
               </div>
             </div>

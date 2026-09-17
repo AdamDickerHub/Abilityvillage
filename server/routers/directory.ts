@@ -14,6 +14,7 @@ import { eq, desc } from "drizzle-orm";
 import { isHoneypotTriggered } from "../_core/antiSpam";
 import { sendApplicantDecisionEmail } from "../_core/notification";
 import { conditions } from "../../client/src/data/conditions";
+import { getConditionSearchTerms } from "../../shared/conditionSearch";
 import { CANADA, USA } from "../../client/src/data/locationHierarchy";
 
 const submitOrgSchema = z.object({
@@ -70,40 +71,187 @@ const publicAutismSpeaksExclusion = sql`LOWER(name) NOT LIKE '%autism speaks%'
   AND LOWER(COALESCE(website, '')) NOT LIKE '%autismspeaks.org%'
   AND LOWER(COALESCE(sourceUrl, '')) NOT LIKE '%autismspeaks.org%'`;
 
+const directorySearchInputSchema = z.object({
+  query: z.string().max(200).optional(),
+  condition: z.string().max(200).optional(),
+  conditionTerms: z.array(z.string().max(200)).max(12).optional(),
+  region: z.string().max(64).optional(),
+  country: z.string().max(128).optional(),
+  state: z.string().max(128).optional(),
+  city: z.string().max(128).optional(),
+  service: z.string().max(128).optional(),
+  profession: z.string().max(128).optional(),
+  insurance: z.string().max(128).optional(),
+  language: z.string().max(128).optional(),
+  ageGroup: z.enum(["children", "teens", "adolescents", "adults", "seniors", "all_ages"]).optional(),
+  visitType: z.enum(["in_office", "telehealth"]).optional(),
+  availability: z.enum(["accepting_new_patients", "waitlist"]).optional(),
+  telehealth: z.enum(["yes", "no"]).optional(),
+  adaAccessible: z.enum(["yes", "no"]).optional(),
+  sedationOnly: z.boolean().optional().default(false),
+  category: z.string().max(128).optional(),
+  type: z.enum(["Organization", "Professional", "all"]).default("all"),
+  sortBy: z.enum(["relevance", "name_asc", "name_desc", "newest", "distance"]).default("relevance"),
+  originLat: z.number().min(-90).max(90).optional(),
+  originLng: z.number().min(-180).max(180).optional(),
+  strictRadiusOnly: z.boolean().optional().default(false),
+  radiusKm: z.number().positive().max(5000).optional(),
+  limit: z.number().min(1).max(50).default(20),
+  offset: z.number().min(0).default(0),
+});
+
+type DirectorySearchInput = z.infer<typeof directorySearchInputSchema>;
+type DirectoryFacetKey = "profession" | "condition" | "insurance" | "language" | "ageGroup" | "visitType" | "availability" | "adaAccessible" | "sedation";
+
+const DIRECTORY_FACET_PROFESSIONS = [
+  "Acupuncturist", "Allergist / Immunologist", "Behavior analyst", "Cardiologist", "Chiropractor", "Clinic/center",
+  "Clinic/center, Physical Therapy", "Coach / Consultant", "Counselor", "Dentist", "Dermatology",
+  "Dermatology, Pediatric Dermatology", "Dermatology, Procedural Dermatology", "Diagnostic Lab", "Dental hygienist",
+  "Educator / Tutor", "Emergency Medicine", "ENT Specialist", "Gastroenterologist", "Genetics Clinic",
+  "Hospice / Palliative Care", "Hospital", "Imaging Center", "Massage Therapist", "Medical Genetics, Clinical Genetics (m.d.)",
+  "Naturopathic Doctor", "Neurologist", "Nurse practitioner", "Nurse Practitioner / PA", "Nutritionist / Dietitian", "OB/GYN",
+  "Occupational Therapist", "Occupational Therapy Assistant", "Occupational Therapy Assistant, Feeding, Eating & Swallowing",
+  "Oncologist", "Ophthalmologist", "Optometrist", "Oral surgeon", "Otolaryngology, Pediatric Otolaryngology",
+  "Pain Medicine, Interventional Pain Medicine", "Pediatric Genetics Clinic", "Pediatric Medical Geneticist", "Pediatrician",
+  "Pharmacist", "Physical Therapist", "Physical Therapy Assistant", "Physician", "Primary Care Physician", "Psychiatrist",
+  "Psychologist", "Reading Specialist (special Education)", "Rheumatologist", "Sleep Clinic", "Social Worker", "Special educator",
+  "Specialist", "Specialist/technologist, Audiology Assistant", "Speech-language pathologist", "Substance Abuse Counselor", "Surgeon",
+  "Therapist", "Urologist",
+] as const;
+const DIRECTORY_FACET_INSURANCE = ["__unknown__", "Aetna", "Anthem BCBS", "Child Health Plus", "Cigna", "Emblem Health", "Empire BlueCross BlueShield", "Fidelis Care", "Healthfirst", "Medicaid", "Medicare", "Oscar Health", "Oxford", "Private insurance", "Self-pay", "UnitedHealthcare"] as const;
+const DIRECTORY_FACET_AGE_GROUPS = ["children", "adolescents", "adults", "seniors"] as const;
+const DIRECTORY_FACET_VISIT_TYPES = ["in_office", "telehealth"] as const;
+const DIRECTORY_FACET_AVAILABILITY = ["accepting_new_patients", "waitlist"] as const;
+const DIRECTORY_FACET_ADA = ["yes", "no"] as const;
+
+function getDirectoryRows(result: any): any[] {
+  return Array.isArray(result?.[0]) ? result[0] : Array.isArray(result) ? result : [];
+}
+
+function conditionPredicate(terms: string[]) {
+  const uniqueTerms = Array.from(new Set(terms.map(term => term.trim()).filter(Boolean)));
+  const predicates = uniqueTerms.map(term => {
+    const likeTerm = `%${term}%`;
+    return sql`(conditions LIKE ${likeTerm} OR description LIKE ${likeTerm} OR services LIKE ${likeTerm} OR specialties LIKE ${likeTerm})`;
+  });
+  return predicates.length > 0 ? sql`(${sql.join(predicates, sql` OR `)})` : sql`1 = 0`;
+}
+
+function professionPredicate(profession: string) {
+  const term = `%${profession}%`;
+  return sql`(category LIKE ${term} OR specialties LIKE ${term} OR services LIKE ${term} OR description LIKE ${term})`;
+}
+
+function insurancePredicate(insurance: string) {
+  if (insurance === "__unknown__") return sql`(insurance IS NULL OR TRIM(insurance) = '' OR TRIM(insurance) IN ('[]', 'null'))`;
+  const term = `%${insurance}%`;
+  return sql`insurance LIKE ${term}`;
+}
+
+function ageGroupPredicate(ageGroup: string) {
+  if (ageGroup === "children") return sql`(description LIKE '%child%' OR description LIKE '%pediatric%' OR services LIKE '%child%' OR services LIKE '%pediatric%' OR specialties LIKE '%child%' OR specialties LIKE '%pediatric%')`;
+  if (ageGroup === "teens" || ageGroup === "adolescents") return sql`(description LIKE '%teen%' OR description LIKE '%adolescent%' OR services LIKE '%teen%' OR services LIKE '%adolescent%' OR specialties LIKE '%teen%' OR specialties LIKE '%adolescent%')`;
+  if (ageGroup === "adults") return sql`(description LIKE '%adult%' OR services LIKE '%adult%' OR specialties LIKE '%adult%')`;
+  if (ageGroup === "seniors") return sql`(description LIKE '%senior%' OR description LIKE '%geriatric%' OR description LIKE '%older adult%' OR services LIKE '%senior%' OR services LIKE '%geriatric%' OR specialties LIKE '%senior%' OR specialties LIKE '%geriatric%')`;
+  return sql`(description LIKE '%all age%' OR description LIKE '%all-age%' OR services LIKE '%all age%' OR services LIKE '%all-age%')`;
+}
+
+function visitTypePredicate(visitType: string) {
+  return visitType === "telehealth"
+    ? sql`(description LIKE '%telehealth%' OR description LIKE '%virtual visit%' OR description LIKE '%remote visit%' OR services LIKE '%telehealth%' OR services LIKE '%virtual%' OR services LIKE '%remote%')`
+    : sql`(description LIKE '%in-office%' OR description LIKE '%in office%' OR services LIKE '%in-office%' OR services LIKE '%in office%')`;
+}
+
+function availabilityPredicate(availability: string) {
+  return availability === "waitlist"
+    ? sql`(description LIKE '%waitlist%' OR services LIKE '%waitlist%')`
+    : sql`(description LIKE '%accepting new patient%' OR services LIKE '%accepting new patient%')`;
+}
+
+function adaPredicate(adaAccessible: string) {
+  return adaAccessible === "no"
+    ? sql`(description LIKE '%not ada accessible%' OR description LIKE '%not wheelchair accessible%' OR services LIKE '%not ada accessible%' OR services LIKE '%not wheelchair accessible%')`
+    : sql`(description LIKE '%ada accessible%' OR description LIKE '%wheelchair accessible%' OR services LIKE '%ada accessible%' OR services LIKE '%wheelchair accessible%')`;
+}
+
+function buildFacetWhere(input: DirectorySearchInput, exclude: DirectoryFacetKey | null, distanceKmExpression: ReturnType<typeof sql>) {
+  const { query, condition, conditionTerms, region, country, state, city, service, profession, insurance, language, ageGroup, visitType, availability, telehealth, adaAccessible, sedationOnly, category, type, strictRadiusOnly, radiusKm } = input;
+  const whereParts: ReturnType<typeof sql>[] = [
+    sql`id REGEXP '^[0-9]+$'`,
+    sql`TRIM(COALESCE(name, '')) <> '' AND TRIM(COALESCE(category, '')) <> '' AND TRIM(COALESCE(country, '')) <> '' AND (TRIM(COALESCE(city, '')) <> '' OR TRIM(COALESCE(state, '')) <> '' OR TRIM(COALESCE(address, '')) <> '')`,
+    publicAutismSpeaksExclusion,
+  ];
+  const add = (facet: DirectoryFacetKey | null, part: ReturnType<typeof sql>) => {
+    if (facet !== exclude) whereParts.push(part);
+  };
+  const normalizedQuery = query?.trim() ?? "";
+  const normalizedConditionTerms = Array.from(new Set([condition, ...(conditionTerms ?? [])].map(term => term?.trim()).filter((term): term is string => Boolean(term))));
+  const normalizedState = state?.trim().toUpperCase();
+  const locationHierarchy = region === "canada" ? CANADA : USA;
+  const stateNameByCode = Object.fromEntries(locationHierarchy.level2.map(({ value, label }) => [value.toUpperCase(), label]));
+  const expandedStateName = normalizedState ? stateNameByCode[normalizedState] : undefined;
+  const streetLikeQuery = /\d/.test(normalizedQuery) && /\b(?:st\.?|street|rd\.?|road|ave\.?|avenue|blvd\.?|boulevard|dr\.?|drive|ln\.?|lane|suite|ste\.?|postal|zip)\b/i.test(normalizedQuery);
+
+  if (streetLikeQuery) add(null, sql`1 = 0`);
+  if (normalizedQuery && !streetLikeQuery) {
+    const likeQuery = `%${normalizedQuery}%`;
+    add(null, sql`(name LIKE ${likeQuery} OR description LIKE ${likeQuery} OR services LIKE ${likeQuery} OR specialties LIKE ${likeQuery} OR conditions LIKE ${likeQuery} OR category LIKE ${likeQuery})`);
+  }
+  if (normalizedConditionTerms.length > 0) add("condition", conditionPredicate(normalizedConditionTerms));
+  if (region && region !== "all") add(null, sql`region = ${region}`);
+  if (country?.trim()) add(null, sql`LOWER(country) = LOWER(${country.trim()})`);
+  if (normalizedState) add(null, expandedStateName ? sql`(UPPER(TRIM(state)) = ${normalizedState} OR LOWER(TRIM(state)) = LOWER(${expandedStateName}))` : sql`UPPER(TRIM(state)) = ${normalizedState}`);
+  if (city?.trim()) add(null, sql`LOWER(city) = LOWER(${city.trim()})`);
+  if (service?.trim()) {
+    const serviceTerm = `%${service.trim()}%`;
+    add(null, sql`(services LIKE ${serviceTerm} OR specialties LIKE ${serviceTerm} OR category LIKE ${serviceTerm} OR description LIKE ${serviceTerm})`);
+  }
+  if (profession?.trim()) add("profession", professionPredicate(profession.trim()));
+  if (insurance?.trim()) add("insurance", insurancePredicate(insurance.trim()));
+  if (language?.trim()) {
+    const languageTerm = `%${language.trim()}%`;
+    add("language", sql`languages LIKE ${languageTerm}`);
+  }
+  if (ageGroup) add("ageGroup", ageGroupPredicate(ageGroup));
+  if (visitType) add("visitType", visitTypePredicate(visitType));
+  if (availability) add("availability", availabilityPredicate(availability));
+  if (telehealth === "yes") add(null, visitTypePredicate("telehealth"));
+  if (telehealth === "no") add(null, sql`(description LIKE '%no telehealth%' OR description LIKE '%does not offer telehealth%' OR services LIKE '%no telehealth%' OR services LIKE '%does not offer telehealth%')`);
+  if (adaAccessible) add("adaAccessible", adaPredicate(adaAccessible));
+  if (sedationOnly) add("sedation", sql`services LIKE '%Published sedation option%'`);
+  if (category?.trim() && category !== "all") add(null, sql`category LIKE ${`%${category.trim()}%`}`);
+  if (type !== "all") add(null, sql`type = ${type}`);
+  if (strictRadiusOnly && Number.isFinite(input.originLat) && Number.isFinite(input.originLng) && radiusKm) {
+    add(null, sql`${distanceKmExpression} <= ${radiusKm}`);
+  }
+
+  return sql`WHERE ${sql.join(whereParts, sql` AND `)}`;
+}
+
+async function getFacetCountSet(
+  db: NonNullable<Awaited<ReturnType<typeof getDb>>>,
+  input: DirectorySearchInput,
+  facet: DirectoryFacetKey,
+  options: readonly string[],
+  predicate: (option: string) => ReturnType<typeof sql>,
+  distanceKmExpression: ReturnType<typeof sql>,
+) {
+  const selectParts = options.map((option, index) => sql`SUM(CASE WHEN ${predicate(option)} THEN 1 ELSE 0 END) AS ${sql.raw(`facet_${index}`)}`);
+  const result = await db.execute(sql`SELECT COUNT(*) AS total, ${sql.join(selectParts, sql`, `)} FROM directory_listings ${buildFacetWhere(input, facet, distanceKmExpression)}`) as any;
+  const row = getDirectoryRows(result)[0] ?? {};
+  return {
+    total: Number(row.total ?? 0),
+    values: Object.fromEntries(options.map((option, index) => [option, Number(row[`facet_${index}`] ?? 0)])),
+  };
+}
+
 export const directoryRouter = router({
   /**
    * Search the DB-backed directory of 39,000+ organizations and professionals.
    * Supports keyword search, region/state/category/type filters, and pagination.
    */
   search: publicProcedure
-    .input(z.object({
-      query: z.string().max(200).optional(),
-      condition: z.string().max(200).optional(),
-      conditionTerms: z.array(z.string().max(200)).max(12).optional(),
-      region: z.string().max(64).optional(),
-      country: z.string().max(128).optional(),
-      state: z.string().max(128).optional(),
-      city: z.string().max(128).optional(),
-      service: z.string().max(128).optional(),
-      profession: z.string().max(128).optional(),
-      insurance: z.string().max(128).optional(),
-      language: z.string().max(128).optional(),
-      ageGroup: z.enum(["children", "teens", "adolescents", "adults", "seniors", "all_ages"]).optional(),
-      visitType: z.enum(["in_office", "telehealth"]).optional(),
-      availability: z.enum(["accepting_new_patients", "waitlist"]).optional(),
-      telehealth: z.enum(["yes", "no"]).optional(),
-      adaAccessible: z.enum(["yes", "no"]).optional(),
-      sedationOnly: z.boolean().optional().default(false),
-      category: z.string().max(128).optional(),
-      type: z.enum(["Organization", "Professional", "all"]).default("all"),
-      sortBy: z.enum(["relevance", "name_asc", "name_desc", "newest", "distance"]).default("relevance"),
-      originLat: z.number().min(-90).max(90).optional(),
-      originLng: z.number().min(-180).max(180).optional(),
-      strictRadiusOnly: z.boolean().optional().default(false),
-      radiusKm: z.number().positive().max(5000).optional(),
-      limit: z.number().min(1).max(50).default(20),
-      offset: z.number().min(0).default(0),
-    }))
+    .input(directorySearchInputSchema)
     .query(async ({ input, ctx }) => {
       const db = await getDb();
       if (!db) return { results: [], total: 0 };
@@ -351,6 +499,58 @@ export const directoryRouter = router({
       });
 
       return { results, total };
+    }),
+
+  /**
+   * Count the complete public professional records matching each visible filter
+   * choice. Each facet excludes only its own active value, so a visitor can see
+   * the result total they would get before changing that particular control.
+   */
+  getFilterCounts: publicProcedure
+    .input(directorySearchInputSchema)
+    .query(async ({ input, ctx }) => {
+      const db = await getDb();
+      if (!db) return null;
+
+      const hasDistanceOrigin = Number.isFinite(input.originLat) && Number.isFinite(input.originLng);
+      if (hasDistanceOrigin && !ctx.user) {
+        throw new TRPCError({ code: "UNAUTHORIZED", message: "Sign in to sort listings by distance." });
+      }
+
+      const normalizedFreeText = input.query?.trim() ?? "";
+      const streetLikeQuery = /\d/.test(normalizedFreeText) && /\b(?:st\.?|street|rd\.?|road|ave\.?|avenue|blvd\.?|boulevard|dr\.?|drive|ln\.?|lane|suite|ste\.?|postal|zip)\b/i.test(normalizedFreeText);
+      const locationTermQuery = normalizedFreeText && !streetLikeQuery
+        ? await db.execute(sql`SELECT 1 FROM directory_listings WHERE LOWER(TRIM(city)) = LOWER(${normalizedFreeText}) OR LOWER(TRIM(state)) = LOWER(${normalizedFreeText}) OR LOWER(TRIM(country)) = LOWER(${normalizedFreeText}) LIMIT 1`) as unknown as [unknown[], unknown]
+        : [[], null] as unknown as [unknown[], unknown];
+      if (streetLikeQuery || locationTermQuery[0].length > 0) return null;
+
+      const distanceKmExpression = hasDistanceOrigin
+        ? sql`CASE WHEN coordinateSource = 'published_street_address_geocode'
+                    AND coordinateAddress IS NOT NULL
+                    AND lat REGEXP '^-?[0-9]+(\.[0-9]+)?$'
+                    AND lng REGEXP '^-?[0-9]+(\.[0-9]+)?$'
+                   THEN 6371.0088 * ACOS(LEAST(1, GREATEST(-1,
+                     COS(RADIANS(${input.originLat!})) * COS(RADIANS(CAST(lat AS DECIMAL(10,7))))
+                     * COS(RADIANS(CAST(lng AS DECIMAL(10,7))) - RADIANS(${input.originLng!}))
+                     + SIN(RADIANS(${input.originLat!})) * SIN(RADIANS(CAST(lat AS DECIMAL(10,7))))
+                   ))) ELSE NULL END`
+        : sql`NULL`;
+      const professionalInput = { ...input, type: "Professional" as const };
+      const conditionOptions = Array.from(new Set(conditions.map(condition => condition.name))).sort((a, b) => a.localeCompare(b));
+
+      const [profession, condition, insurance, language, ageGroup, visitType, availability, adaAccessible, sedation] = await Promise.all([
+        getFacetCountSet(db, professionalInput, "profession", DIRECTORY_FACET_PROFESSIONS, professionPredicate, distanceKmExpression),
+        getFacetCountSet(db, professionalInput, "condition", conditionOptions, option => conditionPredicate(getConditionSearchTerms(option)), distanceKmExpression),
+        getFacetCountSet(db, professionalInput, "insurance", DIRECTORY_FACET_INSURANCE, insurancePredicate, distanceKmExpression),
+        getFacetCountSet(db, professionalInput, "language", ["English"], option => sql`languages LIKE ${`%${option}%`}`, distanceKmExpression),
+        getFacetCountSet(db, professionalInput, "ageGroup", DIRECTORY_FACET_AGE_GROUPS, ageGroupPredicate, distanceKmExpression),
+        getFacetCountSet(db, professionalInput, "visitType", DIRECTORY_FACET_VISIT_TYPES, visitTypePredicate, distanceKmExpression),
+        getFacetCountSet(db, professionalInput, "availability", DIRECTORY_FACET_AVAILABILITY, availabilityPredicate, distanceKmExpression),
+        getFacetCountSet(db, professionalInput, "adaAccessible", DIRECTORY_FACET_ADA, adaPredicate, distanceKmExpression),
+        getFacetCountSet(db, professionalInput, "sedation", ["published"], () => sql`services LIKE '%Published sedation option%'`, distanceKmExpression),
+      ]);
+
+      return { profession, condition, insurance, language, ageGroup, visitType, availability, adaAccessible, sedation };
     }),
 
   /** Get a single listing by ID */

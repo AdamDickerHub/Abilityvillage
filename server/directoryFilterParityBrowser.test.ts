@@ -16,13 +16,17 @@ test("healthcare directory retains legacy filter choices and applies them at des
 
     const filterPanel = desktopPage.locator("section[aria-labelledby='professional-filter-heading']");
     await filterPanel.getByText("Profession", { exact: true }).waitFor();
-    expect(await desktopPage.getByRole("option", { name: "Dentist", exact: true }).count()).toBeGreaterThan(0);
-    expect(await desktopPage.getByRole("option", { name: "Pediatrician", exact: true }).count()).toBeGreaterThan(0);
-    expect(await desktopPage.getByRole("option", { name: "Aetna", exact: true }).count()).toBeGreaterThan(0);
-    expect(await desktopPage.getByRole("option", { name: "English", exact: true }).count()).toBeGreaterThan(0);
-    expect(await desktopPage.getByRole("option", { name: "Seniors", exact: true }).count()).toBeGreaterThan(0);
-    expect(await desktopPage.getByRole("option", { name: /Telehealth \/ remote/ }).count()).toBeGreaterThan(0);
-    expect(await desktopPage.getByRole("option", { name: /Accepting new patients/ }).count()).toBeGreaterThan(0);
+    await desktopPage.waitForFunction(() =>
+      [...document.querySelectorAll("option")].some((option) => /^Dentist \(\d+\)$/.test(option.textContent ?? "")),
+      undefined,
+      { timeout: 30_000 },
+    );
+    expect(await desktopPage.getByRole("option", { name: /^Pediatrician \(\d+\)$/ }).count()).toBeGreaterThan(0);
+    expect(await desktopPage.getByRole("option", { name: /^Aetna \(\d+\)$/ }).count()).toBeGreaterThan(0);
+    expect(await desktopPage.getByRole("option", { name: /^English \(\d+\)$/ }).count()).toBeGreaterThan(0);
+    expect(await desktopPage.getByRole("option", { name: /^Seniors \(\d+\)$/ }).count()).toBeGreaterThan(0);
+    expect(await desktopPage.getByRole("option", { name: /Telehealth \/ remote.*\(\d+\)$/ }).count()).toBeGreaterThan(0);
+    expect(await desktopPage.getByRole("option", { name: /Accepting new patients.*\(\d+\)$/ }).count()).toBeGreaterThan(0);
 
     await desktopPage.locator("label", { hasText: /^Profession/ }).locator("select").selectOption("Dentist");
     await desktopPage.getByRole("button", { name: "Profession: Dentist" }).waitFor();

@@ -7,6 +7,12 @@
 - [x] Add focused filter regression coverage and verify filter combinations at desktop and phone widths
 - [x] Publish and recheck the live healthcare directory filters on the Ability Village domain
 
+## Current request: Directory Filter Choice Counts
+- [x] Define accurate match-count semantics for every directory filter option and its active context
+- [x] Display source-backed matching counts beside each available directory filter choice without changing current filter routes or layout
+- [x] Add focused count correctness and responsive filter-panel regression coverage
+- [ ] Publish and verify the live filter-choice counts on the Ability Village domain
+
 ## Current request: Site-wide Resource Hub Naming
 - [x] Define the canonical public Resource Hub names for all existing community hubs while preserving their current routes
 - [x] Update hub titles, shared navigation, footer, home and discovery cards, cross-hub links, guide returns, breadcrumbs, and relevant metadata to use the canonical Resource Hub names
