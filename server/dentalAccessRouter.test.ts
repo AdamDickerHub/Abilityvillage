@@ -56,6 +56,7 @@ import { dentalAccessRouter } from "./routers/dentalAccess";
 
 const publicContext = { user: null } as any;
 const visitorContext = { user: { id: 4, role: "user" } } as any;
+const editorContext = { user: { id: 8, role: "editor" } } as any;
 
 describe("Dental Access petition router", () => {
   it("requires explicit consent and returns only aggregate information after a private signature", async () => {
@@ -99,6 +100,13 @@ describe("Dental Access petition router", () => {
   it("keeps campaign review access restricted to editors and administrators", async () => {
     const visitorCaller = dentalAccessRouter.createCaller(visitorContext);
     await expect(visitorCaller.editorSummary()).rejects.toMatchObject({ code: "FORBIDDEN" });
+  });
+
+  it("reserves the complete petition signer list for administrators rather than editor or public routes", async () => {
+    const visitorCaller = dentalAccessRouter.createCaller(visitorContext);
+    const editorCaller = dentalAccessRouter.createCaller(editorContext);
+    await expect(visitorCaller.adminListSignatures({ page: 0, pageSize: 25 })).rejects.toMatchObject({ code: "FORBIDDEN" });
+    await expect(editorCaller.adminListSignatures({ page: 0, pageSize: 25 })).rejects.toMatchObject({ code: "FORBIDDEN" });
   });
 
   it("records only anonymous campaign action categories and reports aggregate activity", async () => {

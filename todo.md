@@ -1,5 +1,11 @@
 # AbilityHub TODO
 
+## Current request: Petition Supporter List in Admin
+- [x] Provide a dedicated administrator-only Dental Access supporter list using existing private petition records
+- [x] Add search and pagination without exposing supporter details on public or editor-facing surfaces
+- [x] Link the supporter list prominently from the Ability Village Admin Dashboard and safeguard route access
+- [ ] Add focused access, data-contract, and responsive browser coverage; publish and verify on the live domain
+
 ## Current request: Dental Petition Embed Widget
 - [x] Create a responsive, accessible embeddable petition action card with an official full-petition call to action
 - [x] Add a copyable iframe snippet and clear installation guidance to the public petition page

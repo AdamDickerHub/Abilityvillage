@@ -1,5 +1,5 @@
 import { TRPCError } from "@trpc/server";
-import { count, desc, eq } from "drizzle-orm";
+import { count, desc, eq, like, or } from "drizzle-orm";
 import { createHash } from "node:crypto";
 import { z } from "zod";
 import {
@@ -54,6 +54,13 @@ const shareActivityTypes = [
 const editorProcedure = protectedProcedure.use(({ ctx, next }) => {
   if (ctx.user.role !== "admin" && ctx.user.role !== "editor") {
     throw new TRPCError({ code: "FORBIDDEN", message: "Editor access required" });
+  }
+  return next();
+});
+
+const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
+  if (ctx.user.role !== "admin") {
+    throw new TRPCError({ code: "FORBIDDEN", message: "Administrator access required" });
   }
   return next();
 });
@@ -235,10 +242,39 @@ export const dentalAccessRouter = router({
     return { signatureCount: Number(signatures?.total ?? 0), pendingStories: Number(stories?.total ?? 0), pendingProfessionalFeedback: Number(professionals?.total ?? 0) };
   }),
 
-  editorListSignatures: editorProcedure.query(async () => {
+  /**
+   * The admin dashboard is the single purpose-built place for a complete signer
+   * list. It intentionally omits the email hash and is never available on a
+   * public or editor-only route.
+   */
+  adminListSignatures: adminProcedure.input(z.object({
+    page: z.number().int().min(0).default(0),
+    pageSize: z.number().int().min(10).max(100).default(25),
+    search: z.string().trim().max(160).optional(),
+  })).query(async ({ input }) => {
     const db = await getDb();
-    if (!db) return [];
-    return db.select().from(dentalPetitionSignatures).orderBy(desc(dentalPetitionSignatures.createdAt)).limit(250);
+    if (!db) return { items: [], total: 0, page: input.page, pageSize: input.pageSize };
+    const query = input.search?.trim();
+    const where = query
+      ? or(
+        like(dentalPetitionSignatures.fullName, `%${query}%`),
+        like(dentalPetitionSignatures.email, `%${query}%`),
+        like(dentalPetitionSignatures.country, `%${query}%`),
+        like(dentalPetitionSignatures.stateProvince, `%${query}%`),
+      )
+      : undefined;
+    const [totalRow] = await db.select({ total: count() }).from(dentalPetitionSignatures).where(where);
+    const items = await db.select({
+      id: dentalPetitionSignatures.id,
+      fullName: dentalPetitionSignatures.fullName,
+      email: dentalPetitionSignatures.email,
+      supporterType: dentalPetitionSignatures.supporterType,
+      country: dentalPetitionSignatures.country,
+      stateProvince: dentalPetitionSignatures.stateProvince,
+      consentedAt: dentalPetitionSignatures.consentedAt,
+      createdAt: dentalPetitionSignatures.createdAt,
+    }).from(dentalPetitionSignatures).where(where).orderBy(desc(dentalPetitionSignatures.createdAt)).limit(input.pageSize).offset(input.page * input.pageSize);
+    return { items, total: Number(totalRow?.total ?? 0), page: input.page, pageSize: input.pageSize };
   }),
 
   editorListStories: editorProcedure.input(z.object({ status: z.enum(["pending_review", "reviewing", "approved", "not_approved", "all"]).default("pending_review") })).query(async ({ input }) => {

@@ -49,6 +49,16 @@ const PETITION_EMBED_PREVIEW: RoutePreview = {
   robots: "noindex, follow",
 };
 
+const PRIVATE_WORKSPACE_PREVIEW: RoutePreview = {
+  title: "Private Workspace | Ability Village",
+  description: "A private Ability Village staff workspace.",
+  image: DEFAULT_PREVIEW_IMAGE,
+  imageAlt: "Ability Village community support",
+  imageWidth: 1200,
+  imageHeight: 630,
+  robots: "noindex, nofollow",
+};
+
 const SECTION_PREVIEWS: Array<{ match: (path: string) => boolean; title: string; description: string; imageAlt: string }> = [
   { match: (path) => path === "/shop", title: "Wear the Message — Ability Village Shirts", description: "Find Ability Village and community-support shirts with direct purchase links through Polar Magic Designs.", imageAlt: "Ability Village See the Ability shirt" },
   { match: (path) => path === "/directory" || path.startsWith("/directory/"), title: "Find Disability Support Near You", description: "Search Ability Village for professionals, organizations, and local support resources.", imageAlt: "Ability Village directory discovery" },
@@ -63,6 +73,7 @@ function escapeHtml(value: string) {
 
 function previewForRoute(requestUrl: string): RoutePreview {
   const path = requestUrl.split("?")[0]?.replace(/\/$/, "") || "/";
+  if (path === "/admin" || path.startsWith("/admin/") || path === "/editors" || path.startsWith("/editors/")) return PRIVATE_WORKSPACE_PREVIEW;
   if (path === "/petiton_for_dental_care") return PETITION_PREVIEW;
   if (path === "/embed/dental-access-petition") return PETITION_EMBED_PREVIEW;
   const section = SECTION_PREVIEWS.find((entry) => entry.match(path));
