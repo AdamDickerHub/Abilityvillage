@@ -26,7 +26,7 @@ const HUB_PATH_LABELS: Record<string, [string, string, string]> = {
   "/self-advocates": ["Start with your goal", "Build your private life plan", "Explore self-advocacy guides"],
   "/housing": ["Compare housing pathways", "Plan your next housing conversation", "Explore housing supports"],
   "/foster-care": ["Choose the foster care decision ahead", "Find foster support near you", "Explore guides for every stage"],
-  "/dentistry": ["Plan the next dental visit", "Find inclusive dental care", "Explore oral-health guides"],
+  "/dentistry": ["Sign the Dental Access petition", "Plan the next dental visit", "Find inclusive dental care"],
   "/advocates": ["Understand your next rights question", "Find advocacy support", "Explore legal and advocacy guides"],
   "/veterans": ["Start with a veteran support need", "Find veteran resources near you", "Explore benefits and transition guides"],
   "/technology": ["Start with an everyday task", "Compare support technology", "Explore technology guides"],
@@ -66,10 +66,10 @@ export default function HubHeroTableOfContents({ items, hubKey }: { items: HubHe
     setAutoItems(next);
   }, [items]);
   const resolvedItems = items === "auto" ? autoItems : items;
-  const publicItems = useMemo(() => ordered(resolvedItems, orderQuery.data?.hrefs ?? []), [resolvedItems, orderQuery.data?.hrefs]);
+  const publicItems = useMemo(() => items === "auto" ? ordered(resolvedItems, orderQuery.data?.hrefs ?? []) : resolvedItems, [items, resolvedItems, orderQuery.data?.hrefs]);
   const editorItems = useMemo(() => ordered(resolvedItems, draftOrder ?? orderQuery.data?.hrefs ?? []), [resolvedItems, draftOrder, orderQuery.data?.hrefs]);
   const starterRecommendations = useMemo(() => publicItems.slice(0, 2).map((item) => item.href), [publicItems]);
-  const publicRecommendations = orderQuery.data?.hasSavedRecommendations ? orderQuery.data.recommendedHrefs : starterRecommendations;
+  const publicRecommendations = items === "auto" && orderQuery.data?.hasSavedRecommendations ? orderQuery.data.recommendedHrefs : starterRecommendations;
   const primaryItems = useMemo(() => {
     const recommended = publicRecommendations.map((href) => publicItems.find((item) => item.href === href)).filter((item): item is HubHeroContentsItem => Boolean(item));
     const isSecondary = (item: HubHeroContentsItem) => /^(books|products|podcasts|related resources|people also ask)/i.test(item.label.trim());

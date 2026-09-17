@@ -4,6 +4,9 @@ interface SEOProps {
   title?: string;
   description?: string;
   image?: string;
+  imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   url?: string;
   type?: "website" | "article";
   keywords?: string;
@@ -23,10 +26,11 @@ function absoluteSiteUrl(url?: string) {
   return new URL(url, SITE_URL).toString();
 }
 
-export default function SEO({ title, description, image, url, type = "website", keywords, breadcrumbs, jsonLd, noindex = false }: SEOProps) {
+export default function SEO({ title, description, image, imageAlt, imageWidth = 1200, imageHeight = 630, url, type = "website", keywords, breadcrumbs, jsonLd, noindex = false }: SEOProps) {
   const fullTitle = title ? `${title} | Ability Village` : DEFAULT_TITLE;
   const fullDesc = description ?? DEFAULT_DESC;
   const fullImage = image ?? DEFAULT_IMAGE;
+  const fullImageAlt = imageAlt ?? `${fullTitle} preview`;
   const fullUrl = absoluteSiteUrl(url);
 
   useEffect(() => { // eslint-disable-line react-hooks/exhaustive-deps
@@ -67,12 +71,12 @@ export default function SEO({ title, description, image, url, type = "website", 
     // Ensure og:image is absolute URL
     const absoluteImage = fullImage.startsWith("http") ? fullImage : `${SITE_URL}${fullImage}`;
     setMeta('meta[property="og:image"]', 'property=og:image', absoluteImage);
-    setMeta('meta[property="og:image:alt"]', 'property=og:image:alt', `${fullTitle} preview`);
-    setMeta('meta[property="og:image:width"]', 'property=og:image:width', "1200");
-    setMeta('meta[property="og:image:height"]', 'property=og:image:height', "630");
+    setMeta('meta[property="og:image:alt"]', 'property=og:image:alt', fullImageAlt);
+    setMeta('meta[property="og:image:width"]', 'property=og:image:width', String(imageWidth));
+    setMeta('meta[property="og:image:height"]', 'property=og:image:height', String(imageHeight));
     setMeta('meta[property="og:locale"]', 'property=og:locale', "en_US");
     setMeta('meta[name="twitter:image"]', 'name=twitter:image', absoluteImage);
-    setMeta('meta[name="twitter:image:alt"]', 'name=twitter:image:alt', `${fullTitle} preview`);
+    setMeta('meta[name="twitter:image:alt"]', 'name=twitter:image:alt', fullImageAlt);
 
     // Canonical
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
@@ -119,7 +123,7 @@ export default function SEO({ title, description, image, url, type = "website", 
       script.textContent = JSON.stringify(schema);
       document.head.appendChild(script);
     });
-  }, [fullTitle, fullDesc, fullImage, fullUrl, type, keywords, noindex]);
+  }, [fullTitle, fullDesc, fullImage, fullImageAlt, imageWidth, imageHeight, fullUrl, type, keywords, noindex]);
 
   return null;
 }

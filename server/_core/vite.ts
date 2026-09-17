@@ -9,12 +9,15 @@ import viteConfig from "../../vite.config";
 const CANONICAL_ORIGIN = "https://abilityvillage.com";
 const DEFAULT_PREVIEW_IMAGE = `${CANONICAL_ORIGIN}/manus-storage/ability-village-link-preview_aa85d366.jpg`;
 const SHOP_PREVIEW_IMAGE = `${CANONICAL_ORIGIN}/manus-storage/ability-village-shop-preview_92b590c7.jpg`;
+const PETITION_PREVIEW_IMAGE = `${CANONICAL_ORIGIN}/manus-storage/pasted_file_vJxVZ1_image_d13d7d57.png`;
 
 type RoutePreview = {
   title: string;
   description: string;
   image: string;
   imageAlt: string;
+  imageWidth: number;
+  imageHeight: number;
 };
 
 const DEFAULT_PREVIEW: RoutePreview = {
@@ -22,6 +25,17 @@ const DEFAULT_PREVIEW: RoutePreview = {
   description: "Your global hub for disability and special needs support. Find professionals, organizations, and resources across 100+ countries covering 120+ conditions.",
   image: DEFAULT_PREVIEW_IMAGE,
   imageAlt: "Ability Village community support",
+  imageWidth: 1200,
+  imageHeight: 630,
+};
+
+const PETITION_PREVIEW: RoutePreview = {
+  title: "Dental Access for Every Ability Petition — Special-Needs Dental Care | Ability Village",
+  description: "Support Ability Village's Dental Access for Every Ability petition for more inclusive dental care for children and adults with disabilities and special healthcare needs.",
+  image: PETITION_PREVIEW_IMAGE,
+  imageAlt: "Sign the petition to help special-needs children and adults get the dental care they deserve",
+  imageWidth: 1254,
+  imageHeight: 1254,
 };
 
 const SECTION_PREVIEWS: Array<{ match: (path: string) => boolean; title: string; description: string; imageAlt: string }> = [
@@ -38,6 +52,7 @@ function escapeHtml(value: string) {
 
 function previewForRoute(requestUrl: string): RoutePreview {
   const path = requestUrl.split("?")[0]?.replace(/\/$/, "") || "/";
+  if (path === "/petiton_for_dental_care") return PETITION_PREVIEW;
   const section = SECTION_PREVIEWS.find((entry) => entry.match(path));
   if (!section) return DEFAULT_PREVIEW;
   return {
@@ -45,6 +60,8 @@ function previewForRoute(requestUrl: string): RoutePreview {
     description: section.description,
     image: path === "/shop" ? SHOP_PREVIEW_IMAGE : DEFAULT_PREVIEW_IMAGE,
     imageAlt: section.imageAlt,
+    imageWidth: 1200,
+    imageHeight: 630,
   };
 }
 
@@ -64,6 +81,8 @@ export function injectRouteCanonical(template: string, requestUrl: string) {
     .replace(/<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${escapeHtml(preview.description)}" />`)
     .replace(/<meta property="og:image" content="[^"]*" \/>/, `<meta property="og:image" content="${preview.image}" />`)
     .replace(/<meta property="og:image:alt" content="[^"]*" \/>/, `<meta property="og:image:alt" content="${escapeHtml(preview.imageAlt)}" />`)
+    .replace(/<meta property="og:image:width" content="[^"]*" \/>/, `<meta property="og:image:width" content="${preview.imageWidth}" />`)
+    .replace(/<meta property="og:image:height" content="[^"]*" \/>/, `<meta property="og:image:height" content="${preview.imageHeight}" />`)
     .replace(/<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${escapeHtml(preview.title)}" />`)
     .replace(/<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${escapeHtml(preview.description)}" />`)
     .replace(/<meta name="twitter:image" content="[^"]*" \/>/, `<meta name="twitter:image" content="${preview.image}" />`)

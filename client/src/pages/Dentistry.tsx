@@ -232,11 +232,31 @@ export default function DentistryPage() {
         heroImage="/manus-storage/section-dentistry_f5baa58d.jpg"
         heroColor="oklch(0.48 0.12 192)"
         badge="Sensory-Friendly · Sedation · Pediatric · International"
-        hubTableOfContents="auto"
+        hubTableOfContents={[
+          { label: "Sign the Dental Access petition", href: "#dental-petition-notice-heading" },
+          { label: "Plan the next dental visit", href: "#sensory-dentist-start-heading" },
+          { label: "Find inclusive dental care", href: "/directory?type=Professional&category=Inclusive%20Dentistry" },
+          { label: "Use the Open the Dental Chair pathway", href: "#open-dental-chair-pathway" },
+        ]}
         breadcrumb={[{ label: "Dentistry Resource Hub", href: "/dentistry" }]}
       >
 	        <div className="py-16">
 	          <div className="container space-y-20">
+	            <section aria-labelledby="dental-petition-notice-heading" className="overflow-hidden rounded-3xl border-2 border-amber-400 bg-slate-950 p-6 text-white shadow-lg sm:p-8">
+	              <div className="grid gap-6 lg:grid-cols-[1.2fr_.8fr] lg:items-center">
+	                <div>
+	                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-amber-200">Dental Access for Every Ability petition</p>
+	                  <h2 id="dental-petition-notice-heading" className="mt-2 text-3xl font-bold leading-tight sm:text-4xl" style={{ fontFamily: "'Playfair Display', serif" }}>Help make inclusive dental care easier to find.</h2>
+	                  <p className="mt-4 max-w-2xl text-base leading-7 text-slate-100">The petition brings together families, self-advocates, dental professionals, and community partners to support practical changes in accessible dental care.</p>
+	                  <Link href="/petiton_for_dental_care" className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-xl bg-amber-400 px-5 py-3 text-sm font-bold text-slate-950 transition-colors hover:bg-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"><Users className="h-4 w-4" />Read &amp; sign the petition <ArrowRight className="h-4 w-4" /></Link>
+	                </div>
+	                <div className="rounded-2xl border border-white/20 bg-white/10 p-5">
+	                  <h3 className="text-lg font-bold text-white">Looking for care now?</h3>
+	                  <p className="mt-2 text-sm leading-6 text-slate-100">The petition is a campaign for better access. Use the directory and call each office directly to confirm current supports, availability, and fit.</p>
+	                  <Link href="/directory?type=Professional&category=Inclusive%20Dentistry" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-amber-200 underline underline-offset-4 hover:text-white"><MapPin className="h-4 w-4" />Search dental professionals</Link>
+	                </div>
+	              </div>
+	            </section>
 	            <section className="overflow-hidden rounded-3xl border border-teal-200 bg-teal-50" aria-labelledby="sensory-dentist-start-heading">
 	              <div className="grid gap-0 lg:grid-cols-[1.2fr_.8fr]">
 	                <div className="p-7 sm:p-9">

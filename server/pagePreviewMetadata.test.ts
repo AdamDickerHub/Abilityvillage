@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { injectRouteCanonical } from "./_core/vite";
 
 const viteDelivery = readFileSync(resolve(process.cwd(), "server/_core/vite.ts"), "utf8");
 const baseDocument = readFileSync(resolve(process.cwd(), "client/index.html"), "utf8");
@@ -20,6 +21,17 @@ describe("crawler-visible page preview images", () => {
     expect(viteDelivery).toContain('ability-village-shop-preview_92b590c7.jpg');
     expect(viteDelivery).toContain('path === "/shop"');
     expect(viteDelivery).toContain('Wear the Message — Ability Village Shirts');
+  });
+
+  it("delivers the supplied campaign artwork to social crawlers for the dental petition", () => {
+    const page = injectRouteCanonical(baseDocument, "/petiton_for_dental_care");
+    const image = "https://abilityvillage.com/manus-storage/pasted_file_vJxVZ1_image_d13d7d57.png";
+    expect(page).toContain(`<meta property="og:image" content="${image}" />`);
+    expect(page).toContain(`<meta name="twitter:image" content="${image}" />`);
+    expect(page).toContain('<meta property="og:image:width" content="1254" />');
+    expect(page).toContain('<meta property="og:image:height" content="1254" />');
+    expect(page).toContain('Sign the petition to help special-needs children and adults get the dental care they deserve');
+    expect(page).toContain('Dental Access for Every Ability Petition — Special-Needs Dental Care');
   });
 
   it("rewrites title, description, Open Graph, Twitter, image, and canonical tags before application delivery", () => {

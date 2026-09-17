@@ -1,5 +1,11 @@
 # AbilityHub TODO
 
+## Current request: Dental Petition Discovery and Social Preview
+- [x] Set the supplied petition artwork as the crawler-visible Open Graph and Twitter image for the public petition route
+- [x] Add a clear petition pathway to the Dentistry Resource Hub and a prominent, dismissible homepage notification
+- [x] Add focused metadata and discoverability regression coverage with desktop and phone verification
+- [ ] Publish and recheck the social metadata and petition discovery paths on the live Ability Village domain
+
 ## Current request: Dental Petition Evidence Statistics
 - [x] Verify the supplied dental-access statistics against credible sources and replace unsupported universal wording with source-scoped findings
 - [x] Add an accessible evidence section with direct public-health, peer-reviewed, and professional-policy references to the Dental Access petition
