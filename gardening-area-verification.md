@@ -15,3 +15,7 @@ The public route is registered in the application, appears in the Resources navi
 ## Local validation
 
 On September 20, 2026, TypeScript passed and 12 focused assertions passed across gardening content/discovery, mobile browser behavior, checklist interaction, and crawler metadata. Desktop review at 1440 × 1100 confirmed a distinct gardening visual system, clear creator attribution, readable checklist, two visible demonstration cards, and an unobtrusive homepage discovery card. A 390 × 844 review confirmed stacked content, touch-sized actions, a readable creator block, a scrollable-but-contained checklist, and no horizontal overflow.
+
+## Release scope note
+
+At the user’s instruction on September 20, 2026, custom-domain production verification was intentionally excluded from this gardening-area request. The pending custom-domain monitor was stopped; this record therefore documents completed local interaction, metadata, desktop, and mobile validation only.
