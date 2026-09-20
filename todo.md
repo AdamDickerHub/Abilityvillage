@@ -1,5 +1,11 @@
 # AbilityHub TODO
 
+## Current request: Gardening for Every Ability
+- [x] Review Patrice’s supplied gardening guide, creator information, and two public demonstrations
+- [x] Build a public accessible gardening area with creator credit, inclusive start paths, and a device-saved Pop-Up Garden Checklist
+- [x] Add discovery from the homepage, Resources navigation, mobile menu, footer, and crawler-visible social metadata
+- [ ] Complete production verification for the new gardening area
+
 ## Current request: Petition Supporter List in Admin
 - [x] Provide a dedicated administrator-only Dental Access supporter list using existing private petition records
 - [x] Add search and pagination without exposing supporter details on public or editor-facing surfaces

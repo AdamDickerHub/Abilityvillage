@@ -9,7 +9,7 @@ import {
   Search, Brain, Smile, Heart, HandHeart, Baby, UserCheck,
   Star, Medal, Cpu, Users, Globe, ArrowRight, Shield,
   CheckCircle, Building2, Accessibility, BookOpen, LifeBuoy,
-  ChevronRight, Phone, Share2, Check, Link2, GripVertical, ChevronUp, ChevronDown, Headphones, ExternalLink, X
+  ChevronRight, Phone, Share2, Check, Link2, GripVertical, ChevronUp, ChevronDown, Headphones, ExternalLink, X, Sprout
 } from "lucide-react";
 import {
   Home as HomeIcon, DollarSign, GraduationCap, ClipboardList,
@@ -1347,6 +1347,16 @@ export default function Home() {
                 <LifeBuoy className="mt-0.5 h-5 w-5 shrink-0 text-slate-700" />
                 <span><span className="block text-sm font-bold text-slate-950">Why use this directory?</span><span className="mt-1 block text-sm leading-6 text-slate-600">Learn how published provider details, exact geographic scope, and direct confirmation help you use the Full Directory responsibly.</span><span className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-slate-800 underline underline-offset-4">How the directory works <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span></span>
               </Link>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="gardening-home-heading" className="border-b border-emerald-100 bg-[linear-gradient(120deg,#f4fbf4,#fff9ea)] py-12 sm:py-16">
+          <div className="container max-w-6xl">
+            <div className="grid gap-6 rounded-3xl border border-emerald-200 bg-white/85 p-6 shadow-sm sm:p-8 lg:grid-cols-[auto_1fr_auto] lg:items-center">
+              <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-800"><Sprout className="h-7 w-7" aria-hidden="true" /></span>
+              <div><p className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-800">New community resource</p><h2 id="gardening-home-heading" className="mt-2 font-serif text-2xl font-bold text-slate-950 sm:text-3xl">Gardening for Every Ability, created with Patrice</h2><p className="mt-2 max-w-3xl text-sm leading-6 text-slate-700">Start a small garden with flexible, accessible ideas, a device-saved Pop-Up Garden Checklist, and demonstrations from The Gardening Grandma.</p></div>
+              <Link href="/gardening" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2">Explore gardening <ArrowRight className="h-4 w-4" /></Link>
             </div>
           </div>
         </section>

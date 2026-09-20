@@ -10,6 +10,7 @@ const CANONICAL_ORIGIN = "https://abilityvillage.com";
 const DEFAULT_PREVIEW_IMAGE = `${CANONICAL_ORIGIN}/manus-storage/ability-village-link-preview_aa85d366.jpg`;
 const SHOP_PREVIEW_IMAGE = `${CANONICAL_ORIGIN}/manus-storage/ability-village-shop-preview_92b590c7.jpg`;
 const PETITION_PREVIEW_IMAGE = `${CANONICAL_ORIGIN}/manus-storage/pasted_file_vJxVZ1_image_d13d7d57.png`;
+const GARDENING_PREVIEW_IMAGE = `${CANONICAL_ORIGIN}/manus-storage/patrice_b89ac5c3.jpg`;
 
 type RoutePreview = {
   title: string;
@@ -49,6 +50,15 @@ const PETITION_EMBED_PREVIEW: RoutePreview = {
   robots: "noindex, follow",
 };
 
+const GARDENING_PREVIEW: RoutePreview = {
+  title: "Gardening for Every Ability — Created with Patrice | Ability Village",
+  description: "Start a small, accessible garden with practical family guidance, a Pop-Up Garden Checklist, and demonstrations created with Patrice, The Gardening Grandma.",
+  image: GARDENING_PREVIEW_IMAGE,
+  imageAlt: "Patrice, the Gardening Grandma, in a garden",
+  imageWidth: 936,
+  imageHeight: 781,
+};
+
 const PRIVATE_WORKSPACE_PREVIEW: RoutePreview = {
   title: "Private Workspace | Ability Village",
   description: "A private Ability Village staff workspace.",
@@ -76,6 +86,7 @@ function previewForRoute(requestUrl: string): RoutePreview {
   if (path === "/admin" || path.startsWith("/admin/") || path === "/editors" || path.startsWith("/editors/")) return PRIVATE_WORKSPACE_PREVIEW;
   if (path === "/petiton_for_dental_care") return PETITION_PREVIEW;
   if (path === "/embed/dental-access-petition") return PETITION_EMBED_PREVIEW;
+  if (path === "/gardening") return GARDENING_PREVIEW;
   const section = SECTION_PREVIEWS.find((entry) => entry.match(path));
   if (!section) return DEFAULT_PREVIEW;
   return {

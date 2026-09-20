@@ -10,7 +10,7 @@ import {
   Users, Heart, HandHeart, Baby, UserCheck, Star, Medal, Cpu, AlertTriangle,
   BookOpen, Calendar, LifeBuoy, Info, Mail, Globe, ChevronDown, Headphones,
   Menu, X, Phone, Search, Smile, Home, Building2, Accessibility, Bookmark, DollarSign, ClipboardList, FileText, MessageCircle,
-  User, LogOut, Edit2, Sparkles, ShoppingBag
+  User, LogOut, Edit2, Sparkles, ShoppingBag, Sprout
 } from "lucide-react";
 import { GraduationCap, MessageSquare, ArrowLeftRight, Wrench, ArrowRight } from "lucide-react";
 import { Scale } from "lucide-react";
@@ -541,6 +541,7 @@ export default function Header() {
                   {[
                     { icon: LifeBuoy, label: "Hub Crisis Support Guides", desc: "Hub-specific warning signs, safety plans, emergency contacts, and printable plans", href: "/crisis-support", color: "oklch(0.577 0.245 27.325)" },
                     { icon: Headphones, label: "Podcast Library", desc: "Source-linked disability, family, caregiving, and access conversations", href: "/podcasts", color: "oklch(0.48 0.12 192)" },
+                    { icon: Sprout, label: "Gardening for Every Ability", desc: "Small-space garden ideas, an accessible checklist, and Patrice’s gardening demonstrations", href: "/gardening", color: "oklch(0.55 0.15 140)" },
                     { icon: BookOpen, label: "Getting Started", desc: "A calm first path after a new diagnosis or change in support needs", href: "/guides/getting-started", color: "oklch(0.48 0.12 192)" },
                     { icon: Calendar, label: "Events & Conferences", desc: "Disability events, conferences, and webinars", href: "/events", color: "oklch(0.55 0.15 140)" },
                     { icon: DollarSign, label: "Funding & Grants Resource Hub", desc: "SSI, SSDI, Medicaid waivers, state-by-state, ABLE accounts, grants database", href: "/funding", color: "oklch(0.45 0.18 260)" },
@@ -720,6 +721,7 @@ export default function Header() {
               { href: "/start-with-your-situation", label: "Start Here", icon: Sparkles },
               { href: "/conditions", label: "Conditions", icon: Brain },
               { href: "/directory", label: "Find Help / Directory", icon: Search },
+              { href: "/gardening", label: "Gardening for Every Ability", icon: Sprout },
               ...cmsMainNavigation.filter(item => !item.external).map(item => ({ href: item.href, label: item.label, icon: FileText })),
               { href: "/parents", label: "Parents & Families", icon: Baby },
               { href: "/caregivers", label: "Caregivers", icon: HandHeart },

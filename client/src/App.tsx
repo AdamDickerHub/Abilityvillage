@@ -14,6 +14,7 @@ import ContinentDirectory from "./pages/ContinentDirectory";
 import DentistryPage from "./pages/Dentistry";
 import DentalAccessPetition from "./pages/DentalAccessPetition";
 import DentalAccessPetitionEmbed from "./pages/DentalAccessPetitionEmbed";
+import Gardening from "./pages/Gardening";
 import FosterCarePage from "./pages/FosterCare";
 import AdvocatesPage from "./pages/Advocates";
 import CaregiversPage from "./pages/Caregivers";
@@ -338,6 +339,7 @@ function Router() {
       <Route path="/directory" component={DirectoryPage} />
       <Route path="/conditions" component={ConditionsPage} />
       <Route path="/dentistry" component={DentistryPage} />
+      <Route path="/gardening" component={Gardening} />
       <Route path="/petiton_for_dental_care" component={DentalAccessPetition} />
       <Route path="/embed/dental-access-petition" component={DentalAccessPetitionEmbed} />
       <Route path="/foster-care" component={FosterCarePage} />

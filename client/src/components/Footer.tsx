@@ -88,6 +88,7 @@ const hubColumns = [
     links: [
       ["Speech Progress Tracker", "/tools/speech-progress-tracker"],
       ["Picture Naming Practice", "/tools/speech-progress-tracker"],
+      ["Gardening for Every Ability", "/gardening"],
       ["Blog & Articles", "/blog"],
       ["Support Groups", "/support-groups"],
       ["Resource Alignment Policy", "/resource-standards"],
