@@ -42,6 +42,7 @@ import AdminFundraising from "./pages/AdminFundraising";
 import AdminOutrankIntegration from "./pages/AdminOutrankIntegration";
 import AdminDashboardPage from "./pages/AdminDashboard";
 import AdminPetitionSupporters from "./pages/AdminPetitionSupporters";
+import AdminVeteransDirectory from "./pages/AdminVeteransDirectory";
 import AdminBlogPage from "./pages/AdminBlog";
 import EditorWorkspacePage from "./pages/EditorWorkspace";
 import EditorResourceConcerns from "./pages/EditorResourceConcerns";
@@ -98,6 +99,7 @@ import { AbilityVillageResourceGuide } from "./pages/OriginalSiteMigrationGuides
 import { MensHealthHub, WomensHealthHub } from "./pages/HealthHubs";
 import AdminMigrationAudit from "./pages/AdminMigrationAudit";
 import AdminCanadaCoverage from "./pages/AdminCanadaCoverage";
+import AdminDirectoryCoverage from "./pages/AdminDirectoryCoverage";
 import CanadaBenefitsPathways from "./pages/CanadaBenefitsPathways";
 import AdminApprovals from "./pages/AdminApprovals";
 import ReportAbuseNeglect from "./pages/crisis/ReportAbuseNeglect";
@@ -130,6 +132,7 @@ import VeteransFamilyReintegrationLibrary from "./pages/veterans/VeteransFamilyR
 import VeteransFamilyReintegrationGuide from "./pages/veterans/VeteransFamilyReintegrationGuide";
 import VeteransExtendedSupportLibrary from "./pages/veterans/VeteransExtendedSupportLibrary";
 import VeteransExtendedSupportGuide from "./pages/veterans/VeteransExtendedSupportGuide";
+import VeteransDirectorySubmission from "./pages/VeteransDirectorySubmission";
 // Foster Care Resource Hub sub-pages
 import FosterParents from "./pages/foster-care/FosterParents";
 import FosterChildrenDisabilities from "./pages/foster-care/FosterChildrenDisabilities";
@@ -347,6 +350,7 @@ function Router() {
       <Route path="/caregivers" component={CaregiversPage} />
       <Route path="/parents" component={ParentsPage} />
       <Route path="/volunteers" component={VolunteersPage} />
+      <Route path="/veterans/directory/submit" component={VeteransDirectorySubmission} />
       <Route path="/veterans" component={VeteransPage} />
       <Route path="/self-advocates" component={SelfAdvocatesPage} />
       <Route path="/technology" component={TechnologyPage} />
@@ -385,10 +389,12 @@ function Router() {
       <Route path="/give/village-wall" component={GivePage} />
       <Route path="/admin" component={AdminDashboardPage} />
       <Route path="/admin/petition-supporters" component={AdminPetitionSupporters} />
+      <Route path="/admin/veterans-directory" component={AdminVeteransDirectory} />
       <Route path="/admin/fundraising" component={AdminFundraising} />
       <Route path="/admin/integrations/outrank" component={AdminOutrankIntegration} />
       <Route path="/admin/migration-audit" component={AdminMigrationAudit} />
       <Route path="/admin/canada-coverage" component={AdminCanadaCoverage} />
+      <Route path="/admin/directory-coverage" component={AdminDirectoryCoverage} />
       <Route path="/admin/approvals" component={AdminApprovals} />
       <Route path="/admin/migration-submissions" component={AdminMigrationSubmissions} />
       <Route path="/admin/blog" component={AdminBlogPage} />

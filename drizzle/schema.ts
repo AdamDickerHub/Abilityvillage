@@ -478,6 +478,67 @@ export type PracticeSubmission = typeof practiceSubmissions.$inferSelect;
 export type InsertPracticeSubmission = typeof practiceSubmissions.$inferInsert;
 
 /**
+ * Detailed, private intake records for organizations seeking inclusion in the
+ * Veterans Resource Directory. A submitted record is never a public directory
+ * listing: an administrator must review it first. The JSON text fields retain
+ * the multi-select details needed for future Veterans-specific discovery
+ * filters without exposing submitter contact information publicly.
+ */
+export const veteransDirectorySubmissions = mysqlTable("veterans_directory_submissions", {
+  id: int("id").autoincrement().primaryKey(),
+  organizationName: varchar("organization_name", { length: 256 }).notNull(),
+  website: varchar("website", { length: 1024 }),
+  contactName: varchar("contact_name", { length: 256 }).notNull(),
+  contactEmail: varchar("contact_email", { length: 320 }).notNull(),
+  phone: varchar("phone", { length: 64 }),
+  socialLinks: text("social_links").notNull(),
+  organizationType: varchar("organization_type", { length: 128 }).notNull(),
+  militaryConnections: text("military_connections").notNull(),
+  militaryConnectionDetails: varchar("military_connection_details", { length: 500 }),
+  publicMilitaryConnection: boolean("public_military_connection").default(false).notNull(),
+  audiences: text("audiences").notNull(),
+  services: text("services").notNull(),
+  serviceAreas: text("service_areas").notNull(),
+  deliveryModes: text("delivery_modes").notNull(),
+  areasServed: text("areas_served"),
+  costOptions: text("cost_options").notNull(),
+  eligibilityOptions: text("eligibility_options").notNull(),
+  eligibilityDetails: text("eligibility_details"),
+  referralMethods: text("referral_methods").notNull(),
+  applicationUrl: varchar("application_url", { length: 1024 }),
+  supportGroupModes: text("support_group_modes").notNull(),
+  supportGroupAudience: varchar("support_group_audience", { length: 500 }),
+  supportGroupFrequency: varchar("support_group_frequency", { length: 256 }),
+  supportGroupRegistration: varchar("support_group_registration", { length: 256 }),
+  supportGroupCost: varchar("support_group_cost", { length: 256 }),
+  supportGroupUrl: varchar("support_group_url", { length: 1024 }),
+  emergencySupports: text("emergency_supports").notNull(),
+  accessibilityFeatures: text("accessibility_features").notNull(),
+  accessibilityDetails: text("accessibility_details"),
+  description: text("description").notNull(),
+  problemSolved: text("problem_solved").notNull(),
+  bestReferral: text("best_referral").notNull(),
+  reachOutStage: text("reach_out_stage").notNull(),
+  accuracyConfirmed: boolean("accuracy_confirmed").notNull(),
+  listingPermission: boolean("listing_permission").notNull(),
+  noEndorsementAcknowledged: boolean("no_endorsement_acknowledged").notNull(),
+  updateAgreement: boolean("update_agreement").notNull(),
+  status: mysqlEnum("status", ["pending_review", "under_review", "approved", "rejected"]).default("pending_review").notNull(),
+  adminNotes: text("admin_notes"),
+  reviewedByUserId: int("reviewed_by_user_id"),
+  reviewedAt: timestamp("reviewed_at"),
+  badgeIssuedAt: timestamp("badge_issued_at"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+}, table => ({
+  statusCreatedIdx: index("veterans_directory_submissions_status_created_idx").on(table.status, table.createdAt),
+  contactEmailIdx: index("veterans_directory_submissions_contact_email_idx").on(table.contactEmail),
+}));
+
+export type VeteransDirectorySubmission = typeof veteransDirectorySubmissions.$inferSelect;
+export type InsertVeteransDirectorySubmission = typeof veteransDirectorySubmissions.$inferInsert;
+
+/**
  * Private petition records for the Dental Access for Every Ability campaign.
  * Only an aggregate total is public; names, email addresses, and locations are
  * never rendered on the campaign page.

@@ -54,6 +54,13 @@ describe("crawler-visible page preview images", () => {
     expect(page).toContain('<link rel="canonical" href="https://abilityvillage.com/embed/dental-access-petition" />');
   });
 
+  it("keeps the public Veterans resource intake form out of search indexes", () => {
+    const page = injectRouteCanonical(baseDocument, "/veterans/directory/submit?utm_source=hub");
+    expect(page).toContain("Submit a Veterans Resource | Ability Village");
+    expect(page).toContain('<meta name="robots" content="noindex, follow" />');
+    expect(page).toContain('<link rel="canonical" href="https://abilityvillage.com/veterans/directory/submit" />');
+  });
+
   it("marks administrator and editor workspaces as non-indexable before the client application loads", () => {
     const page = injectRouteCanonical(baseDocument, "/admin/petition-supporters");
     expect(page).toContain("Private Workspace | Ability Village");

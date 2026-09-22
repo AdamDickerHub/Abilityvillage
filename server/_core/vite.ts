@@ -50,6 +50,16 @@ const PETITION_EMBED_PREVIEW: RoutePreview = {
   robots: "noindex, follow",
 };
 
+const VETERANS_DIRECTORY_SUBMISSION_PREVIEW: RoutePreview = {
+  title: "Submit a Veterans Resource | Ability Village",
+  description: "Submit an organization for private review in the Ability Village Veterans Resource Directory.",
+  image: DEFAULT_PREVIEW_IMAGE,
+  imageAlt: "Ability Village community support",
+  imageWidth: 1200,
+  imageHeight: 630,
+  robots: "noindex, follow",
+};
+
 const GARDENING_PREVIEW: RoutePreview = {
   title: "Gardening for Every Ability — Created with Patrice | Ability Village",
   description: "Start a small, accessible garden with practical family guidance, a Pop-Up Garden Checklist, and demonstrations created with Patrice, The Gardening Grandma.",
@@ -86,6 +96,7 @@ function previewForRoute(requestUrl: string): RoutePreview {
   if (path === "/admin" || path.startsWith("/admin/") || path === "/editors" || path.startsWith("/editors/")) return PRIVATE_WORKSPACE_PREVIEW;
   if (path === "/petiton_for_dental_care") return PETITION_PREVIEW;
   if (path === "/embed/dental-access-petition") return PETITION_EMBED_PREVIEW;
+  if (path === "/veterans/directory/submit") return VETERANS_DIRECTORY_SUBMISSION_PREVIEW;
   if (path === "/gardening") return GARDENING_PREVIEW;
   const section = SECTION_PREVIEWS.find((entry) => entry.match(path));
   if (!section) return DEFAULT_PREVIEW;

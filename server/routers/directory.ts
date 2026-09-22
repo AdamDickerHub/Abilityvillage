@@ -597,6 +597,47 @@ export const directoryRouter = router({
       return counts;
     }),
 
+  /** Public, aggregate-only coverage snapshot for the directory UI. */
+  getCoverageReport: publicProcedure
+    .query(async () => {
+      const db = await getDb();
+      if (!db) return { total: 0, addressPresent: 0, sourceRecord: 0, sourceLinked: 0, regions: [] as Array<{ region: string; total: number; professionals: number; organizations: number; addressPresent: number; sourceRecord: number; sourceLinked: number }> };
+      const result = await db.execute(sql`
+        SELECT region,
+               COUNT(*) AS total,
+               SUM(type = 'Professional') AS professionals,
+               SUM(type = 'Organization') AS organizations,
+               SUM(CASE WHEN address REGEXP '[0-9]' THEN 1 ELSE 0 END) AS addressPresent,
+               SUM(CASE WHEN TRIM(COALESCE(sourceId, '')) <> '' THEN 1 ELSE 0 END) AS sourceRecord,
+               SUM(CASE WHEN sourceUrl REGEXP '^https?://' AND address REGEXP '[0-9]' THEN 1 ELSE 0 END) AS sourceLinked
+        FROM directory_listings
+        WHERE id REGEXP '^[0-9]+$'
+          AND TRIM(COALESCE(name, '')) <> ''
+          AND TRIM(COALESCE(category, '')) <> ''
+          AND TRIM(COALESCE(country, '')) <> ''
+          AND (TRIM(COALESCE(city, '')) <> '' OR TRIM(COALESCE(state, '')) <> '' OR TRIM(COALESCE(address, '')) <> '')
+          AND ${publicAutismSpeaksExclusion}
+        GROUP BY region
+        ORDER BY total DESC, region ASC
+      `) as any;
+      const rows = getDirectoryRows(result).map((row: any) => ({
+        region: String(row.region ?? "all"),
+        total: Number(row.total ?? 0),
+        professionals: Number(row.professionals ?? 0),
+        organizations: Number(row.organizations ?? 0),
+        addressPresent: Number(row.addressPresent ?? 0),
+        sourceRecord: Number(row.sourceRecord ?? 0),
+        sourceLinked: Number(row.sourceLinked ?? 0),
+      }));
+      return {
+        total: rows.reduce((sum: number, row: { total: number }) => sum + row.total, 0),
+        addressPresent: rows.reduce((sum: number, row: { addressPresent: number }) => sum + row.addressPresent, 0),
+        sourceRecord: rows.reduce((sum: number, row: { sourceRecord: number }) => sum + row.sourceRecord, 0),
+        sourceLinked: rows.reduce((sum: number, row: { sourceLinked: number }) => sum + row.sourceLinked, 0),
+        regions: rows,
+      };
+    }),
+
   /** Public: submit an organization suggestion */
   submitOrgSuggestion: publicProcedure
     .input(submitOrgSchema)

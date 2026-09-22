@@ -1,5 +1,13 @@
 # AbilityHub TODO
 
+## Current request: Veterans Resource Directory Network
+- [x] Translate the supplied proposal into a detailed, private, review-first organization intake form and data model
+- [x] Add administrator-only review, status decisions, required rejection notes, owner alerts, decision emails, and badge eligibility safeguards
+- [x] Use the latest supplied Proud Supporter of the Ability Village Veterans Hub badge in the public hub and administrator badge workflow
+- [x] Add a compact specialty finder, source-linked address indicators, and aggregate directory coverage report; hide zero-match condition and specialty options
+- [x] Add focused regression coverage, validate responsive flows, and apply the Veterans intake data migration
+- [ ] Save the release checkpoint and verify public paths on the live Ability Village domain
+
 ## Current request: Specialty Labels and New York Distance Priority
 - [x] Replace generic provider-card labels with source-published primary specialties
 - [x] Preserve member-only source-backed numeric distance labels and restore distance sort from saved directory links

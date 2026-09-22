@@ -480,6 +480,11 @@ function ListingCard({ listing, distanceKm, isVerified, showDistancePrompt, dist
                   ★ Featured
                 </span>
               )}
+              {sourceBackedAddress && (
+                <span title="A numbered address and its public source page are retained for this listing." className="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full text-slate-700 bg-slate-50 border border-slate-200">
+                  <Shield className="h-3 w-3" /> Source-linked
+                </span>
+              )}
               {distanceKm !== undefined && distanceKm !== Infinity && (
                 <span className="inline-flex flex-wrap items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full text-indigo-700 bg-indigo-50 border border-indigo-100">
                   <Navigation className="h-3 w-3" />
@@ -637,6 +642,7 @@ function DbDirectoryCard({
           <div className="flex max-w-full flex-wrap items-center gap-1.5" onClick={event => event.stopPropagation()}>
             {hasPreciseDistance && <span className="inline-flex items-center gap-1 rounded-full border border-indigo-100 bg-indigo-50 px-2 py-1 text-xs font-bold text-indigo-700"><Navigation className="h-3 w-3" /> {formatDistance(distanceKm!, distanceUnit)}<button type="button" onClick={onUpdateLocation} className="font-bold underline underline-offset-2 hover:text-indigo-950">Update location</button></span>}
             {listing.verified && <span className="inline-flex items-center gap-1 rounded-full border border-emerald-100 bg-emerald-50 px-2 py-1 text-xs font-bold text-emerald-700"><Shield className="h-3 w-3" /> Verified</span>}
+            {sourceBackedAddress && <span title="A numbered address and its public source page are retained for this listing." className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2 py-1 text-xs font-bold text-slate-700"><Shield className="h-3 w-3" /> Source-linked</span>}
             <button type="button" onClick={() => isBookmarked ? removeBookmark(bookmarkId) : addBookmark({ id: bookmarkId, type: "listing", title: listing.name, subtitle: location || listing.category, url: listing.website })} title={isBookmarked ? "Remove favorite provider" : "Favorite this provider"} className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition-colors ${isBookmarked ? "bg-orange-50 text-orange-600 hover:bg-orange-100" : "text-slate-500 hover:bg-orange-50 hover:text-orange-600"}`}><Bookmark className={`h-3.5 w-3.5 ${isBookmarked ? "fill-current" : ""}`} />{isBookmarked ? "Saved" : "Favorite"}</button>
           </div>
         </div>
@@ -660,6 +666,26 @@ function DbDirectoryCard({
         </div>
       </div>
     </article>
+  );
+}
+
+function DirectoryCoverageReport() {
+  const { data, isLoading } = trpc.directory.getCoverageReport.useQuery(undefined, { staleTime: 5 * 60_000 });
+  const regions = data?.regions ?? [];
+  return (
+    <details className="mb-6 rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-3 px-5 py-4 text-sm font-bold text-slate-900 marker:content-none">
+        <span className="inline-flex items-center gap-2"><Shield className="h-4 w-4 text-teal-700" />Directory coverage report</span>
+        <span className="text-xs font-semibold text-teal-800">{isLoading ? "Loading coverage…" : `${(data?.total ?? 0).toLocaleString()} published records · ${(data?.addressPresent ?? 0).toLocaleString()} numbered addresses`}</span>
+      </summary>
+      <div className="border-t border-slate-100 px-5 pb-5 pt-4">
+        <p className="max-w-3xl text-sm leading-6 text-slate-600">This aggregate snapshot shows published records by coverage region and the current provenance fields behind them. A source-linked address requires both a numbered address and a retained public source URL; it is not a rating, guarantee, or clinical recommendation.</p>
+        {(data?.sourceLinked ?? 0) === 0 && !isLoading && <p className="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-950">Public source URLs have not yet been retained for these published records, so street addresses and distance labels remain withheld from cards until that review data is available.</p>}
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          {regions.map(region => <div key={region.region} className="rounded-xl border border-slate-200 bg-slate-50 p-3"><p className="text-xs font-bold uppercase tracking-wide text-teal-700">{REGION_LABELS[region.region as RegionKey]?.label ?? region.region}</p><p className="mt-1 text-lg font-bold text-slate-950">{region.total.toLocaleString()}</p><p className="text-xs leading-5 text-slate-600">{region.professionals.toLocaleString()} professionals · {region.organizations.toLocaleString()} organizations</p><p className="mt-1 text-xs font-semibold text-slate-700">{region.addressPresent.toLocaleString()} numbered addresses · {region.sourceLinked.toLocaleString()} source-linked</p></div>)}
+        </div>
+      </div>
+    </details>
   );
 }
 
@@ -1203,12 +1229,16 @@ export default function DirectoryPage() {
   }), [searchQuery, conditionFilter, conditionSearchTerms, activeRegion, geoCountry, dbStateFilter, cityFilter, serviceFilter, professionFilter, insuranceFilter, languageFilter, ageGroupFilter, visitTypeFilter, availabilityFilter, telehealthFilter, adaAccessibleFilter, publishedSedationOnly, activeCategory, dbSortBy, isAuthenticated, userLocation, strictRadiusOnly, radiusKm]);
   const { data: filterCounts, isFetching: filterCountsFetching } = trpc.directory.getFilterCounts.useQuery(
     filterCountInput,
-    { enabled: showFilters && activeListingType !== "Organization", staleTime: 30_000, keepPreviousData: true } as any,
+    { enabled: activeListingType !== "Organization", staleTime: 30_000, keepPreviousData: true } as any,
   );
   const visibleConditionFilterOptions = useMemo(() => {
     if (!filterCounts) return conditionFilter ? [conditionFilter] : [];
     return CONDITION_FILTER_OPTIONS.filter(option => filterCounts.condition.values[option] > 0 || option === conditionFilter);
   }, [conditionFilter, filterCounts]);
+  const visibleProfessionFilterOptions = useMemo(() => {
+    if (!filterCounts) return professionFilter ? [professionFilter] : [];
+    return PROFESSIONAL_FILTER_OPTIONS.filter(option => filterCounts.profession.values[option] > 0 || option === professionFilter);
+  }, [filterCounts, professionFilter]);
   const dbResults = dbData?.results ?? [];
   const dbTotal = dbData?.total ?? 0;
   const totalMatchedListings = dbData ? dbTotal : filtered.length;
@@ -1594,6 +1624,25 @@ export default function DirectoryPage() {
           onUseAccountZip={activateSavedPostalDistance}
         />
 
+        {activeListingType !== "Organization" && (
+          <section className="mb-6 rounded-2xl border border-teal-100 bg-teal-50/70 p-4" aria-labelledby="quick-specialty-finder-heading">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-800">Quick filter</p>
+                <h2 id="quick-specialty-finder-heading" className="mt-1 text-base font-bold text-slate-950">Find a specialty</h2>
+                <p className="mt-1 text-sm leading-5 text-slate-700">Only specialties with matching published professionals in the current location and filter scope appear here.</p>
+              </div>
+              <label className="block min-w-0 sm:w-[23rem]">
+                <span className="sr-only">Find a specialty</span>
+                <select value={professionFilter} onChange={event => { setProfessionFilter(event.target.value); setShowFilters(true); }} className="w-full rounded-xl border border-teal-200 bg-white px-3 py-3 text-sm font-bold text-slate-900 outline-none focus:border-teal-700 focus:ring-4 focus:ring-teal-100">
+                  <option value="">{filterOptionLabel("Any specialty", filterCounts?.profession.total, filterCountsFetching)}</option>
+                  {visibleProfessionFilterOptions.map(option => <option key={option} value={option}>{filterOptionLabel(option, filterCounts?.profession.values[option], filterCountsFetching)}</option>)}
+                </select>
+              </label>
+            </div>
+          </section>
+        )}
+
         {isNewYorkScope && (
           <section className="mb-6 flex flex-col gap-4 rounded-2xl border border-indigo-200 bg-indigo-50 p-4 sm:flex-row sm:items-center sm:justify-between" aria-label="New York distance sorting">
             <div className="flex items-start gap-3">
@@ -1608,6 +1657,8 @@ export default function DirectoryPage() {
             </button>
           </section>
         )}
+
+        <DirectoryCoverageReport />
 
         <section id="why-use-this-directory" className="mb-6 border-y border-teal-100 bg-teal-50/70 py-5 scroll-mt-28" aria-labelledby="why-use-directory-heading">
           <div className="mx-auto grid max-w-5xl gap-5 px-5 md:grid-cols-[1fr_1.35fr] md:items-start">
@@ -1797,8 +1848,9 @@ export default function DirectoryPage() {
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Profession</span>
                 <select value={professionFilter} onChange={(event) => setProfessionFilter(event.target.value)} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
                   <option value="">{filterOptionLabel("Any profession", filterCounts?.profession.total, filterCountsFetching)}</option>
-                  {PROFESSIONAL_FILTER_OPTIONS.map(option => <option key={option} value={option}>{filterOptionLabel(option, filterCounts?.profession.values[option], filterCountsFetching)}</option>)}
+                  {visibleProfessionFilterOptions.map(option => <option key={option} value={option}>{filterOptionLabel(option, filterCounts?.profession.values[option], filterCountsFetching)}</option>)}
                 </select>
+                <span className="mt-1 block text-xs text-slate-500">Only specialties with matching professionals are listed.</span>
               </label>
               <label className="block">
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Condition</span>

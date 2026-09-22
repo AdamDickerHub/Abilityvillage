@@ -22,6 +22,7 @@ import { VETERANS_TRANSITION_GUIDES } from "@/pages/veterans/VeteransTransitionG
 import { CIVILIAN_GUIDE_PATHWAYS, VETERANS_CIVILIAN_GUIDES } from "@/data/veteransCivilianGuides";
 import { FAMILY_REINTEGRATION_PATHWAYS, VETERANS_FAMILY_REINTEGRATION_GUIDES } from "@/data/veteransFamilyReintegrationGuides";
 import { VETERANS_EXTENDED_SUPPORT_GUIDES, VETERANS_EXTENDED_SUPPORT_PATHWAYS } from "@/data/veteransExtendedSupportGuides";
+import { VETERANS_BADGE_IMAGE, VETERANS_DIRECTORY_SUBMISSION_PATH } from "@shared/veteransDirectory";
 
 
 const HUB_COLOR = "oklch(0.45 0.12 260)";
@@ -99,6 +100,23 @@ export default function VeteransPage() {
 	        <div className="py-16">
 	          <div className="container space-y-20">
 	                <VeteransHubGuideFinder />
+	                <section data-testid="veterans-directory-network" className="overflow-hidden rounded-3xl border border-slate-200 bg-slate-950 text-white shadow-sm">
+	                  <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_16rem] lg:items-center">
+	                    <div>
+	                      <p className="text-xs font-bold uppercase tracking-[0.16em] text-teal-200">Strengthen the Veterans Resource Network</p>
+	                      <h2 className="mt-2 text-3xl font-bold" style={{ fontFamily: "'Playfair Display', serif" }}>Help Veterans find the right support sooner</h2>
+	                      <p className="mt-3 max-w-3xl text-base leading-7 text-slate-200">Organizations can submit detailed Veterans services, access, eligibility, and referral information for private Ability Village review. A submission is never published automatically. Administrators review each resource before any future directory listing or supporter badge eligibility is considered.</p>
+	                      <div className="mt-6 flex flex-wrap gap-3">
+	                        <Link href={VETERANS_DIRECTORY_SUBMISSION_PATH} className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-300 px-5 py-3 text-sm font-extrabold text-slate-950 transition-colors hover:bg-teal-200"><FileText className="h-4 w-4" />Submit a Veterans resource</Link>
+	                        <Link href="/directory?type=Organization" className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/30 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-white/10">Explore the full directory <ArrowRight className="h-4 w-4" /></Link>
+	                      </div>
+	                      <p className="mt-4 text-xs leading-5 text-slate-300">A supporter badge identifies an approved directory-network participant. It does not represent Ability Village endorsement, certification, or a guarantee of services.</p>
+	                    </div>
+	                    <div className="mx-auto max-w-56 rounded-full bg-white/5 p-3 ring-1 ring-white/15">
+	                      <img src={VETERANS_BADGE_IMAGE} alt="Proud Supporter of the Ability Village Veterans Hub" className="h-auto w-full rounded-full" />
+	                    </div>
+	                  </div>
+	                </section>
 	                <section data-testid="veterans-transition-navigator" className="border-y border-slate-200 py-10 md:py-12">
                   <div className="max-w-3xl">
                     <p className="mb-2 text-sm font-semibold uppercase tracking-widest" style={{ color: HUB_COLOR }}>Your practical starting point</p>
