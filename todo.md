@@ -6,7 +6,7 @@
 - [x] Use the latest supplied Proud Supporter of the Ability Village Veterans Hub badge in the public hub and administrator badge workflow
 - [x] Add a compact specialty finder, source-linked address indicators, and aggregate directory coverage report; hide zero-match condition and specialty options
 - [x] Add focused regression coverage, validate responsive flows, and apply the Veterans intake data migration
-- [ ] Save the release checkpoint and verify public paths on the live Ability Village domain
+- [x] Save the release checkpoint and verify public paths on the live Ability Village domain
 
 ## Current request: Specialty Labels and New York Distance Priority
 - [x] Replace generic provider-card labels with source-published primary specialties

@@ -40,3 +40,7 @@ The following checks passed on September 22, 2026:
 ## Production verification next step
 
 After checkpoint publication, verify the public Veterans Hub, submission form, and directory controls at the production custom domain. The administrator pages require an authenticated admin session and should be verified from the owner’s normal Ability Village admin login.
+
+## Production verification
+
+On September 22, 2026, direct Chromium and crawler-metadata checks confirmed the live Ability Village custom domain. The Veterans Resource Hub renders the new directory-network panel and the latest supplied Veterans Hub badge. Its **Submit a Veterans resource** action reaches the public intake route. The intake route serves crawler-visible `noindex, follow` metadata and canonical URL, and the 390 px version had no horizontal overflow. The live New York professional directory renders the compact **Find a specialty** control without mobile overflow. This verification covered public routes only; administrator review and coverage pages remain correctly authentication-gated.
