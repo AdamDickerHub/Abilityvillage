@@ -4,7 +4,7 @@
 - [x] Diagnose the account-route React #300 hook-order violation
 - [x] Keep the floating assistant hidden on private routes without conditionally skipping hooks
 - [x] Add regression coverage and validate client-side account navigation
-- [ ] Publish and verify the live account-route repair
+- [x] Publish and verify the live account-route repair
 
 ## Current request: Veterans Conversion, Provenance, and Discovery Filters
 - [x] Add an administrator-only action to convert one approved Veterans submission into a single live directory listing

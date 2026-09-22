@@ -17,3 +17,7 @@ On September 22, 2026:
 - Existing accessibility-launcher coverage remained green.
 
 Production verification remains the final release step after the checkpoint propagates.
+
+## Production verification
+
+On September 22, 2026, Chromium loaded the production homepage, performed a client-side navigation to `/account`, and observed the live route at `https://abilityvillage.com/account`. The page did **not** render the global error boundary and emitted **zero console errors**, including no React #300 / “Rendered fewer hooks” error. This anonymous verification does not create or alter account data.
