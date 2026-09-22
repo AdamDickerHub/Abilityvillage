@@ -22,6 +22,7 @@ import { normalizeDirectoryListingType, normalizeDirectoryLocationScope, type Di
 import SEO from "@/components/SEO";
 import RecentlyViewed from "@/components/RecentlyViewed";
 import { getConditionSearchTerms } from "@shared/conditionSearch";
+import { VETERANS_BENEFIT_CATEGORIES, VETERANS_MILITARY_BRANCHES, VETERANS_SERVICE_ERAS } from "@shared/veteransDirectory";
 import { trackRecentlyViewed, type RecentlyViewedItem } from "@/lib/recentlyViewed";
 import { hasSourceBackedProviderWebsite, hasSourceBackedStreetAddress } from "@/lib/directorySourceProvenance";
 import { getPrimarySpecialty, readPublishedSpecialties } from "@/lib/directoryPresentation";
@@ -748,6 +749,9 @@ export default function DirectoryPage() {
   const urlAvailability = params.get("availability") ?? "";
   const urlTelehealth = params.get("telehealth") ?? "";
   const urlAdaAccessible = params.get("adaAccessible") ?? "";
+  const urlVeteranBranch = params.get("veteranBranch") ?? "";
+  const urlVeteranEra = params.get("veteranEra") ?? "";
+  const urlVeteranBenefit = params.get("veteranBenefit") ?? "";
   const urlSortByDistance = params.get("sort") === "distance";
   const nearbyRequested = params.get("nearby") === "1";
   // A selected condition is its own durable filter, not merely a search term.
@@ -792,6 +796,9 @@ export default function DirectoryPage() {
     urlAdaAccessible === "yes" || urlAdaAccessible === "no" ? urlAdaAccessible : "",
   );
   const [publishedSedationOnly, setPublishedSedationOnly] = useState(urlSedationOnly);
+  const [veteranBranchFilter, setVeteranBranchFilter] = useState(urlVeteranBranch);
+  const [veteranEraFilter, setVeteranEraFilter] = useState(urlVeteranEra);
+  const [veteranBenefitFilter, setVeteranBenefitFilter] = useState(urlVeteranBenefit);
 
   // Debounced search query
   const { trackEvent } = useAnalytics();
@@ -828,6 +835,9 @@ export default function DirectoryPage() {
     setAvailabilityFilter(urlAvailability === "accepting_new_patients" || urlAvailability === "waitlist" ? urlAvailability : "");
     setTelehealthFilter(urlTelehealth === "yes" || urlTelehealth === "no" ? urlTelehealth : "");
     setAdaAccessibleFilter(urlAdaAccessible === "yes" || urlAdaAccessible === "no" ? urlAdaAccessible : "");
+    setVeteranBranchFilter(urlVeteranBranch);
+    setVeteranEraFilter(urlVeteranEra);
+    setVeteranBenefitFilter(urlVeteranBenefit);
     setDbSortBy(urlSortByDistance ? "distance" : "relevance");
     setSearchInput(urlDiscoveryQuery);
     setSearchQuery(urlDiscoveryQuery);
@@ -836,7 +846,7 @@ export default function DirectoryPage() {
     setActiveCategory(matchingCategory ?? "all");
     setActiveListingType(resolveDirectoryListingType(urlType, urlCondition));
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [urlLocationScope, urlService, urlSedationOnly, urlDiscoveryQuery, urlType, urlCategory, urlCondition, urlProfession, urlInsurance, urlLanguage, urlAgeGroup, urlVisitType, urlAvailability, urlTelehealth, urlAdaAccessible, urlSortByDistance]);
+  }, [urlLocationScope, urlService, urlSedationOnly, urlDiscoveryQuery, urlType, urlCategory, urlCondition, urlProfession, urlInsurance, urlLanguage, urlAgeGroup, urlVisitType, urlAvailability, urlTelehealth, urlAdaAccessible, urlVeteranBranch, urlVeteranEra, urlVeteranBenefit, urlSortByDistance]);
 
   // Nearby condition searches reuse the visitor's selected country or region.
   // No device location is requested unless the visitor deliberately chooses it on the map.
@@ -1154,7 +1164,7 @@ export default function DirectoryPage() {
   const [selectedDbListing, setSelectedDbListing] = useState<any | null>(null);
   const DB_PAGE_SIZE = 20;
   // Reset DB page when filters change
-  const dbFilterKey = useMemo(() => `${activeRegion}-${geoCountry}-${geoState}-${cityFilter}-${serviceFilter}-${professionFilter}-${insuranceFilter}-${languageFilter}-${ageGroupFilter}-${visitTypeFilter}-${availabilityFilter}-${telehealthFilter}-${adaAccessibleFilter}-${publishedSedationOnly}-${activeCategory}-${activeListingType}-${conditionFilter}-${searchQuery}-${isAuthenticated}-${userLocation?.lat ?? ""}-${userLocation?.lng ?? ""}-${dbSortBy}-${strictRadiusOnly}-${radiusKm ?? ""}`, [activeRegion, geoCountry, geoState, cityFilter, serviceFilter, professionFilter, insuranceFilter, languageFilter, ageGroupFilter, visitTypeFilter, availabilityFilter, telehealthFilter, adaAccessibleFilter, publishedSedationOnly, activeCategory, activeListingType, conditionFilter, searchQuery, isAuthenticated, userLocation, dbSortBy, strictRadiusOnly, radiusKm]);
+  const dbFilterKey = useMemo(() => `${activeRegion}-${geoCountry}-${geoState}-${cityFilter}-${serviceFilter}-${professionFilter}-${insuranceFilter}-${languageFilter}-${ageGroupFilter}-${visitTypeFilter}-${availabilityFilter}-${telehealthFilter}-${adaAccessibleFilter}-${publishedSedationOnly}-${veteranBranchFilter}-${veteranEraFilter}-${veteranBenefitFilter}-${activeCategory}-${activeListingType}-${conditionFilter}-${searchQuery}-${isAuthenticated}-${userLocation?.lat ?? ""}-${userLocation?.lng ?? ""}-${dbSortBy}-${strictRadiusOnly}-${radiusKm ?? ""}`, [activeRegion, geoCountry, geoState, cityFilter, serviceFilter, professionFilter, insuranceFilter, languageFilter, ageGroupFilter, visitTypeFilter, availabilityFilter, telehealthFilter, adaAccessibleFilter, publishedSedationOnly, veteranBranchFilter, veteranEraFilter, veteranBenefitFilter, activeCategory, activeListingType, conditionFilter, searchQuery, isAuthenticated, userLocation, dbSortBy, strictRadiusOnly, radiusKm]);
   const [lastDbFilterKey, setLastDbFilterKey] = useState(dbFilterKey);
   if (dbFilterKey !== lastDbFilterKey) {
     setLastDbFilterKey(dbFilterKey);
@@ -1189,6 +1199,9 @@ export default function DirectoryPage() {
     telehealth: telehealthFilter || undefined,
     adaAccessible: adaAccessibleFilter || undefined,
     sedationOnly: publishedSedationOnly,
+    veteranBranch: veteranBranchFilter || undefined,
+    veteranEra: veteranEraFilter || undefined,
+    veteranBenefit: veteranBenefitFilter || undefined,
     category: activeCategory !== "all" ? activeCategory : undefined,
     type: activeListingType,
     sortBy: dbSortBy,
@@ -1217,8 +1230,11 @@ export default function DirectoryPage() {
     telehealth: telehealthFilter || undefined,
     adaAccessible: adaAccessibleFilter || undefined,
     sedationOnly: publishedSedationOnly,
+    veteranBranch: veteranBranchFilter || undefined,
+    veteranEra: veteranEraFilter || undefined,
+    veteranBenefit: veteranBenefitFilter || undefined,
     category: activeCategory !== "all" ? activeCategory : undefined,
-    type: "Professional" as const,
+    type: activeListingType === "Organization" ? "Organization" as const : "Professional" as const,
     sortBy: dbSortBy,
     originLat: isAuthenticated && userLocation ? userLocation.lat : undefined,
     originLng: isAuthenticated && userLocation ? userLocation.lng : undefined,
@@ -1226,10 +1242,10 @@ export default function DirectoryPage() {
     radiusKm: isAuthenticated && userLocation && strictRadiusOnly ? radiusKm ?? undefined : undefined,
     limit: DB_PAGE_SIZE,
     offset: 0,
-  }), [searchQuery, conditionFilter, conditionSearchTerms, activeRegion, geoCountry, dbStateFilter, cityFilter, serviceFilter, professionFilter, insuranceFilter, languageFilter, ageGroupFilter, visitTypeFilter, availabilityFilter, telehealthFilter, adaAccessibleFilter, publishedSedationOnly, activeCategory, dbSortBy, isAuthenticated, userLocation, strictRadiusOnly, radiusKm]);
+  }), [searchQuery, conditionFilter, conditionSearchTerms, activeRegion, geoCountry, dbStateFilter, cityFilter, serviceFilter, professionFilter, insuranceFilter, languageFilter, ageGroupFilter, visitTypeFilter, availabilityFilter, telehealthFilter, adaAccessibleFilter, publishedSedationOnly, veteranBranchFilter, veteranEraFilter, veteranBenefitFilter, activeCategory, activeListingType, dbSortBy, isAuthenticated, userLocation, strictRadiusOnly, radiusKm]);
   const { data: filterCounts, isFetching: filterCountsFetching } = trpc.directory.getFilterCounts.useQuery(
     filterCountInput,
-    { enabled: activeListingType !== "Organization", staleTime: 30_000, keepPreviousData: true } as any,
+    { staleTime: 30_000, keepPreviousData: true } as any,
   );
   const visibleConditionFilterOptions = useMemo(() => {
     if (!filterCounts) return conditionFilter ? [conditionFilter] : [];
@@ -1239,6 +1255,9 @@ export default function DirectoryPage() {
     if (!filterCounts) return professionFilter ? [professionFilter] : [];
     return PROFESSIONAL_FILTER_OPTIONS.filter(option => filterCounts.profession.values[option] > 0 || option === professionFilter);
   }, [filterCounts, professionFilter]);
+  const visibleVeteranBranches = useMemo(() => VETERANS_MILITARY_BRANCHES.filter(option => (filterCounts?.veteranBranch.values[option] ?? 0) > 0 || option === veteranBranchFilter), [filterCounts, veteranBranchFilter]);
+  const visibleVeteranEras = useMemo(() => VETERANS_SERVICE_ERAS.filter(option => (filterCounts?.veteranEra.values[option] ?? 0) > 0 || option === veteranEraFilter), [filterCounts, veteranEraFilter]);
+  const visibleVeteranBenefits = useMemo(() => VETERANS_BENEFIT_CATEGORIES.filter(option => (filterCounts?.veteranBenefit.values[option] ?? 0) > 0 || option === veteranBenefitFilter), [filterCounts, veteranBenefitFilter]);
   const dbResults = dbData?.results ?? [];
   const dbTotal = dbData?.total ?? 0;
   const totalMatchedListings = dbData ? dbTotal : filtered.length;
@@ -1273,12 +1292,15 @@ export default function DirectoryPage() {
     if (telehealthFilter) next.set("telehealth", telehealthFilter);
     if (adaAccessibleFilter) next.set("adaAccessible", adaAccessibleFilter);
     if (publishedSedationOnly) next.set("sedation", "published");
+    if (veteranBranchFilter) next.set("veteranBranch", veteranBranchFilter);
+    if (veteranEraFilter) next.set("veteranEra", veteranEraFilter);
+    if (veteranBenefitFilter) next.set("veteranBenefit", veteranBenefitFilter);
     if (searchQuery) next.set("q", searchQuery);
     if (dbSortBy === "distance") next.set("sort", "distance");
     if (strictRadiusOnly && radiusKm !== null) next.set("radiusKm", String(radiusKm));
     const query = next.toString();
     return `/directory${query ? `?${query}` : ""}`;
-  }, [activeRegion, geoCountry, geoState, cityFilter, activeListingType, conditionFilter, activeCategory, serviceFilter, professionFilter, insuranceFilter, languageFilter, ageGroupFilter, visitTypeFilter, availabilityFilter, telehealthFilter, adaAccessibleFilter, publishedSedationOnly, searchQuery, dbSortBy, strictRadiusOnly, radiusKm]);
+  }, [activeRegion, geoCountry, geoState, cityFilter, activeListingType, conditionFilter, activeCategory, serviceFilter, professionFilter, insuranceFilter, languageFilter, ageGroupFilter, visitTypeFilter, availabilityFilter, telehealthFilter, adaAccessibleFilter, publishedSedationOnly, veteranBranchFilter, veteranEraFilter, veteranBenefitFilter, searchQuery, dbSortBy, strictRadiusOnly, radiusKm]);
 
   const currentSavedSearchLabel = useMemo(() => buildSavedSearchLabel([
     activeListingType !== "all" ? activeListingType : "Full Directory",
@@ -1327,6 +1349,9 @@ export default function DirectoryPage() {
         adaAccessible: adaAccessibleFilter,
         query: searchQuery,
         sedationOnly: publishedSedationOnly,
+        veteranBranch: veteranBranchFilter,
+        veteranEra: veteranEraFilter,
+        veteranBenefit: veteranBenefitFilter,
         sortBy: dbSortBy,
         strictRadiusOnly,
         radiusKm,
@@ -1406,6 +1431,9 @@ export default function DirectoryPage() {
   if (publishedSedationOnly) {
     activeFilters.push({ label: "Published sedation option", onRemove: () => setPublishedSedationOnly(false) });
   }
+  if (veteranBranchFilter) activeFilters.push({ label: `Veterans branch: ${veteranBranchFilter}`, onRemove: () => setVeteranBranchFilter("") });
+  if (veteranEraFilter) activeFilters.push({ label: `Service era: ${veteranEraFilter}`, onRemove: () => setVeteranEraFilter("") });
+  if (veteranBenefitFilter) activeFilters.push({ label: `Benefit: ${veteranBenefitFilter}`, onRemove: () => setVeteranBenefitFilter("") });
   if (activeCategory !== "all") {
     activeFilters.push({ label: `🏷 ${activeCategory}`, onRemove: () => setActiveCategory("all") });
   }
@@ -1464,6 +1492,9 @@ export default function DirectoryPage() {
     setCityFilter("");
     setServiceFilter("");
     setPublishedSedationOnly(false);
+    setVeteranBranchFilter("");
+    setVeteranEraFilter("");
+    setVeteranBenefitFilter("");
     setActiveCategory("all");
     setConditionFilter("");
     setProfessionFilter("");
@@ -1834,6 +1865,17 @@ export default function DirectoryPage() {
               Clear all
             </button>
           </div>
+        )}
+
+        {showFilters && activeListingType !== "Professional" && (
+          <section className="mb-6 rounded-xl border border-blue-200 bg-blue-50/60 p-4" aria-labelledby="veterans-directory-filter-heading">
+            <div><p className="text-xs font-bold uppercase tracking-[0.14em] text-blue-800">Veterans Resource Directory</p><h2 id="veterans-directory-filter-heading" className="mt-1 text-base font-bold text-slate-950">Veterans service filters</h2><p className="mt-1 text-sm leading-6 text-slate-700">Find approved Veterans resources by the branch, service era, or benefit-navigation area they publish. Options appear only when a matching organization is available in the current location and filter scope.</p></div>
+            <div className="mt-4 grid gap-3 sm:grid-cols-3">
+              <label className="block"><span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Branch</span><select value={veteranBranchFilter} onChange={event => setVeteranBranchFilter(event.target.value)} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900"><option value="">{filterOptionLabel("Any branch", filterCounts?.veteranBranch.total, filterCountsFetching)}</option>{visibleVeteranBranches.map(option => <option key={option} value={option}>{filterOptionLabel(option, filterCounts?.veteranBranch.values[option], filterCountsFetching)}</option>)}</select></label>
+              <label className="block"><span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Service era</span><select value={veteranEraFilter} onChange={event => setVeteranEraFilter(event.target.value)} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900"><option value="">{filterOptionLabel("Any service era", filterCounts?.veteranEra.total, filterCountsFetching)}</option>{visibleVeteranEras.map(option => <option key={option} value={option}>{filterOptionLabel(option, filterCounts?.veteranEra.values[option], filterCountsFetching)}</option>)}</select></label>
+              <label className="block"><span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Benefit navigation</span><select value={veteranBenefitFilter} onChange={event => setVeteranBenefitFilter(event.target.value)} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900"><option value="">{filterOptionLabel("Any benefit area", filterCounts?.veteranBenefit.total, filterCountsFetching)}</option>{visibleVeteranBenefits.map(option => <option key={option} value={option}>{filterOptionLabel(option, filterCounts?.veteranBenefit.values[option], filterCountsFetching)}</option>)}</select></label>
+            </div>
+          </section>
         )}
 
         {/* Professional-only filters. Location remains above; free-text search never matches addresses. */}

@@ -1,5 +1,12 @@
 # AbilityHub TODO
 
+## Current request: Veterans Conversion, Provenance, and Discovery Filters
+- [x] Add an administrator-only action to convert one approved Veterans submission into a single live directory listing
+- [x] Add a source-evidence review queue that records public source URLs and protects address/distance display until source evidence is confirmed
+- [x] Add Veterans-specific branch, service-era, and benefit-category facets to submitted Veterans resources and directory discovery
+- [x] Add migration, focused contracts, responsive interaction coverage, and local verification
+- [ ] Publish and verify public and administrator release paths on the live Ability Village domain
+
 ## Current request: Veterans Resource Directory Network
 - [x] Translate the supplied proposal into a detailed, private, review-first organization intake form and data model
 - [x] Add administrator-only review, status decisions, required rejection notes, owner alerts, decision emails, and badge eligibility safeguards

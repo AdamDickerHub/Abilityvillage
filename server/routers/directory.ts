@@ -16,6 +16,7 @@ import { sendApplicantDecisionEmail } from "../_core/notification";
 import { conditions } from "../../client/src/data/conditions";
 import { getConditionSearchTerms } from "../../shared/conditionSearch";
 import { CANADA, USA } from "../../client/src/data/locationHierarchy";
+import { VETERANS_BENEFIT_CATEGORIES, VETERANS_MILITARY_BRANCHES, VETERANS_SERVICE_ERAS } from "../../shared/veteransDirectory";
 
 const submitOrgSchema = z.object({
   orgName: z.string().min(2).max(256),
@@ -88,6 +89,9 @@ const directorySearchInputSchema = z.object({
   availability: z.enum(["accepting_new_patients", "waitlist"]).optional(),
   telehealth: z.enum(["yes", "no"]).optional(),
   adaAccessible: z.enum(["yes", "no"]).optional(),
+  veteranBranch: z.string().max(160).optional(),
+  veteranEra: z.string().max(160).optional(),
+  veteranBenefit: z.string().max(160).optional(),
   sedationOnly: z.boolean().optional().default(false),
   category: z.string().max(128).optional(),
   type: z.enum(["Organization", "Professional", "all"]).default("all"),
@@ -101,7 +105,7 @@ const directorySearchInputSchema = z.object({
 });
 
 type DirectorySearchInput = z.infer<typeof directorySearchInputSchema>;
-type DirectoryFacetKey = "profession" | "condition" | "insurance" | "language" | "ageGroup" | "visitType" | "availability" | "adaAccessible" | "sedation";
+type DirectoryFacetKey = "profession" | "condition" | "insurance" | "language" | "ageGroup" | "visitType" | "availability" | "adaAccessible" | "sedation" | "veteranBranch" | "veteranEra" | "veteranBenefit";
 
 const DIRECTORY_FACET_PROFESSIONS = [
   "Acupuncturist", "Allergist / Immunologist", "Behavior analyst", "Cardiologist", "Chiropractor", "Clinic/center",
@@ -142,6 +146,10 @@ function professionPredicate(profession: string) {
   return sql`(category LIKE ${term} OR specialties LIKE ${term} OR services LIKE ${term} OR description LIKE ${term})`;
 }
 
+function veteransFacetPredicate(prefix: "Veterans branch" | "Veterans service era" | "Veterans benefit", value: string) {
+  return sql`services LIKE ${`%${prefix}: ${value}%`}`;
+}
+
 function insurancePredicate(insurance: string) {
   if (insurance === "__unknown__") return sql`(insurance IS NULL OR TRIM(insurance) = '' OR TRIM(insurance) IN ('[]', 'null'))`;
   const term = `%${insurance}%`;
@@ -175,7 +183,7 @@ function adaPredicate(adaAccessible: string) {
 }
 
 function buildFacetWhere(input: DirectorySearchInput, exclude: DirectoryFacetKey | null, distanceKmExpression: ReturnType<typeof sql>) {
-  const { query, condition, conditionTerms, region, country, state, city, service, profession, insurance, language, ageGroup, visitType, availability, telehealth, adaAccessible, sedationOnly, category, type, strictRadiusOnly, radiusKm } = input;
+  const { query, condition, conditionTerms, region, country, state, city, service, profession, insurance, language, ageGroup, visitType, availability, telehealth, adaAccessible, veteranBranch, veteranEra, veteranBenefit, sedationOnly, category, type, strictRadiusOnly, radiusKm } = input;
   const whereParts: ReturnType<typeof sql>[] = [
     sql`id REGEXP '^[0-9]+$'`,
     sql`TRIM(COALESCE(name, '')) <> '' AND TRIM(COALESCE(category, '')) <> '' AND TRIM(COALESCE(country, '')) <> '' AND (TRIM(COALESCE(city, '')) <> '' OR TRIM(COALESCE(state, '')) <> '' OR TRIM(COALESCE(address, '')) <> '')`,
@@ -218,6 +226,9 @@ function buildFacetWhere(input: DirectorySearchInput, exclude: DirectoryFacetKey
   if (telehealth === "yes") add(null, visitTypePredicate("telehealth"));
   if (telehealth === "no") add(null, sql`(description LIKE '%no telehealth%' OR description LIKE '%does not offer telehealth%' OR services LIKE '%no telehealth%' OR services LIKE '%does not offer telehealth%')`);
   if (adaAccessible) add("adaAccessible", adaPredicate(adaAccessible));
+  if (veteranBranch?.trim()) add("veteranBranch", veteransFacetPredicate("Veterans branch", veteranBranch.trim()));
+  if (veteranEra?.trim()) add("veteranEra", veteransFacetPredicate("Veterans service era", veteranEra.trim()));
+  if (veteranBenefit?.trim()) add("veteranBenefit", veteransFacetPredicate("Veterans benefit", veteranBenefit.trim()));
   if (sedationOnly) add("sedation", sql`services LIKE '%Published sedation option%'`);
   if (category?.trim() && category !== "all") add(null, sql`category LIKE ${`%${category.trim()}%`}`);
   if (type !== "all") add(null, sql`type = ${type}`);
@@ -256,7 +267,7 @@ export const directoryRouter = router({
       const db = await getDb();
       if (!db) return { results: [], total: 0 };
 
-      const { query, condition, conditionTerms, region, country, state, city, service, profession, insurance, language, ageGroup, visitType, availability, telehealth, adaAccessible, sedationOnly, category, type, sortBy, originLat, originLng, strictRadiusOnly, radiusKm, limit, offset } = input;
+      const { query, condition, conditionTerms, region, country, state, city, service, profession, insurance, language, ageGroup, visitType, availability, telehealth, adaAccessible, veteranBranch, veteranEra, veteranBenefit, sedationOnly, category, type, sortBy, originLat, originLng, strictRadiusOnly, radiusKm, limit, offset } = input;
       const hasDistanceOrigin = Number.isFinite(originLat) && Number.isFinite(originLng);
       if (hasDistanceOrigin && !ctx.user) {
         throw new TRPCError({ code: "UNAUTHORIZED", message: "Sign in to sort listings by distance." });
@@ -414,6 +425,9 @@ export const directoryRouter = router({
       if (hasPublishedSedation) {
         whereParts.push(sql`services LIKE '%Published sedation option%'`);
       }
+      if (veteranBranch?.trim()) whereParts.push(sql`services LIKE ${`%Veterans branch: ${veteranBranch.trim()}%`}`);
+      if (veteranEra?.trim()) whereParts.push(sql`services LIKE ${`%Veterans service era: ${veteranEra.trim()}%`}`);
+      if (veteranBenefit?.trim()) whereParts.push(sql`services LIKE ${`%Veterans benefit: ${veteranBenefit.trim()}%`}`);
       if (hasCategory) {
         whereParts.push(sql`category LIKE ${`%${category}%`}`);
       }
@@ -536,9 +550,10 @@ export const directoryRouter = router({
                    ))) ELSE NULL END`
         : sql`NULL`;
       const professionalInput = { ...input, type: "Professional" as const };
+      const organizationInput = { ...input, type: "Organization" as const };
       const conditionOptions = Array.from(new Set(conditions.map(condition => condition.name))).sort((a, b) => a.localeCompare(b));
 
-      const [profession, condition, insurance, language, ageGroup, visitType, availability, adaAccessible, sedation] = await Promise.all([
+      const [profession, condition, insurance, language, ageGroup, visitType, availability, adaAccessible, sedation, veteranBranch, veteranEra, veteranBenefit] = await Promise.all([
         getFacetCountSet(db, professionalInput, "profession", DIRECTORY_FACET_PROFESSIONS, professionPredicate, distanceKmExpression),
         getFacetCountSet(db, professionalInput, "condition", conditionOptions, option => conditionPredicate(getConditionSearchTerms(option)), distanceKmExpression),
         getFacetCountSet(db, professionalInput, "insurance", DIRECTORY_FACET_INSURANCE, insurancePredicate, distanceKmExpression),
@@ -548,9 +563,12 @@ export const directoryRouter = router({
         getFacetCountSet(db, professionalInput, "availability", DIRECTORY_FACET_AVAILABILITY, availabilityPredicate, distanceKmExpression),
         getFacetCountSet(db, professionalInput, "adaAccessible", DIRECTORY_FACET_ADA, adaPredicate, distanceKmExpression),
         getFacetCountSet(db, professionalInput, "sedation", ["published"], () => sql`services LIKE '%Published sedation option%'`, distanceKmExpression),
+        getFacetCountSet(db, organizationInput, "veteranBranch", VETERANS_MILITARY_BRANCHES, value => veteransFacetPredicate("Veterans branch", value), distanceKmExpression),
+        getFacetCountSet(db, organizationInput, "veteranEra", VETERANS_SERVICE_ERAS, value => veteransFacetPredicate("Veterans service era", value), distanceKmExpression),
+        getFacetCountSet(db, organizationInput, "veteranBenefit", VETERANS_BENEFIT_CATEGORIES, value => veteransFacetPredicate("Veterans benefit", value), distanceKmExpression),
       ]);
 
-      return { profession, condition, insurance, language, ageGroup, visitType, availability, adaAccessible, sedation };
+      return { profession, condition, insurance, language, ageGroup, visitType, availability, adaAccessible, sedation, veteranBranch, veteranEra, veteranBenefit };
     }),
 
   /** Get a single listing by ID */

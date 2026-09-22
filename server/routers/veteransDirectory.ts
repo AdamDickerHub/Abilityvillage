@@ -1,14 +1,24 @@
 import { z } from "zod";
-import { desc, eq } from "drizzle-orm";
+import { desc, eq, sql } from "drizzle-orm";
 import { adminProcedure, publicProcedure, router } from "../_core/trpc";
 import { getDb } from "../db";
-import { veteransDirectorySubmissions } from "../../drizzle/schema";
+import { directorySourceEvidence, veteransDirectorySubmissions } from "../../drizzle/schema";
 import { isHoneypotTriggered } from "../_core/antiSpam";
 import { notifyOwner, sendApplicantDecisionEmail } from "../_core/notification";
 import { confirmationEmailShell, escapeEmailHtml, sendEmail } from "../_core/email";
 import { VETERANS_SUBMISSION_STATUSES } from "../../shared/veteransDirectory";
 
 const listOf = (max: number) => z.array(z.string().min(1).max(160)).max(max).default([]);
+
+function decode(value: string | null | undefined): string[] {
+  if (!value) return [];
+  try {
+    const parsed = JSON.parse(value);
+    return Array.isArray(parsed) ? parsed.filter((item): item is string => typeof item === "string" && item.trim().length > 0) : [];
+  } catch {
+    return [];
+  }
+}
 
 const submissionSchema = z.object({
   organizationName: z.string().min(2).max(256),
@@ -21,6 +31,9 @@ const submissionSchema = z.object({
   militaryConnections: listOf(8),
   militaryConnectionDetails: z.string().max(500).optional(),
   publicMilitaryConnection: z.boolean().default(false),
+  militaryBranches: listOf(12),
+  serviceEras: listOf(12),
+  benefitCategories: listOf(16),
   audiences: listOf(24),
   services: listOf(32),
   serviceAreas: listOf(8),
@@ -74,6 +87,9 @@ export const veteransDirectoryRouter = router({
         militaryConnections: encode(submission.militaryConnections),
         militaryConnectionDetails: submission.militaryConnectionDetails?.trim() || null,
         publicMilitaryConnection: submission.publicMilitaryConnection,
+        militaryBranches: encode(submission.militaryBranches),
+        serviceEras: encode(submission.serviceEras),
+        benefitCategories: encode(submission.benefitCategories),
         audiences: encode(submission.audiences),
         services: encode(submission.services),
         serviceAreas: encode(submission.serviceAreas),
@@ -191,5 +207,101 @@ export const veteransDirectoryRouter = router({
           })
         : false;
       return { success: true, emailDelivered, badgeEligible: input.status === "approved" };
+    }),
+
+  /**
+   * Creates exactly one public organization listing from an approved submission.
+   * The administrator supplies a public evidence page and confirms the displayed
+   * numbered address before the listing can receive coordinates or show distance.
+   */
+  adminConvertApprovedToListing: adminProcedure
+    .input(z.object({
+      id: z.number().int().positive(),
+      region: z.enum(["usa", "canada", "uk", "europe", "middle-east", "asia-pacific", "africa", "south-america"]),
+      country: z.string().min(2).max(128),
+      state: z.string().max(128).optional(),
+      city: z.string().max(128).optional(),
+      address: z.string().min(6).max(512).refine(value => /\d/.test(value), "Use the numbered address confirmed by the public source."),
+      sourceUrl: z.string().url().max(1024),
+      sourceTitle: z.string().max(512).optional(),
+      reviewerNotes: z.string().max(3_000).optional(),
+      latitude: z.number().min(-90).max(90),
+      longitude: z.number().min(-180).max(180),
+      addressConfirmed: z.literal(true),
+    }))
+    .mutation(async ({ input, ctx }) => {
+      const db = await getDb();
+      if (!db) throw new Error("Database unavailable");
+      const [submission] = await db.select().from(veteransDirectorySubmissions)
+        .where(eq(veteransDirectorySubmissions.id, input.id)).limit(1);
+      if (!submission) throw new Error("Veterans directory submission not found");
+      if (submission.status !== "approved") throw new Error("Only approved Veterans submissions can become live directory listings.");
+      if (!submission.listingPermission) throw new Error("This submission does not include directory listing permission.");
+
+      const sourceId = `veterans-submission:${submission.id}`;
+      const existingResult = await db.execute(sql`SELECT id FROM directory_listings WHERE sourceId = ${sourceId} LIMIT 1`) as any;
+      const existingRows = Array.isArray(existingResult[0]) ? existingResult[0] : existingResult;
+      const existingId = Number(existingRows?.[0]?.id ?? existingRows?.id ?? submission.publishedListingId ?? 0);
+      if (existingId) {
+        await db.update(veteransDirectorySubmissions).set({ publishedListingId: existingId, publishedAt: submission.publishedAt ?? new Date() })
+          .where(eq(veteransDirectorySubmissions.id, submission.id));
+        return { success: true, listingId: existingId, alreadyConverted: true };
+      }
+
+      const branches = decode(submission.militaryBranches);
+      const eras = decode(submission.serviceEras);
+      const benefits = decode(submission.benefitCategories);
+      const services = [
+        ...decode(submission.services),
+        ...branches.map(value => `Veterans branch: ${value}`),
+        ...eras.map(value => `Veterans service era: ${value}`),
+        ...benefits.map(value => `Veterans benefit: ${value}`),
+      ];
+      const specialties = ["Veterans Resource", ...decode(submission.services).slice(0, 4)];
+      const description = [
+        submission.description,
+        submission.problemSolved ? `Referral focus: ${submission.problemSolved}` : "",
+        submission.bestReferral ? `Best referral fit: ${submission.bestReferral}` : "",
+        submission.reachOutStage ? `When to reach out: ${submission.reachOutStage}` : "",
+      ].filter(Boolean).join("\n\n");
+      const publicWebsite = submission.website?.trim() || input.sourceUrl;
+      const now = new Date();
+
+      // The production directory table predates the current Drizzle representation.
+      // Use its explicit, audited column set to avoid inserting into nonexistent legacy fields.
+      await db.execute(sql`
+        INSERT INTO directory_listings
+          (sourceId, name, type, category, region, country, state, city, phone, website, description, address, services, specialties, insurance, languages, conditions, verified, featured, sourceUrl, lat, lng, coordinateSource, coordinateAddress, coordinatesVerifiedAt)
+        VALUES
+          (${sourceId}, ${submission.organizationName}, 'Organization', 'Veterans Resource', ${input.region}, ${input.country.trim()}, ${input.state?.trim() || null}, ${input.city?.trim() || null}, ${submission.phone?.trim() || null}, ${publicWebsite}, ${description}, ${input.address.trim()}, ${JSON.stringify(services)}, ${JSON.stringify(specialties)}, '[]', '[]', '[]', false, false, ${input.sourceUrl.trim()}, ${String(input.latitude)}, ${String(input.longitude)}, 'published_street_address_geocode', ${input.address.trim()}, ${now})
+        ON DUPLICATE KEY UPDATE id = LAST_INSERT_ID(id)
+      `);
+      const createdResult = await db.execute(sql`SELECT id FROM directory_listings WHERE sourceId = ${sourceId} LIMIT 1`) as any;
+      const createdRows = Array.isArray(createdResult[0]) ? createdResult[0] : createdResult;
+      const listingId = Number(createdRows?.[0]?.id ?? createdRows?.id ?? 0);
+      if (!listingId) throw new Error("The live directory listing could not be created.");
+
+      await db.insert(directorySourceEvidence).values({
+        listingId,
+        sourceUrl: input.sourceUrl.trim(),
+        sourceTitle: input.sourceTitle?.trim() || null,
+        addressSnapshot: input.address.trim(),
+        reviewerNotes: input.reviewerNotes?.trim() || null,
+        verifiedByUserId: ctx.user.id,
+        verifiedAt: now,
+      }).onDuplicateKeyUpdate({
+        set: {
+          sourceUrl: input.sourceUrl.trim(),
+          sourceTitle: input.sourceTitle?.trim() || null,
+          addressSnapshot: input.address.trim(),
+          reviewerNotes: input.reviewerNotes?.trim() || null,
+          verifiedByUserId: ctx.user.id,
+          verifiedAt: now,
+          updatedAt: now,
+        },
+      });
+      await db.update(veteransDirectorySubmissions).set({ publishedListingId: listingId, publishedAt: now })
+        .where(eq(veteransDirectorySubmissions.id, submission.id));
+      return { success: true, listingId, alreadyConverted: false };
     }),
 });

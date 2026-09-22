@@ -28,7 +28,9 @@ describe("Veterans Resource Directory intake and review safeguards", () => {
     expect(router).toContain("A rejection note is required.");
     expect(router).toContain("sendApplicantDecisionEmail");
     expect(router).toContain("notifyOwner");
-    expect(router).not.toContain("publishListing");
+    expect(router).toContain("adminConvertApprovedToListing: adminProcedure");
+    expect(router).toContain("Only approved Veterans submissions can become live directory listings.");
+    expect(router).toContain("listingPermission");
   });
 
   it("keeps badge access after administrator approval while preserving non-endorsement language", () => {

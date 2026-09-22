@@ -496,6 +496,9 @@ export const veteransDirectorySubmissions = mysqlTable("veterans_directory_submi
   militaryConnections: text("military_connections").notNull(),
   militaryConnectionDetails: varchar("military_connection_details", { length: 500 }),
   publicMilitaryConnection: boolean("public_military_connection").default(false).notNull(),
+  militaryBranches: text("military_branches").notNull(),
+  serviceEras: text("service_eras").notNull(),
+  benefitCategories: text("benefit_categories").notNull(),
   audiences: text("audiences").notNull(),
   services: text("services").notNull(),
   serviceAreas: text("service_areas").notNull(),
@@ -528,11 +531,14 @@ export const veteransDirectorySubmissions = mysqlTable("veterans_directory_submi
   reviewedByUserId: int("reviewed_by_user_id"),
   reviewedAt: timestamp("reviewed_at"),
   badgeIssuedAt: timestamp("badge_issued_at"),
+  publishedListingId: int("published_listing_id"),
+  publishedAt: timestamp("published_at"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
 }, table => ({
   statusCreatedIdx: index("veterans_directory_submissions_status_created_idx").on(table.status, table.createdAt),
   contactEmailIdx: index("veterans_directory_submissions_contact_email_idx").on(table.contactEmail),
+  publishedListingUnique: uniqueIndex("veterans_directory_submissions_published_listing_unique").on(table.publishedListingId),
 }));
 
 export type VeteransDirectorySubmission = typeof veteransDirectorySubmissions.$inferSelect;
@@ -1570,6 +1576,29 @@ export const directoryListings = mysqlTable("directory_listings", {
 
 export type DirectoryListing = typeof directoryListings.$inferSelect;
 export type InsertDirectoryListing = typeof directoryListings.$inferInsert;
+
+/**
+ * Administrator-reviewed public evidence for a numbered directory address.
+ * A retained public source URL is required before the public directory exposes
+ * a street address, provider website, or distance label.
+ */
+export const directorySourceEvidence = mysqlTable("directory_source_evidence", {
+  id: int("id").autoincrement().primaryKey(),
+  listingId: int("listing_id").notNull(),
+  sourceUrl: varchar("source_url", { length: 1024 }).notNull(),
+  sourceTitle: varchar("source_title", { length: 512 }),
+  addressSnapshot: varchar("address_snapshot", { length: 512 }).notNull(),
+  reviewerNotes: text("reviewer_notes"),
+  verifiedByUserId: int("verified_by_user_id").notNull(),
+  verifiedAt: timestamp("verified_at").defaultNow().notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+}, table => ({
+  listingUnique: uniqueIndex("directory_source_evidence_listing_unique").on(table.listingId),
+  verifiedAtIdx: index("directory_source_evidence_verified_at_idx").on(table.verifiedAt),
+}));
+
+export type DirectorySourceEvidence = typeof directorySourceEvidence.$inferSelect;
 
 /**
  * feature_requests — stores user-submitted feature requests and feedback

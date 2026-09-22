@@ -12,6 +12,18 @@ export const VETERANS_MILITARY_CONNECTIONS = [
   "Military spouse-owned", "Military spouse-led", "Not Veteran- or military-family-owned", "Not applicable",
 ] as const;
 
+export const VETERANS_MILITARY_BRANCHES = [
+  "Army", "Marine Corps", "Navy", "Air Force", "Space Force", "Coast Guard", "National Guard / Reserve", "Multiple branches", "Not applicable",
+] as const;
+
+export const VETERANS_SERVICE_ERAS = [
+  "World War II", "Korean War", "Vietnam War", "Gulf War", "Post-9/11", "Peacetime service", "Multiple eras", "Not applicable",
+] as const;
+
+export const VETERANS_BENEFIT_CATEGORIES = [
+  "VA health care", "VA disability compensation", "VA education / GI Bill", "VA home loan", "Caregiver support", "Employment / transition", "Housing / homelessness prevention", "Legal / discharge support", "Financial / emergency assistance", "Mental health / crisis support", "Other benefit navigation",
+] as const;
+
 export const VETERANS_AUDIENCES = [
   "Veterans", "Active-duty service members", "National Guard / Reserve", "Military spouses or partners",
   "Veteran spouses or partners", "Caregivers", "Children and military families", "Gold Star families",

@@ -379,6 +379,13 @@
       "when": 1790086918320,
       "tag": "0053_naive_jubilee",
       "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "5",
+      "when": 1790089787619,
+      "tag": "0054_white_shriek",
+      "breakpoints": true
     }
   ]
 }

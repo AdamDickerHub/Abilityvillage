@@ -100,6 +100,7 @@ import { MensHealthHub, WomensHealthHub } from "./pages/HealthHubs";
 import AdminMigrationAudit from "./pages/AdminMigrationAudit";
 import AdminCanadaCoverage from "./pages/AdminCanadaCoverage";
 import AdminDirectoryCoverage from "./pages/AdminDirectoryCoverage";
+import AdminDirectoryProvenance from "./pages/AdminDirectoryProvenance";
 import CanadaBenefitsPathways from "./pages/CanadaBenefitsPathways";
 import AdminApprovals from "./pages/AdminApprovals";
 import ReportAbuseNeglect from "./pages/crisis/ReportAbuseNeglect";
@@ -395,6 +396,7 @@ function Router() {
       <Route path="/admin/migration-audit" component={AdminMigrationAudit} />
       <Route path="/admin/canada-coverage" component={AdminCanadaCoverage} />
       <Route path="/admin/directory-coverage" component={AdminDirectoryCoverage} />
+      <Route path="/admin/directory-source-review" component={AdminDirectoryProvenance} />
       <Route path="/admin/approvals" component={AdminApprovals} />
       <Route path="/admin/migration-submissions" component={AdminMigrationSubmissions} />
       <Route path="/admin/blog" component={AdminBlogPage} />
