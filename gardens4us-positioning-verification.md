@@ -34,3 +34,9 @@ On September 22, 2026:
 ## Source
 
 [^1]: Gardens4Us Community Hub, [A Community Hub Built for Connection, Learning & Action](https://www.gardens4us.net/), accessed September 22, 2026.
+
+## Production verification
+
+On September 22, 2026, the live Ability Village gardening page was verified after edge propagation. The live page presents the Gardens4Us-first hero, retains the corrected collaborative attribution, and displays **two** Gardens4Us Community Hub actions; their target is exactly `https://www.gardens4us.net/`. The mobile page width was exactly **390px**, confirming no horizontal overflow.
+
+The live crawler page includes the Gardens4Us-specific title and description. The homepage also displays the updated Gardens4Us discovery copy. Propagation was bounded and confirmed on the fourth check; earlier checks saw normal edge-cache transition timing, including one transient homepage network-idle timeout.
