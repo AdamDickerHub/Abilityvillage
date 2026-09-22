@@ -20,12 +20,18 @@ export default function FloatingAskAI() {
 
   // This sits to the left of the external bottom-right accessibility launcher on
   // every public page, including Community Hub heroes. Keep it out of account and
-  // administrative workflows, where those views have their own controls.
-  const hiddenPaths = ["/account", "/admin"];
-  if (hiddenPaths.includes(location)) return null;
+  // administrative workflows, where those views have their own controls. The
+  // location check must remain below all hooks: this component stays mounted while
+  // Wouter changes routes, and returning before useLayoutEffect caused React #300
+  // (a different number of hooks after navigating from a public page to /account).
+  const isHiddenRoute = location === "/account" || location.startsWith("/admin");
   const isHomepage = location === "/";
 
   useLayoutEffect(() => {
+    if (isHiddenRoute) {
+      setHubStartPathsClear(true);
+      return;
+    }
     const updateVisibility = () => {
       const isPhoneLayout = window.matchMedia("(max-width: 639px)").matches;
       const startPaths = document.querySelector<HTMLElement>("[data-testid='hub-hero-start-paths']");
@@ -51,7 +57,9 @@ export default function FloatingAskAI() {
       window.removeEventListener("scroll", updateVisibility);
       window.removeEventListener("resize", updateVisibility);
     };
-  }, [location]);
+  }, [isHiddenRoute, location]);
+
+  if (isHiddenRoute) return null;
 
   return (
     <>

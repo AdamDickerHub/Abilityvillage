@@ -1,5 +1,11 @@
 # AbilityHub TODO
 
+## Current request: Account Page React Runtime Error
+- [x] Diagnose the account-route React #300 hook-order violation
+- [x] Keep the floating assistant hidden on private routes without conditionally skipping hooks
+- [x] Add regression coverage and validate client-side account navigation
+- [ ] Publish and verify the live account-route repair
+
 ## Current request: Veterans Conversion, Provenance, and Discovery Filters
 - [x] Add an administrator-only action to convert one approved Veterans submission into a single live directory listing
 - [x] Add a source-evidence review queue that records public source URLs and protects address/distance display until source evidence is confirmed
