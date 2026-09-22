@@ -39,3 +39,9 @@ The desktop view presents the New York scope notice directly after the location 
 ## Release status
 
 The source is ready for the Ability Village deployment checkpoint. Production verification should confirm the exact public route, specialty-first labels, New York scope message, closest-first action, and filtered condition choices after propagation.
+
+## Production verification
+
+On September 22, 2026, the live custom-domain route `https://abilityvillage.com/directory?type=Professional&category=Inclusive%20Dentistry&region=usa&state=New%20York` was checked in Chromium after deployment completed. The production page rendered the exact **New York Healthcare Professional Directory** heading, the dedicated New York distance-sorting region, and the logged-out **Sign in for closest first** action. It rendered **19** visible primary-specialty labels on the loaded directory cards. After opening the Condition filter, the live control contained **10** choices and **zero** options ending in `(0)`.
+
+This confirms the requested production behavior: New York remains the exact active scope, generic `Professional` labels have been replaced on result cards by source-published primary specialties, matching condition choices no longer show zero-result entries, and the closest-first pathway is available without exposing member location data.
