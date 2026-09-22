@@ -45,6 +45,13 @@ describe("crawler-visible page preview images", () => {
     expect(page).toContain('<link rel="canonical" href="https://abilityvillage.com/gardening" />');
   });
 
+  it("delivers specific school safety guidance metadata before the client application loads", () => {
+    const page = injectRouteCanonical(baseDocument, "/education/school-safety-emergency-guide?utm_source=family");
+    expect(page).toContain("School Safety &amp; Emergency Planning Guide | Ability Village");
+    expect(page).toContain("Trauma-informed school safety and emergency planning");
+    expect(page).toContain('<link rel="canonical" href="https://abilityvillage.com/education/school-safety-emergency-guide" />');
+  });
+
   it("delivers a no-index, self-contained preview for the embeddable petition action card", () => {
     const page = injectRouteCanonical(baseDocument, "/embed/dental-access-petition?utm_source=partner");
     const image = "https://abilityvillage.com/manus-storage/pasted_file_vJxVZ1_image_d13d7d57.png";

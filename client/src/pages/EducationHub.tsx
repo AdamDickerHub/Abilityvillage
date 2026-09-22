@@ -26,6 +26,7 @@ const SUB_PAGES = [
   { icon: Home, title: "Homeschooling", desc: "Homeschooling children with disabilities — legal rights, curriculum options, therapy integration, and support networks.", href: "/education/homeschooling", badge: "Home Learning", color: "oklch(0.55 0.15 10)" },
   { icon: Globe, title: "International Education Rights", desc: "Education rights for children with disabilities in the UK, Canada, Australia, Israel, and worldwide.", href: "/education/international", badge: "Global", color: "oklch(0.48 0.12 145)" },
   { icon: Star, title: "School Options Parent Guide", desc: "A Supportive Minds™ guide to 19 school types, ABA therapy questions, red flags, and a step-by-step decision process for finding the right learning environment for your child.", href: "/education/school-options-guide", badge: "Supportive Minds™", color: "oklch(0.55 0.16 80)" },
+  { icon: ShieldCheck, title: "School Safety & Emergency Planning", desc: "A trauma-informed family and individual-support guide for reporting concerns, school drills, accessible emergency plans, reunification, and recovery.", href: "/education/school-safety-emergency-guide", badge: "Safety Planning", color: "oklch(0.48 0.18 260)" },
   { icon: Stethoscope, title: "Medical vs. Educational Disability", desc: "A parent-friendly guide to diagnosis, IEP eligibility, Section 504, and choosing school supports based on your child’s needs.", href: "/guides/medical-vs-educational-disability", badge: "Right-Fit Guide", color: "oklch(0.48 0.12 192)" },
   { icon: Star, title: "Questions to Ask a School", desc: "Interactive checklist to compare up to 3 schools — IEP experience, inclusion model, related services, behavior support, staff training, and funding. Answers auto-saved.", href: "/education/school-questions-checklist", badge: "Free Checklist", color: "oklch(0.48 0.12 192)" },
 ];
@@ -79,7 +80,7 @@ export default function EducationHub() {
               <div className="mt-5 grid border border-slate-200 bg-white sm:grid-cols-3 sm:divide-x sm:divide-slate-200">
                 <Link href="#school-support-start" className="group flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3 text-sm font-bold text-slate-800 hover:bg-indigo-50 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-700 sm:border-b-0"><span><AlertTriangle className="mr-2 inline h-4 w-4 text-indigo-800" />My child is struggling at school</span><ArrowRight className="h-4 w-4 text-indigo-800" /></Link>
                 <Link href="/iep-prep" className="group flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3 text-sm font-bold text-slate-800 hover:bg-indigo-50 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-700 sm:border-b-0"><span><CheckSquare className="mr-2 inline h-4 w-4 text-indigo-800" />Prepare for a school meeting</span><ArrowRight className="h-4 w-4 text-indigo-800" /></Link>
-                <Link href="/education/crisis-support#crisis-guide" className="group flex items-center justify-between gap-3 px-4 py-3 text-sm font-bold text-red-900 hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-red-700"><span><ShieldCheck className="mr-2 inline h-4 w-4 text-red-800" />School Crisis Plan</span><ArrowRight className="h-4 w-4 text-red-800" /></Link>
+                <Link href="/education/school-safety-emergency-guide" className="group flex items-center justify-between gap-3 px-4 py-3 text-sm font-bold text-red-900 hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-red-700"><span><ShieldCheck className="mr-2 inline h-4 w-4 text-red-800" />School Safety Plan</span><ArrowRight className="h-4 w-4 text-red-800" /></Link>
               </div>
             </div>
           </div>
@@ -199,6 +200,7 @@ export default function EducationHub() {
                 { label: "Rate My IEP (AI)", href: "/iep-analyzer", desc: "AI analysis of your IEP document" },
                 { label: "Transition Timeline", href: "/transition-timeline", desc: "Age-by-age planning from birth to adulthood" },
                 { label: "School Options Guide", href: "/education/school-options-guide", desc: "19 school types compared side-by-side" },
+                { label: "School Safety & Emergency Planning", href: "/education/school-safety-emergency-guide", desc: "Family and individualized emergency-support planning" },
                 { label: "Medical vs. Educational Disability", href: "/guides/medical-vs-educational-disability", desc: "Diagnosis, IEP, and 504 explained" },
               ].map(({ label, href, desc }) => (
                 <Link key={href} href={href} className="group flex gap-3 p-3 rounded-xl border border-gray-100 bg-white hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">

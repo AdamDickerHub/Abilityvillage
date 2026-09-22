@@ -69,6 +69,15 @@ const GARDENING_PREVIEW: RoutePreview = {
   imageHeight: 781,
 };
 
+const SCHOOL_SAFETY_PREVIEW: RoutePreview = {
+  title: "School Safety & Emergency Planning Guide | Ability Village",
+  description: "Trauma-informed school safety and emergency planning for families, students, and disabled or neurodivergent learners with individual support needs.",
+  image: DEFAULT_PREVIEW_IMAGE,
+  imageAlt: "Ability Village school safety and emergency planning guide",
+  imageWidth: 1200,
+  imageHeight: 630,
+};
+
 const PRIVATE_WORKSPACE_PREVIEW: RoutePreview = {
   title: "Private Workspace | Ability Village",
   description: "A private Ability Village staff workspace.",
@@ -98,6 +107,7 @@ function previewForRoute(requestUrl: string): RoutePreview {
   if (path === "/embed/dental-access-petition") return PETITION_EMBED_PREVIEW;
   if (path === "/veterans/directory/submit") return VETERANS_DIRECTORY_SUBMISSION_PREVIEW;
   if (path === "/gardening") return GARDENING_PREVIEW;
+  if (path === "/education/school-safety-emergency-guide") return SCHOOL_SAFETY_PREVIEW;
   const section = SECTION_PREVIEWS.find((entry) => entry.match(path));
   if (!section) return DEFAULT_PREVIEW;
   return {

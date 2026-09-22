@@ -1,5 +1,13 @@
 # AbilityHub TODO
 
+## Current request: School Safety & Emergency Planning Guides
+- [x] Review the supplied family/student and disability/individual-support documents and confirm Education Resource Hub fit
+- [x] Create a trauma-informed, safety-separated web guide with family, student, and individualized-access planning paths
+- [x] Convert and host both supplied printable guides on the primary Ability Village site
+- [x] Connect the guide from the Education Resource Hub, Resources discovery, and crawler-visible metadata
+- [x] Add focused coverage and responsive desktop/phone review
+- [ ] Checkpoint and verify the live release
+
 ## Current request: Account Page React Runtime Error
 - [x] Diagnose the account-route React #300 hook-order violation
 - [x] Keep the floating assistant hidden on private routes without conditionally skipping hooks
