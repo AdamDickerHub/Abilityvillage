@@ -6,7 +6,8 @@
 - [x] Convert and host both supplied printable guides on the primary Ability Village site
 - [x] Connect the guide from the Education Resource Hub, Resources discovery, and crawler-visible metadata
 - [x] Add focused coverage and responsive desktop/phone review
-- [ ] Checkpoint and verify the live release
+- [x] Checkpoint, crawler metadata, and Education Hub callout verification
+- [x] Verify both hosted PDF links and the Resources discovery entry on the live domain, then close the release
 
 ## Current request: Account Page React Runtime Error
 - [x] Diagnose the account-route React #300 hook-order violation

@@ -38,3 +38,13 @@ On September 22, 2026:
 | 390 × 844 phone review | Cards and planning sections stack vertically; the focused browser test confirmed no horizontal overflow. |
 
 Production verification is the remaining release step.
+
+## Production verification
+
+On September 22, 2026, the live custom-domain release was verified after propagation. Chromium at **390 × 844** confirmed the School Safety & Emergency Planning guide, both family and individualized-support pathways, and a mobile content width of exactly 390 pixels with no horizontal overflow. The live **Family & student PDF** control resolves to the primary-site hosted PDF. The live Education Resource Hub’s **School Safety Plan** callout resolves to `/education/school-safety-emergency-guide`.
+
+The first deployment check occurred before edge propagation completed; the second bounded check confirmed route-specific crawler metadata and public guide content on the production domain.
+
+### Complete public-surface check
+
+A final live verification confirmed all remaining release surfaces on `abilityvillage.com`. Both hosted PDF controls return **HTTP 200** with `application/pdf`: the Family and Student Guide and the Disability and Individual Support Needs Guide. The public Resources & Guides page exposes the **School Safety & Emergency Planning** entry, whose link resolves directly to the live school-safety guide.
