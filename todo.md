@@ -1,5 +1,12 @@
 # AbilityHub TODO
 
+## Current request: Gardens4Us Community Hub Positioning
+- [x] Review Gardens4Us public community-hub positioning and the supplied gardening source material
+- [x] Reframe the Gardening page so Gardens4Us is the primary next-step destination and Patrice is a credited contributor
+- [x] Correct tool attribution to the Gardens4Us creators collaborative and update homepage, navigation, footer, and crawler-facing copy
+- [x] Complete focused testing and responsive desktop/phone review
+- [ ] Save the release checkpoint and verify live Gardens4Us actions, discovery copy, and crawler metadata
+
 ## Current request: School Safety & Emergency Planning Guides
 - [x] Review the supplied family/student and disability/individual-support documents and confirm Education Resource Hub fit
 - [x] Create a trauma-informed, safety-separated web guide with family, student, and individualized-access planning paths

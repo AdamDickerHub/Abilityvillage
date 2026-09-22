@@ -34,10 +34,11 @@ describe("crawler-visible page preview images", () => {
     expect(page).toContain('Dental Access for Every Ability Petition — Special-Needs Dental Care');
   });
 
-  it("delivers Patrice’s supplied creator image and gardening metadata to social crawlers", () => {
+  it("delivers the Gardens4Us gardening-community destination and contributor image to social crawlers", () => {
     const page = injectRouteCanonical(baseDocument, "/gardening?utm_source=social");
     const image = "https://abilityvillage.com/manus-storage/patrice_b89ac5c3.jpg";
-    expect(page).toContain("Gardening for Every Ability — Created with Patrice | Ability Village");
+    expect(page).toContain("Gardening for Every Ability — Gardens4Us Community Hub | Ability Village");
+    expect(page).toContain("Start a small, accessible garden and connect with the Gardens4Us Community Hub");
     expect(page).toContain(`<meta property="og:image" content="${image}" />`);
     expect(page).toContain(`<meta name="twitter:image" content="${image}" />`);
     expect(page).toContain('<meta property="og:image:width" content="936" />');

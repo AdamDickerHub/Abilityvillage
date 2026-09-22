@@ -61,10 +61,10 @@ const VETERANS_DIRECTORY_SUBMISSION_PREVIEW: RoutePreview = {
 };
 
 const GARDENING_PREVIEW: RoutePreview = {
-  title: "Gardening for Every Ability — Created with Patrice | Ability Village",
-  description: "Start a small, accessible garden with practical family guidance, a Pop-Up Garden Checklist, and demonstrations created with Patrice, The Gardening Grandma.",
+  title: "Gardening for Every Ability — Gardens4Us Community Hub | Ability Village",
+  description: "Start a small, accessible garden and connect with the Gardens4Us Community Hub: gardeners, support organizations, contributors, and practical learning.",
   image: GARDENING_PREVIEW_IMAGE,
-  imageAlt: "Patrice, the Gardening Grandma, in a garden",
+  imageAlt: "Patrice, The Gardening Grandma and Gardens4Us contributor, in a garden",
   imageWidth: 936,
   imageHeight: 781,
 };

@@ -541,7 +541,7 @@ export default function Header() {
                   {[
                     { icon: LifeBuoy, label: "Hub Crisis Support Guides", desc: "Hub-specific warning signs, safety plans, emergency contacts, and printable plans", href: "/crisis-support", color: "oklch(0.577 0.245 27.325)" },
                     { icon: Headphones, label: "Podcast Library", desc: "Source-linked disability, family, caregiving, and access conversations", href: "/podcasts", color: "oklch(0.48 0.12 192)" },
-                    { icon: Sprout, label: "Gardening for Every Ability", desc: "Small-space garden ideas, an accessible checklist, and Patrice’s gardening demonstrations", href: "/gardening", color: "oklch(0.55 0.15 140)" },
+                    { icon: Sprout, label: "Gardening for Every Ability", desc: "Accessible garden ideas and a pathway into the Gardens4Us Community Hub, its gardeners, support organizations, and creator collaborative", href: "/gardening", color: "oklch(0.55 0.15 140)" },
                     { icon: BookOpen, label: "Getting Started", desc: "A calm first path after a new diagnosis or change in support needs", href: "/guides/getting-started", color: "oklch(0.48 0.12 192)" },
                     { icon: Calendar, label: "Events & Conferences", desc: "Disability events, conferences, and webinars", href: "/events", color: "oklch(0.55 0.15 140)" },
                     { icon: DollarSign, label: "Funding & Grants Resource Hub", desc: "SSI, SSDI, Medicaid waivers, state-by-state, ABLE accounts, grants database", href: "/funding", color: "oklch(0.45 0.18 260)" },
