@@ -1601,6 +1601,28 @@ export const directorySourceEvidence = mysqlTable("directory_source_evidence", {
 export type DirectorySourceEvidence = typeof directorySourceEvidence.$inferSelect;
 
 /**
+ * Sanitized, aggregate client crash occurrences. These records intentionally
+ * omit stacks, query strings, form values, account data, and identifiers.
+ */
+export const clientCrashEvents = mysqlTable("client_crash_events", {
+  id: int("id").autoincrement().primaryKey(),
+  fingerprint: varchar("fingerprint", { length: 255 }).notNull(),
+  errorSource: varchar("error_source", { length: 48 }).notNull(),
+  message: varchar("message", { length: 512 }).notNull(),
+  route: varchar("route", { length: 512 }).notNull(),
+  occurrenceCount: int("occurrence_count").default(1).notNull(),
+  firstSeenAt: timestamp("first_seen_at").defaultNow().notNull(),
+  lastSeenAt: timestamp("last_seen_at").defaultNow().onUpdateNow().notNull(),
+  acknowledgedAt: timestamp("acknowledged_at"),
+}, table => ({
+  fingerprintUnique: uniqueIndex("client_crash_events_fingerprint_unique").on(table.fingerprint),
+  lastSeenIdx: index("client_crash_events_last_seen_idx").on(table.lastSeenAt),
+  acknowledgedIdx: index("client_crash_events_acknowledged_idx").on(table.acknowledgedAt),
+}));
+
+export type ClientCrashEvent = typeof clientCrashEvents.$inferSelect;
+
+/**
  * feature_requests — stores user-submitted feature requests and feedback
  */
 export const featureRequests = mysqlTable("feature_requests", {

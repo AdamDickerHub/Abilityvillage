@@ -1,0 +1,1 @@
+ALTER TABLE `client_crash_events` DROP COLUMN `acknowledged_by_user_id`;

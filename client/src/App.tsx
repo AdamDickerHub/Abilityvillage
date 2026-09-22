@@ -41,6 +41,7 @@ import GivePage from "./pages/Give";
 import AdminFundraising from "./pages/AdminFundraising";
 import AdminOutrankIntegration from "./pages/AdminOutrankIntegration";
 import AdminDashboardPage from "./pages/AdminDashboard";
+import AdminCrashTelemetry from "./pages/AdminCrashTelemetry";
 import AdminPetitionSupporters from "./pages/AdminPetitionSupporters";
 import AdminVeteransDirectory from "./pages/AdminVeteransDirectory";
 import AdminBlogPage from "./pages/AdminBlog";
@@ -397,6 +398,7 @@ function Router() {
       <Route path="/admin/canada-coverage" component={AdminCanadaCoverage} />
       <Route path="/admin/directory-coverage" component={AdminDirectoryCoverage} />
       <Route path="/admin/directory-source-review" component={AdminDirectoryProvenance} />
+      <Route path="/admin/crash-telemetry" component={AdminCrashTelemetry} />
       <Route path="/admin/approvals" component={AdminApprovals} />
       <Route path="/admin/migration-submissions" component={AdminMigrationSubmissions} />
       <Route path="/admin/blog" component={AdminBlogPage} />

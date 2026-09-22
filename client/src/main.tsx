@@ -7,6 +7,7 @@ import superjson from "superjson";
 import App from "./App";
 import { startLogin } from "./const";
 import { initializePerformanceMeasurement } from "./lib/performanceMeasurement";
+import { buildCrashReport, markCrashReported } from "./lib/crashTelemetry";
 import "./index.css";
 
 const queryClient = new QueryClient();
@@ -80,6 +81,23 @@ const trpcClient = trpc.createClient({
     }),
   ],
 });
+
+// A boundary handles render failures; these listeners cover browser script and
+// promise failures that escape React. Only a short redacted summary and the
+// pathname are reported. Query strings, stacks, form data, and account details
+// are intentionally excluded by the shared telemetry helper.
+const reportUnhandledClientCrash = (source: "window-error" | "unhandled-rejection", value: unknown) => {
+  const report = buildCrashReport(source, value);
+  if (!markCrashReported(report)) return;
+  void trpcClient.clientTelemetry.reportCrash.mutate(report).catch(() => {
+    // Never allow telemetry failure to disrupt the visitor's recovery path.
+  });
+};
+
+if (typeof window !== "undefined") {
+  window.addEventListener("error", event => reportUnhandledClientCrash("window-error", event.error ?? event.message));
+  window.addEventListener("unhandledrejection", event => reportUnhandledClientCrash("unhandled-rejection", event.reason));
+}
 
 createRoot(document.getElementById("root")!).render(
   <trpc.Provider client={trpcClient} queryClient={queryClient}>
