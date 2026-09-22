@@ -30,3 +30,7 @@ Production verification remains the final release step after the new client bund
 ## Visual review
 
 The administrator crash-monitoring workspace was reviewed in the authenticated preview at desktop and **390 × 844** mobile widths. The desktop workspace presents a concise dark monitoring header, four readable status cards, and a clear empty state. On the phone layout, the metrics stack vertically without horizontal overflow and the event list retains its accessible refresh and acknowledgement affordances.
+
+## Production verification
+
+On September 22, 2026, the production client bundle was confirmed to contain the new Crash Monitoring workspace, stack-free recovery interface, and unhandled-promise telemetry handler. A Chromium client-navigation smoke check traversed Account, Administrator, nested Administrator, Editors, CMS, and Person Hub route patterns without rendering either the legacy or new error boundary. A follow-up live console inspection returned **no console errors** and no React #300 hook-order failure. The test did not deliberately trigger a production crash or create telemetry records.
