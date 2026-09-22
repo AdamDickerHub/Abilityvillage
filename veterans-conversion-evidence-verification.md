@@ -28,3 +28,11 @@ On September 22, 2026, the following checks passed locally:
 - Desktop and 390 px phone preview captures of the public organization directory showed responsive layout without horizontal overflow. The focused mobile browser test opened the filter panel and confirmed the Veterans service filter heading and document width.
 
 Production verification remains the final release step after the deployment checkpoint propagates.
+
+## Production verification
+
+On September 22, 2026, the custom-domain release was verified with Chromium at 390 × 844. The public Organization Directory opened its filter panel and rendered the **Veterans service filters** heading without horizontal overflow. The private source-review route also returned crawler metadata of `noindex, nofollow`, keeping the review workflow out of search results. The source-review and conversion pages remain administrator-only; the live verification intentionally did not create a production listing or exercise an irreversible conversion action.
+
+### Administrator conversion-route access check
+
+The live `/admin/veterans-directory` route was opened in the available browser session on September 22, 2026. The session was unauthenticated and the application did not expose the queue or the conversion action; it rendered the ordinary signed-out site shell with **Sign In** instead. This confirms the route is access-controlled for a non-administrator. The conversion interface itself was previously covered locally in the administrator page contract and integration tests. A signed-in administrator must be used to inspect an approved submission’s destructive-capable conversion form in production; no such production conversion was created for verification.

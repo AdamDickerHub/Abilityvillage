@@ -5,7 +5,8 @@
 - [x] Add a source-evidence review queue that records public source URLs and protects address/distance display until source evidence is confirmed
 - [x] Add Veterans-specific branch, service-era, and benefit-category facets to submitted Veterans resources and directory discovery
 - [x] Add migration, focused contracts, responsive interaction coverage, and local verification
-- [ ] Publish and verify public and administrator release paths on the live Ability Village domain
+- [x] Publish and verify public and administrator release paths on the live Ability Village domain
+- [x] Confirm the live Veterans conversion route is inaccessible to an unauthenticated browser session and record the administrator-session verification boundary
 
 ## Current request: Veterans Resource Directory Network
 - [x] Translate the supplied proposal into a detailed, private, review-first organization intake form and data model
