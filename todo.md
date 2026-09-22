@@ -1,5 +1,11 @@
 # AbilityHub TODO
 
+## Current request: Specialty Labels and New York Distance Priority
+- [x] Replace generic provider-card labels with source-published primary specialties
+- [x] Preserve member-only source-backed numeric distance labels and restore distance sort from saved directory links
+- [x] Make a New York state selection exact, offer a clear closest-first action, and prioritize saved-location distance when activated
+- [ ] Complete focused contracts, responsive browser review, checkpoint, and release verification
+
 ## Current request: Gardening for Every Ability
 - [x] Review Patrice’s supplied gardening guide, creator information, and two public demonstrations
 - [x] Build a public accessible gardening area with creator credit, inclusive start paths, and a device-saved Pop-Up Garden Checklist

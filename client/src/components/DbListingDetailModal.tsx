@@ -5,6 +5,7 @@
  */
 import { X, MapPin, Phone, Mail, Globe, Shield, Bookmark, Star, Languages, Heart } from "lucide-react";
 import { useBookmarksContext } from "@/contexts/BookmarksContext";
+import { getPrimarySpecialty } from "@/lib/directoryPresentation";
 
 interface DbListing {
   id: number;
@@ -82,6 +83,7 @@ export default function DbListingDetailModal({ listing, onClose, distanceLabel, 
     if (Array.isArray(listing.languages)) return listing.languages as string[];
     try { return JSON.parse(listing.languages as unknown as string); } catch { return []; }
   })();
+  const primarySpecialty = getPrimarySpecialty(listing);
 
   return (
     <div
@@ -116,9 +118,7 @@ export default function DbListingDetailModal({ listing, onClose, distanceLabel, 
             <h2 className="text-xl font-bold text-gray-900 leading-snug" style={{ fontFamily: "'Playfair Display', serif" }}>
               {listing.name}
             </h2>
-            {listing.type && (
-              <p className="text-sm text-teal-700 font-semibold mt-0.5">{listing.type}</p>
-            )}
+            <p className="text-sm text-teal-700 font-semibold mt-0.5">Primary specialty: {primarySpecialty}</p>
           </div>
           <div className="flex items-center gap-2 flex-shrink-0">
             {/* Save button */}

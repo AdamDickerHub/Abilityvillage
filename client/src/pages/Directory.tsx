@@ -24,6 +24,7 @@ import RecentlyViewed from "@/components/RecentlyViewed";
 import { getConditionSearchTerms } from "@shared/conditionSearch";
 import { trackRecentlyViewed, type RecentlyViewedItem } from "@/lib/recentlyViewed";
 import { hasSourceBackedProviderWebsite, hasSourceBackedStreetAddress } from "@/lib/directorySourceProvenance";
+import { getPrimarySpecialty, readPublishedSpecialties } from "@/lib/directoryPresentation";
 
 import { AdSenseInContent } from "@/components/AdSenseUnit";
 import { useAnalytics } from "@/hooks/useAnalytics";
@@ -384,9 +385,8 @@ function readSavedLocationSelection(): SavedLocationSelection | null {
 function formatDistance(km: number, unit: DistanceUnit = "miles"): string {
   if (unit === "miles") {
     const miles = km * 0.621371;
-    if (miles < 1) return `${Math.round(miles * 10) / 10} mi away`;
-    if (miles < 10) return `${Math.round(miles * 10) / 10} mi away`;
-    return `${Math.round(miles)} mi away`;
+    const rounded = miles < 10 ? Math.round(miles * 10) / 10 : Math.round(miles);
+    return `${rounded} ${rounded === 1 ? "mile" : "miles"} away`;
   }
   if (km < 1) return `${Math.round(km * 1000)} m away`;
   if (km < 10) return `${Math.round(km * 10) / 10} km away`;
@@ -450,7 +450,7 @@ function ListingCard({ listing, distanceKm, isVerified, showDistancePrompt, dist
   };
   const showVerified = listing.verified || isVerified;
   const credentialBadges = getCredentialBadges(listing);
-  const publishedSpecialties = (listing.specialties ?? []).filter(Boolean).slice(0, 3);
+  const publishedSpecialties = readPublishedSpecialties(listing.specialties).slice(0, 3);
   const sourceBackedAddress = hasSourceBackedStreetAddress(listing)
     ? [listing.address, listing.city, listing.state, listing.country].filter(Boolean).join(", ")
     : null;
@@ -615,9 +615,8 @@ function DbDirectoryCard({
   const sourceBackedAddress = hasSourceBackedStreetAddress(listing) ? location : null;
   const sourceBackedWebsite = hasSourceBackedProviderWebsite(listing) ? listing.website.trim() : null;
   const hasPreciseDistance = hasSourceBackedStreetAddress(listing) && typeof distanceKm === "number" && Number.isFinite(distanceKm);
-  const publishedSpecialties = (Array.isArray(listing.specialties) ? listing.specialties : [])
-    .filter((specialty: unknown): specialty is string => typeof specialty === "string" && specialty.trim().length > 0)
-    .slice(0, 3);
+  const publishedSpecialties = readPublishedSpecialties(listing.specialties).slice(0, 3);
+  const primarySpecialty = getPrimarySpecialty(listing);
   const publishedPracticeAffiliation = [listing.practiceAffiliation, listing.practice_affiliation, listing.organizationName, listing.organization_name, listing.organization]
     .find((value): value is string => typeof value === "string" && value.trim().length > 0)?.trim();
   const publishedServiceHighlights = (Array.isArray(listing.services) ? listing.services : [])
@@ -632,7 +631,7 @@ function DbDirectoryCard({
       <div className="flex min-w-0 flex-col gap-3">
         <div className="flex min-w-0 flex-col gap-3">
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-bold uppercase tracking-[0.12em] text-teal-700">{listing.type}</p>
+            <p className="text-xs font-bold uppercase tracking-[0.12em] text-teal-700">Primary specialty: {primarySpecialty}</p>
             <h3 className="mt-1 break-words text-base font-bold leading-snug text-slate-950 transition-colors group-hover:text-teal-700">{listing.name}</h3>
           </div>
           <div className="flex max-w-full flex-wrap items-center gap-1.5" onClick={event => event.stopPropagation()}>
@@ -723,6 +722,7 @@ export default function DirectoryPage() {
   const urlAvailability = params.get("availability") ?? "";
   const urlTelehealth = params.get("telehealth") ?? "";
   const urlAdaAccessible = params.get("adaAccessible") ?? "";
+  const urlSortByDistance = params.get("sort") === "distance";
   const nearbyRequested = params.get("nearby") === "1";
   // A selected condition is its own durable filter, not merely a search term.
   // This lets visitors refine a search without losing the condition context.
@@ -802,6 +802,7 @@ export default function DirectoryPage() {
     setAvailabilityFilter(urlAvailability === "accepting_new_patients" || urlAvailability === "waitlist" ? urlAvailability : "");
     setTelehealthFilter(urlTelehealth === "yes" || urlTelehealth === "no" ? urlTelehealth : "");
     setAdaAccessibleFilter(urlAdaAccessible === "yes" || urlAdaAccessible === "no" ? urlAdaAccessible : "");
+    setDbSortBy(urlSortByDistance ? "distance" : "relevance");
     setSearchInput(urlDiscoveryQuery);
     setSearchQuery(urlDiscoveryQuery);
     setConditionFilter(urlCondition);
@@ -809,7 +810,7 @@ export default function DirectoryPage() {
     setActiveCategory(matchingCategory ?? "all");
     setActiveListingType(resolveDirectoryListingType(urlType, urlCondition));
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [urlLocationScope, urlService, urlSedationOnly, urlDiscoveryQuery, urlType, urlCategory, urlCondition, urlProfession, urlInsurance, urlLanguage, urlAgeGroup, urlVisitType, urlAvailability, urlTelehealth, urlAdaAccessible]);
+  }, [urlLocationScope, urlService, urlSedationOnly, urlDiscoveryQuery, urlType, urlCategory, urlCondition, urlProfession, urlInsurance, urlLanguage, urlAgeGroup, urlVisitType, urlAvailability, urlTelehealth, urlAdaAccessible, urlSortByDistance]);
 
   // Nearby condition searches reuse the visitor's selected country or region.
   // No device location is requested unless the visitor deliberately chooses it on the map.
@@ -1123,7 +1124,7 @@ export default function DirectoryPage() {
 
   // ── DB-backed search (39,000+ records from the directory) ──
   const [dbOffset, setDbOffset] = useState(0);
-  const [dbSortBy, setDbSortBy] = useState<"relevance" | "name_asc" | "name_desc" | "newest" | "distance">("relevance");
+  const [dbSortBy, setDbSortBy] = useState<"relevance" | "name_asc" | "name_desc" | "newest" | "distance">(urlSortByDistance ? "distance" : "relevance");
   const [selectedDbListing, setSelectedDbListing] = useState<any | null>(null);
   const DB_PAGE_SIZE = 20;
   // Reset DB page when filters change
@@ -1204,6 +1205,10 @@ export default function DirectoryPage() {
     filterCountInput,
     { enabled: showFilters && activeListingType !== "Organization", staleTime: 30_000, keepPreviousData: true } as any,
   );
+  const visibleConditionFilterOptions = useMemo(() => {
+    if (!filterCounts) return conditionFilter ? [conditionFilter] : [];
+    return CONDITION_FILTER_OPTIONS.filter(option => filterCounts.condition.values[option] > 0 || option === conditionFilter);
+  }, [conditionFilter, filterCounts]);
   const dbResults = dbData?.results ?? [];
   const dbTotal = dbData?.total ?? 0;
   const totalMatchedListings = dbData ? dbTotal : filtered.length;
@@ -1491,6 +1496,7 @@ export default function DirectoryPage() {
   ];
   const locationTitle = geoState || geoCountry || cityFilter || (activeRegion !== "all" ? REGION_LABELS[activeRegion]?.label : null) || detectedState || detectedCity || detectedCountry;
   const isHealthcareDirectory = urlType.trim().toLowerCase() === "healthcare" || activeCategory === "Rehabilitation" || activeCategory === "Inclusive Dentistry";
+  const isNewYorkScope = activeRegion === "usa" && geoState === "New York";
   const isFullDirectory = !conditionFilter && !isHealthcareDirectory && activeListingType === "Professional";
   const professionalResultLabel = isHealthcareDirectory ? "Healthcare Professionals" : "Professionals";
   const directoryTitle = conditionFilter
@@ -1588,6 +1594,21 @@ export default function DirectoryPage() {
           onUseAccountZip={activateSavedPostalDistance}
         />
 
+        {isNewYorkScope && (
+          <section className="mb-6 flex flex-col gap-4 rounded-2xl border border-indigo-200 bg-indigo-50 p-4 sm:flex-row sm:items-center sm:justify-between" aria-label="New York distance sorting">
+            <div className="flex items-start gap-3">
+              <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-indigo-700" />
+              <div>
+                <h2 className="text-sm font-bold text-indigo-950">New York is your active directory scope</h2>
+                <p className="mt-1 text-sm leading-6 text-indigo-900">Only New York results are included. Use your saved ZIP or postal code to rank listings with source-backed addresses closest first.</p>
+              </div>
+            </div>
+            <button type="button" onClick={activateSavedPostalDistance} className={`inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition-colors ${userLocation && dbSortBy === "distance" ? "bg-indigo-700 text-white" : "border border-indigo-200 bg-white text-indigo-800 hover:bg-indigo-100"}`}>
+              <Navigation className="h-4 w-4" /> {userLocation && dbSortBy === "distance" ? "Closest first" : isAuthenticated ? "Sort New York by distance" : "Sign in for closest first"}
+            </button>
+          </section>
+        )}
+
         <section id="why-use-this-directory" className="mb-6 border-y border-teal-100 bg-teal-50/70 py-5 scroll-mt-28" aria-labelledby="why-use-directory-heading">
           <div className="mx-auto grid max-w-5xl gap-5 px-5 md:grid-cols-[1fr_1.35fr] md:items-start">
             <div>
@@ -1609,8 +1630,8 @@ export default function DirectoryPage() {
             <h2 className="text-base font-bold text-gray-900">{activeListingType === "Organization" ? "Search Organizations" : "Search Professionals"}</h2>
             <span className="ml-auto text-xs text-gray-400">{totalMatchedListings.toLocaleString()} {activeListingType === "Organization" ? "organizations" : "professionals"}</span>
           </div>
-            <div className="flex gap-3">
-            <div className="flex-1 relative">
+            <div className="flex flex-wrap gap-3 sm:flex-nowrap">
+            <div className="relative min-w-0 flex-1 basis-full sm:basis-auto">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
               <input
                 type="text"
@@ -1782,9 +1803,10 @@ export default function DirectoryPage() {
               <label className="block">
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Condition</span>
                 <select value={conditionFilter} onChange={(event) => setConditionFilter(event.target.value)} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
-                  <option value="">{filterOptionLabel("Any condition", filterCounts?.condition.total, filterCountsFetching)}</option>
-                  {CONDITION_FILTER_OPTIONS.map(option => <option key={option} value={option}>{filterOptionLabel(option, filterCounts?.condition.values[option], filterCountsFetching)}</option>)}
+                  <option value="">{!filterCounts && filterCountsFetching ? "Loading matching conditions…" : filterCounts && filterCounts.condition.total === 0 ? "No matching conditions" : filterOptionLabel("Any condition", filterCounts?.condition.total, filterCountsFetching)}</option>
+                  {visibleConditionFilterOptions.map(option => <option key={option} value={option}>{filterOptionLabel(option, filterCounts?.condition.values[option], filterCountsFetching)}</option>)}
                 </select>
+                <span className="mt-1 block text-xs text-slate-500">Only conditions with matching professionals are listed.</span>
               </label>
               <label className="block">
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Insurance</span>
