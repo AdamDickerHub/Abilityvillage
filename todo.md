@@ -1,5 +1,11 @@
 # AbilityHub TODO
 
+## Current request: Automated Writer Source Recovery
+- [x] Diagnose the scheduled writer’s source-unavailable review alert
+- [x] Add controlled retrieval fallback while preserving first-party canonical citations and source-only publication safeguards
+- [x] Add focused regression coverage and verify recovery for the configured Social Security sources
+- [ ] Save the recovery checkpoint and verify the deployed source-retrieval behavior
+
 ## Current request: Gardens4Us Community Hub Positioning
 - [x] Review Gardens4Us public community-hub positioning and the supplied gardening source material
 - [x] Reframe the Gardening page so Gardens4Us is the primary next-step destination and Patrice is a credited contributor

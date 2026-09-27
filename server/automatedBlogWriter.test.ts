@@ -20,6 +20,8 @@ describe("automated blog writer safeguards", () => {
   it("uses only retrievable authoritative sources, references, duplicate checks, and constrained structured output", () => {
     expect(handler).toContain('model: "gpt-5-mini"');
     expect(handler).toContain("retrieveAvailableSources(recipe.sources)");
+    expect(handler).toContain("https://r.jina.ai/http://");
+    expect(handler).toContain("citations remain the canonical URL");
     expect(handler).toContain("No configured authoritative sources were retrievable");
     expect(handler).toContain("Writer output omitted required source references");
     expect(handler).toContain("getBlogPostByTitleAdmin(recipe.title)");
@@ -27,16 +29,35 @@ describe("automated blog writer safeguards", () => {
     expect(handler).toContain("Do not add statistics, eligibility rules, deadlines, phone numbers, or services not stated in the sources");
   });
 
-  it("retains a readable authoritative source when another source blocks retrieval", async () => {
+  it("retains a readable authoritative source when another source and its reader fallback both block retrieval", async () => {
     const readableHtml = `<article>${"Official source material ".repeat(20)}</article>`;
     vi.stubGlobal("fetch", vi.fn()
       .mockResolvedValueOnce(new Response(readableHtml, { status: 200 }))
+      .mockResolvedValueOnce(new Response("Blocked", { status: 403 }))
       .mockResolvedValueOnce(new Response("Blocked", { status: 403 })));
 
     await expect(retrieveAvailableSources([
       { name: "Accessible official source", url: "https://accessible.example.org" },
       { name: "Blocked official source", url: "https://blocked.example.org" },
     ])).resolves.toMatchObject([{ name: "Accessible official source", url: "https://accessible.example.org" }]);
+    vi.unstubAllGlobals();
+  });
+
+  it("reads an authoritative source through the controlled fallback while retaining its canonical citation URL", async () => {
+    const readableText = `Title: Official guidance\n\n${"Official source material ".repeat(20)}`;
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(new Response("Access denied", { status: 403 }))
+      .mockResolvedValueOnce(new Response(readableText, { status: 200 }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(retrieveAvailableSources([
+      { name: "Official source", url: "https://official.example.org/guidance" },
+    ])).resolves.toEqual([{
+      name: "Official source",
+      url: "https://official.example.org/guidance",
+      text: expect.stringContaining("Official source material"),
+    }]);
+    expect(fetchMock.mock.calls[1]?.[0]).toBe("https://r.jina.ai/http://https://official.example.org/guidance");
     vi.unstubAllGlobals();
   });
 

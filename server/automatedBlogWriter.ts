@@ -74,15 +74,51 @@ function stripMarkup(source: string) {
     .slice(0, 9_000);
 }
 
-async function sourceExcerpt(source: { name: string; url: string }) {
-  const response = await fetch(source.url, {
-    headers: { "user-agent": "AbilityVillage editorial source review (+https://abilityvillage.com)" },
-    signal: AbortSignal.timeout(30_000),
+const SOURCE_TIMEOUT_MS = 30_000;
+const READER_FALLBACK_BASE = "https://r.jina.ai/http://";
+const EDITORIAL_SOURCE_HEADERS = {
+  "user-agent": "AbilityVillage editorial source review (+https://abilityvillage.com)",
+  accept: "text/html,application/xhtml+xml,application/xml;q=0.9,text/plain;q=0.8,*/*;q=0.5",
+  "accept-language": "en-US,en;q=0.9",
+};
+
+type RetrievedSource = { name: string; url: string; text: string };
+
+async function readableExcerpt(url: string) {
+  const response = await fetch(url, {
+    headers: EDITORIAL_SOURCE_HEADERS,
+    signal: AbortSignal.timeout(SOURCE_TIMEOUT_MS),
   });
-  if (!response.ok) throw new Error(`${source.name} returned HTTP ${response.status}`);
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const text = stripMarkup(await response.text());
-  if (text.length < 250) throw new Error(`${source.name} did not provide enough readable source content`);
-  return { ...source, text };
+  if (text.length < 250) throw new Error("not enough readable source content");
+  return text;
+}
+
+function readerFallbackUrl(sourceUrl: string) {
+  const parsed = new URL(sourceUrl);
+  if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+    throw new Error("source URL must use HTTP or HTTPS");
+  }
+  return `${READER_FALLBACK_BASE}${sourceUrl}`;
+}
+
+async function sourceExcerpt(source: { name: string; url: string }) {
+  try {
+    return { ...source, text: await readableExcerpt(source.url) } satisfies RetrievedSource;
+  } catch (directError) {
+    try {
+      // Some authoritative public sites block server-side requests even when the
+      // same source is openly readable in a browser. Reader fallback is used only
+      // to retrieve that public source text; citations remain the canonical URL.
+      return { ...source, text: await readableExcerpt(readerFallbackUrl(source.url)) } satisfies RetrievedSource;
+    } catch (fallbackError) {
+      const message = fallbackError instanceof Error
+        ? fallbackError.message
+        : directError instanceof Error ? directError.message : "source retrieval failed";
+      throw new Error(`${source.name} could not be read: ${message}`);
+    }
+  }
 }
 
 export async function retrieveAvailableSources(sources: ReadonlyArray<{ name: string; url: string }>) {
