@@ -56,3 +56,14 @@ Full-page preview review passed at:
 - **390 × 844:** Caregivers, Housing, Assistive Technology, and Women’s Health partnership pages, plus the Dentistry hub entry point.
 
 The hierarchy, scoped review cards, source links, crisis boundary, responsive grid collapse, and in-hub Partner with us callout were visible and readable in both layouts.
+
+## Production verification
+
+On September 28, 2026, the production custom domain was checked after edge propagation:
+
+- All **15 new public partner routes** returned `200` with their hub-specific server-rendered title and canonical URL.
+- A Chromium browser check loaded the Parents, Education, Dentistry, and Medical Tourism partner pages at **390 × 844**; each exposed the tailored review content and had no root horizontal overflow.
+- The live Medical Tourism Resource Hub exposed its **Partner with us** entry point and linked to `/medical-tourism/partner-with-us`.
+- The initial edge-propagation monitor saw mixed stale HTML/temporary 500 responses while the deployment was changing. A subsequent direct 15-route metadata sweep and final browser run passed after the deployment-success notification.
+
+The hub partnership release is live and verified.
