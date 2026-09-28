@@ -4,7 +4,7 @@
 - [x] Store the supplied current Veterans Hub supporter badge as a managed web asset
 - [x] Display the badge accessibly in the Veterans Partner with Us eligibility explanation
 - [x] Add regression coverage and responsive desktop/phone review
-- [ ] Checkpoint and verify the live badge update
+- [x] Checkpoint and verify the live badge update
 
 ## Current request: Automated Writer Source Recovery
 - [x] Diagnose the scheduled writer’s source-unavailable review alert

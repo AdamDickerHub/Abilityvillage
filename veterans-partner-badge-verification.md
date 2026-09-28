@@ -16,3 +16,9 @@ The image uses descriptive alternative text — “Proud Supporter of the Abilit
 - Focused Vitest validation passed: **4 files, 14 tests**.
 - The coverage includes the current managed badge reference in the Veterans Hub, the public Partner with Us page, its non-endorsement text, and mobile rendering.
 - Full-page preview review at **1440 × 900** and **390 × 844** confirmed the badge is readable in the eligibility panel and the page has no mobile horizontal overflow.
+
+## Production verification
+
+On September 28, 2026, the production Veterans Partner with Us route was checked in Chromium at **390 × 844**. The current managed supporter badge hydrated successfully with its descriptive alternative text and expected asset path, and the root page had no horizontal overflow.
+
+The first production checks identified slow delivery of the existing 9.17 MB application bundle at an edge location, not a page-code or badge defect. An extended rendered-page check waited for hydration and confirmed the complete public page after 79 seconds. The badge update is live and verified.
