@@ -28,3 +28,15 @@ The writer continues to refuse publication if neither direct retrieval nor the f
 ## Expected outcome
 
 The active scheduled writer can now retrieve its official Social Security sources and proceed through its existing source-constrained article safeguards on its next scheduled run. The prior review email remains a historical notification; it was not caused by a content or publication error.
+
+## Deployment verification boundary
+
+On September 27, 2026, the protected production writer callback was confirmed to be live and still rejected an unauthenticated request with HTTP 403 and `{"error":"permission error for cron cookie"}`. No writer run was triggered during verification; this preserves the cron-only authorization rule and avoids manual publication.
+
+The deployed recovery code was validated locally against the exact previously blocked Social Security sources before release. The next legitimate scheduled run will execute the repaired retrieval path under its normal cron identity.
+
+## Scheduled validation
+
+The production heartbeat is enabled for `/api/scheduled/automated-blog-writer` and is scheduled next for **September 29, 2026 at 15:00 UTC** (11:00 AM Eastern). It runs every other day. Its historical failures all returned HTTP 200 because the handler safely skipped unsupported writing, but each recorded the source-retrieval condition.
+
+A manual trigger was intentionally not used: this writer can publish a new public article after successful source retrieval. The pending confirmation should therefore come from the normal, pre-authorized scheduled run, not from an unreviewed manual publication attempt.

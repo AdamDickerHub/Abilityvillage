@@ -135,6 +135,7 @@ import VeteransFamilyReintegrationGuide from "./pages/veterans/VeteransFamilyRei
 import VeteransExtendedSupportLibrary from "./pages/veterans/VeteransExtendedSupportLibrary";
 import VeteransExtendedSupportGuide from "./pages/veterans/VeteransExtendedSupportGuide";
 import VeteransDirectorySubmission from "./pages/VeteransDirectorySubmission";
+import VeteransPartnerWithUs from "./pages/veterans/VeteransPartnerWithUs";
 // Foster Care Resource Hub sub-pages
 import FosterParents from "./pages/foster-care/FosterParents";
 import FosterChildrenDisabilities from "./pages/foster-care/FosterChildrenDisabilities";
@@ -354,6 +355,7 @@ function Router() {
       <Route path="/parents" component={ParentsPage} />
       <Route path="/volunteers" component={VolunteersPage} />
       <Route path="/veterans/directory/submit" component={VeteransDirectorySubmission} />
+      <Route path="/veterans/partner-with-us" component={VeteransPartnerWithUs} />
       <Route path="/veterans" component={VeteransPage} />
       <Route path="/self-advocates" component={SelfAdvocatesPage} />
       <Route path="/technology" component={TechnologyPage} />

@@ -4,7 +4,8 @@
 - [x] Diagnose the scheduled writer’s source-unavailable review alert
 - [x] Add controlled retrieval fallback while preserving first-party canonical citations and source-only publication safeguards
 - [x] Add focused regression coverage and verify recovery for the configured Social Security sources
-- [ ] Save the recovery checkpoint and verify the deployed source-retrieval behavior
+- [x] Save the recovery checkpoint and verify the deployed source-retrieval authorization boundary
+- [ ] Record the next legitimate scheduled writer run to confirm deployed source retrieval succeeds while citations remain canonical
 
 ## Current request: Gardens4Us Community Hub Positioning
 - [x] Review Gardens4Us public community-hub positioning and the supplied gardening source material

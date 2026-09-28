@@ -69,6 +69,14 @@ describe("crawler-visible page preview images", () => {
     expect(page).toContain('<link rel="canonical" href="https://abilityvillage.com/veterans/directory/submit" />');
   });
 
+  it("delivers public Veterans partnership metadata before the client application loads", () => {
+    const page = injectRouteCanonical(baseDocument, "/veterans/partner-with-us?utm_source=partner");
+    expect(page).toContain("Partner with the Veterans Resource Hub | Ability Village");
+    expect(page).toContain("clear, review-first resource information");
+    expect(page).toContain('<link rel="canonical" href="https://abilityvillage.com/veterans/partner-with-us" />');
+    expect(page).toContain('<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />');
+  });
+
   it("marks administrator and editor workspaces as non-indexable before the client application loads", () => {
     const page = injectRouteCanonical(baseDocument, "/admin/petition-supporters");
     expect(page).toContain("Private Workspace | Ability Village");

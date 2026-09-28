@@ -60,6 +60,15 @@ const VETERANS_DIRECTORY_SUBMISSION_PREVIEW: RoutePreview = {
   robots: "noindex, follow",
 };
 
+const VETERANS_PARTNER_PREVIEW: RoutePreview = {
+  title: "Partner with the Veterans Resource Hub | Ability Village",
+  description: "Learn how Veterans-serving organizations can partner with Ability Village through clear, review-first resource information that supports safer referrals and informed choices.",
+  image: DEFAULT_PREVIEW_IMAGE,
+  imageAlt: "Ability Village Veterans Resource Hub partnership and review standards",
+  imageWidth: 1200,
+  imageHeight: 630,
+};
+
 const GARDENING_PREVIEW: RoutePreview = {
   title: "Gardening for Every Ability — Gardens4Us Community Hub | Ability Village",
   description: "Start a small, accessible garden and connect with the Gardens4Us Community Hub: gardeners, support organizations, contributors, and practical learning.",
@@ -106,6 +115,7 @@ function previewForRoute(requestUrl: string): RoutePreview {
   if (path === "/petiton_for_dental_care") return PETITION_PREVIEW;
   if (path === "/embed/dental-access-petition") return PETITION_EMBED_PREVIEW;
   if (path === "/veterans/directory/submit") return VETERANS_DIRECTORY_SUBMISSION_PREVIEW;
+  if (path === "/veterans/partner-with-us") return VETERANS_PARTNER_PREVIEW;
   if (path === "/gardening") return GARDENING_PREVIEW;
   if (path === "/education/school-safety-emergency-guide") return SCHOOL_SAFETY_PREVIEW;
   const section = SECTION_PREVIEWS.find((entry) => entry.match(path));
