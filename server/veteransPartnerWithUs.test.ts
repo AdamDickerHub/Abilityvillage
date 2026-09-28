@@ -22,8 +22,14 @@ describe("Veterans Partner with Us page", () => {
 
   it("keeps submissions private and distinguishes a listing or badge from endorsement", () => {
     const page = read("client/src/pages/veterans/VeteransPartnerWithUs.tsx");
+    const badge = read("shared/veteransDirectory.ts");
 
     expect(page).toContain('const SUBMISSION_PATH = "/veterans/directory/submit"');
+    expect(page).toContain('import { VETERANS_BADGE_IMAGE } from "@shared/veteransDirectory"');
+    expect(page).toContain('data-testid="veterans-partner-badge"');
+    expect(page).toContain('alt="Proud Supporter of the Ability Village Veterans Hub"');
+    expect(page).toContain("Approved organizations may use this badge only as a Veterans directory-network participation indicator.");
+    expect(badge).toContain("veterans-partner-supporter-badge_695956d4.png");
     expect(page).toContain("Private review before public listing");
     expect(page).toContain("Only approved submissions may be considered for a live directory listing.");
     expect(page).toContain("does not state that Ability Village endorses, certifies, or guarantees");

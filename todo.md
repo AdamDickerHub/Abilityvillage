@@ -1,5 +1,11 @@
 # AbilityHub TODO
 
+## Current request: Veterans Partner Badge
+- [x] Store the supplied current Veterans Hub supporter badge as a managed web asset
+- [x] Display the badge accessibly in the Veterans Partner with Us eligibility explanation
+- [x] Add regression coverage and responsive desktop/phone review
+- [ ] Checkpoint and verify the live badge update
+
 ## Current request: Automated Writer Source Recovery
 - [x] Diagnose the scheduled writer’s source-unavailable review alert
 - [x] Add controlled retrieval fallback while preserving first-party canonical citations and source-only publication safeguards

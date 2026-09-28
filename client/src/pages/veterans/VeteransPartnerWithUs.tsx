@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import HubLayout, { type HubNavItem } from "@/components/HubLayout";
 import SEO from "@/components/SEO";
+import { VETERANS_BADGE_IMAGE } from "@shared/veteransDirectory";
 
 const HUB_COLOR = "oklch(0.45 0.12 260)";
 const HUB_BG = "oklch(0.97 0.02 260)";
@@ -195,6 +196,10 @@ export default function VeteransPartnerWithUs() {
             <BadgeCheck className="h-8 w-8 text-teal-800" />
             <h2 className="mt-4 font-serif text-2xl font-bold text-slate-950">About the Veterans Hub supporter badge</h2>
             <p className="mt-3 text-sm leading-6 text-slate-700">A supporter badge may be available after an administrator approves a Veterans directory-network submission. It identifies an approved participant; it does not state that Ability Village endorses, certifies, or guarantees an organization, program, or result.</p>
+            <figure data-testid="veterans-partner-badge" className="mt-5 rounded-2xl border border-teal-200 bg-white p-4 text-center shadow-sm">
+              <img src={VETERANS_BADGE_IMAGE} alt="Proud Supporter of the Ability Village Veterans Hub" className="mx-auto h-auto w-48 max-w-full object-contain" />
+              <figcaption className="mt-3 text-xs leading-5 text-slate-600">Approved organizations may use this badge only as a Veterans directory-network participation indicator.</figcaption>
+            </figure>
             <div className="mt-6 border-t border-teal-200 pt-5">
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-900">Ready to begin?</p>
               <Link href={SUBMISSION_PATH} className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-teal-800 px-4 py-3 text-sm font-extrabold text-white transition-colors hover:bg-teal-900"><ClipboardCheck className="h-4 w-4" />Open private submission form</Link>

@@ -22,6 +22,8 @@ describe("Veterans Partner with Us public journey", () => {
       await page.getByTestId("veterans-partner-review-standards").scrollIntoViewIfNeeded();
       expect(await page.getByText("Safety, informed consent, and crisis planning", { exact: true }).isVisible()).toBe(true);
       expect(await page.getByText("Outcomes and accountability", { exact: true }).isVisible()).toBe(true);
+      await page.getByTestId("veterans-partner-badge").scrollIntoViewIfNeeded();
+      expect(await page.getByTestId("veterans-partner-badge").locator('img[alt="Proud Supporter of the Ability Village Veterans Hub"]').isVisible()).toBe(true);
       expect(await page.getByTestId("veterans-partner-safety-note").isVisible()).toBe(true);
       expect(await page.locator("#root").evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
     } finally {

@@ -27,7 +27,7 @@ describe("Veterans directory public intake", () => {
       await page.goto(`${baseURL}/veterans`, { waitUntil: "domcontentloaded" });
       await page.getByTestId("veterans-directory-network").waitFor({ timeout: 20_000 });
       expect(await page.getByRole("link", { name: "Submit a Veterans resource" }).getAttribute("href")).toBe("/veterans/directory/submit");
-      expect(await page.locator('img[src*="veteransupportnew_e923ce44.png"]').count()).toBeGreaterThan(0);
+      expect(await page.locator('img[src*="veterans-partner-supporter-badge_695956d4.png"]').count()).toBeGreaterThan(0);
     } finally { await browser.close(); }
   }, 30_000);
 });

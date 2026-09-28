@@ -39,7 +39,7 @@ describe("Veterans Resource Directory intake and review safeguards", () => {
     const shared = read("shared/veteransDirectory.ts");
     expect(router).toContain('badgeIssuedAt: input.status === "approved" ? new Date()');
     expect(admin).toContain("does not state that Ability Village endorses, certifies, or guarantees any service");
-    expect(shared).toContain("veteransupportnew_e923ce44.png");
+    expect(shared).toContain("veterans-partner-supporter-badge_695956d4.png");
     expect(admin).toContain("Copy website embed code");
   });
 

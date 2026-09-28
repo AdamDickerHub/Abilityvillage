@@ -1,4 +1,4 @@
-export const VETERANS_BADGE_IMAGE = "/manus-storage/veteransupportnew_e923ce44.png";
+export const VETERANS_BADGE_IMAGE = "/manus-storage/veterans-partner-supporter-badge_695956d4.png";
 export const VETERANS_BADGE_TARGET = "https://abilityvillage.com/veterans";
 export const VETERANS_DIRECTORY_SUBMISSION_PATH = "/veterans/directory/submit";
 
