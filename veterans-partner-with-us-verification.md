@@ -38,3 +38,14 @@ On September 28, 2026:
 ## Production verification
 
 Pending the checkpoint-triggered production deployment. The final production check will confirm the public route, home-hub entry point, canonical metadata, review standards, private intake link, and responsive layout on `abilityvillage.com`.
+
+## Production verification
+
+On September 28, 2026, the public custom-domain release was verified with Chromium after edge propagation.
+
+- `/veterans/partner-with-us` delivered the public partnership page, its review standards, the private Veterans-resource intake link, and the urgent-support boundary.
+- The Veterans Resource Hub's Resource Network section exposed the new **Partner with us** entry point to `/veterans/partner-with-us`.
+- The server-delivered page included the specific title, review-first description, and canonical URL before client JavaScript loaded.
+- At 390 × 844, the public partnership page loaded without horizontal overflow.
+
+The first four checks saw the previous cached version; the fifth check passed all expected live markers. The release is complete.
