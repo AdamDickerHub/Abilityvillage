@@ -5,6 +5,7 @@ import { nanoid } from "nanoid";
 import path from "path";
 import { createServer as createViteServer } from "vite";
 import viteConfig from "../../vite.config";
+import { HUB_PARTNERSHIP_BY_PAGE } from "../../shared/hubPartnershipProfiles";
 
 const CANONICAL_ORIGIN = "https://abilityvillage.com";
 const DEFAULT_PREVIEW_IMAGE = `${CANONICAL_ORIGIN}/manus-storage/ability-village-link-preview_aa85d366.jpg`;
@@ -116,6 +117,15 @@ function previewForRoute(requestUrl: string): RoutePreview {
   if (path === "/embed/dental-access-petition") return PETITION_EMBED_PREVIEW;
   if (path === "/veterans/directory/submit") return VETERANS_DIRECTORY_SUBMISSION_PREVIEW;
   if (path === "/veterans/partner-with-us") return VETERANS_PARTNER_PREVIEW;
+  const hubPartnership = HUB_PARTNERSHIP_BY_PAGE.get(path);
+  if (hubPartnership) return {
+    title: `Partner with the ${hubPartnership.hubLabel} | Ability Village`,
+    description: `${hubPartnership.shortTagline} Learn how organizations and contributors can share clear public information for a thoughtful, review-first partnership.`,
+    image: DEFAULT_PREVIEW_IMAGE,
+    imageAlt: `${hubPartnership.hubLabel} partnership and review standards`,
+    imageWidth: 1200,
+    imageHeight: 630,
+  };
   if (path === "/gardening") return GARDENING_PREVIEW;
   if (path === "/education/school-safety-emergency-guide") return SCHOOL_SAFETY_PREVIEW;
   const section = SECTION_PREVIEWS.find((entry) => entry.match(path));

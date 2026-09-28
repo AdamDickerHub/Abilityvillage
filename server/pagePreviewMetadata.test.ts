@@ -77,6 +77,18 @@ describe("crawler-visible page preview images", () => {
     expect(page).toContain('<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />');
   });
 
+  it("delivers hub-specific partnership metadata before the client application loads", () => {
+    const education = injectRouteCanonical(baseDocument, "/education/partner-with-us?utm_source=partner");
+    const dentistry = injectRouteCanonical(baseDocument, "/dentistry/partner-with-us?utm_source=partner");
+
+    expect(education).toContain("Partner with the Education Resource Hub | Ability Village");
+    expect(education).toContain("Review-first education support for informed family decisions.");
+    expect(education).toContain('<link rel="canonical" href="https://abilityvillage.com/education/partner-with-us" />');
+    expect(dentistry).toContain("Partner with the Dentistry Resource Hub | Ability Village");
+    expect(dentistry).toContain("Find more welcoming, accessible paths to dental and oral-health support.");
+    expect(dentistry).toContain('<link rel="canonical" href="https://abilityvillage.com/dentistry/partner-with-us" />');
+  });
+
   it("marks administrator and editor workspaces as non-indexable before the client application loads", () => {
     const page = injectRouteCanonical(baseDocument, "/admin/petition-supporters");
     expect(page).toContain("Private Workspace | Ability Village");

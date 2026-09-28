@@ -15,6 +15,7 @@ import DentistryPage from "./pages/Dentistry";
 import DentalAccessPetition from "./pages/DentalAccessPetition";
 import DentalAccessPetitionEmbed from "./pages/DentalAccessPetitionEmbed";
 import Gardening from "./pages/Gardening";
+import HubPartnerWithUs from "./pages/HubPartnerWithUs";
 import FosterCarePage from "./pages/FosterCare";
 import AdvocatesPage from "./pages/Advocates";
 import CaregiversPage from "./pages/Caregivers";
@@ -345,6 +346,21 @@ function Router() {
       <Route path="/directory/caribbean" component={ContinentDirectory} />
       <Route path="/directory" component={DirectoryPage} />
       <Route path="/conditions" component={ConditionsPage} />
+      <Route path="/parents/partner-with-us" component={HubPartnerWithUs} />
+      <Route path="/caregivers/partner-with-us" component={HubPartnerWithUs} />
+      <Route path="/funding/partner-with-us" component={HubPartnerWithUs} />
+      <Route path="/education/partner-with-us" component={HubPartnerWithUs} />
+      <Route path="/self-advocates/partner-with-us" component={HubPartnerWithUs} />
+      <Route path="/housing/partner-with-us" component={HubPartnerWithUs} />
+      <Route path="/foster-care/partner-with-us" component={HubPartnerWithUs} />
+      <Route path="/dentistry/partner-with-us" component={HubPartnerWithUs} />
+      <Route path="/advocates/partner-with-us" component={HubPartnerWithUs} />
+      <Route path="/technology/partner-with-us" component={HubPartnerWithUs} />
+      <Route path="/medical-tourism/partner-with-us" component={HubPartnerWithUs} />
+      <Route path="/mens-health/partner-with-us" component={HubPartnerWithUs} />
+      <Route path="/womens-health/partner-with-us" component={HubPartnerWithUs} />
+      <Route path="/volunteers/partner-with-us" component={HubPartnerWithUs} />
+      <Route path="/history/partner-with-us" component={HubPartnerWithUs} />
       <Route path="/dentistry" component={DentistryPage} />
       <Route path="/gardening" component={Gardening} />
       <Route path="/petiton_for_dental_care" component={DentalAccessPetition} />

@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowDown, ArrowUp, ChevronDown, Save, Settings2 } from "lucide-react";
+import { Link } from "wouter";
+import { ArrowDown, ArrowUp, ChevronDown, Handshake, Save, Settings2 } from "lucide-react";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
 import { COMMUNITY_HUBS } from "@/data/communityHubs";
+import { HUB_PARTNERSHIP_BY_ROOT } from "@shared/hubPartnershipProfiles";
 
 export type HubHeroContentsItem = {
   label: string;
@@ -79,6 +81,7 @@ export default function HubHeroTableOfContents({ items, hubKey }: { items: HubHe
   const remainingItems = useMemo(() => publicItems.filter((item) => !primaryItems.some((primary) => primary.href === item.href)), [publicItems, primaryItems]);
   const displayedPrimaryItems = useMemo(() => primaryItems.map((item, index) => ({ ...item, label: HUB_PATH_LABELS[hubKey ?? ""]?.[index] ?? item.label })), [hubKey, primaryItems]);
   const hubPurpose = useMemo(() => COMMUNITY_HUBS.find((hub) => hub.href === hubKey)?.description, [hubKey]);
+  const partnershipProfile = useMemo(() => HUB_PARTNERSHIP_BY_ROOT.get(hubKey ?? ""), [hubKey]);
   const beginEditing = () => {
     setDraftOrder(publicItems.map((item) => item.href));
     setDraftRecommendations(publicRecommendations);
@@ -115,6 +118,7 @@ export default function HubHeroTableOfContents({ items, hubKey }: { items: HubHe
         {displayedPrimaryItems.map((item, index) => <a key={item.href} href={item.href} className="group flex min-h-[86px] items-center gap-3 border-b border-slate-200 px-4 py-4 text-left transition-colors last:border-b-0 hover:bg-teal-50 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-teal-700 md:border-b-0 md:px-5"><span className="self-start text-xs font-bold text-teal-800">{String(index + 1).padStart(2, "0")}</span><span className="flex-1 text-sm font-bold leading-snug text-slate-900">{item.label}</span><span className="text-sm font-bold text-teal-800 group-hover:underline">Start <span aria-hidden="true">→</span></span></a>)}
       </div>
       {hubPurpose && <div className="bg-teal-50 px-4 py-3 text-sm leading-relaxed text-slate-800 md:px-5"><span className="mr-2 font-bold text-teal-950">Why use this hub?</span>{hubPurpose}</div>}
+      {partnershipProfile && <div data-testid={`hub-partnership-link-${partnershipProfile.id}`} className="flex flex-col gap-3 border-t border-slate-200 bg-indigo-50 px-4 py-4 text-slate-800 md:flex-row md:items-center md:justify-between md:px-5"><div className="flex items-start gap-3"><Handshake className="mt-0.5 h-5 w-5 shrink-0 text-indigo-800" /><div><p className="font-bold text-indigo-950">Partner with the {partnershipProfile.hubLabel}</p><p className="mt-0.5 text-sm leading-6 text-indigo-900">Share clear, public information for a thoughtful review that fits this hub.</p></div></div><Link href={partnershipProfile.pagePath} className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-lg bg-indigo-800 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-indigo-900 focus:outline-none focus:ring-2 focus:ring-indigo-800 focus:ring-offset-2">Partner with us <span aria-hidden="true">→</span></Link></div>}
       {remainingItems.length > 0 && <details className="group border-t border-slate-200"><summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-bold text-slate-800 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-teal-700 md:px-5"><span>Explore all {publicItems.length} hub topics</span><ChevronDown className="h-4 w-4 text-teal-800 transition-transform group-open:rotate-180" /></summary><div className="grid gap-x-7 border-t border-slate-200 px-4 py-2 md:grid-cols-2 md:px-5">{remainingItems.map((item) => <a key={item.href} href={item.href} className="border-b border-slate-200 py-3 text-sm font-medium text-slate-700 underline decoration-slate-300 underline-offset-4 hover:text-teal-900 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-teal-700">{item.label}</a>)}</div></details>}
     </nav>
     {canEdit && hubKey && <details className="mt-4 border border-slate-300 bg-slate-100 p-3 text-slate-800">

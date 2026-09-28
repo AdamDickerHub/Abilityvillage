@@ -70,6 +70,7 @@ export default function PageLayout({
   const effectiveSecondaryNavigation = hubSecondaryNavigation ?? (
     section === "community" && breadcrumb?.length === 1
   );
+  const hubKey = breadcrumb?.length === 1 ? breadcrumb[0]?.href : undefined;
   const podcastHub = section === "community" && breadcrumb?.length === 1 ? breadcrumb[0]?.href.replace(/^\//, "") : null;
 
   return (
@@ -116,7 +117,7 @@ export default function PageLayout({
               )}
               <h1 className="max-w-3xl text-4xl font-bold leading-tight text-slate-950 md:text-5xl" style={{ fontFamily: "'Playfair Display', serif" }}>{title}</h1>
               {subtitle && <p className="mt-4 max-w-3xl text-lg leading-relaxed text-slate-700">{subtitle}</p>}
-              {effectiveHubContents && <HubHeroTableOfContents items={effectiveHubContents} hubKey={section === "community" && breadcrumb?.length === 1 ? breadcrumb[0]?.href : undefined} />}
+              {effectiveHubContents && <HubHeroTableOfContents items={effectiveHubContents} hubKey={hubKey} />}
             </div>
           </div>
         </section>}
