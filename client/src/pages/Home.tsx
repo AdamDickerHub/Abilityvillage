@@ -9,11 +9,11 @@ import {
   Search, Brain, Smile, Heart, HandHeart, Baby, UserCheck,
   Star, Medal, Cpu, Users, Globe, ArrowRight, Shield,
   CheckCircle, Building2, Accessibility, BookOpen, LifeBuoy,
-  ChevronRight, Phone, Share2, Check, Link2, GripVertical, ChevronUp, ChevronDown, Headphones, ExternalLink, X, Sprout
+  ChevronRight, Phone, Share2, Check, Link2, GripVertical, ChevronUp, ChevronDown, Headphones, ExternalLink, Sprout
 } from "lucide-react";
 import {
   Home as HomeIcon, DollarSign, GraduationCap, ClipboardList,
-  Scale, Wrench, HeartHandshake, BookOpenCheck, Stethoscope,
+  Scale, Wrench, BookOpenCheck, Stethoscope,
   Gavel, BriefcaseBusiness, MapPin
 } from "lucide-react";
 import React, { useEffect, useState, lazy, Suspense, useMemo } from "react";
@@ -1071,43 +1071,6 @@ function FeaturedEpisodesSection() {
   return <section className="border-t border-teal-100 bg-[oklch(0.98_0.015_192)] py-16" aria-labelledby="featured-episodes-heading"><div className="container"><div className="flex flex-wrap items-end justify-between gap-4"><div><p className="flex items-center gap-2 text-sm font-bold uppercase tracking-[0.15em] text-teal-700"><Headphones className="h-4 w-4" />Podcast Library</p><h2 id="featured-episodes-heading" className="mt-2 text-3xl font-bold text-slate-950" style={{ fontFamily: "'Playfair Display', serif" }}>Featured Episodes</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">Listen to selected, source-linked disability conversations directly from their publishers’ public feeds.</p></div><Link href="/podcasts" className="text-sm font-bold text-teal-700 underline">Explore all podcasts →</Link></div><div className="mt-7 grid gap-4 lg:grid-cols-3">{episodes.map((episode) => <article key={episode.id} className="flex min-h-[310px] flex-col rounded-2xl border border-teal-100 bg-white p-5 shadow-sm"><p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-700">{episode.showTitle}</p><h3 className="mt-2 text-xl font-bold leading-tight text-slate-950" style={{ fontFamily: "'Playfair Display', serif" }}>{episode.title}</h3><p className="mt-3 line-clamp-3 text-sm leading-6 text-slate-600">{episode.editorialSummary || episode.publisherSummary}</p>{episode.audioUrl && <div className="mt-4 rounded-xl bg-teal-50 p-3"><audio controls preload="metadata" className="w-full" aria-label={`Play ${episode.title}`} onPlay={() => record.mutate({ episodeId: episode.id, eventType: "listen" })}><source src={episode.audioUrl} type="audio/mpeg" />Your browser does not support audio playback.</audio><p className="mt-1 text-xs text-teal-900">Streams from the original publisher feed.</p></div>}<div className="mt-auto flex items-center gap-3 pt-4"><Link href={`/podcasts/${episode.showSlug}/episodes/${episode.slug}`} className="text-sm font-bold text-teal-700 underline">Episode details</Link><a href={episode.episodeUrl} target="_blank" rel="noreferrer" onClick={() => record.mutate({ episodeId: episode.id, eventType: "listen" })} className="inline-flex items-center gap-1 text-xs font-bold text-slate-600 hover:text-slate-950">Publisher <ExternalLink className="h-3 w-3" /></a></div></article>)}</div></div></section>;
 }
 
-function PetitionCampaignNotice() {
-  const [visible, setVisible] = useState(true);
-
-  useEffect(() => {
-    try {
-      setVisible(sessionStorage.getItem("ability-village-petition-notice-dismissed") !== "1");
-    } catch {
-      // Browser storage is optional; keep the notice available when it cannot be read.
-    }
-  }, []);
-
-  const dismiss = () => {
-    try {
-      sessionStorage.setItem("ability-village-petition-notice-dismissed", "1");
-    } catch {
-      // Dismissal remains available for this rendered session when storage is unavailable.
-    }
-    setVisible(false);
-  };
-
-  if (!visible) return null;
-
-  return <aside aria-labelledby="petition-notice-heading" className="border-b-2 border-amber-400 bg-slate-950 text-white">
-    <div className="container flex items-start gap-3 py-3 sm:items-center sm:py-3.5">
-      <HeartHandshake className="mt-0.5 h-5 w-5 shrink-0 text-amber-300 sm:mt-0" aria-hidden="true" />
-      <div className="min-w-0 flex-1 sm:flex sm:items-center sm:gap-4">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-amber-200">New: Dental Access petition</p>
-          <p id="petition-notice-heading" className="mt-0.5 text-sm leading-5 text-white sm:text-base">Help make inclusive dental care easier to find for children and adults with disabilities.</p>
-        </div>
-        <Link href="/petiton_for_dental_care" className="mt-2 inline-flex min-h-10 shrink-0 items-center gap-2 rounded-lg bg-amber-400 px-3.5 py-2 text-sm font-bold text-slate-950 transition-colors hover:bg-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 sm:mt-0">Read &amp; sign <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-      </div>
-      <button type="button" onClick={dismiss} className="-mr-1 rounded-lg p-2 text-white transition-colors hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white" aria-label="Dismiss Dental Access petition notice"><X className="h-5 w-5" aria-hidden="true" /></button>
-    </div>
-  </aside>;
-}
-
 export default function Home() {
   // The useAuth hook provides authentication state.
   // To implement login/logout, call logout(), or start login from an event
@@ -1158,7 +1121,6 @@ export default function Home() {
       <Header />
 
       <main className="flex-1 min-w-0 max-w-full overflow-x-hidden pt-[88px]">
-        <PetitionCampaignNotice />
         {/* -- HERO -- */}
         <section className="relative flex min-h-[600px] w-full max-w-full items-center overflow-hidden lg:min-h-[680px]">
           {/* Background image */}

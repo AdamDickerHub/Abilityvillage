@@ -1,5 +1,11 @@
 # AbilityHub TODO
 
+## Current request: Managed Notifications and Event Review Detail
+- [x] Build private administrator-managed, schedule-aware site notifications with the existing petition notice preserved as an editable record
+- [x] Add an expandable Event Submissions review view with submitter identity, full description, links, logistics, topics, and an optional approval message
+- [x] Add administrator navigation, focused regression coverage, and desktop/mobile interaction checks
+- [ ] Checkpoint and verify public notification delivery plus the protected Event Submissions review path in production
+
 ## Current request: Veterans Partner Badge
 - [x] Store the supplied current Veterans Hub supporter badge as a managed web asset
 - [x] Display the badge accessibly in the Veterans Partner with Us eligibility explanation

@@ -71,6 +71,7 @@ import { caregiverToolkitRouter } from "./routers/caregiverToolkit";
 import { dentalAccessRouter } from "./routers/dentalAccess";
 import { veteransDirectoryRouter } from "./routers/veteransDirectory";
 import { clientTelemetryRouter } from "./routers/clientTelemetry";
+import { siteAnnouncementsRouter } from "./routers/siteAnnouncements";
 import { storagePut } from "./storage";
 import { invokeLLM } from "./_core/llm";
 import { isHoneypotTriggered } from "./_core/antiSpam";
@@ -131,6 +132,7 @@ export const appRouter = router({
   dentalAccess: dentalAccessRouter,
   veteransDirectory: veteransDirectoryRouter,
   clientTelemetry: clientTelemetryRouter,
+  siteAnnouncements: siteAnnouncementsRouter,
 
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),

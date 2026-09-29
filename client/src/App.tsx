@@ -43,6 +43,7 @@ import AdminFundraising from "./pages/AdminFundraising";
 import AdminOutrankIntegration from "./pages/AdminOutrankIntegration";
 import AdminDashboardPage from "./pages/AdminDashboard";
 import AdminCrashTelemetry from "./pages/AdminCrashTelemetry";
+import AdminSiteNotifications from "./pages/AdminSiteNotifications";
 import AdminPetitionSupporters from "./pages/AdminPetitionSupporters";
 import AdminVeteransDirectory from "./pages/AdminVeteransDirectory";
 import AdminBlogPage from "./pages/AdminBlog";
@@ -284,6 +285,7 @@ import CareTeamQuestionBuilder from "./pages/CareTeamQuestionBuilder";
 import CaregiverMedicationTracker from "./pages/CaregiverMedicationTracker";
 import CaregiverPlanSharing from "./pages/CaregiverPlanSharing";
 import SharedCaregiverPlan from "./pages/SharedCaregiverPlan";
+import SiteAnnouncements from "./components/SiteAnnouncements";
 function ScrollToTop() {
   const [location] = useLocation();
   useEffect(() => {
@@ -297,6 +299,7 @@ function SiteOverlays() {
   const [location] = useLocation();
   if (location.startsWith("/embed/")) return null;
   return <>
+    {!location.startsWith("/admin") && <SiteAnnouncements />}
     <NativeFormFieldFeedback />
     <GeoDetectionToast />
     <FloatingAskAI />
@@ -418,6 +421,7 @@ function Router() {
       <Route path="/admin/directory-coverage" component={AdminDirectoryCoverage} />
       <Route path="/admin/directory-source-review" component={AdminDirectoryProvenance} />
       <Route path="/admin/crash-telemetry" component={AdminCrashTelemetry} />
+      <Route path="/admin/site-notifications" component={AdminSiteNotifications} />
       <Route path="/admin/approvals" component={AdminApprovals} />
       <Route path="/admin/migration-submissions" component={AdminMigrationSubmissions} />
       <Route path="/admin/blog" component={AdminBlogPage} />

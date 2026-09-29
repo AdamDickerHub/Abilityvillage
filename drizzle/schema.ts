@@ -1623,6 +1623,34 @@ export const clientCrashEvents = mysqlTable("client_crash_events", {
 export type ClientCrashEvent = typeof clientCrashEvents.$inferSelect;
 
 /**
+ * Administrator-managed public notices. These contain editorial messaging only;
+ * no individual visitor, session, or delivery record is retained.
+ */
+export const siteAnnouncements = mysqlTable("site_announcements", {
+  id: int("id").autoincrement().primaryKey(),
+  title: varchar("title", { length: 160 }).notNull(),
+  message: varchar("message", { length: 600 }).notNull(),
+  ctaLabel: varchar("cta_label", { length: 80 }),
+  ctaUrl: varchar("cta_url", { length: 1024 }),
+  placement: mysqlEnum("placement", ["sitewide", "homepage"]).default("sitewide").notNull(),
+  audience: mysqlEnum("audience", ["all", "signed_in", "signed_out"]).default("all").notNull(),
+  tone: mysqlEnum("tone", ["teal", "blue", "amber", "rose"]).default("teal").notNull(),
+  dismissible: boolean("dismissible").default(true).notNull(),
+  status: mysqlEnum("status", ["draft", "published", "archived"]).default("draft").notNull(),
+  startsAt: timestamp("starts_at"),
+  endsAt: timestamp("ends_at"),
+  createdByUserId: int("created_by_user_id").notNull(),
+  updatedByUserId: int("updated_by_user_id").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+}, table => ({
+  activeScheduleIdx: index("site_announcements_active_schedule_idx").on(table.status, table.startsAt, table.endsAt),
+  updatedAtIdx: index("site_announcements_updated_at_idx").on(table.updatedAt),
+}));
+
+export type SiteAnnouncement = typeof siteAnnouncements.$inferSelect;
+
+/**
  * feature_requests — stores user-submitted feature requests and feedback
  */
 export const featureRequests = mysqlTable("feature_requests", {

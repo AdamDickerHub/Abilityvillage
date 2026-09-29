@@ -250,7 +250,12 @@ export const eventsRouter = router({
       try {
         await notifyOwner({
           title: `New Event Submission: ${input.title}`,
-          content: `${input.organizer} submitted a new event: "${input.title}" on ${input.dateDisplay ?? input.dateStart}. Review in admin panel.`
+          content: `${input.organizer} submitted a new event: "${input.title}" on ${input.dateDisplay ?? input.dateStart}. Review the full submitter and description details before deciding.`,
+          review: {
+            queueLabel: "Events",
+            itemLabel: `Event submission #${result.insertId} — ${input.title}`,
+            reviewUrl: `https://abilityvillage.com/admin?tab=events&event=${result.insertId}`,
+          },
         });
       } catch {
         // Non-fatal
