@@ -6,7 +6,7 @@
 - [x] Reorganize the Women’s Health Resource Hub so the postpartum pathway is visible before general topic cards, and correct the maternal mental-health hotline everywhere it appears
 - [x] Add focused content, metadata, desktop, and mobile regression coverage
 - [x] Capture responsive visual review and complete focused content, crawler-metadata, and phone-width validation
-- [ ] Checkpoint the release and verify public production delivery
+- [x] Checkpoint the release and verify public production delivery
 
 ## Current request: Managed Notifications and Event Review Detail
 - [x] Build private administrator-managed, schedule-aware site notifications with the existing petition notice preserved as an editable record

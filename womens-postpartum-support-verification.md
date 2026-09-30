@@ -51,10 +51,13 @@ Coverage confirms:
 
 Desktop and 390 × 844 phone previews were reviewed for both the guide and the revised Women’s Health hub. The urgent panel remains first in the guide, action buttons remain distinct and tap-sized, cards reflow to one column on a phone, and the hub’s postpartum pathway remains visible ahead of the general topic cards.
 
-## Deployment note
-
-The first custom-domain check confirmed the new route, safety actions, hub entry point, mobile layout, and crawler metadata. It also caught a client-side document-title duplication caused by passing a site-suffixed title into the shared SEO component, which already appends the site name. That input is corrected and covered by regression testing before final production verification.
-
 ## Production verification
 
-Pending the title-correction checkpoint and a final custom-domain check.
+On September 30, 2026, the custom-domain release was verified in Chromium at a **390 × 844** phone viewport after propagation:
+
+- `https://abilityvillage.com/womens-health/postpartum` returned HTTP 200 and rendered the exact page title **Postpartum & New Family Support Guide | Ability Village** after client hydration.
+- The live guide rendered its urgent maternal-warning heading, one-tap **911** action, and current **1-833-TLC-MAMA** action without page or console errors.
+- The guide did not exceed the phone viewport width (`390px` document width / `390px` viewport width).
+- `https://abilityvillage.com/womens-health` rendered the **Postpartum & new family support** entry and its direct guide link.
+
+The title-correction checkpoint and the full postpartum release are live and verified.
