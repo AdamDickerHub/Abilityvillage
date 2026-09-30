@@ -97,6 +97,15 @@ const POSTPARTUM_SUPPORT_PREVIEW: RoutePreview = {
   imageHeight: 630,
 };
 
+const POSTPARTUM_CHECKLIST_PREVIEW: RoutePreview = {
+  title: "Postpartum Support & Emergency Contacts Checklist | Ability Village",
+  description: "A private, one-page printable postpartum support and emergency-contact checklist for urgent options, care-team contacts, and practical help after birth.",
+  image: DEFAULT_PREVIEW_IMAGE,
+  imageAlt: "Ability Village postpartum support and emergency contacts checklist",
+  imageWidth: 1200,
+  imageHeight: 630,
+};
+
 const PRIVATE_WORKSPACE_PREVIEW: RoutePreview = {
   title: "Private Workspace | Ability Village",
   description: "A private Ability Village staff workspace.",
@@ -137,6 +146,7 @@ function previewForRoute(requestUrl: string): RoutePreview {
   };
   if (path === "/gardening") return GARDENING_PREVIEW;
   if (path === "/education/school-safety-emergency-guide") return SCHOOL_SAFETY_PREVIEW;
+  if (path === "/womens-health/postpartum-checklist") return POSTPARTUM_CHECKLIST_PREVIEW;
   if (path === "/womens-health/postpartum") return POSTPARTUM_SUPPORT_PREVIEW;
   const section = SECTION_PREVIEWS.find((entry) => entry.match(path));
   if (!section) return DEFAULT_PREVIEW;

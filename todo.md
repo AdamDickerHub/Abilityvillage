@@ -1,5 +1,11 @@
 # AbilityHub TODO
 
+## Current request: Postpartum Support and Emergency Contacts Checklist
+- [x] Create a privacy-conscious, one-page print-ready postpartum support and emergency-contact checklist
+- [x] Link the checklist from the Women’s Health Resource Hub and the postpartum support guide
+- [x] Add focused route, print, accessibility, desktop, and phone regression coverage
+- [ ] Checkpoint and verify the public checklist and its Women’s Health entry points in production
+
 ## Current request: Women’s Health Postpartum Support
 - [x] Review both supplied postpartum documents and verify time-sensitive safety, mental-health, feeding, and infant-sleep information against primary sources
 - [x] Create a source-linked Postpartum & New Family Support guide with clear emergency escalation, mental-health support, recovery, feeding, newborn-safety, disability-access, and family-support pathways
