@@ -32,6 +32,8 @@ describe("Women’s Health postpartum support", () => {
   });
 
   it("uses source-linked guidance and routes the hub to the new guide", () => {
+    expect(page).toContain('title="Postpartum & New Family Support Guide"');
+    expect(page).not.toContain('title="Postpartum & New Family Support Guide | Ability Village"');
     expect(page).toContain("https://www.cdc.gov/hearher/maternal-warning-signs/index.html");
     expect(page).toContain("https://mchb.hrsa.gov/programs-impact/national-maternal-mental-health-hotline");
     expect(page).toContain("https://www.cdc.gov/sudden-infant-death/sleep-safely/index.html");

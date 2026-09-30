@@ -81,7 +81,7 @@ function SectionHeading({ eyebrow, title, description }: { eyebrow: string; titl
 export default function PostpartumSupport() {
   return <>
     <SEO
-      title="Postpartum & New Family Support Guide | Ability Village"
+      title="Postpartum & New Family Support Guide"
       description="A practical, source-linked postpartum support guide covering urgent maternal warning signs, maternal mental health, recovery, feeding, newborn sleep safety, and family support."
       url="/womens-health/postpartum"
       keywords="postpartum support, maternal warning signs, postpartum mental health, newborn safe sleep, breastfeeding support, postpartum disability access"

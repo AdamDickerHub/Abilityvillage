@@ -51,6 +51,10 @@ Coverage confirms:
 
 Desktop and 390 × 844 phone previews were reviewed for both the guide and the revised Women’s Health hub. The urgent panel remains first in the guide, action buttons remain distinct and tap-sized, cards reflow to one column on a phone, and the hub’s postpartum pathway remains visible ahead of the general topic cards.
 
+## Deployment note
+
+The first custom-domain check confirmed the new route, safety actions, hub entry point, mobile layout, and crawler metadata. It also caught a client-side document-title duplication caused by passing a site-suffixed title into the shared SEO component, which already appends the site name. That input is corrected and covered by regression testing before final production verification.
+
 ## Production verification
 
-Pending checkpoint deployment and custom-domain verification.
+Pending the title-correction checkpoint and a final custom-domain check.
