@@ -3469,7 +3469,7 @@ export const conditions: Condition[] = [
     resources: [
       { name: "Postpartum Support International (PSI)", url: "https://www.postpartum.net", region: "USA/International" },
       { name: "PSI HelpLine: 1-800-944-4773", url: "tel:18009444773", region: "USA" },
-      { name: "National Maternal Mental Health Hotline: 1-833-943-5746", url: "tel:18339435746", region: "USA" },
+      { name: "National Maternal Mental Health Hotline: 1-833-TLC-MAMA (1-833-852-6262)", url: "tel:18338526262", region: "USA" },
       { name: "SAMHSA National Helpline: 1-800-662-4357", url: "tel:18006624357", region: "USA" },
       { name: "PANDAS Foundation UK", url: "https://www.pandasfoundation.org.uk", region: "UK" },
       { name: "PANDA Australia: 1300 726 306", url: "https://www.panda.org.au", region: "Australia" },

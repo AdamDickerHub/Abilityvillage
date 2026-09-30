@@ -34,7 +34,7 @@ const HUB_PATH_LABELS: Record<string, [string, string, string]> = {
   "/technology": ["Start with an everyday task", "Compare support technology", "Explore technology guides"],
   "/medical-tourism": ["Plan the care journey", "Find destination support", "Explore travel and care guides"],
   "/mens-health": ["Start with today’s health concern", "Find local support", "Explore men’s health guides"],
-  "/womens-health": ["Start with today’s health concern", "Find local support", "Explore women’s health guides"],
+  "/womens-health": ["Start postpartum and newborn support", "Find local support", "Explore women’s health guides"],
   "/volunteers": ["Choose how you want to help", "Find local opportunities", "Explore volunteer guidance"],
   "/history": ["Choose a story to explore", "Start a simple learning activity", "Explore history resources"],
 };

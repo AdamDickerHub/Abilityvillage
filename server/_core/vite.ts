@@ -88,6 +88,15 @@ const SCHOOL_SAFETY_PREVIEW: RoutePreview = {
   imageHeight: 630,
 };
 
+const POSTPARTUM_SUPPORT_PREVIEW: RoutePreview = {
+  title: "Postpartum & New Family Support Guide | Ability Village",
+  description: "A practical, source-linked postpartum support guide covering urgent maternal warning signs, maternal mental health, recovery, feeding, newborn sleep safety, and family support.",
+  image: DEFAULT_PREVIEW_IMAGE,
+  imageAlt: "Ability Village postpartum and new family support guide",
+  imageWidth: 1200,
+  imageHeight: 630,
+};
+
 const PRIVATE_WORKSPACE_PREVIEW: RoutePreview = {
   title: "Private Workspace | Ability Village",
   description: "A private Ability Village staff workspace.",
@@ -128,6 +137,7 @@ function previewForRoute(requestUrl: string): RoutePreview {
   };
   if (path === "/gardening") return GARDENING_PREVIEW;
   if (path === "/education/school-safety-emergency-guide") return SCHOOL_SAFETY_PREVIEW;
+  if (path === "/womens-health/postpartum") return POSTPARTUM_SUPPORT_PREVIEW;
   const section = SECTION_PREVIEWS.find((entry) => entry.match(path));
   if (!section) return DEFAULT_PREVIEW;
   return {

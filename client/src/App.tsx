@@ -100,6 +100,7 @@ import FeatureRequestsPage from "./pages/FeatureRequests";
 import GetInvolvedPage from "./pages/GetInvolved";
 import { AbilityVillageResourceGuide } from "./pages/OriginalSiteMigrationGuides";
 import { MensHealthHub, WomensHealthHub } from "./pages/HealthHubs";
+import PostpartumSupport from "./pages/womens/PostpartumSupport";
 import AdminMigrationAudit from "./pages/AdminMigrationAudit";
 import AdminCanadaCoverage from "./pages/AdminCanadaCoverage";
 import AdminDirectoryCoverage from "./pages/AdminDirectoryCoverage";
@@ -502,6 +503,7 @@ function Router() {
       <Route path="/mens-health" component={MensHealthHub} />
       <Route path="/tools/appointment-preparation" component={AppointmentPreparation} />
       <Route path="/health/womens"><RedirectTo to="/womens-health" /></Route>
+      <Route path="/womens-health/postpartum" component={PostpartumSupport} />
       <Route path="/womens-health" component={WomensHealthHub} />
       {/* Veterans Resource Hub sub-pages */}
       <Route path="/veterans/mental-health" component={VeteransMentalHealth} />
