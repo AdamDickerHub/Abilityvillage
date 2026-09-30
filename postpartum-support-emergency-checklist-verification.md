@@ -22,3 +22,7 @@ On September 30, 2026:
 ## Production verification
 
 Pending deployment checkpoint and custom-domain verification.
+
+## Production verification
+
+On September 30, 2026, the release was confirmed on the Ability Village custom domain after propagation. A fresh phone browser check loaded the new checklist with its print control and no horizontal overflow. The same production check found the printable-checklist entry in both the Women’s Health Resource Hub and the postpartum support guide. The crawler response also served the dedicated checklist title, description, and canonical URL.
