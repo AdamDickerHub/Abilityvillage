@@ -5,6 +5,7 @@ const protectedRoutes = [
   "/account",
   "/admin",
   "/admin/crash-telemetry",
+  "/admin/one-pager-leads",
   "/admin/veterans-directory",
   "/editors",
   "/editors/articles",

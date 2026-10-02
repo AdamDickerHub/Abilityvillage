@@ -1,5 +1,12 @@
 # AbilityHub TODO
 
+## Current request: Tailored Overview Lead Capture
+- [x] Define a privacy-conscious lead capture workflow with required consent, confirmation email, spam protection, and private administrator review
+- [x] Add audience-aware custom forms to the bottom of the family, Veterans, and professional overview pages
+- [x] Create private lead storage, admin review/status controls, owner notifications, and database migration
+- [x] Add focused security, form validation, desktop/mobile, and administrator-flow regression coverage
+- [ ] Checkpoint and verify the live public lead capture and protected administrator review paths
+
 ## Current request: Tailored Audience Overviews, Sharing, and Partner PDF
 - [x] Create distinct family, Veterans and military family, and professional/community-partner overview pathways
 - [x] Add social sharing controls, campaign-label referral capture, aggregate pathway insights, and administrator reporting without visitor identifiers

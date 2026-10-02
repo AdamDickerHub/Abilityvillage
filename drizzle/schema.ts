@@ -1671,6 +1671,33 @@ export const onePagerPathwayEvents = mysqlTable("one_pager_pathway_events", {
 export type OnePagerPathwayEvent = typeof onePagerPathwayEvents.$inferSelect;
 
 /**
+ * Private connection requests submitted from the tailored overview pages. The
+ * form stores only the information a visitor deliberately provides; it never
+ * records an IP address, browser fingerprint, account identifier, or a
+ * visitor-level referral history.
+ */
+export const onePagerLeads = mysqlTable("one_pager_leads", {
+  id: int("id").autoincrement().primaryKey(),
+  audience: mysqlEnum("audience", ["families", "veterans", "professionals"]).notNull(),
+  name: varchar("name", { length: 128 }).notNull(),
+  email: varchar("email", { length: 320 }).notNull(),
+  organization: varchar("organization", { length: 256 }),
+  message: text("message"),
+  consentedAt: timestamp("consented_at").notNull(),
+  status: mysqlEnum("status", ["new", "contacted", "closed"]).default("new").notNull(),
+  adminNotes: text("admin_notes"),
+  reviewedByUserId: int("reviewed_by_user_id"),
+  reviewedAt: timestamp("reviewed_at"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+}, table => ({
+  statusCreatedIdx: index("one_pager_leads_status_created_idx").on(table.status, table.createdAt),
+  audienceCreatedIdx: index("one_pager_leads_audience_created_idx").on(table.audience, table.createdAt),
+}));
+
+export type OnePagerLead = typeof onePagerLeads.$inferSelect;
+
+/**
  * feature_requests — stores user-submitted feature requests and feedback
  */
 export const featureRequests = mysqlTable("feature_requests", {
