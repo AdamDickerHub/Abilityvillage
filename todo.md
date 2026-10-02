@@ -4,7 +4,7 @@
 - [x] Create an original, polished Ability Village overview inspired by the supplied one-pager’s information hierarchy
 - [x] Present Ability Village’s mission, practical pathways, complete Resource Hub architecture, and clear next actions
 - [x] Add crawler metadata, navigation discovery, print support, focused route coverage, and desktop/mobile visual checks
-- [ ] Checkpoint and verify the public overview page on the live Ability Village domain
+- [x] Checkpoint and verify the public overview page on the live Ability Village domain
 
 ## Current request: Postpartum Support and Emergency Contacts Checklist
 - [x] Create a privacy-conscious, one-page print-ready postpartum support and emergency-contact checklist
