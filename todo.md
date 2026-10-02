@@ -5,7 +5,8 @@
 - [x] Add audience-aware custom forms to the bottom of the family, Veterans, and professional overview pages
 - [x] Create private lead storage, admin review/status controls, owner notifications, and database migration
 - [x] Add focused security, form validation, desktop/mobile, and administrator-flow regression coverage
-- [ ] Checkpoint and verify the live public lead capture and protected administrator review paths
+- [x] Checkpoint and verify the live public lead capture, mobile responsiveness, and protected administrator access boundary
+- [-] Confirm the private production queue in a real administrator session after the first genuine lead; no administrator session is connected here, and no fabricated contact was created.
 
 ## Current request: Tailored Audience Overviews, Sharing, and Partner PDF
 - [x] Create distinct family, Veterans and military family, and professional/community-partner overview pathways

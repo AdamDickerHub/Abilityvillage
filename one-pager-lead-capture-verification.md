@@ -33,6 +33,12 @@ Each form collects only a name, email address, optional organization/role, optio
 - Full-page 390 px review of the Veterans overview confirmed the form reflows into a single readable column without horizontal overflow.
 - The database migration `0059_broken_reaper.sql` was reviewed and applied. It only creates the private lead table and two status/audience indexes.
 
-## Production verification plan
+## Production verification
 
-Before considering the release complete, verify the live form is visible on all three audience routes and that the public administrator route correctly enforces access. A real contact submission is intentionally not fabricated for production verification, so the first genuine lead should also be checked in the private administrator queue.
+On October 2, 2026, a live 390 px Chromium check verified all three public tailored overview routes on `abilityvillage.com`:
+
+- **Family**, **Veterans & military family**, and **Professional & community partner** pages each render one **Send request** action, the private-request/no-newsletter disclosure, and a mobile layout without horizontal overflow.
+- `/admin/one-pager-leads` correctly renders the administrator-access boundary for an unauthenticated browser and does not render either error boundary.
+- No fabricated contact was submitted to production merely for testing, so no test lead or unexpected owner notification was created.
+
+The private queue UI, role gate, status actions, and notes flow are covered in the local contract and protected-route suites. A real production administrator session was not available in this workspace, so the first genuine lead should be reviewed through the private **Overview Leads** queue as an operational check.
