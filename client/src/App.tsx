@@ -275,6 +275,7 @@ import MedicalVsEducationalDisability from "./pages/MedicalVsEducationalDisabili
 import PubertySupportGuide from "./pages/PubertySupportGuide";
 import HistoryHub from "./pages/HistoryHub";
 import History911 from "./pages/History911";
+import AbilityVillageOnePager from "./pages/AbilityVillageOnePager";
 import PodcastLibrary, { PodcastShowDetail } from "./pages/PodcastLibrary";
 import PodcastSubmit from "./pages/PodcastSubmit";
 import AdminPodcasts from "./pages/AdminPodcasts";
@@ -401,6 +402,7 @@ function Router() {
       <Route path="/crisis/report-abuse-neglect" component={ReportAbuseNeglect} />
       <Route path="/contact" component={ContactPage} />
       <Route path="/about" component={AboutPage} />
+      <Route path="/about/one-pager" component={AbilityVillageOnePager} />
       <Route path="/list-your-practice" component={ListYourPracticePage} />
       <Route path="/blog" component={BlogPage} />
       <Route path="/blog/:slug" component={BlogPostPage} />

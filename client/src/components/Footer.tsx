@@ -96,6 +96,7 @@ const hubColumns = [
       ["Crisis Playbook", "/crisis-playbook"],
       ["About Us", "/about"],
       ["Contact Us", "/contact"],
+      ["Ability Village Overview", "/about/one-pager"],
       ["Fact Sheet / Press", "/about/fact-sheet"],
     ],
   },

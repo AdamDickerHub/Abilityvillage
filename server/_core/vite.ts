@@ -106,6 +106,15 @@ const POSTPARTUM_CHECKLIST_PREVIEW: RoutePreview = {
   imageHeight: 630,
 };
 
+const ABILITY_VILLAGE_ONE_PAGER_PREVIEW: RoutePreview = {
+  title: "Ability Village Overview — A Clearer Path to Support",
+  description: "A one-page overview of Ability Village: Resource Hubs, a searchable directory, practical guides, and next steps for disability and special-needs support.",
+  image: DEFAULT_PREVIEW_IMAGE,
+  imageAlt: "Ability Village community support overview",
+  imageWidth: 1200,
+  imageHeight: 630,
+};
+
 const PRIVATE_WORKSPACE_PREVIEW: RoutePreview = {
   title: "Private Workspace | Ability Village",
   description: "A private Ability Village staff workspace.",
@@ -148,6 +157,7 @@ function previewForRoute(requestUrl: string): RoutePreview {
   if (path === "/education/school-safety-emergency-guide") return SCHOOL_SAFETY_PREVIEW;
   if (path === "/womens-health/postpartum-checklist") return POSTPARTUM_CHECKLIST_PREVIEW;
   if (path === "/womens-health/postpartum") return POSTPARTUM_SUPPORT_PREVIEW;
+  if (path === "/about/one-pager") return ABILITY_VILLAGE_ONE_PAGER_PREVIEW;
   const section = SECTION_PREVIEWS.find((entry) => entry.match(path));
   if (!section) return DEFAULT_PREVIEW;
   return {
