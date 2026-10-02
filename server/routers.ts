@@ -72,6 +72,7 @@ import { dentalAccessRouter } from "./routers/dentalAccess";
 import { veteransDirectoryRouter } from "./routers/veteransDirectory";
 import { clientTelemetryRouter } from "./routers/clientTelemetry";
 import { siteAnnouncementsRouter } from "./routers/siteAnnouncements";
+import { onePagerInsightsRouter } from "./routers/onePagerInsights";
 import { storagePut } from "./storage";
 import { invokeLLM } from "./_core/llm";
 import { isHoneypotTriggered } from "./_core/antiSpam";
@@ -133,6 +134,7 @@ export const appRouter = router({
   veteransDirectory: veteransDirectoryRouter,
   clientTelemetry: clientTelemetryRouter,
   siteAnnouncements: siteAnnouncementsRouter,
+  onePagerInsights: onePagerInsightsRouter,
 
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),

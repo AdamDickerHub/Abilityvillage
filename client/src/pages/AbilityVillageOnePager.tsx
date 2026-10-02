@@ -15,7 +15,10 @@ import {
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
+import OnePagerShareTools from "@/components/OnePagerShareTools";
+import { useOnePagerTracking } from "@/hooks/useOnePagerTracking";
 import { COMMUNITY_HUB_COUNT, COMMUNITY_HUB_REGISTRY } from "@shared/communityHubs";
+import { getOnePagerAudience, ONE_PAGER_AUDIENCE_KEYS } from "@shared/onePagerAudiences";
 
 const NAVY = "oklch(0.21 0.07 245)";
 const DEEP_TEAL = "oklch(0.31 0.09 202)";
@@ -107,6 +110,7 @@ function isInternalPath(href: string) {
 }
 
 export default function AbilityVillageOnePager() {
+  const { track } = useOnePagerTracking();
   return (
     <>
       <SEO
@@ -126,6 +130,9 @@ export default function AbilityVillageOnePager() {
             <Link href="/about" className="text-sm font-semibold text-slate-700 underline-offset-4 hover:text-teal-800 hover:underline">
               Back to About Ability Village
             </Link>
+            <div className="flex flex-wrap items-center gap-2">
+            <a href="/manus-storage/main_4d3c5585.pdf" onClick={() => track("partner-pdf", "download")} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-teal-700 px-4 py-2 text-sm font-bold text-white transition-transform hover:-translate-y-0.5 hover:bg-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"><Download className="h-4 w-4" /> Download partner PDF</a>
+            <OnePagerShareTools pagePath="/about/one-pager" title="Ability Village Overview" compact />
             <button
               type="button"
               onClick={() => window.print()}
@@ -133,6 +140,7 @@ export default function AbilityVillageOnePager() {
             >
               <Download className="h-4 w-4" /> Print / save as PDF
             </button>
+            </div>
           </div>
         </section>
 
@@ -155,12 +163,14 @@ export default function AbilityVillageOnePager() {
                 <div className="mt-8 flex flex-wrap gap-3 print:hidden">
                   <Link
                     href="/start-with-your-situation"
+                    onClick={() => track("start-here")}
                     className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-amber-300 px-5 py-3 text-sm font-bold text-slate-950 shadow-lg transition-transform hover:-translate-y-0.5 hover:bg-amber-200 focus:outline-none focus:ring-2 focus:ring-amber-200 focus:ring-offset-2 focus:ring-offset-teal-950 active:scale-[0.97]"
                   >
                     Find your next step <ArrowRight className="h-4 w-4" />
                   </Link>
                   <a
                     href="#resource-hubs"
+                    onClick={() => track("resource-hubs")}
                     className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-white/35 px-5 py-3 text-sm font-bold text-white transition-transform hover:-translate-y-0.5 hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-teal-950 active:scale-[0.97]"
                   >
                     Explore the hubs
@@ -185,6 +195,21 @@ export default function AbilityVillageOnePager() {
                     </div>
                   ))}
                 </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="container py-8 print:hidden">
+          <div className="rounded-3xl border border-teal-100 bg-teal-50 px-5 py-6 sm:px-8">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-teal-700">Choose an audience-specific overview</p>
+            <div className="mt-4 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+              <p className="max-w-2xl text-sm leading-relaxed text-slate-700">Start with a version written for families, veterans and military families, or professionals and community partners.</p>
+              <div className="flex flex-wrap gap-2">
+                {ONE_PAGER_AUDIENCE_KEYS.map(key => {
+                  const audience = getOnePagerAudience(key)!;
+                  return <Link key={key} href={audience.path} onClick={() => track(`audience:${key}`, "audience-switch")} className="rounded-full bg-white px-4 py-2 text-sm font-bold text-teal-800 shadow-sm ring-1 ring-teal-100 transition-colors hover:bg-teal-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2">{audience.label}</Link>;
+                })}
               </div>
             </div>
           </div>
@@ -242,7 +267,7 @@ export default function AbilityVillageOnePager() {
                     </div>
                     <div className="mt-5 grid gap-2 sm:grid-cols-2">
                       {hubs.map((hub) => (
-                        <Link key={hub.id} href={hub.href} className="group flex min-h-12 items-center justify-between gap-3 rounded-xl border border-slate-100 bg-slate-50 px-3 py-3 text-sm font-semibold text-slate-700 transition-colors hover:border-teal-200 hover:bg-teal-50 hover:text-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2">
+                        <Link key={hub.id} href={hub.href} onClick={() => track(`hub:${hub.id}`)} className="group flex min-h-12 items-center justify-between gap-3 rounded-xl border border-slate-100 bg-slate-50 px-3 py-3 text-sm font-semibold text-slate-700 transition-colors hover:border-teal-200 hover:bg-teal-50 hover:text-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2">
                           <span>{hub.label}</span>
                           <ArrowRight className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-1 group-hover:text-teal-700" aria-hidden="true" />
                         </Link>

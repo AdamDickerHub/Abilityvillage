@@ -6,6 +6,7 @@ import path from "path";
 import { createServer as createViteServer } from "vite";
 import viteConfig from "../../vite.config";
 import { HUB_PARTNERSHIP_BY_PAGE } from "../../shared/hubPartnershipProfiles";
+import { getOnePagerAudience } from "../../shared/onePagerAudiences";
 
 const CANONICAL_ORIGIN = "https://abilityvillage.com";
 const DEFAULT_PREVIEW_IMAGE = `${CANONICAL_ORIGIN}/manus-storage/ability-village-link-preview_aa85d366.jpg`;
@@ -157,6 +158,15 @@ function previewForRoute(requestUrl: string): RoutePreview {
   if (path === "/education/school-safety-emergency-guide") return SCHOOL_SAFETY_PREVIEW;
   if (path === "/womens-health/postpartum-checklist") return POSTPARTUM_CHECKLIST_PREVIEW;
   if (path === "/womens-health/postpartum") return POSTPARTUM_SUPPORT_PREVIEW;
+  const audienceOnePager = getOnePagerAudience(path.split("/").at(-1));
+  if (path.startsWith("/about/one-pager/") && audienceOnePager) return {
+    title: `${audienceOnePager.label} Overview — Ability Village`,
+    description: audienceOnePager.description,
+    image: DEFAULT_PREVIEW_IMAGE,
+    imageAlt: `Ability Village overview for ${audienceOnePager.label.toLowerCase()}`,
+    imageWidth: 1200,
+    imageHeight: 630,
+  };
   if (path === "/about/one-pager") return ABILITY_VILLAGE_ONE_PAGER_PREVIEW;
   const section = SECTION_PREVIEWS.find((entry) => entry.match(path));
   if (!section) return DEFAULT_PREVIEW;

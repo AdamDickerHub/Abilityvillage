@@ -44,6 +44,7 @@ import AdminOutrankIntegration from "./pages/AdminOutrankIntegration";
 import AdminDashboardPage from "./pages/AdminDashboard";
 import AdminCrashTelemetry from "./pages/AdminCrashTelemetry";
 import AdminSiteNotifications from "./pages/AdminSiteNotifications";
+import AdminOnePagerInsights from "./pages/AdminOnePagerInsights";
 import AdminPetitionSupporters from "./pages/AdminPetitionSupporters";
 import AdminVeteransDirectory from "./pages/AdminVeteransDirectory";
 import AdminBlogPage from "./pages/AdminBlog";
@@ -276,6 +277,7 @@ import PubertySupportGuide from "./pages/PubertySupportGuide";
 import HistoryHub from "./pages/HistoryHub";
 import History911 from "./pages/History911";
 import AbilityVillageOnePager from "./pages/AbilityVillageOnePager";
+import AudienceOnePager from "./pages/AudienceOnePager";
 import PodcastLibrary, { PodcastShowDetail } from "./pages/PodcastLibrary";
 import PodcastSubmit from "./pages/PodcastSubmit";
 import AdminPodcasts from "./pages/AdminPodcasts";
@@ -402,6 +404,7 @@ function Router() {
       <Route path="/crisis/report-abuse-neglect" component={ReportAbuseNeglect} />
       <Route path="/contact" component={ContactPage} />
       <Route path="/about" component={AboutPage} />
+      <Route path="/about/one-pager/:audience" component={AudienceOnePager} />
       <Route path="/about/one-pager" component={AbilityVillageOnePager} />
       <Route path="/list-your-practice" component={ListYourPracticePage} />
       <Route path="/blog" component={BlogPage} />
@@ -426,6 +429,7 @@ function Router() {
       <Route path="/admin/directory-source-review" component={AdminDirectoryProvenance} />
       <Route path="/admin/crash-telemetry" component={AdminCrashTelemetry} />
       <Route path="/admin/site-notifications" component={AdminSiteNotifications} />
+      <Route path="/admin/one-pager-insights" component={AdminOnePagerInsights} />
       <Route path="/admin/approvals" component={AdminApprovals} />
       <Route path="/admin/migration-submissions" component={AdminMigrationSubmissions} />
       <Route path="/admin/blog" component={AdminBlogPage} />

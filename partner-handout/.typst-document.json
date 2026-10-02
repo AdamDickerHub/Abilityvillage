@@ -1,0 +1,10 @@
+{
+  "entry": "main.typ",
+  "metadata": {
+    "author": "Ability Village",
+    "subtitle": "A clearer path to support",
+    "title": "Ability Village"
+  },
+  "mode": "report",
+  "theme": "report-theme.typ"
+}

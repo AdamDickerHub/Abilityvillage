@@ -1,5 +1,12 @@
 # AbilityHub TODO
 
+## Current request: Tailored Audience Overviews, Sharing, and Partner PDF
+- [x] Create distinct family, Veterans and military family, and professional/community-partner overview pathways
+- [x] Add social sharing controls, campaign-label referral capture, aggregate pathway insights, and administrator reporting without visitor identifiers
+- [x] Produce and host a verified one-page Ability Village event partner handout PDF
+- [x] Add focused metadata, privacy, route, interaction, desktop, and phone validation
+- [ ] Checkpoint and verify all public tailored overview, sharing, referral, and partner-PDF paths on the live Ability Village domain
+
 ## Current request: Ability Village One-Page Overview
 - [x] Create an original, polished Ability Village overview inspired by the supplied one-pager’s information hierarchy
 - [x] Present Ability Village’s mission, practical pathways, complete Resource Hub architecture, and clear next actions

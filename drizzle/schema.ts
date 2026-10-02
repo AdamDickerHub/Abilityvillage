@@ -1651,6 +1651,26 @@ export const siteAnnouncements = mysqlTable("site_announcements", {
 export type SiteAnnouncement = typeof siteAnnouncements.$inferSelect;
 
 /**
+ * Aggregate interaction counters for the public overview pages. The table is
+ * intentionally event-only: it stores no names, account IDs, IP addresses,
+ * full referrers, browser IDs, or visitor-level history.
+ */
+export const onePagerPathwayEvents = mysqlTable("one_pager_pathway_events", {
+  id: int("id").autoincrement().primaryKey(),
+  target: varchar("target", { length: 72 }).notNull(),
+  action: varchar("action", { length: 32 }).notNull(),
+  audience: varchar("audience", { length: 32 }),
+  referralSource: varchar("referral_source", { length: 48 }).notNull().default("direct"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+}, table => ({
+  createdAtIdx: index("one_pager_pathway_events_created_at_idx").on(table.createdAt),
+  targetCreatedIdx: index("one_pager_pathway_events_target_created_idx").on(table.target, table.createdAt),
+  audienceCreatedIdx: index("one_pager_pathway_events_audience_created_idx").on(table.audience, table.createdAt),
+}));
+
+export type OnePagerPathwayEvent = typeof onePagerPathwayEvents.$inferSelect;
+
+/**
  * feature_requests — stores user-submitted feature requests and feedback
  */
 export const featureRequests = mysqlTable("feature_requests", {
