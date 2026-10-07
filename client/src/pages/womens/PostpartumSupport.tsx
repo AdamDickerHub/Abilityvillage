@@ -69,6 +69,7 @@ const supportCards = [
 const officialSources = [
   { label: "CDC: Urgent Maternal Warning Signs", href: "https://www.cdc.gov/hearher/maternal-warning-signs/index.html" },
   { label: "HRSA: National Maternal Mental Health Hotline", href: "https://mchb.hrsa.gov/programs-impact/national-maternal-mental-health-hotline" },
+  { label: "Postpartum Support International: PSI HelpLine", href: "https://postpartum.net/get-help/psi-helpline/" },
   { label: "NIMH: Perinatal Depression", href: "https://www.nimh.nih.gov/health/publications/perinatal-depression" },
   { label: "CDC: Sleep Safely", href: "https://www.cdc.gov/sudden-infant-death/sleep-safely/index.html" },
   { label: "Office on Women’s Health: Getting a Good Latch", href: "https://womenshealth.gov/breastfeeding/learning-breastfeed/getting-good-latch" },
@@ -84,7 +85,7 @@ export default function PostpartumSupport() {
       title="Postpartum & New Family Support Guide"
       description="A practical, source-linked postpartum support guide covering urgent maternal warning signs, maternal mental health, recovery, feeding, newborn sleep safety, and family support."
       url="/womens-health/postpartum"
-      keywords="postpartum support, maternal warning signs, postpartum mental health, newborn safe sleep, breastfeeding support, postpartum disability access"
+      keywords="postpartum support, maternal warning signs, postpartum mental health, Postpartum Support International, PSI HelpLine, newborn safe sleep, breastfeeding support, postpartum disability access"
       breadcrumbs={[{ name: "Women’s Health Resource Hub", url: "https://abilityvillage.com/womens-health" }, { name: "Postpartum & New Family Support", url: "https://abilityvillage.com/womens-health/postpartum" }]}
       jsonLd={{
         "@context": "https://schema.org",
@@ -92,7 +93,7 @@ export default function PostpartumSupport() {
         headline: "Postpartum & New Family Support Guide",
         description: "A source-linked Ability Village guide for postpartum recovery, mental health, newborn safety, and family support.",
         url: "https://abilityvillage.com/womens-health/postpartum",
-        dateModified: "2026-09-30",
+        dateModified: "2026-10-07",
         author: { "@type": "Organization", name: "Ability Village", url: "https://abilityvillage.com" },
         publisher: { "@type": "Organization", name: "Ability Village", url: "https://abilityvillage.com" },
       }}
@@ -125,6 +126,10 @@ export default function PostpartumSupport() {
 
         <section id="mental-health" className="scroll-mt-28 border-y border-violet-100 bg-violet-50 py-12">
           <div className="container max-w-6xl px-0"><div className="grid gap-6 lg:grid-cols-[1.15fr_.85fr]"><div><SectionHeading eyebrow="Mental health is health" title="Support can start with one conversation" description="The “baby blues” are short-lived mood changes in the first two weeks after birth. Persistent or worsening sadness, anxiety, panic, hopelessness, guilt, exhaustion, difficulty functioning, trouble bonding, or thoughts of harm deserve clinical support. Postpartum psychosis is an emergency: call 911 or go to the nearest emergency department." /><div className="mt-7 grid gap-4 sm:grid-cols-3">{firstWeekSteps.map(([title, text], index) => <article key={title} className="rounded-2xl border border-violet-100 bg-white p-5"><span className="flex h-8 w-8 items-center justify-center rounded-full bg-violet-800 text-sm font-extrabold text-white">{index + 1}</span><h3 className="mt-4 font-bold text-slate-950">{title}</h3><p className="mt-2 text-sm leading-relaxed text-slate-700">{text}</p></article>)}</div></div><aside className="rounded-3xl bg-slate-950 p-6 text-white"><Users className="h-7 w-7 text-violet-200" aria-hidden="true" /><h3 className="mt-4 text-2xl font-bold" style={{ fontFamily: "'Playfair Display', serif" }}>The Maternal Mental Health Hotline is for families, too</h3><p className="mt-3 text-sm leading-relaxed text-slate-200">Call, text, or chat with a trained counselor at <strong>1-833-TLC-MAMA</strong> (1-833-852-6262). It is free, confidential, and available 24/7 in English and Spanish; relay and interpreter services are available. Partners and family members are welcome to reach out.</p><a href="https://mchb.hrsa.gov/programs-impact/national-maternal-mental-health-hotline" target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-violet-200 underline underline-offset-4 hover:text-white">About the hotline <ArrowRight className="h-4 w-4" /></a></aside></div></div>
+        </section>
+
+        <section id="psi-support" className="scroll-mt-28 border-y border-teal-100 bg-teal-50 py-12">
+          <div className="container max-w-6xl px-0"><div className="grid gap-6 lg:grid-cols-[1.1fr_.9fr]"><div><SectionHeading eyebrow="Postpartum Support International" title="A non-emergency route to postpartum information, support, and local referrals" description="PSI’s HelpLine connects people with information, encouragement, and resources near them. It is helpful when you want support navigating postpartum mental-health concerns, but it does not handle emergencies." /><p className="mt-5 max-w-3xl text-sm leading-relaxed text-teal-950">For immediate danger, a medical emergency, thoughts of harm, or loss of touch with reality, call 911 or go to the nearest emergency department. For emotional crisis support in the U.S., call or text 988. For free, confidential maternal mental-health support in the U.S., call or text 1-833-TLC-MAMA.</p></div><aside className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-teal-100"><HeartHandshake className="h-7 w-7 text-teal-800" aria-hidden="true" /><h3 className="mt-4 text-2xl font-bold text-slate-950" style={{ fontFamily: "'Playfair Display', serif" }}>Contact the PSI HelpLine</h3><ul className="mt-4 space-y-3 text-sm leading-relaxed text-slate-700"><li><strong>Call:</strong> 1-800-944-4773 (4PPD) — press <strong>1</strong> En Español or <strong>2</strong> English.</li><li><strong>Text in English:</strong> “Help” to 800-944-4773.</li><li><strong>Texto en Español:</strong> 971-203-7773.</li><li>PSI returns calls and texts every day within business hours, 8 a.m.–11 p.m. ET.</li></ul><div className="mt-5 flex flex-wrap gap-3"><a href="tel:18009444773" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-teal-800 px-4 py-3 text-sm font-bold text-white hover:bg-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-800 focus:ring-offset-2"><Phone className="h-4 w-4" />Call PSI</a><a href="sms:8009444773?body=Help" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-teal-300 bg-white px-4 py-3 text-sm font-bold text-teal-900 hover:bg-teal-100 focus:outline-none focus:ring-2 focus:ring-teal-800 focus:ring-offset-2">Text Help in English</a><a href="https://postpartum.net/get-help/psi-helpline/" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-teal-900 underline underline-offset-4 hover:text-teal-950">PSI HelpLine details <ArrowRight className="h-4 w-4" /></a></div></aside></div></div>
         </section>
 
         <section id="care-after-birth" className="scroll-mt-28 py-12">

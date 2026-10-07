@@ -1,5 +1,11 @@
 # AbilityHub TODO
 
+## Current request: PSI Maternal Mental Health Resource
+- [x] Verify the supplied Postpartum Support International HelpLine details against PSI’s official guidance and preserve its non-crisis boundary
+- [x] Add PSI to the Women’s Health Resource Hub, the Postpartum & New Family Support guide, and AI search’s curated resource context
+- [x] Add source, safety, desktop, and mobile regression coverage
+- [ ] Checkpoint and verify live delivery on the Ability Village production domain
+
 ## Current request: Tailored Overview Lead Capture
 - [x] Define a privacy-conscious lead capture workflow with required consent, confirmation email, spam protection, and private administrator review
 - [x] Add audience-aware custom forms to the bottom of the family, Veterans, and professional overview pages

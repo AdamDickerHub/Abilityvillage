@@ -20,6 +20,18 @@ describe("Women’s Health postpartum support", () => {
     expect(page).toContain("Call or text 988");
   });
 
+  it("adds PSI as a non-emergency postpartum support and referral route with its official English and Spanish contacts", () => {
+    expect(page).toContain("Postpartum Support International");
+    expect(page).toContain("PSI’s HelpLine connects people with information, encouragement, and resources near them.");
+    expect(page).toContain("It is helpful when you want support navigating postpartum mental-health concerns, but it does not handle emergencies.");
+    expect(page).toContain("1-800-944-4773 (4PPD)");
+    expect(page).toContain("800-944-4773");
+    expect(page).toContain("971-203-7773");
+    expect(page).toContain("https://postpartum.net/get-help/psi-helpline/");
+    expect(healthHub).toContain("Postpartum Support International (PSI) HelpLine");
+    expect(healthHub).toContain("PSI is not a crisis line.");
+  });
+
   it("adds recovery, feeding, newborn safe-sleep, disability-access, and family-support pathways without presenting a diagnosis", () => {
     for (const phrase of [
       "Body recovery and follow-up",

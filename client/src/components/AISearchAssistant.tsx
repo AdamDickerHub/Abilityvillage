@@ -239,6 +239,7 @@ export default function AISearchAssistant({ isOpen, onClose, initialQuery = "" }
                   { label: "Legal Rights", q: "What are my child's disability rights at school?", icon: Scale },
                   { label: "Veterans Benefits", q: "What VA disability benefits am I entitled to?", icon: Smile },
                   { label: "Foster Care", q: "How do I become a foster parent for a child with disabilities?", icon: Cpu },
+                  { label: "Postpartum Support", q: "I need postpartum mental health support, including Postpartum Support International.", icon: Heart },
                 ].map(({ label, q, icon: Icon }) => (
                   <button
                     key={label}
