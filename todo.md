@@ -5,7 +5,7 @@
 - [x] Add privacy-minimized aggregate task-card click reporting with validated hub/task inputs and no visitor identifiers
 - [x] Create an administrator-only visual Hub Task Insights report and link it from the Administrator Dashboard
 - [x] Apply migration 0060, add source/browser regression coverage, and validate desktop plus 390px phone layouts
-- [ ] Save a checkpoint and production-verify the public checklist and protected report boundary
+- [x] Save a checkpoint and production-verify the public checklist and protected report boundary; public Parents checklist and signed-out insights access boundary were confirmed live
 - [-] Keep optional Start Here videos separate pending the user’s previously requested scope confirmation; do not generate video assets yet.
 
 ## Current request: Remaining Resource Hub Optimization
