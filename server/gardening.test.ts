@@ -10,13 +10,12 @@ const footer = readFileSync(resolve(root, "client/src/components/Footer.tsx"), "
 const home = readFileSync(resolve(root, "client/src/pages/Home.tsx"), "utf8");
 
 describe("Gardening for Every Ability area", () => {
-  it("registers a public gardening route and makes it discoverable from navigation and the homepage", () => {
+  it("retains the direct gardening route while removing the primary navigation and homepage promotion", () => {
     expect(app).toContain('path="/gardening"');
-    expect(header).toContain("Gardening for Every Ability");
-    expect(footer).toContain('["Gardening & Gardens4Us Community", "/gardening"]');
-    expect(header).toContain("Gardens4Us Community Hub");
-    expect(home).toContain("Gardening for Every Ability — with Gardens4Us");
-    expect(home).toContain('href="/gardening"');
+    expect(header).not.toContain("Gardening for Every Ability");
+    expect(footer).not.toContain("Gardening & Gardens4Us Community");
+    expect(home).not.toContain("Gardening for Every Ability — with Gardens4Us");
+    expect(home).not.toContain('href="/gardening"');
   });
 
   it("positions Gardens4Us as the destination while crediting Patrice as a contributor", () => {

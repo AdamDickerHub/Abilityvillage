@@ -9,6 +9,8 @@ import { GeoProvider } from "./contexts/GeoContext";
 import { BookmarksProvider } from "./contexts/BookmarksContext";
 import ConditionDetailPage from "./pages/ConditionDetail";
 import Home from "./pages/Home";
+import SupportHubs from "./pages/SupportHubs";
+import CommunityParticipation from "./pages/CommunityParticipation";
 import DirectoryPage from "./pages/Directory";
 import ContinentDirectory from "./pages/ContinentDirectory";
 import DentistryPage from "./pages/Dentistry";
@@ -354,6 +356,9 @@ function Router() {
       <Route path="/directory/central-america" component={ContinentDirectory} />
       <Route path="/directory/caribbean" component={ContinentDirectory} />
       <Route path="/directory" component={DirectoryPage} />
+      <Route path="/hubs" component={SupportHubs} />
+      <Route path="/support-hubs" component={SupportHubs} />
+      <Route path="/community-participation" component={CommunityParticipation} />
       <Route path="/conditions" component={ConditionsPage} />
       <Route path="/parents/partner-with-us" component={HubPartnerWithUs} />
       <Route path="/caregivers/partner-with-us" component={HubPartnerWithUs} />

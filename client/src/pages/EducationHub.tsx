@@ -12,6 +12,7 @@ import { AppointmentPreparationCta } from "@/components/AppointmentPreparationCt
 import HubHeroTableOfContents from "@/components/HubHeroTableOfContents";
 import HubLocalDiscovery from "@/components/HubLocalDiscovery";
 import EducationSchoolSupportTools from "@/components/EducationSchoolSupportTools";
+import { HubTaskPathways } from "@/components/HubTaskPathways";
 
 
 const HUB_COLOR = "oklch(0.48 0.18 260)";
@@ -86,6 +87,7 @@ export default function EducationHub() {
           </div>
         </section>
         <HubLocalDiscovery hubName="education and school support" directoryCategory="Special Education" directoryQuery="special education IEP 504 advocates" description="Start with local special-education, early-intervention, and school-support listings, then use the guides and planning tools in this hub to prepare questions." />
+        <HubTaskPathways rootPath="/education" />
 
         <section id="school-support-start" className="container py-10 scroll-mt-28">
           <div className="border border-amber-200 bg-amber-50/70 p-6 md:p-8">

@@ -12,7 +12,6 @@ const CANONICAL_ORIGIN = "https://abilityvillage.com";
 const DEFAULT_PREVIEW_IMAGE = `${CANONICAL_ORIGIN}/manus-storage/ability-village-link-preview_aa85d366.jpg`;
 const SHOP_PREVIEW_IMAGE = `${CANONICAL_ORIGIN}/manus-storage/ability-village-shop-preview_92b590c7.jpg`;
 const PETITION_PREVIEW_IMAGE = `${CANONICAL_ORIGIN}/manus-storage/pasted_file_vJxVZ1_image_d13d7d57.png`;
-const GARDENING_PREVIEW_IMAGE = `${CANONICAL_ORIGIN}/manus-storage/patrice_b89ac5c3.jpg`;
 
 type RoutePreview = {
   title: string;
@@ -71,13 +70,22 @@ const VETERANS_PARTNER_PREVIEW: RoutePreview = {
   imageHeight: 630,
 };
 
-const GARDENING_PREVIEW: RoutePreview = {
-  title: "Gardening for Every Ability — Gardens4Us Community Hub | Ability Village",
-  description: "Start a small, accessible garden and connect with the Gardens4Us Community Hub: gardeners, support organizations, contributors, and practical learning.",
-  image: GARDENING_PREVIEW_IMAGE,
-  imageAlt: "Patrice, The Gardening Grandma and Gardens4Us contributor, in a garden",
-  imageWidth: 936,
-  imageHeight: 781,
+const SUPPORT_HUBS_PREVIEW: RoutePreview = {
+  title: "Support Hubs — Find a Clear Next Step | Ability Village",
+  description: "Browse Ability Village Support Hubs by family support, rights and planning, health and wellbeing, independent living, and community participation.",
+  image: DEFAULT_PREVIEW_IMAGE,
+  imageAlt: "Ability Village Support Hubs organized by life area",
+  imageWidth: 1200,
+  imageHeight: 630,
+};
+
+const COMMUNITY_PARTICIPATION_PREVIEW: RoutePreview = {
+  title: "Community & Participation | Ability Village",
+  description: "Explore inclusive volunteering, peer connection, civic participation, accessible activities, history learning, and community events through Ability Village.",
+  image: DEFAULT_PREVIEW_IMAGE,
+  imageAlt: "Ability Village community participation and connection",
+  imageWidth: 1200,
+  imageHeight: 630,
 };
 
 const SCHOOL_SAFETY_PREVIEW: RoutePreview = {
@@ -154,7 +162,8 @@ function previewForRoute(requestUrl: string): RoutePreview {
     imageWidth: 1200,
     imageHeight: 630,
   };
-  if (path === "/gardening") return GARDENING_PREVIEW;
+  if (path === "/hubs" || path === "/support-hubs") return SUPPORT_HUBS_PREVIEW;
+  if (path === "/community-participation") return COMMUNITY_PARTICIPATION_PREVIEW;
   if (path === "/education/school-safety-emergency-guide") return SCHOOL_SAFETY_PREVIEW;
   if (path === "/womens-health/postpartum-checklist") return POSTPARTUM_CHECKLIST_PREVIEW;
   if (path === "/womens-health/postpartum") return POSTPARTUM_SUPPORT_PREVIEW;

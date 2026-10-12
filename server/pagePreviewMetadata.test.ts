@@ -34,15 +34,11 @@ describe("crawler-visible page preview images", () => {
     expect(page).toContain('Dental Access for Every Ability Petition — Special-Needs Dental Care');
   });
 
-  it("delivers the Gardens4Us gardening-community destination and contributor image to social crawlers", () => {
+  it("keeps the direct gardening route on the generic site preview after its public discovery promotion is retired", () => {
     const page = injectRouteCanonical(baseDocument, "/gardening?utm_source=social");
-    const image = "https://abilityvillage.com/manus-storage/patrice_b89ac5c3.jpg";
-    expect(page).toContain("Gardening for Every Ability — Gardens4Us Community Hub | Ability Village");
-    expect(page).toContain("Start a small, accessible garden and connect with the Gardens4Us Community Hub");
-    expect(page).toContain(`<meta property="og:image" content="${image}" />`);
-    expect(page).toContain(`<meta name="twitter:image" content="${image}" />`);
-    expect(page).toContain('<meta property="og:image:width" content="936" />');
-    expect(page).toContain('<meta property="og:image:height" content="781" />');
+    expect(page).toContain("Ability Village — Global Disability &amp; Special Needs Support");
+    expect(page).not.toContain("Gardening for Every Ability — Gardens4Us Community Hub");
+    expect(page).not.toContain("patrice_b89ac5c3.jpg");
     expect(page).toContain('<link rel="canonical" href="https://abilityvillage.com/gardening" />');
   });
 
@@ -87,6 +83,17 @@ describe("crawler-visible page preview images", () => {
     expect(dentistry).toContain("Partner with the Dentistry Resource Hub | Ability Village");
     expect(dentistry).toContain("Find more welcoming, accessible paths to dental and oral-health support.");
     expect(dentistry).toContain('<link rel="canonical" href="https://abilityvillage.com/dentistry/partner-with-us" />');
+  });
+
+  it("delivers the Support Hubs and Community & Participation metadata before the client application loads", () => {
+    const hubs = injectRouteCanonical(baseDocument, "/hubs?utm_source=home");
+    const community = injectRouteCanonical(baseDocument, "/community-participation?utm_source=nav");
+
+    expect(hubs).toContain("Support Hubs — Find a Clear Next Step | Ability Village");
+    expect(hubs).toContain('<link rel="canonical" href="https://abilityvillage.com/hubs" />');
+    expect(community).toContain("Community &amp; Participation | Ability Village");
+    expect(community).toContain("inclusive volunteering, peer connection, civic participation");
+    expect(community).toContain('<link rel="canonical" href="https://abilityvillage.com/community-participation" />');
   });
 
   it("marks administrator and editor workspaces as non-indexable before the client application loads", () => {

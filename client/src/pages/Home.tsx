@@ -9,7 +9,7 @@ import {
   Search, Brain, Smile, Heart, HandHeart, Baby, UserCheck,
   Star, Medal, Cpu, Users, Globe, ArrowRight, Shield,
   CheckCircle, Building2, Accessibility, BookOpen, LifeBuoy,
-  ChevronRight, Phone, Share2, Check, Link2, GripVertical, ChevronUp, ChevronDown, Headphones, ExternalLink, Sprout
+  ChevronRight, Phone, Share2, Check, Link2, GripVertical, ChevronUp, ChevronDown, Headphones, ExternalLink
 } from "lucide-react";
 import {
   Home as HomeIcon, DollarSign, GraduationCap, ClipboardList,
@@ -1186,10 +1186,14 @@ export default function Home() {
                       <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-orange-100 text-xs font-extrabold text-orange-800">1</span>
                       <span><span className="block text-sm font-bold text-slate-950">Start Here — General</span><span className="mt-0.5 block text-xs leading-5 text-slate-600">Choose a first step based on your situation.</span></span>
                     </Link>
+                    <Link href="/hubs" className="flex items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-teal-50 focus:outline-none focus-visible:bg-teal-50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-700">
+                      <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-teal-100 text-xs font-extrabold text-teal-800">2</span>
+                      <span><span className="block text-sm font-bold text-slate-950">Browse Support Hubs</span><span className="mt-0.5 block text-xs leading-5 text-slate-600">Choose a hub by the support area that fits today.</span></span>
+                    </Link>
                     <div className="mx-4 border-t border-slate-100" />
                     {HERO_START_HERE_HUBS.map((hub, index) => (
                       <Link key={hub.href} href={hub.href} className="flex items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-teal-50 focus:outline-none focus-visible:bg-teal-50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-700">
-                        <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-teal-100 text-xs font-extrabold text-teal-800">{index + 2}</span>
+                        <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-teal-100 text-xs font-extrabold text-teal-800">{index + 3}</span>
                         <span><span className="block text-sm font-bold text-slate-950">{hub.label}</span><span className="mt-0.5 block text-xs leading-5 text-slate-600">{hub.detail}</span></span>
                       </Link>
                     ))}
@@ -1283,7 +1287,7 @@ export default function Home() {
                 <h2 id="directory-start-heading" className="mt-2 text-3xl font-bold text-slate-950" style={{ fontFamily: "'Playfair Display', serif" }}>Find the next helpful step</h2>
                 <p className="mt-3 max-w-xl text-base leading-7 text-slate-700">Begin with your situation, then follow a clear path to condition information, published professionals, or practical support resources. Every path stays within Ability Village.</p>
               </div>
-              <nav aria-label="Ability Village Start Here options" className="grid gap-3 sm:grid-cols-3">
+              <nav aria-label="Ability Village Start Here options" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                 <Link href="/conditions" className="group border border-teal-200 bg-white p-5 text-left transition-colors hover:border-teal-500 hover:bg-teal-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-teal-700/25">
                   <p className="text-xs font-bold uppercase tracking-[0.12em] text-teal-800">01 · Understand</p>
                   <p className="mt-2 text-base font-bold text-slate-950">Find a condition</p>
@@ -1302,6 +1306,12 @@ export default function Home() {
                   <p className="mt-2 text-sm leading-6 text-slate-600">Find guides, caregiver support, rights information, and community pathways.</p>
                   <span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-teal-800 underline underline-offset-4">Explore resources <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
                 </Link>
+                <Link href="/hubs" className="group border border-teal-200 bg-white p-5 text-left transition-colors hover:border-teal-500 hover:bg-teal-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-teal-700/25">
+                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-teal-800">04 · Choose a hub</p>
+                  <p className="mt-2 text-base font-bold text-slate-950">Browse Support Hubs</p>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">Explore family, rights, health, independent-living, and community support pathways.</p>
+                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-teal-800 underline underline-offset-4">Find a hub <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
+                </Link>
               </nav>
             </div>
             <div className="mt-5 border-t border-teal-100 pt-5">
@@ -1309,16 +1319,6 @@ export default function Home() {
                 <LifeBuoy className="mt-0.5 h-5 w-5 shrink-0 text-slate-700" />
                 <span><span className="block text-sm font-bold text-slate-950">Why use this directory?</span><span className="mt-1 block text-sm leading-6 text-slate-600">Learn how published provider details, exact geographic scope, and direct confirmation help you use the Full Directory responsibly.</span><span className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-slate-800 underline underline-offset-4">How the directory works <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span></span>
               </Link>
-            </div>
-          </div>
-        </section>
-
-        <section aria-labelledby="gardening-home-heading" className="border-b border-emerald-100 bg-[linear-gradient(120deg,#f4fbf4,#fff9ea)] py-12 sm:py-16">
-          <div className="container max-w-6xl">
-            <div className="grid gap-6 rounded-3xl border border-emerald-200 bg-white/85 p-6 shadow-sm sm:p-8 lg:grid-cols-[auto_1fr_auto] lg:items-center">
-              <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-800"><Sprout className="h-7 w-7" aria-hidden="true" /></span>
-              <div><p className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-800">New community resource</p><h2 id="gardening-home-heading" className="mt-2 font-serif text-2xl font-bold text-slate-950 sm:text-3xl">Gardening for Every Ability — with Gardens4Us</h2><p className="mt-2 max-w-3xl text-sm leading-6 text-slate-700">Start a small garden with flexible, accessible ideas, a device-saved Pop-Up Garden Checklist, and a pathway into the Gardens4Us Community Hub for gardeners, supporters, and creators.</p></div>
-              <Link href="/gardening" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2">Explore gardening <ArrowRight className="h-4 w-4" /></Link>
             </div>
           </div>
         </section>

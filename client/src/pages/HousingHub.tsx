@@ -8,6 +8,7 @@ import HubProductCollection from "@/components/HubProductCollection";
 import HubHeroTableOfContents from "@/components/HubHeroTableOfContents";
 import HubSecondaryNavigation from "@/components/HubSecondaryNavigation";
 import HubLocalDiscovery from "@/components/HubLocalDiscovery";
+import { HubTaskPathways } from "@/components/HubTaskPathways";
 
 const HUB_COLOR = "oklch(0.48 0.15 145)";
 const HUB_BG = "oklch(0.97 0.02 145)";
@@ -195,6 +196,7 @@ export default function HousingHub() {
         <HubSecondaryNavigation title="On this hub" />
 	      <section className="container pt-8"><HubProductCollection title="Books and practical resources" description="Explore general accessibility, independent-living, and home-safety resources alongside the free housing options, funding, and fair-housing guides in this hub." queries={[{ label: "Accessibility modification resources", query: "home modification accessibility hardware grab bars ramps", note: "General home-accessibility items to explore with qualified installers and support teams." }, { label: "Independent living aids", query: "independent living daily living aids for disabled adults", note: "General tools for routines and accessible home use." }, { label: "Home safety equipment", query: "accessible home organization safety equipment", note: "General resources to consider as part of an individualized home-safety plan." }]} /></section>
         <HubLocalDiscovery hubName="housing and independent living" directoryQuery="disability housing supported living fair housing" description="Use location filters to find published local disability-service organizations, then compare the existing housing, funding, and rights pathways in this hub." />
+        <HubTaskPathways rootPath="/housing" />
 
         <section id="start-here" className="container py-8">
           <div className="rounded-2xl border border-green-100 p-6 md:p-8" style={{ backgroundColor: HUB_BG }}>

@@ -1,0 +1,364 @@
+export type HubGroupId =
+  | "family-everyday"
+  | "learning-rights"
+  | "health-wellbeing"
+  | "access-independent"
+  | "community-participation";
+
+export type HubShortcut = {
+  /** The exact public label used in grouped hub navigation. */
+  label: string;
+  /** A live guide when one is the best fit, otherwise a stable root-page task anchor. */
+  href: string;
+  /** Plain-language context for the task section and hub directory. */
+  description: string;
+  /** One practical next action that is already available on Ability Village. */
+  actionLabel: string;
+  actionHref: string;
+};
+
+export type HubArchitectureRecord = {
+  id: string;
+  rootPath: string;
+  /** Card title in the new Support Hubs directory. */
+  title: string;
+  /** Existing public H1 retained at the canonical route. */
+  currentTitle: string;
+  description: string;
+  groupId: HubGroupId;
+  relatedHubIds: readonly string[];
+  primaryContentHome: string;
+  contentOwner: string | null;
+  reviewStatus: "published content retained" | "editorial review needed";
+  topics: readonly [HubShortcut, HubShortcut, HubShortcut];
+};
+
+export type HubGroup = {
+  id: HubGroupId;
+  title: string;
+  description: string;
+};
+
+export const HUB_GROUPS: readonly HubGroup[] = [
+  {
+    id: "family-everyday",
+    title: "Family & Everyday Support",
+    description: "Practical starting points for family life, caregiving, adulthood, foster care, and military-family support.",
+  },
+  {
+    id: "learning-rights",
+    title: "Learning, Rights & Future Planning",
+    description: "School support, benefits, advocacy, work transitions, and planning for changing needs.",
+  },
+  {
+    id: "health-wellbeing",
+    title: "Health & Wellbeing",
+    description: "Accessible care, dental discovery, life-stage health support, and practical care-travel planning.",
+  },
+  {
+    id: "access-independent",
+    title: "Access & Independent Living",
+    description: "Housing, assistive technology, communication, and access planning for everyday life.",
+  },
+  {
+    id: "community-participation",
+    title: "Community & Participation",
+    description: "Ways to contribute, learn together, take part in community life, and enjoy accessible recreation.",
+  },
+] as const;
+
+export const HUB_ARCHITECTURE: readonly HubArchitectureRecord[] = [
+  {
+    id: "parents",
+    rootPath: "/parents",
+    title: "Parents & Families",
+    currentTitle: "Parents Resource Hub",
+    description: "Practical steps for school, care, benefits, and family support from first concerns through adulthood.",
+    groupId: "family-everyday",
+    relatedHubIds: ["education", "funding", "caregivers", "advocates"],
+    primaryContentHome: "/parents",
+    contentOwner: null,
+    reviewStatus: "editorial review needed",
+    topics: [
+      { label: "New diagnosis or changing needs", href: "/parents/newly-diagnosed", description: "Begin with calm, practical next steps after a new diagnosis or a meaningful change in support needs.", actionLabel: "Open the family starting guide", actionHref: "/parents/newly-diagnosed" },
+      { label: "School support & family planning", href: "/education#topic-2", description: "Prepare questions for school support while connecting family planning choices to the Education Resource Hub.", actionLabel: "Prepare for school support", actionHref: "/education#topic-2" },
+      { label: "Parent support near me", href: "/parents#topic-3", description: "Use the published directory and support-group pathways to look for parent and family resources near you.", actionLabel: "Find parent support", actionHref: "/parents#topic-3" },
+    ],
+  },
+  {
+    id: "caregivers",
+    rootPath: "/caregivers",
+    title: "Caregivers",
+    currentTitle: "Caregivers Resource Hub",
+    description: "Support for family and professional caregivers, including respite, private planning tools, and paid-caregiver pathways.",
+    groupId: "family-everyday",
+    relatedHubIds: ["parents", "funding", "veterans", "housing"],
+    primaryContentHome: "/caregivers",
+    contentOwner: null,
+    reviewStatus: "editorial review needed",
+    topics: [
+      { label: "New to caregiving", href: "/caregivers#topic-1", description: "Find a starting point for care routines, care-team communication, and questions to take to appointments.", actionLabel: "Start a caregiver plan", actionHref: "/tools/care-information-sheet" },
+      { label: "Respite & backup care", href: "/caregivers/respite", description: "Explore respite options and a practical path for building more reliable backup support.", actionLabel: "Explore respite options", actionHref: "/caregivers/respite" },
+      { label: "Caregiver pay & benefits", href: "/caregivers/paid-programs", description: "Understand where paid-caregiver pathways and benefits questions belong, without assuming eligibility.", actionLabel: "Review paid-caregiver options", actionHref: "/caregivers/paid-programs" },
+    ],
+  },
+  {
+    id: "self-advocates",
+    rootPath: "/self-advocates",
+    title: "Self Advocacy & Adult Neurodiversity",
+    currentTitle: "Self-Advocates Resource Hub",
+    description: "Adult-directed resources for identity, communication, accommodations, independent living, and peer connection.",
+    groupId: "family-everyday",
+    relatedHubIds: ["advocates", "housing", "technology"],
+    primaryContentHome: "/self-advocates",
+    contentOwner: null,
+    reviewStatus: "editorial review needed",
+    topics: [
+      { label: "Understand myself & my needs", href: "/self-advocates#topic-1", description: "Start with self-defined needs, strengths, communication preferences, and questions—without treating self-exploration as diagnosis.", actionLabel: "Explore self-advocacy topics", actionHref: "/self-advocates#topic-1" },
+      { label: "Ask for support & accommodations", href: "/self-advocates/rights", description: "Prepare a clear request and learn where rights, advocacy, and qualified legal support differ.", actionLabel: "Prepare an accommodation request", actionHref: "/self-advocates/rights" },
+      { label: "Plan adult life & find peers", href: "/self-advocates#topic-3", description: "Connect everyday goals with housing, work, community participation, and peer support choices.", actionLabel: "Plan an adult-life next step", actionHref: "/self-advocates#topic-3" },
+    ],
+  },
+  {
+    id: "foster-care",
+    rootPath: "/foster-care",
+    title: "Foster & Adoptive Families",
+    currentTitle: "Foster Care Resource Hub",
+    description: "Prospective, current, and next-chapter resources for foster and adoptive families supporting children with disabilities.",
+    groupId: "family-everyday",
+    relatedHubIds: ["parents", "education", "advocates", "caregivers"],
+    primaryContentHome: "/foster-care",
+    contentOwner: null,
+    reviewStatus: "editorial review needed",
+    topics: [
+      { label: "Prepare to foster", href: "/foster-care/parents", description: "Learn about preparing a family and home for fostering without assuming one placement fits every child.", actionLabel: "Explore foster-parent preparation", actionHref: "/foster-care/parents" },
+      { label: "Support a child in care", href: "/foster-care/children-disabilities", description: "Find disability-informed support for a child in care, including school, health, and everyday questions.", actionLabel: "Support a child in care", actionHref: "/foster-care/children-disabilities" },
+      { label: "Transition & adoption support", href: "/foster-care/transition", description: "Prepare for changes in placement, transition, permanency, or adoption with a child-centered approach.", actionLabel: "Open transition support", actionHref: "/foster-care/transition" },
+    ],
+  },
+  {
+    id: "veterans",
+    rootPath: "/veterans",
+    title: "Veterans & Military Families",
+    currentTitle: "Veterans Resource Hub",
+    description: "Benefits, transition, health, everyday-support, and family resources for Veterans, service members, and military families.",
+    groupId: "family-everyday",
+    relatedHubIds: ["caregivers", "housing", "advocates"],
+    primaryContentHome: "/veterans",
+    contentOwner: null,
+    reviewStatus: "published content retained",
+    topics: [
+      { label: "Leaving service or starting with VA", href: "/veterans/before-discharge", description: "Start with transition, records, DD-214, and first-VA questions using the existing Veterans guide library.", actionLabel: "Open transition guidance", actionHref: "/veterans/before-discharge" },
+      { label: "Benefits, health & everyday needs", href: "/veterans/everyday-support", description: "Choose a need area for health, housing, money, records, care, or system-navigation questions.", actionLabel: "Explore everyday support", actionHref: "/veterans/everyday-support" },
+      { label: "Family life & civilian transition", href: "/veterans/family-reintegration", description: "Find Veteran and family perspectives for civilian transition, relationships, caregiving, and community life.", actionLabel: "Open family transition guides", actionHref: "/veterans/family-reintegration" },
+    ],
+  },
+  {
+    id: "education",
+    rootPath: "/education",
+    title: "Education & School Support",
+    currentTitle: "Education Resource Hub",
+    description: "School evaluation, IEP and support-meeting preparation, school options, and adult-transition resources.",
+    groupId: "learning-rights",
+    relatedHubIds: ["parents", "advocates", "self-advocates"],
+    primaryContentHome: "/education",
+    contentOwner: null,
+    reviewStatus: "published content retained",
+    topics: [
+      { label: "Request support or an evaluation", href: "/education/evaluations-assessments", description: "Understand how to prepare a school-support or evaluation request and what questions to ask locally.", actionLabel: "Prepare an evaluation request", actionHref: "/education/evaluations-assessments" },
+      { label: "Prepare for an IEP or support meeting", href: "/education#topic-2", description: "Use the existing meeting preparation tools and checklists before a school support conversation.", actionLabel: "Prepare for a support meeting", actionHref: "/education#topic-2" },
+      { label: "School options & next life stage", href: "/education/school-options-guide", description: "Compare school options and connect planning to the next life stage without assuming one path is right for every learner.", actionLabel: "Explore school options", actionHref: "/education/school-options-guide" },
+    ],
+  },
+  {
+    id: "funding",
+    rootPath: "/funding",
+    title: "Funding & Benefits",
+    currentTitle: "Funding & Grants Resource Hub",
+    description: "Country-aware benefits discovery, application and appeal preparation, grants, savings, and future-planning resources.",
+    groupId: "learning-rights",
+    relatedHubIds: ["parents", "caregivers", "housing"],
+    primaryContentHome: "/funding",
+    contentOwner: null,
+    reviewStatus: "editorial review needed",
+    topics: [
+      { label: "Find benefits in my country", href: "/funding#topic-1", description: "Choose country and region before comparing programs; local discovery does not replace official agencies.", actionLabel: "Find country-specific benefits", actionHref: "/funding#topic-1" },
+      { label: "Prepare an application or appeal", href: "/funding#topic-2", description: "Organize questions, records, and source links before an application, review, or appeal conversation.", actionLabel: "Prepare for a benefits conversation", actionHref: "/funding#topic-2" },
+      { label: "Grants & future savings", href: "/funding#topic-3", description: "Explore grants, ABLE-style savings, trusts, and future planning without promises about eligibility or funding.", actionLabel: "Explore grants and planning", actionHref: "/funding#topic-3" },
+    ],
+  },
+  {
+    id: "advocates",
+    rootPath: "/advocates",
+    title: "Rights & Advocacy",
+    currentTitle: "Advocates & Legal Resource Hub",
+    description: "Information, nonlegal advocacy, qualified legal-help pathways, documentation, requests, and escalation preparation.",
+    groupId: "learning-rights",
+    relatedHubIds: ["education", "self-advocates", "housing"],
+    primaryContentHome: "/advocates",
+    contentOwner: null,
+    reviewStatus: "editorial review needed",
+    topics: [
+      { label: "Understand the issue & my rights", href: "/advocates#topic-1", description: "Start by naming the issue and locating plain-language information before choosing advocacy or legal next steps.", actionLabel: "Understand a rights question", actionHref: "/advocates#topic-1" },
+      { label: "Prepare a request or challenge", href: "/advocates/legal-navigator", description: "Organize documentation and prepare a clear request or challenge without treating general information as legal advice.", actionLabel: "Use the advocacy navigator", actionHref: "/advocates/legal-navigator" },
+      { label: "Find an advocate or legal aid", href: "/advocates/legal-aid", description: "Find the distinction between advocacy support and qualified legal assistance for an individual situation.", actionLabel: "Find legal-aid options", actionHref: "/advocates/legal-aid" },
+    ],
+  },
+  {
+    id: "dentistry",
+    rootPath: "/dentistry",
+    title: "Accessible Dental Care",
+    currentTitle: "Dentistry Resource Hub",
+    description: "Visit preparation, sensory and communication access, published dental discovery, and coverage questions.",
+    groupId: "health-wellbeing",
+    relatedHubIds: ["womens-health", "mens-health", "technology", "funding"],
+    primaryContentHome: "/dentistry",
+    contentOwner: null,
+    reviewStatus: "published content retained",
+    topics: [
+      { label: "Prepare for a dental visit", href: "/dentistry#topic-1", description: "Plan communication, sensory, mobility, medical, and pause-or-break questions before booking.", actionLabel: "Plan a dental visit", actionHref: "/dentistry#topic-1" },
+      { label: "Find accessible dental care", href: "/directory?type=Professional&category=Inclusive%20Dentistry", description: "Search published professional listings, then confirm current access supports and fit directly with the office.", actionLabel: "Search dental professionals", actionHref: "/directory?type=Professional&category=Inclusive%20Dentistry" },
+      { label: "Dental costs & coverage", href: "/dentistry/insurance", description: "Explore country-specific dental coverage and funding starting points without assuming eligibility.", actionLabel: "Review coverage questions", actionHref: "/dentistry/insurance" },
+    ],
+  },
+  {
+    id: "womens-health",
+    rootPath: "/womens-health",
+    title: "Women’s Health & Maternal Support",
+    currentTitle: "Women’s Health Resource Hub",
+    description: "Accessible health care, reproductive and life-stage support, postpartum resources, mental wellbeing, and safety planning.",
+    groupId: "health-wellbeing",
+    relatedHubIds: ["mens-health", "dentistry", "caregivers", "advocates"],
+    primaryContentHome: "/womens-health",
+    contentOwner: null,
+    reviewStatus: "published content retained",
+    topics: [
+      { label: "Accessible & reproductive care", href: "/womens-health#topic-1", description: "Prepare for accessible care and confidential conversations about the health questions that matter to you.", actionLabel: "Prepare for accessible care", actionHref: "/womens-health#topic-1" },
+      { label: "Pregnancy, postpartum & loss support", href: "/womens-health/postpartum", description: "Use the existing postpartum guide and checklists; pregnancy-loss content remains an editorial-review item until reviewed.", actionLabel: "Open postpartum support", actionHref: "/womens-health/postpartum" },
+      { label: "Mental wellbeing, safety & life stages", href: "/womens-health#topic-3", description: "Find mental-wellbeing, safety, and life-stage support alongside urgent options that remain separate from routine learning.", actionLabel: "Explore wellbeing and safety", actionHref: "/womens-health#topic-3" },
+    ],
+  },
+  {
+    id: "mens-health",
+    rootPath: "/mens-health",
+    title: "Men’s Health",
+    currentTitle: "Men’s Health Resource Hub",
+    description: "Accessible care, mental wellbeing, connection, and realistic life-stage health questions.",
+    groupId: "health-wellbeing",
+    relatedHubIds: ["womens-health", "veterans", "caregivers", "dentistry"],
+    primaryContentHome: "/mens-health",
+    contentOwner: null,
+    reviewStatus: "published content retained",
+    topics: [
+      { label: "Prepare for accessible care", href: "/mens-health#topic-1", description: "Prepare an accessible health visit and ask for communication, transfer, sensory, and follow-up supports.", actionLabel: "Prepare for a health visit", actionHref: "/mens-health#topic-1" },
+      { label: "Mental wellbeing & connection", href: "/mens-health#topic-2", description: "Connect stress, isolation, pain, relationships, and mental wellbeing to appropriate support routes.", actionLabel: "Explore wellbeing support", actionHref: "/mens-health#topic-2" },
+      { label: "Life stages & health questions", href: "/mens-health#topic-3", description: "Bring life-stage, work, relationship, and health questions to a qualified clinician when relevant.", actionLabel: "Explore life-stage questions", actionHref: "/mens-health#topic-3" },
+    ],
+  },
+  {
+    id: "medical-tourism",
+    rootPath: "/medical-tourism",
+    title: "Care Travel Planning",
+    currentTitle: "Medical Tourism Resource Hub",
+    description: "Plan specialist care travel by defining the need, verifying care and costs, arranging access, and preparing aftercare.",
+    groupId: "health-wellbeing",
+    relatedHubIds: ["technology", "housing", "dentistry", "caregivers"],
+    primaryContentHome: "/medical-tourism",
+    contentOwner: null,
+    reviewStatus: "published content retained",
+    topics: [
+      { label: "Decide whether care travel fits", href: "/medical-tourism#topic-1", description: "Consider whether planned care travel fits the need before making arrangements; urgent care follows local emergency pathways.", actionLabel: "Define the care-travel need", actionHref: "/medical-tourism#topic-1" },
+      { label: "Verify care, costs & accessibility", href: "/medical-tourism#topic-2", description: "Verify the clinician, facility, access features, costs, records, and payment questions directly.", actionLabel: "Verify care and access", actionHref: "/medical-tourism#topic-2" },
+      { label: "Plan aftercare & the return home", href: "/medical-tourism#topic-3", description: "Plan continuity, records, follow-up, and the return home before travel.", actionLabel: "Plan continuity after travel", actionHref: "/medical-tourism#topic-3" },
+    ],
+  },
+  {
+    id: "housing",
+    rootPath: "/housing",
+    title: "Housing & Independent Living",
+    currentTitle: "Housing Resource Hub",
+    description: "Person-defined housing goals, options, funding and waitlists, provider questions, and accessible-home planning.",
+    groupId: "access-independent",
+    relatedHubIds: ["self-advocates", "funding", "caregivers"],
+    primaryContentHome: "/housing",
+    contentOwner: null,
+    reviewStatus: "editorial review needed",
+    topics: [
+      { label: "Compare living options", href: "/housing#topic-1", description: "Start with the person’s goals, preferences, and support needs before comparing living options.", actionLabel: "Compare housing pathways", actionHref: "/housing#topic-1" },
+      { label: "Funding & housing waitlists", href: "/housing#topic-2", description: "Find funding and waitlist questions without treating availability or eligibility as guaranteed.", actionLabel: "Plan waitlist questions", actionHref: "/housing#topic-2" },
+      { label: "Plan an accessible home", href: "/housing/modifications", description: "Use the existing home-modification guide to plan access improvements and conversations.", actionLabel: "Plan accessible-home changes", actionHref: "/housing/modifications" },
+    ],
+  },
+  {
+    id: "technology",
+    rootPath: "/technology",
+    title: "Assistive Technology & Communication",
+    currentTitle: "Assistive Technology Resource Hub",
+    description: "Functional needs, AAC and communication, trials and comparisons, specialist help, and funding support.",
+    groupId: "access-independent",
+    relatedHubIds: ["self-advocates", "education", "housing", "funding"],
+    primaryContentHome: "/technology",
+    contentOwner: null,
+    reviewStatus: "editorial review needed",
+    topics: [
+      { label: "Find tools for an everyday task", href: "/technology#topic-1", description: "Start with an everyday task, communication preference, or access need—not a product ranking.", actionLabel: "Explore everyday supports", actionHref: "/technology#topic-1" },
+      { label: "Try, compare & choose supports", href: "/technology#topic-2", description: "Prepare for evaluation, trials, comparison, and choice with the person using the support.", actionLabel: "Plan a support trial", actionHref: "/technology#topic-2" },
+      { label: "Funding & specialist help", href: "/technology/funding", description: "Explore funding questions and specialist support without treating a provider search as a product comparison.", actionLabel: "Explore funding support", actionHref: "/technology/funding" },
+    ],
+  },
+  {
+    id: "volunteers",
+    rootPath: "/volunteers",
+    title: "Volunteering & Contributing",
+    currentTitle: "Volunteers Resource Hub",
+    description: "Inclusive role fit, published opportunities, safe application preparation, and community contribution.",
+    groupId: "community-participation",
+    relatedHubIds: ["history", "veterans", "caregivers"],
+    primaryContentHome: "/volunteers",
+    contentOwner: null,
+    reviewStatus: "editorial review needed",
+    topics: [
+      { label: "Choose a role that fits", href: "/volunteers#topic-1", description: "Start with interests, access needs, schedule, and preferred contribution before choosing a role.", actionLabel: "Explore role fit", actionHref: "/volunteers#topic-1" },
+      { label: "Find an opportunity", href: "/volunteers#topic-2", description: "Browse published opportunities while keeping Ability Village applications distinct from outside listings.", actionLabel: "Find an opportunity", actionHref: "/volunteers#topic-2" },
+      { label: "Apply & prepare safely", href: "/volunteers#topic-3", description: "Understand application, review, screening, and training steps when they apply; a listing is not a placement.", actionLabel: "Prepare to apply", actionHref: "/volunteers#topic-3" },
+    ],
+  },
+  {
+    id: "history",
+    rootPath: "/history",
+    title: "Accessible History & Storytelling",
+    currentTitle: "History Resource Hub",
+    description: "Child-friendly, accessible learning guides, stories, activities, and books that are actually published.",
+    groupId: "community-participation",
+    relatedHubIds: ["education", "volunteers", "parents"],
+    primaryContentHome: "/history",
+    contentOwner: null,
+    reviewStatus: "published content retained",
+    topics: [
+      { label: "Choose a learning guide", href: "/history#topic-1", description: "Start with a published, accessible guide—not an unfinished topic library.", actionLabel: "Choose a history guide", actionHref: "/history#topic-1" },
+      { label: "Learn with a child or class", href: "/history#topic-2", description: "Use a child- or class-friendly activity with a clear next step and accessible reading support.", actionLabel: "Learn together", actionHref: "/history#topic-2" },
+      { label: "Stories, activities & books", href: "/history#topic-3", description: "Find published storytelling activities and books with a clear distinction between free learning and optional products.", actionLabel: "Explore stories and activities", actionHref: "/history#topic-3" },
+    ],
+  },
+] as const;
+
+export const HUB_ARCHITECTURE_BY_ROOT = new Map(HUB_ARCHITECTURE.map((hub) => [hub.rootPath, hub] as const));
+export const HUB_ARCHITECTURE_BY_ID = new Map(HUB_ARCHITECTURE.map((hub) => [hub.id, hub] as const));
+
+export const HUB_SHORTCUTS = HUB_ARCHITECTURE.flatMap((hub) => hub.topics.map((topic, topicIndex) => ({
+  hubId: hub.id,
+  rootPath: hub.rootPath,
+  topicIndex: topicIndex + 1,
+  ...topic,
+})));
+
+export function getHubGroup(groupId: HubGroupId) {
+  return HUB_GROUPS.find((group) => group.id === groupId);
+}
+
+export function getGroupedPublishedHubs() {
+  return HUB_GROUPS.map((group) => ({
+    ...group,
+    hubs: HUB_ARCHITECTURE.filter((hub) => hub.groupId === group.id),
+  }));
+}

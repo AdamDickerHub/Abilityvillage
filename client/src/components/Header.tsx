@@ -10,7 +10,7 @@ import {
   Users, Heart, HandHeart, Baby, UserCheck, Star, Medal, Cpu, AlertTriangle,
   BookOpen, Calendar, LifeBuoy, Info, Mail, Globe, ChevronDown, Headphones,
   Menu, X, Phone, Search, Smile, Home, Building2, Accessibility, Bookmark, DollarSign, ClipboardList, FileText, MessageCircle,
-  User, LogOut, Edit2, Sparkles, ShoppingBag, Sprout
+  User, LogOut, Edit2, Sparkles, ShoppingBag, Compass, HeartHandshake
 } from "lucide-react";
 import { GraduationCap, MessageSquare, ArrowLeftRight, Wrench, ArrowRight } from "lucide-react";
 import { Scale } from "lucide-react";
@@ -21,8 +21,11 @@ import { useBookmarksContext } from "@/contexts/BookmarksContext";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { startLogin } from "@/const";
 import { trpc } from "@/lib/trpc";
+import { getGroupedPublishedHubs } from "@shared/hubArchitecture";
 
-type MegaPanel = "conditions" | "findHelp" | "community" | "dentistry" | "technology" | "resources" | "futureCare" | "about" | null;
+type MegaPanel = "conditions" | "findHelp" | "community" | "supportHubs" | "dentistry" | "technology" | "resources" | "futureCare" | "about" | null;
+
+const supportHubGroups = getGroupedPublishedHubs();
 
 const mobileQuickPaths = [
   { href: "/start-with-your-situation", label: "Start here", icon: Sparkles },
@@ -283,13 +286,14 @@ export default function Header() {
             <nav className="hidden lg:flex items-center gap-1">
               <Link href="/start-with-your-situation" className="px-3 py-2 text-sm font-bold text-[oklch(0.48_0.12_192)] transition hover:text-[oklch(0.34_0.11_192)] hover:underline">Start Here</Link>
               {[
-                { key: "conditions", label: "Conditions" },
+                { key: "supportHubs", label: "Support Hubs" },
                 { key: "findHelp", label: "Find Help" },
-                { key: "community", label: "Community" },
                 { key: "resources", label: "Resources" },
-                { key: "futureCare", label: "Plan Ahead" },
+                { key: "communityParticipation", label: "Community & Participation", href: "/community-participation" },
                 { key: "about", label: "About" },
-              ].map(({ key, label }) => (
+              ].map(({ key, label, href }) => href ? (
+                <Link key={key} href={href} className="px-3 py-2 text-sm font-medium text-gray-700 transition hover:text-[oklch(0.48_0.12_192)] hover:underline">{label}</Link>
+              ) : (
                 <button
                   key={key}
                   onMouseEnter={() => openPanel(key as MegaPanel)}
@@ -535,14 +539,47 @@ export default function Header() {
                   </div>
                 </div>
               )}
+
+              {/* SUPPORT HUBS PANEL */}
+              {activePanel === "supportHubs" && (
+                <div>
+                  <div className="flex flex-col gap-3 border-b border-slate-100 pb-5 md:flex-row md:items-end md:justify-between">
+                    <div>
+                      <p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-800">Organized around the next thing you need to do</p>
+                      <h3 className="mt-1 text-xl font-bold text-slate-950" style={{ fontFamily: "'Playfair Display', serif" }}>Browse Support Hubs by life area</h3>
+                      <p className="mt-1 max-w-2xl text-sm text-slate-600">Choose a broad life area, then start with a practical task. Existing guides and tools stay in their current public homes.</p>
+                    </div>
+                    <Link href="/hubs" className="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-teal-800 underline decoration-teal-300 underline-offset-4 hover:text-teal-950">
+                      Open the Support Hubs directory <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  </div>
+                  <div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+                    {supportHubGroups.map((group) => (
+                      <section key={group.id} aria-label={group.title} className="rounded-xl border border-slate-100 bg-slate-50 p-4">
+                        <h4 className="text-sm font-bold text-slate-900">{group.title}</h4>
+                        <p className="mt-1 text-xs leading-5 text-slate-500">{group.description}</p>
+                        <ul className="mt-3 space-y-2">
+                          {group.hubs.map((hub) => (
+                            <li key={hub.id}>
+                              <Link href={hub.rootPath} className="text-sm font-semibold text-teal-800 underline decoration-teal-200 underline-offset-4 transition-colors hover:text-teal-950">
+                                {hub.title}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </section>
+                    ))}
+                  </div>
+                </div>
+              )}
+
                             {/* RESOURCES PANEL */}
               {activePanel === "resources" && (
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                  {[
-                    { icon: LifeBuoy, label: "Hub Crisis Support Guides", desc: "Hub-specific warning signs, safety plans, emergency contacts, and printable plans", href: "/crisis-support", color: "oklch(0.577 0.245 27.325)" },
-                    { icon: Headphones, label: "Podcast Library", desc: "Source-linked disability, family, caregiving, and access conversations", href: "/podcasts", color: "oklch(0.48 0.12 192)" },
-                    { icon: Sprout, label: "Gardening for Every Ability", desc: "Accessible garden ideas and a pathway into the Gardens4Us Community Hub, its gardeners, support organizations, and creator collaborative", href: "/gardening", color: "oklch(0.55 0.15 140)" },
-                    { icon: BookOpen, label: "Getting Started", desc: "A calm first path after a new diagnosis or change in support needs", href: "/guides/getting-started", color: "oklch(0.48 0.12 192)" },
+                    {[
+                      { icon: LifeBuoy, label: "Hub Crisis Support Guides", desc: "Hub-specific warning signs, safety plans, emergency contacts, and printable plans", href: "/crisis-support", color: "oklch(0.577 0.245 27.325)" },
+                      { icon: Headphones, label: "Podcast Library", desc: "Source-linked disability, family, caregiving, and access conversations", href: "/podcasts", color: "oklch(0.48 0.12 192)" },
+                      { icon: BookOpen, label: "Getting Started", desc: "A calm first path after a new diagnosis or change in support needs", href: "/guides/getting-started", color: "oklch(0.48 0.12 192)" },
                     { icon: Calendar, label: "Events & Conferences", desc: "Disability events, conferences, and webinars", href: "/events", color: "oklch(0.55 0.15 140)" },
                     { icon: DollarSign, label: "Funding & Grants Resource Hub", desc: "SSI, SSDI, Medicaid waivers, state-by-state, ABLE accounts, grants database", href: "/funding", color: "oklch(0.45 0.18 260)" },
                     { icon: GraduationCap, label: "Education Resource Hub", desc: "Early intervention, IEP, 504 plans, college, vocational training, homeschooling", href: "/education", color: "oklch(0.48 0.18 260)" },
@@ -714,15 +751,38 @@ export default function Header() {
               </div>
             </section>
             <details className="group rounded-2xl border border-slate-200 bg-white p-2">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-3 py-3 font-bold text-slate-800 hover:bg-slate-50">
+                <span>Support Hubs by life area</span><ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
+              </summary>
+              <div className="mt-2 space-y-4 border-t border-slate-100 px-3 pb-3 pt-4">
+                <Link href="/hubs" onClick={closeMobileMenu} className="inline-flex items-center gap-2 text-sm font-bold text-teal-800 underline decoration-teal-300 underline-offset-4 hover:text-teal-950">
+                  Browse all Support Hubs <ArrowRight className="h-4 w-4" />
+                </Link>
+                {supportHubGroups.map((group) => (
+                  <section key={group.id} aria-label={group.title}>
+                    <p className="text-xs font-bold uppercase tracking-[0.12em] text-slate-500">{group.title}</p>
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      {group.hubs.map((hub) => (
+                        <Link key={hub.id} href={hub.rootPath} onClick={closeMobileMenu} className="rounded-full border border-teal-100 bg-teal-50 px-3 py-2 text-sm font-semibold text-teal-900 transition-colors hover:bg-teal-100">
+                          {hub.title}
+                        </Link>
+                      ))}
+                    </div>
+                  </section>
+                ))}
+              </div>
+            </details>
+            <details className="group rounded-2xl border border-slate-200 bg-white p-2">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-3 py-3 font-bold text-slate-800 hover:bg-slate-50"><span>Browse all topics &amp; hubs</span><ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" /></summary>
               <div className="mt-2 space-y-1 border-t border-slate-100 pt-2">
-            {[
-              { href: "/", label: "Home", icon: Home },
-              { href: "/start-with-your-situation", label: "Start Here", icon: Sparkles },
-              { href: "/conditions", label: "Conditions", icon: Brain },
-              { href: "/directory", label: "Find Help / Directory", icon: Search },
-              { href: "/gardening", label: "Gardening for Every Ability", icon: Sprout },
-              ...cmsMainNavigation.filter(item => !item.external).map(item => ({ href: item.href, label: item.label, icon: FileText })),
+              {[
+                { href: "/", label: "Home", icon: Home },
+                { href: "/start-with-your-situation", label: "Start Here", icon: Sparkles },
+                { href: "/hubs", label: "Support Hubs", icon: Compass },
+                { href: "/community-participation", label: "Community & Participation", icon: HeartHandshake },
+                { href: "/conditions", label: "Conditions", icon: Brain },
+                { href: "/directory", label: "Find Help / Directory", icon: Search },
+                ...cmsMainNavigation.filter(item => !item.external).map(item => ({ href: item.href, label: item.label, icon: FileText })),
               { href: "/parents", label: "Parents & Families", icon: Baby },
               { href: "/caregivers", label: "Caregivers", icon: HandHeart },
               { href: "/volunteers", label: "Volunteers", icon: Star },

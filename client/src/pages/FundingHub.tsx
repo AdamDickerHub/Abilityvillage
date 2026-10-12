@@ -11,6 +11,7 @@ import { AppointmentPreparationCta } from "@/components/AppointmentPreparationCt
 import HubHeroTableOfContents from "@/components/HubHeroTableOfContents";
 import HubSecondaryNavigation from "@/components/HubSecondaryNavigation";
 import HubLocalDiscovery from "@/components/HubLocalDiscovery";
+import { HubTaskPathways } from "@/components/HubTaskPathways";
 
 import {
   DollarSign, MapPin, Globe, Building2, Gift, PiggyBank, FileText,
@@ -163,6 +164,7 @@ export default function FundingHub() {
         </section>
         <HubSecondaryNavigation title="On this hub" />
         <HubLocalDiscovery hubName="funding and benefits" directoryCategory="Disability Services" directoryQuery="disability benefits funding grants" description="Find published disability-service organizations and local support listings alongside the official funding pathways already in this hub." />
+        <HubTaskPathways rootPath="/funding" />
 
         {/* PRIMARY PATHWAYS */}
         <div className="py-6 border-b border-green-100" style={{ backgroundColor: HUB_COLOR }}>

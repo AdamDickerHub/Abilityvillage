@@ -1,5 +1,13 @@
 # AbilityHub TODO
 
+## Current request: Five-Group Support Hubs Reorganization
+- [x] Inventory existing hub routes, guides, tools, downloads, aliases, privacy boundaries, and broken-link risks across all 16 established hubs
+- [x] Create a single hub-navigation configuration, migration manifest, and stable task shortcuts for published content without deleting guides or changing canonical URLs
+- [x] Add the public `/hubs` directory, a real Community & Participation landing page, and accessible desktop/mobile Support Hubs navigation using the five requested groups
+- [x] Reframe existing hub landing-path controls around the requested three task choices, repair verified internal links, and keep incomplete specialty areas unpublished
+- [x] Apply focused content, route, shortcut, keyboard/mobile, and realistic-journey regression coverage
+- [ ] Checkpoint and verify public production delivery, redirect behavior, and the retained direct gardening route
+
 ## Current request: PSI Maternal Mental Health Resource
 - [x] Verify the supplied Postpartum Support International HelpLine details against PSI’s official guidance and preserve its non-crisis boundary
 - [x] Add PSI to the Women’s Health Resource Hub, the Postpartum & New Family Support guide, and AI search’s curated resource context

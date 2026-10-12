@@ -6,6 +6,7 @@ import { Link } from "wouter";
 import { ChevronRight, ShieldAlert } from "lucide-react";
 import { ReactNode } from "react";
 import HubHeroTableOfContents, { type HubHeroContentsItem } from "./HubHeroTableOfContents";
+import { HubTaskPathways } from "./HubTaskPathways";
 import PodcastHubShelf from "./PodcastHubShelf";
 
 interface PageLayoutProps {
@@ -121,6 +122,7 @@ export default function PageLayout({
             </div>
           </div>
         </section>}
+        {hubKey && <HubTaskPathways rootPath={hubKey} />}
         <div data-hub-content>{children}</div>
         {podcastHub && <PodcastHubShelf hub={podcastHub} />}
       </main>

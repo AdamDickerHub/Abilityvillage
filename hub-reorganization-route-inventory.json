@@ -1,0 +1,1398 @@
+{
+  "baseline_checkpoint": "fc6555ef",
+  "route_count": 348,
+  "routes": [
+    {
+      "path": "/",
+      "kind": "static"
+    },
+    {
+      "path": "/directory/africa",
+      "kind": "static"
+    },
+    {
+      "path": "/directory/south-america",
+      "kind": "static"
+    },
+    {
+      "path": "/directory/middle-east",
+      "kind": "static"
+    },
+    {
+      "path": "/directory/asia-pacific",
+      "kind": "static"
+    },
+    {
+      "path": "/directory/central-america",
+      "kind": "static"
+    },
+    {
+      "path": "/directory/caribbean",
+      "kind": "static"
+    },
+    {
+      "path": "/directory",
+      "kind": "static"
+    },
+    {
+      "path": "/conditions",
+      "kind": "static"
+    },
+    {
+      "path": "/parents/partner-with-us",
+      "kind": "static"
+    },
+    {
+      "path": "/caregivers/partner-with-us",
+      "kind": "static"
+    },
+    {
+      "path": "/funding/partner-with-us",
+      "kind": "static"
+    },
+    {
+      "path": "/education/partner-with-us",
+      "kind": "static"
+    },
+    {
+      "path": "/self-advocates/partner-with-us",
+      "kind": "static"
+    },
+    {
+      "path": "/housing/partner-with-us",
+      "kind": "static"
+    },
+    {
+      "path": "/foster-care/partner-with-us",
+      "kind": "static"
+    },
+    {
+      "path": "/dentistry/partner-with-us",
+      "kind": "static"
+    },
+    {
+      "path": "/advocates/partner-with-us",
+      "kind": "static"
+    },
+    {
+      "path": "/technology/partner-with-us",
+      "kind": "static"
+    },
+    {
+      "path": "/medical-tourism/partner-with-us",
+      "kind": "static"
+    },
+    {
+      "path": "/mens-health/partner-with-us",
+      "kind": "static"
+    },
+    {
+      "path": "/womens-health/partner-with-us",
+      "kind": "static"
+    },
+    {
+      "path": "/volunteers/partner-with-us",
+      "kind": "static"
+    },
+    {
+      "path": "/history/partner-with-us",
+      "kind": "static"
+    },
+    {
+      "path": "/dentistry",
+      "kind": "static"
+    },
+    {
+      "path": "/gardening",
+      "kind": "static"
+    },
+    {
+      "path": "/petiton_for_dental_care",
+      "kind": "static"
+    },
+    {
+      "path": "/embed/dental-access-petition",
+      "kind": "static"
+    },
+    {
+      "path": "/foster-care",
+      "kind": "static"
+    },
+    {
+      "path": "/advocates",
+      "kind": "static"
+    },
+    {
+      "path": "/caregivers",
+      "kind": "static"
+    },
+    {
+      "path": "/parents",
+      "kind": "static"
+    },
+    {
+      "path": "/volunteers",
+      "kind": "static"
+    },
+    {
+      "path": "/veterans/directory/submit",
+      "kind": "static"
+    },
+    {
+      "path": "/veterans/partner-with-us",
+      "kind": "static"
+    },
+    {
+      "path": "/veterans",
+      "kind": "static"
+    },
+    {
+      "path": "/self-advocates",
+      "kind": "static"
+    },
+    {
+      "path": "/technology",
+      "kind": "static"
+    },
+    {
+      "path": "/resources",
+      "kind": "static"
+    },
+    {
+      "path": "/resource-standards",
+      "kind": "static"
+    },
+    {
+      "path": "/resource-concerns",
+      "kind": "static"
+    },
+    {
+      "path": "/shop",
+      "kind": "static"
+    },
+    {
+      "path": "/history",
+      "kind": "static"
+    },
+    {
+      "path": "/history/what-was-9-11",
+      "kind": "static"
+    },
+    {
+      "path": "/podcasts",
+      "kind": "static"
+    },
+    {
+      "path": "/podcasts/submit",
+      "kind": "static"
+    },
+    {
+      "path": "/podcasts/:slug",
+      "kind": "parameterized"
+    },
+    {
+      "path": "/podcasts/:showSlug/episodes/:episodeSlug",
+      "kind": "parameterized"
+    },
+    {
+      "path": "/newsletter/confirm",
+      "kind": "static"
+    },
+    {
+      "path": "/tools/care-information-sheet",
+      "kind": "static"
+    },
+    {
+      "path": "/tools/care-team-question-builder",
+      "kind": "static"
+    },
+    {
+      "path": "/tools/medication-change-tracker",
+      "kind": "static"
+    },
+    {
+      "path": "/caregivers/plan/sharing",
+      "kind": "static"
+    },
+    {
+      "path": "/caregivers/plan/shared/:token",
+      "kind": "parameterized"
+    },
+    {
+      "path": "/crisis",
+      "kind": "static"
+    },
+    {
+      "path": "/crisis-support",
+      "kind": "static"
+    },
+    {
+      "path": "/crisis/report-abuse-neglect",
+      "kind": "static"
+    },
+    {
+      "path": "/contact",
+      "kind": "static"
+    },
+    {
+      "path": "/about",
+      "kind": "static"
+    },
+    {
+      "path": "/about/one-pager/:audience",
+      "kind": "parameterized"
+    },
+    {
+      "path": "/about/one-pager",
+      "kind": "static"
+    },
+    {
+      "path": "/list-your-practice",
+      "kind": "static"
+    },
+    {
+      "path": "/blog",
+      "kind": "static"
+    },
+    {
+      "path": "/blog/:slug",
+      "kind": "parameterized"
+    },
+    {
+      "path": "/account",
+      "kind": "static"
+    },
+    {
+      "path": "/give",
+      "kind": "static"
+    },
+    {
+      "path": "/give/build-the-village",
+      "kind": "static"
+    },
+    {
+      "path": "/give/monthly",
+      "kind": "static"
+    },
+    {
+      "path": "/give/fundraise",
+      "kind": "static"
+    },
+    {
+      "path": "/give/tribute",
+      "kind": "static"
+    },
+    {
+      "path": "/give/corporate",
+      "kind": "static"
+    },
+    {
+      "path": "/give/impact",
+      "kind": "static"
+    },
+    {
+      "path": "/give/village-wall",
+      "kind": "static"
+    },
+    {
+      "path": "/admin",
+      "kind": "static"
+    },
+    {
+      "path": "/admin/petition-supporters",
+      "kind": "static"
+    },
+    {
+      "path": "/admin/veterans-directory",
+      "kind": "static"
+    },
+    {
+      "path": "/admin/fundraising",
+      "kind": "static"
+    },
+    {
+      "path": "/admin/integrations/outrank",
+      "kind": "static"
+    },
+    {
+      "path": "/admin/migration-audit",
+      "kind": "static"
+    },
+    {
+      "path": "/admin/canada-coverage",
+      "kind": "static"
+    },
+    {
+      "path": "/admin/directory-coverage",
+      "kind": "static"
+    },
+    {
+      "path": "/admin/directory-source-review",
+      "kind": "static"
+    },
+    {
+      "path": "/admin/crash-telemetry",
+      "kind": "static"
+    },
+    {
+      "path": "/admin/site-notifications",
+      "kind": "static"
+    },
+    {
+      "path": "/admin/one-pager-insights",
+      "kind": "static"
+    },
+    {
+      "path": "/admin/one-pager-leads",
+      "kind": "static"
+    },
+    {
+      "path": "/admin/approvals",
+      "kind": "static"
+    },
+    {
+      "path": "/admin/migration-submissions",
+      "kind": "static"
+    },
+    {
+      "path": "/admin/blog",
+      "kind": "static"
+    },
+    {
+      "path": "/admin/podcasts",
+      "kind": "static"
+    },
+    {
+      "path": "/admin/podcasts/episodes",
+      "kind": "static"
+    },
+    {
+      "path": "/admin/podcasts/artwork",
+      "kind": "static"
+    },
+    {
+      "path": "/admin/cms",
+      "kind": "static"
+    },
+    {
+      "path": "/editors",
+      "kind": "static"
+    },
+    {
+      "path": "/editors/articles",
+      "kind": "static"
+    },
+    {
+      "path": "/editors/hub-pathways",
+      "kind": "static"
+    },
+    {
+      "path": "/editors/resource-concerns",
+      "kind": "static"
+    },
+    {
+      "path": "/editors/dental-access",
+      "kind": "static"
+    },
+    {
+      "path": "/cms-preview/:id",
+      "kind": "parameterized"
+    },
+    {
+      "path": "/claim-listing",
+      "kind": "static"
+    },
+    {
+      "path": "/claim-listing/:id",
+      "kind": "parameterized"
+    },
+    {
+      "path": "/my-listing",
+      "kind": "static"
+    },
+    {
+      "path": "/events",
+      "kind": "static"
+    },
+    {
+      "path": "/conferences",
+      "kind": "static"
+    },
+    {
+      "path": "/events/submit",
+      "kind": "static"
+    },
+    {
+      "path": "/events/:id",
+      "kind": "parameterized"
+    },
+    {
+      "path": "/future-care-plan",
+      "kind": "static"
+    },
+    {
+      "path": "/future-care-plan/assessment",
+      "kind": "static"
+    },
+    {
+      "path": "/future-care-plan/start",
+      "kind": "static"
+    },
+    {
+      "path": "/future-care-plan/circle",
+      "kind": "static"
+    },
+    {
+      "path": "/future-care-plan/navigator",
+      "kind": "static"
+    },
+    {
+      "path": "/future-care-plan/dashboard",
+      "kind": "static"
+    },
+    {
+      "path": "/future-care-plan/track",
+      "kind": "static"
+    },
+    {
+      "path": "/grants",
+      "kind": "static"
+    },
+    {
+      "path": "/planning-ahead",
+      "kind": "static"
+    },
+    {
+      "path": "/after-parent-dies",
+      "kind": "static"
+    },
+    {
+      "path": "/future-planning",
+      "kind": "static"
+    },
+    {
+      "path": "/letter-of-intent",
+      "kind": "static"
+    },
+    {
+      "path": "/professionals",
+      "kind": "static"
+    },
+    {
+      "path": "/crisis-playbook",
+      "kind": "static"
+    },
+    {
+      "path": "/critical-incident-report",
+      "kind": "static"
+    },
+    {
+      "path": "/financial-benefits",
+      "kind": "static"
+    },
+    {
+      "path": "/iep",
+      "kind": "static"
+    },
+    {
+      "path": "/support-groups",
+      "kind": "static"
+    },
+    {
+      "path": "/playbooks",
+      "kind": "static"
+    },
+    {
+      "path": "/playbooks/early-intervention",
+      "kind": "static"
+    },
+    {
+      "path": "/playbooks/school-age",
+      "kind": "static"
+    },
+    {
+      "path": "/playbooks/transition",
+      "kind": "static"
+    },
+    {
+      "path": "/playbooks/adult",
+      "kind": "static"
+    },
+    {
+      "path": "/playbooks/senior",
+      "kind": "static"
+    },
+    {
+      "path": "/feature-requests",
+      "kind": "static"
+    },
+    {
+      "path": "/get-involved",
+      "kind": "static"
+    },
+    {
+      "path": "/start-with-your-situation",
+      "kind": "static"
+    },
+    {
+      "path": "/guides/getting-started",
+      "kind": "static"
+    },
+    {
+      "path": "/guides/using-ability-village",
+      "kind": "static"
+    },
+    {
+      "path": "/advocates/legal-navigator",
+      "kind": "static"
+    },
+    {
+      "path": "/guides/taxes-credits-records",
+      "kind": "static"
+    },
+    {
+      "path": "/guides/communication-choices",
+      "kind": "static"
+    },
+    {
+      "path": "/guides/community-health-centers",
+      "kind": "static"
+    },
+    {
+      "path": "/employment/readiness",
+      "kind": "static"
+    },
+    {
+      "path": "/guides/international-rights",
+      "kind": "static"
+    },
+    {
+      "path": "/start-here",
+      "kind": "static"
+    },
+    {
+      "path": "/how-to-use",
+      "kind": "static"
+    },
+    {
+      "path": "/legal-advocacy",
+      "kind": "static"
+    },
+    {
+      "path": "/law",
+      "kind": "static"
+    },
+    {
+      "path": "/taxes",
+      "kind": "static"
+    },
+    {
+      "path": "/communication-choices",
+      "kind": "static"
+    },
+    {
+      "path": "/spelling-typing-to-communicate",
+      "kind": "static"
+    },
+    {
+      "path": "/behavioral-assessments",
+      "kind": "static"
+    },
+    {
+      "path": "/government-reps",
+      "kind": "static"
+    },
+    {
+      "path": "/top-50-goals",
+      "kind": "static"
+    },
+    {
+      "path": "/community-health-centers",
+      "kind": "static"
+    },
+    {
+      "path": "/readiness",
+      "kind": "static"
+    },
+    {
+      "path": "/international-rights-benefits",
+      "kind": "static"
+    },
+    {
+      "path": "/business-directory",
+      "kind": "static"
+    },
+    {
+      "path": "/store",
+      "kind": "static"
+    },
+    {
+      "path": "/donate",
+      "kind": "static"
+    },
+    {
+      "path": "/sponsor",
+      "kind": "static"
+    },
+    {
+      "path": "/register",
+      "kind": "static"
+    },
+    {
+      "path": "/professionals/:specialty",
+      "kind": "parameterized"
+    },
+    {
+      "path": "/organization/:slug",
+      "kind": "parameterized"
+    },
+    {
+      "path": "/condition/:slug/directory/:type",
+      "kind": "parameterized"
+    },
+    {
+      "path": "/health/mens",
+      "kind": "static"
+    },
+    {
+      "path": "/mens-health",
+      "kind": "static"
+    },
+    {
+      "path": "/tools/appointment-preparation",
+      "kind": "static"
+    },
+    {
+      "path": "/health/womens",
+      "kind": "static"
+    },
+    {
+      "path": "/womens-health/postpartum-checklist",
+      "kind": "static"
+    },
+    {
+      "path": "/womens-health/postpartum",
+      "kind": "static"
+    },
+    {
+      "path": "/womens-health",
+      "kind": "static"
+    },
+    {
+      "path": "/veterans/mental-health",
+      "kind": "static"
+    },
+    {
+      "path": "/veterans/benefits",
+      "kind": "static"
+    },
+    {
+      "path": "/veterans/housing",
+      "kind": "static"
+    },
+    {
+      "path": "/veterans/transportation",
+      "kind": "static"
+    },
+    {
+      "path": "/veterans/employment",
+      "kind": "static"
+    },
+    {
+      "path": "/veterans/legal",
+      "kind": "static"
+    },
+    {
+      "path": "/veterans/women",
+      "kind": "static"
+    },
+    {
+      "path": "/veterans/caregivers",
+      "kind": "static"
+    },
+    {
+      "path": "/veterans/international",
+      "kind": "static"
+    },
+    {
+      "path": "/veterans/resource-pack",
+      "kind": "static"
+    },
+    {
+      "path": "/veterans/crisis-situations",
+      "kind": "static"
+    },
+    {
+      "path": "/veterans/benefits-back-pay",
+      "kind": "static"
+    },
+    {
+      "path": "/veterans/before-discharge",
+      "kind": "static"
+    },
+    {
+      "path": "/veterans/after-discharge",
+      "kind": "static"
+    },
+    {
+      "path": "/veterans/dd214",
+      "kind": "static"
+    },
+    {
+      "path": "/veterans/first-va-claim",
+      "kind": "static"
+    },
+    {
+      "path": "/veterans/va-healthcare",
+      "kind": "static"
+    },
+    {
+      "path": "/veterans/benefits-review",
+      "kind": "static"
+    },
+    {
+      "path": "/veterans/state-benefits",
+      "kind": "static"
+    },
+    {
+      "path": "/veterans/civilian-transition",
+      "kind": "static"
+    },
+    {
+      "path": "/veterans/civilian-transition/:slug",
+      "kind": "parameterized"
+    },
+    {
+      "path": "/veterans/family-reintegration",
+      "kind": "static"
+    },
+    {
+      "path": "/veterans/family-reintegration/:slug",
+      "kind": "parameterized"
+    },
+    {
+      "path": "/veterans/everyday-support",
+      "kind": "static"
+    },
+    {
+      "path": "/veterans/everyday-support/:slug",
+      "kind": "parameterized"
+    },
+    {
+      "path": "/:hub/crisis-support",
+      "kind": "parameterized"
+    },
+    {
+      "path": "/:hub/crisis-situations",
+      "kind": "parameterized"
+    },
+    {
+      "path": "/foster-care/parents",
+      "kind": "static"
+    },
+    {
+      "path": "/foster-care/children-with-disabilities",
+      "kind": "static"
+    },
+    {
+      "path": "/foster-care/children-disabilities",
+      "kind": "static"
+    },
+    {
+      "path": "/foster-care/financial",
+      "kind": "static"
+    },
+    {
+      "path": "/foster-care/transition",
+      "kind": "static"
+    },
+    {
+      "path": "/foster-care/legal",
+      "kind": "static"
+    },
+    {
+      "path": "/foster-care/adoption",
+      "kind": "static"
+    },
+    {
+      "path": "/foster-care/agencies",
+      "kind": "static"
+    },
+    {
+      "path": "/foster-care/international",
+      "kind": "static"
+    },
+    {
+      "path": "/foster-care/support",
+      "kind": "static"
+    },
+    {
+      "path": "/foster-care/trauma",
+      "kind": "static"
+    },
+    {
+      "path": "/foster-care/mental-health",
+      "kind": "static"
+    },
+    {
+      "path": "/foster-care/resource-pack",
+      "kind": "static"
+    },
+    {
+      "path": "/parents/newly-diagnosed",
+      "kind": "static"
+    },
+    {
+      "path": "/parents/school-rights",
+      "kind": "static"
+    },
+    {
+      "path": "/parents/therapy",
+      "kind": "static"
+    },
+    {
+      "path": "/parents/financial",
+      "kind": "static"
+    },
+    {
+      "path": "/parents/emotional",
+      "kind": "static"
+    },
+    {
+      "path": "/parents/siblings",
+      "kind": "static"
+    },
+    {
+      "path": "/parents/single-parents",
+      "kind": "static"
+    },
+    {
+      "path": "/parents/international",
+      "kind": "static"
+    },
+    {
+      "path": "/parents/resource-pack",
+      "kind": "static"
+    },
+    {
+      "path": "/parents/top-50-goals",
+      "kind": "static"
+    },
+    {
+      "path": "/parents/stories",
+      "kind": "static"
+    },
+    {
+      "path": "/caregivers/family",
+      "kind": "static"
+    },
+    {
+      "path": "/caregivers/professional",
+      "kind": "static"
+    },
+    {
+      "path": "/caregivers/burnout",
+      "kind": "static"
+    },
+    {
+      "path": "/caregivers/respite",
+      "kind": "static"
+    },
+    {
+      "path": "/caregivers/legal-financial",
+      "kind": "static"
+    },
+    {
+      "path": "/caregivers/paid-programs",
+      "kind": "static"
+    },
+    {
+      "path": "/caregivers/end-of-life",
+      "kind": "static"
+    },
+    {
+      "path": "/caregivers/international",
+      "kind": "static"
+    },
+    {
+      "path": "/caregivers/resource-pack",
+      "kind": "static"
+    },
+    {
+      "path": "/self-advocates/rights",
+      "kind": "static"
+    },
+    {
+      "path": "/self-advocates/employment",
+      "kind": "static"
+    },
+    {
+      "path": "/self-advocates/housing",
+      "kind": "static"
+    },
+    {
+      "path": "/self-advocates/healthcare",
+      "kind": "static"
+    },
+    {
+      "path": "/self-advocates/voting",
+      "kind": "static"
+    },
+    {
+      "path": "/self-advocates/college",
+      "kind": "static"
+    },
+    {
+      "path": "/self-advocates/international",
+      "kind": "static"
+    },
+    {
+      "path": "/advocates/iep",
+      "kind": "static"
+    },
+    {
+      "path": "/advocates/ada",
+      "kind": "static"
+    },
+    {
+      "path": "/advocates/employment",
+      "kind": "static"
+    },
+    {
+      "path": "/advocates/housing",
+      "kind": "static"
+    },
+    {
+      "path": "/advocates/legal-aid",
+      "kind": "static"
+    },
+    {
+      "path": "/advocates/international",
+      "kind": "static"
+    },
+    {
+      "path": "/advocates/find-representatives",
+      "kind": "static"
+    },
+    {
+      "path": "/housing",
+      "kind": "static"
+    },
+    {
+      "path": "/tools/housing-comparison-planner",
+      "kind": "static"
+    },
+    {
+      "path": "/housing/section-8",
+      "kind": "static"
+    },
+    {
+      "path": "/housing/supported-living",
+      "kind": "static"
+    },
+    {
+      "path": "/housing/group-homes",
+      "kind": "static"
+    },
+    {
+      "path": "/housing/aging-out",
+      "kind": "static"
+    },
+    {
+      "path": "/housing/veterans",
+      "kind": "static"
+    },
+    {
+      "path": "/housing/senior",
+      "kind": "static"
+    },
+    {
+      "path": "/housing/modifications",
+      "kind": "static"
+    },
+    {
+      "path": "/find-help",
+      "kind": "static"
+    },
+    {
+      "path": "/sponsors",
+      "kind": "static"
+    },
+    {
+      "path": "/admin/sponsorships",
+      "kind": "static"
+    },
+    {
+      "path": "/admin/analytics/hub-description-experiment",
+      "kind": "static"
+    },
+    {
+      "path": "/medical-tourism",
+      "kind": "static"
+    },
+    {
+      "path": "/employment",
+      "kind": "static"
+    },
+    {
+      "path": "/business-directory",
+      "kind": "static"
+    },
+    {
+      "path": "/store",
+      "kind": "static"
+    },
+    {
+      "path": "/housing/international",
+      "kind": "static"
+    },
+    {
+      "path": "/funding",
+      "kind": "static"
+    },
+    {
+      "path": "/tools/funding-pathway-finder",
+      "kind": "static"
+    },
+    {
+      "path": "/tools/funding-meeting-checklist",
+      "kind": "static"
+    },
+    {
+      "path": "/tools/education-planning-template",
+      "kind": "static"
+    },
+    {
+      "path": "/tools/assistive-technology-needs-guide",
+      "kind": "static"
+    },
+    {
+      "path": "/tools/my-life-plan",
+      "kind": "static"
+    },
+    {
+      "path": "/tools/caregiver-respite-planner",
+      "kind": "static"
+    },
+    {
+      "path": "/tools/foster-care-transition-plan",
+      "kind": "static"
+    },
+    {
+      "path": "/funding/federal",
+      "kind": "static"
+    },
+    {
+      "path": "/funding/states",
+      "kind": "static"
+    },
+    {
+      "path": "/funding/waivers",
+      "kind": "static"
+    },
+    {
+      "path": "/funding/able-trusts",
+      "kind": "static"
+    },
+    {
+      "path": "/funding/grants",
+      "kind": "static"
+    },
+    {
+      "path": "/funding/canada",
+      "kind": "static"
+    },
+    {
+      "path": "/guides/canada-benefits",
+      "kind": "static"
+    },
+    {
+      "path": "/funding/uk-europe",
+      "kind": "static"
+    },
+    {
+      "path": "/funding/international",
+      "kind": "static"
+    },
+    {
+      "path": "/education",
+      "kind": "static"
+    },
+    {
+      "path": "/education/early-intervention",
+      "kind": "static"
+    },
+    {
+      "path": "/education/iep",
+      "kind": "static"
+    },
+    {
+      "path": "/education/504",
+      "kind": "static"
+    },
+    {
+      "path": "/education/college",
+      "kind": "static"
+    },
+    {
+      "path": "/education/vocational",
+      "kind": "static"
+    },
+    {
+      "path": "/education/homeschooling",
+      "kind": "static"
+    },
+    {
+      "path": "/education/international",
+      "kind": "static"
+    },
+    {
+      "path": "/education/evaluations-assessments",
+      "kind": "static"
+    },
+    {
+      "path": "/technology/aac",
+      "kind": "static"
+    },
+    {
+      "path": "/technology/hearing",
+      "kind": "static"
+    },
+    {
+      "path": "/technology/funding",
+      "kind": "static"
+    },
+    {
+      "path": "/technology/apps",
+      "kind": "static"
+    },
+    {
+      "path": "/technology/vision",
+      "kind": "static"
+    },
+    {
+      "path": "/technology/mobility",
+      "kind": "static"
+    },
+    {
+      "path": "/technology/schools",
+      "kind": "static"
+    },
+    {
+      "path": "/tools/speech-progress-tracker",
+      "kind": "static"
+    },
+    {
+      "path": "/tools/speech-progress-tracker/audio-privacy",
+      "kind": "static"
+    },
+    {
+      "path": "/tools/speech-progress-tracker/consent-acknowledgment",
+      "kind": "static"
+    },
+    {
+      "path": "/tools/speech-progress-tracker/dashboard",
+      "kind": "static"
+    },
+    {
+      "path": "/tools/speech-progress-tracker/person/:personId/track",
+      "kind": "parameterized"
+    },
+    {
+      "path": "/tools/speech-progress-tracker/person/:personId/review/:sessionId",
+      "kind": "parameterized"
+    },
+    {
+      "path": "/tools/speech-progress-tracker/person/:personId/progress",
+      "kind": "parameterized"
+    },
+    {
+      "path": "/tools/speech-progress-tracker/person/:personId/practice",
+      "kind": "parameterized"
+    },
+    {
+      "path": "/tools/speech-progress-tracker/person/:personId/words",
+      "kind": "parameterized"
+    },
+    {
+      "path": "/tools/speech-progress-tracker/person/:personId/export",
+      "kind": "parameterized"
+    },
+    {
+      "path": "/tools/speech-progress-tracker/person/:personId/picture-naming/session",
+      "kind": "parameterized"
+    },
+    {
+      "path": "/tools/speech-progress-tracker/person/:personId/picture-naming",
+      "kind": "parameterized"
+    },
+    {
+      "path": "/tools/speech-progress-tracker/person/:personId",
+      "kind": "parameterized"
+    },
+    {
+      "path": "/tools/speech-progress-tracker/invite/:token",
+      "kind": "parameterized"
+    },
+    {
+      "path": "/tools/speech-progress-tracker/share/:token",
+      "kind": "parameterized"
+    },
+    {
+      "path": "/conditions/:slug",
+      "kind": "parameterized"
+    },
+    {
+      "path": "/condition/:slug",
+      "kind": "parameterized"
+    },
+    {
+      "path": "/conditions/:slug/resource-pack",
+      "kind": "parameterized"
+    },
+    {
+      "path": "/flyer",
+      "kind": "static"
+    },
+    {
+      "path": "/es",
+      "kind": "static"
+    },
+    {
+      "path": "/iep-analyzer",
+      "kind": "static"
+    },
+    {
+      "path": "/benefits-calculator",
+      "kind": "static"
+    },
+    {
+      "path": "/iep-prep",
+      "kind": "static"
+    },
+    {
+      "path": "/transition-timeline",
+      "kind": "static"
+    },
+    {
+      "path": "/compare",
+      "kind": "static"
+    },
+    {
+      "path": "/toolkit",
+      "kind": "static"
+    },
+    {
+      "path": "/community/ask",
+      "kind": "static"
+    },
+    {
+      "path": "/self-advocates/resource-pack",
+      "kind": "static"
+    },
+    {
+      "path": "/advocates/resource-pack",
+      "kind": "static"
+    },
+    {
+      "path": "/technology/resource-pack",
+      "kind": "static"
+    },
+    {
+      "path": "/housing/resource-pack",
+      "kind": "static"
+    },
+    {
+      "path": "/education/resource-pack",
+      "kind": "static"
+    },
+    {
+      "path": "/education/school-options-guide",
+      "kind": "static"
+    },
+    {
+      "path": "/education/school-questions-checklist",
+      "kind": "static"
+    },
+    {
+      "path": "/education/school-safety-emergency-guide",
+      "kind": "static"
+    },
+    {
+      "path": "/education/therapist-questions-checklist",
+      "kind": "static"
+    },
+    {
+      "path": "/education/therapist-questions-checklist/export",
+      "kind": "static"
+    },
+    {
+      "path": "/housing/provider-checklist",
+      "kind": "static"
+    },
+    {
+      "path": "/resources/parent-library",
+      "kind": "static"
+    },
+    {
+      "path": "/about/fact-sheet",
+      "kind": "static"
+    },
+    {
+      "path": "/benefits-guide",
+      "kind": "static"
+    },
+    {
+      "path": "/benefits/appeal-readiness",
+      "kind": "static"
+    },
+    {
+      "path": "/caregivers/benefits-guide",
+      "kind": "static"
+    },
+    {
+      "path": "/veterans/benefits-guide",
+      "kind": "static"
+    },
+    {
+      "path": "/guides/medical-vs-educational-disability",
+      "kind": "static"
+    },
+    {
+      "path": "/guides/puberty-support",
+      "kind": "static"
+    },
+    {
+      "path": "/dentistry/sensory-friendly",
+      "kind": "static"
+    },
+    {
+      "path": "/dentistry/sedation",
+      "kind": "static"
+    },
+    {
+      "path": "/dentistry/oral-health",
+      "kind": "static"
+    },
+    {
+      "path": "/dentistry/insurance",
+      "kind": "static"
+    },
+    {
+      "path": "/dentistry/international",
+      "kind": "static"
+    },
+    {
+      "path": "/dentistry/resource-pack",
+      "kind": "static"
+    },
+    {
+      "path": "/:slug",
+      "kind": "parameterized"
+    },
+    {
+      "path": "/404",
+      "kind": "static"
+    }
+  ]
+}
