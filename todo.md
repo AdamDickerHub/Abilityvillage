@@ -1,5 +1,11 @@
 # AbilityHub TODO
 
+## Current request: Start Here Videos for Leading Resource Hubs
+- [x] Confirm four silent, captioned 16:9 Start Here guide videos for Parents, Caregivers, Education, and Veterans
+- [x] Generate original no-text planning visual anchors, render accessible 30-second captioned videos, and create matching captions/transcripts
+- [x] Upload media to managed web storage and embed each optional guide with native controls, captions, visible transcript, poster preview, and a no-autoplay privacy-safe experience
+- [ ] Add focused source/browser coverage and desktop/390px visual review; checkpoint and production-verify public media delivery
+
 ## Current request: Hub Progress Checklists & Aggregate Task Insights
 - [x] Add a reusable three-step progress checklist to all 16 canonical Resource Hubs, saved only in the visitor’s current browser and device
 - [x] Add privacy-minimized aggregate task-card click reporting with validated hub/task inputs and no visitor identifiers

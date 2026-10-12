@@ -4,6 +4,7 @@ import { Link } from "wouter";
 import { HUB_ARCHITECTURE_BY_ID, HUB_ARCHITECTURE_BY_ROOT, type HubArchitectureRecord } from "@shared/hubArchitecture";
 import { trpc } from "@/lib/trpc";
 import { HubProgressChecklist } from "./HubProgressChecklist";
+import { HubStartHereVideo } from "./HubStartHereVideo";
 
 function DestinationLink({ href, children, className, onClick, testId }: { href: string; children: ReactNode; className?: string; onClick?: () => void; testId?: string }) {
   const isExternal = /^https?:\/\//.test(href);
@@ -83,6 +84,8 @@ export function HubTaskPathways({ rootPath, compact = false }: { rootPath: strin
           </div>
 
           <HubProgressChecklist hub={hub} />
+
+          <HubStartHereVideo hub={hub} />
 
           {relatedHubs.length > 0 && (
             <div className="mt-6 border-t border-teal-100 pt-5">
