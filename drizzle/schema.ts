@@ -1671,6 +1671,27 @@ export const onePagerPathwayEvents = mysqlTable("one_pager_pathway_events", {
 export type OnePagerPathwayEvent = typeof onePagerPathwayEvents.$inferSelect;
 
 /**
+ * Aggregate interactions with the three practical task cards on each canonical
+ * Resource Hub. These records intentionally omit names, email addresses,
+ * account IDs, IP addresses, session or browser identifiers, referrers, and
+ * visitor-level history. Task labels are always derived from the shared hub
+ * registry rather than stored with an individual interaction.
+ */
+export const hubTaskPathwayEvents = mysqlTable("hub_task_pathway_events", {
+  id: int("id").autoincrement().primaryKey(),
+  hubId: varchar("hub_id", { length: 64 }).notNull(),
+  taskPosition: int("task_position").notNull(),
+  action: varchar("action", { length: 32 }).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+}, table => ({
+  createdAtIdx: index("hub_task_pathway_events_created_at_idx").on(table.createdAt),
+  hubCreatedIdx: index("hub_task_pathway_events_hub_created_idx").on(table.hubId, table.createdAt),
+  hubTaskCreatedIdx: index("hub_task_pathway_events_hub_task_created_idx").on(table.hubId, table.taskPosition, table.createdAt),
+}));
+
+export type HubTaskPathwayEvent = typeof hubTaskPathwayEvents.$inferSelect;
+
+/**
  * Private connection requests submitted from the tailored overview pages. The
  * form stores only the information a visitor deliberately provides; it never
  * records an IP address, browser fingerprint, account identifier, or a

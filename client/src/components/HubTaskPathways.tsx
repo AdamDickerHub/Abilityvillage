@@ -2,21 +2,23 @@ import { ArrowRight, Compass, ExternalLink, Link2 } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link } from "wouter";
 import { HUB_ARCHITECTURE_BY_ID, HUB_ARCHITECTURE_BY_ROOT, type HubArchitectureRecord } from "@shared/hubArchitecture";
+import { trpc } from "@/lib/trpc";
+import { HubProgressChecklist } from "./HubProgressChecklist";
 
-function DestinationLink({ href, children, className }: { href: string; children: ReactNode; className?: string }) {
+function DestinationLink({ href, children, className, onClick, testId }: { href: string; children: ReactNode; className?: string; onClick?: () => void; testId?: string }) {
   const isExternal = /^https?:\/\//.test(href);
   if (isExternal) {
     return (
-      <a href={href} target="_blank" rel="noreferrer" className={className}>
+      <a href={href} target="_blank" rel="noreferrer" className={className} onClick={onClick} data-testid={testId}>
         {children}
       </a>
     );
   }
 
-  return <Link href={href} className={className}>{children}</Link>;
+  return <Link href={href} className={className} onClick={onClick} data-testid={testId}>{children}</Link>;
 }
 
-function TopicCard({ topic, position }: { topic: HubArchitectureRecord["topics"][number]; position: number }) {
+function TopicCard({ topic, position, hubId, onTaskClick }: { topic: HubArchitectureRecord["topics"][number]; position: number; hubId: string; onTaskClick: (position: number) => void }) {
   const destination = topic.actionHref.replace(/#topic-\d+$/, "");
 
   return (
@@ -27,6 +29,8 @@ function TopicCard({ topic, position }: { topic: HubArchitectureRecord["topics"]
       <DestinationLink
         href={destination}
         className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-teal-800 underline decoration-teal-300 underline-offset-4 transition-colors hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"
+        onClick={() => onTaskClick(position)}
+        testId={`hub-task-card-link-${hubId}-${position}`}
       >
         {topic.actionLabel}
         {/^https?:\/\//.test(destination) ? <ExternalLink className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}
@@ -37,11 +41,23 @@ function TopicCard({ topic, position }: { topic: HubArchitectureRecord["topics"]
 
 export function HubTaskPathways({ rootPath, compact = false }: { rootPath: string; compact?: boolean }) {
   const hub = HUB_ARCHITECTURE_BY_ROOT.get(rootPath);
+  const recordTaskClick = trpc.hubTaskInsights.record.useMutation();
   if (!hub) return null;
 
   const relatedHubs = hub.relatedHubIds
     .map((hubId) => HUB_ARCHITECTURE_BY_ID.get(hubId))
     .filter((relatedHub): relatedHub is HubArchitectureRecord => Boolean(relatedHub));
+
+  const recordTaskCardClick = (taskPosition: number) => {
+    const sessionKey = `ability-village:hub-task-click:${hub.id}:${taskPosition}`;
+    try {
+      if (window.sessionStorage.getItem(sessionKey)) return;
+      window.sessionStorage.setItem(sessionKey, "1");
+    } catch {
+      // Continue without de-duplication when browser storage is unavailable.
+    }
+    recordTaskClick.mutate({ hubId: hub.id, taskPosition });
+  };
 
   return (
     <section data-testid={`hub-task-pathways-${hub.id}`} aria-labelledby={`${hub.id}-next-steps`} className={compact ? "py-7" : "bg-slate-50 py-10 md:py-12"}>
@@ -63,8 +79,10 @@ export function HubTaskPathways({ rootPath, compact = false }: { rootPath: strin
           </div>
 
           <div className="mt-5 grid gap-4 md:grid-cols-3">
-            {hub.topics.map((topic, index) => <TopicCard key={topic.label} topic={topic} position={index + 1} />)}
+            {hub.topics.map((topic, index) => <TopicCard key={topic.label} topic={topic} position={index + 1} hubId={hub.id} onTaskClick={recordTaskCardClick} />)}
           </div>
+
+          <HubProgressChecklist hub={hub} />
 
           {relatedHubs.length > 0 && (
             <div className="mt-6 border-t border-teal-100 pt-5">

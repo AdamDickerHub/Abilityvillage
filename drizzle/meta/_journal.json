@@ -421,6 +421,13 @@
       "when": 1790952148396,
       "tag": "0059_broken_reaper",
       "breakpoints": true
+    },
+    {
+      "idx": 60,
+      "version": "5",
+      "when": 1791846194686,
+      "tag": "0060_safe_titanium_man",
+      "breakpoints": true
     }
   ]
 }

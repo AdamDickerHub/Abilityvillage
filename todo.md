@@ -1,5 +1,13 @@
 # AbilityHub TODO
 
+## Current request: Hub Progress Checklists & Aggregate Task Insights
+- [x] Add a reusable three-step progress checklist to all 16 canonical Resource Hubs, saved only in the visitor’s current browser and device
+- [x] Add privacy-minimized aggregate task-card click reporting with validated hub/task inputs and no visitor identifiers
+- [x] Create an administrator-only visual Hub Task Insights report and link it from the Administrator Dashboard
+- [x] Apply migration 0060, add source/browser regression coverage, and validate desktop plus 390px phone layouts
+- [ ] Save a checkpoint and production-verify the public checklist and protected report boundary
+- [-] Keep optional Start Here videos separate pending the user’s previously requested scope confirmation; do not generate video assets yet.
+
 ## Current request: Remaining Resource Hub Optimization
 - [x] Audit each canonical Resource Hub landing page for the shared task-led start path, topic navigation, related-hub links, and mobile readability
 - [x] Apply the shared optimization only to outlier hubs while preserving their published routes, content, tools, and safety pathways
