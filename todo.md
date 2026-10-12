@@ -6,13 +6,13 @@
 - [x] Add the public `/hubs` directory, a real Community & Participation landing page, and accessible desktop/mobile Support Hubs navigation using the five requested groups
 - [x] Reframe existing hub landing-path controls around the requested three task choices, repair verified internal links, and keep incomplete specialty areas unpublished
 - [x] Apply focused content, route, shortcut, keyboard/mobile, and realistic-journey regression coverage
-- [ ] Checkpoint and verify public production delivery, redirect behavior, and the retained direct gardening route
+- [x] Verify explicit live redirect and alias behavior for the new hub routes and retained direct gardening route; then checkpoint the final release record
 
 ## Current request: PSI Maternal Mental Health Resource
 - [x] Verify the supplied Postpartum Support International HelpLine details against PSI’s official guidance and preserve its non-crisis boundary
 - [x] Add PSI to the Women’s Health Resource Hub, the Postpartum & New Family Support guide, and AI search’s curated resource context
 - [x] Add source, safety, desktop, and mobile regression coverage
-- [ ] Checkpoint and verify live delivery on the Ability Village production domain
+- [x] Checkpoint and verify live delivery on the Ability Village production domain
 
 ## Current request: Tailored Overview Lead Capture
 - [x] Define a privacy-conscious lead capture workflow with required consent, confirmation email, spam protection, and private administrator review

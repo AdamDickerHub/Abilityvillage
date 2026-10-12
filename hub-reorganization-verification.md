@@ -59,4 +59,33 @@ Reviewed in the running project preview:
 
 ## Production verification
 
-Pending the post-checkpoint deployment propagation check on `https://abilityvillage.com`.
+Verified on **October 12, 2026** after checkpoint deployment propagation:
+
+| Public route | Verified outcome |
+|---|---|
+| `https://abilityvillage.com/hubs` | Loads the five-group Support Hubs directory and Family & Everyday Support group. |
+| `https://abilityvillage.com/community-participation` | Loads the Community & Participation landing page and the Volunteer and contribute path. |
+| `https://abilityvillage.com/parents` | Retains the Parents Resource Hub and its practical next-step pathway. |
+| `https://abilityvillage.com/gardening` | Remains available by direct URL and retains its Gardens4Us content, with no Home/header/footer promotion. |
+| `https://abilityvillage.com/` | Exposes the deployed Support Hubs and Community & Participation discovery labels. |
+
+All five routes returned HTTP 200 and rendered their expected public content in a live browser session. Anonymous-account 401 telemetry messages were excluded from this route-render check because they originate from the existing signed-in-only account overlay and do not affect the public hubs’ rendering.
+
+### Canonical and alias behavior
+
+The reorganization did not replace or redirect any established hub roots. Direct canonical paths remain the content homes. Production checks confirmed that tracking-parameter variants return HTTP 200 and publish the canonical, parameter-free URL rather than creating a duplicate indexed route:
+
+| Requested URL | Published canonical URL |
+|---|---|
+| `/hubs?utm_source=hub-reorg` | `https://abilityvillage.com/hubs` |
+| `/community-participation?utm_source=hub-reorg` | `https://abilityvillage.com/community-participation` |
+| `/gardening?utm_source=hub-reorg` | `https://abilityvillage.com/gardening` |
+
+Focused metadata coverage exercises the same query-parameter canonicalization for Support Hubs and Community & Participation before client application delivery.
+
+Explicit live HTTP checks confirmed the intended request behavior:
+
+- Apex canonical paths for `/hubs`, `/community-participation`, and the retained `/gardening` route return **HTTP 200** without a redirect.
+- Their UTM variants also return **HTTP 200** without a redirect while emitting the parameter-free canonical tags listed above; this preserves campaign attribution without creating duplicate canonical URLs.
+- The tolerated trailing-slash form `/hubs/` returns **HTTP 200** rather than breaking the route.
+- `https://www.abilityvillage.com/hubs` returns a **301** redirect to `https://abilityvillage.com/hubs`, then returns **HTTP 200**. This confirms the existing host canonicalization remains intact.
