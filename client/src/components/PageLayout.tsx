@@ -6,6 +6,7 @@ import { Link } from "wouter";
 import { ChevronRight, ShieldAlert } from "lucide-react";
 import { ReactNode } from "react";
 import HubHeroTableOfContents, { type HubHeroContentsItem } from "./HubHeroTableOfContents";
+import HubSecondaryNavigation from "./HubSecondaryNavigation";
 import { HubTaskPathways } from "./HubTaskPathways";
 import PodcastHubShelf from "./PodcastHubShelf";
 
@@ -122,6 +123,7 @@ export default function PageLayout({
             </div>
           </div>
         </section>}
+        {effectiveSecondaryNavigation && <HubSecondaryNavigation title="On this hub" />}
         {hubKey && <HubTaskPathways rootPath={hubKey} />}
         <div data-hub-content>{children}</div>
         {podcastHub && <PodcastHubShelf hub={podcastHub} />}

@@ -76,6 +76,7 @@ export default function MedicalTourismPage() {
         heroColor={teal}
         badge="Specialty Care · U.S. Travel · International Planning"
         hubTableOfContents="auto"
+        hubSecondaryNavigation
         breadcrumb={[{ label: "Medical Tourism Resource Hub", href: "/medical-tourism" }]}
       >
 	        <div className="py-16">

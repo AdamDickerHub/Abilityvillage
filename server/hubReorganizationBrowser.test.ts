@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
 import { chromium } from "playwright-core";
+import { HUB_ARCHITECTURE } from "../shared/hubArchitecture";
 
 const launchOptions = {
   executablePath: "/usr/bin/chromium",
@@ -35,6 +36,22 @@ test("Support Hubs, task pathways, community participation, and mobile navigatio
     await page.goto("/parents", { waitUntil: "domcontentloaded" });
     await page.getByRole("heading", { name: /Choose the part of Parents.*fits today/i }).waitFor();
     expect(await page.getByText("Related Hubs", { exact: true }).count()).toBeGreaterThan(0);
+
+    const representativeHubs = HUB_ARCHITECTURE.filter((hub) => [
+      "parents",
+      "education",
+      "womens-health",
+      "medical-tourism",
+      "dentistry",
+      "history",
+    ].includes(hub.id));
+    for (const hub of representativeHubs) {
+      await page.goto(hub.rootPath, { waitUntil: "domcontentloaded" });
+      await page.getByTestId(`hub-task-pathways-${hub.id}`).waitFor();
+      await page.getByRole("navigation", { name: "Navigate on this hub" }).waitFor();
+      expect(await page.getByTestId(`hub-task-pathways-${hub.id}`).locator("article").count()).toBe(3);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    }
 
     await page.goto("/community-participation", { waitUntil: "domcontentloaded" });
     await page.getByRole("heading", { name: /Make room for connection, contribution, and everyday belonging/i }).waitFor();

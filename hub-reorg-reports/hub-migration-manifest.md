@@ -40,9 +40,11 @@
 | Support Hubs header panel | Desktop and mobile life-area browse menu | `/hubs` |
 | Community & Participation page | Practical entry to volunteering, peer connection, civic participation, accessible activities, history, and events | `/community-participation` |
 | Hub task pathways | Consistent “choose your next practical step” card pattern on shared and specialized hub pages | Existing hub roots |
+| On-this-hub navigation | Sticky, keyboard-reachable topic links generated from the published hub’s existing headings; it adds wayfinding without moving content | Existing hub roots |
 
 ## Validation checklist
 
 - All 16 canonical hub roots remain mapped in the shared architecture.
 - All new task links use an existing route or fall back to the existing hub root rather than an unverified new content page.
+- All 16 canonical hub landings render three practical task cards and their own mobile-safe, sticky “On this hub” navigation; the Medical Tourism root uses the same navigation explicitly despite its Resources section classification.
 - The Support Hubs directory, Community & Participation page, desktop navigation, mobile navigation, footer, Home pathways, metadata, and direct gardening route are covered by focused automated checks.

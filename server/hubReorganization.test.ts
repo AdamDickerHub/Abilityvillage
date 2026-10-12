@@ -10,6 +10,9 @@ const app = readFileSync(resolve(process.cwd(), "client/src/App.tsx"), "utf8");
 const pathways = readFileSync(resolve(process.cwd(), "client/src/components/HubTaskPathways.tsx"), "utf8");
 const supportHubs = readFileSync(resolve(process.cwd(), "client/src/pages/SupportHubs.tsx"), "utf8");
 const communityParticipation = readFileSync(resolve(process.cwd(), "client/src/pages/CommunityParticipation.tsx"), "utf8");
+const pageLayout = readFileSync(resolve(process.cwd(), "client/src/components/PageLayout.tsx"), "utf8");
+const education = readFileSync(resolve(process.cwd(), "client/src/pages/EducationHub.tsx"), "utf8");
+const medicalTourism = readFileSync(resolve(process.cwd(), "client/src/pages/MedicalTourism.tsx"), "utf8");
 
 describe("five-group Support Hubs reorganization", () => {
   it("retains all 16 published Resource Hubs in the requested five life-area groups", () => {
@@ -38,6 +41,15 @@ describe("five-group Support Hubs reorganization", () => {
     }
     expect(pathways).toContain('replace(/#topic-\\d+$/, "")');
     expect(supportHubs).toContain('topic.actionHref');
+  });
+
+  it("keeps the sticky topic navigator and task pathway pattern consistent on shared and custom hub landings", () => {
+    expect(pageLayout).toContain('import HubSecondaryNavigation from "./HubSecondaryNavigation"');
+    expect(pageLayout).toContain('{effectiveSecondaryNavigation && <HubSecondaryNavigation title="On this hub" />}');
+    expect(education).toContain('import HubSecondaryNavigation from "@/components/HubSecondaryNavigation"');
+    expect(education).toContain('<HubSecondaryNavigation title="On this hub" />');
+    expect(medicalTourism).toContain("hubSecondaryNavigation");
+    expect(pathways).toContain('data-testid={`hub-task-pathways-${hub.id}`}');
   });
 
   it("adds an explicit Support Hubs directory and Community & Participation landing page while preserving hub roots", () => {

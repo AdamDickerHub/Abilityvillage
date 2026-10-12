@@ -1,5 +1,12 @@
 # AbilityHub TODO
 
+## Current request: Remaining Resource Hub Optimization
+- [x] Audit each canonical Resource Hub landing page for the shared task-led start path, topic navigation, related-hub links, and mobile readability
+- [x] Apply the shared optimization only to outlier hubs while preserving their published routes, content, tools, and safety pathways
+- [x] Add regression coverage for complete hub-landing consistency and verify representative desktop/mobile rendering
+- [x] Audit related-hub link rendering across all 16 canonical Resource Hub landings and record the result
+- [ ] Checkpoint and verify production delivery across the canonical hub set
+
 ## Current request: Five-Group Support Hubs Reorganization
 - [x] Inventory existing hub routes, guides, tools, downloads, aliases, privacy boundaries, and broken-link risks across all 16 established hubs
 - [x] Create a single hub-navigation configuration, migration manifest, and stable task shortcuts for published content without deleting guides or changing canonical URLs

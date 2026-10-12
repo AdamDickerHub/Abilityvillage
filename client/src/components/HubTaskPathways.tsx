@@ -44,7 +44,7 @@ export function HubTaskPathways({ rootPath, compact = false }: { rootPath: strin
     .filter((relatedHub): relatedHub is HubArchitectureRecord => Boolean(relatedHub));
 
   return (
-    <section aria-labelledby={`${hub.id}-next-steps`} className={compact ? "py-7" : "bg-slate-50 py-10 md:py-12"}>
+    <section data-testid={`hub-task-pathways-${hub.id}`} aria-labelledby={`${hub.id}-next-steps`} className={compact ? "py-7" : "bg-slate-50 py-10 md:py-12"}>
       <div className="container">
         <div className="rounded-3xl border border-teal-100 bg-teal-50/70 p-5 shadow-sm md:p-7">
           <div className="flex flex-col gap-3 border-b border-teal-100 pb-5 md:flex-row md:items-end md:justify-between">
