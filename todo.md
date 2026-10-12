@@ -5,7 +5,8 @@
 - [x] Apply the shared optimization only to outlier hubs while preserving their published routes, content, tools, and safety pathways
 - [x] Add regression coverage for complete hub-landing consistency and verify representative desktop/mobile rendering
 - [x] Audit related-hub link rendering across all 16 canonical Resource Hub landings and record the result
-- [ ] Checkpoint and verify production delivery across the canonical hub set
+- [x] Verify production delivery across all 16 canonical hub roots, including task cards, On-this-hub navigation, related links, and mobile overflow
+- [ ] Save the final post-verification checkpoint
 
 ## Current request: Five-Group Support Hubs Reorganization
 - [x] Inventory existing hub routes, guides, tools, downloads, aliases, privacy boundaries, and broken-link risks across all 16 established hubs

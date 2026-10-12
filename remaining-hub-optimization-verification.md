@@ -57,3 +57,18 @@ The rendered **Related Hubs** links were also compared against the shared archit
 - Canonical hub URLs, existing guides, tools, downloads, directory links, and crisis/safety paths remain in place.
 - Existing noncanonical guide and specialty pages were not presented as new Resource Hubs.
 - No specialty service, provider, grant, legal, or clinical content was fabricated.
+
+## Production verification
+
+On the Ability Village production domain, the first propagation check still served the prior client bundle for hub landings while the new `/hubs` directory was already available. The bounded second check then confirmed the deployed navigation on:
+
+- `/parents`
+- `/education`
+- `/medical-tourism`
+- `/womens-health`
+- `/history`
+- `/hubs`
+
+Each verified hub landing returned successfully, rendered its three task cards plus **On this hub** navigation at a 390 px viewport, and had no horizontal overflow. This covers both shared-layout and custom-layout implementations, including the Medical Tourism outlier.
+
+A final full production audit then verified **all 16 canonical Resource Hub roots** at 390 px. Every route returned successfully and matched its configured requirements: exactly three task cards, visible **On this hub** navigation, the exact Related Hubs link count listed above, and no horizontal overflow.
