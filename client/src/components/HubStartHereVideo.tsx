@@ -17,7 +17,7 @@ const START_HERE_VIDEOS: Partial<Record<HubArchitectureRecord["id"], StartHereVi
   parents: {
     title: "Parents Resource Hub Start Here guide",
     videoSrc: "/manus-storage/parents-start-here_41fa4ca6.mp4",
-    captionSrc: "/manus-storage/parents-start-here_35ab3e10.vtt",
+    captionSrc: "/start-here-captions/parents-start-here.vtt",
     posterSrc: "/manus-storage/parents-planning-desk_8688de4c.png",
     transcript: [
       { title: "Parents Resource Hub", description: "Start with one question that matters today." },
@@ -30,7 +30,7 @@ const START_HERE_VIDEOS: Partial<Record<HubArchitectureRecord["id"], StartHereVi
   caregivers: {
     title: "Caregivers Resource Hub Start Here guide",
     videoSrc: "/manus-storage/caregivers-start-here_fbb7ba59.mp4",
-    captionSrc: "/manus-storage/caregivers-start-here_1af348a5.vtt",
+    captionSrc: "/start-here-captions/caregivers-start-here.vtt",
     posterSrc: "/manus-storage/caregivers-planning-desk_a400e7a9.png",
     transcript: [
       { title: "Caregivers Resource Hub", description: "Make room for one manageable next step." },
@@ -43,7 +43,7 @@ const START_HERE_VIDEOS: Partial<Record<HubArchitectureRecord["id"], StartHereVi
   "self-advocates": {
     title: "Self-Advocates Resource Hub Start Here guide",
     videoSrc: "/manus-storage/self-advocates-start-here_e7eb38ac.mp4",
-    captionSrc: "/manus-storage/self-advocates-start-here_e8e47a2c.vtt",
+    captionSrc: "/start-here-captions/self-advocates-start-here.vtt",
     posterSrc: "/manus-storage/self-advocates-planning-desk_65527b4b.png",
     transcript: [
       { title: "Self-Advocates Resource Hub", description: "Start with what matters to you." },
@@ -56,7 +56,7 @@ const START_HERE_VIDEOS: Partial<Record<HubArchitectureRecord["id"], StartHereVi
   "foster-care": {
     title: "Foster Care Resource Hub Start Here guide",
     videoSrc: "/manus-storage/foster-care-start-here_a5c11db1.mp4",
-    captionSrc: "/manus-storage/foster-care-start-here_28f2d049.vtt",
+    captionSrc: "/start-here-captions/foster-care-start-here.vtt",
     posterSrc: "/manus-storage/foster-care-planning-desk_d8a6f855.png",
     transcript: [
       { title: "Foster Care Resource Hub", description: "Start with the child and family question today." },
@@ -69,7 +69,7 @@ const START_HERE_VIDEOS: Partial<Record<HubArchitectureRecord["id"], StartHereVi
   veterans: {
     title: "Veterans Resource Hub Start Here guide",
     videoSrc: "/manus-storage/veterans-start-here_08747f93.mp4",
-    captionSrc: "/manus-storage/veterans-start-here_791a8925.vtt",
+    captionSrc: "/start-here-captions/veterans-start-here.vtt",
     posterSrc: "/manus-storage/veterans-transition-desk_ca6572de.png",
     transcript: [
       { title: "Veterans Resource Hub", description: "Start with the question in front of you." },
@@ -82,7 +82,7 @@ const START_HERE_VIDEOS: Partial<Record<HubArchitectureRecord["id"], StartHereVi
   education: {
     title: "Education Resource Hub Start Here guide",
     videoSrc: "/manus-storage/education-start-here_4f6e9df0.mp4",
-    captionSrc: "/manus-storage/education-start-here_41d0bc2a.vtt",
+    captionSrc: "/start-here-captions/education-start-here.vtt",
     posterSrc: "/manus-storage/education-planning-desk_03479c96.png",
     transcript: [
       { title: "Education Resource Hub", description: "Start with the school question in front of you." },
@@ -95,7 +95,7 @@ const START_HERE_VIDEOS: Partial<Record<HubArchitectureRecord["id"], StartHereVi
   funding: {
     title: "Funding & Grants Resource Hub Start Here guide",
     videoSrc: "/manus-storage/funding-start-here_807f183e.mp4",
-    captionSrc: "/manus-storage/funding-start-here_d5089317.vtt",
+    captionSrc: "/start-here-captions/funding-start-here.vtt",
     posterSrc: "/manus-storage/funding-planning-desk_f3cdfcd0.png",
     transcript: [
       { title: "Funding & Grants Resource Hub", description: "Start with the program question in front of you." },
@@ -108,7 +108,7 @@ const START_HERE_VIDEOS: Partial<Record<HubArchitectureRecord["id"], StartHereVi
   advocates: {
     title: "Rights & Advocacy Resource Hub Start Here guide",
     videoSrc: "/manus-storage/advocates-start-here_1908eda8.mp4",
-    captionSrc: "/manus-storage/advocates-start-here_38351a32.vtt",
+    captionSrc: "/start-here-captions/advocates-start-here.vtt",
     posterSrc: "/manus-storage/advocates-planning-desk_12684a6a.png",
     transcript: [
       { title: "Rights & Advocacy Resource Hub", description: "Start by naming the issue." },
@@ -121,7 +121,7 @@ const START_HERE_VIDEOS: Partial<Record<HubArchitectureRecord["id"], StartHereVi
   dentistry: {
     title: "Dentistry Resource Hub Start Here guide",
     videoSrc: "/manus-storage/dentistry-start-here_c7d8a6df.mp4",
-    captionSrc: "/manus-storage/dentistry-start-here_c7f3bc52.vtt",
+    captionSrc: "/start-here-captions/dentistry-start-here.vtt",
     posterSrc: "/manus-storage/dentistry-planning-desk_77e92653.png",
     transcript: [
       { title: "Dentistry Resource Hub", description: "Start with a more accessible dental visit." },
@@ -134,7 +134,7 @@ const START_HERE_VIDEOS: Partial<Record<HubArchitectureRecord["id"], StartHereVi
   "womens-health": {
     title: "Women's Health Resource Hub Start Here guide",
     videoSrc: "/manus-storage/womens-health-start-here_f2ca8485.mp4",
-    captionSrc: "/manus-storage/womens-health-start-here_2ddd53e0.vtt",
+    captionSrc: "/start-here-captions/womens-health-start-here.vtt",
     posterSrc: "/manus-storage/womens-health-planning-desk_67e30061.png",
     transcript: [
       { title: "Women's Health Resource Hub", description: "Start with the health question that matters today." },
@@ -147,7 +147,7 @@ const START_HERE_VIDEOS: Partial<Record<HubArchitectureRecord["id"], StartHereVi
   "mens-health": {
     title: "Men's Health Resource Hub Start Here guide",
     videoSrc: "/manus-storage/mens-health-start-here_96a7c037.mp4",
-    captionSrc: "/manus-storage/mens-health-start-here_b4bda4ad.vtt",
+    captionSrc: "/start-here-captions/mens-health-start-here.vtt",
     posterSrc: "/manus-storage/mens-health-planning-desk_75e3777c.png",
     transcript: [
       { title: "Men's Health Resource Hub", description: "Start with the health question in front of you." },
@@ -160,7 +160,7 @@ const START_HERE_VIDEOS: Partial<Record<HubArchitectureRecord["id"], StartHereVi
   "medical-tourism": {
     title: "Care Travel Planning Resource Hub Start Here guide",
     videoSrc: "/manus-storage/medical-tourism-start-here_ceeedf37.mp4",
-    captionSrc: "/manus-storage/medical-tourism-start-here_0a7bdec8.vtt",
+    captionSrc: "/start-here-captions/medical-tourism-start-here.vtt",
     posterSrc: "/manus-storage/medical-tourism-planning-desk_bd682552.png",
     transcript: [
       { title: "Care Travel Planning Resource Hub", description: "Start by defining the care-travel need." },
@@ -173,7 +173,7 @@ const START_HERE_VIDEOS: Partial<Record<HubArchitectureRecord["id"], StartHereVi
   housing: {
     title: "Housing Resource Hub Start Here guide",
     videoSrc: "/manus-storage/housing-start-here_9806f013.mp4",
-    captionSrc: "/manus-storage/housing-start-here_01c6b4fe.vtt",
+    captionSrc: "/start-here-captions/housing-start-here.vtt",
     posterSrc: "/manus-storage/housing-planning-desk_ee8912fc.png",
     transcript: [
       { title: "Housing Resource Hub", description: "Start with the person's housing goals." },
@@ -186,7 +186,7 @@ const START_HERE_VIDEOS: Partial<Record<HubArchitectureRecord["id"], StartHereVi
   technology: {
     title: "Assistive Technology Resource Hub Start Here guide",
     videoSrc: "/manus-storage/technology-start-here_5c24ebaa.mp4",
-    captionSrc: "/manus-storage/technology-start-here_0c5cfe55.vtt",
+    captionSrc: "/start-here-captions/technology-start-here.vtt",
     posterSrc: "/manus-storage/technology-planning-desk_697dad27.png",
     transcript: [
       { title: "Assistive Technology Resource Hub", description: "Start with an everyday task, not a product." },
@@ -199,7 +199,7 @@ const START_HERE_VIDEOS: Partial<Record<HubArchitectureRecord["id"], StartHereVi
   volunteers: {
     title: "Volunteers Resource Hub Start Here guide",
     videoSrc: "/manus-storage/volunteers-start-here_7a731bb8.mp4",
-    captionSrc: "/manus-storage/volunteers-start-here_017a94e6.vtt",
+    captionSrc: "/start-here-captions/volunteers-start-here.vtt",
     posterSrc: "/manus-storage/volunteers-planning-desk_02a57004.png",
     transcript: [
       { title: "Volunteers Resource Hub", description: "Start with the contribution that fits you." },
@@ -212,7 +212,7 @@ const START_HERE_VIDEOS: Partial<Record<HubArchitectureRecord["id"], StartHereVi
   history: {
     title: "History Resource Hub Start Here guide",
     videoSrc: "/manus-storage/history-start-here_b4558bf6.mp4",
-    captionSrc: "/manus-storage/history-start-here_c1c883b3.vtt",
+    captionSrc: "/start-here-captions/history-start-here.vtt",
     posterSrc: "/manus-storage/history-planning-desk_18f973fe.png",
     transcript: [
       { title: "History Resource Hub", description: "Start with a learning guide that fits today." },

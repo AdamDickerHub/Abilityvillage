@@ -20,10 +20,11 @@ describe("Start Here videos across Resource Hubs", () => {
     expect(pathways).toContain("<HubStartHereVideo hub={hub} />");
   });
 
-  it("uses managed videos, posters, and captions without autoplay or sound claims", () => {
+  it("uses managed videos and posters with same-origin captions without autoplay or sound claims", () => {
     expect(component.match(/videoSrc: "\/manus-storage\/[^"\n]+\.mp4"/g)).toHaveLength(16);
-    expect(component.match(/captionSrc: "\/manus-storage\/[^"\n]+\.vtt"/g)).toHaveLength(16);
+    expect(component.match(/captionSrc: "\/start-here-captions\/[^"\n]+\.vtt"/g)).toHaveLength(16);
     expect(component.match(/posterSrc: "\/manus-storage\/[^"\n]+\.png"/g)).toHaveLength(16);
+    expect(component).not.toContain('captionSrc: "/manus-storage/');
     expect(component).toContain("poster={guide.posterSrc}");
     expect(component).toContain('kind="captions"');
     expect(component).toContain("controls");

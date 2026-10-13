@@ -49,6 +49,18 @@ test("all canonical hubs provide optional captioned Start Here videos without mo
       expect(await player.getAttribute("poster")).toMatch(/^\/manus-storage\/.+\.png$/);
       expect(await player.getAttribute("aria-label")).toContain("Start Here guide");
       expect(await guide.locator('track[kind="captions"]').count()).toBe(1);
+      expect(await guide.locator('track[kind="captions"]').getAttribute("src")).toMatch(/^\/start-here-captions\/.+\.vtt$/);
+      const captionsLoaded = await player.evaluate(async (element) => {
+        const track = element.querySelector<HTMLTrackElement>('track[kind="captions"]');
+        if (!track) return false;
+        if (track.readyState === HTMLTrackElement.LOADED) return true;
+        await new Promise<void>((resolve) => {
+          track.addEventListener("load", () => resolve(), { once: true });
+          setTimeout(resolve, 5_000);
+        });
+        return track.readyState === HTMLTrackElement.LOADED;
+      });
+      expect(captionsLoaded).toBe(true);
       await guide.getByText("Read the video transcript", { exact: true }).click();
       expect(await guide.getByText("Choose one next step.", { exact: true }).isVisible()).toBe(true);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
