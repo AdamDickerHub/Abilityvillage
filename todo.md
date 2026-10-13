@@ -1,6 +1,17 @@
 # AbilityHub TODO
 
-## Current request: Start Here Videos for Leading Resource Hubs
+## Current request: Complete Start Here Videos Across All Resource Hubs
+- [x] Confirm the same 30-second, silent, captioned 16:9 guide format for all 12 remaining canonical Resource Hubs; the current project has no real hub-traffic rows yet, so no traffic ranking was invented
+- [x] Create and review 12 original no-text planning visual anchors, render 12 silent 30-second videos with matching WebVTT captions and transcript copy, and upload all 36 managed media assets
+- [x] Embed the additional guides in the shared player, expand source/browser coverage across all 16 hubs, and verify desktop plus 390px views with mobile-safe text placement
+- [x] Confirm each of the 12 final mobile players loads with captions/poster and a 30-second playable stream; TypeScript plus 10 focused source/browser/privacy tests pass
+- [ ] Save a checkpoint and production-verify every new public player after the final managed-media revision deploys
+
+## Current request: Homepage Dental Petition Promotion
+- [x] Archive the published homepage-only “New: Dental Access petition” managed notification; retain the public petition page and Dentistry Resource Hub campaign pathway
+- [ ] Confirm the homepage is clear on the live domain after cache propagation
+
+## Completed request: Start Here Videos for Leading Resource Hubs
 - [x] Confirm four silent, captioned 16:9 Start Here guide videos for Parents, Caregivers, Education, and Veterans
 - [x] Generate original no-text planning visual anchors, render accessible 30-second captioned videos, and create matching captions/transcripts
 - [x] Upload media to managed web storage and embed each optional guide with native controls, captions, visible transcript, poster preview, and a no-autoplay privacy-safe experience
@@ -12,7 +23,7 @@
 - [x] Create an administrator-only visual Hub Task Insights report and link it from the Administrator Dashboard
 - [x] Apply migration 0060, add source/browser regression coverage, and validate desktop plus 390px phone layouts
 - [x] Save a checkpoint and production-verify the public checklist and protected report boundary; public Parents checklist and signed-out insights access boundary were confirmed live
-- [-] Keep optional Start Here videos separate pending the user’s previously requested scope confirmation; do not generate video assets yet.
+- [x] Keep optional Start Here videos separate pending the user’s previously requested scope confirmation; the approved four-video release is complete and production-verified.
 
 ## Current request: Remaining Resource Hub Optimization
 - [x] Audit each canonical Resource Hub landing page for the shared task-led start path, topic navigation, related-hub links, and mobile readability
