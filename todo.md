@@ -5,11 +5,11 @@
 - [x] Create and review 12 original no-text planning visual anchors, render 12 silent 30-second videos with matching WebVTT captions and transcript copy, and upload all 36 managed media assets
 - [x] Embed the additional guides in the shared player, expand source/browser coverage across all 16 hubs, and verify desktop plus 390px views with mobile-safe text placement
 - [x] Confirm each of the 12 final mobile players loads with captions/poster and a 30-second playable stream; TypeScript plus 10 focused source/browser/privacy tests pass
-- [ ] Save a checkpoint and production-verify every new public player after the final managed-media revision deploys
+- [x] Save checkpoints and production-verify all 12 newly added players plus the existing four caption tracks: every player delivers a final 30-second stream, poster, same-origin WebVTT captions, no autoplay, and a visible transcript on the live domain
 
 ## Current request: Homepage Dental Petition Promotion
 - [x] Archive the published homepage-only “New: Dental Access petition” managed notification; retain the public petition page and Dentistry Resource Hub campaign pathway
-- [ ] Confirm the homepage is clear on the live domain after cache propagation
+- [x] Confirm the live homepage is clear after cache propagation; the petition page and Dentistry Hub campaign path remain available
 
 ## Completed request: Start Here Videos for Leading Resource Hubs
 - [x] Confirm four silent, captioned 16:9 Start Here guide videos for Parents, Caregivers, Education, and Veterans
