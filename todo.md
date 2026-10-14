@@ -1,5 +1,10 @@
 # AbilityHub TODO
 
+## Current request: Homepage Hero Image
+- [x] Replace the Justin Gonyea homepage hero with the approved inclusive Community support gathering image
+- [x] Preserve the existing hero message, contrast treatment, responsive layout, and accessible alternative text
+- [x] Validate desktop and 390px mobile presentation, then checkpoint and production-verify the live hero update
+
 ## Current request: Complete Start Here Videos Across All Resource Hubs
 - [x] Confirm the same 30-second, silent, captioned 16:9 guide format for all 12 remaining canonical Resource Hubs; the current project has no real hub-traffic rows yet, so no traffic ranking was invented
 - [x] Create and review 12 original no-text planning visual anchors, render 12 silent 30-second videos with matching WebVTT captions and transcript copy, and upload all 36 managed media assets
