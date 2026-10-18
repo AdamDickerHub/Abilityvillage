@@ -1692,6 +1692,24 @@ export const hubTaskPathwayEvents = mysqlTable("hub_task_pathway_events", {
 export type HubTaskPathwayEvent = typeof hubTaskPathwayEvents.$inferSelect;
 
 /**
+ * Server-side daily aggregate counters for a strictly allowlisted set of public
+ * entry surfaces. These rows intentionally have no event IDs, account IDs,
+ * names, emails, IP addresses, session/browser identifiers, paths, queries,
+ * referrers, timestamps, or visitor-level history. A canonical hub ID is only
+ * retained as a fixed editorial category, never as a visitor attribute.
+ */
+export const publicPageInterestDaily = mysqlTable("public_page_view_daily", {
+  metricDate: varchar("metric_date", { length: 10 }).notNull(),
+  surface: mysqlEnum("page_surface", ["home", "support_hubs", "hub_root"]).notNull(),
+  hubId: varchar("hub_id", { length: 64 }).notNull().default(""),
+  viewCount: int("view_count").notNull().default(0),
+}, table => ({
+  daySurfaceHubUnique: uniqueIndex("page_view_daily_day_surface_hub_unique").on(table.metricDate, table.surface, table.hubId),
+}));
+
+export type PublicPageInterestDaily = typeof publicPageInterestDaily.$inferSelect;
+
+/**
  * Private connection requests submitted from the tailored overview pages. The
  * form stores only the information a visitor deliberately provides; it never
  * records an IP address, browser fingerprint, account identifier, or a

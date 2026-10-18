@@ -1,5 +1,13 @@
 # AbilityHub TODO
 
+## Current request: Editorial Commission Priorities, Route Decisions & Privacy-Safe Page Interest
+- [x] Select the first three hub-specific editorial commissions from the evidence-led gap register, with safety, source, scope, and accessibility prerequisites recorded before publication work begins
+- [x] Approve retention of source-declared legacy aliases and presentation-only consolidation while explicitly holding all speculative/new redirects pending their documented parity, safety, CMS, analytics, and SEO evidence
+- [x] Add public page-interest reporting as server-side daily aggregate counters only, with a fixed allowlist of public entry surfaces and hub roots; never retain visitor, URL-query, referrer, or device identifiers
+- [x] Build a protected visual administrator report for aggregate page interest and link it from administrator navigation without making unique-visitor or journey claims
+- [x] Generate and apply migration 0061; add source/browser/privacy coverage and verify the responsive signed-out admin boundary
+- [ ] Save a checkpoint and production-verify public tracking, protected admin access, documented aliases, and the selected decision records
+
 ## Current request: Sitewide Information Architecture & Visitor Flow
 - [x] Produce an evidence-based content inventory, sitemap review, content-to-hub mapping, duplicate/redirect register, and editorial-gap register without exposing private submissions or inventing content
 - [x] Establish one shared visitor-facing hub taxonomy across navigation, `/hubs`, homepage, footer, breadcrumbs, and related-hub cards while retaining the 16 canonical URLs

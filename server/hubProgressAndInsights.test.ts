@@ -8,6 +8,7 @@ import type { TrpcContext } from "./_core/context";
 const root = process.cwd();
 const checklist = readFileSync(resolve(root, "client/src/components/HubProgressChecklist.tsx"), "utf8");
 const pathways = readFileSync(resolve(root, "client/src/components/HubTaskPathways.tsx"), "utf8");
+const supplementalContent = readFileSync(resolve(root, "client/src/components/HubSupplementalContent.tsx"), "utf8");
 const insightsRouter = readFileSync(resolve(root, "server/routers/hubTaskInsights.ts"), "utf8");
 const schema = readFileSync(resolve(root, "drizzle/schema.ts"), "utf8");
 const dashboard = readFileSync(resolve(root, "client/src/pages/AdminHubTaskInsights.tsx"), "utf8");
@@ -40,14 +41,14 @@ describe("hub progress checklists and aggregate task insights", () => {
       expect(hub.topics.map((topic) => topic.label)).toHaveLength(3);
     }
     expect(checklist).toContain("hub.topics.map");
-    expect(pathways).toContain("<HubProgressChecklist hub={hub} />");
+    expect(supplementalContent).toContain("<HubProgressChecklist hub={hub} />");
   });
 
   it("keeps checklist progress only on the current device", () => {
     expect(checklist).toContain('const STORAGE_PREFIX = "ability-village:hub-progress:"');
     expect(checklist).toContain("window.localStorage");
     expect(checklist).toContain("useEffect");
-    expect(checklist).toContain("Clear progress");
+    expect(checklist).toContain("Clear choices");
     expect(checklist).toContain("Saved only in this browser on this device");
     expect(checklist).not.toMatch(/trpc\.|fetch\(|axios|userId|user_id|email:/);
   });

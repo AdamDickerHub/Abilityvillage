@@ -20,6 +20,9 @@ test("hub checklists retain task labels, keep progress on-device, and send a min
   let capturedPayload = "";
 
   try {
+    await page.route(/pageInterest\.record/, async (route) => {
+      await route.abort();
+    });
     await page.route(/hubTaskInsights\.record/, async (route) => {
       capturedPayload = route.request().postData() ?? "";
       await route.abort();
@@ -39,10 +42,10 @@ test("hub checklists retain task labels, keep progress on-device, and send a min
     const parentsChecklist = page.getByTestId("hub-progress-checklist-parents");
     const firstStep = parentsChecklist.getByTestId("hub-progress-step-parents-1").locator('input[type="checkbox"]');
     await firstStep.check();
-    expect(await parentsChecklist.textContent()).toContain("1 of 3 complete");
+    expect(await parentsChecklist.textContent()).toContain("1 of 3 marked");
     await page.reload({ waitUntil: "domcontentloaded" });
     expect(await page.getByTestId("hub-progress-step-parents-1").locator('input[type="checkbox"]').isChecked()).toBe(true);
-    await page.getByRole("button", { name: "Clear progress" }).click();
+    await page.getByRole("button", { name: "Clear choices" }).click();
     expect(await page.getByTestId("hub-progress-step-parents-1").locator('input[type="checkbox"]').isChecked()).toBe(false);
     expect(await page.evaluate(() => window.localStorage.getItem("ability-village:hub-progress:parents"))).toBeNull();
 

@@ -11,6 +11,8 @@ import { AppointmentPreparationCta } from "@/components/AppointmentPreparationCt
 import HubSecondaryNavigation from "@/components/HubSecondaryNavigation";
 import HubLocalDiscovery from "@/components/HubLocalDiscovery";
 import { HubTaskPathways } from "@/components/HubTaskPathways";
+import HubSupplementalContent from "@/components/HubSupplementalContent";
+import { HUB_ARCHITECTURE_BY_ROOT } from "@shared/hubArchitecture";
 
 import {
   DollarSign, MapPin, Globe, Building2, Gift, PiggyBank, FileText,
@@ -20,6 +22,7 @@ import {
 
 const HUB_COLOR = "oklch(0.48 0.18 145)";
 const HUB_BG = "oklch(0.97 0.02 145)";
+const FUNDING_HUB = HUB_ARCHITECTURE_BY_ROOT.get("/funding");
 
 const SUB_PAGES = [
   {
@@ -308,6 +311,7 @@ export default function FundingHub() {
       />
       </div>
         </section>
+        {FUNDING_HUB && <HubSupplementalContent hub={FUNDING_HUB} />}
       </main>
       <Footer />
     </div>

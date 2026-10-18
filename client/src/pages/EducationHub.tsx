@@ -13,10 +13,13 @@ import HubSecondaryNavigation from "@/components/HubSecondaryNavigation";
 import HubLocalDiscovery from "@/components/HubLocalDiscovery";
 import EducationSchoolSupportTools from "@/components/EducationSchoolSupportTools";
 import { HubTaskPathways } from "@/components/HubTaskPathways";
+import HubSupplementalContent from "@/components/HubSupplementalContent";
+import { HUB_ARCHITECTURE_BY_ROOT } from "@shared/hubArchitecture";
 
 
 const HUB_COLOR = "oklch(0.48 0.18 260)";
 const HUB_BG = "oklch(0.97 0.02 260)";
+const EDUCATION_HUB = HUB_ARCHITECTURE_BY_ROOT.get("/education");
 
 const SUB_PAGES = [
   { icon: Baby, title: "Early Intervention (Ages 0–3)", desc: "IFSP process, finding EI services, what to expect, and how to advocate for your child from the start.", href: "/education/early-intervention", badge: "Birth to 3", color: "oklch(0.55 0.15 30)" },
@@ -238,6 +241,7 @@ export default function EducationHub() {
             </a>
           </div>
         </section>
+        {EDUCATION_HUB && <HubSupplementalContent hub={EDUCATION_HUB} />}
       </main>
       <Footer />
     </div>

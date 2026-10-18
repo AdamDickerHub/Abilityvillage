@@ -8,9 +8,12 @@ import HubProductCollection from "@/components/HubProductCollection";
 import HubSecondaryNavigation from "@/components/HubSecondaryNavigation";
 import HubLocalDiscovery from "@/components/HubLocalDiscovery";
 import { HubTaskPathways } from "@/components/HubTaskPathways";
+import HubSupplementalContent from "@/components/HubSupplementalContent";
+import { HUB_ARCHITECTURE_BY_ROOT } from "@shared/hubArchitecture";
 
 const HUB_COLOR = "oklch(0.48 0.15 145)";
 const HUB_BG = "oklch(0.97 0.02 145)";
+const HOUSING_HUB = HUB_ARCHITECTURE_BY_ROOT.get("/housing");
 
 const HOUSING_TYPES = [
   {
@@ -536,6 +539,7 @@ export default function HousingHub() {
             </a>
           </div>
         </section>
+        {HOUSING_HUB && <HubSupplementalContent hub={HOUSING_HUB} />}
       </main>
       <Footer />
     </div>

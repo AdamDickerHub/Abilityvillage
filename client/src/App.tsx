@@ -4,6 +4,7 @@ import NotFound from "@/pages/NotFound";
 import { Route, Switch, useLocation } from "wouter";
 import { useEffect } from "react";
 import ErrorBoundary from "./components/ErrorBoundary";
+import PublicPageInterestTracker from "./components/PublicPageInterestTracker";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { GeoProvider } from "./contexts/GeoContext";
 import { BookmarksProvider } from "./contexts/BookmarksContext";
@@ -50,6 +51,7 @@ import AdminSiteNotifications from "./pages/AdminSiteNotifications";
 import AdminOnePagerInsights from "./pages/AdminOnePagerInsights";
 import AdminOnePagerLeads from "./pages/AdminOnePagerLeads";
 import AdminHubTaskInsights from "./pages/AdminHubTaskInsights";
+import AdminPageInterest from "./pages/AdminPageInterest";
 import AdminPetitionSupporters from "./pages/AdminPetitionSupporters";
 import AdminVeteransDirectory from "./pages/AdminVeteransDirectory";
 import AdminBlogPage from "./pages/AdminBlog";
@@ -441,6 +443,7 @@ function Router() {
       <Route path="/admin/one-pager-insights" component={AdminOnePagerInsights} />
       <Route path="/admin/one-pager-leads" component={AdminOnePagerLeads} />
       <Route path="/admin/hub-task-insights" component={AdminHubTaskInsights} />
+      <Route path="/admin/page-interest" component={AdminPageInterest} />
       <Route path="/admin/approvals" component={AdminApprovals} />
       <Route path="/admin/migration-submissions" component={AdminMigrationSubmissions} />
       <Route path="/admin/blog" component={AdminBlogPage} />
@@ -729,6 +732,7 @@ function App() {
               <Router />
               <ScrollToTop />
               <CanonicalRoute />
+              <PublicPageInterestTracker />
               <SiteOverlays />
             </TooltipProvider>
           </BookmarksProvider>
