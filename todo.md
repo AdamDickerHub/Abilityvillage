@@ -1,5 +1,12 @@
 # AbilityHub TODO
 
+## Current request: Start Here First-Visit Experience
+- [x] Redesign `/start-with-your-situation` as a welcoming Start Here page with a single clear H1, concise explanation of the site, Home > Start Here breadcrumb, and its original stable URL
+- [x] Add six non-exclusive support pathways, verified existing hub destinations, clearly separated urgent crisis resources, location-selector reuse, secondary Magazine and Get Involved sections, and no account or diagnosis requirement
+- [x] Align the homepage’s first-visitor entry with the Start Here page while retaining a distinct Explore Our Hubs path
+- [x] Add focused source/browser coverage and visual review at desktop and 390px widths without horizontal overflow
+- [ ] Save a checkpoint and production-verify the redesigned public page and homepage Start Here entry
+
 ## Current request: Ability Village Magazine Preview & Hub-First Navigation
 - [x] Preserve all 16 canonical Resource Hubs, their public URLs, existing ownership, and safety pathways while mapping every supplied badge to an approved matching hub placement
 - [x] Build the `/magazine` November 2026 preview with the supplied Magazine cover, a full hub directory, launch-update signup, and no invented checkout, pricing, contributor, or fulfillment terms

@@ -43,7 +43,7 @@ test("mobile hamburger remains visible and touch-operable after delay, scroll, r
     expect(await toggle.isVisible()).toBe(true);
     await tapToggle();
     await page.getByRole("link", { name: "Start here", exact: true }).click();
-    await page.getByRole("heading", { name: "Start With Your Situation", exact: true }).waitFor();
+    await page.getByRole("heading", { name: "Welcome to Ability Village", exact: true }).waitFor();
   } finally {
     await browser.close();
   }

@@ -32,17 +32,6 @@ import StartWithSituation from "@/components/StartWithSituation";
 import { COMMUNITY_HUBS } from "@/data/communityHubs";
 import { getHomeHeroImageChoice } from "@/data/homeHeroImages";
 
-// Ordered by aggregate opening activity recorded in the private hub-description
-// metrics through 2026-09-11. The General route remains first for visitors who
-// do not yet know which hub fits their situation.
-const HERO_START_HERE_HUBS = [
-  { href: "/parents", label: "Start Here: Parents Resource Hub", detail: "Guides and support for families" },
-  { href: "/womens-health", label: "Start Here: Women’s Health Resource Hub", detail: "Health support and practical planning" },
-  { href: "/dentistry", label: "Start Here: Dentistry Resource Hub", detail: "Inclusive dental planning and discovery" },
-  { href: "/education", label: "Start Here: Education Resource Hub", detail: "School, IEP, and 504 pathways" },
-  { href: "/self-advocates", label: "Start Here: Self-Advocates Resource Hub", detail: "Rights, goals, and independent living" },
-] as const;
-
 // ─── DISABILITY AWARENESS DAYS ────────────────────────────────────────────────
 const AWARENESS_MONTHS = [
   { month: 1,  name: "January",   days: [
@@ -1175,32 +1164,15 @@ export default function Home() {
               </p>
 
               <nav aria-label="Homepage starting points" className="relative z-20 mb-4 flex flex-wrap items-start gap-3">
-                <details className="group relative w-full sm:w-auto">
-                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-xl bg-[oklch(0.72_0.15_55)] px-4 py-2.5 text-sm font-bold text-white shadow-lg transition-colors hover:bg-[oklch(0.68_0.15_55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-teal-900 [&::-webkit-details-marker]:hidden">
-                    <Star className="h-4 w-4" aria-hidden="true" />
-                    Start Here
-                    <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" aria-hidden="true" />
-                  </summary>
-                  <div className="absolute left-0 top-[calc(100%+0.5rem)] z-30 w-full min-w-[300px] overflow-hidden rounded-xl border border-slate-200 bg-white py-1 shadow-xl sm:w-[390px]">
-                    <Link href="/start-with-your-situation" className="flex items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-orange-50 focus:outline-none focus-visible:bg-orange-50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-orange-600">
-                      <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-orange-100 text-xs font-extrabold text-orange-800">1</span>
-                      <span><span className="block text-sm font-bold text-slate-950">Start Here — General</span><span className="mt-0.5 block text-xs leading-5 text-slate-600">Choose a first step based on your situation.</span></span>
-                    </Link>
-                    <Link href="/hubs" className="flex items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-teal-50 focus:outline-none focus-visible:bg-teal-50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-700">
-                      <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-teal-100 text-xs font-extrabold text-teal-800">2</span>
-                      <span><span className="block text-sm font-bold text-slate-950">Browse Support Hubs</span><span className="mt-0.5 block text-xs leading-5 text-slate-600">Choose a hub by the support area that fits today.</span></span>
-                    </Link>
-                    <div className="mx-4 border-t border-slate-100" />
-                    {HERO_START_HERE_HUBS.map((hub, index) => (
-                      <Link key={hub.href} href={hub.href} className="flex items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-teal-50 focus:outline-none focus-visible:bg-teal-50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-700">
-                        <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-teal-100 text-xs font-extrabold text-teal-800">{index + 3}</span>
-                        <span><span className="block text-sm font-bold text-slate-950">{hub.label}</span><span className="mt-0.5 block text-xs leading-5 text-slate-600">{hub.detail}</span></span>
-                      </Link>
-                    ))}
-                    <div className="mx-4 border-t border-slate-100" />
-                    <Link href="/community" className="flex items-center justify-between gap-3 px-4 py-3 text-sm font-bold text-teal-800 underline underline-offset-4 hover:bg-teal-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-700">Explore all community hubs <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-                  </div>
-                </details>
+                <Link href="/start-with-your-situation" className="group flex min-h-11 items-center gap-3 rounded-xl bg-[oklch(0.72_0.15_55)] px-4 py-2.5 text-white shadow-lg transition-colors hover:bg-[oklch(0.68_0.15_55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-teal-900">
+                  <Star className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span><span className="block text-sm font-bold">New to Ability Village?</span><span className="mt-0.5 block text-xs leading-5 text-white/90">Discover what’s here and find a useful place to begin.</span><span className="mt-1 block text-xs font-bold text-white sm:hidden">Start Here <ArrowRight className="ml-1 inline h-3.5 w-3.5" /></span></span>
+                  <span className="ml-1 hidden items-center gap-1 text-sm font-bold sm:inline-flex">Start Here <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" /></span>
+                </Link>
+                <Link href="/hubs" className="group flex min-h-11 items-center justify-between gap-3 rounded-xl border border-white/35 bg-slate-950/25 px-4 py-2.5 text-white backdrop-blur-sm transition-colors hover:bg-slate-950/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-teal-900">
+                  <span><span className="block text-sm font-bold">Explore Our Hubs</span><span className="mt-0.5 block text-xs leading-snug text-white/80">Browse every support area at your own pace.</span></span>
+                  <ArrowRight className="h-5 w-5 shrink-0 text-amber-200 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                </Link>
                 <Link href="/directory#why-use-this-directory" className="group flex min-h-11 items-center justify-between gap-3 rounded-xl border border-white/35 bg-slate-950/25 px-4 py-2.5 text-white backdrop-blur-sm transition-colors hover:bg-slate-950/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-teal-900">
                   <span><span className="block text-sm font-bold">Why use this directory?</span><span className="mt-0.5 block text-xs leading-snug text-white/80">See how location, published details, and privacy work.</span></span>
                   <ArrowRight className="h-5 w-5 shrink-0 text-amber-200 transition-transform group-hover:translate-x-1" aria-hidden="true" />
