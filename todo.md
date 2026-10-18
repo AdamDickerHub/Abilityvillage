@@ -5,7 +5,7 @@
 - [x] Add six non-exclusive support pathways, verified existing hub destinations, clearly separated urgent crisis resources, location-selector reuse, secondary Magazine and Get Involved sections, and no account or diagnosis requirement
 - [x] Align the homepage’s first-visitor entry with the Start Here page while retaining a distinct Explore Our Hubs path
 - [x] Add focused source/browser coverage and visual review at desktop and 390px widths without horizontal overflow
-- [ ] Save a checkpoint and production-verify the redesigned public page and homepage Start Here entry
+- [x] Save a checkpoint and production-verify the redesigned public page and homepage Start Here entry, including title, single H1, responsive layout, crisis route, location-selector handoff, and mobile Start Here action
 
 ## Current request: Ability Village Magazine Preview & Hub-First Navigation
 - [x] Preserve all 16 canonical Resource Hubs, their public URLs, existing ownership, and safety pathways while mapping every supplied badge to an approved matching hub placement
