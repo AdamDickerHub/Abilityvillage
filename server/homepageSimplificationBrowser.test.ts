@@ -24,6 +24,11 @@ test("the simplified homepage keeps routes clear and account controls inside men
     expect(await desktopPage.getByRole("button", { name: "Sign in", exact: true }).count()).toBe(0);
     expect(await desktopPage.locator('header a[href="/account"]:visible').count()).toBe(0);
 
+    await desktopPage.getByRole("button", { name: "Explore Our Hubs" }).click();
+    const hubsPanel = desktopPage.locator("#header-hubs-panel");
+    await hubsPanel.getByRole("link", { name: "Parents & Families", exact: true }).waitFor();
+    expect(await hubsPanel.locator('a[href="/veterans"]').count()).toBe(1);
+
     await desktopPage.getByRole("button", { name: "About" }).click();
     const aboutPanel = desktopPage.locator("#header-about-panel");
     await aboutPanel.getByRole("heading", { name: "How we share trustworthy, practical information." }).waitFor();

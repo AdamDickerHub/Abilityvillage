@@ -133,7 +133,7 @@ export default function Header() {
                 aria-controls="header-hubs-panel"
                 onMouseEnter={() => openMenuPanel("hubs")}
                 onMouseLeave={schedulePanelClose}
-                onClick={() => setOpenPanel(openPanel === "hubs" ? null : "hubs")}
+                onClick={() => openMenuPanel("hubs")}
                 className={`inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-2 text-sm font-medium transition-colors ${openPanel === "hubs" ? "bg-teal-50 text-teal-900" : "text-slate-700 hover:bg-slate-50 hover:text-teal-900"}`}
               >
                 Explore Our Hubs <ChevronDown className={`h-3.5 w-3.5 transition-transform ${openPanel === "hubs" ? "rotate-180" : ""}`} />
@@ -147,7 +147,7 @@ export default function Header() {
                 aria-controls="header-about-panel"
                 onMouseEnter={() => openMenuPanel("about")}
                 onMouseLeave={schedulePanelClose}
-                onClick={() => setOpenPanel(openPanel === "about" ? null : "about")}
+                onClick={() => openMenuPanel("about")}
                 className={`inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-2 text-sm font-medium transition-colors ${openPanel === "about" ? "bg-teal-50 text-teal-900" : "text-slate-700 hover:bg-slate-50 hover:text-teal-900"}`}
               >
                 About <ChevronDown className={`h-3.5 w-3.5 transition-transform ${openPanel === "about" ? "rotate-180" : ""}`} />
