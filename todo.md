@@ -6,7 +6,7 @@
 - [x] Add public page-interest reporting as server-side daily aggregate counters only, with a fixed allowlist of public entry surfaces and hub roots; never retain visitor, URL-query, referrer, or device identifiers
 - [x] Build a protected visual administrator report for aggregate page interest and link it from administrator navigation without making unique-visitor or journey claims
 - [x] Generate and apply migration 0061; add source/browser/privacy coverage and verify the responsive signed-out admin boundary
-- [ ] Save a checkpoint and production-verify public tracking, protected admin access, documented aliases, and the selected decision records
+- [x] Save a checkpoint and production-verify public tracking, protected admin access, documented aliases, and the selected decision records; preserve the launch dataset by removing 43 pre-release test counts before traffic collection began
 
 ## Current request: Sitewide Information Architecture & Visitor Flow
 - [x] Produce an evidence-based content inventory, sitemap review, content-to-hub mapping, duplicate/redirect register, and editorial-gap register without exposing private submissions or inventing content
