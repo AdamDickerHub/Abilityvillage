@@ -6,7 +6,7 @@
 - [x] Update primary navigation to Explore Our Hubs, Magazine, Get Involved, and About; retain directory, resource, Start Here, mobile, footer, and existing hub pathways
 - [x] Upgrade `/hubs` with accessible search, life-area filters, result feedback, compact readable hub marks, and clear supporter-art review disclosure
 - [x] Add focused source/browser coverage and review desktop plus 390px layouts without horizontal overflow
-- [ ] Collect governance approval for supporter-art wording/placement, contributor consent, editorial charter, and any future commerce terms before turning the preview into a publication or storefront
+- [-] Future release gate: collect governance approval for supporter-art wording/placement, contributor consent, editorial charter, and any future commerce terms before turning the preview into a publication or storefront. Intentionally deferred; no approval is inferred from the supplied design brief.
 
 ## Current request: Homepage Hero Image
 - [x] Replace the Justin Gonyea homepage hero with the approved inclusive Community support gathering image

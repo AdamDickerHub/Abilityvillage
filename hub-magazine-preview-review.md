@@ -45,6 +45,16 @@ All existing hubs, root paths, and underlying content remain intact. Magazine-fa
 - `/hubs` — searchable and life-area-filterable hub directory for all 16 retained Resource Hubs.
 - Header navigation — **Explore Our Hubs**, **Magazine**, **Get Involved**, and **About**, with directory and resource discovery retained inside the hub menu.
 
+## Production verification
+
+Verified on **October 18, 2026** after deployment propagation:
+
+- The live Magazine route displays its November 2026 preview heading, non-commercial review notice, full Hub directory, and existing-hub links.
+- The live Hub directory exposes all 16 entries, the new life-area filters, and search. A production `housing` search returned **3 of 16** hubs, preserving the expected housing-related results.
+- At a 390px phone viewport, both the live Magazine and Hub directory pages remained free of horizontal overflow.
+- All eight supplied concept-art assets (six hub-aligned items and two proposed collection items) loaded from managed storage at their full source dimensions.
+- The live Magazine preview exposed no checkout, add-to-cart, or pre-order control.
+
 ## Decisions needed before an actual launch
 
 - Approve or revise each supporter-art treatment and the naming conventions.
