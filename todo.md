@@ -9,7 +9,7 @@
 - [x] Reorganize Resources & Tools, Articles & Stories, podcasts/videos/printables, sitewide search labeling, Find Help/Directory, and location guidance around working data and clear empty/loading/error states
 - [x] Refocus Magazine and Get Involved paths around confirmed current actions; simplify footer/navigation language and remove public development notes or placeholder social links
 - [x] Add regression coverage, run representative journeys, and conduct responsive/keyboard reviews without horizontal overflow
-- [ ] Save a checkpoint, production-verify the reorganized public journeys, and publish the requested reorganization deliverables
+- [x] Save checkpoints and production-verify the reorganized public journeys; publish the inventory, revised sitemap, mapping, review registers, and verification record in `audits/sitewide-information-architecture/`
 
 ## Current request: Homepage Simplification & Clear Entry Points
 - [x] Replace the dense homepage with a concise hero and three primary routes: Start Here, Find Help, and Explore Our Hubs
