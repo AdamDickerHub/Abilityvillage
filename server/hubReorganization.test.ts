@@ -71,7 +71,7 @@ describe("five-group Support Hubs reorganization", () => {
     expect(header).not.toContain('{ key: "futureCare", label: "Plan Ahead" },');
     expect(footer).toContain('["Browse Support Hubs", "/hubs"]');
     expect(home).toContain('href="/hubs"');
-    expect(home).toContain("Browse Support Hubs");
+    expect(home).toContain("Explore our hubs");
   });
 
   it("removes the Gardening promotion from primary site discovery while retaining direct route handling", () => {

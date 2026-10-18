@@ -123,8 +123,8 @@ export default function SupportHubs() {
             </div>
             <div className="mt-4 flex flex-wrap items-center gap-2">
               <span className="mr-1 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-slate-500"><SlidersHorizontal className="h-3.5 w-3.5" /> Filter by life area</span>
-              <button type="button" onClick={() => setActiveGroup("all")} className={`rounded-full border px-3 py-2 text-sm font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2 ${activeGroup === "all" ? "border-teal-700 bg-teal-700 text-white" : "border-slate-200 bg-white text-slate-700 hover:border-teal-300 hover:bg-teal-50"}`}>All hubs</button>
-              {groups.map((group) => <button key={group.id} type="button" onClick={() => setActiveGroup(group.id)} className={`rounded-full border px-3 py-2 text-sm font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2 ${activeGroup === group.id ? "border-teal-700 bg-teal-700 text-white" : "border-slate-200 bg-white text-slate-700 hover:border-teal-300 hover:bg-teal-50"}`}>{group.title}</button>)}
+              <button type="button" aria-pressed={activeGroup === "all"} onClick={() => setActiveGroup("all")} className={`rounded-full border px-3 py-2 text-sm font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2 ${activeGroup === "all" ? "border-teal-700 bg-teal-700 text-white" : "border-slate-200 bg-white text-slate-700 hover:border-teal-300 hover:bg-teal-50"}`}>All hubs</button>
+              {groups.map((group) => <button key={group.id} type="button" aria-pressed={activeGroup === group.id} onClick={() => setActiveGroup(group.id)} className={`rounded-full border px-3 py-2 text-sm font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2 ${activeGroup === group.id ? "border-teal-700 bg-teal-700 text-white" : "border-slate-200 bg-white text-slate-700 hover:border-teal-300 hover:bg-teal-50"}`}>{group.title}</button>)}
             </div>
           </div>
         </section>

@@ -1,5 +1,14 @@
 # AbilityHub TODO
 
+## Current request: Homepage Simplification & Clear Entry Points
+- [x] Replace the dense homepage with a concise hero and three primary routes: Start Here, Find Help, and Explore Our Hubs
+- [x] Add a restrained featured-hubs section, practical tool cards, a short “Why Ability Village works” strip, dynamic latest-guidance cards, contribution paths, and a compact newsletter sign-up
+- [x] Preserve all existing content through its original hub, directory, resource, tool, podcast, blog, contribution, and safety routes; document the move map in `homepage-simplification-map.md`
+- [x] Move desktop Sign In/Account access into the About menu and retain mobile account access inside its navigation menu; add pressed-state semantics to hub directory filters
+- [x] Make the footer newsletter sign-up compact so the site closes without reintroducing a large homepage-style panel
+- [x] Add focused regression coverage and complete desktop/390px visual review without horizontal overflow
+- [ ] Save a checkpoint and production-verify the public home page, menus, and preserved entry routes
+
 ## Current request: Start Here First-Visit Experience
 - [x] Redesign `/start-with-your-situation` as a welcoming Start Here page with a single clear H1, concise explanation of the site, Home > Start Here breadcrumb, and its original stable URL
 - [x] Add six non-exclusive support pathways, verified existing hub destinations, clearly separated urgent crisis resources, location-selector reuse, secondary Magazine and Get Involved sections, and no account or diagnosis requirement

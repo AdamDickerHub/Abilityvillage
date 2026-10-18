@@ -198,9 +198,9 @@ export default function Footer() {
 
       {/* Bottom bar */}
       {/* Newsletter signup */}
-      <div style={{ backgroundColor: "oklch(0.28 0.06 240)", borderTop: "1px solid oklch(0.32 0.06 240)", borderBottom: "1px solid oklch(0.32 0.06 240)" }} className="py-10">
-        <div className="container max-w-2xl mx-auto text-center">
-          <NewsletterSignup variant="inline" />
+      <div style={{ backgroundColor: "oklch(0.28 0.06 240)", borderTop: "1px solid oklch(0.32 0.06 240)", borderBottom: "1px solid oklch(0.32 0.06 240)" }} className="py-6">
+        <div className="container mx-auto max-w-md">
+          <NewsletterSignup variant="sidebar" />
         </div>
       </div>
 

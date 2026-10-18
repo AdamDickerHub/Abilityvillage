@@ -35,7 +35,7 @@ test("Start Here gives first-time visitors clear mobile and desktop paths withou
 
     const homePage = await phone.newPage();
     await homePage.goto("/", { waitUntil: "domcontentloaded" });
-    const startHereEntry = homePage.getByRole("link", { name: /New to Ability Village?.*Start Here/ });
+    const startHereEntry = homePage.getByRole("link", { name: "Start here", exact: true });
     await startHereEntry.waitFor();
     await startHereEntry.click();
     await homePage.getByRole("heading", { name: "Welcome to Ability Village", exact: true }).waitFor();

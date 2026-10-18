@@ -42,7 +42,7 @@ test("mobile hamburger remains visible and touch-operable after delay, scroll, r
     expect(pixelNineWidth.root).toBeLessThanOrEqual(pixelNineWidth.viewport + 1);
     expect(await toggle.isVisible()).toBe(true);
     await tapToggle();
-    await page.getByRole("link", { name: "Start here", exact: true }).click();
+    await page.getByRole("dialog", { name: "Mobile navigation" }).getByRole("link", { name: "Start here", exact: true }).click();
     await page.getByRole("heading", { name: "Welcome to Ability Village", exact: true }).waitFor();
   } finally {
     await browser.close();

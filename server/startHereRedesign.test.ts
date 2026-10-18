@@ -66,10 +66,11 @@ describe("Start Here redesign", () => {
   });
 
   it("aligns the homepage first-visit action with Start Here while keeping hubs distinct", () => {
-    expect(home).toContain("New to Ability Village?");
-    expect(home).toContain("Discover what’s here and find a useful place to begin.");
+    expect(home).toContain("A clear starting place for disability support.");
+    expect(home).toContain("Three ways to begin");
     expect(home).toContain('href="/start-with-your-situation"');
-    expect(home).toContain("Explore Our Hubs");
+    expect(home).toContain("Explore our hubs");
+    expect(home).toContain('href="/hubs"');
     expect(home).not.toContain("HERO_START_HERE_HUBS");
   });
 });

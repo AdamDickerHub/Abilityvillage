@@ -83,100 +83,6 @@ const conditionCategories = [
   ]},
 ];
 
-// ─── USER AVATAR MENU ────────────────────────────────────────────────────────
-function UserAvatarMenu({ user, logout }: { user: { name?: string | null; email?: string | null; role?: string } | null; logout: () => void }) {
-  const [open, setOpen] = useState(false);
-  const ref = React.useRef<HTMLDivElement>(null);
-  const firstName = user?.name?.split(" ")[0] ?? user?.email?.split("@")[0] ?? "Me";
-  const initial = firstName[0]?.toUpperCase() ?? "U";
-
-  // Close on outside click
-  React.useEffect(() => {
-    const handler = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
-    };
-    document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
-  }, []);
-
-  return (
-    <div ref={ref} className="relative">
-      <button
-        onClick={() => setOpen(o => !o)}
-        className="flex items-center gap-2 px-2.5 py-1.5 rounded-xl border border-gray-200 hover:border-[oklch(0.48_0.12_192)] hover:bg-[oklch(0.97_0.02_192)] transition-all duration-150 group"
-        title={`Signed in as ${user?.name ?? user?.email ?? "you"}`}
-      >
-        {/* Avatar circle */}
-        <div
-          className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-white flex-shrink-0"
-          style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
-        >
-          {initial}
-        </div>
-        <span className="text-sm font-medium text-gray-700 group-hover:text-[oklch(0.48_0.12_192)] max-w-[80px] truncate hidden xl:block">
-          {firstName}
-        </span>
-        <ChevronDown className="h-3.5 w-3.5 text-gray-400 group-hover:text-[oklch(0.48_0.12_192)] transition-transform duration-150" style={{ transform: open ? "rotate(180deg)" : "none" }} />
-      </button>
-
-      {open && (
-        <div className="absolute right-0 top-full mt-2 w-52 bg-white rounded-2xl shadow-xl border border-gray-100 z-50 overflow-hidden py-1.5">
-          {/* User info */}
-          <div className="px-4 py-3 border-b border-gray-100">
-            <div className="text-sm font-semibold text-gray-900 truncate">{user?.name ?? "My Account"}</div>
-            {user?.email && <div className="text-xs text-gray-400 truncate">{user.email}</div>}
-          </div>
-          {/* Links */}
-          <div className="py-1">
-            {[
-              { href: "/account", icon: User, label: "My Account" },
-              { href: "/account", icon: Bookmark, label: "Saved Resources" },
-              { href: "/toolkit", icon: Zap, label: "My Toolkit" },
-              { href: "/my-listing", icon: Building2, label: "My Listing" },
-            ].map(({ href, icon: Icon, label }) => (
-              <Link
-                key={label}
-                href={href}
-                onClick={() => setOpen(false)}
-                className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-[oklch(0.97_0.02_192)] hover:text-[oklch(0.48_0.12_192)] transition-colors"
-              >
-                <Icon className="h-4 w-4 flex-shrink-0" />
-                {label}
-              </Link>
-            ))}
-            {user?.role === "admin" && (
-              <>
-                <Link href="/admin" onClick={() => setOpen(false)} className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-[oklch(0.97_0.02_192)] hover:text-[oklch(0.48_0.12_192)] transition-colors"><Shield className="h-4 w-4 flex-shrink-0" />Admin Dashboard</Link>
-                <Link href="/admin/podcasts" onClick={() => setOpen(false)} className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-[oklch(0.97_0.02_192)] hover:text-[oklch(0.48_0.12_192)] transition-colors"><Headphones className="h-4 w-4 flex-shrink-0" />Podcast Workspace</Link>
-              </>
-            )}
-            {(user?.role === "admin" || user?.role === "editor") && (
-              <Link
-                href="/editors"
-                onClick={() => setOpen(false)}
-                className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-[oklch(0.97_0.02_192)] hover:text-[oklch(0.48_0.12_192)] transition-colors"
-              >
-                <Edit2 className="h-4 w-4 flex-shrink-0" />
-                Editor Workspace
-              </Link>
-            )}
-          </div>
-          {/* Sign out */}
-          <div className="border-t border-gray-100 py-1">
-            <button
-              onClick={() => { setOpen(false); logout(); }}
-              className="flex items-center gap-3 w-full px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition-colors"
-            >
-              <LogOut className="h-4 w-4 flex-shrink-0" />
-              Sign Out
-            </button>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
-
 export default function Header() {
   const [activePanel, setActivePanel] = useState<MegaPanel>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -285,21 +191,21 @@ export default function Header() {
 
             {/* Desktop nav */}
             <nav className="hidden lg:flex items-center gap-1">
-              <Link href="/start-with-your-situation" className="px-3 py-2 text-sm font-bold text-[oklch(0.48_0.12_192)] transition hover:text-[oklch(0.34_0.11_192)] hover:underline">Start Here</Link>
+              <Link href="/start-with-your-situation" className="whitespace-nowrap px-2 py-2 text-sm font-bold text-[oklch(0.48_0.12_192)] transition hover:text-[oklch(0.34_0.11_192)] hover:underline">Start Here</Link>
               {[
                 { key: "supportHubs", label: "Explore Our Hubs" },
                 { key: "magazine", label: "Magazine", href: "/magazine" },
                 { key: "getInvolved", label: "Get Involved", href: "/get-involved" },
                 { key: "about", label: "About" },
               ].map(({ key, label, href }) => href ? (
-                <Link key={key} href={href} className="px-3 py-2 text-sm font-medium text-gray-700 transition hover:text-[oklch(0.48_0.12_192)] hover:underline">{label}</Link>
+                <Link key={key} href={href} className="whitespace-nowrap px-2 py-2 text-sm font-medium text-gray-700 transition hover:text-[oklch(0.48_0.12_192)] hover:underline">{label}</Link>
               ) : (
                 <button
                   key={key}
                   onMouseEnter={() => openPanel(key as MegaPanel)}
                   onMouseLeave={scheduleClose}
                   onClick={() => setActivePanel(activePanel === key ? null : key as MegaPanel)}
-                  className={`flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-150 ${
+                  className={`flex items-center gap-1 whitespace-nowrap px-2 py-2 rounded-lg text-sm font-medium transition-all duration-150 ${
                     activePanel === key
                       ? "text-[oklch(0.48_0.12_192)] bg-[oklch(0.94_0.04_192)]"
                       : "text-gray-700 hover:text-[oklch(0.48_0.12_192)] hover:bg-[oklch(0.96_0.02_192)]"
@@ -311,9 +217,9 @@ export default function Header() {
               ))}
               {cmsMainNavigation.map(item => (
                 item.external ? (
-                  <a key={`cms-${item.id}`} href={item.href} target="_blank" rel="noreferrer" className="px-3 py-2 text-sm font-medium text-gray-700 transition hover:text-[oklch(0.48_0.12_192)]">{item.label}</a>
+                  <a key={`cms-${item.id}`} href={item.href} target="_blank" rel="noreferrer" className="whitespace-nowrap px-2 py-2 text-sm font-medium text-gray-700 transition hover:text-[oklch(0.48_0.12_192)]">{item.label}</a>
                 ) : (
-                  <Link key={`cms-${item.id}`} href={item.href} className="px-3 py-2 text-sm font-medium text-gray-700 transition hover:text-[oklch(0.48_0.12_192)]">{item.label}</Link>
+                  <Link key={`cms-${item.id}`} href={item.href} className="whitespace-nowrap px-2 py-2 text-sm font-medium text-gray-700 transition hover:text-[oklch(0.48_0.12_192)]">{item.label}</Link>
                 )
               ))}
             </nav>
@@ -335,54 +241,6 @@ export default function Header() {
               <Heart className="h-4 w-4" />
               Support
             </Link>
-            {/* Account / Auth buttons */}
-              {isAuthenticated ? (
-                <div className="hidden lg:flex items-center gap-1">
-                  <UserAvatarMenu user={user} logout={logout} />
-                </div>
-              ) : (
-                <div className="hidden lg:flex items-center gap-1">
-                  <button
-                    onClick={() => startLogin()}
-                    className="flex items-center gap-1.5 text-sm font-medium px-3 py-2 rounded-lg text-gray-700 hover:text-[oklch(0.48_0.12_192)] hover:bg-[oklch(0.96_0.02_192)] transition-all duration-150"
-                    aria-label="Sign in securely to Ability Village"
-                    title="Sign in securely — Ability Village does not use a separate site password"
-                  >
-                    <Users className="h-4 w-4" />
-                    Sign In
-                  </button>
-                  <a
-                    href="https://manus.im/"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hidden xl:inline-flex items-center px-2 py-2 text-xs font-semibold text-[oklch(0.48_0.12_192)] underline underline-offset-4 hover:text-[oklch(0.34_0.11_192)]"
-                  >
-                    New? Create account
-                  </a>
-
-                </div>
-              )}
-              {isAuthenticated ? (
-                <Link
-                  href="/account"
-                  className="mr-14 inline-flex items-center gap-1.5 rounded-xl border border-teal-100 bg-teal-50 px-3 py-2 text-sm font-bold text-teal-800 shadow-sm transition-colors hover:bg-teal-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 lg:hidden"
-                  aria-label="Open my account"
-                >
-                  <User className="h-4 w-4" />
-                  <span>Account</span>
-                </Link>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => startLogin()}
-                  className="mr-14 inline-flex items-center gap-1.5 rounded-xl border border-teal-100 bg-teal-50 px-3 py-2 text-sm font-bold text-teal-800 shadow-sm transition-colors hover:bg-teal-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 lg:hidden"
-                  aria-label="Sign in securely to Ability Village"
-                  title="Sign in securely — Ability Village does not use a separate site password"
-                >
-                  <User className="h-4 w-4" />
-                  <span>Sign In</span>
-                </button>
-              )}
               {/* Bookmarks button */}
               <button
                 onClick={() => setSavedPanelOpen(true)}
@@ -676,6 +534,23 @@ export default function Header() {
                       </div>
                     </Link>
                   ))}
+                  <div className="col-span-full mt-1 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
+                    <p className="text-xs leading-5 text-slate-500">Account access stays here so the main navigation remains focused on finding help.</p>
+                    {isAuthenticated ? (
+                      <div className="flex flex-wrap gap-2">
+                        <Link href="/account" className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-teal-700 px-3 py-2 text-sm font-bold text-white transition hover:bg-teal-800">
+                          <User className="h-4 w-4" /> Open my account
+                        </Link>
+                        <button type="button" onClick={logout} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-bold text-slate-700 transition hover:bg-slate-50">
+                          <LogOut className="h-4 w-4" /> Sign out
+                        </button>
+                      </div>
+                    ) : (
+                      <button type="button" onClick={() => startLogin()} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-teal-700 px-3 py-2 text-sm font-bold text-white transition hover:bg-teal-800">
+                        <User className="h-4 w-4" /> Sign in
+                      </button>
+                    )}
+                  </div>
                 </div>
               )}
             </div>
