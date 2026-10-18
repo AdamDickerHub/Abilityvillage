@@ -91,6 +91,7 @@ const hubColumns = [
       ["Browse Support Hubs", "/hubs"],
       ["Community & Participation", "/community-participation"],
       ["Blog & Articles", "/blog"],
+      ["Ability Village Magazine Preview", "/magazine"],
       ["Support Groups", "/support-groups"],
       ["Resource Alignment Policy", "/resource-standards"],
       ["Life Stage Playbooks", "/playbooks"],

@@ -61,10 +61,11 @@ describe("five-group Support Hubs reorganization", () => {
     expect(communityParticipation).toContain('href: "/history"');
   });
 
-  it("makes the new pathways discoverable from desktop, mobile, footer, and home actions", () => {
+  it("makes the current hub directory and retained pathways discoverable from desktop, mobile, footer, and home actions", () => {
     expect(header).toContain('href="/start-with-your-situation"');
-    expect(header).toContain('label: "Support Hubs"');
-    expect(header).toContain('href: "/community-participation"');
+    expect(header).toContain('label: "Explore Our Hubs"');
+    expect(header).toContain('href: "/magazine"');
+    expect(header).toContain('href: "/get-involved"');
     expect(header).toContain('href="/hubs"');
     expect(header).not.toContain('{ key: "conditions", label: "Conditions" },');
     expect(header).not.toContain('{ key: "futureCare", label: "Plan Ahead" },');

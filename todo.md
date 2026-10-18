@@ -1,5 +1,13 @@
 # AbilityHub TODO
 
+## Current request: Ability Village Magazine Preview & Hub-First Navigation
+- [x] Preserve all 16 canonical Resource Hubs, their public URLs, existing ownership, and safety pathways while mapping supplied supporter-art concepts to reviewable presentation treatments
+- [x] Build a staged `/magazine` November 2026 preview with a full hub directory, proposed cross-hub editorial themes, review boundaries, launch-update signup, and no invented checkout, pricing, contributor, or fulfillment terms
+- [x] Update primary navigation to Explore Our Hubs, Magazine, Get Involved, and About; retain directory, resource, Start Here, mobile, footer, and existing hub pathways
+- [x] Upgrade `/hubs` with accessible search, life-area filters, result feedback, compact readable hub marks, and clear supporter-art review disclosure
+- [x] Add focused source/browser coverage and review desktop plus 390px layouts without horizontal overflow
+- [ ] Collect governance approval for supporter-art wording/placement, contributor consent, editorial charter, and any future commerce terms before turning the preview into a publication or storefront
+
 ## Current request: Homepage Hero Image
 - [x] Replace the Justin Gonyea homepage hero with the approved inclusive Community support gathering image
 - [x] Preserve the existing hero message, contrast treatment, responsive layout, and accessible alternative text

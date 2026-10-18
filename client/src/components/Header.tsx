@@ -21,6 +21,7 @@ import { useBookmarksContext } from "@/contexts/BookmarksContext";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { startLogin } from "@/const";
 import { trpc } from "@/lib/trpc";
+import HubVisualMark from "@/components/HubVisualMark";
 import { getGroupedPublishedHubs } from "@shared/hubArchitecture";
 
 type MegaPanel = "conditions" | "findHelp" | "community" | "supportHubs" | "dentistry" | "technology" | "resources" | "futureCare" | "about" | null;
@@ -34,7 +35,7 @@ const mobileQuickPaths = [
   { href: "/benefits-guide", label: "Benefits", icon: DollarSign },
   { href: "/give", label: "Give", icon: Heart },
   { href: "/crisis", label: "Crisis support", icon: LifeBuoy },
-  { href: "/events", label: "Events", icon: Calendar },
+  { href: "/magazine", label: "Magazine", icon: BookOpen },
 ];
 
 const conditionCategories = [
@@ -286,10 +287,9 @@ export default function Header() {
             <nav className="hidden lg:flex items-center gap-1">
               <Link href="/start-with-your-situation" className="px-3 py-2 text-sm font-bold text-[oklch(0.48_0.12_192)] transition hover:text-[oklch(0.34_0.11_192)] hover:underline">Start Here</Link>
               {[
-                { key: "supportHubs", label: "Support Hubs" },
-                { key: "findHelp", label: "Find Help" },
-                { key: "resources", label: "Resources" },
-                { key: "communityParticipation", label: "Community & Participation", href: "/community-participation" },
+                { key: "supportHubs", label: "Explore Our Hubs" },
+                { key: "magazine", label: "Magazine", href: "/magazine" },
+                { key: "getInvolved", label: "Get Involved", href: "/get-involved" },
                 { key: "about", label: "About" },
               ].map(({ key, label, href }) => href ? (
                 <Link key={key} href={href} className="px-3 py-2 text-sm font-medium text-gray-700 transition hover:text-[oklch(0.48_0.12_192)] hover:underline">{label}</Link>
@@ -321,26 +321,19 @@ export default function Header() {
             {/* CTA + mobile toggle */}
             <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-3">
               <Link
-                href="/blog"
-                className="hidden lg:flex items-center gap-2 text-sm font-medium px-3 py-2 rounded-lg text-gray-700 hover:text-[oklch(0.48_0.12_192)] hover:bg-[oklch(0.96_0.02_192)] transition-all duration-150"
-              >
-                <BookOpen className="h-4 w-4" />
-                Blog
-              </Link>
-              <Link
-                href="/give"
+                href="/directory"
                 className="hidden lg:flex items-center gap-1.5 text-sm font-bold px-3 py-2 rounded-lg text-[oklch(0.48_0.12_192)] hover:bg-[oklch(0.96_0.02_192)] transition-all duration-150"
               >
-                <Heart className="h-4 w-4" />
-                Give
+                <Search className="h-4 w-4" />
+                Search
               </Link>
               <Link
-              href="/sponsors"
+              href="/give"
               className="hidden md:flex items-center gap-2 text-sm font-semibold px-4 py-2 rounded-lg text-white transition-all duration-200 hover:-translate-y-0.5"
               style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
             >
-              <Star className="h-4 w-4" />
-              Sponsors
+              <Heart className="h-4 w-4" />
+              Support
             </Link>
             {/* Account / Auth buttons */}
               {isAuthenticated ? (
@@ -546,7 +539,7 @@ export default function Header() {
                   <div className="flex flex-col gap-3 border-b border-slate-100 pb-5 md:flex-row md:items-end md:justify-between">
                     <div>
                       <p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-800">Organized around the next thing you need to do</p>
-                      <h3 className="mt-1 text-xl font-bold text-slate-950" style={{ fontFamily: "'Playfair Display', serif" }}>Browse Support Hubs by life area</h3>
+                      <h3 className="mt-1 text-xl font-bold text-slate-950" style={{ fontFamily: "'Playfair Display', serif" }}>Explore our hubs by life area</h3>
                       <p className="mt-1 max-w-2xl text-sm text-slate-600">Choose a broad life area, then start with a practical task. Existing guides and tools stay in their current public homes.</p>
                     </div>
                     <Link href="/hubs" className="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-teal-800 underline decoration-teal-300 underline-offset-4 hover:text-teal-950">
@@ -561,14 +554,19 @@ export default function Header() {
                         <ul className="mt-3 space-y-2">
                           {group.hubs.map((hub) => (
                             <li key={hub.id}>
-                              <Link href={hub.rootPath} className="text-sm font-semibold text-teal-800 underline decoration-teal-200 underline-offset-4 transition-colors hover:text-teal-950">
-                                {hub.title}
-                              </Link>
+                                <Link href={hub.rootPath} className="flex items-center gap-2 text-sm font-semibold text-teal-800 underline decoration-teal-200 underline-offset-4 transition-colors hover:text-teal-950">
+                                <HubVisualMark hubId={hub.id} size="sm" />{hub.title}
+                                </Link>
                             </li>
                           ))}
                         </ul>
                       </section>
                     ))}
+                  </div>
+                  <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3 border-t border-slate-100 pt-4 text-sm font-semibold">
+                    <Link href="/directory" className="inline-flex items-center gap-2 text-teal-800 underline decoration-teal-300 underline-offset-4 hover:text-teal-950"><Search className="h-4 w-4" /> Search the directory</Link>
+                    <Link href="/resources" className="inline-flex items-center gap-2 text-teal-800 underline decoration-teal-300 underline-offset-4 hover:text-teal-950"><BookOpen className="h-4 w-4" /> Browse resources &amp; tools</Link>
+                    <Link href="/start-with-your-situation" className="inline-flex items-center gap-2 text-teal-800 underline decoration-teal-300 underline-offset-4 hover:text-teal-950"><Sparkles className="h-4 w-4" /> Start with my situation</Link>
                   </div>
                 </div>
               )}
@@ -752,7 +750,7 @@ export default function Header() {
             </section>
             <details className="group rounded-2xl border border-slate-200 bg-white p-2">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-3 py-3 font-bold text-slate-800 hover:bg-slate-50">
-                <span>Support Hubs by life area</span><ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
+                <span>Explore Our Hubs</span><ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
               </summary>
               <div className="mt-2 space-y-4 border-t border-slate-100 px-3 pb-3 pt-4">
                 <Link href="/hubs" onClick={closeMobileMenu} className="inline-flex items-center gap-2 text-sm font-bold text-teal-800 underline decoration-teal-300 underline-offset-4 hover:text-teal-950">
@@ -763,8 +761,8 @@ export default function Header() {
                     <p className="text-xs font-bold uppercase tracking-[0.12em] text-slate-500">{group.title}</p>
                     <div className="mt-2 flex flex-wrap gap-2">
                       {group.hubs.map((hub) => (
-                        <Link key={hub.id} href={hub.rootPath} onClick={closeMobileMenu} className="rounded-full border border-teal-100 bg-teal-50 px-3 py-2 text-sm font-semibold text-teal-900 transition-colors hover:bg-teal-100">
-                          {hub.title}
+                        <Link key={hub.id} href={hub.rootPath} onClick={closeMobileMenu} className="inline-flex items-center gap-1.5 rounded-full border border-teal-100 bg-teal-50 px-3 py-2 text-sm font-semibold text-teal-900 transition-colors hover:bg-teal-100">
+                          <HubVisualMark hubId={hub.id} size="sm" />{hub.title}
                         </Link>
                       ))}
                     </div>
@@ -778,8 +776,9 @@ export default function Header() {
               {[
                 { href: "/", label: "Home", icon: Home },
                 { href: "/start-with-your-situation", label: "Start Here", icon: Sparkles },
-                { href: "/hubs", label: "Support Hubs", icon: Compass },
-                { href: "/community-participation", label: "Community & Participation", icon: HeartHandshake },
+                { href: "/hubs", label: "Explore Our Hubs", icon: Compass },
+                { href: "/magazine", label: "Magazine", icon: BookOpen },
+                { href: "/get-involved", label: "Get Involved", icon: HeartHandshake },
                 { href: "/conditions", label: "Conditions", icon: Brain },
                 { href: "/directory", label: "Find Help / Directory", icon: Search },
                 ...cmsMainNavigation.filter(item => !item.external).map(item => ({ href: item.href, label: item.label, icon: FileText })),
