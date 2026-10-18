@@ -7,7 +7,7 @@
 - [x] Move desktop Sign In/Account access into the About menu and retain mobile account access inside its navigation menu; add pressed-state semantics to hub directory filters
 - [x] Make the footer newsletter sign-up compact so the site closes without reintroducing a large homepage-style panel
 - [x] Add focused regression coverage and complete desktop/390px visual review without horizontal overflow
-- [ ] Save a checkpoint and production-verify the public home page, menus, and preserved entry routes
+- [x] Save a checkpoint and production-verify the public home page, menus, and preserved entry routes; all seven retained entry routes return 200, 390px has no overflow, mobile account access remains in the navigation menu, and desktop account access appears only in About
 
 ## Current request: Start Here First-Visit Experience
 - [x] Redesign `/start-with-your-situation` as a welcoming Start Here page with a single clear H1, concise explanation of the site, Home > Start Here breadcrumb, and its original stable URL
