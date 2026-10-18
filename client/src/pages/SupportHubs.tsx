@@ -52,7 +52,6 @@ function HubCard({ hub }: { hub: HubArchitectureRecord }) {
         <HubLink href={hub.rootPath} className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2">
           Open {hub.title} <ArrowRight className="h-4 w-4" />
         </HubLink>
-        {visual.supporterArtwork && <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-900">Artwork review in progress</span>}
         {hub.reviewStatus === "editorial review needed" && <span className="text-xs font-medium text-slate-500">Some requested expansion topics remain under editorial review.</span>}
       </div>
 
@@ -132,7 +131,7 @@ export default function SupportHubs() {
 
         <div className="container max-w-6xl py-10 md:py-14">
           <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950">
-            <div className="flex gap-3"><ShieldCheck className="mt-0.5 h-5 w-5 shrink-0" /><p><strong>Clear scope, no duplicate pages:</strong> this directory organizes published Ability Village pathways. Magazine-facing presentation labels and submitted supporter artwork do not create new programs, provider approvals, or changed hub routes.</p></div>
+            <div className="flex gap-3"><ShieldCheck className="mt-0.5 h-5 w-5 shrink-0" /><p><strong>Clear scope, no duplicate pages:</strong> this directory organizes published Ability Village pathways. The approved supporter badges appear in their matching hub pages, while all hub routes and practical support paths stay the same.</p></div>
           </div>
 
           {filteredGroups.length > 0 ? (

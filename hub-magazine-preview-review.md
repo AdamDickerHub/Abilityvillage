@@ -1,63 +1,40 @@
-# Ability Village Magazine & Hub Directory — Staged Review
+# Ability Village Magazine & Hub Directory — Approved Implementation
 
-**Status:** Reviewable preview built; not a live magazine store.
+**Status:** The Magazine preview and hub-specific badges are approved for public display. The Magazine remains an editorial preview rather than a checkout or subscription storefront.
 
-The public preview at `/magazine` uses the supplied supporter-art concepts as **review-required artwork**. It does not introduce checkout, pricing, subscriptions, named contributors, confirmed interviews, or a confirmed issue lineup. The planned launch message is **November 2026**.
+## Hub badge placement
 
-## Canonical hub reconciliation
+All existing hubs, root paths, and underlying content remain intact. The approved badge artwork has been removed from the Magazine gallery and is displayed only in the matching Resource Hub’s practical-pathway area.
 
-All existing hubs, root paths, and underlying content remain intact. Magazine-facing labels are presentation language only; they do not rename, merge, or replace canonical Ability Village Resource Hubs.
+| Badge artwork | Matching Resource Hub | Public route |
+| --- | --- | --- |
+| Adult Life & Independence | Self-Advocates Resource Hub | `/self-advocates` |
+| Veterans & Transitions | Veterans Resource Hub | `/veterans` |
+| Learning & Family Advocacy | Education Resource Hub | `/education` |
+| Emotional Regulation | Education Resource Hub | `/education` |
+| Dentistry | Dentistry Resource Hub | `/dentistry` |
+| Women’s Health, Postpartum & NICU | Women’s Health Resource Hub | `/womens-health` |
+| Nutrition & Health | Men’s Health Resource Hub | `/mens-health` |
+| Housing | Housing Resource Hub | `/housing` |
 
-| Existing Resource Hub | Public route retained | Magazine-facing presentation | Artwork treatment |
-| --- | --- | --- | --- |
-| Parents Resource Hub | `/parents` | Parents & Families | Simplified treatment; artwork needed |
-| Caregivers Resource Hub | `/caregivers` | Caregivers | Simplified treatment; artwork needed |
-| Self-Advocates Resource Hub | `/self-advocates` | Self Advocacy & Adult Neurodiversity | Submitted Adult Life & Independence concept — review required |
-| Foster Care Resource Hub | `/foster-care` | Foster & Adoptive Families | Simplified treatment; artwork needed |
-| Veterans Resource Hub | `/veterans` | Veterans & Military Families | Submitted Veterans & Transitions concept — review required |
-| Education Resource Hub | `/education` | Education & School Support | Submitted Learning & Family Advocacy concept — review required |
-| Funding & Grants Resource Hub | `/funding` | Funding & Benefits | Simplified treatment; artwork needed |
-| Advocates & Legal Resource Hub | `/advocates` | Rights & Advocacy | Simplified treatment; artwork needed |
-| Dentistry Resource Hub | `/dentistry` | Accessible Dental Care | Submitted Dentistry concept — review required |
-| Women’s Health Resource Hub | `/womens-health` | Women’s Health & Maternal Support | Submitted Women’s Health/Postpartum/NICU concept — review required |
-| Men’s Health Resource Hub | `/mens-health` | Men’s Health | Simplified treatment; artwork needed |
-| Medical Tourism Resource Hub | `/medical-tourism` | Care Travel Planning | Simplified treatment; artwork needed |
-| Housing Resource Hub | `/housing` | Housing & Independent Living | Submitted Housing concept — review required |
-| Assistive Technology Resource Hub | `/technology` | Assistive Technology & Communication | Simplified treatment; artwork needed |
-| Volunteers Resource Hub | `/volunteers` | Volunteering & Contributing | Simplified treatment; artwork needed |
-| History Resource Hub | `/history` | Accessible History & Storytelling | Simplified treatment; artwork needed |
+Small navigation controls continue to use compact readable hub marks rather than full artwork badges.
 
-## Proposed editorial collections
+## Magazine page
 
-- **Emotional Regulation & Education** cross-links the existing Education, Parents, and Caregivers hubs. It is not a new clinical service or a new Resource Hub.
-- **Nutrition & Health** cross-links existing Women’s Health, Men’s Health, Dentistry, and Caregivers content. It is not a new Nutrition Hub or a medical-service claim.
-
-## Review boundaries
-
-1. The submitted *Proud Supporter Of* and badge-style concepts are **not** displayed as official hub marks, certifications, professional qualifications, or endorsements. Compact icons are used for navigation instead.
-2. Any later badge placement in a hub introduction or magazine feature needs approval of wording, ownership, accessibility, and supporter relationship disclosure.
-3. No contributor, leader, expert, interview subject, testimonial, credential, pricing, issue schedule, subscription term, checkout, or fulfillment promise has been invented.
-4. Health, benefits, legal, crisis, and care-travel boundaries remain unchanged. Linking existing content through a magazine feature does not turn it into individualized advice.
-
-## Implemented public paths
-
-- `/magazine` — reviewable November 2026 Magazine preview, artwork review gallery, hub directory, proposed collections, and newsletter updates.
-- `/hubs` — searchable and life-area-filterable hub directory for all 16 retained Resource Hubs.
-- Header navigation — **Explore Our Hubs**, **Magazine**, **Get Involved**, and **About**, with directory and resource discovery retained inside the hub menu.
+- The supplied Ability Village Magazine cover is displayed in the `/magazine` hero.
+- The Magazine preview links readers to all 16 existing Resource Hubs.
+- The Magazine page no longer includes a badge gallery, review-only wording, or the prior review disclaimer.
+- The preview still does not present checkout, pricing, subscription, contributor, or fulfillment claims that have not been configured.
 
 ## Production verification
 
 Verified on **October 18, 2026** after deployment propagation:
 
-- The live Magazine route displays its November 2026 preview heading, non-commercial review notice, full Hub directory, and existing-hub links.
-- The live Hub directory exposes all 16 entries, the new life-area filters, and search. A production `housing` search returned **3 of 16** hubs, preserving the expected housing-related results.
-- At a 390px phone viewport, both the live Magazine and Hub directory pages remained free of horizontal overflow.
-- All eight supplied concept-art assets (six hub-aligned items and two proposed collection items) loaded from managed storage at their full source dimensions.
-- The live Magazine preview exposed no checkout, add-to-cart, or pre-order control.
+- The live Magazine route displays the approved cover, November 2026 heading, and all existing Hub links.
+- The live Hub directory exposes all 16 entries, life-area filters, and search. A production `housing` search returned **3 of 16** hubs, preserving expected housing-related results.
+- At a 390px phone viewport, the Magazine, Hub directory, and representative Dentistry/Education badge placements remained free of horizontal overflow.
+- All eight approved badge assets load from managed storage at their full source dimensions on their matching hub pages.
 
-## Decisions needed before an actual launch
+## Future launch decisions
 
-- Approve or revise each supporter-art treatment and the naming conventions.
-- Confirm the editorial charter, review/corrections process, and relationships/disclosures.
-- Confirm any contributors and required releases or consent.
-- Determine whether a magazine will have paid access, and only then define product, pricing, subscription, fulfillment, privacy, and refund terms.
+Magazine publication, contributor workflow, editorial charter, and any future commerce details can be added in a later phase once their requirements are confirmed.

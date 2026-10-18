@@ -3,7 +3,6 @@ import {
   Accessibility,
   Baby,
   BookOpen,
-  Brain,
   Compass,
   Cpu,
   HandHeart,
@@ -18,7 +17,10 @@ import {
   UsersRound,
 } from "lucide-react";
 
-export type ArtworkReviewStatus = "supplied-review-required" | "simplified-treatment";
+export type HubSupporterArtwork = {
+  src: string;
+  alt: string;
+};
 
 export type HubMagazineVisual = {
   hubId: string;
@@ -26,192 +28,80 @@ export type HubMagazineVisual = {
   icon: LucideIcon;
   accent: string;
   wash: string;
-  status: ArtworkReviewStatus;
-  supporterArtwork?: {
-    src: string;
-    alt: string;
-  };
+  /** Approved hub-specific supporter badges, rendered on their matching canonical hub only. */
+  supporterArtworks?: readonly HubSupporterArtwork[];
 };
 
 /**
- * Presentation-only labels and marks for the magazine preview and hub discovery.
- * Canonical hub names, IDs, ownership, and routes stay in shared/hubArchitecture.ts.
+ * Presentation-only labels and compact marks for hub discovery. Canonical hub names,
+ * IDs, ownership, and routes remain in shared/hubArchitecture.ts.
  */
 export const HUB_MAGAZINE_VISUALS: Record<string, HubMagazineVisual> = {
-  parents: {
-    hubId: "parents",
-    magazineLabel: "Parents & Families",
-    icon: Baby,
-    accent: "#0f766e",
-    wash: "#ecfdf5",
-    status: "simplified-treatment",
-  },
-  caregivers: {
-    hubId: "caregivers",
-    magazineLabel: "Caregivers",
-    icon: HandHeart,
-    accent: "#0f766e",
-    wash: "#ecfdf5",
-    status: "simplified-treatment",
-  },
+  parents: { hubId: "parents", magazineLabel: "Parents & Families", icon: Baby, accent: "#0f766e", wash: "#ecfdf5" },
+  caregivers: { hubId: "caregivers", magazineLabel: "Caregivers", icon: HandHeart, accent: "#0f766e", wash: "#ecfdf5" },
   "self-advocates": {
-    hubId: "self-advocates",
-    magazineLabel: "Self Advocacy & Adult Neurodiversity",
-    icon: Accessibility,
-    accent: "#6d28d9",
-    wash: "#f5f3ff",
-    status: "supplied-review-required",
-    supporterArtwork: {
+    hubId: "self-advocates", magazineLabel: "Self Advocacy & Adult Neurodiversity", icon: Accessibility, accent: "#6d28d9", wash: "#f5f3ff",
+    supporterArtworks: [{
       src: "/manus-storage/adult-life-supporter-artwork_e897519b.png",
-      alt: "Submitted supporter artwork reading Ability Village Adult Life & Independence Hub.",
-    },
+      alt: "Ability Village Adult Life & Independence Hub supporter badge.",
+    }],
   },
-  "foster-care": {
-    hubId: "foster-care",
-    magazineLabel: "Foster & Adoptive Families",
-    icon: UsersRound,
-    accent: "#b45309",
-    wash: "#fffbeb",
-    status: "simplified-treatment",
-  },
+  "foster-care": { hubId: "foster-care", magazineLabel: "Foster & Adoptive Families", icon: UsersRound, accent: "#b45309", wash: "#fffbeb" },
   veterans: {
-    hubId: "veterans",
-    magazineLabel: "Veterans & Military Families",
-    icon: Medal,
-    accent: "#1d4ed8",
-    wash: "#eff6ff",
-    status: "supplied-review-required",
-    supporterArtwork: {
+    hubId: "veterans", magazineLabel: "Veterans & Military Families", icon: Medal, accent: "#1d4ed8", wash: "#eff6ff",
+    supporterArtworks: [{
       src: "/manus-storage/veterans-supporter-artwork_a6d865a5.png",
-      alt: "Submitted supporter artwork reading Ability Village Veterans & Transitions Hub.",
-    },
+      alt: "Ability Village Veterans & Transitions Hub supporter badge.",
+    }],
   },
   education: {
-    hubId: "education",
-    magazineLabel: "Education & School Support",
-    icon: BookOpen,
-    accent: "#4338ca",
-    wash: "#eef2ff",
-    status: "supplied-review-required",
-    supporterArtwork: {
-      src: "/manus-storage/learning-family-supporter-artwork_c27e3edb.png",
-      alt: "Submitted supporter artwork reading Ability Village Learning & Family Advocacy Hub.",
-    },
+    hubId: "education", magazineLabel: "Education & School Support", icon: BookOpen, accent: "#4338ca", wash: "#eef2ff",
+    supporterArtworks: [
+      {
+        src: "/manus-storage/learning-family-supporter-artwork_c27e3edb.png",
+        alt: "Ability Village Learning & Family Advocacy Hub supporter badge.",
+      },
+      {
+        src: "/manus-storage/emotional-regulation-supporter-artwork_20086f87.png",
+        alt: "Ability Village Emotional Regulation Hub supporter badge.",
+      },
+    ],
   },
-  funding: {
-    hubId: "funding",
-    magazineLabel: "Funding & Benefits",
-    icon: Landmark,
-    accent: "#0369a1",
-    wash: "#f0f9ff",
-    status: "simplified-treatment",
-  },
-  advocates: {
-    hubId: "advocates",
-    magazineLabel: "Rights & Advocacy",
-    icon: Scale,
-    accent: "#9f1239",
-    wash: "#fff1f2",
-    status: "simplified-treatment",
-  },
+  funding: { hubId: "funding", magazineLabel: "Funding & Benefits", icon: Landmark, accent: "#0369a1", wash: "#f0f9ff" },
+  advocates: { hubId: "advocates", magazineLabel: "Rights & Advocacy", icon: Scale, accent: "#9f1239", wash: "#fff1f2" },
   dentistry: {
-    hubId: "dentistry",
-    magazineLabel: "Accessible Dental Care",
-    icon: Smile,
-    accent: "#0369a1",
-    wash: "#f0f9ff",
-    status: "supplied-review-required",
-    supporterArtwork: {
+    hubId: "dentistry", magazineLabel: "Accessible Dental Care", icon: Smile, accent: "#0369a1", wash: "#f0f9ff",
+    supporterArtworks: [{
       src: "/manus-storage/dentistry-supporter-artwork_aeedb43b.png",
-      alt: "Submitted supporter artwork reading Ability Village Dentistry Hub.",
-    },
+      alt: "Ability Village Dentistry Hub supporter badge.",
+    }],
   },
   "womens-health": {
-    hubId: "womens-health",
-    magazineLabel: "Women’s Health & Maternal Support",
-    icon: HeartPulse,
-    accent: "#be185d",
-    wash: "#fdf2f8",
-    status: "supplied-review-required",
-    supporterArtwork: {
+    hubId: "womens-health", magazineLabel: "Women’s Health & Maternal Support", icon: HeartPulse, accent: "#be185d", wash: "#fdf2f8",
+    supporterArtworks: [{
       src: "/manus-storage/womens-health-supporter-artwork_b8af29ea.png",
-      alt: "Submitted supporter artwork reading Ability Village Women’s Health, Postpartum & NICU Hub.",
-    },
+      alt: "Ability Village Women’s Health, Postpartum & NICU Hub supporter badge.",
+    }],
   },
   "mens-health": {
-    hubId: "mens-health",
-    magazineLabel: "Men’s Health",
-    icon: HeartPulse,
-    accent: "#0f766e",
-    wash: "#ecfdf5",
-    status: "simplified-treatment",
+    hubId: "mens-health", magazineLabel: "Men’s Health", icon: HeartPulse, accent: "#0f766e", wash: "#ecfdf5",
+    supporterArtworks: [{
+      src: "/manus-storage/nutrition-supporter-artwork_fc3aa134.png",
+      alt: "Ability Village Nutrition & Health Hub supporter badge.",
+    }],
   },
-  "medical-tourism": {
-    hubId: "medical-tourism",
-    magazineLabel: "Care Travel Planning",
-    icon: Plane,
-    accent: "#0f766e",
-    wash: "#ecfdf5",
-    status: "simplified-treatment",
-  },
+  "medical-tourism": { hubId: "medical-tourism", magazineLabel: "Care Travel Planning", icon: Plane, accent: "#0f766e", wash: "#ecfdf5" },
   housing: {
-    hubId: "housing",
-    magazineLabel: "Housing & Independent Living",
-    icon: Home,
-    accent: "#166534",
-    wash: "#f0fdf4",
-    status: "supplied-review-required",
-    supporterArtwork: {
+    hubId: "housing", magazineLabel: "Housing & Independent Living", icon: Home, accent: "#166534", wash: "#f0fdf4",
+    supporterArtworks: [{
       src: "/manus-storage/housing-supporter-artwork_c4272699.png",
-      alt: "Submitted supporter artwork reading Ability Village Housing Hub.",
-    },
+      alt: "Ability Village Housing Hub supporter badge.",
+    }],
   },
-  technology: {
-    hubId: "technology",
-    magazineLabel: "Assistive Technology & Communication",
-    icon: Cpu,
-    accent: "#7e22ce",
-    wash: "#faf5ff",
-    status: "simplified-treatment",
-  },
-  volunteers: {
-    hubId: "volunteers",
-    magazineLabel: "Volunteering & Contributing",
-    icon: Star,
-    accent: "#a16207",
-    wash: "#fefce8",
-    status: "simplified-treatment",
-  },
-  history: {
-    hubId: "history",
-    magazineLabel: "Accessible History & Storytelling",
-    icon: Compass,
-    accent: "#0f766e",
-    wash: "#ecfdf5",
-    status: "simplified-treatment",
-  },
+  technology: { hubId: "technology", magazineLabel: "Assistive Technology & Communication", icon: Cpu, accent: "#7e22ce", wash: "#faf5ff" },
+  volunteers: { hubId: "volunteers", magazineLabel: "Volunteering & Contributing", icon: Star, accent: "#a16207", wash: "#fefce8" },
+  history: { hubId: "history", magazineLabel: "Accessible History & Storytelling", icon: Compass, accent: "#0f766e", wash: "#ecfdf5" },
 };
-
-export const MAGAZINE_COLLECTIONS = [
-  {
-    id: "emotional-regulation",
-    title: "Emotional Regulation & Education",
-    eyebrow: "Proposed cross-hub editorial theme",
-    description: "A reviewed editorial collection that could connect school support, family preparation, and caregiver tools. It is not a new service or a replacement for existing hubs.",
-    src: "/manus-storage/emotional-regulation-supporter-artwork_20086f87.png",
-    alt: "Submitted supporter artwork reading Ability Village Emotional Regulation Hub.",
-    hubIds: ["education", "parents", "caregivers"],
-  },
-  {
-    id: "nutrition-health",
-    title: "Nutrition & Health",
-    eyebrow: "Proposed cross-hub editorial theme",
-    description: "A future editorial collection for reviewed wellbeing information across existing health and family pathways. It does not create a new Nutrition Hub or medical-service claim.",
-    src: "/manus-storage/nutrition-supporter-artwork_fc3aa134.png",
-    alt: "Submitted supporter artwork reading Ability Village Nutrition & Health Hub.",
-    hubIds: ["womens-health", "mens-health", "dentistry", "caregivers"],
-  },
-] as const;
 
 export function getHubMagazineVisual(hubId: string): HubMagazineVisual {
   return HUB_MAGAZINE_VISUALS[hubId] ?? {
@@ -220,6 +110,5 @@ export function getHubMagazineVisual(hubId: string): HubMagazineVisual {
     icon: Compass,
     accent: "#0f766e",
     wash: "#ecfdf5",
-    status: "simplified-treatment",
   };
 }

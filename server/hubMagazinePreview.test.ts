@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { HUB_ARCHITECTURE } from "../shared/hubArchitecture";
-import { HUB_MAGAZINE_VISUALS, MAGAZINE_COLLECTIONS } from "../client/src/data/hubMagazineVisuals";
+import { HUB_MAGAZINE_VISUALS } from "../client/src/data/hubMagazineVisuals";
 
 const root = resolve(import.meta.dirname, "..");
 const read = (path: string) => readFileSync(resolve(root, path), "utf8");
@@ -12,6 +12,8 @@ const supportHubs = read("client/src/pages/SupportHubs.tsx");
 const header = read("client/src/components/Header.tsx");
 const footer = read("client/src/components/Footer.tsx");
 const app = read("client/src/App.tsx");
+const pathways = read("client/src/components/HubTaskPathways.tsx");
+const supporterBadges = read("client/src/components/HubSupporterBadges.tsx");
 
 describe("Ability Village Magazine preview and hub-first directory", () => {
   it("preserves every canonical hub and provides a presentation treatment for each", () => {
@@ -23,21 +25,29 @@ describe("Ability Village Magazine preview and hub-first directory", () => {
     }
   });
 
-  it("keeps supplied supporter artwork visibly reviewable and uses it only for existing hubs or proposed editorial collections", () => {
-    const supporters = Object.values(HUB_MAGAZINE_VISUALS).filter((visual) => visual.supporterArtwork);
-    expect(supporters).toHaveLength(6);
-    expect(supporters.every((visual) => visual.status === "supplied-review-required")).toBe(true);
-    expect(magazine).toContain("Submitted supporter artwork — review required");
-    expect(magazine).toContain("not an official program mark, certification, provider qualification, or endorsement");
-    expect(MAGAZINE_COLLECTIONS.map((collection) => collection.id)).toEqual(["emotional-regulation", "nutrition-health"]);
-    expect(MAGAZINE_COLLECTIONS.every((collection) => collection.hubIds.length > 0)).toBe(true);
+  it("maps all eight approved supplied badges only to their matching canonical hub pages", () => {
+    const badgeEntries = Object.values(HUB_MAGAZINE_VISUALS).flatMap((visual) => visual.supporterArtworks ?? []);
+    expect(badgeEntries).toHaveLength(8);
+    expect(badgeEntries.every((artwork) => artwork.src.startsWith("/manus-storage/") && artwork.alt.includes("supporter badge"))).toBe(true);
+    expect(HUB_MAGAZINE_VISUALS["self-advocates"].supporterArtworks).toHaveLength(1);
+    expect(HUB_MAGAZINE_VISUALS.veterans.supporterArtworks).toHaveLength(1);
+    expect(HUB_MAGAZINE_VISUALS.education.supporterArtworks).toHaveLength(2);
+    expect(HUB_MAGAZINE_VISUALS.dentistry.supporterArtworks).toHaveLength(1);
+    expect(HUB_MAGAZINE_VISUALS["womens-health"].supporterArtworks).toHaveLength(1);
+    expect(HUB_MAGAZINE_VISUALS["mens-health"].supporterArtworks).toHaveLength(1);
+    expect(HUB_MAGAZINE_VISUALS.housing.supporterArtworks).toHaveLength(1);
+    expect(pathways).toContain('<HubSupporterBadges hubId={hub.id} />');
+    expect(supporterBadges).toContain('data-testid={`hub-supporter-badges-${hubId}`}');
   });
 
-  it("creates a non-commercial November 2026 preview with no invented checkout terms or contributors", () => {
-    expect(magazine).toContain("Planned for November 2026");
-    expect(magazine).toContain("does not offer checkout, pricing, subscriptions, named contributors");
-    expect(magazine).toContain("Receive launch updates—not a sales promise.");
-    expect(magazine).not.toMatch(/\$\d|add to cart|buy now|pre-order/i);
+  it("uses the supplied magazine cover in the Magazine hero and removes the badge gallery and review-only copy", () => {
+    expect(magazine).toContain('data-testid="magazine-cover-artwork"');
+    expect(magazine).toContain('src={MAGAZINE_COVER}');
+    expect(magazine).toContain('"/manus-storage/magazine-concept-reference_0ee1dfa6.png"');
+    expect(magazine).not.toContain("Submitted supporter artwork — review required");
+    expect(magazine).not.toContain("This concept is held as campaign artwork for review.");
+    expect(magazine).not.toContain("ReviewArtworkCard");
+    expect(magazine).not.toContain("MAGAZINE_COLLECTIONS");
   });
 
   it("registers magazine discovery and replaces the primary navigation labels with the requested hub-first structure", () => {
@@ -49,11 +59,12 @@ describe("Ability Village Magazine preview and hub-first directory", () => {
     expect(footer).toContain('["Ability Village Magazine Preview", "/magazine"]');
   });
 
-  it("makes the Support Hubs directory searchable, filterable, and clear about the review boundary", () => {
+  it("makes the Support Hubs directory searchable, filterable, and clear about approved badge placement", () => {
     expect(supportHubs).toContain('placeholder="Search a hub, task, or topic"');
     expect(supportHubs).toContain('aria-label="Search Support Hubs"');
     expect(supportHubs).toContain('Filter by life area');
     expect(supportHubs).toContain('Reset directory filters');
-    expect(supportHubs).toContain('Magazine-facing presentation labels and submitted supporter artwork do not create new programs');
+    expect(supportHubs).toContain('approved supporter badges appear in their matching hub pages');
+    expect(supportHubs).not.toContain("Artwork review in progress");
   });
 });

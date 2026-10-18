@@ -7,7 +7,17 @@ const launchOptions = {
   args: ["--no-sandbox", "--disable-dev-shm-usage"],
 };
 
-test("magazine preview and searchable hub directory remain usable without phone overflow", async () => {
+const badgeHubs = [
+  { id: "self-advocates", path: "/self-advocates", badges: 1 },
+  { id: "veterans", path: "/veterans", badges: 1 },
+  { id: "education", path: "/education", badges: 2 },
+  { id: "dentistry", path: "/dentistry", badges: 1 },
+  { id: "womens-health", path: "/womens-health", badges: 1 },
+  { id: "mens-health", path: "/mens-health", badges: 1 },
+  { id: "housing", path: "/housing", badges: 1 },
+];
+
+test("magazine cover and approved hub-specific badges remain usable without phone overflow", async () => {
   const browser = await chromium.launch(launchOptions);
   const desktop = await browser.newContext({ baseURL: "http://localhost:3000", viewport: { width: 1440, height: 980 } });
   const phone = await browser.newContext({ baseURL: "http://localhost:3000", viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
@@ -17,10 +27,11 @@ test("magazine preview and searchable hub directory remain usable without phone 
   try {
     await desktopPage.goto("/magazine", { waitUntil: "domcontentloaded" });
     await desktopPage.getByRole("heading", { name: "The Ability Village Magazine" }).waitFor();
-    await desktopPage.getByText("Planned for November 2026", { exact: true }).waitFor();
-    await desktopPage.getByText("Submitted supporter artwork — review required").first().waitFor();
-    expect(await desktopPage.getByText("Open the existing hub").count()).toBe(6);
-    expect(await desktopPage.getByText("Buy now", { exact: true }).count()).toBe(0);
+    const cover = desktopPage.getByTestId("magazine-cover-artwork");
+    await cover.waitFor();
+    expect(await cover.getAttribute("src")).toBe("/manus-storage/magazine-concept-reference_0ee1dfa6.png");
+    expect(await desktopPage.getByText("Submitted supporter artwork — review required").count()).toBe(0);
+    expect(await desktopPage.getByText("This concept is held as campaign artwork for review.").count()).toBe(0);
 
     await desktopPage.goto("/hubs", { waitUntil: "domcontentloaded" });
     const search = desktopPage.getByRole("textbox", { name: "Search Support Hubs" });
@@ -32,16 +43,31 @@ test("magazine preview and searchable hub directory remain usable without phone 
     await desktopPage.getByRole("heading", { name: "Health & Wellbeing" }).waitFor();
     expect(await desktopPage.getByRole("heading", { name: "Family & Everyday Support" }).count()).toBe(0);
 
-    await phonePage.goto("/magazine", { waitUntil: "domcontentloaded" });
-    await phonePage.getByText("Submitted supporter artwork — review required").first().scrollIntoViewIfNeeded();
-    expect(await phonePage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-    await phonePage.goto("/hubs", { waitUntil: "domcontentloaded" });
-    await phonePage.getByRole("textbox", { name: "Search Support Hubs" }).fill("housing");
-    await phonePage.getByRole("heading", { name: "Housing & Independent Living" }).waitFor();
-    expect(await phonePage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    for (const hub of badgeHubs) {
+      await phonePage.goto(hub.path, { waitUntil: "domcontentloaded" });
+      const badgeSection = phonePage.getByTestId(`hub-supporter-badges-${hub.id}`);
+      await badgeSection.waitFor({ timeout: 30_000 });
+      const images = badgeSection.locator("img");
+      expect(await images.count()).toBe(hub.badges);
+      for (let index = 0; index < hub.badges; index += 1) {
+        const image = images.nth(index);
+        await image.scrollIntoViewIfNeeded();
+        expect(await image.getAttribute("src")).toMatch(/^\/manus-storage\/.+\.png$/);
+        expect(await image.evaluate(async (element) => {
+          if (element.complete) return element.naturalWidth > 0;
+          await new Promise<void>((resolve) => {
+            element.addEventListener("load", () => resolve(), { once: true });
+            element.addEventListener("error", () => resolve(), { once: true });
+            setTimeout(resolve, 5_000);
+          });
+          return element.naturalWidth > 0;
+        })).toBe(true);
+      }
+      expect(await phonePage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    }
   } finally {
     await desktop.close();
     await phone.close();
     await browser.close();
   }
-}, 90_000);
+}, 180_000);
