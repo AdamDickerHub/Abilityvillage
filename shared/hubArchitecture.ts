@@ -81,8 +81,8 @@ export const HUB_ARCHITECTURE: readonly HubArchitectureRecord[] = [
     reviewStatus: "editorial review needed",
     topics: [
       { label: "New diagnosis or changing needs", href: "/parents/newly-diagnosed", description: "Begin with calm, practical next steps after a new diagnosis or a meaningful change in support needs.", actionLabel: "Open the family starting guide", actionHref: "/parents/newly-diagnosed" },
-      { label: "School support & family planning", href: "/education#topic-2", description: "Prepare questions for school support while connecting family planning choices to the Education Resource Hub.", actionLabel: "Prepare for school support", actionHref: "/education#topic-2" },
-      { label: "Parent support near me", href: "/parents#topic-3", description: "Use the published directory and support-group pathways to look for parent and family resources near you.", actionLabel: "Find parent support", actionHref: "/parents#topic-3" },
+      { label: "School support & family planning", href: "/education/iep", description: "Prepare questions for school support while connecting family planning choices to the Education & School Support hub.", actionLabel: "Prepare for school support", actionHref: "/education/iep" },
+      { label: "Parent support near me", href: "/find-help", description: "Use the local-support gateway to look for parent and family resources near you.", actionLabel: "Find local support", actionHref: "/find-help" },
     ],
   },
   {
@@ -105,7 +105,7 @@ export const HUB_ARCHITECTURE: readonly HubArchitectureRecord[] = [
   {
     id: "self-advocates",
     rootPath: "/self-advocates",
-    title: "Self Advocacy & Adult Neurodiversity",
+    title: "Self-Advocacy & Adult Neurodiversity",
     currentTitle: "Self-Advocates Resource Hub",
     description: "Adult-directed resources for identity, communication, accommodations, independent living, and peer connection.",
     groupId: "family-everyday",
@@ -114,9 +114,9 @@ export const HUB_ARCHITECTURE: readonly HubArchitectureRecord[] = [
     contentOwner: null,
     reviewStatus: "editorial review needed",
     topics: [
-      { label: "Understand myself & my needs", href: "/self-advocates#topic-1", description: "Start with self-defined needs, strengths, communication preferences, and questions—without treating self-exploration as diagnosis.", actionLabel: "Explore self-advocacy topics", actionHref: "/self-advocates#topic-1" },
+      { label: "Understand myself & my needs", href: "/self-advocates/rights", description: "Start with self-defined needs, strengths, communication preferences, and questions—without treating self-exploration as diagnosis.", actionLabel: "Explore self-advocacy topics", actionHref: "/self-advocates/rights" },
       { label: "Ask for support & accommodations", href: "/self-advocates/rights", description: "Prepare a clear request and learn where rights, advocacy, and qualified legal support differ.", actionLabel: "Prepare an accommodation request", actionHref: "/self-advocates/rights" },
-      { label: "Plan adult life & find peers", href: "/self-advocates#topic-3", description: "Connect everyday goals with housing, work, community participation, and peer support choices.", actionLabel: "Plan an adult-life next step", actionHref: "/self-advocates#topic-3" },
+      { label: "Plan adult life & find peers", href: "/tools/my-life-plan", description: "Connect everyday goals with housing, work, community participation, and peer support choices.", actionLabel: "Plan an adult-life next step", actionHref: "/tools/my-life-plan" },
     ],
   },
   {
@@ -166,7 +166,7 @@ export const HUB_ARCHITECTURE: readonly HubArchitectureRecord[] = [
     reviewStatus: "published content retained",
     topics: [
       { label: "Request support or an evaluation", href: "/education/evaluations-assessments", description: "Understand how to prepare a school-support or evaluation request and what questions to ask locally.", actionLabel: "Prepare an evaluation request", actionHref: "/education/evaluations-assessments" },
-      { label: "Prepare for an IEP or support meeting", href: "/education#topic-2", description: "Use the existing meeting preparation tools and checklists before a school support conversation.", actionLabel: "Prepare for a support meeting", actionHref: "/education#topic-2" },
+      { label: "Prepare for an IEP or support meeting", href: "/iep-prep", description: "Use the existing meeting preparation tools and checklists before a school support conversation.", actionLabel: "Prepare for a support meeting", actionHref: "/iep-prep" },
       { label: "School options & next life stage", href: "/education/school-options-guide", description: "Compare school options and connect planning to the next life stage without assuming one path is right for every learner.", actionLabel: "Explore school options", actionHref: "/education/school-options-guide" },
     ],
   },
@@ -182,9 +182,9 @@ export const HUB_ARCHITECTURE: readonly HubArchitectureRecord[] = [
     contentOwner: null,
     reviewStatus: "editorial review needed",
     topics: [
-      { label: "Find benefits in my country", href: "/funding#topic-1", description: "Choose country and region before comparing programs; local discovery does not replace official agencies.", actionLabel: "Find country-specific benefits", actionHref: "/funding#topic-1" },
-      { label: "Prepare an application or appeal", href: "/funding#topic-2", description: "Organize questions, records, and source links before an application, review, or appeal conversation.", actionLabel: "Prepare for a benefits conversation", actionHref: "/funding#topic-2" },
-      { label: "Grants & future savings", href: "/funding#topic-3", description: "Explore grants, ABLE-style savings, trusts, and future planning without promises about eligibility or funding.", actionLabel: "Explore grants and planning", actionHref: "/funding#topic-3" },
+      { label: "Find benefits in my country", href: "/benefits-guide", description: "Choose country and region before comparing programs; local discovery does not replace official agencies.", actionLabel: "Explore benefits guides", actionHref: "/benefits-guide" },
+      { label: "Prepare an application or appeal", href: "/benefits/appeal-readiness", description: "Organize questions, records, and source links before an application, review, or appeal conversation.", actionLabel: "Prepare for a benefits conversation", actionHref: "/benefits/appeal-readiness" },
+      { label: "Grants & future savings", href: "/funding/grants", description: "Explore grants, ABLE-style savings, trusts, and future planning without promises about eligibility or funding.", actionLabel: "Explore grants and planning", actionHref: "/funding/grants" },
     ],
   },
   {
@@ -199,7 +199,7 @@ export const HUB_ARCHITECTURE: readonly HubArchitectureRecord[] = [
     contentOwner: null,
     reviewStatus: "editorial review needed",
     topics: [
-      { label: "Understand the issue & my rights", href: "/advocates#topic-1", description: "Start by naming the issue and locating plain-language information before choosing advocacy or legal next steps.", actionLabel: "Understand a rights question", actionHref: "/advocates#topic-1" },
+      { label: "Understand the issue & my rights", href: "/advocates/legal-navigator", description: "Start by naming the issue and locating plain-language information before choosing advocacy or legal next steps.", actionLabel: "Understand a rights question", actionHref: "/advocates/legal-navigator" },
       { label: "Prepare a request or challenge", href: "/advocates/legal-navigator", description: "Organize documentation and prepare a clear request or challenge without treating general information as legal advice.", actionLabel: "Use the advocacy navigator", actionHref: "/advocates/legal-navigator" },
       { label: "Find an advocate or legal aid", href: "/advocates/legal-aid", description: "Find the distinction between advocacy support and qualified legal assistance for an individual situation.", actionLabel: "Find legal-aid options", actionHref: "/advocates/legal-aid" },
     ],
@@ -216,7 +216,7 @@ export const HUB_ARCHITECTURE: readonly HubArchitectureRecord[] = [
     contentOwner: null,
     reviewStatus: "published content retained",
     topics: [
-      { label: "Prepare for a dental visit", href: "/dentistry#topic-1", description: "Plan communication, sensory, mobility, medical, and pause-or-break questions before booking.", actionLabel: "Plan a dental visit", actionHref: "/dentistry#topic-1" },
+      { label: "Prepare for a dental visit", href: "/tools/appointment-preparation", description: "Plan communication, sensory, mobility, medical, and pause-or-break questions before booking.", actionLabel: "Plan a dental visit", actionHref: "/tools/appointment-preparation" },
       { label: "Find accessible dental care", href: "/directory?type=Professional&category=Inclusive%20Dentistry", description: "Search published professional listings, then confirm current access supports and fit directly with the office.", actionLabel: "Search dental professionals", actionHref: "/directory?type=Professional&category=Inclusive%20Dentistry" },
       { label: "Dental costs & coverage", href: "/dentistry/insurance", description: "Explore country-specific dental coverage and funding starting points without assuming eligibility.", actionLabel: "Review coverage questions", actionHref: "/dentistry/insurance" },
     ],
@@ -233,9 +233,9 @@ export const HUB_ARCHITECTURE: readonly HubArchitectureRecord[] = [
     contentOwner: null,
     reviewStatus: "published content retained",
     topics: [
-      { label: "Accessible & reproductive care", href: "/womens-health#topic-1", description: "Prepare for accessible care and confidential conversations about the health questions that matter to you.", actionLabel: "Prepare for accessible care", actionHref: "/womens-health#topic-1" },
+      { label: "Accessible & reproductive care", href: "/tools/appointment-preparation", description: "Prepare for accessible care and confidential conversations about the health questions that matter to you.", actionLabel: "Prepare for accessible care", actionHref: "/tools/appointment-preparation" },
       { label: "Pregnancy, postpartum & loss support", href: "/womens-health/postpartum", description: "Use the existing postpartum guide and checklists; pregnancy-loss content remains an editorial-review item until reviewed.", actionLabel: "Open postpartum support", actionHref: "/womens-health/postpartum" },
-      { label: "Mental wellbeing, safety & life stages", href: "/womens-health#topic-3", description: "Find mental-wellbeing, safety, and life-stage support alongside urgent options that remain separate from routine learning.", actionLabel: "Explore wellbeing and safety", actionHref: "/womens-health#topic-3" },
+      { label: "Mental wellbeing, safety & life stages", href: "/womens-health/crisis-support#crisis-guide", description: "Find mental-wellbeing, safety, and life-stage support alongside urgent options that remain separate from routine learning.", actionLabel: "Open wellbeing and safety support", actionHref: "/womens-health/crisis-support#crisis-guide" },
     ],
   },
   {
@@ -250,9 +250,9 @@ export const HUB_ARCHITECTURE: readonly HubArchitectureRecord[] = [
     contentOwner: null,
     reviewStatus: "published content retained",
     topics: [
-      { label: "Prepare for accessible care", href: "/mens-health#topic-1", description: "Prepare an accessible health visit and ask for communication, transfer, sensory, and follow-up supports.", actionLabel: "Prepare for a health visit", actionHref: "/mens-health#topic-1" },
-      { label: "Mental wellbeing & connection", href: "/mens-health#topic-2", description: "Connect stress, isolation, pain, relationships, and mental wellbeing to appropriate support routes.", actionLabel: "Explore wellbeing support", actionHref: "/mens-health#topic-2" },
-      { label: "Life stages & health questions", href: "/mens-health#topic-3", description: "Bring life-stage, work, relationship, and health questions to a qualified clinician when relevant.", actionLabel: "Explore life-stage questions", actionHref: "/mens-health#topic-3" },
+      { label: "Prepare for accessible care", href: "/tools/appointment-preparation", description: "Prepare an accessible health visit and ask for communication, transfer, sensory, and follow-up supports.", actionLabel: "Prepare for a health visit", actionHref: "/tools/appointment-preparation" },
+      { label: "Mental wellbeing & connection", href: "/find-help", description: "Connect stress, isolation, pain, relationships, and mental wellbeing to appropriate support routes.", actionLabel: "Find local support", actionHref: "/find-help" },
+      { label: "Life stages & health questions", href: "/caregivers", description: "Bring life-stage, work, relationship, and health questions to a qualified clinician when relevant.", actionLabel: "Explore connected support", actionHref: "/caregivers" },
     ],
   },
   {
@@ -267,9 +267,9 @@ export const HUB_ARCHITECTURE: readonly HubArchitectureRecord[] = [
     contentOwner: null,
     reviewStatus: "published content retained",
     topics: [
-      { label: "Decide whether care travel fits", href: "/medical-tourism#topic-1", description: "Consider whether planned care travel fits the need before making arrangements; urgent care follows local emergency pathways.", actionLabel: "Define the care-travel need", actionHref: "/medical-tourism#topic-1" },
-      { label: "Verify care, costs & accessibility", href: "/medical-tourism#topic-2", description: "Verify the clinician, facility, access features, costs, records, and payment questions directly.", actionLabel: "Verify care and access", actionHref: "/medical-tourism#topic-2" },
-      { label: "Plan aftercare & the return home", href: "/medical-tourism#topic-3", description: "Plan continuity, records, follow-up, and the return home before travel.", actionLabel: "Plan continuity after travel", actionHref: "/medical-tourism#topic-3" },
+      { label: "Decide whether care travel fits", href: "/medical-tourism#care-travel-need", description: "Consider whether planned care travel fits the need before making arrangements; urgent care follows local emergency pathways.", actionLabel: "Define the care-travel need", actionHref: "/medical-tourism#care-travel-need" },
+      { label: "Verify care, costs & accessibility", href: "/medical-tourism#care-travel-planning", description: "Verify the clinician, facility, access features, costs, records, and payment questions directly.", actionLabel: "Verify care and access", actionHref: "/medical-tourism#care-travel-planning" },
+      { label: "Plan aftercare & the return home", href: "/medical-tourism#care-travel-checklist", description: "Plan continuity, records, follow-up, and the return home before travel.", actionLabel: "Plan continuity after travel", actionHref: "/medical-tourism#care-travel-checklist" },
     ],
   },
   {
@@ -284,8 +284,8 @@ export const HUB_ARCHITECTURE: readonly HubArchitectureRecord[] = [
     contentOwner: null,
     reviewStatus: "editorial review needed",
     topics: [
-      { label: "Compare living options", href: "/housing#topic-1", description: "Start with the person’s goals, preferences, and support needs before comparing living options.", actionLabel: "Compare housing pathways", actionHref: "/housing#topic-1" },
-      { label: "Funding & housing waitlists", href: "/housing#topic-2", description: "Find funding and waitlist questions without treating availability or eligibility as guaranteed.", actionLabel: "Plan waitlist questions", actionHref: "/housing#topic-2" },
+      { label: "Compare living options", href: "/tools/housing-comparison-planner", description: "Start with the person’s goals, preferences, and support needs before comparing living options.", actionLabel: "Compare housing pathways", actionHref: "/tools/housing-comparison-planner" },
+      { label: "Funding & housing waitlists", href: "/funding/states", description: "Find funding and waitlist questions without treating availability or eligibility as guaranteed.", actionLabel: "Plan funding questions", actionHref: "/funding/states" },
       { label: "Plan an accessible home", href: "/housing/modifications", description: "Use the existing home-modification guide to plan access improvements and conversations.", actionLabel: "Plan accessible-home changes", actionHref: "/housing/modifications" },
     ],
   },
@@ -301,8 +301,8 @@ export const HUB_ARCHITECTURE: readonly HubArchitectureRecord[] = [
     contentOwner: null,
     reviewStatus: "editorial review needed",
     topics: [
-      { label: "Find tools for an everyday task", href: "/technology#topic-1", description: "Start with an everyday task, communication preference, or access need—not a product ranking.", actionLabel: "Explore everyday supports", actionHref: "/technology#topic-1" },
-      { label: "Try, compare & choose supports", href: "/technology#topic-2", description: "Prepare for evaluation, trials, comparison, and choice with the person using the support.", actionLabel: "Plan a support trial", actionHref: "/technology#topic-2" },
+      { label: "Find tools for an everyday task", href: "/tools/assistive-technology-needs-guide", description: "Start with an everyday task, communication preference, or access need—not a product ranking.", actionLabel: "Explore everyday supports", actionHref: "/tools/assistive-technology-needs-guide" },
+      { label: "Try, compare & choose supports", href: "/technology/aac", description: "Prepare for evaluation, trials, comparison, and choice with the person using the support.", actionLabel: "Plan a support trial", actionHref: "/technology/aac" },
       { label: "Funding & specialist help", href: "/technology/funding", description: "Explore funding questions and specialist support without treating a provider search as a product comparison.", actionLabel: "Explore funding support", actionHref: "/technology/funding" },
     ],
   },
@@ -318,9 +318,9 @@ export const HUB_ARCHITECTURE: readonly HubArchitectureRecord[] = [
     contentOwner: null,
     reviewStatus: "editorial review needed",
     topics: [
-      { label: "Choose a role that fits", href: "/volunteers#topic-1", description: "Start with interests, access needs, schedule, and preferred contribution before choosing a role.", actionLabel: "Explore role fit", actionHref: "/volunteers#topic-1" },
-      { label: "Find an opportunity", href: "/volunteers#topic-2", description: "Browse published opportunities while keeping Ability Village applications distinct from outside listings.", actionLabel: "Find an opportunity", actionHref: "/volunteers#topic-2" },
-      { label: "Apply & prepare safely", href: "/volunteers#topic-3", description: "Understand application, review, screening, and training steps when they apply; a listing is not a placement.", actionLabel: "Prepare to apply", actionHref: "/volunteers#topic-3" },
+      { label: "Choose a role that fits", href: "/volunteers#volunteer-roles", description: "Start with interests, access needs, schedule, and preferred contribution before choosing a role.", actionLabel: "Explore role fit", actionHref: "/volunteers#volunteer-roles" },
+      { label: "Find an opportunity", href: "/directory", description: "Browse local-support listings while keeping Ability Village applications distinct from outside listings.", actionLabel: "Search the directory", actionHref: "/directory" },
+      { label: "Apply & prepare safely", href: "/volunteers#volunteer-application", description: "Understand application, review, screening, and training steps when they apply; a listing is not a placement.", actionLabel: "Prepare to apply", actionHref: "/volunteers#volunteer-application" },
     ],
   },
   {
@@ -335,9 +335,9 @@ export const HUB_ARCHITECTURE: readonly HubArchitectureRecord[] = [
     contentOwner: null,
     reviewStatus: "published content retained",
     topics: [
-      { label: "Choose a learning guide", href: "/history#topic-1", description: "Start with a published, accessible guide—not an unfinished topic library.", actionLabel: "Choose a history guide", actionHref: "/history#topic-1" },
-      { label: "Learn with a child or class", href: "/history#topic-2", description: "Use a child- or class-friendly activity with a clear next step and accessible reading support.", actionLabel: "Learn together", actionHref: "/history#topic-2" },
-      { label: "Stories, activities & books", href: "/history#topic-3", description: "Find published storytelling activities and books with a clear distinction between free learning and optional products.", actionLabel: "Explore stories and activities", actionHref: "/history#topic-3" },
+      { label: "Choose a learning guide", href: "/history/what-was-9-11", description: "Start with a published, accessible guide—not an unfinished topic library.", actionLabel: "Choose a history guide", actionHref: "/history/what-was-9-11" },
+      { label: "Learn with a child or class", href: "/history/what-was-9-11#grown-ups", description: "Use a child- or class-friendly activity with a clear next step and accessible reading support.", actionLabel: "Learn together", actionHref: "/history/what-was-9-11#grown-ups" },
+      { label: "Stories, activities & books", href: "/history#history-books", description: "Find published storytelling activities and books with a clear distinction between free learning and optional products.", actionLabel: "Explore books and activities", actionHref: "/history#history-books" },
     ],
   },
 ] as const;

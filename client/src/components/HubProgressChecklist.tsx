@@ -45,12 +45,12 @@ export function HubProgressChecklist({ hub }: { hub: HubArchitectureRecord }) {
       ? completedSteps.filter((item) => item !== position)
       : [...completedSteps, position].sort((a, b) => a - b);
     saveProgress(nextSteps);
-    setAnnouncement(`${nextSteps.length} of ${hub.topics.length} steps marked complete on this device.`);
+    setAnnouncement(`${nextSteps.length} of ${hub.topics.length} choices marked on this device.`);
   };
 
   const resetProgress = () => {
     saveProgress([]);
-    setAnnouncement("Progress cleared on this device.");
+    setAnnouncement("Your saved choices were cleared on this device.");
   };
 
   const completedCount = completedSteps.length;
@@ -64,22 +64,22 @@ export function HubProgressChecklist({ hub }: { hub: HubArchitectureRecord }) {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="max-w-2xl">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-sky-900">
-            <CheckCircle2 className="h-4 w-4" /> Pick up where you left off
+            <CheckCircle2 className="h-4 w-4" /> Keep a private note for later
           </div>
           <h3 id={`${hub.id}-progress-heading`} className="mt-2 text-lg font-bold text-slate-950">
-            Your progress on this hub
+            Your choices on this hub
           </h3>
           <p className="mt-1 text-sm leading-6 text-slate-700">
-            Mark a task after you have taken the step. This optional checklist helps you return to the same hub later.
+            Mark an option after you explore it. This optional checklist is only a personal reminder when you return to the same hub later.
           </p>
         </div>
-        <div className="shrink-0 rounded-xl border border-sky-200 bg-white px-3 py-2 text-sm font-bold tabular-nums text-sky-900" aria-label={`${completedCount} of ${hub.topics.length} steps complete`}>
-          {hydrated ? `${completedCount} of ${hub.topics.length} complete` : "Checking saved progress…"}
+        <div className="shrink-0 rounded-xl border border-sky-200 bg-white px-3 py-2 text-sm font-bold tabular-nums text-sky-900" aria-label={`${completedCount} of ${hub.topics.length} choices marked`}>
+          {hydrated ? `${completedCount} of ${hub.topics.length} marked` : "Checking saved choices…"}
         </div>
       </div>
 
       <fieldset className="mt-4 space-y-2" aria-describedby={`${hub.id}-progress-privacy`}>
-        <legend className="sr-only">Task progress for {hub.title}</legend>
+        <legend className="sr-only">Optional saved choices for {hub.title}</legend>
         {hub.topics.map((topic, index) => {
           const position = index + 1;
           const checkboxId = `${hub.id}-progress-step-${position}`;
@@ -92,7 +92,7 @@ export function HubProgressChecklist({ hub }: { hub: HubArchitectureRecord }) {
                 onChange={() => toggleStep(position)}
                 className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-400 text-teal-700 focus:ring-sky-700"
               />
-              <span className="min-w-0 leading-6"><span className="font-bold">Step {position}:</span> {topic.label}</span>
+              <span className="min-w-0 leading-6">{topic.label}</span>
             </label>
           );
         })}
@@ -109,7 +109,7 @@ export function HubProgressChecklist({ hub }: { hub: HubArchitectureRecord }) {
           disabled={!completedCount}
           className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-sky-300 bg-white px-3 py-2 text-sm font-bold text-sky-900 transition-colors hover:bg-sky-100 focus:outline-none focus:ring-2 focus:ring-sky-700 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
         >
-          <RotateCcw className="h-4 w-4" /> Clear progress
+          <RotateCcw className="h-4 w-4" /> Clear choices
         </button>
       </div>
       <p className="sr-only" role="status" aria-live="polite">{announcement}</p>

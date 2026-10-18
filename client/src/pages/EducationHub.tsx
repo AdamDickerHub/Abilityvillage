@@ -9,7 +9,6 @@ import { GuidedStartCta } from "@/components/StartWithSituation";
 import HubProductCollection from "@/components/HubProductCollection";
 import { ConditionToHubCards } from "@/components/ConditionToHubCards";
 import { AppointmentPreparationCta } from "@/components/AppointmentPreparationCta";
-import HubHeroTableOfContents from "@/components/HubHeroTableOfContents";
 import HubSecondaryNavigation from "@/components/HubSecondaryNavigation";
 import HubLocalDiscovery from "@/components/HubLocalDiscovery";
 import EducationSchoolSupportTools from "@/components/EducationSchoolSupportTools";
@@ -78,7 +77,6 @@ export default function EducationHub() {
               <p className="mb-6 max-w-3xl text-lg leading-relaxed text-slate-700">
                 From early intervention at birth to college accommodations and vocational training — this hub covers every stage of the educational journey for people with disabilities and their families.
               </p>
-              <HubHeroTableOfContents items="auto" hubKey="/education" />
               <div className="mt-5 grid border border-slate-200 bg-white sm:grid-cols-3 sm:divide-x sm:divide-slate-200">
                 <Link href="#school-support-start" className="group flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3 text-sm font-bold text-slate-800 hover:bg-indigo-50 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-700 sm:border-b-0"><span><AlertTriangle className="mr-2 inline h-4 w-4 text-indigo-800" />My child is struggling at school</span><ArrowRight className="h-4 w-4 text-indigo-800" /></Link>
                 <Link href="/iep-prep" className="group flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3 text-sm font-bold text-slate-800 hover:bg-indigo-50 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-700 sm:border-b-0"><span><CheckSquare className="mr-2 inline h-4 w-4 text-indigo-800" />Prepare for a school meeting</span><ArrowRight className="h-4 w-4 text-indigo-800" /></Link>

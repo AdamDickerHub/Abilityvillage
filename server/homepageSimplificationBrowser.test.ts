@@ -25,25 +25,25 @@ test("the simplified homepage keeps routes clear and account controls inside men
     expect(await desktopPage.locator('header a[href="/account"]:visible').count()).toBe(0);
 
     await desktopPage.getByRole("button", { name: "About" }).click();
-    await desktopPage.getByText("Account access stays here so the main navigation remains focused on finding help.").waitFor();
+    const aboutPanel = desktopPage.locator("#header-about-panel");
+    await aboutPanel.getByRole("heading", { name: "How we share trustworthy, practical information." }).waitFor();
     expect(
-      (await desktopPage.getByRole("button", { name: "Sign in", exact: true }).count())
-      + (await desktopPage.getByRole("link", { name: "Open my account", exact: true }).count()),
+      (await aboutPanel.getByRole("button", { name: "Sign in or create an account", exact: true }).count())
+      + (await aboutPanel.getByRole("link", { name: /account/i, exact: false }).count()),
     ).toBe(1);
 
     await phonePage.goto("/", { waitUntil: "domcontentloaded" });
     await phonePage.getByRole("heading", { name: "A clear starting place for disability support.", exact: true }).waitFor();
     expect(await phonePage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-    await phonePage.getByTestId("mobile-menu-toggle").click();
-    await phonePage.getByRole("dialog", { name: "Mobile navigation" }).waitFor();
-    const accountAccess = phonePage.getByRole("region", { name: "Account access" });
-    await accountAccess.waitFor();
+    await phonePage.getByRole("button", { name: "Open main menu" }).click();
+    const mobileMenu = phonePage.getByRole("dialog", { name: "Main menu" });
+    await mobileMenu.waitFor();
     expect(
-      (await accountAccess.getByRole("button", { name: "Sign in securely to Ability Village", exact: true }).count())
-      + (await accountAccess.getByRole("link", { name: "My Account", exact: true }).count()),
+      (await mobileMenu.getByRole("button", { name: "Sign in or create an account", exact: true }).count())
+      + (await mobileMenu.getByRole("link", { name: "Account", exact: true }).count()),
     ).toBe(1);
-    await phonePage.locator("#mobile-navigation details").first().locator("summary").click();
-    await phonePage.getByRole("link", { name: /Browse all Support Hubs/ }).waitFor();
+    await mobileMenu.locator("details").first().locator("summary").click();
+    await mobileMenu.getByRole("link", { name: /Browse all hubs/ }).waitFor();
     expect(await phonePage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
     const hubsPage = await desktop.newPage();

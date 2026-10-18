@@ -1,229 +1,116 @@
-/* Ability Village Footer — Deep navy background, full hub sitemap, social icons */
 import { Link } from "wouter";
-import { Accessibility, Mail, Phone, Heart, Facebook, Twitter, Instagram, Linkedin, Youtube } from "lucide-react";
+import { Accessibility, ArrowRight, Heart, LifeBuoy, Mail } from "lucide-react";
 import NewsletterSignup from "./NewsletterSignup";
+import { getGroupedPublishedHubs } from "@shared/hubArchitecture";
 
-const hubColumns = [
+const hubGroups = getGroupedPublishedHubs();
+
+const footerGroups = [
   {
-    title: "Find Help",
+    title: "Resources & Tools",
     links: [
-      ["Find Professionals", "/directory"],
-      ["Find Organizations", "/directory?type=orgs"],
+      ["Resources & Tools", "/resources"],
       ["Conditions A–Z", "/conditions"],
-      ["By Region", "/directory?view=regions"],
-      ["AI Search Assistant", "/"],
-      ["Join the Directory", "/contact?type=join"],
+      ["Articles & Stories", "/blog"],
+      ["Podcasts", "/podcasts"],
+      ["Printables", "/flyer"],
+      ["Find Local Support", "/find-help"],
     ],
   },
   {
-    title: "Funding & Benefits",
+    title: "Magazine",
     links: [
-      ["Funding & Grants Resource Hub", "/funding"],
-      ["Federal Benefits (SSI/SSDI)", "/funding/federal"],
-      ["State-by-State Guide", "/funding/states"],
-      ["Medicaid Waivers", "/funding/waivers"],
-      ["ABLE Accounts & Trusts", "/funding/able-trusts"],
-      ["Disability Benefits Guide", "/benefits-guide"],
-      ["Caregiver Benefits Guide", "/caregivers/benefits-guide"],
-      ["Veterans Benefits Guide", "/veterans/benefits-guide"],
-      ["Grants Database", "/funding/grants"],
-      ["Canada Funding", "/funding/canada"],
-      ["UK & Europe Benefits", "/funding/uk-europe"],
+      ["Ability Village Magazine", "/magazine"],
+      ["Magazine updates", "/magazine#updates"],
+      ["Free website resources", "/resources"],
     ],
   },
   {
-    title: "Education",
+    title: "Get Involved",
     links: [
-      ["Education Resource Hub", "/education"],
-      ["Early Intervention", "/education/early-intervention"],
-      ["IEP Guide", "/education/iep"],
-      ["504 Plan Guide", "/education/504-plan"],
-      ["College & Higher Ed", "/education/college"],
-      ["Vocational Training", "/education/vocational"],
-      ["Homeschooling", "/education/homeschooling"],
-      ["International Education", "/education/international"],
+      ["Get Involved", "/get-involved"],
+      ["Volunteer with Ability Village", "/volunteers#volunteer-application"],
+      ["Partnerships", "/contact"],
+      ["Sponsorship information", "/sponsors"],
+      ["Browse merchandise", "/shop"],
     ],
   },
   {
-    title: "Community",
+    title: "About",
     links: [
-      ["Parents Resource Hub", "/parents"],
-      ["Newly Diagnosed", "/parents/newly-diagnosed"],
-      ["Caregivers Resource Hub", "/caregivers"],
-      ["Caregiver Burnout", "/caregivers/burnout"],
-      ["Self-Advocates Resource Hub", "/self-advocates"],
-      ["Know Your Rights", "/self-advocates/rights"],
-      ["Advocates & Legal Resource Hub", "/advocates"],
-      ["ADA Rights", "/advocates/ada"],
+      ["About Ability Village", "/about"],
+      ["Fact sheet", "/about/fact-sheet"],
+      ["Resource standards", "/resource-standards"],
+      ["Accessibility & policies", "/about#legal"],
+      ["Contact", "/contact"],
+      ["Site map", "/sitemap.xml"],
     ],
   },
-  {
-    title: "Veterans & Housing",
-    links: [
-      ["Veterans Resource Hub", "/veterans"],
-      ["VA Benefits", "/veterans/benefits"],
-      ["Veteran Mental Health", "/veterans/mental-health"],
-      ["Veteran Housing", "/veterans/housing"],
-      ["Housing Resource Hub", "/housing"],
-      ["Section 8 & HUD", "/housing/section-8"],
-      ["Supported Living", "/housing/supported-living"],
-      ["Home Modifications", "/housing/modifications"],
-    ],
-  },
-  {
-    title: "Foster Care & Planning",
-    links: [
-      ["Foster Care Resource Hub", "/foster-care"],
-      ["Becoming a Foster Parent", "/foster-care/foster-parents"],
-      ["Foster Care Financial", "/foster-care/financial"],
-      ["Foster Care Legal", "/foster-care/legal"],
-      ["Planning Ahead", "/planning-ahead"],
-      ["Dentistry Resource Hub", "/dentistry"],
-      ["Assistive Technology Resource Hub", "/technology"],
-      ["Crisis Support", "/crisis"],
-    ],
-  },
-  {
-    title: "Tools & Resources",
-    links: [
-      ["Speech Progress Tracker", "/tools/speech-progress-tracker"],
-      ["Picture Naming Practice", "/tools/speech-progress-tracker"],
-      ["Browse Support Hubs", "/hubs"],
-      ["Community & Participation", "/community-participation"],
-      ["Blog & Articles", "/blog"],
-      ["Ability Village Magazine Preview", "/magazine"],
-      ["Support Groups", "/support-groups"],
-      ["Resource Alignment Policy", "/resource-standards"],
-      ["Life Stage Playbooks", "/playbooks"],
-      ["Crisis Playbook", "/crisis-playbook"],
-      ["About Us", "/about"],
-      ["Contact Us", "/contact"],
-      ["Ability Village Overview", "/about/one-pager"],
-      ["Fact Sheet / Press", "/about/fact-sheet"],
-    ],
-  },
-];
+] as const;
 
 export default function Footer() {
   return (
-    <footer style={{ backgroundColor: "oklch(0.22 0.06 240)" }} className="text-white">
-      {/* Crisis banner */}
-      <div style={{ backgroundColor: "oklch(0.577 0.245 27.325)" }} className="py-3">
-        <div className="container flex flex-col sm:flex-row items-center justify-between gap-2 text-sm">
-          <span className="font-semibold">🆘 In crisis? Help is available 24/7</span>
-          <div className="flex items-center gap-4">
-            <a href="tel:988" className="flex items-center gap-1 font-bold hover:underline"><Phone className="h-4 w-4" />Call or Text 988</a>
-            <Link href="/crisis" className="underline hover:no-underline">Crisis Resources →</Link>
-          </div>
+    <footer className="bg-[oklch(0.22_0.06_240)] text-white">
+      <div className="border-b border-red-300/25 bg-red-800 py-3">
+        <div className="container flex flex-col items-start justify-between gap-2 text-sm sm:flex-row sm:items-center">
+          <span className="font-semibold">Need urgent help? Use the emergency number where you are or open crisis resources for location-aware options.</span>
+          <Link href="/crisis-support" className="inline-flex shrink-0 items-center gap-1.5 font-bold underline underline-offset-4 hover:no-underline"><LifeBuoy className="h-4 w-4" /> Urgent support</Link>
         </div>
       </div>
 
-      {/* Main footer body */}
-      <div className="container py-16">
-        {/* Brand row */}
-        <div className="flex flex-col lg:flex-row gap-10 mb-12 pb-12" style={{ borderBottom: "1px solid oklch(0.32 0.06 240)" }}>
-          <div className="lg:w-72 flex-shrink-0">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
-                <Accessibility className="h-6 w-6 text-white" />
-              </div>
-              <span className="font-bold text-2xl" style={{ fontFamily: "'Playfair Display', serif" }}>
-                <span style={{ color: "oklch(0.72 0.08 192)" }}>Ability</span>
-                <span style={{ color: "oklch(0.72 0.15 55)" }}>Village</span>
-              </span>
+      <div className="container py-12 md:py-14">
+        <div className="grid gap-10 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,2.1fr)]">
+          <section aria-label="About Ability Village" className="max-w-sm">
+            <div className="flex items-center gap-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-700"><Accessibility className="h-6 w-6 text-white" /></span>
+              <span className="text-2xl font-bold" style={{ fontFamily: "'Playfair Display', serif" }}><span className="text-teal-200">Ability</span><span className="text-amber-300">Village</span></span>
             </div>
-            <p className="text-gray-400 text-sm leading-relaxed mb-4">
-              The world's most comprehensive disability and special needs support hub. Free, inclusive, and built for families, professionals, and communities worldwide.
-            </p>
-            <div className="flex items-center gap-1 mb-5">
-              <span className="text-xs text-gray-500">Serving:</span>
-              <span className="text-sm ml-2">🇺🇸 🇨🇦 🇬🇧 🇪🇺 🌍 100+ countries</span>
+            <p className="mt-4 text-sm leading-6 text-slate-300">Practical information, tools, and pathways for people with disabilities, families, caregivers, educators, Veterans, and communities.</p>
+            <a href="mailto:info@abilityvillage.com" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-slate-200 transition-colors hover:text-white"><Mail className="h-4 w-4" /> info@abilityvillage.com</a>
+            <div className="mt-7 rounded-2xl border border-slate-700 bg-slate-900/45 p-4">
+              <NewsletterSignup variant="sidebar" />
             </div>
-            {/* Social */}
-            <div className="flex items-center gap-3 mb-5">
-              {[
-                { icon: Facebook, href: "#", label: "Facebook" },
-                { icon: Twitter, href: "#", label: "Twitter/X" },
-                { icon: Instagram, href: "#", label: "Instagram" },
-                { icon: Linkedin, href: "#", label: "LinkedIn" },
-                { icon: Youtube, href: "#", label: "YouTube" },
-              ].map(({ icon: Icon, href, label }) => (
-                <a key={label} href={href} aria-label={label}
-                  className="w-9 h-9 rounded-lg flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5"
-                  style={{ backgroundColor: "oklch(0.32 0.06 240)" }}
-                >
-                  <Icon className="h-4 w-4 text-gray-300" />
-                </a>
-              ))}
-            </div>
-            <a href="mailto:info@abilityvillage.com" className="flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors">
-              <Mail className="h-4 w-4" />
-              info@abilityvillage.com
-            </a>
-          </div>
+          </section>
 
-          {/* Hub sitemap columns */}
-          <div className="flex-1 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
-            {hubColumns.slice(0, 4).map(col => (
-              <div key={col.title}>
-                <h4 className="font-bold text-white mb-4 text-xs uppercase tracking-wider" style={{ color: "oklch(0.72 0.15 55)" }}>{col.title}</h4>
-                <ul className="space-y-2">
-                  {col.links.map(([label, href]) => (
-                    <li key={label}>
-                      <Link href={href} className="text-xs text-gray-400 hover:text-white transition-colors leading-relaxed">{label}</Link>
-                    </li>
-                  ))}
-                </ul>
+          <div className="grid gap-x-7 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+            <section>
+              <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-amber-300">Hubs</h2>
+              <div className="mt-4 space-y-4">
+                {hubGroups.map((group) => (
+                  <div key={group.id}>
+                    <h3 className="text-xs font-bold text-slate-200">{group.title}</h3>
+                    <ul className="mt-2 space-y-1.5">
+                      {group.hubs.map((hub) => <li key={hub.id}><Link href={hub.rootPath} className="text-xs leading-5 text-slate-400 transition-colors hover:text-white">{hub.title}</Link></li>)}
+                    </ul>
+                  </div>
+                ))}
               </div>
+              <Link href="/hubs" className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-teal-200 underline decoration-teal-700 underline-offset-4 hover:text-white">Explore all hubs <ArrowRight className="h-4 w-4" /></Link>
+            </section>
+
+            {footerGroups.map((group) => (
+              <section key={group.title}>
+                <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-amber-300">{group.title}</h2>
+                <ul className="mt-4 space-y-2">
+                  {group.links.map(([label, href]) => <li key={href}><Link href={href} className="text-sm leading-5 text-slate-400 transition-colors hover:text-white">{label}</Link></li>)}
+                </ul>
+              </section>
             ))}
           </div>
         </div>
-
-        {/* Second row of columns */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 mb-8">
-          {hubColumns.slice(4).map(col => (
-            <div key={col.title}>
-              <h4 className="font-bold text-white mb-4 text-xs uppercase tracking-wider" style={{ color: "oklch(0.72 0.15 55)" }}>{col.title}</h4>
-              <ul className="space-y-2">
-                {col.links.map(([label, href]) => (
-                  <li key={label}>
-                    <Link href={href} className="text-xs text-gray-400 hover:text-white transition-colors leading-relaxed">{label}</Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
       </div>
 
-      {/* Bottom bar */}
-      {/* Newsletter signup */}
-      <div style={{ backgroundColor: "oklch(0.28 0.06 240)", borderTop: "1px solid oklch(0.32 0.06 240)", borderBottom: "1px solid oklch(0.32 0.06 240)" }} className="py-6">
-        <div className="container mx-auto max-w-md">
-          <NewsletterSignup variant="sidebar" />
-        </div>
-      </div>
-
-      {/* Bottom bar */}
-      <div style={{ borderTop: "1px solid oklch(0.32 0.06 240)" }} className="py-6">
-        <div className="container flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-500">
-          <div className="flex items-center gap-1">
-            <span>© 2026 Ability Village. Made with</span>
-            <Heart className="h-3.5 w-3.5 text-red-400 mx-0.5" />
-            <span>for the disability community.</span>
-          </div>
-          <div className="flex items-center gap-4">
-            <Link href="/about#legal" className="hover:text-gray-300 transition-colors">Privacy Policy</Link>
-            <Link href="/about#legal" className="hover:text-gray-300 transition-colors">Terms of Use</Link>
-            <Link href="/about#legal" className="hover:text-gray-300 transition-colors">Accessibility</Link>
-            <Link href="/sitemap.xml" className="hover:text-gray-300 transition-colors">Sitemap</Link>
+      <div className="border-t border-slate-700 py-6">
+        <div className="container flex flex-col items-center justify-between gap-4 text-center text-sm text-slate-400 md:flex-row md:text-left">
+          <p className="inline-flex items-center gap-1">© 2026 Ability Village. Made with <Heart className="h-3.5 w-3.5 text-red-300" /> for the disability community.</p>
+          <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs md:justify-end">
+            <Link href="/about#legal" className="hover:text-white">Privacy</Link>
+            <Link href="/about#legal" className="hover:text-white">Terms</Link>
+            <Link href="/about#legal" className="hover:text-white">Accessibility</Link>
+            <Link href="/sitemap.xml" className="hover:text-white">Sitemap</Link>
           </div>
         </div>
-        <div className="container mt-3">
-          <p className="text-xs text-gray-600 text-center">
-            <strong>Disclaimer:</strong> Ability Village is an informational directory and resource hub. We do not provide medical, legal, or financial advice. Always consult qualified professionals for medical, therapeutic, or legal decisions. In an emergency, call 911 (USA/Canada) or 999 (UK) or your local emergency number.
-          </p>
-        </div>
+        <p className="container mt-4 text-center text-xs leading-5 text-slate-500">Ability Village provides general information and directory discovery, not individualized medical, legal, or financial advice. Listings and resources are not endorsements or availability guarantees.</p>
       </div>
     </footer>
   );

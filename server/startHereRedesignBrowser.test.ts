@@ -14,7 +14,7 @@ test("Start Here gives first-time visitors clear mobile and desktop paths withou
     expect(await desktopPage.getByRole("heading", { level: 1 }).count()).toBe(1);
     expect(await desktopPage.getByRole("link", { name: /Find My Starting Point/ }).getAttribute("href")).toBe("#starting-points");
     await desktopPage.getByRole("link", { name: /Explore support for myself/ }).click();
-    await desktopPage.getByRole("heading", { name: /Self-Advocates/ }).waitFor();
+    await desktopPage.getByRole("heading", { name: "Self-Advocacy & Adult Neurodiversity", exact: true }).waitFor();
 
     await phonePage.goto("/start-with-your-situation", { waitUntil: "domcontentloaded" });
     await phonePage.getByRole("heading", { name: "Welcome to Ability Village", exact: true }).waitFor();

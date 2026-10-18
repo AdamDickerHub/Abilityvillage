@@ -32,20 +32,25 @@ describe("five-group Support Hubs reorganization", () => {
     ]));
   });
 
-  it("gives every hub three stable task choices and strips unavailable topic anchors from rendered links", () => {
+  it("gives every hub three independent choices with stable direct destinations", () => {
     for (const hub of HUB_ARCHITECTURE) {
       expect(hub.topics).toHaveLength(3);
       for (const topic of hub.topics) {
         expect(topic.actionLabel.length).toBeGreaterThan(0);
+        expect(topic.actionHref).not.toContain("#topic-");
       }
     }
-    expect(pathways).toContain('replace(/#topic-\\d+$/, "")');
-    expect(supportHubs).toContain('topic.actionHref');
+    expect(pathways).toContain("What would help you today?");
+    expect(pathways).toContain("independent paths");
+    expect(pathways).toContain("const destination = topic.actionHref");
+    expect(supportHubs).not.toContain("topic.actionHref");
   });
 
-  it("keeps the sticky topic navigator and task pathway pattern consistent on shared and custom hub landings", () => {
+  it("keeps a shared hub pattern while preventing the primary choices from becoming a course", () => {
     expect(pageLayout).toContain('import HubSecondaryNavigation from "./HubSecondaryNavigation"');
     expect(pageLayout).toContain('{effectiveSecondaryNavigation && <HubSecondaryNavigation title="On this hub" />}');
+    expect(pageLayout).toContain('import HubSupplementalContent from "./HubSupplementalContent"');
+    expect(pageLayout).toContain('{hubRecord && <HubSupplementalContent hub={hubRecord} />}');
     expect(education).toContain('import HubSecondaryNavigation from "@/components/HubSecondaryNavigation"');
     expect(education).toContain('<HubSecondaryNavigation title="On this hub" />');
     expect(medicalTourism).toContain("hubSecondaryNavigation");
@@ -63,13 +68,13 @@ describe("five-group Support Hubs reorganization", () => {
 
   it("makes the current hub directory and retained pathways discoverable from desktop, mobile, footer, and home actions", () => {
     expect(header).toContain('href="/start-with-your-situation"');
-    expect(header).toContain('label: "Explore Our Hubs"');
+    expect(header).toContain("Explore Our Hubs");
     expect(header).toContain('href: "/magazine"');
     expect(header).toContain('href: "/get-involved"');
     expect(header).toContain('href="/hubs"');
     expect(header).not.toContain('{ key: "conditions", label: "Conditions" },');
     expect(header).not.toContain('{ key: "futureCare", label: "Plan Ahead" },');
-    expect(footer).toContain('["Browse Support Hubs", "/hubs"]');
+    expect(footer).toContain("Explore all hubs");
     expect(home).toContain('href="/hubs"');
     expect(home).toContain("Explore our hubs");
   });

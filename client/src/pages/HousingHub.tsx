@@ -5,7 +5,6 @@ import { Home, Building2, Users, Heart, Shield, Globe, ArrowRight, DollarSign, B
 import SEO from "@/components/SEO";
 import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
 import HubProductCollection from "@/components/HubProductCollection";
-import HubHeroTableOfContents from "@/components/HubHeroTableOfContents";
 import HubSecondaryNavigation from "@/components/HubSecondaryNavigation";
 import HubLocalDiscovery from "@/components/HubLocalDiscovery";
 import { HubTaskPathways } from "@/components/HubTaskPathways";
@@ -169,7 +168,6 @@ export default function HousingHub() {
               <p className="mb-6 max-w-3xl text-lg leading-relaxed text-slate-700">
                 From Section 8 vouchers to supported living, veterans housing to aging out of foster care — this hub covers every housing option for people with disabilities and those who support them, across the USA and worldwide.
               </p>
-              <HubHeroTableOfContents items="auto" hubKey="/housing" />
               <div className="mt-5 flex flex-wrap gap-2">
                 <Link href="/housing/section-8" className="inline-flex items-center gap-2 rounded-md bg-teal-800 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2">
                   <Building2 className="h-4 w-4" style={{ color: HUB_COLOR }} /> Section 8 & HUD

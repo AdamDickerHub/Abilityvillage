@@ -5,10 +5,12 @@ import BackToTop from "@/components/BackToTop";
 import { Link } from "wouter";
 import { ChevronRight, ShieldAlert } from "lucide-react";
 import { ReactNode } from "react";
-import HubHeroTableOfContents, { type HubHeroContentsItem } from "./HubHeroTableOfContents";
+import type { HubHeroContentsItem } from "./HubHeroTableOfContents";
 import HubSecondaryNavigation from "./HubSecondaryNavigation";
 import { HubTaskPathways } from "./HubTaskPathways";
 import PodcastHubShelf from "./PodcastHubShelf";
+import HubSupplementalContent from "./HubSupplementalContent";
+import { HUB_ARCHITECTURE_BY_ROOT } from "@shared/hubArchitecture";
 
 interface PageLayoutProps {
   title: string;
@@ -24,7 +26,7 @@ interface PageLayoutProps {
   section?: "community" | "conditions" | "resources";
   badge?: string;
   accentColor?: string;
-  /** Optional in-page navigation shown directly in the hero for hub landing pages. */
+  /** Legacy input retained for safe page compatibility; shared task choices render once below the hero. */
   hubTableOfContents?: HubHeroContentsItem[] | "auto";
   /** Sticky compact navigation beneath top-level community hub heroes. */
   hubSecondaryNavigation?: boolean;
@@ -43,36 +45,31 @@ export default function PageLayout({
   section,
   badge,
   accentColor,
-  hubTableOfContents,
   hubSecondaryNavigation,
   skipHero = false,
   children,
 }: PageLayoutProps) {
-  // Build the full breadcrumb trail: Home > [section parent?] > [custom crumbs] > current page
+  const hubKey = breadcrumb?.length === 1 ? breadcrumb[0]?.href : undefined;
+  const hubRecord = hubKey ? HUB_ARCHITECTURE_BY_ROOT.get(hubKey) : undefined;
+  const displayTitle = hubRecord?.title ?? title;
+
+  // Build the full breadcrumb trail. Canonical hub roots use the shared registry
+  // so visitor-facing labels do not drift between the header, directory, and page.
   const sectionParent =
-    section === "community" ? { label: "Community", href: "/community" } :
+    section === "community" ? { label: "Hubs", href: "/hubs" } :
     section === "conditions" ? { label: "Conditions", href: "/conditions" } :
     section === "resources"  ? { label: "Resources",  href: "/resources"  } :
     null;
 
-  const allCrumbs: { label: string; href: string }[] = [
-    ...(sectionParent ? [sectionParent] : []),
-    ...(breadcrumb ?? []),
-  ];
+  const allCrumbs: { label: string; href: string }[] = hubRecord
+    ? [{ label: "Hubs", href: "/hubs" }]
+    : [...(sectionParent ? [sectionParent] : []), ...(breadcrumb ?? [])];
   const directCrisisHref = section === "community" && breadcrumb?.[0]?.href
     ? `${breadcrumb[0].href}/crisis-support#crisis-guide`
     : "/crisis-support";
-  const effectiveHubContents = hubTableOfContents ?? (
-    // Top-level community hubs have a single hub breadcrumb. Subpages carry
-    // additional crumbs and retain their more focused page layouts.
-    section === "community" && breadcrumb?.length === 1
-      ? "auto"
-      : undefined
-  );
   const effectiveSecondaryNavigation = hubSecondaryNavigation ?? (
     section === "community" && breadcrumb?.length === 1
   );
-  const hubKey = breadcrumb?.length === 1 ? breadcrumb[0]?.href : undefined;
   const podcastHub = section === "community" && breadcrumb?.length === 1 ? breadcrumb[0]?.href.replace(/^\//, "") : null;
 
   return (
@@ -109,7 +106,7 @@ export default function PageLayout({
                   ))}
                   <span className="flex items-center gap-1.5">
                     <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
-                    <span className="font-medium text-slate-800">{title}</span>
+                    <span className="font-medium text-slate-800">{displayTitle}</span>
                   </span>
                 </nav>
               )}
@@ -117,9 +114,8 @@ export default function PageLayout({
               {badge && (
                 <span className="mb-4 inline-block rounded-md bg-amber-100 px-3 py-1 text-xs font-bold uppercase tracking-wide text-amber-950">{badge}</span>
               )}
-              <h1 className="max-w-3xl text-4xl font-bold leading-tight text-slate-950 md:text-5xl" style={{ fontFamily: "'Playfair Display', serif" }}>{title}</h1>
+              <h1 className="max-w-3xl text-4xl font-bold leading-tight text-slate-950 md:text-5xl" style={{ fontFamily: "'Playfair Display', serif" }}>{displayTitle}</h1>
               {subtitle && <p className="mt-4 max-w-3xl text-lg leading-relaxed text-slate-700">{subtitle}</p>}
-              {effectiveHubContents && <HubHeroTableOfContents items={effectiveHubContents} hubKey={hubKey} />}
             </div>
           </div>
         </section>}
@@ -127,6 +123,7 @@ export default function PageLayout({
         {hubKey && <HubTaskPathways rootPath={hubKey} />}
         <div data-hub-content>{children}</div>
         {podcastHub && <PodcastHubShelf hub={podcastHub} />}
+        {hubRecord && <HubSupplementalContent hub={hubRecord} />}
       </main>
       <Footer />
       <BackToTop accentColor={accentColor ?? heroColor} />

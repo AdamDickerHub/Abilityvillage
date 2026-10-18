@@ -45,8 +45,8 @@ describe("homepage simplification", () => {
 
   it("keeps account access inside menus and makes subscriptions compact", () => {
     expect(header).not.toContain("UserAvatarMenu");
-    expect(header).toContain("Account access stays here so the main navigation remains focused on finding help.");
-    expect(header).toContain('aria-label="Mobile navigation"');
+    expect(header).toContain("Sign in or create an account");
+    expect(header).toContain('aria-label="Main menu"');
     expect(footer).toContain('<NewsletterSignup variant="sidebar" />');
     expect(footer).not.toContain('<NewsletterSignup variant="inline" />');
   });

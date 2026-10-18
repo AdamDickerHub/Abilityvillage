@@ -12,17 +12,20 @@ const supportHubs = read("client/src/pages/SupportHubs.tsx");
 const header = read("client/src/components/Header.tsx");
 const footer = read("client/src/components/Footer.tsx");
 const app = read("client/src/App.tsx");
-const pathways = read("client/src/components/HubTaskPathways.tsx");
+const supplementalContent = read("client/src/components/HubSupplementalContent.tsx");
 const supporterBadges = read("client/src/components/HubSupporterBadges.tsx");
 
 describe("Ability Village Magazine preview and hub-first directory", () => {
-  it("preserves every canonical hub and provides a presentation treatment for each", () => {
+  it("preserves every canonical hub while Magazine sends readers into live content paths", () => {
     expect(Object.keys(HUB_MAGAZINE_VISUALS).sort()).toEqual(HUB_ARCHITECTURE.map((hub) => hub.id).sort());
     expect(HUB_ARCHITECTURE).toHaveLength(16);
     for (const hub of HUB_ARCHITECTURE) {
       expect(HUB_MAGAZINE_VISUALS[hub.id]?.magazineLabel).toBeTruthy();
-      expect(magazine).toContain('href={hub.rootPath}');
     }
+    expect(magazine).toContain('href="/blog"');
+    expect(magazine).toContain('href: "/podcasts"');
+    expect(magazine).toContain('href: "/resources"');
+    expect(magazine).not.toContain('HUB_ARCHITECTURE.map');
   });
 
   it("maps all eight approved supplied badges only to their matching canonical hub pages", () => {
@@ -36,7 +39,7 @@ describe("Ability Village Magazine preview and hub-first directory", () => {
     expect(HUB_MAGAZINE_VISUALS["womens-health"].supporterArtworks).toHaveLength(1);
     expect(HUB_MAGAZINE_VISUALS["mens-health"].supporterArtworks).toHaveLength(1);
     expect(HUB_MAGAZINE_VISUALS.housing.supporterArtworks).toHaveLength(1);
-    expect(pathways).toContain('<HubSupporterBadges hubId={hub.id} />');
+    expect(supplementalContent).toContain('<HubSupporterBadges hubId={hub.id} />');
     expect(supporterBadges).toContain('data-testid={`hub-supporter-badges-${hubId}`}');
   });
 
@@ -52,19 +55,19 @@ describe("Ability Village Magazine preview and hub-first directory", () => {
 
   it("registers magazine discovery and replaces the primary navigation labels with the requested hub-first structure", () => {
     expect(app).toContain('<Route path="/magazine" component={AbilityVillageMagazine} />');
-    expect(header).toContain('label: "Explore Our Hubs"');
+    expect(header).toContain("Explore Our Hubs");
     expect(header).toContain('label: "Magazine"');
     expect(header).toContain('label: "Get Involved"');
     expect(header).toContain('href="/directory"');
-    expect(footer).toContain('["Ability Village Magazine Preview", "/magazine"]');
+    expect(footer).toContain('["Ability Village Magazine", "/magazine"]');
   });
 
-  it("makes the Support Hubs directory searchable, filterable, and clear about approved badge placement", () => {
-    expect(supportHubs).toContain('placeholder="Search a hub, task, or topic"');
-    expect(supportHubs).toContain('aria-label="Search Support Hubs"');
+  it("makes the Support Hubs directory searchable and filterable without repeating hub implementation details", () => {
+    expect(supportHubs).toContain('placeholder="Search hubs"');
+    expect(supportHubs).toContain('aria-label="Search hubs"');
     expect(supportHubs).toContain('Filter by life area');
     expect(supportHubs).toContain('Reset directory filters');
-    expect(supportHubs).toContain('approved supporter badges appear in their matching hub pages');
-    expect(supportHubs).not.toContain("Artwork review in progress");
+    expect(supportHubs).not.toContain('Related Hubs');
+    expect(supportHubs).not.toContain('Some requested expansion topics remain under editorial review.');
   });
 });

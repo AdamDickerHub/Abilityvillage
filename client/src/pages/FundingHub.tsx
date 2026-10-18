@@ -8,7 +8,6 @@ import { GuidedStartCta } from "@/components/StartWithSituation";
 import { AppealReadinessCta } from "@/components/AppealReadinessCta";
 import HubProductCollection from "@/components/HubProductCollection";
 import { AppointmentPreparationCta } from "@/components/AppointmentPreparationCta";
-import HubHeroTableOfContents from "@/components/HubHeroTableOfContents";
 import HubSecondaryNavigation from "@/components/HubSecondaryNavigation";
 import HubLocalDiscovery from "@/components/HubLocalDiscovery";
 import { HubTaskPathways } from "@/components/HubTaskPathways";
@@ -134,7 +133,6 @@ export default function FundingHub() {
               <p className="mb-6 max-w-3xl text-lg leading-relaxed text-slate-700">
                 Start with the funding question in front of you, then use the existing guides, preparation tools, and official agency pathways to plan your next step. This hub organizes federal, state or provincial, grant, savings, and international resources without determining eligibility.
               </p>
-              <HubHeroTableOfContents items="auto" hubKey="/funding" />
               <div className="mt-5 flex flex-wrap gap-2">
                 <Link href="/tools/funding-pathway-finder" className="inline-flex items-center gap-2 rounded-md bg-teal-800 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2">
                   <Search className="h-4 w-4" style={{ color: HUB_COLOR }} />

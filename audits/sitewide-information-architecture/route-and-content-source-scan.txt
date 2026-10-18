@@ -1,0 +1,753 @@
+--- App route declarations ---
+353:      <Route path="/" component={Home} />
+354:      <Route path="/directory/africa" component={ContinentDirectory} />
+355:      <Route path="/directory/south-america" component={ContinentDirectory} />
+356:      <Route path="/directory/middle-east" component={ContinentDirectory} />
+357:      <Route path="/directory/asia-pacific" component={ContinentDirectory} />
+358:      <Route path="/directory/central-america" component={ContinentDirectory} />
+359:      <Route path="/directory/caribbean" component={ContinentDirectory} />
+360:      <Route path="/directory" component={DirectoryPage} />
+361:      <Route path="/hubs" component={SupportHubs} />
+362:      <Route path="/support-hubs" component={SupportHubs} />
+363:      <Route path="/community-participation" component={CommunityParticipation} />
+364:      <Route path="/conditions" component={ConditionsPage} />
+365:      <Route path="/parents/partner-with-us" component={HubPartnerWithUs} />
+366:      <Route path="/caregivers/partner-with-us" component={HubPartnerWithUs} />
+367:      <Route path="/funding/partner-with-us" component={HubPartnerWithUs} />
+368:      <Route path="/education/partner-with-us" component={HubPartnerWithUs} />
+369:      <Route path="/self-advocates/partner-with-us" component={HubPartnerWithUs} />
+370:      <Route path="/housing/partner-with-us" component={HubPartnerWithUs} />
+371:      <Route path="/foster-care/partner-with-us" component={HubPartnerWithUs} />
+372:      <Route path="/dentistry/partner-with-us" component={HubPartnerWithUs} />
+373:      <Route path="/advocates/partner-with-us" component={HubPartnerWithUs} />
+374:      <Route path="/technology/partner-with-us" component={HubPartnerWithUs} />
+375:      <Route path="/medical-tourism/partner-with-us" component={HubPartnerWithUs} />
+376:      <Route path="/mens-health/partner-with-us" component={HubPartnerWithUs} />
+377:      <Route path="/womens-health/partner-with-us" component={HubPartnerWithUs} />
+378:      <Route path="/volunteers/partner-with-us" component={HubPartnerWithUs} />
+379:      <Route path="/history/partner-with-us" component={HubPartnerWithUs} />
+380:      <Route path="/dentistry" component={DentistryPage} />
+381:      <Route path="/gardening" component={Gardening} />
+382:      <Route path="/petiton_for_dental_care" component={DentalAccessPetition} />
+383:      <Route path="/embed/dental-access-petition" component={DentalAccessPetitionEmbed} />
+384:      <Route path="/foster-care" component={FosterCarePage} />
+385:      <Route path="/advocates" component={AdvocatesPage} />
+386:      <Route path="/caregivers" component={CaregiversPage} />
+387:      <Route path="/parents" component={ParentsPage} />
+388:      <Route path="/volunteers" component={VolunteersPage} />
+389:      <Route path="/veterans/directory/submit" component={VeteransDirectorySubmission} />
+390:      <Route path="/veterans/partner-with-us" component={VeteransPartnerWithUs} />
+391:      <Route path="/veterans" component={VeteransPage} />
+392:      <Route path="/self-advocates" component={SelfAdvocatesPage} />
+393:      <Route path="/technology" component={TechnologyPage} />
+394:      <Route path="/resources" component={ResourcesPage} />
+395:      <Route path="/resource-standards" component={ResourceSelectionStandards} />
+396:      <Route path="/resource-concerns" component={ResourceConcerns} />
+397:      <Route path="/shop" component={MerchandisePage} />
+398:      <Route path="/history" component={HistoryHub} />
+399:      <Route path="/history/what-was-9-11" component={History911} />
+400:      <Route path="/podcasts" component={PodcastLibrary} />
+401:      <Route path="/podcasts/submit" component={PodcastSubmit} />
+402:      <Route path="/podcasts/:slug" component={PodcastShowDetail} />
+403:      <Route path="/podcasts/:showSlug/episodes/:episodeSlug" component={PodcastEpisodePage} />
+404:      <Route path="/newsletter/confirm" component={NewsletterConfirm} />
+405:      <Route path="/tools/care-information-sheet" component={CareInformationSheet} />
+406:      <Route path="/tools/care-team-question-builder" component={CareTeamQuestionBuilder} />
+407:      <Route path="/tools/medication-change-tracker" component={CaregiverMedicationTracker} />
+408:      <Route path="/caregivers/plan/sharing" component={CaregiverPlanSharing} />
+409:      <Route path="/caregivers/plan/shared/:token" component={SharedCaregiverPlan} />
+410:      <Route path="/crisis"><RedirectTo to="/crisis-support" /></Route>
+411:      <Route path="/crisis-support" component={CommunityCrisisGuides} />
+412:      <Route path="/crisis/report-abuse-neglect" component={ReportAbuseNeglect} />
+413:      <Route path="/contact" component={ContactPage} />
+414:      <Route path="/about" component={AboutPage} />
+415:      <Route path="/about/one-pager/:audience" component={AudienceOnePager} />
+416:      <Route path="/about/one-pager" component={AbilityVillageOnePager} />
+417:      <Route path="/list-your-practice" component={ListYourPracticePage} />
+418:      <Route path="/blog" component={BlogPage} />
+419:      <Route path="/blog/:slug" component={BlogPostPage} />
+420:      <Route path="/magazine" component={AbilityVillageMagazine} />
+421:      <Route path="/account" component={AccountPage} />
+422:      <Route path="/give" component={GivePage} />
+423:      <Route path="/give/build-the-village" component={GivePage} />
+424:      <Route path="/give/monthly" component={GivePage} />
+425:      <Route path="/give/fundraise" component={GivePage} />
+426:      <Route path="/give/tribute" component={GivePage} />
+427:      <Route path="/give/corporate" component={GivePage} />
+428:      <Route path="/give/impact" component={GivePage} />
+429:      <Route path="/give/village-wall" component={GivePage} />
+430:      <Route path="/admin" component={AdminDashboardPage} />
+431:      <Route path="/admin/petition-supporters" component={AdminPetitionSupporters} />
+432:      <Route path="/admin/veterans-directory" component={AdminVeteransDirectory} />
+433:      <Route path="/admin/fundraising" component={AdminFundraising} />
+434:      <Route path="/admin/integrations/outrank" component={AdminOutrankIntegration} />
+435:      <Route path="/admin/migration-audit" component={AdminMigrationAudit} />
+436:      <Route path="/admin/canada-coverage" component={AdminCanadaCoverage} />
+437:      <Route path="/admin/directory-coverage" component={AdminDirectoryCoverage} />
+438:      <Route path="/admin/directory-source-review" component={AdminDirectoryProvenance} />
+439:      <Route path="/admin/crash-telemetry" component={AdminCrashTelemetry} />
+440:      <Route path="/admin/site-notifications" component={AdminSiteNotifications} />
+441:      <Route path="/admin/one-pager-insights" component={AdminOnePagerInsights} />
+442:      <Route path="/admin/one-pager-leads" component={AdminOnePagerLeads} />
+443:      <Route path="/admin/hub-task-insights" component={AdminHubTaskInsights} />
+444:      <Route path="/admin/approvals" component={AdminApprovals} />
+445:      <Route path="/admin/migration-submissions" component={AdminMigrationSubmissions} />
+446:      <Route path="/admin/blog" component={AdminBlogPage} />
+447:      <Route path="/admin/podcasts" component={AdminPodcasts} />
+448:      <Route path="/admin/podcasts/episodes" component={AdminPodcastEpisodes} />
+449:      <Route path="/admin/podcasts/artwork" component={AdminPodcastArtwork} />
+450:      <Route path="/admin/cms" component={CMSWorkspacePage} />
+451:      <Route path="/editors" component={CMSWorkspacePage} />
+452:      <Route path="/editors/articles" component={AdminBlogPage} />
+453:      <Route path="/editors/hub-pathways" component={EditorHubPathways} />
+454:      <Route path="/editors/resource-concerns" component={EditorResourceConcerns} />
+455:      <Route path="/editors/dental-access" component={EditorDentalAccessCampaign} />
+456:      <Route path="/cms-preview/:id" component={CMSPreviewPage} />
+457:      <Route path="/claim-listing" component={ClaimListingPage} />
+458:      <Route path="/claim-listing/:id" component={ClaimListingPage} />
+459:      <Route path="/my-listing" component={MyListingPage} />
+460:      <Route path="/events" component={EventsCalendarPage} />
+461:      <Route path="/conferences"><RedirectTo to="/events" /></Route>
+462:      <Route path="/events/submit" component={EventSubmitPage} />
+463:      <Route path="/events/:id" component={EventDetailPage} />
+464:      <Route path="/future-care-plan" component={FutureCarePage} />
+465:      <Route path="/future-care-plan/assessment" component={FutureCareAssessmentPage} />
+466:      <Route path="/future-care-plan/start" component={FutureCareStartPage} />
+467:      <Route path="/future-care-plan/circle" component={FutureCareCirclePage} />
+468:      <Route path="/future-care-plan/navigator" component={FutureCareNavigatorPage} />
+469:      <Route path="/future-care-plan/dashboard" component={FutureCareDashboardPage} />
+470:      <Route path="/future-care-plan/track" component={FutureCareTrackerPage} />
+471:      <Route path="/grants" component={GrantsPage} />
+472:      <Route path="/planning-ahead" component={AfterParentDiesPage} />
+473:      <Route path="/after-parent-dies"><RedirectTo to="/planning-ahead" /></Route>
+474:      <Route path="/future-planning" component={FuturePlanningPage} />
+475:      <Route path="/letter-of-intent" component={LetterOfIntentPage} />
+476:      <Route path="/professionals" component={ProfessionalsPage} />
+477:      <Route path="/crisis-playbook" component={CrisisPlaybookPage} />
+478:      <Route path="/critical-incident-report"><RedirectTo to="/crisis/report-abuse-neglect" /></Route>
+479:      <Route path="/financial-benefits" component={FinancialBenefitsPage} />
+480:      <Route path="/iep" component={IEPGuidePage} />
+481:      <Route path="/support-groups" component={SupportGroupsPage} />
+482:      <Route path="/playbooks" component={PlaybooksPage} />
+483:      <Route path="/playbooks/early-intervention" component={PlaybookEarlyInterventionPage} />
+484:      <Route path="/playbooks/school-age" component={PlaybookSchoolAgePage} />
+485:      <Route path="/playbooks/transition" component={PlaybookTransitionPage} />
+486:      <Route path="/playbooks/adult" component={PlaybookAdultPage} />
+487:      <Route path="/playbooks/senior" component={PlaybookSeniorPage} />
+488:      <Route path="/feature-requests" component={FeatureRequestsPage} />
+489:      <Route path="/get-involved" component={GetInvolvedPage} />
+490:      <Route path="/start-with-your-situation" component={StartWithYourSituation} />
+491:      <Route path="/guides/getting-started">{() => <AbilityVillageResourceGuide guideKey="start-here" />}</Route>
+492:      <Route path="/guides/using-ability-village">{() => <AbilityVillageResourceGuide guideKey="how-to-use" />}</Route>
+493:      <Route path="/advocates/legal-navigator">{() => <AbilityVillageResourceGuide guideKey="legal-advocacy" />}</Route>
+494:      <Route path="/guides/taxes-credits-records">{() => <AbilityVillageResourceGuide guideKey="taxes" />}</Route>
+495:      <Route path="/guides/communication-choices">{() => <AbilityVillageResourceGuide guideKey="communication" />}</Route>
+496:      <Route path="/guides/community-health-centers">{() => <AbilityVillageResourceGuide guideKey="community-health-centers" />}</Route>
+497:      <Route path="/employment/readiness">{() => <AbilityVillageResourceGuide guideKey="readiness" />}</Route>
+498:      <Route path="/guides/international-rights">{() => <AbilityVillageResourceGuide guideKey="international-rights-benefits" />}</Route>
+499:      <Route path="/start-here"><RedirectTo to="/guides/getting-started" /></Route>
+500:      <Route path="/how-to-use"><RedirectTo to="/guides/using-ability-village" /></Route>
+501:      <Route path="/legal-advocacy"><RedirectTo to="/advocates/legal-navigator" /></Route>
+502:      <Route path="/law"><RedirectTo to="/advocates/legal-navigator" /></Route>
+503:      <Route path="/taxes"><RedirectTo to="/guides/taxes-credits-records" /></Route>
+504:      <Route path="/communication-choices"><RedirectTo to="/guides/communication-choices" /></Route>
+505:      <Route path="/spelling-typing-to-communicate"><RedirectTo to="/guides/communication-choices" /></Route>
+506:      <Route path="/behavioral-assessments"><RedirectTo to="/education/evaluations-assessments" /></Route>
+507:      <Route path="/government-reps"><RedirectTo to="/advocates/find-representatives" /></Route>
+508:      <Route path="/top-50-goals"><RedirectTo to="/parents/top-50-goals" /></Route>
+509:      <Route path="/community-health-centers"><RedirectTo to="/guides/community-health-centers" /></Route>
+510:      <Route path="/readiness"><RedirectTo to="/employment/readiness" /></Route>
+511:      <Route path="/international-rights-benefits"><RedirectTo to="/guides/international-rights" /></Route>
+512:      <Route path="/business-directory"><RedirectTo to="/employment" /></Route>
+513:      <Route path="/store"><RedirectTo to="/shop" /></Route>
+514:      <Route path="/donate"><RedirectTo to="/sponsors" /></Route>
+515:      <Route path="/sponsor"><RedirectTo to="/sponsors" /></Route>
+516:      <Route path="/register"><RedirectTo to="/account" /></Route>
+517:      <Route path="/professionals/:specialty">{({ specialty }) => <RedirectTo to={`/directory?type=Professional&specialty=${encodeURIComponent(specialty.replaceAll("-", " "))}`} />}</Route>
+518:      <Route path="/organization/:slug">{({ slug }) => <RedirectTo to={`/directory?q=${encodeURIComponent(slug.replaceAll("-", " "))}`} />}</Route>
+519:      <Route path="/condition/:slug/directory/:type">{({ slug, type }) => <RedirectTo to={`/directory?condition=${encodeURIComponent(slug.replaceAll("-", " "))}&type=${encodeURIComponent(type)}`} />}</Route>
+520:      <Route path="/health/mens"><RedirectTo to="/mens-health" /></Route>
+521:      <Route path="/mens-health" component={MensHealthHub} />
+522:      <Route path="/tools/appointment-preparation" component={AppointmentPreparation} />
+523:      <Route path="/health/womens"><RedirectTo to="/womens-health" /></Route>
+524:      <Route path="/womens-health/postpartum-checklist" component={PostpartumSupportChecklist} />
+525:      <Route path="/womens-health/postpartum" component={PostpartumSupport} />
+526:      <Route path="/womens-health" component={WomensHealthHub} />
+528:      <Route path="/veterans/mental-health" component={VeteransMentalHealth} />
+529:      <Route path="/veterans/benefits" component={VeteransBenefits} />
+530:      <Route path="/veterans/housing" component={VeteransHousing} />
+531:      <Route path="/veterans/transportation" component={VeteransTransportation} />
+532:      <Route path="/veterans/employment" component={VeteransEmployment} />
+533:      <Route path="/veterans/legal" component={VeteransLegal} />
+534:      <Route path="/veterans/women" component={VeteransWomen} />
+535:      <Route path="/veterans/caregivers" component={VeteransCaregivers} />
+536:      <Route path="/veterans/international" component={VeteransInternational} />
+537:      <Route path="/veterans/resource-pack" component={VeteransResourcePack} />
+538:      <Route path="/veterans/crisis-situations" component={VeteransCrisisSituations} />
+539:      <Route path="/veterans/benefits-back-pay" component={VeteransBenefitsBackPay} />
+540:      <Route path="/veterans/before-discharge" component={() => <VeteransTransitionGuide slug="before-discharge" />} />
+541:      <Route path="/veterans/after-discharge" component={() => <VeteransTransitionGuide slug="after-discharge" />} />
+542:      <Route path="/veterans/dd214" component={() => <VeteransTransitionGuide slug="dd214" />} />
+543:      <Route path="/veterans/first-va-claim" component={() => <VeteransTransitionGuide slug="first-va-claim" />} />
+544:      <Route path="/veterans/va-healthcare" component={() => <VeteransTransitionGuide slug="va-healthcare" />} />
+545:      <Route path="/veterans/benefits-review" component={() => <VeteransTransitionGuide slug="benefits-review" />} />
+546:      <Route path="/veterans/state-benefits" component={VeteransStateBenefitsNavigator} />
+547:      <Route path="/veterans/civilian-transition" component={VeteransCivilianTransitionLibrary} />
+548:      <Route path="/veterans/civilian-transition/:slug">{({ slug }) => <VeteransCivilianTransitionGuide slug={slug} />}</Route>
+549:      <Route path="/veterans/family-reintegration" component={VeteransFamilyReintegrationLibrary} />
+550:      <Route path="/veterans/family-reintegration/:slug">{({ slug }) => <VeteransFamilyReintegrationGuide slug={slug} />}</Route>
+551:      <Route path="/veterans/everyday-support" component={VeteransExtendedSupportLibrary} />
+552:      <Route path="/veterans/everyday-support/:slug" component={VeteransExtendedSupportGuide} />
+553:      <Route path="/:hub/crisis-support" component={HubCrisisSupport} />
+554:      <Route path="/:hub/crisis-situations" component={HubCrisisSupport} />
+556:      <Route path="/foster-care/parents" component={FosterParents} />
+557:      <Route path="/foster-care/children-with-disabilities"><RedirectTo to="/foster-care/children-disabilities" /></Route>
+558:      <Route path="/foster-care/children-disabilities" component={FosterChildrenDisabilities} />
+559:      <Route path="/foster-care/financial" component={FosterCareFinancial} />
+560:      <Route path="/foster-care/transition" component={FosterCareTransition} />
+561:      <Route path="/foster-care/legal" component={FosterCareLegal} />
+562:      <Route path="/foster-care/adoption" component={FosterCareAdoption} />
+563:      <Route path="/foster-care/agencies" component={FosterCareAgencies} />
+564:      <Route path="/foster-care/international" component={FosterCareInternational} />
+566:      <Route path="/foster-care/support" component={FosterCareSupport} />
+567:      <Route path="/foster-care/trauma" component={FosterCareTrauma} />
+568:      <Route path="/foster-care/mental-health" component={FosterCareMentalHealth} />
+569:      <Route path="/foster-care/resource-pack" component={FosterCareResourcePack} />
+570:      <Route path="/parents/newly-diagnosed" component={ParentsNewlyDiagnosed} />
+571:      <Route path="/parents/school-rights" component={ParentsSchoolRights} />
+572:      <Route path="/parents/therapy" component={ParentsTherapy} />
+573:      <Route path="/parents/financial" component={ParentsFinancial} />
+574:      <Route path="/parents/emotional" component={ParentsEmotional} />
+575:      <Route path="/parents/siblings" component={ParentsSiblings} />
+576:      <Route path="/parents/single-parents" component={ParentsSingleParents} />
+577:      <Route path="/parents/international" component={ParentsInternational} />
+578:      <Route path="/parents/resource-pack" component={ParentsResourcePack} />
+579:      <Route path="/parents/top-50-goals" component={TopFiftyGoals} />
+580:      <Route path="/parents/stories" component={Stories} />
+582:      <Route path="/caregivers/family" component={CaregiversFamily} />
+583:      <Route path="/caregivers/professional" component={CaregiversProfessional} />
+584:      <Route path="/caregivers/burnout" component={CaregiversBurnout} />
+585:      <Route path="/caregivers/respite" component={CaregiversRespite} />
+586:      <Route path="/caregivers/legal-financial" component={CaregiversLegalFinancial} />
+587:      <Route path="/caregivers/paid-programs" component={CaregiversPaidPrograms} />
+588:      <Route path="/caregivers/end-of-life" component={CaregiversEndOfLife} />
+589:      <Route path="/caregivers/international" component={CaregiversInternational} />
+590:      <Route path="/caregivers/resource-pack" component={CaregiversResourcePack} />
+592:      <Route path="/self-advocates/rights" component={SelfAdvocatesRights} />
+593:      <Route path="/self-advocates/employment" component={SelfAdvocatesEmployment} />
+594:      <Route path="/self-advocates/housing" component={SelfAdvocatesHousing} />
+595:      <Route path="/self-advocates/healthcare" component={SelfAdvocatesHealthcare} />
+596:      <Route path="/self-advocates/voting" component={SelfAdvocatesVoting} />
+597:      <Route path="/self-advocates/college" component={SelfAdvocatesCollege} />
+598:      <Route path="/self-advocates/international" component={SelfAdvocatesInternational} />
+600:      <Route path="/advocates/iep" component={AdvocatesIEP} />
+601:      <Route path="/advocates/ada" component={AdvocatesADA} />
+602:      <Route path="/advocates/employment" component={AdvocatesEmployment} />
+603:      <Route path="/advocates/housing" component={AdvocatesHousing} />
+604:      <Route path="/advocates/legal-aid" component={AdvocatesLegalAid} />
+605:      <Route path="/advocates/international" component={AdvocatesInternational} />
+606:      <Route path="/advocates/find-representatives" component={FindRepresentatives} />
+608:      <Route path="/housing" component={HousingHub} />
+609:      <Route path="/tools/housing-comparison-planner" component={HousingComparisonPlanner} />
+610:      <Route path="/housing/section-8" component={HousingSection8} />
+611:      <Route path="/housing/supported-living" component={HousingSupportedLiving} />
+612:      <Route path="/housing/group-homes" component={HousingGroupHomes} />
+613:      <Route path="/housing/aging-out" component={HousingAgingOut} />
+614:      <Route path="/housing/veterans" component={HousingVeterans} />
+615:      <Route path="/housing/senior" component={HousingSenior} />
+616:      <Route path="/housing/modifications" component={HousingModifications} />
+617:      <Route path="/find-help" component={FindHelp} />
+618:      <Route path="/sponsors" component={Sponsors} />
+619:      <Route path="/admin/sponsorships" component={AdminSponsorships} />
+620:      <Route path="/admin/analytics/hub-description-experiment" component={AdminHubDescriptionExperiment} />
+621:      <Route path="/medical-tourism" component={MedicalTourismPage} />
+622:      <Route path="/employment" component={Employment} />
+623:      <Route path="/business-directory">{() => { if (typeof window !== "undefined") window.location.replace("/employment"); return null; }}</Route>
+624:      <Route path="/store">{() => { if (typeof window !== "undefined") window.location.replace("/shop"); return null; }}</Route>
+625:      <Route path="/housing/international" component={HousingInternational} />
+627:      <Route path="/funding" component={FundingHub} />
+628:      <Route path="/tools/funding-pathway-finder" component={FundingPathwayFinder} />
+629:      <Route path="/tools/funding-meeting-checklist" component={FundingMeetingChecklist} />
+630:      <Route path="/tools/education-planning-template" component={EducationPlanningTemplate} />
+631:      <Route path="/tools/assistive-technology-needs-guide" component={AssistiveTechnologyNeedsGuide} />
+632:      <Route path="/tools/my-life-plan" component={MyLifePlanOrganizer} />
+633:      <Route path="/tools/caregiver-respite-planner" component={CaregiverRespitePlanner} />
+634:      <Route path="/tools/foster-care-transition-plan" component={FosterCareTransitionPlanner} />
+635:      <Route path="/funding/federal" component={FundingFederal} />
+636:      <Route path="/funding/states" component={FundingStates} />
+637:      <Route path="/funding/waivers" component={FundingWaivers} />
+638:      <Route path="/funding/able-trusts" component={FundingAbleTrusts} />
+639:      <Route path="/funding/grants" component={FundingGrants} />
+640:      <Route path="/funding/canada" component={FundingCanada} />
+641:      <Route path="/guides/canada-benefits" component={CanadaBenefitsPathways} />
+642:      <Route path="/funding/uk-europe" component={FundingUKEurope} />
+643:      <Route path="/funding/international" component={FundingInternational} />
+645:      <Route path="/education" component={EducationHub} />
+646:      <Route path="/education/early-intervention" component={EducationEarlyIntervention} />
+647:      <Route path="/education/iep" component={EducationIEP} />
+648:      <Route path="/education/504" component={Education504} />
+649:      <Route path="/education/college" component={EducationCollege} />
+650:      <Route path="/education/vocational" component={EducationVocational} />
+651:      <Route path="/education/homeschooling" component={EducationHomeschooling} />
+652:      <Route path="/education/international" component={EducationInternational} />
+653:      <Route path="/education/evaluations-assessments" component={EvaluationsAssessments} />
+655:      <Route path="/technology/aac" component={TechAAC} />
+656:      <Route path="/technology/hearing" component={TechHearing} />
+657:      <Route path="/technology/funding" component={TechFunding} />
+658:      <Route path="/technology/apps" component={TechApps} />
+659:      <Route path="/technology/vision" component={TechVisionPage} />
+660:      <Route path="/technology/mobility" component={TechMobilityPage} />
+661:      <Route path="/technology/schools" component={TechSchools} />
+662:      <Route path="/tools/speech-progress-tracker" component={SpeechTrackerLanding} />
+663:      <Route path="/tools/speech-progress-tracker/audio-privacy" component={SpeechTrackerAudioPrivacy} />
+664:      <Route path="/tools/speech-progress-tracker/consent-acknowledgment" component={SpeechTrackerConsentAcknowledgment} />
+665:      <Route path="/tools/speech-progress-tracker/dashboard" component={SpeechTrackerDashboard} />
+666:      <Route path="/tools/speech-progress-tracker/person/:personId/track" component={SpeechTrackerSession} />
+667:      <Route path="/tools/speech-progress-tracker/person/:personId/review/:sessionId" component={SpeechTrackerReview} />
+668:      <Route path="/tools/speech-progress-tracker/person/:personId/progress" component={SpeechTrackerProgress} />
+669:      <Route path="/tools/speech-progress-tracker/person/:personId/practice" component={SpeechTrackerPractice} />
+670:      <Route path="/tools/speech-progress-tracker/person/:personId/words" component={SpeechTrackerWords} />
+671:      <Route path="/tools/speech-progress-tracker/person/:personId/export" component={SpeechTrackerExport} />
+672:      <Route path="/tools/speech-progress-tracker/person/:personId/picture-naming/session" component={PictureNamingSession} />
+673:      <Route path="/tools/speech-progress-tracker/person/:personId/picture-naming" component={PictureNamingSetup} />
+674:      <Route path="/tools/speech-progress-tracker/person/:personId" component={SpeechTrackerPersonHub} />
+675:      <Route path="/tools/speech-progress-tracker/invite/:token" component={SpeechTrackerAcceptInvite} />
+676:      <Route path="/tools/speech-progress-tracker/share/:token" component={SpeechTrackerSharedView} />
+677:      <Route path="/conditions/:slug" component={ConditionDetailPage} />
+678:      <Route path="/condition/:slug">{({ slug }) => <RedirectTo to={`/conditions/${slug}`} />}</Route>
+679:      <Route path="/conditions/:slug/resource-pack" component={ConditionResourcePackPage} />
+680:      <Route path="/flyer" component={FlyerPage} />
+681:      <Route path="/es" component={SpanishHubPage} />
+682:      <Route path="/iep-analyzer" component={IEPAnalyzerPage} />
+683:      <Route path="/benefits-calculator" component={BenefitsCalculatorPage} />
+684:      <Route path="/iep-prep" component={IEPPrepWizardPage} />
+685:      <Route path="/transition-timeline" component={TransitionTimelinePage} />
+686:      <Route path="/compare" component={ConditionComparePage} />
+687:      <Route path="/toolkit" component={ToolkitPage} />
+688:      <Route path="/community/ask" component={CommunityAskPage} />
+689:      <Route path="/self-advocates/resource-pack" component={SelfAdvocatesResourcePackPage} />
+690:      <Route path="/advocates/resource-pack" component={AdvocatesResourcePackPage} />
+691:      <Route path="/technology/resource-pack" component={TechResourcePackPage} />
+692:      <Route path="/housing/resource-pack" component={HousingResourcePackPage} />
+693:      <Route path="/education/resource-pack" component={EducationResourcePackPage} />
+694:      <Route path="/education/school-options-guide" component={SchoolOptionsGuide} />
+695:      <Route path="/education/school-questions-checklist" component={SchoolQuestionsChecklist} />
+696:      <Route path="/education/school-safety-emergency-guide" component={SchoolSafetyEmergencyGuide} />
+697:          <Route path="/education/therapist-questions-checklist" component={TherapistQuestionsChecklist} />
+698:          <Route path="/education/therapist-questions-checklist/export" component={TherapistComparisonExport} />
+699:          <Route path="/housing/provider-checklist" component={HousingProviderChecklist} />
+700:      <Route path="/resources/parent-library" component={ParentResourceLibraryPage} />
+701:      <Route path="/about/fact-sheet" component={FactSheetPage} />
+702:      <Route path="/benefits-guide" component={DisabilityBenefitsGuidePage} />
+703:      <Route path="/benefits/appeal-readiness" component={BenefitsAppealReadiness} />
+704:      <Route path="/caregivers/benefits-guide" component={CaregiverBenefitsGuidePage} />
+705:      <Route path="/veterans/benefits-guide" component={VeteransBenefitsGuidePage} />
+706:      <Route path="/guides/medical-vs-educational-disability" component={MedicalVsEducationalDisability} />
+707:      <Route path="/guides/puberty-support" component={PubertySupportGuide} />
+708:      <Route path="/dentistry/sensory-friendly" component={DentrySensoryFriendlyPage} />
+709:      <Route path="/dentistry/sedation" component={DentrySedationPage} />
+710:      <Route path="/dentistry/oral-health" component={DentryOralHealthPage} />
+711:      <Route path="/dentistry/insurance" component={DentryInsurancePage} />
+712:      <Route path="/dentistry/international" component={DentryInternationalPage} />
+713:      <Route path="/dentistry/resource-pack" component={DentistryResourcePackPage} />
+714:      <Route path="/:slug" component={CMSPublicPage} />
+715:      <Route path="/404" component={NotFound} />
+716:      <Route component={NotFound} />
+729:              <Router />
+\n--- sitemap and routing helpers ---
+shared/hubArchitecture.ts:25:  /** Existing public H1 retained at the canonical route. */
+client/src/_core/hooks/useAuth.ts:7:  redirectOnUnauthenticated?: boolean;
+client/src/_core/hooks/useAuth.ts:8:  redirectPath?: string;
+client/src/_core/hooks/useAuth.ts:16:  const { redirectOnUnauthenticated = false, redirectPath } = options ?? {};
+client/src/_core/hooks/useAuth.ts:73:    if (!redirectOnUnauthenticated) return;
+client/src/_core/hooks/useAuth.ts:77:    if (redirectPath && window.location.pathname === redirectPath) return;
+client/src/_core/hooks/useAuth.ts:80:    if (redirectPath) {
+client/src/_core/hooks/useAuth.ts:81:      window.location.href = redirectPath;
+client/src/_core/hooks/useAuth.ts:86:    redirectOnUnauthenticated,
+client/src/_core/hooks/useAuth.ts:87:    redirectPath,
+client/src/App.tsx:320:function CanonicalRoute() {
+client/src/App.tsx:325:    const canonicalUrl = `https://abilityvillage.com${path}`;
+client/src/App.tsx:326:    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+client/src/App.tsx:327:    if (!canonical) {
+client/src/App.tsx:328:      canonical = document.createElement("link");
+client/src/App.tsx:329:      canonical.setAttribute("rel", "canonical");
+client/src/App.tsx:330:      document.head.appendChild(canonical);
+client/src/App.tsx:332:    canonical.setAttribute("href", canonicalUrl);
+client/src/App.tsx:335:    if (ogUrl) ogUrl.setAttribute("content", canonicalUrl);
+client/src/App.tsx:341:function RedirectTo({ to }: { to: string }) {
+client/src/App.tsx:410:      <Route path="/crisis"><RedirectTo to="/crisis-support" /></Route>
+client/src/App.tsx:461:      <Route path="/conferences"><RedirectTo to="/events" /></Route>
+client/src/App.tsx:473:      <Route path="/after-parent-dies"><RedirectTo to="/planning-ahead" /></Route>
+client/src/App.tsx:478:      <Route path="/critical-incident-report"><RedirectTo to="/crisis/report-abuse-neglect" /></Route>
+client/src/App.tsx:499:      <Route path="/start-here"><RedirectTo to="/guides/getting-started" /></Route>
+client/src/App.tsx:500:      <Route path="/how-to-use"><RedirectTo to="/guides/using-ability-village" /></Route>
+client/src/App.tsx:501:      <Route path="/legal-advocacy"><RedirectTo to="/advocates/legal-navigator" /></Route>
+client/src/App.tsx:502:      <Route path="/law"><RedirectTo to="/advocates/legal-navigator" /></Route>
+client/src/App.tsx:503:      <Route path="/taxes"><RedirectTo to="/guides/taxes-credits-records" /></Route>
+client/src/App.tsx:504:      <Route path="/communication-choices"><RedirectTo to="/guides/communication-choices" /></Route>
+client/src/App.tsx:505:      <Route path="/spelling-typing-to-communicate"><RedirectTo to="/guides/communication-choices" /></Route>
+client/src/App.tsx:506:      <Route path="/behavioral-assessments"><RedirectTo to="/education/evaluations-assessments" /></Route>
+client/src/App.tsx:507:      <Route path="/government-reps"><RedirectTo to="/advocates/find-representatives" /></Route>
+client/src/App.tsx:508:      <Route path="/top-50-goals"><RedirectTo to="/parents/top-50-goals" /></Route>
+client/src/App.tsx:509:      <Route path="/community-health-centers"><RedirectTo to="/guides/community-health-centers" /></Route>
+client/src/App.tsx:510:      <Route path="/readiness"><RedirectTo to="/employment/readiness" /></Route>
+client/src/App.tsx:511:      <Route path="/international-rights-benefits"><RedirectTo to="/guides/international-rights" /></Route>
+client/src/App.tsx:512:      <Route path="/business-directory"><RedirectTo to="/employment" /></Route>
+client/src/App.tsx:513:      <Route path="/store"><RedirectTo to="/shop" /></Route>
+client/src/App.tsx:514:      <Route path="/donate"><RedirectTo to="/sponsors" /></Route>
+client/src/App.tsx:515:      <Route path="/sponsor"><RedirectTo to="/sponsors" /></Route>
+client/src/App.tsx:516:      <Route path="/register"><RedirectTo to="/account" /></Route>
+client/src/App.tsx:517:      <Route path="/professionals/:specialty">{({ specialty }) => <RedirectTo to={`/directory?type=Professional&specialty=${encodeURIComponent(specialty.replaceAll("-", " "))}`} />}</Route>
+client/src/App.tsx:518:      <Route path="/organization/:slug">{({ slug }) => <RedirectTo to={`/directory?q=${encodeURIComponent(slug.replaceAll("-", " "))}`} />}</Route>
+client/src/App.tsx:519:      <Route path="/condition/:slug/directory/:type">{({ slug, type }) => <RedirectTo to={`/directory?condition=${encodeURIComponent(slug.replaceAll("-", " "))}&type=${encodeURIComponent(type)}`} />}</Route>
+client/src/App.tsx:520:      <Route path="/health/mens"><RedirectTo to="/mens-health" /></Route>
+client/src/App.tsx:523:      <Route path="/health/womens"><RedirectTo to="/womens-health" /></Route>
+client/src/App.tsx:557:      <Route path="/foster-care/children-with-disabilities"><RedirectTo to="/foster-care/children-disabilities" /></Route>
+client/src/App.tsx:678:      <Route path="/condition/:slug">{({ slug }) => <RedirectTo to={`/conditions/${slug}`} />}</Route>
+client/src/App.tsx:731:              <CanonicalRoute />
+server/hubStartHereVideosBrowser.test.ts:29:test("all canonical hubs provide optional captioned Start Here videos without mobile overflow", async () => {
+server/hubStartHereVideos.test.ts:15:  it("provides one optional guide for every canonical hub", () => {
+server/hubStartHereVideos.test.ts:37:  it("keeps every canonical three-step path available in a visible transcript", () => {
+client/src/pages/AdminHubTaskInsights.tsx:66:        <article className="rounded-2xl border border-blue-100 bg-blue-50 p-5 text-blue-950"><Compass className="h-5 w-5" /><p className="mt-4 text-3xl font-extrabold tabular-nums">{data?.activeHubs ?? 0}</p><p className="mt-1 text-sm font-bold">Hubs with activity</p><p className="mt-1 text-xs text-blue-800">Across the 16 canonical hubs</p></article>
+server/hubProgressAndInsights.test.ts:36:  it("drives every hub checklist from the three canonical task labels", () => {
+client/src/main.tsx:23:const redirectToLoginIfUnauthorized = (error: unknown) => {
+client/src/main.tsx:37:    redirectToLoginIfUnauthorized(error);
+client/src/main.tsx:45:    redirectToLoginIfUnauthorized(error);
+shared/veteransTop50.ts:8: * Canonical issue order for the Veterans hub and the full crisis response guide.
+client/src/pages/AdminMigrationAudit.tsx:12:  ["2,415 legacy sitemap entries / 1,560 unique paths", "Accounted for by route family; condition, location, specialty, and directory permutations are not duplicated."],
+client/src/pages/AdminMigrationAudit.tsx:16:  ["Legacy discovery routes", "Closest redirects added for critical incident reporting, goals, representative finder, conferences, business directory, store, and canonical condition aliases."],
+server/audienceOnePager.test.ts:4:import { injectRouteCanonical } from "./_core/vite";
+server/audienceOnePager.test.ts:54:    const veterans = injectRouteCanonical(template, "/about/one-pager/veterans?utm_source=partner");
+server/audienceOnePager.test.ts:55:    const families = injectRouteCanonical(template, "/about/one-pager/families");
+server/audienceOnePager.test.ts:58:    expect(veterans).toContain('<link rel="canonical" href="https://abilityvillage.com/about/one-pager/veterans" />');
+client/src/pages/CMSWorkspace.tsx:115:  const [redirectFrom, setRedirectFrom] = useState("");
+client/src/pages/CMSWorkspace.tsx:116:  const [redirectTo, setRedirectTo] = useState("");
+client/src/pages/CMSWorkspace.tsx:141:  const redirects = trpc.cms.redirects.list.useQuery(undefined, { enabled: isAuthenticated && canAdmin });
+client/src/pages/CMSWorkspace.tsx:162:  const redirectSave = trpc.cms.redirects.save.useMutation({ onSuccess: () => { setRedirectFrom(""); setRedirectTo(""); success("Redirect saved."); void redirects.refetch(); }, onError: result => failure(result.message) });
+client/src/pages/CMSWorkspace.tsx:163:  const redirectRemove = trpc.cms.redirects.remove.useMutation({ onSuccess: () => { success("Redirect removed."); void redirects.refetch(); }, onError: result => failure(result.message) });
+client/src/pages/CMSWorkspace.tsx:185:    pageSave.mutate({ id: pageId ?? undefined, title: pageTitle, slug: pageSlug, template: pageTemplate, status: pageStatus, scheduledAt: scheduledAt ? new Date(scheduledAt) : null, seoTitle: seoTitle || null, metaDescription: description || null, canonicalUrl: null, indexable: true, followLinks: true, ogTitle: null, ogDescription: null, socialImage: socialImage || null, schemaType, customSchema: customSchema || null, breadcrumbEnabled: true });
+client/src/pages/CMSWorkspace.tsx:216:    { id: "seo", label: "SEO & Redirects", icon: Link2, admin: true },
+client/src/pages/CMSWorkspace.tsx:256:          {tab === "seo" && canAdmin && <SeoBlocks settings={settings.data ?? []} redirects={redirects.data ?? []} settingKey={settingKey} settingGroup={settingGroup} settingLabel={settingLabel} settingValue={settingValue} redirectFrom={redirectFrom} redirectTo={redirectTo} setSettingKey={setSettingKey} setSettingGroup={setSettingGroup} setSettingLabel={setSettingLabel} setSettingValue={setSettingValue} setRedirectFrom={setRedirectFrom} setRedirectTo={setRedirectTo} saveSetting={() => settingSave.mutate({ settingKey, settingGroup, label: settingLabel, value: settingValue })} saveRedirect={() => redirectSave.mutate({ sourcePath: redirectFrom, destinationPath: redirectTo, statusCode: "301" })} removeRedirect={(id: number) => redirectRemove.mutate({ id })} />}
+client/src/pages/CMSWorkspace.tsx:271:  const stats = [{ label: "Managed pages", value: data?.pages ?? 0, icon: FileText }, { label: "Drafts", value: data?.drafts ?? 0, icon: Pencil }, { label: "Media assets", value: data?.media ?? 0, icon: FileImage }, { label: "Redirects", value: data?.redirects ?? 0, icon: Link2 }, ...(canAdmin ? [{ label: "Pending approvals", value: data?.pendingApprovals ?? 0, icon: ShieldCheck }] : [])];
+client/src/pages/CMSWorkspace.tsx:272:  return <div className="space-y-6"><div><h2 className="font-serif text-2xl font-bold text-slate-900">CMS dashboard</h2><p className="mt-1 text-sm text-slate-600">Publishing, media, SEO, workflow, and controlled site configuration.</p></div><div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{stats.map(stat => { const Icon = stat.icon; return <Card key={stat.label}><div className="flex items-center justify-between"><div><p className="text-sm text-slate-500">{stat.label}</p><p className="mt-2 text-3xl font-bold text-slate-900">{loading ? "—" : stat.value}</p></div><span className="rounded-xl bg-teal-50 p-3 text-teal-700"><Icon className="h-5 w-5" /></span></div></Card>; })}</div><div className="grid gap-5 lg:grid-cols-2"><Card><h3 className="font-semibold text-slate-900">Publishing lifecycle</h3><p className="mt-2 text-sm leading-relaxed text-slate-600">Authors prepare drafts and request review. Editors manage approved text and images. Administrators control global settings, redirects, navigation, users, and approval queues.</p></Card><Card><h3 className="font-semibold text-slate-900">Forms, leads & analytics</h3><p className="mt-3 text-sm text-slate-600">Subscribers: {canAdmin ? leads?.newsletter ?? 0 : "administrator access required"}</p><Link href="/admin" className="mt-4 inline-flex items-center text-sm font-semibold text-teal-700">Open moderation & analytics <ChevronRight className="h-4 w-4" /></Link></Card></div></div>;
+client/src/pages/CMSWorkspace.tsx:299:  return <div className="space-y-6"><div><h2 className="font-serif text-2xl font-bold text-slate-900">SEO, redirects & settings</h2><p className="mt-1 text-sm text-slate-600">Centralize metadata defaults, site settings, and permanent redirects.</p></div><div className="grid gap-6 xl:grid-cols-2"><Card><h3 className="font-semibold text-slate-900">Global site setting</h3><div className="mt-4 grid gap-3"><Input label="Key" value={props.settingKey} onChange={props.setSettingKey} placeholder="brand.default_title" /><Input label="Group" value={props.settingGroup} onChange={props.setSettingGroup} /><Input label="Label" value={props.settingLabel} onChange={props.setSettingLabel} /><TextArea label="Value" value={props.settingValue} onChange={props.setSettingValue} rows={3} /><Button onClick={props.saveSetting} disabled={!props.settingKey || !props.settingLabel}><Save className="h-4 w-4" />Save setting</Button></div></Card><Card><h3 className="font-semibold text-slate-900">301 redirect</h3><div className="mt-4 grid gap-3"><Input label="From path" value={props.redirectFrom} onChange={props.setRedirectFrom} placeholder="/old-url" /><Input label="To destination" value={props.redirectTo} onChange={props.setRedirectTo} placeholder="/new-url" /><Button onClick={props.saveRedirect} disabled={!props.redirectFrom || !props.redirectTo}><Link2 className="h-4 w-4" />Save redirect</Button></div></Card></div><Card><h3 className="font-semibold text-slate-900">Active redirects</h3><div className="mt-3 space-y-2">{props.redirects.map((redirect: any) => <div key={redirect.id} className="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2"><p className="min-w-0 truncate text-sm"><strong>{redirect.sourcePath}</strong> <span className="mx-1 text-slate-400">→</span>{redirect.destinationPath}</p><button onClick={() => props.removeRedirect(redirect.id)} className="text-xs font-semibold text-red-600">Remove</button></div>)}{props.redirects.length === 0 && <p className="text-sm text-slate-500">No CMS redirects yet.</p>}</div></Card></div>;
+server/abilityVillageOnePager.test.ts:5:import { injectRouteCanonical } from "./_core/vite";
+server/abilityVillageOnePager.test.ts:14:  it("uses the canonical hub registry and presents every Resource Hub without a duplicate hand-maintained list", () => {
+server/abilityVillageOnePager.test.ts:46:    const document = injectRouteCanonical(template, "/about/one-pager?utm_source=partner");
+server/abilityVillageOnePager.test.ts:49:    expect(document).toContain('<link rel="canonical" href="https://abilityvillage.com/about/one-pager" />');
+server/abilityVillageOnePager.test.ts:50:    expect(document).toContain('<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />');
+client/src/pages/BlogPost.tsx:151:    // Canonical link
+client/src/pages/BlogPost.tsx:152:    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+client/src/pages/BlogPost.tsx:153:    if (!canonical) {
+client/src/pages/BlogPost.tsx:154:      canonical = document.createElement('link');
+client/src/pages/BlogPost.tsx:155:      canonical.rel = 'canonical';
+client/src/pages/BlogPost.tsx:156:      document.head.appendChild(canonical);
+client/src/pages/BlogPost.tsx:158:    canonical.href = postUrl;
+server/postpartumSupportChecklist.test.ts:4:import { injectRouteCanonical } from "./_core/vite";
+server/postpartumSupportChecklist.test.ts:41:  it("delivers a crawler-visible checklist title and canonical URL", () => {
+server/postpartumSupportChecklist.test.ts:42:    const html = injectRouteCanonical(baseDocument, "/womens-health/postpartum-checklist?utm_source=hub");
+server/postpartumSupportChecklist.test.ts:45:    expect(html).toContain('<link rel="canonical" href="https://abilityvillage.com/womens-health/postpartum-checklist" />');
+server/womensPostpartumSupport.test.ts:4:import { injectRouteCanonical } from "./_core/vite";
+server/womensPostpartumSupport.test.ts:64:    const html = injectRouteCanonical(baseDocument, "/womens-health/postpartum?utm_source=family");
+server/womensPostpartumSupport.test.ts:67:    expect(html).toContain('<link rel="canonical" href="https://abilityvillage.com/womens-health/postpartum" />');
+shared/const.ts:13:// `state` carries the callback redirect URI (used at token exchange) plus the
+shared/const.ts:15:export type OAuthState = { redirectUri: string; nonce?: string };
+shared/const.ts:28:    return { redirectUri: "" };
+shared/const.ts:32:    if (parsed && typeof parsed.redirectUri === "string") return parsed;
+shared/const.ts:34:    // Legacy links: `state` was a bare base64(redirectUri) with no nonce.
+shared/const.ts:36:  return { redirectUri: decoded };
+shared/conditionSearch.ts:2: * Canonical directory-search terms for common condition names and abbreviations.
+shared/conditionSearch.ts:7:  canonicalName: string;
+shared/conditionSearch.ts:13:    canonicalName: "Autism Spectrum Disorder (ASD)",
+shared/conditionSearch.ts:17:    canonicalName: "ADHD / ADD",
+shared/conditionSearch.ts:21:    canonicalName: "Down Syndrome",
+shared/conditionSearch.ts:25:    canonicalName: "Cerebral Palsy",
+shared/conditionSearch.ts:29:    canonicalName: "Epilepsy",
+shared/conditionSearch.ts:33:    canonicalName: "Dyslexia",
+shared/conditionSearch.ts:37:    canonicalName: "Fetal Alcohol Spectrum Disorder",
+shared/conditionSearch.ts:41:    canonicalName: "PTSD (Post-Traumatic Stress Disorder)",
+shared/conditionSearch.ts:45:    canonicalName: "Hearing Loss",
+shared/conditionSearch.ts:49:    canonicalName: "Intellectual Disability",
+shared/conditionSearch.ts:59: * Returns a stable, deduplicated list of canonical and common terms for a
+shared/conditionSearch.ts:67:    [entry.canonicalName, ...entry.terms]
+shared/communityHubs.ts:9: * presentation data can extend these records, but count, label, and canonical
+shared/communityHubs.ts:10: * path must originate here for navigation, metadata, and sitemap parity.
+client/src/pages/Directory.tsx:1173:  // Convert USA/Canada selections to their canonical codes, while preserving exact
+client/src/pages/Directory.tsx:1559:  const isHealthcareDirectory = urlType.trim().toLowerCase() === "healthcare" || activeCategory === "Rehabilitation" || activeCategory === "Inclusive Dentistry";
+client/src/pages/Directory.tsx:1561:  const isFullDirectory = !conditionFilter && !isHealthcareDirectory && activeListingType === "Professional";
+client/src/pages/Directory.tsx:1562:  const professionalResultLabel = isHealthcareDirectory ? "Healthcare Professionals" : "Professionals";
+client/src/pages/Directory.tsx:1565:    : isHealthcareDirectory
+client/src/pages/Directory.tsx:1574:  const directoryCanonicalHref = directoryHref();
+client/src/pages/Directory.tsx:1578:      id: `directory:${directoryCanonicalHref}`,
+client/src/pages/Directory.tsx:1582:      href: directoryCanonicalHref,
+client/src/pages/Directory.tsx:1584:  }, [activeRegion, directoryCanonicalHref, directoryTitle]);
+client/src/pages/Directory.tsx:1601:          : isHealthcareDirectory || activeListingType === "Professional"
+client/src/pages/Directory.tsx:1604:        url={directoryCanonicalHref}
+client/src/pages/Directory.tsx:1607:          { name: directoryTitle, url: directoryCanonicalHref },
+client/src/pages/Directory.tsx:1614:        : isHealthcareDirectory || activeListingType === "Professional"
+client/src/pages/Directory.tsx:1620:      breadcrumbAccessory={<RecentlyViewed variant="light" excludeHref={directoryCanonicalHref} className="mb-4" onOpenProfile={openRecentProfile} />}
+client/src/pages/ConditionDetail.tsx:62:    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+client/src/pages/ConditionDetail.tsx:63:    if (!canonical) {
+client/src/pages/ConditionDetail.tsx:64:      canonical = document.createElement("link");
+client/src/pages/ConditionDetail.tsx:65:      canonical.setAttribute("rel", "canonical");
+client/src/pages/ConditionDetail.tsx:66:      document.head.appendChild(canonical);
+client/src/pages/ConditionDetail.tsx:68:    canonical.setAttribute("href", url);
+client/src/const.ts:18:  const redirectUri = `${window.location.origin}/api/oauth/callback`;
+client/src/const.ts:24:  const state = encodeOAuthState({ redirectUri, nonce });
+client/src/const.ts:28:  url.searchParams.set("redirectUri", redirectUri);
+server/communityHubResourceNaming.test.ts:28:  it("keeps all sixteen canonical labels in the Resource Hub format without changing their routes", () => {
+client/src/pages/FutureCareStart.tsx:351:  // No profiles yet — redirect to assessment to create one
+client/src/data/hubMagazineVisuals.ts:31:  /** Approved hub-specific supporter badges, rendered on their matching canonical hub only. */
+client/src/data/hubMagazineVisuals.ts:36: * Presentation-only labels and compact marks for hub discovery. Canonical hub names,
+client/src/components/HubSupporterBadges.tsx:8:/** Approved supporter badges appear only in their matching canonical Resource Hub. */
+client/src/components/HubVisualMark.tsx:15:/** A compact, readable marker for existing canonical hubs; it intentionally does not reuse full supporter badges. */
+client/src/pages/FutureCareDashboard.tsx:7: * Redirects unauthenticated users to the public landing page.
+client/src/pages/FutureCareDashboard.tsx:407:  // Not authenticated — redirect to public landing
+client/src/pages/SharedCaregiverPlan.tsx:12:  useEffect(() => { let element = document.querySelector('meta[name="robots"]'); if (!element) { element = document.createElement("meta"); element.setAttribute("name", "robots"); document.head.appendChild(element); } element.setAttribute("content", "noindex, nofollow, noarchive"); return () => { element?.remove(); }; }, []);
+server/hubMagazinePreview.test.ts:19:  it("preserves every canonical hub and provides a presentation treatment for each", () => {
+server/hubMagazinePreview.test.ts:28:  it("maps all eight approved supplied badges only to their matching canonical hub pages", () => {
+client/src/pages/PodcastEpisodePage.tsx:13:  useEffect(() => { if (!data) return; const { show, episode } = data; document.title = `${episode.title} | ${show.title} | AbilityVillage`; const canonical = document.createElement("link"); canonical.id = "podcast-episode-canonical"; canonical.rel = "canonical"; canonical.href = `https://abilityvillage.com/podcasts/${show.slug}/episodes/${episode.slug}`; document.head.appendChild(canonical); const schema = document.createElement("script"); schema.id = "podcast-episode-schema"; schema.type = "application/ld+json"; schema.text = JSON.stringify({ "@context": "https://schema.org", "@type": "PodcastEpisode", name: episode.title, url: canonical.href, description: episode.editorialSummary || episode.publisherSummary, datePublished: episode.publishedAt?.toISOString?.(), partOfSeries: { "@type": "PodcastSeries", name: show.title, url: `https://abilityvillage.com/podcasts/${show.slug}` }, sameAs: episode.episodeUrl, associatedMedia: episode.audioUrl ? { "@type": "AudioObject", contentUrl: episode.audioUrl } : undefined }); document.head.appendChild(schema); return () => { document.getElementById("podcast-episode-schema")?.remove(); document.getElementById("podcast-episode-canonical")?.remove(); }; }, [data]);
+server/automatedBlogWriter.test.ts:24:    expect(handler).toContain("citations remain the canonical URL");
+server/automatedBlogWriter.test.ts:46:  it("reads an authoritative source through the controlled fallback while retaining its canonical citation URL", async () => {
+server/automatedBlogWriter.ts:113:      // to retrieve that public source text; citations remain the canonical URL.
+server/hubDescriptionExperimentRegistry.test.ts:10:  it("accepts every canonical community hub, including History", () => {
+server/hubDescriptionExperimentRegistry.test.ts:17:  it("gives every canonical community hub a specific Start Here path and purpose explanation", () => {
+server/version1Migration.test.ts:29:  it("registers high-priority migration pages and legacy redirects without adding main-navigation items", () => {
+server/version1Migration.test.ts:44:    expect(app).toContain("function RedirectTo");
+server/version1Migration.test.ts:50:  it("keeps current guides canonical and removes public predecessor artifacts from discovery", () => {
+server/version1Migration.test.ts:51:    const sitemap = readFileSync(new URL("../server/sitemap.ts", import.meta.url), "utf8");
+server/version1Migration.test.ts:57:      expect(sitemap).toContain(route);
+server/version1Migration.test.ts:60:      expect(sitemap).not.toContain(`url: \"${route}\"`);
+server/storage.ts:3:// Downloads return /manus-storage/{key} paths served via 307 redirect.
+server/sitemapCrawlerDelivery.test.ts:5:const sitemap = readFileSync(resolve(process.cwd(), "server/sitemap.ts"), "utf8");
+server/sitemapCrawlerDelivery.test.ts:7:describe("crawler sitemap delivery", () => {
+server/sitemapCrawlerDelivery.test.ts:8:  it("exposes a canonical sitemap index and all public content section maps", () => {
+server/sitemapCrawlerDelivery.test.ts:9:    expect(sitemap).toContain('app.get("/sitemap.xml", indexHandler)');
+server/sitemapCrawlerDelivery.test.ts:10:    expect(sitemap).toContain("<sitemapindex xmlns=");
+server/sitemapCrawlerDelivery.test.ts:11:    expect(sitemap).toContain('path: "/sitemap-pages.xml"');
+server/sitemapCrawlerDelivery.test.ts:12:    expect(sitemap).toContain('path: "/sitemap-conditions.xml"');
+server/sitemapCrawlerDelivery.test.ts:13:    expect(sitemap).toContain('path: "/sitemap-blog.xml"');
+server/sitemapCrawlerDelivery.test.ts:14:    expect(sitemap).toContain('path: "/sitemap-events.xml"');
+server/sitemapCrawlerDelivery.test.ts:15:    expect(sitemap).toContain('path: "/sitemap-directory-professionals.xml"');
+server/sitemapCrawlerDelivery.test.ts:16:    expect(sitemap).toContain('path: "/sitemap-directory-organizations.xml"');
+server/sitemapCrawlerDelivery.test.ts:19:  it("delivers explicit XML content types and a robots sitemap discovery directive", () => {
+server/sitemapCrawlerDelivery.test.ts:20:    expect(sitemap).toContain('"Content-Type", "application/xml; charset=utf-8"');
+server/sitemapCrawlerDelivery.test.ts:21:    expect(sitemap).toContain('"X-Content-Type-Options", "nosniff"');
+server/sitemapCrawlerDelivery.test.ts:22:    expect(sitemap).toContain('app.get("/robots.txt"');
+server/sitemapCrawlerDelivery.test.ts:23:    expect(sitemap).toContain("Sitemap: ${SITE_URL}/sitemap.xml");
+server/sitemapCrawlerDelivery.test.ts:26:  it("keeps private routes out while covering canonical public content groups", () => {
+server/sitemapCrawlerDelivery.test.ts:27:    expect(sitemap).toContain('url: "/privacy"');
+server/sitemapCrawlerDelivery.test.ts:28:    expect(sitemap).toContain('url: "/editorial-standards"');
+server/sitemapCrawlerDelivery.test.ts:29:    expect(sitemap).toContain('WHERE published=true');
+server/sitemapCrawlerDelivery.test.ts:30:    expect(sitemap).toContain("status IN ('upcoming','ongoing')");
+server/sitemapCrawlerDelivery.test.ts:31:    expect(sitemap).toContain("WHERE type=${typeLabel}");
+server/sitemapCrawlerDelivery.test.ts:32:    expect(sitemap).not.toContain('url: "/admin"');
+server/sitemapCrawlerDelivery.test.ts:33:    expect(sitemap).not.toContain('url: "/account"');
+server/sitemap.ts:9:type SitemapEntry = { loc: string; lastmod?: string; changefreq?: "daily" | "weekly" | "monthly"; priority?: string };
+server/sitemap.ts:10:type SitemapCache = { expiresAt: number; xml: string };
+server/sitemap.ts:12:const cache = new Map<string, SitemapCache>();
+server/sitemap.ts:14:// All canonical public condition slugs.
+server/sitemap.ts:42:// Canonical indexable information, hub, guide, and discovery landing pages. Private account,
+server/sitemap.ts:108:  { path: "/sitemap-pages.xml", key: "pages" },
+server/sitemap.ts:109:  { path: "/sitemap-conditions.xml", key: "conditions" },
+server/sitemap.ts:110:  { path: "/sitemap-blog.xml", key: "blog" },
+server/sitemap.ts:111:  { path: "/sitemap-events.xml", key: "events" },
+server/sitemap.ts:112:  { path: "/sitemap-directory-professionals.xml", key: "professionals" },
+server/sitemap.ts:113:  { path: "/sitemap-directory-organizations.xml", key: "organizations" },
+server/sitemap.ts:114:  { path: "/sitemap-podcasts.xml", key: "podcasts" },
+server/sitemap.ts:126:function urlset(entries: SitemapEntry[]) {
+server/sitemap.ts:128:  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>`;
+server/sitemap.ts:131:function sitemapIndex() {
+server/sitemap.ts:133:  const body = sections.map(section => `  <sitemap>\n    <loc>${SITE_URL}${section.path}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </sitemap>`).join("\n");
+server/sitemap.ts:134:  return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</sitemapindex>`;
+server/sitemap.ts:149:async function buildPagesSitemap() {
+server/sitemap.ts:153:async function buildConditionsSitemap() {
+server/sitemap.ts:157:async function buildBlogSitemap() {
+server/sitemap.ts:164:async function buildEventsSitemap() {
+server/sitemap.ts:171:async function buildPodcastsSitemap() {
+server/sitemap.ts:178:async function buildDirectorySitemap(sourceType: "professional" | "organization") {
+server/sitemap.ts:202:function sitemapHandler(key: (typeof sections)[number]["key"], builder: () => Promise<string>) {
+server/sitemap.ts:207:      console.error(`[sitemap] Failed to generate ${key} sitemap`, error);
+server/sitemap.ts:213:export function registerSitemapRoute(app: Express): void {
+server/sitemap.ts:214:  const indexHandler = (_req: Request, res: Response) => sendXml(res, sitemapIndex());
+server/sitemap.ts:215:  app.get("/sitemap.xml", indexHandler);
+server/sitemap.ts:216:  app.get("/sitemap-index.xml", indexHandler);
+server/sitemap.ts:217:  app.get("/sitemap-pages.xml", sitemapHandler("pages", buildPagesSitemap));
+server/sitemap.ts:218:  app.get("/sitemap-conditions.xml", sitemapHandler("conditions", buildConditionsSitemap));
+server/sitemap.ts:219:  app.get("/sitemap-blog.xml", sitemapHandler("blog", buildBlogSitemap));
+server/sitemap.ts:220:  app.get("/sitemap-events.xml", sitemapHandler("events", buildEventsSitemap));
+server/sitemap.ts:221:  app.get("/sitemap-directory-professionals.xml", sitemapHandler("professionals", () => buildDirectorySitemap("professional")));
+server/sitemap.ts:222:  app.get("/sitemap-directory-organizations.xml", sitemapHandler("organizations", () => buildDirectorySitemap("organization")));
+server/sitemap.ts:223:  app.get("/sitemap-podcasts.xml", sitemapHandler("podcasts", buildPodcastsSitemap));
+server/sitemap.ts:225:  app.get("/robots.txt", (_req, res) => {
+server/sitemap.ts:232:# Canonical AbilityVillage XML sitemap index
+server/sitemap.ts:233:Sitemap: ${SITE_URL}/sitemap.xml
+server/cmsPublicBrowser.test.ts:28:      const created = await caller.cms.pages.save({ title: "CMS public browser page", slug, template: "standard", status: "published", scheduledAt: null, seoTitle: "CMS public browser page", metaDescription: "CMS fallback routing verification.", canonicalUrl: null, indexable: true, followLinks: true, ogTitle: null, ogDescription: null, socialImage: null, schemaType: "WebPage", customSchema: null, breadcrumbEnabled: true });
+server/cmsLifecycle.test.ts:4:import { cmsNavigationItems, cmsPages, cmsRedirects, cmsRevisions } from "../drizzle/schema";
+server/cmsLifecycle.test.ts:7:import { clearCmsRedirectCacheForTests, registerCmsRedirects } from "./cmsRedirects";
+server/cmsLifecycle.test.ts:19:  it("publishes due scheduled pages, exposes CMS navigation, and serves active redirects", async () => {
+server/cmsLifecycle.test.ts:23:    const redirectPath = `/cms-redirect-${suffix}`;
+server/cmsLifecycle.test.ts:26:    let redirectId: number | undefined;
+server/cmsLifecycle.test.ts:31:      const page = await caller.cms.pages.save({ title: "CMS lifecycle verification", slug, template: "standard", status: "scheduled", scheduledAt: new Date(Date.now() - 60_000), seoTitle: null, metaDescription: null, canonicalUrl: null, indexable: true, followLinks: true, ogTitle: null, ogDescription: null, socialImage: null, schemaType: "FAQPage", customSchema, breadcrumbEnabled: true });
+server/cmsLifecycle.test.ts:43:      const redirect = await caller.cms.redirects.save({ sourcePath: redirectPath, destinationPath: `/${slug}`, statusCode: "301", active: true });
+server/cmsLifecycle.test.ts:44:      redirectId = redirect.id;
+server/cmsLifecycle.test.ts:45:      clearCmsRedirectCacheForTests();
+server/cmsLifecycle.test.ts:47:      registerCmsRedirects(app);
+server/cmsLifecycle.test.ts:53:      const response = await fetch(`http://127.0.0.1:${address.port}${redirectPath}`, { redirect: "manual" });
+server/cmsLifecycle.test.ts:58:      clearCmsRedirectCacheForTests();
+\n--- content-like schema tables ---
+125:export const siteContent = mysqlTable("site_content", {
+230:export const podcastShows = mysqlTable("podcast_shows", {
+267:export const podcastEpisodes = mysqlTable("podcast_episodes", {
+299:export const podcastSubmissions = mysqlTable("podcast_submissions", {
+328:export const podcastEngagementEvents = mysqlTable("podcast_engagement_events", {
+644:export const blogPosts = mysqlTable("blog_posts", {
+990:export const events = mysqlTable("events", {
+1047:export const resourceProposals = mysqlTable("resource_proposals", {
+1075:export const resourceConcerns = mysqlTable("resource_concerns", {
+1098:export const eventRsvps = mysqlTable("event_rsvps", {
+\n--- content page candidates ---
+AbilityVillageMagazine.tsx
+AbilityVillageOnePager.tsx
+About.tsx
+Account.tsx
+AdminApprovals.tsx
+AdminBlog.tsx
+AdminCanadaCoverage.tsx
+AdminCrashTelemetry.tsx
+AdminDashboard.tsx
+AdminDirectoryCoverage.tsx
+AdminDirectoryProvenance.tsx
+AdminFundraising.tsx
+AdminHubDescriptionExperiment.tsx
+AdminHubTaskInsights.tsx
+AdminMigrationAudit.tsx
+AdminMigrationSubmissions.tsx
+AdminOnePagerInsights.tsx
+AdminOnePagerLeads.tsx
+AdminOutrankIntegration.tsx
+AdminPetitionSupporters.tsx
+AdminPodcastArtwork.tsx
+AdminPodcastEpisodes.tsx
+AdminPodcasts.tsx
+AdminSiteNotifications.tsx
+AdminSponsorships.tsx
+AdminVeteransDirectory.tsx
+Advocates.tsx
+AfterParentDies.tsx
+AssistiveTechnologyNeedsGuide.tsx
+AudienceOnePager.tsx
+BenefitsAppealReadiness.tsx
+BenefitsCalculator.tsx
+Blog.tsx
+BlogPost.tsx
+CMSPublicPage.tsx
+CMSWorkspace.tsx
+CanadaBenefitsPathways.tsx
+CareInformationSheet.tsx
+CareTeamQuestionBuilder.tsx
+CaregiverMedicationTracker.tsx
+CaregiverPlanSharing.tsx
+CaregiverRespitePlanner.tsx
+Caregivers.tsx
+ClaimListing.tsx
+CommunityAsk.tsx
+CommunityCrisisGuides.tsx
+CommunityParticipation.tsx
+ComponentShowcase.tsx
+ConditionCompare.tsx
+ConditionDetail.tsx
+ConditionResourcePack.tsx
+Conditions.tsx
+Contact.tsx
+ContinentDirectory.tsx
+Crisis.tsx
+CrisisPlaybook.tsx
+DentalAccessPetition.tsx
+DentalAccessPetitionEmbed.tsx
+Dentistry.tsx
+Directory.tsx
+DisabilityBenefitsGuide.tsx
+EditorDentalAccessCampaign.tsx
+EditorHubPathways.tsx
+EditorResourceConcerns.tsx
+EditorWorkspace.tsx
+EducationHub.tsx
+EducationPlanningTemplate.tsx
+Employment.tsx
+EventDetail.tsx
+EventSubmit.tsx
+Events.tsx
+EventsCalendar.tsx
+FactSheet.tsx
+FeatureRequests.tsx
+FinancialBenefits.tsx
+FindHelp.tsx
+Flyer.tsx
+FosterCare.tsx
+FosterCareTransitionPlanner.tsx
+FundingHub.tsx
+FundingMeetingChecklist.tsx
+FundingPathwayFinder.tsx
+FutureCare.tsx
+FutureCareAssessment.tsx
+FutureCareCircle.tsx
+FutureCareDashboard.tsx
+FutureCareNavigator.tsx
+FutureCareStart.tsx
+FutureCareTracker.tsx
+FuturePlanning.tsx
+Gardening.tsx
+GetInvolved.tsx
+Give.tsx
+Grants.tsx
+HealthHubs.tsx
+History911.tsx
+HistoryHub.tsx
+Home.tsx
+HousingComparisonPlanner.tsx
+HousingHub.tsx
+HubCrisisSupport.tsx
+HubPartnerWithUs.tsx
+IEPAnalyzer.tsx
+IEPGuide.tsx
+IEPPrepWizard.tsx
+LetterOfIntent.tsx
+ListYourPractice.tsx
+MedicalTourism.tsx
+MedicalVsEducationalDisability.tsx
+Merchandise.tsx
+MyLifePlanOrganizer.tsx
+MyListing.tsx
+NewsletterConfirm.tsx
+NotFound.tsx
+OriginalSiteMigrationGuides.tsx
+ParentResourceLibrary.tsx
+Parents.tsx
+PlaybookAdult.tsx
+PlaybookEarlyIntervention.tsx
+PlaybookSchoolAge.tsx
+PlaybookSenior.tsx
+PlaybookTransition.tsx
+Playbooks.tsx
+PodcastEpisodePage.tsx
+PodcastLibrary.tsx
+PodcastSubmit.tsx
+Professionals.tsx
+PubertySupportGuide.tsx
+ResourceConcerns.tsx
+ResourceSelectionStandards.tsx
+Resources.tsx
+SelfAdvocates.tsx
+SharedCaregiverPlan.tsx
+SpanishHub.tsx
+Sponsors.tsx
+StartWithYourSituation.tsx
+SupportGroups.tsx
+SupportHubs.tsx
+Technology.tsx
+Toolkit.tsx
+TransitionTimeline.tsx
+Veterans.tsx
+VeteransDirectorySubmission.tsx
+Volunteers.tsx

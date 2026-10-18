@@ -96,7 +96,7 @@ export default function MedicalTourismPage() {
               </Link>
             </section>
 
-            <section>
+            <section id="care-travel-need" className="scroll-mt-32">
               <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                 <div className="max-w-3xl">
                   <p className="text-sm font-semibold uppercase tracking-widest" style={{ color: orange }}>Start with the need, not the destination</p>
@@ -131,7 +131,7 @@ export default function MedicalTourismPage() {
               </article>
             </section>
 
-	            <section>
+            <section id="care-travel-planning" className="scroll-mt-32">
 	              <p className="text-sm font-semibold uppercase tracking-widest" style={{ color: orange }}>Use before you book</p>
               <h2 className="mt-2 text-3xl font-bold" style={{ color: navy, fontFamily: "'Playfair Display', serif" }}>A five-step medical travel planning path</h2>
               <div className="mt-7 grid gap-4 md:grid-cols-2 xl:grid-cols-5">
@@ -147,7 +147,7 @@ export default function MedicalTourismPage() {
 
 	            <HubProductCollection title="Optional books and practical resources" description="After you have a clear care and travel plan, explore general resources for records organization, accessibility, and travel details." queries={[{ label: "Medical travel planners", query: "medical travel planner organizer", note: "General planning resources to support records, appointments, and travel details." }, { label: "Care record organizers", query: "medical records organizer binder travel", note: "General tools for keeping care summaries, medications, and contacts together." }, { label: "Accessible travel resources", query: "accessible travel equipment organizers", note: "General equipment and organization aids to explore based on individual access needs." }]} />
 
-	            <section className="rounded-3xl border border-slate-100 bg-white p-6 md:p-10 shadow-sm">
+            <section id="care-travel-checklist" className="scroll-mt-32 rounded-3xl border border-slate-100 bg-white p-6 md:p-10 shadow-sm">
               <div className="max-w-3xl">
                 <p className="text-sm font-semibold uppercase tracking-widest" style={{ color: teal }}>Your planning checklist</p>
                 <h2 className="mt-2 text-3xl font-bold" style={{ color: navy, fontFamily: "'Playfair Display', serif" }}>Questions that prevent avoidable surprises</h2>
