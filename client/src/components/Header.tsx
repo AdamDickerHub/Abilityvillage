@@ -127,17 +127,19 @@ export default function Header() {
 
             <nav aria-label="Primary navigation" className="hidden min-w-0 items-center gap-0.5 lg:flex">
               <Link href="/start-with-your-situation" className="whitespace-nowrap rounded-lg px-2 py-2 text-sm font-bold text-teal-800 transition-colors hover:bg-teal-50 hover:text-teal-950">Start Here</Link>
-              <button
-                type="button"
-                aria-expanded={openPanel === "hubs"}
-                aria-controls="header-hubs-panel"
-                onMouseEnter={() => openMenuPanel("hubs")}
-                onMouseLeave={schedulePanelClose}
-                onClick={() => openMenuPanel("hubs")}
-                className={`inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-2 text-sm font-medium transition-colors ${openPanel === "hubs" ? "bg-teal-50 text-teal-900" : "text-slate-700 hover:bg-slate-50 hover:text-teal-900"}`}
-              >
-                Explore Our Hubs <ChevronDown className={`h-3.5 w-3.5 transition-transform ${openPanel === "hubs" ? "rotate-180" : ""}`} />
-              </button>
+              <div className="inline-flex items-center" onMouseEnter={() => openMenuPanel("hubs")} onMouseLeave={schedulePanelClose}>
+                <Link href="/hubs" className="whitespace-nowrap rounded-l-lg px-2 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-teal-900">Explore Our Hubs</Link>
+                <button
+                  type="button"
+                  aria-expanded={openPanel === "hubs"}
+                  aria-controls="header-hubs-panel"
+                  onClick={() => openMenuPanel("hubs")}
+                  className={`inline-flex rounded-r-lg py-2 pl-0.5 pr-2 text-sm transition-colors ${openPanel === "hubs" ? "bg-teal-50 text-teal-900" : "text-slate-700 hover:bg-slate-50 hover:text-teal-900"}`}
+                  aria-label="Open Explore Our Hubs menu"
+                >
+                  <ChevronDown className={`h-3.5 w-3.5 transition-transform ${openPanel === "hubs" ? "rotate-180" : ""}`} />
+                </button>
+              </div>
               {primaryLinks.slice(1).map((item) => (
                 <Link key={item.href} href={item.href} className="whitespace-nowrap rounded-lg px-2 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-teal-900">{item.label}</Link>
               ))}
@@ -238,8 +240,9 @@ export default function Header() {
             </div>
             <nav className="space-y-1 px-5 py-5" aria-label="Mobile primary navigation">
               {primaryLinks.map((item) => <Link key={item.href} href={item.href} onClick={closeMobileMenu} className={`block rounded-xl px-4 py-3 text-base font-bold ${item.emphasized ? "bg-teal-700 text-white" : "text-slate-800 hover:bg-slate-50"}`}>{item.label}</Link>)}
+              <Link href="/hubs" onClick={closeMobileMenu} className="block rounded-xl px-4 py-3 text-base font-bold text-slate-800 hover:bg-slate-50">Explore Our Hubs</Link>
               <details className="rounded-xl border border-slate-200 px-4 py-3">
-                <summary className="flex cursor-pointer list-none items-center justify-between text-base font-bold text-slate-800">Explore Our Hubs <ChevronDown className="h-4 w-4" /></summary>
+                <summary className="flex cursor-pointer list-none items-center justify-between text-base font-bold text-slate-800">Browse hubs by life area <ChevronDown className="h-4 w-4" /></summary>
                 <div className="mt-4 space-y-4">
                   {hubGroups.map((group) => <section key={group.id}><h2 className="text-xs font-bold uppercase tracking-[0.12em] text-slate-500">{group.title}</h2><ul className="mt-2 space-y-2">{group.hubs.map((hub) => <li key={hub.id}><Link href={hub.rootPath} onClick={closeMobileMenu} className="flex items-center gap-2 text-sm font-semibold text-teal-800"><HubVisualMark hubId={hub.id} size="sm" />{hub.title}</Link></li>)}</ul></section>)}
                   <Link href="/hubs" onClick={closeMobileMenu} className="inline-flex items-center gap-2 text-sm font-bold text-teal-800 underline decoration-teal-300 underline-offset-4">Browse all hubs <ArrowRight className="h-4 w-4" /></Link>

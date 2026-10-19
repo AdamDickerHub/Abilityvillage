@@ -63,11 +63,21 @@ describe("Ability Village Magazine preview and hub-first directory", () => {
   });
 
   it("makes the Support Hubs directory searchable and filterable without repeating hub implementation details", () => {
-    expect(supportHubs).toContain('placeholder="Search hubs"');
+    expect(supportHubs).toContain('placeholder="Search hubs by a life area or need"');
     expect(supportHubs).toContain('aria-label="Search hubs"');
-    expect(supportHubs).toContain('Filter by life area');
+    expect(supportHubs).toContain('SlidersHorizontal className="h-3.5 w-3.5" /> Show');
     expect(supportHubs).toContain('Reset directory filters');
+    expect(supportHubs).toContain('data-testid={`hub-route-map-${group.id}`}');
+    expect(supportHubs).toContain("One village. Many ways in.");
+    expect(supportHubs).not.toContain("function HubCard");
+    expect(supportHubs).not.toContain("rounded-3xl border border-slate-200 bg-white p-5");
     expect(supportHubs).not.toContain('Related Hubs');
     expect(supportHubs).not.toContain('Some requested expansion topics remain under editorial review.');
+  });
+
+  it("uses the same /hubs destination for the primary Explore Our Hubs link and mobile entry", () => {
+    expect(header).toContain('<Link href="/hubs" className="whitespace-nowrap rounded-l-lg');
+    expect(header).toContain('>Explore Our Hubs</Link>');
+    expect(header).toContain('Browse hubs by life area');
   });
 });

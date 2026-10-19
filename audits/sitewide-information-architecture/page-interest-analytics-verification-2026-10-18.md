@@ -5,7 +5,7 @@
 
 ## What was launched
 
-Ability Village now records a daily **aggregate view count** for only three public surfaces:
+Ability Village records a daily **aggregate view count** from the canonical production domains only (`abilityvillage.com` and `www.abilityvillage.com`) for three public surfaces:
 
 1. the Home page;
 2. Explore Our Hubs (`/hubs`, including its retained `/support-hubs` compatibility alias); and
@@ -39,7 +39,7 @@ A fresh, signed-out production browser context was used after rollout. The test 
 - `/admin/page-interest` was denied to a signed-out visitor and had no 390px horizontal overflow.
 - The restored optional Education hub checklist was visible at 390px without overflow.
 
-The database table had 18 pre-release browser-test rows (43 aggregate counts) before release. Those test-only aggregate rows were deleted before launch, and the existing browser checklist test now intercepts page-interest requests. The report therefore begins with genuine post-release traffic only.
+The database table had 18 pre-release browser-test rows (43 aggregate counts) before release. Those test-only aggregate rows were deleted before launch. A subsequent baseline check found four additional local/preview validation rows (23 aggregate counts); these were also deleted rather than treated as visitor activity. The tracker now blocks every non-canonical host before recording, and the browser coverage confirms that local/preview pages make no recording request. The report is therefore intentionally empty until genuine canonical-domain traffic accumulates. See `page-interest-baseline-review-2026-10-18.md`.
 
 ## Related editorial and redirect decisions
 

@@ -1,5 +1,14 @@
 # AbilityHub TODO
 
+## Current request: Source-Reviewed Guide Drafts, Clean Page Interest & Graphic Hub Map
+- [x] Begin unpublished, source-reviewed drafts for the selected Men’s Health, Care Travel Planning, and Accessible History & Storytelling commissions with scoped claims, current sources, printable-companion outlines, and editorial controls
+- [x] Review the Page Interest baseline and identify that its four rows were created by local/preview validation rather than qualified production traffic; clear the 23 test-only counts and restrict future collection to the canonical `abilityvillage.com` and `www.abilityvillage.com` hosts
+- [-] Revisit the protected Page Interest dashboard only after genuine production counts accumulate; no visitor-level inference, traffic ranking, or fabricated engagement conclusion will be made from the empty baseline
+- [x] Keep all held redirects on hold: parity and SEO/traffic evidence are still absent, while retained source-declared aliases already have full live verification
+- [x] Rebuild `/hubs` as the same direct destination as “Explore Our Hubs,” using a strong graphic route-map and life-area landscape instead of a grid of boxed cards
+- [x] Run focused privacy/navigation coverage and desktop/390px visual review without horizontal overflow; 18 focused assertions pass and local/preview checks no longer pollute the aggregate counter
+- [ ] Save a checkpoint and production-verify the graphic map and production-only page-interest boundary
+
 ## Current request: Editorial Commission Priorities, Route Decisions & Privacy-Safe Page Interest
 - [x] Select the first three hub-specific editorial commissions from the evidence-led gap register, with safety, source, scope, and accessibility prerequisites recorded before publication work begins
 - [x] Approve retention of source-declared legacy aliases and presentation-only consolidation while explicitly holding all speculative/new redirects pending their documented parity, safety, CMS, analytics, and SEO evidence

@@ -9,6 +9,7 @@ export type PublicPageInterest =
   | { surface: "hub_root"; hubId: string };
 
 const STORAGE_PREFIX = "ability-village:page-interest:v1:";
+const PRODUCTION_HOSTS = new Set(["abilityvillage.com", "www.abilityvillage.com"]);
 
 function normalizePath(location: string) {
   const pathname = location.split(/[?#]/, 1)[0] || "/";
@@ -27,12 +28,18 @@ export function classifyPublicPageInterest(location: string): PublicPageInterest
   return hub ? { surface: "hub_root", hubId: hub.id } : null;
 }
 
+/** Local, preview, and test runtimes never write into the production planning signal. */
+export function shouldRecordPublicPageInterest(hostname: string) {
+  return PRODUCTION_HOSTS.has(hostname.toLocaleLowerCase());
+}
+
 export default function PublicPageInterestTracker() {
   const [location] = useLocation();
   const sentInMemory = useRef(new Set<string>());
   const record = trpc.pageInterest.record.useMutation();
 
   useEffect(() => {
+    if (!shouldRecordPublicPageInterest(window.location.hostname)) return;
     const interest = classifyPublicPageInterest(location);
     if (!interest) return;
 

@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { HUB_ARCHITECTURE } from "../shared/hubArchitecture";
 import { appRouter } from "./routers";
 import type { TrpcContext } from "./_core/context";
-import { classifyPublicPageInterest } from "../client/src/components/PublicPageInterestTracker";
+import { classifyPublicPageInterest, shouldRecordPublicPageInterest } from "../client/src/components/PublicPageInterestTracker";
 
 const root = process.cwd();
 const tracker = readFileSync(resolve(root, "client/src/components/PublicPageInterestTracker.tsx"), "utf8");
@@ -32,9 +32,19 @@ describe("privacy-safe page interest", () => {
     }
   });
 
+  it("records only on canonical production hosts, never local or preview browsers", () => {
+    expect(shouldRecordPublicPageInterest("abilityvillage.com")).toBe(true);
+    expect(shouldRecordPublicPageInterest("www.abilityvillage.com")).toBe(true);
+    expect(shouldRecordPublicPageInterest("localhost")).toBe(false);
+    expect(shouldRecordPublicPageInterest("abilityvillage.manus.space")).toBe(false);
+    expect(shouldRecordPublicPageInterest("3000-iidbqculrpitfgmcfvlhc-061db862.us1.manus.computer")).toBe(false);
+  });
+
   it("sends only a strict, validated aggregate payload and never reads or sends identifiers", () => {
     expect(tracker).toContain('const STORAGE_PREFIX = "ability-village:page-interest:v1:"');
     expect(tracker).toContain("window.sessionStorage");
+    expect(tracker).toContain("PRODUCTION_HOSTS");
+    expect(tracker).toContain("shouldRecordPublicPageInterest(window.location.hostname)");
     expect(tracker).toContain("record.mutate(interest)");
     expect(tracker).not.toMatch(/location\.search|window\.location\.search|referrer|userId|user_id|email|ipAddress|ip_address|sessionId|browserId|timestamp/i);
     const recorder = router.slice(router.indexOf("record: publicProcedure"), router.indexOf("adminSummary: adminProcedure"));

@@ -23,6 +23,8 @@ test("Magazine, the concise hub directory, and an approved hub badge remain usab
     expect(await desktopPage.getByText("Submitted supporter artwork — review required").count()).toBe(0);
 
     await desktopPage.goto("/hubs", { waitUntil: "domcontentloaded" });
+    await desktopPage.getByRole("heading", { name: "One village. Many ways in." }).waitFor();
+    expect(await desktopPage.getByTestId("hub-route-map-health-wellbeing").count()).toBe(1);
     const search = desktopPage.getByRole("textbox", { name: "Search hubs" });
     await search.fill("dental");
     await desktopPage.getByRole("heading", { name: "Accessible Dental Care" }).waitFor();
@@ -31,6 +33,12 @@ test("Magazine, the concise hub directory, and an approved hub badge remain usab
     await desktopPage.getByRole("button", { name: "Health & Wellbeing" }).click();
     await desktopPage.getByLabel("Health & Wellbeing").getByRole("heading", { name: "Health & Wellbeing" }).waitFor();
     expect(await desktopPage.locator("main").getByRole("heading", { name: "Family & Everyday Support" }).count()).toBe(0);
+
+    await phonePage.goto("/", { waitUntil: "domcontentloaded" });
+    const mobileMenu = phonePage.getByRole("button", { name: "Open main menu" });
+    await mobileMenu.click();
+    const mobileHubLink = phonePage.getByRole("link", { name: "Explore Our Hubs", exact: true });
+    expect(await mobileHubLink.getAttribute("href")).toBe("/hubs");
 
     await phonePage.goto("/dentistry", { waitUntil: "domcontentloaded" });
     const badgeSection = phonePage.getByTestId("hub-supporter-badges-dentistry");
