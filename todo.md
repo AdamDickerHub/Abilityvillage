@@ -5,7 +5,7 @@
 - [x] Preserve all primary hub, practical-support, urgent-support, location, Magazine, and contribution destinations while making secondary paths visually quieter
 - [x] Update source and browser coverage for the guided pathway language and independent destination links
 - [x] Complete desktop/390px visual review without horizontal overflow; adjust desktop actions beneath each description so labels stay readable
-- [ ] Save a checkpoint and production-verify the simplified Start Here page
+- [x] Save a checkpoint and production-verify the simplified Start Here page: one clear H1, eight primary destination links, and no desktop or phone overflow on the live domain
 
 ## Current request: Source-Reviewed Guide Drafts, Clean Page Interest & Graphic Hub Map
 - [x] Begin unpublished, source-reviewed drafts for the selected Men’s Health, Care Travel Planning, and Accessible History & Storytelling commissions with scoped claims, current sources, printable-companion outlines, and editorial controls
