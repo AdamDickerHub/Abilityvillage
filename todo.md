@@ -4,14 +4,14 @@
 - [x] Add a prominent, decorative right-side “Start Here” sign to the desktop welcome section using responsive in-page artwork rather than inaccessible generated text imagery
 - [x] Keep the primary welcome text and action accessible, and hide the decorative sign on phones so it does not crowd the page’s first decision
 - [x] Run focused responsive regression coverage and review desktop/390px layouts without overflow
-- [ ] Save a checkpoint and production-verify the new hero visual
+- [x] Save a checkpoint and production-verify the new hero visual: it renders at desktop size, stays intentionally hidden at 390px, and both layouts have no horizontal overflow
 
 ## Current request: Simple Private Membership Request
 - [x] Replace the proposed Manus-based account setup with a standalone public request form: name, matching email confirmation, required ZIP/postal code, and optional address only
 - [x] Keep the request separate from authentication: no password, Manus account, user session, payment, public profile, or automatic access is created
 - [x] Add an expiring email-confirmation step and a protected admin-only request queue with private notes and follow-up states; add clear Join/Sign In navigation distinctions
 - [x] Generate and apply migration 0063; add source/browser/protected-route coverage; review desktop/390px layouts without overflow
-- [ ] Save a checkpoint and production-verify the public form, confirmation, and admin boundary without creating a test request
+- [x] Save a checkpoint and production-verify the public form, confirmation, and admin boundary without creating a test request: four required inputs render once at desktop and 390px, no-token confirmation is inactive, the signed-out queue is protected, and the private table remains at zero requests
 
 ## Current request: Founding Magazine Issue — A Season of Belonging
 - [x] Convert the proposed Santa’s Corner and Veterans features into a founding-issue governance plan with child privacy, active-duty OPSEC, remembrance, suicide-storytelling, consent, moderation, accessibility, and publication safeguards
@@ -21,7 +21,7 @@
 - [x] Save a checkpoint and production-verify the public access boundary without adding test intake material or attempting an authenticated editor session: desktop/mobile show only the editor-access boundary, `/magazine/submit` remains a 404, and both private tables remain empty
 - [x] Add a public Magazine Issue 1 roadmap for “A Season of Belonging,” covering Santa’s Corner, Veteran/community features, the support panel, current planning status, and publication safeguards without exposing private intake controls or opening submissions
 - [x] Run focused Magazine tests and desktop/390px visual review without overflow or private intake controls
-- [ ] Save a checkpoint and production-verify the public Issue 1 roadmap
+- [x] Save a checkpoint and production-verify the public Issue 1 roadmap at desktop and 390px: no overflow or private intake links/forms are present, and the current Page Interest allowlist does not record Magazine views
 
 ## Current request: Start Here Finder, Route Previews & Page Interest Review
 - [x] Add a private on-page “Not sure where to begin?” finder that recommends one existing Start Here destination without storing or sending a visitor’s answer
