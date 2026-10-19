@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { Link } from "wouter";
-import { AlertCircle, CheckCircle2, FileText, Image, Loader2, Pencil, Save, UploadCloud, ListChecks, Flag } from "lucide-react";
+import { AlertCircle, CheckCircle2, FileText, Image, Loader2, Pencil, Save, UploadCloud, ListChecks, Flag, FileLock2 } from "lucide-react";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
 import Header from "@/components/Header";
@@ -69,7 +69,7 @@ export default function EditorWorkspace() {
         <section className="bg-[oklch(0.22_0.06_240)] px-4 py-10 text-white">
           <div className="mx-auto flex max-w-6xl flex-col justify-between gap-5 sm:flex-row sm:items-center">
             <div><p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-teal-200">Ability Village</p><h1 className="font-serif text-3xl font-bold">Editor Workspace</h1><p className="mt-2 max-w-xl text-sm text-slate-200">Update live website copy and images, then manage articles in the established content editor.</p></div>
-            <div className="flex flex-wrap gap-3"><Link href="/editors/articles" className="inline-flex items-center justify-center gap-2 rounded-xl bg-[oklch(0.72_0.15_55)] px-5 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"><FileText className="h-4 w-4" /> Manage Articles</Link><Link href="/editors/hub-pathways" className="inline-flex items-center justify-center gap-2 rounded-xl border border-teal-200 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/20"><ListChecks className="h-4 w-4" /> Edit hub recommendations</Link><Link href="/editors/resource-concerns" className="inline-flex items-center justify-center gap-2 rounded-xl border border-teal-200 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/20"><Flag className="h-4 w-4" /> Review resource concerns</Link></div>
+            <div className="flex flex-wrap gap-3"><Link href="/editors/articles" className="inline-flex items-center justify-center gap-2 rounded-xl bg-[oklch(0.72_0.15_55)] px-5 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"><FileText className="h-4 w-4" /> Manage Articles</Link><Link href="/editors/hub-pathways" className="inline-flex items-center justify-center gap-2 rounded-xl border border-teal-200 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/20"><ListChecks className="h-4 w-4" /> Edit hub recommendations</Link><Link href="/editors/resource-concerns" className="inline-flex items-center justify-center gap-2 rounded-xl border border-teal-200 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/20"><Flag className="h-4 w-4" /> Review resource concerns</Link><Link href="/editors/magazine-intake" className="inline-flex items-center justify-center gap-2 rounded-xl border border-amber-200 bg-amber-300/15 px-5 py-3 text-sm font-semibold text-white transition hover:bg-amber-300/25"><FileLock2 className="h-4 w-4" /> Magazine intake</Link></div>
           </div>
         </section>
 

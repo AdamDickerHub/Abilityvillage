@@ -1093,6 +1093,69 @@ export type ResourceConcern = typeof resourceConcerns.$inferSelect;
 export type InsertResourceConcern = typeof resourceConcerns.$inferInsert;
 
 /**
+ * Internal Magazine editorial records. This table intentionally has no public
+ * query or write path: trained adult editors record and moderate prospective
+ * founding-issue material before any consideration for publication.
+ */
+export const magazineEditorialIntake = mysqlTable("magazine_editorial_intake", {
+  id: int("id").autoincrement().primaryKey(),
+  issueKey: varchar("issue_key", { length: 128 }).notNull(),
+  section: mysqlEnum("section", ["santas_corner", "across_the_miles", "veteran_voices", "heroes_among_us", "we_remember", "prevention_resource"]).notNull(),
+  submissionKind: mysqlEnum("submission_kind", ["internal_pitch", "guardian_submission", "veteran_submission", "military_family_submission", "nomination", "remembrance", "holiday_greeting"]).notNull(),
+  contributorName: varchar("contributor_name", { length: 256 }).notNull(),
+  contributorEmail: varchar("contributor_email", { length: 320 }).notNull(),
+  contributorRelationship: varchar("contributor_relationship", { length: 256 }),
+  proposedDisplayName: varchar("proposed_display_name", { length: 128 }),
+  contentSummary: text("content_summary").notNull(),
+  sourceMaterialReference: varchar("source_material_reference", { length: 1024 }),
+  mediaReference: varchar("media_reference", { length: 1024 }),
+  containsChildMaterial: boolean("contains_child_material").default(false).notNull(),
+  containsActiveDutyInformation: boolean("contains_active_duty_information").default(false).notNull(),
+  containsRemembranceMaterial: boolean("contains_remembrance_material").default(false).notNull(),
+  requiresConsentReview: boolean("requires_consent_review").default(false).notNull(),
+  requiresOpsecReview: boolean("requires_opsec_review").default(false).notNull(),
+  requiresSafetyReview: boolean("requires_safety_review").default(false).notNull(),
+  consentReviewCompletedAt: timestamp("consent_review_completed_at"),
+  opsecReviewCompletedAt: timestamp("opsec_review_completed_at"),
+  safetyReviewCompletedAt: timestamp("safety_review_completed_at"),
+  status: mysqlEnum("status", ["received", "consent_review", "opsec_review", "safety_review", "editorial_review", "fact_quote_check", "final_approval", "scheduled", "published", "declined_removed"]).default("received").notNull(),
+  privateEditorNotes: text("private_editor_notes"),
+  createdByUserId: int("created_by_user_id").notNull(),
+  reviewedByUserId: int("reviewed_by_user_id"),
+  reviewedAt: timestamp("reviewed_at"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+}, table => ({
+  issueStatusCreatedIdx: index("magazine_editorial_intake_issue_status_created_idx").on(table.issueKey, table.status, table.createdAt),
+  createdByIdx: index("magazine_editorial_intake_created_by_idx").on(table.createdByUserId),
+}));
+
+/**
+ * Consent records are deliberately separate from the editorial content. A
+ * record establishes what permission was affirmed, when, and by which editor;
+ * it does not constitute public publication or a release outside this workflow.
+ */
+export const magazineEditorialConsents = mysqlTable("magazine_editorial_consents", {
+  id: int("id").autoincrement().primaryKey(),
+  intakeId: int("intake_id").notNull(),
+  consentType: mysqlEnum("consent_type", ["guardian_editorial_review", "guardian_publication", "contributor_publication", "featured_subject_publication", "media_release", "withdrawal_request"]).notNull(),
+  affirmed: boolean("affirmed").default(true).notNull(),
+  privateSourceNote: text("private_source_note").notNull(),
+  recordedByUserId: int("recorded_by_user_id").notNull(),
+  recordedAt: timestamp("recorded_at").defaultNow().notNull(),
+  withdrawnAt: timestamp("withdrawn_at"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+}, table => ({
+  intakeConsentUnique: uniqueIndex("magazine_editorial_consents_intake_type_unique").on(table.intakeId, table.consentType),
+  intakeIdx: index("magazine_editorial_consents_intake_idx").on(table.intakeId),
+}));
+
+export type MagazineEditorialIntake = typeof magazineEditorialIntake.$inferSelect;
+export type InsertMagazineEditorialIntake = typeof magazineEditorialIntake.$inferInsert;
+export type MagazineEditorialConsent = typeof magazineEditorialConsents.$inferSelect;
+
+/**
  * event_rsvps — tracks RSVPs for in-person/hybrid events (not webinars)
  */
 export const eventRsvps = mysqlTable("event_rsvps", {

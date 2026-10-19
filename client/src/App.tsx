@@ -57,6 +57,7 @@ import AdminVeteransDirectory from "./pages/AdminVeteransDirectory";
 import AdminBlogPage from "./pages/AdminBlog";
 import EditorWorkspacePage from "./pages/EditorWorkspace";
 import EditorResourceConcerns from "./pages/EditorResourceConcerns";
+import EditorMagazineIntake from "./pages/EditorMagazineIntake";
 import EditorDentalAccessCampaign from "./pages/EditorDentalAccessCampaign";
 import EditorHubPathways from "./pages/EditorHubPathways";
 import CMSWorkspacePage from "./pages/CMSWorkspace";
@@ -455,6 +456,7 @@ function Router() {
       <Route path="/editors/articles" component={AdminBlogPage} />
       <Route path="/editors/hub-pathways" component={EditorHubPathways} />
       <Route path="/editors/resource-concerns" component={EditorResourceConcerns} />
+      <Route path="/editors/magazine-intake" component={EditorMagazineIntake} />
       <Route path="/editors/dental-access" component={EditorDentalAccessCampaign} />
       <Route path="/cms-preview/:id" component={CMSPreviewPage} />
       <Route path="/claim-listing" component={ClaimListingPage} />

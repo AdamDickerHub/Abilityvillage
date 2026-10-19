@@ -10,6 +10,8 @@ const protectedRoutes = [
   "/admin/veterans-directory",
   "/editors",
   "/editors/articles",
+  "/editors/magazine-intake",
+  "/editors/resource-concerns",
   "/cms",
   "/person-hub",
 ];
