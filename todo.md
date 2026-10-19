@@ -7,7 +7,7 @@
 - [x] Keep all held redirects on hold: parity and SEO/traffic evidence are still absent, while retained source-declared aliases already have full live verification
 - [x] Rebuild `/hubs` as the same direct destination as “Explore Our Hubs,” using a strong graphic route-map and life-area landscape instead of a grid of boxed cards
 - [x] Run focused privacy/navigation coverage and desktop/390px visual review without horizontal overflow; 18 focused assertions pass and local/preview checks no longer pollute the aggregate counter
-- [ ] Save a checkpoint and production-verify the graphic map and production-only page-interest boundary
+- [x] Save a checkpoint and production-verify the graphic map and production-only page-interest boundary; reset the aggregate table after verification so future Page Interest review starts with qualified canonical-domain traffic only
 
 ## Current request: Editorial Commission Priorities, Route Decisions & Privacy-Safe Page Interest
 - [x] Select the first three hub-specific editorial commissions from the evidence-led gap register, with safety, source, scope, and accessibility prerequisites recorded before publication work begins
