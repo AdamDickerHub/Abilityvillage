@@ -166,18 +166,19 @@ export default function Account() {
               <User className="w-10 h-10" style={{ color: "oklch(0.48 0.12 192)" }} />
             </div>
             <h1 className="text-2xl font-bold text-gray-900 mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>
-              Sign In to Your Account
+              Sign In to Saved Resources
             </h1>
             <p className="text-gray-600 mb-8">
-              Sign in to access saved resources, bookmarked organizations, and professional distance results based on the ZIP or postal code you add during account setup.
+              Sign in to access saved resources, bookmarked organizations, and professional distance results based on the ZIP or postal code you add after sign-in.
             </p>
             <button
               onClick={() => startLogin()}
               className="px-8 py-4 rounded-xl text-white font-semibold text-sm transition-all duration-200 hover:-translate-y-0.5 shadow-md"
               style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
             >
-              Sign In with Manus
+              Sign In
             </button>
+            <Link href="/signup" className="mt-4 inline-flex text-sm font-bold text-teal-800 underline decoration-teal-300 underline-offset-4 hover:text-teal-950">Send a simple signup request instead</Link>
             <section className="mt-8 rounded-xl border border-orange-100 bg-orange-50 p-4 text-left">
               <div className="flex gap-3">
                 <Heart className="mt-0.5 h-5 w-5 shrink-0 text-orange-600" aria-hidden="true" />

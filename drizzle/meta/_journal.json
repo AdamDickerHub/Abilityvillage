@@ -442,6 +442,13 @@
       "when": 1792429833894,
       "tag": "0062_amazing_lionheart",
       "breakpoints": true
+    },
+    {
+      "idx": 63,
+      "version": "5",
+      "when": 1792431692882,
+      "tag": "0063_tidy_yellow_claw",
+      "breakpoints": true
     }
   ]
 }

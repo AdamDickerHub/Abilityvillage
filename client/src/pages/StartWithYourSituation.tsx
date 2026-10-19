@@ -153,6 +153,23 @@ function QuickPathFinder() {
   );
 }
 
+function StartHereHeroSign() {
+  return (
+    <div data-testid="start-here-hero-sign" aria-hidden="true" className="relative hidden min-h-[280px] items-center justify-end lg:flex">
+      <div className="relative h-[260px] w-[330px]">
+        <div className="absolute bottom-0 left-[58%] h-28 w-8 -translate-x-1/2 rounded-t bg-amber-100/85 shadow-[0_0_0_5px_rgba(255,255,255,0.12)]" />
+        <div className="absolute bottom-[3.5rem] left-[58%] h-10 w-20 -translate-x-1/2 rounded-t-full border border-amber-100/50 bg-teal-900/40" />
+        <div className="absolute left-0 top-4 w-[290px] -rotate-3 border-4 border-amber-100 bg-amber-300 px-7 py-8 text-teal-950 shadow-[12px_14px_0_rgba(2,44,44,0.35)]" style={{ clipPath: "polygon(0 0, 84% 0, 100% 50%, 84% 100%, 0 100%)" }}>
+          <p className="text-xs font-extrabold uppercase tracking-[0.28em]">Ability Village</p>
+          <p className="mt-2 font-serif text-5xl font-black leading-none">Start<br />Here</p>
+          <div className="mt-4 flex items-center gap-2 text-sm font-bold"><span>Choose a path</span><ArrowRight className="h-5 w-5" /></div>
+        </div>
+        <span className="absolute right-1 top-0 flex h-16 w-16 items-center justify-center rounded-full border-4 border-teal-100 bg-teal-700 text-amber-100 shadow-lg"><Compass className="h-8 w-8" /></span>
+      </div>
+    </div>
+  );
+}
+
 function StartingPointRow({ point }: { point: typeof startingPoints[number] }) {
   const Icon = point.icon;
   return (
@@ -183,15 +200,18 @@ export default function StartWithYourSituation() {
       <Header />
       <main className="pt-[88px]">
         <section className="overflow-hidden border-b border-teal-900 bg-teal-950 text-white">
-          <div className="container relative py-10 md:py-16">
+          <div className="container relative grid gap-8 py-10 md:py-16 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-center">
             <div aria-hidden="true" className="absolute -right-20 top-0 h-64 w-64 rounded-full border border-teal-700/50 bg-teal-800/20 blur-2xl" />
-            <nav aria-label="Breadcrumb" className="relative flex items-center gap-2 text-sm text-teal-100"><Link href="/" className="underline decoration-teal-300 underline-offset-4 hover:text-white focus:outline-none focus:ring-2 focus:ring-white">Home</Link><span aria-hidden="true">›</span><span>Start Here</span></nav>
-            <div className="relative mt-7 max-w-3xl">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-amber-200">Start with the closest question</p>
-              <h1 className="mt-3 font-serif text-4xl font-bold leading-tight sm:text-5xl">What would make today easier?</h1>
-              <p className="mt-4 max-w-2xl text-lg leading-8 text-teal-50">You do not need the right words, a diagnosis, or a complete plan to begin. Choose the question that feels closest, and change direction whenever you need to.</p>
-              <a href="#starting-points" className="mt-7 inline-flex min-h-11 items-center gap-2 border-b-2 border-amber-200 px-1 py-2 text-sm font-bold text-white transition-colors hover:border-white hover:text-amber-100 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-teal-950">Choose a starting point <ArrowRight className="h-4 w-4" /></a>
+            <div className="relative">
+              <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-teal-100"><Link href="/" className="underline decoration-teal-300 underline-offset-4 hover:text-white focus:outline-none focus:ring-2 focus:ring-white">Home</Link><span aria-hidden="true">›</span><span>Start Here</span></nav>
+              <div className="mt-7 max-w-3xl">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-amber-200">Start with the closest question</p>
+                <h1 className="mt-3 font-serif text-4xl font-bold leading-tight sm:text-5xl">What would make today easier?</h1>
+                <p className="mt-4 max-w-2xl text-lg leading-8 text-teal-50">You do not need the right words, a diagnosis, or a complete plan to begin. Choose the question that feels closest, and change direction whenever you need to.</p>
+                <a href="#starting-points" className="mt-7 inline-flex min-h-11 items-center gap-2 border-b-2 border-amber-200 px-1 py-2 text-sm font-bold text-white transition-colors hover:border-white hover:text-amber-100 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-teal-950">Choose a starting point <ArrowRight className="h-4 w-4" /></a>
+              </div>
             </div>
+            <StartHereHeroSign />
           </div>
         </section>
 

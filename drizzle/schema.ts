@@ -39,6 +39,33 @@ export const userLocationPreferences = mysqlTable("user_location_preferences", {
 export type UserLocationPreference = typeof userLocationPreferences.$inferSelect;
 
 /**
+ * Public membership requests remain private administrative records. This is not
+ * an authentication table: an email confirmation is required before a request
+ * is ready for review, and no request creates a user session or public profile.
+ */
+export const memberSignupRequests = mysqlTable("member_signup_requests", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 160 }).notNull(),
+  email: varchar("email", { length: 320 }).notNull(),
+  postalCode: varchar("postal_code", { length: 20 }).notNull(),
+  streetAddress: varchar("street_address", { length: 512 }),
+  confirmationTokenHash: varchar("confirmation_token_hash", { length: 64 }),
+  confirmationExpiresAt: timestamp("confirmation_expires_at"),
+  emailConfirmedAt: timestamp("email_confirmed_at"),
+  status: mysqlEnum("status", ["awaiting_email_confirmation", "ready_for_review", "contacted", "closed"]).default("awaiting_email_confirmation").notNull(),
+  adminNotes: text("admin_notes"),
+  reviewedByUserId: int("reviewed_by_user_id"),
+  reviewedAt: timestamp("reviewed_at"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+}, table => ({
+  emailUnique: uniqueIndex("member_signup_requests_email_unique").on(table.email),
+  statusCreatedIdx: index("member_signup_requests_status_created_idx").on(table.status, table.createdAt),
+}));
+
+export type MemberSignupRequest = typeof memberSignupRequests.$inferSelect;
+
+/**
  * Private caregiver starting-plan choices. These selections are visible only to
  * the signed-in account owner and are never shown in public profiles, search,
  * directories, or administrator review queues.

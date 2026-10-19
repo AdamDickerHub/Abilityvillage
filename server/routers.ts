@@ -77,6 +77,7 @@ import { onePagerLeadsRouter } from "./routers/onePagerLeads";
 import { hubTaskInsightsRouter } from "./routers/hubTaskInsights";
 import { pageInterestRouter } from "./routers/pageInterest";
 import { magazineEditorialIntakeRouter } from "./routers/magazineEditorialIntake";
+import { memberSignupRouter } from "./routers/memberSignup";
 import { storagePut } from "./storage";
 import { invokeLLM } from "./_core/llm";
 import { isHoneypotTriggered } from "./_core/antiSpam";
@@ -143,6 +144,7 @@ export const appRouter = router({
   hubTaskInsights: hubTaskInsightsRouter,
   pageInterest: pageInterestRouter,
   magazineEditorialIntake: magazineEditorialIntakeRouter,
+  memberSignup: memberSignupRouter,
 
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),

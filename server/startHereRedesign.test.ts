@@ -90,6 +90,13 @@ describe("Start Here redesign", () => {
     expect(page).not.toContain("trpc.");
   });
 
+  it("adds a decorative Start Here sign beside the desktop welcome copy", () => {
+    expect(page).toContain('data-testid="start-here-hero-sign"');
+    expect(page).toContain("Ability Village");
+    expect(page).toContain("Choose a path");
+    expect(page).toContain("hidden min-h-[280px]");
+  });
+
   it("aligns the homepage first-visit action with Start Here while keeping hubs distinct", () => {
     expect(home).toContain("A clear starting place for disability support.");
     expect(home).toContain("Three ways to begin");

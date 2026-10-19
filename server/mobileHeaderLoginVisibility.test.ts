@@ -5,18 +5,16 @@ const headerSource = readFileSync(new URL("../client/src/components/Header.tsx",
 
 describe("mobile header login visibility", () => {
   it("keeps sign-in and account access visible on phone-sized headers", () => {
-    expect(headerSource).toContain('aria-label="Sign in to Ability Village"');
-    expect(headerSource).toContain('aria-label="Open my account"');
     expect(headerSource).toContain("lg:hidden");
-    expect(headerSource).toContain("Sign In");
+    expect(headerSource).toContain("Sign in");
     expect(headerSource).toContain("Account");
   });
 
-  it("places account access inside the mobile navigation panel with distance-related benefits explained", () => {
-    expect(headerSource).toContain('aria-label="Account access"');
-    expect(headerSource).toContain("Sign in to save searches, favorite providers, and see distance from your ZIP or postal code.");
-    expect(headerSource).toContain("My Account");
-    expect(headerSource).toContain("Admin Dashboard");
+  it("places simple signup and saved-resource sign-in inside the mobile navigation panel", () => {
+    expect(headerSource).toContain('href="/signup"');
+    expect(headerSource).toContain("Join Ability Village");
+    expect(headerSource).toContain("Sign in to saved resources");
+    expect(headerSource).toContain("> Join</Link>");
     expect(headerSource).toContain('data-testid="mobile-menu-toggle"');
   });
 });

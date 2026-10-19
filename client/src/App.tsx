@@ -42,6 +42,8 @@ import BlogPage from "./pages/Blog";
 import BlogPostPage from "./pages/BlogPost";
 import AbilityVillageMagazine from "./pages/AbilityVillageMagazine";
 import AccountPage from "./pages/Account";
+import MemberSignup from "./pages/MemberSignup";
+import MemberSignupConfirm from "./pages/MemberSignupConfirm";
 import GivePage from "./pages/Give";
 import AdminFundraising from "./pages/AdminFundraising";
 import AdminOutrankIntegration from "./pages/AdminOutrankIntegration";
@@ -52,6 +54,7 @@ import AdminOnePagerInsights from "./pages/AdminOnePagerInsights";
 import AdminOnePagerLeads from "./pages/AdminOnePagerLeads";
 import AdminHubTaskInsights from "./pages/AdminHubTaskInsights";
 import AdminPageInterest from "./pages/AdminPageInterest";
+import AdminMemberSignupRequests from "./pages/AdminMemberSignupRequests";
 import AdminPetitionSupporters from "./pages/AdminPetitionSupporters";
 import AdminVeteransDirectory from "./pages/AdminVeteransDirectory";
 import AdminBlogPage from "./pages/AdminBlog";
@@ -405,6 +408,8 @@ function Router() {
       <Route path="/podcasts/:slug" component={PodcastShowDetail} />
       <Route path="/podcasts/:showSlug/episodes/:episodeSlug" component={PodcastEpisodePage} />
       <Route path="/newsletter/confirm" component={NewsletterConfirm} />
+      <Route path="/signup/confirm" component={MemberSignupConfirm} />
+      <Route path="/signup" component={MemberSignup} />
       <Route path="/tools/care-information-sheet" component={CareInformationSheet} />
       <Route path="/tools/care-team-question-builder" component={CareTeamQuestionBuilder} />
       <Route path="/tools/medication-change-tracker" component={CaregiverMedicationTracker} />
@@ -445,6 +450,7 @@ function Router() {
       <Route path="/admin/one-pager-leads" component={AdminOnePagerLeads} />
       <Route path="/admin/hub-task-insights" component={AdminHubTaskInsights} />
       <Route path="/admin/page-interest" component={AdminPageInterest} />
+      <Route path="/admin/member-signups" component={AdminMemberSignupRequests} />
       <Route path="/admin/approvals" component={AdminApprovals} />
       <Route path="/admin/migration-submissions" component={AdminMigrationSubmissions} />
       <Route path="/admin/blog" component={AdminBlogPage} />

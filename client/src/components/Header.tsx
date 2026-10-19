@@ -177,6 +177,7 @@ export default function Header() {
                 aria-expanded={mobileOpen}
                 aria-controls="mobile-primary-navigation"
                 aria-label="Open main menu"
+                data-testid="mobile-menu-toggle"
               >
                 <Menu className="h-6 w-6" />
               </button>
@@ -221,7 +222,10 @@ export default function Header() {
                         <button type="button" onClick={() => logout()} className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-slate-950"><LogOut className="h-4 w-4" /> Sign out</button>
                       </div>
                     ) : (
-                      <button type="button" onClick={() => startLogin()} className="inline-flex items-center gap-2 text-sm font-bold text-teal-800 underline decoration-teal-300 underline-offset-4 hover:text-teal-950"><User className="h-4 w-4" /> Sign in or create an account</button>
+                      <div className="flex flex-wrap items-center gap-3">
+                        <Link href="/signup" className="inline-flex items-center gap-2 text-sm font-bold text-teal-800 underline decoration-teal-300 underline-offset-4 hover:text-teal-950"><User className="h-4 w-4" /> Join Ability Village</Link>
+                        <button type="button" onClick={() => startLogin()} className="text-sm font-semibold text-slate-600 hover:text-slate-950">Sign in to saved resources</button>
+                      </div>
                     )}
                   </div>
                 </section>
@@ -261,7 +265,10 @@ export default function Header() {
               {isAuthenticated ? (
                 <div className="flex gap-3"><Link href="/account" onClick={closeMobileMenu} className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold text-slate-800"><User className="h-4 w-4" /> Account</Link><button type="button" onClick={() => { closeMobileMenu(); logout(); }} className="rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold text-slate-700"><LogOut className="h-4 w-4" /></button></div>
               ) : (
-                <button type="button" onClick={() => startLogin()} className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold text-slate-800"><User className="h-4 w-4" /> Sign in or create an account</button>
+                <div className="grid grid-cols-2 gap-3">
+                  <Link href="/signup" onClick={closeMobileMenu} className="flex items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 py-3 text-sm font-bold text-white"><User className="h-4 w-4" /> Join</Link>
+                  <button type="button" onClick={() => { closeMobileMenu(); startLogin(); }} className="flex items-center justify-center gap-2 rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold text-slate-800"><User className="h-4 w-4" /> Sign in</button>
+                </div>
               )}
               <p className="flex items-start gap-2 px-1 text-xs leading-5 text-slate-500"><CircleHelp className="mt-0.5 h-3.5 w-3.5 shrink-0" /> Country and region help scope Directory results. Guides may have their own applicability labels.</p>
             </div>

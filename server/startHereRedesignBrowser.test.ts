@@ -12,12 +12,14 @@ test("Start Here gives first-time visitors clear mobile and desktop paths withou
     await desktopPage.goto("/start-with-your-situation", { waitUntil: "domcontentloaded" });
     await desktopPage.getByRole("heading", { name: "What would make today easier?", exact: true }).waitFor();
     expect(await desktopPage.getByRole("heading", { level: 1 }).count()).toBe(1);
+    expect(await desktopPage.getByTestId("start-here-hero-sign").isVisible()).toBe(true);
     expect(await desktopPage.getByRole("link", { name: /Choose a starting point/ }).getAttribute("href")).toBe("#starting-points");
     await desktopPage.getByRole("link", { name: /Explore support for myself/ }).click();
     await desktopPage.getByRole("heading", { name: "Self-Advocacy & Adult Neurodiversity", exact: true }).waitFor();
 
     await phonePage.goto("/start-with-your-situation", { waitUntil: "domcontentloaded" });
     await phonePage.getByRole("heading", { name: "What would make today easier?", exact: true }).waitFor();
+    expect(await phonePage.getByTestId("start-here-hero-sign").isVisible()).toBe(false);
     expect(await phonePage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await phonePage.getByRole("link", { name: /Choose a starting point/ }).click();
     await phonePage.getByRole("heading", { name: "Choose the closest path.", exact: true }).waitFor();
