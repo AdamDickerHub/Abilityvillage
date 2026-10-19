@@ -5,7 +5,7 @@
 - [x] Receive approval for the safeguarded model while retaining its boundaries: no public form, contributor invitation, social campaign, private-message exchange, upload route, or automatic publication
 - [x] Build a private editor/admin-only intake queue with separate consent records, mandatory consent/OPSEC/safety gates, withdrawal handling, private notes, and final-stage publication-consent enforcement
 - [x] Generate and apply migration 0062; add source/browser/access coverage; review the empty restricted workspace at desktop and 390px without horizontal overflow; confirm both new tables begin with zero records
-- [ ] Save a checkpoint and production-verify the public access boundary without adding test intake material or attempting an authenticated editor session
+- [x] Save a checkpoint and production-verify the public access boundary without adding test intake material or attempting an authenticated editor session: desktop/mobile show only the editor-access boundary, `/magazine/submit` remains a 404, and both private tables remain empty
 
 ## Current request: Start Here Finder, Route Previews & Page Interest Review
 - [x] Add a private on-page “Not sure where to begin?” finder that recommends one existing Start Here destination without storing or sending a visitor’s answer
