@@ -20,6 +20,10 @@ test("Magazine, the concise hub directory, and an approved hub badge remain usab
     const cover = desktopPage.getByRole("img", { name: "Ability Village Magazine cover artwork showing people with disabilities and community support" });
     await cover.waitFor();
     expect(await cover.getAttribute("src")).toBe("/manus-storage/magazine-concept-reference_0ee1dfa6.png");
+    await desktopPage.getByRole("heading", { name: "A Season of Belonging" }).waitFor();
+    expect(await desktopPage.getByText("We are not accepting public Magazine submissions yet.").count()).toBe(1);
+    expect(await desktopPage.getByRole("heading", { name: "Published with care." }).count()).toBe(1);
+    expect(await desktopPage.getByRole("button", { name: "Record internal intake" }).count()).toBe(0);
     expect(await desktopPage.getByText("Submitted supporter artwork — review required").count()).toBe(0);
 
     await desktopPage.goto("/hubs", { waitUntil: "domcontentloaded" });
@@ -45,6 +49,11 @@ test("Magazine, the concise hub directory, and an approved hub badge remain usab
     await badgeSection.scrollIntoViewIfNeeded();
     await badgeSection.waitFor({ timeout: 15_000 });
     expect(await badgeSection.locator("img").count()).toBe(1);
+    expect(await phonePage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+
+    await phonePage.goto("/magazine", { waitUntil: "domcontentloaded" });
+    await phonePage.getByRole("heading", { name: "A Season of Belonging" }).waitFor();
+    expect(await phonePage.getByText("Planning in progress").count()).toBe(1);
     expect(await phonePage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   } finally {
     await desktop.close();

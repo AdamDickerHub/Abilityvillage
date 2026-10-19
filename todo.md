@@ -6,6 +6,9 @@
 - [x] Build a private editor/admin-only intake queue with separate consent records, mandatory consent/OPSEC/safety gates, withdrawal handling, private notes, and final-stage publication-consent enforcement
 - [x] Generate and apply migration 0062; add source/browser/access coverage; review the empty restricted workspace at desktop and 390px without horizontal overflow; confirm both new tables begin with zero records
 - [x] Save a checkpoint and production-verify the public access boundary without adding test intake material or attempting an authenticated editor session: desktop/mobile show only the editor-access boundary, `/magazine/submit` remains a 404, and both private tables remain empty
+- [x] Add a public Magazine Issue 1 roadmap for “A Season of Belonging,” covering Santa’s Corner, Veteran/community features, the support panel, current planning status, and publication safeguards without exposing private intake controls or opening submissions
+- [x] Run focused Magazine tests and desktop/390px visual review without overflow or private intake controls
+- [ ] Save a checkpoint and production-verify the public Issue 1 roadmap
 
 ## Current request: Start Here Finder, Route Previews & Page Interest Review
 - [x] Add a private on-page “Not sure where to begin?” finder that recommends one existing Start Here destination without storing or sending a visitor’s answer

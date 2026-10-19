@@ -53,6 +53,22 @@ describe("Ability Village Magazine preview and hub-first directory", () => {
     expect(magazine).not.toContain("MAGAZINE_COLLECTIONS");
   });
 
+  it("shows the public founding-issue roadmap while keeping collection and private workflow controls off the Magazine page", () => {
+    expect(magazine).toContain("A Season of Belonging");
+    expect(magazine).toContain("Santa’s Corner");
+    expect(magazine).toContain("Across the Miles");
+    expect(magazine).toContain("Still Here: Veteran Voices");
+    expect(magazine).toContain("Heroes Among Us");
+    expect(magazine).toContain("We Remember");
+    expect(magazine).toContain("Hope & Help");
+    expect(magazine).toContain("We are not accepting public Magazine submissions yet.");
+    expect(magazine).toContain("Published with care.");
+    expect(magazine).toContain('href="/crisis-support"');
+    expect(magazine).not.toContain("Record internal intake");
+    expect(magazine).not.toContain("/editors/magazine-intake");
+    expect(magazine).not.toContain("magazineEditorialIntake");
+  });
+
   it("registers magazine discovery and replaces the primary navigation labels with the requested hub-first structure", () => {
     expect(app).toContain('<Route path="/magazine" component={AbilityVillageMagazine} />');
     expect(header).toContain("Explore Our Hubs");
