@@ -1,5 +1,12 @@
 # AbilityHub TODO
 
+## Current request: Start Here Finder, Route Previews & Page Interest Review
+- [x] Add a private on-page “Not sure where to begin?” finder that recommends one existing Start Here destination without storing or sending a visitor’s answer
+- [x] Make each primary Start Here path preview the specific help a visitor will find before they leave the page
+- [x] Review the qualified Page Interest baseline visually: six Home entries only, with no hub or Explore Our Hubs entries; record no traffic priority conclusion and leave editorial/redirect decisions unchanged
+- [x] Add source/browser coverage and complete desktop/390px visual review; selected recommendations smoothly enter view without overflow
+- [ ] Save a checkpoint and production-verify the path finder and previews
+
 ## Current request: Clearer Start Here Flow
 - [x] Replace repeated boxed-card grids with one low-pressure, question-led route list that helps visitors choose the closest place to begin
 - [x] Preserve all primary hub, practical-support, urgent-support, location, Magazine, and contribution destinations while making secondary paths visually quieter

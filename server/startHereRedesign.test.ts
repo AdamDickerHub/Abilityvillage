@@ -73,6 +73,23 @@ describe("Start Here redesign", () => {
     expect(page).not.toContain("shadow-sm");
   });
 
+  it("adds an optional, device-only path finder with specific route previews", () => {
+    expect(page).toContain("function QuickPathFinder");
+    expect(page).toContain("Not sure where to begin?");
+    expect(page).toContain("Your choice stays on this page");
+    expect(page).toContain('role="status"');
+    expect(page).toContain('aria-live="polite"');
+    expect(page).toContain('id="quick-path-suggestion"');
+    expect(page).toContain('scrollIntoView({ behavior: "smooth", block: "nearest" })');
+    expect(page).toContain("You’ll find rights, communication, work, planning, and everyday-life support.");
+    expect(page).toContain("You’ll find family guides, care and school support, and help through changing needs.");
+    expect(page).toContain("You’ll find care-planning tools, respite ideas, care-team preparation, and support for you.");
+    expect(page).toContain("You’ll find education guides, school planning support, and practical next questions.");
+    expect(page).not.toContain("localStorage");
+    expect(page).not.toContain("sessionStorage");
+    expect(page).not.toContain("trpc.");
+  });
+
   it("aligns the homepage first-visit action with Start Here while keeping hubs distinct", () => {
     expect(home).toContain("A clear starting place for disability support.");
     expect(home).toContain("Three ways to begin");

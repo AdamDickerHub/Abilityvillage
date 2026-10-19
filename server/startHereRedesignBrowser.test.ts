@@ -22,6 +22,16 @@ test("Start Here gives first-time visitors clear mobile and desktop paths withou
     await phonePage.getByRole("link", { name: /Choose a starting point/ }).click();
     await phonePage.getByRole("heading", { name: "Choose the closest path.", exact: true }).waitFor();
     const startingPoints = phonePage.locator("#starting-points");
+    const finderChoice = startingPoints.getByRole("button", { name: "I’m still not sure" });
+    await finderChoice.scrollIntoViewIfNeeded();
+    await finderChoice.click();
+    expect(await finderChoice.getAttribute("aria-pressed")).toBe("true");
+    const suggestion = startingPoints.getByRole("status");
+    await suggestion.getByText("Try Explore Our Hubs", { exact: true }).waitFor();
+    expect(await suggestion.getByRole("link", { name: "Browse all support hubs" }).getAttribute("href")).toBe("/hubs");
+    await phonePage.waitForTimeout(500);
+    const suggestionBounds = await suggestion.boundingBox();
+    expect(suggestionBounds && suggestionBounds.y < 844 && suggestionBounds.y + suggestionBounds.height > 0).toBe(true);
     await startingPoints.getByRole("link", { name: "Funding & Benefits" }).waitFor();
     await startingPoints.getByRole("link", { name: "Housing" }).waitFor();
     await startingPoints.getByRole("link", { name: "Assistive Technology" }).waitFor();

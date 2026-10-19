@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import {
   AlertTriangle,
@@ -30,7 +31,7 @@ const startingPoints = [
   {
     eyebrow: "For me",
     title: "I’m looking for support for myself",
-    description: "Start with independence, communication, rights, work, and everyday life.",
+    description: "You’ll find rights, communication, work, planning, and everyday-life support.",
     action: "Explore support for myself",
     href: "/self-advocates",
     icon: UsersRound,
@@ -39,7 +40,7 @@ const startingPoints = [
   {
     eyebrow: "For a child or family",
     title: "I’m supporting a child or family member",
-    description: "Find a place to begin with family life, changing needs, school, and care.",
+    description: "You’ll find family guides, care and school support, and help through changing needs.",
     action: "Explore parent and family support",
     href: "/parents",
     secondary: { label: "Also exploring foster or adoptive family support", href: "/foster-care" },
@@ -49,7 +50,7 @@ const startingPoints = [
   {
     eyebrow: "For someone I care for",
     title: "I need help with caregiving",
-    description: "Explore practical care, respite, planning, and support for your wellbeing.",
+    description: "You’ll find care-planning tools, respite ideas, care-team preparation, and support for you.",
     action: "Explore caregiver support",
     href: "/caregivers",
     icon: HandHeart,
@@ -58,12 +59,21 @@ const startingPoints = [
   {
     eyebrow: "For school",
     title: "I have a school or learning question",
-    description: "Understand education support, school planning, and available options.",
+    description: "You’ll find education guides, school planning support, and practical next questions.",
     action: "Explore education support",
     href: "/education",
     icon: GraduationCap,
     accent: "text-indigo-800 bg-indigo-100",
   },
+] as const;
+
+const finderOptions = [
+  { id: "self", label: "I need support for myself", recommendation: "Self-Advocacy & Adult Neurodiversity", description: "Rights, communication, work, and everyday-life support.", href: "/self-advocates", action: "Explore support for myself" },
+  { id: "family", label: "I’m helping a child or family member", recommendation: "Parents & Families", description: "Family, care, school, and changing-needs guidance.", href: "/parents", action: "Explore parent and family support" },
+  { id: "care", label: "I’m caring for someone", recommendation: "Caregivers", description: "Care planning, respite, care-team questions, and support for you.", href: "/caregivers", action: "Explore caregiver support" },
+  { id: "school", label: "School is my main question", recommendation: "Education", description: "School planning, learning support, and education resources.", href: "/education", action: "Explore education support" },
+  { id: "everyday", label: "Money, housing, or technology is urgent", recommendation: "Explore Our Hubs", description: "Find the practical support area that fits your question today.", href: "/hubs", action: "Explore all hubs" },
+  { id: "unsure", label: "I’m still not sure", recommendation: "Explore Our Hubs", description: "Browse life areas without needing to pick a category first.", href: "/hubs", action: "Browse all support hubs" },
 ] as const;
 
 const quickLinks = [
@@ -93,6 +103,51 @@ function LocationGuidance() {
           <p className="mt-1 text-sm leading-6 text-slate-700">Your current browsing selection is <strong>{locationLabel}</strong>. You can use the site without choosing a location; the selector helps when you use the directory but does not filter every guide or resource here.</p>
         </div>
         <button type="button" onClick={openLocationSelector} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 border-b-2 border-sky-700 px-1 py-2 text-sm font-bold text-sky-950 transition-colors hover:text-sky-700 focus:outline-none focus:ring-2 focus:ring-sky-700 focus:ring-offset-2"><MapPin className="h-4 w-4" /> Update location</button>
+      </div>
+    </section>
+  );
+}
+
+function QuickPathFinder() {
+  const [selectedId, setSelectedId] = useState<(typeof finderOptions)[number]["id"] | null>(null);
+  const suggestionRef = useRef<HTMLDivElement>(null);
+  const selected = finderOptions.find((option) => option.id === selectedId);
+
+  useEffect(() => {
+    if (!selectedId) return;
+    suggestionRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [selectedId]);
+
+  return (
+    <section aria-labelledby="quick-path-finder" className="border-b border-slate-300 py-7">
+      <div className="grid gap-5 md:grid-cols-[0.78fr_1.22fr] md:items-start">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.15em] text-teal-800">A little help choosing</p>
+          <h3 id="quick-path-finder" className="mt-2 font-serif text-2xl font-bold text-slate-950">Not sure where to begin?</h3>
+          <p className="mt-2 max-w-md text-sm leading-6 text-slate-700">Pick the sentence that feels closest. Your choice stays on this page and simply suggests one place to open next.</p>
+        </div>
+        <div>
+          <div role="group" aria-label="Choose the statement that feels closest" className="flex flex-wrap gap-x-4 gap-y-2">
+            {finderOptions.map((option) => (
+              <button
+                key={option.id}
+                type="button"
+                aria-pressed={selectedId === option.id}
+                onClick={() => setSelectedId(option.id)}
+                className="min-h-11 border-b border-slate-300 px-1 py-2 text-left text-sm font-semibold text-slate-700 transition-colors hover:border-teal-700 hover:text-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2 aria-pressed:border-teal-800 aria-pressed:text-teal-950"
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+          {selected ? (
+            <div ref={suggestionRef} id="quick-path-suggestion" role="status" aria-live="polite" className="mt-5 border-l-4 border-teal-700 bg-teal-50 px-4 py-4">
+              <p className="text-sm font-bold text-teal-950">Try {selected.recommendation}</p>
+              <p className="mt-1 text-sm leading-6 text-slate-700">{selected.description}</p>
+              <Link href={selected.href} className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-teal-800 underline decoration-teal-400 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2">{selected.action} <ArrowRight className="h-4 w-4" /></Link>
+            </div>
+          ) : null}
+        </div>
       </div>
     </section>
   );
@@ -149,6 +204,7 @@ export default function StartWithYourSituation() {
               </div>
               <p className="max-w-xl text-base leading-7 text-slate-700">There is no perfect choice and no required order. Pick one area to open now; related options will still be easy to find when you arrive.</p>
             </div>
+            <QuickPathFinder />
             <ol className="mt-1 grid gap-x-12 lg:grid-cols-2">
               {startingPoints.map((point) => <StartingPointRow key={point.title} point={point} />)}
             </ol>
