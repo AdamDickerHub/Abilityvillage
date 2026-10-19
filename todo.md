@@ -5,7 +5,7 @@
 - [x] Make each primary Start Here path preview the specific help a visitor will find before they leave the page
 - [x] Review the qualified Page Interest baseline visually: six Home entries only, with no hub or Explore Our Hubs entries; record no traffic priority conclusion and leave editorial/redirect decisions unchanged
 - [x] Add source/browser coverage and complete desktop/390px visual review; selected recommendations smoothly enter view without overflow
-- [ ] Save a checkpoint and production-verify the path finder and previews
+- [x] Save a checkpoint and production-verify the path finder and previews: all four previews render, and a selected suggestion appears in view without desktop or phone overflow
 
 ## Current request: Clearer Start Here Flow
 - [x] Replace repeated boxed-card grids with one low-pressure, question-led route list that helps visitors choose the closest place to begin
