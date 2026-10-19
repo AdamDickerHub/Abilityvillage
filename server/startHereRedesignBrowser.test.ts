@@ -10,20 +10,21 @@ test("Start Here gives first-time visitors clear mobile and desktop paths withou
 
   try {
     await desktopPage.goto("/start-with-your-situation", { waitUntil: "domcontentloaded" });
-    await desktopPage.getByRole("heading", { name: "Welcome to Ability Village", exact: true }).waitFor();
+    await desktopPage.getByRole("heading", { name: "What would make today easier?", exact: true }).waitFor();
     expect(await desktopPage.getByRole("heading", { level: 1 }).count()).toBe(1);
-    expect(await desktopPage.getByRole("link", { name: /Find My Starting Point/ }).getAttribute("href")).toBe("#starting-points");
+    expect(await desktopPage.getByRole("link", { name: /Choose a starting point/ }).getAttribute("href")).toBe("#starting-points");
     await desktopPage.getByRole("link", { name: /Explore support for myself/ }).click();
     await desktopPage.getByRole("heading", { name: "Self-Advocacy & Adult Neurodiversity", exact: true }).waitFor();
 
     await phonePage.goto("/start-with-your-situation", { waitUntil: "domcontentloaded" });
-    await phonePage.getByRole("heading", { name: "Welcome to Ability Village", exact: true }).waitFor();
+    await phonePage.getByRole("heading", { name: "What would make today easier?", exact: true }).waitFor();
     expect(await phonePage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-    await phonePage.getByRole("link", { name: /Find My Starting Point/ }).click();
-    await phonePage.getByRole("heading", { name: "What would help you today?", exact: true }).waitFor();
-    await phonePage.getByRole("link", { name: /Explore Funding & Benefits/ }).waitFor();
-    await phonePage.getByRole("link", { name: /Explore Housing/ }).waitFor();
-    await phonePage.getByRole("link", { name: /Explore Assistive Technology/ }).waitFor();
+    await phonePage.getByRole("link", { name: /Choose a starting point/ }).click();
+    await phonePage.getByRole("heading", { name: "Choose the closest path.", exact: true }).waitFor();
+    const startingPoints = phonePage.locator("#starting-points");
+    await startingPoints.getByRole("link", { name: "Funding & Benefits" }).waitFor();
+    await startingPoints.getByRole("link", { name: "Housing" }).waitFor();
+    await startingPoints.getByRole("link", { name: "Assistive Technology" }).waitFor();
     await phonePage.getByRole("link", { name: /Open crisis resources/ }).scrollIntoViewIfNeeded();
     await phonePage.getByRole("link", { name: /Preview the Magazine/ }).scrollIntoViewIfNeeded();
     const updateLocation = phonePage.getByRole("button", { name: "Update location" });
@@ -38,7 +39,7 @@ test("Start Here gives first-time visitors clear mobile and desktop paths withou
     const startHereEntry = homePage.getByRole("link", { name: "Start here", exact: true });
     await startHereEntry.waitFor();
     await startHereEntry.click();
-    await homePage.getByRole("heading", { name: "Welcome to Ability Village", exact: true }).waitFor();
+    await homePage.getByRole("heading", { name: "What would make today easier?", exact: true }).waitFor();
     await homePage.close();
   } finally {
     await desktop.close();

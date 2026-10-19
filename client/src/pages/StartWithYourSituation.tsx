@@ -26,57 +26,53 @@ import BackToTop from "@/components/BackToTop";
 import SEO from "@/components/SEO";
 import { REGION_INFO, useGeo } from "@/contexts/GeoContext";
 
-const primaryChoices = [
+const startingPoints = [
   {
-    title: "Support for myself",
-    description: "Explore everyday life, independence, rights and opportunities.",
+    eyebrow: "For me",
+    title: "I’m looking for support for myself",
+    description: "Start with independence, communication, rights, work, and everyday life.",
     action: "Explore support for myself",
     href: "/self-advocates",
     icon: UsersRound,
-    tone: "bg-violet-50 text-violet-800",
+    accent: "text-violet-800 bg-violet-100",
   },
   {
-    title: "Support for my child or family",
-    description: "Find guidance on changing needs, family life and supporting your child.",
+    eyebrow: "For a child or family",
+    title: "I’m supporting a child or family member",
+    description: "Find a place to begin with family life, changing needs, school, and care.",
     action: "Explore parent and family support",
     href: "/parents",
-    secondary: { label: "Explore Foster Care support", href: "/foster-care" },
+    secondary: { label: "Also exploring foster or adoptive family support", href: "/foster-care" },
     icon: HeartHandshake,
-    tone: "bg-orange-50 text-orange-800",
+    accent: "text-orange-800 bg-orange-100",
   },
   {
-    title: "Help with caregiving",
-    description: "Explore practical care, respite and support for your own wellbeing.",
+    eyebrow: "For someone I care for",
+    title: "I need help with caregiving",
+    description: "Explore practical care, respite, planning, and support for your wellbeing.",
     action: "Explore caregiver support",
     href: "/caregivers",
     icon: HandHeart,
-    tone: "bg-rose-50 text-rose-800",
+    accent: "text-rose-800 bg-rose-100",
   },
   {
-    title: "School and learning",
-    description: "Understand learning support, school planning and education options.",
+    eyebrow: "For school",
+    title: "I have a school or learning question",
+    description: "Understand education support, school planning, and available options.",
     action: "Explore education support",
     href: "/education",
     icon: GraduationCap,
-    tone: "bg-indigo-50 text-indigo-800",
-  },
-  {
-    title: "Explore everything",
-    description: "Browse the full range of Ability Village hubs and discover what is useful to you.",
-    action: "See All Hubs",
-    href: "/hubs",
-    icon: Compass,
-    tone: "bg-teal-50 text-teal-800",
+    accent: "text-indigo-800 bg-indigo-100",
   },
 ] as const;
 
 const quickLinks = [
   { label: "Understand a condition", href: "/conditions", icon: BookOpen },
-  { label: "Get started after a new diagnosis", href: "/parents/newly-diagnosed", icon: Sparkles },
-  { label: "Find support organizations or professionals", href: "/directory", icon: Search },
-  { label: "Explore disability rights and advocacy", href: "/advocates", icon: Scale },
-  { label: "Find Veterans’ resources", href: "/veterans", icon: ShieldAlert },
-  { label: "Plan for future support needs", href: "/future-planning", icon: BriefcaseBusiness },
+  { label: "New diagnosis", href: "/parents/newly-diagnosed", icon: Sparkles },
+  { label: "Find people or organizations", href: "/directory", icon: Search },
+  { label: "Rights and advocacy", href: "/advocates", icon: Scale },
+  { label: "Veterans’ resources", href: "/veterans", icon: ShieldAlert },
+  { label: "Future planning", href: "/future-planning", icon: BriefcaseBusiness },
 ] as const;
 
 function LocationGuidance() {
@@ -89,16 +85,34 @@ function LocationGuidance() {
   };
 
   return (
-    <section aria-labelledby="start-here-location" className="rounded-3xl border border-sky-100 bg-sky-50 p-5 shadow-sm sm:p-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-        <div className="max-w-2xl">
+    <section aria-labelledby="start-here-location" className="border-y border-sky-200 bg-sky-50/70 py-7">
+      <div className="container flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div className="max-w-3xl">
           <div className="flex items-center gap-2 text-sm font-bold text-sky-950"><MapPin className="h-5 w-5" /> Location, on your terms</div>
-          <h2 id="start-here-location" className="mt-2 text-xl font-bold text-slate-950">Programs and services vary by country and region.</h2>
-          <p className="mt-2 text-sm leading-6 text-slate-700">Your current browsing selection is <strong>{locationLabel}</strong>. You can explore general information without choosing a location. Updating the selector can help when you use the directory, but it does not filter every guide or resource on this page.</p>
+          <h2 id="start-here-location" className="mt-1 text-lg font-bold text-slate-950">Programs and services vary by country and region.</h2>
+          <p className="mt-1 text-sm leading-6 text-slate-700">Your current browsing selection is <strong>{locationLabel}</strong>. You can use the site without choosing a location; the selector helps when you use the directory but does not filter every guide or resource here.</p>
         </div>
-        <button type="button" onClick={openLocationSelector} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-sky-300 bg-white px-4 py-2.5 text-sm font-bold text-sky-950 transition-colors hover:bg-sky-100 focus:outline-none focus:ring-2 focus:ring-sky-700 focus:ring-offset-2"><MapPin className="h-4 w-4" /> Update location</button>
+        <button type="button" onClick={openLocationSelector} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 border-b-2 border-sky-700 px-1 py-2 text-sm font-bold text-sky-950 transition-colors hover:text-sky-700 focus:outline-none focus:ring-2 focus:ring-sky-700 focus:ring-offset-2"><MapPin className="h-4 w-4" /> Update location</button>
       </div>
     </section>
+  );
+}
+
+function StartingPointRow({ point }: { point: typeof startingPoints[number] }) {
+  const Icon = point.icon;
+  return (
+    <li className="border-t border-slate-200 last:border-b">
+      <div className="group grid grid-cols-[3.25rem_minmax(0,1fr)] gap-x-5 gap-y-3 py-6 sm:py-7">
+        <span className={`flex h-12 w-12 items-center justify-center rounded-full ${point.accent}`}><Icon className="h-5 w-5" /></span>
+        <span className="min-w-0">
+          <span className="block text-xs font-bold uppercase tracking-[0.14em] text-teal-800">{point.eyebrow}</span>
+          <span className="mt-1 block text-xl font-bold text-slate-950 sm:text-2xl">{point.title}</span>
+          <span className="mt-1 block max-w-xl text-sm leading-6 text-slate-600">{point.description}</span>
+          {"secondary" in point && point.secondary ? <Link href={point.secondary.href} className="mt-3 inline-flex text-sm font-semibold text-slate-700 underline decoration-slate-300 underline-offset-4 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2">{point.secondary.label}</Link> : null}
+        </span>
+        <Link href={point.href} className="col-start-2 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-teal-800 underline decoration-teal-300 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2">{point.action} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></Link>
+      </div>
+    </li>
   );
 }
 
@@ -113,106 +127,76 @@ export default function StartWithYourSituation() {
       />
       <Header />
       <main className="pt-[88px]">
-        <section className="border-b border-teal-100 bg-gradient-to-br from-teal-950 via-teal-900 to-cyan-900 py-10 text-white md:py-12">
-          <div className="container">
-            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-teal-100"><Link href="/" className="underline decoration-teal-300 underline-offset-4 hover:text-white focus:outline-none focus:ring-2 focus:ring-white">Home</Link><span aria-hidden="true">›</span><span>Start Here</span></nav>
-            <div className="mt-6 max-w-3xl">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-amber-200">A useful place to begin</p>
-              <h1 className="mt-3 font-serif text-4xl font-bold leading-tight sm:text-5xl">Welcome to Ability Village</h1>
-              <p className="mt-4 max-w-2xl text-lg leading-8 text-teal-50">Find information, practical tools and support resources for life with a disability or additional support needs—for yourself, someone you care for, or the people you support.</p>
-              <p className="mt-3 max-w-2xl text-base leading-7 text-teal-100">You don’t need to know the right terms or have everything figured out. We’ll help you find a useful place to begin.</p>
-              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-                <a href="#starting-points" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-teal-900 transition-transform hover:-translate-y-0.5 hover:bg-teal-50 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-teal-950">Find My Starting Point <ArrowRight className="h-4 w-4" /></a>
-                <Link href="/hubs" className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-white underline decoration-teal-300 underline-offset-4 hover:text-amber-100 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-teal-950">Explore All Hubs <ArrowRight className="h-4 w-4" /></Link>
+        <section className="overflow-hidden border-b border-teal-900 bg-teal-950 text-white">
+          <div className="container relative py-10 md:py-16">
+            <div aria-hidden="true" className="absolute -right-20 top-0 h-64 w-64 rounded-full border border-teal-700/50 bg-teal-800/20 blur-2xl" />
+            <nav aria-label="Breadcrumb" className="relative flex items-center gap-2 text-sm text-teal-100"><Link href="/" className="underline decoration-teal-300 underline-offset-4 hover:text-white focus:outline-none focus:ring-2 focus:ring-white">Home</Link><span aria-hidden="true">›</span><span>Start Here</span></nav>
+            <div className="relative mt-7 max-w-3xl">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-amber-200">Start with the closest question</p>
+              <h1 className="mt-3 font-serif text-4xl font-bold leading-tight sm:text-5xl">What would make today easier?</h1>
+              <p className="mt-4 max-w-2xl text-lg leading-8 text-teal-50">You do not need the right words, a diagnosis, or a complete plan to begin. Choose the question that feels closest, and change direction whenever you need to.</p>
+              <a href="#starting-points" className="mt-7 inline-flex min-h-11 items-center gap-2 border-b-2 border-amber-200 px-1 py-2 text-sm font-bold text-white transition-colors hover:border-white hover:text-amber-100 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-teal-950">Choose a starting point <ArrowRight className="h-4 w-4" /></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="starting-points" className="scroll-mt-28 py-12 md:py-16">
+          <div className="container max-w-5xl">
+            <div className="grid gap-6 border-b border-slate-300 pb-8 md:grid-cols-[0.8fr_1.2fr] md:items-end">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.15em] text-teal-800">Begin here</p>
+                <h2 className="mt-3 font-serif text-3xl font-bold text-slate-950 sm:text-4xl">Choose the closest path.</h2>
+              </div>
+              <p className="max-w-xl text-base leading-7 text-slate-700">There is no perfect choice and no required order. Pick one area to open now; related options will still be easy to find when you arrive.</p>
+            </div>
+            <ol className="mt-1 grid gap-x-12 lg:grid-cols-2">
+              {startingPoints.map((point) => <StartingPointRow key={point.title} point={point} />)}
+            </ol>
+
+            <div className="mt-10 grid gap-7 border-t border-slate-300 pt-8 md:grid-cols-[0.8fr_1.2fr] md:items-start">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.15em] text-teal-800">Money, home, and technology</p>
+                <h2 className="mt-2 font-serif text-2xl font-bold text-slate-950">Looking for everyday support?</h2>
+                <p className="mt-2 text-sm leading-6 text-slate-700">Start with the practical area that feels most urgent. You can return to this page whenever another question comes up.</p>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-3">
+                <Link href="/funding" className="group border-b border-slate-300 py-3 text-sm font-bold text-slate-800 transition-colors hover:border-teal-700 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"><Landmark className="mb-2 h-5 w-5 text-teal-700" />Funding &amp; Benefits <ArrowRight className="ml-1 inline h-4 w-4 transition-transform group-hover:translate-x-0.5" /></Link>
+                <Link href="/housing" className="group border-b border-slate-300 py-3 text-sm font-bold text-slate-800 transition-colors hover:border-teal-700 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"><Home className="mb-2 h-5 w-5 text-teal-700" />Housing <ArrowRight className="ml-1 inline h-4 w-4 transition-transform group-hover:translate-x-0.5" /></Link>
+                <Link href="/technology" className="group border-b border-slate-300 py-3 text-sm font-bold text-slate-800 transition-colors hover:border-teal-700 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"><Wifi className="mb-2 h-5 w-5 text-teal-700" />Assistive Technology <ArrowRight className="ml-1 inline h-4 w-4 transition-transform group-hover:translate-x-0.5" /></Link>
               </div>
             </div>
+
+            <div className="mt-10 flex flex-col gap-4 border-l-4 border-teal-700 bg-teal-50/80 px-5 py-5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex gap-3"><Compass className="mt-0.5 h-5 w-5 shrink-0 text-teal-800" /><div><h2 className="font-bold text-slate-950">None of these feels quite right?</h2><p className="mt-1 text-sm leading-6 text-slate-700">Browse every hub by life area and choose what feels useful.</p></div></div>
+              <Link href="/hubs" className="inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-bold text-teal-800 underline decoration-teal-400 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2">Explore all hubs <ArrowRight className="h-4 w-4" /></Link>
+            </div>
           </div>
         </section>
+
+        <section className="border-y border-slate-200 bg-white py-10 md:py-12">
+          <div className="container max-w-5xl">
+            <div className="grid gap-8 md:grid-cols-[0.7fr_1.3fr] md:items-start">
+              <div><p className="text-xs font-bold uppercase tracking-[0.15em] text-teal-800">Already know what you need?</p><h2 className="mt-3 font-serif text-3xl font-bold text-slate-950">Go straight to it.</h2><p className="mt-3 text-sm leading-6 text-slate-700">Use a shortcut if one matches the question in front of you.</p></div>
+              <nav aria-label="Quick starting links" className="grid gap-x-8 sm:grid-cols-2">
+                {quickLinks.map((item) => { const Icon = item.icon; return <Link key={item.href} href={item.href} className="group flex min-h-12 items-center gap-3 border-b border-slate-200 py-3 text-sm font-bold text-slate-800 transition-colors hover:border-teal-600 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"><Icon className="h-4 w-4 shrink-0 text-teal-700" /><span>{item.label}</span><ArrowRight className="ml-auto h-4 w-4 shrink-0 text-teal-700 transition-transform group-hover:translate-x-0.5" /></Link>; })}
+              </nav>
+            </div>
+          </div>
+        </section>
+
+        <section className="border-b border-rose-200 bg-rose-50/80 py-7">
+          <div className="container flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <div className="flex max-w-3xl gap-3"><AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-rose-800" /><div><h2 className="font-bold text-rose-950">Need immediate crisis or safety information?</h2><p className="mt-1 text-sm leading-6 text-slate-700">Open crisis resources for urgent next steps. For immediate danger, contact local emergency services; in the U.S., call or text 988.</p></div></div>
+            <Link href="/crisis" className="inline-flex min-h-11 shrink-0 items-center gap-2 border-b-2 border-rose-700 px-1 py-2 text-sm font-bold text-rose-900 transition-colors hover:text-rose-700 focus:outline-none focus:ring-2 focus:ring-rose-800 focus:ring-offset-2">Open crisis resources <ArrowRight className="h-4 w-4" /></Link>
+          </div>
+        </section>
+
+        <LocationGuidance />
 
         <section className="py-10 md:py-14">
-          <div className="container">
-            <div className="max-w-3xl">
-              <p className="text-xs font-bold uppercase tracking-[0.15em] text-teal-800">How Ability Village works</p>
-              <h2 className="mt-3 font-serif text-3xl font-bold text-slate-950 sm:text-4xl">What will you find here?</h2>
-            </div>
-            <div className="mt-7 grid gap-4 md:grid-cols-3">
-              {[
-                [BookOpen, "Plain-language guides", "Guides that explain common questions in plain language."],
-                [Sparkles, "Practical tools", "Practical tools and checklists to help you prepare and plan."],
-                [Building2, "Resources to explore", "Resources and organizations to explore for further support."],
-              ].map(([Icon, title, copy]) => {
-                const ItemIcon = Icon as typeof BookOpen;
-                return <article key={String(title)} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><ItemIcon className="h-7 w-7 text-teal-700" /><h3 className="mt-4 text-lg font-bold text-slate-950">{String(title)}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{String(copy)}</p></article>;
-              })}
-            </div>
-            <p className="mt-7 max-w-3xl text-base leading-7 text-slate-700">Our hubs bring related information together in one place. Choose a starting point below, or browse all hubs at your own pace.</p>
-          </div>
-        </section>
-
-        <section id="starting-points" className="scroll-mt-28 border-y border-teal-100 bg-teal-50/70 py-10 md:py-14">
-          <div className="container">
-            <div className="max-w-3xl">
-              <p className="text-xs font-bold uppercase tracking-[0.15em] text-teal-800">Start where you are</p>
-              <h2 className="mt-3 font-serif text-3xl font-bold text-slate-950 sm:text-4xl">What would help you today?</h2>
-              <p className="mt-3 text-base leading-7 text-slate-700">You can explore more than one area. Choose whatever feels most useful right now.</p>
-            </div>
-            <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {primaryChoices.slice(0, 4).map((choice) => {
-                const Icon = choice.icon;
-                return <article key={choice.title} className="flex min-h-[15rem] flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><span className={`flex h-11 w-11 items-center justify-center rounded-xl ${choice.tone}`}><Icon className="h-5 w-5" /></span><h3 className="mt-4 text-xl font-bold text-slate-950">{choice.title}</h3><p className="mt-2 flex-1 text-sm leading-6 text-slate-600">{choice.description}</p><Link href={choice.href} className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-teal-800 underline decoration-teal-300 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2">{choice.action} <ArrowRight className="h-4 w-4" /></Link>{"secondary" in choice && choice.secondary && <Link href={choice.secondary.href} className="mt-3 text-sm font-semibold text-slate-700 underline decoration-slate-300 underline-offset-4 hover:text-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2">{choice.secondary.label}</Link>}</article>;
-              })}
-              <article className="flex min-h-[15rem] flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-50 text-sky-800"><CircleDollarSign className="h-5 w-5" /></span>
-                <h3 className="mt-4 text-xl font-bold text-slate-950">Funding and everyday living</h3>
-                <p className="mt-2 flex-1 text-sm leading-6 text-slate-600">Find starting points for financial support, housing and useful technology.</p>
-                <div className="mt-5 flex flex-col items-start gap-3 text-sm font-bold">
-                  <Link href="/funding" className="inline-flex items-center gap-2 text-teal-800 underline decoration-teal-300 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"><Landmark className="h-4 w-4" /> Explore Funding &amp; Benefits</Link>
-                  <Link href="/housing" className="inline-flex items-center gap-2 text-teal-800 underline decoration-teal-300 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"><Home className="h-4 w-4" /> Explore Housing</Link>
-                  <Link href="/technology" className="inline-flex items-center gap-2 text-teal-800 underline decoration-teal-300 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"><Wifi className="h-4 w-4" /> Explore Assistive Technology</Link>
-                </div>
-              </article>
-              {primaryChoices.slice(4).map((choice) => {
-                const Icon = choice.icon;
-                return <article key={choice.title} className="flex min-h-[15rem] flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><span className={`flex h-11 w-11 items-center justify-center rounded-xl ${choice.tone}`}><Icon className="h-5 w-5" /></span><h3 className="mt-4 text-xl font-bold text-slate-950">{choice.title}</h3><p className="mt-2 flex-1 text-sm leading-6 text-slate-600">{choice.description}</p><Link href={choice.href} className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-teal-800 underline decoration-teal-300 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2">{choice.action} <ArrowRight className="h-4 w-4" /></Link></article>;
-              })}
-            </div>
-          </div>
-        </section>
-
-        <section className="py-10 md:py-14">
-          <div className="container grid gap-8 lg:grid-cols-[1.08fr_0.92fr]">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.15em] text-teal-800">A specific question</p>
-              <h2 className="mt-3 font-serif text-3xl font-bold text-slate-950 sm:text-4xl">Already know what you need?</h2>
-              <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                {quickLinks.map((item) => { const Icon = item.icon; return <Link key={item.href} href={item.href} className="group flex min-h-12 items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800 shadow-sm transition-colors hover:border-teal-300 hover:bg-teal-50 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2"><Icon className="h-4 w-4 shrink-0 text-teal-700" /> <span>{item.label}</span><ArrowRight className="ml-auto h-4 w-4 shrink-0 text-teal-700 transition-transform group-hover:translate-x-0.5" /></Link>; })}
-              </div>
-            </div>
-            <aside className="rounded-3xl border border-rose-200 bg-rose-50 p-6 shadow-sm">
-              <div className="flex items-center gap-2 text-sm font-bold text-rose-950"><AlertTriangle className="h-5 w-5" /> Urgent support</div>
-              <h2 className="mt-3 font-serif text-2xl font-bold text-slate-950">Need immediate crisis or safety information?</h2>
-              <p className="mt-3 text-sm leading-6 text-slate-700">Use the crisis resources page for urgent next steps. For immediate danger, contact local emergency services; in the U.S., call or text 988.</p>
-              <Link href="/crisis" className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-xl bg-rose-700 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-rose-800 focus:outline-none focus:ring-2 focus:ring-rose-800 focus:ring-offset-2">Open crisis resources <ArrowRight className="h-4 w-4" /></Link>
-            </aside>
-          </div>
-        </section>
-
-        <section className="border-y border-slate-200 bg-white py-10 md:py-14"><div className="container"><LocationGuidance /></div></section>
-
-        <section className="py-10 md:py-14">
-          <div className="container grid gap-6 lg:grid-cols-2">
-            <article className="rounded-3xl border border-amber-200 bg-amber-50 p-6 shadow-sm">
-              <p className="text-xs font-bold uppercase tracking-[0.15em] text-amber-900">A separate reading experience</p>
-              <h2 className="mt-3 font-serif text-2xl font-bold text-slate-950">Discover Ability Village Magazine</h2>
-              <p className="mt-3 text-sm leading-6 text-slate-700">The website provides ongoing resources, while the Magazine offers stories, perspectives and practical features. Exploring the Magazine is optional—free website resources remain available to everyone.</p>
-              <Link href="/magazine" className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-amber-950 shadow-sm ring-1 ring-amber-200 transition-colors hover:bg-amber-100 focus:outline-none focus:ring-2 focus:ring-amber-800 focus:ring-offset-2">Preview the Magazine <ArrowRight className="h-4 w-4" /></Link>
-            </article>
-            <article className="rounded-3xl border border-slate-200 bg-slate-50 p-6 shadow-sm">
-              <p className="text-xs font-bold uppercase tracking-[0.15em] text-teal-800">For people who want to help</p>
-              <h2 className="mt-3 font-serif text-2xl font-bold text-slate-950">Want to contribute?</h2>
-              <p className="mt-3 text-sm leading-6 text-slate-700">Find ways to volunteer, partner, share a resource, or learn about supporting the Ability Village community.</p>
-              <Link href="/get-involved" className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2">Explore Get Involved <ArrowRight className="h-4 w-4" /></Link>
-            </article>
+          <div className="container grid gap-8 md:grid-cols-2 md:divide-x md:divide-slate-300">
+            <div className="md:pr-8"><p className="text-xs font-bold uppercase tracking-[0.15em] text-amber-900">Optional reading</p><h2 className="mt-3 font-serif text-2xl font-bold text-slate-950">Discover Ability Village Magazine</h2><p className="mt-3 max-w-md text-sm leading-6 text-slate-700">The website is here for ongoing resources. The Magazine offers stories, perspectives, and practical features; free website resources remain available to everyone.</p><Link href="/magazine" className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-amber-950 underline decoration-amber-400 underline-offset-4 hover:text-amber-800 focus:outline-none focus:ring-2 focus:ring-amber-800 focus:ring-offset-2">Preview the Magazine <ArrowRight className="h-4 w-4" /></Link></div>
+            <div className="md:pl-8"><p className="text-xs font-bold uppercase tracking-[0.15em] text-teal-800">For people who want to help</p><h2 className="mt-3 font-serif text-2xl font-bold text-slate-950">Want to contribute?</h2><p className="mt-3 max-w-md text-sm leading-6 text-slate-700">Find ways to volunteer, partner, share a resource, or support the Ability Village community.</p><Link href="/get-involved" className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-teal-800 underline decoration-teal-400 underline-offset-4 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2">Explore Get Involved <ArrowRight className="h-4 w-4" /></Link></div>
           </div>
         </section>
       </main>
