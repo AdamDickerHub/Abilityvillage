@@ -15,7 +15,7 @@ test("Explore Our Hubs, independent choices, and compact mobile navigation remai
 
   try {
     await page.goto("/hubs", { waitUntil: "domcontentloaded" });
-    await page.getByRole("heading", { name: /Find a hub that fits what matters to you right now/i }).waitFor();
+    await page.getByRole("heading", { name: "One village. Many ways in.", exact: true }).waitFor();
     for (const heading of ["Family & Everyday Support", "Learning, Rights & Future Planning", "Health & Wellbeing", "Access & Independent Living", "Community & Participation"]) {
       expect(await page.getByRole("heading", { name: heading, exact: true }).count()).toBeGreaterThan(0);
     }

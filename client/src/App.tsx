@@ -209,6 +209,7 @@ import TechHearing from "./pages/technology/TechHearing";
 import TechFunding from "./pages/technology/TechFunding";
 import TechApps from "./pages/technology/TechApps";
 import FundingHub from "./pages/FundingHub";
+import NewRoots from "./pages/NewRoots";
 import FundingPathwayFinder from "./pages/FundingPathwayFinder";
 import FundingMeetingChecklist from "./pages/FundingMeetingChecklist";
 import EducationPlanningTemplate from "./pages/EducationPlanningTemplate";
@@ -366,6 +367,7 @@ function Router() {
       <Route path="/directory" component={DirectoryPage} />
       <Route path="/hubs" component={SupportHubs} />
       <Route path="/support-hubs" component={SupportHubs} />
+      <Route path="/new-roots" component={NewRoots} />
       <Route path="/community-participation" component={CommunityParticipation} />
       <Route path="/conditions" component={ConditionsPage} />
       <Route path="/parents/partner-with-us" component={HubPartnerWithUs} />

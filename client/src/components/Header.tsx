@@ -195,7 +195,10 @@ export default function Header() {
                       <p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-800">Explore Our Hubs</p>
                       <h2 className="mt-1 text-xl font-bold text-slate-950" style={{ fontFamily: "'Playfair Display', serif" }}>Choose a life area, then explore at your own pace.</h2>
                     </div>
-                    <Link href="/hubs" className="inline-flex items-center gap-2 text-sm font-bold text-teal-800 underline decoration-teal-300 underline-offset-4 hover:text-teal-950">Browse all hubs <ArrowRight className="h-4 w-4" /></Link>
+                    <div className="flex flex-wrap gap-x-4 gap-y-2">
+                      <Link href="/new-roots" className="inline-flex items-center gap-2 text-sm font-bold text-teal-800 underline decoration-teal-300 underline-offset-4 hover:text-teal-950">New Roots: Canada & U.S. <ArrowRight className="h-4 w-4" /></Link>
+                      <Link href="/hubs" className="inline-flex items-center gap-2 text-sm font-bold text-teal-800 underline decoration-teal-300 underline-offset-4 hover:text-teal-950">Browse all hubs <ArrowRight className="h-4 w-4" /></Link>
+                    </div>
                   </div>
                   <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
                     {hubGroups.map((group) => (
@@ -245,6 +248,7 @@ export default function Header() {
             <nav className="space-y-1 px-5 py-5" aria-label="Mobile primary navigation">
               {primaryLinks.map((item) => <Link key={item.href} href={item.href} onClick={closeMobileMenu} className={`block rounded-xl px-4 py-3 text-base font-bold ${item.emphasized ? "bg-teal-700 text-white" : "text-slate-800 hover:bg-slate-50"}`}>{item.label}</Link>)}
               <Link href="/hubs" onClick={closeMobileMenu} className="block rounded-xl px-4 py-3 text-base font-bold text-slate-800 hover:bg-slate-50">Explore Our Hubs</Link>
+              <Link href="/new-roots" onClick={closeMobileMenu} className="block rounded-xl px-4 py-3 text-base font-bold text-slate-800 hover:bg-slate-50">New Roots: Canada & U.S.</Link>
               <details className="rounded-xl border border-slate-200 px-4 py-3">
                 <summary className="flex cursor-pointer list-none items-center justify-between text-base font-bold text-slate-800">Browse hubs by life area <ChevronDown className="h-4 w-4" /></summary>
                 <div className="mt-4 space-y-4">

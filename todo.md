@@ -1,5 +1,13 @@
 # AbilityHub TODO
 
+## Current request: New Roots — Canada & United States Newcomer Hub
+- [x] Complete a country-separated, source-reviewed registry of official Canada and U.S. resource routes for business, work permission, financing, banking/credit, credentials, settlement, child care, and networks
+- [x] Create `/new-roots` with a welcoming country-first decision, persistent device-only country choice, optional province/territory or state/territory and city input, pre-arrival planning option, and five country-aware next-step plans without requiring an account
+- [x] Keep Canada/CAD and U.S./USD resource libraries distinct; state the work-permission versus ownership/registration boundary; use national official fallbacks whenever a local service, deadline, funding, capacity, or eligibility cannot be verified
+- [x] Add inclusive, country-specific Women and Men shared-challenges guidance that avoids stereotypes, links the official evidence, and pairs context with voluntary practical navigation
+- [x] Add source/browser regression coverage and review the hub at desktop and 390px (Canada and U.S. plan flows show zero horizontal overflow)
+- [ ] Save the public New Roots release checkpoint and production-verify the route, navigation discovery, country switcher, and mobile goal flow
+
 ## Current request: About Page Team Addition
 - [x] Confirm the supplied LinkedIn profile is Melissa O’Neal and use its public profile portrait as directed
 - [x] Add Melissa O’Neal to the existing About-page team member group alongside Adam, Steve, and Phil, with a direct link to the supplied LinkedIn profile and no unapproved role or biography claims

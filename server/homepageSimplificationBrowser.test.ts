@@ -33,9 +33,9 @@ test("the simplified homepage keeps routes clear and account controls inside men
     const aboutPanel = desktopPage.locator("#header-about-panel");
     await aboutPanel.getByRole("heading", { name: "How we share trustworthy, practical information." }).waitFor();
     expect(
-      (await aboutPanel.getByRole("button", { name: "Sign in or create an account", exact: true }).count())
-      + (await aboutPanel.getByRole("link", { name: /account/i, exact: false }).count()),
+      await aboutPanel.getByRole("link", { name: "Join Ability Village", exact: true }).count(),
     ).toBe(1);
+    expect(await aboutPanel.getByRole("button", { name: "Sign in to saved resources", exact: true }).count()).toBe(1);
 
     await phonePage.goto("/", { waitUntil: "domcontentloaded" });
     await phonePage.getByRole("heading", { name: "A clear starting place for disability support.", exact: true }).waitFor();
@@ -44,9 +44,9 @@ test("the simplified homepage keeps routes clear and account controls inside men
     const mobileMenu = phonePage.getByRole("dialog", { name: "Main menu" });
     await mobileMenu.waitFor();
     expect(
-      (await mobileMenu.getByRole("button", { name: "Sign in or create an account", exact: true }).count())
-      + (await mobileMenu.getByRole("link", { name: "Account", exact: true }).count()),
+      await mobileMenu.getByRole("link", { name: "Join", exact: true }).count(),
     ).toBe(1);
+    expect(await mobileMenu.getByRole("button", { name: "Sign in", exact: true }).count()).toBe(1);
     await mobileMenu.locator("details").first().locator("summary").click();
     await mobileMenu.getByRole("link", { name: /Browse all hubs/ }).waitFor();
     expect(await phonePage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
