@@ -1,5 +1,11 @@
 # AbilityHub TODO
 
+## Current request: About Page Team Addition
+- [x] Confirm the supplied LinkedIn profile is Melissa O’Neal and use its public profile portrait as directed
+- [x] Add Melissa O’Neal to the existing About-page team member group alongside Adam, Steve, and Phil, with a direct link to the supplied LinkedIn profile and no unapproved role or biography claims
+- [x] Add focused verification and review the responsive team layout at desktop and 390px without overflow
+- [ ] Save a checkpoint and production-verify the new portrait and profile link
+
 ## Current request: Start Here Hero Visual
 - [x] Add a prominent, decorative right-side “Start Here” sign to the desktop welcome section using responsive in-page artwork rather than inaccessible generated text imagery
 - [x] Keep the primary welcome text and action accessible, and hide the decorative sign on phones so it does not crowd the page’s first decision

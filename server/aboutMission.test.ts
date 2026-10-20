@@ -13,9 +13,17 @@ describe("Ability Village About mission statement", () => {
       expect(await page.getByText("Ability Village exists to make support easier to find, understand, and use.", { exact: true }).isVisible()).toBe(true);
       expect(await page.getByText("One community. Many needs. A clearer path forward.", { exact: true }).isVisible()).toBe(true);
 
+      const melissaPortrait = page.getByRole("img", { name: "Melissa O’Neal" });
+      await melissaPortrait.scrollIntoViewIfNeeded();
+      await melissaPortrait.waitFor();
+      expect(await melissaPortrait.getAttribute("src")).toBe("/manus-storage/melissa-oneal-linkedin_797ff6ff.jpg");
+      expect(await page.getByRole("link", { name: "Melissa O’Neal on LinkedIn" }).getAttribute("href")).toBe("https://www.linkedin.com/in/melissa-oneal/");
+
       await page.setViewportSize({ width: 390, height: 844 });
       expect(await page.getByRole("heading", { name: "Ability Village Mission Statement" }).isVisible()).toBe(true);
       expect(await page.getByText("We are committed to seeing the whole person, respecting individual differences, supporting families and caregivers, recognizing underlying needs, and providing information that is useful in real life — not just another list of referrals.", { exact: true }).isVisible()).toBe(true);
+      await melissaPortrait.scrollIntoViewIfNeeded();
+      expect(await melissaPortrait.isVisible()).toBe(true);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     } finally {
       await browser.close();

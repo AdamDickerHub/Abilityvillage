@@ -103,6 +103,7 @@ export default function AboutPage() {
                 { src: "/manus-storage/adamli_96904720.jpg", name: "Adam Dicker", linkedin: "https://www.linkedin.com/in/adamdicker/" },
                 { src: "/manus-storage/Steveli_3cc01a13.jpg", name: "Steve Gonyea", linkedin: "https://www.linkedin.com/in/steve-gonyea-a7b1aa363/" },
                 { src: "/manus-storage/philli_0227340a.jpg", name: "Phil Vetrano", linkedin: "https://www.linkedin.com/in/phil-vetrano-mba/" },
+                { src: "/manus-storage/melissa-oneal-linkedin_797ff6ff.jpg", name: "Melissa O’Neal", linkedin: "https://www.linkedin.com/in/melissa-oneal/" },
               ].map(({ src, name, linkedin }) => (
                 <div key={name} className="flex flex-col items-center gap-3">
                   <div className="w-44 h-44 rounded-full overflow-hidden shadow-xl" style={{ border: "4px solid oklch(0.94 0.04 192)" }}>
@@ -110,7 +111,7 @@ export default function AboutPage() {
                   </div>
                   <div className="text-center">
                     <p className="font-bold text-gray-900 text-lg" style={{ fontFamily: "'Playfair Display', serif" }}>{name}</p>
-                    <a href={linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 mt-1 text-xs font-medium px-3 py-1 rounded-full transition-colors hover:opacity-80" style={{ backgroundColor: "oklch(0.94 0.04 192)", color: "oklch(0.38 0.12 192)" }}>
+                    <a href={linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${name} on LinkedIn`} className="inline-flex items-center gap-1.5 mt-1 text-xs font-medium px-3 py-1 rounded-full transition-colors hover:opacity-80" style={{ backgroundColor: "oklch(0.94 0.04 192)", color: "oklch(0.38 0.12 192)" }}>
                       <Linkedin className="h-3 w-3" /> LinkedIn
                     </a>
                   </div>
