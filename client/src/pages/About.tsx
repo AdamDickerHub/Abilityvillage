@@ -104,6 +104,7 @@ export default function AboutPage() {
                 { src: "/manus-storage/Steveli_3cc01a13.jpg", name: "Steve Gonyea", linkedin: "https://www.linkedin.com/in/steve-gonyea-a7b1aa363/" },
                 { src: "/manus-storage/philli_0227340a.jpg", name: "Phil Vetrano", linkedin: "https://www.linkedin.com/in/phil-vetrano-mba/" },
                 { src: "/manus-storage/melissa-oneal-linkedin_797ff6ff.jpg", name: "Melissa O’Neal", linkedin: "https://www.linkedin.com/in/melissa-oneal/" },
+                { src: "/manus-storage/mary-stanley-linkedin_75943861.jpg", name: "Mary Stanley", linkedin: "https://www.linkedin.com/in/marystanleysupportiveminds/" },
               ].map(({ src, name, linkedin }) => (
                 <div key={name} className="flex flex-col items-center gap-3">
                   <div className="w-44 h-44 rounded-full overflow-hidden shadow-xl" style={{ border: "4px solid oklch(0.94 0.04 192)" }}>
