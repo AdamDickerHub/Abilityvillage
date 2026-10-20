@@ -49,6 +49,13 @@ A local card may be added only after its current official/provider page confirms
 - `server/newRootsBrowser.test.ts` passed with Canada and U.S. selection, province/state inputs, goal plans, on-device country persistence, pre-arrival control, and 390px no-overflow checks.
 - Desktop Canada-plan and 390px U.S.-plan screenshots were reviewed. Both showed zero horizontal overflow.
 
-## Remaining production check
+## Production verification — October 20, 2026
 
-After the checkpoint deploys, verify `/new-roots` on `abilityvillage.com` at desktop and approximately 390px; select each country and a goal; confirm the country switcher stays visible, the localized resource library changes, and no verification visit is recorded as production analytics traffic.
+The `f77a0353` checkpoint is live at `https://abilityvillage.com/new-roots`.
+
+- The public route rendered the New Roots title, country-first selection, device-only country note, and no-account-required message after hydration.
+- On desktop, Canada selected successfully and **Find financing** displayed the Canada-specific plan. The live DOM contained the Canada official-source links and did not show the U.S. business-registration card. There was no horizontal overflow.
+- On a 390px mobile viewport, the United States selected successfully; the pre-arrival option opened; and **Get settled and build my network** displayed the U.S.-specific plan. There was no horizontal overflow.
+- A separate live check verified the Canada business plan and U.S. work-while-building-a-business plan both retain the central work-permission warning and the national-source fallback wording.
+- The location picker and plan itself have no tRPC or API call. The only retained visitor preference is the country code in browser local storage. The existing Page Interest classifier does not classify `/new-roots`, so this new route does not contribute a page-interest counter during verification.
+- Live discovery was also verified without recording analytics test traffic: the desktop **Explore Our Hubs** menu exposes `New Roots: Canada & U.S.` and points to `/new-roots`; the public **Explore Our Hubs** route map exposes the same link and successfully opens the New Roots page.

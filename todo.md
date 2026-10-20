@@ -6,7 +6,8 @@
 - [x] Keep Canada/CAD and U.S./USD resource libraries distinct; state the work-permission versus ownership/registration boundary; use national official fallbacks whenever a local service, deadline, funding, capacity, or eligibility cannot be verified
 - [x] Add inclusive, country-specific Women and Men shared-challenges guidance that avoids stereotypes, links the official evidence, and pairs context with voluntary practical navigation
 - [x] Add source/browser regression coverage and review the hub at desktop and 390px (Canada and U.S. plan flows show zero horizontal overflow)
-- [ ] Save the public New Roots release checkpoint and production-verify the route, navigation discovery, country switcher, and mobile goal flow
+- [x] Save and production-verify the public New Roots release: Canada/U.S. country switcher, desktop financing plan, mobile pre-arrival settlement plan, country-specific source separation, and zero overflow are live
+- [x] Production-verify New Roots discovery from the live header menu and the Explore Our Hubs route map, then update the verification record
 
 ## Current request: About Page Team Addition
 - [x] Confirm the supplied LinkedIn profile is Melissa O’Neal and use its public profile portrait as directed
