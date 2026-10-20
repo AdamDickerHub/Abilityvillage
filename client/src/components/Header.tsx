@@ -196,10 +196,21 @@ export default function Header() {
                       <h2 className="mt-1 text-xl font-bold text-slate-950" style={{ fontFamily: "'Playfair Display', serif" }}>Choose a life area, then explore at your own pace.</h2>
                     </div>
                     <div className="flex flex-wrap gap-x-4 gap-y-2">
-                      <Link href="/new-roots" className="inline-flex items-center gap-2 text-sm font-bold text-teal-800 underline decoration-teal-300 underline-offset-4 hover:text-teal-950">New Roots: Canada & U.S. <ArrowRight className="h-4 w-4" /></Link>
                       <Link href="/hubs" className="inline-flex items-center gap-2 text-sm font-bold text-teal-800 underline decoration-teal-300 underline-offset-4 hover:text-teal-950">Browse all hubs <ArrowRight className="h-4 w-4" /></Link>
                     </div>
                   </div>
+                  <Link
+                    href="/new-roots"
+                    data-testid="header-new-roots-feature"
+                    className="mt-5 flex flex-col gap-4 rounded-2xl border border-amber-200 bg-[linear-gradient(105deg,#fffbeb,#ecfdf5)] px-5 py-4 text-left shadow-sm transition-colors hover:border-teal-300 hover:bg-teal-50 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2 sm:flex-row sm:items-center sm:justify-between"
+                  >
+                    <span>
+                      <span className="block text-xs font-bold uppercase tracking-[0.14em] text-teal-800">New Roots</span>
+                      <span className="mt-1 block text-base font-bold text-slate-950">Canada &amp; United States newcomer support</span>
+                      <span className="mt-1 block text-sm leading-5 text-slate-600">Business, work, financing, settlement, and community starting points—kept country-specific.</span>
+                    </span>
+                    <span className="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-teal-800 underline decoration-teal-300 underline-offset-4">Explore New Roots <ArrowRight className="h-4 w-4" /></span>
+                  </Link>
                   <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
                     {hubGroups.map((group) => (
                       <section key={group.id} aria-label={group.title} className="rounded-xl bg-slate-50 p-4">
@@ -248,7 +259,10 @@ export default function Header() {
             <nav className="space-y-1 px-5 py-5" aria-label="Mobile primary navigation">
               {primaryLinks.map((item) => <Link key={item.href} href={item.href} onClick={closeMobileMenu} className={`block rounded-xl px-4 py-3 text-base font-bold ${item.emphasized ? "bg-teal-700 text-white" : "text-slate-800 hover:bg-slate-50"}`}>{item.label}</Link>)}
               <Link href="/hubs" onClick={closeMobileMenu} className="block rounded-xl px-4 py-3 text-base font-bold text-slate-800 hover:bg-slate-50">Explore Our Hubs</Link>
-              <Link href="/new-roots" onClick={closeMobileMenu} className="block rounded-xl px-4 py-3 text-base font-bold text-slate-800 hover:bg-slate-50">New Roots: Canada & U.S.</Link>
+              <Link href="/new-roots" onClick={closeMobileMenu} data-testid="mobile-new-roots-feature" className="block rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-slate-950 transition-colors hover:border-teal-300 hover:bg-teal-50">
+                <span className="block text-base font-bold">New Roots: Canada &amp; U.S.</span>
+                <span className="mt-1 block text-sm leading-5 text-slate-600">Newcomer support for work, business, and settlement</span>
+              </Link>
               <details className="rounded-xl border border-slate-200 px-4 py-3">
                 <summary className="flex cursor-pointer list-none items-center justify-between text-base font-bold text-slate-800">Browse hubs by life area <ChevronDown className="h-4 w-4" /></summary>
                 <div className="mt-4 space-y-4">

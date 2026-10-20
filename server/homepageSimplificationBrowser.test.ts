@@ -28,6 +28,9 @@ test("the simplified homepage keeps routes clear and account controls inside men
     const hubsPanel = desktopPage.locator("#header-hubs-panel");
     await hubsPanel.getByRole("link", { name: "Parents & Families", exact: true }).waitFor();
     expect(await hubsPanel.locator('a[href="/veterans"]').count()).toBe(1);
+    const newRootsFeature = hubsPanel.getByTestId("header-new-roots-feature");
+    expect(await newRootsFeature.getAttribute("href")).toBe("/new-roots");
+    expect(await newRootsFeature.getByText("Canada & United States newcomer support", { exact: true }).count()).toBe(1);
 
     await desktopPage.getByRole("button", { name: "About" }).click();
     const aboutPanel = desktopPage.locator("#header-about-panel");
@@ -43,6 +46,9 @@ test("the simplified homepage keeps routes clear and account controls inside men
     await phonePage.getByRole("button", { name: "Open main menu" }).click();
     const mobileMenu = phonePage.getByRole("dialog", { name: "Main menu" });
     await mobileMenu.waitFor();
+    const mobileNewRootsFeature = mobileMenu.getByTestId("mobile-new-roots-feature");
+    expect(await mobileNewRootsFeature.getAttribute("href")).toBe("/new-roots");
+    expect(await mobileNewRootsFeature.getByText("Newcomer support for work, business, and settlement", { exact: true }).count()).toBe(1);
     expect(
       await mobileMenu.getByRole("link", { name: "Join", exact: true }).count(),
     ).toBe(1);

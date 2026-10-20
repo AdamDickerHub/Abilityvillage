@@ -1,5 +1,10 @@
 # AbilityHub TODO
 
+## Current request: New Roots Explore Our Hubs Menu Placement
+- [x] Make New Roots a prominent, descriptive item inside the expanded desktop Explore Our Hubs menu and confirm equivalent mobile-menu discovery
+- [x] Extend navigation coverage, run TypeScript and focused responsive checks, and visually review the menu at desktop and phone widths without overflow
+- [ ] Save the menu placement release checkpoint and production-verify the expanded desktop menu and mobile discovery entry
+
 ## Current request: New Roots — Canada & United States Newcomer Hub
 - [x] Complete a country-separated, source-reviewed registry of official Canada and U.S. resource routes for business, work permission, financing, banking/credit, credentials, settlement, child care, and networks
 - [x] Create `/new-roots` with a welcoming country-first decision, persistent device-only country choice, optional province/territory or state/territory and city input, pre-arrival planning option, and five country-aware next-step plans without requiring an account
