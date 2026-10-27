@@ -190,24 +190,47 @@ export default function Home() {
           />
           <div className="absolute inset-0 -z-10 bg-gradient-to-r from-slate-950/95 via-teal-950/86 to-slate-950/45" />
           <div className="container py-20 sm:py-24 lg:py-28">
-            <div className="max-w-3xl">
-              <p className="inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-teal-50 backdrop-blur-sm">
-                Clear guidance. Practical next steps.
-              </p>
-              <h1 className="mt-5 text-4xl font-bold leading-[1.05] text-white sm:text-5xl lg:text-6xl" style={{ fontFamily: "'Playfair Display', serif" }}>
-                A clear starting place for disability support.
-              </h1>
-              <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-100 sm:text-xl">
-                Ability Village helps people find reliable resources, understand their options, and take the next step with more confidence.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/start-with-your-situation" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-amber-500 px-5 py-3 text-sm font-bold text-slate-950 shadow-lg transition hover:bg-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">
-                  Start here <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link href="/hubs" className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-white/35 bg-slate-950/20 px-5 py-3 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">
-                  Explore our hubs <Compass className="h-4 w-4" />
-                </Link>
+            <div className="grid gap-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(19rem,.64fr)] lg:items-center">
+              <div className="max-w-3xl">
+                <p className="inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-teal-50 backdrop-blur-sm">
+                  Clear guidance. Practical next steps.
+                </p>
+                <h1 className="mt-5 text-4xl font-bold leading-[1.05] text-white sm:text-5xl lg:text-6xl" style={{ fontFamily: "'Playfair Display', serif" }}>
+                  A clear starting place for disability support.
+                </h1>
+                <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-100 sm:text-xl">
+                  Ability Village helps people find reliable resources, understand their options, and take the next step with more confidence.
+                </p>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <Link href="/start-with-your-situation" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-amber-500 px-5 py-3 text-sm font-bold text-slate-950 shadow-lg transition hover:bg-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">
+                    Start here <ArrowRight className="h-4 w-4" />
+                  </Link>
+                  <Link href="/hubs" className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-white/35 bg-slate-950/20 px-5 py-3 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">
+                    Explore our hubs <Compass className="h-4 w-4" />
+                  </Link>
+                </div>
               </div>
+              <section className="overflow-hidden rounded-2xl border border-white/25 bg-slate-950/65 shadow-2xl backdrop-blur-sm" aria-labelledby="home-hero-video-heading">
+                <div className="relative bg-slate-950">
+                  <video
+                    controls
+                    playsInline
+                    preload="metadata"
+                    poster="/manus-storage/ability-village-community-overview-poster_8eebe010.jpg"
+                  aria-describedby="home-hero-video-summary"
+                  className="block aspect-video w-full bg-slate-950"
+                >
+                    <source src="/manus-storage/ability-village-community-overview-854w_fd03e9c4.mp4" type="video/mp4" />
+                    Your browser does not support the video element.
+                  </video>
+                  <span aria-hidden="true" className="pointer-events-none absolute right-3 top-3 rounded-full bg-slate-950/85 px-2.5 py-1 text-xs font-bold text-white">1:10 · overview video</span>
+                </div>
+                <div className="p-4 sm:p-5">
+                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-100">Ability Village in action</p>
+                  <h2 id="home-hero-video-heading" className="mt-1 text-lg font-bold text-white">A people-first approach to finding support</h2>
+                  <p id="home-hero-video-summary" className="mt-2 text-sm leading-6 text-slate-100">An illustrated overview of Ability Village’s people-first, fact-first approach to connecting people with practical information and support. It does not provide individual guidance or a recommendation.</p>
+                </div>
+              </section>
             </div>
           </div>
         </section>
