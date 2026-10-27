@@ -266,6 +266,16 @@
 - [x] Make a New York state selection exact, offer a clear closest-first action, and prioritize saved-location distance when activated
 - [x] Complete focused contracts, responsive browser review, checkpoint, and release verification
 
+## Current request: New York Dentistry Directory — Source-Reviewed Firebase Intake
+- [x] Audit the existing public directory, live production schema, and New York dental-coverage baseline without modifying listings
+- [ ] Authorize a read-only Firebase project and identify the approved collection(s), data owner, and retention scope
+- [ ] Create a private dentist, practice, facility, and per-facility provider-candidate model with field-level source evidence and review status
+- [ ] Import only Firebase-authorized candidates into the private review queue; enforce one provider per distinct facility ZIP and never auto-publish
+- [ ] Review and verify source-backed special-needs, condition, insurance, new-patient, waitlist, hygienist, accessibility, sedation, and hospital-privilege statuses
+- [ ] Add an administrator-only conversion action and source-evidence safeguards before public New York listings or filters are expanded
+- [ ] Publish only individually reviewed records; label silence as “Not mentioned on reviewed source” or “Not verified,” never an unsupported “No”
+- [ ] Add focused tests, responsive verification, checkpoint, and production review for public and administrator paths
+
 ## Current request: Gardening for Every Ability
 - [x] Review Patrice’s supplied gardening guide, creator information, and two public demonstrations
 - [x] Build a public accessible gardening area with creator credit, inclusive start paths, and a device-saved Pop-Up Garden Checklist

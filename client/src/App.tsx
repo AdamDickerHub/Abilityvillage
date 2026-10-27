@@ -57,6 +57,7 @@ import AdminPageInterest from "./pages/AdminPageInterest";
 import AdminMemberSignupRequests from "./pages/AdminMemberSignupRequests";
 import AdminPetitionSupporters from "./pages/AdminPetitionSupporters";
 import AdminVeteransDirectory from "./pages/AdminVeteransDirectory";
+import AdminNewYorkDentalCandidates from "./pages/AdminNewYorkDentalCandidates";
 import AdminBlogPage from "./pages/AdminBlog";
 import EditorWorkspacePage from "./pages/EditorWorkspace";
 import EditorResourceConcerns from "./pages/EditorResourceConcerns";
@@ -440,6 +441,7 @@ function Router() {
       <Route path="/admin" component={AdminDashboardPage} />
       <Route path="/admin/petition-supporters" component={AdminPetitionSupporters} />
       <Route path="/admin/veterans-directory" component={AdminVeteransDirectory} />
+      <Route path="/admin/dental-candidates/new-york" component={AdminNewYorkDentalCandidates} />
       <Route path="/admin/fundraising" component={AdminFundraising} />
       <Route path="/admin/integrations/outrank" component={AdminOutrankIntegration} />
       <Route path="/admin/migration-audit" component={AdminMigrationAudit} />

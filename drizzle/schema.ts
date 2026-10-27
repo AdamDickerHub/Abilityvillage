@@ -435,6 +435,107 @@ export const directoryListingDraftEvents = mysqlTable("directory_listing_draft_e
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
+/**
+ * Private New York dentistry intake records. These are intentionally separate
+ * from public directory_listings: a Firebase or manual intake is not a public
+ * listing, referral, endorsement, or provider verification.
+ *
+ * The unique key implements the requested rule that a provider or practice is
+ * represented once per facility ZIP. A provider at a distinct ZIP may have a
+ * distinct private candidate record.
+ */
+export const dentistryReviewCandidates = mysqlTable("dentistry_review_candidates", {
+  id: int("id").autoincrement().primaryKey(),
+  intakeSource: mysqlEnum("intake_source", ["firebase", "manual"]).notNull(),
+  firebaseDocumentPath: varchar("firebase_document_path", { length: 512 }),
+  recordType: mysqlEnum("record_type", ["provider_facility", "practice_facility"]).notNull(),
+  subjectName: varchar("subject_name", { length: 512 }).notNull(),
+  normalizedSubjectName: varchar("normalized_subject_name", { length: 512 }).notNull(),
+  providerName: varchar("provider_name", { length: 512 }),
+  practiceName: varchar("practice_name", { length: 512 }),
+  profession: varchar("profession", { length: 128 }).default("Dentist").notNull(),
+  facilityName: varchar("facility_name", { length: 512 }),
+  facilityAddress: varchar("facility_address", { length: 512 }),
+  facilityCity: varchar("facility_city", { length: 256 }),
+  facilityState: varchar("facility_state", { length: 64 }).default("NY").notNull(),
+  facilityZip: varchar("facility_zip", { length: 16 }).notNull(),
+  phone: varchar("phone", { length: 64 }),
+  website: varchar("website", { length: 1024 }),
+  conditions: text("conditions"),
+  insurance: text("insurance"),
+  specialNeedsStatus: mysqlEnum("special_needs_status", ["reported_yes", "reported_no", "not_mentioned", "not_verified", "requires_confirmation"]).default("not_verified").notNull(),
+  insuranceStatus: mysqlEnum("insurance_status", ["reported_yes", "reported_no", "not_mentioned", "not_verified", "requires_confirmation"]).default("not_verified").notNull(),
+  newPatientStatus: mysqlEnum("new_patient_status", ["reported_yes", "reported_no", "not_mentioned", "not_verified", "requires_confirmation"]).default("not_verified").notNull(),
+  waitlistStatus: mysqlEnum("waitlist_status", ["reported_yes", "reported_no", "not_mentioned", "not_verified", "requires_confirmation"]).default("not_verified").notNull(),
+  hygienistCount: int("hygienist_count"),
+  hygienistStatus: mysqlEnum("hygienist_status", ["reported_yes", "reported_no", "not_mentioned", "not_verified", "requires_confirmation"]).default("not_verified").notNull(),
+  accessibilityStatus: mysqlEnum("accessibility_status", ["reported_yes", "reported_no", "not_mentioned", "not_verified", "requires_confirmation"]).default("not_verified").notNull(),
+  sedationStatus: mysqlEnum("sedation_status", ["reported_yes", "reported_no", "not_mentioned", "not_verified", "requires_confirmation"]).default("not_verified").notNull(),
+  hospitalPrivilegesStatus: mysqlEnum("hospital_privileges_status", ["reported_yes", "reported_no", "not_mentioned", "not_verified", "requires_confirmation"]).default("not_verified").notNull(),
+  recordStatus: mysqlEnum("record_status", ["intake_only", "needs_follow_up", "substantiated_for_draft", "not_substantiated", "do_not_publish", "ready_for_final_approval", "published", "unpublished"]).default("intake_only").notNull(),
+  publishedListingId: int("published_listing_id"),
+  reviewNotes: text("review_notes"),
+  reviewedByUserId: int("reviewed_by_user_id"),
+  reviewedAt: timestamp("reviewed_at"),
+  finalApprovedByUserId: int("final_approved_by_user_id"),
+  finalApprovedAt: timestamp("final_approved_at"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+}, table => ({
+  subjectZipUnique: uniqueIndex("dentistry_review_subject_zip_unique").on(table.recordType, table.normalizedSubjectName, table.facilityZip),
+  firebaseDocumentUnique: uniqueIndex("dentistry_review_firebase_document_unique").on(table.firebaseDocumentPath),
+  statusCreatedIdx: index("dentistry_review_status_created_idx").on(table.recordStatus, table.createdAt),
+  stateZipIdx: index("dentistry_review_state_zip_idx").on(table.facilityState, table.facilityZip),
+  publishedListingUnique: uniqueIndex("dentistry_review_published_listing_unique").on(table.publishedListingId),
+}));
+
+/** Claim-specific, dated evidence for a private New York dentistry candidate. */
+export const dentistryReviewEvidence = mysqlTable("dentistry_review_evidence", {
+  id: int("id").autoincrement().primaryKey(),
+  candidateId: int("candidate_id").notNull(),
+  fieldKey: varchar("field_key", { length: 128 }).notNull(),
+  claimValue: text("claim_value"),
+  claimScope: varchar("claim_scope", { length: 1024 }),
+  sourceRole: varchar("source_role", { length: 128 }).notNull(),
+  sourceOrganization: varchar("source_organization", { length: 512 }),
+  sourceTitle: varchar("source_title", { length: 512 }),
+  sourceUrl: varchar("source_url", { length: 1024 }).notNull(),
+  sourceCaptureUrl: varchar("source_capture_url", { length: 1024 }),
+  sourceLastUpdatedDate: varchar("source_last_updated_date", { length: 64 }),
+  selectionContext: text("selection_context"),
+  verbatimSourceText: text("verbatim_source_text"),
+  publicLabel: varchar("public_label", { length: 1024 }),
+  evidenceStatus: mysqlEnum("evidence_status", ["intake_only", "needs_follow_up", "substantiated_for_draft", "not_substantiated", "do_not_publish"]).default("intake_only").notNull(),
+  sourceCheckedAt: timestamp("source_checked_at").notNull(),
+  nextReviewDue: timestamp("next_review_due"),
+  reviewerNotes: text("reviewer_notes"),
+  reviewedByUserId: int("reviewed_by_user_id"),
+  reviewedAt: timestamp("reviewed_at"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+}, table => ({
+  candidateFieldIdx: index("dentistry_review_evidence_candidate_field_idx").on(table.candidateId, table.fieldKey),
+  statusIdx: index("dentistry_review_evidence_status_idx").on(table.evidenceStatus),
+  checkedAtIdx: index("dentistry_review_evidence_checked_at_idx").on(table.sourceCheckedAt),
+}));
+
+/** Append-only review and publication history for the private dentistry workflow. */
+export const dentistryReviewEvents = mysqlTable("dentistry_review_events", {
+  id: int("id").autoincrement().primaryKey(),
+  candidateId: int("candidate_id").notNull(),
+  evidenceId: int("evidence_id"),
+  action: mysqlEnum("action", ["intake_created", "candidate_reviewed", "evidence_reviewed", "ready_for_final_approval", "published", "unpublished"]).notNull(),
+  actorUserId: int("actor_user_id").notNull(),
+  details: text("details"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+}, table => ({
+  candidateCreatedIdx: index("dentistry_review_events_candidate_created_idx").on(table.candidateId, table.createdAt),
+}));
+
+export type DentistryReviewCandidate = typeof dentistryReviewCandidates.$inferSelect;
+export type DentistryReviewEvidence = typeof dentistryReviewEvidence.$inferSelect;
+export type DentistryReviewEvent = typeof dentistryReviewEvents.$inferSelect;
+
 /** A project-owned monitor for source checks; it never changes public copy automatically. */
 export const fosterCareSourceReviewMonitors = mysqlTable("foster_care_source_review_monitors", {
   id: int("id").autoincrement().primaryKey(),

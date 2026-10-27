@@ -231,6 +231,29 @@ export default function DentistryPage() {
         subtitle="Sensory-friendly dental practices, sedation options, condition-specific oral health guides, and funding resources for people with disabilities across 100+ countries."
         heroImage="/manus-storage/section-dentistry_f5baa58d.jpg"
         heroColor="oklch(0.48 0.12 192)"
+        heroAside={
+          <section className="overflow-hidden rounded-2xl border border-teal-200 bg-white shadow-lg" aria-labelledby="dentistry-hero-video-heading">
+            <div className="relative bg-slate-950">
+              <video
+                controls
+                playsInline
+                preload="metadata"
+                poster="/manus-storage/ability-village-community-overview-poster_8eebe010.jpg"
+                aria-describedby="dentistry-hero-video-summary"
+                className="block aspect-video w-full bg-slate-950"
+              >
+                <source src="/manus-storage/ability-village-community-overview-silent-854w_7f096482.mp4" type="video/mp4" />
+                Your browser does not support the video element.
+              </video>
+              <span aria-hidden="true" className="pointer-events-none absolute right-3 top-3 rounded-full bg-slate-950/85 px-2.5 py-1 text-xs font-bold text-white">1:10 · silent visual overview</span>
+            </div>
+            <div className="p-4 sm:p-5">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-800">Ability Village in action</p>
+              <h2 id="dentistry-hero-video-heading" className="mt-1 text-lg font-bold text-slate-950">A people-first approach to finding support</h2>
+              <p id="dentistry-hero-video-summary" className="mt-2 text-sm leading-6 text-slate-700">A silent illustrated overview of Ability Village’s people-first, fact-first approach to connecting people with practical information and support. It is not dental advice or a provider endorsement.</p>
+            </div>
+          </section>
+        }
         badge="Sensory-Friendly · Sedation · Pediatric · International"
         hubTableOfContents={[
           { label: "Sign the Dental Access petition", href: "#dental-petition-notice-heading" },

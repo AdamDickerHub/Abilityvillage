@@ -1,0 +1,69 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+
+const root = "/home/ubuntu/abilityhub";
+const read = (relative: string) => readFileSync(resolve(root, relative), "utf8");
+
+describe("New York dentistry source-review workflow", () => {
+  it("keeps candidates, claim evidence, and audit events private and separated from public listings", () => {
+    const schema = read("drizzle/schema.ts");
+    const migration = read("drizzle/0064_parched_jean_grey.sql");
+    expect(schema).toContain("dentistryReviewCandidates");
+    expect(schema).toContain("dentistryReviewEvidence");
+    expect(schema).toContain("dentistryReviewEvents");
+    expect(schema).toContain('mysqlEnum("intake_source", ["firebase", "manual"])');
+    expect(schema).toContain('mysqlEnum("record_type", ["provider_facility", "practice_facility"])');
+    expect(schema).toContain('subjectZipUnique: uniqueIndex("dentistry_review_subject_zip_unique").on(table.recordType, table.normalizedSubjectName, table.facilityZip)');
+    expect(schema).toContain('mysqlEnum("record_status", ["intake_only", "needs_follow_up", "substantiated_for_draft", "not_substantiated", "do_not_publish", "ready_for_final_approval", "published", "unpublished"])');
+    expect(schema).toContain('mysqlEnum("evidence_status", ["intake_only", "needs_follow_up", "substantiated_for_draft", "not_substantiated", "do_not_publish"])');
+    expect(migration).toContain("CREATE TABLE `dentistry_review_candidates`");
+    expect(migration).toContain("CREATE TABLE `dentistry_review_evidence`");
+    expect(migration).toContain("CREATE TABLE `dentistry_review_events`");
+    expect(migration).not.toContain("directory_listings");
+    expect(migration).not.toContain("directory_source_evidence");
+  });
+
+  it("uses admin-only procedures, has no direct Firebase client, and requires claim-level review before publication", () => {
+    const router = read("server/routers/dentistryReview.ts");
+    expect(router).toContain("adminSummary: adminProcedure");
+    expect(router).toContain("adminListCandidates: adminProcedure");
+    expect(router).toContain("adminReviewCandidate: adminProcedure");
+    expect(router).toContain("adminReviewEvidence: adminProcedure");
+    expect(router).toContain("adminReadyForFinalApproval: adminProcedure");
+    expect(router).toContain("adminPublishApprovedCandidate: adminProcedure");
+    expect(router).toContain('confirmation: z.literal("PUBLISH")');
+    expect(router).toContain("field_key = 'facility_address'");
+    expect(router).toContain("evidence_status = 'substantiated_for_draft'");
+    expect(router).toContain("public_label IS NOT NULL");
+    expect(router).toContain("directorySourceEvidence");
+    expect(router).toContain("No contact, draft, or public listing was created.");
+    expect(router).not.toMatch(/firebase\.googleapis|firestore|initializeApp|FIREBASE_/i);
+  });
+
+  it("preserves explicit uncertainty labels and never turns a missing field into an unsupported negative statement", () => {
+    const schema = read("drizzle/schema.ts");
+    const router = read("server/routers/dentistryReview.ts");
+    const page = read("client/src/pages/AdminNewYorkDentalCandidates.tsx");
+    expect(schema).toContain('"not_mentioned", "not_verified", "requires_confirmation"');
+    expect(router).toContain('"Not mentioned on reviewed source"');
+    expect(router).toContain('"Not verified"');
+    expect(router).toContain('"Requires confirmation"');
+    expect(page).toContain("They must never turn silence into an unsupported negative public claim.");
+    expect(page).toContain("Firebase intake is not connected");
+    expect(page).toContain("No source is being harvested or imported.");
+  });
+
+  it("keeps the workspace private, noindexed, reachable only from admin navigation, and outside public directory links", () => {
+    const app = read("client/src/App.tsx");
+    const admin = read("client/src/pages/AdminNewYorkDentalCandidates.tsx");
+    const dashboard = read("client/src/pages/AdminDashboard.tsx");
+    expect(app).toContain('path="/admin/dental-candidates/new-york" component={AdminNewYorkDentalCandidates}');
+    expect(admin).toContain("const isAdmin = user?.role === \"admin\"");
+    expect(admin).toContain("noindex");
+    expect(admin).toContain("Administrator access required");
+    expect(dashboard).toContain("New York dental candidates");
+    expect(read("client/src/pages/Dentistry.tsx")).not.toContain("/admin/dental-candidates/new-york");
+    expect(read("client/src/pages/Directory.tsx")).not.toContain("/admin/dental-candidates/new-york");
+  });
+});
