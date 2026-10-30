@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useSearch } from "wouter";
 import { AlertTriangle, CheckCircle2, ChevronLeft, ClipboardCheck, ExternalLink, FileCheck2, Loader2, ShieldCheck, Stethoscope, XCircle } from "lucide-react";
 import Header from "@/components/Header";
@@ -131,6 +131,13 @@ function CandidateDetails({ candidateId }: { candidateId: number | null }) {
   const ready = trpc.dentistryReview.adminReadyForFinalApproval.useMutation({ onSuccess: result => { setFeedback(result.notice); utils.dentistryReview.adminSummary.invalidate(); utils.dentistryReview.adminListCandidates.invalidate(); candidateQuery.refetch(); }, onError: error => setFeedback(error.message) });
   const publish = trpc.dentistryReview.adminPublishApprovedCandidate.useMutation({ onSuccess: result => { setFeedback(result.notice); setPublishConfirmation(""); utils.dentistryReview.adminSummary.invalidate(); utils.dentistryReview.adminListCandidates.invalidate(); candidateQuery.refetch(); }, onError: error => setFeedback(error.message) });
   const repairClassification = trpc.dentistryReview.adminRepairPublishedClassification.useMutation({ onSuccess: result => { setFeedback(result.notice); setRepairConfirmation(""); candidateQuery.refetch(); }, onError: error => setFeedback(error.message) });
+
+  useEffect(() => {
+    const anchor = window.location.hash.slice(1);
+    if (!candidateId || !candidateQuery.data || !anchor) return;
+    const frame = window.requestAnimationFrame(() => document.getElementById(anchor)?.scrollIntoView({ block: "start" }));
+    return () => window.cancelAnimationFrame(frame);
+  }, [candidateId, candidateQuery.data]);
 
   if (candidateId === null) return <section className="xl:col-span-2 rounded-2xl border border-dashed border-slate-300 bg-white p-6 shadow-sm"><ClipboardCheck className="h-8 w-8 text-slate-400" /><h2 className="mt-3 text-xl font-bold text-slate-950">Select a private candidate</h2><p className="mt-2 text-sm leading-6 text-slate-600">The detail panel shows claim-by-claim evidence, reviewer decisions, and the final publication gate only after a candidate is selected.</p></section>;
   if (candidateQuery.isLoading) return <section className="xl:col-span-2 flex min-h-[20rem] items-center justify-center rounded-2xl border border-slate-200 bg-white shadow-sm"><Loader2 className="h-7 w-7 animate-spin text-teal-700" /></section>;

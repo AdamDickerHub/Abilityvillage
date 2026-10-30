@@ -70,6 +70,7 @@ describe("New York dentistry source-review workflow", () => {
     expect(page).toContain('<section className="mt-7 grid gap-7">');
     expect(page).toContain('id="candidate-evidence"');
     expect(page).toContain('id={`evidence-${evidence.id}`}');
+    expect(page).toContain("document.getElementById(anchor)?.scrollIntoView");
   });
 
   it("keeps the workspace private, noindexed, reachable only from admin navigation, and outside public directory links", () => {
