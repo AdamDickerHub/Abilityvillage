@@ -272,7 +272,7 @@
 - [x] Record the New York-only intake policy, collection allowlist, Ability Village Directory Administrator ownership, and 24-month/90-day retention commitments in the private Firebase source registry
 - [x] Create a private dentist, practice, facility, and per-facility provider-candidate model with field-level source evidence and review status
 - [x] Approve and record a source-by-source authorization matrix before any Firebase candidate, practice, facility, or evidence record is captured
-- [ ] Configure a named least-privilege server-side Firebase mediator with no long-lived shared key; preserve direct-client denial and path allowlists (blocked: the current hosted web project exposes no Google workload identity to bind)
+- [ ] Configure a named least-privilege server-side Firebase mediator with no long-lived shared key; preserve direct-client denial and path allowlists (foundation: dedicated no-key/no-role Google service account created; blocked pending a billing-gated trusted OIDC host)
 - [ ] Import only source-authorized New York candidates into the private review queue; enforce one provider per distinct facility ZIP and never auto-publish
 - [ ] Review and verify source-backed special-needs, condition, insurance, new-patient, waitlist, hygienist, accessibility, sedation, and hospital-privilege statuses
 - [x] Add an administrator-only conversion action and source-evidence safeguards before public New York listings or filters are expanded

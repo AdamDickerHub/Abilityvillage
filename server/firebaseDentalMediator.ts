@@ -13,16 +13,21 @@ export type FirebaseDentalMediatorReadiness = {
   environment: "production";
   directClientAccess: "denied";
   allowedCollections: readonly FirebaseDentalMediatorCollection[];
-  servicePrincipal: null;
+  servicePrincipal: "ability-village-dentistry-medi@ability-village-dental-review.iam.gserviceaccount.com";
+  serviceAccountKeys: "none";
+  projectRole: "none";
+  workloadIdentityPool: null;
   authentication: "workload_identity_required";
   reason: string;
 };
 
 /**
  * The Firebase project is intentionally fail-closed until the hosting platform
- * provides a named non-human workload identity that can be bound to a custom,
- * path-limited Google Cloud role. A service-account key, browser Firebase SDK,
- * or personal Google session must never be used as a fallback.
+ * provides a trusted OIDC issuer for a named non-human identity that can be
+ * bound to a custom, path-limited Google Cloud role. The dedicated service
+ * account has no keys and no role until that narrow federation binding exists.
+ * A service-account key, browser Firebase SDK, or personal Google session must
+ * never be used as a fallback.
  */
 export function getFirebaseDentalMediatorReadiness(): FirebaseDentalMediatorReadiness {
   return {
@@ -31,9 +36,12 @@ export function getFirebaseDentalMediatorReadiness(): FirebaseDentalMediatorRead
     environment: "production",
     directClientAccess: "denied",
     allowedCollections: FIREBASE_DENTAL_MEDIATOR_COLLECTIONS,
-    servicePrincipal: null,
+    servicePrincipal: "ability-village-dentistry-medi@ability-village-dental-review.iam.gserviceaccount.com",
+    serviceAccountKeys: "none",
+    projectRole: "none",
+    workloadIdentityPool: null,
     authentication: "workload_identity_required",
-    reason: "No managed Google workload identity is available to this web project. Firebase candidate intake remains disabled; no Firestore reads or writes are attempted.",
+    reason: "The dedicated mediator service account has no keys and no role. The managed web host exposes no trusted OIDC issuer, so no workload identity pool or provider is configured. Firebase candidate intake remains disabled; no Firestore reads or writes are attempted.",
   };
 }
 

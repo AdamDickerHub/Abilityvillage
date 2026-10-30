@@ -15,7 +15,10 @@ describe("Firebase dental mediator boundary", () => {
       projectId: "ability-village-dental-review",
       environment: "production",
       directClientAccess: "denied",
-      servicePrincipal: null,
+      servicePrincipal: "ability-village-dentistry-medi@ability-village-dental-review.iam.gserviceaccount.com",
+      serviceAccountKeys: "none",
+      projectRole: "none",
+      workloadIdentityPool: null,
       authentication: "workload_identity_required",
     });
     expect(readiness.reason).toContain("no Firestore reads or writes are attempted");
