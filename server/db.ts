@@ -31,7 +31,10 @@ export async function getDb() {
 }
 
 /** Drop a stale pool after a query-level connection failure so a future read can reconnect. */
-export function resetDbConnection() {
+export function resetDbConnection(expectedDb?: Database) {
+  // Several public reads can fail together. Only the caller that still owns the
+  // active client may reset it; later failures should reuse the new retry pool.
+  if (expectedDb && _db !== expectedDb) return;
   const pool = _pool;
   _db = null;
   _pool = null;
@@ -50,7 +53,7 @@ export async function readPublicData<T>(label: string, query: (db: Database) => 
     return await query(firstDb);
   } catch (firstError) {
     console.warn(`[Public data] ${label} read failed; retrying with a fresh connection.`, firstError);
-    resetDbConnection();
+    resetDbConnection(firstDb);
   }
 
   const retryDb = await getDb();
@@ -59,7 +62,7 @@ export async function readPublicData<T>(label: string, query: (db: Database) => 
     return await query(retryDb);
   } catch (retryError) {
     console.warn(`[Public data] ${label} remains unavailable; rendering its empty fallback.`, retryError);
-    resetDbConnection();
+    resetDbConnection(retryDb);
     return fallback();
   }
 }

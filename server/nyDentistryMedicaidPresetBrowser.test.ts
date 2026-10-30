@@ -15,7 +15,13 @@ test("Dentistry hub sends visitors to the exact New York Dentist plus published 
     expect(await presetLink.getAttribute("href")).toBe(presetPath);
     expect((await presetLink.textContent()) ?? "").toMatch(/New York Dentist \+ Medicaid matches/);
     const localDentalLauncher = hub.getByRole("link", { name: "Browse local support" });
-    expect(await localDentalLauncher.getAttribute("href")).toBe(presetPath);
+    const localLauncherUrl = new URL(await localDentalLauncher.getAttribute("href") ?? "", baseURL);
+    expect(localLauncherUrl.pathname).toBe("/directory");
+    expect(localLauncherUrl.searchParams.get("region")).toBe("usa");
+    expect(localLauncherUrl.searchParams.get("state")).toBe("New York");
+    expect(localLauncherUrl.searchParams.get("type")).toBe("Professional");
+    expect(localLauncherUrl.searchParams.get("profession")).toBe("Dentist");
+    expect(localLauncherUrl.searchParams.get("insurance")).toBe("Medicaid");
 
     const results = await desktop.newPage();
     await results.goto(`${baseURL}${presetPath}`, { waitUntil: "domcontentloaded" });
