@@ -70,6 +70,7 @@ describe("New York dentistry source-review workflow", () => {
     expect(admin).toContain("Administrator access required");
     expect(admin).toContain("Repair public profession classification");
     expect(admin).toContain("REPAIR CLASSIFICATION");
+    expect(admin).toContain("const requestedCandidateId = Number(new URLSearchParams(search).get(\"candidate\"))");
     expect(dashboard).toContain("New York dental candidates");
     expect(read("client/src/pages/Dentistry.tsx")).not.toContain("/admin/dental-candidates/new-york");
     expect(read("client/src/pages/Directory.tsx")).not.toContain("/admin/dental-candidates/new-york");

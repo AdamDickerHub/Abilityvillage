@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Link } from "wouter";
+import { Link, useSearch } from "wouter";
 import { AlertTriangle, CheckCircle2, ChevronLeft, ClipboardCheck, ExternalLink, FileCheck2, Loader2, ShieldCheck, Stethoscope, XCircle } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -91,10 +91,12 @@ function parseList(value: unknown): string[] {
 export default function AdminNewYorkDentalCandidates() {
   const { user, loading } = useAuth();
   const isAdmin = user?.role === "admin";
+  const search = useSearch();
+  const requestedCandidateId = Number(new URLSearchParams(search).get("candidate"));
   const [status, setStatus] = useState<DisplayStatus>("intake_only");
   const [query, setQuery] = useState("");
   const [offset, setOffset] = useState(0);
-  const [selectedId, setSelectedId] = useState<number | null>(null);
+  const [selectedId, setSelectedId] = useState<number | null>(() => Number.isInteger(requestedCandidateId) && requestedCandidateId > 0 ? requestedCandidateId : null);
   const summary = trpc.dentistryReview.adminSummary.useQuery(undefined, { enabled: isAdmin });
   const list = trpc.dentistryReview.adminListCandidates.useQuery({ status, query: query.trim() || undefined, offset, limit: 20 }, { enabled: isAdmin });
 
