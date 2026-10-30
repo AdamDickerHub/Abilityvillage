@@ -68,6 +68,8 @@ describe("New York dentistry source-review workflow", () => {
     expect(page).toContain("Apply substantiated source status");
     expect(page).toContain("It cannot set a negative status or an insurance-network claim.");
     expect(page).toContain('<section className="mt-7 grid gap-7">');
+    expect(page).toContain('id="candidate-evidence"');
+    expect(page).toContain('id={`evidence-${evidence.id}`}');
   });
 
   it("keeps the workspace private, noindexed, reachable only from admin navigation, and outside public directory links", () => {
