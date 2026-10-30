@@ -1585,7 +1585,7 @@ export default function DirectoryPage() {
   const isFullDirectory = !conditionFilter && !isHealthcareDirectory && !isDentistDirectory && activeListingType === "Professional";
   const professionalResultLabel = isDentistDirectory ? "Dentists" : isHealthcareDirectory ? "Healthcare Professionals" : "Professionals";
   const directoryTitle = conditionFilter
-    ? `${locationTitle ? `${locationTitle} ` : ""}${conditionFilter} ${listingTypeLabel}`
+    ? `${locationTitle ? `${locationTitle} ` : ""}${conditionFilter}${isDentistDirectory ? " Dentist Directory" : ` ${listingTypeLabel}`}`
     : isDentistDirectory
       ? `${locationTitle ? `${locationTitle} ` : ""}Dentist Directory`
       : isHealthcareDirectory
@@ -2239,7 +2239,9 @@ export default function DirectoryPage() {
             </div>
             <p className="text-sm text-gray-500 mb-5">
               {conditionFilter
-                ? `Professional matches for ${conditionFilter}, including therapists, doctors, specialists, and support services. Click any card for full details.`
+                ? isDentistDirectory
+                  ? `Published dentist classifications matched to ${conditionFilter}. A condition match is source-reported information, not a guarantee of care fit, availability, insurance, accommodations, or treatment.`
+                  : `Professional matches for ${conditionFilter}, including therapists, doctors, specialists, and support services. Click any card for full details.`
                 : isDentistDirectory
                   ? "Published dentist classifications in the Ability Village directory. Insurance details are discovery signals only; confirm current participation and care directly with the practice."
                   : activeListingType === "Professional"

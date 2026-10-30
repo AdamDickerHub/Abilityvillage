@@ -21,6 +21,8 @@ The official Schenectady page lists cerebral palsy and describes its special-nee
 
 **Reviewed and published:** 30 October 2026. The practice-level cerebral-palsy claim and separate numbered-address evidence were substantiated in the administrator review queue, then the separate final-approval plus `PUBLISH` workflow created public directory listing **#504372**. The listing does not make an individual-provider, insurance, availability, accessibility, sedation, hospital-privilege, or clinical-fit claim.
 
+**Classification repair and public verification:** A post-publication check found that this reviewed dental practice was stored as an organization, which excluded it from the exact Dentist filter. On 30 October 2026, the administrator-only `REPAIR CLASSIFICATION` action changed only its public type, category, and specialty to **Professional / Dentist**. The live New York + Dentist + Cerebral Palsy route then returned this one listing. No evidence, condition, address, insurance, availability, accessibility, sedation, hospital-privilege, or care-fit claim changed.
+
 ## Louis Siegelman, DDS
 
 The official PTSD page says Dr. Louis Siegelman has experience treating patients with anxiety, including PTSD. The official contact information gives the New York City office address. The private candidate uses only **PTSD (Post-Traumatic Stress Disorder)**. [5] [6]

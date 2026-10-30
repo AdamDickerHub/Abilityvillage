@@ -29,6 +29,8 @@ describe("directory profession classification", () => {
   it("labels an exact Dentist route honestly and does not promise a generic-professional result count", () => {
     expect(directory).toContain("const isDentistDirectory");
     expect(directory).toContain("Dentist Directory");
+    expect(directory).toContain('conditionFilter}${isDentistDirectory ? " Dentist Directory"');
+    expect(directory).toContain("Published dentist classifications matched to");
     expect(directory).toContain("No complete, location-identified dentist records were found for these published filters.");
     expect(directory).toContain("A missing result is not a statement about a practice’s services or insurance.");
     expect(dentistry).toContain("hasNewYorkDentistMatches");
