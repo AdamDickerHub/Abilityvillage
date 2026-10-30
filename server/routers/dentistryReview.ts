@@ -338,8 +338,11 @@ export const dentistryReviewRouter = router({
         throw new TRPCError({ code: "BAD_REQUEST", message: "The required address evidence is missing or no longer eligible for publication." });
       }
       const sourceId = `dentistry-review:${candidate.id}`;
-      const listingType = candidate.record_type === "provider_facility" ? "Professional" : "Organization";
-      const category = candidate.record_type === "provider_facility" ? "Dentist" : "Dental practice";
+      // Both an individual dentist and a reviewed dental practice belong in the
+      // public professional search. A practice cannot be surfaced through the
+      // Dentist filter if it is stored as an Organization or “Dental practice”.
+      const listingType = "Professional";
+      const category = "Dentist";
       const now = new Date();
       await db.execute(sql`
         INSERT INTO directory_listings
@@ -379,6 +382,33 @@ export const dentistryReviewRouter = router({
       `);
       await appendEvent(db, input.id, ctx.user.id, "published", `Explicit PUBLISH confirmation created or updated public listing #${listingId} from reviewed address evidence #${addressEvidence.id}.`, Number(addressEvidence.id));
       return { success: true, listingId, notice: "A reviewed source-dated directory listing was created. It does not certify care fit or current availability." };
+    }),
+
+  adminRepairPublishedClassification: adminProcedure
+    .input(z.object({ id: z.number().int().positive(), confirmation: z.literal("REPAIR CLASSIFICATION") }))
+    .mutation(async ({ input, ctx }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
+      const candidateResult = await db.execute(sql`
+        SELECT id, record_status, published_listing_id
+        FROM dentistry_review_candidates
+        WHERE id = ${input.id} AND facility_state = 'NY'
+        LIMIT 1
+      `);
+      const candidate = rowsOf(candidateResult)[0];
+      const listingId = Number(candidate?.published_listing_id ?? 0);
+      if (!candidate || candidate.record_status !== "published" || !listingId) {
+        throw new TRPCError({ code: "BAD_REQUEST", message: "Only an existing reviewed public listing can receive this classification repair." });
+      }
+      const result = await db.execute(sql`
+        UPDATE directory_listings
+        SET type = 'Professional', category = 'Dentist', specialties = ${JSON.stringify(["Dentist"])}
+        WHERE id = ${listingId} AND sourceId = ${`dentistry-review:${candidate.id}`}
+      `);
+      const affectedRows = Number((result as any)?.[0]?.affectedRows ?? 0);
+      if (affectedRows < 1) throw new TRPCError({ code: "NOT_FOUND", message: "The reviewed public listing was not found for this candidate." });
+      await appendEvent(db, input.id, ctx.user.id, "published", `Corrected public listing #${listingId} to the exact Professional / Dentist classification without changing any source claim.`);
+      return { success: true, listingId, notice: "The reviewed public listing now uses the exact Professional / Dentist classification. No clinical, insurance, availability, or accessibility claim changed." };
     }),
 });
 

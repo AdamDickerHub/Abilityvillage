@@ -38,6 +38,10 @@ describe("New York dentistry source-review workflow", () => {
     expect(router).toContain("evidence_status = 'substantiated_for_draft'");
     expect(router).toContain("public_label IS NOT NULL");
     expect(router).toContain("directorySourceEvidence");
+    expect(router).toContain('const listingType = "Professional"');
+    expect(router).toContain('const category = "Dentist"');
+    expect(router).toContain("adminRepairPublishedClassification: adminProcedure");
+    expect(router).toContain('confirmation: z.literal("REPAIR CLASSIFICATION")');
     expect(router).toContain("No contact, draft, or public listing was created.");
     expect(router).not.toMatch(/firebase\.googleapis|firestore|initializeApp|FIREBASE_/i);
   });
@@ -64,6 +68,8 @@ describe("New York dentistry source-review workflow", () => {
     expect(admin).toContain("const isAdmin = user?.role === \"admin\"");
     expect(admin).toContain("noindex");
     expect(admin).toContain("Administrator access required");
+    expect(admin).toContain("Repair public profession classification");
+    expect(admin).toContain("REPAIR CLASSIFICATION");
     expect(dashboard).toContain("New York dental candidates");
     expect(read("client/src/pages/Dentistry.tsx")).not.toContain("/admin/dental-candidates/new-york");
     expect(read("client/src/pages/Directory.tsx")).not.toContain("/admin/dental-candidates/new-york");
