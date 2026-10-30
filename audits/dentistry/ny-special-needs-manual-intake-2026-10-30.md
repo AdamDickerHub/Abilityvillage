@@ -16,6 +16,7 @@
 | `columbia-pediatric-dentistry-10032-2026-10-30` | Columbia University Pediatric Dentistry Clinic | 722 West 168th Street (entrance on Haven Ave), New York, NY 10032 | The official clinic page states care is for children 8 and under and adolescents with special healthcare needs; its services list includes “Special Needs.” | The official clinic page states payment includes New York State Medicaid Managed Care and New York State Medicaid with a valid card. | The page describes sedation and general anesthesia for children; it gives the appointment phone and clinic address. | New-patient availability, waitlist, hygienist count, accessibility detail, hospital privileges, named provider, condition-specific capability. |
 | `siuh-dental-medicine-10305-2026-10-30` | Staten Island University Hospital — Dental Medicine | 475 Seaview Avenue, Staten Island, NY 10305 | The official program page identifies eligible patients as including individuals with disabilities and lists “Dentistry for individuals with disabilities.” | The official program page lists Medicaid among accepted insurances and says Medicaid-covered people are eligible subject to financial screening. | The page states comprehensive adult and pediatric care, a limited walk-in policy, and dental resident/attending supervision. | New-patient availability, waitlist, hygienist count, accessibility detail, sedation, hospital privileges, named provider, condition-specific capability. |
 | `northwell-health-dental-clinic-11040-2026-10-30` | Northwell Health Dental Clinic | 270-05 76th Avenue, 1st Floor, New Hyde Park, NY 11040 | Northwell describes pediatric dentistry for children with special health care needs and states its department is a regional referral center for special-needs children. | New York State Department of Health lists the facility in its “Dental Clinics that Accept Medicaid” directory. | Northwell describes treatment under sedation and general anesthesia; its clinic page names the location and phone. | New-patient availability, waitlist, hygienist count, accessibility detail, hospital privileges, named provider, condition-specific capability. |
+| `ron-kosinski-nyu-10010-2026-10-30` | Ron Kosinski, DMD — provider-to-facility candidate at NYU Dentistry Oral Health Center for People with Disabilities | 345 E. 24th Street, 8th floor, New York, NY 10010 | The current official center page identifies Ron Kosinski, DMD at the center in its educational mission section. The facility-level disability-care claim remains separate from the provider relationship. | No provider-specific insurance claim. The broader NYU Medicaid statement remains **requires confirmation** for this facility and provider. | The official center page identifies him as DMD and names the center; facility-level accommodations/sedation are not converted into a provider-specific service claim. | Current patient roster or schedule, new-patient availability, waitlist, hygienist count, provider-specific accessibility/sedation, hospital privileges, conditions, and provider-specific Medicaid acceptance. |
 
 ## Field-level evidence plan
 
@@ -23,12 +24,12 @@ Each Firebase bundle contains the following common record controls:
 
 - `candidate_status: intake_only`
 - `facility_state: NY`
-- `record_type: practice_facility`
+- `record_type: practice_facility` or `provider_facility`, but only when a source names the individual and the facility relationship
 - `profession: Dentist`
 - `insurance_status`, `new_patient_status`, `waitlist_status`, `hygienist_status`, `accessibility_status`, `sedation_status`, and `hospital_privileges_status` using only the workflow’s defined values.
 - An `evidence` array with `field_key`, source role/organization/title/URL, source-check timestamp, scope, exact supporting text, and a public-label draft only when the evidence is attributable to the specific facility.
 
-The candidate names are normalized to the named facility. They are deliberately one practice/facility candidate per ZIP, consistent with the review model’s deduplication rule. No named dentist is being inferred from a facility page.
+Facility candidates are normalized to the named facility. They are deliberately one practice/facility candidate per ZIP, consistent with the review model’s deduplication rule. The one named provider candidate is a separate `provider_facility` record with a source-backed relationship and does not infer clinical, coverage, or availability claims from the facility.
 
 ## Sources
 

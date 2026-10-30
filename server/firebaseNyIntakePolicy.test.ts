@@ -15,11 +15,12 @@ describe("Firebase New York dentistry intake policy", () => {
     expect(record).toContain("Google Analytics and Gemini in Firebase were not enabled");
     expect(record).toContain("allow read, write: if false;");
     expect(record).toContain("dentistry_source_registry/ny_intake_policy_v1");
-    expect(record).toContain("four manually entered, `intake_only` facility candidate bundles");
+    expect(record).toContain("five manually entered, `intake_only` candidate bundles");
     expect(record).toContain("NYU Dentistry Oral Health Center for People with Disabilities (10010)");
     expect(record).toContain("Columbia University Pediatric Dentistry Clinic (10032)");
     expect(record).toContain("Staten Island University Hospital — Dental Medicine (10305)");
     expect(record).toContain("Northwell Health Dental Clinic (11040)");
+    expect(record).toContain("Ron Kosinski, DMD provider-to-facility candidate at NYU (10010)");
     expect(record).toContain("No Firebase path may be treated as a public directory");
   });
 

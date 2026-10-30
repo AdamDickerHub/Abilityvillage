@@ -23,7 +23,7 @@ service cloud.firestore {
 }
 ```
 
-The governance path `dentistry_source_registry/ny_intake_policy_v1` stores the approved policy metadata. The private `dentistry_review_intake` collection also now contains four manually entered, `intake_only` facility candidate bundles: NYU Dentistry Oral Health Center for People with Disabilities (10010), Columbia University Pediatric Dentistry Clinic (10032), Staten Island University Hospital — Dental Medicine (10305), and Northwell Health Dental Clinic (11040). Each bundle is source-scoped and listed in [the manual intake record](ny-special-needs-manual-intake-2026-10-30.md). They contain no patient, caregiver, appointment, insurance-member, or credential data and are not public listings.
+The governance path `dentistry_source_registry/ny_intake_policy_v1` stores the approved policy metadata. The private `dentistry_review_intake` collection also now contains five manually entered, `intake_only` candidate bundles: four facility candidates—NYU Dentistry Oral Health Center for People with Disabilities (10010), Columbia University Pediatric Dentistry Clinic (10032), Staten Island University Hospital — Dental Medicine (10305), and Northwell Health Dental Clinic (11040)—plus the separately source-backed Ron Kosinski, DMD provider-to-facility candidate at NYU (10010). Each bundle is source-scoped and listed in [the manual intake record](ny-special-needs-manual-intake-2026-10-30.md). They contain no patient, caregiver, appointment, insurance-member, or credential data and are not public listings.
 
 ## Approved scope and retention
 
@@ -36,17 +36,17 @@ The policy is limited to New York dentists, practices, facilities, and claim-spe
 
 No Firebase path may be treated as a public directory, search index, or automatic feed into `directory_listings`. Each public record remains subject to the existing explicit Ability Village final-approval workflow and audit trail.
 
-Reviewed source evidence and publication audit history are to be retained for 24 months. Candidate records marked `do_not_publish` or `not_substantiated` are to be deleted after 90 days. This is a policy commitment, not an automated deletion job; the four current `intake_only` candidate bundles retain their next-review dates but no retention timer or automatic public workflow has been configured.
+Reviewed source evidence and publication audit history are to be retained for 24 months. Candidate records marked `do_not_publish` or `not_substantiated` are to be deleted after 90 days. This is a policy commitment, not an automated deletion job; the five current `intake_only` candidate bundles retain their next-review dates but no retention timer or automatic public workflow has been configured.
 
 The Firebase intake must never contain patient or caregiver data, clinical records, appointments, insurance or member identifiers, raw-source harvesting, or credentials. It is limited to the minimum public-business information and dated, claim-specific evidence that a reviewer is authorized to retain.
 
 ## Application connection hold
 
-No app credential, Firebase client configuration, service account key, application-mediated Firebase connection, or public listing has been created. The project’s browser-console owner access does not make a source authorized for collection or publication. The four console-created private candidate bundles are authorized only under the separate manual administrator-console exception below.
+No app credential, Firebase client configuration, service account key, application-mediated Firebase connection, or public listing has been created. The project’s browser-console owner access does not make a source authorized for collection or publication. The five console-created private candidate bundles are authorized only under the separate manual administrator-console exception below.
 
 The Directory Administrator approved the manual-only source matrix on 30 October 2026. It permits only the exact, bounded uses recorded there and continues to exclude bulk or aggregate NYSED provider data, InsureKidsNow provider enumeration, and all outreach. The source registry and review rules are described in [the New York dental source registry](ny-dental-source-registry.md).
 
-The approved manual-only decisions are in the [New York dentistry source authorization matrix](ny-dental-source-authorization-matrix.md). The later manual exception authorizes only the four documented console-created candidate bundles; it does not activate an application write, a Firestore-to-directory sync, or publication.
+The approved manual-only decisions are in the [New York dentistry source authorization matrix](ny-dental-source-authorization-matrix.md). The later manual exception authorizes only the five documented console-created candidate bundles; it does not activate an application write, a Firestore-to-directory sync, or publication.
 
 A future application connection must use a named non-human principal with least-privilege access, no Owner or Editor role, and no long-lived shared key. It must be a server-side, path-allowlisted mediator that enforces New York state scope, source URL and timestamp requirements, allowed workflow transitions, the ZIP-level deduplication rule, and the separate final-publication gate. Direct browser/client Firebase access remains disabled.
 

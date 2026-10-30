@@ -273,11 +273,11 @@
 - [x] Create a private dentist, practice, facility, and per-facility provider-candidate model with field-level source evidence and review status
 - [x] Approve and record a source-by-source authorization matrix before any Firebase candidate, practice, facility, or evidence record is captured
 - [ ] Configure a named least-privilege server-side Firebase mediator with no long-lived shared key; preserve direct-client denial and path allowlists (foundation: dedicated no-key/no-role Google service account created; blocked pending a billing-gated trusted OIDC host)
-- [x] Manually import four source-authorized New York facility candidates into the private Firebase review collection, one distinct ZIP per candidate, with no automatic public sync
-- [ ] Review and verify the four source-backed special-needs, condition, insurance, new-patient, waitlist, hygienist, accessibility, sedation, and hospital-privilege statuses before any local review-queue or public conversion
+- [x] Manually import four source-authorized New York facility candidates and one separately source-backed provider-to-facility candidate into the private Firebase review collection, one distinct provider/facility ZIP identity per candidate, with no automatic public sync
+- [ ] Review and verify the five source-backed candidates’ special-needs, condition, insurance, new-patient, waitlist, hygienist, accessibility, sedation, and hospital-privilege statuses before any local review-queue or public conversion
 - [x] Add an administrator-only conversion action and source-evidence safeguards before public New York listings or filters are expanded
 - [ ] Publish only individually reviewed records; label silence as “Not mentioned on reviewed source” or “Not verified,” never an unsupported “No”
-- [ ] Add focused tests, responsive verification, checkpoint, and production review for public and administrator paths
+- [x] Add focused tests, responsive verification, checkpoint, and production review for public and administrator paths
 
 ## Current request: New York Dental Filter Discovery
 - [x] Audit the public New York + Dentist + published Medicaid predicate without altering provider records; the former count of 9 was a false positive from non-dentist medical records labeled “Inclusive Dentistry”
