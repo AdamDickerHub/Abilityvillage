@@ -50,8 +50,8 @@ describe("New York dentistry source-review workflow", () => {
     expect(router).toContain('"Not verified"');
     expect(router).toContain('"Requires confirmation"');
     expect(page).toContain("They must never turn silence into an unsupported negative public claim.");
-    expect(page).toContain("Firebase intake is not connected");
-    expect(page).toContain("No source is being harvested or imported.");
+    expect(page).toContain("Firebase project is private; candidate intake is disabled");
+    expect(page).toContain("no source is being harvested or imported.");
   });
 
   it("keeps the workspace private, noindexed, reachable only from admin navigation, and outside public directory links", () => {

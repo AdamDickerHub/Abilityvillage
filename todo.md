@@ -268,9 +268,12 @@
 
 ## Current request: New York Dentistry Directory — Source-Reviewed Firebase Intake
 - [x] Audit the existing public directory, live production schema, and New York dental-coverage baseline without modifying listings
-- [ ] Authorize a read-only Firebase project and identify the approved collection(s), data owner, and retention scope
+- [x] Create the private `ability-village-dental-review` Firebase project and default Firestore database in `nam5`, with Spark, Analytics/Gemini disabled, and production-mode client denial rules
+- [x] Record the New York-only intake policy, collection allowlist, Ability Village Directory Administrator ownership, and 24-month/90-day retention commitments in the private Firebase source registry
 - [x] Create a private dentist, practice, facility, and per-facility provider-candidate model with field-level source evidence and review status
-- [ ] Import only Firebase-authorized candidates into the private review queue; enforce one provider per distinct facility ZIP and never auto-publish
+- [ ] Approve a source-by-source authorization matrix before any Firebase candidate, practice, facility, or evidence record is captured
+- [ ] Configure a named least-privilege server-side Firebase mediator with no long-lived shared key; preserve direct-client denial and path allowlists
+- [ ] Import only source-authorized New York candidates into the private review queue; enforce one provider per distinct facility ZIP and never auto-publish
 - [ ] Review and verify source-backed special-needs, condition, insurance, new-patient, waitlist, hygienist, accessibility, sedation, and hospital-privilege statuses
 - [x] Add an administrator-only conversion action and source-evidence safeguards before public New York listings or filters are expanded
 - [ ] Publish only individually reviewed records; label silence as “Not mentioned on reviewed source” or “Not verified,” never an unsupported “No”
