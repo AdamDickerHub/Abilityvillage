@@ -20,20 +20,21 @@ describe("New York special-needs dentistry discovery", () => {
     const directoryRouter = readFileSync(new URL("../server/routers/directory.ts", import.meta.url), "utf8");
 
     expect(dentistry).toContain('id="new-york-special-needs-dentistry"');
-	    expect(dentistry).toContain("New York Dentist + Medicaid");
+	    expect(dentistry).toContain("verified New York dental listings");
 	    expect(dentistry).toContain("Published sedation options");
 	    expect(dentistry).toContain("sedation=published");
 	    expect(dentistry).toContain("call to ask");
-	    expect(dentistry).toContain("NEW_YORK_MEDICAID_DENTIST_DIRECTORY_HREF");
-	    expect(dentistry).toContain('profession=Dentist&insurance=Medicaid');
-	    expect(dentistry).toContain("A published insurance detail is a discovery signal");
-	    expect(dentistry).toContain("trpc.directory.search.useQuery(NEW_YORK_MEDICAID_DENTIST_QUERY");
-	    expect(dentistry).toContain('directoryQuery="" defaultProfession="Dentist" defaultCountry="United States" defaultStateOrProvince="New York" defaultInsurance="Medicaid"');
+	    expect(dentistry).toContain("NEW_YORK_DENTIST_DIRECTORY_HREF");
+	    expect(dentistry).toContain('profession=Dentist"');
+	    expect(dentistry).toContain("Add the Medicaid filter only when an office has published an insurance detail");
+	    expect(dentistry).toContain("trpc.directory.search.useQuery(NEW_YORK_DENTIST_QUERY");
+	    expect(dentistry).toContain('directoryQuery="" defaultProfession="Dentist" defaultCountry="United States" defaultStateOrProvince="New York"');
+	    expect(dentistry).not.toContain('defaultInsurance="Medicaid"');
 	    expect(dentistry).not.toContain('directoryQuery="sensory friendly special needs dentist"');
 	    expect(directory).toContain("isLegacyDentistryDefault");
 	    expect(directory).toContain('state: isLegacyDentistryDefault ? "NY" : urlStateRaw');
 	    expect(directory).toContain('const effectiveUrlProfession = isLegacyDentistryDefault ? "Dentist" : urlProfession');
-	    expect(directory).toContain('const effectiveUrlInsurance = isLegacyDentistryDefault ? "Medicaid" : urlInsurance');
+	    expect(directory).toContain("const effectiveUrlInsurance = urlInsurance");
 	    expect(approvals).toContain('normalizedQuery === "ny"');
     expect(approvals).toContain('subdivision === "ny"');
     expect(directory).toContain('params.get("sedation") === "published"');

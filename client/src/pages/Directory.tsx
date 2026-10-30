@@ -774,14 +774,14 @@ export default function DirectoryPage() {
   const urlStateRaw = params.get("state") ?? params.get("province") ?? "";
   const normalizedUrlCategory = urlCategory.trim().toLowerCase();
   // Earlier Dentistry hub links used only a broad category. Keep those durable
-  // URLs useful by applying the approved New York Dentist + published Medicaid
-  // discovery defaults instead of borrowing an old province from device state.
+  // URLs useful by applying the verified New York Dentist discovery default
+  // instead of borrowing an old province from device state.
   const isLegacyDentistryDefault = ["inclusive dentistry", "dentistry"].includes(normalizedUrlCategory)
     && !urlRegion && !urlCountry && !urlStateRaw && !urlCity && !urlProfession && !urlInsurance;
   const effectiveUrlType = isLegacyDentistryDefault ? "Professional" : urlType;
   const effectiveUrlCategory = isLegacyDentistryDefault ? "" : urlCategory;
   const effectiveUrlProfession = isLegacyDentistryDefault ? "Dentist" : urlProfession;
-  const effectiveUrlInsurance = isLegacyDentistryDefault ? "Medicaid" : urlInsurance;
+  const effectiveUrlInsurance = urlInsurance;
 
   const urlLocationScope = useMemo(() => normalizeDirectoryLocationScope({
     region: isLegacyDentistryDefault ? "usa" : urlRegion,

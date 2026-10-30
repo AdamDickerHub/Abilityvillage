@@ -274,9 +274,9 @@
 - [x] Approve and record a source-by-source authorization matrix before any Firebase candidate, practice, facility, or evidence record is captured
 - [x] Keep the named no-key/no-role Firebase mediator disabled and direct-client denial active; per Directory Administrator decision, do not enable billing or a trusted OIDC host
 - [x] Manually import four source-authorized New York facility candidates and one separately source-backed provider-to-facility candidate into the private Firebase review collection, one distinct provider/facility ZIP identity per candidate, with no automatic public sync
-- [x] Review the five source-backed candidates’ special-needs, condition, insurance, new-patient, waitlist, hygienist, accessibility, sedation, and hospital-privilege statuses in the private field-review record; keep all candidates `intake_only` and require fresh approved evidence before local conversion
+- [x] Review the five source-backed candidates’ special-needs, condition, insurance, new-patient, waitlist, hygienist, accessibility, sedation, and hospital-privilege statuses in the private field-review record; two individually reviewed listings are published while three candidates remain `intake_only` pending their own evidence review
 - [x] Add an administrator-only conversion action and source-evidence safeguards before public New York listings or filters are expanded
-- [x] Preserve the public publication hold: no candidate was published, source silence is documented as “Not mentioned on reviewed source” or “Not verified,” and no unsupported “No” was created
+- [x] Publish only individually reviewed records: Louis Siegelman, DDS (provider-specific PTSD) and Pediatric Dental Group of New York (practice-level cerebral palsy) completed evidence review and the separate final approval; source silence remains “Not mentioned on reviewed source” or “Not verified,” never an unsupported “No”
 - [x] Add focused tests, responsive verification, checkpoint, and production review for public and administrator paths
 
 ## Current request: New York Dental Filter Discovery

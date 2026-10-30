@@ -193,14 +193,13 @@ const FUNDING_OPTIONS = [
   },
 ];
 
-const NEW_YORK_MEDICAID_DENTIST_DIRECTORY_HREF = "/directory?region=usa&state=NY&type=Professional&profession=Dentist&insurance=Medicaid";
 const NEW_YORK_DENTIST_DIRECTORY_HREF = "/directory?region=usa&state=NY&type=Professional&profession=Dentist";
-const NEW_YORK_MEDICAID_DENTIST_QUERY = {
+const NEW_YORK_MEDICAID_DENTIST_DIRECTORY_HREF = "/directory?region=usa&state=NY&type=Professional&profession=Dentist&insurance=Medicaid";
+const NEW_YORK_DENTIST_QUERY = {
   region: "usa",
   state: "NY",
   type: "Professional" as const,
   profession: "Dentist",
-  insurance: "Medicaid",
   sortBy: "relevance" as const,
   limit: 1,
   offset: 0,
@@ -209,14 +208,14 @@ const NEW_YORK_MEDICAID_DENTIST_QUERY = {
 export default function DentistryPage() {
   const { country: detectedCountry, state: detectedState } = useGeo();
   const [showInternationalFunding, setShowInternationalFunding] = useState(false);
-  const newYorkMedicaidDentistQuery = trpc.directory.search.useQuery(NEW_YORK_MEDICAID_DENTIST_QUERY, {
+  const newYorkDentistQuery = trpc.directory.search.useQuery(NEW_YORK_DENTIST_QUERY, {
     staleTime: 30_000,
   });
-  const newYorkMedicaidDentistCount = newYorkMedicaidDentistQuery.data?.total;
-  const hasNewYorkMedicaidDentistMatches = typeof newYorkMedicaidDentistCount === "number" && newYorkMedicaidDentistCount > 0;
-  const newYorkMedicaidDentistLabel = hasNewYorkMedicaidDentistMatches
-    ? `${newYorkMedicaidDentistCount} New York Dentist + Medicaid ${newYorkMedicaidDentistCount === 1 ? "match" : "matches"}`
-    : "New York Dentist + Medicaid directory";
+  const newYorkDentistCount = newYorkDentistQuery.data?.total;
+  const hasNewYorkDentistMatches = typeof newYorkDentistCount === "number" && newYorkDentistCount > 0;
+  const newYorkDentistLabel = hasNewYorkDentistMatches
+    ? `${newYorkDentistCount} New York dentist ${newYorkDentistCount === 1 ? "listing" : "listings"}`
+    : "New York Dentist directory";
   const localizedFundingOptions = useMemo(() => {
     if (showInternationalFunding || !detectedCountry) return FUNDING_OPTIONS;
     const normalizedCountry = detectedCountry.toLowerCase();
@@ -257,7 +256,7 @@ export default function DentistryPage() {
         hubTableOfContents={[
           { label: "Sign the Dental Access petition", href: "#dental-petition-notice-heading" },
           { label: "Plan the next dental visit", href: "#sensory-dentist-start-heading" },
-          { label: "Find New York Dentist + Medicaid matches", href: NEW_YORK_MEDICAID_DENTIST_DIRECTORY_HREF },
+          { label: "Find New York dentists", href: NEW_YORK_DENTIST_DIRECTORY_HREF },
           { label: "Use the Open the Dental Chair pathway", href: "#open-dental-chair-pathway" },
         ]}
         breadcrumb={[{ label: "Dentistry Resource Hub", href: "/dentistry" }]}
@@ -275,7 +274,7 @@ export default function DentistryPage() {
 		                <div className="rounded-2xl border border-white/20 bg-white/10 p-5">
 		                  <h3 className="text-lg font-bold text-white">Looking for care now?</h3>
 		                  <p className="mt-2 text-sm leading-6 text-slate-100">The petition is a campaign for better access. Use the directory and call each office directly to confirm current supports, availability, and fit.</p>
-		                  <Link href={NEW_YORK_MEDICAID_DENTIST_DIRECTORY_HREF} className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-amber-200 underline underline-offset-4 hover:text-white"><MapPin className="h-4 w-4" />Browse New York Dentist + Medicaid matches</Link>
+		                  <Link href={NEW_YORK_DENTIST_DIRECTORY_HREF} className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-amber-200 underline underline-offset-4 hover:text-white"><MapPin className="h-4 w-4" />Browse New York dental listings</Link>
 		                </div>
 	              </div>
 	            </section>
@@ -287,7 +286,7 @@ export default function DentistryPage() {
 		                  <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-700">A good first conversation can help an office prepare for sensory, communication, mobility, behavioral, and medical needs. Use the guide to plan questions, request a low-pressure introduction, and identify practical accommodations before booking.</p>
 		                  <div className="mt-6 flex flex-wrap gap-3">
 		                    <Link href="/dentistry/sensory-friendly" className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-teal-800"><Heart className="h-4 w-4" />Open sensory-friendly dentist guide <ArrowRight className="h-4 w-4" /></Link>
-		                    <Link href={NEW_YORK_MEDICAID_DENTIST_DIRECTORY_HREF} className="inline-flex items-center gap-2 rounded-xl border border-teal-300 bg-white px-5 py-3 text-sm font-bold text-teal-900 transition-colors hover:bg-teal-100"><MapPin className="h-4 w-4" />Browse New York Dentist + Medicaid matches</Link>
+		                    <Link href={NEW_YORK_DENTIST_DIRECTORY_HREF} className="inline-flex items-center gap-2 rounded-xl border border-teal-300 bg-white px-5 py-3 text-sm font-bold text-teal-900 transition-colors hover:bg-teal-100"><MapPin className="h-4 w-4" />Browse New York dental listings</Link>
                   </div>
                 </div>
                 <Link href="/petiton_for_dental_care" className="group relative isolate min-h-[330px] overflow-hidden bg-slate-950 p-7 text-white sm:p-9" aria-label="Open the Dental Access for Every Ability petition for special-needs dental care">
@@ -347,23 +346,23 @@ export default function DentistryPage() {
 	                  </div>
 	                  <div className="flex flex-wrap gap-3 pt-2">
 	                    <Link href="/dentistry/sensory-friendly" className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-slate-700"><ClipboardList className="h-4 w-4" />Use the dental-visit questions <ArrowRight className="h-4 w-4" /></Link>
-		                    <Link href={NEW_YORK_MEDICAID_DENTIST_DIRECTORY_HREF} className="inline-flex items-center gap-2 rounded-xl border-2 border-slate-800 bg-white px-5 py-3 text-sm font-bold text-slate-950 transition-colors hover:bg-slate-100"><MapPin className="h-4 w-4" />View New York Dentist + Medicaid matches</Link>
+		                    <Link href={NEW_YORK_DENTIST_DIRECTORY_HREF} className="inline-flex items-center gap-2 rounded-xl border-2 border-slate-800 bg-white px-5 py-3 text-sm font-bold text-slate-950 transition-colors hover:bg-slate-100"><MapPin className="h-4 w-4" />View New York dental listings</Link>
 	                  </div>
 	                </div>
 	              </div>
 	              <p className="mt-7 border-t border-slate-200 pt-5 text-xs leading-5 text-slate-600">For background on individualized care, accommodation, coordination, and referral decisions, review the <a className="font-bold text-slate-900 underline underline-offset-2" href="https://www.aapd.org/research/oral-health-policies--recommendations/management-of-dental-patients-with-special-health-care-needs/" target="_blank" rel="noreferrer">American Academy of Pediatric Dentistry’s guidance for patients with special health care needs</a> and the <a className="font-bold text-slate-900 underline underline-offset-2" href="https://www.nidcr.nih.gov/health-info/developmental-disabilities" target="_blank" rel="noreferrer">National Institute of Dental and Craniofacial Research’s developmental-disabilities oral-health resources</a>.</p>
 	            </section>
-		          <HubLocalDiscovery hubName="dental care" directoryQuery="" defaultProfession="Dentist" defaultCountry="United States" defaultStateOrProvince="New York" defaultInsurance="Medicaid" description="Start with the published New York Dentist + Medicaid matches. You can change location or add a condition, age, telehealth, or accessibility filter when it is useful to you, then use this hub’s preparation and funding resources." professionalOnly />
+		          <HubLocalDiscovery hubName="dental care" directoryQuery="" defaultProfession="Dentist" defaultCountry="United States" defaultStateOrProvince="New York" description="Start with published New York dentist listings. You can add an insurance, condition, age, telehealth, or accessibility filter when it is useful to you, then use this hub’s preparation and funding resources." professionalOnly />
 	          <section id="new-york-special-needs-dentistry" className="rounded-2xl border border-teal-100 bg-teal-50 p-6 sm:p-8">
 	              <div className="grid gap-8 lg:grid-cols-[1.1fr_.9fr] lg:items-start">
 	                <div>
 	                  <p className="text-sm font-bold uppercase tracking-[0.14em] text-teal-800">{detectedState === "New York" ? "Your New York discovery focus" : "New York discovery focus"}</p>
 	                  <h2 className="mt-2 text-3xl font-bold text-slate-950" style={{ fontFamily: "'Playfair Display', serif" }}>Special-needs dentistry in New York</h2>
 	                  <p className="mt-3 max-w-2xl text-slate-700">Use the New York dental directory to find published listings, then call the office to confirm fit. We are expanding coverage through source review, and every new candidate is checked privately before it can appear publicly.</p>
-                  <p className="mt-3 max-w-2xl text-sm leading-6 text-teal-950"><strong>Start with the Dentist + Medicaid filter.</strong> {typeof newYorkMedicaidDentistCount !== "number" ? "The directory will show complete published dentist records when its check finishes." : hasNewYorkMedicaidDentistMatches ? `It currently finds ${newYorkMedicaidDentistCount} complete published dentist ${newYorkMedicaidDentistCount === 1 ? "record" : "records"} in New York.` : "No complete published dentist record currently matches both filters in New York; we do not substitute general medical listings."} A published insurance detail is a discovery signal—not confirmation of current plan participation, covered care, or appointment availability.</p>
-	                  <div className="mt-5 flex flex-wrap gap-3">
-	                    <Link data-testid="ny-dentist-medicaid-directory-link" href={NEW_YORK_MEDICAID_DENTIST_DIRECTORY_HREF} className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-teal-800"><MapPin className="h-4 w-4" />View {newYorkMedicaidDentistLabel}</Link>
-	                    <Link href={NEW_YORK_DENTIST_DIRECTORY_HREF} className="inline-flex items-center gap-2 rounded-xl border border-teal-300 bg-white px-5 py-3 text-sm font-bold text-teal-800 transition hover:bg-teal-100"><Smile className="h-4 w-4" />Browse New York Dentist matches</Link>
+		                  <p className="mt-3 max-w-2xl text-sm leading-6 text-teal-950"><strong>Start with published Dentist listings.</strong> {typeof newYorkDentistCount !== "number" ? "The directory will show complete published dentist records when its check finishes." : hasNewYorkDentistMatches ? `It currently finds ${newYorkDentistCount} complete published dentist ${newYorkDentistCount === 1 ? "record" : "records"} in New York.` : "No complete published dentist record currently matches this location and profession filter; we do not substitute general medical listings."} Add the Medicaid filter only when an office has published an insurance detail; then confirm current plan participation, covered care, and appointment availability directly with the office.</p>
+                  <div className="mt-5 flex flex-wrap gap-3">
+		                    <Link data-testid="ny-dentist-directory-link" href={NEW_YORK_DENTIST_DIRECTORY_HREF} className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-teal-800"><MapPin className="h-4 w-4" />View {newYorkDentistLabel}</Link>
+		                    <Link href={NEW_YORK_MEDICAID_DENTIST_DIRECTORY_HREF} className="inline-flex items-center gap-2 rounded-xl border border-teal-300 bg-white px-5 py-3 text-sm font-bold text-teal-800 transition hover:bg-teal-100"><DollarSign className="h-4 w-4" />Filter by published Medicaid details</Link>
 	                    <Link href="/directory?region=usa&state=NY&type=Professional&service=special-needs%20dental%20care&sedation=published" className="inline-flex items-center gap-2 rounded-xl border border-teal-300 bg-white px-5 py-3 text-sm font-bold text-teal-800 transition hover:bg-teal-100"><Shield className="h-4 w-4" />Published sedation options</Link>
 	                    <Link href="/directory?region=usa&state=NY&type=Professional&service=Published%20oral-surgery%20or%20extraction%20service" className="inline-flex items-center gap-2 rounded-xl border border-teal-300 bg-white px-5 py-3 text-sm font-bold text-teal-800 transition hover:bg-teal-100"><Smile className="h-4 w-4" />Published oral-surgery options</Link>
 	                    <Link href="/dentistry/sedation" className="inline-flex items-center gap-2 rounded-xl border border-teal-300 bg-white px-5 py-3 text-sm font-bold text-teal-800 transition hover:bg-teal-100"><Shield className="h-4 w-4" />Review sedation questions</Link>
@@ -551,25 +550,25 @@ export default function DentistryPage() {
             {/* ── FIND A DENTIST CTA ── */}
             <section className="p-8 rounded-2xl" style={{ background: "linear-gradient(135deg, oklch(0.55 0.15 200) 0%, oklch(0.48 0.12 192) 100%)" }}>
               <div className="flex flex-col md:flex-row items-center gap-6">
-		                <div className="flex-1 text-white">
-		                  <div className="flex items-center gap-2 mb-2">
-		                    <MapPin className="h-5 w-5" />
-		                    <span className="text-sm font-semibold uppercase tracking-wide text-white/80">New York directory default</span>
-		                  </div>
-		                  <h3 className="text-2xl font-bold mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
-		                    Start with New York Dentist + Medicaid matches
-		                  </h3>
-		                  <p className="text-white/85 text-sm leading-relaxed">
-		                    Begin with published Dentist records in New York that include a Medicaid detail. Then confirm current plan participation, availability, supports, and care fit directly with each office.
-		                  </p>
-		                </div>
-		                <div className="flex flex-col sm:flex-row gap-3 flex-shrink-0">
-		                  <Link
-		                    href={NEW_YORK_MEDICAID_DENTIST_DIRECTORY_HREF}
-		                    className="px-6 py-3 rounded-xl bg-white font-semibold text-sm transition-all hover:-translate-y-0.5 shadow-sm text-center"
-		                    style={{ color: "oklch(0.48 0.12 192)" }}
-		                  >
-		                    View New York matches
+			                <div className="flex-1 text-white">
+			                  <div className="flex items-center gap-2 mb-2">
+			                    <MapPin className="h-5 w-5" />
+			                    <span className="text-sm font-semibold uppercase tracking-wide text-white/80">New York directory default</span>
+			                  </div>
+			                  <h3 className="text-2xl font-bold mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
+			                    Start with verified New York dental listings
+			                  </h3>
+			                  <p className="text-white/85 text-sm leading-relaxed">
+			                    Browse published Dentist records in New York, then add a condition or insurance filter when it is useful. Confirm current plan participation, availability, supports, and care fit directly with each office.
+			                  </p>
+			                </div>
+			                <div className="flex flex-col sm:flex-row gap-3 flex-shrink-0">
+			                  <Link
+			                    href={NEW_YORK_DENTIST_DIRECTORY_HREF}
+			                    className="px-6 py-3 rounded-xl bg-white font-semibold text-sm transition-all hover:-translate-y-0.5 shadow-sm text-center"
+			                    style={{ color: "oklch(0.48 0.12 192)" }}
+			                  >
+			                    View New York listings
                   </Link>
                   <Link
                     href="/dentistry/sensory-friendly"
@@ -622,8 +621,8 @@ export default function DentistryPage() {
                 <Link href="/contact" className="px-6 py-3 rounded-xl bg-white font-semibold text-sm transition-all hover:-translate-y-0.5" style={{ color: "oklch(0.48 0.12 192)" }}>
                   Contact Us
                 </Link>
-		                <Link href={NEW_YORK_MEDICAID_DENTIST_DIRECTORY_HREF} className="px-6 py-3 rounded-xl border-2 border-white text-white font-semibold text-sm hover:bg-white/10 transition-all">
-		                  New York Dentist + Medicaid
+		                <Link href={NEW_YORK_DENTIST_DIRECTORY_HREF} className="px-6 py-3 rounded-xl border-2 border-white text-white font-semibold text-sm hover:bg-white/10 transition-all">
+		                  New York dentists
                 </Link>
                 <Link href="/dentistry/insurance" className="px-6 py-3 rounded-xl border-2 border-white text-white font-semibold text-sm hover:bg-white/10 transition-all">
                   Insurance Guide
