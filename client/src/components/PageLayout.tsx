@@ -26,6 +26,8 @@ interface PageLayoutProps {
   section?: "community" | "conditions" | "resources";
   badge?: string;
   accentColor?: string;
+  /** Optional, page-specific content displayed beside the shared hub hero at large widths and below it on smaller screens. */
+  heroAside?: ReactNode;
   /** Legacy input retained for safe page compatibility; shared task choices render once below the hero. */
   hubTableOfContents?: HubHeroContentsItem[] | "auto";
   /** Sticky compact navigation beneath top-level community hub heroes. */
@@ -45,6 +47,7 @@ export default function PageLayout({
   section,
   badge,
   accentColor,
+  heroAside,
   hubSecondaryNavigation,
   skipHero = false,
   children,
@@ -85,7 +88,8 @@ export default function PageLayout({
             </div>
           )}
           <div className="relative container">
-            <div className="max-w-6xl border-l-4 pl-5 md:pl-7" style={{ borderLeftColor: accentColor ?? heroColor }}>
+            <div className={heroAside ? "grid max-w-6xl gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-center" : "max-w-6xl"}>
+            <div className="min-w-0 border-l-4 pl-5 md:pl-7" style={{ borderLeftColor: accentColor ?? heroColor }}>
               {section === "community" && title !== "Community Crisis Support Guides" && (
                 <Link href={directCrisisHref} className="mb-4 inline-flex items-center gap-2 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm font-bold text-red-900 transition-colors hover:bg-red-100 focus:outline-none focus:ring-2 focus:ring-red-700 focus:ring-offset-2">
                   <ShieldAlert className="h-4 w-4" /> Crisis support: go directly to urgent information
@@ -116,6 +120,8 @@ export default function PageLayout({
               )}
               <h1 className="max-w-3xl text-4xl font-bold leading-tight text-slate-950 md:text-5xl" style={{ fontFamily: "'Playfair Display', serif" }}>{displayTitle}</h1>
               {subtitle && <p className="mt-4 max-w-3xl text-lg leading-relaxed text-slate-700">{subtitle}</p>}
+            </div>
+            {heroAside && <aside className="min-w-0">{heroAside}</aside>}
             </div>
           </div>
         </section>}

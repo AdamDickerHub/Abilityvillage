@@ -8,6 +8,7 @@ type HubLocalDiscoveryProps = {
   directoryQuery: string;
   description: string;
   professionalOnly?: boolean;
+  defaultProfession?: string;
 };
 
 const COUNTRIES = ["United States", "Canada", "United Kingdom", "Australia", "Other country"];
@@ -16,11 +17,11 @@ const CONDITIONS = ["Autism", "ADHD", "Down syndrome", "Cerebral palsy", "Intell
 const INSURANCE = ["Medicaid", "Medicare", "Private insurance", "Self-pay"];
 
 /** A client-only directory launcher. It collects no profile data or search history. */
-export default function HubLocalDiscovery({ hubName, directoryCategory, directoryQuery, description, professionalOnly = false }: HubLocalDiscoveryProps) {
+export default function HubLocalDiscovery({ hubName, directoryCategory, directoryQuery, description, professionalOnly = false, defaultProfession = "" }: HubLocalDiscoveryProps) {
   const [country, setCountry] = useState("United States");
   const [region, setRegion] = useState("");
   const [city, setCity] = useState("");
-  const [profession, setProfession] = useState("");
+  const [profession, setProfession] = useState(defaultProfession);
   const [condition, setCondition] = useState("");
   const [insurance, setInsurance] = useState("");
   const [ageGroup, setAgeGroup] = useState("");
@@ -29,7 +30,7 @@ export default function HubLocalDiscovery({ hubName, directoryCategory, director
 
   const href = useMemo(() => {
     const params = new URLSearchParams();
-    params.set("q", directoryQuery);
+    if (directoryQuery.trim()) params.set("q", directoryQuery);
     if (directoryCategory) params.set("category", directoryCategory);
     if (professionalOnly) params.set("type", "Professional");
     if (country === "United States") params.set("region", "usa");

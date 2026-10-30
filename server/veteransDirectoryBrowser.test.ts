@@ -25,11 +25,33 @@ describe("Veterans directory public intake", () => {
     try {
       const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
       await page.goto(`${baseURL}/veterans`, { waitUntil: "domcontentloaded" });
-      await page.getByTestId("veterans-directory-network").waitFor({ timeout: 20_000 });
-      expect(await page.getByRole("link", { name: "Submit a Veterans resource" }).getAttribute("href")).toBe("/veterans/directory/submit");
-      expect(await page.locator('img[src*="veterans-partner-supporter-badge_695956d4.png"]').count()).toBeGreaterThan(0);
-    } finally { await browser.close(); }
-  }, 30_000);
+	    await page.getByTestId("veterans-directory-network").waitFor({ timeout: 20_000 });
+	    expect(await page.getByRole("link", { name: "Submit a Veterans resource" }).getAttribute("href")).toBe("/veterans/directory/submit");
+	    expect(await page.locator('img[src*="veterans-partner-supporter-badge_695956d4.png"]').count()).toBeGreaterThan(0);
+	  } finally { await browser.close(); }
+	}, 30_000);
+
+	it("shows the Veterans Day shirt feature in the hub hero with a transparent external Buy now destination", async () => {
+	  const browser = await chromium.launch({ executablePath: "/usr/bin/chromium", headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
+	  try {
+	    const desktop = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+	    const desktopPage = await desktop.newPage();
+	    await desktopPage.goto(`${baseURL}/veterans`, { waitUntil: "domcontentloaded" });
+	    const feature = desktopPage.getByTestId("veterans-day-shirt-hero");
+	    await feature.waitFor({ timeout: 20_000 });
+	    expect(await feature.getByRole("link", { name: /Buy now/ }).getAttribute("href")).toBe("https://polarmagicdesigns.com/products/va-veterans-day");
+	    expect(await feature.getByRole("link", { name: /Buy now/ }).getAttribute("target")).toBe("_blank");
+	    expect(await feature.locator("img").getAttribute("alt")).toContain("Veterans Day graphic T-shirt");
+	    await desktop.close();
+
+	    const mobile = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+	    const mobilePage = await mobile.newPage();
+	    await mobilePage.goto(`${baseURL}/veterans`, { waitUntil: "domcontentloaded" });
+	    await mobilePage.getByTestId("veterans-day-shirt-hero").waitFor({ timeout: 20_000 });
+	    expect(await mobilePage.locator("#root").evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
+	    await mobile.close();
+	  } finally { await browser.close(); }
+	}, 40_000);
 });
 
 describe("Directory compact specialty and coverage controls", () => {

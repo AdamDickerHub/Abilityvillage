@@ -1,0 +1,42 @@
+import { chromium } from "playwright-core";
+import { expect, test } from "vitest";
+
+const baseURL = process.env.TEST_BASE_URL || "http://localhost:3000";
+const presetPath = "/directory?region=usa&state=NY&type=Professional&profession=Dentist&insurance=Medicaid";
+
+test("Dentistry hub sends visitors to the exact New York Dentist plus published Medicaid filter state", async () => {
+  const browser = await chromium.launch({ executablePath: "/usr/bin/chromium", headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
+  try {
+    const desktop = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const hub = await desktop.newPage();
+    await hub.goto(`${baseURL}/dentistry`, { waitUntil: "domcontentloaded" });
+    const presetLink = hub.getByTestId("ny-dentist-medicaid-directory-link");
+    await presetLink.waitFor({ timeout: 20_000 });
+    expect(await presetLink.getAttribute("href")).toBe(presetPath);
+    expect((await presetLink.textContent()) ?? "").toMatch(/New York Dentist \+ Medicaid matches/);
+    const localDentalLauncher = hub.getByRole("link", { name: "Browse local support" });
+    expect(await localDentalLauncher.getAttribute("href")).toBe("/directory?type=Professional&region=usa&profession=Dentist");
+
+    const results = await desktop.newPage();
+    await results.goto(`${baseURL}${presetPath}`, { waitUntil: "domcontentloaded" });
+    await results.getByRole("button", { name: "Profession: Dentist" }).waitFor({ timeout: 25_000 });
+    await results.getByRole("button", { name: "Insurance: Medicaid" }).waitFor();
+    await results.getByRole("button", { name: "Professional" }).waitFor();
+    await results.getByText("New York is your active directory scope", { exact: true }).waitFor();
+    await results.getByRole("button", { name: "Toggle directory filters" }).click();
+    await results.getByText("Healthcare Professional filters", { exact: true }).waitFor();
+    expect(await results.locator("section[aria-labelledby='professional-filter-heading'] select").count()).toBeGreaterThanOrEqual(8);
+    await desktop.close();
+
+    const mobile = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    const mobilePage = await mobile.newPage();
+    await mobilePage.goto(`${baseURL}${presetPath}`, { waitUntil: "domcontentloaded" });
+    await mobilePage.getByRole("button", { name: "Profession: Dentist" }).waitFor({ timeout: 25_000 });
+    await mobilePage.getByRole("button", { name: "Toggle directory filters" }).click();
+    await mobilePage.getByText("Insurance", { exact: true }).waitFor();
+    expect(await mobilePage.locator("#root").evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
+    await mobile.close();
+  } finally {
+    await browser.close();
+  }
+}, 70_000);

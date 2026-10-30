@@ -20,11 +20,17 @@ describe("New York special-needs dentistry discovery", () => {
     const directoryRouter = readFileSync(new URL("../server/routers/directory.ts", import.meta.url), "utf8");
 
     expect(dentistry).toContain('id="new-york-special-needs-dentistry"');
-    expect(dentistry).toContain("View New York dental professionals");
-    expect(dentistry).toContain("Published sedation options");
-    expect(dentistry).toContain("sedation=published");
-    expect(dentistry).toContain("call to ask");
-    expect(approvals).toContain('normalizedQuery === "ny"');
+	    expect(dentistry).toContain("New York Dentist + Medicaid");
+	    expect(dentistry).toContain("Published sedation options");
+	    expect(dentistry).toContain("sedation=published");
+	    expect(dentistry).toContain("call to ask");
+	    expect(dentistry).toContain("NEW_YORK_MEDICAID_DENTIST_DIRECTORY_HREF");
+	    expect(dentistry).toContain('profession=Dentist&insurance=Medicaid');
+	    expect(dentistry).toContain("A published insurance detail is a discovery signal");
+	    expect(dentistry).toContain("trpc.directory.search.useQuery(NEW_YORK_MEDICAID_DENTIST_QUERY");
+	    expect(dentistry).toContain('directoryQuery="" defaultProfession="Dentist"');
+	    expect(dentistry).not.toContain('directoryQuery="sensory friendly special needs dentist"');
+	    expect(approvals).toContain('normalizedQuery === "ny"');
     expect(approvals).toContain('subdivision === "ny"');
     expect(directory).toContain('params.get("sedation") === "published"');
     expect(directory).toContain("Published sedation option");

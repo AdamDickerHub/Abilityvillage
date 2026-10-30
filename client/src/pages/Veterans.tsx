@@ -46,6 +46,8 @@ const HUB_SECTIONS = [
 const navy = "oklch(0.22 0.06 240)";
 const blue = "oklch(0.45 0.12 260)";
 const orange = "oklch(0.72 0.15 55)";
+const VETERANS_DAY_SHIRT_URL = "https://polarmagicdesigns.com/products/va-veterans-day";
+const VETERANS_DAY_SHIRT_IMAGE_URL = "https://polarmagicdesigns.com/cdn/shop/files/ninjapod_media_3551155_575538_625c_FRONT.jpg?v=1793328004&width=960";
 
 const vaPrograms = [
   { step: "1", title: "List what needs support", desc: "Write down conditions, injuries, exposures, and daily-life barriers in your own words. Note where service and current records may be located." },
@@ -96,6 +98,30 @@ export default function VeteransPage() {
       heroColor="oklch(0.45 0.12 260)"
       badge="VA Benefits · PTSD · Adaptive Sports · VSOs"
       breadcrumb={[{ label: "Veterans Resource Hub", href: "/veterans" }]}
+      heroAside={
+        <section data-testid="veterans-day-shirt-hero" className="overflow-hidden rounded-2xl border border-indigo-200 bg-white shadow-lg">
+          <img
+            src={VETERANS_DAY_SHIRT_IMAGE_URL}
+            alt="Pink Veterans Day graphic T-shirt with an eagle, U.S. flag, service members, and the words Honor, Support, Empower, No One Left Behind"
+            className="h-40 w-full object-cover object-top sm:h-44 lg:h-40"
+            loading="eager"
+            decoding="async"
+          />
+          <div className="p-4">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-indigo-800">Veterans Day shirt · External product feature</p>
+            <h2 className="mt-1 text-lg font-bold leading-6 text-slate-950">Honor. Support. Empower. No One Left Behind.</h2>
+            <p className="mt-2 text-sm leading-5 text-slate-700">Choose a color and size at Polar Magic Designs. Check its product page for current price, sizing, colors, and availability.</p>
+            <a
+              href={VETERANS_DAY_SHIRT_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-indigo-700 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-indigo-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-700 focus-visible:ring-offset-2"
+            >
+              Buy now <ExternalLink className="h-4 w-4" aria-hidden="true" /><span className="sr-only"> — opens Polar Magic Designs in a new tab</span>
+            </a>
+          </div>
+        </section>
+      }
     >
 	        <div className="py-16">
 	          <div className="container space-y-20">
