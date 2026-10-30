@@ -1,7 +1,7 @@
 import { TRPCError } from "@trpc/server";
 import { sql } from "drizzle-orm";
 import { z } from "zod";
-import { directorySourceEvidence, dentistryReviewEvents } from "../../drizzle/schema";
+import { directorySourceEvidence, dentistryReviewEvidence, dentistryReviewEvents } from "../../drizzle/schema";
 import { getDb } from "../db";
 import { adminProcedure, router } from "../_core/trpc";
 import { getFirebaseDentalMediatorReadiness } from "../firebaseDentalMediator";
@@ -19,9 +19,32 @@ const candidateStatuses = [
 const reviewableCandidateStatuses = ["needs_follow_up", "substantiated_for_draft", "not_substantiated", "do_not_publish"] as const;
 const evidenceStatuses = ["intake_only", "needs_follow_up", "substantiated_for_draft", "not_substantiated", "do_not_publish"] as const;
 const reviewableEvidenceStatuses = ["needs_follow_up", "substantiated_for_draft", "not_substantiated", "do_not_publish"] as const;
+const capturedEvidenceFieldKeys = [
+  "special_needs",
+  "insurance",
+  "new_patients",
+  "waitlist",
+  "hygienist",
+  "accessibility",
+  "sedation",
+  "hospital_privileges",
+  "condition",
+  "facility_address",
+] as const;
+const candidateSourceStatusFields = [
+  "special_needs",
+  "insurance",
+  "new_patients",
+  "waitlist",
+  "hygienist",
+  "accessibility",
+  "sedation",
+  "hospital_privileges",
+] as const;
 
 type CandidateStatus = (typeof candidateStatuses)[number];
 type EvidenceStatus = (typeof evidenceStatuses)[number];
+type CapturedEvidenceFieldKey = (typeof capturedEvidenceFieldKeys)[number];
 
 function rowsOf(result: unknown): Record<string, any>[] {
   return Array.isArray((result as any)?.[0])
@@ -76,7 +99,7 @@ async function appendEvent(
   db: NonNullable<Awaited<ReturnType<typeof getDb>>>,
   candidateId: number,
   actorUserId: number,
-  action: "intake_created" | "candidate_reviewed" | "evidence_reviewed" | "ready_for_final_approval" | "published" | "unpublished",
+  action: "intake_created" | "evidence_captured" | "candidate_reviewed" | "evidence_reviewed" | "ready_for_final_approval" | "published" | "unpublished",
   details: string,
   evidenceId?: number,
 ) {
@@ -90,6 +113,20 @@ async function appendEvent(
 }
 
 const idInput = z.object({ id: z.number().int().positive() });
+
+function candidateSourceStatusColumn(fieldKey: (typeof candidateSourceStatusFields)[number]) {
+  const columns = {
+    special_needs: "special_needs_status",
+    insurance: "insurance_status",
+    new_patients: "new_patient_status",
+    waitlist: "waitlist_status",
+    hygienist: "hygienist_status",
+    accessibility: "accessibility_status",
+    sedation: "sedation_status",
+    hospital_privileges: "hospital_privileges_status",
+  } as const;
+  return columns[fieldKey];
+}
 
 /**
  * Private New York dentistry candidate and source-evidence workflow.
@@ -196,6 +233,86 @@ export const dentistryReviewRouter = router({
         LIMIT 100
       `);
       return { candidate, evidence: rowsOf(evidenceResult), events: rowsOf(eventsResult) };
+    }),
+
+  adminCaptureEvidence: adminProcedure
+    .input(z.object({
+      candidateId: z.number().int().positive(),
+      fieldKey: z.enum(capturedEvidenceFieldKeys),
+      claimValue: z.string().trim().min(1).max(3_000),
+      claimScope: z.string().trim().min(8).max(1_024),
+      sourceOrganization: z.string().trim().min(1).max(512),
+      sourceTitle: z.string().trim().min(1).max(512),
+      sourceUrl: z.string().url().max(1_024),
+      selectionContext: z.string().trim().min(8).max(2_000),
+      verbatimSourceText: z.string().trim().min(1).max(8_000),
+    }))
+    .mutation(async ({ input, ctx }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
+      const candidateResult = await db.execute(sql`
+        SELECT id, record_status
+        FROM dentistry_review_candidates
+        WHERE id = ${input.candidateId} AND facility_state = 'NY'
+        LIMIT 1
+      `);
+      const candidate = rowsOf(candidateResult)[0];
+      if (!candidate) throw new TRPCError({ code: "NOT_FOUND", message: "Private New York dental candidate not found." });
+      if (["published", "unpublished"].includes(String(candidate.record_status))) {
+        throw new TRPCError({ code: "BAD_REQUEST", message: "Capture new source facts before publication; published candidates require a separate recheck workflow." });
+      }
+      const now = new Date();
+      const inserted = await db.insert(dentistryReviewEvidence).values({
+        candidateId: input.candidateId,
+        fieldKey: input.fieldKey,
+        claimValue: input.claimValue,
+        claimScope: input.claimScope,
+        sourceRole: "candidate primary source",
+        sourceOrganization: input.sourceOrganization,
+        sourceTitle: input.sourceTitle,
+        sourceUrl: input.sourceUrl,
+        selectionContext: input.selectionContext,
+        verbatimSourceText: input.verbatimSourceText,
+        evidenceStatus: "intake_only",
+        sourceCheckedAt: now,
+      });
+      const evidenceId = Number((inserted as any)?.[0]?.insertId ?? 0);
+      await appendEvent(db, input.candidateId, ctx.user.id, "evidence_captured", `Captured private ${input.fieldKey} source evidence from ${input.sourceOrganization}.`, evidenceId || undefined);
+      return { success: true, evidenceId, notice: "New source evidence was saved privately as intake only. It cannot change a candidate or public listing until a reviewer separately substantiates it." };
+    }),
+
+  adminApplySubstantiatedSourceStatus: adminProcedure
+    .input(z.object({
+      candidateId: z.number().int().positive(),
+      evidenceId: z.number().int().positive(),
+      fieldKey: z.enum(["special_needs", "new_patients", "waitlist", "hygienist", "accessibility", "sedation", "hospital_privileges"]),
+    }))
+    .mutation(async ({ input, ctx }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
+      const evidenceResult = await db.execute(sql`
+        SELECT evidence.id
+        FROM dentistry_review_evidence evidence
+        INNER JOIN dentistry_review_candidates candidate ON candidate.id = evidence.candidate_id
+        WHERE evidence.id = ${input.evidenceId}
+          AND evidence.candidate_id = ${input.candidateId}
+          AND evidence.field_key = ${input.fieldKey}
+          AND evidence.evidence_status = 'substantiated_for_draft'
+          AND candidate.facility_state = 'NY'
+          AND candidate.record_status NOT IN ('published', 'unpublished')
+        LIMIT 1
+      `);
+      if (!rowsOf(evidenceResult)[0]) {
+        throw new TRPCError({ code: "BAD_REQUEST", message: "Only a matching, substantiated private evidence item may set a source-reported status." });
+      }
+      const column = candidateSourceStatusColumn(input.fieldKey);
+      await db.execute(sql`
+        UPDATE dentistry_review_candidates
+        SET ${sql.raw(column)} = 'reported_yes', reviewed_by_user_id = ${ctx.user.id}, reviewed_at = ${new Date()}
+        WHERE id = ${input.candidateId} AND facility_state = 'NY'
+      `);
+      await appendEvent(db, input.candidateId, ctx.user.id, "candidate_reviewed", `Applied source-reported yes for ${input.fieldKey} from substantiated evidence #${input.evidenceId}.`, input.evidenceId);
+      return { success: true, notice: "The private candidate now records a source-reported yes for this substantiated field. No public listing was created." };
     }),
 
   adminReviewCandidate: adminProcedure

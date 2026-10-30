@@ -17,6 +17,7 @@ describe("New York dentistry source-review workflow", () => {
     expect(schema).toContain('subjectZipUnique: uniqueIndex("dentistry_review_subject_zip_unique").on(table.recordType, table.normalizedSubjectName, table.facilityZip)');
     expect(schema).toContain('mysqlEnum("record_status", ["intake_only", "needs_follow_up", "substantiated_for_draft", "not_substantiated", "do_not_publish", "ready_for_final_approval", "published", "unpublished"])');
     expect(schema).toContain('mysqlEnum("evidence_status", ["intake_only", "needs_follow_up", "substantiated_for_draft", "not_substantiated", "do_not_publish"])');
+    expect(schema).toContain('"evidence_captured", "candidate_reviewed"');
     expect(migration).toContain("CREATE TABLE `dentistry_review_candidates`");
     expect(migration).toContain("CREATE TABLE `dentistry_review_evidence`");
     expect(migration).toContain("CREATE TABLE `dentistry_review_events`");
@@ -31,6 +32,11 @@ describe("New York dentistry source-review workflow", () => {
     expect(router).toContain("adminListCandidates: adminProcedure");
     expect(router).toContain("adminReviewCandidate: adminProcedure");
     expect(router).toContain("adminReviewEvidence: adminProcedure");
+    expect(router).toContain("adminCaptureEvidence: adminProcedure");
+    expect(router).toContain("adminApplySubstantiatedSourceStatus: adminProcedure");
+    expect(router).toContain("evidence_captured");
+    expect(router).toContain("New source evidence was saved privately as intake only.");
+    expect(router).toContain("Only a matching, substantiated private evidence item may set a source-reported status.");
     expect(router).toContain("adminReadyForFinalApproval: adminProcedure");
     expect(router).toContain("adminPublishApprovedCandidate: adminProcedure");
     expect(router).toContain('confirmation: z.literal("PUBLISH")');
@@ -58,6 +64,9 @@ describe("New York dentistry source-review workflow", () => {
     expect(page).toContain("Firebase intake remains private; application intake is disabled");
     expect(page).toContain("A small manual administrator-console intake set is stored privately in Firebase.");
     expect(page).toContain("this workspace does not read or write Firestore.");
+    expect(page).toContain("Capture another reviewed source fact");
+    expect(page).toContain("Apply substantiated source status");
+    expect(page).toContain("It cannot set a negative status or an insurance-network claim.");
   });
 
   it("keeps the workspace private, noindexed, reachable only from admin navigation, and outside public directory links", () => {

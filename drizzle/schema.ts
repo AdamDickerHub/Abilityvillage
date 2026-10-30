@@ -524,7 +524,7 @@ export const dentistryReviewEvents = mysqlTable("dentistry_review_events", {
   id: int("id").autoincrement().primaryKey(),
   candidateId: int("candidate_id").notNull(),
   evidenceId: int("evidence_id"),
-  action: mysqlEnum("action", ["intake_created", "candidate_reviewed", "evidence_reviewed", "ready_for_final_approval", "published", "unpublished"]).notNull(),
+  action: mysqlEnum("action", ["intake_created", "evidence_captured", "candidate_reviewed", "evidence_reviewed", "ready_for_final_approval", "published", "unpublished"]).notNull(),
   actorUserId: int("actor_user_id").notNull(),
   details: text("details"),
   createdAt: timestamp("created_at").defaultNow().notNull(),

@@ -1,0 +1,1 @@
+ALTER TABLE `dentistry_review_events` MODIFY COLUMN `action` enum('intake_created','evidence_captured','candidate_reviewed','evidence_reviewed','ready_for_final_approval','published','unpublished') NOT NULL;
