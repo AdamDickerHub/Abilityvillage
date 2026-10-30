@@ -49,6 +49,10 @@ describe("managed site announcements", () => {
     expect(db).toContain("export async function readPublicData");
     expect(db).toContain("retrying with a fresh connection");
     expect(db).toContain("rendering its empty fallback");
+    expect(db).toContain("let _reconnectPromise");
+    expect(db).toContain("async function reconnectDb");
+    expect(db).toContain('Do not call pool.end() here');
+    expect(db).not.toContain("void pool.end()");
     expect(db).toContain('readPublicData("published blog posts"');
     expect(router).toContain("readPublicData(`public site content for ${input.page}`");
     expect(announcements).toContain('readPublicData("active site announcements"');

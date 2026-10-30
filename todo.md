@@ -280,7 +280,8 @@
 - [ ] Add focused tests, responsive verification, checkpoint, and production review for public and administrator paths
 
 ## Current request: New York Dental Filter Discovery
-- [x] Confirm the exact public New York + Dentist + published Medicaid directory predicate against the live data without altering provider records; current complete, deduplicated count is 9
+- [x] Audit the public New York + Dentist + published Medicaid predicate without altering provider records; the former count of 9 was a false positive from non-dentist medical records labeled “Inclusive Dentistry”
+- [x] Restrict Dentist matching to explicit category/specialty classification (not descriptions or services); the corrected current New York + published Medicaid result is 0 complete dentist records, with an honest zero-result state
 - [x] Make the Dentistry hub’s local launcher Dentist-first, removing its pre-filled text/category restriction so it does not hide matching professionals
 - [x] Add the exact New York Dentist + published Medicaid shortcut, dynamic-count treatment when the public query is available, evidence-limited insurance wording, desktop/390px tests, and checkpoint `dae2628b`
 

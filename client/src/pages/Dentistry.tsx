@@ -213,9 +213,10 @@ export default function DentistryPage() {
     staleTime: 30_000,
   });
   const newYorkMedicaidDentistCount = newYorkMedicaidDentistQuery.data?.total;
-  const newYorkMedicaidDentistLabel = typeof newYorkMedicaidDentistCount === "number"
+  const hasNewYorkMedicaidDentistMatches = typeof newYorkMedicaidDentistCount === "number" && newYorkMedicaidDentistCount > 0;
+  const newYorkMedicaidDentistLabel = hasNewYorkMedicaidDentistMatches
     ? `${newYorkMedicaidDentistCount} New York Dentist + Medicaid ${newYorkMedicaidDentistCount === 1 ? "match" : "matches"}`
-    : "New York Dentist + Medicaid matches";
+    : "New York Dentist + Medicaid directory";
   const localizedFundingOptions = useMemo(() => {
     if (showInternationalFunding || !detectedCountry) return FUNDING_OPTIONS;
     const normalizedCountry = detectedCountry.toLowerCase();
@@ -359,7 +360,7 @@ export default function DentistryPage() {
 	                  <p className="text-sm font-bold uppercase tracking-[0.14em] text-teal-800">{detectedState === "New York" ? "Your New York discovery focus" : "New York discovery focus"}</p>
 	                  <h2 className="mt-2 text-3xl font-bold text-slate-950" style={{ fontFamily: "'Playfair Display', serif" }}>Special-needs dentistry in New York</h2>
 	                  <p className="mt-3 max-w-2xl text-slate-700">Use the New York dental directory to find published listings, then call the office to confirm fit. We are expanding coverage through source review, and every new candidate is checked privately before it can appear publicly.</p>
-	                  <p className="mt-3 max-w-2xl text-sm leading-6 text-teal-950"><strong>Start with the Dentist + Medicaid filter.</strong> It currently finds {typeof newYorkMedicaidDentistCount === "number" ? `${newYorkMedicaidDentistCount} complete published professional ${newYorkMedicaidDentistCount === 1 ? "record" : "records"}` : "complete published professional records"} in New York. A published insurance detail is a discovery signal—not confirmation of current plan participation, covered care, or appointment availability.</p>
+                  <p className="mt-3 max-w-2xl text-sm leading-6 text-teal-950"><strong>Start with the Dentist + Medicaid filter.</strong> {typeof newYorkMedicaidDentistCount !== "number" ? "The directory will show complete published dentist records when its check finishes." : hasNewYorkMedicaidDentistMatches ? `It currently finds ${newYorkMedicaidDentistCount} complete published dentist ${newYorkMedicaidDentistCount === 1 ? "record" : "records"} in New York.` : "No complete published dentist record currently matches both filters in New York; we do not substitute general medical listings."} A published insurance detail is a discovery signal—not confirmation of current plan participation, covered care, or appointment availability.</p>
 	                  <div className="mt-5 flex flex-wrap gap-3">
 	                    <Link data-testid="ny-dentist-medicaid-directory-link" href={NEW_YORK_MEDICAID_DENTIST_DIRECTORY_HREF} className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-teal-800"><MapPin className="h-4 w-4" />View {newYorkMedicaidDentistLabel}</Link>
 	                    <Link href={NEW_YORK_DENTIST_DIRECTORY_HREF} className="inline-flex items-center gap-2 rounded-xl border border-teal-300 bg-white px-5 py-3 text-sm font-bold text-teal-800 transition hover:bg-teal-100"><Smile className="h-4 w-4" />Browse New York Dentist matches</Link>

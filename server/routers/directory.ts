@@ -142,8 +142,19 @@ function conditionPredicate(terms: string[]) {
 }
 
 function professionPredicate(profession: string) {
-  const term = `%${profession}%`;
-  return sql`(category LIKE ${term} OR specialties LIKE ${term} OR services LIKE ${term} OR description LIKE ${term})`;
+  const normalizedProfession = profession.trim().toLowerCase();
+  const escapedProfession = normalizedProfession.replace(/[\\^$.*+?()[\]{}|]/g, "\\$&");
+  const professionTokenPattern = `(^|[^[:alnum:]])${escapedProfession}([^[:alnum:]]|$)`;
+
+  // A profession is a classification, not a loose keyword. In particular, a
+  // provider must not appear in Dentist results because a description mentions
+  // a dentist, dental referral, or dental history. Restrict the match to the
+  // record's published category or specialty fields and require token boundaries
+  // so "Dentistry" cannot masquerade as the profession "Dentist".
+  return sql`(
+    LOWER(TRIM(COALESCE(category, ''))) REGEXP ${professionTokenPattern}
+    OR LOWER(COALESCE(specialties, '')) REGEXP ${professionTokenPattern}
+  )`;
 }
 
 function veteransFacetPredicate(prefix: "Veterans branch" | "Veterans service era" | "Veterans benefit", value: string) {
@@ -368,8 +379,7 @@ export const directoryRouter = router({
         whereParts.push(sql`(services LIKE ${serviceTerm} OR specialties LIKE ${serviceTerm} OR category LIKE ${serviceTerm} OR description LIKE ${serviceTerm})`);
       }
       if (hasProfession) {
-        const professionTerm = `%${normalizedProfession}%`;
-        whereParts.push(sql`(category LIKE ${professionTerm} OR specialties LIKE ${professionTerm} OR services LIKE ${professionTerm} OR description LIKE ${professionTerm})`);
+        whereParts.push(professionPredicate(normalizedProfession!));
       }
       if (hasInsurance) {
         if (normalizedInsurance === "__unknown__") {

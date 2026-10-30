@@ -13,7 +13,7 @@ test("Dentistry hub sends visitors to the exact New York Dentist plus published 
     const presetLink = hub.getByTestId("ny-dentist-medicaid-directory-link");
     await presetLink.waitFor({ timeout: 20_000 });
     expect(await presetLink.getAttribute("href")).toBe(presetPath);
-    expect((await presetLink.textContent()) ?? "").toMatch(/New York Dentist \+ Medicaid matches/);
+    expect((await presetLink.textContent()) ?? "").toMatch(/New York Dentist \+ Medicaid (matches|directory)/);
     const localDentalLauncher = hub.getByRole("link", { name: "Browse local support" });
     const localLauncherUrl = new URL(await localDentalLauncher.getAttribute("href") ?? "", baseURL);
     expect(localLauncherUrl.pathname).toBe("/directory");
@@ -29,13 +29,16 @@ test("Dentistry hub sends visitors to the exact New York Dentist plus published 
     await results.getByRole("button", { name: "Insurance: Medicaid" }).waitFor();
     await results.getByRole("button", { name: "Professional" }).waitFor();
     await results.getByText("New York is your active directory scope", { exact: true }).waitFor();
+    await results.getByRole("heading", { name: "New York Dentist Directory" }).waitFor();
+    await results.getByText("No complete, location-identified dentist records were found for these published filters.", { exact: true }).waitFor();
+    expect(await results.getByText("AMARACHI ABARA, MD", { exact: true }).count()).toBe(0);
     await results.getByRole("button", { name: "Toggle directory filters" }).click();
     await results.getByText("Healthcare Professional filters", { exact: true }).waitFor();
     expect(await results.locator("section[aria-labelledby='professional-filter-heading'] select").count()).toBeGreaterThanOrEqual(8);
 
     const legacyDentalRoute = await desktop.newPage();
     await legacyDentalRoute.goto(`${baseURL}/directory?type=Professional&category=Inclusive%20Dentistry`, { waitUntil: "domcontentloaded" });
-    await legacyDentalRoute.getByRole("heading", { name: "New York Healthcare Professional Directory" }).waitFor({ timeout: 25_000 });
+    await legacyDentalRoute.getByRole("heading", { name: "New York Dentist Directory" }).waitFor({ timeout: 25_000 });
     await legacyDentalRoute.getByRole("button", { name: "Profession: Dentist" }).waitFor();
     await legacyDentalRoute.getByRole("button", { name: "Insurance: Medicaid" }).waitFor();
     expect((await legacyDentalRoute.locator("h1").textContent()) ?? "").not.toContain("Ontario");

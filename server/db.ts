@@ -14,31 +14,57 @@ type Database = MySql2Database<Record<string, never>> & { $client: Pool };
 
 let _pool: Pool | null = null;
 let _db: Database | null = null;
+let _reconnectPromise: Promise<Database | null> | null = null;
 
-// Lazily create the drizzle instance so local tooling can run without a DB.
-export async function getDb() {
-  if (!_db && process.env.DATABASE_URL) {
-    try {
-      _pool = createPool(process.env.DATABASE_URL);
-      _db = drizzle({ client: _pool }) as Database;
-    } catch (error) {
-      console.warn("[Database] Failed to connect:", error);
-      _pool = null;
-      _db = null;
-    }
+function createDatabaseClient(): Database | null {
+  if (!process.env.DATABASE_URL) return null;
+  try {
+    _pool = createPool(process.env.DATABASE_URL);
+    _db = drizzle({ client: _pool }) as Database;
+  } catch (error) {
+    console.warn("[Database] Failed to connect:", error);
+    _pool = null;
+    _db = null;
   }
   return _db;
 }
 
-/** Drop a stale pool after a query-level connection failure so a future read can reconnect. */
+// Lazily create the drizzle instance so local tooling can run without a DB.
+export async function getDb() {
+  if (_db) return _db;
+  if (_reconnectPromise) return _reconnectPromise;
+  return createDatabaseClient();
+}
+
+/**
+ * Detach a stale shared client after a query-level failure.
+ *
+ * Do not call pool.end() here: several visitor requests can hold the same pool
+ * concurrently, and closing it turns their healthy retry into "Pool is closed".
+ * The detached connection is reclaimed with the application process; the next
+ * read uses the fresh shared client created by reconnectDb().
+ */
 export function resetDbConnection(expectedDb?: Database) {
   // Several public reads can fail together. Only the caller that still owns the
-  // active client may reset it; later failures should reuse the new retry pool.
+  // active client may reset it; later failures join the one shared reconnect.
   if (expectedDb && _db !== expectedDb) return;
-  const pool = _pool;
   _db = null;
   _pool = null;
-  if (pool) void pool.end().catch(() => undefined);
+}
+
+async function reconnectDb(expectedDb: Database): Promise<Database | null> {
+  if (_db !== expectedDb) return getDb();
+
+  if (!_reconnectPromise) {
+    resetDbConnection(expectedDb);
+    _reconnectPromise = Promise.resolve()
+      .then(() => createDatabaseClient())
+      .finally(() => {
+        _reconnectPromise = null;
+      });
+  }
+
+  return _reconnectPromise;
 }
 
 /**
@@ -53,7 +79,7 @@ export async function readPublicData<T>(label: string, query: (db: Database) => 
     return await query(firstDb);
   } catch (firstError) {
     console.warn(`[Public data] ${label} read failed; retrying with a fresh connection.`, firstError);
-    resetDbConnection(firstDb);
+    await reconnectDb(firstDb);
   }
 
   const retryDb = await getDb();

@@ -357,6 +357,19 @@ function includesPublishedTerm(value: unknown, terms: string[]) {
   return terms.some(term => normalized.includes(term));
 }
 
+function matchesPublishedProfession(value: unknown, profession: string): boolean {
+  const normalizedProfession = profession.trim();
+  if (!normalizedProfession) return false;
+
+  const escapedProfession = normalizedProfession.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const professionExpression = new RegExp(`(^|[^\\p{L}\\p{N}])${escapedProfession}($|[^\\p{L}\\p{N}])`, "iu");
+  const values = Array.isArray(value) ? value : [value];
+
+  // Professions are classifications. Do not make a listing a Dentist match from
+  // a passing service or description reference to dental care.
+  return values.some(item => typeof item === "string" && professionExpression.test(item.trim()));
+}
+
 function resolveDirectoryListingType(urlType: string, condition: string): DirectoryListingType {
   const normalized = normalizeDirectoryListingType(urlType, condition);
   // Full Directory is a professional discovery view by default. Organizations remain
@@ -1000,7 +1013,7 @@ export default function DirectoryPage() {
       const matchService = !serviceFilter || serviceText.includes(serviceFilter.trim().toLowerCase());
       const matchPublishedSedation = !publishedSedationOnly || serviceText.includes("published sedation option");
       const insuranceText = (l.insurance ?? []).join(" ").toLowerCase();
-      const matchProfession = !professionFilter || includesPublishedTerm([l.category, ...(l.specialties ?? []), ...(l.services ?? []), l.description], [professionFilter.toLowerCase()]);
+      const matchProfession = !professionFilter || matchesPublishedProfession([l.category, ...(l.specialties ?? [])], professionFilter);
       const matchInsurance = !insuranceFilter || (
         insuranceFilter === "__unknown__"
           ? (l.insurance ?? []).filter(Boolean).length === 0
@@ -1566,13 +1579,16 @@ export default function DirectoryPage() {
     ...(cityFilter ? [{ name: cityFilter, href: directoryHref() }] : []),
   ];
   const locationTitle = geoState || geoCountry || cityFilter || (activeRegion !== "all" ? REGION_LABELS[activeRegion]?.label : null) || detectedState || detectedCity || detectedCountry;
-  const isHealthcareDirectory = isLegacyDentistryDefault || effectiveUrlType.trim().toLowerCase() === "healthcare" || activeCategory === "Rehabilitation" || activeCategory === "Inclusive Dentistry";
+  const isDentistDirectory = activeListingType === "Professional" && professionFilter.trim().toLowerCase() === "dentist";
+  const isHealthcareDirectory = !isDentistDirectory && (isLegacyDentistryDefault || effectiveUrlType.trim().toLowerCase() === "healthcare" || activeCategory === "Rehabilitation" || activeCategory === "Inclusive Dentistry");
   const isNewYorkScope = activeRegion === "usa" && geoState === "New York";
-  const isFullDirectory = !conditionFilter && !isHealthcareDirectory && activeListingType === "Professional";
-  const professionalResultLabel = isHealthcareDirectory ? "Healthcare Professionals" : "Professionals";
+  const isFullDirectory = !conditionFilter && !isHealthcareDirectory && !isDentistDirectory && activeListingType === "Professional";
+  const professionalResultLabel = isDentistDirectory ? "Dentists" : isHealthcareDirectory ? "Healthcare Professionals" : "Professionals";
   const directoryTitle = conditionFilter
     ? `${locationTitle ? `${locationTitle} ` : ""}${conditionFilter} ${listingTypeLabel}`
-    : isHealthcareDirectory
+    : isDentistDirectory
+      ? `${locationTitle ? `${locationTitle} ` : ""}Dentist Directory`
+      : isHealthcareDirectory
       ? `${locationTitle ? `${locationTitle} ` : ""}Healthcare Professional Directory`
       : isFullDirectory
         ? `${locationTitle ? `${locationTitle} ` : ""}Full Directory`
@@ -1608,7 +1624,9 @@ export default function DirectoryPage() {
         title={directoryTitle}
         description={conditionFilter
           ? `Find ${listingTypeLabel.toLowerCase()} who support people with ${conditionFilter}, with location-aware directory filters across Ability Village.`
-          : isHealthcareDirectory || activeListingType === "Professional"
+          : isDentistDirectory
+            ? "Search published dentist classifications by exact location, published insurance detail, and other available provider fields."
+            : isHealthcareDirectory || activeListingType === "Professional"
             ? "Search published disability and healthcare professionals by name, specialty, condition, service, and exact location."
             : "Search disability organizations by service, condition, and exact location."}
         url={directoryCanonicalHref}
@@ -1621,7 +1639,9 @@ export default function DirectoryPage() {
       title={directoryTitle}
       subtitle={conditionFilter
         ? `Professional support matched to ${conditionFilter}. Use the exact country, state or province, and city controls to narrow the results.`
-        : isHealthcareDirectory || activeListingType === "Professional"
+        : isDentistDirectory
+          ? "Published dentist classifications. Use exact location and source-published details to narrow results."
+          : isHealthcareDirectory || activeListingType === "Professional"
           ? "Published professionals across 100+ countries. Results match professional details; location controls determine geographic scope."
           : "Published disability-support organizations across 100+ countries. Use location controls to narrow geographic scope."}
       heroColor="oklch(0.22 0.06 240)"
@@ -2220,8 +2240,10 @@ export default function DirectoryPage() {
             <p className="text-sm text-gray-500 mb-5">
               {conditionFilter
                 ? `Professional matches for ${conditionFilter}, including therapists, doctors, specialists, and support services. Click any card for full details.`
-                : activeListingType === "Professional"
-                  ? `${professionalResultLabel} in the Ability Village directory — therapists, doctors, specialists, and support services. Click any card for full details.`
+                : isDentistDirectory
+                  ? "Published dentist classifications in the Ability Village directory. Insurance details are discovery signals only; confirm current participation and care directly with the practice."
+                  : activeListingType === "Professional"
+                    ? `${professionalResultLabel} in the Ability Village directory — therapists, doctors, specialists, and support services. Click any card for full details.`
                   : activeListingType === "Organization"
                     ? "Organizations in the Ability Village directory. Click any card for full details."
                     : "Professionals and organizations in the Ability Village directory — therapists, doctors, specialists, and support services. Click any card for full details."}
@@ -2247,7 +2269,8 @@ export default function DirectoryPage() {
             ) : readableDbResults.length === 0 && !dbFetching ? (
               <div className="text-center py-12 text-gray-400">
                 <Building2 className="h-12 w-12 mx-auto mb-3 opacity-30" />
-                <p>No complete, location-identified directory records were found for your current filters.</p>
+                <p>{isDentistDirectory ? "No complete, location-identified dentist records were found for these published filters." : "No complete, location-identified directory records were found for your current filters."}</p>
+                {isDentistDirectory && <p className="mx-auto mt-2 max-w-xl text-sm leading-6 text-slate-500">A missing result is not a statement about a practice’s services or insurance. We publish dental records only after their provider classification and source evidence are reviewed.</p>}
               </div>
             ) : (
               <>
