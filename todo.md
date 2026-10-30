@@ -269,12 +269,17 @@
 ## Current request: New York Dentistry Directory — Source-Reviewed Firebase Intake
 - [x] Audit the existing public directory, live production schema, and New York dental-coverage baseline without modifying listings
 - [ ] Authorize a read-only Firebase project and identify the approved collection(s), data owner, and retention scope
-- [ ] Create a private dentist, practice, facility, and per-facility provider-candidate model with field-level source evidence and review status
+- [x] Create a private dentist, practice, facility, and per-facility provider-candidate model with field-level source evidence and review status
 - [ ] Import only Firebase-authorized candidates into the private review queue; enforce one provider per distinct facility ZIP and never auto-publish
 - [ ] Review and verify source-backed special-needs, condition, insurance, new-patient, waitlist, hygienist, accessibility, sedation, and hospital-privilege statuses
-- [ ] Add an administrator-only conversion action and source-evidence safeguards before public New York listings or filters are expanded
+- [x] Add an administrator-only conversion action and source-evidence safeguards before public New York listings or filters are expanded
 - [ ] Publish only individually reviewed records; label silence as “Not mentioned on reviewed source” or “Not verified,” never an unsupported “No”
 - [ ] Add focused tests, responsive verification, checkpoint, and production review for public and administrator paths
+
+## Current request: New York Dental Filter Discovery
+- [x] Confirm the exact public New York + Dentist + published Medicaid directory predicate against the live data without altering provider records; current complete, deduplicated count is 9
+- [x] Make the Dentistry hub’s local launcher Dentist-first, removing its pre-filled text/category restriction so it does not hide matching professionals
+- [x] Add the exact New York Dentist + published Medicaid shortcut, dynamic-count treatment when the public query is available, evidence-limited insurance wording, desktop/390px tests, and checkpoint `dae2628b`
 
 ## Current request: Gardening for Every Ability
 - [x] Review Patrice’s supplied gardening guide, creator information, and two public demonstrations
