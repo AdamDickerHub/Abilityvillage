@@ -4,6 +4,7 @@ import { z } from "zod";
 import { directorySourceEvidence, dentistryReviewEvents } from "../../drizzle/schema";
 import { getDb } from "../db";
 import { adminProcedure, router } from "../_core/trpc";
+import { getFirebaseDentalMediatorReadiness } from "../firebaseDentalMediator";
 
 const candidateStatuses = [
   "intake_only",
@@ -96,6 +97,8 @@ const idInput = z.object({ id: z.number().int().positive() });
  * Firebase directly and never auto-publishes an intake record.
  */
 export const dentistryReviewRouter = router({
+  adminFirebaseMediatorReadiness: adminProcedure.query(() => getFirebaseDentalMediatorReadiness()),
+
   adminSummary: adminProcedure.query(async () => {
     const db = await getDb();
     if (!db) return { total: 0, intakeOnly: 0, followUp: 0, substantiated: 0, notSubstantiated: 0, doNotPublish: 0, ready: 0, published: 0, evidenceNeedingReview: 0 };

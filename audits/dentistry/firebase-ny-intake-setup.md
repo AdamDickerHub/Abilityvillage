@@ -44,8 +44,12 @@ The Firebase intake must never contain patient or caregiver data, clinical recor
 
 No app credential, Firebase client configuration, service account key, source-authorized collection, candidate record, evidence record, or public listing has been created. The project’s browser-console owner access does not make a source authorized for collection or publication.
 
-Before a first New York candidate can be written, the Directory Administrator must approve a source matrix for the exact source, collection method, permissible fields, retention, terms review, and public-reuse limits. The matrix must continue to exclude bulk or aggregate NYSED provider data and InsureKidsNow provider enumeration. The source registry and review rules are described in [the New York dental source registry](ny-dental-source-registry.md).
+The Directory Administrator approved the manual-only source matrix on 30 October 2026. It permits only the exact, bounded uses recorded there and continues to exclude bulk or aggregate NYSED provider data, InsureKidsNow provider enumeration, and all outreach. The source registry and review rules are described in [the New York dental source registry](ny-dental-source-registry.md).
 
-The proposed manual-only decisions are in the [New York dentistry source authorization matrix draft](ny-dental-source-authorization-matrix-draft.md). It is a review artifact only; it does not activate a source, permit an intake write, or authorize publication.
+The approved manual-only decisions are in the [New York dentistry source authorization matrix](ny-dental-source-authorization-matrix.md). Approval does not activate an intake write, create a candidate, or authorize publication.
 
 A future application connection must use a named non-human principal with least-privilege access, no Owner or Editor role, and no long-lived shared key. It must be a server-side, path-allowlisted mediator that enforces New York state scope, source URL and timestamp requirements, allowed workflow transitions, the ZIP-level deduplication rule, and the separate final-publication gate. Direct browser/client Firebase access remains disabled.
+
+## Mediator readiness
+
+The web project currently exposes no Google Cloud workload-identity environment or managed Firebase service principal. It also has no Firebase client SDK, Admin SDK, API key, service-account key, or application Firebase configuration. A fail-closed server mediator contract now names only the four approved private collection roots and reports `workload_identity_required`; it makes no Firestore call until a named, short-lived non-human workload identity can be bound to a custom path-limited Google Cloud role. This preserves direct-client denial and prevents a personal account or downloadable credential from becoming an improvised integration.

@@ -26,6 +26,7 @@ describe("New York dentistry source-review workflow", () => {
 
   it("uses admin-only procedures, has no direct Firebase client, and requires claim-level review before publication", () => {
     const router = read("server/routers/dentistryReview.ts");
+    expect(router).toContain("adminFirebaseMediatorReadiness: adminProcedure");
     expect(router).toContain("adminSummary: adminProcedure");
     expect(router).toContain("adminListCandidates: adminProcedure");
     expect(router).toContain("adminReviewCandidate: adminProcedure");
@@ -50,8 +51,9 @@ describe("New York dentistry source-review workflow", () => {
     expect(router).toContain('"Not verified"');
     expect(router).toContain('"Requires confirmation"');
     expect(page).toContain("They must never turn silence into an unsupported negative public claim.");
-    expect(page).toContain("Firebase project is private; candidate intake is disabled");
-    expect(page).toContain("no source is being harvested or imported.");
+    expect(page).toContain("Firebase intake remains private and disabled");
+    expect(page).toContain("manual-only source matrix is approved");
+    expect(page).toContain("no Firestore candidate or evidence read/write is attempted.");
   });
 
   it("keeps the workspace private, noindexed, reachable only from admin navigation, and outside public directory links", () => {

@@ -32,7 +32,7 @@ describe("Firebase New York dentistry intake policy", () => {
     expect(record).toContain("`dentistry_publication_events`");
     expect(record).toContain("No app credential, Firebase client configuration, service account key, source-authorized collection, candidate record, evidence record, or public listing has been created.");
     expect(registry).toContain("NYSED and InsureKidsNow are not bulk-import sources under this registry.");
-    expect(tracker).toContain("Approve a source-by-source authorization matrix before any Firebase candidate");
+    expect(tracker).toContain("Approve and record a source-by-source authorization matrix before any Firebase candidate");
     expect(tracker).toContain("Configure a named least-privilege server-side Firebase mediator with no long-lived shared key");
   });
 
@@ -40,16 +40,17 @@ describe("Firebase New York dentistry intake policy", () => {
     const adminPage = read("client/src/pages/AdminNewYorkDentalCandidates.tsx");
     const router = read("server/routers/dentistryReview.ts");
 
-    expect(adminPage).toContain("Firebase project is private; candidate intake is disabled");
-    expect(adminPage).toContain("There is no source authorization or application credential for candidates yet");
+    expect(adminPage).toContain("Firebase intake remains private and disabled");
+    expect(adminPage).toContain("manual-only source matrix is approved");
+    expect(adminPage).toContain("no hosted workload identity is available yet");
     expect(adminPage).toContain("Candidate ingestion is disabled.");
     expect(router).not.toMatch(/firebase\.googleapis|firestore|initializeApp|FIREBASE_/i);
   });
 
-  it("keeps the proposed source matrix manual, claim-scoped, and outside restricted provider enumeration", () => {
-    const matrix = read("audits/dentistry/ny-dental-source-authorization-matrix-draft.md");
+  it("keeps the approved source matrix manual, claim-scoped, and outside restricted provider enumeration", () => {
+    const matrix = read("audits/dentistry/ny-dental-source-authorization-matrix.md");
 
-    expect(matrix).toContain("Draft for Ability Village Directory Administrator approval");
+    expect(matrix).toContain("Approved by the Ability Village Directory Administrator on 30 October 2026");
     expect(matrix).toContain("Approve only for manual, case-specific regulatory verification");
     expect(matrix).toContain("Do not approve for candidate capture or provider enumeration");
     expect(matrix).toContain("Not approved in this phase");

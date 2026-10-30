@@ -1,12 +1,12 @@
-# Proposed New York Dentistry Source Authorization Matrix
+# New York Dentistry Source Authorization Matrix
 
-**Status:** Draft for Ability Village Directory Administrator approval. It grants no collection permission until approved in writing.
+**Status:** Approved by the Ability Village Directory Administrator on 30 October 2026. It grants only the source uses and limits stated below; the Firebase intake remains disabled until the server-side workload-identity mediator is configured.
 
 **Purpose:** New York dentistry source-evidence intake and human review only. This matrix does not authorize public publication, provider ranking, outreach, advertising, eligibility decisions, clinical-suitability decisions, automated harvesting, bulk imports, or a Firebase-to-public-directory sync.
 
 Every permitted activity is manual, one candidate at a time, and performed only by an authorized reviewer through the future server-side mediator. The Firebase project remains private. No patient, caregiver, appointment, member, clinical, or payment data may be stored.
 
-## Recommended approval choices
+## Approved source decisions
 
 | Source class | Recommended intake decision | Allowed method and bounded use | Prohibited use | Public-label ceiling |
 |---|---|---|---|---|
@@ -27,10 +27,10 @@ The matrix never permits a direct Firebase client write, a write to `directory_l
 
 ## Required approval record
 
-The Directory Administrator should approve or revise each source row, name permitted reviewers and final approvers, set the approval expiry/review date, and confirm that source terms have been reviewed. Approval should explicitly retain the exclusion of NYSED bulk/republication and InsureKidsNow provider enumeration.
+The Directory Administrator approved these source decisions on 30 October 2026. A reviewer must still confirm applicable source terms at the individual record level. The approval explicitly retains the exclusion of NYSED bulk/republication and InsureKidsNow provider enumeration.
 
 The matrix also requires a named server-side mediator before any write. The mediator must use workload identity federation or another short-lived non-human credential from the authorized hosting environment. It must not use a personal account, shared login, Firebase client configuration, or a downloadable long-lived service-account key.
 
 ## Sources
 
-This draft applies the source limits and evidence rules documented in the [New York dentistry source registry](ny-dental-source-registry.md), especially its source-role registry and Stage 0 authorization requirements. The registry contains the official source URLs, terms, and detailed field-level boundaries.
+This matrix applies the source limits and evidence rules documented in the [New York dentistry source registry](ny-dental-source-registry.md), especially its source-role registry and Stage 0 authorization requirements. The registry contains the official source URLs, terms, and detailed field-level boundaries.
