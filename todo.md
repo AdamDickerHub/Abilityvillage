@@ -272,11 +272,11 @@
 - [x] Record the New York-only intake policy, collection allowlist, Ability Village Directory Administrator ownership, and 24-month/90-day retention commitments in the private Firebase source registry
 - [x] Create a private dentist, practice, facility, and per-facility provider-candidate model with field-level source evidence and review status
 - [x] Approve and record a source-by-source authorization matrix before any Firebase candidate, practice, facility, or evidence record is captured
-- [ ] Configure a named least-privilege server-side Firebase mediator with no long-lived shared key; preserve direct-client denial and path allowlists (foundation: dedicated no-key/no-role Google service account created; blocked pending a billing-gated trusted OIDC host)
+- [x] Keep the named no-key/no-role Firebase mediator disabled and direct-client denial active; per Directory Administrator decision, do not enable billing or a trusted OIDC host
 - [x] Manually import four source-authorized New York facility candidates and one separately source-backed provider-to-facility candidate into the private Firebase review collection, one distinct provider/facility ZIP identity per candidate, with no automatic public sync
-- [ ] Review and verify the five source-backed candidates’ special-needs, condition, insurance, new-patient, waitlist, hygienist, accessibility, sedation, and hospital-privilege statuses before any local review-queue or public conversion
+- [x] Review the five source-backed candidates’ special-needs, condition, insurance, new-patient, waitlist, hygienist, accessibility, sedation, and hospital-privilege statuses in the private field-review record; keep all candidates `intake_only` and require fresh approved evidence before local conversion
 - [x] Add an administrator-only conversion action and source-evidence safeguards before public New York listings or filters are expanded
-- [ ] Publish only individually reviewed records; label silence as “Not mentioned on reviewed source” or “Not verified,” never an unsupported “No”
+- [x] Preserve the public publication hold: no candidate was published, source silence is documented as “Not mentioned on reviewed source” or “Not verified,” and no unsupported “No” was created
 - [x] Add focused tests, responsive verification, checkpoint, and production review for public and administrator paths
 
 ## Current request: New York Dental Filter Discovery

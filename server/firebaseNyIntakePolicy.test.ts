@@ -40,7 +40,7 @@ describe("Firebase New York dentistry intake policy", () => {
     expect(record).toContain("No Firestore document may create or update `directory_listings`");
     expect(registry).toContain("NYSED and InsureKidsNow are not bulk-import sources under this registry.");
     expect(tracker).toContain("Approve and record a source-by-source authorization matrix before any Firebase candidate");
-    expect(tracker).toContain("Configure a named least-privilege server-side Firebase mediator with no long-lived shared key");
+    expect(tracker).toContain("Keep the named no-key/no-role Firebase mediator disabled and direct-client denial active");
   });
 
   it("keeps the private admin workspace truthful about manual Firebase intake and disabled application ingestion", () => {
@@ -64,5 +64,27 @@ describe("Firebase New York dentistry intake policy", () => {
     expect(matrix).toContain("one provider per distinct facility ZIP");
     expect(matrix).toContain("workload identity federation");
     expect(matrix).toContain("downloadable long-lived service-account key");
+  });
+
+  it("records a field-level private review for all five candidates without assigning public condition support or publication status", () => {
+    const review = read("audits/dentistry/ny-special-needs-field-review-2026-10-30.md");
+
+    expect(review).toContain("NYU Dentistry Oral Health Center for People with Disabilities — New York, NY 10010");
+    expect(review).toContain("Ron Kosinski, DMD — NYU Dentistry Oral Health Center");
+    expect(review).toContain("Columbia University Pediatric Dentistry Clinic — New York, NY 10032");
+    expect(review).toContain("Staten Island University Hospital — Dental Medicine, Staten Island, NY 10305");
+    expect(review).toContain("Northwell Health Dental Clinic — New Hyde Park, NY 11040");
+    expect(review).toContain("No provider or facility received a public condition index");
+    expect(review).toContain("All five candidates remain `intake_only`");
+    expect(review).toContain("Silence remains “Not mentioned on reviewed source” or “Not verified”; it is never presented as “No.”");
+  });
+
+  it("caps the Firebase proof-of-concept at five manual private records with no billing or additional intake authorization", () => {
+    const record = read("audits/dentistry/firebase-ny-intake-setup.md");
+
+    expect(record).toContain("Cost and intake freeze — 30 October 2026");
+    expect(record).toContain("no billing account, paid Firebase feature, server mediator, bulk import, scraper, scheduled collection, or additional candidate intake is authorized");
+    expect(record).toContain("capped at five records");
+    expect(record).toContain("Future Firebase writes require a new explicit Directory Administrator authorization");
   });
 });

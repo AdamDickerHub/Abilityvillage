@@ -23,7 +23,7 @@ service cloud.firestore {
 }
 ```
 
-The governance path `dentistry_source_registry/ny_intake_policy_v1` stores the approved policy metadata. The private `dentistry_review_intake` collection also now contains five manually entered, `intake_only` candidate bundles: four facility candidates—NYU Dentistry Oral Health Center for People with Disabilities (10010), Columbia University Pediatric Dentistry Clinic (10032), Staten Island University Hospital — Dental Medicine (10305), and Northwell Health Dental Clinic (11040)—plus the separately source-backed Ron Kosinski, DMD provider-to-facility candidate at NYU (10010). Each bundle is source-scoped and listed in [the manual intake record](ny-special-needs-manual-intake-2026-10-30.md). They contain no patient, caregiver, appointment, insurance-member, or credential data and are not public listings.
+The governance path `dentistry_source_registry/ny_intake_policy_v1` stores the approved policy metadata. The private `dentistry_review_intake` collection also now contains five manually entered, `intake_only` candidate bundles: four facility candidates—NYU Dentistry Oral Health Center for People with Disabilities (10010), Columbia University Pediatric Dentistry Clinic (10032), Staten Island University Hospital — Dental Medicine (10305), and Northwell Health Dental Clinic (11040)—plus the separately source-backed Ron Kosinski, DMD provider-to-facility candidate at NYU (10010). Each bundle is source-scoped and listed in [the manual intake record](ny-special-needs-manual-intake-2026-10-30.md). Their reviewed field statuses and source limits are recorded in [the field review record](ny-special-needs-field-review-2026-10-30.md). They contain no patient, caregiver, appointment, insurance-member, or credential data and are not public listings.
 
 ## Approved scope and retention
 
@@ -67,3 +67,9 @@ The Directory Administrator subsequently authorized reopening Firebase **only** 
 Each console-created document must be a private, `intake_only` candidate or field-specific evidence bundle within the existing allowlisted review roots. It must retain the exact source URL, source-check timestamp, source role, scope, source wording, and the explicit `not mentioned`, `not verified`, or `requires confirmation` status where evidence is absent or applies only at a broader institutional level. The reviewer must create one candidate at a time and must not use InsureKidsNow provider results, NYSED bulk lookup, payer-directory enumeration, or outreach.
 
 The existing Firestore rules continue to deny all direct application client reads and writes. No Firestore document may create or update `directory_listings`, become public search data, or be treated as a recommendation, insurance guarantee, availability statement, or clinical-fit finding. The server mediator remains fail-closed and unprivileged.
+
+## Cost and intake freeze — 30 October 2026
+
+The Directory Administrator directed that this Firebase work must not build a large bill to populate a broad dentist roster. The project remains on the no-cost Spark plan: no billing account, paid Firebase feature, server mediator, bulk import, scraper, scheduled collection, or additional candidate intake is authorized.
+
+The current private intake is capped at five records: four facility candidates and one separately sourced provider-to-facility candidate. The partially opened review-metadata form was cancelled without saving. Future Firebase writes require a new explicit Directory Administrator authorization; this freeze does not prevent source review of the existing five records in the project audit trail.
