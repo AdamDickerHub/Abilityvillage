@@ -256,7 +256,7 @@ export default function DentistryPage() {
         hubTableOfContents={[
           { label: "Sign the Dental Access petition", href: "#dental-petition-notice-heading" },
           { label: "Plan the next dental visit", href: "#sensory-dentist-start-heading" },
-          { label: "Find inclusive dental care", href: "/directory?type=Professional&category=Inclusive%20Dentistry" },
+          { label: "Find New York Dentist + Medicaid matches", href: NEW_YORK_MEDICAID_DENTIST_DIRECTORY_HREF },
           { label: "Use the Open the Dental Chair pathway", href: "#open-dental-chair-pathway" },
         ]}
         breadcrumb={[{ label: "Dentistry Resource Hub", href: "/dentistry" }]}
@@ -271,11 +271,11 @@ export default function DentistryPage() {
 	                  <p className="mt-4 max-w-2xl text-base leading-7 text-slate-100">The petition brings together families, self-advocates, dental professionals, and community partners to support practical changes in accessible dental care.</p>
 	                  <Link href="/petiton_for_dental_care" className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-xl bg-amber-400 px-5 py-3 text-sm font-bold text-slate-950 transition-colors hover:bg-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"><Users className="h-4 w-4" />Read &amp; sign the petition <ArrowRight className="h-4 w-4" /></Link>
 	                </div>
-	                <div className="rounded-2xl border border-white/20 bg-white/10 p-5">
-	                  <h3 className="text-lg font-bold text-white">Looking for care now?</h3>
-	                  <p className="mt-2 text-sm leading-6 text-slate-100">The petition is a campaign for better access. Use the directory and call each office directly to confirm current supports, availability, and fit.</p>
-	                  <Link href="/directory?type=Professional&category=Inclusive%20Dentistry" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-amber-200 underline underline-offset-4 hover:text-white"><MapPin className="h-4 w-4" />Search dental professionals</Link>
-	                </div>
+		                <div className="rounded-2xl border border-white/20 bg-white/10 p-5">
+		                  <h3 className="text-lg font-bold text-white">Looking for care now?</h3>
+		                  <p className="mt-2 text-sm leading-6 text-slate-100">The petition is a campaign for better access. Use the directory and call each office directly to confirm current supports, availability, and fit.</p>
+		                  <Link href={NEW_YORK_MEDICAID_DENTIST_DIRECTORY_HREF} className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-amber-200 underline underline-offset-4 hover:text-white"><MapPin className="h-4 w-4" />Browse New York Dentist + Medicaid matches</Link>
+		                </div>
 	              </div>
 	            </section>
 	            <section className="overflow-hidden rounded-3xl border border-teal-200 bg-teal-50" aria-labelledby="sensory-dentist-start-heading">
@@ -283,10 +283,10 @@ export default function DentistryPage() {
 	                <div className="p-7 sm:p-9">
 	                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-800">Start here for a calmer visit</p>
 	                  <h2 id="sensory-dentist-start-heading" className="mt-2 text-3xl font-bold leading-tight text-slate-950 sm:text-4xl" style={{ fontFamily: "'Playfair Display', serif" }}>Finding a sensory-friendly dentist</h2>
-	                  <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-700">A good first conversation can help an office prepare for sensory, communication, mobility, behavioral, and medical needs. Use the guide to plan questions, request a low-pressure introduction, and identify practical accommodations before booking.</p>
+		                  <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-700">A good first conversation can help an office prepare for sensory, communication, mobility, behavioral, and medical needs. Use the guide to plan questions, request a low-pressure introduction, and identify practical accommodations before booking.</p>
 		                  <div className="mt-6 flex flex-wrap gap-3">
 		                    <Link href="/dentistry/sensory-friendly" className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-teal-800"><Heart className="h-4 w-4" />Open sensory-friendly dentist guide <ArrowRight className="h-4 w-4" /></Link>
-		                    <Link href="/directory?type=Professional&category=Inclusive%20Dentistry" className="inline-flex items-center gap-2 rounded-xl border border-teal-300 bg-white px-5 py-3 text-sm font-bold text-teal-900 transition-colors hover:bg-teal-100"><MapPin className="h-4 w-4" />Search inclusive dentistry</Link>
+		                    <Link href={NEW_YORK_MEDICAID_DENTIST_DIRECTORY_HREF} className="inline-flex items-center gap-2 rounded-xl border border-teal-300 bg-white px-5 py-3 text-sm font-bold text-teal-900 transition-colors hover:bg-teal-100"><MapPin className="h-4 w-4" />Browse New York Dentist + Medicaid matches</Link>
                   </div>
                 </div>
                 <Link href="/petiton_for_dental_care" className="group relative isolate min-h-[330px] overflow-hidden bg-slate-950 p-7 text-white sm:p-9" aria-label="Open the Dental Access for Every Ability petition for special-needs dental care">
@@ -346,13 +346,13 @@ export default function DentistryPage() {
 	                  </div>
 	                  <div className="flex flex-wrap gap-3 pt-2">
 	                    <Link href="/dentistry/sensory-friendly" className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-slate-700"><ClipboardList className="h-4 w-4" />Use the dental-visit questions <ArrowRight className="h-4 w-4" /></Link>
-	                    <Link href="/directory?type=Professional&category=Inclusive%20Dentistry" className="inline-flex items-center gap-2 rounded-xl border-2 border-slate-800 bg-white px-5 py-3 text-sm font-bold text-slate-950 transition-colors hover:bg-slate-100"><MapPin className="h-4 w-4" />Find local published listings</Link>
+		                    <Link href={NEW_YORK_MEDICAID_DENTIST_DIRECTORY_HREF} className="inline-flex items-center gap-2 rounded-xl border-2 border-slate-800 bg-white px-5 py-3 text-sm font-bold text-slate-950 transition-colors hover:bg-slate-100"><MapPin className="h-4 w-4" />View New York Dentist + Medicaid matches</Link>
 	                  </div>
 	                </div>
 	              </div>
 	              <p className="mt-7 border-t border-slate-200 pt-5 text-xs leading-5 text-slate-600">For background on individualized care, accommodation, coordination, and referral decisions, review the <a className="font-bold text-slate-900 underline underline-offset-2" href="https://www.aapd.org/research/oral-health-policies--recommendations/management-of-dental-patients-with-special-health-care-needs/" target="_blank" rel="noreferrer">American Academy of Pediatric Dentistry’s guidance for patients with special health care needs</a> and the <a className="font-bold text-slate-900 underline underline-offset-2" href="https://www.nidcr.nih.gov/health-info/developmental-disabilities" target="_blank" rel="noreferrer">National Institute of Dental and Craniofacial Research’s developmental-disabilities oral-health resources</a>.</p>
 	            </section>
-	          <HubLocalDiscovery hubName="dental care" directoryQuery="" defaultProfession="Dentist" description="Start with published Dentist matches in your selected country and optional state, province, or city. Add a condition, insurance, age, telehealth, or accessibility filter only when it is useful to you, then use this hub’s preparation and funding resources." professionalOnly />
+		          <HubLocalDiscovery hubName="dental care" directoryQuery="" defaultProfession="Dentist" defaultCountry="United States" defaultStateOrProvince="New York" defaultInsurance="Medicaid" description="Start with the published New York Dentist + Medicaid matches. You can change location or add a condition, age, telehealth, or accessibility filter when it is useful to you, then use this hub’s preparation and funding resources." professionalOnly />
 	          <section id="new-york-special-needs-dentistry" className="rounded-2xl border border-teal-100 bg-teal-50 p-6 sm:p-8">
 	              <div className="grid gap-8 lg:grid-cols-[1.1fr_.9fr] lg:items-start">
 	                <div>
@@ -550,25 +550,25 @@ export default function DentistryPage() {
             {/* ── FIND A DENTIST CTA ── */}
             <section className="p-8 rounded-2xl" style={{ background: "linear-gradient(135deg, oklch(0.55 0.15 200) 0%, oklch(0.48 0.12 192) 100%)" }}>
               <div className="flex flex-col md:flex-row items-center gap-6">
-                <div className="flex-1 text-white">
-                  <div className="flex items-center gap-2 mb-2">
-                    <MapPin className="h-5 w-5" />
-                    <span className="text-sm font-semibold uppercase tracking-wide text-white/80">Find a Provider</span>
-                  </div>
-                  <h3 className="text-2xl font-bold mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
-                    Search Our Dental Directory
-                  </h3>
-                  <p className="text-white/85 text-sm leading-relaxed">
-                    Browse 1,200+ dental professionals with experience treating patients with disabilities — including pediatric dentists, hospital dentists, and sedation specialists across the USA, Canada, UK, and Australia.
-                  </p>
-                </div>
-                <div className="flex flex-col sm:flex-row gap-3 flex-shrink-0">
-                  <Link
-                    href="/directory?category=dentistry"
-                    className="px-6 py-3 rounded-xl bg-white font-semibold text-sm transition-all hover:-translate-y-0.5 shadow-sm text-center"
-                    style={{ color: "oklch(0.48 0.12 192)" }}
-                  >
-                    Search Dentists
+		                <div className="flex-1 text-white">
+		                  <div className="flex items-center gap-2 mb-2">
+		                    <MapPin className="h-5 w-5" />
+		                    <span className="text-sm font-semibold uppercase tracking-wide text-white/80">New York directory default</span>
+		                  </div>
+		                  <h3 className="text-2xl font-bold mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
+		                    Start with New York Dentist + Medicaid matches
+		                  </h3>
+		                  <p className="text-white/85 text-sm leading-relaxed">
+		                    Begin with published Dentist records in New York that include a Medicaid detail. Then confirm current plan participation, availability, supports, and care fit directly with each office.
+		                  </p>
+		                </div>
+		                <div className="flex flex-col sm:flex-row gap-3 flex-shrink-0">
+		                  <Link
+		                    href={NEW_YORK_MEDICAID_DENTIST_DIRECTORY_HREF}
+		                    className="px-6 py-3 rounded-xl bg-white font-semibold text-sm transition-all hover:-translate-y-0.5 shadow-sm text-center"
+		                    style={{ color: "oklch(0.48 0.12 192)" }}
+		                  >
+		                    View New York matches
                   </Link>
                   <Link
                     href="/dentistry/sensory-friendly"
@@ -621,8 +621,8 @@ export default function DentistryPage() {
                 <Link href="/contact" className="px-6 py-3 rounded-xl bg-white font-semibold text-sm transition-all hover:-translate-y-0.5" style={{ color: "oklch(0.48 0.12 192)" }}>
                   Contact Us
                 </Link>
-                <Link href="/directory?category=dentistry" className="px-6 py-3 rounded-xl border-2 border-white text-white font-semibold text-sm hover:bg-white/10 transition-all">
-                  Search Dental Directory
+		                <Link href={NEW_YORK_MEDICAID_DENTIST_DIRECTORY_HREF} className="px-6 py-3 rounded-xl border-2 border-white text-white font-semibold text-sm hover:bg-white/10 transition-all">
+		                  New York Dentist + Medicaid
                 </Link>
                 <Link href="/dentistry/insurance" className="px-6 py-3 rounded-xl border-2 border-white text-white font-semibold text-sm hover:bg-white/10 transition-all">
                   Insurance Guide

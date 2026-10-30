@@ -9,7 +9,6 @@ describe("Homepage hero video", () => {
   it("uses the managed user-supplied video in the right side of the homepage hero, not Google Photos or the Dentistry hero", () => {
     const home = read("client/src/pages/Home.tsx");
     const dentistry = read("client/src/pages/Dentistry.tsx");
-    const layout = read("client/src/components/PageLayout.tsx");
     expect(home).toContain('aria-labelledby="home-hero-video-heading"');
     expect(home).toContain("lg:grid-cols-[minmax(0,1.08fr)_minmax(19rem,.64fr)]");
     expect(home).toContain("/manus-storage/ability-village-community-overview-854w_fd03e9c4.mp4");
@@ -18,7 +17,7 @@ describe("Homepage hero video", () => {
     expect(home).not.toContain("photos.google.com");
     expect(dentistry).not.toContain("ability-village-community-overview-silent-854w");
     expect(dentistry).not.toContain("dentistry-hero-video-heading");
-    expect(layout).not.toContain("heroAside?: ReactNode");
+    expect(dentistry).not.toContain("heroAside={");
   });
 
   it("keeps the audible homepage video explicitly user-controlled and provides visible context", () => {

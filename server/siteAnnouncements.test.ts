@@ -40,4 +40,17 @@ describe("managed site announcements", () => {
     expect(dashboard).toContain('href="/admin/site-notifications"');
     expect(dashboard).toContain("Site notifications");
   });
+
+  it("keeps supplementary public homepage reads from surfacing a tRPC error during a transient database failure", () => {
+    const db = read("server/db.ts");
+    const router = read("server/routers.ts");
+    const announcements = read("server/routers/siteAnnouncements.ts");
+
+    expect(db).toContain("export async function readPublicData");
+    expect(db).toContain("retrying with a fresh connection");
+    expect(db).toContain("rendering its empty fallback");
+    expect(db).toContain('readPublicData("published blog posts"');
+    expect(router).toContain("readPublicData(`public site content for ${input.page}`");
+    expect(announcements).toContain('readPublicData("active site announcements"');
+  });
 });

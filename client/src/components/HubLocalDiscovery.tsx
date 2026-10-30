@@ -9,6 +9,9 @@ type HubLocalDiscoveryProps = {
   description: string;
   professionalOnly?: boolean;
   defaultProfession?: string;
+  defaultCountry?: string;
+  defaultStateOrProvince?: string;
+  defaultInsurance?: string;
 };
 
 const COUNTRIES = ["United States", "Canada", "United Kingdom", "Australia", "Other country"];
@@ -17,13 +20,13 @@ const CONDITIONS = ["Autism", "ADHD", "Down syndrome", "Cerebral palsy", "Intell
 const INSURANCE = ["Medicaid", "Medicare", "Private insurance", "Self-pay"];
 
 /** A client-only directory launcher. It collects no profile data or search history. */
-export default function HubLocalDiscovery({ hubName, directoryCategory, directoryQuery, description, professionalOnly = false, defaultProfession = "" }: HubLocalDiscoveryProps) {
-  const [country, setCountry] = useState("United States");
-  const [region, setRegion] = useState("");
+export default function HubLocalDiscovery({ hubName, directoryCategory, directoryQuery, description, professionalOnly = false, defaultProfession = "", defaultCountry = "United States", defaultStateOrProvince = "", defaultInsurance = "" }: HubLocalDiscoveryProps) {
+  const [country, setCountry] = useState(defaultCountry);
+  const [region, setRegion] = useState(defaultStateOrProvince);
   const [city, setCity] = useState("");
   const [profession, setProfession] = useState(defaultProfession);
   const [condition, setCondition] = useState("");
-  const [insurance, setInsurance] = useState("");
+  const [insurance, setInsurance] = useState(defaultInsurance);
   const [ageGroup, setAgeGroup] = useState("");
   const [telehealth, setTelehealth] = useState("");
   const [adaAccessible, setAdaAccessible] = useState("");

@@ -1,5 +1,6 @@
 import { eq, desc, asc, and, count } from "drizzle-orm";
-import { drizzle } from "drizzle-orm/mysql2";
+import { drizzle, type MySql2Database } from "drizzle-orm/mysql2";
+import { createPool, type Pool } from "mysql2/promise";
 import {
   InsertUser, users,
   practiceSubmissions, InsertPracticeSubmission,
@@ -9,19 +10,58 @@ import {
 } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
-let _db: ReturnType<typeof drizzle> | null = null;
+type Database = MySql2Database<Record<string, never>> & { $client: Pool };
+
+let _pool: Pool | null = null;
+let _db: Database | null = null;
 
 // Lazily create the drizzle instance so local tooling can run without a DB.
 export async function getDb() {
   if (!_db && process.env.DATABASE_URL) {
     try {
-      _db = drizzle(process.env.DATABASE_URL);
+      _pool = createPool(process.env.DATABASE_URL);
+      _db = drizzle({ client: _pool }) as Database;
     } catch (error) {
       console.warn("[Database] Failed to connect:", error);
+      _pool = null;
       _db = null;
     }
   }
   return _db;
+}
+
+/** Drop a stale pool after a query-level connection failure so a future read can reconnect. */
+export function resetDbConnection() {
+  const pool = _pool;
+  _db = null;
+  _pool = null;
+  if (pool) void pool.end().catch(() => undefined);
+}
+
+/**
+ * Keep public pages usable when supplementary data has a short-lived database
+ * failure. This retries once with a fresh pool, then returns an explicit empty
+ * fallback. Protected/admin mutations must not use this helper.
+ */
+export async function readPublicData<T>(label: string, query: (db: Database) => Promise<T>, fallback: () => T): Promise<T> {
+  const firstDb = await getDb();
+  if (!firstDb) return fallback();
+  try {
+    return await query(firstDb);
+  } catch (firstError) {
+    console.warn(`[Public data] ${label} read failed; retrying with a fresh connection.`, firstError);
+    resetDbConnection();
+  }
+
+  const retryDb = await getDb();
+  if (!retryDb) return fallback();
+  try {
+    return await query(retryDb);
+  } catch (retryError) {
+    console.warn(`[Public data] ${label} remains unavailable; rendering its empty fallback.`, retryError);
+    resetDbConnection();
+    return fallback();
+  }
 }
 
 export async function upsertUser(user: InsertUser): Promise<void> {
@@ -165,8 +205,6 @@ export async function getPublishedBlogPosts(
   pageSize = 12,
   sort: "newest" | "oldest" | "title" = "newest",
 ) {
-  const db = await getDb();
-  if (!db) return { posts: [], total: 0, categoryCounts: {} as Record<string, number> };
   const conditions: any[] = [eq(blogPosts.published, true)];
   if (category && category !== "all") {
     conditions.push(eq(blogPosts.category, category as any));
@@ -177,13 +215,15 @@ export async function getPublishedBlogPosts(
     : sort === "title"
       ? asc(blogPosts.title)
       : desc(blogPosts.publishedAt);
-  const [posts, totalResult, categoryRows] = await Promise.all([
-    db.select().from(blogPosts).where(and(...conditions)).orderBy(orderBy).limit(pageSize).offset(offset),
-    db.select({ total: count() }).from(blogPosts).where(and(...conditions)),
-    db.select({ category: blogPosts.category, total: count() }).from(blogPosts).where(eq(blogPosts.published, true)).groupBy(blogPosts.category),
-  ]);
-  const categoryCounts = Object.fromEntries(categoryRows.map(row => [row.category, Number(row.total)]));
-  return { posts, total: totalResult[0]?.total ?? 0, categoryCounts };
+  return readPublicData("published blog posts", async db => {
+      const [posts, totalResult, categoryRows] = await Promise.all([
+        db.select().from(blogPosts).where(and(...conditions)).orderBy(orderBy).limit(pageSize).offset(offset),
+        db.select({ total: count() }).from(blogPosts).where(and(...conditions)),
+        db.select({ category: blogPosts.category, total: count() }).from(blogPosts).where(eq(blogPosts.published, true)).groupBy(blogPosts.category),
+      ]);
+      const categoryCounts = Object.fromEntries(categoryRows.map(row => [row.category, Number(row.total)]));
+      return { posts, total: totalResult[0]?.total ?? 0, categoryCounts };
+    }, () => ({ posts: [], total: 0, categoryCounts: {} as Record<string, number> }));
 }
 
 export async function getBlogPostBySlug(slug: string) {

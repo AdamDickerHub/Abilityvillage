@@ -38,6 +38,7 @@ import {
   getRecentOutrankDeliveryReceipts,
   recordOutrankDeliveryReceipt,
   getDb,
+  readPublicData,
 } from "./db";
 import { notifyOwner, sendApplicantDecisionEmail } from "./_core/notification";
 import { fcpRouter } from "./routers/fcp";
@@ -431,12 +432,11 @@ export const appRouter = router({
     getPublic: publicProcedure
       .input(z.object({ page: z.string().min(1).max(64) }))
       .query(async ({ input }) => {
-        const { getDb } = await import("./db");
         const { siteContent } = await import("../drizzle/schema");
         const { eq } = await import("drizzle-orm");
-        const db = await getDb();
-        if (!db) return [];
-        return db.select().from(siteContent).where(eq(siteContent.page, input.page));
+        return readPublicData(`public site content for ${input.page}`, db => (
+          db.select().from(siteContent).where(eq(siteContent.page, input.page))
+        ), () => []);
       }),
 
     getAll: siteContentProcedure.query(async () => {

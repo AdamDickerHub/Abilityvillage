@@ -2,7 +2,7 @@ import { TRPCError } from "@trpc/server";
 import { and, asc, desc, eq, gte, isNull, lte, or } from "drizzle-orm";
 import { z } from "zod";
 import { siteAnnouncements } from "../../drizzle/schema";
-import { getDb } from "../db";
+import { getDb, readPublicData } from "../db";
 import { protectedProcedure, publicProcedure, router } from "../_core/trpc";
 
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -59,27 +59,25 @@ function cleanOptional(value: string | null | undefined) {
 
 export const siteAnnouncementsRouter = router({
   active: publicProcedure.query(async () => {
-    const db = await getDb();
-    if (!db) return [];
     const now = new Date();
-    return db.select({
-      id: siteAnnouncements.id,
-      title: siteAnnouncements.title,
-      message: siteAnnouncements.message,
-      ctaLabel: siteAnnouncements.ctaLabel,
-      ctaUrl: siteAnnouncements.ctaUrl,
-      placement: siteAnnouncements.placement,
-      audience: siteAnnouncements.audience,
-      tone: siteAnnouncements.tone,
-      dismissible: siteAnnouncements.dismissible,
-      startsAt: siteAnnouncements.startsAt,
-      endsAt: siteAnnouncements.endsAt,
-      updatedAt: siteAnnouncements.updatedAt,
-    }).from(siteAnnouncements).where(and(
-      eq(siteAnnouncements.status, "published"),
-      or(isNull(siteAnnouncements.startsAt), lte(siteAnnouncements.startsAt, now)),
-      or(isNull(siteAnnouncements.endsAt), gte(siteAnnouncements.endsAt, now)),
-    )).orderBy(asc(siteAnnouncements.startsAt), desc(siteAnnouncements.updatedAt));
+    return readPublicData("active site announcements", db => db.select({
+        id: siteAnnouncements.id,
+        title: siteAnnouncements.title,
+        message: siteAnnouncements.message,
+        ctaLabel: siteAnnouncements.ctaLabel,
+        ctaUrl: siteAnnouncements.ctaUrl,
+        placement: siteAnnouncements.placement,
+        audience: siteAnnouncements.audience,
+        tone: siteAnnouncements.tone,
+        dismissible: siteAnnouncements.dismissible,
+        startsAt: siteAnnouncements.startsAt,
+        endsAt: siteAnnouncements.endsAt,
+        updatedAt: siteAnnouncements.updatedAt,
+      }).from(siteAnnouncements).where(and(
+        eq(siteAnnouncements.status, "published"),
+        or(isNull(siteAnnouncements.startsAt), lte(siteAnnouncements.startsAt, now)),
+        or(isNull(siteAnnouncements.endsAt), gte(siteAnnouncements.endsAt, now)),
+      )).orderBy(asc(siteAnnouncements.startsAt), desc(siteAnnouncements.updatedAt)), () => []);
   }),
 
   adminList: adminProcedure.query(async () => {

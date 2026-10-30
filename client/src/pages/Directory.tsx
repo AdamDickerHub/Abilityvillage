@@ -759,15 +759,25 @@ export default function DirectoryPage() {
   const urlDiscoveryQuery = urlQuery || urlLocation;
   // state= (US) or province= (CA) from map click; resolve abbreviations to full names
   const urlStateRaw = params.get("state") ?? params.get("province") ?? "";
+  const normalizedUrlCategory = urlCategory.trim().toLowerCase();
+  // Earlier Dentistry hub links used only a broad category. Keep those durable
+  // URLs useful by applying the approved New York Dentist + published Medicaid
+  // discovery defaults instead of borrowing an old province from device state.
+  const isLegacyDentistryDefault = ["inclusive dentistry", "dentistry"].includes(normalizedUrlCategory)
+    && !urlRegion && !urlCountry && !urlStateRaw && !urlCity && !urlProfession && !urlInsurance;
+  const effectiveUrlType = isLegacyDentistryDefault ? "Professional" : urlType;
+  const effectiveUrlCategory = isLegacyDentistryDefault ? "" : urlCategory;
+  const effectiveUrlProfession = isLegacyDentistryDefault ? "Dentist" : urlProfession;
+  const effectiveUrlInsurance = isLegacyDentistryDefault ? "Medicaid" : urlInsurance;
 
   const urlLocationScope = useMemo(() => normalizeDirectoryLocationScope({
-    region: urlRegion,
-    country: urlCountry,
-    state: urlStateRaw,
-    city: urlCity,
+    region: isLegacyDentistryDefault ? "usa" : urlRegion,
+    country: isLegacyDentistryDefault ? "" : urlCountry,
+    state: isLegacyDentistryDefault ? "NY" : urlStateRaw,
+    city: isLegacyDentistryDefault ? "" : urlCity,
     fallbackRegion: nearbyRequested && selectedRegion !== "all" ? selectedRegion : "all",
     resolveState: resolveStateName,
-  }), [nearbyRequested, selectedRegion, urlCity, urlCountry, urlRegion, urlStateRaw]);
+  }), [isLegacyDentistryDefault, nearbyRequested, selectedRegion, urlCity, urlCountry, urlRegion, urlStateRaw]);
   const resolvedInitialRegion = urlLocationScope.region;
   const resolvedInitialState = urlLocationScope.state;
 
@@ -779,8 +789,8 @@ export default function DirectoryPage() {
   const [geoState, setGeoState] = useState<string>(resolvedInitialState);
   const [cityFilter, setCityFilter] = useState<string>(urlLocationScope.city);
   const [serviceFilter, setServiceFilter] = useState<string>(urlService);
-  const [professionFilter, setProfessionFilter] = useState(urlProfession);
-  const [insuranceFilter, setInsuranceFilter] = useState(urlInsurance);
+  const [professionFilter, setProfessionFilter] = useState(effectiveUrlProfession);
+  const [insuranceFilter, setInsuranceFilter] = useState(effectiveUrlInsurance);
   const [languageFilter, setLanguageFilter] = useState(urlLanguage);
   const [ageGroupFilter, setAgeGroupFilter] = useState<AgeGroupFilter>(normalizeAgeGroupFilter(urlAgeGroup));
   const [visitTypeFilter, setVisitTypeFilter] = useState<VisitTypeFilter>(
@@ -812,9 +822,9 @@ export default function DirectoryPage() {
     debounceRef.current = setTimeout(() => setSearchQuery(val), 280);
   };
 
-  const resolvedInitialCategory = CATEGORIES.find(category => category.toLowerCase() === (urlCategory || urlType).toLowerCase()) ?? "all";
+  const resolvedInitialCategory = CATEGORIES.find(category => category.toLowerCase() === (effectiveUrlCategory || effectiveUrlType).toLowerCase()) ?? "all";
   const [activeCategory, setActiveCategory] = useState<string>(resolvedInitialCategory);
-  const initialListingType: DirectoryListingType = resolveDirectoryListingType(urlType, urlCondition);
+  const initialListingType: DirectoryListingType = resolveDirectoryListingType(effectiveUrlType, urlCondition);
   const [activeListingType, setActiveListingType] = useState<"Organization" | "Professional" | "all">(initialListingType);
   const conditionSearchTerms = useMemo(() => getConditionSearchTerms(conditionFilter), [conditionFilter]);
 
@@ -827,8 +837,8 @@ export default function DirectoryPage() {
     setCityFilter(urlLocationScope.city);
     setServiceFilter(urlService);
     setPublishedSedationOnly(urlSedationOnly);
-    setProfessionFilter(urlProfession);
-    setInsuranceFilter(urlInsurance);
+    setProfessionFilter(effectiveUrlProfession);
+    setInsuranceFilter(effectiveUrlInsurance);
     setLanguageFilter(urlLanguage);
     setAgeGroupFilter(normalizeAgeGroupFilter(urlAgeGroup));
     setVisitTypeFilter(urlVisitType === "in_office" || urlVisitType === "telehealth" ? urlVisitType : urlTelehealth === "yes" ? "telehealth" : "");
@@ -842,11 +852,11 @@ export default function DirectoryPage() {
     setSearchInput(urlDiscoveryQuery);
     setSearchQuery(urlDiscoveryQuery);
     setConditionFilter(urlCondition);
-    const matchingCategory = CATEGORIES.find(category => category.toLowerCase() === (urlCategory || urlType).toLowerCase());
+    const matchingCategory = CATEGORIES.find(category => category.toLowerCase() === (effectiveUrlCategory || effectiveUrlType).toLowerCase());
     setActiveCategory(matchingCategory ?? "all");
-    setActiveListingType(resolveDirectoryListingType(urlType, urlCondition));
+    setActiveListingType(resolveDirectoryListingType(effectiveUrlType, urlCondition));
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [urlLocationScope, urlService, urlSedationOnly, urlDiscoveryQuery, urlType, urlCategory, urlCondition, urlProfession, urlInsurance, urlLanguage, urlAgeGroup, urlVisitType, urlAvailability, urlTelehealth, urlAdaAccessible, urlVeteranBranch, urlVeteranEra, urlVeteranBenefit, urlSortByDistance]);
+  }, [urlLocationScope, urlService, urlSedationOnly, urlDiscoveryQuery, effectiveUrlType, effectiveUrlCategory, urlCondition, effectiveUrlProfession, effectiveUrlInsurance, urlLanguage, urlAgeGroup, urlVisitType, urlAvailability, urlTelehealth, urlAdaAccessible, urlVeteranBranch, urlVeteranEra, urlVeteranBenefit, urlSortByDistance]);
 
   // Nearby condition searches reuse the visitor's selected country or region.
   // No device location is requested unless the visitor deliberately chooses it on the map.
@@ -1556,7 +1566,7 @@ export default function DirectoryPage() {
     ...(cityFilter ? [{ name: cityFilter, href: directoryHref() }] : []),
   ];
   const locationTitle = geoState || geoCountry || cityFilter || (activeRegion !== "all" ? REGION_LABELS[activeRegion]?.label : null) || detectedState || detectedCity || detectedCountry;
-  const isHealthcareDirectory = urlType.trim().toLowerCase() === "healthcare" || activeCategory === "Rehabilitation" || activeCategory === "Inclusive Dentistry";
+  const isHealthcareDirectory = isLegacyDentistryDefault || effectiveUrlType.trim().toLowerCase() === "healthcare" || activeCategory === "Rehabilitation" || activeCategory === "Inclusive Dentistry";
   const isNewYorkScope = activeRegion === "usa" && geoState === "New York";
   const isFullDirectory = !conditionFilter && !isHealthcareDirectory && activeListingType === "Professional";
   const professionalResultLabel = isHealthcareDirectory ? "Healthcare Professionals" : "Professionals";

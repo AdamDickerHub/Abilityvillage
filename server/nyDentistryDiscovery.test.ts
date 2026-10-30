@@ -28,8 +28,12 @@ describe("New York special-needs dentistry discovery", () => {
 	    expect(dentistry).toContain('profession=Dentist&insurance=Medicaid');
 	    expect(dentistry).toContain("A published insurance detail is a discovery signal");
 	    expect(dentistry).toContain("trpc.directory.search.useQuery(NEW_YORK_MEDICAID_DENTIST_QUERY");
-	    expect(dentistry).toContain('directoryQuery="" defaultProfession="Dentist"');
+	    expect(dentistry).toContain('directoryQuery="" defaultProfession="Dentist" defaultCountry="United States" defaultStateOrProvince="New York" defaultInsurance="Medicaid"');
 	    expect(dentistry).not.toContain('directoryQuery="sensory friendly special needs dentist"');
+	    expect(directory).toContain("isLegacyDentistryDefault");
+	    expect(directory).toContain('state: isLegacyDentistryDefault ? "NY" : urlStateRaw');
+	    expect(directory).toContain('const effectiveUrlProfession = isLegacyDentistryDefault ? "Dentist" : urlProfession');
+	    expect(directory).toContain('const effectiveUrlInsurance = isLegacyDentistryDefault ? "Medicaid" : urlInsurance');
 	    expect(approvals).toContain('normalizedQuery === "ny"');
     expect(approvals).toContain('subdivision === "ny"');
     expect(directory).toContain('params.get("sedation") === "published"');

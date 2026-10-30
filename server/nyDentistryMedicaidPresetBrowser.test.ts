@@ -15,7 +15,7 @@ test("Dentistry hub sends visitors to the exact New York Dentist plus published 
     expect(await presetLink.getAttribute("href")).toBe(presetPath);
     expect((await presetLink.textContent()) ?? "").toMatch(/New York Dentist \+ Medicaid matches/);
     const localDentalLauncher = hub.getByRole("link", { name: "Browse local support" });
-    expect(await localDentalLauncher.getAttribute("href")).toBe("/directory?type=Professional&region=usa&profession=Dentist");
+    expect(await localDentalLauncher.getAttribute("href")).toBe(presetPath);
 
     const results = await desktop.newPage();
     await results.goto(`${baseURL}${presetPath}`, { waitUntil: "domcontentloaded" });
@@ -26,6 +26,13 @@ test("Dentistry hub sends visitors to the exact New York Dentist plus published 
     await results.getByRole("button", { name: "Toggle directory filters" }).click();
     await results.getByText("Healthcare Professional filters", { exact: true }).waitFor();
     expect(await results.locator("section[aria-labelledby='professional-filter-heading'] select").count()).toBeGreaterThanOrEqual(8);
+
+    const legacyDentalRoute = await desktop.newPage();
+    await legacyDentalRoute.goto(`${baseURL}/directory?type=Professional&category=Inclusive%20Dentistry`, { waitUntil: "domcontentloaded" });
+    await legacyDentalRoute.getByRole("heading", { name: "New York Healthcare Professional Directory" }).waitFor({ timeout: 25_000 });
+    await legacyDentalRoute.getByRole("button", { name: "Profession: Dentist" }).waitFor();
+    await legacyDentalRoute.getByRole("button", { name: "Insurance: Medicaid" }).waitFor();
+    expect((await legacyDentalRoute.locator("h1").textContent()) ?? "").not.toContain("Ontario");
     await desktop.close();
 
     const mobile = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
