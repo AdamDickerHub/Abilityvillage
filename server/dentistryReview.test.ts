@@ -51,9 +51,9 @@ describe("New York dentistry source-review workflow", () => {
     expect(router).toContain('"Not verified"');
     expect(router).toContain('"Requires confirmation"');
     expect(page).toContain("They must never turn silence into an unsupported negative public claim.");
-    expect(page).toContain("Firebase intake remains private and disabled");
-    expect(page).toContain("manual-only source matrix is approved");
-    expect(page).toContain("no Firestore candidate or evidence read/write is attempted.");
+    expect(page).toContain("Firebase intake remains private; application intake is disabled");
+    expect(page).toContain("A small manual administrator-console intake set is stored privately in Firebase.");
+    expect(page).toContain("this workspace does not read or write Firestore.");
   });
 
   it("keeps the workspace private, noindexed, reachable only from admin navigation, and outside public directory links", () => {

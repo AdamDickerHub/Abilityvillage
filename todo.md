@@ -273,8 +273,8 @@
 - [x] Create a private dentist, practice, facility, and per-facility provider-candidate model with field-level source evidence and review status
 - [x] Approve and record a source-by-source authorization matrix before any Firebase candidate, practice, facility, or evidence record is captured
 - [ ] Configure a named least-privilege server-side Firebase mediator with no long-lived shared key; preserve direct-client denial and path allowlists (foundation: dedicated no-key/no-role Google service account created; blocked pending a billing-gated trusted OIDC host)
-- [ ] Import only source-authorized New York candidates into the private review queue; enforce one provider per distinct facility ZIP and never auto-publish
-- [ ] Review and verify source-backed special-needs, condition, insurance, new-patient, waitlist, hygienist, accessibility, sedation, and hospital-privilege statuses
+- [x] Manually import four source-authorized New York facility candidates into the private Firebase review collection, one distinct ZIP per candidate, with no automatic public sync
+- [ ] Review and verify the four source-backed special-needs, condition, insurance, new-patient, waitlist, hygienist, accessibility, sedation, and hospital-privilege statuses before any local review-queue or public conversion
 - [x] Add an administrator-only conversion action and source-evidence safeguards before public New York listings or filters are expanded
 - [ ] Publish only individually reviewed records; label silence as “Not mentioned on reviewed source” or “Not verified,” never an unsupported “No”
 - [ ] Add focused tests, responsive verification, checkpoint, and production review for public and administrator paths

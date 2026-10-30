@@ -6,7 +6,7 @@ const root = "/home/ubuntu/abilityhub";
 const read = (relative: string) => readFileSync(resolve(root, relative), "utf8");
 
 describe("Firebase New York dentistry intake policy", () => {
-  it("records the private production foundation without claiming provider intake or public publication", () => {
+  it("records the private production foundation, narrow manual intake, and no-publication boundary", () => {
     const record = read("audits/dentistry/firebase-ny-intake-setup.md");
 
     expect(record).toContain("ability-village-dental-review");
@@ -15,7 +15,11 @@ describe("Firebase New York dentistry intake policy", () => {
     expect(record).toContain("Google Analytics and Gemini in Firebase were not enabled");
     expect(record).toContain("allow read, write: if false;");
     expect(record).toContain("dentistry_source_registry/ny_intake_policy_v1");
-    expect(record).toContain("It contains no provider, practice, facility, patient, evidence, or source-result record.");
+    expect(record).toContain("four manually entered, `intake_only` facility candidate bundles");
+    expect(record).toContain("NYU Dentistry Oral Health Center for People with Disabilities (10010)");
+    expect(record).toContain("Columbia University Pediatric Dentistry Clinic (10032)");
+    expect(record).toContain("Staten Island University Hospital — Dental Medicine (10305)");
+    expect(record).toContain("Northwell Health Dental Clinic (11040)");
     expect(record).toContain("No Firebase path may be treated as a public directory");
   });
 
@@ -30,20 +34,22 @@ describe("Firebase New York dentistry intake policy", () => {
     expect(record).toContain("`dentistry_review_intake`");
     expect(record).toContain("`dentistry_review_evidence`");
     expect(record).toContain("`dentistry_publication_events`");
-    expect(record).toContain("No app credential, Firebase client configuration, service account key, source-authorized collection, candidate record, evidence record, or public listing has been created.");
+    expect(record).toContain("No app credential, Firebase client configuration, service account key, application-mediated Firebase connection, or public listing has been created.");
+    expect(record).toContain("A narrow manual administrator-console intake exception is active");
+    expect(record).toContain("No Firestore document may create or update `directory_listings`");
     expect(registry).toContain("NYSED and InsureKidsNow are not bulk-import sources under this registry.");
     expect(tracker).toContain("Approve and record a source-by-source authorization matrix before any Firebase candidate");
     expect(tracker).toContain("Configure a named least-privilege server-side Firebase mediator with no long-lived shared key");
   });
 
-  it("keeps the private admin workspace truthful about configured Firebase and disabled candidate ingestion", () => {
+  it("keeps the private admin workspace truthful about manual Firebase intake and disabled application ingestion", () => {
     const adminPage = read("client/src/pages/AdminNewYorkDentalCandidates.tsx");
     const router = read("server/routers/dentistryReview.ts");
 
-    expect(adminPage).toContain("Firebase intake remains private and disabled");
-    expect(adminPage).toContain("manual-only source matrix is approved");
-    expect(adminPage).toContain("no hosted workload identity is available yet");
-    expect(adminPage).toContain("Candidate ingestion is disabled.");
+    expect(adminPage).toContain("Firebase intake remains private; application intake is disabled");
+    expect(adminPage).toContain("A small manual administrator-console intake set is stored privately in Firebase.");
+    expect(adminPage).toContain("this application has no hosted workload identity");
+    expect(adminPage).toContain("This application queue has no records.");
     expect(router).not.toMatch(/firebase\.googleapis|firestore|initializeApp|FIREBASE_/i);
   });
 
