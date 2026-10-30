@@ -45,4 +45,16 @@ describe("Firebase New York dentistry intake policy", () => {
     expect(adminPage).toContain("Candidate ingestion is disabled.");
     expect(router).not.toMatch(/firebase\.googleapis|firestore|initializeApp|FIREBASE_/i);
   });
+
+  it("keeps the proposed source matrix manual, claim-scoped, and outside restricted provider enumeration", () => {
+    const matrix = read("audits/dentistry/ny-dental-source-authorization-matrix-draft.md");
+
+    expect(matrix).toContain("Draft for Ability Village Directory Administrator approval");
+    expect(matrix).toContain("Approve only for manual, case-specific regulatory verification");
+    expect(matrix).toContain("Do not approve for candidate capture or provider enumeration");
+    expect(matrix).toContain("Not approved in this phase");
+    expect(matrix).toContain("one provider per distinct facility ZIP");
+    expect(matrix).toContain("workload identity federation");
+    expect(matrix).toContain("downloadable long-lived service-account key");
+  });
 });

@@ -46,4 +46,6 @@ No app credential, Firebase client configuration, service account key, source-au
 
 Before a first New York candidate can be written, the Directory Administrator must approve a source matrix for the exact source, collection method, permissible fields, retention, terms review, and public-reuse limits. The matrix must continue to exclude bulk or aggregate NYSED provider data and InsureKidsNow provider enumeration. The source registry and review rules are described in [the New York dental source registry](ny-dental-source-registry.md).
 
+The proposed manual-only decisions are in the [New York dentistry source authorization matrix draft](ny-dental-source-authorization-matrix-draft.md). It is a review artifact only; it does not activate a source, permit an intake write, or authorize publication.
+
 A future application connection must use a named non-human principal with least-privilege access, no Owner or Editor role, and no long-lived shared key. It must be a server-side, path-allowlisted mediator that enforces New York state scope, source URL and timestamp requirements, allowed workflow transitions, the ZIP-level deduplication rule, and the separate final-publication gate. Direct browser/client Firebase access remains disabled.
