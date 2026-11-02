@@ -1,5 +1,15 @@
 # AbilityHub TODO
 
+## Current request: Across the Miles — private holiday submissions
+- [x] Receive approval for option 2 (share the existing restricted folder with Adam's connected Google account) and the recommended guardian, OPSEC, consent, editorial, notification, and retention safeguards
+- [x] Build the responsive information-only `/magazine/across-the-miles` page with original holiday imagery and requested Veterans & Transitions Hub artwork; link it from the Magazine roadmap
+- [x] Preserve the no-collection boundary: no main-content form, fields, uploader, public intake endpoint, alternate Google Form, or private editorial link
+- [x] Pass TypeScript and 18 focused local Magazine/held-page assertions; visually review desktop/390px; save checkpoint `04536f15`
+- [x] Verify the deployed holiday page, artwork, and held state; run the focused browser regression against production successfully at desktop and 390px
+- [ ] Resolve folder access: on November 2 the connected account `adam.dicker@gmail.com` still received Drive 404 for the designated restricted folder; the task has no authorized magazine-owner account to grant the share
+- [ ] After access is granted, verify permissions and run a private non-contributor transfer test; configure durable server-side credentials separately from the task connection
+- [ ] Build and test the private submission, safe attachments, transfer/retry, authorized-editor review, and minimal notification workflow; do not enable the public form until all launch checks pass
+
 ## Current request: New Roots Explore Our Hubs Menu Placement
 - [x] Make New Roots a prominent, descriptive item inside the expanded desktop Explore Our Hubs menu and confirm equivalent mobile-menu discovery
 - [x] Extend navigation coverage, run TypeScript and focused responsive checks, and visually review the menu at desktop and phone widths without overflow
