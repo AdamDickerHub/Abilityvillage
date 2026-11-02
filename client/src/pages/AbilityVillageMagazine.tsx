@@ -23,6 +23,7 @@ const issueOneFeatures = [
     title: "Across the Miles",
     detail: "A curated collection of holiday greetings that celebrates connection across service, distance, and community.",
     note: "A public editorial feature, not private message delivery.",
+    href: "/magazine/across-the-miles",
   },
   {
     title: "Still Here: Veteran Voices",
@@ -82,7 +83,7 @@ export default function AbilityVillageMagazine() {
                 <a href="#updates" className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-teal-800 underline decoration-teal-300 underline-offset-4">Get Magazine updates <ArrowRight className="h-4 w-4" /></a>
               </div>
               <ol className="relative space-y-0 border-l border-amber-300 pl-7 sm:pl-9">
-                {issueOneFeatures.map((feature, index) => <li key={feature.title} className="relative py-5 first:pt-0 last:pb-0"><span aria-hidden="true" className="absolute -left-[2.05rem] top-5 flex h-5 w-5 items-center justify-center rounded-full border-4 border-[#fffaf0] bg-teal-700 text-[0.6rem] font-bold text-white sm:-left-[2.55rem] first:top-0">{index + 1}</span><h3 className="font-serif text-2xl font-bold text-slate-950">{feature.title}</h3><p className="mt-2 max-w-2xl leading-7 text-slate-700">{feature.detail}</p><p className="mt-2 text-sm font-semibold text-teal-800">{feature.note}</p></li>)}
+                {issueOneFeatures.map((feature, index) => <li key={feature.title} className="relative py-5 first:pt-0 last:pb-0"><span aria-hidden="true" className="absolute -left-[2.05rem] top-5 flex h-5 w-5 items-center justify-center rounded-full border-4 border-[#fffaf0] bg-teal-700 text-[0.6rem] font-bold text-white sm:-left-[2.55rem] first:top-0">{index + 1}</span><h3 className="font-serif text-2xl font-bold text-slate-950">{feature.title}</h3><p className="mt-2 max-w-2xl leading-7 text-slate-700">{feature.detail}</p><p className="mt-2 text-sm font-semibold text-teal-800">{feature.note}</p>{"href" in feature && <Link href={feature.href} className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-lg border border-teal-200 bg-white px-3 py-2 text-sm font-bold text-teal-800 transition-colors hover:bg-teal-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2">Explore Across the Miles <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}</li>)}
               </ol>
             </div>
           </div>

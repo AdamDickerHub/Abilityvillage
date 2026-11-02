@@ -41,6 +41,7 @@ import ListYourPracticePage from "./pages/ListYourPractice";
 import BlogPage from "./pages/Blog";
 import BlogPostPage from "./pages/BlogPost";
 import AbilityVillageMagazine from "./pages/AbilityVillageMagazine";
+import AcrossTheMiles from "./pages/AcrossTheMiles";
 import AccountPage from "./pages/Account";
 import MemberSignup from "./pages/MemberSignup";
 import MemberSignupConfirm from "./pages/MemberSignupConfirm";
@@ -428,6 +429,7 @@ function Router() {
       <Route path="/list-your-practice" component={ListYourPracticePage} />
       <Route path="/blog" component={BlogPage} />
       <Route path="/blog/:slug" component={BlogPostPage} />
+      <Route path="/magazine/across-the-miles" component={AcrossTheMiles} />
       <Route path="/magazine" component={AbilityVillageMagazine} />
       <Route path="/account" component={AccountPage} />
       <Route path="/give" component={GivePage} />
