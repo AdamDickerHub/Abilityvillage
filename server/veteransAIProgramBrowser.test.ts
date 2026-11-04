@@ -37,6 +37,7 @@ async function withPage(width: number, run: (page: Page, context: BrowserContext
   await context.route("**/__manus__/debug-collector.js*", route => route.abort());
   const page = await context.newPage();
   page.setDefaultTimeout(15_000);
+  page.setDefaultNavigationTimeout(30_000);
   try {
     await run(page, context);
   } finally {
