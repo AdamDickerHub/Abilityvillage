@@ -23,6 +23,7 @@ import { CIVILIAN_GUIDE_PATHWAYS, VETERANS_CIVILIAN_GUIDES } from "@/data/vetera
 import { FAMILY_REINTEGRATION_PATHWAYS, VETERANS_FAMILY_REINTEGRATION_GUIDES } from "@/data/veteransFamilyReintegrationGuides";
 import { VETERANS_EXTENDED_SUPPORT_GUIDES, VETERANS_EXTENDED_SUPPORT_PATHWAYS } from "@/data/veteransExtendedSupportGuides";
 import { VETERANS_BADGE_IMAGE, VETERANS_DIRECTORY_SUBMISSION_PATH } from "@shared/veteransDirectory";
+import { VETERAN_AI_PROGRAM_PATH } from "@shared/veteransAIProgram";
 
 
 const HUB_COLOR = "oklch(0.45 0.12 260)";
@@ -123,11 +124,22 @@ export default function VeteransPage() {
         </section>
       }
     >
-	        <div className="py-16">
-	          <div className="container space-y-20">
-	                <VeteransHubGuideFinder />
-		                <section data-testid="veterans-directory-network" className="overflow-hidden rounded-3xl border border-slate-200 bg-slate-950 text-white shadow-sm">
-		                  <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_16rem] lg:items-center">
+		        <div className="py-16">
+		          <div className="container space-y-20">
+                <section data-testid="veterans-ai-program-entry" className="border-y border-teal-200 bg-teal-50/60 px-5 py-8 md:px-8">
+                  <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+                    <div>
+                      <p className="text-base font-bold uppercase tracking-wide text-teal-800">A program within this hub</p>
+                      <h2 className="mt-2 text-3xl font-bold text-slate-950" style={{ fontFamily: "'Playfair Display', serif" }}>Veterans AI &amp; Next Chapter</h2>
+                      <p className="mt-3 max-w-3xl text-lg leading-relaxed text-slate-700">Learn AI safely, translate your experience into civilian work, explore a business idea, find source-reviewed resources, choose accessible tools, and prepare for human mentorship.</p>
+                      <p className="mt-3 text-base leading-7 text-slate-700">Use a private, rule-based starting-point tool and a clearly labeled Navigator demonstration. No account is required. Live AI and Ability Village mentor matching are not active.</p>
+                    </div>
+                    <Link href={VETERAN_AI_PROGRAM_PATH} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-teal-800 px-5 py-3 text-base font-bold text-white transition-colors hover:bg-teal-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-800 focus-visible:ring-offset-2">Explore AI &amp; Next Chapter <ArrowRight className="h-5 w-5" aria-hidden="true" /></Link>
+                  </div>
+                </section>
+		                <VeteransHubGuideFinder />
+			                <section data-testid="veterans-directory-network" className="overflow-hidden rounded-3xl border border-slate-200 bg-slate-950 text-white shadow-sm">
+			                  <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_16rem] lg:items-center">
 		                    <div>
 		                      <p className="text-xs font-bold uppercase tracking-[0.16em] text-teal-200">Strengthen the Veterans Resource Network</p>
 		                      <h2 className="mt-2 text-3xl font-bold" style={{ fontFamily: "'Playfair Display', serif" }}>Help Veterans find the right support sooner</h2>

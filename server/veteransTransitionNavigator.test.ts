@@ -96,9 +96,13 @@ describe("Veterans transition and state benefits navigator", () => {
       await page.locator('[data-testid="veterans-transition-navigator"]').waitFor();
       await page.setViewportSize({ width: 390, height: 844 });
       const floatingAskAnything = page.locator('[data-testid="floating-ask-anything"]');
-      expect(await floatingAskAnything.isDisabled()).toBe(true);
+      // PageLayout now renders task pathways below the hero, not the legacy
+      // hub-hero-start-paths navigation. The assistant remains available here.
+      expect(await page.locator('[data-testid="hub-task-pathways-veterans"]').count()).toBe(1);
+      await page.waitForFunction(() => document.querySelector<HTMLButtonElement>('[data-testid="floating-ask-anything"]')?.disabled === false);
+      expect(await floatingAskAnything.isEnabled()).toBe(true);
       await page.locator('[data-testid="veterans-transition-navigator"]').scrollIntoViewIfNeeded();
-      await page.waitForTimeout(150);
+      await page.waitForFunction(() => document.querySelector<HTMLButtonElement>('[data-testid="floating-ask-anything"]')?.disabled === false);
       expect(await floatingAskAnything.isEnabled()).toBe(true);
       await page.setViewportSize({ width: 1280, height: 720 });
       expect(await page.getByRole("heading", { name: "Start with the stage you are in" }).count()).toBe(1);

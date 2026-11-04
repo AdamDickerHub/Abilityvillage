@@ -135,6 +135,7 @@ import AppointmentPreparation from "./pages/tools/AppointmentPreparation";
 import VeteransMentalHealth from "./pages/veterans/VeteransMentalHealth";
 import VeteransBenefits from "./pages/veterans/VeteransBenefits";
 import VeteransHousing from "./pages/veterans/VeteransHousing";
+import VeteransAITransition from "./pages/veterans/VeteransAITransition";
 import VeteransTransportation from "./pages/veterans/VeteransTransportation";
 import VeteransEmployment from "./pages/veterans/VeteransEmployment";
 import VeteransLegal from "./pages/veterans/VeteransLegal";
@@ -398,6 +399,7 @@ function Router() {
       <Route path="/volunteers" component={VolunteersPage} />
       <Route path="/veterans/directory/submit" component={VeteransDirectorySubmission} />
       <Route path="/veterans/partner-with-us" component={VeteransPartnerWithUs} />
+      <Route path="/veterans/ai-transition" component={VeteransAITransition} />
       <Route path="/veterans" component={VeteransPage} />
       <Route path="/self-advocates" component={SelfAdvocatesPage} />
       <Route path="/technology" component={TechnologyPage} />

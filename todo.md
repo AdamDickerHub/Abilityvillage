@@ -1,5 +1,13 @@
 # AbilityHub TODO
 
+## Current request: Veterans AI & Next Chapter — program integration
+- [x] Approve a first-phase program within the existing Veterans Resource Hub; preserve the existing benefits, crisis, career, family, and assistive-technology destinations
+- [x] Define six source-reviewed program pathways, a local rule-based starting-point plan, and a scripted Navigator with explicit demo, privacy, country, and human-support boundaries
+- [x] Build the branded public `/veterans/ai-transition` program page and prominent Veterans hub discovery link without embedding an expiring external preview
+- [x] Test actual routing, multi-goal suggestions, unknown/sensitive/urgent demo cases, keyboard operation, desktop/390px layouts, and no collection or live service activation; 41 actual-function/source safeguards, nine program browser journeys (including computed contrast and geometry), and existing Veterans regressions pass
+- [ ] Save checkpoint and production-verify the hub entry and new program route
+- [ ] Future approval gate: live AI, optional account-owned saved plans, and real screened mentorship require separate privacy, editorial, security, and operational readiness; no billing or deployment of a new paid service in this phase
+
 ## Current request: Add Brett Cotter to the team
 - [x] Add Brett Cotter to the existing About-page team with the user-supplied portrait in managed storage, without inventing a role, biography, or profile link
 - [x] Verify portrait loading, retained team members, balanced six-member desktop/390px layout, TypeScript, and expanded About browser regression
