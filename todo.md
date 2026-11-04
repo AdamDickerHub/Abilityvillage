@@ -1,5 +1,13 @@
 # AbilityHub TODO
 
+## Current request: Secure Veterans and Caregivers subdomain entry links
+- [x] User added `veterans.abilityvillage.com` and `caregivers.abilityvillage.com` in Manus domain settings; screenshot shows pending DNS with CNAME target `cname.manus.space`
+- [x] Provide Dynadot instructions to replace only those two Forward records with CNAMEs; leave main domain, www, nameservers, and email untouched
+- [x] Implement fixed root-only hub redirects for the exact two hostnames, with a gateway/client fallback; no open redirect, API/form redirect, or unrelated domain change
+- [x] Run TypeScript, 156 server/helper cases, and browser gateway-fallback coverage for both aliases; local actual server returns the correct uncached 302 responses
+- [ ] Save checkpoint and verify production redirect after deployment
+- [ ] Verify actual DNS, HTTPS certificates, and public hub redirects after user DNS changes and deployment; do not report secure readiness before verification
+
 ## Current request: Veterans AI & Next Chapter — program integration
 - [x] Approve a first-phase program within the existing Veterans Resource Hub; preserve the existing benefits, crisis, career, family, and assistive-technology destinations
 - [x] Define six source-reviewed program pathways, a local rule-based starting-point plan, and a scripted Navigator with explicit demo, privacy, country, and human-support boundaries
