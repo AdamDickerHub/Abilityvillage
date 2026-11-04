@@ -5,6 +5,7 @@
 - [x] Provide Dynadot instructions to replace only those two Forward records with CNAMEs; leave main domain, www, nameservers, and email untouched
 - [x] Implement fixed root-only hub redirects for the exact two hostnames, with a gateway/client fallback; no open redirect, API/form redirect, or unrelated domain change
 - [x] Run TypeScript, 156 server/helper cases, and browser gateway-fallback coverage for both aliases; local actual server returns the correct uncached 302 responses
+- [x] Diagnose visible intermediate screen: public gateway serves HTML directly (HTTP 200), bypassing Express. Move navigation into the first HTML-head script, delay manual recovery UI until 3 seconds only if navigation fails, and prove direct navigation with app JavaScript blocked. TypeScript, production build, and 169 focused cases pass.
 - [ ] Save checkpoint and verify production redirect after deployment
 - [ ] Verify actual DNS, HTTPS certificates, and public hub redirects after user DNS changes and deployment; do not report secure readiness before verification
 
