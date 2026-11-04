@@ -1,5 +1,10 @@
 # AbilityHub TODO
 
+## Current request: Add Brett Cotter to the team
+- [x] Add Brett Cotter to the existing About-page team with the user-supplied portrait in managed storage, without inventing a role, biography, or profile link
+- [x] Verify portrait loading, retained team members, balanced six-member desktop/390px layout, TypeScript, and expanded About browser regression
+- [ ] Confirm the addition on production and open the page at the top after saving
+
 ## Current request: Across the Miles — private holiday submissions
 - [x] Receive approval for option 2 (share the existing restricted folder with Adam's connected Google account) and the recommended guardian, OPSEC, consent, editorial, notification, and retention safeguards
 - [x] Build the responsive information-only `/magazine/across-the-miles` page with original holiday imagery and requested Veterans & Transitions Hub artwork; link it from the Magazine roadmap

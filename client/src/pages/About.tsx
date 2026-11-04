@@ -98,13 +98,14 @@ export default function AboutPage() {
               </h2>
               <p className="text-gray-500 text-sm">The people behind Ability Village</p>
             </div>
-            <div className="flex flex-wrap justify-center gap-10 mb-12">
+            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 xl:gap-6 mb-12">
               {[
                 { src: "/manus-storage/adamli_96904720.jpg", name: "Adam Dicker", linkedin: "https://www.linkedin.com/in/adamdicker/" },
                 { src: "/manus-storage/Steveli_3cc01a13.jpg", name: "Steve Gonyea", linkedin: "https://www.linkedin.com/in/steve-gonyea-a7b1aa363/" },
                 { src: "/manus-storage/philli_0227340a.jpg", name: "Phil Vetrano", linkedin: "https://www.linkedin.com/in/phil-vetrano-mba/" },
                 { src: "/manus-storage/melissa-oneal-linkedin_797ff6ff.jpg", name: "Melissa O’Neal", linkedin: "https://www.linkedin.com/in/melissa-oneal/" },
                 { src: "/manus-storage/mary-stanley-linkedin_75943861.jpg", name: "Mary Stanley", linkedin: "https://www.linkedin.com/in/marystanleysupportiveminds/" },
+                { src: "/manus-storage/brett-cotter_5fb5c5c4.jpg", name: "Brett Cotter", linkedin: null },
               ].map(({ src, name, linkedin }) => (
                 <div key={name} className="flex flex-col items-center gap-3">
                   <div className="w-44 h-44 rounded-full overflow-hidden shadow-xl" style={{ border: "4px solid oklch(0.94 0.04 192)" }}>
@@ -112,9 +113,9 @@ export default function AboutPage() {
                   </div>
                   <div className="text-center">
                     <p className="font-bold text-gray-900 text-lg" style={{ fontFamily: "'Playfair Display', serif" }}>{name}</p>
-                    <a href={linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${name} on LinkedIn`} className="inline-flex items-center gap-1.5 mt-1 text-xs font-medium px-3 py-1 rounded-full transition-colors hover:opacity-80" style={{ backgroundColor: "oklch(0.94 0.04 192)", color: "oklch(0.38 0.12 192)" }}>
+                    {linkedin && <a href={linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${name} on LinkedIn`} className="inline-flex items-center gap-1.5 mt-1 text-xs font-medium px-3 py-1 rounded-full transition-colors hover:opacity-80" style={{ backgroundColor: "oklch(0.94 0.04 192)", color: "oklch(0.38 0.12 192)" }}>
                       <Linkedin className="h-3 w-3" /> LinkedIn
-                    </a>
+                    </a>}
                   </div>
                 </div>
               ))}
