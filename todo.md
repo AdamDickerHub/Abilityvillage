@@ -3,7 +3,7 @@
 ## Current request: Add Brett Cotter to the team
 - [x] Add Brett Cotter to the existing About-page team with the user-supplied portrait in managed storage, without inventing a role, biography, or profile link
 - [x] Verify portrait loading, retained team members, balanced six-member desktop/390px layout, TypeScript, and expanded About browser regression
-- [ ] Confirm the addition on production and open the page at the top after saving
+- [x] Save checkpoint `be47b2e0`, confirm Brett's name/photo on production with the desktop/390px browser regression, and open the published About page at the top after saving
 
 ## Current request: Across the Miles — private holiday submissions
 - [x] Receive approval for option 2 (share the existing restricted folder with Adam's connected Google account) and the recommended guardian, OPSEC, consent, editorial, notification, and retention safeguards
