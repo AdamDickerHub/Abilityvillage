@@ -6,8 +6,8 @@
 - [x] Implement fixed root-only hub redirects for the exact two hostnames, with a gateway/client fallback; no open redirect, API/form redirect, or unrelated domain change
 - [x] Run TypeScript, 156 server/helper cases, and browser gateway-fallback coverage for both aliases; local actual server returns the correct uncached 302 responses
 - [x] Diagnose visible intermediate screen: public gateway serves HTML directly (HTTP 200), bypassing Express. Move navigation into the first HTML-head script, delay manual recovery UI until 3 seconds only if navigation fails, and prove direct navigation with app JavaScript blocked. TypeScript, production build, and 169 focused cases pass.
-- [ ] Save checkpoint and verify production redirect after deployment
-- [ ] Verify actual DNS, HTTPS certificates, and public hub redirects after user DNS changes and deployment; do not report secure readiness before verification
+- [x] Save checkpoint `3cffab90` and production-verify the deployed early HTML on both hosts; each opens its fixed canonical hub with the expected visible H1
+- [x] Verify DNS, accepted HTTPS certificates (no TLS bypass), and live hub destinations: Veterans & Military Families at `/veterans`, Caregivers at `/caregivers`; both pass on November 4, 2026
 
 ## Current request: Veterans AI & Next Chapter — program integration
 - [x] Approve a first-phase program within the existing Veterans Resource Hub; preserve the existing benefits, crisis, career, family, and assistive-technology destinations
