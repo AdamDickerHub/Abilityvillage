@@ -1,5 +1,12 @@
 # AbilityHub TODO
 
+## Current request November 5: Relevant share cards for every hub
+- [x] Confirm `dentistry.abilityvillage.com` has no DNS record and is not an approved alias; the user-approved working address is `dental.abilityvillage.com`, which renders the Dental hub directly
+- [x] Diagnose generic alias-root crawler cards: live proxy replaces Host with the internal origin; the same alias's `/dentistry` path already serves correct metadata. Temporary classification-only checkpoint 50b51e7e confirms X-Original-Host and X-Forwarded-Host agree with the requested host and both are overwritten by the gateway in forged-header controls on central and Dental requests
+- [x] Add an HTML-metadata-only resolver requiring paired single agreeing exact-allowlist gateway hosts, preserve direct/central Host behavior, and use it only at the two HTML injection sites. Remove all diagnostic code, retain canonical main-site hub paths and same-host direct entry, reuse all seventeen distinct managed hub images, and align branded OG site names in server/client metadata
+- [x] Validate 479 focused metadata/source/routing assertions, TypeScript, production build, and four Dental/Veterans desktop/390px direct-root/reload/same-host browser journeys including initial raw HTML cards before JavaScript
+- [ ] Save the final share-card checkpoint and verify raw Facebook-crawler HTML, image retrieval, central/private/nested-route safeguards and accepted HTTPS across all publicly connected aliases; distinguish remaining hosting/certificate blockers
+
 ## Current request November 5: Main-site Home in the hub top bar
 - [x] Add a visible Home link before All Ability Village hubs in the shared colored top bar, using `https://abilityvillage.com/`; retain each hub's own brand/home link and urgent-support route
 - [x] Validate actual rendered output for all seventeen hubs, eight desktop/320px visibility/non-overlap and keyboard journeys, and a nested-guide Enter-to-Home journey: all 399 focused cases, TypeScript, production build and diff checks pass; desktop preview visually reviewed. Home navigation in preview tests retains the real central address while safely serving preview content; analytics, mutations and unrelated media are blocked

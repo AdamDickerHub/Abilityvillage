@@ -43,6 +43,7 @@ export default function SEO({ title, description, image, imageAlt, imageWidth = 
   const fullImageAlt = hubWebsite?.imageAlt ?? imageAlt ?? `${fullTitle} preview`;
   const effectiveImageWidth = hubWebsite ? 1440 : imageWidth;
   const effectiveImageHeight = hubWebsite ? 960 : imageHeight;
+  const fullSiteName = hubWebsite ? `Ability Village · ${hubWebsite.name}` : "Ability Village";
   const fullUrl = absoluteSiteUrl(url);
 
   useEffect(() => { // eslint-disable-line react-hooks/exhaustive-deps
@@ -71,7 +72,7 @@ export default function SEO({ title, description, image, imageAlt, imageWidth = 
     setMeta('meta[property="og:image"]', 'property=og:image', fullImage);
     setMeta('meta[property="og:url"]', 'property=og:url', fullUrl);
     setMeta('meta[property="og:type"]', 'property=og:type', type);
-    setMeta('meta[property="og:site_name"]', 'property=og:site_name', "Ability Village");
+    setMeta('meta[property="og:site_name"]', 'property=og:site_name', fullSiteName);
 
     // Twitter Card
     setMeta('meta[name="twitter:card"]', 'name=twitter:card', "summary_large_image");
@@ -135,7 +136,7 @@ export default function SEO({ title, description, image, imageAlt, imageWidth = 
       script.textContent = JSON.stringify(schema);
       document.head.appendChild(script);
     });
-  }, [fullTitle, fullDesc, fullImage, fullImageAlt, effectiveImageWidth, effectiveImageHeight, fullUrl, type, keywords, noindex, preserveExistingJsonLd]);
+  }, [fullTitle, fullDesc, fullImage, fullImageAlt, effectiveImageWidth, effectiveImageHeight, fullSiteName, fullUrl, type, keywords, noindex, preserveExistingJsonLd]);
 
   return null;
 }

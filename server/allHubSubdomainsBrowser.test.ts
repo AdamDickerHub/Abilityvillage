@@ -85,6 +85,10 @@ async function withAliasPage(
       // Vite modules, APIs and managed images under the approved upstream Host.
       const target = new URL(`${url.pathname}${url.search}`, upstream);
       const headers: Record<string, string> = { ...request.headers(), host: upstream.host };
+      if (request.isNavigationRequest()) {
+        headers["x-original-host"] = alias.hostname;
+        headers["x-forwarded-host"] = alias.hostname;
+      }
       if (headers.origin) headers.origin = upstream.origin;
       try {
         const response = await route.fetch({
@@ -167,6 +171,9 @@ async function expectDirectRoot(page: Page, alias: Alias, website: HubWebsiteCon
   expect(await page.title()).toBe(website.seoTitle);
   expect(await page.locator('link[rel="canonical"]').count()).toBe(1);
   expect(await page.locator('link[rel="canonical"]').getAttribute("href")).toBe(canonicalURL);
+  expect(await page.locator('meta[property="og:site_name"]').getAttribute("content")).toBe(`Ability Village · ${website.name}`);
+  expect(await page.locator('meta[property="og:image"]').getAttribute("content")).toBe(`https://abilityvillage.com${website.image}`);
+  expect(await page.locator('meta[name="twitter:card"]').getAttribute("content")).toBe("summary_large_image");
   // Metadata updates must never navigate the browser to the central canonical.
   expect(page.url()).toBe(`https://${alias.hostname}/`);
   await expectNoOverflow(page);
@@ -250,6 +257,11 @@ describe("All 17 same-host direct hub subdomains", () => {
         await withAliasPage(alias, viewport, async page => {
           const response = await page.goto(`https://${alias.hostname}/`, { waitUntil: "domcontentloaded" });
           expect(response?.ok(), "Alias root must render successfully, not redirect").toBe(true);
+          const initialHtml = await response!.text();
+          const escape = (text: string) => text.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+          expect(initialHtml).toContain(`<meta property="og:title" content="${escape(website.seoTitle)}" />`);
+          expect(initialHtml).toContain(`<meta property="og:image" content="https://abilityvillage.com${website.image}" />`);
+          expect(initialHtml).toContain(`<link rel="canonical" href="https://abilityvillage.com${alias.rootPath}" />`);
           const { masthead, home } = await expectOwnWebsite(page, website);
           await expectDirectRoot(page, alias, website);
           // Reload protects against root routing that only works after an in-memory

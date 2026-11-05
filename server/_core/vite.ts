@@ -10,20 +10,7 @@ import { getOnePagerAudience } from "../../shared/onePagerAudiences";
 import { getHubPageTitles } from "../../shared/hubTitles";
 import { getHubWebsiteContentForRoot } from "../../shared/hubWebsiteContent";
 import { getHubWebsite } from "../../shared/hubWebsite";
-
-/** Temporary opt-in classification only: no raw request-header values or private data. */
-function hubShareDiagnosticHeaders(req: express.Request): Record<string, string> {
-  if (req.originalUrl.split(/[?#]/)[0] !== "/" || req.query.av_share_diagnostic !== "1") return {};
-  const classify = (value: string | string[] | undefined) =>
-    typeof value === "string" ? getHubWebsite(value)?.key ?? "unapproved" : value ? "multiple" : "absent";
-  return Object.fromEntries([
-    ["x-av-share-host", classify(req.headers.host)],
-    ["x-av-share-forwarded-host", classify(req.headers["x-forwarded-host"])],
-    ["x-av-share-original-host", classify(req.headers["x-original-host"])],
-    ["x-av-share-manus-host", classify(req.headers["x-manus-host"])],
-    ["x-av-share-manus-original-host", classify(req.headers["x-manus-original-host"])],
-  ]);
-}
+import { getHubShareMetadataHostname } from "../hubShareMetadataHost";
 
 const CANONICAL_ORIGIN = "https://abilityvillage.com";
 const DEFAULT_PREVIEW_IMAGE = `${CANONICAL_ORIGIN}/manus-storage/ability-village-link-preview_aa85d366.jpg`;
@@ -37,6 +24,7 @@ type RoutePreview = {
   imageAlt: string;
   imageWidth: number;
   imageHeight: number;
+  siteName?: string;
   robots?: string;
 };
 
@@ -174,6 +162,7 @@ function previewForRoute(requestUrl: string): RoutePreview {
     imageAlt: hubWebsite.imageAlt,
     imageWidth: 1440,
     imageHeight: 960,
+    siteName: `Ability Village · ${hubWebsite.name}`,
   };
   if (path === "/admin" || path.startsWith("/admin/") || path === "/editors" || path.startsWith("/editors/")) return PRIVATE_WORKSPACE_PREVIEW;
   if (path === "/petiton_for_dental_care") return PETITION_PREVIEW;
@@ -233,6 +222,7 @@ export function injectRouteCanonical(template: string, requestUrl: string, hostn
     .replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${escapeHtml(preview.description)}" />`)
     .replace(/<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${escapeHtml(preview.title)}" />`)
     .replace(/<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${escapeHtml(preview.description)}" />`)
+    .replace(/<meta property="og:site_name" content="[^"]*" \/>/, `<meta property="og:site_name" content="${escapeHtml(preview.siteName ?? "Ability Village")}" />`)
     .replace(/<meta property="og:image" content="[^"]*" \/>/, `<meta property="og:image" content="${preview.image}" />`)
     .replace(/<meta property="og:image:alt" content="[^"]*" \/>/, `<meta property="og:image:alt" content="${escapeHtml(preview.imageAlt)}" />`)
     .replace(/<meta property="og:image:width" content="[^"]*" \/>/, `<meta property="og:image:width" content="${preview.imageWidth}" />`)
@@ -284,8 +274,8 @@ export async function setupVite(app: Express, server: Server) {
         `src="/src/main.tsx"`,
         `src="/src/main.tsx?v=${nanoid()}"`
       );
-      const page = await vite.transformIndexHtml(url, injectRouteCanonical(template, url, req.hostname));
-      res.status(200).set({ "Content-Type": "text/html", ...hubShareDiagnosticHeaders(req) }).end(page);
+      const page = await vite.transformIndexHtml(url, injectRouteCanonical(template, url, getHubShareMetadataHostname(req)));
+      res.status(200).set({ "Content-Type": "text/html" }).end(page);
     } catch (e) {
       vite.ssrFixStacktrace(e as Error);
       next(e);
@@ -310,7 +300,8 @@ export function serveStatic(app: Express) {
   app.use("*", async (req, res, next) => {
     try {
       const template = await fs.promises.readFile(path.resolve(distPath, "index.html"), "utf-8");
-      res.status(200).set({ "Content-Type": "text/html", ...hubShareDiagnosticHeaders(req) }).end(injectRouteCanonical(template, req.originalUrl, req.hostname));
+      const page = injectRouteCanonical(template, req.originalUrl, getHubShareMetadataHostname(req));
+      res.status(200).set({ "Content-Type": "text/html" }).end(page);
     } catch (error) {
       next(error);
     }
