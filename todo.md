@@ -4,7 +4,7 @@
 - [x] Source-review six requested pathways with official/nonprofit resources and explicit jurisdiction, cost, authorship and commercial disclosures; prioritize free/low-cost options and North Carolina support for injury/insurance/legal recourse
 - [x] Add a discoverable Legal Rights & Resources area under the existing advocacy hub without renaming the seventeen established hubs, adding a domain or replacing retained guides; include accessible resource filtering and clear local-advice/privacy boundaries
 - [x] Record Justice Counts as held and declined for the dementia page; no article publication, endorsement, medical-review assertion or private-provider listing without the actual article and separate vetting
-- [ ] Validate source content, routes, crawler cards, desktop/phone and keyboard journeys, TypeScript and build; checkpoint and verify publication
+- [x] Validate source content, routes, crawler cards, desktop/phone and keyboard journeys, TypeScript and build; checkpoint b1968f2b and verify publication — 499 source/behavior assertions, four preview + four real production desktop/phone journeys, existing family-advocacy regression, managed share image and sitemap entry pass. Justice Counts article consideration remains held, not approved by this release.
 
 ## Current request November 5: Relevant share cards for every hub
 - [x] Confirm `dentistry.abilityvillage.com` has no DNS record and is not an approved alias; the user-approved working address is `dental.abilityvillage.com`, which renders the Dental hub directly
