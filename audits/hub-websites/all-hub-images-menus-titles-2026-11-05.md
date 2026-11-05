@@ -33,4 +33,10 @@ The full browser run passed 43 of 45 journeys. Its two remaining New Roots cases
 
 A finite visual verifier additionally checked and captured all seventeen headers at 1280px and 390px: 34 layouts passed, each with matching title, H1, own masthead/footer, loaded managed image and zero horizontal overflow. All 34 compositions were reviewed once through internal screenshot contact sheets. Text remains readable on solid surfaces and phone actions stack without clipping.
 
-**Current release status:** Pre-release. Do not treat the all-hub expansion as live until the checkpoint and production verification are recorded.
+## Production verification
+
+Checkpoint `80d0c4a2` was published and confirmed live on November 5, 2026. The bounded verifier waited for the actual exact-title/image release, then checked every one of the seventeen canonical hub roots at desktop and phone widths, plus the Veterans and Caregivers subdomain roots at both widths. All **38 live layouts passed** with exact document titles, one requested H1, correct own masthead/footer, loaded managed image, canonical link and zero horizontal overflow. Both aliases kept their root URL and accepted normal browser certificate validation; no certificate bypass, DNS, billing or hostname additions occurred. Verification blocked page-interest recording and API writes.
+
+Two added central-menu browser checks validate all seventeen requested names and unchanged hrefs on desktop and phone. The first run found one test-trigger assumption and a New Roots feature link whose accessible name included its entire description. The test now uses the actual `Open Explore Our Hubs menu` control; both featured New Roots links have the exact visible recommended label as their explicit accessible name. Both main-menu cases then passed, alongside 101 title/registry/New Roots assertions, TypeScript and whitespace validation. This narrow final improvement does not change the already verified hub layouts or URLs.
+
+**Release status:** The seventeen-hub image/header/title update is live and production-verified. Individual guides, shared services and all previously held intake/service-activation boundaries remain unchanged.

@@ -7,7 +7,7 @@
 - [x] Apply the user's exact November 5 seventeen-row menu-label and SEO-title table across shared navigation, homepage H1s, browser title/OG/Twitter metadata, and crawler-visible HTML; retain existing URLs, guide titles and structured data
 - [x] Preserve country choices, condition-specific dental filtering, forms/private tools, urgent paths, existing guides, main website behavior, and the only two authorized subdomain hostnames; no new DNS, billing, provider data, or held Magazine intake changes
 - [x] Run TypeScript, production build, 157 focused source/metadata/behavior tests, all 45 functional browser journeys (43 first pass plus both New Roots cases after an explicit accessible-selector label fix), and 34 desktop/390px screenshot checks with single-pass visual review across all seventeen hubs
-- [ ] Save checkpoint, deploy, and verify representative production hubs plus the two established HTTPS subdomain websites
+- [x] Save checkpoint 80d0c4a2, deploy, and verify all seventeen production hub roots plus both established HTTPS subdomain websites at desktop/390px: 38 live layout checks pass with exact titles/H1s, own loaded images, mastheads/footers and zero overflow. Add two desktop/phone central-menu tests confirming all seventeen exact requested labels and unchanged URLs; both pass after a narrow New Roots link accessible-name improvement
 
 ## Completed November 5: Veterans and Caregivers — distinct hub websites
 - [x] Define two image-led Ability Village identities with solid-surface live text, original full-color images, and hub-specific starting actions
