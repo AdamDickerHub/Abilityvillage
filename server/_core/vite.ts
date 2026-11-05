@@ -11,6 +11,7 @@ import { getHubPageTitles } from "../../shared/hubTitles";
 import { getHubWebsiteContentForRoot } from "../../shared/hubWebsiteContent";
 import { getHubWebsite } from "../../shared/hubWebsite";
 import { getHubShareMetadataHostname } from "../hubShareMetadataHost";
+import { LEGAL_RIGHTS_PATH, LEGAL_RIGHTS_TITLE, LEGAL_RIGHTS_DESCRIPTION } from "../../shared/legalRightsResources";
 
 const CANONICAL_ORIGIN = "https://abilityvillage.com";
 const DEFAULT_PREVIEW_IMAGE = `${CANONICAL_ORIGIN}/manus-storage/ability-village-link-preview_aa85d366.jpg`;
@@ -165,6 +166,12 @@ function previewForRoute(requestUrl: string): RoutePreview {
     siteName: `Ability Village · ${hubWebsite.name}`,
   };
   if (path === "/admin" || path.startsWith("/admin/") || path === "/editors" || path.startsWith("/editors/")) return PRIVATE_WORKSPACE_PREVIEW;
+  if (path === LEGAL_RIGHTS_PATH) {
+    const rightsHub = getHubWebsiteContentForRoot("/advocates")!;
+    return { title: `${LEGAL_RIGHTS_TITLE} | Ability Village`, description: LEGAL_RIGHTS_DESCRIPTION,
+      image: new URL(rightsHub.image, CANONICAL_ORIGIN).toString(), imageAlt: rightsHub.imageAlt,
+      imageWidth: 1440, imageHeight: 960, siteName: `Ability Village · ${rightsHub.name}` };
+  }
   if (path === "/petiton_for_dental_care") return PETITION_PREVIEW;
   if (path === "/embed/dental-access-petition") return PETITION_EMBED_PREVIEW;
   if (path === "/veterans/directory/submit") return VETERANS_DIRECTORY_SUBMISSION_PREVIEW;

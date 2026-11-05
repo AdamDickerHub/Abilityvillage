@@ -208,6 +208,7 @@ import AdvocatesEmployment from "./pages/advocates/AdvocatesEmployment";
 import AdvocatesHousing from "./pages/advocates/AdvocatesHousing";
 import AdvocatesLegalAid from "./pages/advocates/AdvocatesLegalAid";
 import AdvocatesInternational from "./pages/advocates/AdvocatesInternational";
+import LegalRightsResources from "./pages/advocates/LegalRightsResources";
 // Assistive Technology Resource Hub sub-pages
 import TechAAC from "./pages/technology/TechAAC";
 import TechHearing from "./pages/technology/TechHearing";
@@ -649,6 +650,7 @@ function Router() {
       <Route path="/advocates/housing" component={AdvocatesHousing} />
       <Route path="/advocates/legal-aid" component={AdvocatesLegalAid} />
       <Route path="/advocates/international" component={AdvocatesInternational} />
+      <Route path="/advocates/legal-rights-resources" component={LegalRightsResources} />
       <Route path="/advocates/find-representatives" component={FindRepresentatives} />
       {/* Housing Resource Hub */}
       <Route path="/housing" component={HousingHub} />

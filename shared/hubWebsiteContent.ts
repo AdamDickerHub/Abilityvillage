@@ -363,8 +363,8 @@ export const hubWebsiteContent: Record<string, HubWebsiteContent> = {
     ],
     actions: [
       {
-        label: "Open the advocacy navigator",
-        href: "/advocates/legal-navigator",
+        label: "Explore legal rights & resources",
+        href: "/advocates/legal-rights-resources",
       },
       {
         label: "Find legal-aid options",

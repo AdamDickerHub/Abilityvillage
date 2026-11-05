@@ -84,6 +84,7 @@ const staticPages = [
   { url: "/guides/communication-choices", priority: "0.7", changefreq: "monthly" as const },
   { url: "/guides/community-health-centers", priority: "0.7", changefreq: "monthly" as const },
   { url: "/advocates/legal-navigator", priority: "0.8", changefreq: "monthly" as const },
+  { url: "/advocates/legal-rights-resources", priority: "0.8", changefreq: "monthly" as const },
   { url: "/advocates/ada", priority: "0.7", changefreq: "monthly" as const },
   { url: "/advocates/legal-aid", priority: "0.7", changefreq: "monthly" as const },
   { url: "/advocates/international", priority: "0.7", changefreq: "monthly" as const },

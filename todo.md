@@ -1,5 +1,11 @@
 # AbilityHub TODO
 
+## Current request November 5: Legal Rights & Resources Hub within Rights & Advocacy
+- [x] Source-review six requested pathways with official/nonprofit resources and explicit jurisdiction, cost, authorship and commercial disclosures; prioritize free/low-cost options and North Carolina support for injury/insurance/legal recourse
+- [x] Add a discoverable Legal Rights & Resources area under the existing advocacy hub without renaming the seventeen established hubs, adding a domain or replacing retained guides; include accessible resource filtering and clear local-advice/privacy boundaries
+- [x] Record Justice Counts as held and declined for the dementia page; no article publication, endorsement, medical-review assertion or private-provider listing without the actual article and separate vetting
+- [ ] Validate source content, routes, crawler cards, desktop/phone and keyboard journeys, TypeScript and build; checkpoint and verify publication
+
 ## Current request November 5: Relevant share cards for every hub
 - [x] Confirm `dentistry.abilityvillage.com` has no DNS record and is not an approved alias; the user-approved working address is `dental.abilityvillage.com`, which renders the Dental hub directly
 - [x] Diagnose generic alias-root crawler cards: live proxy replaces Host with the internal origin; the same alias's `/dentistry` path already serves correct metadata. Temporary classification-only checkpoint 50b51e7e confirms X-Original-Host and X-Forwarded-Host agree with the requested host and both are overwritten by the gateway in forged-header controls on central and Dental requests

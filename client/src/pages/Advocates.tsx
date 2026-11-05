@@ -18,6 +18,7 @@ import { AppealReadinessCta } from "@/components/AppealReadinessCta";
 import HubProductCollection from "@/components/HubProductCollection";
 import { AppointmentPreparationCta } from "@/components/AppointmentPreparationCta";
 import HubLocalDiscovery from "@/components/HubLocalDiscovery";
+import { LEGAL_RIGHTS_PATH, LEGAL_RIGHTS_TOPICS } from "@shared/legalRightsResources";
 
 
 const navy = "oklch(0.22 0.06 240)";
@@ -108,10 +109,20 @@ export default function AdvocatesPage() {
       breadcrumb={[{ label: "Advocates & Legal Resource Hub", href: "/advocates" }]}
     >
       <div className="py-16">
-	        <div className="container space-y-20">
-	          <GuidedStartCta audience="advocates" message="Start with the issue in front of you—school supports, benefits, representation, caregiving, or future planning—then move to the relevant guide." />
-	          <HubLocalDiscovery hubName="Advocates and Legal Rights" directoryQuery="disability rights advocacy legal aid" description="Find disability-rights organizations, school advocacy, legal-navigation, and family support near you." />
-	          <AppealReadinessCta />
+		        <div className="container space-y-20">
+          <section id="legal-rights-resources" aria-labelledby="legal-rights-start-heading" className="scroll-mt-28 rounded-2xl border border-teal-200 bg-teal-50 p-6 md:p-9">
+            <p className="text-base font-semibold text-teal-800">Official information · Nonprofit help · Clear disclosures</p>
+            <h2 id="legal-rights-start-heading" className="mt-3 text-3xl font-bold text-slate-950" style={{ fontFamily: "'Playfair Display', serif" }}>Legal Rights & Resources Hub</h2>
+            <p className="mt-4 max-w-3xl text-lg leading-relaxed text-slate-800">Start with your rights question, then find official information and free or low-cost help. Every resource states its jurisdiction, costs, authorship and commercial connections. Initial verified coverage is U.S. national information and North Carolina-specific support—not legal advice for every location.</p>
+            <Link href={LEGAL_RIGHTS_PATH} className="mt-5 inline-flex items-center gap-2 rounded-lg bg-teal-900 px-5 py-3 text-base font-bold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-800 focus-visible:ring-offset-4">Explore legal rights & resources <ArrowRight className="h-4 w-4" /></Link>
+            <nav aria-label="Legal rights resource topics" className="mt-6 grid gap-3 md:grid-cols-2">
+              {LEGAL_RIGHTS_TOPICS.map(topic => <Link key={topic.id} href={`${LEGAL_RIGHTS_PATH}#${topic.id}`} className="rounded-lg bg-white px-4 py-3 text-base font-semibold text-teal-950 underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-800 focus-visible:ring-offset-4">{topic.name}</Link>)}
+            </nav>
+            <p className="mt-5 text-base leading-relaxed text-slate-700">Private law-firm content requires separate vetting and clear commercial disclosure. Reclassifying an article does not establish medical review or endorsement.</p>
+          </section>
+		          <GuidedStartCta audience="advocates" message="Start with the issue in front of you—school supports, benefits, representation, caregiving, or future planning—then move to the relevant guide." />
+		          <HubLocalDiscovery hubName="Advocates and Legal Rights" directoryQuery="disability rights advocacy legal aid" description="Find disability-rights organizations, school advocacy, legal-navigation, and family support near you." />
+		          <AppealReadinessCta />
 	          <AppointmentPreparationCta audience="IEP, legal, or benefits meeting" accent="teal" />
 	          <HubProductCollection title="Books and practical resources" description="Explore general rights, IEP, and organization resources alongside the free advocacy, appeal, and legal-navigation guides in this hub." queries={[{ label: "IEP and special education guides", query: "IEP special education advocacy guide books", note: "General reading to help prepare questions and organize school conversations." }, { label: "Rights and advocacy handbooks", query: "disability rights advocacy handbook books", note: "General reference reading; use qualified local help for individual legal advice." }, { label: "Planning and organization tools", query: "advocacy meeting planner document organizer", note: "General tools for meeting notes, records, and follow-up planning." }]} />
 
