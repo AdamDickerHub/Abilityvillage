@@ -5,7 +5,9 @@
 - [x] Route alias roots to the complete typed hub component map and reuse each hub's current title, image, masthead, footer, guide paths and canonical metadata
 - [x] Validate exact-host/spoof protections, metadata, all alias-root browser journeys, retained central-site behavior, TypeScript and production build: 424 source/behavior tests and 34 desktop/390px same-host journeys pass
 - [x] Check each public hostname's DNS and trusted HTTPS independently of application routing; initial audit confirms all seventeen CNAMEs point to Manus, with certificate/hosting readiness recorded per host; no main-domain, email, nameserver or billing changes
-- [ ] Save checkpoint, verify deployed available aliases, and report any remaining DNS/hosting/certificate blockers with the exact required mapping
+- [x] Save checkpoint a07c3177 and verify the deployed available aliases: Parents, Caregivers, Neurodiversity, Fostering, Veterans, Education, Advocacy and Dental pass all 16 trusted-HTTPS desktop/390px root/navigation journeys; report the nine remaining hosting/certificate blockers in the audit
+
+**External completion remains blocked:** benefits, womenshealth, menshealth, travel, housing, assistivetech, volunteer, stories and newcomers (each under `.abilityvillage.com`) still return `ERR_SSL_VERSION_OR_CIPHER_MISMATCH` after three bounded checks ending November 5 at 18:11 UTC. Their DNS CNAMEs already point to Manus, but these exact names are absent from the current hosting-domain notification. Add/connect them to this project's custom-domain list and allow HTTPS certificate provisioning. Application mapping for all seventeen is complete; the nine pending addresses are not publicly live. No DNS, nameserver, main/www-domain, MX/email or billing changes were made. Across the Miles access/intake work below remains separately held.
 
 ## Current request: All public hubs — relevant image headers and own menus
 - [x] Independently plan a tailored image scene, useful existing menu destinations, and two starting actions for each of the fifteen remaining public hubs
