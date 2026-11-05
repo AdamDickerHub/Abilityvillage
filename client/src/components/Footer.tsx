@@ -19,7 +19,7 @@ const footerGroups = [
       ["Podcasts", "/podcasts"],
       ["Printables", "/flyer"],
       ["Find Local Support", "/find-help"],
-      ["New Roots: Canada & U.S.", "/new-roots"],
+      ["New Roots — Newcomer Support", "/new-roots"],
     ],
   },
   {

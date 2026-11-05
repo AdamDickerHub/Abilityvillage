@@ -170,7 +170,7 @@ export default function SupportHubs() {
                 <div className="mt-8 flex flex-wrap gap-3">
                   <a href="#hub-map" className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold text-slate-950 transition-colors hover:bg-teal-50 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-slate-950">Find a hub <ArrowDown className="h-4 w-4" /></a>
                   <Link href="/start-with-your-situation" className="inline-flex items-center gap-2 rounded-full border border-white/35 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-slate-950">Not sure? Start Here <ArrowRight className="h-4 w-4" /></Link>
-                  <Link href="/new-roots" className="inline-flex items-center gap-2 rounded-full border border-amber-200/65 px-5 py-3 text-sm font-bold text-amber-100 transition-colors hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-amber-100 focus:ring-offset-2 focus:ring-offset-slate-950">New Roots: Canada & U.S. <ArrowRight className="h-4 w-4" /></Link>
+                  <Link href="/new-roots" className="inline-flex items-center gap-2 rounded-full border border-amber-200/65 px-5 py-3 text-sm font-bold text-amber-100 transition-colors hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-amber-100 focus:ring-offset-2 focus:ring-offset-slate-950">New Roots — Newcomer Support <ArrowRight className="h-4 w-4" /></Link>
                 </div>
               </div>
               <div className="hidden grid-cols-3 gap-3 lg:grid" aria-hidden="true">

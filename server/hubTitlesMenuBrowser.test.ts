@@ -28,6 +28,13 @@ for (const width of [1280, 390]) {
         expect(await link.getAttribute("href")).toBe(`/${key}`);
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+      await page.goto("/hubs", { waitUntil: "domcontentloaded", timeout: 45000 });
+      const newcomerLabel = HUB_PAGE_TITLES["new-roots"].menuLabel;
+      const shortcut = page.locator("main").getByRole("link", { name: newcomerLabel, exact: true });
+      await shortcut.waitFor({ state: "visible", timeout: 10000 });
+      expect(await shortcut.getAttribute("href")).toBe("/new-roots");
+      expect(await page.locator("footer").getByRole("link", { name: newcomerLabel, exact: true }).getAttribute("href")).toBe("/new-roots");
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     } finally {
       await context.close();
       await browser.close();

@@ -15,7 +15,8 @@ describe("New Roots country-specific newcomer hub", () => {
     expect(app).toContain('import NewRoots from "./pages/NewRoots"');
     expect(app).toContain('<Route path="/new-roots" component={NewRoots} />');
     expect(header).toContain('href="/new-roots"');
-    expect(footer).toContain('["New Roots: Canada & U.S.", "/new-roots"]');
+    expect(footer).toContain('["New Roots — Newcomer Support", "/new-roots"]');
+    expect(source("client/src/pages/SupportHubs.tsx")).toContain("New Roots — Newcomer Support");
   });
 
   it("asks for country first, retains only the country selection on-device, and never requires an account", () => {
