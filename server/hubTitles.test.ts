@@ -4,6 +4,7 @@ import { HUB_PAGE_TITLES, getHubPageTitles } from "../shared/hubTitles";
 import { HUB_ARCHITECTURE } from "../shared/hubArchitecture";
 import { hubWebsiteContent } from "../shared/hubWebsiteContent";
 import { injectRouteCanonical } from "./_core/vite";
+import { HUB_SUBDOMAIN_PREFIXES } from "../shared/hubWebsite";
 
 const document = readFileSync("client/index.html", "utf8");
 const seoSource = readFileSync("client/src/components/SEO.tsx", "utf8");
@@ -64,13 +65,18 @@ describe("Exact user-requested hub names and SEO titles", () => {
     expect(seoSource).toContain("if (!preserveExistingJsonLd)");
   });
 
-  it("maps only the two authorized alias roots to their correct canonical metadata", () => {
-    for (const key of ["veterans", "caregivers"] as const) {
-      const html = injectRouteCanonical(document, "/?from=alias", `${key}.abilityvillage.com`);
+  it("maps all seventeen approved alias roots to their correct canonical metadata", () => {
+    for (const [key] of requested) {
+      const hostname = `${HUB_SUBDOMAIN_PREFIXES[key]}.abilityvillage.com`;
+      const html = injectRouteCanonical(document, "/?from=alias", hostname);
       expect(html).toContain(`<title>${escape(HUB_PAGE_TITLES[key].seoTitle)}</title>`);
       expect(html).toContain(`<link rel="canonical" href="https://abilityvillage.com/${key}" />`);
+      expect(html).toContain(`https://abilityvillage.com${hubWebsiteContent[key].image}`);
+      const guideHtml = injectRouteCanonical(document, "/education/school-safety-emergency-guide", hostname);
+      expect(guideHtml).toContain("School Safety &amp; Emergency Planning Guide | Ability Village");
+      expect(injectRouteCanonical(document, "/admin/dental-candidates/new-york", hostname)).toContain('content="noindex, nofollow"');
+      expect(injectRouteCanonical(document, "/", `${hostname}.evil.example`)).not.toContain(`<title>${escape(HUB_PAGE_TITLES[key].seoTitle)}</title>`);
     }
-    expect(injectRouteCanonical(document, "/", "parents.abilityvillage.com")).not.toContain(`<title>${escape(HUB_PAGE_TITLES.parents.seoTitle)}</title>`);
     expect(injectRouteCanonical(document, "/", "caregivers.abilityvillage.com.evil.example")).not.toContain(`<title>${escape(HUB_PAGE_TITLES.caregivers.seoTitle)}</title>`);
   });
 });

@@ -1,5 +1,12 @@
 # AbilityHub TODO
 
+## Current request November 5: Seventeen exact hub subdomains
+- [x] Map the seventeen user-provided prefixes to their existing canonical hub pages; preserve direct same-host website entry without an intermediate redirect screen
+- [x] Route alias roots to the complete typed hub component map and reuse each hub's current title, image, masthead, footer, guide paths and canonical metadata
+- [x] Validate exact-host/spoof protections, metadata, all alias-root browser journeys, retained central-site behavior, TypeScript and production build: 424 source/behavior tests and 34 desktop/390px same-host journeys pass
+- [x] Check each public hostname's DNS and trusted HTTPS independently of application routing; initial audit confirms all seventeen CNAMEs point to Manus, with certificate/hosting readiness recorded per host; no main-domain, email, nameserver or billing changes
+- [ ] Save checkpoint, verify deployed available aliases, and report any remaining DNS/hosting/certificate blockers with the exact required mapping
+
 ## Current request: All public hubs — relevant image headers and own menus
 - [x] Independently plan a tailored image scene, useful existing menu destinations, and two starting actions for each of the fifteen remaining public hubs
 - [x] Generate and review fifteen distinct original hero images; optimize and upload all to managed storage

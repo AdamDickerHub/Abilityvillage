@@ -2,8 +2,9 @@ import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
 import { Route, Switch, useLocation } from "wouter";
-import { useEffect } from "react";
+import { useEffect, type ComponentType } from "react";
 import { getHubWebsite } from "@shared/hubWebsite";
+import type { HubWebsiteContentKey } from "@shared/hubWebsiteContent";
 import ErrorBoundary from "./components/ErrorBoundary";
 import PublicPageInterestTracker from "./components/PublicPageInterestTracker";
 import { ThemeProvider } from "./contexts/ThemeContext";
@@ -359,10 +360,31 @@ function RedirectTo({ to }: { to: string }) {
   return null;
 }
 
+/** Every approved alias root renders its existing hub; guides keep their own routes. */
+const hubRootPages = {
+  parents: ParentsPage,
+  caregivers: CaregiversPage,
+  "self-advocates": SelfAdvocatesPage,
+  "foster-care": FosterCarePage,
+  veterans: VeteransPage,
+  education: EducationHub,
+  funding: FundingHub,
+  advocates: AdvocatesPage,
+  dentistry: DentistryPage,
+  "womens-health": WomensHealthHub,
+  "mens-health": MensHealthHub,
+  "medical-tourism": MedicalTourismPage,
+  housing: HousingHub,
+  technology: TechnologyPage,
+  volunteers: VolunteersPage,
+  history: HistoryHub,
+  "new-roots": NewRoots,
+} satisfies Record<HubWebsiteContentKey, ComponentType>;
+
 function Router() {
   // make sure to consider if you need authentication for certain routes
   const hubWebsite = getHubWebsite(typeof window === "undefined" ? "" : window.location.hostname);
-  const RootPage = hubWebsite?.key === "veterans" ? VeteransPage : hubWebsite?.key === "caregivers" ? CaregiversPage : Home;
+  const RootPage = hubWebsite ? hubRootPages[hubWebsite.key] : Home;
   return (
     <Switch>
       <Route path="/" component={RootPage} />

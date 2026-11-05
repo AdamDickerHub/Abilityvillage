@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
+import ts from "typescript";
 import { describe, expect, it } from "vitest";
 import { getHubWebsite, getHubWebsiteCrisisHref } from "../shared/hubWebsite";
+import { hubWebsiteContent } from "../shared/hubWebsiteContent";
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8");
 const app = read("../client/src/App.tsx");
@@ -8,24 +10,40 @@ const main = read("../client/src/main.tsx");
 const html = read("../client/index.html");
 const server = read("./_core/index.ts");
 
-const hubs = [
-  {
-    key: "veterans",
-    rootPath: "/veterans",
-    title: "Veterans Resource Hub — Ability Village",
-    siteName: "Veterans Resource Hub",
-    domain: "veterans.abilityvillage.com",
-  },
-  {
-    key: "caregivers",
-    rootPath: "/caregivers",
-    title: "Caregivers Resource Hub — Ability Village",
-    siteName: "Caregivers Resource Hub",
-    domain: "caregivers.abilityvillage.com",
-  },
+// Independent acceptance map: aliases are explicitly authorized, never derived
+// from the product hostname registry or guessed from canonical hub keys.
+const expectedHubs = [
+  { domain: "parents.abilityvillage.com", key: "parents", rootPath: "/parents", component: "ParentsPage" },
+  { domain: "caregivers.abilityvillage.com", key: "caregivers", rootPath: "/caregivers", component: "CaregiversPage" },
+  { domain: "neurodiversity.abilityvillage.com", key: "self-advocates", rootPath: "/self-advocates", component: "SelfAdvocatesPage" },
+  { domain: "fostering.abilityvillage.com", key: "foster-care", rootPath: "/foster-care", component: "FosterCarePage" },
+  { domain: "veterans.abilityvillage.com", key: "veterans", rootPath: "/veterans", component: "VeteransPage" },
+  { domain: "education.abilityvillage.com", key: "education", rootPath: "/education", component: "EducationHub" },
+  { domain: "benefits.abilityvillage.com", key: "funding", rootPath: "/funding", component: "FundingHub" },
+  { domain: "advocacy.abilityvillage.com", key: "advocates", rootPath: "/advocates", component: "AdvocatesPage" },
+  { domain: "dental.abilityvillage.com", key: "dentistry", rootPath: "/dentistry", component: "DentistryPage" },
+  { domain: "womenshealth.abilityvillage.com", key: "womens-health", rootPath: "/womens-health", component: "WomensHealthHub" },
+  { domain: "menshealth.abilityvillage.com", key: "mens-health", rootPath: "/mens-health", component: "MensHealthHub" },
+  { domain: "travel.abilityvillage.com", key: "medical-tourism", rootPath: "/medical-tourism", component: "MedicalTourismPage" },
+  { domain: "housing.abilityvillage.com", key: "housing", rootPath: "/housing", component: "HousingHub" },
+  { domain: "assistivetech.abilityvillage.com", key: "technology", rootPath: "/technology", component: "TechnologyPage" },
+  { domain: "volunteer.abilityvillage.com", key: "volunteers", rootPath: "/volunteers", component: "VolunteersPage" },
+  { domain: "stories.abilityvillage.com", key: "history", rootPath: "/history", component: "HistoryHub" },
+  { domain: "newcomers.abilityvillage.com", key: "new-roots", rootPath: "/new-roots", component: "NewRoots" },
 ] as const;
+const hubs = expectedHubs.map(({ component: _component, ...hub }) => ({
+  ...hub,
+  title: hubWebsiteContent[hub.key].seoTitle,
+  siteName: hubWebsiteContent[hub.key].name,
+}));
 
 describe("getHubWebsite", () => {
+  it("covers exactly the 17 authorized aliases and existing hub identities", () => {
+    expect(expectedHubs).toHaveLength(17);
+    expect(new Set(hubs.map(hub => hub.domain)).size).toBe(17);
+    expect(new Set(hubs.map(hub => hub.key)).size).toBe(17);
+  });
+
   it("uses the actual dedicated Veterans hotline anchor", () => {
     expect(getHubWebsiteCrisisHref("veterans")).toBe("/veterans/crisis-situations#emergency-hotlines");
     expect(read("../client/src/pages/veterans/VeteransCrisisSituations.tsx")).toContain('id="emergency-hotlines"');
@@ -47,6 +65,21 @@ describe("getHubWebsite", () => {
       ` ${hub.domain} `,
     ])("classifies the exact owned hostname %s", hostname => {
       expect(getHubWebsite(hostname)).toEqual(hub);
+    });
+
+    it.each([
+      `www.${hub.domain}`,
+      `not${hub.domain}`,
+      `${hub.domain}.evil.example`,
+      `https://${hub.domain}`,
+      `${hub.domain}/path`,
+      `${hub.domain}:abc`,
+      `${hub.domain}:443:8080`,
+      `${hub.domain}..`,
+      `${hub.domain}@evil.example`,
+      `${hub.domain}, abilityvillage.com`,
+    ])("rejects malformed or spoofed alias %s", hostname => {
+      expect(getHubWebsite(hostname)).toBeNull();
     });
   }
 
@@ -76,16 +109,46 @@ describe("getHubWebsite", () => {
 });
 
 describe("standalone hub root integration", () => {
-  it("selects the existing page component only for the root route using the browser hostname", () => {
-    expect(app).toContain('import { getHubWebsite } from "@shared/hubWebsite"');
+  it("selects the existing page component only for the root route using the browser hostname and a complete typed map", () => {
+    expect(app).toMatch(/import\s*\{[^}]*\bgetHubWebsite\b[^}]*\}\s*from\s*"@shared\/hubWebsite"/);
     expect(app).toContain('getHubWebsite(typeof window === "undefined" ? "" : window.location.hostname)');
-    expect(app).toMatch(/const RootPage = hubWebsite\?\.key === "veterans" \? VeteransPage : hubWebsite\?\.key === "caregivers" \? CaregiversPage : Home;/);
+    expect(app).toMatch(/const RootPage\s*=\s*hubWebsite\s*\?\s*hubRootPages\[hubWebsite\.key\]\s*:\s*Home\s*;/);
+
+    const file = ts.createSourceFile("App.tsx", app, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+    let rootPages: ts.VariableDeclaration | undefined;
+    let constantMap = false;
+    const visit = (node: ts.Node) => {
+      if (ts.isVariableDeclaration(node) && node.name.getText(file) === "hubRootPages") {
+        rootPages = node;
+        constantMap = ts.isVariableDeclarationList(node.parent) && Boolean(node.parent.flags & ts.NodeFlags.Const);
+      }
+      ts.forEachChild(node, visit);
+    };
+    visit(file);
+    expect(rootPages, "App must declare hubRootPages").toBeDefined();
+    expect(constantMap, "hubRootPages must be a const").toBe(true);
+    let initializer = rootPages?.initializer;
+    const mapType = rootPages?.type ?? (initializer && ts.isSatisfiesExpression(initializer) ? initializer.type : undefined);
+    expect(mapType, "Use a typed map (type annotation or satisfies), not a legacy ternary").toBeDefined();
+    if (initializer && ts.isSatisfiesExpression(initializer)) initializer = initializer.expression;
+    expect(initializer && ts.isObjectLiteralExpression(initializer), "Map directly to the existing hub page components").toBe(true);
+    if (!initializer || !ts.isObjectLiteralExpression(initializer)) throw new Error("Missing hubRootPages object");
+    const entries = initializer.properties.map(property => {
+      if (!ts.isPropertyAssignment(property)) throw new Error("Use explicit hubRootPages entries, not spreads");
+      const key = ts.isStringLiteral(property.name) ? property.name.text : property.name.getText(file);
+      return [key, property.initializer.getText(file)];
+    });
+    expect(entries).toHaveLength(17);
+    expect(Object.fromEntries(entries)).toEqual(Object.fromEntries(expectedHubs.map(hub => [hub.key, hub.component])));
     expect(app).toContain('<Route path="/" component={RootPage} />');
     expect(app).not.toContain("getHubSubdomainRedirect");
     expect(app).not.toContain("x-forwarded-host");
   });
 
   it("retains canonical hub pages, nested hub routes, and unrelated global routes", () => {
+    for (const hub of expectedHubs) {
+      expect(app).toContain(`<Route path="${hub.rootPath}" component={${hub.component}} />`);
+    }
     for (const route of [
       '<Route path="/veterans" component={VeteransPage} />',
       '<Route path="/caregivers" component={CaregiversPage} />',

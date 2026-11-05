@@ -2,30 +2,47 @@ import { hubWebsiteContent, type HubWebsiteContentKey } from "./hubWebsiteConten
 
 export type HubWebsite = {
   key: HubWebsiteContentKey;
-  rootPath: "/veterans" | "/caregivers";
+  rootPath: string;
   title: string;
   siteName: string;
   domain: string;
 };
 
-const hubWebsites: readonly HubWebsite[] = [
-  {
-    key: "veterans",
-    rootPath: "/veterans",
-    title: "Veterans Resource Hub — Ability Village",
-    siteName: "Veterans Resource Hub",
-    domain: "veterans.abilityvillage.com",
-  },
-  {
-    key: "caregivers",
-    rootPath: "/caregivers",
-    title: "Caregivers Resource Hub — Ability Village",
-    siteName: "Caregivers Resource Hub",
-    domain: "caregivers.abilityvillage.com",
-  },
-];
+/** User-approved aliases only. DNS and hosting registration are separate steps. */
+export const HUB_SUBDOMAIN_PREFIXES = {
+  parents: "parents",
+  caregivers: "caregivers",
+  "self-advocates": "neurodiversity",
+  "foster-care": "fostering",
+  veterans: "veterans",
+  education: "education",
+  funding: "benefits",
+  advocates: "advocacy",
+  dentistry: "dental",
+  "womens-health": "womenshealth",
+  "mens-health": "menshealth",
+  "medical-tourism": "travel",
+  housing: "housing",
+  technology: "assistivetech",
+  volunteers: "volunteer",
+  history: "stories",
+  "new-roots": "newcomers",
+} as const satisfies Record<HubWebsiteContentKey, string>;
 
-/** Classify only the two owned hostnames; this never navigates or derives a URL. */
+const hubWebsites: readonly HubWebsite[] = Object.entries(HUB_SUBDOMAIN_PREFIXES).map(
+  ([key, prefix]) => {
+    const content = hubWebsiteContent[key];
+    return {
+      key: content.key,
+      rootPath: content.rootPath,
+      title: content.seoTitle,
+      siteName: content.name,
+      domain: `${prefix}.abilityvillage.com`,
+    };
+  }
+);
+
+/** Match exact approved hostnames only; never derive arbitrary URLs or navigate. */
 export function getHubWebsite(hostname: string): HubWebsite | null {
   const host = hostname.trim().toLowerCase().replace(/:\d+$/, "").replace(/\.$/, "");
   return hubWebsites.find(website => website.domain === host) ?? null;

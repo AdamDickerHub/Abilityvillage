@@ -375,23 +375,52 @@ describe("All existing hub website configurations", () => {
     expect(publishedRoute("/invented-hub/crisis-support")).toBeUndefined();
   });
 
-  it("keeps hostname classification limited to the two existing dedicated domains", () => {
-    const owned = new Map([
-      ["veterans", "veterans.abilityvillage.com"],
-      ["caregivers", "caregivers.abilityvillage.com"],
-    ]);
-    for (const key of expectedKeys) {
-      const hostname = `${key}.abilityvillage.com`;
+  it("classifies exactly the 17 authorized dedicated domains without inventing key-named aliases", () => {
+    // This acceptance map is independent of the product registry. Several
+    // approved hostnames intentionally differ from their existing hub key.
+    const expected17DomainMap = {
+      "parents.abilityvillage.com": { key: "parents", rootPath: "/parents" },
+      "caregivers.abilityvillage.com": { key: "caregivers", rootPath: "/caregivers" },
+      "neurodiversity.abilityvillage.com": { key: "self-advocates", rootPath: "/self-advocates" },
+      "fostering.abilityvillage.com": { key: "foster-care", rootPath: "/foster-care" },
+      "veterans.abilityvillage.com": { key: "veterans", rootPath: "/veterans" },
+      "education.abilityvillage.com": { key: "education", rootPath: "/education" },
+      "benefits.abilityvillage.com": { key: "funding", rootPath: "/funding" },
+      "advocacy.abilityvillage.com": { key: "advocates", rootPath: "/advocates" },
+      "dental.abilityvillage.com": { key: "dentistry", rootPath: "/dentistry" },
+      "womenshealth.abilityvillage.com": { key: "womens-health", rootPath: "/womens-health" },
+      "menshealth.abilityvillage.com": { key: "mens-health", rootPath: "/mens-health" },
+      "travel.abilityvillage.com": { key: "medical-tourism", rootPath: "/medical-tourism" },
+      "housing.abilityvillage.com": { key: "housing", rootPath: "/housing" },
+      "assistivetech.abilityvillage.com": { key: "technology", rootPath: "/technology" },
+      "volunteer.abilityvillage.com": { key: "volunteers", rootPath: "/volunteers" },
+      "stories.abilityvillage.com": { key: "history", rootPath: "/history" },
+      "newcomers.abilityvillage.com": { key: "new-roots", rootPath: "/new-roots" },
+    } as const;
+    expect(Object.keys(expected17DomainMap)).toHaveLength(17);
+    expect(Object.values(expected17DomainMap).map(hub => hub.key).sort()).toEqual([...expectedKeys].sort());
+    for (const [hostname, expected] of Object.entries(expected17DomainMap)) {
+      const content = hubWebsiteContent[expected.key];
       const website = getHubWebsite(hostname);
-      if (owned.has(key)) {
-        expect(website).toMatchObject({
-          key,
-          domain: owned.get(key),
-          rootPath: `/${key}`,
-        });
-        expect(getHubWebsite(`${hostname.toUpperCase()}:443`)).toEqual(website);
-      } else {
-        expect(website, `Do not invent a domain for ${key}`).toBeNull();
+      expect(website, `${hostname} must select its existing hub`).toEqual({
+        ...expected,
+        domain: hostname,
+        title: content.seoTitle,
+        siteName: content.name,
+      });
+      expect(getHubWebsite(`${hostname.toUpperCase()}:443`)).toEqual(website);
+      for (const spoof of [
+        `www.${hostname}`,
+        `not${hostname}`,
+        `${hostname}.evil.example`,
+        `${hostname}/path`,
+        `${hostname}@evil.example`,
+      ]) expect(getHubWebsite(spoof), spoof).toBeNull();
+    }
+    for (const key of expectedKeys) {
+      const guessedHostname = `${key}.abilityvillage.com`;
+      if (!(guessedHostname in expected17DomainMap)) {
+        expect(getHubWebsite(guessedHostname), `Do not invent a domain for ${key}`).toBeNull();
       }
     }
     for (const hostname of [
