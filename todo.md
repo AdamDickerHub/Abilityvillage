@@ -1,5 +1,9 @@
 # AbilityHub TODO
 
+## Current request November 5: Main-site Home in the hub top bar
+- [x] Add a visible Home link before All Ability Village hubs in the shared colored top bar, using `https://abilityvillage.com/`; retain each hub's own brand/home link and urgent-support route
+- [x] Validate actual rendered output for all seventeen hubs, eight desktop/320px visibility/non-overlap and keyboard journeys, and a nested-guide Enter-to-Home journey: all 399 focused cases, TypeScript, production build and diff checks pass; desktop preview visually reviewed. Home navigation in preview tests retains the real central address while safely serving preview content; analytics, mutations and unrelated media are blocked
+
 ## Current request November 5: Seventeen exact hub subdomains
 - [x] Map the seventeen user-provided prefixes to their existing canonical hub pages; preserve direct same-host website entry without an intermediate redirect screen
 - [x] Route alias roots to the complete typed hub component map and reuse each hub's current title, image, masthead, footer, guide paths and canonical metadata

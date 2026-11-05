@@ -147,17 +147,25 @@ export default function HubWebsiteHeader({ websiteKey }: { websiteKey: HubWebsit
       </div>
 
       {/* Visually first, but after Home and the guide links in keyboard order. */}
-      <div className="absolute inset-x-0 top-0 h-6 bg-[var(--hub-accent)] text-white">
+      <div data-testid="hub-website-topbar" className="absolute inset-x-0 top-0 h-6 bg-[var(--hub-accent)] text-white">
         <div className="container flex h-full items-center justify-between gap-2">
-          <a
-            href="https://abilityvillage.com/hubs"
-            aria-label="All Ability Village hubs"
-            className="inline-flex items-center gap-1 text-base leading-5 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white"
-          >
-            <span className="hidden sm:inline">All Ability Village hubs</span>
-            <span className="sm:hidden">All hubs</span>
-            <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
-          </a>
+          <nav aria-label="Ability Village navigation" className="flex shrink-0 items-center gap-3 sm:gap-4">
+            <a
+              href="https://abilityvillage.com/"
+              className="inline-flex items-center text-base font-semibold leading-5 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white"
+            >
+              Home
+            </a>
+            <a
+              href="https://abilityvillage.com/hubs"
+              aria-label="All Ability Village hubs"
+              className="inline-flex items-center gap-1 text-base leading-5 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white"
+            >
+              <span className="hidden sm:inline">All Ability Village hubs</span>
+              <span className="sm:hidden">All hubs</span>
+              <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+            </a>
+          </nav>
           <Link
             href={crisisHref}
             className="inline-flex shrink-0 items-center gap-1.5 text-base font-semibold leading-5 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white"
