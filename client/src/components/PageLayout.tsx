@@ -2,7 +2,7 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { ChevronRight, ShieldAlert } from "lucide-react";
 import { ReactNode } from "react";
 import type { HubHeroContentsItem } from "./HubHeroTableOfContents";
@@ -12,13 +12,15 @@ import PodcastHubShelf from "./PodcastHubShelf";
 import HubSupplementalContent from "./HubSupplementalContent";
 import { HUB_ARCHITECTURE_BY_ROOT } from "@shared/hubArchitecture";
 import HubWebsiteHero, { type HubWebsiteHeroAction } from "./HubWebsiteHero";
-import { getHubWebsiteCrisisHref } from "@shared/hubWebsite";
+import { getHubWebsite, getHubWebsiteCrisisHref } from "@shared/hubWebsite";
+import { getHubWebsiteContentForRoot } from "@shared/hubWebsiteContent";
+import SEO from "./SEO";
 
 interface PageLayoutProps {
   title: string;
   subtitle?: string;
   heroImage?: string;
-  /** Opt-in website-style header used only by the Veterans and Caregivers homepages. */
+  /** Root hub pages use their registered website identity; guides remain compact. */
   heroPresentation?: "subtle" | "image-header";
   heroImageAlt?: string;
   heroEyebrow?: string;
@@ -65,12 +67,17 @@ export default function PageLayout({
   skipHero = false,
   children,
 }: PageLayoutProps) {
+  const [location] = useLocation();
   const hubKey = breadcrumb?.length === 1 ? breadcrumb[0]?.href : undefined;
   const hubRecord = hubKey ? HUB_ARCHITECTURE_BY_ROOT.get(hubKey) : undefined;
-  const displayTitle = hubRecord?.title ?? title;
-  const websiteKey = heroPresentation === "image-header" && (hubKey === "/veterans" || hubKey === "/caregivers")
-    ? hubKey === "/veterans" ? "veterans" : "caregivers"
-    : undefined;
+  const hostWebsite = typeof window === "undefined" ? null : getHubWebsite(window.location.hostname);
+  const pathname = location.split(/[?#]/)[0];
+  const rootPath = pathname === "/" && hostWebsite ? hostWebsite.rootPath : pathname;
+  const rootWebsite = getHubWebsiteContentForRoot(rootPath);
+  const websiteKey = rootWebsite?.key;
+  const effectivePresentation = rootWebsite ? "image-header" : heroPresentation;
+  const displayTitle = rootWebsite?.name ?? hubRecord?.title ?? title;
+  const effectiveHeroColor = rootWebsite?.accentColor ?? accentColor ?? heroColor;
 
   // Build the full breadcrumb trail. Canonical hub roots use the shared registry
   // so visitor-facing labels do not drift between the header, directory, and page.
@@ -86,25 +93,26 @@ export default function PageLayout({
   const directCrisisHref = websiteKey ? getHubWebsiteCrisisHref(websiteKey) : section === "community" && breadcrumb?.[0]?.href
     ? `${breadcrumb[0].href}/crisis-support#crisis-guide`
     : "/crisis-support";
-  const effectiveSecondaryNavigation = hubSecondaryNavigation ?? (
+  const effectiveSecondaryNavigation = rootWebsite ? false : hubSecondaryNavigation ?? (
     section === "community" && breadcrumb?.length === 1
   );
   const podcastHub = section === "community" && breadcrumb?.length === 1 ? breadcrumb[0]?.href.replace(/^\//, "") : null;
 
   return (
     <div className="min-h-screen flex flex-col">
+      {rootWebsite && <SEO title={rootWebsite.seoTitle} description={rootWebsite.description} image={rootWebsite.image} imageAlt={rootWebsite.imageAlt} imageWidth={1440} imageHeight={960} url={rootWebsite.rootPath} preserveExistingJsonLd />}
       <Header hubWebsiteKey={websiteKey} />
       <main className="flex-1 pt-[88px]">
-        {!skipHero && heroPresentation === "image-header" && <HubWebsiteHero
-          title={displayTitle} subtitle={subtitle} image={heroImage} imageAlt={heroImageAlt}
-          eyebrow={heroEyebrow} intro={heroIntro} actions={heroActions}
-          accentColor={accentColor ?? heroColor} crisisHref={directCrisisHref}
+        {!skipHero && effectivePresentation === "image-header" && <HubWebsiteHero
+          title={displayTitle} subtitle={rootWebsite?.description ?? subtitle} image={rootWebsite?.image ?? heroImage} imageAlt={rootWebsite?.imageAlt ?? heroImageAlt}
+          eyebrow={heroEyebrow ?? `Ability Village · ${displayTitle}`} intro={rootWebsite?.tagline ?? heroIntro} actions={rootWebsite?.actions ?? heroActions}
+          accentColor={effectiveHeroColor} crisisHref={directCrisisHref}
         />}
-        {!skipHero && heroPresentation === "image-header" && heroAside && <div className="border-b border-stone-200 bg-white py-6">
+        {!skipHero && effectivePresentation === "image-header" && heroAside && <div className="border-b border-stone-200 bg-white py-6">
           <aside className="container max-w-6xl">{heroAside}</aside>
         </div>}
         {/* Shared hub header: content is always on a solid light surface, never on a photo overlay. */}
-        {!skipHero && heroPresentation !== "image-header" && <section className="relative overflow-hidden border-b border-slate-200 bg-slate-50 py-9 md:py-12">
+        {!skipHero && effectivePresentation !== "image-header" && <section className="relative overflow-hidden border-b border-slate-200 bg-slate-50 py-9 md:py-12">
           {heroImage && (
             <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 hidden w-[38%] overflow-hidden lg:block">
               <img src={heroImage} alt="" loading="eager" fetchPriority="high" decoding="async" className="h-full w-full object-cover opacity-20 grayscale" />
@@ -156,7 +164,7 @@ export default function PageLayout({
         {hubRecord && <HubSupplementalContent hub={hubRecord} />}
       </main>
       <Footer hubWebsiteKey={websiteKey} />
-      <BackToTop accentColor={accentColor ?? heroColor} />
+      <BackToTop accentColor={effectiveHeroColor} />
     </div>
   );
 }

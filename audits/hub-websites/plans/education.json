@@ -1,0 +1,42 @@
+{
+  "id": "education",
+  "name": "Education & School Support",
+  "rootPath": "/education",
+  "pageFile": "/home/ubuntu/abilityhub/client/src/pages/EducationHub.tsx",
+  "description": "School evaluation, IEP and support-meeting preparation, school options, and adult-transition resources.",
+  "tagline": "Start with the school question in front of you.",
+  "accentColor": "#123B5D",
+  "navigation": [
+    {
+      "label": "Start here",
+      "href": "/education#start-here"
+    },
+    {
+      "label": "School support",
+      "href": "/education#school-support-start"
+    },
+    {
+      "label": "IEP guide",
+      "href": "/education/iep"
+    },
+    {
+      "label": "School options",
+      "href": "/education/school-options-guide"
+    }
+  ],
+  "actions": [
+    {
+      "label": "Prepare for an evaluation",
+      "href": "/education/evaluations-assessments"
+    },
+    {
+      "label": "Prepare for a meeting",
+      "href": "/iep-prep"
+    }
+  ],
+  "imagePrompt": "Original 3:2 full-color editorial photographic illustration for an education and school-support resource hub: an ordinary diverse family and a school-support professional sit together at a bright library table reviewing a simple paper checklist and calendar, with a child choosing a book nearby and another adult listening; respectful, calm, collaborative, everyday learning and planning, varied ages, skin tones, communication styles, and clothing, warm natural daylight, candid but composed landscape photo-panel composition with clear breathing room for overlay, realistic natural hands and objects, no words, logos, readable text, UI, injury, clinical procedures, military uniforms, or false service representation, and no blanket wheelchair stereotype.",
+  "imageAlt": "Illustration of a diverse family and school-support professional calmly reviewing an education planning checklist at a sunlit library table while children choose books nearby.",
+  "crisisHref": "/crisis-support",
+  "notes": "EducationHub.tsx currently has a manual, page-specific Header plus a custom hero rather than the Veterans/Caregivers host-driven header pattern; integrate the original image-led header without replacing the existing education content or its urgent school-support path. HubSecondaryNavigation is dynamic: it scans rendered h2 elements, assigns missing ids from heading text, and exposes only the first eight generated anchors, so the four planned navigation entries should be wired deliberately and checked against the explicit #start-here and #school-support-start anchors. SchoolOptionsGuide.tsx and SchoolSafetyEmergencyGuide.tsx are manual-header pages with their own hero sections and direct Header/Footer usage; preserve their standalone integration when linking from the hub. EducationIEP.tsx uses shared HubLayout and its existing education nav. No local /education/crisis-support route is registered, so use /crisis-support. Keep descriptions informational and avoid unsupported eligibility, provider, outcome, or accessibility claims.",
+  "planPath": "/home/ubuntu/abilityhub/audits/hub-websites/plans/education.json"
+}

@@ -1,0 +1,42 @@
+{
+  "id": "funding",
+  "name": "Funding & Benefits",
+  "rootPath": "/funding",
+  "pageFile": "/home/ubuntu/abilityhub/client/src/pages/FundingHub.tsx",
+  "description": "Country-aware starting points for benefits, applications and appeals, grants, savings, and future planning.",
+  "tagline": "A clear next step for the funding question in front of you.",
+  "accentColor": "#14532D",
+  "navigation": [
+    {
+      "label": "Start here",
+      "href": "/tools/funding-pathway-finder"
+    },
+    {
+      "label": "Benefits",
+      "href": "/funding/federal"
+    },
+    {
+      "label": "Grants",
+      "href": "/funding/grants"
+    },
+    {
+      "label": "Savings & trusts",
+      "href": "/funding/able-trusts"
+    }
+  ],
+  "actions": [
+    {
+      "label": "Find my funding path",
+      "href": "/tools/funding-pathway-finder"
+    },
+    {
+      "label": "Prepare for a meeting",
+      "href": "/tools/funding-meeting-checklist"
+    }
+  ],
+  "imagePrompt": "Original 3:2 full-color editorial photographic illustration for a funding and benefits resource hub: a diverse small group of ordinary adults and a family member seated around a bright kitchen table, calmly sorting a few blank papers and a notebook together, with one person pointing thoughtfully while another listens; varied ages, skin tones, body types, and visible access needs represented naturally without stereotypes, warm daylight, candid respectful documentary composition, generous uncluttered space on the left for a landscape photo panel crop, realistic natural hands and expressions, quiet sense of agency and practical planning, no words, no logos, no UI, no readable documents, no injury, no clinical procedure, no military uniforms, no false service representation, no blanket wheelchair stereotype.",
+  "imageAlt": "Illustration of diverse adults and a family member calmly organizing blank papers and a notebook around a sunlit kitchen table while planning next steps.",
+  "crisisHref": "/funding/crisis-support#crisis-guide",
+  "notes": "FundingHub.tsx is a manual-header, content-heavy page with its own hero, CTA cluster, pathway grid, local discovery, task pathways, product collection, subpage cards, and supplemental content; integrate the original image-led header directly there rather than assuming a shared hub shell. The page already uses HubSecondaryNavigation, HubLocalDiscovery, HubTaskPathways, and HubSupplementalContent, so preserve those integrations and make the focused four-item menu the hub-level navigation. The crisis route is handled by the dynamic /:hub/crisis-support route and HubCrisisSupport renders the verified #crisis-guide anchor. Keep country-aware selection and official-source caveats in the existing FundingPathwayFinder; do not add eligibility, provider, payment, waitlist, or grant-count promises. Existing funding subpages use HubLayout with their own broad FUNDING_NAV, so a future focused menu must be coordinated across those pages without inventing routes. Do not alter New Roots, dentistry, gardening, magazine, or hidden/draft form behavior.",
+  "planPath": "/home/ubuntu/abilityhub/audits/hub-websites/plans/funding.json"
+}

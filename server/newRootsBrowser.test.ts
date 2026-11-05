@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
 import { chromium } from "playwright-core";
+import { HUB_PAGE_TITLES } from "../shared/hubTitles";
 
 test("New Roots keeps Canada and U.S. plans separate, remembers a country, and remains usable on mobile", async () => {
   const browser = await chromium.launch({ executablePath: "/usr/bin/chromium", headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
@@ -10,7 +11,7 @@ test("New Roots keeps Canada and U.S. plans separate, remembers a country, and r
 
   try {
     await desktopPage.goto("/new-roots", { waitUntil: "domcontentloaded" });
-    await desktopPage.getByRole("heading", { name: "Your new country. Your next chapter." }).waitFor();
+    await desktopPage.getByRole("heading", { name: HUB_PAGE_TITLES["new-roots"].menuLabel, level: 1 }).waitFor();
     expect(await desktopPage.getByRole("heading", { level: 1 }).count()).toBe(1);
     expect(await desktopPage.getByText(/No account is required\./).isVisible()).toBe(true);
 
@@ -47,7 +48,7 @@ test("New Roots keeps Canada and U.S. plans separate, remembers a country, and r
     expect(await desktopPage.getByText("Women and Men: Shared Challenges, Different Barriers", { exact: true }).isVisible()).toBe(true);
 
     await phonePage.goto("/new-roots", { waitUntil: "domcontentloaded" });
-    await phonePage.getByRole("heading", { name: "Your new country. Your next chapter." }).waitFor();
+    await phonePage.getByRole("heading", { name: HUB_PAGE_TITLES["new-roots"].menuLabel, level: 1 }).waitFor();
     await phonePage.getByRole("button", { name: /Canada.*CAD/i }).click();
     await phonePage.getByRole("button", { name: "I’m planning my move (not yet arrived)" }).click();
     expect(await phonePage.getByText("Use these pages to prepare questions.", { exact: false }).isVisible()).toBe(true);

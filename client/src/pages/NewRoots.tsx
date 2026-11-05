@@ -19,6 +19,8 @@ import {
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
+import HubWebsiteHero from "@/components/HubWebsiteHero";
+import { hubWebsiteContent } from "@shared/hubWebsiteContent";
 import { CANADA, USA } from "@/data/locationHierarchy";
 import {
   NEW_ROOTS_COUNTRY_COPY,
@@ -128,7 +130,7 @@ function NewRootsLocation({
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="text-sm font-bold text-slate-800">
             {copy.locationLabel}
-            <select value={region} onChange={(event) => onRegionChange(event.target.value)} className="mt-2 min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3 text-base font-medium text-slate-900 outline-none focus:border-teal-700 focus:ring-2 focus:ring-teal-100">
+            <select aria-label={copy.locationLabel} value={region} onChange={(event) => onRegionChange(event.target.value)} className="mt-2 min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3 text-base font-medium text-slate-900 outline-none focus:border-teal-700 focus:ring-2 focus:ring-teal-100">
               <option value="">Choose {copy.locationLabel.toLowerCase()} (optional)</option>
               {regions.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
             </select>
@@ -196,6 +198,7 @@ export default function NewRoots() {
   const resources = country ? NEW_ROOTS_RESOURCES[country] : [];
   const roadmap = country ? NEW_ROOTS_ROADMAPS[country] : [];
   const locationSuffix = [selectedRegionLabel, city.trim()].filter(Boolean).join(", ");
+  const website = hubWebsiteContent["new-roots"];
 
   return (
     <div className="flex min-h-screen flex-col bg-[#fbfcfc]">
@@ -208,7 +211,11 @@ export default function NewRoots() {
       />
       <Header />
       <main className="flex-1 pt-[88px]">
-        <section className="relative overflow-hidden bg-slate-950 py-14 text-white md:py-20">
+        {website ? <HubWebsiteHero
+          title={website.name} subtitle={website.description} image={website.image} imageAlt={website.imageAlt}
+          eyebrow="Ability Village · New Roots · Canada & United States" intro="Your new country. Your next chapter."
+          actions={website.actions} accentColor={website.accentColor} crisisHref={website.crisisHref}
+        /> : <section className="relative overflow-hidden bg-slate-950 py-14 text-white md:py-20">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_20%,rgba(20,184,166,0.34),transparent_32%),radial-gradient(circle_at_18%_92%,rgba(245,158,11,0.20),transparent_30%)]" />
           <div className="container relative grid items-end gap-10 lg:grid-cols-[minmax(0,1fr)_330px]">
             <div className="max-w-3xl">
@@ -227,13 +234,13 @@ export default function NewRoots() {
               <p className="mt-3 text-sm leading-6 text-slate-200">Canada and U.S. systems are shown separately. Use the source links to confirm the current rule for your circumstances.</p>
             </aside>
           </div>
-        </section>
+        </section>}
 
         <section id="new-roots-country" className="scroll-mt-24 border-b border-slate-200 bg-[#f2faf8] py-10" aria-labelledby="new-roots-country-heading">
           <div className="container max-w-5xl">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-teal-800">Start here</p>
             <h2 id="new-roots-country-heading" className="mt-2 text-3xl font-bold text-slate-950 md:text-4xl" style={{ fontFamily: "'Playfair Display', serif" }}>Where are you building your future?</h2>
-            <p className="mt-3 max-w-2xl text-base leading-7 text-slate-600">Choose the country first. We keep Canadian and U.S. rules, currency, terminology, and official sources distinct.</p>
+            <p className="mt-3 max-w-2xl text-base leading-7 text-slate-600">Choose the country first. We keep Canadian and U.S. rules, currency, terminology, and official sources distinct. No account is required.</p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               <CountryButton country="canada" selected={country === "canada"} onSelect={selectCountry} />
               <CountryButton country="usa" selected={country === "usa"} onSelect={selectCountry} />

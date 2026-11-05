@@ -7,6 +7,9 @@ import { createServer as createViteServer } from "vite";
 import viteConfig from "../../vite.config";
 import { HUB_PARTNERSHIP_BY_PAGE } from "../../shared/hubPartnershipProfiles";
 import { getOnePagerAudience } from "../../shared/onePagerAudiences";
+import { getHubPageTitles } from "../../shared/hubTitles";
+import { getHubWebsiteContentForRoot } from "../../shared/hubWebsiteContent";
+import { getHubWebsite } from "../../shared/hubWebsite";
 
 const CANONICAL_ORIGIN = "https://abilityvillage.com";
 const DEFAULT_PREVIEW_IMAGE = `${CANONICAL_ORIGIN}/manus-storage/ability-village-link-preview_aa85d366.jpg`;
@@ -148,6 +151,16 @@ function escapeHtml(value: string) {
 
 function previewForRoute(requestUrl: string): RoutePreview {
   const path = requestUrl.split("?")[0]?.replace(/\/$/, "") || "/";
+  const hubTitles = getHubPageTitles(path);
+  const hubWebsite = getHubWebsiteContentForRoot(path);
+  if (hubTitles && hubWebsite) return {
+    title: hubTitles.seoTitle,
+    description: hubWebsite.description,
+    image: new URL(hubWebsite.image, CANONICAL_ORIGIN).toString(),
+    imageAlt: hubWebsite.imageAlt,
+    imageWidth: 1440,
+    imageHeight: 960,
+  };
   if (path === "/admin" || path.startsWith("/admin/") || path === "/editors" || path.startsWith("/editors/")) return PRIVATE_WORKSPACE_PREVIEW;
   if (path === "/petiton_for_dental_care") return PETITION_PREVIEW;
   if (path === "/embed/dental-access-petition") return PETITION_EMBED_PREVIEW;
@@ -195,9 +208,12 @@ export function canonicalPath(requestUrl: string) {
   return new URL(normalized, CANONICAL_ORIGIN).toString();
 }
 
-export function injectRouteCanonical(template: string, requestUrl: string) {
-  const canonical = canonicalPath(requestUrl);
-  const preview = previewForRoute(requestUrl);
+export function injectRouteCanonical(template: string, requestUrl: string, hostname?: string) {
+  const hostWebsite = hostname ? getHubWebsite(hostname) : null;
+  const requestPath = requestUrl.split(/[?#]/)[0];
+  const metadataUrl = hostWebsite && requestPath === "/" ? hostWebsite.rootPath : requestUrl;
+  const canonical = canonicalPath(metadataUrl);
+  const preview = previewForRoute(metadataUrl);
   return template
     .replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(preview.title)}</title>`)
     .replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${escapeHtml(preview.description)}" />`)
@@ -254,7 +270,7 @@ export async function setupVite(app: Express, server: Server) {
         `src="/src/main.tsx"`,
         `src="/src/main.tsx?v=${nanoid()}"`
       );
-      const page = await vite.transformIndexHtml(url, injectRouteCanonical(template, url));
+      const page = await vite.transformIndexHtml(url, injectRouteCanonical(template, url, req.hostname));
       res.status(200).set({ "Content-Type": "text/html" }).end(page);
     } catch (e) {
       vite.ssrFixStacktrace(e as Error);
@@ -274,13 +290,13 @@ export function serveStatic(app: Express) {
     );
   }
 
-  app.use(express.static(distPath));
+  app.use(express.static(distPath, { index: false }));
 
   // fall through to index.html if the file doesn't exist
   app.use("*", async (req, res, next) => {
     try {
       const template = await fs.promises.readFile(path.resolve(distPath, "index.html"), "utf-8");
-      res.status(200).set({ "Content-Type": "text/html" }).end(injectRouteCanonical(template, req.originalUrl));
+      res.status(200).set({ "Content-Type": "text/html" }).end(injectRouteCanonical(template, req.originalUrl, req.hostname));
     } catch (error) {
       next(error);
     }

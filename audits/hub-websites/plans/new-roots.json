@@ -1,0 +1,42 @@
+{
+  "id": "new-roots",
+  "name": "New Roots",
+  "rootPath": "/new-roots",
+  "pageFile": "/home/ubuntu/abilityhub/client/src/pages/NewRoots.tsx",
+  "description": "Country-separated starting points for newcomers building work, business, financing, credentials, family access, and community connections in Canada or the United States.",
+  "tagline": "Choose your country, then take the next step at your pace.",
+  "accentColor": "#0F766E",
+  "navigation": [
+    {
+      "label": "Start here",
+      "href": "/new-roots#new-roots-country"
+    },
+    {
+      "label": "Work readiness",
+      "href": "/employment/readiness"
+    },
+    {
+      "label": "Local support",
+      "href": "/find-help"
+    },
+    {
+      "label": "Use this safely",
+      "href": "/new-roots#new-roots-safety"
+    }
+  ],
+  "actions": [
+    {
+      "label": "Choose Canada or the U.S.",
+      "href": "/new-roots#new-roots-country"
+    },
+    {
+      "label": "Prepare for work",
+      "href": "/employment/readiness"
+    }
+  ],
+  "imagePrompt": "Original 3:2 full-color editorial photographic illustration for a New Roots newcomer resource hub: ordinary respectful diverse adults from varied cultural backgrounds gathered around a bright community-room table, one person comparing a simple notebook and map with a supportive peer while another listens, conveying work, business, and community planning without implying immigration approval or a service referral; varied ages, skin tones, body types, clothing, and access preferences represented naturally, warm daylight, candid documentary feel, composed with clear breathing room for a landscape photo panel, authentic natural hands, no words, logos, readable text, UI, injury, clinical procedures, military uniforms, false service representation, or blanket wheelchair stereotype.",
+  "imageAlt": "Illustration of diverse newcomers and peers comparing a notebook and map while planning work and community next steps in a sunlit community room.",
+  "crisisHref": "/crisis-support",
+  "notes": "NewRoots.tsx is a manual page-specific Header/Footer page routed directly at /new-roots; it is not currently a Veterans/Caregivers host-driven hub and requires special integration to add an original image-led header, uploaded 3:2 asset, alt text, accent, eyebrow, intro, four-link navigation, and exactly two actions without replacing the existing country-gated content. The page’s stable local anchors are #new-roots-country and #new-roots-safety; #canada-roadmap, #usa-roadmap, country resource anchors, and goal-specific anchors are rendered only after a country/goal selection, so do not expose them as universal menu links unless the shared header integration handles that state deliberately. Preserve Canada/U.S. separation, work-permission versus business-setup distinction, location labels, localStorage-only country choice, and no-account behavior. The verified urgent fallback is the generic /crisis-support route; no /new-roots/crisis-support route is registered. Actions and navigation use existing local routes only. Do not introduce provider, eligibility, funding, work-authorization, service-availability, or accessibility claims; do not reopen gardening or draft magazine forms. Dentistry/New York Dentist routing is unrelated to this hub.",
+  "planPath": "/home/ubuntu/abilityhub/audits/hub-websites/plans/new-roots.json"
+}

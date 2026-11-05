@@ -1,0 +1,42 @@
+{
+  "id": "womens-health",
+  "name": "Women’s Health & Maternal Support",
+  "rootPath": "/womens-health",
+  "pageFile": "/home/ubuntu/abilityhub/client/src/pages/HealthHubs.tsx",
+  "description": "Practical, accessible health-navigation support for reproductive and life-stage questions, postpartum needs, mental wellbeing, and personal safety.",
+  "tagline": "Care that respects your choices.",
+  "accentColor": "#4A1734",
+  "navigation": [
+    {
+      "label": "Start here",
+      "href": "/tools/appointment-preparation"
+    },
+    {
+      "label": "Postpartum",
+      "href": "/womens-health/postpartum"
+    },
+    {
+      "label": "Care visit",
+      "href": "/tools/appointment-preparation"
+    },
+    {
+      "label": "Crisis support",
+      "href": "/womens-health/crisis-support#crisis-guide"
+    }
+  ],
+  "actions": [
+    {
+      "label": "Prepare for accessible care",
+      "href": "/tools/appointment-preparation"
+    },
+    {
+      "label": "Open postpartum support",
+      "href": "/womens-health/postpartum"
+    }
+  ],
+  "imagePrompt": "Original 3:2 full-color editorial photographic illustration for a women’s health and maternal-support resource hub: a diverse small group of ordinary adults in a warm, sunlit community room, including one person reviewing accessible appointment notes with a trusted support person and another parent resting comfortably nearby with a baby carrier; respectful, calm, candid human connection, varied ages, skin tones, body types, and visible access needs without a blanket wheelchair stereotype, natural hands, subtle everyday clothing, warm daylight, composed with clear negative space for a landscape photo panel, realistic editorial photography, no words, no logos, no UI, no injury, no clinical procedures, no military uniforms, no false service representation.",
+  "imageAlt": "Illustration of diverse adults sharing calm, accessible health-planning support in a sunlit community room, with a parent and baby nearby.",
+  "crisisHref": "/womens-health/crisis-support#crisis-guide",
+  "notes": "The canonical public page is the shared dynamic HealthHubs.tsx renderer, not a dedicated women’s page; integrate the original header image and focused menu through the shared hub-website/header pathway while retaining the existing HealthHubs content and safety boundaries. The crisis destination is the dynamic /:hub/crisis-support route rendered by HubCrisisSupport.tsx and its verified #crisis-guide anchor. The postpartum guide is a dedicated PageLayout page; the postpartum checklist is a manual-header/manual-footer page (PostpartumSupportChecklist.tsx), so it needs special integration if the standalone header/menu is applied there. Preserve the existing postpartum, 911/988, PSI, clinician-first, and private no-upload checklist language. No unsupported accessibility or provider-availability claims are made.",
+  "planPath": "/home/ubuntu/abilityhub/audits/hub-websites/plans/womens-health.json"
+}

@@ -1,0 +1,42 @@
+{
+  "id": "parents",
+  "name": "Parents & Families",
+  "rootPath": "/parents",
+  "pageFile": "/home/ubuntu/abilityhub/client/src/pages/Parents.tsx",
+  "description": "Practical guidance for parents and families navigating new concerns, school support, care planning, benefits questions, and everyday connection.",
+  "tagline": "You do not have to figure out the next step alone.",
+  "accentColor": "#14532D",
+  "navigation": [
+    {
+      "label": "Start here",
+      "href": "/parents/newly-diagnosed"
+    },
+    {
+      "label": "School support",
+      "href": "/parents/school-rights"
+    },
+    {
+      "label": "Family wellbeing",
+      "href": "/parents/emotional"
+    },
+    {
+      "label": "Benefits & planning",
+      "href": "/parents/financial"
+    }
+  ],
+  "actions": [
+    {
+      "label": "Open the family starting guide",
+      "href": "/parents/newly-diagnosed"
+    },
+    {
+      "label": "Prepare for school support",
+      "href": "/parents/school-rights"
+    }
+  ],
+  "imagePrompt": "Original 3:2 full-color editorial photographic illustration for a Parents & Families support hub: an ordinary diverse family of parents and children with varied ages, skin tones, body types, and communication styles sitting together at a bright kitchen table, calmly reviewing a simple notebook and school papers while one child chooses a colorful pencil and another parent listens attentively; warm daylight, genuine everyday connection, respectful non-stereotyped disability inclusion, natural hands and relaxed expressions, lived-in home details, hopeful but not sentimental, composed with clear negative space on one side for a landscape photo panel; no words, logos, UI, readable text, injury, clinical procedures, medical equipment focus, military uniforms, or false service representation; do not make wheelchair use the default or sole disability cue.",
+  "imageAlt": "Illustration of a diverse family gathered around a sunlit kitchen table, listening and planning together with notebooks and school papers.",
+  "crisisHref": "/parents/crisis-support#crisis-guide",
+  "notes": "Parents.tsx is a manually composed PageLayout page with an existing static heroImage and bespoke table-of-contents anchors; header integration should replace or extend that manual header carefully rather than assuming the Veterans/Caregivers implementation. App.tsx registers /parents directly, all four navigation destinations as existing Parents guide routes, and the dynamic /:hub/crisis-support route; HubCrisisSupport defines the local #crisis-guide anchor for the Parents crisis data. Keep crisis navigation distinct from routine family resources. Do not reopen hidden gardening or draft magazine forms. No unsupported accessibility, eligibility, provider-availability, or outcome claims are included.",
+  "planPath": "/home/ubuntu/abilityhub/audits/hub-websites/plans/parents.json"
+}

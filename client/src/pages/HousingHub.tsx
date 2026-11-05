@@ -5,15 +5,17 @@ import { Home, Building2, Users, Heart, Shield, Globe, ArrowRight, DollarSign, B
 import SEO from "@/components/SEO";
 import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
 import HubProductCollection from "@/components/HubProductCollection";
-import HubSecondaryNavigation from "@/components/HubSecondaryNavigation";
+import HubWebsiteHero from "@/components/HubWebsiteHero";
 import HubLocalDiscovery from "@/components/HubLocalDiscovery";
 import { HubTaskPathways } from "@/components/HubTaskPathways";
 import HubSupplementalContent from "@/components/HubSupplementalContent";
 import { HUB_ARCHITECTURE_BY_ROOT } from "@shared/hubArchitecture";
+import { hubWebsiteContent } from "@shared/hubWebsiteContent";
 
 const HUB_COLOR = "oklch(0.48 0.15 145)";
 const HUB_BG = "oklch(0.97 0.02 145)";
 const HOUSING_HUB = HUB_ARCHITECTURE_BY_ROOT.get("/housing");
+const HOUSING_WEBSITE = hubWebsiteContent["housing"];
 
 const HOUSING_TYPES = [
   {
@@ -156,45 +158,17 @@ export default function HousingHub() {
       <Header />
 	      <main className="flex-1 pt-[88px]">
 	        {/* HERO */}
-        <section className="border-b border-slate-200 bg-slate-50 py-10 lg:py-12">
-          <div className="container">
-            <div className="max-w-6xl border-l-4 pl-5 md:pl-7" style={{ borderLeftColor: HUB_COLOR }}>
-              <div className="flex items-center gap-3 mb-4">
-                <div className="flex h-11 w-11 items-center justify-center rounded-md" style={{ backgroundColor: HUB_COLOR }}>
-                  <Home className="h-6 w-6 text-white" />
-                </div>
-                <span className="text-sm font-bold uppercase tracking-widest text-teal-800">Housing Resource Hub</span>
-              </div>
-              <h1 className="mb-4 max-w-3xl text-4xl font-bold leading-tight text-slate-950 md:text-5xl" style={{ fontFamily: "'Playfair Display', serif" }}>
-                Everyone Deserves a Safe Place to Call Home
-              </h1>
-              <p className="mb-6 max-w-3xl text-lg leading-relaxed text-slate-700">
-                From Section 8 vouchers to supported living, veterans housing to aging out of foster care — this hub covers every housing option for people with disabilities and those who support them, across the USA and worldwide.
-              </p>
-              <div className="mt-5 flex flex-wrap gap-2">
-                <Link href="/housing/section-8" className="inline-flex items-center gap-2 rounded-md bg-teal-800 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2">
-                  <Building2 className="h-4 w-4" style={{ color: HUB_COLOR }} /> Section 8 & HUD
-                </Link>
-                <Link href="/housing/veterans" className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2">
-                  <Medal className="h-4 w-4 text-teal-800" /> Veterans Housing
-                </Link>
-                <Link href="/housing/modifications" className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2">
-                  <Wrench className="h-4 w-4 text-teal-800" /> Home Modifications
-                </Link>
-                <Link href="/housing/aging-out" className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2">
-                  <Baby className="h-4 w-4 text-teal-800" /> Aging Out of Foster Care
-                </Link>
-                <Link href="/housing/crisis-support#crisis-guide" className="inline-flex items-center gap-2 rounded-md border border-red-700 bg-red-50 px-4 py-2.5 text-sm font-bold text-red-900 hover:bg-red-100 focus:outline-none focus:ring-2 focus:ring-red-700 focus:ring-offset-2">
-                  <Shield className="h-4 w-4" /> Housing Crisis Plan
-                </Link>
-                <Link href="/tools/housing-comparison-planner" className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2">
-                  <Home className="h-4 w-4 text-teal-800" /> Compare Housing Options
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-        <HubSecondaryNavigation title="On this hub" />
+        {HOUSING_WEBSITE && <HubWebsiteHero
+          title={HOUSING_WEBSITE.name}
+          subtitle={HOUSING_WEBSITE.description}
+          image={HOUSING_WEBSITE.image}
+          imageAlt={HOUSING_WEBSITE.imageAlt}
+          eyebrow={`Ability Village · ${HOUSING_WEBSITE.name}`}
+          intro={HOUSING_WEBSITE.tagline}
+          actions={HOUSING_WEBSITE.actions}
+          accentColor={HOUSING_WEBSITE.accentColor}
+          crisisHref={HOUSING_WEBSITE.crisisHref}
+        />}
 	      <section className="container pt-8"><HubProductCollection title="Books and practical resources" description="Explore general accessibility, independent-living, and home-safety resources alongside the free housing options, funding, and fair-housing guides in this hub." queries={[{ label: "Accessibility modification resources", query: "home modification accessibility hardware grab bars ramps", note: "General home-accessibility items to explore with qualified installers and support teams." }, { label: "Independent living aids", query: "independent living daily living aids for disabled adults", note: "General tools for routines and accessible home use." }, { label: "Home safety equipment", query: "accessible home organization safety equipment", note: "General resources to consider as part of an individualized home-safety plan." }]} /></section>
         <HubLocalDiscovery hubName="housing and independent living" directoryQuery="disability housing supported living fair housing" description="Use location filters to find published local disability-service organizations, then compare the existing housing, funding, and rights pathways in this hub." />
         <HubTaskPathways rootPath="/housing" />

@@ -1,0 +1,42 @@
+{
+  "id": "volunteers",
+  "name": "Volunteering & Contributing",
+  "rootPath": "/volunteers",
+  "pageFile": "/home/ubuntu/abilityhub/client/src/pages/Volunteers.tsx",
+  "description": "Inclusive role fit, published opportunities, safe application preparation, and community contribution.",
+  "tagline": "Bring what you can, in a way that fits.",
+  "accentColor": "#14532D",
+  "navigation": [
+    {
+      "label": "Start here",
+      "href": "/volunteers#volunteer-roles"
+    },
+    {
+      "label": "Roles",
+      "href": "/volunteers#volunteer-roles"
+    },
+    {
+      "label": "Opportunities",
+      "href": "/directory"
+    },
+    {
+      "label": "Apply",
+      "href": "/volunteers#volunteer-application"
+    }
+  ],
+  "actions": [
+    {
+      "label": "Explore roles",
+      "href": "/volunteers#volunteer-roles"
+    },
+    {
+      "label": "Find opportunities",
+      "href": "/directory"
+    }
+  ],
+  "imagePrompt": "Original 3:2 full-color editorial photographic illustration for a volunteer resource hub: a respectful, diverse small group of ordinary adults and one young adult planning a neighborhood community activity around a table in a bright welcoming library or community room, with notebooks, a calendar, and reusable supplies suggesting different ways to contribute; show natural hands, relaxed authentic expressions, and a balanced mix of ages, races, and visible and non-visible disabilities without stereotyping or making any one person the symbol of disability; warm daylight, candid documentary composition, calm green-and-amber palette, landscape photo panel framing with clear negative space, no words, no logos, no UI, no injury, no clinical procedures, no military uniforms, no false service representation, no blanket wheelchair stereotype.",
+  "imageAlt": "Illustration: A diverse group of volunteers planning a community activity together around a table in a sunlit room, with notebooks and supplies nearby.",
+  "crisisHref": "/crisis-support",
+  "notes": "Manual-header integration required: Volunteers.tsx currently uses the shared PageLayout in its default subtle-header mode with a legacy hero image; migrate the page to PageLayout heroPresentation=\"image-header\" and pass the original image, imageAlt, heroEyebrow, heroIntro, accentColor, and the two hero actions so HubWebsiteHero renders the distinct editorial header. PageLayout's shared HubTaskPathways and HubSupplementalContent will continue to use the existing /volunteers architecture record. The page has a dynamic tRPC volunteer application form (volunteers.submitApplication), so preserve its submit, privacy, review, and error behavior while placing the hero actions above it. Locally verified anchors are /volunteers#volunteer-roles (section at Volunteers.tsx line 148) and /volunteers#volunteer-application (form at line 75); /directory and /crisis-support are registered App.tsx routes. No volunteers-specific guide route or crisis route is currently registered, so do not invent one; retain the sitewide urgent path /crisis-support. Do not reopen draft magazine or hidden gardening forms.",
+  "planPath": "/home/ubuntu/abilityhub/audits/hub-websites/plans/volunteers.json"
+}

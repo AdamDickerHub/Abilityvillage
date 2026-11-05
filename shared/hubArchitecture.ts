@@ -1,3 +1,5 @@
+import { getHubPageTitles } from "./hubTitles";
+
 export type HubGroupId =
   | "family-everyday"
   | "learning-rights"
@@ -67,7 +69,7 @@ export const HUB_GROUPS: readonly HubGroup[] = [
   },
 ] as const;
 
-export const HUB_ARCHITECTURE: readonly HubArchitectureRecord[] = [
+const HUB_ARCHITECTURE_RECORDS: readonly HubArchitectureRecord[] = [
   {
     id: "parents",
     rootPath: "/parents",
@@ -341,6 +343,11 @@ export const HUB_ARCHITECTURE: readonly HubArchitectureRecord[] = [
     ],
   },
 ] as const;
+
+export const HUB_ARCHITECTURE: readonly HubArchitectureRecord[] = HUB_ARCHITECTURE_RECORDS.map((hub) => ({
+  ...hub,
+  title: getHubPageTitles(hub.rootPath)?.menuLabel ?? hub.title,
+}));
 
 export const HUB_ARCHITECTURE_BY_ROOT = new Map(HUB_ARCHITECTURE.map((hub) => [hub.rootPath, hub] as const));
 export const HUB_ARCHITECTURE_BY_ID = new Map(HUB_ARCHITECTURE.map((hub) => [hub.id, hub] as const));

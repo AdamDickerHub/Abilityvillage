@@ -8,6 +8,7 @@ import {
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { HUB_ARCHITECTURE_BY_ROOT } from "../shared/hubArchitecture";
 import { VETERAN_AI_PROGRAM_PATH } from "../shared/veteransAIProgram";
+import { hubWebsiteContent } from "../shared/hubWebsiteContent";
 
 const baseURL = process.env.TEST_BASE_URL || "http://localhost:3000";
 const viewports = [
@@ -25,7 +26,7 @@ const hubs = [
     id: "caregivers",
     path: "/caregivers",
     hostname: "caregivers.abilityvillage.com",
-    audience: /caregivers/i,
+    audience: /caregiver/i,
   },
 ] as const;
 type Hub = (typeof hubs)[number];
@@ -152,7 +153,7 @@ async function expectImagePresentation(page: Page, hub: Hub) {
   await heading.waitFor({ state: "visible" });
   expect(await page.getByRole("heading", { level: 1 }).count()).toBe(1);
   expect(await heading.innerText()).toBe(
-    HUB_ARCHITECTURE_BY_ROOT.get(hub.path)!.title
+    hubWebsiteContent[hub.id].name
   );
 
   // Opacity/filter effects on any ancestor also affect the rendered photograph.
@@ -286,7 +287,7 @@ async function expectOwnWebsiteHeader(page: Page, hub: Hub) {
   expect(await home.getAttribute("href")).toBe(
     new URL(page.url()).hostname === hub.hostname ? "/" : hub.path
   );
-  const title = HUB_ARCHITECTURE_BY_ROOT.get(hub.path)!.title;
+  const title = hubWebsiteContent[hub.id].name;
   const isPhone = (page.viewportSize()?.width ?? 1280) < 1024;
   if (isPhone) {
     await masthead
@@ -362,7 +363,7 @@ describe("Veterans and Caregivers public image headers", () => {
           await page.keyboard.press("Tab");
           expect(await actions.nth(1).evaluate(element => element === document.activeElement)).toBe(true);
 
-          const title = HUB_ARCHITECTURE_BY_ROOT.get(hub.path)!.title;
+          const title = hubWebsiteContent[hub.id].name;
           const isPhone = viewport.width < 1024;
           const startHref = hub.id === "veterans" ? "/veterans/before-discharge" : "/caregivers/family";
           if (isPhone) {
@@ -473,18 +474,17 @@ describe("Veterans and Caregivers public image headers", () => {
     });
   }, 60_000);
 
-  it("keeps unrelated canonical hubs on the default shared header treatment", async () => {
+  it("keeps the truly unrelated /about page on the default shared header treatment", async () => {
     await withPage(viewports[0], async page => {
-      await page.goto("/parents", { waitUntil: "domcontentloaded" });
+      await page.goto("/about", { waitUntil: "domcontentloaded" });
       await page
         .getByRole("heading", { level: 1 })
         .waitFor({ state: "visible" });
       expect(await page.getByRole("heading", { level: 1 }).count()).toBe(1);
       expect(await page.getByTestId("hub-image-header").count()).toBe(0);
       expect(await page.getByTestId("hub-website-header").count()).toBe(0);
-      expect(await page.getByTestId("hub-task-pathways-parents").count()).toBe(
-        1
-      );
+      expect(await page.getByTestId("hub-website-footer").count()).toBe(0);
+      expect(await page.getByRole("banner").getByRole("link", { name: "Explore Our Hubs", exact: true }).first().isVisible()).toBe(true);
       await expectNoOverflow(page);
     });
   }, 45_000);

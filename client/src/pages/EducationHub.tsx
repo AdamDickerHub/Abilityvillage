@@ -9,17 +9,19 @@ import { GuidedStartCta } from "@/components/StartWithSituation";
 import HubProductCollection from "@/components/HubProductCollection";
 import { ConditionToHubCards } from "@/components/ConditionToHubCards";
 import { AppointmentPreparationCta } from "@/components/AppointmentPreparationCta";
-import HubSecondaryNavigation from "@/components/HubSecondaryNavigation";
+import HubWebsiteHero from "@/components/HubWebsiteHero";
 import HubLocalDiscovery from "@/components/HubLocalDiscovery";
 import EducationSchoolSupportTools from "@/components/EducationSchoolSupportTools";
 import { HubTaskPathways } from "@/components/HubTaskPathways";
 import HubSupplementalContent from "@/components/HubSupplementalContent";
 import { HUB_ARCHITECTURE_BY_ROOT } from "@shared/hubArchitecture";
+import { hubWebsiteContent } from "@shared/hubWebsiteContent";
 
 
 const HUB_COLOR = "oklch(0.48 0.18 260)";
 const HUB_BG = "oklch(0.97 0.02 260)";
 const EDUCATION_HUB = HUB_ARCHITECTURE_BY_ROOT.get("/education");
+const EDUCATION_WEBSITE = hubWebsiteContent["education"];
 
 const SUB_PAGES = [
   { icon: Baby, title: "Early Intervention (Ages 0–3)", desc: "IFSP process, finding EI services, what to expect, and how to advocate for your child from the start.", href: "/education/early-intervention", badge: "Birth to 3", color: "oklch(0.55 0.15 30)" },
@@ -65,30 +67,17 @@ export default function EducationHub() {
       />
       <Header />
       <main className="flex-1 pt-[88px]">
-        <section className="border-b border-slate-200 bg-slate-50 py-10 lg:py-12">
-          <div className="container">
-            <div className="max-w-6xl border-l-4 pl-5 md:pl-7" style={{ borderLeftColor: HUB_COLOR }}>
-              <div className="flex items-center gap-3 mb-4">
-                <div className="flex h-11 w-11 items-center justify-center rounded-md" style={{ backgroundColor: HUB_COLOR }}>
-                  <GraduationCap className="h-6 w-6 text-white" />
-                </div>
-                <span className="text-sm font-bold uppercase tracking-widest text-indigo-800">Education Resource Hub</span>
-              </div>
-              <h1 className="mb-4 max-w-3xl text-4xl font-bold leading-tight text-slate-950 md:text-5xl" style={{ fontFamily: "'Playfair Display', serif" }}>
-                Every Child Deserves the Right Education
-              </h1>
-              <p className="mb-6 max-w-3xl text-lg leading-relaxed text-slate-700">
-                From early intervention at birth to college accommodations and vocational training — this hub covers every stage of the educational journey for people with disabilities and their families.
-              </p>
-              <div className="mt-5 grid border border-slate-200 bg-white sm:grid-cols-3 sm:divide-x sm:divide-slate-200">
-                <Link href="#school-support-start" className="group flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3 text-sm font-bold text-slate-800 hover:bg-indigo-50 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-700 sm:border-b-0"><span><AlertTriangle className="mr-2 inline h-4 w-4 text-indigo-800" />My child is struggling at school</span><ArrowRight className="h-4 w-4 text-indigo-800" /></Link>
-                <Link href="/iep-prep" className="group flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3 text-sm font-bold text-slate-800 hover:bg-indigo-50 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-700 sm:border-b-0"><span><CheckSquare className="mr-2 inline h-4 w-4 text-indigo-800" />Prepare for a school meeting</span><ArrowRight className="h-4 w-4 text-indigo-800" /></Link>
-                <Link href="/education/school-safety-emergency-guide" className="group flex items-center justify-between gap-3 px-4 py-3 text-sm font-bold text-red-900 hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-red-700"><span><ShieldCheck className="mr-2 inline h-4 w-4 text-red-800" />School Safety Plan</span><ArrowRight className="h-4 w-4 text-red-800" /></Link>
-              </div>
-            </div>
-          </div>
-        </section>
-        <HubSecondaryNavigation title="On this hub" />
+        {EDUCATION_WEBSITE && <HubWebsiteHero
+          title={EDUCATION_WEBSITE.name}
+          subtitle={EDUCATION_WEBSITE.description}
+          image={EDUCATION_WEBSITE.image}
+          imageAlt={EDUCATION_WEBSITE.imageAlt}
+          eyebrow={`Ability Village · ${EDUCATION_WEBSITE.name}`}
+          intro={EDUCATION_WEBSITE.tagline}
+          actions={EDUCATION_WEBSITE.actions}
+          accentColor={EDUCATION_WEBSITE.accentColor}
+          crisisHref={EDUCATION_WEBSITE.crisisHref}
+        />}
         <HubLocalDiscovery hubName="education and school support" directoryCategory="Special Education" directoryQuery="special education IEP 504 advocates" description="Start with local special-education, early-intervention, and school-support listings, then use the guides and planning tools in this hub to prepare questions." />
         <HubTaskPathways rootPath="/education" />
 

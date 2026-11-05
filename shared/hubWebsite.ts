@@ -1,5 +1,7 @@
+import { hubWebsiteContent, type HubWebsiteContentKey } from "./hubWebsiteContent";
+
 export type HubWebsite = {
-  key: "veterans" | "caregivers";
+  key: HubWebsiteContentKey;
   rootPath: "/veterans" | "/caregivers";
   title: string;
   siteName: string;
@@ -29,9 +31,7 @@ export function getHubWebsite(hostname: string): HubWebsite | null {
   return hubWebsites.find(website => website.domain === host) ?? null;
 }
 
-/** The Veterans crisis-support alias points to its dedicated guide, whose anchor is different. */
+/** Use each hub's approved destination; unpublished content falls back to shared crisis support. */
 export function getHubWebsiteCrisisHref(key: HubWebsite["key"]): string {
-  return key === "veterans"
-    ? "/veterans/crisis-situations#emergency-hotlines"
-    : "/caregivers/crisis-support#crisis-guide";
+  return hubWebsiteContent[key]?.crisisHref ?? "/crisis-support";
 }

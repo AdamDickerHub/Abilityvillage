@@ -1,0 +1,42 @@
+{
+  "id": "self-advocates",
+  "name": "Self-Advocates",
+  "rootPath": "/self-advocates",
+  "pageFile": "/home/ubuntu/abilityhub/client/src/pages/SelfAdvocates.tsx",
+  "description": "Adult-directed resources for understanding personal needs, communicating choices, requesting accommodations, navigating independent living, and connecting with peers.",
+  "tagline": "Your voice, your choices, your next step.",
+  "accentColor": "#0F766E",
+  "navigation": [
+    {
+      "label": "Start here",
+      "href": "/self-advocates/rights"
+    },
+    {
+      "label": "Work & access",
+      "href": "/self-advocates/employment"
+    },
+    {
+      "label": "Plan adult life",
+      "href": "/tools/my-life-plan"
+    },
+    {
+      "label": "Crisis support",
+      "href": "/self-advocates/crisis-support#crisis-guide"
+    }
+  ],
+  "actions": [
+    {
+      "label": "Know your rights",
+      "href": "/self-advocates/rights"
+    },
+    {
+      "label": "Make a life plan",
+      "href": "/tools/my-life-plan"
+    }
+  ],
+  "imagePrompt": "Original 3:2 full-color editorial photographic illustration for a public self-advocacy resource hub: a diverse small group of ordinary adults with disabilities and a trusted peer supporter gathered around a table in a bright community room, one person choosing between written notes and a communication tablet while another listens, with a notebook, transit card, and keys suggesting everyday decisions and independent living; respectful agency, equal participation, natural hands, warm daylight, candid but composed landscape editorial photography, generous uncluttered space for a landscape photo panel, no words, no logos, no UI, no injury, no clinical procedures, no military uniforms, no false service representation, no blanket wheelchair stereotype.",
+  "imageAlt": "Illustration of diverse adults with disabilities and a peer supporter discussing everyday choices around a table with notes and a communication tablet in warm daylight.",
+  "crisisHref": "/self-advocates/crisis-support#crisis-guide",
+  "notes": "The root page is a manual-header integration target: update SelfAdvocates.tsx PageLayout to the established image-header presentation used by Veterans/Caregivers (heroPresentation=\"image-header\", uploaded original 3:2 asset, heroImageAlt, heroEyebrow, heroIntro, exactly two heroActions, and hubSecondaryNavigation=false), while preserving its existing content and local tools. The current root page uses an external Unsplash hero and has no focused hub table of contents; replace that header image with the original asset and add the four focused menu links only after verifying their rendered targets. The first three navigation links are existing local routes; the crisis route is registered by App.tsx's /:hub/crisis-support route and HubCrisisSupport.tsx defines the #crisis-guide anchor. The two actions use existing rights and My Life Plan routes. Keep self-advocate wording adult-directed and avoid unsupported eligibility, provider, or accessibility claims. No New Roots, dentistry, hidden gardening, or draft magazine-form changes are implicated.",
+  "planPath": "/home/ubuntu/abilityhub/audits/hub-websites/plans/self-advocates.json"
+}

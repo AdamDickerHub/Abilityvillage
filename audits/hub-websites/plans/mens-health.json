@@ -1,0 +1,42 @@
+{
+  "id": "mens-health",
+  "name": "Men’s Health",
+  "rootPath": "/mens-health",
+  "pageFile": "/home/ubuntu/abilityhub/client/src/pages/HealthHubs.tsx",
+  "description": "Accessible care, mental wellbeing, connection, and realistic life-stage health questions.",
+  "tagline": "Start with the question that matters today.",
+  "accentColor": "#123B5D",
+  "navigation": [
+    {
+      "label": "Start here",
+      "href": "/tools/appointment-preparation"
+    },
+    {
+      "label": "Accessible care",
+      "href": "/directory?type=healthcare"
+    },
+    {
+      "label": "Wellbeing & connection",
+      "href": "/find-help"
+    },
+    {
+      "label": "Crisis support",
+      "href": "/mens-health/crisis-support#crisis-guide"
+    }
+  ],
+  "actions": [
+    {
+      "label": "Prepare for a health visit",
+      "href": "/tools/appointment-preparation"
+    },
+    {
+      "label": "Find local support",
+      "href": "/find-help"
+    }
+  ],
+  "imagePrompt": "Original 3:2 full-color editorial photographic illustration for a public men’s health resource hub: a diverse group of ordinary adult men and one supportive friend or clinician-neutral community member in a bright, welcoming community room, reviewing a simple appointment question list together at a table, with varied ages, skin tones, body types, facial hair, and visible access preferences represented naturally; respectful everyday clothing, relaxed candid expressions, warm daylight, authentic natural hands, documentary composition with clear negative space for a landscape photo panel, subtle visual cues of conversation and connection, no words, logos, readable text, UI, screens, injury, clinical procedures, hospital setting, military uniforms, false service representation, or blanket wheelchair stereotype.",
+  "imageAlt": "Illustration of diverse adult men and a supportive companion reviewing health-visit questions together in a warmly lit community room.",
+  "crisisHref": "/mens-health/crisis-support#crisis-guide",
+  "notes": "The existing men’s hub is a shared dynamic HealthHub in HealthHubs.tsx, routed at /mens-health by App.tsx; it is not a manual-header page and has no dedicated men’s guide subpage library. Special integration is required in the shared PageLayout/HealthHub call to opt this hub into the image-header presentation with its own uploaded 3:2 asset, hero alt text, eyebrow, intro, accent, navigation, and exactly two actions; do not edit only a static page copy. The verified crisis route is the generic /:hub/crisis-support route, and HubCrisisSupport.tsx renders the local #crisis-guide anchor for the existing mens-health guide. Navigation and actions use existing local routes: the appointment worksheet, healthcare directory filter, and Find Help page. No dentistry, New York Dentist, Medicaid, New Roots, gardening, or draft magazine content is involved. Avoid unsupported accessibility or provider-availability claims; directory results remain subject to direct confirmation.",
+  "planPath": "/home/ubuntu/abilityhub/audits/hub-websites/plans/mens-health.json"
+}

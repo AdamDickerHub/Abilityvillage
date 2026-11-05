@@ -1,0 +1,42 @@
+{
+  "id": "medical-tourism",
+  "name": "Care Travel Planning",
+  "rootPath": "/medical-tourism",
+  "pageFile": "/home/ubuntu/abilityhub/client/src/pages/MedicalTourism.tsx",
+  "description": "Plan specialist care travel by clarifying the need, verifying care and costs, arranging access, and preparing continuity after returning home.",
+  "tagline": "Take the next step with a clear plan for care, access, and homeward continuity.",
+  "accentColor": "#155E75",
+  "navigation": [
+    {
+      "label": "Start here",
+      "href": "/medical-tourism#care-travel-need"
+    },
+    {
+      "label": "Verify care",
+      "href": "/medical-tourism#care-travel-planning"
+    },
+    {
+      "label": "Plan aftercare",
+      "href": "/medical-tourism#care-travel-checklist"
+    },
+    {
+      "label": "Crisis support",
+      "href": "/medical-tourism/crisis-support#crisis-guide"
+    }
+  ],
+  "actions": [
+    {
+      "label": "Prepare for a care visit",
+      "href": "/tools/appointment-preparation"
+    },
+    {
+      "label": "Open the travel checklist",
+      "href": "/medical-tourism#care-travel-checklist"
+    }
+  ],
+  "imagePrompt": "Original 3:2 full-color editorial photographic illustration for a care-travel planning resource hub: an ordinary diverse adult traveler and supportive companion reviewing a simple folder of care questions beside a window in a bright transit-lounge or hotel planning space, with a small travel bag and phone nearby, calm warm daylight, respectful candid expressions, subtle sense of preparation and return-home continuity, natural hands, realistic everyday clothing, composed with open negative space for a landscape photo panel, no words, no logos, no UI, no injury, no clinical procedure, no military uniforms, no false service representation, no blanket wheelchair stereotype.",
+  "imageAlt": "Illustration of a diverse adult traveler and companion reviewing care-travel notes beside a window with a small travel bag in warm daylight.",
+  "crisisHref": "/medical-tourism/crisis-support#crisis-guide",
+  "notes": "Manual page integration: MedicalTourism.tsx is a manually composed PageLayout page, not a dynamic CMS page. The current page uses PageLayout's default subtle hero; to match the Veterans/Caregivers image-led pattern, explicitly wire an original uploaded 3:2 image through PageLayout's heroImage, set heroPresentation=\"image-header\", provide heroImageAlt, heroEyebrow, heroIntro, heroActions, and the #155E75 accent, while preserving the existing content and local anchors. PageLayout currently enables the shared website-style hero only for Veterans and Caregivers, so this hub needs a deliberate shared-component extension or equivalent page-specific integration; do not assume the current props activate it. Verified local anchors are #care-travel-need, #care-travel-planning, and #care-travel-checklist in MedicalTourism.tsx. The urgent route is handled by App.tsx's /:hub/crisis-support route and HubCrisisSupport.tsx's #crisis-guide anchor; retain this path. No provider, eligibility, coverage, Medicaid, or accessibility guarantees are implied by this plan; verify any travel, cost, clinical, insurance, and access details directly with relevant parties. The existing App.tsx route is /medical-tourism. No hidden gardening or draft magazine forms are involved.",
+  "planPath": "/home/ubuntu/abilityhub/audits/hub-websites/plans/medical-tourism.json"
+}

@@ -1,4 +1,7 @@
 import { useEffect } from "react";
+import { getHubPageTitles } from "@shared/hubTitles";
+import { getHubWebsite } from "@shared/hubWebsite";
+import { getHubWebsiteContentForRoot } from "@shared/hubWebsiteContent";
 
 interface SEOProps {
   title?: string;
@@ -12,6 +15,8 @@ interface SEOProps {
   keywords?: string;
   breadcrumbs?: Array<{ name: string; url: string }>;
   jsonLd?: object | object[];
+  /** Update a homepage preview without removing its own structured data. */
+  preserveExistingJsonLd?: boolean;
   noindex?: boolean;
 }
 
@@ -26,11 +31,18 @@ function absoluteSiteUrl(url?: string) {
   return new URL(url, SITE_URL).toString();
 }
 
-export default function SEO({ title, description, image, imageAlt, imageWidth = 1200, imageHeight = 630, url, type = "website", keywords, breadcrumbs, jsonLd, noindex = false }: SEOProps) {
-  const fullTitle = title ? `${title} | Ability Village` : DEFAULT_TITLE;
+export default function SEO({ title, description, image, imageAlt, imageWidth = 1200, imageHeight = 630, url, type = "website", keywords, breadcrumbs, jsonLd, preserveExistingJsonLd = false, noindex = false }: SEOProps) {
+  const metadataPath = url ?? (typeof window === "undefined" ? "" : window.location.pathname);
+  const hostWebsite = typeof window === "undefined" ? null : getHubWebsite(window.location.hostname);
+  const resolvedMetadataPath = metadataPath === "/" && hostWebsite ? hostWebsite.rootPath : metadataPath;
+  const pageTitles = getHubPageTitles(resolvedMetadataPath);
+  const hubWebsite = getHubWebsiteContentForRoot(resolvedMetadataPath.startsWith("http") ? new URL(resolvedMetadataPath).pathname : resolvedMetadataPath);
+  const fullTitle = pageTitles?.seoTitle ?? (title ? `${title} | Ability Village` : DEFAULT_TITLE);
   const fullDesc = description ?? DEFAULT_DESC;
-  const fullImage = image ?? DEFAULT_IMAGE;
-  const fullImageAlt = imageAlt ?? `${fullTitle} preview`;
+  const fullImage = hubWebsite?.image ?? image ?? DEFAULT_IMAGE;
+  const fullImageAlt = hubWebsite?.imageAlt ?? imageAlt ?? `${fullTitle} preview`;
+  const effectiveImageWidth = hubWebsite ? 1440 : imageWidth;
+  const effectiveImageHeight = hubWebsite ? 960 : imageHeight;
   const fullUrl = absoluteSiteUrl(url);
 
   useEffect(() => { // eslint-disable-line react-hooks/exhaustive-deps
@@ -72,8 +84,8 @@ export default function SEO({ title, description, image, imageAlt, imageWidth = 
     const absoluteImage = fullImage.startsWith("http") ? fullImage : `${SITE_URL}${fullImage}`;
     setMeta('meta[property="og:image"]', 'property=og:image', absoluteImage);
     setMeta('meta[property="og:image:alt"]', 'property=og:image:alt', fullImageAlt);
-    setMeta('meta[property="og:image:width"]', 'property=og:image:width', String(imageWidth));
-    setMeta('meta[property="og:image:height"]', 'property=og:image:height', String(imageHeight));
+    setMeta('meta[property="og:image:width"]', 'property=og:image:width', String(effectiveImageWidth));
+    setMeta('meta[property="og:image:height"]', 'property=og:image:height', String(effectiveImageHeight));
     setMeta('meta[property="og:locale"]', 'property=og:locale', "en_US");
     setMeta('meta[name="twitter:image"]', 'name=twitter:image', absoluteImage);
     setMeta('meta[name="twitter:image:alt"]', 'name=twitter:image:alt', fullImageAlt);
@@ -88,7 +100,7 @@ export default function SEO({ title, description, image, imageAlt, imageWidth = 
     canonical.setAttribute("href", fullUrl);
 
     // Remove any previously injected JSON-LD scripts from this component
-    document.querySelectorAll('script[data-av-jsonld]').forEach(el => el.remove());
+    if (!preserveExistingJsonLd) document.querySelectorAll('script[data-av-jsonld]').forEach(el => el.remove());
 
     const schemas: object[] = [];
 
@@ -123,7 +135,7 @@ export default function SEO({ title, description, image, imageAlt, imageWidth = 
       script.textContent = JSON.stringify(schema);
       document.head.appendChild(script);
     });
-  }, [fullTitle, fullDesc, fullImage, fullImageAlt, imageWidth, imageHeight, fullUrl, type, keywords, noindex]);
+  }, [fullTitle, fullDesc, fullImage, fullImageAlt, effectiveImageWidth, effectiveImageHeight, fullUrl, type, keywords, noindex, preserveExistingJsonLd]);
 
   return null;
 }

@@ -1,0 +1,42 @@
+{
+  "id": "housing",
+  "name": "Housing & Independent Living",
+  "rootPath": "/housing",
+  "pageFile": "/home/ubuntu/abilityhub/client/src/pages/HousingHub.tsx",
+  "description": "Practical guidance for comparing living options, preparing funding and waitlist questions, understanding housing rights, and planning an accessible home.",
+  "tagline": "Find a housing path that fits your life.",
+  "accentColor": "#176B4D",
+  "navigation": [
+    {
+      "label": "Start here",
+      "href": "#start-here"
+    },
+    {
+      "label": "Living options",
+      "href": "#housing-options"
+    },
+    {
+      "label": "Funding",
+      "href": "#housing-funding"
+    },
+    {
+      "label": "Housing rights",
+      "href": "#housing-rights"
+    }
+  ],
+  "actions": [
+    {
+      "label": "Compare housing options",
+      "href": "/tools/housing-comparison-planner"
+    },
+    {
+      "label": "Plan home modifications",
+      "href": "/housing/modifications"
+    }
+  ],
+  "imagePrompt": "Original 3:2 full-color editorial photographic illustration for a public housing and independent-living resource hub: a diverse group of ordinary adults and a trusted support person reviewing housing options together at a bright kitchen table, with a modest welcoming home interior, papers and a simple floor-plan sketch visible but no readable words, natural hands and relaxed candid expressions, warm daylight, respectful documentary realism, varied ages, skin tones, and mobility styles without making disability a visual stereotype, composed with clear negative space for a landscape photo panel, no words, logos, UI, injury, clinical procedures, military uniforms, or false service representation.",
+  "imageAlt": "Illustration of diverse adults and a support person discussing housing options at a sunlit kitchen table in a welcoming home.",
+  "crisisHref": "/housing/crisis-support#crisis-guide",
+  "notes": "Manual-header page: HousingHub.tsx currently builds its own hero, CTA cluster, crisis banner, and long-form sections, so the original image-led 3:2 panel must be integrated into that page-specific hero rather than assumed by a generic hub shell. Keep the existing Housing Resource Hub title and practical, non-guaranteed framing while replacing the text-only hero treatment with the image panel. HubSecondaryNavigation is dynamic: it scans H2 elements and generates up to eight anchor links; the proposed four-item menu should be implemented as a focused page-level menu or coordinated with that shared component so labels remain exactly Start here, Living options, Funding, and Housing rights. The verified local anchors are #start-here, #housing-options, #housing-funding, and #housing-rights. Preserve the existing urgent path /housing/crisis-support#crisis-guide; App.tsx routes /:hub/crisis-support to HubCrisisSupport and that page defines #crisis-guide. Existing useful local destinations verified in App.tsx include /tools/housing-comparison-planner, /housing/modifications, and /housing/resource-pack. The page also contains dynamically rendered product/local-discovery/task-pathway components and HubSupplementalContent; review their placement around the new hero manually. Do not imply availability, eligibility, waitlist timing, legal outcomes, or provider quality. No unsupported accessibility claims are made by this plan.",
+  "planPath": "/home/ubuntu/abilityhub/audits/hub-websites/plans/housing.json"
+}

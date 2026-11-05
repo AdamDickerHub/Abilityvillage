@@ -8,11 +8,12 @@ import { GuidedStartCta } from "@/components/StartWithSituation";
 import { AppealReadinessCta } from "@/components/AppealReadinessCta";
 import HubProductCollection from "@/components/HubProductCollection";
 import { AppointmentPreparationCta } from "@/components/AppointmentPreparationCta";
-import HubSecondaryNavigation from "@/components/HubSecondaryNavigation";
+import HubWebsiteHero from "@/components/HubWebsiteHero";
 import HubLocalDiscovery from "@/components/HubLocalDiscovery";
 import { HubTaskPathways } from "@/components/HubTaskPathways";
 import HubSupplementalContent from "@/components/HubSupplementalContent";
 import { HUB_ARCHITECTURE_BY_ROOT } from "@shared/hubArchitecture";
+import { hubWebsiteContent } from "@shared/hubWebsiteContent";
 
 import {
   DollarSign, MapPin, Globe, Building2, Gift, PiggyBank, FileText,
@@ -23,6 +24,7 @@ import {
 const HUB_COLOR = "oklch(0.48 0.18 145)";
 const HUB_BG = "oklch(0.97 0.02 145)";
 const FUNDING_HUB = HUB_ARCHITECTURE_BY_ROOT.get("/funding");
+const FUNDING_WEBSITE = hubWebsiteContent["funding"];
 
 const SUB_PAGES = [
   {
@@ -121,49 +123,18 @@ export default function FundingHub() {
       <Header />
       <main className="flex-1 pt-[88px]">
         {/* HERO */}
-        <section className="border-b border-slate-200 bg-slate-50 py-10 lg:py-12">
-          <div className="container">
-            <div className="max-w-6xl border-l-4 pl-5 md:pl-7" style={{ borderLeftColor: HUB_COLOR }}>
-              <div className="flex items-center gap-3 mb-4">
-                <div className="flex h-11 w-11 items-center justify-center rounded-md" style={{ backgroundColor: HUB_COLOR }}>
-                  <DollarSign className="h-6 w-6 text-white" />
-                </div>
-                <span className="text-sm font-bold uppercase tracking-widest text-teal-800">Funding & Grants Resource Hub</span>
-              </div>
-              <h1 className="mb-4 max-w-3xl text-4xl font-bold leading-tight text-slate-950 md:text-5xl" style={{ fontFamily: "'Playfair Display', serif" }}>
-                Explore Funding and Benefits Pathways
-              </h1>
-              <p className="mb-6 max-w-3xl text-lg leading-relaxed text-slate-700">
-                Start with the funding question in front of you, then use the existing guides, preparation tools, and official agency pathways to plan your next step. This hub organizes federal, state or provincial, grant, savings, and international resources without determining eligibility.
-              </p>
-              <div className="mt-5 flex flex-wrap gap-2">
-                <Link href="/tools/funding-pathway-finder" className="inline-flex items-center gap-2 rounded-md bg-teal-800 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2">
-                  <Search className="h-4 w-4" style={{ color: HUB_COLOR }} />
-                  Funding Pathway Finder
-                </Link>
-                <Link href="/tools/funding-meeting-checklist" className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2">
-                  Printable meeting checklist
-                </Link>
-                <Link href="/funding/federal" className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2">
-                  <Shield className="h-4 w-4" style={{ color: HUB_COLOR }} />
-                  Federal Benefits (USA)
-                </Link>
-                <Link href="/funding/states" className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2">
-                  <MapPin className="h-4 w-4 text-teal-800" />
-                  Find My State
-                </Link>
-                <Link href="/funding/grants" className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2">
-                  <Gift className="h-4 w-4 text-teal-800" />
-                  Grants Database
-                </Link>
-                <Link href="/funding/crisis-support#crisis-guide" className="inline-flex items-center gap-2 rounded-md border border-red-700 bg-red-50 px-4 py-2.5 text-sm font-bold text-red-900 hover:bg-red-100 focus:outline-none focus:ring-2 focus:ring-red-700 focus:ring-offset-2">
-                  <AlertCircle className="h-4 w-4" /> Financial Crisis Plan
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-        <HubSecondaryNavigation title="On this hub" />
+        {FUNDING_WEBSITE && <HubWebsiteHero
+          title={FUNDING_WEBSITE.name}
+          subtitle={FUNDING_WEBSITE.description}
+          image={FUNDING_WEBSITE.image}
+          imageAlt={FUNDING_WEBSITE.imageAlt}
+          eyebrow={`Ability Village · ${FUNDING_WEBSITE.name}`}
+          intro={FUNDING_WEBSITE.tagline}
+          actions={FUNDING_WEBSITE.actions}
+          accentColor={FUNDING_WEBSITE.accentColor}
+          crisisHref={FUNDING_WEBSITE.crisisHref}
+        />}
+        <p className="container pt-4 text-sm leading-relaxed text-slate-700">This hub organizes federal, state or provincial, grant, savings, and international resources without determining eligibility.</p>
         <HubLocalDiscovery hubName="funding and benefits" directoryCategory="Disability Services" directoryQuery="disability benefits funding grants" description="Find published disability-service organizations and local support listings alongside the official funding pathways already in this hub." />
         <HubTaskPathways rootPath="/funding" />
 

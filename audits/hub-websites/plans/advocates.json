@@ -1,0 +1,42 @@
+{
+  "id": "advocates",
+  "name": "Rights & Advocacy",
+  "rootPath": "/advocates",
+  "pageFile": "/home/ubuntu/abilityhub/client/src/pages/Advocates.tsx",
+  "description": "Plain-language support for understanding rights, organizing records, preparing requests, and finding advocacy or qualified legal-help pathways.",
+  "tagline": "Understand your rights. Choose your next step.",
+  "accentColor": "#17324D",
+  "navigation": [
+    {
+      "label": "Start here",
+      "href": "/advocates/legal-navigator"
+    },
+    {
+      "label": "IEP advocacy",
+      "href": "/advocates/iep"
+    },
+    {
+      "label": "Rights & laws",
+      "href": "/advocates/ada"
+    },
+    {
+      "label": "Legal aid",
+      "href": "/advocates/legal-aid"
+    }
+  ],
+  "actions": [
+    {
+      "label": "Open the advocacy navigator",
+      "href": "/advocates/legal-navigator"
+    },
+    {
+      "label": "Find legal-aid options",
+      "href": "/advocates/legal-aid"
+    }
+  ],
+  "imagePrompt": "Original 3:2 full-color editorial photographic illustration for a rights and advocacy resource hub: ordinary respectful diverse adults and a parent sit together at a sunlit community-library table, one person pointing to a simple blank paper checklist while another listens and takes notes, with a quiet public-service setting in the background; collaborative, calm, dignified everyday advocacy and planning, varied ages, skin tones, communication styles, and clothing, warm natural daylight, candid but composed landscape photo-panel composition with clear breathing room for overlay, realistic natural hands and ordinary paper objects, no words, logos, readable text, UI, injury, clinical procedures, military uniforms, false service representation, or blanket wheelchair stereotype.",
+  "imageAlt": "Illustration of diverse adults and a parent calmly reviewing a blank advocacy checklist at a sunlit community-library table.",
+  "crisisHref": "/crisis-support",
+  "notes": "Advocates.tsx is a shared PageLayout page with a manual page-specific hero image, title, subtitle, badge, and OKLCH colors; it is not yet connected to the host-driven image-header registry used by Veterans/Caregivers. Integrate the original image-led header through the shared hubWebsiteContent/PageLayout contract while preserving the existing advocacy sections, legal-education disclaimer, local discovery, resource-pack link, and existing content. The four planned navigation links are verified registered routes: /advocates/legal-navigator is the shared AbilityVillageResourceGuide legal-advocacy guide, while /advocates/iep and /advocates/ada and /advocates/legal-aid are dedicated HubLayout pages with their own shared in-hub navigation. No /advocates/crisis-support route is registered; use the shared /crisis-support route and its existing crisis guide entry point. PageLayout's dynamic HubSecondaryNavigation scans rendered h2 headings and exposes only generated/available anchors, so do not invent root-page anchors for this plan; the existing #best-advocate anchor is not needed for the four primary navigation labels. Keep legal, eligibility, provider, deadline, and outcome language qualified; do not imply legal advice or guaranteed representation.",
+  "planPath": "/home/ubuntu/abilityhub/audits/hub-websites/plans/advocates.json"
+}

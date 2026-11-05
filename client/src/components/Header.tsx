@@ -23,6 +23,7 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { startLogin } from "@/const";
 import { getGroupedPublishedHubs } from "@shared/hubArchitecture";
 import { getHubWebsite } from "@shared/hubWebsite";
+import { getHubWebsiteContentForPath, hubWebsiteContent } from "@shared/hubWebsiteContent";
 import HubWebsiteHeader, { type HubWebsiteKey } from "./HubWebsiteHeader";
 
 type OpenPanel = "hubs" | "about" | null;
@@ -45,8 +46,11 @@ const primaryLinks = [
 ] as const;
 
 export default function Header({ hubWebsiteKey }: { hubWebsiteKey?: HubWebsiteKey } = {}) {
-  const websiteKey = hubWebsiteKey ?? (typeof window === "undefined" ? undefined : getHubWebsite(window.location.hostname)?.key);
-  return websiteKey ? <HubWebsiteHeader websiteKey={websiteKey} /> : <MainHeader />;
+  const [location] = useLocation();
+  const websiteKey = hubWebsiteKey
+    ?? (typeof window === "undefined" ? undefined : getHubWebsite(window.location.hostname)?.key)
+    ?? getHubWebsiteContentForPath(location)?.key;
+  return websiteKey && hubWebsiteContent[websiteKey] ? <HubWebsiteHeader websiteKey={websiteKey} /> : <MainHeader />;
 }
 
 function MainHeader() {
@@ -212,7 +216,7 @@ function MainHeader() {
                     className="mt-5 flex flex-col gap-4 rounded-2xl border border-amber-200 bg-[linear-gradient(105deg,#fffbeb,#ecfdf5)] px-5 py-4 text-left shadow-sm transition-colors hover:border-teal-300 hover:bg-teal-50 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2 sm:flex-row sm:items-center sm:justify-between"
                   >
                     <span>
-                      <span className="block text-xs font-bold uppercase tracking-[0.14em] text-teal-800">New Roots</span>
+                      <span className="block text-xs font-bold uppercase tracking-[0.14em] text-teal-800">New Roots — Newcomer Support</span>
                       <span className="mt-1 block text-base font-bold text-slate-950">Canada &amp; United States newcomer support</span>
                       <span className="mt-1 block text-sm leading-5 text-slate-600">Business, work, financing, settlement, and community starting points—kept country-specific.</span>
                     </span>
@@ -267,7 +271,7 @@ function MainHeader() {
               {primaryLinks.map((item) => <Link key={item.href} href={item.href} onClick={closeMobileMenu} className={`block rounded-xl px-4 py-3 text-base font-bold ${item.emphasized ? "bg-teal-700 text-white" : "text-slate-800 hover:bg-slate-50"}`}>{item.label}</Link>)}
               <Link href="/hubs" onClick={closeMobileMenu} className="block rounded-xl px-4 py-3 text-base font-bold text-slate-800 hover:bg-slate-50">Explore Our Hubs</Link>
               <Link href="/new-roots" onClick={closeMobileMenu} data-testid="mobile-new-roots-feature" className="block rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-slate-950 transition-colors hover:border-teal-300 hover:bg-teal-50">
-                <span className="block text-base font-bold">New Roots: Canada &amp; U.S.</span>
+                <span className="block text-base font-bold">New Roots — Newcomer Support</span>
                 <span className="mt-1 block text-sm leading-5 text-slate-600">Newcomer support for work, business, and settlement</span>
               </Link>
               <details className="rounded-xl border border-slate-200 px-4 py-3">

@@ -1,0 +1,42 @@
+{
+  "id": "technology",
+  "name": "Assistive Technology",
+  "rootPath": "/technology",
+  "pageFile": "/home/ubuntu/abilityhub/client/src/pages/Technology.tsx",
+  "description": "Functional-needs guidance, AAC and communication tools, access technology, school supports, funding questions, and specialist discovery for everyday participation.",
+  "tagline": "Start with the task you want to make easier.",
+  "accentColor": "#075E70",
+  "navigation": [
+    {
+      "label": "Start here",
+      "href": "/technology#start-here"
+    },
+    {
+      "label": "AAC",
+      "href": "/technology/aac"
+    },
+    {
+      "label": "Funding",
+      "href": "/technology/funding"
+    },
+    {
+      "label": "Schools",
+      "href": "/technology/schools"
+    }
+  ],
+  "actions": [
+    {
+      "label": "Use the needs guide",
+      "href": "/tools/assistive-technology-needs-guide"
+    },
+    {
+      "label": "Get the resource pack",
+      "href": "/technology/resource-pack"
+    }
+  ],
+  "imagePrompt": "Original 3:2 full-color editorial photographic illustration for an assistive technology resource hub: an ordinary diverse group of adults and a teenager in a warm, naturally lit community room, collaboratively trying everyday access supports at a table with a tablet, a simple communication board, headphones, and a notebook; one person points to a communication choice while another listens and takes notes, with relaxed natural hands, respectful agency, varied ages, skin tones, and body types, and no blanket wheelchair stereotype. Warm daylight, authentic candid expressions, calm teal and amber accents, documentary magazine composition, landscape photo panel with clear negative space for overlay, realistic editorial photography style. No words, logos, branding, UI screens, injury, clinical procedure, military uniforms, or false service representation.",
+  "imageAlt": "Illustration of diverse people comparing everyday communication and access tools around a table in a sunlit community room.",
+  "crisisHref": "/crisis-support",
+  "notes": "Technology is a manually authored PageLayout hub at /home/ubuntu/abilityhub/client/src/pages/Technology.tsx, not a hubWebsite-owned dynamic root like Veterans or Caregivers; integrate the original image-led header directly through its PageLayout props and preserve the existing page content. The current page already exposes the verified #start-here and #everyday-access-tools anchors. The four menu destinations are locally registered: /technology/aac, /technology/funding, and /technology/schools, plus the root start-here anchor. The two actions are existing routes: the private browser-local functional-needs guide and the printable technology resource pack. No /technology/crisis-support route is registered, so the urgent path must remain /crisis-support (the /crisis alias redirects there). Do not add unsupported accessibility, provider, funding, eligibility, or product claims; preserve existing guide caveats and specialist-evaluation framing. The shared Technology architecture record remains editorial-review-needed and its three existing topics should remain aligned with this header/menu treatment. Do not reopen hidden gardening or draft magazine forms.",
+  "planPath": "/home/ubuntu/abilityhub/audits/hub-websites/plans/technology.json"
+}

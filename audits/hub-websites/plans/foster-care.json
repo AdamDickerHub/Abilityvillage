@@ -1,0 +1,41 @@
+{
+  "id": "foster-care",
+  "name": "Foster & Adoptive Families",
+  "rootPath": "/foster-care",
+  "pageFile": "/home/ubuntu/abilityhub/client/src/pages/FosterCare.tsx",
+  "description": "Practical starting points for prospective, current, and next-chapter foster and adoptive families supporting children with disabilities.",
+  "tagline": "Start with the next step that fits your family.",
+  "accentColor": "#7C2D12",
+  "navigation": [
+    {
+      "label": "Start here",
+      "href": "/foster-care/parents"
+    },
+    {
+      "label": "Support a child",
+      "href": "/foster-care/children-disabilities"
+    },
+    {
+      "label": "Plan transition",
+      "href": "/foster-care/transition"
+    },
+    {
+      "label": "Crisis support",
+      "href": "/foster-care/crisis-support#crisis-guide"
+    }
+  ],
+  "actions": [
+    {
+      "label": "Prepare to foster",
+      "href": "/foster-care/parents"
+    },
+    {
+      "label": "Get urgent support",
+      "href": "/foster-care/crisis-support#crisis-guide"
+    }
+  ],
+  "imagePrompt": "Original 3:2 full-color editorial photographic illustration for a foster and adoptive families resource hub: an ordinary, respectful, diverse group of two adult caregivers and a school-age child sitting together at a kitchen table, reviewing a simple notebook and talking with warmth and attentive listening; show shared decision-making, calm connection, and a lived-in home in soft warm daylight, with natural hands and relaxed authentic expressions; compose the people on one side with generous clean landscape space for a photo panel; no words, logos, lettering, watermarks, interface elements, injury, clinical procedures, military uniforms, or false service representation; avoid a blanket wheelchair stereotype and depict ordinary varied family life.",
+  "imageAlt": "Illustration of two diverse adult caregivers and a child talking together over a notebook at home in warm daylight.",
+  "crisisHref": "/foster-care/crisis-support#crisis-guide",
+  "notes": "FosterCare.tsx is a manual-header page that currently uses PageLayout with the legacy subtle hero and a stored hero image; integrate the distinct original image-led header through PageLayout's existing heroPresentation=\"image-header\", heroImage, heroImageAlt, heroEyebrow, heroIntro, heroActions, and dark hex accentColor pattern used by Veterans/Caregivers, plus a focused four-item in-hub menu or table of contents. Keep the existing /foster-care root route and all existing foster-care guide routes. The crisis destination is dynamic shared HubCrisisSupport, registered by the generic /:hub/crisis-support route and locally verified with the #crisis-guide anchor; retain the child-safety boundary and agency/emergency direction. Prefer the existing in-hub guides over directory or external links. Before implementation, review or remove unsupported quantitative, eligibility, stipend, Medicaid, and universal-rights claims currently embedded in the manual page and its FAQ/SEO copy; this plan does not endorse those claims. Do not alter New Roots country/work-permission distinctions, no-account local-choice behavior, dentistry's strict New York Dentist route, hidden gardening or draft magazine forms, or other hubs. No accessibility claim is made beyond the proposed image alt text and the existing shared layout behavior."
+}

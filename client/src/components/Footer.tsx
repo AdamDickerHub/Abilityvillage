@@ -1,8 +1,9 @@
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { Accessibility, ArrowRight, Heart, LifeBuoy, Mail } from "lucide-react";
 import NewsletterSignup from "./NewsletterSignup";
 import { getGroupedPublishedHubs } from "@shared/hubArchitecture";
 import { getHubWebsite } from "@shared/hubWebsite";
+import { getHubWebsiteContentForPath, hubWebsiteContent } from "@shared/hubWebsiteContent";
 import HubWebsiteFooter from "./HubWebsiteFooter";
 import { type HubWebsiteKey } from "./HubWebsiteHeader";
 
@@ -53,8 +54,11 @@ const footerGroups = [
 ] as const;
 
 export default function Footer({ hubWebsiteKey }: { hubWebsiteKey?: HubWebsiteKey } = {}) {
-  const websiteKey = hubWebsiteKey ?? (typeof window === "undefined" ? undefined : getHubWebsite(window.location.hostname)?.key);
-  return websiteKey ? <HubWebsiteFooter websiteKey={websiteKey} /> : <MainFooter />;
+  const [location] = useLocation();
+  const websiteKey = hubWebsiteKey
+    ?? (typeof window === "undefined" ? undefined : getHubWebsite(window.location.hostname)?.key)
+    ?? getHubWebsiteContentForPath(location)?.key;
+  return websiteKey && hubWebsiteContent[websiteKey] ? <HubWebsiteFooter websiteKey={websiteKey} /> : <MainFooter />;
 }
 
 function MainFooter() {

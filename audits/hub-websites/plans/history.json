@@ -1,0 +1,41 @@
+{
+  "id": "history",
+  "name": "History",
+  "rootPath": "/history",
+  "pageFile": "/home/ubuntu/abilityhub/client/src/pages/HistoryHub.tsx",
+  "description": "Child-friendly, accessible learning guides, stories, activities, and books that are actually published.",
+  "tagline": "Learn together, one thoughtful story at a time.",
+  "accentColor": "#174A5B",
+  "navigation": [
+    {
+      "label": "Start here",
+      "href": "/history/what-was-9-11"
+    },
+    {
+      "label": "Learn together",
+      "href": "/history/what-was-9-11#grown-ups"
+    },
+    {
+      "label": "Books & activities",
+      "href": "/history#history-books"
+    },
+    {
+      "label": "Crisis support",
+      "href": "/crisis-support"
+    }
+  ],
+  "actions": [
+    {
+      "label": "Read the first guide",
+      "href": "/history/what-was-9-11"
+    },
+    {
+      "label": "Guidance for grown-ups",
+      "href": "/history/what-was-9-11#grown-ups"
+    }
+  ],
+  "imagePrompt": "Original 3:2 full-color editorial photographic illustration for an accessible history-learning hub: an ordinary diverse group of two children and two adults gathered around a table in a bright community library, looking together at an open history book, a simple paper map, and handwritten question cards; warm daylight through windows, calm welcoming expressions, respectful everyday clothing, natural hands, candid but composed documentary composition with clear negative space for a landscape photo panel, gentle teal and amber visual mood, inclusive age range and body types, no single disability stereotype. No words, logos, text, UI, readable labels, injury, clinical procedures, military uniforms, violence, disaster imagery, or false service representation.",
+  "imageAlt": "Illustration of two children and two adults learning together around an open history book and paper map in a sunlit community library.",
+  "crisisHref": "/crisis-support",
+  "notes": "HistoryHub.tsx is a manual PageLayout page, not one of the existing Veterans/Caregivers website-style hub implementations. Integrate the original image-led header through PageLayout's image-header props (heroImage, heroImageAlt, heroEyebrow, heroIntro, heroActions, and the dark hex accent), and add a focused four-item in-hub menu with the labels and hrefs above rather than reopening unfinished topic cards. The published guide route /history/what-was-9-11 and its #grown-ups anchor were verified in History911.tsx; /history#history-books was verified in HistoryHub.tsx. App.tsx routes /crisis-support to CommunityCrisisGuides, while the dynamic /:hub/crisis-support route exists but hubCrisisGuides.ts does not define a history entry, so /history/crisis-support#crisis-guide would currently produce the dynamic not-found state; retain the verified generic urgent path /crisis-support. History911.tsx is also a manual PageLayout guide and may need a separately considered, consistent header/menu treatment, but this plan does not invent new guide anchors. Do not reopen the hidden gardening route or draft magazine forms; no unsupported accessibility claims are made. Existing book links and the published 9/11 learning content should remain intact."
+}

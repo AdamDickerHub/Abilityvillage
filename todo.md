@@ -1,11 +1,20 @@
 # AbilityHub TODO
 
-## Current request: Veterans and Caregivers — distinct hub websites
+## Current request: All public hubs — relevant image headers and own menus
+- [x] Independently plan a tailored image scene, useful existing menu destinations, and two starting actions for each of the fifteen remaining public hubs
+- [x] Generate and review fifteen distinct original hero images; optimize and upload all to managed storage
+- [x] Extend the shared website masthead, menu, footer, and image-led root presentation across all seventeen existing hubs, including New Roots; retain useful own-menu navigation on nested guides
+- [x] Apply the user's exact November 5 seventeen-row menu-label and SEO-title table across shared navigation, homepage H1s, browser title/OG/Twitter metadata, and crawler-visible HTML; retain existing URLs, guide titles and structured data
+- [x] Preserve country choices, condition-specific dental filtering, forms/private tools, urgent paths, existing guides, main website behavior, and the only two authorized subdomain hostnames; no new DNS, billing, provider data, or held Magazine intake changes
+- [x] Run TypeScript, production build, 157 focused source/metadata/behavior tests, all 45 functional browser journeys (43 first pass plus both New Roots cases after an explicit accessible-selector label fix), and 34 desktop/390px screenshot checks with single-pass visual review across all seventeen hubs
+- [ ] Save checkpoint, deploy, and verify representative production hubs plus the two established HTTPS subdomain websites
+
+## Completed November 5: Veterans and Caregivers — distinct hub websites
 - [x] Define two image-led Ability Village identities with solid-surface live text, original full-color images, and hub-specific starting actions
 - [x] Build individual mastheads, menus, footers, and direct subdomain homepages; keep each subdomain visible instead of redirecting visitors away
 - [x] Preserve all existing guides, care tools, Veterans AI program, urgent support, source/privacy boundaries, and main Ability Village navigation; urgent actions use the real Veterans hotline and Caregivers crisis-guide anchors
 - [x] Run TypeScript, build, 54 focused source/behavior safeguards, ten rendering/navigation browser journeys plus four explicitly named keyboard-only masthead/action/menu/same-host guide journeys, and desktop/390px visual review; no horizontal overflow
-- [ ] Save checkpoint, deploy, and verify both public HTTPS subdomain websites and canonical hub pages
+- [x] Save checkpoint `462bb392`, deploy, and verify both public HTTPS subdomain websites and canonical hub pages; both real hostnames stay visible, certificates are accepted without bypass, images load, and desktop/390px layouts and live urgent links pass
 
 ## Completed November 4: Secure subdomain entry links — superseded by direct hub websites above
 - [x] User added `veterans.abilityvillage.com` and `caregivers.abilityvillage.com` in Manus domain settings; screenshot shows pending DNS with CNAME target `cname.manus.space`

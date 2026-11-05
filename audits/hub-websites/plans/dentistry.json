@@ -1,0 +1,42 @@
+{
+  "id": "dentistry",
+  "name": "Accessible Dental Care",
+  "rootPath": "/dentistry",
+  "pageFile": "/home/ubuntu/abilityhub/client/src/pages/Dentistry.tsx",
+  "description": "Practical dental-visit preparation, communication and sensory-access questions, published dentist discovery, and country-aware coverage guidance.",
+  "tagline": "Take the next dental step at your pace, with questions that help the visit fit you.",
+  "accentColor": "#075E63",
+  "navigation": [
+    {
+      "label": "Start here",
+      "href": "/dentistry#sensory-dentist-start-heading"
+    },
+    {
+      "label": "Visit prep",
+      "href": "/tools/appointment-preparation"
+    },
+    {
+      "label": "Find NY dentists",
+      "href": "/directory?region=usa&state=NY&type=Professional&profession=Dentist"
+    },
+    {
+      "label": "Costs & coverage",
+      "href": "/dentistry/insurance"
+    }
+  ],
+  "actions": [
+    {
+      "label": "Plan a dental visit",
+      "href": "/dentistry/sensory-friendly"
+    },
+    {
+      "label": "Browse New York dentists",
+      "href": "/directory?region=usa&state=NY&type=Professional&profession=Dentist"
+    }
+  ],
+  "imagePrompt": "Original 3:2 full-color editorial photographic illustration for an accessible dental-care resource hub: ordinary respectful diverse adults and a child with a trusted support person gathered around a bright kitchen table, calmly reviewing a simple dental-visit question list and communication choices before an appointment; one person points to a printed checklist while another listens, warm daylight, natural candid hands, reassuring everyday atmosphere, inclusive composition with varied ages, skin tones, and body types, landscape photo panel with clear negative space for a hero overlay, no words, no logos, no UI, no injury, no clinical procedure, no dental instruments in mouths, no military uniforms, no false service representation, no blanket wheelchair stereotype.",
+  "imageAlt": "Illustration of diverse people calmly reviewing dental-visit questions and communication choices around a sunlit table before an appointment.",
+  "crisisHref": "/crisis-support",
+  "notes": "The main hub is a manual-content page at Dentistry.tsx using the shared PageLayout hero; replace the existing hero image with the original 3:2 asset and retain the current PageLayout structure, existing local discovery, and in-page anchors. The five dentistry subpages use a separate shared HubLayout with their own repeated navigation, so a future header/menu integration should update that shared dentistry nav deliberately rather than inventing routes. The New York directory results and count are dynamic via the local tRPC directory query: keep the strict region=usa, state=NY, type=Professional, profession=Dentist route and do not add a Medicaid default or count promise. The directory and provider-fit language must continue to tell visitors to confirm current services, coverage, availability, and fit directly with each office. No dentistry-specific crisis route is mounted in App.tsx, so use the existing general /crisis-support fallback. Do not alter New Roots country/work-permission distinctions or no-account local-choice behavior, and do not reopen gardening or draft magazine forms. This plan does not make unsupported accessibility claims; the image is an editorial illustration, not a provider or service representation.",
+  "planPath": "/home/ubuntu/abilityhub/audits/hub-websites/plans/dentistry.json"
+}
