@@ -94,17 +94,26 @@ export default function VeteransPage() {
       />
     <PageLayout section="community"
       title="Veterans Resource Hub"
-      subtitle="VA disability benefits, veteran-specific support programs, adaptive sports, and resources for service members with disabilities — USA, Canada, and UK."
-      heroImage="/manus-storage/section-veterans_7db60993.jpg"
+      subtitle="A clearer path through benefits, civilian careers, family life, and everyday support. Start where you are, learn at your pace, and take one practical next step."
+      heroPresentation="image-header"
+      heroImage="/manus-storage/veterans-community-header-web_0e333865.jpg"
+      heroImageAlt="Illustration of three adults, including a wheelchair user, sharing a supportive conversation around a laptop in a community space"
+      heroEyebrow="Ability Village · Veterans & Military Families"
+      heroIntro="Your service. Your next chapter."
+      heroActions={[
+        { label: "Find my next step", href: "/veterans/before-discharge" },
+        { label: "Explore AI & careers", href: VETERAN_AI_PROGRAM_PATH },
+      ]}
+      hubSecondaryNavigation={false}
       heroColor="oklch(0.45 0.12 260)"
       badge="VA Benefits · PTSD · Adaptive Sports · VSOs"
       breadcrumb={[{ label: "Veterans Resource Hub", href: "/veterans" }]}
       heroAside={
-        <section data-testid="veterans-day-shirt-hero" className="overflow-hidden rounded-2xl border border-indigo-200 bg-white shadow-lg">
+        <section data-testid="veterans-day-shirt-hero" className="grid overflow-hidden rounded-xl border border-indigo-200 bg-white sm:grid-cols-[12rem_minmax(0,1fr)]">
           <img
             src={VETERANS_DAY_SHIRT_IMAGE_URL}
             alt="Pink Veterans Day graphic T-shirt with an eagle, U.S. flag, service members, and the words Honor, Support, Empower, No One Left Behind"
-            className="h-40 w-full object-cover object-top sm:h-44 lg:h-40"
+            className="h-40 w-full object-contain object-center bg-indigo-50 sm:h-full"
             loading="eager"
             decoding="async"
           />
@@ -116,7 +125,7 @@ export default function VeteransPage() {
               href={VETERANS_DAY_SHIRT_URL}
               target="_blank"
               rel="noreferrer"
-              className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-indigo-700 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-indigo-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-700 focus-visible:ring-offset-2"
+              className="mt-4 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-indigo-700 px-4 py-2.5 text-base font-bold text-white transition-colors hover:bg-indigo-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-700 focus-visible:ring-offset-2"
             >
               Buy now <ExternalLink className="h-4 w-4" aria-hidden="true" /><span className="sr-only"> — opens Polar Magic Designs in a new tab</span>
             </a>

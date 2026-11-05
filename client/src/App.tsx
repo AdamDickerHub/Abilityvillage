@@ -3,6 +3,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
 import { Route, Switch, useLocation } from "wouter";
 import { useEffect } from "react";
+import { getHubWebsite } from "@shared/hubWebsite";
 import ErrorBoundary from "./components/ErrorBoundary";
 import PublicPageInterestTracker from "./components/PublicPageInterestTracker";
 import { ThemeProvider } from "./contexts/ThemeContext";
@@ -331,7 +332,9 @@ function CanonicalRoute() {
   const [location] = useLocation();
 
   useEffect(() => {
-    const path = (location.split("?")[0] || "/").replace(/\/$/, "") || "/";
+    const browserPath = (location.split("?")[0] || "/").replace(/\/$/, "") || "/";
+    const hubWebsite = getHubWebsite(window.location.hostname);
+    const path = browserPath === "/" ? hubWebsite?.rootPath ?? browserPath : browserPath;
     const canonicalUrl = `https://abilityvillage.com${path}`;
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!canonical) {
@@ -358,9 +361,11 @@ function RedirectTo({ to }: { to: string }) {
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
+  const hubWebsite = getHubWebsite(typeof window === "undefined" ? "" : window.location.hostname);
+  const RootPage = hubWebsite?.key === "veterans" ? VeteransPage : hubWebsite?.key === "caregivers" ? CaregiversPage : Home;
   return (
     <Switch>
-      <Route path="/" component={Home} />
+      <Route path="/" component={RootPage} />
       <Route path="/directory/africa" component={ContinentDirectory} />
       <Route path="/directory/south-america" component={ContinentDirectory} />
       <Route path="/directory/middle-east" component={ContinentDirectory} />

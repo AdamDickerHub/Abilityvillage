@@ -18,7 +18,6 @@ import { registerOutrankWebhook } from "../outrankWebhook";
 import { registerFundraisingProviderWebhook } from "../fundraisingProvider";
 import { registerSponsorshipStripeWebhook } from "../sponsorshipStripe";
 import { registerPetitionFlyerDownload } from "../petitionFlyerDownload";
-import { hubSubdomainRedirectMiddleware } from "../hubSubdomainRedirects";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -42,7 +41,6 @@ async function findAvailablePort(startPort: number = 3000): Promise<number> {
 async function startServer() {
   const app = express();
   const server = createServer(app);
-  app.use(hubSubdomainRedirectMiddleware);
   // Stripe signature verification requires the raw request body and therefore
   // must be registered before the global JSON parser.
   registerSponsorshipStripeWebhook(app);

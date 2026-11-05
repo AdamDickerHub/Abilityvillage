@@ -9,11 +9,9 @@ import { startLogin } from "./const";
 import { initializePerformanceMeasurement } from "./lib/performanceMeasurement";
 import { buildCrashReport, markCrashReported } from "./lib/crashTelemetry";
 import "./index.css";
-import { getHubSubdomainRedirect } from "@shared/hubSubdomainRedirects";
 
 const queryClient = new QueryClient();
-const hubSubdomainDestination = getHubSubdomainRedirect(window.location.hostname, window.location.pathname);
-if (!hubSubdomainDestination) initializePerformanceMeasurement();
+initializePerformanceMeasurement();
 
 const protectedPathPrefixes = ["/account", "/admin", "/editors", "/cms", "/person-hub"];
 
@@ -101,26 +99,10 @@ if (typeof window !== "undefined") {
   window.addEventListener("unhandledrejection", event => reportUnhandledClientCrash("unhandled-rejection", event.reason));
 }
 
-if (hubSubdomainDestination) {
-  // Gateway fallback: no homepage or its data queries mount before leaving this alias.
-  window.location.replace(hubSubdomainDestination);
-  // A recovery link is useful only if navigation is genuinely blocked; avoid
-  // flashing an intermediate page during a normal successful redirect.
-  window.setTimeout(() => {
-    if (!getHubSubdomainRedirect(window.location.hostname, window.location.pathname)) return;
-    createRoot(document.getElementById("root")!).render(
-      <main className="min-h-screen bg-background text-foreground p-8">
-        <p role="status">If your hub has not opened, continue using the link below.</p>
-        <a className="underline focus-visible:outline-2" href={hubSubdomainDestination}>Continue to your resource hub</a>
-      </main>
-    );
-  }, 3000);
-} else {
-  createRoot(document.getElementById("root")!).render(
-    <trpc.Provider client={trpcClient} queryClient={queryClient}>
-      <QueryClientProvider client={queryClient}>
-        <App />
-      </QueryClientProvider>
-    </trpc.Provider>
-  );
-}
+createRoot(document.getElementById("root")!).render(
+  <trpc.Provider client={trpcClient} queryClient={queryClient}>
+    <QueryClientProvider client={queryClient}>
+      <App />
+    </QueryClientProvider>
+  </trpc.Provider>
+);

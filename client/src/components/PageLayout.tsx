@@ -11,11 +11,19 @@ import { HubTaskPathways } from "./HubTaskPathways";
 import PodcastHubShelf from "./PodcastHubShelf";
 import HubSupplementalContent from "./HubSupplementalContent";
 import { HUB_ARCHITECTURE_BY_ROOT } from "@shared/hubArchitecture";
+import HubWebsiteHero, { type HubWebsiteHeroAction } from "./HubWebsiteHero";
+import { getHubWebsiteCrisisHref } from "@shared/hubWebsite";
 
 interface PageLayoutProps {
   title: string;
   subtitle?: string;
   heroImage?: string;
+  /** Opt-in website-style header used only by the Veterans and Caregivers homepages. */
+  heroPresentation?: "subtle" | "image-header";
+  heroImageAlt?: string;
+  heroEyebrow?: string;
+  heroIntro?: string;
+  heroActions?: readonly HubWebsiteHeroAction[];
   heroColor?: string;
   /** Pass breadcrumb items AFTER the implicit Home link.
    *  A 'Community' parent is auto-inserted when section === 'community'. */
@@ -41,6 +49,11 @@ export default function PageLayout({
   title,
   subtitle,
   heroImage,
+  heroPresentation = "subtle",
+  heroImageAlt,
+  heroEyebrow,
+  heroIntro,
+  heroActions,
   heroColor = "oklch(0.48 0.12 192)",
   breadcrumb,
   breadcrumbAccessory,
@@ -55,6 +68,9 @@ export default function PageLayout({
   const hubKey = breadcrumb?.length === 1 ? breadcrumb[0]?.href : undefined;
   const hubRecord = hubKey ? HUB_ARCHITECTURE_BY_ROOT.get(hubKey) : undefined;
   const displayTitle = hubRecord?.title ?? title;
+  const websiteKey = heroPresentation === "image-header" && (hubKey === "/veterans" || hubKey === "/caregivers")
+    ? hubKey === "/veterans" ? "veterans" : "caregivers"
+    : undefined;
 
   // Build the full breadcrumb trail. Canonical hub roots use the shared registry
   // so visitor-facing labels do not drift between the header, directory, and page.
@@ -67,7 +83,7 @@ export default function PageLayout({
   const allCrumbs: { label: string; href: string }[] = hubRecord
     ? [{ label: "Hubs", href: "/hubs" }]
     : [...(sectionParent ? [sectionParent] : []), ...(breadcrumb ?? [])];
-  const directCrisisHref = section === "community" && breadcrumb?.[0]?.href
+  const directCrisisHref = websiteKey ? getHubWebsiteCrisisHref(websiteKey) : section === "community" && breadcrumb?.[0]?.href
     ? `${breadcrumb[0].href}/crisis-support#crisis-guide`
     : "/crisis-support";
   const effectiveSecondaryNavigation = hubSecondaryNavigation ?? (
@@ -77,10 +93,18 @@ export default function PageLayout({
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Header />
+      <Header hubWebsiteKey={websiteKey} />
       <main className="flex-1 pt-[88px]">
+        {!skipHero && heroPresentation === "image-header" && <HubWebsiteHero
+          title={displayTitle} subtitle={subtitle} image={heroImage} imageAlt={heroImageAlt}
+          eyebrow={heroEyebrow} intro={heroIntro} actions={heroActions}
+          accentColor={accentColor ?? heroColor} crisisHref={directCrisisHref}
+        />}
+        {!skipHero && heroPresentation === "image-header" && heroAside && <div className="border-b border-stone-200 bg-white py-6">
+          <aside className="container max-w-6xl">{heroAside}</aside>
+        </div>}
         {/* Shared hub header: content is always on a solid light surface, never on a photo overlay. */}
-        {!skipHero && <section className="relative overflow-hidden border-b border-slate-200 bg-slate-50 py-9 md:py-12">
+        {!skipHero && heroPresentation !== "image-header" && <section className="relative overflow-hidden border-b border-slate-200 bg-slate-50 py-9 md:py-12">
           {heroImage && (
             <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 hidden w-[38%] overflow-hidden lg:block">
               <img src={heroImage} alt="" loading="eager" fetchPriority="high" decoding="async" className="h-full w-full object-cover opacity-20 grayscale" />
@@ -131,7 +155,7 @@ export default function PageLayout({
         {podcastHub && <PodcastHubShelf hub={podcastHub} />}
         {hubRecord && <HubSupplementalContent hub={hubRecord} />}
       </main>
-      <Footer />
+      <Footer hubWebsiteKey={websiteKey} />
       <BackToTop accentColor={accentColor ?? heroColor} />
     </div>
   );

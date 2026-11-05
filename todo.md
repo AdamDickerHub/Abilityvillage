@@ -1,6 +1,13 @@
 # AbilityHub TODO
 
-## Current request: Secure Veterans and Caregivers subdomain entry links
+## Current request: Veterans and Caregivers — distinct hub websites
+- [x] Define two image-led Ability Village identities with solid-surface live text, original full-color images, and hub-specific starting actions
+- [x] Build individual mastheads, menus, footers, and direct subdomain homepages; keep each subdomain visible instead of redirecting visitors away
+- [x] Preserve all existing guides, care tools, Veterans AI program, urgent support, source/privacy boundaries, and main Ability Village navigation; urgent actions use the real Veterans hotline and Caregivers crisis-guide anchors
+- [x] Run TypeScript, build, 54 focused source/behavior safeguards, ten rendering/navigation browser journeys plus four explicitly named keyboard-only masthead/action/menu/same-host guide journeys, and desktop/390px visual review; no horizontal overflow
+- [ ] Save checkpoint, deploy, and verify both public HTTPS subdomain websites and canonical hub pages
+
+## Completed November 4: Secure subdomain entry links — superseded by direct hub websites above
 - [x] User added `veterans.abilityvillage.com` and `caregivers.abilityvillage.com` in Manus domain settings; screenshot shows pending DNS with CNAME target `cname.manus.space`
 - [x] Provide Dynadot instructions to replace only those two Forward records with CNAMEs; leave main domain, www, nameservers, and email untouched
 - [x] Implement fixed root-only hub redirects for the exact two hostnames, with a gateway/client fallback; no open redirect, API/form redirect, or unrelated domain change

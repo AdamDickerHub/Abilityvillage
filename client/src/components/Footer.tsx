@@ -2,6 +2,9 @@ import { Link } from "wouter";
 import { Accessibility, ArrowRight, Heart, LifeBuoy, Mail } from "lucide-react";
 import NewsletterSignup from "./NewsletterSignup";
 import { getGroupedPublishedHubs } from "@shared/hubArchitecture";
+import { getHubWebsite } from "@shared/hubWebsite";
+import HubWebsiteFooter from "./HubWebsiteFooter";
+import { type HubWebsiteKey } from "./HubWebsiteHeader";
 
 const hubGroups = getGroupedPublishedHubs();
 
@@ -49,7 +52,12 @@ const footerGroups = [
   },
 ] as const;
 
-export default function Footer() {
+export default function Footer({ hubWebsiteKey }: { hubWebsiteKey?: HubWebsiteKey } = {}) {
+  const websiteKey = hubWebsiteKey ?? (typeof window === "undefined" ? undefined : getHubWebsite(window.location.hostname)?.key);
+  return websiteKey ? <HubWebsiteFooter websiteKey={websiteKey} /> : <MainFooter />;
+}
+
+function MainFooter() {
   return (
     <footer className="bg-[oklch(0.22_0.06_240)] text-white">
       <div className="border-b border-red-300/25 bg-red-800 py-3">
@@ -81,7 +89,7 @@ export default function Footer() {
                   <div key={group.id}>
                     <h3 className="text-xs font-bold text-slate-200">{group.title}</h3>
                     <ul className="mt-2 space-y-1.5">
-                      {group.hubs.map((hub) => <li key={hub.id}><Link href={hub.rootPath} className="text-xs leading-5 text-slate-400 transition-colors hover:text-white">{hub.title}</Link></li>)}
+                      {group.hubs.map((hub) => <li key={hub.id}>{hub.id === "veterans" || hub.id === "caregivers" ? <a href={`https://${hub.id}.abilityvillage.com/`} className="text-xs leading-5 text-slate-400 transition-colors hover:text-white">{hub.title}</a> : <Link href={hub.rootPath} className="text-xs leading-5 text-slate-400 transition-colors hover:text-white">{hub.title}</Link>}</li>)}
                     </ul>
                   </div>
                 ))}

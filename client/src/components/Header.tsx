@@ -22,6 +22,8 @@ import { useBookmarksContext } from "@/contexts/BookmarksContext";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { startLogin } from "@/const";
 import { getGroupedPublishedHubs } from "@shared/hubArchitecture";
+import { getHubWebsite } from "@shared/hubWebsite";
+import HubWebsiteHeader, { type HubWebsiteKey } from "./HubWebsiteHeader";
 
 type OpenPanel = "hubs" | "about" | null;
 
@@ -42,7 +44,12 @@ const primaryLinks = [
   { label: "Get Involved", href: "/get-involved", emphasized: false },
 ] as const;
 
-export default function Header() {
+export default function Header({ hubWebsiteKey }: { hubWebsiteKey?: HubWebsiteKey } = {}) {
+  const websiteKey = hubWebsiteKey ?? (typeof window === "undefined" ? undefined : getHubWebsite(window.location.hostname)?.key);
+  return websiteKey ? <HubWebsiteHeader websiteKey={websiteKey} /> : <MainHeader />;
+}
+
+function MainHeader() {
   const [openPanel, setOpenPanel] = useState<OpenPanel>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [savedPanelOpen, setSavedPanelOpen] = useState(false);

@@ -332,8 +332,17 @@ export default function CaregiversPage() {
       />
     <PageLayout section="community"
       title="Caregivers Resource Hub"
-      subtitle="You are not alone. Ability Village provides resources, community, and support for family and professional caregivers of people with disabilities."
-      heroImage="/manus-storage/section-caregivers_fd2e5261.jpg"
+      subtitle="Practical help for family and professional caregivers: make a care plan, find respite, prepare for care-team visits, and make room for your own wellbeing."
+      heroPresentation="image-header"
+      heroImage="/manus-storage/caregivers-connection-header-web_68a416fd.jpg"
+      heroImageAlt="Illustration of an older wheelchair user and two family members planning together around a notebook at home"
+      heroEyebrow="Ability Village · Caregivers"
+      heroIntro="Support for them. Support for you."
+      heroActions={[
+        { label: "Find my starting point", href: "/caregivers/family" },
+        { label: "Explore respite & backup care", href: "/caregivers/respite" },
+      ]}
+      hubSecondaryNavigation={false}
       heroColor="oklch(0.48 0.12 192)"
       badge="Family · Professional · Respite"
 	      hubTableOfContents={[

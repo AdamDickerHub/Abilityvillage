@@ -2,17 +2,6 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <!-- The public gateway can serve this shell without invoking Express. Redirect
-         these exact root aliases before loading the app, widgets, or page content. -->
-    <script id="hub-subdomain-entry">
-      (function () {
-        if (window.location.pathname !== "/") return;
-        var host = window.location.hostname.toLowerCase().replace(/\.$/, "");
-        var target = host === "veterans.abilityvillage.com" ? "https://abilityvillage.com/veterans"
-          : host === "caregivers.abilityvillage.com" ? "https://abilityvillage.com/caregivers" : null;
-        if (target) window.location.replace(target);
-      })();
-    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Ability Village — Global Disability &amp; Special Needs Support</title>
     <meta name="description" content="Ability Village is the world's most comprehensive disability and special needs support hub. Find professionals, organizations, dentistry, foster care, advocacy, caregiver resources, veteran support, and assistive technology across 100+ countries." />
