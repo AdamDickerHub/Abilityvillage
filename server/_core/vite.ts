@@ -11,6 +11,20 @@ import { getHubPageTitles } from "../../shared/hubTitles";
 import { getHubWebsiteContentForRoot } from "../../shared/hubWebsiteContent";
 import { getHubWebsite } from "../../shared/hubWebsite";
 
+/** Temporary opt-in classification only: no raw request-header values or private data. */
+function hubShareDiagnosticHeaders(req: express.Request): Record<string, string> {
+  if (req.originalUrl.split(/[?#]/)[0] !== "/" || req.query.av_share_diagnostic !== "1") return {};
+  const classify = (value: string | string[] | undefined) =>
+    typeof value === "string" ? getHubWebsite(value)?.key ?? "unapproved" : value ? "multiple" : "absent";
+  return Object.fromEntries([
+    ["x-av-share-host", classify(req.headers.host)],
+    ["x-av-share-forwarded-host", classify(req.headers["x-forwarded-host"])],
+    ["x-av-share-original-host", classify(req.headers["x-original-host"])],
+    ["x-av-share-manus-host", classify(req.headers["x-manus-host"])],
+    ["x-av-share-manus-original-host", classify(req.headers["x-manus-original-host"])],
+  ]);
+}
+
 const CANONICAL_ORIGIN = "https://abilityvillage.com";
 const DEFAULT_PREVIEW_IMAGE = `${CANONICAL_ORIGIN}/manus-storage/ability-village-link-preview_aa85d366.jpg`;
 const SHOP_PREVIEW_IMAGE = `${CANONICAL_ORIGIN}/manus-storage/ability-village-shop-preview_92b590c7.jpg`;
@@ -271,7 +285,7 @@ export async function setupVite(app: Express, server: Server) {
         `src="/src/main.tsx?v=${nanoid()}"`
       );
       const page = await vite.transformIndexHtml(url, injectRouteCanonical(template, url, req.hostname));
-      res.status(200).set({ "Content-Type": "text/html" }).end(page);
+      res.status(200).set({ "Content-Type": "text/html", ...hubShareDiagnosticHeaders(req) }).end(page);
     } catch (e) {
       vite.ssrFixStacktrace(e as Error);
       next(e);
@@ -296,7 +310,7 @@ export function serveStatic(app: Express) {
   app.use("*", async (req, res, next) => {
     try {
       const template = await fs.promises.readFile(path.resolve(distPath, "index.html"), "utf-8");
-      res.status(200).set({ "Content-Type": "text/html" }).end(injectRouteCanonical(template, req.originalUrl, req.hostname));
+      res.status(200).set({ "Content-Type": "text/html", ...hubShareDiagnosticHeaders(req) }).end(injectRouteCanonical(template, req.originalUrl, req.hostname));
     } catch (error) {
       next(error);
     }
