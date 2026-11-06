@@ -1,5 +1,12 @@
 # AbilityHub TODO
 
+## Current request November 6: Approved New York dental workbook collection
+- [x] Inspect all workbook tabs and validate 181 unique master records; preserve category evidence, source dates and original location/program identity. User explicitly approved the full workbook with source labels and safeguards on November 6.
+- [ ] Add the exact workbook collection as public, unverified-for-clinical-fit dental listings without deleting prior directory data, inferring diagnoses/insurance/availability, or changing Firebase/billing.
+- [x] Add the seven category-tab filters with counts and source-aware location/needs/evidence filters; route New York discovery from the Dental Hub exclusively to this collection while preserving other states and existing guides. Includes a direct results jump and collapsible phone filters.
+- [x] Validate code with 690 focused source/API assertions, five read-only actual-workbook fixture browser journeys, desktop/390px visual review, TypeScript, production build and diff checks. The fixtures do not establish live publication.
+- [ ] Save the code-first checkpoint, confirm the new public API, apply the guarded exact-workbook transaction, verify trusted public HTTPS and real published desktop/phone journeys, then save the completion record.
+
 ## Current request November 5: Legal Rights & Resources Hub within Rights & Advocacy
 - [x] Source-review six requested pathways with official/nonprofit resources and explicit jurisdiction, cost, authorship and commercial disclosures; prioritize free/low-cost options and North Carolina support for injury/insurance/legal recourse
 - [x] Add a discoverable Legal Rights & Resources area under the existing advocacy hub without renaming the seventeen established hubs, adding a domain or replacing retained guides; include accessible resource filtering and clear local-advice/privacy boundaries

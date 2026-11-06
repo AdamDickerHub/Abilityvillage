@@ -19,6 +19,7 @@ import { AppointmentPreparationCta } from "@/components/AppointmentPreparationCt
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { trpc } from "@/lib/trpc";
 
+import { NY_DENTAL_CATEGORIES, NY_DENTAL_WORKBOOK_PATH } from "@shared/nyDentalWorkbook";
 const SUB_PAGES = [
   {
     href: "/dentistry/sensory-friendly",
@@ -193,14 +194,8 @@ const FUNDING_OPTIONS = [
   },
 ];
 
-const NEW_YORK_DENTIST_DIRECTORY_HREF = "/directory?region=usa&state=NY&type=Professional&profession=Dentist";
-const NEW_YORK_MEDICAID_DENTIST_DIRECTORY_HREF = "/directory?region=usa&state=NY&type=Professional&profession=Dentist&insurance=Medicaid";
+const NEW_YORK_DENTIST_DIRECTORY_HREF = NY_DENTAL_WORKBOOK_PATH;
 const NEW_YORK_DENTIST_QUERY = {
-  region: "usa",
-  state: "NY",
-  type: "Professional" as const,
-  profession: "Dentist",
-  sortBy: "relevance" as const,
   limit: 1,
   offset: 0,
 };
@@ -208,14 +203,14 @@ const NEW_YORK_DENTIST_QUERY = {
 export default function DentistryPage() {
   const { country: detectedCountry, state: detectedState } = useGeo();
   const [showInternationalFunding, setShowInternationalFunding] = useState(false);
-  const newYorkDentistQuery = trpc.directory.search.useQuery(NEW_YORK_DENTIST_QUERY, {
+  const newYorkDentistQuery = trpc.nyDentalWorkbook.search.useQuery(NEW_YORK_DENTIST_QUERY, {
     staleTime: 30_000,
   });
   const newYorkDentistCount = newYorkDentistQuery.data?.total;
   const hasNewYorkDentistMatches = typeof newYorkDentistCount === "number" && newYorkDentistCount > 0;
   const newYorkDentistLabel = hasNewYorkDentistMatches
-    ? `${newYorkDentistCount} New York dentist ${newYorkDentistCount === 1 ? "listing" : "listings"}`
-    : "New York Dentist directory";
+    ? `${newYorkDentistCount} New York dental ${newYorkDentistCount === 1 ? "listing" : "listings"}`
+    : "New York dental workbook collection";
   const localizedFundingOptions = useMemo(() => {
     if (showInternationalFunding || !detectedCountry) return FUNDING_OPTIONS;
     const normalizedCountry = detectedCountry.toLowerCase();
@@ -352,24 +347,25 @@ export default function DentistryPage() {
 	              </div>
 	              <p className="mt-7 border-t border-slate-200 pt-5 text-xs leading-5 text-slate-600">For background on individualized care, accommodation, coordination, and referral decisions, review the <a className="font-bold text-slate-900 underline underline-offset-2" href="https://www.aapd.org/research/oral-health-policies--recommendations/management-of-dental-patients-with-special-health-care-needs/" target="_blank" rel="noreferrer">American Academy of Pediatric Dentistry’s guidance for patients with special health care needs</a> and the <a className="font-bold text-slate-900 underline underline-offset-2" href="https://www.nidcr.nih.gov/health-info/developmental-disabilities" target="_blank" rel="noreferrer">National Institute of Dental and Craniofacial Research’s developmental-disabilities oral-health resources</a>.</p>
 	            </section>
-		          <HubLocalDiscovery hubName="dental care" directoryQuery="" defaultProfession="Dentist" defaultCountry="United States" defaultStateOrProvince="New York" description="Start with published New York dentist listings. You can add an insurance, condition, age, telehealth, or accessibility filter when it is useful to you, then use this hub’s preparation and funding resources." professionalOnly />
-	          <section id="new-york-special-needs-dentistry" className="rounded-2xl border border-teal-100 bg-teal-50 p-6 sm:p-8">
-	              <div className="grid gap-8 lg:grid-cols-[1.1fr_.9fr] lg:items-start">
-	                <div>
-	                  <p className="text-sm font-bold uppercase tracking-[0.14em] text-teal-800">{detectedState === "New York" ? "Your New York discovery focus" : "New York discovery focus"}</p>
-	                  <h2 className="mt-2 text-3xl font-bold text-slate-950" style={{ fontFamily: "'Playfair Display', serif" }}>Special-needs dentistry in New York</h2>
-	                  <p className="mt-3 max-w-2xl text-slate-700">Use the New York dental directory to find published listings, then call the office to confirm fit. We are expanding coverage through source review, and every new candidate is checked privately before it can appear publicly.</p>
-		                  <p className="mt-3 max-w-2xl text-sm leading-6 text-teal-950"><strong>Start with published Dentist listings.</strong> {typeof newYorkDentistCount !== "number" ? "The directory will show complete published dentist records when its check finishes." : hasNewYorkDentistMatches ? `It currently finds ${newYorkDentistCount} complete published dentist ${newYorkDentistCount === 1 ? "record" : "records"} in New York.` : "No complete published dentist record currently matches this location and profession filter; we do not substitute general medical listings."} Add the Medicaid filter only when an office has published an insurance detail; then confirm current plan participation, covered care, and appointment availability directly with the office.</p>
+          <HubLocalDiscovery hubName="dental care" directoryQuery="" defaultProfession="Dentist" defaultCountry="United States" defaultStateOrProvince="New York" description="New York searches open only the approved workbook collection. Categories and details retain provider-reported, directory-listed and unconfirmed labels; insurance and telehealth are not confirmed in this workbook." professionalOnly nyDentalWorkbookOnly />
+          <section id="new-york-special-needs-dentistry" className="rounded-2xl border border-teal-100 bg-teal-50 p-6 sm:p-8">
+              <div className="grid gap-8 lg:grid-cols-[1.1fr_.9fr] lg:items-start">
+                <div>
+                  <p className="text-sm font-bold uppercase tracking-[0.14em] text-teal-800">{detectedState === "New York" ? "Your New York discovery focus" : "New York discovery focus"}</p>
+                  <h2 className="mt-2 text-3xl font-bold text-slate-950" style={{ fontFamily: "'Playfair Display', serif" }}>Special-needs dentistry in New York</h2>
+                  <p className="mt-3 max-w-2xl text-base leading-7 text-slate-700">The New York collection reached through this hub contains only the user-approved workbook entries: dental practices, locations and programs, not a roster of individually verified dentists. Workbook reviewed November 2, 2026; inclusion approved November 6, 2026.</p>
+                  <p className="mt-3 max-w-2xl text-base leading-7 text-teal-950"><strong>Approval for inclusion is not clinical verification.</strong> {typeof newYorkDentistCount !== "number" ? "Checking published workbook records…" : hasNewYorkDentistMatches ? `The collection currently contains ${newYorkDentistCount} published entries.` : "No approved workbook entries are available yet; we do not substitute unrelated New York results."} Category matches preserve the workbook’s evidence level. Directory-listed entries do not confirm specific diagnoses; unconfirmed means unknown, not no. Insurance, telehealth and current availability must be confirmed directly.</p>
                   <div className="mt-5 flex flex-wrap gap-3">
-		                    <Link data-testid="ny-dentist-directory-link" href={NEW_YORK_DENTIST_DIRECTORY_HREF} className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-teal-800"><MapPin className="h-4 w-4" />View {newYorkDentistLabel}</Link>
-		                    <Link href={NEW_YORK_MEDICAID_DENTIST_DIRECTORY_HREF} className="inline-flex items-center gap-2 rounded-xl border border-teal-300 bg-white px-5 py-3 text-sm font-bold text-teal-800 transition hover:bg-teal-100"><DollarSign className="h-4 w-4" />Filter by published Medicaid details</Link>
-	                    <Link href="/directory?region=usa&state=NY&type=Professional&service=special-needs%20dental%20care&sedation=published" className="inline-flex items-center gap-2 rounded-xl border border-teal-300 bg-white px-5 py-3 text-sm font-bold text-teal-800 transition hover:bg-teal-100"><Shield className="h-4 w-4" />Published sedation options</Link>
-	                    <Link href="/directory?region=usa&state=NY&type=Professional&service=Published%20oral-surgery%20or%20extraction%20service" className="inline-flex items-center gap-2 rounded-xl border border-teal-300 bg-white px-5 py-3 text-sm font-bold text-teal-800 transition hover:bg-teal-100"><Smile className="h-4 w-4" />Published oral-surgery options</Link>
-	                    <Link href="/dentistry/sedation" className="inline-flex items-center gap-2 rounded-xl border border-teal-300 bg-white px-5 py-3 text-sm font-bold text-teal-800 transition hover:bg-teal-100"><Shield className="h-4 w-4" />Review sedation questions</Link>
-	                  </div>
-	                </div>
-	                <div className="rounded-xl bg-white p-5 shadow-sm ring-1 ring-teal-100">
-	                  <h3 className="font-bold text-slate-900">Ask every office before booking</h3>
+                    <Link data-testid="ny-dentist-directory-link" href={NEW_YORK_DENTIST_DIRECTORY_HREF} className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-teal-800"><MapPin className="h-4 w-4" />View {newYorkDentistLabel}</Link>
+                    <Link href={`${NEW_YORK_DENTIST_DIRECTORY_HREF}?sedation=yes`} className="inline-flex items-center gap-2 rounded-xl border border-teal-300 bg-white px-5 py-3 text-sm font-bold text-teal-800 transition hover:bg-teal-100"><Shield className="h-4 w-4" />Directory-reported sedation options</Link>
+                    <Link href="/dentistry/sedation" className="inline-flex items-center gap-2 rounded-xl border border-teal-300 bg-white px-5 py-3 text-sm font-bold text-teal-800 transition hover:bg-teal-100"><Shield className="h-4 w-4" />Review sedation questions</Link>
+                  </div>
+                  <div className="mt-5 grid gap-2" aria-label="New York workbook categories">
+                    {NY_DENTAL_CATEGORIES.map(category => <Link key={category.id} href={`${NEW_YORK_DENTIST_DIRECTORY_HREF}?category=${category.id}`} className="rounded-xl border border-teal-300 bg-white px-4 py-3 text-base font-semibold text-teal-950 underline-offset-4 hover:bg-teal-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-800">{category.label}{typeof newYorkDentistQuery.data?.categoryCounts[category.id] === "number" ? ` (${newYorkDentistQuery.data.categoryCounts[category.id]})` : ""}</Link>)}
+                  </div>
+                </div>
+                <div className="rounded-xl bg-white p-5 shadow-sm ring-1 ring-teal-100">
+                  <h3 className="font-bold text-slate-900">Ask every office before booking</h3>
 	                  <ul className="mt-3 space-y-3 text-sm leading-6 text-slate-700">
 	                    <li><strong>Experience:</strong> Do you support the patient’s communication, sensory, mobility, or medical needs?</li>
 	                    <li><strong>Sedation:</strong> Which options are available, who provides them, and where are they delivered?</li>

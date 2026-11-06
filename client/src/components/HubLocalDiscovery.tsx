@@ -12,6 +12,7 @@ type HubLocalDiscoveryProps = {
   defaultCountry?: string;
   defaultStateOrProvince?: string;
   defaultInsurance?: string;
+  nyDentalWorkbookOnly?: boolean;
 };
 
 const COUNTRIES = ["United States", "Canada", "United Kingdom", "Australia", "Other country"];
@@ -20,7 +21,7 @@ const CONDITIONS = ["Autism", "ADHD", "Down syndrome", "Cerebral palsy", "Intell
 const INSURANCE = ["Medicaid", "Medicare", "Private insurance", "Self-pay"];
 
 /** A client-only directory launcher. It collects no profile data or search history. */
-export default function HubLocalDiscovery({ hubName, directoryCategory, directoryQuery, description, professionalOnly = false, defaultProfession = "", defaultCountry = "United States", defaultStateOrProvince = "", defaultInsurance = "" }: HubLocalDiscoveryProps) {
+export default function HubLocalDiscovery({ hubName, directoryCategory, directoryQuery, description, professionalOnly = false, defaultProfession = "", defaultCountry = "United States", defaultStateOrProvince = "", defaultInsurance = "", nyDentalWorkbookOnly = false }: HubLocalDiscoveryProps) {
   const [country, setCountry] = useState(defaultCountry);
   const [region, setRegion] = useState(defaultStateOrProvince);
   const [city, setCity] = useState("");
@@ -30,9 +31,20 @@ export default function HubLocalDiscovery({ hubName, directoryCategory, director
   const [ageGroup, setAgeGroup] = useState("");
   const [telehealth, setTelehealth] = useState("");
   const [adaAccessible, setAdaAccessible] = useState("");
+  const isNyWorkbook = nyDentalWorkbookOnly && country === "United States" && ["ny", "new york"].includes(region.trim().toLowerCase());
 
   const href = useMemo(() => {
     const params = new URLSearchParams();
+    if (nyDentalWorkbookOnly && country === "United States" && ["ny", "new york"].includes(region.trim().toLowerCase())) {
+      if (city.trim()) params.set("location", city.trim());
+      if (condition) params.set("specificNeed", condition);
+      if (insurance) params.set("insurance", insurance);
+      if (ageGroup) params.set("age", ageGroup === "all_ages" ? "all" : ageGroup);
+      if (telehealth) params.set("telehealth", telehealth);
+      if (adaAccessible) params.set("wheelchairAccess", adaAccessible);
+      return `/dentistry/new-york${params.size ? `?${params.toString()}` : ""}`;
+    }
+    if (nyDentalWorkbookOnly) params.set("via", "dental-hub");
     if (directoryQuery.trim()) params.set("q", directoryQuery);
     if (directoryCategory) params.set("category", directoryCategory);
     if (professionalOnly) params.set("type", "Professional");
@@ -49,7 +61,7 @@ export default function HubLocalDiscovery({ hubName, directoryCategory, director
     if (telehealth) params.set("telehealth", telehealth);
     if (adaAccessible) params.set("adaAccessible", adaAccessible);
     return `/directory?${params.toString()}`;
-  }, [adaAccessible, ageGroup, city, condition, country, directoryCategory, directoryQuery, insurance, profession, professionalOnly, region, telehealth]);
+  }, [adaAccessible, ageGroup, city, condition, country, directoryCategory, directoryQuery, insurance, profession, professionalOnly, region, telehealth, nyDentalWorkbookOnly]);
 
   return (
     <section aria-label={`Find ${hubName.toLowerCase()} support near you`} className="container py-8">
@@ -80,15 +92,15 @@ export default function HubLocalDiscovery({ hubName, directoryCategory, director
           </div>
           {professionalOnly && (
             <fieldset className="mt-4 border-t border-teal-100 pt-4">
-              <legend className="text-sm font-bold text-slate-900">Dental professional filters <span className="font-normal text-slate-600">(optional)</span></legend>
-              <p className="mt-1 text-xs leading-5 text-slate-600">Filters apply only to published professional details. They never infer insurance, telehealth, or accessibility from incomplete listings.</p>
+              <legend className="text-sm font-bold text-slate-900">{isNyWorkbook ? "New York workbook filters" : "Dental professional filters"} <span className="font-normal text-slate-600">(optional)</span></legend>
+              <p className="mt-1 text-xs leading-5 text-slate-600">{isNyWorkbook ? "New York entries are practices, locations and programs, not individual profession claims. Insurance and telehealth are unconfirmed; choose a needs category on the collection page." : "Filters apply only to published professional details. They never infer insurance, telehealth, or accessibility from incomplete listings."}</p>
               <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-                <label className="text-xs font-bold text-slate-700">Profession<select value={profession} onChange={(event) => setProfession(event.target.value)} className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/25"><option value="">Any profession</option>{PROFESSIONS.map(item => <option key={item} value={item}>{item}</option>)}</select></label>
+                {!isNyWorkbook && <label className="text-xs font-bold text-slate-700">Profession<select value={profession} onChange={(event) => setProfession(event.target.value)} className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/25"><option value="">Any profession</option>{PROFESSIONS.map(item => <option key={item} value={item}>{item}</option>)}</select></label>}
                 <label className="text-xs font-bold text-slate-700">Condition<select value={condition} onChange={(event) => setCondition(event.target.value)} className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/25"><option value="">Any condition</option>{CONDITIONS.map(item => <option key={item} value={item}>{item}</option>)}</select></label>
-                <label className="text-xs font-bold text-slate-700">Insurance<select value={insurance} onChange={(event) => setInsurance(event.target.value)} className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/25"><option value="">Any published insurance</option>{INSURANCE.map(item => <option key={item} value={item}>{item}</option>)}</select></label>
-                <label className="text-xs font-bold text-slate-700">Ages served<select value={ageGroup} onChange={(event) => setAgeGroup(event.target.value)} className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/25"><option value="">Any ages served</option><option value="children">Children</option><option value="teens">Teens</option><option value="adults">Adults</option><option value="all_ages">All ages</option></select></label>
+                <label className="text-xs font-bold text-slate-700">Insurance<select value={insurance} onChange={(event) => setInsurance(event.target.value)} className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/25"><option value="">{isNyWorkbook ? "All source statuses" : "Any published insurance"}</option>{isNyWorkbook && <option value="unknown">Unknown — not supplied</option>}{INSURANCE.map(item => <option key={item} value={item}>{item}{isNyWorkbook ? " — not confirmed in workbook" : ""}</option>)}</select></label>
+                <label className="text-xs font-bold text-slate-700">Ages served<select value={ageGroup} onChange={(event) => setAgeGroup(event.target.value)} className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/25"><option value="">Any ages served</option><option value="children">Children</option><option value="teens">Teens</option><option value="adults">Adults</option><option value="all_ages">{isNyWorkbook ? "All age source statuses" : "All ages"}</option></select></label>
                 <label className="text-xs font-bold text-slate-700">Telehealth<select value={telehealth} onChange={(event) => setTelehealth(event.target.value)} className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/25"><option value="">Any published option</option><option value="yes">Yes — published</option><option value="no">No — published</option></select></label>
-                <label className="text-xs font-bold text-slate-700">ADA accessible<select value={adaAccessible} onChange={(event) => setAdaAccessible(event.target.value)} className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/25"><option value="">Any published detail</option><option value="yes">Yes — source mentions accessibility</option><option value="no">No — source states unavailable</option></select></label>
+                <label className="text-xs font-bold text-slate-700">{isNyWorkbook ? "Wheelchair access — not ADA certification" : "ADA accessible"}<select value={adaAccessible} onChange={(event) => setAdaAccessible(event.target.value)} className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/25"><option value="">Any published detail</option><option value="yes">Yes — source mentions accessibility</option><option value="no">No — source states unavailable</option></select></label>
               </div>
             </fieldset>
           )}

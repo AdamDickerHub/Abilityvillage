@@ -6,6 +6,8 @@
 import { X, MapPin, Phone, Mail, Globe, Shield, Bookmark, Star, Languages, Heart } from "lucide-react";
 import { useBookmarksContext } from "@/contexts/BookmarksContext";
 import { getPrimarySpecialty } from "@/lib/directoryPresentation";
+import NyDentalWorkbookEvidence from "@/components/NyDentalWorkbookEvidence";
+import type { NyDentalWorkbookRecord } from "@shared/nyDentalWorkbook";
 
 interface DbListing {
   id: number;
@@ -27,6 +29,7 @@ interface DbListing {
   insurance?: string[];
   languages?: string[];
   createdAt?: string | number;
+  workbookEvidence?: NyDentalWorkbookRecord | null;
 }
 
 interface Props {
@@ -118,7 +121,7 @@ export default function DbListingDetailModal({ listing, onClose, distanceLabel, 
             <h2 className="text-xl font-bold text-gray-900 leading-snug" style={{ fontFamily: "'Playfair Display', serif" }}>
               {listing.name}
             </h2>
-            <p className="text-sm text-teal-700 font-semibold mt-0.5">Primary specialty: {primarySpecialty}</p>
+            <p className="text-sm text-teal-700 font-semibold mt-0.5">{listing.workbookEvidence ? listing.workbookEvidence.recordType : `Primary specialty: ${primarySpecialty}`}</p>
           </div>
           <div className="flex items-center gap-2 flex-shrink-0">
             {/* Save button */}
@@ -144,6 +147,7 @@ export default function DbListingDetailModal({ listing, onClose, distanceLabel, 
 
         {/* Body */}
         <div className="p-6 flex flex-col gap-5">
+          {listing.workbookEvidence && <NyDentalWorkbookEvidence record={listing.workbookEvidence} />}
           {/* Description */}
           {listing.description && (
             <div>

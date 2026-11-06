@@ -397,7 +397,7 @@ export const hubWebsiteContent: Record<string, HubWebsiteContent> = {
       },
       {
         label: "Find NY dentists",
-        href: "/directory?region=usa&state=NY&type=Professional&profession=Dentist",
+        href: "/dentistry/new-york",
       },
       {
         label: "Costs & coverage",
@@ -411,7 +411,7 @@ export const hubWebsiteContent: Record<string, HubWebsiteContent> = {
       },
       {
         label: "Browse New York dentists",
-        href: "/directory?region=usa&state=NY&type=Professional&profession=Dentist",
+        href: "/dentistry/new-york",
       },
     ],
     seoTitle: "Accessible Dental Care for People With Disabilities",

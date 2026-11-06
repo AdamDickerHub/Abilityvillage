@@ -17,6 +17,8 @@ import { conditions } from "../../client/src/data/conditions";
 import { getConditionSearchTerms } from "../../shared/conditionSearch";
 import { CANADA, USA } from "../../client/src/data/locationHierarchy";
 import { VETERANS_BENEFIT_CATEGORIES, VETERANS_MILITARY_BRANCHES, VETERANS_SERVICE_ERAS } from "../../shared/veteransDirectory";
+import { NY_DENTAL_WORKBOOK_SOURCE_PREFIX } from "../../shared/nyDentalWorkbook";
+import { nyDentalWorkbookBySourceId } from "./nyDentalWorkbook";
 
 const submitOrgSchema = z.object({
   orgName: z.string().min(2).max(256),
@@ -132,11 +134,15 @@ function getDirectoryRows(result: any): any[] {
   return Array.isArray(result?.[0]) ? result[0] : Array.isArray(result) ? result : [];
 }
 
+function workbookOrLegacyPredicate(workbook: ReturnType<typeof sql>, legacy: ReturnType<typeof sql>) {
+  return sql`CASE WHEN sourceId LIKE ${`${NY_DENTAL_WORKBOOK_SOURCE_PREFIX}%`} THEN ${workbook} ELSE ${legacy} END`;
+}
+
 function conditionPredicate(terms: string[]) {
   const uniqueTerms = Array.from(new Set(terms.map(term => term.trim()).filter(Boolean)));
   const predicates = uniqueTerms.map(term => {
     const likeTerm = `%${term}%`;
-    return sql`(conditions LIKE ${likeTerm} OR description LIKE ${likeTerm} OR services LIKE ${likeTerm} OR specialties LIKE ${likeTerm})`;
+    return workbookOrLegacyPredicate(sql`conditions LIKE ${likeTerm}`, sql`(conditions LIKE ${likeTerm} OR description LIKE ${likeTerm} OR services LIKE ${likeTerm} OR specialties LIKE ${likeTerm})`);
   });
   return predicates.length > 0 ? sql`(${sql.join(predicates, sql` OR `)})` : sql`1 = 0`;
 }
@@ -176,9 +182,10 @@ function ageGroupPredicate(ageGroup: string) {
 }
 
 function visitTypePredicate(visitType: string) {
-  return visitType === "telehealth"
+  const legacy = visitType === "telehealth"
     ? sql`(description LIKE '%telehealth%' OR description LIKE '%virtual visit%' OR description LIKE '%remote visit%' OR services LIKE '%telehealth%' OR services LIKE '%virtual%' OR services LIKE '%remote%')`
     : sql`(description LIKE '%in-office%' OR description LIKE '%in office%' OR services LIKE '%in-office%' OR services LIKE '%in office%')`;
+  return workbookOrLegacyPredicate(visitType === "telehealth" ? sql`services LIKE '%Workbook telehealth: yes%'` : sql`1 = 0`, legacy);
 }
 
 function availabilityPredicate(availability: string) {
@@ -188,9 +195,10 @@ function availabilityPredicate(availability: string) {
 }
 
 function adaPredicate(adaAccessible: string) {
-  return adaAccessible === "no"
+  const legacy = adaAccessible === "no"
     ? sql`(description LIKE '%not ada accessible%' OR description LIKE '%not wheelchair accessible%' OR services LIKE '%not ada accessible%' OR services LIKE '%not wheelchair accessible%')`
     : sql`(description LIKE '%ada accessible%' OR description LIKE '%wheelchair accessible%' OR services LIKE '%ada accessible%' OR services LIKE '%wheelchair accessible%')`;
+  return workbookOrLegacyPredicate(sql`services LIKE ${`%Workbook wheelchair access: ${adaAccessible}%`}`, legacy);
 }
 
 function buildFacetWhere(input: DirectorySearchInput, exclude: DirectoryFacetKey | null, distanceKmExpression: ReturnType<typeof sql>) {
@@ -235,7 +243,7 @@ function buildFacetWhere(input: DirectorySearchInput, exclude: DirectoryFacetKey
   if (visitType) add("visitType", visitTypePredicate(visitType));
   if (availability) add("availability", availabilityPredicate(availability));
   if (telehealth === "yes") add(null, visitTypePredicate("telehealth"));
-  if (telehealth === "no") add(null, sql`(description LIKE '%no telehealth%' OR description LIKE '%does not offer telehealth%' OR services LIKE '%no telehealth%' OR services LIKE '%does not offer telehealth%')`);
+  if (telehealth === "no") add(null, workbookOrLegacyPredicate(sql`services LIKE '%Workbook telehealth: no%'`, sql`(description LIKE '%no telehealth%' OR description LIKE '%does not offer telehealth%' OR services LIKE '%no telehealth%' OR services LIKE '%does not offer telehealth%')`));
   if (adaAccessible) add("adaAccessible", adaPredicate(adaAccessible));
   if (veteranBranch?.trim()) add("veteranBranch", veteransFacetPredicate("Veterans branch", veteranBranch.trim()));
   if (veteranEra?.trim()) add("veteranEra", veteransFacetPredicate("Veterans service era", veteranEra.trim()));
@@ -354,11 +362,7 @@ export const directoryRouter = router({
         whereParts.push(sql`(name LIKE ${likeQ} OR description LIKE ${likeQ} OR services LIKE ${likeQ} OR specialties LIKE ${likeQ} OR conditions LIKE ${likeQ} OR category LIKE ${likeQ})`);
       }
       if (hasCondition) {
-        const conditionPredicates = normalizedConditionTerms.map(term => {
-          const likeTerm = `%${term}%`;
-          return sql`(conditions LIKE ${likeTerm} OR description LIKE ${likeTerm} OR services LIKE ${likeTerm} OR specialties LIKE ${likeTerm})`;
-        });
-        whereParts.push(sql`(${sql.join(conditionPredicates, sql` OR `)})`);
+        whereParts.push(conditionPredicate(normalizedConditionTerms));
       }
       if (hasRegion) {
         whereParts.push(sql`region = ${region}`);
@@ -409,16 +413,16 @@ export const directoryRouter = router({
         whereParts.push(sql`(description LIKE '%all age%' OR description LIKE '%all-age%' OR services LIKE '%all age%' OR services LIKE '%all-age%')`);
       }
       if (telehealth === "yes") {
-        whereParts.push(sql`(description LIKE '%telehealth%' OR description LIKE '%virtual visit%' OR description LIKE '%remote visit%' OR services LIKE '%telehealth%' OR services LIKE '%virtual%' OR services LIKE '%remote%')`);
+        whereParts.push(visitTypePredicate("telehealth"));
       }
       if (telehealth === "no") {
-        whereParts.push(sql`(description LIKE '%no telehealth%' OR description LIKE '%does not offer telehealth%' OR services LIKE '%no telehealth%' OR services LIKE '%does not offer telehealth%')`);
+        whereParts.push(workbookOrLegacyPredicate(sql`services LIKE '%Workbook telehealth: no%'`, sql`(description LIKE '%no telehealth%' OR description LIKE '%does not offer telehealth%' OR services LIKE '%no telehealth%' OR services LIKE '%does not offer telehealth%')`));
       }
       if (visitType === "telehealth") {
-        whereParts.push(sql`(description LIKE '%telehealth%' OR description LIKE '%virtual visit%' OR description LIKE '%remote visit%' OR services LIKE '%telehealth%' OR services LIKE '%virtual%' OR services LIKE '%remote%')`);
+        whereParts.push(visitTypePredicate("telehealth"));
       }
       if (visitType === "in_office") {
-        whereParts.push(sql`(description LIKE '%in-office%' OR description LIKE '%in office%' OR services LIKE '%in-office%' OR services LIKE '%in office%')`);
+        whereParts.push(visitTypePredicate("in_office"));
       }
       if (availability === "accepting_new_patients") {
         whereParts.push(sql`(description LIKE '%accepting new patient%' OR services LIKE '%accepting new patient%')`);
@@ -427,10 +431,10 @@ export const directoryRouter = router({
         whereParts.push(sql`(description LIKE '%waitlist%' OR services LIKE '%waitlist%')`);
       }
       if (adaAccessible === "yes") {
-        whereParts.push(sql`(description LIKE '%ada accessible%' OR description LIKE '%wheelchair accessible%' OR services LIKE '%ada accessible%' OR services LIKE '%wheelchair accessible%')`);
+        whereParts.push(adaPredicate("yes"));
       }
       if (adaAccessible === "no") {
-        whereParts.push(sql`(description LIKE '%not ada accessible%' OR description LIKE '%not wheelchair accessible%' OR services LIKE '%not ada accessible%' OR services LIKE '%not wheelchair accessible%')`);
+        whereParts.push(adaPredicate("no"));
       }
       if (hasPublishedSedation) {
         whereParts.push(sql`services LIKE '%Published sedation option%'`);
@@ -498,6 +502,7 @@ export const directoryRouter = router({
           id: row.id,
           sourceId: row.sourceId,
           sourceUrl: row.sourceUrl,
+          workbookEvidence: nyDentalWorkbookBySourceId.get(row.sourceId) ?? null,
           name: String(row.name).trim(),
           type: normalizedType,
           category: String(row.category).trim(),
@@ -513,7 +518,7 @@ export const directoryRouter = router({
           conditions: safeParseJson(row.conditions, []),
           specialties: safeParseJson(row.specialties, []),
           insurance: safeParseJson(row.insurance, []),
-          distanceKm: Number.isFinite(Number(row.distanceKm)) ? Number(row.distanceKm) : null,
+          distanceKm: row.distanceKm != null && Number.isFinite(Number(row.distanceKm)) ? Number(row.distanceKm) : null,
           languages: safeParseJson(row.languages, []),
           rating: row.rating ? parseFloat(row.rating) : null,
           reviews: row.reviews ?? 0,
@@ -596,6 +601,7 @@ export const directoryRouter = router({
       const row = rows[0];
       return {
         ...row,
+        workbookEvidence: nyDentalWorkbookBySourceId.get(row.sourceId) ?? null,
         services: safeParseJson(row.services, []),
         conditions: safeParseJson(row.conditions, []),
         specialties: safeParseJson(row.specialties, []),

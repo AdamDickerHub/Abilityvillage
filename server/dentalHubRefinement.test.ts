@@ -8,14 +8,16 @@ describe("Dental and Self-Advocates hub refinements", () => {
   it("puts a sensory-friendly dentist starting point before directory discovery", () => {
     expect(dentistry).toContain('id="sensory-dentist-start-heading"');
     expect(dentistry).toContain("Finding a sensory-friendly dentist");
-    expect(dentistry.indexOf("sensory-dentist-start-heading")).toBeLessThan(dentistry.indexOf("HubLocalDiscovery hubName=\"inclusive dental care\""));
-    expect(dentistry).toContain("A listing is not a clinical recommendation.");
+    expect(dentistry.indexOf("sensory-dentist-start-heading")).toBeLessThan(dentistry.indexOf("HubLocalDiscovery hubName=\"dental care\""));
+    expect(dentistry).toContain("Approval for inclusion is not clinical verification.");
   });
 
-  it("links New York visitors to source-published sedation and oral-surgery discovery paths", () => {
-    expect(dentistry).toContain("Published sedation options");
-    expect(dentistry).toContain("Published oral-surgery options");
-    expect(dentistry).toContain("Published%20oral-surgery%20or%20extraction%20service");
+  it("keeps New York discovery in the approved workbook and retains the sedation guide without unsupported oral-surgery claims", () => {
+    expect(dentistry).toContain("Directory-reported sedation options");
+    expect(dentistry).toContain('href={`${NEW_YORK_DENTIST_DIRECTORY_HREF}?sedation=yes`}');
+    expect(dentistry).toContain("NY_DENTAL_WORKBOOK_PATH");
+    expect(dentistry).toContain("nyDentalWorkbookOnly");
+    expect(dentistry).not.toContain("Published%20oral-surgery%20or%20extraction%20service");
     expect(dentistry).toContain("Wait times change frequently.");
   });
 

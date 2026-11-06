@@ -284,6 +284,7 @@ import DentryOralHealthPage from "./pages/dentistry/DentryOralHealth";
 import DentryInsurancePage from "./pages/dentistry/DentryInsurance";
 import DentryInternationalPage from "./pages/dentistry/DentryInternational";
 import DentistryResourcePackPage from "./pages/dentistry/DentistryResourcePack";
+import NewYorkDentalWorkbookPage from "./pages/dentistry/NewYorkDentalWorkbook";
 import ParentResourceLibraryPage from "./pages/ParentResourceLibrary";
 import FactSheetPage from "./pages/FactSheet";
 import DisabilityBenefitsGuidePage from "./pages/DisabilityBenefitsGuide";
@@ -759,6 +760,7 @@ function Router() {
       <Route path="/dentistry/insurance" component={DentryInsurancePage} />
       <Route path="/dentistry/international" component={DentryInternationalPage} />
       <Route path="/dentistry/resource-pack" component={DentistryResourcePackPage} />
+      <Route path="/dentistry/new-york" component={NewYorkDentalWorkbookPage} />
       <Route path="/:slug" component={CMSPublicPage} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />

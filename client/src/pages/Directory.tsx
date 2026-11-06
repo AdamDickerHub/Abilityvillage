@@ -27,6 +27,8 @@ import { trackRecentlyViewed, type RecentlyViewedItem } from "@/lib/recentlyView
 import { hasSourceBackedProviderWebsite, hasSourceBackedStreetAddress } from "@/lib/directorySourceProvenance";
 import { getPrimarySpecialty, readPublishedSpecialties } from "@/lib/directoryPresentation";
 
+import { NY_DENTAL_WORKBOOK_PATH } from "@shared/nyDentalWorkbook";
+import NyDentalWorkbookEvidence from "@/components/NyDentalWorkbookEvidence";
 import { AdSenseInContent } from "@/components/AdSenseUnit";
 import { useAnalytics } from "@/hooks/useAnalytics";
 import { loadMapScript } from "@/components/Map";
@@ -650,7 +652,7 @@ function DbDirectoryCard({
       <div className="flex min-w-0 flex-col gap-3">
         <div className="flex min-w-0 flex-col gap-3">
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-bold uppercase tracking-[0.12em] text-teal-700">Primary specialty: {primarySpecialty}</p>
+            <p className="text-xs font-bold uppercase tracking-[0.12em] text-teal-700">{listing.workbookEvidence ? listing.workbookEvidence.recordType : `Primary specialty: ${primarySpecialty}`}</p>
             <h3 className="mt-1 break-words text-base font-bold leading-snug text-slate-950 transition-colors group-hover:text-teal-700">{listing.name}</h3>
           </div>
           <div className="flex max-w-full flex-wrap items-center gap-1.5" onClick={event => event.stopPropagation()}>
@@ -667,8 +669,9 @@ function DbDirectoryCard({
         </div>
         {(publishedServiceHighlights.length > 0 || publishedConditionHighlights.length > 0) && <div className="flex flex-wrap gap-1.5" aria-label="Source-published listing details">
           {publishedServiceHighlights.map(service => <span key={service} className="rounded-full border border-teal-100 bg-teal-50 px-2 py-1 text-xs font-semibold text-teal-800">{service.replace(/^Published /, "")}</span>)}
-          {publishedConditionHighlights.map(condition => <span key={condition} className="rounded-full border border-orange-100 bg-orange-50 px-2 py-1 text-xs font-semibold text-orange-800">Supports: {condition}</span>)}
+          {publishedConditionHighlights.map(condition => <span key={condition} className="rounded-full border border-orange-100 bg-orange-50 px-2 py-1 text-xs font-semibold text-orange-800">{listing.workbookEvidence ? "Workbook lists" : "Supports"}: {condition}</span>)}
         </div>}
+        {listing.workbookEvidence && <NyDentalWorkbookEvidence record={listing.workbookEvidence} compact />}
         {listing.description && <p className="line-clamp-3 text-sm leading-relaxed text-slate-600">{listing.description}</p>}
         {!hasPreciseDistance && isAuthenticated && <p className="text-xs leading-relaxed text-slate-500">Distance will appear when a distinct source-backed street address is available for this listing.</p>}
         {!isAuthenticated && <button type="button" onClick={(event) => { event.stopPropagation(); startLogin(); }} className="w-fit text-xs font-bold text-indigo-700 underline underline-offset-2 hover:text-indigo-950">Sign in to see distance where an address is available</button>}
@@ -840,6 +843,22 @@ export default function DirectoryPage() {
   const initialListingType: DirectoryListingType = resolveDirectoryListingType(effectiveUrlType, urlCondition);
   const [activeListingType, setActiveListingType] = useState<"Organization" | "Professional" | "all">(initialListingType);
   const conditionSearchTerms = useMemo(() => getConditionSearchTerms(conditionFilter), [conditionFilter]);
+
+  const dentalHubOrigin = params.get("via") === "dental-hub" || isLegacyDentistryDefault;
+  const useNyDentalWorkbook = dentalHubOrigin && activeRegion === "usa" && ["ny", "new york"].includes(geoState.trim().toLowerCase());
+  useEffect(() => {
+    if (!useNyDentalWorkbook) return;
+    const next = new URLSearchParams();
+    if (searchQuery) next.set("query", searchQuery);
+    if (cityFilter) next.set("location", cityFilter);
+    if (conditionFilter) next.set("specificNeed", conditionFilter);
+    if (insuranceFilter) next.set("insurance", insuranceFilter === "__unknown__" ? "unknown" : insuranceFilter);
+    if (ageGroupFilter && ageGroupFilter !== "all_ages") next.set("age", ageGroupFilter === "adolescents" ? "teens" : ageGroupFilter);
+    if (telehealthFilter) next.set("telehealth", telehealthFilter);
+    if (adaAccessibleFilter) next.set("wheelchairAccess", adaAccessibleFilter);
+    if (publishedSedationOnly) next.set("sedation", "yes");
+    setLocation(`${NY_DENTAL_WORKBOOK_PATH}${next.size ? `?${next.toString()}` : ""}`, { replace: true });
+  }, [useNyDentalWorkbook, searchQuery, cityFilter, conditionFilter, insuranceFilter, ageGroupFilter, telehealthFilter, adaAccessibleFilter, publishedSedationOnly, setLocation]);
 
   // A location URL is authoritative. Reset every scope field, including fields absent
   // from the next URL, so an explicit Alabama choice cannot retain an older country.
@@ -1234,7 +1253,7 @@ export default function DirectoryPage() {
     radiusKm: isAuthenticated && userLocation && strictRadiusOnly ? radiusKm ?? undefined : undefined,
     limit: DB_PAGE_SIZE,
     offset: dbOffset,
-  }, { keepPreviousData: true } as any);
+  }, { keepPreviousData: true, enabled: !useNyDentalWorkbook } as any);
   const filterCountInput = useMemo(() => ({
     query: searchQuery || undefined,
     condition: conditionFilter || undefined,
@@ -1268,7 +1287,7 @@ export default function DirectoryPage() {
   }), [searchQuery, conditionFilter, conditionSearchTerms, activeRegion, geoCountry, dbStateFilter, cityFilter, serviceFilter, professionFilter, insuranceFilter, languageFilter, ageGroupFilter, visitTypeFilter, availabilityFilter, telehealthFilter, adaAccessibleFilter, publishedSedationOnly, veteranBranchFilter, veteranEraFilter, veteranBenefitFilter, activeCategory, activeListingType, dbSortBy, isAuthenticated, userLocation, strictRadiusOnly, radiusKm]);
   const { data: filterCounts, isFetching: filterCountsFetching } = trpc.directory.getFilterCounts.useQuery(
     filterCountInput,
-    { staleTime: 30_000, keepPreviousData: true } as any,
+    { staleTime: 30_000, keepPreviousData: true, enabled: !useNyDentalWorkbook } as any,
   );
   const visibleConditionFilterOptions = useMemo(() => {
     if (!filterCounts) return conditionFilter ? [conditionFilter] : [];

@@ -71,6 +71,7 @@ import { podcastEpisodesRouter } from "./routers/podcastEpisodes";
 import { caregiverToolkitRouter } from "./routers/caregiverToolkit";
 import { dentalAccessRouter } from "./routers/dentalAccess";
 import { dentistryReviewRouter } from "./routers/dentistryReview";
+import { nyDentalWorkbookRouter } from "./routers/nyDentalWorkbook";
 import { veteransDirectoryRouter } from "./routers/veteransDirectory";
 import { clientTelemetryRouter } from "./routers/clientTelemetry";
 import { siteAnnouncementsRouter } from "./routers/siteAnnouncements";
@@ -139,6 +140,7 @@ export const appRouter = router({
   caregiverToolkit: caregiverToolkitRouter,
   dentalAccess: dentalAccessRouter,
   dentistryReview: dentistryReviewRouter,
+  nyDentalWorkbook: nyDentalWorkbookRouter,
   veteransDirectory: veteransDirectoryRouter,
   clientTelemetry: clientTelemetryRouter,
   siteAnnouncements: siteAnnouncementsRouter,

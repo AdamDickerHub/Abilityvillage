@@ -82,6 +82,7 @@ const staticPages = [
   { url: "/guides/puberty-support", priority: "0.8", changefreq: "monthly" as const },
   { url: "/guides/taxes-credits-records", priority: "0.7", changefreq: "monthly" as const },
   { url: "/guides/communication-choices", priority: "0.7", changefreq: "monthly" as const },
+  { url: "/dentistry/new-york", priority: "0.8", changefreq: "monthly" as const },
   { url: "/guides/community-health-centers", priority: "0.7", changefreq: "monthly" as const },
   { url: "/advocates/legal-navigator", priority: "0.8", changefreq: "monthly" as const },
   { url: "/advocates/legal-rights-resources", priority: "0.8", changefreq: "monthly" as const },
