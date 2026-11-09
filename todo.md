@@ -1,5 +1,10 @@
 # AbilityHub TODO
 
+## Current request November 9: Remaining native Veterans Academy modules
+- [x] Align the observed eight-module overview with the user's milestone and source-review original lessons in parallel; all eight dedicated reviewers returned complete lesson/source evidence, preserving educational, U.S. scope, no-live-AI and no-certification boundaries.
+- [x] Build native eight-module overview and connected lessons, optional module-number-only local progress, Module 7 scenario/prompt/knowledge practice and Module 8 editable copy/download/print action plan; connect the existing Veterans program and guides without requiring an account or saving learner fields.
+- [ ] Validate lesson/progress/export functions, actual desktop/phone and keyboard journeys, privacy and same-host routes, titles/canonical metadata, TypeScript/build; checkpoint and verify trusted public deployment before completing this scope. Dedicated military-specialty and full résumé/business builder applications are separate, not implied by Academy worksheets.
+
 ## Current request November 9: Official Fostering the Future resources
 - [x] Review the official portal, public lesson catalog, privacy/disclaimers and current HUD FYI guidance; include seven exact lesson URLs, ages 18–24/180-day housing-referral window/local PHA route and conditional duration, with November 9 source review, privacy and availability caveats. Omit promotional/proposed funding claims.
 - [x] Add prominent compact guidance before hub directory/products and a detailed anchored Aging Out & Transition section. Preserve the local printable planner, country separation, same-host navigation and urgent support; no external account, plan submission, API integration or data writes. TypeScript/build, 113 focused content/planner/metadata checks and four desktop/390px browser journeys pass; phone screenshot rechecks and actual visual review pass.

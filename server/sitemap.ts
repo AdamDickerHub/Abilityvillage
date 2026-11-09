@@ -2,6 +2,7 @@ import { Express, Request, Response } from "express";
 import { sql } from "drizzle-orm";
 import { getDb } from "./db";
 import { COMMUNITY_HUB_REGISTRY } from "@shared/communityHubs";
+import { VETERANS_ACADEMY_MODULES, VETERANS_ACADEMY_PATH, academyModuleHref } from "@shared/veteransAcademy";
 
 const SITE_URL = "https://abilityvillage.com";
 const CACHE_TTL_MS = 60 * 60 * 1000;
@@ -60,6 +61,8 @@ const staticPages = [
   { url: "/accessibility", priority: "0.3", changefreq: "monthly" as const },
   { url: "/editorial-standards", priority: "0.4", changefreq: "monthly" as const },
   ...COMMUNITY_HUB_REGISTRY.map(({ href }) => ({ url: href, priority: "0.8", changefreq: "monthly" as const })),
+  { url: VETERANS_ACADEMY_PATH, priority: "0.7", changefreq: "monthly" as const },
+  ...VETERANS_ACADEMY_MODULES.map(({ id }) => ({ url: academyModuleHref(id), priority: "0.6", changefreq: "monthly" as const })),
   { url: "/history", priority: "0.7", changefreq: "monthly" as const },
   { url: "/history/what-was-9-11", priority: "0.7", changefreq: "monthly" as const },
   { url: "/benefits-guide", priority: "0.9", changefreq: "monthly" as const },

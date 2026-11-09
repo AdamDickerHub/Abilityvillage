@@ -27,6 +27,7 @@ import {
   navigateDemo,
   type ProgramAreaId,
 } from "@shared/veteransAIProgram";
+import { VETERANS_ACADEMY_PATH } from "@shared/veteransAcademy";
 
 const focusRing =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-4";
@@ -231,6 +232,9 @@ export default function VeteransAITransition() {
                   one manageable next step—at your own pace.
                 </p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                  <Link href={VETERANS_ACADEMY_PATH} className={primaryButton}>
+                    Explore all 8 Academy modules <BookOpen className="h-5 w-5" aria-hidden="true" />
+                  </Link>
                   <a href="#starting-point" className={primaryButton}>
                     Find my starting point{" "}
                     <ArrowRight className="h-5 w-5" aria-hidden="true" />

@@ -13,6 +13,7 @@ import { getHubWebsite } from "../../shared/hubWebsite";
 import { getHubShareMetadataHostname } from "../hubShareMetadataHost";
 import { LEGAL_RIGHTS_PATH, LEGAL_RIGHTS_TITLE, LEGAL_RIGHTS_DESCRIPTION } from "../../shared/legalRightsResources";
 import { NY_DENTAL_WORKBOOK_PATH, NY_DENTAL_WORKBOOK_TITLE, NY_DENTAL_WORKBOOK_DESCRIPTION } from "../../shared/nyDentalWorkbook";
+import { getVeteransAcademyMetadata } from "../../shared/veteransAcademyMetadata";
 const CANONICAL_ORIGIN = "https://abilityvillage.com";
 const DEFAULT_PREVIEW_IMAGE = `${CANONICAL_ORIGIN}/manus-storage/ability-village-link-preview_aa85d366.jpg`;
 const SHOP_PREVIEW_IMAGE = `${CANONICAL_ORIGIN}/manus-storage/ability-village-shop-preview_92b590c7.jpg`;
@@ -166,6 +167,13 @@ function previewForRoute(requestUrl: string): RoutePreview {
     siteName: `Ability Village · ${hubWebsite.name}`,
   };
   if (path === "/admin" || path.startsWith("/admin/") || path === "/editors" || path.startsWith("/editors/")) return PRIVATE_WORKSPACE_PREVIEW;
+  const academy = getVeteransAcademyMetadata(path);
+  if (academy) {
+    const veteransHub = getHubWebsiteContentForRoot("/veterans")!;
+    return { title: `${academy.title} | Ability Village`, description: academy.description,
+      image: new URL(veteransHub.image, CANONICAL_ORIGIN).toString(), imageAlt: veteransHub.imageAlt,
+      imageWidth: 1440, imageHeight: 960, ...(academy.noindex ? { robots: "noindex, nofollow" } : {}) };
+  }
   if (path === NY_DENTAL_WORKBOOK_PATH) {
     const dentalHub = getHubWebsiteContentForRoot("/dentistry")!;
     return { title: `${NY_DENTAL_WORKBOOK_TITLE} | Ability Village`, description: NY_DENTAL_WORKBOOK_DESCRIPTION,

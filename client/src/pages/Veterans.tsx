@@ -6,7 +6,7 @@ import AccordionList from "@/components/AccordionList";
 import PrintShareBar from "@/components/PrintShareBar";
 import OrgFilterBar, { OrgItem } from "@/components/OrgFilterBar";
 import {
-  Shield, Star, Heart, Users, ChevronRight, ArrowRight, Phone,
+  Shield, Star, Heart, Users, ChevronRight, ArrowRight, Phone, BookOpen,
 } from "lucide-react";
 import {
   Brain, DollarSign, Car, Briefcase, Scale, Globe, Building2, AlertTriangle, ExternalLink, FileText
@@ -143,7 +143,10 @@ export default function VeteransPage() {
                       <p className="mt-3 max-w-3xl text-lg leading-relaxed text-slate-700">Learn AI safely, translate your experience into civilian work, explore a business idea, find source-reviewed resources, choose accessible tools, and prepare for human mentorship.</p>
                       <p className="mt-3 text-base leading-7 text-slate-700">Use a private, rule-based starting-point tool and a clearly labeled Navigator demonstration. No account is required. Live AI and Ability Village mentor matching are not active.</p>
                     </div>
-                    <Link href={VETERAN_AI_PROGRAM_PATH} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-teal-800 px-5 py-3 text-base font-bold text-white transition-colors hover:bg-teal-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-800 focus-visible:ring-offset-2">Explore AI &amp; Next Chapter <ArrowRight className="h-5 w-5" aria-hidden="true" /></Link>
+                    <div className="flex min-w-0 flex-col gap-3">
+                      <Link href={VETERAN_AI_PROGRAM_PATH} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-teal-800 px-5 py-3 text-base font-bold text-white transition-colors hover:bg-teal-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-800 focus-visible:ring-offset-2">Explore AI &amp; Next Chapter <ArrowRight className="h-5 w-5" aria-hidden="true" /></Link>
+                      <Link href={`${VETERAN_AI_PROGRAM_PATH}/academy`} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-teal-800 bg-white px-5 py-3 text-base font-bold text-teal-900 hover:bg-teal-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-800 focus-visible:ring-offset-2">Open the 8-module Academy <BookOpen className="h-5 w-5" aria-hidden="true" /></Link>
+                    </div>
                   </div>
                 </section>
 		                <VeteransHubGuideFinder />
