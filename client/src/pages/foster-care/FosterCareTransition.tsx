@@ -1,6 +1,7 @@
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import { Home, Heart, DollarSign, Scale, Users, Globe, BookOpen, Baby, Building2, ExternalLink, CheckCircle, ChevronRight, AlertTriangle, HandHeart, Brain, Stethoscope, GraduationCap, Briefcase, Home as HomeIcon } from "lucide-react";
 import SEO from "@/components/SEO";
+import FosteringFutureResources from "@/components/FosteringFutureResources";
 
 const FOSTER_NAV: HubNavItem[] = [
   { label: "Foster Care Resource Hub", href: "/foster-care", icon: Home },
@@ -33,6 +34,8 @@ export default function FosterCareTransition() {
       <div className="prose prose-gray max-w-none mb-10">
         <p className="text-gray-700 text-lg leading-relaxed">Each year, approximately <strong>20,000 young people "age out" of foster care</strong> in the United States — meaning they leave the system at age 18 (or older in states with extended care) without being reunified with family or adopted. Without support, these young adults face disproportionate rates of homelessness, unemployment, incarceration, and poverty. This guide covers every resource available to help them succeed.</p>
       </div>
+
+      <FosteringFutureResources />
 
       {/* Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">

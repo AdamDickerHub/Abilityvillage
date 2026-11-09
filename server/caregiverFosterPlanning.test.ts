@@ -29,8 +29,9 @@ describe("caregiver and foster transition planning tools", () => {
     expect(app).toContain('path="/tools/caregiver-respite-planner"');
     expect(app).toContain('path="/tools/foster-care-transition-plan"');
     expect(read("client/src/pages/Parents.tsx")).toContain('href="/tools/caregiver-respite-planner"');
-    expect(read("client/src/pages/Caregivers.tsx")).toContain('href="/tools/caregiver-respite-planner"');
-    expect(read("client/src/pages/FosterCare.tsx")).toContain('href="/tools/foster-care-transition-plan"');
+    expect(read("client/src/pages/Caregivers.tsx")).toContain("<CaregiverQuickActions");
+    expect(read("client/src/components/CaregiverQuickActions.tsx")).toContain('href: "/tools/caregiver-respite-planner"');
+    expect(read("client/src/pages/FosterCare.tsx")).toContain('href: "/tools/foster-care-transition-plan"');
   });
 
   it("extends reusable country-first discovery to Advocates, Volunteers, and Medical Tourism", () => {

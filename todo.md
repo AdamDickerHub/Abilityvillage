@@ -1,5 +1,10 @@
 # AbilityHub TODO
 
+## Current request November 9: Official Fostering the Future resources
+- [x] Review the official portal, public lesson catalog, privacy/disclaimers and current HUD FYI guidance; include seven exact lesson URLs, ages 18–24/180-day housing-referral window/local PHA route and conditional duration, with November 9 source review, privacy and availability caveats. Omit promotional/proposed funding claims.
+- [x] Add prominent compact guidance before hub directory/products and a detailed anchored Aging Out & Transition section. Preserve the local printable planner, country separation, same-host navigation and urgent support; no external account, plan submission, API integration or data writes. TypeScript/build, 113 focused content/planner/metadata checks and four desktop/390px browser journeys pass; phone screenshot rechecks and actual visual review pass.
+- [ ] Validate content safeguards, desktop/phone and keyboard navigation, TypeScript and production build; save a checkpoint and verify trusted public HTTPS before recording completion.
+
 ## Current request November 6: Approved New York dental workbook collection
 - [x] Inspect all workbook tabs and validate 181 unique master records; preserve category evidence, source dates and original location/program identity. User explicitly approved the full workbook with source labels and safeguards on November 6.
 - [x] Add the exact workbook collection as public, unverified-for-clinical-fit dental listings — guarded transaction committed exactly 181 unique entries after cdec275d deployed, with clinical/featured flags OFF, unknown insurance/telehealth and null coordinates. Existing reviewed public listings and private candidates were asserted unchanged; no Firebase, billing or directory deletions.

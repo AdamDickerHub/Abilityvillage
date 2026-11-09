@@ -26,6 +26,7 @@ import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
 import HubProductCollection from "@/components/HubProductCollection";
 import { GuidedStartCta } from "@/components/StartWithSituation";
 import HubLocalDiscovery from "@/components/HubLocalDiscovery";
+import FosteringFutureResources from "@/components/FosteringFutureResources";
 
 
 const navy = "oklch(0.22 0.06 240)";
@@ -103,6 +104,7 @@ export default function FosterCarePage() {
               </div>
             </div>
           </section>
+	          <FosteringFutureResources compact />
 	          <HubLocalDiscovery hubName="Foster Care" directoryQuery="foster care disability support" description="Find foster-family support, child services, advocacy, and disability resources near you." />
 	          <HubProductCollection title="Books and practical resources" description="Explore general trauma-informed parenting, foster-family organization, and sensory comfort resources alongside the free placement, rights, school, and support guides in this hub." queries={[{ label: "Trauma-informed parenting books", query: "trauma informed parenting books foster care", note: "General reading to complement individualized support and training." }, { label: "Foster family planners", query: "foster family organization planners", note: "General tools for routines, appointments, and records." }, { label: "Sensory comfort resources", query: "sensory comfort support items children", note: "General comfort items to consider based on each child’s needs and preferences." }]} />
 	            <section>
