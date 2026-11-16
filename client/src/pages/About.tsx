@@ -3,6 +3,7 @@ import PageLayout from "@/components/PageLayout";
 import { Link } from "wouter";
 import { Globe, Heart, Users, Shield, CheckCircle, Accessibility, Quote, ExternalLink, FileText, Linkedin } from "lucide-react";
 import SEO from "@/components/SEO";
+import AbilityVillageLogo from "@/components/AbilityVillageLogo";
 
 const values = [
   { icon: Heart, title: "Compassion First", desc: "Every resource, every listing, every word on this site is written with empathy for the people and families we serve." },
@@ -68,8 +69,8 @@ export default function AboutPage() {
               </div>
             </div>
             <div className="relative">
-              <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=80" alt="Community" className="w-full rounded-2xl shadow-lg object-cover h-96" />
-              <div className="absolute -bottom-4 -left-4 p-4 bg-white rounded-2xl shadow-lg">
+              <AbilityVillageLogo className="mx-auto block w-full max-w-xl" />
+              <div className="mt-4 w-fit p-4 bg-white rounded-2xl shadow-lg">
                 <div className="flex items-center gap-2">
                   <div className="w-8 h-8 rounded-full flex items-center justify-center" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
                     <Heart className="h-4 w-4 text-white" />

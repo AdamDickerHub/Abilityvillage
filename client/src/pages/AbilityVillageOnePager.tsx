@@ -15,6 +15,7 @@ import {
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
+import AbilityVillageLogo from "@/components/AbilityVillageLogo";
 import OnePagerShareTools from "@/components/OnePagerShareTools";
 import { useOnePagerTracking } from "@/hooks/useOnePagerTracking";
 import { COMMUNITY_HUB_COUNT, COMMUNITY_HUB_REGISTRY } from "@shared/communityHubs";
@@ -181,6 +182,7 @@ export default function AbilityVillageOnePager() {
               <div className="relative mx-auto w-full max-w-md print:hidden">
                 <div className="absolute -inset-5 rounded-full border border-white/10" />
                 <div className="absolute -inset-1 rounded-[1.75rem] border border-white/10 bg-white/[0.04]" />
+                <AbilityVillageLogo className="relative mx-auto mb-5 block w-full max-w-[15rem]" loading="eager" />
                 <div className="relative grid grid-cols-2 gap-3 rounded-[1.6rem] border border-white/15 bg-slate-950/25 p-4 backdrop-blur-sm sm:p-5">
                   {[
                     { value: String(COMMUNITY_HUB_COUNT), label: "Resource Hubs", icon: UsersRound },

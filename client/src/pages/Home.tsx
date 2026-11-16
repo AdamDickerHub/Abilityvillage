@@ -16,6 +16,7 @@ import {
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
+import AbilityVillageLogo from "@/components/AbilityVillageLogo";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import HubVisualMark from "@/components/HubVisualMark";
 import { trpc } from "@/lib/trpc";
@@ -311,6 +312,7 @@ export default function Home() {
         <section className="bg-slate-950 py-14 text-white sm:py-16" aria-labelledby="why-ability-village-heading">
           <div className="container grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
             <div>
+              <AbilityVillageLogo className="mb-6 block w-full max-w-[15rem]" />
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-amber-300">Why Ability Village works</p>
               <h2 id="why-ability-village-heading" className="mt-3 text-3xl font-bold leading-tight sm:text-4xl" style={{ fontFamily: "'Playfair Display', serif" }}>Clear guidance. Practical next steps. Support for real life.</h2>
             </div>

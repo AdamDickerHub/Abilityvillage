@@ -1,11 +1,12 @@
 import { Link, useLocation } from "wouter";
-import { Accessibility, ArrowRight, Heart, LifeBuoy, Mail } from "lucide-react";
+import { ArrowRight, Heart, LifeBuoy, Mail } from "lucide-react";
 import NewsletterSignup from "./NewsletterSignup";
 import { getGroupedPublishedHubs } from "@shared/hubArchitecture";
 import { getHubWebsite } from "@shared/hubWebsite";
 import { getHubWebsiteContentForPath, hubWebsiteContent } from "@shared/hubWebsiteContent";
 import HubWebsiteFooter from "./HubWebsiteFooter";
 import { type HubWebsiteKey } from "./HubWebsiteHeader";
+import AbilityVillageLogo from "./AbilityVillageLogo";
 
 const hubGroups = getGroupedPublishedHubs();
 
@@ -74,10 +75,9 @@ function MainFooter() {
       <div className="container py-12 md:py-14">
         <div className="grid gap-10 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,2.1fr)]">
           <section aria-label="About Ability Village" className="max-w-sm">
-            <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-700"><Accessibility className="h-6 w-6 text-white" /></span>
-              <span className="text-2xl font-bold" style={{ fontFamily: "'Playfair Display', serif" }}><span className="text-teal-200">Ability</span><span className="text-amber-300">Village</span></span>
-            </div>
+            <Link href="/" aria-label="Ability Village home" className="block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-4 focus-visible:ring-offset-slate-900">
+              <AbilityVillageLogo sizes="(max-width: 640px) calc(100vw - 48px), 384px" />
+            </Link>
             <p className="mt-4 text-sm leading-6 text-slate-300">Practical information, tools, and pathways for people with disabilities, families, caregivers, educators, Veterans, and communities.</p>
             <a href="mailto:info@abilityvillage.com" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-slate-200 transition-colors hover:text-white"><Mail className="h-4 w-4" /> info@abilityvillage.com</a>
             <div className="mt-7 rounded-2xl border border-slate-700 bg-slate-900/45 p-4">

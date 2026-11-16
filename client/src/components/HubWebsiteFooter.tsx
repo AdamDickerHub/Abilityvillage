@@ -1,9 +1,10 @@
 import { type CSSProperties } from "react";
 import { Link } from "wouter";
-import { ArrowUpRight, Compass, HeartHandshake, LifeBuoy } from "lucide-react";
+import { ArrowUpRight, LifeBuoy } from "lucide-react";
 import { getHubWebsiteHomeHref, type HubWebsiteKey } from "./HubWebsiteHeader";
 import { hubWebsiteContent } from "@shared/hubWebsiteContent";
 import { getHubWebsiteCrisisHref } from "@shared/hubWebsite";
+import AbilityVillageLogo from "./AbilityVillageLogo";
 
 const mainSiteLinks = [
   { label: "All Ability Village hubs", href: "https://abilityvillage.com/hubs" },
@@ -17,7 +18,6 @@ const mainSiteLinks = [
 
 export default function HubWebsiteFooter({ websiteKey }: { websiteKey: HubWebsiteKey }) {
   const website = hubWebsiteContent[websiteKey];
-  const IdentityIcon = websiteKey === "caregivers" ? HeartHandshake : Compass;
   const crisisHref = getHubWebsiteCrisisHref(websiteKey);
   const linkClass = "rounded-sm text-base leading-7 text-[#dae6e9] underline decoration-white/25 underline-offset-4 hover:text-white hover:decoration-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f4a261] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hub-accent)]";
 
@@ -43,16 +43,9 @@ export default function HubWebsiteFooter({ websiteKey }: { websiteKey: HubWebsit
 
       <div className="container grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)_minmax(0,1fr)] lg:gap-14">
         <section aria-label={`About ${website.name}`} className="max-w-md">
-          <Link href={getHubWebsiteHomeHref(websiteKey)} className="inline-flex items-start gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f4a261] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--hub-accent)]">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/5">
-              <IdentityIcon aria-hidden="true" className="h-6 w-6 text-[#b9dcda]" strokeWidth={1.7} />
-            </span>
-            <span>
-              <span className="block text-[14px] font-bold leading-5" style={{ fontFamily: "'Playfair Display', serif" }}>
-                <span className="text-[#b9dcda]">Ability</span><span className="text-[#f4a261]"> Village</span>
-              </span>
-              <span className="mt-1 block text-2xl font-bold leading-8" style={{ fontFamily: "'Playfair Display', serif" }}>{website.name}</span>
-            </span>
+          <Link href={getHubWebsiteHomeHref(websiteKey)} aria-label={`${website.name} website home`} className="block max-w-sm rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f4a261] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--hub-accent)]">
+            <AbilityVillageLogo sizes="(max-width: 640px) calc(100vw - 48px), 384px" />
+            <span className="mt-4 block text-2xl font-bold leading-8" style={{ fontFamily: "'Playfair Display', serif" }}>{website.name}</span>
           </Link>
           <p className="mt-5 text-base leading-7 text-[#dae6e9]">{website.description}</p>
           <p className="mt-3 text-base leading-7 text-[#dae6e9]">An Ability Village hub, with shared resources and account services.</p>

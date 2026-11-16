@@ -171,7 +171,7 @@ export default function SchoolOptionsGuide() {
             "url": "https://abilityvillage.com",
             "logo": {
               "@type": "ImageObject",
-              "url": "https://abilityvillage.com/manus-storage/hero-main_4305d6b6.jpg"
+              "url": "https://abilityvillage.com/manus-storage/ability-village-emblem-1200_1e841235.webp"
             }
           },
           "mainEntityOfPage": {

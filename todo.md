@@ -1,5 +1,10 @@
 # AbilityHub TODO
 
+## Current request November 16: New supplied logo outside menu bars
+- [x] Preserve supplied 3:2 artwork and create two optimized managed-storage variants; record unchanged central, hub and dashboard menu-file baselines.
+- [x] Apply the new emblem to central/all-seventeen-hub footers, homepage Why Ability Village works, About mission visual, general/audience overviews and organization/publisher logo metadata. Keep menu-bar files byte-identical, preserve hub imagery, team/hero/video/partner marks and petition social cards. TypeScript/build, 174 source/render/metadata/mission tests and fourteen real desktop/390px logo/navigation preview journeys pass; actual preview visuals reviewed.
+- [ ] Validate menu preservation, responsive full-artwork rendering, same-host home links and retained urgent navigation; TypeScript/build, preview and trusted public checks, then save the verified completion checkpoint.
+
 ## Current request November 9: Remaining native Veterans Academy modules
 - [x] Align the observed eight-module overview with the user's milestone and source-review original lessons in parallel; all eight dedicated reviewers returned complete lesson/source evidence, preserving educational, U.S. scope, no-live-AI and no-certification boundaries.
 - [x] Build native eight-module overview and connected lessons, optional module-number-only local progress, Module 7 scenario/prompt/knowledge practice and Module 8 editable copy/download/print action plan; connect the existing Veterans program and guides without requiring an account or saving learner fields.
