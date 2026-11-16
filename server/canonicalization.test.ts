@@ -28,8 +28,8 @@ describe("crawler-visible canonicalization", () => {
   it("normalizes absolute and relative SEO component URLs without creating a duplicate origin", () => {
     const seo = readFileSync(resolve(root, "client/src/components/SEO.tsx"), "utf8");
     const condition = readFileSync(resolve(root, "client/src/pages/ConditionDetail.tsx"), "utf8");
-    expect(seo).toContain("function absoluteSiteUrl");
-    expect(seo).toContain('url.startsWith("https://")');
+    expect(seo).toContain('getCanonicalUrl } from "@shared/canonicalUrl"');
+    expect(seo).toContain('const fullUrl = getCanonicalUrl(url, requestUrl)');
     expect(condition).toContain('document.querySelector(\'link[rel="canonical"]\')');
     expect(condition).toContain('canonical.setAttribute("href", url)');
   });

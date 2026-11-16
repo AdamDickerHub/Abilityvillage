@@ -195,10 +195,12 @@ async function expectOwnWebsite(page: Page, website: HubWebsiteContent) {
   expect(await home.count()).toBe(1);
   expect(await home.getAttribute("href")).toBe("/");
   const footerNavigation = footer.getByRole("navigation", { name: `${website.name} guide links`, exact: true });
+  await footerNavigation.locator("summary").click();
   expect(await footerNavigation.getByRole("link", { name: "Website home", exact: true }).getAttribute("href")).toBe("/");
   for (const item of website.navigation) {
     expect(await footerNavigation.getByRole("link", { name: item.label, exact: true }).getAttribute("href")).toBe(item.href);
   }
+  await footerNavigation.locator("summary").click();
   return { masthead, home };
 }
 

@@ -31,6 +31,7 @@ import {
 import { listings, type Listing } from "@/data/listings";
 import SEO from "@/components/SEO";
 import ProtectedDownloadButton from "@/components/ProtectedDownloadButton";
+import { CANONICAL_SITE_ORIGIN, getCanonicalUrl } from "@shared/canonicalUrl";
 
 // Map blog categories → listing condition/category keywords for matching
 const CATEGORY_TO_KEYWORDS: Record<string, string[]> = {
@@ -118,8 +119,8 @@ export default function BlogPost() {
   // SEO meta tag injection
   useEffect(() => {
     if (!post) return;
-    const siteUrl = window.location.origin;
-    const postUrl = `${siteUrl}/blog/${post.slug}`;
+    const siteUrl = CANONICAL_SITE_ORIGIN;
+    const postUrl = getCanonicalUrl(`/blog/${post.slug}`, window.location.href);
     const description = post.excerpt ?? post.content.slice(0, 160).replace(/[#*`]/g, "");
     const image = post.coverImage ?? `${siteUrl}/og-default.jpg`;
 
@@ -130,8 +131,9 @@ export default function BlogPost() {
       let el = document.querySelector(selector) as HTMLMetaElement | null;
       if (!el) {
         el = document.createElement("meta");
-        const [attrName, attrVal] = selector.replace('[', '').replace(']', '').split('="');
-        el.setAttribute(attrName, attrVal?.replace('"', '') ?? '');
+        const attribute = /\[(name|property)="([^"]+)"\]/.exec(selector);
+        if (!attribute) return;
+        el.setAttribute(attribute[1], attribute[2]);
         document.head.appendChild(el);
       }
       el.setAttribute(attr, value);
@@ -149,7 +151,9 @@ export default function BlogPost() {
     setMeta('meta[name="twitter:image"]', 'content', image);
 
     // Canonical link
-    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    const canonicals = document.querySelectorAll<HTMLLinkElement>('link[rel="canonical"]');
+    let canonical = canonicals.item(0);
+    canonicals.forEach(el => { if (el !== canonical) el.remove(); });
     if (!canonical) {
       canonical = document.createElement('link');
       canonical.rel = 'canonical';

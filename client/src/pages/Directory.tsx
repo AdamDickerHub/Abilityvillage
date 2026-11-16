@@ -1616,17 +1616,19 @@ export default function DirectoryPage() {
         : activeListingType === "all"
           ? "Global Disability Directory"
           : `${listingTypeLabel} Directory`;
-  const directoryCanonicalHref = directoryHref();
+  // Search URLs remain interactive/deep-linkable; only metadata collapses them.
+  const directorySearchHref = directoryHref();
+  const directoryCanonicalHref = "/directory";
 
   useEffect(() => {
     trackRecentlyViewed({
-      id: `directory:${directoryCanonicalHref}`,
+      id: `directory:${directorySearchHref}`,
       kind: "directory",
       title: directoryTitle,
       subtitle: activeRegion !== "all" ? (REGION_LABELS[activeRegion]?.label ?? activeRegion) : "Worldwide directory",
-      href: directoryCanonicalHref,
+      href: directorySearchHref,
     });
-  }, [activeRegion, directoryCanonicalHref, directoryTitle]);
+  }, [activeRegion, directorySearchHref, directoryTitle]);
 
   const openRecentProfile = (item: RecentlyViewedItem) => {
     const listing = item.data?.listing;
@@ -1666,7 +1668,7 @@ export default function DirectoryPage() {
       heroColor="oklch(0.22 0.06 240)"
       badge={`${totalMatchedListings.toLocaleString()} ${activeListingType === "Organization" ? "Organizations" : "Professionals"}`}
       breadcrumb={directoryBreadcrumb.map(({ name, href }) => ({ label: name, href }))}
-      breadcrumbAccessory={<RecentlyViewed variant="light" excludeHref={directoryCanonicalHref} className="mb-4" onOpenProfile={openRecentProfile} />}
+      breadcrumbAccessory={<RecentlyViewed variant="light" excludeHref={directorySearchHref} className="mb-4" onOpenProfile={openRecentProfile} />}
     >
       <div className="max-w-7xl mx-auto px-4 py-8">
         {isDetecting && <div role="status" aria-live="polite" className="mb-5 flex items-center gap-3 rounded-2xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-950"><Loader2 className="h-4 w-4 shrink-0 animate-spin text-sky-700 motion-reduce:animate-none" /><span><strong>Finding your approximate location…</strong> Your selected directory filters stay in control.</span></div>}

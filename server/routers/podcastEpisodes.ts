@@ -1,5 +1,6 @@
 import { and, desc, eq } from "drizzle-orm";
 import { z } from "zod";
+import { TRPCError } from "@trpc/server";
 import { podcastEpisodes, podcastShows } from "../../drizzle/schema";
 import { getDb } from "../db";
 import { publicProcedure, router } from "../_core/trpc";
@@ -8,7 +9,7 @@ const parseTags = (value: string) => { try { const parsed = JSON.parse(value); r
 
 export const podcastEpisodesRouter = router({
   byPath: publicProcedure.input(z.object({ showSlug: z.string().min(1).max(256), episodeSlug: z.string().min(1).max(256) })).query(async ({ input }) => {
-    const db = await getDb(); if (!db) return null;
+    const db = await getDb(); if (!db) throw new TRPCError({ code: "SERVICE_UNAVAILABLE", message: "This episode is temporarily unavailable. Please try again shortly." });
     const [show] = await db.select().from(podcastShows).where(and(eq(podcastShows.slug, input.showSlug), eq(podcastShows.status, "published"))).limit(1);
     if (!show) return null;
     const [episode] = await db.select().from(podcastEpisodes).where(and(eq(podcastEpisodes.showId, show.id), eq(podcastEpisodes.slug, input.episodeSlug), eq(podcastEpisodes.status, "published"))).limit(1);

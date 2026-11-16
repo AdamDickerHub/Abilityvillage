@@ -3,6 +3,7 @@ import { sql } from "drizzle-orm";
 import { getDb } from "./db";
 import { COMMUNITY_HUB_REGISTRY } from "@shared/communityHubs";
 import { VETERANS_ACADEMY_MODULES, VETERANS_ACADEMY_PATH, academyModuleHref } from "@shared/veteransAcademy";
+import { PUBLIC_CONDITION_SITEMAP_SLUGS } from "@shared/publicConditionRegistry";
 
 const SITE_URL = "https://abilityvillage.com";
 const CACHE_TTL_MS = 60 * 60 * 1000;
@@ -12,34 +13,6 @@ type SitemapCache = { expiresAt: number; xml: string };
 
 const cache = new Map<string, SitemapCache>();
 
-// All canonical public condition slugs.
-const conditionSlugs = [
-  "22q11-deletion-syndrome", "acquired-brain-injury", "adhd", "agenesis-of-corpus-callosum",
-  "albinism", "alopecia", "alzheimers-disease", "amputations", "angelman-syndrome",
-  "anxiety-disorders", "apraxia-of-speech", "arthritis", "asperger-syndrome",
-  "auditory-processing-disorder", "autism-spectrum-disorder", "bipolar-disorder",
-  "blindness", "brain-tumors", "burns", "cerebral-palsy", "charge-syndrome",
-  "childhood-disintegrative-disorder", "chronic-fatigue-syndrome", "chronic-pain",
-  "cleft-lip-and-palate", "clubfoot", "cornelia-de-lange-syndrome", "cri-du-chat-syndrome",
-  "cystic-fibrosis", "deafblindness", "depression", "diabetes", "down-syndrome",
-  "dyscalculia", "dysgraphia", "dyslexia", "dyspraxia", "ehlers-danlos-syndrome",
-  "epilepsy", "fetal-alcohol-spectrum-disorder", "fibromyalgia", "fragile-x-syndrome",
-  "galactosemia", "hearing-loss", "hemophilia", "hydrocephalus", "hypotonia",
-  "intellectual-disability", "juvenile-idiopathic-arthritis", "kabuki-syndrome",
-  "klinefelter-syndrome", "landau-kleffner-syndrome", "learning-disabilities",
-  "leukodystrophies", "lupus", "lyme-disease", "microcephaly", "moebius-syndrome",
-  "multiple-sclerosis", "muscular-dystrophy", "myasthenia-gravis", "neurofibromatosis",
-  "nonverbal-learning-disability", "noonan-syndrome", "ocd", "osteogenesis-imperfecta",
-  "phelan-mcdermid-syndrome", "phenylketonuria", "postpartum-depression",
-  "prader-willi-syndrome", "ptsd", "rare-chromosomal-disorders", "rett-syndrome",
-  "schizophrenia", "selective-mutism", "sensory-processing-disorder",
-  "sickle-cell-disease", "smith-magenis-syndrome", "sotos-syndrome",
-  "spina-bifida", "spinal-cord-injury", "spinal-muscular-atrophy",
-  "stroke", "sturge-weber-syndrome", "tay-sachs-disease", "tourette-syndrome",
-  "traumatic-brain-injury", "treacher-collins-syndrome", "tuberous-sclerosis",
-  "turner-syndrome", "visual-impairment", "williams-syndrome", "wolfram-syndrome", "xp-xeroderma-pigmentosum",
-];
-
 // Canonical indexable information, hub, guide, and discovery landing pages. Private account,
 // editor, submission, checkout, preview, and tool-state routes are intentionally excluded.
 const staticPages = [
@@ -48,6 +21,7 @@ const staticPages = [
   { url: "/directory", priority: "0.9", changefreq: "daily" as const },
   { url: "/professionals", priority: "0.8", changefreq: "weekly" as const },
   { url: "/resources", priority: "0.8", changefreq: "weekly" as const },
+  { url: "/hubs", priority: "0.8", changefreq: "monthly" as const },
   { url: "/podcasts", priority: "0.8", changefreq: "weekly" as const },
   { url: "/support-groups", priority: "0.8", changefreq: "weekly" as const },
   { url: "/gardening", priority: "0.7", changefreq: "monthly" as const },
@@ -66,7 +40,6 @@ const staticPages = [
   { url: "/emotional-sensory-support", priority: "0.7", changefreq: "monthly" as const },
   { url: "/magazine", priority: "0.8", changefreq: "monthly" as const },
   { url: "/events", priority: "0.8", changefreq: "daily" as const },
-  { url: "/events/calendar", priority: "0.7", changefreq: "daily" as const },
   { url: "/blog", priority: "0.8", changefreq: "weekly" as const },
   { url: "/about", priority: "0.6", changefreq: "monthly" as const },
   { url: "/about/fact-sheet", priority: "0.8", changefreq: "monthly" as const },
@@ -78,14 +51,13 @@ const staticPages = [
   ...COMMUNITY_HUB_REGISTRY.map(({ href }) => ({ url: href, priority: "0.8", changefreq: "monthly" as const })),
   { url: VETERANS_ACADEMY_PATH, priority: "0.7", changefreq: "monthly" as const },
   ...VETERANS_ACADEMY_MODULES.map(({ id }) => ({ url: academyModuleHref(id), priority: "0.6", changefreq: "monthly" as const })),
-  { url: "/history", priority: "0.7", changefreq: "monthly" as const },
   { url: "/history/what-was-9-11", priority: "0.7", changefreq: "monthly" as const },
   { url: "/benefits-guide", priority: "0.9", changefreq: "monthly" as const },
   { url: "/benefits/appeal-readiness", priority: "0.8", changefreq: "monthly" as const },
   { url: "/financial-benefits", priority: "0.7", changefreq: "monthly" as const },
   { url: "/iep", priority: "0.8", changefreq: "monthly" as const },
   { url: "/education/iep", priority: "0.8", changefreq: "monthly" as const },
-  { url: "/education/504-plan", priority: "0.8", changefreq: "monthly" as const },
+  { url: "/education/504", priority: "0.8", changefreq: "monthly" as const },
   { url: "/education/school-options-guide", priority: "0.8", changefreq: "monthly" as const },
   { url: "/education/resource-pack", priority: "0.7", changefreq: "monthly" as const },
   { url: "/funding/federal", priority: "0.7", changefreq: "monthly" as const },
@@ -138,24 +110,53 @@ function xmlEscape(value: string) {
   return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&apos;");
 }
 
-function toLastMod(value: unknown) {
-  const date = value ? new Date(String(value)) : new Date();
-  return Number.isNaN(date.getTime()) ? new Date().toISOString().slice(0, 10) : date.toISOString().slice(0, 10);
+function toLastMod(value: unknown): string | undefined {
+  if (value === null || value === undefined || value === "") return undefined;
+  if (!(value instanceof Date) && typeof value !== "string" && typeof value !== "number") return undefined;
+  const date = value instanceof Date ? value : new Date(value);
+  if (!Number.isFinite(date.getTime())) return undefined;
+  // Date parsing can normalize impossible calendar dates such as February 31.
+  if (typeof value === "string" && /^\d{4}-\d{2}-\d{2}/.test(value)) {
+    const day = value.slice(0, 10);
+    const parsedDay = new Date(`${day}T00:00:00.000Z`);
+    if (!Number.isFinite(parsedDay.getTime()) || parsedDay.toISOString().slice(0, 10) !== day) return undefined;
+  }
+  return date.toISOString().slice(0, 10);
 }
 
 function urlset(entries: SitemapEntry[]) {
-  const body = entries.map(entry => `  <url>\n    <loc>${xmlEscape(entry.loc)}</loc>${entry.lastmod ? `\n    <lastmod>${entry.lastmod}</lastmod>` : ""}${entry.changefreq ? `\n    <changefreq>${entry.changefreq}</changefreq>` : ""}${entry.priority ? `\n    <priority>${entry.priority}</priority>` : ""}\n  </url>`).join("\n");
+  // Deduplicate final canonical URLs, not raw rows or pre-serialization fields.
+  const unique = new Map<string, SitemapEntry>();
+  for (const entry of entries) {
+    const previous = unique.get(entry.loc);
+    if (!previous || (entry.lastmod && (!previous.lastmod || entry.lastmod > previous.lastmod))) {
+      unique.set(entry.loc, entry);
+    }
+  }
+  const body = Array.from(unique.values()).map(entry => `  <url>\n    <loc>${xmlEscape(entry.loc)}</loc>${entry.lastmod ? `\n    <lastmod>${entry.lastmod}</lastmod>` : ""}${entry.changefreq ? `\n    <changefreq>${entry.changefreq}</changefreq>` : ""}${entry.priority ? `\n    <priority>${entry.priority}</priority>` : ""}\n  </url>`).join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>`;
 }
 
 function sitemapIndex() {
-  const lastmod = toLastMod(new Date());
-  const body = sections.map(section => `  <sitemap>\n    <loc>${SITE_URL}${section.path}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </sitemap>`).join("\n");
+  const body = sections.map(section => `  <sitemap>\n    <loc>${SITE_URL}${section.path}</loc>\n  </sitemap>`).join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</sitemapindex>`;
 }
 
 function rawRows(result: unknown): Record<string, unknown>[] {
-  return (result as [Record<string, unknown>[], unknown])[0] ?? [];
+  if (!Array.isArray(result) || !Array.isArray(result[0])) {
+    throw new Error("Unexpected sitemap database response");
+  }
+  return result[0];
+}
+
+async function requireSitemapDb() {
+  const db = await getDb();
+  if (!db) throw new Error("Sitemap database unavailable");
+  return db;
+}
+
+function hasPublicSlug(row: Record<string, unknown>): boolean {
+  return typeof row.slug === "string" && row.slug.length > 0 && row.slug === row.slug.trim();
 }
 
 async function cachedXml(key: string, build: () => Promise<string>) {
@@ -167,48 +168,37 @@ async function cachedXml(key: string, build: () => Promise<string>) {
 }
 
 async function buildPagesSitemap() {
-  return urlset(staticPages.map(page => ({ loc: `${SITE_URL}${page.url}`, lastmod: toLastMod(new Date()), priority: page.priority, changefreq: page.changefreq })));
+  return urlset(staticPages.map(page => ({ loc: `${SITE_URL}${page.url}`, priority: page.priority, changefreq: page.changefreq })));
 }
 
 async function buildConditionsSitemap() {
-  return urlset(conditionSlugs.map(slug => ({ loc: `${SITE_URL}/conditions/${slug}`, lastmod: toLastMod(new Date()), priority: "0.8", changefreq: "monthly" as const })));
+  return urlset(PUBLIC_CONDITION_SITEMAP_SLUGS.map(slug => ({ loc: `${SITE_URL}/conditions/${encodeURIComponent(slug)}`, priority: "0.8", changefreq: "monthly" as const })));
 }
 
 async function buildBlogSitemap() {
-  const db = await getDb();
-  if (!db) return urlset([]);
+  const db = await requireSitemapDb();
   const rows = rawRows(await db.execute(sql`SELECT slug, COALESCE(updatedAt,publishedAt,createdAt) AS last_modified FROM blog_posts WHERE published=true ORDER BY publishedAt DESC, id DESC`));
-  return urlset(rows.map(row => ({ loc: `${SITE_URL}/blog/${encodeURIComponent(String(row.slug))}`, lastmod: toLastMod(row.last_modified), priority: "0.7", changefreq: "monthly" as const })));
+  return urlset(rows.filter(hasPublicSlug).map(row => ({ loc: `${SITE_URL}/blog/${encodeURIComponent(String(row.slug))}`, lastmod: toLastMod(row.last_modified), priority: "0.7", changefreq: "monthly" as const })));
 }
 
 async function buildEventsSitemap() {
-  const db = await getDb();
-  if (!db) return urlset([]);
-  const rows = rawRows(await db.execute(sql`SELECT id, COALESCE(updatedAt,createdAt) AS last_modified FROM events WHERE status IN ('upcoming','ongoing') ORDER BY id DESC`));
-  return urlset(rows.map(row => ({ loc: `${SITE_URL}/events/${Number(row.id)}`, lastmod: toLastMod(row.last_modified), priority: "0.6", changefreq: "weekly" as const })));
+  const db = await requireSitemapDb();
+  // Narrow nomination within getById's public upcoming/past visibility; no mutations.
+  const rows = rawRows(await db.execute(sql`SELECT id, COALESCE(updatedAt,createdAt) AS last_modified FROM events WHERE status='upcoming' ORDER BY id DESC`));
+  return urlset(rows.filter(row => /^\d+$/.test(String(row.id)) && Number.isSafeInteger(Number(row.id)) && Number(row.id) > 0).map(row => ({ loc: `${SITE_URL}/events/${Number(row.id)}`, lastmod: toLastMod(row.last_modified), priority: "0.6", changefreq: "weekly" as const })));
 }
 
 async function buildPodcastsSitemap() {
-  const db = await getDb();
-  if (!db) return urlset([]);
+  const db = await requireSitemapDb();
   const rows = rawRows(await db.execute(sql`SELECT slug, COALESCE(updated_at,published_at,created_at) AS last_modified FROM podcast_shows WHERE status='published' ORDER BY updated_at DESC, id DESC`));
-  return urlset(rows.map(row => ({ loc: `${SITE_URL}/podcasts/${encodeURIComponent(String(row.slug))}`, lastmod: toLastMod(row.last_modified), priority: "0.7", changefreq: "weekly" as const })));
+  return urlset(rows.filter(hasPublicSlug).map(row => ({ loc: `${SITE_URL}/podcasts/${encodeURIComponent(String(row.slug))}`, lastmod: toLastMod(row.last_modified), priority: "0.7", changefreq: "weekly" as const })));
 }
 
-async function buildDirectorySitemap(sourceType: "professional" | "organization") {
-  const db = await getDb();
-  if (!db) return urlset([]);
-  const typeLabel = sourceType === "professional" ? "Professional" : "Organization";
-  const rows = rawRows(await db.execute(sql`SELECT DISTINCT region,country,state AS state_code FROM directory_listings WHERE type=${typeLabel} AND country IS NOT NULL AND country <> '' ORDER BY region ASC,country ASC,state ASC`));
-  const entries = rows.map(row => {
-    const target = new URL("/directory", SITE_URL);
-    target.searchParams.set("type", typeLabel);
-    if (row.region) target.searchParams.set("region", String(row.region));
-    if (row.country) target.searchParams.set("country", String(row.country));
-    if (row.state_code) target.searchParams.set("state", String(row.state_code));
-    return { loc: target.toString(), lastmod: toLastMod(new Date()), priority: "0.6", changefreq: "weekly" as const };
-  });
-  return urlset(entries);
+async function buildDirectorySitemap() {
+  // Intentionally empty, independent of database availability: filter URLs are
+  // visitor state canonicalized to /directory, nominated once in the pages map.
+  // Preserve both section endpoints and do not redirect or remove filtering.
+  return urlset([]);
 }
 
 function sendXml(res: Response, xml: string) {
@@ -225,7 +215,13 @@ function sitemapHandler(key: (typeof sections)[number]["key"], builder: () => Pr
       sendXml(res, await cachedXml(key, builder));
     } catch (error) {
       console.error(`[sitemap] Failed to generate ${key} sitemap`, error);
-      sendXml(res, urlset([]));
+      // A failed/unavailable read is not evidence that published content vanished.
+      res.status(503);
+      res.setHeader("Content-Type", "text/plain; charset=utf-8");
+      res.setHeader("X-Content-Type-Options", "nosniff");
+      res.setHeader("Cache-Control", "no-store");
+      res.setHeader("Retry-After", "300");
+      res.send("Sitemap temporarily unavailable. Please retry later.");
     }
   };
 }
@@ -238,8 +234,8 @@ export function registerSitemapRoute(app: Express): void {
   app.get("/sitemap-conditions.xml", sitemapHandler("conditions", buildConditionsSitemap));
   app.get("/sitemap-blog.xml", sitemapHandler("blog", buildBlogSitemap));
   app.get("/sitemap-events.xml", sitemapHandler("events", buildEventsSitemap));
-  app.get("/sitemap-directory-professionals.xml", sitemapHandler("professionals", () => buildDirectorySitemap("professional")));
-  app.get("/sitemap-directory-organizations.xml", sitemapHandler("organizations", () => buildDirectorySitemap("organization")));
+  app.get("/sitemap-directory-professionals.xml", sitemapHandler("professionals", buildDirectorySitemap));
+  app.get("/sitemap-directory-organizations.xml", sitemapHandler("organizations", buildDirectorySitemap));
   app.get("/sitemap-podcasts.xml", sitemapHandler("podcasts", buildPodcastsSitemap));
 
   app.get("/robots.txt", (_req, res) => {

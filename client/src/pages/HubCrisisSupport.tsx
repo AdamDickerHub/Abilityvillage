@@ -3,6 +3,7 @@ import { AlertTriangle, ArrowRight, CheckCircle2, ClipboardCheck, HeartHandshake
 import { useLayoutEffect } from "react";
 import PageLayout from "@/components/PageLayout";
 import SEO from "@/components/SEO";
+import { MissingPublicPage } from "@/components/PublicPageStatus";
 import { useLocalDraft } from "@/hooks/useLocalDraft";
 import { getHubCrisisGuide } from "@/data/hubCrisisGuides";
 
@@ -27,10 +28,10 @@ export default function HubCrisisSupport() {
     };
   }, [hub]);
 
-  if (!guide) return <PageLayout title="Crisis Support" section="community"><div className="container py-16"><h1 className="text-3xl font-bold">Crisis support guide not found</h1><Link href="/crisis-support" className="mt-4 inline-block text-teal-700 underline">View Community crisis guides</Link></div></PageLayout>;
+  if (!guide) return <MissingPublicPage title="Crisis support guide not found" description="There is no crisis support guide at this address. View our available Community crisis guides. If there is immediate danger, call 911; for emotional crisis support in the U.S., call or text 988." backHref="/crisis-support" backLabel="View Community crisis guides" />;
   const update = (key: keyof CrisisPlanDraft, value: string) => setPlan(current => ({ ...current, [key]: value }));
 
-  return <PageLayout title={`${guide.hubName}: Crisis Support & Safety Plan`} subtitle={guide.description} section="community" badge="Safety Planning" heroColor={guide.accent} accentColor={guide.accent} breadcrumb={[{ label: guide.hubName, href: guide.hubPath }]} skipHero={opensAtUrgentInformation}> 
+  return <PageLayout title={`${guide.hubName}: Crisis Support & Safety Plan`} subtitle={guide.description} section="community" badge="Safety Planning" heroColor={guide.accent} accentColor={guide.accent} breadcrumb={[{ label: guide.hubName, href: guide.hubPath }]} skipHero={opensAtUrgentInformation}>
     <SEO title={`${guide.hubName} Crisis Support & Safety Plan | Ability Village`} description={`Warning signs, immediate response steps, follow-up support, and a private printable safety plan for ${guide.hubName.toLowerCase()}.`} />
     <style>{`@media print {
       header, footer, main > section:first-child, .hub-crisis-print-exclude, .hub-crisis-plan-actions, .fixed { display: none !important; }

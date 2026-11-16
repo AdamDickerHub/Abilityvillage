@@ -27,8 +27,10 @@ describe("crawler sitemap delivery", () => {
     expect(sitemap).toContain('url: "/privacy"');
     expect(sitemap).toContain('url: "/editorial-standards"');
     expect(sitemap).toContain('WHERE published=true');
-    expect(sitemap).toContain("status IN ('upcoming','ongoing')");
-    expect(sitemap).toContain("WHERE type=${typeLabel}");
+    expect(sitemap).toContain("WHERE status='upcoming'");
+    expect(sitemap).toContain('async function buildDirectorySitemap()');
+    expect(sitemap).not.toContain("status IN ('upcoming','ongoing')");
+    expect(sitemap).not.toContain("WHERE type=${typeLabel}");
     expect(sitemap).not.toContain('url: "/admin"');
     expect(sitemap).not.toContain('url: "/account"');
   });

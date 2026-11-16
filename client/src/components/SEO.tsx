@@ -1,10 +1,13 @@
 import { useEffect } from "react";
 import { getHubPageTitles } from "@shared/hubTitles";
-import { getHubWebsite } from "@shared/hubWebsite";
 import { getHubWebsiteContentForRoot } from "@shared/hubWebsiteContent";
+import { CANONICAL_SITE_ORIGIN, getCanonicalUrl } from "@shared/canonicalUrl";
+import { getRobotsPolicy } from "@shared/publicIndexingPolicy";
 
 interface SEOProps {
   title?: string;
+  /** Preserve a page's existing custom title branding when needed. */
+  titleSuffix?: string;
   description?: string;
   image?: string;
   imageAlt?: string;
@@ -18,33 +21,34 @@ interface SEOProps {
   /** Update a homepage preview without removing its own structured data. */
   preserveExistingJsonLd?: boolean;
   noindex?: boolean;
+  /** Defaults to follow on public pages and nofollow when noindex is requested. */
+  followLinks?: boolean;
 }
 
 const DEFAULT_TITLE = "Ability Village | Disability & Special Needs Support";
 const DEFAULT_DESC = "Find verified professionals, organizations, and resources for disability and special needs support across 100+ countries. Covering 120+ conditions worldwide.";
 const DEFAULT_IMAGE = "https://abilityvillage.com/manus-storage/ability-village-link-preview_aa85d366.jpg";
-const SITE_URL = "https://abilityvillage.com";
+const SITE_URL = CANONICAL_SITE_ORIGIN;
 
-function absoluteSiteUrl(url?: string) {
-  if (!url) return SITE_URL;
-  if (url.startsWith("http://") || url.startsWith("https://")) return url;
-  return new URL(url, SITE_URL).toString();
-}
-
-export default function SEO({ title, description, image, imageAlt, imageWidth = 1200, imageHeight = 630, url, type = "website", keywords, breadcrumbs, jsonLd, preserveExistingJsonLd = false, noindex = false }: SEOProps) {
-  const metadataPath = url ?? (typeof window === "undefined" ? "" : window.location.pathname);
-  const hostWebsite = typeof window === "undefined" ? null : getHubWebsite(window.location.hostname);
-  const resolvedMetadataPath = metadataPath === "/" && hostWebsite ? hostWebsite.rootPath : metadataPath;
+export default function SEO({ title, titleSuffix = "Ability Village", description, image, imageAlt, imageWidth = 1200, imageHeight = 630, url, type = "website", keywords, breadcrumbs, jsonLd, preserveExistingJsonLd = false, noindex = false, followLinks }: SEOProps) {
+  const requestUrl = typeof window === "undefined" ? undefined : window.location.href;
+  const fullUrl = getCanonicalUrl(url, requestUrl);
+  const resolvedMetadataPath = new URL(fullUrl).pathname;
   const pageTitles = getHubPageTitles(resolvedMetadataPath);
-  const hubWebsite = getHubWebsiteContentForRoot(resolvedMetadataPath.startsWith("http") ? new URL(resolvedMetadataPath).pathname : resolvedMetadataPath);
-  const fullTitle = pageTitles?.seoTitle ?? (title ? `${title} | Ability Village` : DEFAULT_TITLE);
+  const hubWebsite = getHubWebsiteContentForRoot(resolvedMetadataPath);
+  const fullTitle = pageTitles?.seoTitle ?? (title ? `${title} | ${titleSuffix}` : DEFAULT_TITLE);
   const fullDesc = description ?? DEFAULT_DESC;
   const fullImage = hubWebsite?.image ?? image ?? DEFAULT_IMAGE;
   const fullImageAlt = hubWebsite?.imageAlt ?? imageAlt ?? `${fullTitle} preview`;
   const effectiveImageWidth = hubWebsite ? (hubWebsite.imageWidth ?? 1440) : imageWidth;
   const effectiveImageHeight = hubWebsite ? (hubWebsite.imageHeight ?? 960) : imageHeight;
   const fullSiteName = hubWebsite ? `Ability Village · ${hubWebsite.name}` : "Ability Village";
-  const fullUrl = absoluteSiteUrl(url);
+  // Privacy follows the actual workspace URL, never a caller's public canonical.
+  const requestPath = typeof window === "undefined"
+    ? resolvedMetadataPath
+    : `${window.location.pathname}${window.location.search}`;
+  const pageRobots = `${noindex ? "noindex" : "index"}, ${(followLinks ?? !noindex) ? "follow" : "nofollow"}`;
+  const robotsPolicy = getRobotsPolicy(requestPath) ?? pageRobots;
 
   useEffect(() => { // eslint-disable-line react-hooks/exhaustive-deps
     // Title
@@ -64,7 +68,7 @@ export default function SEO({ title, description, image, imageAlt, imageWidth = 
     // Standard meta
     setMeta('meta[name="description"]', 'name=description', fullDesc);
     if (keywords) setMeta('meta[name="keywords"]', 'name=keywords', keywords);
-    setMeta('meta[name="robots"]', 'name=robots', noindex ? "noindex, nofollow" : "index, follow");
+    setMeta('meta[name="robots"]', 'name=robots', robotsPolicy);
 
     // Open Graph
     setMeta('meta[property="og:title"]', 'property=og:title', fullTitle);
@@ -92,7 +96,9 @@ export default function SEO({ title, description, image, imageAlt, imageWidth = 
     setMeta('meta[name="twitter:image:alt"]', 'name=twitter:image:alt', fullImageAlt);
 
     // Canonical
-    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    const canonicals = document.querySelectorAll<HTMLLinkElement>('link[rel="canonical"]');
+    let canonical = canonicals.item(0);
+    canonicals.forEach(el => { if (el !== canonical) el.remove(); });
     if (!canonical) {
       canonical = document.createElement("link");
       canonical.setAttribute("rel", "canonical");
@@ -136,7 +142,7 @@ export default function SEO({ title, description, image, imageAlt, imageWidth = 
       script.textContent = JSON.stringify(schema);
       document.head.appendChild(script);
     });
-  }, [fullTitle, fullDesc, fullImage, fullImageAlt, effectiveImageWidth, effectiveImageHeight, fullSiteName, fullUrl, type, keywords, noindex, preserveExistingJsonLd]);
+  }, [fullTitle, fullDesc, fullImage, fullImageAlt, effectiveImageWidth, effectiveImageHeight, fullSiteName, fullUrl, type, keywords, robotsPolicy, preserveExistingJsonLd]);
 
   return null;
 }

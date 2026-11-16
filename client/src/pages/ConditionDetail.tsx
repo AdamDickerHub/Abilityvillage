@@ -19,6 +19,8 @@ import Footer from "@/components/Footer";
 import Breadcrumb from "@/components/Breadcrumb";
 import RecentlyViewed from "@/components/RecentlyViewed";
 import { trpc } from "@/lib/trpc";
+import { MissingPublicPage } from "@/components/PublicPageStatus";
+import { getRobotsPolicy } from "@shared/publicIndexingPolicy";
 import { trackRecentlyViewed } from "@/lib/recentlyViewed";
 import SponsorPlacement from "@/components/SponsorPlacement";
 import { DollarSign, GraduationCap, Wrench, HelpCircle, Sun, Baby, Newspaper, ChevronUp } from "lucide-react";
@@ -50,6 +52,7 @@ function ConditionSEO({ condition, hub }: { condition: Condition; hub: HubData }
       el.setAttribute("content", content);
     };
     setMeta("description", desc);
+    setMeta("robots", getRobotsPolicy(`${window.location.pathname}${window.location.search}`) ?? "index, follow");
     setMeta("og:title", title, true);
     setMeta("og:description", desc, true);
     setMeta("og:url", url, true);
@@ -118,7 +121,10 @@ function ConditionSEO({ condition, hub }: { condition: Condition; hub: HubData }
     if (!bcScriptEl) { bcScriptEl = document.createElement("script"); bcScriptEl.setAttribute("type", "application/ld+json"); bcScriptEl.setAttribute("data-condition-bc-ld", "true"); document.head.appendChild(bcScriptEl); }
     bcScriptEl.textContent = JSON.stringify(bcLd);
 
-    return () => { document.title = "Ability Village — Your Trusted Source for Disability & Special Needs Support"; };
+    return () => {
+      document.title = "Ability Village — Your Trusted Source for Disability & Special Needs Support";
+      document.querySelectorAll('script[data-condition-ld], script[data-condition-faq-ld], script[data-condition-bc-ld]').forEach(el => el.remove());
+    };
   }, [condition]);
   return null;
 }
@@ -214,28 +220,7 @@ export default function ConditionDetailPage() {
 
   // Not found state
   if (!condition) {
-    return (<div className="min-h-screen flex flex-col">
-        <Header />
-        <main className="flex-1 flex items-center justify-center py-20 px-4">
-          <div className="text-center max-w-md">
-            <Brain className="h-16 w-16 mx-auto mb-4" style={{ color: "oklch(0.48 0.12 192)" }} />
-            <h1 className="text-2xl font-bold text-gray-900 mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>
-              Condition Page Coming Soon
-            </h1>
-            <p className="text-gray-600 mb-6">We're building detailed pages for all 118+ conditions. Check back soon or search our directory for support.</p>
-            <div className="flex gap-3 justify-center flex-wrap">
-              <Link href="/conditions" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-white font-semibold text-sm" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
-                <ArrowLeft className="h-4 w-4" /> All Conditions
-              </Link>
-              <Link href="/directory" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border-2 font-semibold text-sm" style={{ borderColor: "oklch(0.48 0.12 192)", color: "oklch(0.48 0.12 192)" }}>
-                Find Support →
-              </Link>
-            </div>
-          </div>
-        </main>
-        <Footer />
-      </div>
-    );
+    return <MissingPublicPage title="Condition guide not found" description="There is no condition guide at this address. Please check the link or browse Conditions A–Z for available guides and support resources." backHref="/conditions" backLabel="Back to Conditions A–Z" />;
   }
 
   const conditionDirectoryHref = `/directory?condition=${encodeURIComponent(condition.name)}&type=Professional`;

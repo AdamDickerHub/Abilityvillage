@@ -550,6 +550,7 @@ export const appRouter = router({
     getPost: publicProcedure
       .input(z.object({ slug: z.string() }))
       .query(async ({ input }) => {
+        if (!await getDb()) throw new TRPCError({ code: "SERVICE_UNAVAILABLE", message: "This article is temporarily unavailable. Please try again shortly." });
         const post = await getBlogPostBySlug(input.slug);
         if (!post) throw new TRPCError({ code: "NOT_FOUND" });
         return post;

@@ -3,6 +3,7 @@ import { ArrowLeft, Download, ExternalLink, FileText, Shield } from "lucide-reac
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import SEO from "@/components/SEO";
+import { MissingPublicPage } from "@/components/PublicPageStatus";
 import { CIVILIAN_GUIDE_PATHWAYS, VETERANS_CIVILIAN_GUIDES } from "@/data/veteransCivilianGuides";
 
 const pathwayPrompts = {
@@ -14,7 +15,7 @@ const pathwayPrompts = {
 
 export default function VeteransCivilianTransitionGuide({ slug }: { slug: string }) {
   const guide = VETERANS_CIVILIAN_GUIDES.find((item) => item.slug === slug);
-  if (!guide) return null;
+  if (!guide) return <MissingPublicPage title="Civilian transition guide not found" description="There is no civilian transition guide at this address. Browse the available Veterans guides for source-linked planning resources and complete downloads." backHref="/veterans/civilian-transition" backLabel="All civilian transition guides" />;
   const pathway = CIVILIAN_GUIDE_PATHWAYS.find((item) => item.id === guide.pathway);
   const prompts = pathwayPrompts[guide.pathway];
 

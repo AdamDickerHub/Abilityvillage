@@ -15,6 +15,10 @@ import { LEGAL_RIGHTS_PATH, LEGAL_RIGHTS_TITLE, LEGAL_RIGHTS_DESCRIPTION } from 
 import { NY_DENTAL_WORKBOOK_PATH, NY_DENTAL_WORKBOOK_TITLE, NY_DENTAL_WORKBOOK_DESCRIPTION } from "../../shared/nyDentalWorkbook";
 import { getVeteransAcademyMetadata } from "../../shared/veteransAcademyMetadata";
 import { MAGAZINE_COVER, MAGAZINE_PREVIEW_TITLE, MAGAZINE_PREVIEW_DESCRIPTION, MAGAZINE_COVER_ALT, MAGAZINE_COVER_WIDTH, MAGAZINE_COVER_HEIGHT } from "../../shared/magazinePreview";
+import { getCanonicalUrl } from "../../shared/canonicalUrl";
+import { getIndexingPath, getRobotsPolicy } from "../../shared/publicIndexingPolicy";
+import { getPublicConditionBySlug } from "../../shared/publicConditionRegistry";
+import { getPublicPageResponse, type PublicPageResponse } from "../publicPageResponse";
 const CANONICAL_ORIGIN = "https://abilityvillage.com";
 const DEFAULT_PREVIEW_IMAGE = `${CANONICAL_ORIGIN}/manus-storage/ability-village-link-preview_aa85d366.jpg`;
 const SHOP_PREVIEW_IMAGE = `${CANONICAL_ORIGIN}/manus-storage/ability-village-shop-preview_92b590c7.jpg`;
@@ -155,7 +159,19 @@ function escapeHtml(value: string) {
 }
 
 function previewForRoute(requestUrl: string): RoutePreview {
-  const path = requestUrl.split("?")[0]?.replace(/\/$/, "") || "/";
+  const path = getIndexingPath(requestUrl);
+  const privateRobots = getRobotsPolicy(path);
+  if (privateRobots === "noindex, nofollow") return PRIVATE_WORKSPACE_PREVIEW;
+  const conditionMatch = path.match(/^\/conditions\/([^/]+)(\/resource-pack)?$/);
+  const condition = conditionMatch ? getPublicConditionBySlug(conditionMatch[1]) : null;
+  if (condition) return {
+    ...DEFAULT_PREVIEW,
+    title: `${condition.name}${conditionMatch?.[2] ? " Resource Pack — Printable Guide" : " — Symptoms, Support & Resources"} | Ability Village`,
+    description: conditionMatch?.[2] ? `Free printable resource pack for ${condition.name}: symptoms, treatments, financial benefits checklist, school rights, and top resources.` : condition.overview.slice(0, 300),
+    imageAlt: `${condition.name} information and support resources`,
+  };
+  if (path === "/events") return { ...DEFAULT_PREVIEW, title: "Events Calendar — Ability Village | Ability Village", description: "Browse disability and special needs events on the Ability Village community calendar." };
+  if (path === "/iep") return { ...DEFAULT_PREVIEW, title: "IEP Guide — Ability Village | Ability Village", description: "Complete guide to Individualized Education Programs (IEP) — your rights, the process, and how to advocate for your child." };
   if (path === "/magazine") return {
     title: `${MAGAZINE_PREVIEW_TITLE} | Ability Village`, description: MAGAZINE_PREVIEW_DESCRIPTION,
     image: new URL(MAGAZINE_COVER, CANONICAL_ORIGIN).toString(), imageAlt: MAGAZINE_COVER_ALT,
@@ -233,39 +249,47 @@ function previewForRoute(requestUrl: string): RoutePreview {
 }
 
 export function canonicalPath(requestUrl: string) {
-  const rawPath = requestUrl.split("?")[0]?.split("#")[0] || "/";
-  const normalized = rawPath.replace(/\/{2,}/g, "/").replace(/\/$/, "") || "/";
-  return new URL(normalized, CANONICAL_ORIGIN).toString();
+  return getCanonicalUrl(requestUrl);
 }
 
-export function injectRouteCanonical(template: string, requestUrl: string, hostname?: string) {
+export function injectRouteCanonical(template: string, requestUrl: string, hostname?: string, response?: PublicPageResponse) {
   const hostWebsite = hostname ? getHubWebsite(hostname) : null;
   const requestPath = requestUrl.split(/[?#]/)[0];
   const metadataUrl = hostWebsite && requestPath === "/" ? hostWebsite.rootPath : requestUrl;
   const canonical = canonicalPath(metadataUrl);
-  const preview = previewForRoute(metadataUrl);
+  let preview = previewForRoute(metadataUrl);
+  if (response?.status === 404) preview = { ...DEFAULT_PREVIEW, title: "Page not found | Ability Village", description: "This page is not available. Explore Ability Village's support hubs or search the directory.", robots: "noindex, follow" };
+  else if (response?.status === 503) preview = { ...DEFAULT_PREVIEW, title: "Temporarily unavailable | Ability Village", description: "This page is temporarily unavailable. Please try again shortly." };
+  else if (response?.title && response.kind !== "condition" && response.kind !== "condition-pack") {
+    preview = { ...preview, title: /\| Ability Village$/.test(response.title) ? response.title : `${response.title} | Ability Village`, description: response.description || preview.description, robots: response.robots || preview.robots };
+    const recordImage = response.blog?.coverImage || response.page?.socialImage;
+    if (recordImage && /^(?:https:\/\/|\/manus-storage\/)/.test(recordImage)) preview.image = recordImage.startsWith("https://") ? recordImage : `${CANONICAL_ORIGIN}${recordImage}`;
+  }
+  const body = response?.status === 404 || response?.status === 503
+    ? `<main class="container py-28" data-public-http-status="${response.status}"><h1>${response.status === 404 ? "Page not found" : "Temporarily unavailable"}</h1><p>${escapeHtml(preview.description)}</p><a href="/hubs">Explore our support hubs</a></main>` : "";
   return template
-    .replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(preview.title)}</title>`)
-    .replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${escapeHtml(preview.description)}" />`)
-    .replace(/<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${escapeHtml(preview.title)}" />`)
-    .replace(/<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${escapeHtml(preview.description)}" />`)
-    .replace(/<meta property="og:site_name" content="[^"]*" \/>/, `<meta property="og:site_name" content="${escapeHtml(preview.siteName ?? "Ability Village")}" />`)
-    .replace(/<meta property="og:image" content="[^"]*" \/>/, `<meta property="og:image" content="${preview.image}" />`)
-    .replace(/<meta property="og:image:alt" content="[^"]*" \/>/, `<meta property="og:image:alt" content="${escapeHtml(preview.imageAlt)}" />`)
-    .replace(/<meta property="og:image:width" content="[^"]*" \/>/, `<meta property="og:image:width" content="${preview.imageWidth}" />`)
-    .replace(/<meta property="og:image:height" content="[^"]*" \/>/, `<meta property="og:image:height" content="${preview.imageHeight}" />`)
-    .replace(/<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${escapeHtml(preview.title)}" />`)
-    .replace(/<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${escapeHtml(preview.description)}" />`)
-    .replace(/<meta name="twitter:image" content="[^"]*" \/>/, `<meta name="twitter:image" content="${preview.image}" />`)
-    .replace(/<meta name="twitter:image:alt" content="[^"]*" \/>/, `<meta name="twitter:image:alt" content="${escapeHtml(preview.imageAlt)}" />`)
-    .replace(/<meta name="robots" content="[^"]*" \/>/, `<meta name="robots" content="${preview.robots ?? "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"}" />`)
+    .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`)
+    .replace(/<title>[^<]*<\/title>/, () => `<title>${escapeHtml(preview.title)}</title>`)
+    .replace(/<meta name="description" content="[^"]*" \/>/, () => `<meta name="description" content="${escapeHtml(preview.description)}" />`)
+    .replace(/<meta property="og:title" content="[^"]*" \/>/, () => `<meta property="og:title" content="${escapeHtml(preview.title)}" />`)
+    .replace(/<meta property="og:description" content="[^"]*" \/>/, () => `<meta property="og:description" content="${escapeHtml(preview.description)}" />`)
+    .replace(/<meta property="og:site_name" content="[^"]*" \/>/, () => `<meta property="og:site_name" content="${escapeHtml(preview.siteName ?? "Ability Village")}" />`)
+    .replace(/<meta property="og:image" content="[^"]*" \/>/, () => `<meta property="og:image" content="${escapeHtml(preview.image)}" />`)
+    .replace(/<meta property="og:image:alt" content="[^"]*" \/>/, () => `<meta property="og:image:alt" content="${escapeHtml(preview.imageAlt)}" />`)
+    .replace(/<meta property="og:image:width" content="[^"]*" \/>/, () => `<meta property="og:image:width" content="${preview.imageWidth}" />`)
+    .replace(/<meta property="og:image:height" content="[^"]*" \/>/, () => `<meta property="og:image:height" content="${preview.imageHeight}" />`)
+    .replace(/<meta name="twitter:title" content="[^"]*" \/>/, () => `<meta name="twitter:title" content="${escapeHtml(preview.title)}" />`)
+    .replace(/<meta name="twitter:description" content="[^"]*" \/>/, () => `<meta name="twitter:description" content="${escapeHtml(preview.description)}" />`)
+    .replace(/<meta name="twitter:image" content="[^"]*" \/>/, () => `<meta name="twitter:image" content="${escapeHtml(preview.image)}" />`)
+    .replace(/<meta name="twitter:image:alt" content="[^"]*" \/>/, () => `<meta name="twitter:image:alt" content="${escapeHtml(preview.imageAlt)}" />`)
+    .replace(/<meta name="robots" content="[^"]*" \/>/, () => `<meta name="robots" content="${getRobotsPolicy(requestUrl) ?? response?.robots ?? preview.robots ?? "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"}" />`)
     .replace(
       /<meta property="og:url" content="[^"]*" \/>/,
-      `<meta property="og:url" content="${canonical}" />`,
+      () => `<meta property="og:url" content="${canonical}" />`,
     )
     .replace(
       /<link rel="canonical" href="[^"]*" \/>/,
-      `<link rel="canonical" href="${canonical}" />`,
+      () => `<link rel="canonical" href="${canonical}" />`,
     );
 }
 
@@ -301,8 +325,12 @@ export async function setupVite(app: Express, server: Server) {
         `src="/src/main.tsx"`,
         `src="/src/main.tsx?v=${nanoid()}"`
       );
-      const page = await vite.transformIndexHtml(url, injectRouteCanonical(template, url, getHubShareMetadataHostname(req)));
-      res.status(200).set({ "Content-Type": "text/html" }).end(page);
+      const response = await getPublicPageResponse(url);
+      const page = await vite.transformIndexHtml(url, injectRouteCanonical(template, url, getHubShareMetadataHostname(req), response));
+      res.status(response.status).set({ "Content-Type": "text/html", "Cache-Control": "no-cache" });
+      if (response.status === 503) res.set({ "Retry-After": "300", "Cache-Control": "no-store" });
+      if (response.robots) res.set("X-Robots-Tag", response.robots);
+      res.end(page);
     } catch (e) {
       vite.ssrFixStacktrace(e as Error);
       next(e);
@@ -327,8 +355,12 @@ export function serveStatic(app: Express) {
   app.use("*", async (req, res, next) => {
     try {
       const template = await fs.promises.readFile(path.resolve(distPath, "index.html"), "utf-8");
-      const page = injectRouteCanonical(template, req.originalUrl, getHubShareMetadataHostname(req));
-      res.status(200).set({ "Content-Type": "text/html" }).end(page);
+      const response = await getPublicPageResponse(req.originalUrl);
+      const page = injectRouteCanonical(template, req.originalUrl, getHubShareMetadataHostname(req), response);
+      res.status(response.status).set({ "Content-Type": "text/html", "Cache-Control": "no-cache" });
+      if (response.status === 503) res.set({ "Retry-After": "300", "Cache-Control": "no-store" });
+      if (response.robots) res.set("X-Robots-Tag", response.robots);
+      res.end(page);
     } catch (error) {
       next(error);
     }

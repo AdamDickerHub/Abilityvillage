@@ -169,8 +169,8 @@ describe("standalone hub root integration", () => {
   });
 
   it("keeps alias root metadata canonical to the original main-site hub URLs", () => {
-    expect(app).toContain('const path = browserPath === "/" ? hubWebsite?.rootPath ?? browserPath : browserPath;');
-    expect(app).toContain('const canonicalUrl = `https://abilityvillage.com${path}`;');
+    expect(app).toContain('getCanonicalUrl } from "@shared/canonicalUrl"');
+    expect(app).toContain('const canonicalUrl = getCanonicalUrl(undefined, window.location.href);');
     expect(html).toContain('<link rel="canonical" href="https://abilityvillage.com" />');
   });
 

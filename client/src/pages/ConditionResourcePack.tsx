@@ -8,6 +8,7 @@ import { useMemo } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
+import { MissingPublicPage } from "@/components/PublicPageStatus";
 import { conditions } from "@/data/conditions";
 import { getConditionHub } from "@/data/conditionsExtended";
 import { ArrowLeft, Printer, ExternalLink, CheckCircle, DollarSign, GraduationCap, Heart, Phone } from "lucide-react";
@@ -18,18 +19,7 @@ export default function ConditionResourcePackPage() {
   const hub = useMemo(() => slug ? getConditionHub(slug) : null, [slug]);
 
   if (!condition) {
-    return (
-      <div className="min-h-screen flex flex-col">
-        <Header />
-        <main className="flex-1 pt-[88px] flex items-center justify-center">
-          <div className="text-center">
-            <h1 className="text-2xl font-bold text-gray-900 mb-2">Condition Not Found</h1>
-            <Link href="/conditions" className="text-teal-600 hover:underline">← Back to Conditions A–Z</Link>
-          </div>
-        </main>
-        <Footer />
-      </div>
-    );
+    return <MissingPublicPage title="Condition resource pack not found" description="There is no printable condition resource pack at this address. Choose an available condition to find its full guide and printable resources." backHref="/conditions" backLabel="Back to Conditions A–Z" />;
   }
 
   const financialBenefits = hub?.financialBenefits ?? [];

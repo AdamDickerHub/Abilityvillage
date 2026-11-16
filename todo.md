@@ -1,8 +1,8 @@
 # AbilityHub TODO
 
 ## Current request November 16: Google Search Console indexing issues
-- [ ] Obtain the nine exclusion categories and actual affected public URL examples from the Ability Village Search Console property; screenshot shows approximately1.12K excluded,864 indexed,516 canonical alternates and192 soft404s, not proof all exclusions are errors.
-- [ ] Fix evidence-backed public-page HTTP/render/canonical/sitemap issues while preserving private/admin/held noindex and the intentional same-host hub aliases/main-site canonicals. Do not invent redirects or promise indexing of every URL.
+- [x] After the user's login, obtain all nine actual settled category tables and1,115 URL examples:864 indexed,516 proper canonical alternates,192 soft404s,23 forbidden403,23 redirects,1 noindex,1 duplicate without selected canonical,203 crawled-not-indexed,102 Google-selected duplicate canonicals and54 discovered-not-indexed. Review each independently, not blanket-index legitimate exclusions.
+- [x] Implement evidence-backed canonical/sitemap/real404/temporary503/client-empty-state repairs, current unique condition slugs, CMS robots/public eligibility, generated343/31 route contract, private noindex and preserved17 aliases/30 hub identities. Reduce measured main entry80.45% via secondary-route chunks. TypeScript/build/diff,705 source/HTTP assertions,2 desktop/phone primary-page journeys and4 Veterans/Caregivers direct-root journeys pass. No invented redirects or private/provider/held-service activation.
 - [ ] Validate/checkpoint/public-verify fixes, then validate appropriate fixed categories or request priority canonical URL indexing in Search Console only after the underlying issues are actually corrected; report Google-controlled recrawl timing and any unresolved access/data blockers.
 
 ## Current request November 16: All supplied badges and missing hubs

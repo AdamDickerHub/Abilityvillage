@@ -3,6 +3,7 @@ import { AlertTriangle, ArrowLeft, Download, ExternalLink, FileText, Shield } fr
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import SEO from "@/components/SEO";
+import { MissingPublicPage } from "@/components/PublicPageStatus";
 import { FAMILY_REINTEGRATION_PATHWAYS, VETERANS_FAMILY_REINTEGRATION_GUIDES, type FamilyReintegrationPathway } from "@/data/veteransFamilyReintegrationGuides";
 
 const pathwayPrompts: Record<FamilyReintegrationPathway, readonly string[]> = {
@@ -36,7 +37,7 @@ function ImmediateHelpPanel() {
 
 export default function VeteransFamilyReintegrationGuide({ slug }: { slug: string }) {
   const guide = VETERANS_FAMILY_REINTEGRATION_GUIDES.find((item) => item.slug === slug);
-  if (!guide) return null;
+  if (!guide) return <MissingPublicPage title="Family and reintegration guide not found" description="There is no family and reintegration guide at this address. Browse the available Veterans guides for safety-aware reflection prompts, official resources, and complete downloads." backHref="/veterans/family-reintegration" backLabel="All family and reintegration guides" />;
   const pathway = FAMILY_REINTEGRATION_PATHWAYS.find((item) => item.id === guide.pathway);
   const prompts = pathwayPrompts[guide.pathway];
 

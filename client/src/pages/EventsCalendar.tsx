@@ -108,12 +108,9 @@ function buildCalendarGrid(year: number, month: number) {
 function TypeBadge({ type }: { type: string }) {
   const cfg = getTypeConfig(type);
   return (
-    <>
-    <SEO title="Events Calendar — Ability Village" description="Browse disability and special needs events on the Ability Village community calendar." url="/events/calendar" />
-<span className={`inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full ${cfg.bg} ${cfg.color}`}>
+    <span className={`inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full ${cfg.bg} ${cfg.color}`}>
       {cfg.label}
     </span>
-    </>
   );
 }
 
@@ -512,6 +509,7 @@ export default function EventsCalendar() {
 
   return (
     <div className="min-h-screen flex flex-col bg-gray-50">
+      <SEO title="Events Calendar — Ability Village" description="Browse disability and special needs events on the Ability Village community calendar." url="/events" />
       <Header />
 
       {/* Day Modal */}

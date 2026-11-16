@@ -126,7 +126,7 @@ export default function IEPGuidePage() {
 
   return (
     <>
-    <SEO title="IEP Guide — Ability Village" description="Complete guide to Individualized Education Programs (IEP) — your rights, the process, and how to advocate for your child." url="/iep-guide" />
+    <SEO title="IEP Guide — Ability Village" description="Complete guide to Individualized Education Programs (IEP) — your rights, the process, and how to advocate for your child." url="/iep" />
 <div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.01 240)" }}>
       <Header />
       <main className="flex-1 pt-[88px]">

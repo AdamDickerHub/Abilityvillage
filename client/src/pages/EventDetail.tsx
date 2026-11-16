@@ -15,6 +15,7 @@ import {
 import SEO from "@/components/SEO";
 import FormSuccessNotice from "@/components/forms/FormSuccessNotice";
 import HoneypotField from "@/components/forms/HoneypotField";
+import { getPublicPageState, MissingPublicPage, parsePositivePublicId, TemporaryPublicPage } from "@/components/PublicPageStatus";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 type EventRow = {
@@ -187,11 +188,11 @@ function RelatedEventCard({ event }: { event: EventRow }) {
 // ── Main Page ─────────────────────────────────────────────────────────────────
 export default function EventDetail() {
   const params = useParams<{ id: string }>();
-  const eventId = parseInt(params.id || "0", 10);
+  const eventId = parsePositivePublicId(params.id);
 
-  const { data: event, isLoading, error } = trpc.events.getById.useQuery(
-    { id: eventId },
-    { enabled: !!eventId }
+  const { data: event, isLoading, error, refetch, isFetching } = trpc.events.getById.useQuery(
+    { id: eventId ?? 0 },
+    { enabled: eventId !== null }
   );
 
   // Fetch related events (same type)
@@ -202,9 +203,13 @@ export default function EventDetail() {
 
   const relatedFiltered = relatedEvents.filter(e => e.id !== eventId).slice(0, 4);
 
-  if (isLoading) {
+  const state = getPublicPageState({ invalid: eventId === null, isLoading, error, data: event });
+  if (state === "missing") return <MissingPublicPage title="Event not found" description="There is no public event at this address. The link may be incorrect or the event may no longer be available." backHref="/events" backLabel="Back to Events Calendar" />;
+  if (state === "temporary") return <TemporaryPublicPage title="This event is temporarily unavailable" onRetry={refetch} isRetrying={isFetching} backHref="/events" backLabel="Back to Events Calendar" />;
+  if (state === "loading") {
     return (
       <div className="min-h-screen flex flex-col bg-gray-50">
+        <SEO title="Loading event" description="Loading event details from Ability Village." />
         <Header />
         <main className="flex-1 pt-[88px] flex items-center justify-center">
           <div className="animate-spin h-10 w-10 border-4 border-teal-500 border-t-transparent rounded-full" />
@@ -214,24 +219,7 @@ export default function EventDetail() {
     );
   }
 
-  if (error || !event) {
-    return (
-      <div className="min-h-screen flex flex-col bg-gray-50">
-        <Header />
-        <main className="flex-1 pt-[88px] flex items-center justify-center">
-          <div className="text-center">
-            <AlertCircle className="h-16 w-16 text-gray-300 mx-auto mb-4" />
-            <h2 className="text-2xl font-bold text-gray-700 mb-2">Event Not Found</h2>
-            <p className="text-gray-500 mb-6">This event may have been removed or the link is incorrect.</p>
-            <Link href="/events" className="inline-flex items-center gap-2 text-teal-600 hover:text-teal-800 font-medium">
-              <ArrowLeft className="h-4 w-4" /> Back to Events Calendar
-            </Link>
-          </div>
-        </main>
-        <Footer />
-      </div>
-    );
-  }
+  if (!event) return <TemporaryPublicPage onRetry={refetch} isRetrying={isFetching} backHref="/events" backLabel="Back to Events Calendar" />;
 
   const cfg = getTypeConfig(event.eventType);
   const isWebinar = event.eventType === "webinar";
@@ -242,6 +230,7 @@ export default function EventDetail() {
 
   return (
     <div className="min-h-screen flex flex-col bg-gray-50">
+      <SEO title={event.title} description={event.description?.slice(0, 160) || "Event details, registration, and community resources on Ability Village."} url={`/events/${event.id}`} />
       <Header />
 
       <main className="flex-1 pt-[88px]">

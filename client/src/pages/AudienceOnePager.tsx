@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import AbilityVillageLogo from "@/components/AbilityVillageLogo";
+import { MissingPublicPage } from "@/components/PublicPageStatus";
 import OnePagerShareTools from "@/components/OnePagerShareTools";
 import AudienceLeadCapture from "@/components/AudienceLeadCapture";
 import { useOnePagerTracking } from "@/hooks/useOnePagerTracking";
@@ -17,7 +18,7 @@ export default function AudienceOnePager() {
   const audience = getOnePagerAudience(audiencePathFromLocation(location));
   const tracking = useOnePagerTracking(audience?.key);
 
-  if (!audience) return null;
+  if (!audience) return <MissingPublicPage title="Audience overview not found" description="There is no audience overview at this address. Choose an available overview to learn about Ability Village support and resource hubs." backHref="/about/one-pager" backLabel="View Ability Village overview" />;
   const hubs = COMMUNITY_HUB_REGISTRY.filter(hub => audience.featuredHubIds.includes(hub.id));
 
   return (

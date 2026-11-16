@@ -506,7 +506,7 @@ export const cmsRouter = router({
 
   publicPage: publicProcedure.input(z.object({ slug: z.string().min(1).max(256) })).query(async ({ input }) => {
     const db = await getDb();
-    if (!db) return null;
+    if (!db) throw new TRPCError({ code: "SERVICE_UNAVAILABLE", message: "This page is temporarily unavailable. Please try again shortly." });
     const now = new Date();
     const visibility = and(
       eq(cmsPages.slug, input.slug),
