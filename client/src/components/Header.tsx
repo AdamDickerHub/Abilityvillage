@@ -203,7 +203,7 @@ function MainHeader() {
         </div>
 
         {openPanel && (
-          <div className="absolute inset-x-0 top-full border-t border-slate-100 bg-white shadow-2xl" onMouseEnter={cancelPanelClose} onMouseLeave={schedulePanelClose}>
+          <div className="absolute inset-x-0 top-full max-h-[calc(100dvh-88px)] overflow-y-auto border-t border-slate-100 bg-white shadow-2xl" onMouseEnter={cancelPanelClose} onMouseLeave={schedulePanelClose}>
             <div className="container py-6">
               {openPanel === "hubs" ? (
                 <section id="header-hubs-panel" aria-label="Explore Our Hubs">

@@ -8,7 +8,7 @@ const production=BASE.startsWith('https://abilityvillage.com');
 beforeAll(async()=>{browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});});
 afterAll(async()=>{await browser.close();});
 
-describe('Magazine preview and public Accessible Gardening hub browser release',()=>{
+describe('Magazine preview and public Gardening hub browser release',()=>{
  for(const width of [1280,390]) it(`${width}px preserves the whole new cover, finds Gardening through the menu and uses its retained checklist`,async()=>{
   const context=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block',acceptDownloads:false});
   await context.route('**/*',route=>{
@@ -37,14 +37,14 @@ describe('Magazine preview and public Accessible Gardening hub browser release',
     await page.getByRole('button',{name:'Open main menu',exact:true}).click();
     const menu=page.getByRole('dialog',{name:'Main menu',exact:true});
     await menu.locator('summary').filter({hasText:'Browse hubs by life area'}).click();
-    await menu.getByRole('link',{name:'Accessible Gardening',exact:true}).waitFor();
-    expect(await menu.getByRole('link',{name:'Accessible Gardening',exact:true}).getAttribute('href')).toBe('/gardening');
+    await menu.getByRole('link',{name:'Gardening',exact:true}).waitFor();
+    expect(await menu.getByRole('link',{name:'Gardening',exact:true}).getAttribute('href')).toBe('/gardening');
     await menu.getByRole('button',{name:'Close main menu',exact:true}).click();
    }else{
     await page.getByRole('button',{name:'Open Explore Our Hubs menu',exact:true}).click();
     const panel=page.locator('#header-hubs-panel');
-    await panel.getByRole('link',{name:'Accessible Gardening',exact:true}).waitFor();
-    expect(await panel.getByRole('link',{name:'Accessible Gardening',exact:true}).getAttribute('href')).toBe('/gardening');
+    await panel.getByRole('link',{name:'Gardening',exact:true}).waitFor();
+    expect(await panel.getByRole('link',{name:'Gardening',exact:true}).getAttribute('href')).toBe('/gardening');
     await page.keyboard.press('Escape');
    }
    await page.goto(`${BASE}/hubs`,{waitUntil:'domcontentloaded',timeout:45000});
@@ -53,14 +53,14 @@ describe('Magazine preview and public Accessible Gardening hub browser release',
    const entry=page.locator('main a[href="/gardening"]').first();await entry.waitFor();
    expect(await page.locator('main a[href="/parents"]').count()).toBe(0);
    await entry.focus();await page.keyboard.press('Enter');
-   await page.getByRole('heading',{name:'Accessible Gardening',exact:true}).waitFor({timeout:45000});
+   await page.getByRole('heading',{name:'Gardening',exact:true}).waitFor({timeout:45000});
    expect(new URL(page.url()).pathname).toBe('/gardening');
-   expect(await page.getByTestId('hub-website-footer').getByTestId('footer-hub-navigation').locator('a').count()).toBe(18);
+   expect(await page.getByTestId('hub-website-footer').getByTestId('footer-hub-navigation').locator('a').count()).toBe(FOOTER_HUBS.length);
    for(const hub of FOOTER_HUBS) expect(await page.getByTestId('hub-website-footer').getByTestId('footer-hub-navigation').getByRole('link',{name:hub.name,exact:true}).count()).toBe(1);
    expect(await page.locator('link[rel="canonical"]').getAttribute('href')).toBe('https://abilityvillage.com/gardening');
    for(const [label,id] of [['Start here','gardening-start'],['Checklist','pop-up-garden-checklist'],['Garden tools','watch-and-learn'],['Community','gardening-community']]){
-    if(width===390) await page.getByRole('button',{name:'Open Accessible Gardening navigation',exact:true}).click();
-    const menu=page.getByRole('navigation',{name:width===390?'Accessible Gardening mobile navigation':'Accessible Gardening primary navigation',exact:true});
+    if(width===390) await page.getByRole('button',{name:'Open Gardening navigation',exact:true}).click();
+    const menu=page.getByRole('navigation',{name:width===390?'Gardening mobile navigation':'Gardening primary navigation',exact:true});
     const link=menu.getByRole('link',{name:label,exact:true});await link.focus();await page.keyboard.press('Enter');
     await expect.poll(async()=>page.evaluate(()=>document.activeElement?.id)).toBe(id);
     expect(new URL(page.url()).hash).toBe(`#${id}`);
@@ -78,7 +78,7 @@ describe('Magazine preview and public Accessible Gardening hub browser release',
    await page.getByRole('button',{name:'Clear my checklist',exact:true}).click();expect(await first.getAttribute('aria-pressed')).toBe('false');
    expect(await page.getByRole('link',{name:'Urgent support',exact:true}).first().getAttribute('href')).toBe('/crisis-support');
    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
-   await page.getByRole('heading',{name:'Accessible Gardening',exact:true}).scrollIntoViewIfNeeded();
+   await page.getByRole('heading',{name:'Gardening',exact:true}).scrollIntoViewIfNeeded();
    await page.waitForFunction(()=>{const image=document.querySelector<HTMLImageElement>('main img[src="/manus-storage/patrice_b89ac5c3.jpg"]');return image?.complete&&image.naturalWidth>0;},{},{timeout:45000});
    expect(await page.locator('main img[src="/manus-storage/patrice_b89ac5c3.jpg"]').evaluate((image:HTMLImageElement)=>[image.naturalWidth,image.naturalHeight])).toEqual([936,781]);
    await page.screenshot({path:`/home/ubuntu/reports/magazine-gardening/${production?'production':'preview'}-${width}-gardening.png`});

@@ -35,14 +35,14 @@ describe("New magazine preview and public Gardening hub", () => {
     expect((rendered.match(/name="twitter:image"/g)||[])).toHaveLength(1);
   });
   it("publishes Gardening once across all public hub registries and includes New Roots", () => {
-    expect(HUB_ARCHITECTURE).toHaveLength(18);
-    expect(PUBLIC_HUB_WEBSITE_KEYS).toHaveLength(18);
-    expect(FOOTER_HUBS).toHaveLength(18);
+    expect(HUB_ARCHITECTURE).toHaveLength(30);
+    expect(PUBLIC_HUB_WEBSITE_KEYS).toHaveLength(30);
+    expect(FOOTER_HUBS).toHaveLength(30);
     expect(HUB_ARCHITECTURE.filter(h=>h.id==='gardening')).toHaveLength(1);
     expect(HUB_ARCHITECTURE.filter(h=>h.id==='new-roots')).toHaveLength(1);
     expect(HUB_ARCHITECTURE.find(h=>h.id==='gardening')?.groupId).toBe('community-participation');
     expect(FOOTER_HUBS.find(h=>h.key==='gardening')?.href).toBe('https://abilityvillage.com/gardening');
-    expect(hubWebsiteContent.gardening.name).toBe('Accessible Gardening');
+    expect(hubWebsiteContent.gardening.name).toBe('Gardening');
   });
   it("retains existing collaborative tools, local checklist, and urgent help rather than claiming a new AI service", () => {
     for(const value of ['https://www.gardens4us.net/','https://thegardeninggrandma.com','Gardens4Us creators collaborative efforts, not Patrice’s individual tools.','1GT2ThOc_Ol06eT6HxId29TW4y3X_f5e9','16xckcdfg6q837NrIuf3HNM_pT5NPaq67','CHECKLIST_STORAGE_KEY','saved only on this device']) expect(garden).toContain(value);

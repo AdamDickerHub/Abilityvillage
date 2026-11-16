@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { HUB_ARCHITECTURE } from "../shared/hubArchitecture";
 import { HUB_MAGAZINE_VISUALS } from "../client/src/data/hubMagazineVisuals";
+import { HUB_BADGES } from "../shared/hubBadges";
 
 const root = resolve(import.meta.dirname, "..");
 const read = (path: string) => readFileSync(resolve(root, path), "utf8");
@@ -18,7 +19,7 @@ const supporterBadges = read("client/src/components/HubSupporterBadges.tsx");
 describe("Ability Village Magazine preview and hub-first directory", () => {
   it("preserves every canonical hub while Magazine sends readers into live content paths", () => {
     expect(Object.keys(HUB_MAGAZINE_VISUALS).sort()).toEqual(HUB_ARCHITECTURE.map((hub) => hub.id).sort());
-    expect(HUB_ARCHITECTURE).toHaveLength(18);
+    expect(HUB_ARCHITECTURE).toHaveLength(30);
     for (const hub of HUB_ARCHITECTURE) {
       expect(HUB_MAGAZINE_VISUALS[hub.id]?.magazineLabel).toBeTruthy();
     }
@@ -28,13 +29,16 @@ describe("Ability Village Magazine preview and hub-first directory", () => {
     expect(magazine).not.toContain('HUB_ARCHITECTURE.map');
   });
 
-  it("maps all eight approved supplied badges only to their matching canonical hub pages", () => {
+  it("maps all twenty-nine supplied badges only to their matching canonical hub pages", () => {
     const badgeEntries = Object.values(HUB_MAGAZINE_VISUALS).flatMap((visual) => visual.supporterArtworks ?? []);
-    expect(badgeEntries).toHaveLength(8);
-    expect(badgeEntries.every((artwork) => artwork.src.startsWith("/manus-storage/") && artwork.alt.includes("supporter badge"))).toBe(true);
+    expect(badgeEntries).toHaveLength(29);
+    for (const [id, badge] of Object.entries(HUB_BADGES)) expect(HUB_MAGAZINE_VISUALS[id].supporterArtworks).toEqual([{ src: badge.src, alt: badge.alt }]);
     expect(HUB_MAGAZINE_VISUALS["self-advocates"].supporterArtworks).toHaveLength(1);
     expect(HUB_MAGAZINE_VISUALS.veterans.supporterArtworks).toHaveLength(1);
-    expect(HUB_MAGAZINE_VISUALS.education.supporterArtworks).toHaveLength(2);
+    expect(HUB_MAGAZINE_VISUALS.education.supporterArtworks).toHaveLength(1);
+    expect(HUB_MAGAZINE_VISUALS["emotional-sensory-support"].supporterArtworks).toHaveLength(1);
+    expect(HUB_MAGAZINE_VISUALS["health-nutrition"].supporterArtworks).toHaveLength(1);
+    expect(HUB_MAGAZINE_VISUALS.history.supporterArtworks).toBeUndefined();
     expect(HUB_MAGAZINE_VISUALS.dentistry.supporterArtworks).toHaveLength(1);
     expect(HUB_MAGAZINE_VISUALS["womens-health"].supporterArtworks).toHaveLength(1);
     expect(HUB_MAGAZINE_VISUALS["mens-health"].supporterArtworks).toHaveLength(1);

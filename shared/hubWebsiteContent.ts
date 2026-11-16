@@ -1,3 +1,7 @@
+import { ADDITIONAL_HUBS } from "./additionalHubContent";
+import { getHubBadge } from "./hubBadges";
+import { getHubPageTitles } from "./hubTitles";
+
 export const PUBLIC_HUB_WEBSITE_KEYS = [
   "parents",
   "caregivers",
@@ -17,6 +21,18 @@ export const PUBLIC_HUB_WEBSITE_KEYS = [
   "history",
   "new-roots",
   "gardening",
+  "childrens-education",
+  "autism-neurodiversity",
+  "fitness-movement",
+  "health-nutrition",
+  "mental-health-trauma",
+  "santa-kindness",
+  "travel-recreation",
+  "wandering-safety",
+  "communication-accessibility",
+  "brain-health",
+  "kinship-care",
+  "emotional-sensory-support",
 ] as const;
 export type HubWebsiteContentKey = (typeof PUBLIC_HUB_WEBSITE_KEYS)[number];
 export type HubWebsiteNavigationItem = { label: string; href: string };
@@ -30,6 +46,8 @@ export type HubWebsiteContent = {
   accentColor: string;
   image: string;
   imageAlt: string;
+  imageWidth?: number;
+  imageHeight?: number;
   crisisHref: string;
   navigation: readonly HubWebsiteNavigationItem[];
   actions: readonly HubWebsiteNavigationItem[];
@@ -757,8 +775,8 @@ export const hubWebsiteContent: Record<string, HubWebsiteContent> = {
   },
   gardening: {
     key: "gardening",
-    name: "Accessible Gardening",
-    seoTitle: "Accessible Gardening & Gardens4Us Community",
+    name: "Gardening",
+    seoTitle: "Gardening & Gardens4Us Community",
     rootPath: "/gardening",
     description:
       "Start a small, accessible garden with practical adaptations, a private on-device checklist, and community-created demonstrations, then continue with the Gardens4Us creator collaborative.",
@@ -780,6 +798,52 @@ export const hubWebsiteContent: Record<string, HubWebsiteContent> = {
     ],
   },
 };
+
+const ADDITIONAL_HUB_IDENTITY: Record<string, { accentColor: string; tagline: string }> = {
+  "childrens-education": { accentColor: "#173E66", tagline: "Make room for everyday learning, books, and play." },
+  "autism-neurodiversity": { accentColor: "#49316B", tagline: "Start with the person’s strengths, preferences, and choices." },
+  "fitness-movement": { accentColor: "#155346", tagline: "Movement and participation on your terms." },
+  "health-nutrition": { accentColor: "#36551E", tagline: "Food routines that fit real life." },
+  "mental-health-trauma": { accentColor: "#21485B", tagline: "Safety, choice, connection, and a next step at your pace." },
+  "santa-kindness": { accentColor: "#6F2531", tagline: "Kindness and belonging, with room for every choice." },
+  "travel-recreation": { accentColor: "#174D65", tagline: "Plan access before you go, then enjoy your own kind of outing." },
+  "wandering-safety": { accentColor: "#65421D", tagline: "Person-centered prevention and a prepared response." },
+  "communication-accessibility": { accentColor: "#155463", tagline: "More ways to understand, communicate, and participate." },
+  "brain-health": { accentColor: "#423768", tagline: "Notice changes, prepare questions, and find practical support." },
+  "kinship-care": { accentColor: "#713A26", tagline: "Keep connection at the center of a changing family routine." },
+  "emotional-sensory-support": { accentColor: "#493A68", tagline: "Support shaped by the person’s voice, comfort, and consent." },
+};
+
+/** These 12 reviewed pages use supplied artwork for metadata, not cropped generic heroes. */
+for (const hub of ADDITIONAL_HUBS) {
+  const key = hub.id as HubWebsiteContentKey;
+  const badge = getHubBadge(hub.id)!;
+  const identity = ADDITIONAL_HUB_IDENTITY[hub.id];
+  hubWebsiteContent[key] = {
+    key,
+    name: hub.name,
+    seoTitle: getHubPageTitles(hub.rootPath)!.seoTitle,
+    rootPath: hub.rootPath,
+    description: hub.description,
+    tagline: identity.tagline,
+    accentColor: identity.accentColor,
+    image: badge.src,
+    imageAlt: badge.alt,
+    imageWidth: badge.width,
+    imageHeight: badge.height,
+    crisisHref: "/crisis-support",
+    navigation: [
+      { label: "Start here", href: `${hub.rootPath}#start-here` },
+      { label: "Resources", href: `${hub.rootPath}#resources` },
+      { label: "Checklist", href: `${hub.rootPath}#checklist` },
+      { label: "Why this hub", href: `${hub.rootPath}#why-this-hub` },
+    ],
+    actions: [
+      { label: "Choose a starting point", href: `${hub.rootPath}#start-here` },
+      { label: "Explore reviewed resources", href: `${hub.rootPath}#resources` },
+    ],
+  };
+}
 
 export function getHubWebsiteContentForRoot(rootPath: string) {
   return Object.values(hubWebsiteContent).find(

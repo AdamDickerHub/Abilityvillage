@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { HUB_ARCHITECTURE, HUB_GROUPS, getGroupedPublishedHubs } from "../shared/hubArchitecture";
+import { ADDITIONAL_HUBS } from "../shared/additionalHubContent";
 
 const home = readFileSync(resolve(process.cwd(), "client/src/pages/Home.tsx"), "utf8");
 const header = readFileSync(resolve(process.cwd(), "client/src/components/Header.tsx"), "utf8");
@@ -15,7 +16,7 @@ const education = readFileSync(resolve(process.cwd(), "client/src/pages/Educatio
 const medicalTourism = readFileSync(resolve(process.cwd(), "client/src/pages/MedicalTourism.tsx"), "utf8");
 
 describe("five-group Support Hubs reorganization", () => {
-  it("retains all 18 published Resource Hubs in the requested five life-area groups", () => {
+  it("retains all 30 published Resource Hubs in the requested five life-area groups", () => {
     expect(HUB_GROUPS.map((group) => group.title)).toEqual([
       "Family & Everyday Support",
       "Learning, Rights & Future Planning",
@@ -23,9 +24,9 @@ describe("five-group Support Hubs reorganization", () => {
       "Access & Independent Living",
       "Community & Participation",
     ]);
-    expect(HUB_ARCHITECTURE).toHaveLength(18);
-    expect(getGroupedPublishedHubs().reduce((count, group) => count + group.hubs.length, 0)).toBe(18);
-    expect(new Set(HUB_ARCHITECTURE.map((hub) => hub.rootPath)).size).toBe(18);
+    expect(HUB_ARCHITECTURE).toHaveLength(30);
+    expect(getGroupedPublishedHubs().reduce((count, group) => count + group.hubs.length, 0)).toBe(30);
+    expect(new Set(HUB_ARCHITECTURE.map((hub) => hub.rootPath)).size).toBe(30);
     expect(HUB_ARCHITECTURE.map((hub) => hub.rootPath)).toEqual(expect.arrayContaining([
       "/parents", "/caregivers", "/funding", "/education", "/self-advocates", "/housing", "/foster-care", "/dentistry",
       "/advocates", "/veterans", "/technology", "/medical-tourism", "/mens-health", "/womens-health", "/volunteers", "/history",
@@ -36,9 +37,14 @@ describe("five-group Support Hubs reorganization", () => {
   it("gives every hub three independent choices with stable direct destinations", () => {
     for (const hub of HUB_ARCHITECTURE) {
       expect(hub.topics).toHaveLength(3);
-      for (const topic of hub.topics) {
+      for (const [index, topic] of hub.topics.entries()) {
         expect(topic.actionLabel.length).toBeGreaterThan(0);
-        expect(topic.actionHref).not.toContain("#topic-");
+        if (ADDITIONAL_HUBS.some(reviewed => reviewed.id === hub.id)) {
+          expect(topic.href).toBe(`${hub.rootPath}#topic-${index + 1}`);
+          expect(topic.actionHref).toBe(topic.href);
+        } else {
+          expect(topic.actionHref).not.toContain("#topic-");
+        }
       }
     }
     expect(pathways).toContain("What would help you today?");
@@ -82,7 +88,7 @@ describe("five-group Support Hubs reorganization", () => {
 
   it("publishes Gardening in shared site discovery after the explicit visibility reversal", () => {
     expect(HUB_ARCHITECTURE.filter(hub => hub.id === "gardening")).toEqual([
-      expect.objectContaining({ rootPath: "/gardening", title: "Accessible Gardening", groupId: "community-participation" }),
+      expect.objectContaining({ rootPath: "/gardening", title: "Gardening", groupId: "community-participation" }),
     ]);
     expect(header).toContain("getGroupedPublishedHubs()");
     expect(footer).toContain("FOOTER_HUB_GROUPS.map");

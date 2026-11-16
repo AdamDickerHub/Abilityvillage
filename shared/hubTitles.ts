@@ -70,8 +70,56 @@ export const HUB_PAGE_TITLES = {
     seoTitle: "Newcomer Support in Canada & the United States",
   },
   gardening: {
-    menuLabel: "Accessible Gardening",
-    seoTitle: "Accessible Gardening & Gardens4Us Community",
+    menuLabel: "Gardening",
+    seoTitle: "Gardening & Gardens4Us Community",
+  },
+  "childrens-education": {
+    menuLabel: "Children’s Education & Resources",
+    seoTitle: "Children’s Education & Resources | Ability Village",
+  },
+  "autism-neurodiversity": {
+    menuLabel: "Autism & Neurodiversity",
+    seoTitle: "Autism & Neurodiversity Resources | Ability Village",
+  },
+  "fitness-movement": {
+    menuLabel: "Fitness & Movement",
+    seoTitle: "Fitness & Movement Resources | Ability Village",
+  },
+  "health-nutrition": {
+    menuLabel: "Health & Nutrition",
+    seoTitle: "Health & Nutrition Resources | Ability Village",
+  },
+  "mental-health-trauma": {
+    menuLabel: "Mental Health & Trauma",
+    seoTitle: "Mental Health & Trauma Resources | Ability Village",
+  },
+  "santa-kindness": {
+    menuLabel: "Santa, Kindness & Inclusion",
+    seoTitle: "Santa, Kindness & Inclusion Resources | Ability Village",
+  },
+  "travel-recreation": {
+    menuLabel: "Travel & Recreation",
+    seoTitle: "Travel & Recreation Resources | Ability Village",
+  },
+  "wandering-safety": {
+    menuLabel: "Wandering & Elopement Safety",
+    seoTitle: "Wandering & Elopement Safety Resources | Ability Village",
+  },
+  "communication-accessibility": {
+    menuLabel: "Communication & Accessibility",
+    seoTitle: "Communication & Accessibility Resources | Ability Village",
+  },
+  "brain-health": {
+    menuLabel: "Brain Health",
+    seoTitle: "Brain Health Resources | Ability Village",
+  },
+  "kinship-care": {
+    menuLabel: "Kinship Care",
+    seoTitle: "Kinship Care Resources | Ability Village",
+  },
+  "emotional-sensory-support": {
+    menuLabel: "Emotional Regulation & Sensory Support",
+    seoTitle: "Emotional Regulation & Sensory Support Resources | Ability Village",
   },
 } as const;
 

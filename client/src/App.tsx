@@ -13,6 +13,7 @@ import { BookmarksProvider } from "./contexts/BookmarksContext";
 import ConditionDetailPage from "./pages/ConditionDetail";
 import Home from "./pages/Home";
 import SupportHubs from "./pages/SupportHubs";
+import AdditionalHub from "./pages/AdditionalHub";
 import CommunityParticipation from "./pages/CommunityParticipation";
 import DirectoryPage from "./pages/Directory";
 import ContinentDirectory from "./pages/ContinentDirectory";
@@ -364,6 +365,19 @@ function RedirectTo({ to }: { to: string }) {
   return null;
 }
 
+function ChildrensEducationHub() { return <AdditionalHub hubId="childrens-education" />; }
+function AutismNeurodiversityHub() { return <AdditionalHub hubId="autism-neurodiversity" />; }
+function FitnessMovementHub() { return <AdditionalHub hubId="fitness-movement" />; }
+function HealthNutritionHub() { return <AdditionalHub hubId="health-nutrition" />; }
+function MentalHealthTraumaHub() { return <AdditionalHub hubId="mental-health-trauma" />; }
+function SantaKindnessHub() { return <AdditionalHub hubId="santa-kindness" />; }
+function TravelRecreationHub() { return <AdditionalHub hubId="travel-recreation" />; }
+function WanderingSafetyHub() { return <AdditionalHub hubId="wandering-safety" />; }
+function CommunicationAccessibilityHub() { return <AdditionalHub hubId="communication-accessibility" />; }
+function BrainHealthHub() { return <AdditionalHub hubId="brain-health" />; }
+function KinshipCareHub() { return <AdditionalHub hubId="kinship-care" />; }
+function EmotionalSensorySupportHub() { return <AdditionalHub hubId="emotional-sensory-support" />; }
+
 /** Every approved alias root renders its existing hub; guides keep their own routes. */
 const hubRootPages = {
   parents: ParentsPage,
@@ -384,6 +398,18 @@ const hubRootPages = {
   history: HistoryHub,
   "new-roots": NewRoots,
   gardening: Gardening,
+  "childrens-education": ChildrensEducationHub,
+  "autism-neurodiversity": AutismNeurodiversityHub,
+  "fitness-movement": FitnessMovementHub,
+  "health-nutrition": HealthNutritionHub,
+  "mental-health-trauma": MentalHealthTraumaHub,
+  "santa-kindness": SantaKindnessHub,
+  "travel-recreation": TravelRecreationHub,
+  "wandering-safety": WanderingSafetyHub,
+  "communication-accessibility": CommunicationAccessibilityHub,
+  "brain-health": BrainHealthHub,
+  "kinship-care": KinshipCareHub,
+  "emotional-sensory-support": EmotionalSensorySupportHub,
 } satisfies Record<HubWebsiteContentKey, ComponentType>;
 
 function Router() {
@@ -403,6 +429,18 @@ function Router() {
       <Route path="/hubs" component={SupportHubs} />
       <Route path="/support-hubs" component={SupportHubs} />
       <Route path="/new-roots" component={NewRoots} />
+      <Route path="/childrens-education" component={ChildrensEducationHub} />
+      <Route path="/autism-neurodiversity" component={AutismNeurodiversityHub} />
+      <Route path="/fitness-movement" component={FitnessMovementHub} />
+      <Route path="/health-nutrition" component={HealthNutritionHub} />
+      <Route path="/mental-health-trauma" component={MentalHealthTraumaHub} />
+      <Route path="/santa-kindness" component={SantaKindnessHub} />
+      <Route path="/travel-recreation" component={TravelRecreationHub} />
+      <Route path="/wandering-safety" component={WanderingSafetyHub} />
+      <Route path="/communication-accessibility" component={CommunicationAccessibilityHub} />
+      <Route path="/brain-health" component={BrainHealthHub} />
+      <Route path="/kinship-care" component={KinshipCareHub} />
+      <Route path="/emotional-sensory-support" component={EmotionalSensorySupportHub} />
       <Route path="/community-participation" component={CommunityParticipation} />
       <Route path="/conditions" component={ConditionsPage} />
       <Route path="/parents/partner-with-us" component={HubPartnerWithUs} />

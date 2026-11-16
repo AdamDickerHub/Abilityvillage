@@ -15,21 +15,21 @@ const home = readFileSync(resolve(root, "client/src/pages/Home.tsx"), "utf8");
 const directory = readFileSync(resolve(root, "client/src/pages/SupportHubs.tsx"), "utf8");
 const masthead = readFileSync(resolve(root, "client/src/components/HubWebsiteHeader.tsx"), "utf8");
 
-describe("Published Accessible Gardening hub", () => {
-  it("implements the explicit visibility reversal across all 18 public hubs without adding an alias", () => {
+describe("Published Gardening hub", () => {
+  it("preserves Gardening among all 30 public hubs without adding an alias", () => {
     expect(app).toContain('<Route path="/gardening" component={Gardening} />');
-    expect(PUBLIC_HUB_WEBSITE_KEYS).toHaveLength(18);
-    expect(HUB_ARCHITECTURE).toHaveLength(18);
+    expect(PUBLIC_HUB_WEBSITE_KEYS).toHaveLength(30);
+    expect(HUB_ARCHITECTURE).toHaveLength(30);
     const hubs = getGroupedPublishedHubs().flatMap(group => group.hubs);
-    expect(hubs).toHaveLength(18);
-    expect(new Set(hubs.map(hub => hub.id)).size).toBe(18);
+    expect(hubs).toHaveLength(30);
+    expect(new Set(hubs.map(hub => hub.id)).size).toBe(30);
     expect(hubs.filter(hub => hub.id === "gardening")).toHaveLength(1);
     expect(hubs.filter(hub => hub.id === "new-roots")).toHaveLength(1);
     expect(FOOTER_HUBS.filter(hub => hub.key === "gardening")).toEqual([
-      expect.objectContaining({ name: "Accessible Gardening", href: "https://abilityvillage.com/gardening", groupId: "community-participation" }),
+      expect.objectContaining({ name: "Gardening", href: "https://abilityvillage.com/gardening", groupId: "community-participation" }),
     ]);
-    expect(hubWebsiteContent.gardening.name).toBe("Accessible Gardening");
-    expect(getHubPageTitles("/gardening")?.menuLabel).toBe("Accessible Gardening");
+    expect(hubWebsiteContent.gardening.name).toBe("Gardening");
+    expect(getHubPageTitles("/gardening")?.menuLabel).toBe("Gardening");
     expect(getHubWebsiteContentForPath("/gardening#pop-up-garden-checklist")?.key).toBe("gardening");
     expect(getHubWebsiteContentForPath("/gardening-evil")).toBeUndefined();
     expect(Object.keys(HUB_SUBDOMAIN_PREFIXES)).toHaveLength(17);
@@ -110,7 +110,7 @@ describe("Published Accessible Gardening hub", () => {
   });
 
   it("uses the public hub identity H1 and preserves inclusive garden guidance and the original growing message", () => {
-    expect(page).toMatch(/<h1[^>]*>Accessible Gardening<\/h1>/);
+    expect(page).toMatch(/<h1[^>]*>Gardening<\/h1>/);
     expect(page).toContain("Grow something that feels possible—then grow with community.");
     expect(page).toContain("A windowsill herb, countertop sprout, container, flower, or shared food garden");
     expect(page).toContain("Make the garden fit the person—not the other way around.");

@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { HUB_PAGE_TITLES, getHubPageTitles } from "../shared/hubTitles";
 import { HUB_ARCHITECTURE } from "../shared/hubArchitecture";
 import { hubWebsiteContent } from "../shared/hubWebsiteContent";
+import { ADDITIONAL_HUBS } from "../shared/additionalHubContent";
 import { injectRouteCanonical } from "./_core/vite";
 import { HUB_SUBDOMAIN_PREFIXES } from "../shared/hubWebsite";
 
@@ -30,9 +31,9 @@ const requested = [
 ] as const;
 
 describe("Exact user-requested hub names and SEO titles", () => {
-  it("covers the seventeen original hubs plus explicitly published Accessible Gardening", () => {
-    expect(Object.keys(HUB_PAGE_TITLES).sort()).toEqual([...requested.map(([key]) => key), "gardening"].sort());
-    expect(HUB_PAGE_TITLES.gardening).toEqual({ menuLabel: "Accessible Gardening", seoTitle: "Accessible Gardening & Gardens4Us Community" });
+  it("covers the seventeen original hubs, Gardening, and twelve newly reviewed hubs", () => {
+    expect(Object.keys(HUB_PAGE_TITLES).sort()).toEqual([...requested.map(([key]) => key), "gardening", ...ADDITIONAL_HUBS.map(hub => hub.id)].sort());
+    expect(HUB_PAGE_TITLES.gardening).toEqual({ menuLabel: "Gardening", seoTitle: "Gardening & Gardens4Us Community" });
     expect(hubWebsiteContent.gardening.name).toBe(HUB_PAGE_TITLES.gardening.menuLabel);
     expect(getHubPageTitles("/gardening")).toEqual(HUB_PAGE_TITLES.gardening);
     const html = injectRouteCanonical(document, "/gardening");

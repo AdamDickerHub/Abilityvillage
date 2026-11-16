@@ -6,6 +6,7 @@ import ts from "typescript";
 import { matchRoute } from "wouter";
 import { describe, expect, it } from "vitest";
 import { HUB_ARCHITECTURE } from "../shared/hubArchitecture";
+import { ADDITIONAL_HUBS } from "../shared/additionalHubContent";
 import { getHubWebsite, getHubWebsiteCrisisHref } from "../shared/hubWebsite";
 import { getHubPageTitles } from "../shared/hubTitles";
 import {
@@ -242,21 +243,22 @@ function expectPublishedLocalHref(href: string, rootPath: string) {
 }
 
 describe("All existing hub website configurations", () => {
-  it("registers exactly the 18 published hubs, including New Roots and explicitly approved Gardening", () => {
-    expect(PUBLIC_HUB_WEBSITE_KEYS).toHaveLength(18);
+  it("registers the original 18 hubs and twelve newly approved badge-defined hubs", () => {
+    const allKeys = [...expectedKeys, ...ADDITIONAL_HUBS.map(hub => hub.id)].sort();
+    expect(PUBLIC_HUB_WEBSITE_KEYS).toHaveLength(30);
     expect([...PUBLIC_HUB_WEBSITE_KEYS].sort()).toEqual(
-      [...expectedKeys].sort()
+      allKeys
     );
     expect(Object.keys(hubWebsiteContent).sort()).toEqual(
-      [...expectedKeys].sort()
+      allKeys
     );
     expect(
       HUB_ARCHITECTURE.map(hub => hub.id).sort()
-    ).toEqual([...expectedKeys].sort());
+    ).toEqual(allKeys);
     expect(
       new Set(Object.values(hubWebsiteContent).map(website => website.rootPath))
         .size
-    ).toBe(18);
+    ).toBe(30);
   });
 
   it("gives every audience a different managed image URL", () => {

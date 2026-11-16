@@ -1,4 +1,5 @@
 import { getHubPageTitles } from "./hubTitles";
+import { ADDITIONAL_HUBS } from "./additionalHubContent";
 
 export type HubGroupId =
   | "family-everyday"
@@ -362,8 +363,8 @@ const HUB_ARCHITECTURE_RECORDS: readonly HubArchitectureRecord[] = [
   {
     id: "gardening",
     rootPath: "/gardening",
-    title: "Accessible Gardening",
-    currentTitle: "Accessible Gardening",
+    title: "Gardening",
+    currentTitle: "Gardening",
     description: "Start a small, accessible garden, adapt the experience, and use a private on-device checklist before continuing with the Gardens4Us creator collaborative.",
     groupId: "community-participation",
     relatedHubIds: ["parents", "technology", "volunteers"],
@@ -378,7 +379,46 @@ const HUB_ARCHITECTURE_RECORDS: readonly HubArchitectureRecord[] = [
   },
 ] as const;
 
-export const HUB_ARCHITECTURE: readonly HubArchitectureRecord[] = HUB_ARCHITECTURE_RECORDS.map((hub) => ({
+/** Related hubs already published at their canonical paths; no new guide destinations. */
+const ADDITIONAL_RELATED_HUB_IDS: Record<string, readonly string[]> = {
+  "childrens-education": ["parents", "education", "history", "technology"],
+  "autism-neurodiversity": ["self-advocates", "parents", "education", "technology"],
+  "fitness-movement": ["mens-health", "womens-health", "technology", "gardening"],
+  "health-nutrition": ["caregivers", "mens-health", "womens-health"],
+  "mental-health-trauma": ["caregivers", "self-advocates", "veterans"],
+  "santa-kindness": ["parents", "volunteers", "gardening", "history"],
+  "travel-recreation": ["medical-tourism", "technology", "housing"],
+  "wandering-safety": ["parents", "caregivers", "technology"],
+  "communication-accessibility": ["technology", "self-advocates", "education"],
+  "brain-health": ["caregivers", "technology", "veterans", "mens-health"],
+  "kinship-care": ["foster-care", "parents", "education", "funding"],
+  "emotional-sensory-support": ["parents", "self-advocates", "technology", "caregivers"],
+};
+
+const ADDITIONAL_HUB_ARCHITECTURE: readonly HubArchitectureRecord[] = ADDITIONAL_HUBS.map((hub) => {
+  const topic = (index: number): HubShortcut => ({
+    label: hub.sections[index].title,
+    href: `${hub.rootPath}#topic-${index + 1}`,
+    description: hub.sections[index].paragraphs[0],
+    actionLabel: `Explore ${hub.sections[index].title.toLocaleLowerCase()}`,
+    actionHref: `${hub.rootPath}#topic-${index + 1}`,
+  });
+  return {
+    id: hub.id,
+    rootPath: hub.rootPath,
+    title: hub.name,
+    currentTitle: hub.name,
+    description: hub.description,
+    groupId: hub.groupId,
+    relatedHubIds: ADDITIONAL_RELATED_HUB_IDS[hub.id],
+    primaryContentHome: hub.rootPath,
+    contentOwner: null,
+    reviewStatus: "published content retained",
+    topics: [topic(0), topic(1), topic(2)],
+  };
+});
+
+export const HUB_ARCHITECTURE: readonly HubArchitectureRecord[] = [...HUB_ARCHITECTURE_RECORDS, ...ADDITIONAL_HUB_ARCHITECTURE].map((hub) => ({
   ...hub,
   title: getHubPageTitles(hub.rootPath)?.menuLabel ?? hub.title,
 }));

@@ -19,6 +19,7 @@ import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import { HUB_ARCHITECTURE_BY_ID } from "@shared/hubArchitecture";
 import { hubWebsiteContent } from "@shared/hubWebsiteContent";
+import HubBadge from "@/components/HubBadge";
 
 const PATRICE_IMAGE = "/manus-storage/patrice_b89ac5c3.jpg";
 const GARDENS4US_URL = "https://www.gardens4us.net/";
@@ -164,8 +165,9 @@ export default function Gardening() {
           <div className="absolute inset-0 opacity-20" style={{ backgroundImage: "radial-gradient(circle at 12% 24%, #d5a95f 0 1px, transparent 1.5px), radial-gradient(circle at 88% 78%, #b7df8a 0 1px, transparent 1.5px)", backgroundSize: "32px 32px, 26px 26px" }} />
           <div className="container relative grid gap-10 py-14 sm:py-18 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:py-20">
             <div>
+              <HubBadge hubId="gardening" className="mb-5 w-24" loading="eager" />
               <p className="inline-flex items-center gap-2 rounded-full border border-amber-200/35 bg-white/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.15em] text-amber-100"><Sprout className="h-4 w-4" />Gardening for every ability</p>
-              <h1 className="mt-5 max-w-3xl font-serif text-4xl font-bold leading-[1.05] sm:text-5xl">Accessible Gardening</h1>
+              <h1 className="mt-5 max-w-3xl font-serif text-4xl font-bold leading-[1.05] sm:text-5xl">Gardening</h1>
               <p className="mt-4 max-w-3xl font-serif text-2xl font-bold leading-tight text-amber-100 sm:text-3xl">Grow something that feels possible—then grow with community.</p>
               <p className="mt-5 max-w-2xl text-base leading-7 text-white/85 sm:text-lg">Begin with the space, energy, and support you have today. When you are ready for more connection, learning, and action, continue with the Gardens4Us Community Hub.</p>
               <div className="mt-7 flex flex-wrap gap-3">

@@ -4,8 +4,10 @@ import { ArrowDown, ArrowRight, Compass, Search, SlidersHorizontal, X } from "lu
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import HubVisualMark from "@/components/HubVisualMark";
+import HubBadge from "@/components/HubBadge";
 import SEO from "@/components/SEO";
 import { getGroupedPublishedHubs, type HubGroupId } from "@shared/hubArchitecture";
+import { getHubBadge } from "@shared/hubBadges";
 
 type DirectoryGroup = ReturnType<typeof getGroupedPublishedHubs>[number];
 
@@ -68,12 +70,12 @@ function HubRoute({ hub, index, theme }: { hub: DirectoryGroup["hubs"][number]; 
       className="group relative flex gap-4 py-5 first:pt-0 last:pb-0 focus:outline-none"
       aria-label={`Explore ${hub.title}`}
     >
-      <div className="relative z-10 pt-0.5">
-        <HubVisualMark
+      <div className="relative z-10 flex w-20 shrink-0 items-start justify-center pt-0.5">
+        {getHubBadge(hub.id) ? <HubBadge hubId={hub.id} className="w-20" /> : <HubVisualMark
           hubId={hub.id}
           size="lg"
           className="[border-radius:9999px] ring-8 ring-white shadow-sm transition-transform duration-200 group-hover:scale-105 group-focus-visible:scale-105"
-        />
+        />}
       </div>
       <div className="min-w-0 flex-1 border-b border-slate-900/10 pb-5 transition-colors last:border-b-0 group-hover:border-slate-900/25 group-focus-visible:border-slate-900/35">
         <div className="flex items-start justify-between gap-4">

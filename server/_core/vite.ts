@@ -168,8 +168,8 @@ function previewForRoute(requestUrl: string): RoutePreview {
     description: hubWebsite.description,
     image: new URL(hubWebsite.image, CANONICAL_ORIGIN).toString(),
     imageAlt: hubWebsite.imageAlt,
-    imageWidth: path === "/gardening" ? 936 : 1440,
-    imageHeight: path === "/gardening" ? 781 : 960,
+    imageWidth: hubWebsite.imageWidth ?? (path === "/gardening" ? 936 : 1440),
+    imageHeight: hubWebsite.imageHeight ?? (path === "/gardening" ? 781 : 960),
     siteName: `Ability Village · ${hubWebsite.name}`,
   };
   if (path === "/admin" || path.startsWith("/admin/") || path === "/editors" || path.startsWith("/editors/")) return PRIVATE_WORKSPACE_PREVIEW;

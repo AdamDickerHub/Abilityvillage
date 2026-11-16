@@ -41,8 +41,8 @@ export default function SEO({ title, description, image, imageAlt, imageWidth = 
   const fullDesc = description ?? DEFAULT_DESC;
   const fullImage = hubWebsite?.image ?? image ?? DEFAULT_IMAGE;
   const fullImageAlt = hubWebsite?.imageAlt ?? imageAlt ?? `${fullTitle} preview`;
-  const effectiveImageWidth = hubWebsite ? 1440 : imageWidth;
-  const effectiveImageHeight = hubWebsite ? 960 : imageHeight;
+  const effectiveImageWidth = hubWebsite ? (hubWebsite.imageWidth ?? 1440) : imageWidth;
+  const effectiveImageHeight = hubWebsite ? (hubWebsite.imageHeight ?? 960) : imageHeight;
   const fullSiteName = hubWebsite ? `Ability Village · ${hubWebsite.name}` : "Ability Village";
   const fullUrl = absoluteSiteUrl(url);
 

@@ -1,5 +1,7 @@
 import { ArrowRight, ShieldAlert } from "lucide-react";
 import { Link } from "wouter";
+import HubBadge from "./HubBadge";
+import { hubWebsiteContent } from "@shared/hubWebsiteContent";
 
 export type HubWebsiteHeroAction = { label: string; href: string };
 
@@ -19,6 +21,7 @@ interface HubWebsiteHeroProps {
 export default function HubWebsiteHero({
   title, subtitle, image, imageAlt, eyebrow, intro, accentColor, crisisHref, actions = [],
 }: HubWebsiteHeroProps) {
+  const matchingHub = Object.values(hubWebsiteContent).find(hub => hub.name === title && hub.image === image);
   return (
     <section data-testid="hub-image-header" className="overflow-hidden border-b border-stone-200 bg-[#f8f5ef] text-slate-950">
       <div className="container py-8 sm:py-10 lg:py-14">
@@ -43,7 +46,10 @@ export default function HubWebsiteHero({
             <div className="overflow-hidden rounded-t-[3rem] rounded-b-xl bg-stone-200 shadow-sm lg:rounded-t-[5rem]">
               <img data-testid="hub-header-image" src={image} alt={imageAlt ?? ""} width={1536} height={1024} loading="eager" fetchPriority="high" decoding="async" className="block h-auto w-full" />
             </div>
-            <figcaption className="mt-3 text-sm leading-5 text-slate-600">Illustrative image · A welcoming space to take your next step.</figcaption>
+            <figcaption className="mt-3 flex items-center gap-4 text-base leading-6 text-slate-600">
+              {matchingHub && <HubBadge hubId={matchingHub.key} className="w-24 shrink-0" loading="eager" />}
+              <span>Illustrative image · A welcoming space to take your next step.</span>
+            </figcaption>
           </figure>}
         </div>
       </div>

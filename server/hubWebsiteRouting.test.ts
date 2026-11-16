@@ -141,9 +141,9 @@ describe("standalone hub root integration", () => {
       const key = ts.isStringLiteral(property.name) ? property.name.text : property.name.getText(file);
       return [key, property.initializer.getText(file)];
     });
-    expect(entries).toHaveLength(18);
+    expect(entries).toHaveLength(30);
     expect(entries.filter(([key]) => key === "gardening")).toEqual([["gardening", "Gardening"]]);
-    expect(Object.fromEntries(entries.filter(([key]) => key !== "gardening"))).toEqual(Object.fromEntries(expectedHubs.map(hub => [hub.key, hub.component])));
+    expect(Object.fromEntries(entries.filter(([key]) => expectedHubs.some(hub => hub.key === key)))).toEqual(Object.fromEntries(expectedHubs.map(hub => [hub.key, hub.component])));
     expect(app).toContain('<Route path="/" component={RootPage} />');
     expect(app).not.toContain("getHubSubdomainRedirect");
     expect(app).not.toContain("x-forwarded-host");
