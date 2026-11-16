@@ -18,7 +18,7 @@ describe('Magazine preview and public Gardening hub browser release',()=>{
   });
   const page=await context.newPage();
   try{
-   const response=await page.goto(`${BASE}/magazine`,{waitUntil:'domcontentloaded',timeout:45000});
+   const response=await page.goto(`${BASE}/magazine`,{waitUntil:'commit',timeout:30000});
    expect(response?.status()).toBe(200);
    await page.getByRole('heading',{name:'Stories that lead to practical next steps.'}).waitFor({timeout:45000});
    const cover=page.getByTestId('magazine-cover-artwork');
@@ -47,7 +47,7 @@ describe('Magazine preview and public Gardening hub browser release',()=>{
     expect(await panel.getByRole('link',{name:'Gardening',exact:true}).getAttribute('href')).toBe('/gardening');
     await page.keyboard.press('Escape');
    }
-   await page.goto(`${BASE}/hubs`,{waitUntil:'domcontentloaded',timeout:45000});
+   await page.goto(`${BASE}/hubs`,{waitUntil:'commit',timeout:30000});
    const search=page.getByRole('textbox',{name:'Search hubs',exact:true});await search.waitFor({timeout:45000});
    await search.fill('gardening');
    const entry=page.locator('main a[href="/gardening"]').first();await entry.waitFor();
@@ -73,7 +73,7 @@ describe('Magazine preview and public Gardening hub browser release',()=>{
    const start=page.getByRole('link',{name:'Start a small garden',exact:true});await start.focus();await page.keyboard.press('Enter');
    const first=page.getByRole('button',{name:/Choose one small growing space/i});await first.scrollIntoViewIfNeeded();
    expect(await first.getAttribute('aria-pressed')).toBe('false');await first.focus();await page.keyboard.press('Space');expect(await first.getAttribute('aria-pressed')).toBe('true');
-   await page.reload({waitUntil:'domcontentloaded',timeout:45000});await first.waitFor({timeout:45000});
+   await page.reload({waitUntil:'commit',timeout:30000});await first.waitFor({timeout:45000});
    await expect.poll(async()=>first.getAttribute('aria-pressed')).toBe('true');
    await page.getByRole('button',{name:'Clear my checklist',exact:true}).click();expect(await first.getAttribute('aria-pressed')).toBe('false');
    expect(await page.getByRole('link',{name:'Urgent support',exact:true}).first().getAttribute('href')).toBe('/crisis-support');

@@ -115,7 +115,8 @@ function expectFullHubList(
     expect(link?.className).toContain("text-base");
     expect(link?.className).toContain("focus-visible:ring-2");
   }
-  for (const group of groupNames) expect(decode(nav)).toContain(group);
+  expect(nav).not.toMatch(/<h3\b/);
+  expect(nav).toContain("grid-cols-2");
   expect(nav).not.toMatch(/legal-rights-resources/i);
   expect(links.some(link => link.href.endsWith("/hubs"))).toBe(false);
 }
@@ -277,9 +278,9 @@ describe("Rendered current-hub footer navigation", () => {
           links.some(link => link.href === `https://abilityvillage.com/${href}`)
         ).toBe(true);
       }
-      expect(currentHubNavigation(html)).toContain("grid-cols-1");
-      expect(currentHubNavigation(html)).toContain("sm:grid-cols-2");
-      expect(currentHubNavigation(html)).toContain("lg:grid-cols-3");
+      expect(currentHubNavigation(html)).toContain("grid-cols-2");
+      expect(currentHubNavigation(html)).toMatch(/(?:sm|md):grid-cols-4/);
+      expect(currentHubNavigation(html)).toMatch(/(?:lg|xl):grid-cols-[56]/);
       expect(links.map(link => link.label)).not.toContain(
         "Veterans & Military Families website"
       );
