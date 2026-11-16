@@ -2,7 +2,7 @@ import { mkdir } from "node:fs/promises";
 import { chromium, type Browser } from "playwright-core";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { ABILITY_VILLAGE_LOGO } from "../shared/abilityVillageBrand";
-import { hubWebsiteContent } from "../shared/hubWebsiteContent";
+import { hubWebsiteContent, PUBLIC_HUB_WEBSITE_KEYS } from "../shared/hubWebsiteContent";
 
 const baseURL = process.env.TEST_BASE_URL || "http://localhost:3000";
 const live = new URL(baseURL).hostname === "abilityvillage.com";
@@ -82,8 +82,24 @@ describe("New logo public body/footer placements, never the menu bar", () => {
           expect(await header.getByRole("link", { name: `${hubWebsiteContent[item.hub].name} home — Ability Village`, exact:true }).getAttribute("href")).toBe("/");
           expect(await header.getByRole("link", { name: "Home", exact:true }).getAttribute("href")).toBe("https://abilityvillage.com/");
         }
+        const hubNav = footer.getByTestId("footer-hub-navigation");
+        expect(await hubNav.getAttribute("aria-label")).toBe("All Ability Village hubs");
+        expect(await hubNav.getByRole("link").count()).toBe(PUBLIC_HUB_WEBSITE_KEYS.length);
+        for (const key of PUBLIC_HUB_WEBSITE_KEYS) {
+          const hub = hubWebsiteContent[key];
+          const link = hubNav.getByRole("link", { name: hub.name, exact:true });
+          expect(await link.count()).toBe(1);
+          expect(await link.getAttribute("href")).toBe("hub" in item && item.hub === key ? "/" : `https://abilityvillage.com${hub.rootPath}`);
+          expect(await link.evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(16);
+        }
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
         await page.screenshot({ path: `/home/ubuntu/reports/brand-emblem/${live ? "production" : "preview"}-${item.name}-${width}-footer.png` });
+        await hubNav.scrollIntoViewIfNeeded();
+        await hubNav.evaluate(el => {
+          const headerBottom = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
+          window.scrollTo({ top:window.scrollY + el.getBoundingClientRect().top - headerBottom - 16, behavior:"instant" });
+        });
+        await page.screenshot({ path: `/home/ubuntu/reports/brand-emblem/${live ? "production" : "preview"}-${item.name}-${width}-hub-links.png` });
       } finally { await ctx.unrouteAll({ behavior: "ignoreErrors" }); await ctx.close(); }
     }, 150_000);
   }

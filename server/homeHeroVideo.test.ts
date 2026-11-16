@@ -12,7 +12,9 @@ describe("Homepage hero video", () => {
     expect(home).toContain('aria-labelledby="home-hero-video-heading"');
     expect(home).toContain("lg:grid-cols-[minmax(0,1.08fr)_minmax(19rem,.64fr)]");
     expect(home).toContain("/manus-storage/ability-village-community-overview-854w_fd03e9c4.mp4");
-    expect(home).toContain("/manus-storage/ability-village-community-overview-poster_8eebe010.jpg");
+    expect(home).toContain("poster={ABILITY_VILLAGE_LOGO.src}");
+    expect(home).toContain("object-contain");
+    expect(home).not.toContain("ability-village-community-overview-poster_8eebe010.jpg");
     expect(home).not.toContain("photos.app.goo.gl");
     expect(home).not.toContain("photos.google.com");
     expect(dentistry).not.toContain("ability-village-community-overview-silent-854w");

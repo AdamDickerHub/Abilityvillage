@@ -23,6 +23,7 @@ import { trpc } from "@/lib/trpc";
 import { HUB_ARCHITECTURE } from "@shared/hubArchitecture";
 import { getHomeHeroImageChoice } from "@/data/homeHeroImages";
 import { getHubMagazineVisual } from "@/data/hubMagazineVisuals";
+import { ABILITY_VILLAGE_LOGO } from "@shared/abilityVillageBrand";
 
 const FEATURED_HUB_IDS = [
   "parents",
@@ -217,9 +218,9 @@ export default function Home() {
                     controls
                     playsInline
                     preload="metadata"
-                    poster="/manus-storage/ability-village-community-overview-poster_8eebe010.jpg"
+                    poster={ABILITY_VILLAGE_LOGO.src}
                   aria-describedby="home-hero-video-summary"
-                  className="block aspect-video w-full bg-slate-950"
+                  className="block aspect-video w-full bg-slate-950 object-contain"
                 >
                     <source src="/manus-storage/ability-village-community-overview-854w_fd03e9c4.mp4" type="video/mp4" />
                     Your browser does not support the video element.

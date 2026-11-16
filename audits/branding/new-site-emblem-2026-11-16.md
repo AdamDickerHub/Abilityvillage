@@ -1,19 +1,33 @@
-# Supplied Ability Village emblem — November 16, 2026
+# Ability Village emblem, hero thumbnail and current footer hubs — November 16, 2026
 
-The user requested AbilityVillageEmblemwithWebsitePlaquelogo.png as the new site logo, explicitly excluding the menu bar. The original attachment is retained unchanged. Two optimized WebP derivatives preserve the entire 3:2 artwork: 1200×800 and 600×400, uploaded to managed storage outside the repository. There is no crop, recoloring, new text, regenerated artwork or alteration of supplied symbols.
+The user requested the supplied AbilityVillageEmblemwithWebsitePlaquelogo.png as the new site logo, explicitly excluding the menu bar. Two later instructions added the same image as the homepage hero video's thumbnail and requested current hubs in the footer.
 
-## Placements
+## Supplied artwork and site branding
 
-A shared accessible picture component uses intrinsic dimensions, responsive source choices, descriptive alt text and uncropped object-contain rendering. The central footer and common footer used by all seventeen hubs display the new emblem. Each hub retains its name, own-host home route, guide menu, urgent support, policies and disclaimer. The central footer retains its newsletter, links and disclaimer.
+The original attachment is retained unchanged. Two optimized WebP derivatives preserve the complete 3:2 artwork: 1200×800 and 600×400. Both are uploaded to managed storage outside the repository, with no crop, recoloring, new text or changes to supplied symbols. A reusable picture component provides responsive source choices, descriptive alt text, intrinsic dimensions and uncropped rendering.
 
-Body branding uses the emblem in the homepage's Why Ability Village works section, About's mission-side visual, the general overview and all three audience-overview variants. About's Always Free card is below rather than over the artwork. Home hero/video, mission statement, actual team portraits and audience text/actions/forms remain unchanged. Global organization JSON-LD and the School Options guide's Ability Village publisher-logo field reference the emblem; Supportive Minds authorship remains unchanged.
+The emblem appears in central/all-seventeen-hub footers, the homepage's Why Ability Village works section, About's mission visual, general overview and all three audience-overview variants. About's existing Always Free card is below rather than over the image. Organization JSON-LD and the School Options guide's Ability Village publisher-logo field reference the emblem without changing the guide's Supportive Minds authorship.
 
-## Explicit exceptions and non-changes
+Initial release 22f3de45 was publicly verified: both actual image sizes decode correctly via normal trusted HTTPS and all fourteen live desktop/390px logo/body/footer/menu-exclusion/own-host/urgent-route journeys passed. These results do not imply the subsequent thumbnail/footer additions were published at that checkpoint.
 
-Header.tsx, HubWebsiteHeader.tsx and DashboardLayout.tsx are byte-for-byte unchanged against recorded pre-task SHA-256 baselines. The new logo is not imported into these menu components. No menu labels, colors, icons, links or responsive-menu behavior are changed. Hub hero artwork, program/partner badges, petition sharing artwork, page-specific OG/Twitter cards, favicons, existing download/PDF/video files, provider records, Firebase, held Magazine intake, disabled scheduled publication, DNS, billing and credentials are unchanged. Existing downloadable artwork is not silently regenerated as part of this website-logo placement request.
+## Homepage video thumbnail
 
-## Validation before publication
+The hero video uses the new shared emblem as its native poster. Object-contain preserves the whole artwork inside the existing video stage. The actual MP4 source, native controls, metadata preload, playsInline behavior, visible summary, duration and no-autoplay behavior remain unchanged. Desktop/390px tests decode the actual poster, verify layout and controls, start playback with the keyboard, observe advancing playback, then pause with the keyboard. Both preview journeys pass and actual thumbnail screenshots were reviewed.
 
-TypeScript and production build pass. The 22 new rendered-logo/all-hub-footer/menu-exclusion/organization-data tests and retained mission/hub/metadata regressions pass: 174 tests across five files. Initial watcher errors occurred while a component briefly preceded its shared dependency; complete-file validation and real preview rendering pass without a server-infrastructure change.
+## Complete current footer hub lists
 
-All fourteen real desktop/390px preview journeys pass across Home, About, general overview, family overview, Veterans alias root, nested Veterans guide and Dental alias directory. They confirm actual logo loading, natural/displayed full-artwork proportions, reserved size, descriptive alt, keyboard-reachable footer home, retained own-host/urgent links, absence from headers and no horizontal overflow. Desktop About, phone Veterans footer and phone audience overview screenshots were visually reviewed. Menu hashes still match. The release checkpoint and trusted public checks remain pending; preview success is not described as public deployment.
+A footer-only registry derives the seventeen published names and root paths from hubWebsiteContent and existing five hub groups. New Roots is included under Family & Everyday Support without modifying global menu architecture. Both footer variants contain one explicitly labeled current-hubs navigation with exactly seventeen root links. The central footer removes the stale New Roots Resources & Tools duplicate; standalone hub footers replace obsolete two-website shortcuts with a separate responsive grouped list.
+
+All links use safe canonical main-site destinations rather than unprovisioned aliases. Each standalone hub's own entry retains getHubWebsiteHomeHref and its same-host root. Existing logo/name/guide/urgent/policy/shared-services/newsletter content is retained. Link text is at least 16px with visible keyboard focus. Legal Rights & Resources remains within existing advocacy, not an invented eighteenth hub; hidden Gardening is not added.
+
+## Explicit non-changes
+
+Header.tsx, HubWebsiteHeader.tsx and DashboardLayout.tsx remain byte-identical to pre-task SHA-256 baselines. No menu-bar branding, labels, colors, icons, links or responsive-menu behavior changed. Home hero background and actual video file, hub illustrations, mission/team portraits, program/partner marks, petition social images, other page-specific share cards, favicons, existing downloadable PDF/video files, forms/provider records, Firebase, held Magazine intake, disabled scheduler, DNS, billing and credentials remain unchanged.
+
+## Combined validation before publication
+
+TypeScript and a fresh production build pass. Seven scoped source/render/metadata/mission suites pass all 204 tests, including 28 current-footer and 22 logo tests. All sixteen combined preview journeys pass: fourteen desktop/390px body/footer/current-seventeen-hub/size/alt/menu/own-host/urgent cases plus two poster/keyboard-playback cases. All seventeen footer labels, destinations and minimum 16px link sizes are checked on every logo journey. Two representative cases passed again after test-only screenshot capture was corrected to real viewports; desktop and phone footer layouts were visually reviewed.
+
+A separately attempted legacy hub-reorganization test has a pre-existing EducationHub.tsx/HubSecondaryNavigation source-location mismatch. It was not modified and is not represented as passing. No failure was introduced in the scoped suites. Initial development watcher errors during dependency-file creation are historical; current complete-file compilation and rendering pass without infrastructure changes.
+
+The combined thumbnail/current-footer release checkpoint and its trusted production checks are pending. The final completion record will distinguish confirmed live results from preview results.
