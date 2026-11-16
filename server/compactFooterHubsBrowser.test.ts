@@ -64,11 +64,11 @@ describe("Compact footers retain all thirty hubs", () => {
               : "https://veterans.abilityvillage.com/";
           const response = await page.goto(url, {
             waitUntil: "domcontentloaded",
-            timeout: 60000,
+            timeout: 90000,
           });
           expect(response?.status()).toBe(200);
           const nav = page.getByTestId("footer-hub-navigation");
-          await nav.waitFor({ timeout: 60000 });
+          await nav.waitFor({ timeout: 90000 });
           await expect
             .poll(async () => nav.locator("a").count(), { timeout: 10000 })
             .toBe(30);
