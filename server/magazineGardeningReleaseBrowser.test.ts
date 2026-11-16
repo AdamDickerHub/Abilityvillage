@@ -79,6 +79,8 @@ describe('Magazine preview and public Accessible Gardening hub browser release',
    expect(await page.getByRole('link',{name:'Urgent support',exact:true}).first().getAttribute('href')).toBe('/crisis-support');
    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
    await page.getByRole('heading',{name:'Accessible Gardening',exact:true}).scrollIntoViewIfNeeded();
+   await page.waitForFunction(()=>{const image=document.querySelector<HTMLImageElement>('main img[src="/manus-storage/patrice_b89ac5c3.jpg"]');return image?.complete&&image.naturalWidth>0;},{},{timeout:45000});
+   expect(await page.locator('main img[src="/manus-storage/patrice_b89ac5c3.jpg"]').evaluate((image:HTMLImageElement)=>[image.naturalWidth,image.naturalHeight])).toEqual([936,781]);
    await page.screenshot({path:`/home/ubuntu/reports/magazine-gardening/${production?'production':'preview'}-${width}-gardening.png`});
   }finally{await context.unrouteAll({behavior:'ignoreErrors'});await context.close();}
  },240000);

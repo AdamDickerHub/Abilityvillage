@@ -24,4 +24,12 @@ TypeScript and fresh production build pass. Nine scoped source suites pass all52
 
 Separately attempted broader legacy tests include pre-existing EducationHub navigation-source and signup-copy assumptions, plus old sixteen-video/progress-registry expectations. These are not claimed as passing. No new video assets were fabricated to satisfy an old coverage assumption. The scoped successful suites are reported separately from those older unrelated assertions.
 
-The release checkpoint and trusted public verification are pending. No preview-only result is claimed as production completion.
+## Public completion
+
+Release9b6c5a90 is published. The bounded deployment check confirmed the new Magazine cover in initial public HTML. The saved normal-TLS verifier passed both public pages’ exact title/image/canonical cards, actual social dimensions, uniqueness of OG/Twitter image tags and indexability; both canonical URLs are in the pages sitemap. The private Magazine workspace remains noindexed. Saved evidence: /home/ubuntu/reports/magazine-gardening/production-metadata.json.
+
+Both complete real production browser journeys pass on desktop1280 and phone390, without fixtures, write requests, submitted user data, visitor analytics or certificate bypass. They exercise the new full cover, native desktop/mobile hub discovery, searchable hub list, eighteen footer labels, all four keyboard-activated Gardening targets with focus/scroll clearance, external community/demonstration destinations, urgent path and local checklist reload/reset. The exact supplied cover decodes as1086×1448, with object-contain preserving3:4 proportions.
+
+After a screenshot initially captured the retained Gardening portrait before its download finished, the acceptance test was strengthened to wait for actual decode rather than treating a loading placeholder as a missing image. Both complete live journeys passed again; the retained portrait decodes as936×781. Refreshed desktop/phone public visuals and the fully rendered review browser were inspected. Log: /tmp/magazine-gardening-production-browser-final.log. This was a test-capture timing correction, not a deployed image or content repair.
+
+The final completion checkpoint adds the read-only verifier, stronger visual acceptance and this audit/tracker record. Runtime application source is identical to the successfully tested public release. Existing menu-bar branding and hero-video poster remain unchanged, and no gated service is activated.
