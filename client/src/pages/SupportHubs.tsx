@@ -150,7 +150,7 @@ export default function SupportHubs() {
     <>
       <SEO
         title="Explore Our Hubs | Ability Village"
-        description="Find an Ability Village hub for family support, planning, health, independent living, and community participation."
+        description={`Explore all ${totalHubCount} Ability Village hubs for family support, planning, health, independent living, newcomer support, and accessible community participation including gardening.`}
         url="/hubs"
         keywords="Ability Village hubs, disability resources, family support, advocacy, health and independent living"
         breadcrumbs={[{ name: "Explore Our Hubs", url: "https://abilityvillage.com/hubs" }]}

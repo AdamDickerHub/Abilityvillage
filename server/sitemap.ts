@@ -50,6 +50,8 @@ const staticPages = [
   { url: "/resources", priority: "0.8", changefreq: "weekly" as const },
   { url: "/podcasts", priority: "0.8", changefreq: "weekly" as const },
   { url: "/support-groups", priority: "0.8", changefreq: "weekly" as const },
+  { url: "/gardening", priority: "0.7", changefreq: "monthly" as const },
+  { url: "/magazine", priority: "0.8", changefreq: "monthly" as const },
   { url: "/events", priority: "0.8", changefreq: "daily" as const },
   { url: "/events/calendar", priority: "0.7", changefreq: "daily" as const },
   { url: "/blog", priority: "0.8", changefreq: "weekly" as const },

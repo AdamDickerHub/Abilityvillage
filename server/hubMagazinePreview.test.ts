@@ -18,7 +18,7 @@ const supporterBadges = read("client/src/components/HubSupporterBadges.tsx");
 describe("Ability Village Magazine preview and hub-first directory", () => {
   it("preserves every canonical hub while Magazine sends readers into live content paths", () => {
     expect(Object.keys(HUB_MAGAZINE_VISUALS).sort()).toEqual(HUB_ARCHITECTURE.map((hub) => hub.id).sort());
-    expect(HUB_ARCHITECTURE).toHaveLength(16);
+    expect(HUB_ARCHITECTURE).toHaveLength(18);
     for (const hub of HUB_ARCHITECTURE) {
       expect(HUB_MAGAZINE_VISUALS[hub.id]?.magazineLabel).toBeTruthy();
     }
@@ -46,7 +46,11 @@ describe("Ability Village Magazine preview and hub-first directory", () => {
   it("uses the supplied magazine cover in the Magazine hero and removes the badge gallery and review-only copy", () => {
     expect(magazine).toContain('data-testid="magazine-cover-artwork"');
     expect(magazine).toContain('src={MAGAZINE_COVER}');
-    expect(magazine).toContain('"/manus-storage/magazine-concept-reference_0ee1dfa6.png"');
+    expect(magazine).toContain('from "@shared/magazinePreview"');
+    expect(read("shared/magazinePreview.ts")).toContain('"/manus-storage/founding-issue-nov-dec-2026-preview_b297bd6b.webp"');
+    expect(magazine).toContain("aspect-[3/4]");
+    expect(magazine).toContain("object-contain");
+    expect(magazine).not.toContain("magazine-concept-reference");
     expect(magazine).not.toContain("Submitted supporter artwork — review required");
     expect(magazine).not.toContain("This concept is held as campaign artwork for review.");
     expect(magazine).not.toContain("ReviewArtworkCard");

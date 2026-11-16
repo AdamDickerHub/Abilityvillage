@@ -4,8 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import SEO from "@/components/SEO";
-
-const MAGAZINE_COVER = "/manus-storage/magazine-concept-reference_0ee1dfa6.png";
+import { MAGAZINE_COVER, MAGAZINE_PREVIEW_DESCRIPTION, MAGAZINE_COVER_ALT, MAGAZINE_COVER_WIDTH, MAGAZINE_COVER_HEIGHT } from "@shared/magazinePreview";
 
 const currentPaths = [
   { title: "Articles & Stories", description: "Read current guides, perspectives, and practical updates by topic.", href: "/blog", icon: Newspaper },
@@ -57,7 +56,7 @@ const issueSafeguards = [
 export default function AbilityVillageMagazine() {
   return (
     <>
-      <SEO title="Ability Village Magazine" description="Explore current Ability Village stories and a public preview of the founding issue, A Season of Belonging." url="/magazine" keywords="Ability Village Magazine, disability community stories, disability resources, A Season of Belonging" breadcrumbs={[{ name: "Ability Village Magazine", url: "https://abilityvillage.com/magazine" }]} />
+      <SEO title="Ability Village Magazine" description={MAGAZINE_PREVIEW_DESCRIPTION} image={MAGAZINE_COVER} imageAlt={MAGAZINE_COVER_ALT} imageWidth={MAGAZINE_COVER_WIDTH} imageHeight={MAGAZINE_COVER_HEIGHT} url="/magazine" keywords="Ability Village Magazine, disability community stories, disability resources, A Season of Belonging" breadcrumbs={[{ name: "Ability Village Magazine", url: "https://abilityvillage.com/magazine" }]} />
       <Header />
       <main className="min-h-screen bg-[#f8f7f2] pt-[88px] text-slate-900">
         <section className="border-b border-slate-700 bg-[linear-gradient(135deg,#06264b_0%,#083b59_56%,#0a665d_100%)]">
@@ -68,7 +67,7 @@ export default function AbilityVillageMagazine() {
               <p className="mt-6 max-w-xl text-lg leading-8 text-slate-100">Explore helpful ideas, community perspectives, and free Ability Village resources without leaving the support platform behind.</p>
               <div className="mt-8 flex flex-wrap gap-3"><a href="#issue-one" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-teal-900 transition-transform hover:-translate-y-0.5 hover:bg-teal-50"><Sparkles className="h-4 w-4" /> See what’s coming</a><Link href="/blog" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/35 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-white/10">Read articles <ArrowRight className="h-4 w-4" /></Link></div>
             </div>
-            <figure className="overflow-hidden rounded-3xl border border-white/25 bg-white/10 p-2 shadow-2xl"><img data-testid="magazine-cover-artwork" src={MAGAZINE_COVER} alt="Ability Village Magazine cover artwork showing people with disabilities and community support" className="aspect-[3/2] w-full rounded-[1.3rem] object-cover" /><figcaption className="sr-only">Ability Village Magazine cover artwork.</figcaption></figure>
+            <figure className="mx-auto w-full max-w-md rounded-3xl border border-white/25 bg-white/10 p-2 shadow-2xl"><a href={MAGAZINE_COVER} target="_blank" rel="noreferrer" aria-label="Open the founding issue cover preview at full size" className="block rounded-2xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-200"><img data-testid="magazine-cover-artwork" src={MAGAZINE_COVER} alt={MAGAZINE_COVER_ALT} width={MAGAZINE_COVER_WIDTH} height={MAGAZINE_COVER_HEIGHT} className="aspect-[3/4] h-auto w-full rounded-2xl object-contain" /></a><figcaption className="px-3 pb-2 pt-3 text-base leading-6 text-slate-100">Founding issue preview · Nov/Dec 2026 · <span className="font-semibold">A Season of Belonging</span></figcaption></figure>
           </div>
         </section>
 

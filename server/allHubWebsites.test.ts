@@ -33,6 +33,7 @@ const expectedKeys = [
   "volunteers",
   "history",
   "new-roots",
+  "gardening",
 ] as const;
 const projectRoot = fileURLToPath(new URL("../", import.meta.url));
 const localOrigin = "https://abilityvillage.com";
@@ -241,8 +242,8 @@ function expectPublishedLocalHref(href: string, rootPath: string) {
 }
 
 describe("All existing hub website configurations", () => {
-  it("registers exactly the 17 existing hubs, including New Roots, without extra hub keys", () => {
-    expect(PUBLIC_HUB_WEBSITE_KEYS).toHaveLength(17);
+  it("registers exactly the 18 published hubs, including New Roots and explicitly approved Gardening", () => {
+    expect(PUBLIC_HUB_WEBSITE_KEYS).toHaveLength(18);
     expect([...PUBLIC_HUB_WEBSITE_KEYS].sort()).toEqual(
       [...expectedKeys].sort()
     );
@@ -250,20 +251,20 @@ describe("All existing hub website configurations", () => {
       [...expectedKeys].sort()
     );
     expect(
-      [...HUB_ARCHITECTURE.map(hub => hub.id), "new-roots"].sort()
+      HUB_ARCHITECTURE.map(hub => hub.id).sort()
     ).toEqual([...expectedKeys].sort());
     expect(
       new Set(Object.values(hubWebsiteContent).map(website => website.rootPath))
         .size
-    ).toBe(17);
+    ).toBe(18);
   });
 
   it("gives every audience a different managed image URL", () => {
     const images = expectedKeys.map(key => hubWebsiteContent[key]?.image);
     expect(images.every(Boolean)).toBe(true);
-    expect(new Set(images).size).toBe(17);
+    expect(new Set(images).size).toBe(18);
     // Query strings must not disguise reuse of the same underlying managed asset.
-    expect(new Set(images.map(image => image?.split(/[?#]/)[0])).size).toBe(17);
+    expect(new Set(images.map(image => image?.split(/[?#]/)[0])).size).toBe(18);
   });
 
   it("computes white-text contrast from linearized sRGB, including the luminance endpoints", () => {
@@ -398,7 +399,7 @@ describe("All existing hub website configurations", () => {
       "newcomers.abilityvillage.com": { key: "new-roots", rootPath: "/new-roots" },
     } as const;
     expect(Object.keys(expected17DomainMap)).toHaveLength(17);
-    expect(Object.values(expected17DomainMap).map(hub => hub.key).sort()).toEqual([...expectedKeys].sort());
+    expect(Object.values(expected17DomainMap).map(hub => hub.key).sort()).toEqual(expectedKeys.filter(key => key !== "gardening").sort());
     for (const [hostname, expected] of Object.entries(expected17DomainMap)) {
       const content = hubWebsiteContent[expected.key];
       const website = getHubWebsite(hostname);

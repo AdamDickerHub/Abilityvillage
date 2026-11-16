@@ -15,7 +15,7 @@ const education = readFileSync(resolve(process.cwd(), "client/src/pages/Educatio
 const medicalTourism = readFileSync(resolve(process.cwd(), "client/src/pages/MedicalTourism.tsx"), "utf8");
 
 describe("five-group Support Hubs reorganization", () => {
-  it("retains all 16 published Resource Hubs in the requested five life-area groups", () => {
+  it("retains all 18 published Resource Hubs in the requested five life-area groups", () => {
     expect(HUB_GROUPS.map((group) => group.title)).toEqual([
       "Family & Everyday Support",
       "Learning, Rights & Future Planning",
@@ -23,12 +23,13 @@ describe("five-group Support Hubs reorganization", () => {
       "Access & Independent Living",
       "Community & Participation",
     ]);
-    expect(HUB_ARCHITECTURE).toHaveLength(16);
-    expect(getGroupedPublishedHubs().reduce((count, group) => count + group.hubs.length, 0)).toBe(16);
-    expect(new Set(HUB_ARCHITECTURE.map((hub) => hub.rootPath)).size).toBe(16);
+    expect(HUB_ARCHITECTURE).toHaveLength(18);
+    expect(getGroupedPublishedHubs().reduce((count, group) => count + group.hubs.length, 0)).toBe(18);
+    expect(new Set(HUB_ARCHITECTURE.map((hub) => hub.rootPath)).size).toBe(18);
     expect(HUB_ARCHITECTURE.map((hub) => hub.rootPath)).toEqual(expect.arrayContaining([
       "/parents", "/caregivers", "/funding", "/education", "/self-advocates", "/housing", "/foster-care", "/dentistry",
       "/advocates", "/veterans", "/technology", "/medical-tourism", "/mens-health", "/womens-health", "/volunteers", "/history",
+      "/new-roots", "/gardening",
     ]));
   });
 
@@ -79,10 +80,13 @@ describe("five-group Support Hubs reorganization", () => {
     expect(home).toContain("Explore our hubs");
   });
 
-  it("removes the Gardening promotion from primary site discovery while retaining direct route handling", () => {
-    expect(home).not.toContain("Gardening for Every Ability — with Gardens4Us");
-    expect(header).not.toContain("Gardening for Every Ability");
-    expect(footer).not.toContain("Gardening for Every Ability");
+  it("publishes Gardening in shared site discovery after the explicit visibility reversal", () => {
+    expect(HUB_ARCHITECTURE.filter(hub => hub.id === "gardening")).toEqual([
+      expect.objectContaining({ rootPath: "/gardening", title: "Accessible Gardening", groupId: "community-participation" }),
+    ]);
+    expect(header).toContain("getGroupedPublishedHubs()");
+    expect(footer).toContain("FOOTER_HUB_GROUPS.map");
+    expect(home).toContain("View all {HUB_ARCHITECTURE.length} hubs");
     expect(app).toContain('<Route path="/gardening" component={Gardening} />');
   });
 });

@@ -90,6 +90,9 @@ describe("getHubWebsite", () => {
     "localhost:3000",
     "127.0.0.1",
     "other.abilityvillage.com",
+    "gardening.abilityvillage.com",
+    "garden.abilityvillage.com",
+    "gardens4us.abilityvillage.com",
     "www.veterans.abilityvillage.com",
     "www.caregivers.abilityvillage.com",
     "notveterans.abilityvillage.com",
@@ -138,8 +141,9 @@ describe("standalone hub root integration", () => {
       const key = ts.isStringLiteral(property.name) ? property.name.text : property.name.getText(file);
       return [key, property.initializer.getText(file)];
     });
-    expect(entries).toHaveLength(17);
-    expect(Object.fromEntries(entries)).toEqual(Object.fromEntries(expectedHubs.map(hub => [hub.key, hub.component])));
+    expect(entries).toHaveLength(18);
+    expect(entries.filter(([key]) => key === "gardening")).toEqual([["gardening", "Gardening"]]);
+    expect(Object.fromEntries(entries.filter(([key]) => key !== "gardening"))).toEqual(Object.fromEntries(expectedHubs.map(hub => [hub.key, hub.component])));
     expect(app).toContain('<Route path="/" component={RootPage} />');
     expect(app).not.toContain("getHubSubdomainRedirect");
     expect(app).not.toContain("x-forwarded-host");

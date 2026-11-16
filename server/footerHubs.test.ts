@@ -41,6 +41,7 @@ const currentNames = {
   volunteers: "Volunteer & Contribute",
   history: "Disability History & Stories",
   "new-roots": "New Roots — Newcomer Support",
+  gardening: "Accessible Gardening",
 } as const satisfies Record<HubWebsiteContentKey, string>;
 
 const groupNames = [
@@ -88,9 +89,9 @@ function expectFullHubList(
 ) {
   const nav = currentHubNavigation(html);
   const links = anchors(nav);
-  expect(links).toHaveLength(17);
-  expect(new Set(links.map(link => link.label)).size).toBe(17);
-  expect(new Set(links.map(link => link.href)).size).toBe(17);
+  expect(links).toHaveLength(18);
+  expect(new Set(links.map(link => link.label)).size).toBe(18);
+  expect(new Set(links.map(link => link.href)).size).toBe(18);
   expect(links.map(link => link.label).sort()).toEqual(
     Object.values(currentNames).sort()
   );
@@ -103,7 +104,7 @@ function expectFullHubList(
     expect(link?.className).toContain("focus-visible:ring-2");
   }
   for (const group of groupNames) expect(decode(nav)).toContain(group);
-  expect(nav).not.toMatch(/gardening|legal-rights-resources/i);
+  expect(nav).not.toMatch(/legal-rights-resources/i);
   expect(links.some(link => link.href.endsWith("/hubs"))).toBe(false);
 }
 
@@ -132,9 +133,9 @@ function expectBrandAndSafety(
   expect(html).toContain("not endorsements or availability guarantees");
 }
 
-describe("Footer-only current-hub registry", () => {
-  it("contains exactly 17 published hubs with no duplicate keys, names, roots or destinations", () => {
-    expect(FOOTER_HUBS).toHaveLength(17);
+describe("Complete published current-hub registry", () => {
+  it("contains exactly 18 published hubs with no duplicate keys, names, roots or destinations", () => {
+    expect(FOOTER_HUBS).toHaveLength(18);
     expect(FOOTER_HUBS.map(hub => hub.key).sort()).toEqual(
       Object.keys(currentNames).sort()
     );
@@ -142,7 +143,7 @@ describe("Footer-only current-hub registry", () => {
       ...PUBLIC_HUB_WEBSITE_KEYS,
     ]);
     for (const property of ["key", "name", "rootPath", "href"] as const) {
-      expect(new Set(FOOTER_HUBS.map(hub => hub[property])).size).toBe(17);
+      expect(new Set(FOOTER_HUBS.map(hub => hub[property])).size).toBe(18);
     }
   });
 
@@ -157,14 +158,14 @@ describe("Footer-only current-hub registry", () => {
     }
   });
 
-  it("retains all five existing groups and adds New Roots only to the footer's family grouping", () => {
+  it("retains all five groups with New Roots and Gardening placed by the shared architecture", () => {
     expect(FOOTER_HUB_GROUPS.map(group => group.title)).toEqual(groupNames);
     expect(FOOTER_HUB_GROUPS.map(({ id, title }) => ({ id, title }))).toEqual(
       HUB_GROUPS.map(({ id, title }) => ({ id, title }))
     );
     const groupedHubs = FOOTER_HUB_GROUPS.flatMap(group => group.hubs);
-    expect(groupedHubs).toHaveLength(17);
-    expect(new Set(groupedHubs.map(hub => hub.key)).size).toBe(17);
+    expect(groupedHubs).toHaveLength(18);
+    expect(new Set(groupedHubs.map(hub => hub.key)).size).toBe(18);
     expect(FOOTER_HUB_GROUPS.every(group => group.hubs.length > 0)).toBe(true);
     expect(
       FOOTER_HUB_GROUPS.find(group => group.id === "family-everyday")?.hubs
@@ -175,8 +176,11 @@ describe("Footer-only current-hub registry", () => {
         href: "https://abilityvillage.com/new-roots",
       })
     );
-    expect(HUB_ARCHITECTURE).toHaveLength(16);
-    expect(HUB_ARCHITECTURE.some(hub => hub.id === "new-roots")).toBe(false);
+    expect(FOOTER_HUB_GROUPS.find(group => group.id === "community-participation")?.hubs).toContainEqual(
+      expect.objectContaining({ key: "gardening", name: currentNames.gardening, href: "https://abilityvillage.com/gardening" })
+    );
+    expect(HUB_ARCHITECTURE).toHaveLength(18);
+    expect(HUB_ARCHITECTURE.some(hub => hub.id === "new-roots")).toBe(true);
     for (const existingHub of HUB_ARCHITECTURE) {
       expect(
         FOOTER_HUBS.find(hub => hub.rootPath === existingHub.rootPath)?.groupId
@@ -184,8 +188,9 @@ describe("Footer-only current-hub registry", () => {
     }
   });
 
-  it("does not invent Gardening, Legal Rights, or another hub", () => {
-    expect(JSON.stringify(FOOTER_HUBS)).not.toMatch(/gardening|legal-rights/i);
+  it("includes explicitly approved Gardening without inventing Legal Rights or another hub", () => {
+    expect(FOOTER_HUBS.filter(hub => hub.key === "gardening")).toHaveLength(1);
+    expect(JSON.stringify(FOOTER_HUBS)).not.toMatch(/legal-rights/i);
     expect(FOOTER_HUBS.every(hub => Object.hasOwn(currentNames, hub.key))).toBe(
       true
     );
@@ -193,7 +198,7 @@ describe("Footer-only current-hub registry", () => {
 });
 
 describe("Rendered current-hub footer navigation", () => {
-  it("renders all 17 central-footer links only once under Hubs with readable text and focus rings", () => {
+  it("renders all 18 central-footer links only once under Hubs with readable text and focus rings", () => {
     const html = render(createElement(Footer));
     expectFullHubList(html);
     expect(

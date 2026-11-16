@@ -30,8 +30,14 @@ const requested = [
 ] as const;
 
 describe("Exact user-requested hub names and SEO titles", () => {
-  it("covers exactly the seventeen requested hub homepages", () => {
-    expect(Object.keys(HUB_PAGE_TITLES).sort()).toEqual(requested.map(([key]) => key).sort());
+  it("covers the seventeen original hubs plus explicitly published Accessible Gardening", () => {
+    expect(Object.keys(HUB_PAGE_TITLES).sort()).toEqual([...requested.map(([key]) => key), "gardening"].sort());
+    expect(HUB_PAGE_TITLES.gardening).toEqual({ menuLabel: "Accessible Gardening", seoTitle: "Accessible Gardening & Gardens4Us Community" });
+    expect(hubWebsiteContent.gardening.name).toBe(HUB_PAGE_TITLES.gardening.menuLabel);
+    expect(getHubPageTitles("/gardening")).toEqual(HUB_PAGE_TITLES.gardening);
+    const html = injectRouteCanonical(document, "/gardening");
+    expect(html).toContain(`<title>${escape(HUB_PAGE_TITLES.gardening.seoTitle)}</title>`);
+    expect(html).toContain('<link rel="canonical" href="https://abilityvillage.com/gardening" />');
   });
 
   for (const [key, menuLabel, seoTitle] of requested) {

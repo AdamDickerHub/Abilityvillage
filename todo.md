@@ -1,5 +1,10 @@
 # AbilityHub TODO
 
+## Current request November 16 afternoon: Magazine preview and visible Gardening hub
+- [x] Preserve the supplied full portrait cover and upload an optimized managed-storage version; update magazine preview image, full-size link, alt/caption and browser/crawler share metadata without opening public editorial submissions.
+- [x] Promote /gardening as Accessible Gardening in main architecture, desktop/mobile Explore Our Hubs, searchable /hubs and all footers; add existing New Roots to architecture without duplicating its featured menu item. All public hub counts are18, exact authorized aliases remain17. Retain Gardens4Us attribution/destination, Patrice, checklist storage, both demos and related/urgent support. TypeScript/build and526 scoped source/metadata/privacy/routing tests pass; all3 distinct preview browser cases pass, with the two combined cases rechecked for all4 desktop/mobile keyboard anchor/focus-clearance actions. Full cover and garden desktop/phone visuals reviewed.
+- [ ] Validate current eighteen-hub counts, native menu/checklist links, full uncropped cover, metadata/sitemap and privacy/held editorial protections on desktop/phone; TypeScript/build, checkpoint and trusted live verification before the final completion record.
+
 ## Current request November 16: New supplied logo outside menu bars
 - [x] Preserve supplied 3:2 artwork and create two optimized managed-storage variants; record unchanged central, hub and dashboard menu-file baselines.
 - [x] Apply the new emblem to central/all-seventeen-hub footers, homepage Why Ability Village works, About mission visual, general/audience overviews and organization/publisher logo metadata. Keep menu-bar files byte-identical, preserve hub imagery, team/hero/video/partner marks and petition social cards. TypeScript/build, 174 source/render/metadata/mission tests and fourteen real desktop/390px logo/navigation preview journeys pass; actual preview visuals reviewed.

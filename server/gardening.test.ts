@@ -1,21 +1,82 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { HUB_ARCHITECTURE, HUB_ARCHITECTURE_BY_ID, getGroupedPublishedHubs } from "../shared/hubArchitecture";
+import { FOOTER_HUBS } from "../shared/footerHubs";
+import { getHubPageTitles } from "../shared/hubTitles";
+import { PUBLIC_HUB_WEBSITE_KEYS, getHubWebsiteContentForPath, hubWebsiteContent } from "../shared/hubWebsiteContent";
+import { getHubWebsite, getHubWebsiteCrisisHref, HUB_SUBDOMAIN_PREFIXES } from "../shared/hubWebsite";
 
 const root = resolve(import.meta.dirname, "..");
 const page = readFileSync(resolve(root, "client/src/pages/Gardening.tsx"), "utf8");
 const app = readFileSync(resolve(root, "client/src/App.tsx"), "utf8");
 const header = readFileSync(resolve(root, "client/src/components/Header.tsx"), "utf8");
-const footer = readFileSync(resolve(root, "client/src/components/Footer.tsx"), "utf8");
 const home = readFileSync(resolve(root, "client/src/pages/Home.tsx"), "utf8");
+const directory = readFileSync(resolve(root, "client/src/pages/SupportHubs.tsx"), "utf8");
+const masthead = readFileSync(resolve(root, "client/src/components/HubWebsiteHeader.tsx"), "utf8");
 
-describe("Gardening for Every Ability area", () => {
-  it("retains the direct gardening route while removing the primary navigation and homepage promotion", () => {
-    expect(app).toContain('path="/gardening"');
-    expect(header).not.toContain("Gardening for Every Ability");
-    expect(footer).not.toContain("Gardening & Gardens4Us Community");
-    expect(home).not.toContain("Gardening for Every Ability — with Gardens4Us");
-    expect(home).not.toContain('href="/gardening"');
+describe("Published Accessible Gardening hub", () => {
+  it("implements the explicit visibility reversal across all 18 public hubs without adding an alias", () => {
+    expect(app).toContain('<Route path="/gardening" component={Gardening} />');
+    expect(PUBLIC_HUB_WEBSITE_KEYS).toHaveLength(18);
+    expect(HUB_ARCHITECTURE).toHaveLength(18);
+    const hubs = getGroupedPublishedHubs().flatMap(group => group.hubs);
+    expect(hubs).toHaveLength(18);
+    expect(new Set(hubs.map(hub => hub.id)).size).toBe(18);
+    expect(hubs.filter(hub => hub.id === "gardening")).toHaveLength(1);
+    expect(hubs.filter(hub => hub.id === "new-roots")).toHaveLength(1);
+    expect(FOOTER_HUBS.filter(hub => hub.key === "gardening")).toEqual([
+      expect.objectContaining({ name: "Accessible Gardening", href: "https://abilityvillage.com/gardening", groupId: "community-participation" }),
+    ]);
+    expect(hubWebsiteContent.gardening.name).toBe("Accessible Gardening");
+    expect(getHubPageTitles("/gardening")?.menuLabel).toBe("Accessible Gardening");
+    expect(getHubWebsiteContentForPath("/gardening#pop-up-garden-checklist")?.key).toBe("gardening");
+    expect(getHubWebsiteContentForPath("/gardening-evil")).toBeUndefined();
+    expect(Object.keys(HUB_SUBDOMAIN_PREFIXES)).toHaveLength(17);
+    expect(Object.hasOwn(HUB_SUBDOMAIN_PREFIXES, "gardening")).toBe(false);
+    for (const hostname of ["gardening.abilityvillage.com", "garden.abilityvillage.com", "gardens4us.abilityvillage.com"]) expect(getHubWebsite(hostname)).toBeNull();
+  });
+
+  it("uses shared hub presentation and live directory/menu/home counts while preserving the menu brand", () => {
+    expect(page).toContain('<Header hubWebsiteKey="gardening" />');
+    expect(page).toContain('<Footer hubWebsiteKey="gardening" />');
+    expect(header).toContain("getGroupedPublishedHubs()");
+    expect(header).toContain('hubs: group.hubs.filter((hub) => hub.id !== "new-roots")');
+    expect(header.match(/groupedMenuHubs\.map/g)).toHaveLength(2);
+    expect(header).toContain('data-testid="header-new-roots-feature"');
+    expect(header).toContain('data-testid="mobile-new-roots-feature"');
+    expect(header.match(/Browse all \{totalHubCount\} hubs/g)).toHaveLength(2);
+    expect(home).toContain("Browse ${HUB_ARCHITECTURE.length} hubs");
+    expect(home).toContain("View all {HUB_ARCHITECTURE.length} hubs");
+    expect(home).toContain("poster={ABILITY_VILLAGE_LOGO.src}");
+    expect(directory).toContain("{visibleHubCount} of {totalHubCount} hubs shown");
+    expect(masthead).toContain('<span className="text-[#0d7377]">Ability</span><span className="text-[#ad4e20]"> Village</span>');
+  });
+
+  it("provides four real focusable section targets, checklist/community navigation, and shared urgent support", () => {
+    const website = hubWebsiteContent.gardening;
+    expect(website.navigation).toHaveLength(4);
+    expect(website.navigation.map(item => item.href)).toEqual([
+      "/gardening#gardening-start", "/gardening#pop-up-garden-checklist", "/gardening#watch-and-learn", "/gardening#gardening-community",
+    ]);
+    for (const item of [...website.navigation, ...website.actions]) {
+      const id = new URL(item.href, "https://abilityvillage.com").hash.slice(1);
+      expect(page).toContain(`id="${id}" tabIndex={-1} aria-labelledby=`);
+    }
+    expect(page.match(/scroll-mt-28/g)?.length).toBeGreaterThanOrEqual(4);
+    expect(page).toContain("onClickCapture={navigateGardenSection}");
+    expect(page).toContain("window.location.hash = destination.hash");
+    expect(page).toContain('target.scrollIntoView({ block: "start" })');
+    expect(page).toContain("target.focus({ preventScroll: true })");
+    expect(website.crisisHref).toBe("/crisis-support");
+    expect(getHubWebsiteCrisisHref("gardening")).toBe("/crisis-support");
+    const gardening = HUB_ARCHITECTURE_BY_ID.get("gardening")!;
+    expect(gardening.groupId).toBe("community-participation");
+    expect(gardening.relatedHubIds).toEqual(["parents", "technology", "volunteers"]);
+    expect(gardening.topics).toHaveLength(3);
+    expect(new Set(gardening.topics.map(topic => topic.actionHref)).size).toBe(3);
+    for (const topic of gardening.topics) expect(page).toContain(`id="${topic.actionHref.split("#")[1]}"`);
+    expect(page).toContain('aria-label="Related gardening support hubs"');
   });
 
   it("positions Gardens4Us as the destination while crediting Patrice as a contributor", () => {
@@ -28,23 +89,29 @@ describe("Gardening for Every Ability area", () => {
     expect(page).toContain("The Gardening Grandma");
     expect(page).toContain('GARDENING_GRANDMA_URL = "https://thegardeninggrandma.com"');
     expect(page).toContain("Patrice, The Gardening Grandma and a Gardens4Us contributor, sitting in a garden");
+    expect(page).toContain("imageWidth={936}");
+    expect(page).toContain("imageHeight={781}");
   });
 
-  it("includes the accessible pop-up checklist and labels both demonstrations as collaborative efforts", () => {
+  it("retains local checklist persistence and both collaborative demonstrations unchanged", () => {
     expect(page).toContain("Your Pop-Up Garden Checklist");
-    expect(page).toContain("CHECKLIST_STORAGE_KEY");
+    expect(page).toContain('CHECKLIST_STORAGE_KEY = "ability-village.gardening.pop-up-checklist.v1"');
     expect(page).toContain("saved only on this device");
+    for (const method of ["getItem", "setItem", "removeItem"]) expect(page).toContain(`localStorage.${method}(CHECKLIST_STORAGE_KEY`);
+    expect(page).toContain("aria-pressed={isChecked}");
     expect(page).toContain("Garden Climate &amp; Season Navigator");
     expect(page).toContain("AI Mentor: Pop-Up Garden Checklist");
     expect(page).toContain("Gardens4Us creator collaborative");
     expect(page).toContain("Gardens4Us creators collaborative efforts, not Patrice’s individual tools.");
-    expect(page).toContain("1GT2ThOc_Ol06eT6HxId29TW4y3X_f5e9");
-    expect(page).toContain("16xckcdfg6q837NrIuf3HNM_pT5NPaq67");
+    expect(page).toContain("https://drive.google.com/file/d/1GT2ThOc_Ol06eT6HxId29TW4y3X_f5e9/view?usp=sharing");
+    expect(page).toContain("https://drive.google.com/file/d/16xckcdfg6q837NrIuf3HNM_pT5NPaq67/view?usp=sharing");
     expect(page).toContain('target="_blank"');
     expect(page).toContain('rel="noreferrer"');
   });
 
-  it("uses inclusive garden guidance without implying that a large outdoor garden is required", () => {
+  it("uses the public hub identity H1 and preserves inclusive garden guidance and the original growing message", () => {
+    expect(page).toMatch(/<h1[^>]*>Accessible Gardening<\/h1>/);
+    expect(page).toContain("Grow something that feels possible—then grow with community.");
     expect(page).toContain("A windowsill herb, countertop sprout, container, flower, or shared food garden");
     expect(page).toContain("Make the garden fit the person—not the other way around.");
     expect(page).toContain("Make it a sensory fit");

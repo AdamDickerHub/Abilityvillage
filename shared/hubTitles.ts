@@ -69,6 +69,10 @@ export const HUB_PAGE_TITLES = {
     menuLabel: "New Roots — Newcomer Support",
     seoTitle: "Newcomer Support in Canada & the United States",
   },
+  gardening: {
+    menuLabel: "Accessible Gardening",
+    seoTitle: "Accessible Gardening & Gardens4Us Community",
+  },
 } as const;
 
 export type HubTitleKey = keyof typeof HUB_PAGE_TITLES;

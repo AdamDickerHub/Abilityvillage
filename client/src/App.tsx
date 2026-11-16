@@ -383,6 +383,7 @@ const hubRootPages = {
   volunteers: VolunteersPage,
   history: HistoryHub,
   "new-roots": NewRoots,
+  gardening: Gardening,
 } satisfies Record<HubWebsiteContentKey, ComponentType>;
 
 function Router() {

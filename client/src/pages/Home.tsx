@@ -67,7 +67,7 @@ const PRIMARY_PATHS = [
     title: "Explore our hubs",
     description: "Choose a life area for organized guides, checklists, videos, and practical next actions.",
     href: "/hubs",
-    action: "Browse 16 hubs",
+    action: `Browse ${HUB_ARCHITECTURE.length} hubs`,
     Icon: Compass,
     tone: "border-amber-200 bg-amber-50 text-slate-950 hover:border-amber-400 hover:bg-amber-100",
     iconTone: "bg-amber-200 text-amber-950",
@@ -270,7 +270,7 @@ export default function Home() {
               eyebrow="Explore our hubs"
               title="Guidance organized around real life"
               description="Browse a focused support area, then choose a practical task that fits your situation today."
-              action={<Link href="/hubs" className="inline-flex items-center gap-2 self-start text-sm font-bold text-teal-800 underline decoration-teal-300 underline-offset-4 hover:text-teal-950">View all 16 hubs <ArrowRight className="h-4 w-4" /></Link>}
+              action={<Link href="/hubs" className="inline-flex items-center gap-2 self-start text-sm font-bold text-teal-800 underline decoration-teal-300 underline-offset-4 hover:text-teal-950">View all {HUB_ARCHITECTURE.length} hubs <ArrowRight className="h-4 w-4" /></Link>}
             />
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
               {FEATURED_HUBS.map((hub) => {

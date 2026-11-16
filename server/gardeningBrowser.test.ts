@@ -7,7 +7,7 @@ describe("Gardening for Every Ability browser experience", () => {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
     try {
       await page.goto("http://localhost:3000/gardening", { waitUntil: "domcontentloaded" });
-      await page.getByRole("heading", { name: "Grow something that feels possible—then grow with community." }).waitFor();
+      await page.getByRole("heading", { name: "Accessible Gardening", level: 1 }).waitFor();
       const hubLinks = page.getByRole("link", { name: "Visit Gardens4Us Community Hub" });
       expect(await hubLinks.count()).toBeGreaterThanOrEqual(2);
       expect(await hubLinks.first().getAttribute("href")).toBe("https://www.gardens4us.net/");

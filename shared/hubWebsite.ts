@@ -27,7 +27,7 @@ export const HUB_SUBDOMAIN_PREFIXES = {
   volunteers: "volunteer",
   history: "stories",
   "new-roots": "newcomers",
-} as const satisfies Record<HubWebsiteContentKey, string>;
+} as const satisfies Partial<Record<HubWebsiteContentKey, string>>;
 
 const hubWebsites: readonly HubWebsite[] = Object.entries(HUB_SUBDOMAIN_PREFIXES).map(
   ([key, prefix]) => {

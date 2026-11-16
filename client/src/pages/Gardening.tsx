@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type MouseEvent } from "react";
 import { Link } from "wouter";
 import {
   ArrowRight,
@@ -17,6 +17,8 @@ import {
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
+import { HUB_ARCHITECTURE_BY_ID } from "@shared/hubArchitecture";
+import { hubWebsiteContent } from "@shared/hubWebsiteContent";
 
 const PATRICE_IMAGE = "/manus-storage/patrice_b89ac5c3.jpg";
 const GARDENS4US_URL = "https://www.gardens4us.net/";
@@ -84,7 +86,7 @@ function GardeningChecklist() {
   };
 
   return (
-    <section id="pop-up-garden-checklist" aria-labelledby="pop-up-garden-checklist-title" className="border-y border-emerald-100 bg-[linear-gradient(135deg,oklch(0.975_0.025_145),oklch(0.99_0.015_95))] py-16 sm:py-20">
+    <section id="pop-up-garden-checklist" tabIndex={-1} aria-labelledby="pop-up-garden-checklist-title" className="scroll-mt-28 border-y border-emerald-100 bg-[linear-gradient(135deg,oklch(0.975_0.025_145),oklch(0.99_0.015_95))] py-16 sm:py-20">
       <div className="container max-w-6xl">
         <div className="grid gap-8 lg:grid-cols-[0.78fr_1.22fr] lg:items-start">
           <div>
@@ -124,11 +126,30 @@ function GardeningChecklist() {
   );
 }
 
+/** Preserve native fragment scrolling and focus when a shared masthead Link is used. */
+function navigateGardenSection(event: MouseEvent<HTMLDivElement>) {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+  const anchor = (event.target as Element).closest<HTMLAnchorElement>("a[href]");
+  if (!anchor || anchor.target === "_blank") return;
+  const destination = new URL(anchor.href, window.location.href);
+  if (destination.origin !== window.location.origin || destination.pathname !== window.location.pathname || !destination.hash) return;
+  const target = document.getElementById(destination.hash.slice(1));
+  if (!target) return;
+  event.preventDefault();
+  window.location.hash = destination.hash;
+  target.scrollIntoView({ block: "start" });
+  target.focus({ preventScroll: true });
+}
+
 export default function Gardening() {
+  const website = hubWebsiteContent.gardening;
+  const relatedHubs = HUB_ARCHITECTURE_BY_ID.get("gardening")?.relatedHubIds
+    .map((id) => HUB_ARCHITECTURE_BY_ID.get(id))
+    .filter((hub) => hub !== undefined) ?? [];
   return (
-    <div className="min-h-screen bg-[#fcfdf8]">
+    <div className="min-h-screen bg-[#fcfdf8]" onClickCapture={navigateGardenSection}>
       <SEO
-        title="Gardening for Every Ability — Gardens4Us Community Hub | Ability Village"
+        title={website.seoTitle}
         description="Start a small, accessible garden, then connect with the Gardens4Us Community Hub: a collaborative place for gardeners, supporters, creators, and practical learning."
         url="/gardening"
         keywords="accessible gardening, Gardens4Us Community Hub, gardening for disabilities, family gardening, gardening collaborative, community gardening"
@@ -137,14 +158,15 @@ export default function Gardening() {
         imageWidth={936}
         imageHeight={781}
       />
-      <Header />
+      <Header hubWebsiteKey="gardening" />
       <main className="pt-[88px]">
         <section className="relative overflow-hidden border-b border-emerald-900/20 bg-[#173b2a] text-white">
           <div className="absolute inset-0 opacity-20" style={{ backgroundImage: "radial-gradient(circle at 12% 24%, #d5a95f 0 1px, transparent 1.5px), radial-gradient(circle at 88% 78%, #b7df8a 0 1px, transparent 1.5px)", backgroundSize: "32px 32px, 26px 26px" }} />
           <div className="container relative grid gap-10 py-14 sm:py-18 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:py-20">
             <div>
               <p className="inline-flex items-center gap-2 rounded-full border border-amber-200/35 bg-white/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.15em] text-amber-100"><Sprout className="h-4 w-4" />Gardening for every ability</p>
-              <h1 className="mt-5 max-w-3xl font-serif text-4xl font-bold leading-[1.05] sm:text-5xl">Grow something that feels possible—then grow with community.</h1>
+              <h1 className="mt-5 max-w-3xl font-serif text-4xl font-bold leading-[1.05] sm:text-5xl">Accessible Gardening</h1>
+              <p className="mt-4 max-w-3xl font-serif text-2xl font-bold leading-tight text-amber-100 sm:text-3xl">Grow something that feels possible—then grow with community.</p>
               <p className="mt-5 max-w-2xl text-base leading-7 text-white/85 sm:text-lg">Begin with the space, energy, and support you have today. When you are ready for more connection, learning, and action, continue with the Gardens4Us Community Hub.</p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <a href={GARDENS4US_URL} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-amber-300 px-5 py-3 text-sm font-bold text-slate-950 transition-colors hover:bg-amber-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">Visit Gardens4Us Community Hub <ExternalLink className="h-4 w-4" /></a>
@@ -190,7 +212,7 @@ export default function Gardening() {
           </div>
         </section>
 
-        <section aria-labelledby="start-small-title" className="border-y border-amber-100 bg-[#fffaf0] py-16 sm:py-20">
+        <section id="gardening-start" tabIndex={-1} aria-labelledby="start-small-title" className="scroll-mt-28 border-y border-amber-100 bg-[#fffaf0] py-16 sm:py-20">
           <div className="container max-w-6xl">
             <div className="max-w-3xl"><p className="text-xs font-bold uppercase tracking-[0.16em] text-amber-800">Start where you are</p><h2 id="start-small-title" className="mt-3 font-serif text-3xl font-bold text-slate-950 sm:text-4xl">Pick a garden that fits your life right now.</h2><p className="mt-4 text-base leading-7 text-slate-700">Choose the smallest version that feels inviting. You can add more only when you are ready.</p></div>
             <div className="mt-8 grid gap-4 md:grid-cols-3">{startPaths.map(({ icon: Icon, title, detail, accent, background }) => <article key={title} className="rounded-2xl border border-amber-100 bg-white p-6 shadow-sm"><span className={`flex h-11 w-11 items-center justify-center rounded-xl ${background} ${accent}`}><Icon className="h-5 w-5" /></span><h3 className="mt-5 text-xl font-bold text-slate-950">{title}</h3><p className="mt-3 text-sm leading-6 text-slate-700">{detail}</p></article>)}</div>
@@ -215,7 +237,7 @@ export default function Gardening() {
           </div>
         </section>
 
-        <section id="watch-and-learn" aria-labelledby="watch-and-learn-title" className="border-y border-slate-200 bg-slate-50 py-16 sm:py-20">
+        <section id="watch-and-learn" tabIndex={-1} aria-labelledby="watch-and-learn-title" className="scroll-mt-28 border-y border-slate-200 bg-slate-50 py-16 sm:py-20">
           <div className="container max-w-6xl">
             <div className="flex flex-wrap items-end justify-between gap-5"><div className="max-w-3xl"><p className="text-xs font-bold uppercase tracking-[0.16em] text-teal-800">Gardens4Us creator collaborative</p><h2 id="watch-and-learn-title" className="mt-3 font-serif text-3xl font-bold text-slate-950 sm:text-4xl">Explore community-created garden tools in action.</h2><p className="mt-4 text-base leading-7 text-slate-700">The demonstrations below are Gardens4Us creators collaborative efforts, not Patrice’s individual tools. Patrice is one contributor in a larger community of gardeners and guides. These external videos open in Google Drive, which provides their availability and playback controls.</p></div><Video className="h-9 w-9 text-teal-700" aria-hidden="true" /></div>
             <div className="mt-8 grid gap-5 lg:grid-cols-2">
@@ -225,7 +247,7 @@ export default function Gardening() {
           </div>
         </section>
 
-        <section aria-labelledby="garden-next-steps-title" className="py-16 sm:py-20">
+        <section id="gardening-community" tabIndex={-1} aria-labelledby="garden-next-steps-title" className="scroll-mt-28 py-16 sm:py-20">
           <div className="container max-w-6xl">
             <div className="rounded-3xl border border-amber-200 bg-[linear-gradient(120deg,#fff8e7,#f3fbf4)] p-7 sm:p-10">
               <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
@@ -235,8 +257,16 @@ export default function Gardening() {
             </div>
           </div>
         </section>
+        <section aria-labelledby="gardening-related-hubs-title" className="border-t border-emerald-100 bg-emerald-50/65 py-10">
+          <div className="container max-w-6xl">
+            <h2 id="gardening-related-hubs-title" className="font-serif text-2xl font-bold text-slate-950">Explore related Ability Village hubs</h2>
+            <nav aria-label="Related gardening support hubs" className="mt-5 flex flex-wrap gap-3">
+              {relatedHubs.map((hub) => <Link key={hub.id} href={hub.rootPath} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-emerald-200 bg-white px-4 py-3 text-sm font-bold text-emerald-900 hover:bg-emerald-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2">{hub.title}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>)}
+            </nav>
+          </div>
+        </section>
       </main>
-      <Footer />
+      <Footer hubWebsiteKey="gardening" />
     </div>
   );
 }

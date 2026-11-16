@@ -14,6 +14,7 @@ import { getHubShareMetadataHostname } from "../hubShareMetadataHost";
 import { LEGAL_RIGHTS_PATH, LEGAL_RIGHTS_TITLE, LEGAL_RIGHTS_DESCRIPTION } from "../../shared/legalRightsResources";
 import { NY_DENTAL_WORKBOOK_PATH, NY_DENTAL_WORKBOOK_TITLE, NY_DENTAL_WORKBOOK_DESCRIPTION } from "../../shared/nyDentalWorkbook";
 import { getVeteransAcademyMetadata } from "../../shared/veteransAcademyMetadata";
+import { MAGAZINE_COVER, MAGAZINE_PREVIEW_TITLE, MAGAZINE_PREVIEW_DESCRIPTION, MAGAZINE_COVER_ALT, MAGAZINE_COVER_WIDTH, MAGAZINE_COVER_HEIGHT } from "../../shared/magazinePreview";
 const CANONICAL_ORIGIN = "https://abilityvillage.com";
 const DEFAULT_PREVIEW_IMAGE = `${CANONICAL_ORIGIN}/manus-storage/ability-village-link-preview_aa85d366.jpg`;
 const SHOP_PREVIEW_IMAGE = `${CANONICAL_ORIGIN}/manus-storage/ability-village-shop-preview_92b590c7.jpg`;
@@ -155,6 +156,11 @@ function escapeHtml(value: string) {
 
 function previewForRoute(requestUrl: string): RoutePreview {
   const path = requestUrl.split("?")[0]?.replace(/\/$/, "") || "/";
+  if (path === "/magazine") return {
+    title: `${MAGAZINE_PREVIEW_TITLE} | Ability Village`, description: MAGAZINE_PREVIEW_DESCRIPTION,
+    image: new URL(MAGAZINE_COVER, CANONICAL_ORIGIN).toString(), imageAlt: MAGAZINE_COVER_ALT,
+    imageWidth: MAGAZINE_COVER_WIDTH, imageHeight: MAGAZINE_COVER_HEIGHT,
+  };
   const hubTitles = getHubPageTitles(path);
   const hubWebsite = getHubWebsiteContentForRoot(path);
   if (hubTitles && hubWebsite) return {
@@ -162,8 +168,8 @@ function previewForRoute(requestUrl: string): RoutePreview {
     description: hubWebsite.description,
     image: new URL(hubWebsite.image, CANONICAL_ORIGIN).toString(),
     imageAlt: hubWebsite.imageAlt,
-    imageWidth: 1440,
-    imageHeight: 960,
+    imageWidth: path === "/gardening" ? 936 : 1440,
+    imageHeight: path === "/gardening" ? 781 : 960,
     siteName: `Ability Village · ${hubWebsite.name}`,
   };
   if (path === "/admin" || path.startsWith("/admin/") || path === "/editors" || path.startsWith("/editors/")) return PRIVATE_WORKSPACE_PREVIEW;

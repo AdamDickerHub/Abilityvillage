@@ -29,6 +29,12 @@ import HubWebsiteHeader, { type HubWebsiteKey } from "./HubWebsiteHeader";
 type OpenPanel = "hubs" | "about" | null;
 
 const hubGroups = getGroupedPublishedHubs();
+const totalHubCount = hubGroups.reduce((total, group) => total + group.hubs.length, 0);
+// New Roots keeps its featured entry in each menu, not a second grouped link.
+const groupedMenuHubs = hubGroups.map((group) => ({
+  ...group,
+  hubs: group.hubs.filter((hub) => hub.id !== "new-roots"),
+}));
 
 const aboutLinks = [
   { label: "About Ability Village", href: "/about" },
@@ -207,7 +213,7 @@ function MainHeader() {
                       <h2 className="mt-1 text-xl font-bold text-slate-950" style={{ fontFamily: "'Playfair Display', serif" }}>Choose a life area, then explore at your own pace.</h2>
                     </div>
                     <div className="flex flex-wrap gap-x-4 gap-y-2">
-                      <Link href="/hubs" className="inline-flex items-center gap-2 text-sm font-bold text-teal-800 underline decoration-teal-300 underline-offset-4 hover:text-teal-950">Browse all hubs <ArrowRight className="h-4 w-4" /></Link>
+                      <Link href="/hubs" className="inline-flex items-center gap-2 text-sm font-bold text-teal-800 underline decoration-teal-300 underline-offset-4 hover:text-teal-950">Browse all {totalHubCount} hubs <ArrowRight className="h-4 w-4" /></Link>
                     </div>
                   </div>
                   <Link
@@ -224,7 +230,7 @@ function MainHeader() {
                     <span className="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-teal-800 underline decoration-teal-300 underline-offset-4">Explore New Roots <ArrowRight className="h-4 w-4" /></span>
                   </Link>
                   <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
-                    {hubGroups.map((group) => (
+                    {groupedMenuHubs.map((group) => (
                       <section key={group.id} aria-label={group.title} className="rounded-xl bg-slate-50 p-4">
                         <h3 className="text-sm font-bold text-slate-900">{group.title}</h3>
                         <ul className="mt-3 space-y-2">
@@ -278,8 +284,8 @@ function MainHeader() {
               <details className="rounded-xl border border-slate-200 px-4 py-3">
                 <summary className="flex cursor-pointer list-none items-center justify-between text-base font-bold text-slate-800">Browse hubs by life area <ChevronDown className="h-4 w-4" /></summary>
                 <div className="mt-4 space-y-4">
-                  {hubGroups.map((group) => <section key={group.id}><h2 className="text-xs font-bold uppercase tracking-[0.12em] text-slate-500">{group.title}</h2><ul className="mt-2 space-y-2">{group.hubs.map((hub) => <li key={hub.id}><Link href={hub.rootPath} onClick={closeMobileMenu} className="flex items-center gap-2 text-sm font-semibold text-teal-800"><HubVisualMark hubId={hub.id} size="sm" />{hub.title}</Link></li>)}</ul></section>)}
-                  <Link href="/hubs" onClick={closeMobileMenu} className="inline-flex items-center gap-2 text-sm font-bold text-teal-800 underline decoration-teal-300 underline-offset-4">Browse all hubs <ArrowRight className="h-4 w-4" /></Link>
+                  {groupedMenuHubs.map((group) => <section key={group.id}><h2 className="text-xs font-bold uppercase tracking-[0.12em] text-slate-500">{group.title}</h2><ul className="mt-2 space-y-2">{group.hubs.map((hub) => <li key={hub.id}><Link href={hub.rootPath} onClick={closeMobileMenu} className="flex items-center gap-2 text-sm font-semibold text-teal-800"><HubVisualMark hubId={hub.id} size="sm" />{hub.title}</Link></li>)}</ul></section>)}
+                  <Link href="/hubs" onClick={closeMobileMenu} className="inline-flex items-center gap-2 text-sm font-bold text-teal-800 underline decoration-teal-300 underline-offset-4">Browse all {totalHubCount} hubs <ArrowRight className="h-4 w-4" /></Link>
                 </div>
               </details>
               <details className="rounded-xl border border-slate-200 px-4 py-3">

@@ -22,7 +22,7 @@ describe("homepage simplification", () => {
 
   it("keeps hub discovery, practical tools, current guidance, and contribution routes explicit", () => {
     expect(home).toContain("FEATURED_HUB_IDS");
-    expect(home).toContain("View all 16 hubs");
+    expect(home).toContain("View all {HUB_ARCHITECTURE.length} hubs");
     [
       "/tools/funding-pathway-finder",
       "/tools/housing-comparison-planner",

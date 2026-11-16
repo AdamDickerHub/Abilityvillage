@@ -13,6 +13,7 @@ import {
   Plane,
   Scale,
   Smile,
+  Sprout,
   Star,
   UsersRound,
 } from "lucide-react";
@@ -101,6 +102,8 @@ export const HUB_MAGAZINE_VISUALS: Record<string, HubMagazineVisual> = {
   technology: { hubId: "technology", magazineLabel: "Assistive Technology & Communication", icon: Cpu, accent: "#7e22ce", wash: "#faf5ff" },
   volunteers: { hubId: "volunteers", magazineLabel: "Volunteering & Contributing", icon: Star, accent: "#a16207", wash: "#fefce8" },
   history: { hubId: "history", magazineLabel: "Accessible History & Storytelling", icon: Compass, accent: "#0f766e", wash: "#ecfdf5" },
+  "new-roots": { hubId: "new-roots", magazineLabel: "New Roots — Newcomer Support", icon: UsersRound, accent: "#0f766e", wash: "#ecfdf5" },
+  gardening: { hubId: "gardening", magazineLabel: "Accessible Gardening", icon: Sprout, accent: "#166534", wash: "#f0fdf4" },
 };
 
 export function getHubMagazineVisual(hubId: string): HubMagazineVisual {

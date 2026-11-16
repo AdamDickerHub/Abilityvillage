@@ -16,6 +16,7 @@ export const PUBLIC_HUB_WEBSITE_KEYS = [
   "volunteers",
   "history",
   "new-roots",
+  "gardening",
 ] as const;
 export type HubWebsiteContentKey = (typeof PUBLIC_HUB_WEBSITE_KEYS)[number];
 export type HubWebsiteNavigationItem = { label: string; href: string };
@@ -753,6 +754,30 @@ export const hubWebsiteContent: Record<string, HubWebsiteContent> = {
       },
     ],
     seoTitle: "Newcomer Support in Canada & the United States",
+  },
+  gardening: {
+    key: "gardening",
+    name: "Accessible Gardening",
+    seoTitle: "Accessible Gardening & Gardens4Us Community",
+    rootPath: "/gardening",
+    description:
+      "Start a small, accessible garden with practical adaptations, a private on-device checklist, and community-created demonstrations, then continue with the Gardens4Us creator collaborative.",
+    tagline: "Grow at your pace, then grow with community.",
+    accentColor: "#173B2A",
+    image: "/manus-storage/patrice_b89ac5c3.jpg",
+    imageAlt:
+      "Patrice, The Gardening Grandma and a Gardens4Us contributor, sitting in a garden",
+    crisisHref: "/crisis-support",
+    navigation: [
+      { label: "Start here", href: "/gardening#gardening-start" },
+      { label: "Checklist", href: "/gardening#pop-up-garden-checklist" },
+      { label: "Garden tools", href: "/gardening#watch-and-learn" },
+      { label: "Community", href: "/gardening#gardening-community" },
+    ],
+    actions: [
+      { label: "Start a small garden", href: "/gardening#pop-up-garden-checklist" },
+      { label: "Explore Gardens4Us community", href: "/gardening#gardening-community" },
+    ],
   },
 };
 
