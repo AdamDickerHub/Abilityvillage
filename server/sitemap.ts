@@ -51,6 +51,7 @@ const staticPages = [
   { url: "/podcasts", priority: "0.8", changefreq: "weekly" as const },
   { url: "/support-groups", priority: "0.8", changefreq: "weekly" as const },
   { url: "/gardening", priority: "0.7", changefreq: "monthly" as const },
+  { url: "/new-roots", priority: "0.7", changefreq: "monthly" as const },
   { url: "/childrens-education", priority: "0.7", changefreq: "monthly" as const },
   { url: "/autism-neurodiversity", priority: "0.7", changefreq: "monthly" as const },
   { url: "/fitness-movement", priority: "0.7", changefreq: "monthly" as const },

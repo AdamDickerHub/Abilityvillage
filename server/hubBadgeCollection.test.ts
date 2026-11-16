@@ -28,6 +28,7 @@ describe('Exact user hub badge collection',()=>{
   const html=renderToStaticMarkup(React.createElement(HubBadge,{hubId:id}));expect(html).toContain(badge.src);expect(html).toContain('object-contain');expect(html).not.toContain('object-cover');expect(html).toContain(`max-width:${badge.width}px`);expect(html).toContain(badge.alt.replace(/&/g,'&amp;'));
  });
  it('never fabricates unknown or prototype badges',()=>{expect(getHubBadge('__proto__')).toBeUndefined();expect(getHubBadge('not-a-hub')).toBeUndefined();expect(renderToStaticMarkup(React.createElement(HubBadge,{hubId:'history'}))).toBe('');});
+ it('includes New Roots along with every new badge hub in the pages sitemap',()=>{const sitemap=source('server/sitemap.ts');expect(sitemap).toContain('url: "/new-roots"');for(const hub of ADDITIONAL_HUBS)expect(sitemap).toContain(`url: "${hub.rootPath}"`);});
  it('removes requested badge warning captions while retaining resource disclosures',()=>{
   for(const file of ['client/src/pages/AdditionalHub.tsx','client/src/components/HubWebsiteHero.tsx','client/src/components/HubSupporterBadges.tsx']){const text=source(file);expect(text).not.toContain('Hub artwork, not a credential or certification.');expect(text).not.toContain('Hub artwork is not professional verification or certification.');expect(text).not.toContain('professional qualification, certification, or endorsement');}
   expect(source('client/src/pages/AdditionalHub.tsx')).toContain('costNote');expect(source('client/src/pages/AdditionalHub.tsx')).toContain('connection');
