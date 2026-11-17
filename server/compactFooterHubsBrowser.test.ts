@@ -8,7 +8,7 @@ const BASE = (process.env.TEST_BASE_URL || "http://localhost:3000").replace(
   ""
 );
 const LIVE = BASE.startsWith("https://abilityvillage.com");
-const OUTPUT = "/home/ubuntu/reports/hub-badges-2026-11-16";
+const OUTPUT = "/home/ubuntu/reports/footer-organization-2026-11-17";
 let browser: Browser;
 beforeAll(async () => {
   fs.mkdirSync(OUTPUT, { recursive: true });
@@ -96,23 +96,23 @@ describe("Compact footers retain all thirty hubs", () => {
           }
           const compact = await nav.evaluate(el => {
             const r = el.getBoundingClientRect(),
-              ul = el.querySelector("ul");
+              groups = el.querySelector('[data-testid="footer-hub-groups"]');
             return {
               height: r.height,
-              columns: ul
-                ? getComputedStyle(ul).gridTemplateColumns.split(" ").length
+              columns: groups
+                ? getComputedStyle(groups).gridTemplateColumns.split(" ").length
                 : 0,
             };
           });
           expect(compact.columns).toBeGreaterThanOrEqual(
-            width >= 1280 ? 5 : width >= 768 ? 4 : 2
+            width >= 1280 ? 6 : width >= 768 ? 3 : 2
           );
-          expect(compact.height).toBeLessThan(width >= 768 ? 560 : 1300);
+          expect(compact.height).toBeLessThan(width >= 1280 ? 650 : width >= 768 ? 1050 : 1450);
           expect(
             await page
               .locator("footer")
               .evaluate(el => el.getBoundingClientRect().height)
-          ).toBeLessThan(width >= 768 ? 1300 : 2200);
+          ).toBeLessThan(width >= 1280 ? 1500 : width >= 768 ? 1850 : 2450);
           expect(
             await page.evaluate(() => document.documentElement.scrollWidth)
           ).toBeLessThanOrEqual(width);
@@ -167,7 +167,8 @@ describe("Compact footers retain all thirty hubs", () => {
             await firstDetail.locator("summary").press("Enter");
             expect(await firstDetail.getAttribute("open")).toBeNull();
           }
-          await nav.scrollIntoViewIfNeeded();
+          await nav.evaluate(el => el.scrollIntoView({ block: "start" }));
+          await page.evaluate(() => window.scrollBy(0, -110));
           await page.screenshot({
             path: `${OUTPUT}/${LIVE ? "production" : "preview"}-compact-footer-${kind}-${width}.png`,
           });

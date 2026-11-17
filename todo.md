@@ -1,5 +1,10 @@
 # AbilityHub TODO
 
+## Current request November 17: Organized footer and Neurodiversity-first hubs
+- [x] Group all thirty footer hubs into six clear footer-only topics with Learning & Neurodiversity first; full labels and44px targets remain visible, same-host own-hub/urgent/policy destinations retained. Align logo/contact and helpful disclosures, reduce actual excess phone spacing and preserve the original artwork and menu branding.
+- [x] Make New Roots an ordinary grouped hub; desktop/mobile lead with existing /self-advocates (exact Neurodiversity alias hub), and /hubs uses that priority/hero link. Preserve thirty identities, names, routes, search and filters. TypeScript/build,86 source/render checks and ten distinct preview cases pass across full/targeted runs (eight main/Veterans footer320/390/768/1280 cases plus two menu/directory/NewRoots journeys).
+- [ ] Validate responsive grouped footers, all hub destinations, disclosure/keyboard behavior and menu priority; TypeScript/build, save checkpoint and verify trusted public delivery before completing this scope.
+
 ## Current request November 16: Google Search Console indexing issues
 - [x] After the user's login, obtain all nine actual settled category tables and1,115 URL examples:864 indexed,516 proper canonical alternates,192 soft404s,23 forbidden403,23 redirects,1 noindex,1 duplicate without selected canonical,203 crawled-not-indexed,102 Google-selected duplicate canonicals and54 discovered-not-indexed. Review each independently, not blanket-index legitimate exclusions.
 - [x] Implement evidence-backed canonical/sitemap/real404/temporary503/client-empty-state repairs, current unique condition slugs, CMS robots/public eligibility, generated343/31 route contract, private noindex and preserved17 aliases/30 hub identities. Reduce measured main entry80.45% via secondary-route chunks. TypeScript/build/diff,705 source/HTTP assertions,2 desktop/phone primary-page journeys and4 Veterans/Caregivers direct-root journeys pass. No invented redirects or private/provider/held-service activation.

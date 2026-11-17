@@ -40,11 +40,11 @@ describe("Published Gardening hub", () => {
   it("uses shared hub presentation and live directory/menu/home counts while preserving the menu brand", () => {
     expect(page).toContain('<Header hubWebsiteKey="gardening" />');
     expect(page).toContain('<Footer hubWebsiteKey="gardening" />');
-    expect(header).toContain("getGroupedPublishedHubs()");
-    expect(header).toContain('hubs: group.hubs.filter((hub) => hub.id !== "new-roots")');
+    expect(header).toContain("getPrioritizedHubGroups()");
+    expect(header).toContain("hubs: group.hubs.filter((hub) => hub.id !== LEADING_HUB_KEY)");
     expect(header.match(/groupedMenuHubs\.map/g)).toHaveLength(2);
-    expect(header).toContain('data-testid="header-new-roots-feature"');
-    expect(header).toContain('data-testid="mobile-new-roots-feature"');
+    expect(header).toContain('data-testid="header-neurodiversity-feature"');
+    expect(header).toContain('data-testid="mobile-neurodiversity-feature"');
     expect(header.match(/Browse all \{totalHubCount\} hubs/g)).toHaveLength(2);
     expect(home).toContain("Browse ${HUB_ARCHITECTURE.length} hubs");
     expect(home).toContain("View all {HUB_ARCHITECTURE.length} hubs");

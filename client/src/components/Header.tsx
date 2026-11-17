@@ -21,19 +21,19 @@ import HubVisualMark from "./HubVisualMark";
 import { useBookmarksContext } from "@/contexts/BookmarksContext";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { startLogin } from "@/const";
-import { getGroupedPublishedHubs } from "@shared/hubArchitecture";
+import { getPrioritizedHubGroups, LEADING_HUB_KEY } from "@shared/hubNavigation";
 import { getHubWebsite } from "@shared/hubWebsite";
 import { getHubWebsiteContentForPath, hubWebsiteContent } from "@shared/hubWebsiteContent";
 import HubWebsiteHeader, { type HubWebsiteKey } from "./HubWebsiteHeader";
 
 type OpenPanel = "hubs" | "about" | null;
 
-const hubGroups = getGroupedPublishedHubs();
+const hubGroups = getPrioritizedHubGroups();
 const totalHubCount = hubGroups.reduce((total, group) => total + group.hubs.length, 0);
-// New Roots keeps its featured entry in each menu, not a second grouped link.
+// The leading hub appears first, once; New Roots is an ordinary grouped entry.
 const groupedMenuHubs = hubGroups.map((group) => ({
   ...group,
-  hubs: group.hubs.filter((hub) => hub.id !== "new-roots"),
+  hubs: group.hubs.filter((hub) => hub.id !== LEADING_HUB_KEY),
 }));
 
 const aboutLinks = [
@@ -217,17 +217,17 @@ function MainHeader() {
                     </div>
                   </div>
                   <Link
-                    href="/new-roots"
-                    data-testid="header-new-roots-feature"
-                    aria-label="New Roots — Newcomer Support"
+                    href="/self-advocates"
+                    data-testid="header-neurodiversity-feature"
+                    aria-label="Neurodivergent Adults & Self-Advocacy"
                     className="mt-5 flex flex-col gap-4 rounded-2xl border border-amber-200 bg-[linear-gradient(105deg,#fffbeb,#ecfdf5)] px-5 py-4 text-left shadow-sm transition-colors hover:border-teal-300 hover:bg-teal-50 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2 sm:flex-row sm:items-center sm:justify-between"
                   >
                     <span>
-                      <span className="block text-xs font-bold uppercase tracking-[0.14em] text-teal-800">New Roots — Newcomer Support</span>
-                      <span className="mt-1 block text-base font-bold text-slate-950">Canada &amp; United States newcomer support</span>
-                      <span className="mt-1 block text-sm leading-5 text-slate-600">Business, work, financing, settlement, and community starting points—kept country-specific.</span>
+                      <span className="block text-xs font-bold uppercase tracking-[0.14em] text-teal-800">Neurodivergent Adults &amp; Self-Advocacy</span>
+                      <span className="mt-1 block text-base font-bold text-slate-950">Your voice. Your needs. Your next step.</span>
+                      <span className="mt-1 block text-sm leading-5 text-slate-600">Self-advocacy, accommodations, independent living, and peer connection.</span>
                     </span>
-                    <span className="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-teal-800 underline decoration-teal-300 underline-offset-4">Explore New Roots <ArrowRight className="h-4 w-4" /></span>
+                    <span className="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-teal-800 underline decoration-teal-300 underline-offset-4">Explore Neurodiversity <ArrowRight className="h-4 w-4" /></span>
                   </Link>
                   <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
                     {groupedMenuHubs.map((group) => (
@@ -277,9 +277,9 @@ function MainHeader() {
             <nav className="space-y-1 px-5 py-5" aria-label="Mobile primary navigation">
               {primaryLinks.map((item) => <Link key={item.href} href={item.href} onClick={closeMobileMenu} className={`block rounded-xl px-4 py-3 text-base font-bold ${item.emphasized ? "bg-teal-700 text-white" : "text-slate-800 hover:bg-slate-50"}`}>{item.label}</Link>)}
               <Link href="/hubs" onClick={closeMobileMenu} className="block rounded-xl px-4 py-3 text-base font-bold text-slate-800 hover:bg-slate-50">Explore Our Hubs</Link>
-              <Link href="/new-roots" onClick={closeMobileMenu} data-testid="mobile-new-roots-feature" aria-label="New Roots — Newcomer Support" className="block rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-slate-950 transition-colors hover:border-teal-300 hover:bg-teal-50">
-                <span className="block text-base font-bold">New Roots — Newcomer Support</span>
-                <span className="mt-1 block text-sm leading-5 text-slate-600">Newcomer support for work, business, and settlement</span>
+              <Link href="/self-advocates" onClick={closeMobileMenu} data-testid="mobile-neurodiversity-feature" aria-label="Neurodivergent Adults & Self-Advocacy" className="block rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-slate-950 transition-colors hover:border-teal-300 hover:bg-teal-50">
+                <span className="block text-base font-bold">Neurodivergent Adults &amp; Self-Advocacy</span>
+                <span className="mt-1 block text-sm leading-5 text-slate-600">Self-advocacy, accommodations, and everyday support</span>
               </Link>
               <details className="rounded-xl border border-slate-200 px-4 py-3">
                 <summary className="flex cursor-pointer list-none items-center justify-between text-base font-bold text-slate-800">Browse hubs by life area <ChevronDown className="h-4 w-4" /></summary>

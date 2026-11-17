@@ -115,7 +115,8 @@ function expectFullHubList(
     expect(link?.className).toContain("text-base");
     expect(link?.className).toContain("focus-visible:ring-2");
   }
-  expect(nav).not.toMatch(/<h3\b/);
+  expect([...nav.matchAll(/<h3\b/g)]).toHaveLength(6);
+  expect(nav).toContain("Learning &amp; Neurodiversity");
   expect(nav).toContain("grid-cols-2");
   expect(nav).not.toMatch(/legal-rights-resources/i);
   expect(links.some(link => link.href.endsWith("/hubs"))).toBe(false);
@@ -279,8 +280,8 @@ describe("Rendered current-hub footer navigation", () => {
         ).toBe(true);
       }
       expect(currentHubNavigation(html)).toContain("grid-cols-2");
-      expect(currentHubNavigation(html)).toMatch(/(?:sm|md):grid-cols-4/);
-      expect(currentHubNavigation(html)).toMatch(/(?:lg|xl):grid-cols-[56]/);
+      expect(currentHubNavigation(html)).toContain("md:grid-cols-3");
+      expect(currentHubNavigation(html)).toContain("xl:grid-cols-6");
       expect(links.map(link => link.label)).not.toContain(
         "Veterans & Military Families website"
       );

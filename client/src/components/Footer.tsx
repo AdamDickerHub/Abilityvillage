@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { ArrowRight, Heart, LifeBuoy, Mail } from "lucide-react";
+import { ArrowRight, ChevronDown, Heart, LifeBuoy, Mail } from "lucide-react";
 import NewsletterSignup from "./NewsletterSignup";
 import { getHubWebsite } from "@shared/hubWebsite";
 import {
@@ -13,6 +13,9 @@ import FooterHubDirectory from "./FooterHubDirectory";
 
 const linkClass =
   "rounded-sm text-base leading-6 text-slate-300 transition-colors hover:text-white hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900";
+
+const disclosureClass =
+  "flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-4 py-3 text-base font-semibold leading-6 text-white transition-colors hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 [&::-webkit-details-marker]:hidden";
 
 const footerGroups = [
   {
@@ -78,7 +81,7 @@ function MainFooter() {
   return (
     <footer className="bg-[oklch(0.22_0.06_240)] text-white">
       <div className="border-b border-red-300/25 bg-red-800 py-3">
-        <div className="container flex flex-col items-start justify-between gap-2 text-sm sm:flex-row sm:items-center">
+        <div className="container flex flex-col items-start justify-between gap-2 text-base leading-6 sm:flex-row sm:items-center">
           <span className="font-semibold">
             Need urgent help? Use the emergency number where you are or open
             crisis resources for location-aware options.
@@ -87,12 +90,12 @@ function MainFooter() {
             href="/crisis-support"
             className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 font-bold underline ${linkClass}`}
           >
-            <LifeBuoy className="h-4 w-4" /> Urgent support
+            <LifeBuoy aria-hidden="true" className="h-4 w-4" /> Urgent support
           </Link>
         </div>
       </div>
 
-      <div className="container py-4">
+      <div className="container py-3">
         <FooterHubDirectory
           linkClassName={linkClass}
           headingClassName="text-sm font-bold uppercase tracking-[0.14em] text-amber-300"
@@ -101,54 +104,72 @@ function MainFooter() {
           href="/hubs"
           className={`mt-1 inline-flex min-h-11 items-center gap-1.5 font-bold text-teal-200 underline decoration-teal-700 ${linkClass}`}
         >
-          Explore all hubs <ArrowRight className="h-4 w-4" />
+          Explore all hubs <ArrowRight aria-hidden="true" className="h-4 w-4" />
         </Link>
 
-        <div className="mt-4 grid gap-4 border-t border-slate-700 pt-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)]">
-          <section aria-label="About Ability Village" className="max-w-sm">
+        <div className="mt-4 grid items-start gap-6 border-t border-slate-700 py-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12">
+          <section
+            aria-label="About Ability Village"
+            className="min-w-0 max-w-sm"
+          >
             <Link
               href="/"
               aria-label="Ability Village home"
-              className="block max-w-[240px] rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-4 focus-visible:ring-offset-slate-900"
+              className="block min-h-11 max-w-[200px] rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-4 focus-visible:ring-offset-slate-900"
             >
               <AbilityVillageLogo
-                className="block w-full max-w-[240px]"
-                sizes="240px"
+                className="block w-full max-w-[200px]"
+                sizes="200px"
               />
             </Link>
-            <p className="mt-3 text-sm leading-6 text-slate-300">
-              Practical information, tools, and pathways for people with
-              disabilities, families, caregivers, educators, Veterans, and
+            <p className="mt-4 text-base leading-7 text-slate-300">
+              Practical resources for people with disabilities, families, and
               communities.
             </p>
             <a
               href="mailto:info@abilityvillage.com"
-              className={`mt-1 inline-flex min-h-11 items-center gap-2 font-semibold ${linkClass}`}
+              className={`mt-3 flex min-h-11 w-fit max-w-full items-center gap-2 font-semibold ${linkClass}`}
             >
-              <Mail className="h-4 w-4" /> info@abilityvillage.com
+              <Mail aria-hidden="true" className="h-4 w-4 shrink-0" />
+              <span className="min-w-0 break-words">
+                info@abilityvillage.com
+              </span>
             </a>
-            <details className="mt-2">
-              <summary
-                className={`min-h-11 cursor-pointer py-2 font-semibold ${linkClass}`}
-              >
-                Newsletter signup
+            <details className="group mt-4 rounded-lg border border-white/15 bg-white/[0.03]">
+              <summary className={disclosureClass}>
+                <span>Newsletter signup</span>
+                <ChevronDown
+                  aria-hidden="true"
+                  className="h-5 w-5 shrink-0 text-amber-300 transition-transform group-open:rotate-180 motion-reduce:transition-none"
+                />
               </summary>
-              <div className="mt-2">
+              <div className="border-t border-white/10 p-4">
                 <NewsletterSignup variant="sidebar" />
               </div>
             </details>
           </section>
 
-          <div className="grid grid-cols-2 gap-x-5 gap-y-5 md:grid-cols-4">
-            {footerGroups.map(group => (
-              <section key={group.title}>
-                <details>
-                  <summary
-                    className={`min-h-11 cursor-pointer py-2 font-bold ${linkClass}`}
-                  >
-                    {group.title}
+          <nav aria-labelledby="footer-helpful-links" className="min-w-0">
+            <h2
+              id="footer-helpful-links"
+              className="mb-4 text-lg font-bold leading-7"
+            >
+              Helpful links
+            </h2>
+            <div className="grid grid-cols-2 items-start gap-3">
+              {footerGroups.map(group => (
+                <details
+                  key={group.title}
+                  className="group min-w-0 rounded-lg border border-white/15 bg-white/[0.03]"
+                >
+                  <summary className={disclosureClass}>
+                    <span>{group.title}</span>
+                    <ChevronDown
+                      aria-hidden="true"
+                      className="h-5 w-5 shrink-0 text-amber-300 transition-transform group-open:rotate-180 motion-reduce:transition-none"
+                    />
                   </summary>
-                  <ul className="mt-2">
+                  <ul className="border-t border-white/10 px-4 py-2">
                     {group.links.map(([label, href]) => (
                       <li key={href}>
                         <Link
@@ -161,20 +182,23 @@ function MainFooter() {
                     ))}
                   </ul>
                 </details>
-              </section>
-            ))}
-          </div>
+              ))}
+            </div>
+          </nav>
         </div>
       </div>
 
       <div className="border-t border-slate-700 py-3">
-        <div className="container flex flex-col items-center justify-between gap-2 text-center text-sm text-slate-400 md:flex-row md:text-left">
-          <p className="inline-flex items-center gap-1">
+        <div className="container flex flex-col items-start justify-between gap-3 text-base leading-6 text-slate-300 md:flex-row md:items-center">
+          <p>
             © 2026 Ability Village. Made with{" "}
-            <Heart className="h-3.5 w-3.5 text-red-300" /> for the disability
-            community.
+            <Heart aria-hidden="true" className="inline h-4 w-4 text-red-300" />{" "}
+            for the disability community.
           </p>
-          <div className="flex flex-wrap justify-center gap-x-4 md:justify-end">
+          <nav
+            aria-label="Ability Village policies"
+            className="flex flex-wrap gap-x-5 md:justify-end"
+          >
             <Link
               href="/about#legal"
               className={`inline-flex min-h-11 items-center ${linkClass}`}
@@ -199,9 +223,9 @@ function MainFooter() {
             >
               Sitemap
             </Link>
-          </div>
+          </nav>
         </div>
-        <p className="container mt-2 text-center text-xs leading-5 text-slate-500">
+        <p className="container mt-3 text-base leading-6 text-slate-300">
           Ability Village provides general information and directory discovery,
           not individualized medical, legal, or financial advice. Listings and
           resources are not endorsements or availability guarantees.
