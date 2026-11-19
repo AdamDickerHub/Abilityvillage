@@ -200,7 +200,7 @@ describe("Ollie the Otter: supplied artwork, four restrained placements", () => 
     expect(image).toContain('width="320"');
     expect(image).toContain('height="384"');
     expect(image).toContain("object-contain");
-    expect(image).toContain("w-20");
+    expect(image).toContain("w-28");
     expect(image).toContain('loading="lazy"');
     expect(image).toContain('decoding="async"');
     const details = html.match(/<details\b[^>]*data-testid="ollie-dental-tip-disclosure"[^>]*>/)?.[0];
@@ -210,6 +210,37 @@ describe("Ollie the Otter: supplied artwork, four restrained placements", () => 
     expect(html).toMatch(/communication|sensory|mobility/);
     expect(html).toMatch(/availability, costs, and insurance directly/);
     expect(html).not.toMatch(/guarantee|cure|we recommend (?:sedation|treatment)|personalized|<form\b|object-cover/i);
+  });
+
+  it("uses high-resolution dental Ollie inside the real hero, with the registered badge and actions retained", async () => {
+    const { OLLIE_DENTAL_MASCOT: dental } = await import("../shared/ollieMascot");
+    const { OllieDentalHero } = await import("../client/src/components/OllieMascot");
+    const { default: Hero } = await import("../client/src/components/HubWebsiteHero");
+    const hub = Object.values(hubWebsiteContent).find(item => item.rootPath === "/dentistry")!;
+    managedWebP(dental.heroSrc);
+    const html = render(createElement(Hero, { title: hub.name, image: hub.image, imageAlt: hub.imageAlt, accentColor: hub.accentColor, crisisHref: "/dentistry/crisis-support#crisis-guide", actions: hub.actions, visual: createElement(OllieDentalHero), visualCaption: "Meet Ollie the Otter · Ability Village mascot" }));
+    const image = imgTag(html, "ollie-dental-hero-image");
+    expect(image).toContain(`src="${dental.heroSrc}"`);
+    expect(image).toContain('width="800"');
+    expect(image).toContain('height="960"');
+    expect(image).toContain("object-contain");
+    expect(image).toContain("w-[240px]");
+    expect(image).toContain("lg:w-[360px]");
+    expect(image).toContain('loading="eager"');
+    expect(html).toContain('data-testid="hub-image-header"');
+    expect(html).toContain('data-testid="hub-badge-dentistry"');
+    for (const action of hub.actions) expect(html).toContain(action.href);
+  });
+
+  it("keeps ordinary hub photos and captions when no custom hero visual is supplied", async () => {
+    const { default: Hero } = await import("../client/src/components/HubWebsiteHero");
+    const hub = hubWebsiteContent.veterans;
+    const html = render(createElement(Hero, { title: hub.name, image: hub.image, imageAlt: hub.imageAlt, accentColor: hub.accentColor, crisisHref: "/veterans/crisis-support#crisis-guide", actions: hub.actions }));
+    expect(html).toContain('data-testid="hub-header-image"');
+    expect(html).toContain(`src="${hub.image}"`);
+    expect(html).toContain("Illustrative image · A welcoming space to take your next step.");
+    expect(html).not.toContain("ollie-dental-hero-image");
+    expect(source("client/src/components/PageLayout.tsx")).toContain("visual={heroVisual} visualCaption={heroVisualCaption}");
   });
 
   it("permits only scoped hash-anchor focus and does not steal active control focus", () => {
@@ -258,13 +289,16 @@ describe("Ollie additive-change preservation safeguards (HEAD byte baseline)", (
     expect(declaration(source("client/src/components/HubWebsiteFooter.tsx"), "mainSiteLinks")).toBe(declaration(original("client/src/components/HubWebsiteFooter.tsx"), "mainSiteLinks"));
   });
 
-  it("changes the dental page only by the mascot import and visit-planning insertion, never hero/providers/workbook/filters", () => {
+  it("adds only approved dental mascot hero/tip content, preserving original title/providers/workbook/filters", () => {
     const path = "client/src/pages/Dentistry.tsx", text = source(path);
     expect(text.match(/<OllieDentalTip\b/g)).toHaveLength(1);
     const planning = section(text, "sensory-dentist-start-heading");
     expect(planning.indexOf("<OllieDentalTip")).toBeGreaterThan(0);
     expect(planning.indexOf("<OllieDentalTip")).toBeLessThan(planning.indexOf('className="grid gap-0'));
-    const stripped = text.replace(/^import \{ OllieDentalTip \} from "@\/components\/OllieMascot";\n/m, "")
+    expect(text.match(/heroVisual=\{<OllieDentalHero \/>\}/g)).toHaveLength(1);
+    const stripped = text.replace(/^import \{ OllieDentalTip, OllieDentalHero \} from "@\/components\/OllieMascot";\n/m, "")
+      .replace(/^[ \t]*heroVisual=\{<OllieDentalHero \/>\}\n/m, "")
+      .replace(/^[ \t]*heroVisualCaption="Meet Ollie the Otter · Ability Village’s mascot in the Dental Hub\."\n/m, "")
       .replace(/^[ \t]*<div className="p-5 pb-0 sm:p-7 sm:pb-0"><OllieDentalTip \/><\/div>\n/m, "");
     // Parent normalized indentation at the insertion boundary; all tokens and
     // all original non-whitespace content otherwise remain byte-identical.

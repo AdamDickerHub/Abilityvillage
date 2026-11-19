@@ -26,6 +26,9 @@ interface PageLayoutProps {
   heroEyebrow?: string;
   heroIntro?: string;
   heroActions?: readonly HubWebsiteHeroAction[];
+  /** A page-supplied illustration shown inside the image-led hero instead of its photo. */
+  heroVisual?: ReactNode;
+  heroVisualCaption?: string;
   heroColor?: string;
   /** Pass breadcrumb items AFTER the implicit Home link.
    *  A 'Community' parent is auto-inserted when section === 'community'. */
@@ -56,6 +59,8 @@ export default function PageLayout({
   heroEyebrow,
   heroIntro,
   heroActions,
+  heroVisual,
+  heroVisualCaption,
   heroColor = "oklch(0.48 0.12 192)",
   breadcrumb,
   breadcrumbAccessory,
@@ -107,6 +112,7 @@ export default function PageLayout({
           title={displayTitle} subtitle={rootWebsite?.description ?? subtitle} image={rootWebsite?.image ?? heroImage} imageAlt={rootWebsite?.imageAlt ?? heroImageAlt}
           eyebrow={heroEyebrow ?? `Ability Village · ${displayTitle}`} intro={rootWebsite?.tagline ?? heroIntro} actions={rootWebsite?.actions ?? heroActions}
           accentColor={effectiveHeroColor} crisisHref={directCrisisHref}
+          visual={heroVisual} visualCaption={heroVisualCaption}
         />}
         {!skipHero && effectivePresentation === "image-header" && heroAside && <div className="border-b border-stone-200 bg-white py-6">
           <aside className="container max-w-6xl">{heroAside}</aside>

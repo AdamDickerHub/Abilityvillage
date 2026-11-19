@@ -13,7 +13,7 @@ import {
   MapPin, Users, Clock, Zap
 } from "lucide-react";
 import SEO from "@/components/SEO";
-import { OllieDentalTip } from "@/components/OllieMascot";
+import { OllieDentalTip, OllieDentalHero } from "@/components/OllieMascot";
 import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
 import HubProductCollection from "@/components/HubProductCollection";
 import { AppointmentPreparationCta } from "@/components/AppointmentPreparationCta";
@@ -247,6 +247,8 @@ export default function DentistryPage() {
         title="Dentistry Resource Hub"
         subtitle="Sensory-friendly dental practices, sedation options, condition-specific oral health guides, and funding resources for people with disabilities across 100+ countries."
         heroImage="/manus-storage/section-dentistry_f5baa58d.jpg"
+        heroVisual={<OllieDentalHero />}
+        heroVisualCaption="Meet Ollie the Otter · Ability Village’s mascot in the Dental Hub."
         heroColor="oklch(0.48 0.12 192)"
         badge="Sensory-Friendly · Sedation · Pediatric · International"
         hubTableOfContents={[

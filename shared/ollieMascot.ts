@@ -11,6 +11,9 @@ export const OLLIE_MASCOT = {
 
 export const OLLIE_DENTAL_MASCOT = {
   src: "/manus-storage/ollie-the-otter-dental_fcc77e20.webp",
+  heroSrc: "/manus-storage/ollie-the-otter-dental-hero_22646c43.webp",
+  heroWidth: 800,
+  heroHeight: 960,
   width: 320,
   height: 384,
   alt: "Ollie the Otter, Ability Village’s mascot, holding a blue toothbrush for the Dental Hub.",

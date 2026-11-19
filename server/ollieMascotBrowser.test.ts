@@ -359,16 +359,16 @@ async function footer(
     `Meet ${OLLIE_MASCOT.name}, ${OLLIE_MASCOT.role}`
   );
   expect(await link.innerText()).toContain("Ollie");
-  expect(await link.innerText()).toContain("Mascot");
   const alt = await image.getAttribute("alt");
   if (alt === "") expect(await image.getAttribute("aria-hidden")).toBe("true");
   else expect(alt).toBe(OLLIE_MASCOT.alt);
   await loadedArtwork(image, {
     alt: alt ?? "",
     ratio: 1199 / 1312,
-    maxWidth: 66,
+    maxWidth: 110,
     src: OLLIE_MASCOT.compactSrc,
   });
+  expect(await image.evaluate(el => el.getBoundingClientRect().width)).toBeGreaterThanOrEqual(109);
   expect(await link.evaluate(el => getComputedStyle(el).position)).not.toMatch(
     /fixed|sticky/
   );
@@ -647,7 +647,7 @@ describe("Ollie read-only desktop/mobile journeys", () => {
         await loadedArtwork(tip.getByTestId("ollie-dental-image"), {
           alt: OLLIE_DENTAL_MASCOT.alt,
           ratio: 320 / 384,
-          maxWidth: 80,
+          maxWidth: 112,
           src: OLLIE_DENTAL_MASCOT.src,
         });
         expect(await tip.innerText()).not.toMatch(

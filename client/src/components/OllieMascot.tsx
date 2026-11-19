@@ -107,7 +107,7 @@ export function OllieMascotFooter({ href }: { href: string }) {
       data-testid="ollie-footer-link"
       href={href}
       aria-label={`Meet ${OLLIE_MASCOT.name}, ${OLLIE_MASCOT.role}`}
-      className="flex min-h-11 w-20 shrink-0 flex-col items-center gap-1 rounded-xl text-center text-base leading-6 text-slate-200 underline decoration-white/30 underline-offset-4 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-4 focus-visible:ring-offset-slate-900"
+      className="flex min-h-11 w-32 shrink-0 flex-col items-center gap-1 rounded-xl text-center text-base leading-6 text-slate-200 underline decoration-white/30 underline-offset-4 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-4 focus-visible:ring-offset-slate-900"
     >
       <img
         data-testid="ollie-footer-image"
@@ -118,11 +118,10 @@ export function OllieMascotFooter({ href }: { href: string }) {
         height={350}
         loading="lazy"
         decoding="async"
-        className="block h-auto w-10 shrink-0 object-contain"
+        className="block h-auto w-[110px] shrink-0 object-contain"
       />
       <span aria-hidden="true" className="min-w-0">
         <span className="block font-bold">Ollie</span>
-        <span className="block">Mascot</span>
       </span>
     </a>
   );
@@ -144,7 +143,7 @@ export function OllieDentalTip() {
         height={OLLIE_DENTAL_MASCOT.height}
         loading="lazy"
         decoding="async"
-        className="block h-auto w-20 shrink-0 object-contain"
+        className="block h-auto w-28 shrink-0 object-contain"
       />
       <div className="min-w-0 flex-1">
         <p className="text-base font-bold leading-7 text-teal-800">
@@ -178,5 +177,22 @@ export function OllieDentalTip() {
         </details>
       </div>
     </aside>
+  );
+}
+
+/** The supplied dental mascot, prominently placed inside the real hub hero. */
+export function OllieDentalHero() {
+  return (
+    <img
+      data-testid="ollie-dental-hero-image"
+      src={OLLIE_DENTAL_MASCOT.heroSrc}
+      alt={OLLIE_DENTAL_MASCOT.alt}
+      width={OLLIE_DENTAL_MASCOT.heroWidth}
+      height={OLLIE_DENTAL_MASCOT.heroHeight}
+      loading="eager"
+      fetchPriority="high"
+      decoding="async"
+      className="block h-auto w-[240px] max-w-full object-contain lg:w-[360px]"
+    />
   );
 }

@@ -2,6 +2,7 @@ import { ArrowRight, ShieldAlert } from "lucide-react";
 import { Link } from "wouter";
 import HubBadge from "./HubBadge";
 import { hubWebsiteContent } from "@shared/hubWebsiteContent";
+import type { ReactNode } from "react";
 
 export type HubWebsiteHeroAction = { label: string; href: string };
 
@@ -15,11 +16,13 @@ interface HubWebsiteHeroProps {
   accentColor: string;
   crisisHref: string;
   actions?: readonly HubWebsiteHeroAction[];
+  visual?: ReactNode;
+  visualCaption?: string;
 }
 
 /** Live text stays on a solid surface; the image is an illustration, not a service endorsement. */
 export default function HubWebsiteHero({
-  title, subtitle, image, imageAlt, eyebrow, intro, accentColor, crisisHref, actions = [],
+  title, subtitle, image, imageAlt, eyebrow, intro, accentColor, crisisHref, actions = [], visual, visualCaption,
 }: HubWebsiteHeroProps) {
   const matchingHub = Object.values(hubWebsiteContent).find(hub => (hub.name === title || hub.landingTitle === title) && hub.image === image);
   return (
@@ -42,13 +45,13 @@ export default function HubWebsiteHero({
             </div>}
             <p className="mt-5 text-base leading-6 text-slate-600">Explore freely. No account is needed to read the guides.</p>
           </div>
-          {image && <figure className="min-w-0">
-            <div className="overflow-hidden rounded-t-[3rem] rounded-b-xl bg-stone-200 shadow-sm lg:rounded-t-[5rem]">
-              <img data-testid="hub-header-image" src={image} alt={imageAlt ?? ""} width={1536} height={1024} loading="eager" fetchPriority="high" decoding="async" className="block h-auto w-full" />
+          {(visual || image) && <figure className="min-w-0">
+            <div className={visual ? "flex min-w-0 items-center justify-center rounded-3xl bg-teal-50/50 p-4 sm:p-6" : "overflow-hidden rounded-t-[3rem] rounded-b-xl bg-stone-200 shadow-sm lg:rounded-t-[5rem]"}>
+              {visual ?? <img data-testid="hub-header-image" src={image} alt={imageAlt ?? ""} width={1536} height={1024} loading="eager" fetchPriority="high" decoding="async" className="block h-auto w-full" />}
             </div>
             <figcaption className="mt-3 flex items-center gap-4 text-base leading-6 text-slate-600">
               {matchingHub && <HubBadge hubId={matchingHub.key} className="w-24 shrink-0" loading="eager" />}
-              <span>Illustrative image · A welcoming space to take your next step.</span>
+              <span>{visualCaption ?? "Illustrative image · A welcoming space to take your next step."}</span>
             </figcaption>
           </figure>}
         </div>
