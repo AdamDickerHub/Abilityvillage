@@ -2,7 +2,7 @@
 - [x] Access supplied Drive folder and preserve all33 originals; source Drive files unchanged.
 - [x] Prepare/upload60 uncropped transparent WebP variants for28 hubs and2 existing veteran programs.
 - [x] Complete correct hero/footer integration and all32 actual root plus4 detailed journeys;14 retained footer/dental,4 business-image,3 AI and2 Communication cases pass. Finalsource/build checkpoint gate remains below.
-- [ ] Save checkpoint and verify trusted published pages, exact artwork assets and actual browser journeys.
+- [x] Save3cb8e585 and verify actual fresh public32cards/60exact assets, all36 hub/program journeys and6 further Dental/footer cases; missing2artwork matches remain explicitly pending clarification.
 - [x] Preserve existing Kinship Care/Assistive Technology illustrations and request clarification for their missing separate labelled files; no guessed artwork used.
 
 **Awaiting supplied-artwork clarification:** distinct Kinship Care and Assistive Technology Ollies are not yet assigned.

@@ -31,3 +31,13 @@ All36 combined cases passed: four representative Parents desktop/Communication p
 ### Checkpoint readiness
 
 Final TypeScript, all590 focused source/render/route/badge/footer/Communication/business safeguards, the complete production build and `git diff --check` passed. All32 actual roots plus four detailed journeys passed; retained dental/footer, program-image, AI interaction/privacy and Communication keyboard/guide checks passed as documented above. Current source/artwork boundaries are ready for checkpoint. Trusted public checks are still pending and no live folder-wide claim is made yet.
+
+### Trusted public release complete
+
+Runtime checkpoint **3cb8e585** published as `assets/index-C-U_JlF5.js`. Trusted HTTPS verification passed all32 raw public/canonical/no-noindex/unique-social-title cards and all60 managed WebP byte lengths, RIFF/WebP signatures and exact SHA-256 digests. All36 actual live cases passed together: four detailed Parents desktop/Communication phone/Mental Health phone/real Veterans alias phone journeys and all30 canonical roots plusboth veteran program roots at390px. Six further real main320/1280, Veterans alias390 and Dental central320/1280/direct alias390 prominence cases passed. No alias proxy or TLS bypass was used; synthetic writes/analytics were blocked. Published representative visuals were reviewed. An earlier waiting command was corrected to the test suite’s documented `LIVE_OLLIE=1` flag before any public browser evidence was claimed; its corrected real-production results are the reported evidence.
+
+The implementation is complete for28 supplied distinct hub matches and2 native veteran programs. Kinship Care and Assistive Technology remain deliberately unassigned, with their original illustrations intact, pending the deferred supplied-file clarification. No claim of unique mascot coverage for those two missing artwork matches is made. A final verification-only test additionally requires existing badges to finish decoding before refreshed screenshots; its result is recorded below once complete.
+
+### Final verification-only record
+
+Allfour detailed real-production cases passed again with original badges fully decoded before refreshed screenshots. The reviewed refreshed Veterans phone hero now includes the original Veterans badge rather than an incompletely loaded image. Final TypeScript and clean diff pass. Changes after3cb8e585 are audit/tracker records and the stronger browser-test-only decode assertion; no runtime, model, asset URL, data, service, DNS or privacy boundary changed. All current actionable rollout items are complete; the two unavailable labelled artwork matches remain explicit input holds, not silently claimed complete.

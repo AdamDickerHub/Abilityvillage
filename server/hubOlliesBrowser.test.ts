@@ -425,6 +425,21 @@ async function realHero(page: Page, item: Case) {
   expect(
     await caption.getByTestId(`hub-badge-${item.key}`).getAttribute("alt")
   ).toBe(badge.alt);
+  await page.waitForFunction(
+    hook => {
+      const image = document.querySelector<HTMLImageElement>(
+        `[data-testid="${hook}"]`
+      );
+      return (
+        !!image?.complete && image.naturalWidth > 0 && image.naturalHeight > 0
+      );
+    },
+    `hub-badge-${item.key}`,
+    { timeout: IMAGE_TIMEOUT }
+  );
+  await caption.getByTestId(`hub-badge-${item.key}`).evaluate(async element => {
+    await (element as HTMLImageElement).decode();
+  });
   const customHub = ADDITIONAL_HUB_BY_ID.get(item.key);
   if (customHub) {
     for (const action of [
