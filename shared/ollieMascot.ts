@@ -1,3 +1,5 @@
+import { getHubOllie } from "./hubOllies";
+
 /** User-designated mascot; separate from the existing logo and hub badges. */
 export const OLLIE_MASCOT = {
   name: "Ollie the Otter",
@@ -9,9 +11,10 @@ export const OLLIE_MASCOT = {
   alt: "Ollie the Otter, Ability Village’s mascot, smiling and waving while wearing a red scarf.",
 } as const;
 
+const dentalOllie = getHubOllie("dentistry")!;
 export const OLLIE_DENTAL_MASCOT = {
-  src: "/manus-storage/ollie-the-otter-dental_fcc77e20.webp",
-  heroSrc: "/manus-storage/ollie-the-otter-dental-hero_22646c43.webp",
+  src: dentalOllie.compactSrc!,
+  heroSrc: dentalOllie.src,
   heroWidth: 800,
   heroHeight: 960,
   width: 320,

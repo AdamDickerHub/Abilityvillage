@@ -1,3 +1,4 @@
+import { getHubOllie } from "../shared/hubOllies";
 import { mkdir, writeFile } from "node:fs/promises";
 import {
   chromium,
@@ -362,11 +363,12 @@ async function footer(
   const alt = await image.getAttribute("alt");
   if (alt === "") expect(await image.getAttribute("aria-hidden")).toBe("true");
   else expect(alt).toBe(OLLIE_MASCOT.alt);
+  const ownAsset = getHubOllie((await root.getAttribute("data-hub-website")) ?? "");
   await loadedArtwork(image, {
     alt: alt ?? "",
-    ratio: 1199 / 1312,
+    ratio: ownAsset ? ownAsset.width / ownAsset.height : 1199 / 1312,
     maxWidth: 110,
-    src: OLLIE_MASCOT.compactSrc,
+    src: ownAsset?.compactSrc ?? OLLIE_MASCOT.compactSrc,
   });
   expect(await image.evaluate(el => el.getBoundingClientRect().width)).toBeGreaterThanOrEqual(109);
   expect(await link.evaluate(el => getComputedStyle(el).position)).not.toMatch(

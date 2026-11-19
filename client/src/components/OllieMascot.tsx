@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link } from "wouter";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { OLLIE_MASCOT, OLLIE_DENTAL_MASCOT } from "@shared/ollieMascot";
+import type { HubOllieAsset } from "@shared/hubOllies";
 
 const actionClass =
   "inline-flex min-h-11 items-center gap-2 rounded-lg px-4 py-3 text-base font-bold underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2";
@@ -101,7 +102,13 @@ export default function OllieMascot({ id = "meet-ollie" }: { id?: string }) {
 }
 
 /** One small footer appearance; no hover-only content or unsolicited overlay. */
-export function OllieMascotFooter({ href }: { href: string }) {
+export function OllieMascotFooter({
+  href,
+  asset,
+}: {
+  href: string;
+  asset?: HubOllieAsset;
+}) {
   return (
     <a
       data-testid="ollie-footer-link"
@@ -111,11 +118,11 @@ export function OllieMascotFooter({ href }: { href: string }) {
     >
       <img
         data-testid="ollie-footer-image"
-        src={OLLIE_MASCOT.compactSrc}
+        src={asset?.compactSrc ?? asset?.src ?? OLLIE_MASCOT.compactSrc}
         alt=""
         aria-hidden="true"
-        width={320}
-        height={350}
+        width={asset?.compactSrc ? 320 : (asset?.width ?? 320)}
+        height={asset?.compactSrc ? 384 : (asset?.height ?? 350)}
         loading="lazy"
         decoding="async"
         className="block h-auto w-[110px] shrink-0 object-contain"

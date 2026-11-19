@@ -1,3 +1,4 @@
+import { getHubOllie } from "../shared/hubOllies";
 import { mkdir, writeFile } from "node:fs/promises";
 import {
   chromium,
@@ -254,7 +255,8 @@ async function prominentFooter(page: Page, item: Case) {
   expect(await link.getByText("Ollie", { exact: true }).isVisible()).toBe(true);
   expect(await image.getAttribute("alt")).toBe("");
   expect(await image.getAttribute("aria-hidden")).toBe("true");
-  const mascotGeometry = await decodedImage(image, { src: OLLIE_MASCOT.compactSrc, alt: "", ratio: OLLIE_MASCOT.width / OLLIE_MASCOT.height, minWidth: 100, maxWidth: 110 });
+  const ownAsset = item.hub ? getHubOllie(item.hub) : undefined;
+  const mascotGeometry = await decodedImage(image, { src: ownAsset?.compactSrc ?? OLLIE_MASCOT.compactSrc, alt: "", ratio: ownAsset ? ownAsset.width / ownAsset.height : OLLIE_MASCOT.width / OLLIE_MASCOT.height, minWidth: 100, maxWidth: 110 });
   await control44(link);
   expect((await link.boundingBox())!.width).toBeCloseTo(128, 0);
   await keyboardFocus(page, link);

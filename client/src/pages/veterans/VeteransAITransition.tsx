@@ -20,6 +20,8 @@ import {
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
+import HubOllieImage from "@/components/HubOllieImage";
+import { PROGRAM_OLLIES } from "@shared/hubOllies";
 import {
   VETERAN_AI_PROGRAM_PATH,
   VETERAN_AI_AREAS,
@@ -233,7 +235,8 @@ export default function VeteransAITransition() {
                 </p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                   <Link href={VETERANS_ACADEMY_PATH} className={primaryButton}>
-                    Explore all 8 Academy modules <BookOpen className="h-5 w-5" aria-hidden="true" />
+                    Explore all 8 Academy modules{" "}
+                    <BookOpen className="h-5 w-5" aria-hidden="true" />
                   </Link>
                   <a href="#starting-point" className={primaryButton}>
                     Find my starting point{" "}
@@ -248,43 +251,62 @@ export default function VeteransAITransition() {
                   No account needed. Explore without applying or signing up.
                 </p>
               </div>
-              <aside
-                className="min-w-0 rounded-3xl bg-navy p-6 text-white sm:p-8"
-                aria-label="How to use this program"
-              >
-                <div className="flex items-center gap-3 text-teal-200">
-                  <Compass className="h-7 w-7" aria-hidden="true" />
-                  <p className="font-bold">A little direction. No pressure.</p>
-                </div>
-                <p
-                  className="mt-5 text-2xl font-bold leading-snug"
-                  style={{ fontFamily: "'Playfair Display', serif" }}
+              <div className="min-w-0 space-y-6">
+                <figure className="rounded-3xl bg-teal-50/50 p-5 text-slate-700">
+                  <div className="flex justify-center">
+                    <HubOllieImage
+                      asset={PROGRAM_OLLIES.aiNextChapter}
+                      testId="veteran-ai-ollie"
+                    />
+                  </div>
+                  <figcaption className="mt-3 text-base leading-7">
+                    Ollie the Otter · Ability Village’s mascot in Veterans AI
+                    &amp; Next Chapter.
+                  </figcaption>
+                </figure>
+                <aside
+                  className="min-w-0 rounded-3xl bg-navy p-6 text-white sm:p-8"
+                  aria-label="How to use this program"
                 >
-                  You do not have to figure out the whole next chapter today.
-                </p>
-                <ol className="mt-6 space-y-4">
-                  {[
-                    ["Learn", "Understand one idea in plain language."],
-                    ["Try", "Practice with a general, non-sensitive example."],
-                    ["Verify", "Check details with a real source or person."],
-                  ].map(([title, description], index) => (
-                    <li
-                      key={title}
-                      className="flex items-start gap-3 border-t border-white/15 pt-4"
-                    >
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 font-bold text-teal-200">
-                        {index + 1}
-                      </span>
-                      <div>
-                        <p className="font-bold">{title}</p>
-                        <p className="mt-1 text-base leading-6 text-slate-200">
-                          {description}
-                        </p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-              </aside>
+                  <div className="flex items-center gap-3 text-teal-200">
+                    <Compass className="h-7 w-7" aria-hidden="true" />
+                    <p className="font-bold">
+                      A little direction. No pressure.
+                    </p>
+                  </div>
+                  <p
+                    className="mt-5 text-2xl font-bold leading-snug"
+                    style={{ fontFamily: "'Playfair Display', serif" }}
+                  >
+                    You do not have to figure out the whole next chapter today.
+                  </p>
+                  <ol className="mt-6 space-y-4">
+                    {[
+                      ["Learn", "Understand one idea in plain language."],
+                      [
+                        "Try",
+                        "Practice with a general, non-sensitive example.",
+                      ],
+                      ["Verify", "Check details with a real source or person."],
+                    ].map(([title, description], index) => (
+                      <li
+                        key={title}
+                        className="flex items-start gap-3 border-t border-white/15 pt-4"
+                      >
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 font-bold text-teal-200">
+                          {index + 1}
+                        </span>
+                        <div>
+                          <p className="font-bold">{title}</p>
+                          <p className="mt-1 text-base leading-6 text-slate-200">
+                            {description}
+                          </p>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                </aside>
+              </div>
             </div>
             <p className="mt-8 border-t border-stone-300 pt-5 text-base leading-7 text-slate-600">
               <strong className="text-slate-800">

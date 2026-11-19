@@ -44,8 +44,8 @@ describe("Supplied Communication & Accessibility recording library", () => {
     expect(c).toContain("summary");
     expect(c).toContain("communication-recording-");
     const root = source("client/src/pages/AdditionalHub.tsx");
-    expect(root).toContain(
-      'data.id === "communication-accessibility" && <CommunicationInterviewLibrary'
+    expect(root).toMatch(
+      /data\.id\s*===\s*"communication-accessibility"\s*&&\s*(?:\(\s*)?<CommunicationInterviewLibrary\b/
     );
     expect(root).toContain("AdditionalHubChecklist");
     expect(root).toContain("additional-hub-resources");

@@ -5,7 +5,7 @@ import {
   VETERAN_BUSINESS_ROOT as root,
   VETERAN_BUSINESS_TITLE as title,
 } from "../shared/veteranEntrepreneurship";
-import { hubWebsiteContent } from "../shared/hubWebsiteContent";
+import { PROGRAM_OLLIES } from "../shared/hubOllies";
 const live = process.env.LIVE_VETERAN_BUSINESS === "1";
 const base = process.env.TEST_BASE_URL || "http://localhost:3000";
 const output =
@@ -24,7 +24,7 @@ afterAll(async () => {
 }, 30000);
 for (const alias of [false, true])
   for (const width of [1280, 390])
-    it(`${alias ? "Veterans alias" : "Central"} ${width}px: actual managed hero image decodes`, async () => {
+    it(`${alias ? "Veterans alias" : "Central"} ${width}px: actual unique business Ollie decodes`, async () => {
       const upstream = new URL(base),
         origin = alias
           ? "https://veterans.abilityvillage.com"
@@ -82,9 +82,7 @@ for (const alias of [false, true])
         await page
           .getByRole("heading", { level: 1, name: title, exact: true })
           .waitFor({ timeout: 90000 });
-        const img = page
-          .locator(`main img[src="${hubWebsiteContent.veterans.image}"]`)
-          .first();
+        const img = page.getByTestId("veteran-business-ollie").first();
         await img.scrollIntoViewIfNeeded();
         await page.waitForFunction(
           src => {
@@ -97,7 +95,7 @@ for (const alias of [false, true])
                 image.naturalHeight > 0
             );
           },
-          hubWebsiteContent.veterans.image,
+          PROGRAM_OLLIES.entrepreneurship.src,
           { timeout: 90000 }
         );
         expect(
@@ -108,7 +106,12 @@ for (const alias of [false, true])
           })
         ).toBe(true);
         expect(await img.getAttribute("alt")).toBe(
-          hubWebsiteContent.veterans.imageAlt
+          PROGRAM_OLLIES.entrepreneurship.alt
+        );
+        expect(await img.getAttribute("width")).toBe("800");
+        expect(await img.getAttribute("height")).toBe("960");
+        expect(await img.evaluate(el => getComputedStyle(el).objectFit)).toBe(
+          "contain"
         );
         expect(
           await page.evaluate(

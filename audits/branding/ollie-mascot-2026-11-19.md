@@ -37,3 +37,7 @@ Current revision increases the footer image from40px to110px, with a128px link a
 ### Revised pre-release acceptance
 
 All499 focused source/render/metadata/route/footer/badge cases pass; TypeScript, final production build and clean diff pass. All20 preview browser cases pass together:6 new prominence main/Veterans/Dental central/exact Dental alias cases,6 retained original Ollie Home/About/alias/tip journeys, and8 compact-footer320/390/768/1280 cases. The larger110px footer initially exceeded the narrow-phone footer budget by11px; reducing only redundant main-footer row padding kept the original threshold intact. Full desktop/phone hero and larger-footer visuals reviewed. Candidate entry is `assets/index-BYpnrKug.js`; fresh checkpoint and trusted revised public verification remain pending.
+
+### Completed public prominence revision
+
+Checkpointf8b04773 published `assets/index-BYpnrKug.js`. All5 trusted public page cards and4 exact managed assets passed. All6 new prominence cases and5 of6 retained Ollie cases passed on the first full live run; one Veterans1280px navigation timed out at90seconds. A focused recheck passed both1280px and390px exact Veterans journeys, and both actual320px compact-footer cases passed. Thus all12 distinct Ollie journeys and2 narrow-footer cases now have successful actual live evidence, with the first transport timeout preserved transparently. This published scope is complete; the subsequent supplied folder-wide request is a separate in-progress revision.

@@ -24,6 +24,8 @@ import SEO from "@/components/SEO";
 import VeteranBusinessWorksheet from "@/components/VeteranBusinessWorksheet";
 import HubBadge from "@/components/HubBadge";
 import { hubWebsiteContent } from "@shared/hubWebsiteContent";
+import HubOllieImage from "@/components/HubOllieImage";
+import { PROGRAM_OLLIES } from "@shared/hubOllies";
 import {
   VETERAN_BUSINESS_ROOT,
   VETERAN_BUSINESS_TITLE,
@@ -326,18 +328,15 @@ export default function VeteransEntrepreneurship() {
                 </p>
               </div>
               <figure className="m-0 flex min-w-0 flex-col bg-white">
-                <img
-                  src={veterans.image}
-                  alt={veterans.imageAlt}
-                  width={1440}
-                  height={960}
-                  fetchPriority="high"
-                  decoding="async"
-                  className="aspect-[3/2] w-full object-cover lg:h-full lg:min-h-72"
-                />
+                <div className="flex flex-1 items-center justify-center bg-teal-50/50 p-5 sm:p-8">
+                  <HubOllieImage
+                    asset={PROGRAM_OLLIES.entrepreneurship}
+                    testId="veteran-business-ollie"
+                  />
+                </div>
                 <figcaption className="border-t border-stone-200 px-5 py-4 text-base leading-7 text-slate-600">
-                  Veterans Hub · Community, access, and practical support for
-                  your next chapter.
+                  Ollie the Otter · Ability Village’s mascot in Veteran
+                  Entrepreneurship &amp; Business Development.
                 </figcaption>
               </figure>
             </div>

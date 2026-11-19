@@ -3,6 +3,8 @@ import { Link } from "wouter";
 import HubBadge from "./HubBadge";
 import { hubWebsiteContent } from "@shared/hubWebsiteContent";
 import type { ReactNode } from "react";
+import { getHubOllie } from "@shared/hubOllies";
+import HubOllieImage from "./HubOllieImage";
 
 export type HubWebsiteHeroAction = { label: string; href: string };
 
@@ -25,6 +27,9 @@ export default function HubWebsiteHero({
   title, subtitle, image, imageAlt, eyebrow, intro, accentColor, crisisHref, actions = [], visual, visualCaption,
 }: HubWebsiteHeroProps) {
   const matchingHub = Object.values(hubWebsiteContent).find(hub => (hub.name === title || hub.landingTitle === title) && hub.image === image);
+  const hubOllie = matchingHub ? getHubOllie(matchingHub.key) : undefined;
+  const effectiveVisual = visual ?? (hubOllie ? <HubOllieImage asset={hubOllie} /> : undefined);
+  const effectiveCaption = visualCaption ?? (hubOllie ? `Ollie the Otter · Ability Village’s mascot in ${matchingHub!.name}.` : undefined);
   return (
     <section data-testid="hub-image-header" className="overflow-hidden border-b border-stone-200 bg-[#f8f5ef] text-slate-950">
       <div className="container py-8 sm:py-10 lg:py-14">
@@ -45,13 +50,13 @@ export default function HubWebsiteHero({
             </div>}
             <p className="mt-5 text-base leading-6 text-slate-600">Explore freely. No account is needed to read the guides.</p>
           </div>
-          {(visual || image) && <figure className="min-w-0">
-            <div className={visual ? "flex min-w-0 items-center justify-center rounded-3xl bg-teal-50/50 p-4 sm:p-6" : "overflow-hidden rounded-t-[3rem] rounded-b-xl bg-stone-200 shadow-sm lg:rounded-t-[5rem]"}>
-              {visual ?? <img data-testid="hub-header-image" src={image} alt={imageAlt ?? ""} width={1536} height={1024} loading="eager" fetchPriority="high" decoding="async" className="block h-auto w-full" />}
+          {(effectiveVisual || image) && <figure className="min-w-0">
+            <div className={effectiveVisual ? "flex min-w-0 items-center justify-center rounded-3xl bg-teal-50/50 p-4 sm:p-6" : "overflow-hidden rounded-t-[3rem] rounded-b-xl bg-stone-200 shadow-sm lg:rounded-t-[5rem]"}>
+              {effectiveVisual ?? <img data-testid="hub-header-image" src={image} alt={imageAlt ?? ""} width={1536} height={1024} loading="eager" fetchPriority="high" decoding="async" className="block h-auto w-full" />}
             </div>
             <figcaption className="mt-3 flex items-center gap-4 text-base leading-6 text-slate-600">
               {matchingHub && <HubBadge hubId={matchingHub.key} className="w-24 shrink-0" loading="eager" />}
-              <span>{visualCaption ?? "Illustrative image · A welcoming space to take your next step."}</span>
+              <span>{effectiveCaption ?? "Illustrative image · A welcoming space to take your next step."}</span>
             </figcaption>
           </figure>}
         </div>

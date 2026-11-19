@@ -1,9 +1,18 @@
+## Labelled hub-specific Ollies — November19,2026
+- [x] Access supplied Drive folder and preserve all33 originals; source Drive files unchanged.
+- [x] Prepare/upload60 uncropped transparent WebP variants for28 hubs and2 existing veteran programs.
+- [x] Complete correct hero/footer integration and all32 actual root plus4 detailed journeys;14 retained footer/dental,4 business-image,3 AI and2 Communication cases pass. Finalsource/build checkpoint gate remains below.
+- [ ] Save checkpoint and verify trusted published pages, exact artwork assets and actual browser journeys.
+- [x] Preserve existing Kinship Care/Assistive Technology illustrations and request clarification for their missing separate labelled files; no guessed artwork used.
+
+**Awaiting supplied-artwork clarification:** distinct Kinship Care and Assistive Technology Ollies are not yet assigned.
+
 # AbilityHub TODO
 
 ## Current request November19: Ollie the Otter mascot and subtle Dental Hub version
 - [x] Preserve the supplied artwork/transparency and upload full/compact/general/dental assets to managed storage.
 - [x] Add modest Home/About introductions, closed optional tips and compact shared footer presence; keep menu logos, hero/video, hub badges, dental listings/filters and all held services unchanged.
-- [ ] Validate actual desktop/phone images/disclosures/keyboard/anchors/overflow and preserved footer links; source/TypeScript/build/checkpoint and trusted live checks before delivery.
+- [x] Validate actual desktop/phone images/disclosures/keyboard/anchors/overflow and preserved footer links; source/TypeScript/build/checkpoint and trusted live checks before delivery (f8b04773: all12 unique live journeys and2 narrow-footer cases passed, plus5 cards/4assets).
 
 ## Current request November 19 afternoon: Chase Prieve recordings in Communication & Accessibility
 - [x] Read the supplied DOCX and extract all exact video/episode/audio links, recommended order and publishing conditions. Start one reviewer per eight recordings, keeping unconfirmed captions/video types honest and transcripts/videos offsite.

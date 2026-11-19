@@ -7,6 +7,7 @@ import { getHubWebsiteCrisisHref } from "@shared/hubWebsite";
 import AbilityVillageLogo from "./AbilityVillageLogo";
 import FooterHubDirectory from "./FooterHubDirectory";
 import { OllieMascotFooter } from "./OllieMascot";
+import { getHubOllie } from "@shared/hubOllies";
 
 const mainSiteLinks = [
   {
@@ -84,7 +85,7 @@ export default function HubWebsiteFooter({
                   sizes="200px"
                 />
               </Link>
-              <OllieMascotFooter href="https://abilityvillage.com/about#meet-ollie" />
+              <OllieMascotFooter href="https://abilityvillage.com/about#meet-ollie" asset={getHubOllie(websiteKey)} />
             </div>
             <h2 className="mt-4 text-xl font-bold leading-7">{website.name}</h2>
             <p className="mt-2 text-base leading-7 text-[#dae6e9]">

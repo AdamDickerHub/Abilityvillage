@@ -232,9 +232,9 @@ describe("Ollie the Otter: supplied artwork, four restrained placements", () => 
     for (const action of hub.actions) expect(html).toContain(action.href);
   });
 
-  it("keeps ordinary hub photos and captions when no custom hero visual is supplied", async () => {
+  it("keeps ordinary hub photos and captions when no distinct Ollie is supplied", async () => {
     const { default: Hero } = await import("../client/src/components/HubWebsiteHero");
-    const hub = hubWebsiteContent.veterans;
+    const hub = hubWebsiteContent.technology;
     const html = render(createElement(Hero, { title: hub.name, image: hub.image, imageAlt: hub.imageAlt, accentColor: hub.accentColor, crisisHref: "/veterans/crisis-support#crisis-guide", actions: hub.actions }));
     expect(html).toContain('data-testid="hub-header-image"');
     expect(html).toContain(`src="${hub.image}"`);
