@@ -15,8 +15,14 @@ export default function HubOllieImage({
       data-testid={testId}
       src={compact ? (asset.compactSrc ?? asset.src) : asset.src}
       alt={asset.alt}
-      width={compact && asset.compactSrc ? 320 : asset.width}
-      height={compact && asset.compactSrc ? 384 : asset.height}
+      width={
+        compact && asset.compactSrc ? (asset.compactWidth ?? 320) : asset.width
+      }
+      height={
+        compact && asset.compactSrc
+          ? (asset.compactHeight ?? 384)
+          : asset.height
+      }
       loading={compact ? "lazy" : "eager"}
       fetchPriority={compact ? undefined : "high"}
       decoding="async"

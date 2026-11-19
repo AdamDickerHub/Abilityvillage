@@ -1,14 +1,31 @@
 import type { HubWebsiteContentKey } from "./hubWebsiteContent";
+import { OLLIE_MASCOT } from "./ollieMascotBase";
 
 export type HubOllieAsset = {
   src: string;
   compactSrc?: string;
+  compactWidth?: number;
+  compactHeight?: number;
+  variant?: "standard";
   width: number;
   height: number;
   alt: string;
   hubName: string;
   sourceFilename: string;
   sourceId: string;
+};
+
+const standardHubOllie = {
+  src: OLLIE_MASCOT.src,
+  compactSrc: OLLIE_MASCOT.compactSrc,
+  width: OLLIE_MASCOT.width,
+  height: OLLIE_MASCOT.height,
+  compactWidth: 320,
+  compactHeight: 350,
+  alt: OLLIE_MASCOT.alt,
+  sourceFilename: "pasted_file_n4dY4L_image.png",
+  sourceId: "user-upload:pasted_file_n4dY4L_image.png",
+  variant: "standard" as const,
 };
 
 // Labelled user-supplied artwork, not a provider credential or service endorsement.
@@ -300,6 +317,11 @@ export const HUB_OLLIES: Partial<Record<HubWebsiteContentKey, HubOllieAsset>> =
       sourceFilename: "Ollie Otter with baby and journal-25.png",
       sourceId: "1Zcf5EQWFryFt4fqQ_voWtfP3gapcqphM",
     },
+    "kinship-care": { ...standardHubOllie, hubName: "Kinship Care" },
+    technology: {
+      ...standardHubOllie,
+      hubName: "Assistive Technology & Communication",
+    },
   };
 
 export const PROGRAM_OLLIES = {
@@ -327,8 +349,9 @@ export const PROGRAM_OLLIES = {
   },
 } satisfies Record<"entrepreneurship" | "aiNextChapter", HubOllieAsset>;
 
-// No guessed or duplicated artwork for these distinct hubs; their existing photos remain.
-export const HUB_OLLIE_MISSING_KEYS = ["kinship-care", "technology"] as const;
+// User explicitly approved standard Ollie for both hubs on November 19, 2026.
+export const HUB_OLLIE_STANDARD_KEYS = ["kinship-care", "technology"] as const;
+export const HUB_OLLIE_MISSING_KEYS = [] as const;
 export const HUB_OLLIE_SOURCE_FOLDER =
   "https://drive.google.com/drive/folders/1tXO9eWBQ7FTOpR7R3DQtfP_mexTF3vFC";
 

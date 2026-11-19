@@ -1,3 +1,5 @@
+import type { HubOllieAsset } from "../shared/hubOllies";
+import { mkdir } from "node:fs/promises";
 import { chromium, type Browser } from "playwright-core";
 import { beforeAll, afterAll, it, expect } from "vitest";
 import { hubWebsiteContent } from "../shared/hubWebsiteContent";
@@ -6,8 +8,10 @@ import { VETERAN_BUSINESS_ROOT } from "../shared/veteranEntrepreneurship";
 import { VETERAN_AI_PROGRAM_PATH } from "../shared/veteransAIProgram";
 
 const base = process.env.TEST_BASE_URL || "http://localhost:3000";
+const report = "/home/ubuntu/reports/standard-hub-ollie-2026-11-19";
 let browser: Browser;
 beforeAll(async () => {
+  await mkdir(report, { recursive: true });
   browser = await chromium.launch({
     executablePath: "/usr/bin/chromium",
     headless: true,
@@ -30,22 +34,29 @@ const cases = [
   {
     key: "program-entrepreneurship",
     path: VETERAN_BUSINESS_ROOT,
-    asset: PROGRAM_OLLIES.entrepreneurship,
+    asset: PROGRAM_OLLIES.entrepreneurship as HubOllieAsset,
     heroHook: "veteran-business-ollie",
     title: "Veteran Entrepreneurship & Business Development",
   },
   {
     key: "program-ai-next-chapter",
     path: VETERAN_AI_PROGRAM_PATH,
-    asset: PROGRAM_OLLIES.aiNextChapter,
+    asset: PROGRAM_OLLIES.aiNextChapter as HubOllieAsset,
     heroHook: "veteran-ai-ollie",
     title: "Veterans AI & Next Chapter",
   },
-];
+].flatMap(item =>
+  ["kinship-care", "technology"].includes(item.key)
+    ? [
+        { ...item, width: 1280 },
+        { ...item, width: 390 },
+      ]
+    : [{ ...item, width: 390 }]
+);
 for (const item of cases)
-  it(`${item.key}: actual phone root has its correct unique Ollie or explicit retained photo`, async () => {
+  it(`${item.key} ${item.width}px: correct approved mascot, full canvas and retained root navigation`, async () => {
     const context = await browser.newContext({
-      viewport: { width: 390, height: 844 },
+      viewport: { width: item.width, height: 844 },
       reducedMotion: "reduce",
       serviceWorkers: "block",
     });
@@ -94,7 +105,23 @@ for (const item of cases)
             display: image.getBoundingClientRect().width,
           };
         });
-        expect(size).toMatchObject({ w: 800, h: 960, fit: "contain" });
+        expect(size).toMatchObject({
+          w: item.asset.width,
+          h: item.asset.height,
+          fit: "contain",
+        });
+        expect(await image.getAttribute("width")).toBe(
+          String(item.asset.width)
+        );
+        expect(await image.getAttribute("height")).toBe(
+          String(item.asset.height)
+        );
+        if (item.asset.variant === "standard") {
+          expect(await image.getAttribute("alt")).toBe(item.asset.alt);
+          await image.screenshot({
+            path: `${report}/${base.startsWith("https://abilityvillage.com") ? "production" : "preview"}-${item.key}-${item.width}-ollie.png`,
+          });
+        }
         expect(size.display).toBeGreaterThanOrEqual(230);
         if (!item.key.startsWith("program-")) {
           const footer = page.locator("footer").last();
@@ -109,15 +136,27 @@ for (const item of cases)
           expect(
             await footerImage.evaluate(el => el.getBoundingClientRect().width)
           ).toBeCloseTo(110, 0);
+          if (item.asset.variant === "standard") {
+            expect(await footerImage.getAttribute("width")).toBe("320");
+            expect(await footerImage.getAttribute("height")).toBe("350");
+            expect(
+              await footer
+                .getByTestId("footer-hub-navigation")
+                .locator("a")
+                .count()
+            ).toBe(30);
+            expect(
+              await footer
+                .getByRole("link", { name: "Urgent support", exact: true })
+                .count()
+            ).toBe(1);
+            await footer.screenshot({
+              path: `${report}/${base.startsWith("https://abilityvillage.com") ? "production" : "preview"}-${item.key}-${item.width}-footer.png`,
+            });
+          }
         }
       } else {
-        expect(["kinship-care", "technology"]).toContain(item.key);
-        expect(await page.getByTestId("hub-ollie-image").count()).toBe(0);
-        if (item.key === "kinship-care")
-          expect(await page.getByTestId("hub-badge-kinship-care").count()).toBe(
-            1
-          );
-        else expect(await page.getByTestId("hub-header-image").count()).toBe(1);
+        throw new Error(`No approved mascot registered for ${item.key}`);
       }
       expect(
         await page.evaluate(

@@ -158,7 +158,7 @@ const APPROVED_PROGRAMS = {
     "Ollie Otter with Planner and Veteran Crest-27.png",
   ],
 } as const;
-const MISSING = ["technology", "kinship-care"] as const;
+const STANDARD = ["technology", "kinship-care"] as const;
 const MAPPED_KEYS = Object.keys(APPROVED) as (keyof typeof APPROVED)[];
 const BASELINE = "f8b04773d2d2c69f37bbcab3f9a9fa32a3223a7f";
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -303,14 +303,14 @@ function heroFor(
 describe("uniqueOllies: approved 28-root registry and two separate program images", () => {
   it("contains exactly the 28 matched approved public keys, with unique IDs and managed URLs", () => {
     expect(Object.keys(registry.HUB_OLLIES).sort()).toEqual(
-      MAPPED_KEYS.slice().sort()
+      [...MAPPED_KEYS, ...STANDARD].sort()
     );
     expect(MAPPED_KEYS).toHaveLength(28);
     expect(
       PUBLIC_HUB_WEBSITE_KEYS.filter(
         key => !Object.hasOwn(APPROVED, key)
       ).sort()
-    ).toEqual([...MISSING].sort());
+    ).toEqual([...STANDARD].sort());
     const assets = MAPPED_KEYS.map(key => registry.getHubOllie(key)!);
     for (const field of ["src", "sourceId", "sourceFilename"] as const)
       expect(new Set(assets.map(asset => asset[field])).size, field).toBe(28);
@@ -332,14 +332,24 @@ describe("uniqueOllies: approved 28-root registry and two separate program image
     for (const url of urls) managedWebP(url);
   });
 
-  it("explicitly records the two missing variants, never substitutes invented, generic or wildlife art", () => {
-    for (const key of MISSING) {
-      expect(Object.hasOwn(registry.HUB_OLLIES, key)).toBe(false);
-      expect(registry.getHubOllie(key)).toBeUndefined();
+  it("uses only the explicitly approved standard mascot for both formerly missing variants", () => {
+    for (const key of STANDARD) {
+      expect(Object.hasOwn(registry.HUB_OLLIES, key)).toBe(true);
+      expect(registry.getHubOllie(key)).toMatchObject({
+        src: OLLIE_MASCOT.src,
+        compactSrc: OLLIE_MASCOT.compactSrc,
+        width: OLLIE_MASCOT.width,
+        height: OLLIE_MASCOT.height,
+        compactWidth: 320,
+        compactHeight: 350,
+        alt: OLLIE_MASCOT.alt,
+        variant: "standard",
+      });
     }
-    expect([...registry.HUB_OLLIE_MISSING_KEYS].sort()).toEqual(
-      [...MISSING].sort()
+    expect([...registry.HUB_OLLIE_STANDARD_KEYS].sort()).toEqual(
+      [...STANDARD].sort()
     );
+    expect(registry.HUB_OLLIE_MISSING_KEYS).toEqual([]);
     for (const key of [
       "",
       "unknown",
@@ -507,13 +517,13 @@ describe("HubOllieImage: reusable full-canvas DOM metadata", () => {
     });
   }
 
-  it("keeps ordinary photos for the two known gaps and unrelated visuals; explicit dental uses the exact registry asset", async () => {
-    for (const key of MISSING) {
+  it("uses approved standard art for both gaps, preserves unrelated custom visuals and exact dental art", async () => {
+    for (const key of STANDARD) {
       const html = heroFor(key);
-      expect(html).not.toContain('data-testid="hub-ollie-image"');
-      expect(image(html, "hub-header-image").attributes.src).toBe(
-        hubWebsiteContent[key].image
+      expect(image(html, "hub-ollie-image").attributes.src).toBe(
+        OLLIE_MASCOT.src
       );
+      expect(html).not.toContain('data-testid="hub-header-image"');
     }
     const custom = render(
       createElement(Hero, {
@@ -630,7 +640,8 @@ describe("Hub footer variants preserve original global footer and all navigation
       "client/src/pages/About.tsx",
     ])
       expect(source(path), path).toBe(original(path));
-    const model = source("shared/ollieMascot.ts");
+    expect(source("shared/ollieMascot.ts")).toContain('export { OLLIE_MASCOT } from "./ollieMascotBase"');
+    const model = source("shared/ollieMascotBase.ts");
     const parsed = ts.createSourceFile(
       "mascot.ts",
       model,

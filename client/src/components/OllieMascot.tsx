@@ -121,8 +121,16 @@ export function OllieMascotFooter({
         src={asset?.compactSrc ?? asset?.src ?? OLLIE_MASCOT.compactSrc}
         alt=""
         aria-hidden="true"
-        width={asset?.compactSrc ? 320 : (asset?.width ?? 320)}
-        height={asset?.compactSrc ? 384 : (asset?.height ?? 350)}
+        width={
+          asset?.compactSrc
+            ? (asset.compactWidth ?? 320)
+            : (asset?.width ?? 320)
+        }
+        height={
+          asset?.compactSrc
+            ? (asset.compactHeight ?? 384)
+            : (asset?.height ?? 350)
+        }
         loading="lazy"
         decoding="async"
         className="block h-auto w-[110px] shrink-0 object-contain"

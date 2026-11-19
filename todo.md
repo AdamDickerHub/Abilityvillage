@@ -1,3 +1,8 @@
+## Standard Ollie for two remaining hubs — November19,2026
+- [x] Apply user-approved standard waving Ollie to Kinship Care and Assistive Technology hero/footer registry entries; preserve all other art and content.
+- [x] Pass565 source safeguards/TypeScript/build and allfour actual desktop/phone preview checks; release checkpoint follows.
+- [ ] Verify the fresh trusted public two-hub release and complete final audit.
+
 ## Labelled hub-specific Ollies — November19,2026
 - [x] Access supplied Drive folder and preserve all33 originals; source Drive files unchanged.
 - [x] Prepare/upload60 uncropped transparent WebP variants for28 hubs and2 existing veteran programs.
@@ -5,7 +10,7 @@
 - [x] Save3cb8e585 and verify actual fresh public32cards/60exact assets, all36 hub/program journeys and6 further Dental/footer cases; missing2artwork matches remain explicitly pending clarification.
 - [x] Preserve existing Kinship Care/Assistive Technology illustrations and request clarification for their missing separate labelled files; no guessed artwork used.
 
-**Awaiting supplied-artwork clarification:** distinct Kinship Care and Assistive Technology Ollies are not yet assigned.
+**Resolved November19:** user explicitly approved standard waving Ollie for Kinship Care and Assistive Technology; themed artwork is not required for these two hubs.
 
 # AbilityHub TODO
 
