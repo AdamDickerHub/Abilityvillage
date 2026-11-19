@@ -10,6 +10,7 @@ import HubWebsiteFooter from "./HubWebsiteFooter";
 import { type HubWebsiteKey } from "./HubWebsiteHeader";
 import AbilityVillageLogo from "./AbilityVillageLogo";
 import FooterHubDirectory from "./FooterHubDirectory";
+import { OllieMascotFooter } from "./OllieMascot";
 
 const linkClass =
   "rounded-sm text-base leading-6 text-slate-300 transition-colors hover:text-white hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900";
@@ -112,16 +113,19 @@ function MainFooter() {
             aria-label="About Ability Village"
             className="min-w-0 max-w-sm"
           >
-            <Link
-              href="/"
-              aria-label="Ability Village home"
-              className="block min-h-11 max-w-[200px] rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-4 focus-visible:ring-offset-slate-900"
-            >
-              <AbilityVillageLogo
-                className="block w-full max-w-[200px]"
-                sizes="200px"
-              />
-            </Link>
+            <div className="flex items-start gap-3">
+              <Link
+                href="/"
+                aria-label="Ability Village home"
+                className="block min-h-11 min-w-0 max-w-[200px] flex-1 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-4 focus-visible:ring-offset-slate-900"
+              >
+                <AbilityVillageLogo
+                  className="block w-full max-w-[200px]"
+                  sizes="200px"
+                />
+              </Link>
+              <OllieMascotFooter href="/about#meet-ollie" />
+            </div>
             <p className="mt-4 text-base leading-7 text-slate-300">
               Practical resources for people with disabilities, families, and
               communities.

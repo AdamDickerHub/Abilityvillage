@@ -6,6 +6,7 @@ import { hubWebsiteContent } from "@shared/hubWebsiteContent";
 import { getHubWebsiteCrisisHref } from "@shared/hubWebsite";
 import AbilityVillageLogo from "./AbilityVillageLogo";
 import FooterHubDirectory from "./FooterHubDirectory";
+import { OllieMascotFooter } from "./OllieMascot";
 
 const mainSiteLinks = [
   {
@@ -72,16 +73,19 @@ export default function HubWebsiteFooter({
             aria-label={`About ${website.name}`}
             className="min-w-0 max-w-sm"
           >
-            <Link
-              href={getHubWebsiteHomeHref(websiteKey)}
-              aria-label={`${website.name} website home`}
-              className="block min-h-11 max-w-[200px] rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f4a261] focus-visible:ring-offset-4 focus-visible:ring-offset-slate-900"
-            >
-              <AbilityVillageLogo
-                className="block w-full max-w-[200px]"
-                sizes="200px"
-              />
-            </Link>
+            <div className="flex items-start gap-3">
+              <Link
+                href={getHubWebsiteHomeHref(websiteKey)}
+                aria-label={`${website.name} website home`}
+                className="block min-h-11 min-w-0 max-w-[200px] flex-1 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f4a261] focus-visible:ring-offset-4 focus-visible:ring-offset-slate-900"
+              >
+                <AbilityVillageLogo
+                  className="block w-full max-w-[200px]"
+                  sizes="200px"
+                />
+              </Link>
+              <OllieMascotFooter href="https://abilityvillage.com/about#meet-ollie" />
+            </div>
             <h2 className="mt-4 text-xl font-bold leading-7">{website.name}</h2>
             <p className="mt-2 text-base leading-7 text-[#dae6e9]">
               An Ability Village hub, with shared resources and account

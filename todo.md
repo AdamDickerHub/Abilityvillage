@@ -1,5 +1,10 @@
 # AbilityHub TODO
 
+## Current request November19: Ollie the Otter mascot and subtle Dental Hub version
+- [x] Preserve the supplied artwork/transparency and upload full/compact/general/dental assets to managed storage.
+- [x] Add modest Home/About introductions, closed optional tips and compact shared footer presence; keep menu logos, hero/video, hub badges, dental listings/filters and all held services unchanged.
+- [ ] Validate actual desktop/phone images/disclosures/keyboard/anchors/overflow and preserved footer links; source/TypeScript/build/checkpoint and trusted live checks before delivery.
+
 ## Current request November 19 afternoon: Chase Prieve recordings in Communication & Accessibility
 - [x] Read the supplied DOCX and extract all exact video/episode/audio links, recommended order and publishing conditions. Start one reviewer per eight recordings, keeping unconfirmed captions/video types honest and transcripts/videos offsite.
 - [x] Add a featured interview/ordered CareLab pathway, separately labeled vendor testimonial/audio library, text summaries/transcript alternatives and four original product-neutral companion guides to /communication-accessibility; retain existing guides/resources/checklist/urgent navigation, no new collection/player tracking and no unapproved personal profile.

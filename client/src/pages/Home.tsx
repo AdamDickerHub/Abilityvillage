@@ -17,6 +17,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import AbilityVillageLogo from "@/components/AbilityVillageLogo";
+import OllieMascot from "@/components/OllieMascot";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import HubVisualMark from "@/components/HubVisualMark";
 import { trpc } from "@/lib/trpc";
@@ -265,6 +266,9 @@ export default function Home() {
 
         <section className="py-14 sm:py-20" aria-labelledby="featured-hubs-heading">
           <div className="container">
+            <div className="mb-12">
+              <OllieMascot id="home-ollie" />
+            </div>
             <SectionHeading
               id="featured-hubs-heading"
               eyebrow="Explore our hubs"

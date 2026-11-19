@@ -4,6 +4,7 @@ import { Link } from "wouter";
 import { Globe, Heart, Users, Shield, CheckCircle, Accessibility, Quote, ExternalLink, FileText, Linkedin } from "lucide-react";
 import SEO from "@/components/SEO";
 import AbilityVillageLogo from "@/components/AbilityVillageLogo";
+import OllieMascot from "@/components/OllieMascot";
 
 const values = [
   { icon: Heart, title: "Compassion First", desc: "Every resource, every listing, every word on this site is written with empathy for the people and families we serve." },
@@ -85,6 +86,9 @@ export default function AboutPage() {
           </div>
 
           {/* Values */}
+          <div className="mb-20">
+            <OllieMascot />
+          </div>
           {/* About the Founder */}
           <div className="mb-20">
             {/* Team photos */}

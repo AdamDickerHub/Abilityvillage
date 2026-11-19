@@ -13,6 +13,7 @@ import {
   MapPin, Users, Clock, Zap
 } from "lucide-react";
 import SEO from "@/components/SEO";
+import { OllieDentalTip } from "@/components/OllieMascot";
 import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
 import HubProductCollection from "@/components/HubProductCollection";
 import { AppointmentPreparationCta } from "@/components/AppointmentPreparationCta";
@@ -272,10 +273,11 @@ export default function DentistryPage() {
 		                  <Link href={NEW_YORK_DENTIST_DIRECTORY_HREF} className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-amber-200 underline underline-offset-4 hover:text-white"><MapPin className="h-4 w-4" />Browse New York dental listings</Link>
 		                </div>
 	              </div>
-	            </section>
-	            <section className="overflow-hidden rounded-3xl border border-teal-200 bg-teal-50" aria-labelledby="sensory-dentist-start-heading">
-	              <div className="grid gap-0 lg:grid-cols-[1.2fr_.8fr]">
-	                <div className="p-7 sm:p-9">
+		            </section>
+		            <section className="overflow-hidden rounded-3xl border border-teal-200 bg-teal-50" aria-labelledby="sensory-dentist-start-heading">
+		              <div className="p-5 pb-0 sm:p-7 sm:pb-0"><OllieDentalTip /></div>
+		              <div className="grid gap-0 lg:grid-cols-[1.2fr_.8fr]">
+		                <div className="p-7 sm:p-9">
 	                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-800">Start here for a calmer visit</p>
 	                  <h2 id="sensory-dentist-start-heading" className="mt-2 text-3xl font-bold leading-tight text-slate-950 sm:text-4xl" style={{ fontFamily: "'Playfair Display', serif" }}>Finding a sensory-friendly dentist</h2>
 		                  <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-700">A good first conversation can help an office prepare for sensory, communication, mobility, behavioral, and medical needs. Use the guide to plan questions, request a low-pressure introduction, and identify practical accommodations before booking.</p>
