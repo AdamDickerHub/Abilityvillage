@@ -1,281 +1,655 @@
-/* Ability Village Self-Advocates Page — Enhanced */
 import PageLayout from "@/components/PageLayout";
 import { Link } from "wouter";
-import AccordionList from "@/components/AccordionList";
-import PrintShareBar from "@/components/PrintShareBar";
-import OrgFilterBar, { OrgItem } from "@/components/OrgFilterBar";
 import {
-  Users, Shield, Star, ChevronRight, ArrowRight, Mic, Briefcase, Heart,
+  ArrowRight,
+  Briefcase,
+  ChevronRight,
+  Shield,
+  Users,
 } from "lucide-react";
+import PrintShareBar from "@/components/PrintShareBar";
+import OrgFilterBar, { type OrgItem } from "@/components/OrgFilterBar";
 import RelatedResources from "@/components/RelatedResources";
-import SEO from "@/components/SEO";
-import PeopleAlsoAsk from "@/components/PeopleAlsoAsk";
 import HubProductCollection from "@/components/HubProductCollection";
 import { GuidedStartCta } from "@/components/StartWithSituation";
-
+import SelfAdvocacyLearningEntry from "@/components/SelfAdvocacyLearningEntry";
+import { SELF_ADVOCACY_LEARNING_ROOT } from "@shared/selfAdvocacyLearning";
 
 const navy = "oklch(0.22 0.06 240)";
 const coral = "oklch(0.60 0.15 30)";
 const teal = "oklch(0.48 0.12 192)";
-
-const pillarsGuide = [
-  { step: "1", title: "Know Yourself", desc: "Understand your disability, your strengths, your needs, and your rights. The more you know about yourself, the more effectively you can communicate your needs to others." },
-  { step: "2", title: "Know Your Rights", desc: "Learn the laws that protect you: ADA, IDEA, Section 504, the Rehabilitation Act, and the UN CRPD. Knowledge of your rights is the foundation of effective advocacy." },
-  { step: "3", title: "Speak Up", desc: "Practice communicating your needs clearly and confidently — in IEP meetings, at work, in healthcare settings, and in your community. Your voice is your most powerful tool." },
-  { step: "4", title: "Support Others", desc: "Self-advocacy is stronger in community. Mentor others, join self-advocacy organizations, and use your experience to create change for the next generation." },
-];
+const headingStyle = { fontFamily: "'Playfair Display', serif", color: navy };
+const linkFocus =
+  "min-h-11 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-800 focus-visible:ring-offset-2";
 
 const keyRights = [
-  { label: "Right to Make Your Own Decisions", desc: "Adults with disabilities have the right to make their own decisions about where to live, who to be in relationships with, and how to spend their money — regardless of disability. Guardianship should be a last resort." },
-  { label: "Right to Accessible Information", desc: "You have the right to receive information in a format you can understand — plain language, large print, Braille, audio, or Easy Read. Request accessible formats from any government agency or service provider." },
-  { label: "Right to Reasonable Accommodations", desc: "Employers, schools, and public accommodations must provide reasonable accommodations that allow you to participate equally. Accommodations are not special treatment — they are a legal right under the ADA and Section 504." },
-  { label: "Right to Privacy", desc: "Your medical and disability-related information is private. Employers cannot ask about your disability before a job offer. Schools cannot share your IEP without your consent (age 18+)." },
-  { label: "Right to Vote", desc: "People with disabilities have the right to vote privately and independently. Polling places must be accessible, and you can request assistance. Having a guardian does not automatically remove voting rights." },
-  { label: "Right to Supported Decision-Making", desc: "Supported decision-making is an alternative to guardianship — you choose trusted people to help you understand information and make decisions, while retaining your legal rights." },
+  {
+    label: "Choices and decision-making support",
+    desc: "Start with the decisions you want to make and the support you choose. The legal effects of guardianship and the recognition of supported decision-making vary by jurisdiction and individual arrangements. Seek qualified local advice about your situation rather than assuming that one rule applies to every adult.",
+    href: "/self-advocates/rights",
+    action: "Explore the rights guide",
+  },
+  {
+    label: "Accessible information and communication",
+    desc: "You can ask about plain language, large print, Braille, audio, captions, Easy Read, or another format that helps you use information. What a provider is required to offer depends on the setting and applicable law. Ask about its access process and describe the format or support you need.",
+    href: "/self-advocates/healthcare",
+    action: "Prepare for healthcare conversations",
+  },
+  {
+    label: "Accommodations and participation",
+    desc: "An accommodation request can describe a barrier and a possible adjustment. Eligibility, documentation, available supports, and legal duties differ across work, education, housing, and public services. Discuss the relevant process and alternatives; a request does not guarantee a particular outcome.",
+    href: "/self-advocates/employment",
+    action: "Explore employment self-advocacy",
+  },
+  {
+    label: "Privacy and disclosure",
+    desc: "Choose what you share in everyday conversations. In formal processes, ask what information is needed, why it is needed, who can access it, and how it will be stored. Rules for employment, medical, education, and IEP records vary by jurisdiction and circumstances; do not assume that turning 18 creates one universal consent or privacy rule.",
+    href: "/self-advocates/rights",
+    action: "Read the rights and privacy guidance",
+  },
+  {
+    label: "Voting and civic participation",
+    desc: "Check your local election authority for eligibility, registration, accessible voting, and assistance procedures. The effect of guardianship on voting is jurisdiction-dependent and may depend on a specific order. The voting guide is a starting point, not a determination of individual eligibility.",
+    href: "/self-advocates/voting",
+    action: "Explore voting information",
+  },
+  {
+    label: "Housing and everyday support",
+    desc: "Consider the access features, communication arrangements, and support you need where you live. Housing processes and protections depend on local law and the type of housing or service. Ask about requirements, costs, and available options before deciding what to request.",
+    href: "/self-advocates/housing",
+    action: "Explore housing self-advocacy",
+  },
 ];
 
 const workplaceAccommodations = [
-  { label: "Flexible Scheduling", desc: "Modified start/end times, compressed work weeks, or remote work options for people with medical appointments, fatigue, or transportation barriers. Request through your HR department with documentation." },
-  { label: "Assistive Technology", desc: "Screen readers, voice recognition software, ergonomic equipment, or captioning services. Employers must provide or fund AT unless it causes undue hardship. The Job Accommodation Network (JAN) has a free helpline: 1-800-526-7234." },
-  { label: "Modified Job Duties", desc: "Reassignment of marginal (non-essential) functions that you cannot perform due to disability. Core job duties cannot be eliminated, but peripheral tasks can be redistributed." },
-  { label: "Physical Workspace Modifications", desc: "Accessible parking, ramp access, adjustable desks, accessible restrooms, or quiet workspaces for sensory sensitivities. Covered under ADA Title I for employers with 15+ employees." },
-  { label: "Communication Supports", desc: "Sign language interpreters, real-time captioning (CART), written instructions instead of verbal, or extended time for written responses. Required for effective communication under ADA." },
-  { label: "Leave as an Accommodation", desc: "Additional leave beyond FMLA entitlement may be a reasonable accommodation. Intermittent leave for medical appointments or flare-ups is protected. Document requests in writing." },
+  {
+    label: "Scheduling and location",
+    desc: "Possible discussion points include adjusted start or end times, breaks, or remote work. Describe the barrier, the change you are considering, and how it relates to the work. Availability depends on the role, applicable process, and circumstances.",
+  },
+  {
+    label: "Assistive technology and equipment",
+    desc: "Screen readers, speech-to-text software, captioning, or ergonomic equipment may be useful options to explore. Discuss compatibility, training, support, and the employer's process for arranging or funding equipment rather than assuming every item will be provided.",
+  },
+  {
+    label: "Task organization and duties",
+    desc: "Written steps, clearer priorities, a different task sequence, or changes to some tasks may help. Discuss essential duties, support requirements, and workable alternatives with the relevant contact; do not assume a particular duty can be removed.",
+  },
+  {
+    label: "Workspace and sensory access",
+    desc: "A quieter workspace, changes to lighting, an adjustable desk, or an accessible route may help address a specific barrier. Explain what helps you participate and discuss practical options within the workplace and its accommodation process.",
+  },
+  {
+    label: "Communication supports",
+    desc: "Consider written instructions, one question at a time, processing time, captions, an interpreter, or a way to respond using AAC or writing. Ask how communication support can be arranged; requirements and available options vary.",
+  },
+  {
+    label: "Leave and recovery time",
+    desc: "If appointments, fatigue, or recovery affect work, ask about leave, breaks, scheduling, and accommodation procedures. Documentation, pay, duration, and protections depend on local law and the workplace. Seek situation-specific guidance before relying on a particular arrangement.",
+  },
+];
+
+const practicalSteps = [
+  {
+    title: "Choose a communication method",
+    desc: "Prepare a note, typed message, AAC phrase, signed response, gesture, or spoken explanation. You can request time, clarification, or one question at a time.",
+    href: "/self-advocates/learning/finding-my-voice",
+    action: "Explore communication preferences",
+  },
+  {
+    title: "Keep a record if it helps",
+    desc: "A brief note or follow-up message can help you remember a request and response. Choose a format you can use and keep sensitive information somewhere appropriate for you.",
+    href: "/self-advocates/employment",
+    action: "Prepare for a work request",
+  },
+  {
+    title: "Ask about a support person",
+    desc: "If you want someone to help with notes, questions, or communication, ask how the setting allows that support and what consent or confidentiality arrangements apply. Attendance rights are not the same in every meeting or jurisdiction.",
+    href: "/self-advocates/healthcare",
+    action: "Plan support for an appointment",
+  },
+  {
+    title: "Find the relevant process",
+    desc: "If a request is declined or you have a rights concern, ask for the reason, available alternatives, and the applicable review or complaint procedure. Local qualified advice can help you understand deadlines and options.",
+    href: "/self-advocates/rights",
+    action: "Find rights guidance",
+  },
+  {
+    title: "Connect on your own terms",
+    desc: "Peer support can be one person, an interest-based group, or a self-advocacy community. You can observe first, ask about access, or decide that a group is not a good fit.",
+    href: "/directory?q=self+advocacy+group",
+    action: "Find self-advocacy groups",
+  },
+  {
+    title: "Set a manageable next step",
+    desc: "Choose one question, a small change, or a pause. You do not have to finish an activity, share a private experience, or turn a difficult day into a lesson.",
+    href: SELF_ADVOCACY_LEARNING_ROOT,
+    action: "Choose a learning topic",
+  },
+];
+
+const guideLinks = [
+  { label: "Rights and decision-making", href: "/self-advocates/rights" },
+  { label: "Employment", href: "/self-advocates/employment" },
+  { label: "Housing", href: "/self-advocates/housing" },
+  { label: "Healthcare", href: "/self-advocates/healthcare" },
+  { label: "Voting", href: "/self-advocates/voting" },
+  { label: "College", href: "/self-advocates/college" },
+  { label: "International resources", href: "/self-advocates/international" },
+  { label: "Resource pack", href: "/self-advocates/resource-pack" },
 ];
 
 const selfAdvocateOrgs: OrgItem[] = [
-  { name: "Autistic Self Advocacy Network (ASAN)", region: "🇺🇸 USA — DC", desc: "Run by and for autistic people — policy advocacy, resources, and community for autistic self-advocates.", url: "https://autisticadvocacy.org", tags: ["Autism", "Self-Advocacy"] },
-  { name: "Self Advocates Becoming Empowered (SABE)", region: "🇺🇸 USA — DC", desc: "National self-advocacy organization run by people with intellectual and developmental disabilities.", url: "https://sabeusa.org", tags: ["IDD", "National"] },
-  { name: "National Association of the Deaf (NAD)", region: "🇺🇸 USA — Maryland", desc: "Civil rights organization for deaf and hard of hearing individuals — advocacy, legal resources, and community.", url: "https://nad.org", tags: ["Deaf", "Civil Rights"] },
-  { name: "National Federation of the Blind (NFB)", region: "🇺🇸 USA — Maryland", desc: "Membership organization of blind Americans — advocacy, scholarship, and assistive technology resources.", url: "https://nfb.org", tags: ["Blind", "AT"] },
-  { name: "Inclusion Europe", region: "🇪🇺 Europe", desc: "European advocacy organization for people with intellectual disabilities and their families — Easy Read resources and policy work.", url: "https://inclusion-europe.eu", tags: ["IDD", "EU"] },
-  { name: "People First Canada", region: "🇨🇦 Canada — Ontario", desc: "National self-advocacy organization led by people with intellectual disabilities — rights, inclusion, and community.", url: "https://peoplefirstofcanada.ca", tags: ["IDD", "Canada"] },
+  {
+    name: "Autistic Self Advocacy Network (ASAN)",
+    region: "🇺🇸 USA — DC",
+    desc: "Run by and for autistic people — policy advocacy, resources, and community for autistic self-advocates.",
+    url: "https://autisticadvocacy.org",
+    tags: ["Autism", "Self-Advocacy"],
+  },
+  {
+    name: "Self Advocates Becoming Empowered (SABE)",
+    region: "🇺🇸 USA — DC",
+    desc: "National self-advocacy organization run by people with intellectual and developmental disabilities.",
+    url: "https://sabeusa.org",
+    tags: ["IDD", "National"],
+  },
+  {
+    name: "National Association of the Deaf (NAD)",
+    region: "🇺🇸 USA — Maryland",
+    desc: "Civil rights organization for deaf and hard of hearing individuals — advocacy, legal resources, and community.",
+    url: "https://nad.org",
+    tags: ["Deaf", "Civil Rights"],
+  },
+  {
+    name: "National Federation of the Blind (NFB)",
+    region: "🇺🇸 USA — Maryland",
+    desc: "Membership organization of blind Americans — advocacy, scholarship, and assistive technology resources.",
+    url: "https://nfb.org",
+    tags: ["Blind", "AT"],
+  },
+  {
+    name: "Inclusion Europe",
+    region: "🇪🇺 Europe",
+    desc: "European advocacy organization for people with intellectual disabilities and their families — Easy Read resources and policy work.",
+    url: "https://inclusion-europe.eu",
+    tags: ["IDD", "EU"],
+  },
+  {
+    name: "People First Canada",
+    region: "🇨🇦 Canada — Ontario",
+    desc: "National self-advocacy organization led by people with intellectual disabilities — rights, inclusion, and community.",
+    url: "https://peoplefirstofcanada.ca",
+    tags: ["IDD", "Canada"],
+  },
 ];
+
+const commonQuestions = [
+  {
+    label: "What is self-advocacy?",
+    desc: "Self-advocacy can mean identifying what matters to you, communicating needs and boundaries, asking questions, and choosing support. It can use speech, writing, signing, gesture, or AAC. You do not need to become more outgoing or disclose your diagnosis to explore the learning pages.",
+    href: SELF_ADVOCACY_LEARNING_ROOT,
+    action: "Explore the free learning pages",
+  },
+  {
+    label: "What workplace support can I request?",
+    desc: "Start with the barrier and an adjustment that might help you perform your work. Legal coverage, documentation, duties, and available options depend on the setting and jurisdiction. The employment guide and U.S.-focused JAN referral can help you prepare questions; neither guarantees a particular outcome.",
+    href: "/self-advocates/employment",
+    action: "Read the employment guide",
+  },
+  {
+    label: "How do I explore college support?",
+    desc: "Ask the college's disability or access service about its process, documentation, accessible information, and available adjustments. Requirements and supports differ by institution and jurisdiction. The college guide can help you prepare for that conversation without assuming that every service is available, free, or confidential in the same way.",
+    href: "/self-advocates/college",
+    action: "Explore college self-advocacy",
+  },
+  {
+    label: "How does supported decision-making differ from guardianship?",
+    desc: "Supported decision-making generally means choosing help to understand options and communicate decisions. Guardianship involves legal authority defined by local law and any applicable order. Recognition, scope, and effects vary by jurisdiction, so seek qualified local advice about your own arrangements.",
+    href: "/self-advocates/rights",
+    action: "Read the decision-making guidance",
+  },
+];
+
+function GuidanceDetails({
+  items,
+}: {
+  items: { label: string; desc: string; href?: string; action?: string }[];
+}) {
+  return (
+    <div className="divide-y divide-slate-200 border-y border-slate-200">
+      {items.map(item => (
+        <details key={item.label} className="group py-1">
+          <summary
+            className={`cursor-pointer px-2 py-3 text-base font-semibold text-slate-900 hover:bg-slate-50 ${linkFocus}`}
+          >
+            {item.label}
+          </summary>
+          <div className="px-2 pb-5 pt-1 text-base leading-relaxed text-slate-700">
+            <p>{item.desc}</p>
+            {item.href && (
+              <Link
+                href={item.href}
+                className={`mt-2 inline-flex items-center gap-2 py-2 font-semibold text-teal-900 underline underline-offset-4 ${linkFocus}`}
+              >
+                {item.action}{" "}
+                <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+              </Link>
+            )}
+          </div>
+        </details>
+      ))}
+    </div>
+  );
+}
 
 export default function SelfAdvocatesPage() {
   return (
-    <>
-      <SEO
-        title="Self-Advocates Resource Hub — Ability Village"
-        description="Resources by and for people with disabilities. Find tools to advocate for yourself, know your rights, and access workplace accommodations."
-        url="/self-advocates"
-        keywords="disability self-advocacy, self-advocate resources, disability rights, workplace accommodations"
-
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          "mainEntity": [
-            { "@type": "Question", "name": "What is self-advocacy and why does it matter?", "acceptedAnswer": { "@type": "Answer", "text": "Self-advocacy means speaking up for yourself, knowing your rights, and making your own decisions. For people with disabilities, it means communicating your needs, participating in IEP or care planning meetings, and advocating for accommodations at work or school. Self-advocacy is a skill that can be learned and practiced." } },
-            { "@type": "Question", "name": "What workplace rights do people with disabilities have?", "acceptedAnswer": { "@type": "Answer", "text": "The ADA requires employers with 15+ employees to provide reasonable accommodations unless it causes undue hardship. You have the right to request accommodations without disclosing your full diagnosis. The Job Accommodation Network (JAN) at askjan.org provides free guidance on requesting and negotiating accommodations." } },
-            { "@type": "Question", "name": "Can I go to college if I have a disability?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The ADA and Section 504 require colleges to provide reasonable accommodations - extended test time, note-taking support, accessible housing, and more. Register with your college's disability services office and provide documentation. Disability services are free and confidential." } }
-          ]
-        }}
-      />
-    <PageLayout section="community"
-      title="Self-Advocates Resource Hub"
-      subtitle="Resources by and for people with disabilities. Your voice matters — find tools, rights information, and community to advocate for yourself and others."
+    <PageLayout
+      section="community"
+      title="Neurodivergent Adults & Self-Advocacy"
+      subtitle="Practical learning, support, and general rights information for adults. Choose your own words, communication methods, and next steps."
       heroImage="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=1200&q=80"
-      heroColor="oklch(0.60 0.15 30)"
+      heroColor={coral}
       badge="Rights · Workplace · Community · Leadership"
-      breadcrumb={[{ label: "Self-Advocates Resource Hub", href: "/self-advocates" }]}
+      breadcrumb={[
+        {
+          label: "Neurodivergent Adults & Self-Advocacy",
+          href: "/self-advocates",
+        },
+      ]}
     >
-	      <div className="py-16">
-	        <div className="container space-y-20">
-	          <GuidedStartCta audience="self-advocates" message="Choose one priority to begin—knowing your rights, asking for an accommodation, preparing for work or school, or finding community and peer support." href="/self-advocates/rights" actionLabel="Start with your rights" />
-	          <section className="rounded-2xl border border-rose-100 bg-rose-50 p-6 md:p-8">
-	            <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
-	              <div>
-	                <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: coral }}>Private planning tool</p>
-	                <h2 className="mt-2 text-2xl font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>Make a plan that starts with your voice.</h2>
-	                <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-700">Write down your goals, choices, communication preferences, support team, and next steps. Entries stay in your browser unless you print them.</p>
-	              </div>
-	              <Link href="/tools/my-life-plan" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-white" style={{ backgroundColor: coral }}>Open My Life Plan Organizer <ArrowRight className="h-4 w-4" /></Link>
-	            </div>
-	          </section>
-	          <HubProductCollection title="Books and practical resources" description="Explore general self-advocacy, communication, and independent-living resources alongside the rights, work, and community guides in this hub." queries={[{ label: "Self-advocacy books", query: "self advocacy books for adults with disabilities", note: "General reading for building confidence, communication, and rights awareness." }, { label: "Communication supports", query: "assistive communication devices for adults", note: "General communication tools to explore based on personal preferences and needs." }, { label: "Independent living aids", query: "independent living aids for adults with disabilities", note: "General daily-living tools to consider alongside individualized support planning." }]} />
+      <div className="py-10 text-base md:py-14">
+        <div className="container space-y-14 md:space-y-16">
+          <div className="[&_p]:text-base [&_a]:text-base [&_a]:min-h-11">
+            <GuidedStartCta
+              audience="self-advocates"
+              message="Choose one theme that fits today. The free learning pages offer optional reflection, communication ideas, and small practical steps—no account or personal disclosure required."
+              href={SELF_ADVOCACY_LEARNING_ROOT}
+              actionLabel="Explore free learning"
+            />
+          </div>
 
-          {/* 4 PILLARS — PrintShareBar */}
-          <section>
-            <div className="flex items-center gap-3 mb-3">
-              <div className="h-1 w-10 rounded-full" style={{ backgroundColor: coral }} />
-              <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: coral }}>The Foundation</span>
+          <SelfAdvocacyLearningEntry />
+
+          <section
+            aria-labelledby="life-plan-heading"
+            className="border-l-4 border-rose-200 pl-5 md:pl-7"
+          >
+            <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+              <div className="max-w-3xl">
+                <h2
+                  id="life-plan-heading"
+                  className="text-2xl font-bold"
+                  style={headingStyle}
+                >
+                  Make a plan that reflects your choices.
+                </h2>
+                <p className="mt-3 leading-relaxed text-slate-700">
+                  The My Life Plan Organizer is another optional way to gather
+                  goals, choices, communication preferences, a support team, and
+                  next steps.
+                </p>
+                <p className="mt-2 leading-relaxed text-slate-700">
+                  Before entering personal details, review the organizer's own
+                  storage and privacy information, especially on a shared
+                  device. Choose what to include and what to print or share.
+                </p>
+              </div>
+              <Link
+                href="/tools/my-life-plan"
+                className={`inline-flex shrink-0 items-center justify-center gap-2 bg-teal-800 px-5 py-3 font-semibold text-white hover:bg-teal-900 ${linkFocus}`}
+              >
+                Open My Life Plan Organizer{" "}
+                <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </Link>
             </div>
-            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-3">
-              <h2 className="text-3xl font-bold" style={{ fontFamily: "'Playfair Display', serif", color: navy }}>
-                The 4 Pillars of Self-Advocacy
+          </section>
+
+          <section aria-labelledby="practical-steps-heading">
+            <div className="mb-4 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+              <h2
+                id="practical-steps-heading"
+                className="text-3xl font-bold"
+                style={headingStyle}
+              >
+                Self-advocacy in everyday life
               </h2>
-              <PrintShareBar title="The 4 Pillars of Self-Advocacy" accentColor={coral} />
+              <div className="[&_button]:min-h-11 [&_button]:min-w-11 [&_button]:focus-visible:ring-2 [&_button]:focus-visible:ring-teal-800">
+                <PrintShareBar
+                  title="Self-advocacy in everyday life"
+                  accentColor={coral}
+                />
+              </div>
             </div>
-            <p className="text-gray-600 text-lg leading-relaxed mb-8 max-w-2xl">
-              Self-advocacy is a skill that can be learned and strengthened. These four pillars form the foundation of effective self-advocacy at any age.
+            <p className="mb-6 max-w-3xl leading-relaxed text-slate-700">
+              Preparation can be small and flexible. Support can help you
+              participate; using it does not make a choice less your own.
             </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-              {pillarsGuide.map(({ step, title, desc }) => (
-                <div key={step} className="flex flex-col p-6 rounded-xl border border-gray-100 bg-white hover:shadow-md transition-all duration-200">
-                  <div className="w-9 h-9 rounded-full flex items-center justify-center text-white font-bold text-sm mb-4" style={{ backgroundColor: coral }}>{step}</div>
-                  <h3 className="font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>{title}</h3>
-                  <p className="text-sm text-gray-600 leading-relaxed">{desc}</p>
-                </div>
+            <div className="grid gap-x-8 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
+              {practicalSteps.map(step => (
+                <article
+                  key={step.title}
+                  className="border-t border-slate-200 py-5"
+                >
+                  <h3 className="text-lg font-bold text-slate-900">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2 leading-relaxed text-slate-700">
+                    {step.desc}
+                  </p>
+                  <Link
+                    href={step.href}
+                    className={`mt-2 inline-flex items-center gap-2 py-2 font-semibold text-teal-900 underline underline-offset-4 ${linkFocus}`}
+                  >
+                    {step.action}{" "}
+                    <ArrowRight
+                      aria-hidden="true"
+                      className="h-4 w-4 shrink-0"
+                    />
+                  </Link>
+                </article>
               ))}
             </div>
           </section>
 
-          {/* KEY RIGHTS — ACCORDION */}
-          <section>
-            <div className="flex items-center gap-3 mb-3">
-              <div className="h-1 w-10 rounded-full" style={{ backgroundColor: teal }} />
-              <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: teal }}>Know Your Rights</span>
-            </div>
-            <h2 className="text-3xl font-bold mb-3" style={{ fontFamily: "'Playfair Display', serif", color: navy }}>
-              Your Legal Rights as a Person with a Disability
+          <section aria-labelledby="situations-heading">
+            <h2
+              id="situations-heading"
+              className="text-3xl font-bold"
+              style={headingStyle}
+            >
+              Find a guide for your situation
             </h2>
-            <p className="text-gray-600 text-lg leading-relaxed mb-6 max-w-2xl">
-              These rights are protected by law. Tap each one to learn more — knowing your rights is the first step to using them.
+            <p className="mt-3 max-w-3xl leading-relaxed text-slate-700">
+              These guides offer general information and questions to explore.
+              Laws, eligibility, services, and procedures vary by country,
+              state, institution, and personal circumstances. They are not
+              individualized legal or medical advice.
             </p>
-            <AccordionList items={keyRights} accentColor={teal} showCheck={true} />
+            <nav
+              aria-label="Self-advocacy situation guides"
+              className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
+            >
+              {guideLinks.map(({ label, href }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  className={`flex items-center justify-between gap-3 border border-slate-200 bg-white p-4 font-semibold text-slate-900 hover:border-teal-700 hover:bg-teal-50 ${linkFocus}`}
+                >
+                  {label}{" "}
+                  <ChevronRight
+                    aria-hidden="true"
+                    className="h-4 w-4 shrink-0 text-teal-800"
+                  />
+                </Link>
+              ))}
+            </nav>
           </section>
 
-          {/* WORKPLACE ACCOMMODATIONS — ACCORDION */}
-          <section className="rounded-2xl p-8 md:p-10" style={{ backgroundColor: "oklch(0.97 0.02 30)" }}>
-            <div className="flex items-center gap-3 mb-3">
-              <div className="h-1 w-10 rounded-full" style={{ backgroundColor: coral }} />
-              <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: coral }}>Workplace Rights</span>
-            </div>
-            <h2 className="text-3xl font-bold mb-3" style={{ fontFamily: "'Playfair Display', serif", color: navy }}>
-              Workplace Accommodations You Can Request
+          <section aria-labelledby="rights-heading">
+            <h2
+              id="rights-heading"
+              className="text-3xl font-bold"
+              style={headingStyle}
+            >
+              Rights: questions worth asking
             </h2>
-            <p className="text-gray-600 text-lg leading-relaxed mb-6 max-w-2xl">
-              Reasonable accommodations are your legal right under the ADA. Tap each type to see examples and how to request them.
+            <p className="mb-6 mt-3 max-w-3xl leading-relaxed text-slate-700">
+              Use these topics to prepare a conversation or find the relevant
+              guide. They are not a universal list of entitlements. Check
+              current local rules and qualified advice for decisions that affect
+              your rights.
             </p>
-            <AccordionList items={workplaceAccommodations} accentColor={coral} showCheck={true} />
-            <div className="mt-6 p-4 rounded-xl border-2 border-[oklch(0.60_0.15_30)] bg-white">
-              <div className="flex items-start gap-3">
-                <Briefcase className="h-5 w-5 flex-shrink-0 mt-0.5" style={{ color: coral }} />
-                <div>
-                  <div className="font-bold text-gray-900 text-sm mb-1">Job Accommodation Network (JAN)</div>
-                  <p className="text-sm text-gray-600">Free confidential guidance on workplace accommodations. Call 1-800-526-7234 or visit <a href="https://askjan.org" target="_blank" rel="noopener noreferrer" className="underline" style={{ color: coral }}>askjan.org</a>.</p>
+            <GuidanceDetails items={keyRights} />
+          </section>
+
+          <section
+            aria-labelledby="accommodations-heading"
+            className="rounded-2xl bg-orange-50/70 p-6 md:p-8"
+          >
+            <h2
+              id="accommodations-heading"
+              className="text-3xl font-bold"
+              style={headingStyle}
+            >
+              Workplace adjustments to discuss
+            </h2>
+            <p className="mb-6 mt-3 max-w-3xl leading-relaxed text-slate-700">
+              These are practical examples, not guaranteed approvals. Ask about
+              the accommodation process, job duties, documentation and support
+              requirements, and possible alternatives. Outcomes vary with the
+              role, circumstances, and applicable law.
+            </p>
+            <GuidanceDetails items={workplaceAccommodations} />
+            <div className="mt-6 flex items-start gap-3 border-t border-orange-200 pt-5">
+              <Briefcase
+                aria-hidden="true"
+                className="mt-1 h-5 w-5 shrink-0 text-teal-900"
+              />
+              <div>
+                <h3 className="text-lg font-bold text-slate-900">
+                  U.S. workplace information: Job Accommodation Network (JAN)
+                </h3>
+                <p className="mt-2 leading-relaxed text-slate-700">
+                  For U.S.-focused accommodation information and questions about
+                  the ADA, explore JAN. This is a general referral, not a
+                  promise that a specific request will be approved.
+                </p>
+                <div className="mt-2 flex flex-wrap gap-x-5">
+                  <a
+                    href="https://askjan.org"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center py-2 font-semibold text-teal-900 underline underline-offset-4 ${linkFocus}`}
+                  >
+                    Visit askjan.org (opens in a new tab)
+                  </a>
+                  <a
+                    href="tel:18005267234"
+                    className={`inline-flex items-center py-2 font-semibold text-teal-900 underline underline-offset-4 ${linkFocus}`}
+                  >
+                    Call 1-800-526-7234
+                  </a>
+                  <Link
+                    href="/self-advocates/employment"
+                    className={`inline-flex items-center py-2 font-semibold text-teal-900 underline underline-offset-4 ${linkFocus}`}
+                  >
+                    Read the employment guide
+                  </Link>
                 </div>
               </div>
             </div>
           </section>
 
-          {/* PRACTICAL TIPS */}
-          <section>
-            <div className="flex items-center gap-3 mb-3">
-              <div className="h-1 w-10 rounded-full" style={{ backgroundColor: teal }} />
-              <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: teal }}>Practical Tips</span>
-            </div>
-            <h2 className="text-3xl font-bold mb-3" style={{ fontFamily: "'Playfair Display', serif", color: navy }}>
-              Self-Advocacy in Practice
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {[
-                { title: "Put It in Writing", desc: "Always follow up verbal requests for accommodations with a written email. This creates a paper trail and protects your rights if disputes arise later." },
-                { title: "Practice Your Script", desc: "Rehearse how you'll explain your needs before important meetings. You don't have to disclose your diagnosis — focus on the functional impact and what you need." },
-                { title: "Bring a Support Person", desc: "You have the right to bring a support person to IEP meetings, medical appointments, and HR meetings. They can take notes, ask questions, and provide moral support." },
-                { title: "Know the Complaint Process", desc: "If your rights are violated, you can file a complaint with the EEOC (employment), OCR (education), or HHS (healthcare). Document everything before filing." },
-                { title: "Join a Self-Advocacy Group", desc: "Self-advocacy is stronger in community. Groups like ASAN, SABE, and People First provide training, peer support, and collective advocacy power." },
-                { title: "Use Plain Language", desc: "You have the right to ask for information in plain language. If a document or explanation is confusing, say so. Professionals are required to communicate accessibly." },
-              ].map(({ title, desc }) => (
-                <div key={title} className="flex gap-4 p-6 rounded-xl border border-gray-100 bg-white hover:shadow-md transition-all duration-200">
-                  <Mic className="h-5 w-5 flex-shrink-0 mt-0.5" style={{ color: coral }} />
-                  <div>
-                    <h3 className="font-bold text-gray-900 mb-1 text-sm" style={{ fontFamily: "'Playfair Display', serif" }}>{title}</h3>
-                    <p className="text-sm text-gray-600 leading-relaxed">{desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
+          <div className="[&_p]:text-base">
+            <RelatedResources
+              currentPage="self-advocates"
+              topicTags={[
+                "self-advocates",
+                "rights",
+                "workplace",
+                "accommodations",
+                "independence",
+                "legal",
+              ]}
+              accentColor="oklch(0.55 0.15 300)"
+            />
+          </div>
 
-                    <RelatedResources
-            currentPage="self-advocates"
-            topicTags={["self-advocates", "rights", "workplace", "accommodations", "independence", "legal"]}
-            accentColor="oklch(0.55 0.15 300)"
-          />
-          {/* ORGANIZATIONS — OrgFilterBar */}
-          <section>
-            <div className="flex items-center gap-3 mb-3">
-              <div className="h-1 w-10 rounded-full" style={{ backgroundColor: coral }} />
-              <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: coral }}>Organizations</span>
-            </div>
-            <h2 className="text-3xl font-bold mb-3" style={{ fontFamily: "'Playfair Display', serif", color: navy }}>
-              Self-Advocacy Organizations
+          <section aria-labelledby="organizations-heading">
+            <h2
+              id="organizations-heading"
+              className="text-3xl font-bold"
+              style={headingStyle}
+            >
+              Self-advocacy organizations
             </h2>
-            <p className="text-gray-600 text-lg leading-relaxed mb-6 max-w-2xl">
-              These organizations are run by and for people with disabilities — providing community, training, and collective advocacy power.
+            <p className="mb-6 mt-3 max-w-3xl leading-relaxed text-slate-700">
+              Explore disability-led advocacy and community resources. Check
+              each organization's scope, location, access options, and current
+              services to see whether it fits what you want.
             </p>
-            <OrgFilterBar orgs={selfAdvocateOrgs} accentColor={coral} />
+            <p className="mb-5 leading-relaxed text-slate-700">
+              You can use keyword filters without describing personal history.
+              If you choose AI search, avoid including private medical or
+              identifying details.
+            </p>
+            <div className="[&_p]:text-base [&_input]:text-base [&_button]:min-h-11 [&_button]:min-w-11 [&_button]:focus-visible:outline-none [&_button]:focus-visible:ring-2 [&_button]:focus-visible:ring-teal-800 [&_a]:inline-flex [&_a]:min-h-11 [&_a]:min-w-11 [&_a]:items-center [&_a]:justify-center [&_a]:focus-visible:outline-none [&_a]:focus-visible:ring-2 [&_a]:focus-visible:ring-teal-800">
+              <OrgFilterBar orgs={selfAdvocateOrgs} accentColor={teal} />
+            </div>
           </section>
 
-          {/* DIRECTORY */}
-          <section>
-            <div className="flex items-center gap-3 mb-3">
-              <div className="h-1 w-10 rounded-full" style={{ backgroundColor: teal }} />
-              <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: teal }}>Find Local Help</span>
-            </div>
-            <h2 className="text-3xl font-bold mb-3" style={{ fontFamily: "'Playfair Display', serif", color: navy }}>
-              Find Support Near You
+          <section aria-labelledby="directory-heading">
+            <h2
+              id="directory-heading"
+              className="text-3xl font-bold"
+              style={headingStyle}
+            >
+              Find support near you
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <p className="mt-3 leading-relaxed text-slate-700">
+              Search by the kind of help you want. Check location, fees, access,
+              and service details directly with a provider before sharing
+              personal information.
+            </p>
+            <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {[
-                { label: "Disability Rights Attorneys", href: "/directory?q=disability+rights+attorney" },
-                { label: "Benefits Counselors", href: "/directory?q=disability+benefits+counselor" },
-                { label: "Self-Advocacy Groups", href: "/directory?q=self+advocacy+group" },
-                { label: "Independent Living Centers", href: "/directory?q=independent+living+center" },
+                {
+                  label: "Disability rights attorneys",
+                  href: "/directory?q=disability+rights+attorney",
+                },
+                {
+                  label: "Benefits counselors",
+                  href: "/directory?q=disability+benefits+counselor",
+                },
+                {
+                  label: "Self-advocacy groups",
+                  href: "/directory?q=self+advocacy+group",
+                },
+                {
+                  label: "Independent living centers",
+                  href: "/directory?q=independent+living+center",
+                },
               ].map(({ label, href }) => (
-                <Link key={label} href={href} className="group flex items-center gap-3 p-5 rounded-xl border-2 border-gray-100 hover:border-[oklch(0.60_0.15_30)] bg-white hover:bg-[oklch(0.97_0.02_30)] transition-all duration-200">
-                  <Shield className="h-4 w-4 flex-shrink-0" style={{ color: coral }} />
-                  <span className="font-semibold text-sm text-gray-800 group-hover:text-[oklch(0.60_0.15_30)] transition-colors">{label}</span>
-                  <ChevronRight className="h-4 w-4 ml-auto text-gray-400" />
+                <Link
+                  key={label}
+                  href={href}
+                  className={`flex items-center gap-3 border border-slate-200 bg-white p-4 font-semibold text-slate-900 hover:border-teal-700 hover:bg-teal-50 ${linkFocus}`}
+                >
+                  <Shield
+                    aria-hidden="true"
+                    className="h-4 w-4 shrink-0 text-teal-800"
+                  />
+                  {label}{" "}
+                  <ChevronRight
+                    aria-hidden="true"
+                    className="ml-auto h-4 w-4 shrink-0 text-slate-500"
+                  />
                 </Link>
               ))}
             </div>
           </section>
 
-          
-      <PeopleAlsoAsk
-        accentColor="oklch(0.60 0.15 30)"
-        items={[
-        { question: "What is self-advocacy and why does it matter?", answer: "Self-advocacy means speaking up for yourself, knowing your rights, and making your own decisions. For people with disabilities, it means communicating your needs, participating in IEP or care planning meetings, and advocating for accommodations at work or school. Self-advocacy is a skill that can be learned and practiced." },
-        { question: "What workplace rights do people with disabilities have?", answer: "The ADA requires employers with 15+ employees to provide reasonable accommodations unless it causes undue hardship. You have the right to request accommodations without disclosing your full diagnosis. The Job Accommodation Network (JAN) at askjan.org provides free guidance on requesting and negotiating accommodations." },
-        { question: "Can I go to college if I have a disability?", answer: "Yes. The ADA and Section 504 require colleges to provide reasonable accommodations — extended test time, note-taking support, accessible housing, and more. Register with your college's disability services office and provide documentation. Disability services are free and confidential. Many students with disabilities thrive in college." },
-        { question: "What is supported decision-making and how is it different from guardianship?", answer: "Supported decision-making allows a person with a disability to make their own decisions with the help of trusted supporters, without giving up legal rights. Guardianship transfers legal decision-making authority to another person. Many disability advocates recommend supported decision-making as a less restrictive alternative to guardianship." },
-        ]}
-      />
-      {/* CTA */}
-          <section className="rounded-2xl p-10 md:p-14 text-center" style={{ background: "linear-gradient(135deg, oklch(0.60 0.15 30) 0%, oklch(0.50 0.15 30) 100%)" }}>
-            <Mic className="h-12 w-12 text-white/80 mx-auto mb-5" />
-            <h3 className="text-3xl font-bold text-white mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>
-              Your Voice Is Your Superpower
-            </h3>
-            <p className="text-orange-100 text-lg mb-8 max-w-xl mx-auto">
-              Self-advocacy changes individual lives and transforms systems. Ability Village is here to give you the knowledge, tools, and community to speak up with confidence.
+          <section aria-labelledby="questions-heading">
+            <h2
+              id="questions-heading"
+              className="mb-6 text-3xl font-bold"
+              style={headingStyle}
+            >
+              Common questions
+            </h2>
+            <GuidanceDetails items={commonQuestions} />
+          </section>
+
+          <section
+            aria-labelledby="next-step-heading"
+            className="rounded-2xl bg-teal-900 p-6 text-white md:p-9"
+          >
+            <Users aria-hidden="true" className="mb-4 h-7 w-7 text-teal-100" />
+            <h2
+              id="next-step-heading"
+              className="text-3xl font-bold"
+              style={{ fontFamily: "'Playfair Display', serif" }}
+            >
+              Your choices. Support that fits.
+            </h2>
+            <p className="mt-3 max-w-3xl leading-relaxed text-teal-50">
+              You can start small, ask for support, or return later. The
+              learning pages and guides are free to explore; buying something is
+              never a prerequisite.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/directory?q=self+advocacy+disability" className="px-8 py-4 rounded-xl text-white font-bold text-sm transition-all hover:-translate-y-0.5 shadow-lg" style={{ backgroundColor: teal }}>
-                Find Support Services
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Link
+                href="/directory?q=self+advocacy+disability"
+                className={`inline-flex items-center justify-center bg-white px-5 py-3 font-semibold text-teal-950 hover:bg-teal-50 ${linkFocus}`}
+              >
+                Find support services
               </Link>
-              <Link href="/contact" className="px-8 py-4 rounded-xl border-2 border-white text-white font-semibold text-sm hover:bg-white/10 transition-all">
-                Contact Our Team
+              <Link
+                href="/contact"
+                className={`inline-flex items-center justify-center border border-white px-5 py-3 font-semibold text-white hover:bg-teal-800 ${linkFocus}`}
+              >
+                Contact our team
+              </Link>
+              <Link
+                href="/self-advocates/crisis-support#crisis-guide"
+                className={`inline-flex items-center justify-center border border-white px-5 py-3 font-semibold text-white hover:bg-teal-800 ${linkFocus}`}
+              >
+                Urgent support: go to the crisis guide
               </Link>
             </div>
           </section>
 
-        {/* Resource Pack CTA */}
-        <section className="py-10 text-center" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
-          <div className="container max-w-2xl">
-            <h2 className="text-2xl font-bold text-white mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Take It With You</h2>
-            <p className="text-white/80 mb-5">Download our free printable resource pack — key rights, benefits, contacts, and action steps on one page.</p>
-            <a href="/self-advocates/resource-pack" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white font-semibold text-sm shadow-lg hover:bg-gray-50 transition-all" style={{ color: "oklch(0.48 0.12 192)" }}>
-              🖨️ Get the Self-Advocates Resource Pack
-            </a>
-          </div>
-        </section>
+          <section
+            aria-labelledby="resource-pack-heading"
+            className="border-l-4 border-teal-200 pl-5 md:pl-7"
+          >
+            <h2
+              id="resource-pack-heading"
+              className="text-2xl font-bold"
+              style={headingStyle}
+            >
+              Take a resource with you
+            </h2>
+            <p className="mt-3 leading-relaxed text-slate-700">
+              Open the free self-advocacy resource pack for printable general
+              guidance and useful contacts. Check the relevant local rules and
+              service details before relying on them.
+            </p>
+            <Link
+              href="/self-advocates/resource-pack"
+              className={`mt-3 inline-flex items-center gap-2 py-2 font-semibold text-teal-900 underline underline-offset-4 ${linkFocus}`}
+            >
+              Get the Self-Advocates Resource Pack{" "}
+              <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </Link>
+          </section>
 
+          <div className="[&_p]:text-base">
+            <HubProductCollection
+              title="Optional books and practical products"
+              description="Commercial reading and tools are optional extras—not a requirement for learning or self-advocacy, and not clinical recommendations. Consider your preferences, support needs, cost, and product details before buying."
+              queries={[
+                {
+                  label: "Self-advocacy books",
+                  query: "self advocacy books for adults with disabilities",
+                  note: "Optional general reading on communication and self-advocacy.",
+                },
+                {
+                  label: "Communication supports",
+                  query: "assistive communication devices for adults",
+                  note: "Optional products to explore alongside your preferred communication methods and support needs.",
+                },
+                {
+                  label: "Independent living aids",
+                  query: "independent living aids for adults with disabilities",
+                  note: "Optional daily-living products; usefulness depends on individual needs and circumstances.",
+                },
+              ]}
+            />
+          </div>
         </div>
       </div>
     </PageLayout>
-    </>
   );
 }

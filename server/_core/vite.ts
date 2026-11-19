@@ -14,6 +14,7 @@ import { getHubShareMetadataHostname } from "../hubShareMetadataHost";
 import { LEGAL_RIGHTS_PATH, LEGAL_RIGHTS_TITLE, LEGAL_RIGHTS_DESCRIPTION } from "../../shared/legalRightsResources";
 import { NY_DENTAL_WORKBOOK_PATH, NY_DENTAL_WORKBOOK_TITLE, NY_DENTAL_WORKBOOK_DESCRIPTION } from "../../shared/nyDentalWorkbook";
 import { getVeteransAcademyMetadata } from "../../shared/veteransAcademyMetadata";
+import { getSelfAdvocacyLearningMetadata } from "../../shared/selfAdvocacyLearning";
 import { MAGAZINE_COVER, MAGAZINE_PREVIEW_TITLE, MAGAZINE_PREVIEW_DESCRIPTION, MAGAZINE_COVER_ALT, MAGAZINE_COVER_WIDTH, MAGAZINE_COVER_HEIGHT } from "../../shared/magazinePreview";
 import { getCanonicalUrl } from "../../shared/canonicalUrl";
 import { getIndexingPath, getRobotsPolicy } from "../../shared/publicIndexingPolicy";
@@ -195,6 +196,14 @@ function previewForRoute(requestUrl: string): RoutePreview {
     return { title: `${academy.title} | Ability Village`, description: academy.description,
       image: new URL(veteransHub.image, CANONICAL_ORIGIN).toString(), imageAlt: veteransHub.imageAlt,
       imageWidth: 1440, imageHeight: 960, ...(academy.noindex ? { robots: "noindex, nofollow" } : {}) };
+  }
+  const learning = getSelfAdvocacyLearningMetadata(path);
+  if (learning) {
+    const selfAdvocacyHub = getHubWebsiteContentForRoot("/self-advocates")!;
+    return { title: learning.title, description: learning.description,
+      image: new URL(selfAdvocacyHub.image, CANONICAL_ORIGIN).toString(), imageAlt: selfAdvocacyHub.imageAlt,
+      imageWidth: 1440, imageHeight: 960, siteName: `Ability Village · ${selfAdvocacyHub.name}`,
+      ...(learning.noindex ? { robots: "noindex, nofollow" } : {}) };
   }
   if (path === NY_DENTAL_WORKBOOK_PATH) {
     const dentalHub = getHubWebsiteContentForRoot("/dentistry")!;

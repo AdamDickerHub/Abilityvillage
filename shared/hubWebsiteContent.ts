@@ -154,7 +154,7 @@ export const hubWebsiteContent: Record<string, HubWebsiteContent> = {
     navigation: [
       {
         label: "Start here",
-        href: "/self-advocates/rights",
+        href: "/self-advocates/learning",
       },
       {
         label: "Work & access",
@@ -171,8 +171,8 @@ export const hubWebsiteContent: Record<string, HubWebsiteContent> = {
     ],
     actions: [
       {
-        label: "Know your rights",
-        href: "/self-advocates/rights",
+        label: "Find my starting topic",
+        href: "/self-advocates/learning",
       },
       {
         label: "Make a life plan",

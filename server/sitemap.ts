@@ -4,6 +4,7 @@ import { getDb } from "./db";
 import { COMMUNITY_HUB_REGISTRY } from "@shared/communityHubs";
 import { VETERANS_ACADEMY_MODULES, VETERANS_ACADEMY_PATH, academyModuleHref } from "@shared/veteransAcademy";
 import { PUBLIC_CONDITION_SITEMAP_SLUGS } from "@shared/publicConditionRegistry";
+import { SELF_ADVOCACY_CHAPTERS, SELF_ADVOCACY_LEARNING_ROOT, selfAdvocacyChapterHref } from "@shared/selfAdvocacyLearning";
 
 const SITE_URL = "https://abilityvillage.com";
 const CACHE_TTL_MS = 60 * 60 * 1000;
@@ -51,6 +52,8 @@ const staticPages = [
   ...COMMUNITY_HUB_REGISTRY.map(({ href }) => ({ url: href, priority: "0.8", changefreq: "monthly" as const })),
   { url: VETERANS_ACADEMY_PATH, priority: "0.7", changefreq: "monthly" as const },
   ...VETERANS_ACADEMY_MODULES.map(({ id }) => ({ url: academyModuleHref(id), priority: "0.6", changefreq: "monthly" as const })),
+  { url: SELF_ADVOCACY_LEARNING_ROOT, priority: "0.7", changefreq: "monthly" as const },
+  ...SELF_ADVOCACY_CHAPTERS.map(({ id }) => ({ url: selfAdvocacyChapterHref(id), priority: "0.6", changefreq: "monthly" as const })),
   { url: "/history/what-was-9-11", priority: "0.7", changefreq: "monthly" as const },
   { url: "/benefits-guide", priority: "0.9", changefreq: "monthly" as const },
   { url: "/benefits/appeal-readiness", priority: "0.8", changefreq: "monthly" as const },

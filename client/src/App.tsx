@@ -196,6 +196,8 @@ const CaregiversEndOfLife = lazy(() => import("./pages/caregivers/CaregiversEndO
 const CaregiversInternational = lazy(() => import("./pages/caregivers/CaregiversInternational"));
 const CaregiversResourcePack = lazy(() => import("./pages/caregivers/CaregiversResourcePack"));
 // Self-Advocates Resource Hub sub-pages
+const SelfAdvocacyLearning = lazy(() => import("./pages/self-advocates/SelfAdvocacyLearning"));
+const SelfAdvocacyLearningChapter = lazy(() => import("./pages/self-advocates/SelfAdvocacyLearningChapter"));
 const SelfAdvocatesRights = lazy(() => import("./pages/self-advocates/SelfAdvocatesRights"));
 const SelfAdvocatesEmployment = lazy(() => import("./pages/self-advocates/SelfAdvocatesEmployment"));
 const SelfAdvocatesHousing = lazy(() => import("./pages/self-advocates/SelfAdvocatesHousing"));
@@ -692,6 +694,8 @@ function Router() {
       <Route path="/caregivers/international" component={CaregiversInternational} />
       <Route path="/caregivers/resource-pack" component={CaregiversResourcePack} />
       {/* Self-Advocates Resource Hub sub-pages */}
+      <Route path="/self-advocates/learning" component={SelfAdvocacyLearning} />
+      <Route path="/self-advocates/learning/:chapter" component={SelfAdvocacyLearningChapter} />
       <Route path="/self-advocates/rights" component={SelfAdvocatesRights} />
       <Route path="/self-advocates/employment" component={SelfAdvocatesEmployment} />
       <Route path="/self-advocates/housing" component={SelfAdvocatesHousing} />

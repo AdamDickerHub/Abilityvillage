@@ -10,6 +10,7 @@ import { CLIENT_DYNAMIC_ROUTES, CLIENT_STATIC_ROUTES } from "../shared/clientRou
 import { getOnePagerAudience } from "../shared/onePagerAudiences";
 import { getRobotsPolicy } from "../shared/publicIndexingPolicy";
 import { getVeteransAcademyMetadata } from "../shared/veteransAcademyMetadata";
+import { getSelfAdvocacyLearningMetadata } from "../shared/selfAdvocacyLearning";
 import { getDb } from "./db";
 
 /** Selected public fields only: never include author IDs, preview data or sections. */
@@ -152,6 +153,10 @@ export function createPublicPageResponseResolver(dependencies: PublicPageRespons
     if (route === "/veterans/ai-transition/academy/:moduleId") {
       const academy = getVeteransAcademyMetadata(pathname);
       return academy && !academy.noindex ? { ...staticPage(), title: academy.title, description: academy.description } : notFound();
+    }
+    if (route === "/self-advocates/learning/:chapter") {
+      const learning = getSelfAdvocacyLearningMetadata(pathname);
+      return learning && !learning.noindex ? { ...staticPage(), title: learning.title, description: learning.description } : notFound();
     }
     if (route === "/:hub/crisis-support" || route === "/:hub/crisis-situations") {
       const guide = getHubCrisisGuide(parts[0]);
