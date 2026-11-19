@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { ArrowRight, BookOpen } from "lucide-react";
+import SelfAdvocacyPracticalTools from "@/components/SelfAdvocacyPracticalTools";
 import {
   SELF_ADVOCACY_CHAPTERS,
   SELF_ADVOCACY_LEARNING_ROOT,
@@ -79,6 +80,8 @@ export default function SelfAdvocacyLearningEntry() {
           </Link>
         </div>
       </div>
+
+      <SelfAdvocacyPracticalTools variant="links" />
 
       <h3 className="mt-8 text-xl font-bold text-slate-950">
         Choose a starting theme
