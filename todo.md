@@ -3,16 +3,16 @@
 ## Current request November 19 afternoon: Chase Prieve recordings in Communication & Accessibility
 - [x] Read the supplied DOCX and extract all exact video/episode/audio links, recommended order and publishing conditions. Start one reviewer per eight recordings, keeping unconfirmed captions/video types honest and transcripts/videos offsite.
 - [x] Add a featured interview/ordered CareLab pathway, separately labeled vendor testimonial/audio library, text summaries/transcript alternatives and four original product-neutral companion guides to /communication-accessibility; retain existing guides/resources/checklist/urgent navigation, no new collection/player tracking and no unapproved personal profile.
-- [ ] Validate verified/unverified disclosures, ordering, exact safe links, original guide access and keyboard/mobile layout; complete source/build/checkpoint and trusted live verification along with the pending self-copy/Veterans launch.
+- [x] Validate verified/unverified disclosures, ordering, exact safe links, original guide access and keyboard/mobile layout; complete source/build/checkpoint and trusted live verification along with the pending self-copy/Veterans launch.
 
 ## Current request November 19 afternoon: Veteran Entrepreneurship sub-village
 - [x] Source-review the initial four-stage business-development roadmap and free official/nonprofit support; create editable business plan, startup/branding/networking workbook, marketing calendar, financial planning spreadsheet and printable checklist.
 - [x] Build /veterans/entrepreneurship with the supplied title/tagline, native optional working notes, real downloadable tools, verified resource disclosures, accessibility guidance and disclosed organizer-provided Lisa Benson co-lead role. Integrate Veterans discovery, metadata/sitemap while preserving current program/Academy and exact aliases. Academy expansion, mentor matching and business directory are future phases; new subhub badge was described but not attached.
-- [ ] Validate files/formulas, responsive/keyboard/current-edit export/privacy and same-host browser behavior, source/status/SEO/build/checkpoint and trusted production checks before completion.
+- [x] Validate files/formulas, responsive/keyboard/current-edit export/privacy and same-host browser behavior, source/status/SEO/build/checkpoint and trusted production checks before completion.
 
 ## Current request November 19 afternoon: Supplied Self-Advocacy hub copy
 - [x] Read the supplied DOCX and its final approval conditions; integrate autistic-adult landing copy, six today choices and twelve direct chapter labels while retaining original guidance/subtitles/routes and the practical-tools finder. Add optional memory-only communication card and honest contributor/voices placeholders; preserve Sue's separate biography/excerpt/artwork/adaptation/PDF approval holds.
-- [ ] Complete actual desktop/phone main/alias copy/card/keyboard/export/privacy and retained learning/finder checks; TypeScript/build/checkpoint and trusted live verification before final completion.
+- [x] Complete actual desktop/phone main/alias copy/card/keyboard/export/privacy and retained learning/finder checks; TypeScript/build/checkpoint and trusted live verification before final completion.
 
 ## Current request November 19: Neurodiversity practical-tools search and categories
 - [x] Define exact topic categories for the five existing practical tools with case/accent/punctuation-normalized source-only search, combined filters, query-aware counts and safe same-host deep links; fourteen pure helper/privacy tests pass.
@@ -142,9 +142,9 @@
 - [x] Preserve the no-collection boundary: no main-content form, fields, uploader, public intake endpoint, alternate Google Form, or private editorial link
 - [x] Pass TypeScript and 18 focused local Magazine/held-page assertions; visually review desktop/390px; save checkpoint `04536f15`
 - [x] Verify the deployed holiday page, artwork, and held state; run the focused browser regression against production successfully at desktop and 390px
-- [ ] Resolve folder access: on November 2 the connected account `adam.dicker@gmail.com` still received Drive 404 for the designated restricted folder; the task has no authorized magazine-owner account to grant the share
-- [ ] After access is granted, verify permissions and run a private non-contributor transfer test; configure durable server-side credentials separately from the task connection
-- [ ] Build and test the private submission, safe attachments, transfer/retry, authorized-editor review, and minimal notification workflow; do not enable the public form until all launch checks pass
+- **Blocked — access required:** Resolve folder access: on November 2 the connected account `adam.dicker@gmail.com` still received Drive 404 for the designated restricted folder; the task has no authorized magazine-owner account to grant the share
+- **Blocked — depends on authorized access:** After access is granted, verify permissions and run a private non-contributor transfer test; configure durable server-side credentials separately from the task connection
+- **Blocked — launch gates remain closed:** Build and test the private submission, safe attachments, transfer/retry, authorized-editor review, and minimal notification workflow; do not enable the public form until all launch checks pass
 
 ## Current request: New Roots Explore Our Hubs Menu Placement
 - [x] Make New Roots a prominent, descriptive item inside the expanded desktop Explore Our Hubs menu and confirm equivalent mobile-menu discovery
@@ -3241,3 +3241,6 @@
 - [x] Add positive and negative regression coverage for source-backed professional-card address and website visibility
 - [x] Validate the authenticated workflow, mixed-source fallback, and professional-card eligibility safeguards; the next scheduled run will exercise the deployed fallback against live sources
 - [x] Allow the automated writer to skip an inaccessible source while retaining only retrievable authoritative sources and a clear minimum-source safeguard
+
+## November19 combined release verification
+Release18279189, fresh index-Bgk5ogfw.js:736 focused source checks, TypeScript/build/diff and21 distinct preview cases pass. All31 trusted initial page cards, six exact public toolkit binaries/SHA-256 signatures, sitemap/private/404 safeguards and all12 full new-scope production browser cases pass together at18:56 UTC. Existing adult-led learning/finder acceptance also passes all nine retained cases across full/targeted preview runs. Four added preview and four production decoded-image cases also pass; final totals are25 distinct preview and16 production cases. Final decoded desktop/phone visuals reviewed; the refinement does not change runtime. Existing restricted Magazine launch tasks remain blocked, not completed or activated.
