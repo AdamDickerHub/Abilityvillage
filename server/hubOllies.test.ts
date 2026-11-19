@@ -300,8 +300,8 @@ function heroFor(
   );
 }
 
-describe("uniqueOllies: approved 28-root registry and two separate program images", () => {
-  it("contains exactly the 28 matched approved public keys, with unique IDs and managed URLs", () => {
+describe("Hub Ollies: 28 unique themed roots, two approved standard roots and two separate program images", () => {
+  it("covers all30 public keys while retaining unique IDs/managed URLs for the28 themed variants", () => {
     expect(Object.keys(registry.HUB_OLLIES).sort()).toEqual(
       [...MAPPED_KEYS, ...STANDARD].sort()
     );
@@ -564,7 +564,7 @@ describe("HubOllieImage: reusable full-canvas DOM metadata", () => {
 
 describe("Hub footer variants preserve original global footer and all navigation", () => {
   for (const key of PUBLIC_HUB_WEBSITE_KEYS) {
-    it(`${key}: own compact image or explicit-gap global fallback, all 30 links and urgent/policy destinations`, () => {
+    it(`${key}: own compact or approved standard image, all30 links and urgent/policy destinations`, () => {
       const website = hubWebsiteContent[key],
         asset = registry.getHubOllie(key);
       const html = render(

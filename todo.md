@@ -1,7 +1,7 @@
 ## Standard Ollie for two remaining hubs — November19,2026
 - [x] Apply user-approved standard waving Ollie to Kinship Care and Assistive Technology hero/footer registry entries; preserve all other art and content.
 - [x] Pass565 source safeguards/TypeScript/build and allfour actual desktop/phone preview checks; release checkpoint follows.
-- [ ] Verify the fresh trusted public two-hub release and complete final audit.
+- [x] Verify e68aa62e / index-C9r6rjlB: two trusted public cards/two reused assets and allfour actual desktop/phone hub cases pass; final audit complete.
 
 ## Labelled hub-specific Ollies — November19,2026
 - [x] Access supplied Drive folder and preserve all33 originals; source Drive files unchanged.

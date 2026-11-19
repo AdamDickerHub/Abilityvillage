@@ -11,3 +11,7 @@ Validation in progress: source and dependency safety, real desktop/phone preview
 ## Candidate validation complete
 
 TypeScript, production build, clean diff and565 focused registry/mascot/route/badge/footer preservation assertions passed. Allfour actual Kinship Care/Assistive Technology1280px/390px preview cases passed, requiring decoded original1199×1312 standard hero and320×350 compact footer artwork, object-contain/full canvas,110px footer art, retained30-hub/urgent links and canonical metadata with no overflow. Preview images were reviewed. The standard source constants are unchanged; the existing import path re-exports the base constants to avoid circular dependency. No new file/asset claims were invented. Public checkpoint/live verification remains pending.
+
+## Published and verified
+
+Runtime checkpointe68aa62e published as `assets/index-C9r6rjlB.js`. Both trustedHTTPS raw public/canonical/no-noindex cards and both originalstandard WebP signatures passed. Allfour actualpublic1280px/390px KinshipCare andAssistiveTechnology cases passed, verifying full original1199×1312 art, correct320×350 compact asset,110px larger footer, fullcanvas/object-contain, all30footer links/urgent path and canonical/nooverflow. Published visuals were reviewed. All30 canonical hubs now have approved mascots:28distinctthemed and2user-approvedstandard. All originaldata/services/branding/privacy boundaries are retained. Finalcheckpoint changes onlyaudit/tracker and clearer test descriptions, notruntime orartwork.
