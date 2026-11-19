@@ -1,7 +1,12 @@
+import { useMemo } from "react";
 import { Link } from "wouter";
 import { ArrowLeft, ArrowRight, BookOpen } from "lucide-react";
 import PageLayout from "@/components/PageLayout";
 import SelfAdvocacyWorksheet from "@/components/SelfAdvocacyWorksheet";
+import {
+  getSelfAdvocacyChapterCopy,
+  SELF_ADVOCACY_COMMUNICATION_CARD_PROMPTS,
+} from "@shared/selfAdvocacyHubCopy";
 import {
   getSelfAdvocacyChapter,
   SELF_ADVOCACY_CHAPTERS,
@@ -25,6 +30,20 @@ export default function SelfAdvocacyLearningChapter({
 }: SelfAdvocacyLearningChapterProps) {
   // Exact IDs only: no fuzzy matching or guessed substitute topics.
   const chapter = getSelfAdvocacyChapter(params.chapter);
+  const chapterCopy = chapter ? getSelfAdvocacyChapterCopy(chapter.id) : null;
+  const communicationCard = useMemo(
+    () =>
+      chapter?.id === "finding-my-voice"
+        ? {
+            ...chapter,
+            id: "communication-card",
+            title: "Show people how you communicate",
+            activityTitle: "Make a communication card",
+            prompts: [...SELF_ADVOCACY_COMMUNICATION_CARD_PROMPTS],
+          }
+        : null,
+    [chapter]
+  );
   const pathname = selfAdvocacyChapterHref(params.chapter);
   const chapterIndex = chapter
     ? SELF_ADVOCACY_CHAPTERS.findIndex(item => item.id === chapter.id)
@@ -37,10 +56,13 @@ export default function SelfAdvocacyLearningChapter({
   return (
     <PageLayout
       key={params.chapter}
-      title={chapter?.title ?? "Let's find a learning topic"}
+      title={
+        chapterCopy?.label ?? chapter?.title ?? "Let's find a learning topic"
+      }
       subtitle={
-        chapter?.summary ??
-        "This topic is not available, but the learning path is here whenever you want to explore."
+        chapter
+          ? `Chapter ${chapter.number} of ${SELF_ADVOCACY_CHAPTERS.length} · ${chapter.title}`
+          : "This topic is not available, but the learning path is here whenever you want to explore."
       }
       section="community"
       heroPresentation="subtle"
@@ -111,11 +133,30 @@ export default function SelfAdvocacyLearningChapter({
               aria-label="About this topic"
               className="rounded-2xl border border-teal-200 bg-white p-5 sm:p-7"
             >
-              <p className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-teal-800">
+              <p className="flex items-center gap-2 text-base font-semibold uppercase tracking-wide text-teal-800">
                 <BookOpen aria-hidden="true" className="h-5 w-5 shrink-0" />
                 Topic {chapter.number} · Choose what fits
               </p>
               <div className="mt-4 space-y-4 text-lg leading-relaxed text-slate-700">
+                {communicationCard && (
+                  <>
+                    <p>
+                      If someone asks you a question and expects you to answer
+                      right away, you can ask for more time. You can also type,
+                      write, sign, gesture, or use augmentative and alternative
+                      communication (AAC).
+                    </p>
+                    <p>
+                      You could say, type, or write “Please give me a moment to
+                      think” or “Can I type my answer?”
+                    </p>
+                    <p>
+                      If someone asks another person to answer for you, you
+                      could type, write, or say “Please ask me directly. I’ll
+                      tell you if I want help.”
+                    </p>
+                  </>
+                )}
                 {chapter.intro.map((paragraph, index) => (
                   <p key={index}>{paragraph}</p>
                 ))}
@@ -156,7 +197,7 @@ export default function SelfAdvocacyLearningChapter({
               className="space-y-6 rounded-2xl border border-teal-200 bg-white p-5 sm:p-7"
             >
               <div>
-                <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-teal-800">
+                <p className="mb-2 text-base font-semibold uppercase tracking-wide text-teal-800">
                   An optional activity
                 </p>
                 <h2
@@ -183,6 +224,33 @@ export default function SelfAdvocacyLearningChapter({
                 <SelfAdvocacyWorksheet item={chapter} />
               )}
             </section>
+
+            {communicationCard && (
+              <section
+                data-testid="communication-card"
+                aria-labelledby="communication-card-heading"
+                className="space-y-6 rounded-2xl border border-teal-200 bg-white p-5 sm:p-7"
+              >
+                <div>
+                  <p className="mb-2 text-base font-semibold uppercase tracking-wide text-teal-800">
+                    Another optional activity
+                  </p>
+                  <h2
+                    id="communication-card-heading"
+                    className="scroll-mt-36 text-2xl font-bold leading-snug text-slate-950"
+                    style={{ fontFamily: "'Playfair Display', serif" }}
+                  >
+                    {communicationCard.activityTitle}
+                  </h2>
+                  <p className="mt-3 text-base leading-relaxed text-slate-700">
+                    Finish any line you want to use. Keep your card private or
+                    show someone the parts you want them to see. You can skip
+                    this activity or use paper, drawing, or AAC instead.
+                  </p>
+                </div>
+                <SelfAdvocacyWorksheet item={communicationCard} />
+              </section>
+            )}
 
             {chapter.tips.length > 0 && (
               <aside
@@ -238,7 +306,7 @@ export default function SelfAdvocacyLearningChapter({
                     href={selfAdvocacyChapterHref(previous.id)}
                     className="min-h-11 min-w-0 rounded-xl border border-slate-200 bg-white p-4 text-slate-800 hover:border-teal-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2"
                   >
-                    <span className="flex items-center gap-2 text-sm font-semibold text-teal-800">
+                    <span className="flex items-center gap-2 text-base font-semibold text-teal-800">
                       <ArrowLeft
                         aria-hidden="true"
                         className="h-4 w-4 shrink-0"
@@ -246,7 +314,8 @@ export default function SelfAdvocacyLearningChapter({
                       Previous topic · {previous.number}
                     </span>
                     <span className="mt-2 block text-lg font-bold leading-snug">
-                      {previous.title}
+                      {getSelfAdvocacyChapterCopy(previous.id)?.label ??
+                        previous.title}
                     </span>
                   </Link>
                 )}
@@ -255,7 +324,7 @@ export default function SelfAdvocacyLearningChapter({
                     href={selfAdvocacyChapterHref(next.id)}
                     className="min-h-11 min-w-0 rounded-xl border border-slate-200 bg-white p-4 text-slate-800 hover:border-teal-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2"
                   >
-                    <span className="flex items-center gap-2 text-sm font-semibold text-teal-800">
+                    <span className="flex items-center gap-2 text-base font-semibold text-teal-800">
                       Next topic · {next.number}
                       <ArrowRight
                         aria-hidden="true"
@@ -263,7 +332,7 @@ export default function SelfAdvocacyLearningChapter({
                       />
                     </span>
                     <span className="mt-2 block text-lg font-bold leading-snug">
-                      {next.title}
+                      {getSelfAdvocacyChapterCopy(next.id)?.label ?? next.title}
                     </span>
                   </Link>
                 )}

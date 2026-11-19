@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import { PRACTICAL_TOOL_CATEGORIES as categories, filterPracticalTools, practicalToolHref } from "../shared/selfAdvocacyToolSearch";
 import { SELF_ADVOCACY_LEARNING_ROOT as root } from "../shared/selfAdvocacyLearning";
 
+import { SELF_ADVOCACY_LANDING_TITLE } from "../shared/selfAdvocacyHubCopy";
 const base = process.env.TEST_BASE_URL || "http://localhost:3000";
 const live = process.env.LIVE_SELF_ADVOCACY === "1";
 const output = "/home/ubuntu/reports/neuro-practical-search-2026-11-19";
@@ -47,7 +48,7 @@ describe("Practical-tool discovery and in-memory worksheet preservation", () => 
   for (const alias of [false, true]) for (const width of [1280, 390]) it(`${alias ? "alias" : "main"} ${width}px: combined filters, same-host tool links, edited-note retention and reload privacy`, async () => {
     await journey(alias, width, async (page, origin, leaks) => {
       await go(page, origin, alias ? "/" : "/self-advocates");
-      expect(await page.locator("h1").textContent()).toBe("Neurodivergent Adults & Self-Advocacy");
+      expect(await page.locator("h1").textContent()).toBe(SELF_ADVOCACY_LANDING_TITLE);
       const hubFinder = page.getByTestId("practical-tool-finder");
       await hubFinder.waitFor({ timeout: 60000 });
       const hubSearch = hubFinder.getByRole("searchbox", { name: "Search practical tools", exact: true });

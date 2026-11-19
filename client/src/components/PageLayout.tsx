@@ -76,7 +76,7 @@ export default function PageLayout({
   const rootWebsite = getHubWebsiteContentForRoot(rootPath);
   const websiteKey = rootWebsite?.key;
   const effectivePresentation = rootWebsite ? "image-header" : heroPresentation;
-  const displayTitle = rootWebsite?.name ?? hubRecord?.title ?? title;
+  const displayTitle = rootWebsite?.landingTitle ?? rootWebsite?.name ?? hubRecord?.title ?? title;
   const effectiveHeroColor = rootWebsite?.accentColor ?? accentColor ?? heroColor;
 
   // Build the full breadcrumb trail. Canonical hub roots use the shared registry

@@ -13,7 +13,7 @@ const escape = (value: string) => value.replace(/&/g, "&amp;").replace(/"/g, "&q
 const requested = [
   ["parents", "Parents & Families", "Disability Resources for Parents & Families"],
   ["caregivers", "Caregiver Support", "Caregiver Support, Respite Care & Resources"],
-  ["self-advocates", "Neurodivergent Adults & Self-Advocacy", "Resources & Self-Advocacy for Neurodivergent Adults"],
+  ["self-advocates", "Neurodivergent Adults & Self-Advocacy", "Self-Advocacy for Autistic Adults"],
   ["foster-care", "Foster & Adoptive Families", "Support for Foster & Adoptive Families of Children With Disabilities"],
   ["veterans", "Veterans & Military Families", "Disability Support for Veterans & Military Families"],
   ["education", "Special Education & School Support", "Special Education, IEPs & School Accommodations"],

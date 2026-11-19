@@ -1,5 +1,19 @@
 # AbilityHub TODO
 
+## Current request November 19 afternoon: Chase Prieve recordings in Communication & Accessibility
+- [x] Read the supplied DOCX and extract all exact video/episode/audio links, recommended order and publishing conditions. Start one reviewer per eight recordings, keeping unconfirmed captions/video types honest and transcripts/videos offsite.
+- [x] Add a featured interview/ordered CareLab pathway, separately labeled vendor testimonial/audio library, text summaries/transcript alternatives and four original product-neutral companion guides to /communication-accessibility; retain existing guides/resources/checklist/urgent navigation, no new collection/player tracking and no unapproved personal profile.
+- [ ] Validate verified/unverified disclosures, ordering, exact safe links, original guide access and keyboard/mobile layout; complete source/build/checkpoint and trusted live verification along with the pending self-copy/Veterans launch.
+
+## Current request November 19 afternoon: Veteran Entrepreneurship sub-village
+- [x] Source-review the initial four-stage business-development roadmap and free official/nonprofit support; create editable business plan, startup/branding/networking workbook, marketing calendar, financial planning spreadsheet and printable checklist.
+- [x] Build /veterans/entrepreneurship with the supplied title/tagline, native optional working notes, real downloadable tools, verified resource disclosures, accessibility guidance and disclosed organizer-provided Lisa Benson co-lead role. Integrate Veterans discovery, metadata/sitemap while preserving current program/Academy and exact aliases. Academy expansion, mentor matching and business directory are future phases; new subhub badge was described but not attached.
+- [ ] Validate files/formulas, responsive/keyboard/current-edit export/privacy and same-host browser behavior, source/status/SEO/build/checkpoint and trusted production checks before completion.
+
+## Current request November 19 afternoon: Supplied Self-Advocacy hub copy
+- [x] Read the supplied DOCX and its final approval conditions; integrate autistic-adult landing copy, six today choices and twelve direct chapter labels while retaining original guidance/subtitles/routes and the practical-tools finder. Add optional memory-only communication card and honest contributor/voices placeholders; preserve Sue's separate biography/excerpt/artwork/adaptation/PDF approval holds.
+- [ ] Complete actual desktop/phone main/alias copy/card/keyboard/export/privacy and retained learning/finder checks; TypeScript/build/checkpoint and trusted live verification before final completion.
+
 ## Current request November 19: Neurodiversity practical-tools search and categories
 - [x] Define exact topic categories for the five existing practical tools with case/accent/punctuation-normalized source-only search, combined filters, query-aware counts and safe same-host deep links; fourteen pure helper/privacy tests pass.
 - [x] Add the shared labeled search, six category choices including All tools, query-aware counts, clear/reset and no-results help on hub/overview. Full-mode worksheets remain mounted and close while filtered out; valid tool anchors open/focus the existing guidance. No new storage, query URL, data submission or source/tool/identity/route changes. TypeScript/build,520 focused source/status/metadata checks, all four desktop/390px main/alias finder/privacy/export journeys and two retained learning/clipboard/print cases pass; preview visuals reviewed.

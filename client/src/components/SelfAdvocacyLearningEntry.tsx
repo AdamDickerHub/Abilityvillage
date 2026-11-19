@@ -5,27 +5,9 @@ import {
   SELF_ADVOCACY_CHAPTERS,
   SELF_ADVOCACY_LEARNING_ROOT,
   SELF_ADVOCACY_PRACTICAL_TOOLS,
-  SELF_ADVOCACY_TOPIC_GROUPS,
   selfAdvocacyChapterHref,
 } from "@shared/selfAdvocacyLearning";
-
-const topicDescriptions: Record<
-  (typeof SELF_ADVOCACY_TOPIC_GROUPS)[number]["id"],
-  string
-> = {
-  "understanding-myself":
-    "Choose your own descriptions. Notice strengths, preferences, support needs, and what you want to keep private.",
-  "finding-my-voice":
-    "Find ways to communicate that work for you, including writing, AAC, signing, gesture, or speech.",
-  "trust-and-boundaries":
-    "Take time to build trust, ask questions, and decide what is a yes, maybe, or no for you.",
-  "listening-to-my-needs":
-    "Notice energy and sensory demands, make room for hard days, and consider a workable adjustment.",
-  "creative-expression":
-    "Explore ideas in your own way. Creative work can be private, unfinished, adapted, or skipped.",
-  "belonging-and-next-steps":
-    "Look for connection that respects your needs and choose a small next step on your own terms.",
-};
+import { getSelfAdvocacyChapterCopy } from "@shared/selfAdvocacyHubCopy";
 
 export default function SelfAdvocacyLearningEntry() {
   return (
@@ -33,7 +15,7 @@ export default function SelfAdvocacyLearningEntry() {
       id="self-advocacy-learning"
       data-testid="self-advocacy-learning-entry"
       aria-labelledby="self-advocacy-learning-heading"
-      className="rounded-2xl border border-orange-200 bg-orange-50/70 p-6 text-base text-slate-800 md:p-9"
+      className="rounded-2xl border border-orange-200 bg-orange-50 p-6 text-base text-slate-800 md:p-9"
     >
       <div className="grid gap-7 lg:grid-cols-[minmax(0,1fr)_19rem]">
         <div>
@@ -45,19 +27,19 @@ export default function SelfAdvocacyLearningEntry() {
             className="mt-3 text-3xl font-bold leading-tight text-slate-950 md:text-4xl"
             style={{ fontFamily: "'Playfair Display', serif" }}
           >
-            Understanding yourself. Finding your voice.
+            Use the self-advocacy learning pages
           </h2>
           <p className="mt-4 max-w-3xl leading-relaxed">
-            Start with what matters to you today: a need, a boundary, a way to
-            communicate, or a next step. Speaking, writing, AAC (augmentative
-            and alternative communication), signing, and gesture are all valid.
-            Finding your voice does not mean you have to speak aloud.
+            Pick the chapter that fits what you want help with today. Read it
+            online and try one activity. You can write, type, draw, use AAC
+            (augmentative and alternative communication), or think it through
+            privately. Skip anything you don’t want to do. The guides are free
+            to read without an account.
           </p>
           <p className="mt-3 max-w-3xl leading-relaxed">
-            You choose your identity language, whether you identify as
-            neurodivergent or are exploring your experiences. Self-exploration
-            is not a diagnosis. You do not have to mask, make eye contact, or
-            disclose personal history to use these pages.
+            You choose your identity language. Self-exploration is not a
+            diagnosis. You do not have to mask, make eye contact, or disclose
+            personal history to use these pages.
           </p>
         </div>
         <div className="border-l-2 border-orange-200 pl-5 lg:self-start">
@@ -67,15 +49,14 @@ export default function SelfAdvocacyLearningEntry() {
             {SELF_ADVOCACY_PRACTICAL_TOOLS.length} practical tools
           </p>
           <p className="mt-2 leading-relaxed">
-            No account, required order, completion target, or personal
-            disclosure. Read one page, reflect privately, adapt an activity, or
-            stop whenever you want.
+            No required order or completion target. Read one page, adapt an
+            activity, or stop whenever you want.
           </p>
           <Link
             href={SELF_ADVOCACY_LEARNING_ROOT}
             className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg bg-teal-800 px-4 py-3 font-semibold text-white hover:bg-teal-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-800 focus-visible:ring-offset-2"
           >
-            Explore all learning topics{" "}
+            Browse all learning chapters{" "}
             <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
           </Link>
         </div>
@@ -84,39 +65,44 @@ export default function SelfAdvocacyLearningEntry() {
       <SelfAdvocacyPracticalTools variant="links" />
 
       <h3 className="mt-8 text-xl font-bold text-slate-950">
-        Choose a starting theme
+        Choose a chapter
       </h3>
-      <div className="mt-3 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
-        {SELF_ADVOCACY_TOPIC_GROUPS.map(topic => {
-          const firstChapter = SELF_ADVOCACY_CHAPTERS.find(
-            chapter => chapter.number === topic.chapters[0]
-          );
+      <nav
+        aria-label="Self-advocacy learning chapters"
+        className="mt-3 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3"
+      >
+        {SELF_ADVOCACY_CHAPTERS.map(chapter => {
+          const copy = getSelfAdvocacyChapterCopy(chapter.id);
           return (
             <Link
-              key={topic.id}
-              data-topic-id={topic.id}
-              href={
-                firstChapter
-                  ? selfAdvocacyChapterHref(firstChapter.id)
-                  : SELF_ADVOCACY_LEARNING_ROOT
-              }
-              className="group min-h-11 rounded-md border-t border-orange-200 py-5 hover:bg-white/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-800 focus-visible:ring-offset-2"
+              key={chapter.id}
+              data-chapter-id={chapter.id}
+              href={selfAdvocacyChapterHref(chapter.id)}
+              className="group min-h-11 rounded-md border-t border-orange-200 py-4 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-800 focus-visible:ring-offset-2"
             >
-              <h4 className="flex items-center gap-2 text-lg font-bold text-teal-900 group-hover:underline">
-                {topic.title}{" "}
-                <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+              <h4 className="flex items-start gap-2 text-lg font-bold text-teal-900 group-hover:underline">
+                <span>
+                  {String(chapter.number).padStart(2, "0")}{" "}
+                  {copy?.label ?? chapter.title}
+                </span>
+                <ArrowRight
+                  aria-hidden="true"
+                  className="mt-1 h-4 w-4 shrink-0"
+                />
               </h4>
+              <p className="mt-1 font-medium text-slate-800">{chapter.title}</p>
               <p className="mt-2 leading-relaxed text-slate-700">
-                {topicDescriptions[topic.id]}
+                {copy?.summary ?? chapter.summary}
               </p>
             </Link>
           );
         })}
-      </div>
+      </nav>
       <p className="mt-4 border-t border-orange-200 pt-4 leading-relaxed text-slate-700">
-        These learning pages are original Ability Village writing, not personal
-        testimony, clinical guidance, or legal advice. They offer preparation
-        ideas, not a promise of an accommodation or outcome.
+        These learning pages are original Ability Village guidance, not Sue
+        Bayley’s approved workbook, personal testimony, clinical guidance, or
+        legal advice. They offer preparation ideas, not a promise of an
+        accommodation or outcome.
       </p>
     </section>
   );

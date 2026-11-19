@@ -11,9 +11,14 @@ import PrintShareBar from "@/components/PrintShareBar";
 import OrgFilterBar, { type OrgItem } from "@/components/OrgFilterBar";
 import RelatedResources from "@/components/RelatedResources";
 import HubProductCollection from "@/components/HubProductCollection";
-import { GuidedStartCta } from "@/components/StartWithSituation";
 import SelfAdvocacyLearningEntry from "@/components/SelfAdvocacyLearningEntry";
+import SelfAdvocacyContributorVoices from "@/components/SelfAdvocacyContributorVoices";
 import { SELF_ADVOCACY_LEARNING_ROOT } from "@shared/selfAdvocacyLearning";
+import {
+  SELF_ADVOCACY_COMMUNICATION_INTRO,
+  SELF_ADVOCACY_LANDING_TITLE,
+  SELF_ADVOCACY_TODAY_CHOICES,
+} from "@shared/selfAdvocacyHubCopy";
 
 const navy = "oklch(0.22 0.06 240)";
 const coral = "oklch(0.60 0.15 30)";
@@ -246,7 +251,7 @@ export default function SelfAdvocatesPage() {
   return (
     <PageLayout
       section="community"
-      title="Neurodivergent Adults & Self-Advocacy"
+      title={SELF_ADVOCACY_LANDING_TITLE}
       subtitle="Practical learning, support, and general rights information for adults. Choose your own words, communication methods, and next steps."
       heroImage="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=1200&q=80"
       heroColor={coral}
@@ -260,16 +265,57 @@ export default function SelfAdvocatesPage() {
     >
       <div className="py-10 text-base md:py-14">
         <div className="container space-y-14 md:space-y-16">
-          <div className="[&_p]:text-base [&_a]:text-base [&_a]:min-h-11">
-            <GuidedStartCta
-              audience="self-advocates"
-              message="Choose one theme that fits today. The free learning pages offer optional reflection, communication ideas, and small practical steps—no account or personal disclosure required."
-              href={SELF_ADVOCACY_LEARNING_ROOT}
-              actionLabel="Explore free learning"
-            />
-          </div>
+          <section aria-labelledby="today-choices-heading">
+            <div className="max-w-3xl space-y-3 leading-relaxed text-slate-700">
+              <p>{SELF_ADVOCACY_COMMUNICATION_INTRO}</p>
+            </div>
+            <Link
+              href="/self-advocates/crisis-support#crisis-guide"
+              className={`mt-3 inline-flex items-center gap-2 py-2 font-semibold text-teal-900 underline underline-offset-4 ${linkFocus}`}
+            >
+              Need urgent support? Go to the crisis guide{" "}
+              <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+            </Link>
+            <h2
+              id="today-choices-heading"
+              className="mt-7 text-3xl font-bold"
+              style={headingStyle}
+            >
+              What do you need today?
+            </h2>
+            <p className="mt-3 max-w-3xl leading-relaxed text-slate-700">
+              Choose a guide that fits. The example phrases below are
+              illustrative scripts you can adapt, not quotes or personal
+              testimony.
+            </p>
+            <nav
+              aria-label="What do you need today?"
+              className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
+            >
+              {SELF_ADVOCACY_TODAY_CHOICES.map(choice => (
+                <Link
+                  key={choice.label}
+                  href={choice.href}
+                  className={`group border border-teal-200 bg-teal-50 p-5 hover:border-teal-700 hover:bg-white ${linkFocus}`}
+                >
+                  <h3 className="flex items-start justify-between gap-3 text-lg font-bold text-teal-900 group-hover:underline">
+                    {choice.label}{" "}
+                    <ArrowRight
+                      aria-hidden="true"
+                      className="mt-1 h-4 w-4 shrink-0"
+                    />
+                  </h3>
+                  <p className="mt-2 leading-relaxed text-slate-700">
+                    {choice.description}
+                  </p>
+                </Link>
+              ))}
+            </nav>
+          </section>
 
           <SelfAdvocacyLearningEntry />
+
+          <SelfAdvocacyContributorVoices />
 
           <section
             aria-labelledby="life-plan-heading"

@@ -56,6 +56,7 @@ export const CLIENT_STATIC_ROUTES = [
   "/veterans/partner-with-us",
   "/veterans/ai-transition/academy",
   "/veterans/ai-transition",
+  "/veterans/entrepreneurship",
   "/veterans",
   "/self-advocates",
   "/technology",

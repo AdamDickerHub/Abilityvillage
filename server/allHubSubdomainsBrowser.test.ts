@@ -149,10 +149,10 @@ async function expectDirectRoot(page: Page, alias: Alias, website: HubWebsiteCon
   const hero = main.getByTestId("hub-image-header");
   await hero.waitFor({ state: "visible" });
   expect(await hero.count()).toBe(1);
-  const heading = hero.getByRole("heading", { level: 1, name: website.name, exact: true });
+  const heading = hero.getByRole("heading", { level: 1, name: website.landingTitle ?? website.name, exact: true });
   await heading.waitFor({ state: "visible" });
   expect(await page.locator("h1").count()).toBe(1);
-  expect(await heading.innerText()).toBe(website.name);
+  expect(await heading.innerText()).toBe(website.landingTitle ?? website.name);
   const image = hero.getByTestId("hub-header-image");
   await image.waitFor({ state: "visible" });
   expect(await image.count()).toBe(1);

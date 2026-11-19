@@ -1,3 +1,5 @@
+import { SELF_ADVOCACY_DIRECT_CHAPTER_LABELS } from "./selfAdvocacyEditorialCopy";
+
 export interface SelfAdvocacyLearningItem {
   id: string;
   number: number;
@@ -1305,7 +1307,7 @@ export function getSelfAdvocacyLearningMetadata(pathname: string) {
   if (path.startsWith(`${SELF_ADVOCACY_LEARNING_ROOT}/`)) {
     const chapter = getSelfAdvocacyChapter(path.slice(SELF_ADVOCACY_LEARNING_ROOT.length + 1));
     return chapter ? {
-      title: `${chapter.title} — Self-Advocacy Learning | Ability Village`,
+      title: `${SELF_ADVOCACY_DIRECT_CHAPTER_LABELS.find(item => item.number === chapter.number)?.label ?? chapter.title} — Self-Advocacy Learning | Ability Village`,
       description: chapter.summary,
       canonicalPath: path,
       noindex: false,

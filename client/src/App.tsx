@@ -141,6 +141,7 @@ const VeteransMentalHealth = lazy(() => import("./pages/veterans/VeteransMentalH
 const VeteransBenefits = lazy(() => import("./pages/veterans/VeteransBenefits"));
 const VeteransHousing = lazy(() => import("./pages/veterans/VeteransHousing"));
 const VeteransAITransition = lazy(() => import("./pages/veterans/VeteransAITransition"));
+const VeteransEntrepreneurship = lazy(() => import("./pages/veterans/VeteransEntrepreneurship"));
 const VeteransAcademyOverview = lazy(() => import("./pages/veterans/VeteransAcademyOverview"));
 const VeteransAcademyLesson = lazy(() => import("./pages/veterans/VeteransAcademyLesson"));
 const VeteransTransportation = lazy(() => import("./pages/veterans/VeteransTransportation"));
@@ -486,6 +487,7 @@ function Router() {
       <Route path="/veterans/ai-transition/academy/:moduleId">{({ moduleId }) => <VeteransAcademyLesson key={moduleId} moduleId={moduleId} />}</Route>
       <Route path="/veterans/ai-transition/academy" component={VeteransAcademyOverview} />
       <Route path="/veterans/ai-transition" component={VeteransAITransition} />
+      <Route path="/veterans/entrepreneurship" component={VeteransEntrepreneurship} />
       <Route path="/veterans" component={VeteransPage} />
       <Route path="/self-advocates" component={SelfAdvocatesPage} />
       <Route path="/technology" component={TechnologyPage} />

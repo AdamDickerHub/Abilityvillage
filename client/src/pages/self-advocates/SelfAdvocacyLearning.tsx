@@ -4,6 +4,7 @@ import PageLayout from "@/components/PageLayout";
 import SEO from "@/components/SEO";
 import SelfAdvocacyPracticalTools from "@/components/SelfAdvocacyPracticalTools";
 import { getHubWebsiteContentForRoot } from "@shared/hubWebsiteContent";
+import { getSelfAdvocacyChapterCopy } from "@shared/selfAdvocacyHubCopy";
 import {
   getSelfAdvocacyLearningMetadata,
   SELF_ADVOCACY_CHAPTERS,
@@ -38,9 +39,11 @@ export function LearningPageMetadata({ pathname }: { pathname: string }) {
 export function LearningContentStatement() {
   return (
     <p className="text-base leading-relaxed text-slate-600">
-      Original Ability Village practical education for adults. This is general
-      information, not a diagnosis, clinical assessment, treatment, or legal
-      advice. You decide what fits your life and what to share.
+      These web pages remain original Ability Village practical guidance for
+      adults. Contributor workbook content will be reviewed separately before
+      publication. This is general information, not a diagnosis, clinical
+      assessment, treatment, or legal advice. You decide what fits your life and
+      what to share.
     </p>
   );
 }
@@ -77,7 +80,7 @@ export default function SelfAdvocacyLearning() {
             className="grid gap-6 rounded-2xl border border-teal-200 bg-white p-5 sm:p-7 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]"
           >
             <div className="min-w-0">
-              <p className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-teal-800">
+              <p className="flex items-center gap-2 text-base font-semibold uppercase tracking-wide text-teal-800">
                 <BookOpen aria-hidden="true" className="h-5 w-5 shrink-0" />
                 Start where you are
               </p>
@@ -134,32 +137,38 @@ export default function SelfAdvocacyLearning() {
                     {group.title}
                   </h2>
                   <div className="mt-5 grid min-w-0 gap-4 md:grid-cols-2">
-                    {chapters.map(chapter => (
-                      <Link
-                        key={chapter.id}
-                        href={selfAdvocacyChapterHref(chapter.id)}
-                        data-testid="chapter-card"
-                        data-chapter-id={chapter.id}
-                        className="flex min-h-11 min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-5 text-slate-800 shadow-sm hover:border-teal-600 hover:bg-teal-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2 sm:p-6"
-                      >
-                        <span className="text-sm font-semibold uppercase tracking-wide text-teal-800">
-                          Topic {chapter.number}
-                        </span>
-                        <h3 className="mt-2 text-xl font-bold leading-snug text-slate-950">
-                          {chapter.title}
-                        </h3>
-                        <p className="mt-3 flex-1 text-base leading-relaxed text-slate-700">
-                          {chapter.summary}
-                        </p>
-                        <span className="mt-5 inline-flex items-center gap-2 text-base font-semibold text-teal-800">
-                          Explore this topic
-                          <ArrowRight
-                            aria-hidden="true"
-                            className="h-4 w-4 shrink-0"
-                          />
-                        </span>
-                      </Link>
-                    ))}
+                    {chapters.map(chapter => {
+                      const copy = getSelfAdvocacyChapterCopy(chapter.id);
+                      return (
+                        <Link
+                          key={chapter.id}
+                          href={selfAdvocacyChapterHref(chapter.id)}
+                          data-testid="chapter-card"
+                          data-chapter-id={chapter.id}
+                          className="flex min-h-11 min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-5 text-slate-800 shadow-sm hover:border-teal-600 hover:bg-teal-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2 sm:p-6"
+                        >
+                          <span className="text-base font-semibold uppercase tracking-wide text-teal-800">
+                            Chapter {chapter.number}
+                          </span>
+                          <h3 className="mt-2 text-xl font-bold leading-snug text-slate-950">
+                            {copy?.label ?? chapter.title}
+                          </h3>
+                          <p className="mt-2 text-base font-semibold leading-relaxed text-slate-600">
+                            {chapter.title}
+                          </p>
+                          <p className="mt-3 flex-1 text-base leading-relaxed text-slate-700">
+                            {copy?.summary ?? chapter.summary}
+                          </p>
+                          <span className="mt-5 inline-flex items-center gap-2 text-base font-semibold text-teal-800">
+                            Explore this topic
+                            <ArrowRight
+                              aria-hidden="true"
+                              className="h-4 w-4 shrink-0"
+                            />
+                          </span>
+                        </Link>
+                      );
+                    })}
                   </div>
                 </section>
               );

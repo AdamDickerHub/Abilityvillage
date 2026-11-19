@@ -9,7 +9,7 @@ export const HUB_PAGE_TITLES = {
   },
   "self-advocates": {
     menuLabel: "Neurodivergent Adults & Self-Advocacy",
-    seoTitle: "Resources & Self-Advocacy for Neurodivergent Adults",
+    seoTitle: "Self-Advocacy for Autistic Adults",
   },
   "foster-care": {
     menuLabel: "Foster & Adoptive Families",

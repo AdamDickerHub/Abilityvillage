@@ -21,7 +21,7 @@ interface HubWebsiteHeroProps {
 export default function HubWebsiteHero({
   title, subtitle, image, imageAlt, eyebrow, intro, accentColor, crisisHref, actions = [],
 }: HubWebsiteHeroProps) {
-  const matchingHub = Object.values(hubWebsiteContent).find(hub => hub.name === title && hub.image === image);
+  const matchingHub = Object.values(hubWebsiteContent).find(hub => (hub.name === title || hub.landingTitle === title) && hub.image === image);
   return (
     <section data-testid="hub-image-header" className="overflow-hidden border-b border-stone-200 bg-[#f8f5ef] text-slate-950">
       <div className="container py-8 sm:py-10 lg:py-14">

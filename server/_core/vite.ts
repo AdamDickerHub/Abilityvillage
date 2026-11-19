@@ -15,6 +15,7 @@ import { LEGAL_RIGHTS_PATH, LEGAL_RIGHTS_TITLE, LEGAL_RIGHTS_DESCRIPTION } from 
 import { NY_DENTAL_WORKBOOK_PATH, NY_DENTAL_WORKBOOK_TITLE, NY_DENTAL_WORKBOOK_DESCRIPTION } from "../../shared/nyDentalWorkbook";
 import { getVeteransAcademyMetadata } from "../../shared/veteransAcademyMetadata";
 import { getSelfAdvocacyLearningMetadata } from "../../shared/selfAdvocacyLearning";
+import { getVeteranBusinessMetadata } from "../../shared/veteranEntrepreneurship";
 import { MAGAZINE_COVER, MAGAZINE_PREVIEW_TITLE, MAGAZINE_PREVIEW_DESCRIPTION, MAGAZINE_COVER_ALT, MAGAZINE_COVER_WIDTH, MAGAZINE_COVER_HEIGHT } from "../../shared/magazinePreview";
 import { getCanonicalUrl } from "../../shared/canonicalUrl";
 import { getIndexingPath, getRobotsPolicy } from "../../shared/publicIndexingPolicy";
@@ -190,6 +191,13 @@ function previewForRoute(requestUrl: string): RoutePreview {
     siteName: `Ability Village · ${hubWebsite.name}`,
   };
   if (path === "/admin" || path.startsWith("/admin/") || path === "/editors" || path.startsWith("/editors/")) return PRIVATE_WORKSPACE_PREVIEW;
+  const business = getVeteranBusinessMetadata(path);
+  if (business) {
+    const veteransHub = getHubWebsiteContentForRoot("/veterans")!;
+    return { title: business.title, description: business.description,
+      image: new URL(veteransHub.image, CANONICAL_ORIGIN).toString(), imageAlt: veteransHub.imageAlt,
+      imageWidth: 1440, imageHeight: 960, siteName: `Ability Village · ${veteransHub.name}` };
+  }
   const academy = getVeteransAcademyMetadata(path);
   if (academy) {
     const veteransHub = getHubWebsiteContentForRoot("/veterans")!;

@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import HubBadge from "@/components/HubBadge";
 import AdditionalHubChecklist from "@/components/AdditionalHubChecklist";
+import CommunicationInterviewLibrary from "@/components/CommunicationInterviewLibrary";
 import { ADDITIONAL_HUB_BY_ID } from "@shared/additionalHubContent";
 import { HUB_ARCHITECTURE_BY_ID, getHubGroup } from "@shared/hubArchitecture";
 import { getHubBadge } from "@shared/hubBadges";
@@ -136,6 +137,9 @@ export default function AdditionalHub({ hubId }: { hubId: string }) {
   const websiteKey = data.id as HubWebsiteContentKey;
   const highUrgency = data.id === "wandering-safety" || data.id === "brain-health" || data.id === "mental-health-trauma";
   const seoTitle = getHubPageTitles(data.rootPath)?.seoTitle ?? data.seoTitle;
+  const pageSectionLinks = data.id === "communication-accessibility"
+    ? [...sectionLinks, { id: "interview-library", label: "Interviews & practical guides" }]
+    : sectionLinks;
 
   return (
     <div
@@ -199,12 +203,14 @@ export default function AdditionalHub({ hubId }: { hubId: string }) {
           <div className="container max-w-6xl py-5">
             <p className="text-base font-bold text-[#172c47]">On this page</p>
             <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-1">
-              {sectionLinks.map((item) => (
+              {pageSectionLinks.map((item) => (
                 <li key={item.id}><a href={`${data.rootPath}#${item.id}`} className={`inline-flex min-h-11 items-center rounded-sm py-2 text-base font-semibold text-[#203a5a] underline decoration-[#b99a5b] underline-offset-4 hover:text-[#6b4d1c] ${focusClass}`}>{item.label}</a></li>
               ))}
             </ul>
           </div>
         </nav>
+
+        {data.id === "communication-accessibility" && <CommunicationInterviewLibrary />}
 
         <section aria-labelledby="start-here" className="py-12 sm:py-16">
           <div className="container max-w-6xl">

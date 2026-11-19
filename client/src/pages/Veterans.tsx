@@ -38,6 +38,7 @@ const HUB_SECTIONS = [
   { icon: Building2, title: "Housing & Homelessness", href: "/veterans/housing", desc: "HUD-VASH, adapted-housing questions, transitional housing, and emergency-resource pathways.", badge: "Housing Pathways" },
   { icon: Car, title: "Transportation", href: "/veterans/transportation", desc: "Free DAV rides, VA travel pay, adaptive vehicle grants, and solutions for older veterans.", badge: "Free Rides Available" },
   { icon: Briefcase, title: "Employment", href: "/veterans/employment", desc: "VR&E vocational rehab, job placement programs, federal hiring advantages, and business resources.", badge: "Chapter 31 VR&E" },
+  { icon: Briefcase, title: "Veteran Entrepreneurship & Business Development", href: "/veterans/entrepreneurship", desc: "From Service to Startup — build your next mission with a four-stage roadmap, editable business tools, and source-reviewed support.", badge: "Free Business Sub-Village" },
   { icon: Scale, title: "Legal Rights", href: "/veterans/legal", desc: "VSOs, discharge upgrades, benefits appeals, SCRA protections, and free legal aid.", badge: "Free VSO Help" },
   { icon: Heart, title: "Women Veterans", href: "/veterans/women", desc: "Women's health, MST resources, housing, employment, and organizations for women veterans.", badge: "Call: 1-855-829-6636" },
   { icon: Users, title: "Caregiver Support", href: "/veterans/caregivers", desc: "Caregiver-program, respite, family, and health-coverage questions for those supporting Veterans.", badge: "Family Support" },

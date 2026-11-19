@@ -39,6 +39,8 @@ export type HubWebsiteNavigationItem = { label: string; href: string };
 export type HubWebsiteContent = {
   key: HubWebsiteContentKey;
   name: string;
+  /** Optional page H1; menu/brand identity remains name. */
+  landingTitle?: string;
   seoTitle: string;
   rootPath: string;
   description: string;
@@ -142,9 +144,10 @@ export const hubWebsiteContent: Record<string, HubWebsiteContent> = {
   "self-advocates": {
     key: "self-advocates",
     name: "Neurodivergent Adults & Self-Advocacy",
+    landingTitle: "Self-Advocacy for Autistic Adults",
     rootPath: "/self-advocates",
     description:
-      "Adult-directed resources for understanding personal needs, communicating choices, requesting accommodations, navigating independent living, and connecting with peers.",
+      "You get a say in what happens to you. This page can help you ask for what you need, say no, and decide what you want to share. It’s for autistic adults, including people who are exploring whether they’re autistic. Other neurodivergent adults are welcome here, too.",
     tagline: "Your voice, your choices, your next step.",
     accentColor: "#0F766E",
     image: "/manus-storage/self-advocates-web_325ab9e1.jpg",
@@ -179,7 +182,7 @@ export const hubWebsiteContent: Record<string, HubWebsiteContent> = {
         href: "/tools/my-life-plan",
       },
     ],
-    seoTitle: "Resources & Self-Advocacy for Neurodivergent Adults",
+    seoTitle: "Self-Advocacy for Autistic Adults",
   },
   "foster-care": {
     key: "foster-care",

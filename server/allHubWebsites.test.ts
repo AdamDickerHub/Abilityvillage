@@ -118,6 +118,24 @@ for (const declaration of nodes(app, ts.isImportDeclaration)) {
   }
 }
 
+// Secondary pages are React.lazy imports after the indexing performance release.
+// Resolve their actual modules too; a CMS fallback is still never route evidence.
+for (const declaration of nodes(app, ts.isVariableDeclaration)) {
+  if (!ts.isIdentifier(declaration.name) || !declaration.initializer) continue;
+  if (
+    !ts.isCallExpression(declaration.initializer) ||
+    declaration.initializer.expression.getText() !== "lazy"
+  )
+    continue;
+  const imports = nodes(declaration.initializer, ts.isCallExpression).filter(
+    call => call.expression.kind === ts.SyntaxKind.ImportKeyword
+  );
+  if (imports.length !== 1 || !ts.isStringLiteral(imports[0].arguments[0]))
+    continue;
+  const modulePath = localModule(imports[0].arguments[0].text, app.fileName);
+  if (modulePath) componentModules.set(declaration.name.text, modulePath);
+}
+
 function jsxAttribute(
   node: ts.JsxOpeningElement | ts.JsxSelfClosingElement,
   name: string
@@ -244,17 +262,14 @@ function expectPublishedLocalHref(href: string, rootPath: string) {
 
 describe("All existing hub website configurations", () => {
   it("registers the original 18 hubs and twelve newly approved badge-defined hubs", () => {
-    const allKeys = [...expectedKeys, ...ADDITIONAL_HUBS.map(hub => hub.id)].sort();
+    const allKeys = [
+      ...expectedKeys,
+      ...ADDITIONAL_HUBS.map(hub => hub.id),
+    ].sort();
     expect(PUBLIC_HUB_WEBSITE_KEYS).toHaveLength(30);
-    expect([...PUBLIC_HUB_WEBSITE_KEYS].sort()).toEqual(
-      allKeys
-    );
-    expect(Object.keys(hubWebsiteContent).sort()).toEqual(
-      allKeys
-    );
-    expect(
-      HUB_ARCHITECTURE.map(hub => hub.id).sort()
-    ).toEqual(allKeys);
+    expect([...PUBLIC_HUB_WEBSITE_KEYS].sort()).toEqual(allKeys);
+    expect(Object.keys(hubWebsiteContent).sort()).toEqual(allKeys);
+    expect(HUB_ARCHITECTURE.map(hub => hub.id).sort()).toEqual(allKeys);
     expect(
       new Set(Object.values(hubWebsiteContent).map(website => website.rootPath))
         .size
@@ -383,25 +398,62 @@ describe("All existing hub website configurations", () => {
     // approved hostnames intentionally differ from their existing hub key.
     const expected17DomainMap = {
       "parents.abilityvillage.com": { key: "parents", rootPath: "/parents" },
-      "caregivers.abilityvillage.com": { key: "caregivers", rootPath: "/caregivers" },
-      "neurodiversity.abilityvillage.com": { key: "self-advocates", rootPath: "/self-advocates" },
-      "fostering.abilityvillage.com": { key: "foster-care", rootPath: "/foster-care" },
+      "caregivers.abilityvillage.com": {
+        key: "caregivers",
+        rootPath: "/caregivers",
+      },
+      "neurodiversity.abilityvillage.com": {
+        key: "self-advocates",
+        rootPath: "/self-advocates",
+      },
+      "fostering.abilityvillage.com": {
+        key: "foster-care",
+        rootPath: "/foster-care",
+      },
       "veterans.abilityvillage.com": { key: "veterans", rootPath: "/veterans" },
-      "education.abilityvillage.com": { key: "education", rootPath: "/education" },
+      "education.abilityvillage.com": {
+        key: "education",
+        rootPath: "/education",
+      },
       "benefits.abilityvillage.com": { key: "funding", rootPath: "/funding" },
-      "advocacy.abilityvillage.com": { key: "advocates", rootPath: "/advocates" },
+      "advocacy.abilityvillage.com": {
+        key: "advocates",
+        rootPath: "/advocates",
+      },
       "dental.abilityvillage.com": { key: "dentistry", rootPath: "/dentistry" },
-      "womenshealth.abilityvillage.com": { key: "womens-health", rootPath: "/womens-health" },
-      "menshealth.abilityvillage.com": { key: "mens-health", rootPath: "/mens-health" },
-      "travel.abilityvillage.com": { key: "medical-tourism", rootPath: "/medical-tourism" },
+      "womenshealth.abilityvillage.com": {
+        key: "womens-health",
+        rootPath: "/womens-health",
+      },
+      "menshealth.abilityvillage.com": {
+        key: "mens-health",
+        rootPath: "/mens-health",
+      },
+      "travel.abilityvillage.com": {
+        key: "medical-tourism",
+        rootPath: "/medical-tourism",
+      },
       "housing.abilityvillage.com": { key: "housing", rootPath: "/housing" },
-      "assistivetech.abilityvillage.com": { key: "technology", rootPath: "/technology" },
-      "volunteer.abilityvillage.com": { key: "volunteers", rootPath: "/volunteers" },
+      "assistivetech.abilityvillage.com": {
+        key: "technology",
+        rootPath: "/technology",
+      },
+      "volunteer.abilityvillage.com": {
+        key: "volunteers",
+        rootPath: "/volunteers",
+      },
       "stories.abilityvillage.com": { key: "history", rootPath: "/history" },
-      "newcomers.abilityvillage.com": { key: "new-roots", rootPath: "/new-roots" },
+      "newcomers.abilityvillage.com": {
+        key: "new-roots",
+        rootPath: "/new-roots",
+      },
     } as const;
     expect(Object.keys(expected17DomainMap)).toHaveLength(17);
-    expect(Object.values(expected17DomainMap).map(hub => hub.key).sort()).toEqual(expectedKeys.filter(key => key !== "gardening").sort());
+    expect(
+      Object.values(expected17DomainMap)
+        .map(hub => hub.key)
+        .sort()
+    ).toEqual(expectedKeys.filter(key => key !== "gardening").sort());
     for (const [hostname, expected] of Object.entries(expected17DomainMap)) {
       const content = hubWebsiteContent[expected.key];
       const website = getHubWebsite(hostname);
@@ -418,12 +470,16 @@ describe("All existing hub website configurations", () => {
         `${hostname}.evil.example`,
         `${hostname}/path`,
         `${hostname}@evil.example`,
-      ]) expect(getHubWebsite(spoof), spoof).toBeNull();
+      ])
+        expect(getHubWebsite(spoof), spoof).toBeNull();
     }
     for (const key of expectedKeys) {
       const guessedHostname = `${key}.abilityvillage.com`;
       if (!(guessedHostname in expected17DomainMap)) {
-        expect(getHubWebsite(guessedHostname), `Do not invent a domain for ${key}`).toBeNull();
+        expect(
+          getHubWebsite(guessedHostname),
+          `Do not invent a domain for ${key}`
+        ).toBeNull();
       }
     }
     for (const hostname of [

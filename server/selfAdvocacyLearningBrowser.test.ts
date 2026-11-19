@@ -4,6 +4,8 @@ import { readFileSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
 import { SELF_ADVOCACY_CHAPTERS as chapters, SELF_ADVOCACY_PRACTICAL_TOOLS as tools, SELF_ADVOCACY_LEARNING_ROOT as root, getSelfAdvocacyLearningMetadata, selfAdvocacyChapterHref } from "../shared/selfAdvocacyLearning";
 
+import { SELF_ADVOCACY_LANDING_TITLE, getSelfAdvocacyChapterCopy } from "../shared/selfAdvocacyHubCopy";
+
 const base = process.env.TEST_BASE_URL || "http://localhost:3000";
 const live = process.env.LIVE_SELF_ADVOCACY === "1";
 const output = "/home/ubuntu/reports/neurodivergence-direction-2026-11-19";
@@ -51,7 +53,7 @@ describe("Original adult-led self-advocacy learning", () => {
     await journey(alias, width, async (page, leaks) => {
       await go(page, alias ? "/" : "/self-advocates");
       await page.getByTestId("self-advocacy-learning-entry").waitFor();
-      expect(await page.locator("h1").textContent()).toBe("Neurodivergent Adults & Self-Advocacy");
+      expect(await page.locator("h1").textContent()).toBe(SELF_ADVOCACY_LANDING_TITLE);
       const startingLink = page.getByTestId("self-advocacy-learning-entry").locator('a[href="/self-advocates/learning"]').first();
       await startingLink.click();
       await page.getByTestId("learning-overview").waitFor({ timeout: 60000 });
@@ -66,12 +68,12 @@ describe("Original adult-led self-advocacy learning", () => {
         const response = await go(page, path);
         expect(response?.status()).toBe(200);
         await page.getByTestId("learning-chapter").waitFor();
-        expect(await page.locator("h1").textContent()).toBe(chapter.title);
+        expect(await page.locator("h1").textContent()).toBe(getSelfAdvocacyChapterCopy(chapter.id)?.label);
         expect(await page.locator("h1").count()).toBe(1);
         expect(await page.title()).toBe(getSelfAdvocacyLearningMetadata(path)?.title);
         expect(await page.locator('link[rel="canonical"]').getAttribute("href")).toBe(`https://abilityvillage.com${path}`);
-        expect(await page.getByTestId("self-advocacy-worksheet").count()).toBe(1);
-        expect(await page.getByTestId("worksheet-input-0").inputValue()).toBe("");
+        expect(await page.getByTestId("self-advocacy-worksheet").count()).toBe(chapter.number === 3 ? 2 : 1);
+        expect(await page.getByTestId("worksheet-input-0").first().inputValue()).toBe("");
         await noOverflow(page);
       }
       const first = chapters[0];
@@ -107,7 +109,7 @@ describe("Original adult-led self-advocacy learning", () => {
       await field.fill("WORKSHEET_TEST_ONLY reload discard");
       await page.reload({ waitUntil: "commit", timeout: 60000 });
       await page.getByTestId("learning-chapter").waitFor({ timeout: 60000 });
-      expect(await page.getByTestId("worksheet-input-0").inputValue()).toBe("");
+      expect(await page.getByTestId("worksheet-input-0").first().inputValue()).toBe("");
       await page.getByTestId("self-advocacy-worksheet").scrollIntoViewIfNeeded();
       await page.screenshot({ path: `${output}/${live ? "production" : "preview"}-${alias ? "alias" : "main"}-${width}-worksheet.png` });
       await go(page, root);
@@ -130,17 +132,18 @@ describe("Original adult-led self-advocacy learning", () => {
   it("blocked clipboard and print failures leave usable accessible manual alternatives", async () => {
     await journey(false, 390, async page => {
       await go(page, selfAdvocacyChapterHref(chapters[2].id));
-      const field = page.getByTestId("worksheet-input-0"); await field.fill("WORKSHEET_TEST_ONLY manual copy");
-      await page.getByRole("button", { name: "Copy worksheet", exact: true }).click();
-      const manual = page.getByRole("textbox", { name: "Worksheet text for manual copying", exact: true });
+      const worksheet = page.locator(`[data-worksheet-id$=":${chapters[2].id}"]`);
+      const field = worksheet.getByTestId("worksheet-input-0"); await field.fill("WORKSHEET_TEST_ONLY manual copy");
+      await worksheet.getByRole("button", { name: "Copy worksheet", exact: true }).click();
+      const manual = worksheet.getByRole("textbox", { name: "Worksheet text for manual copying", exact: true });
       await manual.waitFor(); expect(await manual.inputValue()).toContain("manual copy");
       expect(await manual.evaluate(el => document.activeElement === el)).toBe(true);
       expect(await manual.evaluate((el: HTMLTextAreaElement) => el.selectionEnd > el.selectionStart)).toBe(true);
       await page.evaluate(() => { window.print = () => { throw new Error("Test print unavailable"); }; });
-      await page.getByRole("button", { name: "Print worksheet", exact: true }).click();
+      await worksheet.getByRole("button", { name: "Print worksheet", exact: true }).click();
       await page.waitForFunction(() => !document.body.classList.contains("av-self-advocacy-printing") && document.body.textContent?.includes("Printing is unavailable here"));
       expect(await page.locator("#root").isVisible()).toBe(true);
-      await page.getByRole("button", { name: "Clear worksheet", exact: true }).focus(); await page.keyboard.press("Enter");
+      await worksheet.getByRole("button", { name: "Clear worksheet", exact: true }).focus(); await page.keyboard.press("Enter");
       expect(await field.inputValue()).toBe("");
     }, true);
   }, 120000);
