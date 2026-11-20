@@ -27,7 +27,7 @@ Exact introduction: Ability Village helps individuals, families, caregivers, and
 - Measured 1280/1100/1024/768/320px preview geometry shows a 56px main row, no horizontal overflow and title clearance.
 - Final-version TypeScript, production build and whitespace checks passed, including all final measured-header, anchor, mobile-resize and own-Home corrections.
 - All seven complete final stacked-menu browser cases passed, including four central/alias navigation journeys,320px phone/768px tablet geometry and direct Communication library fragment/reload focus below both menus and sticky navigation. All eight retained compact-footer breakpoints passed with their unchanged limits. All five focused replacement journeys passed again on the final runtime.
-- Trusted fresh-public-release verification remains pending before publication is claimed.
+- Release81b5bb92 publicly serves exact entry `/assets/index-B15542ey.js`. All nine trusted canonical cards, four exact WebP byte/signature/SHA-256 checks and private/missing-page noindex/404 protections passed at14:27:58 UTC. All54 real production browser cases passed: five replacement, seven stacked-menu,34 root and eight retained footer journeys. No production proxy or TLS bypass was used.
 
 ## Precise test reconciliation
 
@@ -49,4 +49,16 @@ All34 current root-browser checks passed across30 hub roots, both standard varia
 
 ### Candidate release gate completed
 
-Final166 source/render checks, TypeScript/build/diff, five replacement journeys, seven stacked-menu journeys and eight retained compact-footer journeys passed. All34 root checks also passed, covering the shared integration across all hubs and existing veteran programs. Preview desktop/phone main menus and broadened hero, new general introduction, original themed variants and direct fragment screenshots were reviewed. The combined candidate checkpoint is next; real production checks are not yet claimed.
+Final166 source/render checks, TypeScript/build/diff, five replacement journeys, seven stacked-menu journeys and eight retained compact-footer journeys passed. All34 root checks also passed, covering the shared integration across all hubs and existing veteran programs. Preview desktop/phone main menus and broadened hero, new general introduction, original themed variants and direct fragment screenshots were reviewed. The validated combined candidate was saved as81b5bb92 and subsequently publicly verified below.
+
+## Final public completion record
+
+All three November20 scopes are complete and publicly verified together. Release81b5bb92 serves fresh `index-B15542ey.js`, after bounded checking initially observed the former entry and correctly waited for the new build. Trusted checks passed all nine public/canonical cards, all four exact asset sizes/signatures/hashes, the real missing-page404/noindex and private account noindex.
+
+All five real replacement journeys passed (Home1280/390, About390, central business1280 and actual Veterans HTTPS alias390). All seven stacked-menu journeys passed, including real central/Veterans/Caregivers transitions, complete30-hub directory destinations, keyboard/Tab/Escape/close/refocus behavior, own-Home fragment reset,320px phone/768px tablet, and direct Communication library load/reload focus below fixed and sticky menus. All34 hub/program root journeys passed, followed by all eight retained main/Veterans compact-footer breakpoints with unchanged limits. Final totals are54 distinct preview and54 real-production browser cases, plus166 focused source/render safeguards and final TypeScript/build/diff checks. These are defined acceptance cases, not a claim of exhaustive every-browser or device certification.
+
+Actual public desktop/narrow-phone stacked menus, new regular and business artwork and full-pose transparency were reviewed. Early Home captures were loading frames; a final trusted live capture explicitly awaited actual existing hero-background and original video-poster decode, then confirmed both visibly rendered with the broad heading and original CTAs. No image/video repair or additional runtime change was necessary. The decoded screenshot is `/home/ubuntu/reports/november20-combined-release/live-home-1280-decoded-hero.png`.
+
+After the validated/public runtime checkpoint, changes are only this completion audit and the scoped tracker. The final verification-only save does not change runtime, art, branding, menus, routes, SEO/privacy, data, services or prior approval holds. No unrelated editor privileges, Firebase, disabled scheduler, DNS, email, billing, credentials or held intake actions were activated.
+
+Completion recorded at 2026-11-20T14:35:44Z.

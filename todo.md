@@ -4,9 +4,9 @@
 - [x] Reuse the main menu above all30 hub menus with actual central Home/Explore links and original own-host/urgent navigation; broaden actual homepage hero.
 - [x] Pass166 focused source/render safeguards and five actual replacement preview journeys; check1280/1100/1024/768/320 geometry.
 - [x] Pass final166 source/TypeScript/build/diff, seven stacked-menu browser cases, eight retained compact-footer checks and all34 root checks; review preview visuals.
-- [ ] Save validated combined checkpoint and wait for exact fresh public entry.
-- [ ] Pass trusted real-host9cards/4assets/private404, replacement and stacked-menu live journeys; review public visuals.
-- [ ] Complete final verification-only audit/tracker checkpoint; no unrelated held service or privilege changes.
+- [x] Save81b5bb92 and confirm actual fresh public entry index-B15542ey.js; trusted9cards/4assets/private404 pass.
+- [x] Pass trusted9cards/4assets/private404 and all54 real production replacement/stacked/root/footer cases; review decoded public visuals.
+- [x] Record final verified completion in the scoped audit/tracker for the verification-only save; no runtime or unrelated held service/privilege changes.
 
 ## Standard Ollie for two remaining hubs — November19,2026
 - [x] Apply user-approved standard waving Ollie to Kinship Care and Assistive Technology hero/footer registry entries; preserve all other art and content.
