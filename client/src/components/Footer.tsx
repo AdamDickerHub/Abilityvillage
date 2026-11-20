@@ -108,7 +108,7 @@ function MainFooter() {
           Explore all hubs <ArrowRight aria-hidden="true" className="h-4 w-4" />
         </Link>
 
-        <div className="mt-4 grid items-start gap-6 border-t border-slate-700 py-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12">
+        <div className="mt-4 grid items-start gap-4 border-t border-slate-700 py-2 sm:gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12">
           <section
             aria-label="About Ability Village"
             className="min-w-0 max-w-sm"

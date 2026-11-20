@@ -295,3 +295,17 @@ html {
   .py-10 { padding-top: 1rem !important; padding-bottom: 1rem !important; }
   .py-12 { padding-top: 1.5rem !important; padding-bottom: 1.5rem !important; }
 }
+
+/* Main Ability Village menu above every hub menu; headings/anchors clear both rows. */
+html[data-hub-menus="stacked"] main[class*="pt-"] { padding-top: 144px; }
+html[data-hub-menus="stacked"] [id] { scroll-margin-top: 200px !important; }
+html[data-hub-menus="stacked"] nav.sticky.top-\[88px\] { top: 144px; }
+@media print {
+  [data-testid="hub-navigation-stack"] { display: none !important; }
+  html[data-hub-menus="stacked"] main[class*="pt-"] { padding-top: 0 !important; }
+}
+
+[data-testid="ability-main-menu"] nav a, [data-testid="ability-main-menu"] nav button { min-height: 44px; }
+[data-testid="ability-main-menu"] button { min-height: 44px; min-width: 44px; }
+
+html[data-hub-menus="stacked"] h2.scroll-mt-32 { scroll-margin-top: 200px; }

@@ -1,5 +1,5 @@
 import type { HubWebsiteContentKey } from "./hubWebsiteContent";
-import { OLLIE_MASCOT } from "./ollieMascotBase";
+import { HUB_STANDARD_OLLIE } from "./ollieMascotBase";
 
 export type HubOllieAsset = {
   src: string;
@@ -16,13 +16,13 @@ export type HubOllieAsset = {
 };
 
 const standardHubOllie = {
-  src: OLLIE_MASCOT.src,
-  compactSrc: OLLIE_MASCOT.compactSrc,
-  width: OLLIE_MASCOT.width,
-  height: OLLIE_MASCOT.height,
+  src: HUB_STANDARD_OLLIE.src,
+  compactSrc: HUB_STANDARD_OLLIE.compactSrc,
+  width: HUB_STANDARD_OLLIE.width,
+  height: HUB_STANDARD_OLLIE.height,
   compactWidth: 320,
   compactHeight: 350,
-  alt: OLLIE_MASCOT.alt,
+  alt: HUB_STANDARD_OLLIE.alt,
   sourceFilename: "pasted_file_n4dY4L_image.png",
   sourceId: "user-upload:pasted_file_n4dY4L_image.png",
   variant: "standard" as const,
@@ -337,15 +337,14 @@ export const PROGRAM_OLLIES = {
     sourceId: "1Gi_oHmwRsmlFxdE4I4VTCbIkANs0aAlT",
   },
   entrepreneurship: {
-    src: "/manus-storage/ollie-program-entrepreneurship-hero_fb72178e.webp",
-    compactSrc:
-      "/manus-storage/ollie-program-entrepreneurship-compact_d5fa485c.webp",
+    src: "/manus-storage/ollie-veteran-business-hero_b24e25f4.webp",
+    compactSrc: "/manus-storage/ollie-veteran-business-compact_40570324.webp",
     width: 800,
     height: 960,
-    alt: "Ollie the Otter, Ability Village’s mascot, in the supplied Veteran Entrepreneurship & Business Development artwork.",
+    alt: "Ollie the Otter, Ability Village’s mascot, holding a business-plan notebook for Veteran Entrepreneurship & Business Development.",
     hubName: "Veteran Entrepreneurship & Business Development",
-    sourceFilename: "Ollie Otter’s Veteran Venture-26.png",
-    sourceId: "1Y94uB_EaCCRjEfY5NAbKp8oLTxn6KLxt",
+    sourceFilename: "pasted_file_Wom6F5_image.png",
+    sourceId: "user-upload:pasted_file_Wom6F5_image.png",
   },
 } satisfies Record<"entrepreneurship" | "aiNextChapter", HubOllieAsset>;
 

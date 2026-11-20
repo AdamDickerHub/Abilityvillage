@@ -80,7 +80,7 @@ export default function AdditionalHub({ hubId }: { hubId: string }) {
   const badge = getHubBadge(hubId);
 
   useEffect(() => {
-    const header = root.current?.querySelector("header");
+    const header = root.current?.querySelector('[data-testid="hub-website-header"]') ?? root.current?.querySelector("header");
     if (!header) return;
     const measure = () => {
       const bounds = header.getBoundingClientRect();

@@ -1,3 +1,5 @@
+import { originalNovember20HomeCopy } from "./november20HomeCopyTestHelper";
+import { HUB_STANDARD_OLLIE } from "../shared/ollieMascotBase";
 import * as React from "react";
 import { createElement } from "react";
 import { execFileSync } from "node:child_process";
@@ -150,8 +152,8 @@ const APPROVED = {
 >;
 const APPROVED_PROGRAMS = {
   entrepreneurship: [
-    "1Y94uB_EaCCRjEfY5NAbKp8oLTxn6KLxt",
-    "Ollie Otter’s Veteran Venture-26.png",
+    "user-upload:pasted_file_Wom6F5_image.png",
+    "pasted_file_Wom6F5_image.png",
   ],
   aiNextChapter: [
     "1Gi_oHmwRsmlFxdE4I4VTCbIkANs0aAlT",
@@ -336,13 +338,13 @@ describe("Hub Ollies: 28 unique themed roots, two approved standard roots and tw
     for (const key of STANDARD) {
       expect(Object.hasOwn(registry.HUB_OLLIES, key)).toBe(true);
       expect(registry.getHubOllie(key)).toMatchObject({
-        src: OLLIE_MASCOT.src,
-        compactSrc: OLLIE_MASCOT.compactSrc,
-        width: OLLIE_MASCOT.width,
-        height: OLLIE_MASCOT.height,
+        src: HUB_STANDARD_OLLIE.src,
+        compactSrc: HUB_STANDARD_OLLIE.compactSrc,
+        width: HUB_STANDARD_OLLIE.width,
+        height: HUB_STANDARD_OLLIE.height,
         compactWidth: 320,
         compactHeight: 350,
-        alt: OLLIE_MASCOT.alt,
+        alt: HUB_STANDARD_OLLIE.alt,
         variant: "standard",
       });
     }
@@ -392,7 +394,7 @@ describe("Hub Ollies: 28 unique themed roots, two approved standard roots and tw
       "shared/veteranEntrepreneurship.ts",
       "shared/veteransAIProgram.ts",
     ])
-      expect(source(path), path).toBe(original(path));
+      expect(path.endsWith("Home.tsx") ? originalNovember20HomeCopy(source(path)) : source(path), path).toBe(original(path));
     for (const [path, key] of [
       [
         "client/src/pages/veterans/VeteransEntrepreneurship.tsx",
@@ -521,7 +523,7 @@ describe("HubOllieImage: reusable full-canvas DOM metadata", () => {
     for (const key of STANDARD) {
       const html = heroFor(key);
       expect(image(html, "hub-ollie-image").attributes.src).toBe(
-        OLLIE_MASCOT.src
+        HUB_STANDARD_OLLIE.src
       );
       expect(html).not.toContain('data-testid="hub-header-image"');
     }
@@ -639,8 +641,10 @@ describe("Hub footer variants preserve original global footer and all navigation
       "client/src/pages/Home.tsx",
       "client/src/pages/About.tsx",
     ])
-      expect(source(path), path).toBe(original(path));
-    expect(source("shared/ollieMascot.ts")).toContain('export { OLLIE_MASCOT } from "./ollieMascotBase"');
+      expect(path.endsWith("Home.tsx") ? originalNovember20HomeCopy(source(path)) : source(path), path).toBe(original(path));
+    expect(source("shared/ollieMascot.ts")).toContain(
+      'export { OLLIE_MASCOT } from "./ollieMascotBase"'
+    );
     const model = source("shared/ollieMascotBase.ts");
     const parsed = ts.createSourceFile(
       "mascot.ts",

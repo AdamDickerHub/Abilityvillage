@@ -1,3 +1,4 @@
+import { originalNovember20HomeCopy } from "./november20HomeCopyTestHelper";
 import * as React from "react";
 import { createElement } from "react";
 import { execFileSync } from "node:child_process";
@@ -71,11 +72,11 @@ describe("Ollie the Otter: supplied artwork, four restrained placements", () => 
     ({ default: Introduction, OllieMascotFooter: Compact } = await import("../client/src/components/OllieMascot"));
   });
 
-  it("uses distinct managed WebP assets and the original 1199 × 1312 canvas", () => {
+  it("uses distinct managed WebP assets and the supplied November20 800 × 966 proportional canvas", () => {
     expect(mascot.name).toBe("Ollie the Otter");
     expect(mascot.role).toBe("Ability Village mascot");
-    expect(mascot.width).toBe(1199);
-    expect(mascot.height).toBe(1312);
+    expect(mascot.width).toBe(800);
+    expect(mascot.height).toBe(966);
     managedWebP(mascot.src);
     managedWebP(mascot.compactSrc);
     expect(mascot.compactSrc).not.toBe(mascot.src);
@@ -92,8 +93,8 @@ describe("Ollie the Otter: supplied artwork, four restrained placements", () => 
     expect(html).toMatch(/<h[23]\b[^>]*>\s*Meet Ollie the Otter\s*<\/h[23]>/);
     expect(html).toContain("Ability Village mascot");
     const image = imgTag(html, "ollie-mascot-image");
-    expect(image).toContain('width="1199"');
-    expect(image).toContain('height="1312"');
+    expect(image).toContain('width="800"');
+    expect(image).toContain('height="966"');
     expect(image).toContain("object-contain");
     expect(image).toContain('loading="lazy"');
     expect(image).toContain('decoding="async"');
@@ -272,7 +273,7 @@ describe("Ollie the Otter: supplied artwork, four restrained placements", () => 
 
 describe("Ollie additive-change preservation safeguards (HEAD byte baseline)", () => {
   it("preserves the homepage hero/video/poster and original three primary paths byte for byte", () => {
-    const path = "client/src/pages/Home.tsx", current = source(path), baseline = original(path);
+    const path = "client/src/pages/Home.tsx", current = originalNovember20HomeCopy(source(path)), baseline = original(path);
     for (const marker of ["home-hero-video-heading", "home-primary-actions-heading"]) expect(section(current, marker), marker).toBe(section(baseline, marker));
     const featured = section(current, "featured-hubs-heading").replace(/^[ \t]*<div className="mb-12">\s*<OllieMascot id="home-ollie" \/>\s*<\/div>\n/m, "");
     expect(featured).toBe(section(baseline, "featured-hubs-heading"));
@@ -305,10 +306,20 @@ describe("Ollie additive-change preservation safeguards (HEAD byte baseline)", (
     expect(stripped.replace(/\s+/g, " ").trim()).toBe(original(path).replace(/\s+/g, " ").trim());
   });
 
-  it("leaves menu/header/logo, AI/accessibility icons, hub badges, routes, SEO, privacy and database modules untouched", () => {
+  it("preserves the original main-menu icon and wordmark after navigation extraction", () => {
+    const baseline = original("client/src/components/Header.tsx");
+    const current = source("client/src/components/MainNavigation.tsx");
+    const compact = (text: string) => text.replace(/>\s+</g, "><").replace(/\s+/g, " ").trim();
+    for (const marker of ["<Accessibility", "<span className=\"text-[oklch(0.48_0.12_192)]\">Ability</span>"]) {
+      const select = (text: string) => nodes(text, ts.isJsxElement).filter(node => node.openingElement.tagName.getText() === "span" && node.getText().includes(marker)).sort((a, b) => a.getWidth() - b.getWidth())[0]?.getText();
+      expect(select(current), marker).toBeDefined();
+      expect(compact(select(current)!)).toBe(compact(select(baseline)!));
+    }
+  });
+
+  it("leaves logo, AI/accessibility icons, hub badges, routes, SEO, privacy and database modules untouched; stacked menu is separately verified", () => {
     const files = [
-      "client/src/components/Header.tsx", "client/src/components/HubWebsiteHeader.tsx",
-      "client/src/components/DashboardLayout.tsx", "client/src/components/AbilityVillageLogo.tsx",
+            "client/src/components/DashboardLayout.tsx", "client/src/components/AbilityVillageLogo.tsx",
       "shared/abilityVillageBrand.ts", "client/src/components/AIChatBox.tsx",
       "client/src/components/HubVisualMark.tsx", "client/src/components/SEO.tsx",
       "client/src/components/FooterHubDirectory.tsx", "shared/footerHubs.ts", "shared/hubNavigation.ts",

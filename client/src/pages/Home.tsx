@@ -174,7 +174,7 @@ export default function Home() {
     <div className="flex min-h-screen flex-col bg-white">
       <SEO
         title="Ability Village — Clear next steps for disability support"
-        description="Find practical disability support, local help, and organized resource hubs for families, caregivers, self-advocates, Veterans, and communities."
+        description="Practical resource hubs for individuals, families, caregivers, and communities across health, education, everyday living, work, veterans, accessibility, and belonging."
         url="/"
         keywords="disability support, special needs resources, caregiver support, accessible services, disability resource hubs"
       />
@@ -196,13 +196,13 @@ export default function Home() {
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(19rem,.64fr)] lg:items-center">
               <div className="max-w-3xl">
                 <p className="inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-teal-50 backdrop-blur-sm">
-                  Clear guidance. Practical next steps.
+                  Practical resources for every stage of life.
                 </p>
                 <h1 className="mt-5 text-4xl font-bold leading-[1.05] text-white sm:text-5xl lg:text-6xl" style={{ fontFamily: "'Playfair Display', serif" }}>
-                  A clear starting place for disability support.
+                  One community. Many needs. A clearer path forward.
                 </h1>
                 <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-100 sm:text-xl">
-                  Ability Village helps people find reliable resources, understand their options, and take the next step with more confidence.
+                  Ability Village helps individuals, families, caregivers, and communities find, understand, and use practical resources for real life. Explore guidance for health, education, everyday living, and work, alongside resources for veterans, accessibility, and belonging.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <Link href="/start-with-your-situation" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-amber-500 px-5 py-3 text-sm font-bold text-slate-950 shadow-lg transition hover:bg-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">

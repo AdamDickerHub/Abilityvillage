@@ -1,3 +1,13 @@
+## November 20: supplied Ollie replacements, stacked hub menus, broader hero
+- [x] Preserve supplied originals; upload complete proportional transparent lossless general/business WebPs, retaining existing menu logo/badges/video.
+- [x] Replace only general Home/About/main-footer and entrepreneurship art; preserve all other themed and user-approved red-scarf fallback art.
+- [x] Reuse the main menu above all30 hub menus with actual central Home/Explore links and original own-host/urgent navigation; broaden actual homepage hero.
+- [x] Pass166 focused source/render safeguards and five actual replacement preview journeys; check1280/1100/1024/768/320 geometry.
+- [x] Pass final166 source/TypeScript/build/diff, seven stacked-menu browser cases, eight retained compact-footer checks and all34 root checks; review preview visuals.
+- [ ] Save validated combined checkpoint and wait for exact fresh public entry.
+- [ ] Pass trusted real-host9cards/4assets/private404, replacement and stacked-menu live journeys; review public visuals.
+- [ ] Complete final verification-only audit/tracker checkpoint; no unrelated held service or privilege changes.
+
 ## Standard Ollie for two remaining hubs — November19,2026
 - [x] Apply user-approved standard waving Ollie to Kinship Care and Assistive Technology hero/footer registry entries; preserve all other art and content.
 - [x] Pass565 source safeguards/TypeScript/build and allfour actual desktop/phone preview checks; release checkpoint follows.

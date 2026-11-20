@@ -41,7 +41,7 @@ describe("Organized footer and requested hub priority", () => {
     for (const hub of actual) expect(original).toContain(hub);
   });
   it("lists New Roots normally and reserves only Neurodiversity for the leading entry", () => {
-    const header = source("client/src/components/Header.tsx");
+    const header = source("client/src/components/MainNavigation.tsx");
     expect(header).toContain('data-testid="header-neurodiversity-feature"');
     expect(header).toContain('data-testid="mobile-neurodiversity-feature"');
     expect(header).toContain("hub.id !== LEADING_HUB_KEY");

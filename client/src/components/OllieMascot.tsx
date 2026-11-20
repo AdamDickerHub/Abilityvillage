@@ -124,12 +124,12 @@ export function OllieMascotFooter({
         width={
           asset?.compactSrc
             ? (asset.compactWidth ?? 320)
-            : (asset?.width ?? 320)
+            : (asset?.width ?? OLLIE_MASCOT.compactWidth)
         }
         height={
           asset?.compactSrc
             ? (asset.compactHeight ?? 384)
-            : (asset?.height ?? 350)
+            : (asset?.height ?? OLLIE_MASCOT.compactHeight)
         }
         loading="lazy"
         decoding="async"
