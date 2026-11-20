@@ -3,7 +3,7 @@
 - [x] Replace Neurodivergent Adults & Self-Advocacy hero/footer with supplied mask/emblem Ollie; preserve its badge, guides and private tools.
 - [x] Correct record2 to single company Hi There Solutions; add official linked logo and verified app links with founder disclosure.
 - [x] Pass final87 source/render assertions, TypeScript/build/diff and eight distinct desktop/phone preview checks; final concise Communication rerun passes both cases and decoded images reviewed.
-- [ ] Publish and verify exact fresh public entry, managed asset hashes, canonical/private404 safeguards and actual desktop/phone pages.
+- [x] Publish a6beff21 / index-BVnev3FJ.js; pass six trusted canonical cards, five exact asset signatures/bytes/SHA256, indexed page sitemap/private404 safeguards and all eight actual desktop/phone main/exact-alias production journeys; public visuals reviewed.
 
 ## November 20: supplied Ollie replacements, stacked hub menus, broader hero
 - [x] Preserve supplied originals; upload complete proportional transparent lossless general/business WebPs, retaining existing menu logo/badges/video.
