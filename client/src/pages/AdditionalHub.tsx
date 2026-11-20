@@ -80,7 +80,9 @@ export default function AdditionalHub({ hubId }: { hubId: string }) {
   const badge = getHubBadge(hubId);
 
   useEffect(() => {
-    const header = root.current?.querySelector('[data-testid="hub-website-header"]') ?? root.current?.querySelector("header");
+    const header =
+      root.current?.querySelector('[data-testid="hub-website-header"]') ??
+      root.current?.querySelector("header");
     if (!header) return;
     const measure = () => {
       const bounds = header.getBoundingClientRect();
@@ -334,6 +336,14 @@ export default function AdditionalHub({ hubId }: { hubId: string }) {
                     />
                     <span>
                       Ollie the Otter · Ability Village’s mascot in {data.name}.
+                      {ollie.artworkNote && (
+                        <span
+                          data-testid="hub-ollie-artwork-note"
+                          className="mt-2 block text-sm leading-6"
+                        >
+                          {ollie.artworkNote}
+                        </span>
+                      )}
                     </span>
                   </figcaption>
                 </>

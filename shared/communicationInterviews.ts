@@ -49,8 +49,7 @@ export const COMMUNICATION_RECORDINGS: readonly CommunicationRecording[] = [
   },
   {
     number: 2,
-    title:
-      "John & Chase Prieve, Founders of Hi There Solutions & Just Talk Solutions",
+    title: "John & Chase Prieve, Founders of Hi There Solutions",
     publisher: "Mission, a CDW Company",
     kind: "video",
     summary:
@@ -69,7 +68,7 @@ export const COMMUNICATION_RECORDINGS: readonly CommunicationRecording[] = [
       "Explicit vendor testimonial for #2: the speakers describe their experience with Mission Cloud and AWS and thank Mission Cloud. Do not present it as an independent evaluation or endorsement by Ability Village.",
     reviewedAt: "2026-11-19",
     verificationNote:
-      "The supplied YouTube URL was visited successfully and identifies the recording as a video featuring Chase Prieve and John Prieve; the page title identifies them as founders of Hi There Solutions and Just Talk Solutions. A publisher-associated Vimeo result for the same testimonial was also visited, but Vimeo required human verification and could not be inspected further. The supplied document describes the item as a Mission, a CDW Company testimonial dated February 16, 2024. Caption-track status was not established, so no embed recommendation is made.",
+      "The supplied YouTube URL was visited successfully and identifies the recording as a video featuring Chase Prieve and John Prieve. A publisher-associated Vimeo result for the same testimonial was also visited, but Vimeo required human verification and could not be inspected further. The supplied document describes the item as a Mission, a CDW Company testimonial dated February 16, 2024. Caption-track status was not established, so no embed recommendation is made. The displayed heading was corrected to the single company name Hi There Solutions on November 20, 2026; the external publisher’s title may differ.",
   },
   {
     number: 3,

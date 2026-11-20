@@ -5,6 +5,7 @@ import {
   type CommunicationRecording,
 } from "@shared/communicationInterviews";
 import { COMMUNICATION_COMPANION_GUIDES } from "@shared/communicationCompanionGuides";
+import { COMMUNICATION_COMPANY as company } from "@shared/communicationCompany";
 
 const focusClass =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#203a5a] focus-visible:ring-offset-4";
@@ -263,6 +264,73 @@ export default function CommunicationInterviewLibrary() {
             Go to the four original practical guides
           </a>
         </div>
+
+        <section
+          aria-labelledby="communication-app-access"
+          data-testid="communication-company-apps"
+          className="mt-8 max-w-3xl rounded-xl border border-[#b5c9c4] bg-white p-5 sm:p-6"
+        >
+          <div className="flex items-center gap-5">
+            <a
+              href={company.featuresUrl}
+              aria-label="Explore Hi There Solutions’ communication apps and features (external website)"
+              rel="noopener noreferrer"
+              referrerPolicy="no-referrer"
+              data-testid="communication-company-logo-link"
+              className={`inline-flex min-h-11 min-w-11 shrink-0 rounded-md p-2 ${focusClass}`}
+            >
+              <img
+                src={company.logoSrc}
+                alt={company.logoAlt}
+                width={company.logoWidth}
+                height={company.logoHeight}
+                loading="lazy"
+                decoding="async"
+                className="h-auto w-20 object-contain"
+                data-testid="communication-company-logo"
+              />
+            </a>
+            <div className="min-w-0">
+              <p className="text-base font-semibold text-[#6b4d1c]">
+                Communication app access
+              </p>
+              <h3
+                id="communication-app-access"
+                className="mt-1 font-serif text-2xl font-bold leading-tight text-[#172c47]"
+              >
+                {company.name}
+              </h3>
+            </div>
+          </div>
+          <p className="mt-4 text-base leading-7 text-[#35465a]">
+            Explore live captions and speech-to-text options described by Hi
+            There Solutions. Check app availability, device support, costs and
+            privacy with the provider.
+          </p>
+          <div className="mt-3 flex flex-col items-start gap-2">
+            <ExternalLink url={company.featuresUrl}>
+              Explore the apps and communication features (external)
+            </ExternalLink>
+            {company.apps.map(app => (
+              <ExternalLink key={app.url} url={app.url}>
+                {app.name} — App Store (iPhone/iPad, external)
+              </ExternalLink>
+            ))}
+          </div>
+          <p className="mt-4 border-l-2 border-[#9c8964] pl-3 text-base leading-7 text-[#35465a]">
+            John and Chase Prieve are co-founders of Hi There Solutions.
+            Founder-affiliated resource; not an Ability Village endorsement.
+            Features are provider-described, not independently
+            accessibility-certified.
+          </p>
+          <p className="mt-3 text-sm leading-6 text-[#35465a]">
+            App links and official logo last reviewed:{" "}
+            <time dateTime={company.reviewedAt}>
+              {reviewDate(company.reviewedAt)}
+            </time>
+            .
+          </p>
+        </section>
 
         {COMMUNICATION_RECORDINGS.length === 0 && (
           <p className="mt-8 rounded-xl border border-[#dcd5c8] bg-white p-5 text-base leading-7 text-[#35465a]">

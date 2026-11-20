@@ -13,6 +13,7 @@ export type HubOllieAsset = {
   hubName: string;
   sourceFilename: string;
   sourceId: string;
+  artworkNote?: string;
 };
 
 const standardHubOllie = {
@@ -257,14 +258,15 @@ export const HUB_OLLIES: Partial<Record<HubWebsiteContentKey, HubOllieAsset>> =
       sourceId: "1N3Lb35GObl9qfZWDYlQNaxdu1PEYIlFW",
     },
     "self-advocates": {
-      src: "/manus-storage/ollie-self-advocates-hero_dad72acc.webp",
-      compactSrc: "/manus-storage/ollie-self-advocates-compact_8100c8fb.webp",
+      src: "/manus-storage/ollie-neurodiversity-mask-hero_509e5354.webp",
+      compactSrc:
+        "/manus-storage/ollie-neurodiversity-mask-compact_5f6d7d4d.webp",
       width: 800,
       height: 960,
-      alt: "Ollie the Otter, Ability Village’s mascot, in the supplied Neurodivergent Adults & Self-Advocacy artwork.",
+      alt: "Ollie the Otter, Ability Village’s mascot, holding a mask and wearing a chest emblem for Neurodivergent Adults & Self-Advocacy.",
       hubName: "Neurodivergent Adults & Self-Advocacy",
-      sourceFilename: "Ollie Otter Holds My Choice Card-20.png",
-      sourceId: "1w23uWtb0sEu3zglScinmN375Y8GiP62z",
+      sourceFilename: "pasted_file_CDJDyC_image.png",
+      sourceId: "user-upload:pasted_file_CDJDyC_image.png",
     },
     "travel-recreation": {
       src: "/manus-storage/ollie-travel-recreation-hero_e1405105.webp",
@@ -298,14 +300,17 @@ export const HUB_OLLIES: Partial<Record<HubWebsiteContentKey, HubOllieAsset>> =
       sourceId: "1DEBs1Dtj8bgR4svS6PpdEku3ZNi2h0XC",
     },
     "wandering-safety": {
-      src: "/manus-storage/ollie-wandering-safety-hero_026d7d42.webp",
-      compactSrc: "/manus-storage/ollie-wandering-safety-compact_8728213c.webp",
+      src: "/manus-storage/ollie-wandering-safely-back-home-hero_6a85b4d5.webp",
+      compactSrc:
+        "/manus-storage/ollie-wandering-safely-back-home-compact_65ea8416.webp",
       width: 800,
       height: 960,
-      alt: "Ollie the Otter, Ability Village’s mascot, in the supplied Wandering & Elopement Safety artwork.",
+      alt: "Ollie the Otter, Ability Village’s mascot, holding a Safely Back Home sign with example contact details for Wandering & Elopement Safety.",
       hubName: "Wandering & Elopement Safety",
-      sourceFilename: "Ollie Otter’s Safety Plan-22.png",
-      sourceId: "1wRVU6LhaQAniup4y1QxvDZJRIVG4jSee",
+      sourceFilename: "pasted_file_tZ5B0P_image.png",
+      sourceId: "user-upload:pasted_file_tZ5B0P_image.png",
+      artworkNote:
+        "The phone number, location and ID on Ollie’s sign are examples only—not real contact details.",
     },
     "womens-health": {
       src: "/manus-storage/ollie-womens-health-hero_11818741.webp",

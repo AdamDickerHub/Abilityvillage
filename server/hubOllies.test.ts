@@ -44,8 +44,8 @@ const APPROVED = {
     "Ollie Otter with Teal Comfort Cushion-13.png",
   ],
   "self-advocates": [
-    "1w23uWtb0sEu3zglScinmN375Y8GiP62z",
-    "Ollie Otter Holds My Choice Card-20.png",
+    "user-upload:pasted_file_CDJDyC_image.png",
+    "pasted_file_CDJDyC_image.png",
   ],
   "foster-care": [
     "1Ne3CTXBUCkyRrN0cT4SBywFXM5Z0eAuj",
@@ -132,8 +132,8 @@ const APPROVED = {
     "Ollie Otter with Binoculars and Map-23.png",
   ],
   "wandering-safety": [
-    "1wRVU6LhaQAniup4y1QxvDZJRIVG4jSee",
-    "Ollie Otter’s Safety Plan-22.png",
+    "user-upload:pasted_file_tZ5B0P_image.png",
+    "pasted_file_tZ5B0P_image.png",
   ],
   "communication-accessibility": [
     "1Mdubty2pc1dvKtRFlnCeICcT3L0Gj6Sr",
@@ -394,7 +394,12 @@ describe("Hub Ollies: 28 unique themed roots, two approved standard roots and tw
       "shared/veteranEntrepreneurship.ts",
       "shared/veteransAIProgram.ts",
     ])
-      expect(path.endsWith("Home.tsx") ? originalNovember20HomeCopy(source(path)) : source(path), path).toBe(original(path));
+      expect(
+        path.endsWith("Home.tsx")
+          ? originalNovember20HomeCopy(source(path))
+          : source(path),
+        path
+      ).toBe(original(path));
     for (const [path, key] of [
       [
         "client/src/pages/veterans/VeteransEntrepreneurship.tsx",
@@ -641,7 +646,12 @@ describe("Hub footer variants preserve original global footer and all navigation
       "client/src/pages/Home.tsx",
       "client/src/pages/About.tsx",
     ])
-      expect(path.endsWith("Home.tsx") ? originalNovember20HomeCopy(source(path)) : source(path), path).toBe(original(path));
+      expect(
+        path.endsWith("Home.tsx")
+          ? originalNovember20HomeCopy(source(path))
+          : source(path),
+        path
+      ).toBe(original(path));
     expect(source("shared/ollieMascot.ts")).toContain(
       'export { OLLIE_MASCOT } from "./ollieMascotBase"'
     );

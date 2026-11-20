@@ -1,3 +1,10 @@
+## November 20 additional hub artwork and company correction
+- [x] Replace Wandering & Elopement hero/footer with supplied Safely Back Home Ollie; disclose example sign details and preserve urgent resources.
+- [x] Replace Neurodivergent Adults & Self-Advocacy hero/footer with supplied mask/emblem Ollie; preserve its badge, guides and private tools.
+- [x] Correct record2 to single company Hi There Solutions; add official linked logo and verified app links with founder disclosure.
+- [x] Pass final87 source/render assertions, TypeScript/build/diff and eight distinct desktop/phone preview checks; final concise Communication rerun passes both cases and decoded images reviewed.
+- [ ] Publish and verify exact fresh public entry, managed asset hashes, canonical/private404 safeguards and actual desktop/phone pages.
+
 ## November 20: supplied Ollie replacements, stacked hub menus, broader hero
 - [x] Preserve supplied originals; upload complete proportional transparent lossless general/business WebPs, retaining existing menu logo/badges/video.
 - [x] Replace only general Home/About/main-footer and entrepreneurship art; preserve all other themed and user-approved red-scarf fallback art.

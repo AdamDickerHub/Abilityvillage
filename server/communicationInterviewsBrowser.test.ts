@@ -1,6 +1,7 @@
 import { chromium, type Browser } from "playwright-core";
 import { beforeAll, afterAll, it, expect } from "vitest";
 import { mkdir } from "node:fs/promises";
+import { COMMUNICATION_COMPANY as company } from "../shared/communicationCompany";
 import {
   COMMUNICATION_RECORDINGS as records,
   COMMUNICATION_INTERVIEW_LIBRARY_TITLE as title,
@@ -88,6 +89,51 @@ for (const width of [1280, 390])
         /not an endorsement|does not endorse|not.*recommendation/i
       );
       expect(await library.textContent()).toMatch(/testimonial/i);
+      expect(
+        await page.locator("#communication-recording-title-2").textContent()
+      ).toBe("John & Chase Prieve, Founders of Hi There Solutions");
+      const apps = page.getByTestId("communication-company-apps");
+      const logoLink = apps.getByTestId("communication-company-logo-link");
+      expect(await logoLink.getAttribute("href")).toBe(company.featuresUrl);
+      expect(await logoLink.getAttribute("rel")).toContain("noreferrer");
+      await logoLink.scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => {
+        const img = document.querySelector(
+          '[data-testid="communication-company-logo"]'
+        ) as HTMLImageElement | null;
+        return (
+          img?.complete && img.naturalWidth === 474 && img.naturalHeight === 580
+        );
+      });
+      expect(
+        await apps.getByTestId("communication-company-logo").getAttribute("src")
+      ).toBe(company.logoSrc);
+      expect(
+        await apps
+          .getByTestId("communication-company-logo")
+          .evaluate(el => getComputedStyle(el).objectFit)
+      ).toBe("contain");
+      for (const app of company.apps)
+        expect(await apps.locator(`a[href="${app.url}"]`).count()).toBe(1);
+      expect(await apps.textContent()).toContain(
+        "not independently accessibility-certified"
+      );
+      expect(await apps.locator("time").getAttribute("datetime")).toBe(
+        "2026-11-20"
+      );
+      await logoLink.focus();
+      await page.keyboard.press("Tab");
+      expect(
+        await page.evaluate(() => document.activeElement?.getAttribute("href"))
+      ).toBe(company.featuresUrl);
+      await apps.evaluate(el => {
+        const top = el.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({ top: Math.max(0, top - 160), behavior: "instant" });
+      });
+      await apps.screenshot({
+        path: `${output}/${live ? "production" : "preview"}-${width}-company-apps.png`,
+        style: "header { visibility: hidden !important; }",
+      });
       const navLink = page
         .locator('a[href$="#interview-library"]')
         .filter({ visible: true })
