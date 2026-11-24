@@ -1,4 +1,4 @@
-import { chromium, type BrowserContext, type Page } from "playwright-core";
+import { chromium, type BrowserContext, type Locator, type Page } from "playwright-core";
 import { expect, test } from "vitest";
 import fs from "node:fs";
 
@@ -9,12 +9,103 @@ const receipt = { id: "a44340ae-2eaa-41c6-83c7-12c45abe556a", withdrawalCode: "q
 const screenshotRoot = "/home/ubuntu/reports/story-studio";
 const screenshotOutput = baseURL === "https://abilityvillage.com" ? `${screenshotRoot}/production` : screenshotRoot;
 fs.mkdirSync(screenshotOutput, { recursive: true });
+async function stageGeometry(page: Page, format: "audio" | "video" = "video") {
+  const stage = page.getByTestId("story-recording-stage");
+  await stage.waitFor();
+  expect(await stage.count()).toBe(1);
+  expect(await stage.evaluate(node => node.tagName)).toBe("DIV");
+  if (format === "video") {
+    expect(await stage.getAttribute("role")).toBe("region");
+    expect(await stage.getAttribute("aria-label")).toBe("Video recording screen");
+    expect(await page.getByRole("region", { name: "Video recording screen", exact: true }).count()).toBe(1);
+  }
+  const box = await stage.boundingBox();
+  expect(box).not.toBeNull();
+  const width = page.viewportSize()!.width;
+  if (width === 1280) { expect(box!.width).toBeGreaterThanOrEqual(1000); expect(box!.height).toBeGreaterThanOrEqual(format === "video" ? 500 : 320); }
+  if (width === 390) { expect(box!.width).toBeGreaterThanOrEqual(340); expect(box!.height).toBeGreaterThanOrEqual(250); }
+  expect(box!.height).toBeGreaterThanOrEqual(256);
+  if (format === "video") expect(Math.abs(box!.width / box!.height - (width >= 640 ? 16 / 9 : 4 / 3))).toBeLessThan(0.03);
+  const form = await stage.evaluate(node => {
+    const form = node.closest("form")!; const bounds = form.getBoundingClientRect(); const style = getComputedStyle(form);
+    const left = parseFloat(style.borderLeftWidth) + parseFloat(style.paddingLeft);
+    const right = parseFloat(style.borderRightWidth) + parseFloat(style.paddingRight);
+    const title = form.querySelector("input[required]") as HTMLInputElement;
+    return { x: bounds.x + left, width: bounds.width - left - right, titleRequired: title.required,
+      titleAfterStage: Boolean(node.compareDocumentPosition(title) & Node.DOCUMENT_POSITION_FOLLOWING) };
+  });
+  expect(Math.abs(box!.x - form.x)).toBeLessThanOrEqual(2);
+  expect(Math.abs(box!.width - form.width)).toBeLessThanOrEqual(2);
+  expect(box!.x).toBeGreaterThanOrEqual(0);
+  expect(box!.x + box!.width).toBeLessThanOrEqual(width);
+  expect(form.titleRequired).toBe(true);
+  expect(form.titleAfterStage).toBe(true);
+  expect(await page.getByLabel("Story title").evaluate(node => (node as HTMLInputElement).required)).toBe(true);
+  return stage;
+}
+async function videoFillsStage(page: Page, player: Locator) {
+  const stage = await stageGeometry(page);
+  expect(await stage.locator("video").count()).toBe(1);
+  const stageBox = (await stage.boundingBox())!; const playerBox = await player.boundingBox();
+  expect(playerBox).not.toBeNull();
+  expect(playerBox!.width).toBeGreaterThanOrEqual(stageBox.width - 2);
+  expect(playerBox!.height).toBeGreaterThanOrEqual(stageBox.height - 2);
+  expect(playerBox!.x).toBeGreaterThanOrEqual(stageBox.x - 1);
+  expect(playerBox!.y).toBeGreaterThanOrEqual(stageBox.y - 1);
+  expect(playerBox!.x + playerBox!.width).toBeLessThanOrEqual(stageBox.x + stageBox.width + 1);
+  expect(playerBox!.y + playerBox!.height).toBeLessThanOrEqual(stageBox.y + stageBox.height + 1);
+  for (const name of ["h-full", "w-full", "object-contain"]) expect(await player.evaluate((node, name) => node.classList.contains(name), name)).toBe(true);
+  expect(await player.evaluate(node => getComputedStyle(node).objectFit)).toBe("contain");
+  await noOverflow(page);
+}
+async function playableLocalMedia(player: Locator) {
+  await player.evaluate(node => new Promise<void>((resolve, reject) => {
+    const media = node as HTMLMediaElement;
+    if (media.error) { reject(new Error(`Local media error: ${media.error.code}`)); return; }
+    if (media.readyState >= 1) { resolve(); return; }
+    const timer = setTimeout(() => reject(new Error("Local media metadata did not load")), 15_000);
+    media.addEventListener("loadedmetadata", () => { clearTimeout(timer); resolve(); }, { once: true });
+    media.addEventListener("error", () => { clearTimeout(timer); reject(new Error("Local fixture cannot play")); }, { once: true });
+  }));
+  const metadata = await player.evaluate(node => {
+    const media = node as HTMLMediaElement;
+    return { readyState: media.readyState, error: media.error?.code ?? null, src: media.currentSrc,
+      duration: media.duration, videoWidth: node instanceof HTMLVideoElement ? node.videoWidth : null,
+      videoHeight: node instanceof HTMLVideoElement ? node.videoHeight : null };
+  });
+  expect(metadata.readyState).toBeGreaterThanOrEqual(1);
+  expect(metadata.error).toBeNull();
+  expect(metadata.src).toMatch(/^blob:/);
+  expect(metadata.duration).toBeGreaterThan(0); // MediaRecorder WebM may report Infinity until playback.
+  if (metadata.videoWidth !== null) { expect(metadata.videoWidth).toBeGreaterThan(0); expect(metadata.videoHeight).toBeGreaterThan(0); }
+}
 async function open(page: Page) {
+  await page.addInitScript(() => {
+    (window as any).qaDeviceRequests = 0; (window as any).qaRecordingStarts = 0;
+    if (navigator.mediaDevices?.getUserMedia) {
+      const original = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+      navigator.mediaDevices.getUserMedia = async constraints => { (window as any).qaDeviceRequests++; return original(constraints); };
+    }
+    if (typeof MediaRecorder !== "undefined") {
+      const original = MediaRecorder.prototype.start;
+      MediaRecorder.prototype.start = function (timeslice?: number) { (window as any).qaRecordingStarts++; return original.call(this, timeslice); };
+    }
+  });
   await page.goto(`${baseURL}/share-your-story`, { waitUntil: "domcontentloaded" });
   await page.getByRole("heading", { name: "How would you like to share?" }).waitFor({ timeout: 45_000 });
-  expect(await page.getByRole("button", { name: "Tell it on video" }).getAttribute("aria-pressed")).toBe("true");
+  const choices = page.getByRole("group", { name: "Story format", exact: true });
+  expect(await choices.getByRole("button").count()).toBe(3);
+  for (const [index, label] of ["Tell it on video", "Tell it in audio", "Write your story"].entries()) {
+    const choice = choices.getByRole("button", { name: label, exact: true });
+    expect(await choice.getAttribute("aria-pressed")).toBe(index === 0 ? "true" : "false");
+    expect(await choices.getByRole("button").nth(index).evaluate((node, label) => node.textContent?.includes(label), label)).toBe(true);
+  }
   await page.getByText("Your camera is off.", { exact: true }).waitFor();
   expect(await page.getByRole("button", { name: "Enable camera & microphone", exact: true }).isVisible()).toBe(true);
+  expect(await page.getByRole("button", { name: "Start recording", exact: true }).count()).toBe(0);
+  expect(await page.getByRole("button", { name: "Stop recording", exact: true }).count()).toBe(0);
+  expect(await page.evaluate(() => ({ device: (window as any).qaDeviceRequests, recording: (window as any).qaRecordingStarts }))).toEqual({ device: 0, recording: 0 });
+  await stageGeometry(page);
 }
 async function fillText(page: Page) {
   await page.getByRole("button", { name: "Write your story" }).click();
@@ -50,8 +141,13 @@ for (const width of [1280, 390]) {
       expect(await page.getByLabel('Which area fits your story?').locator('option').count()).toBe(31);
       const img = page.locator(`img[alt*="Ollie the Otter"]`).first();
       await img.evaluate(async node => { await (node as HTMLImageElement).decode(); });
+      expect(await page.getByText("Your camera is off.", { exact: true }).isVisible()).toBe(true);
+      expect(await page.evaluate(() => ({ device: (window as any).qaDeviceRequests, recording: (window as any).qaRecordingStarts }))).toEqual({ device: 0, recording: 0 });
+      await page.getByTestId("story-recording-stage").screenshot({ path: `${screenshotOutput}/large-stage-${width}.png` });
       await page.screenshot({ path: `${screenshotOutput}/studio-${width}.png`, fullPage: true });
       await page.getByRole("button", { name: "Write your story" }).click();
+      expect(await page.getByTestId("story-recording-stage").count()).toBe(0);
+      expect(await page.getByLabel("Story title").evaluate(node => (node as HTMLInputElement).required)).toBe(true);
       await page.getByLabel("Story title").focus(); await page.keyboard.type("QA sample — not a real contributor");
       await page.keyboard.press("Tab"); expect(await page.getByLabel("Your story (50–12,000 characters)").evaluate(node => node === document.activeElement)).toBe(true);
       await page.getByLabel("Your story (50–12,000 characters)").fill(text);
@@ -96,17 +192,19 @@ test("story studio: audio and video local uploads are reviewable and can be disc
     await open(page);
     for (const [format, filename] of [["audio", "qa-silence.wav"], ["video", "qa-blank.mp4"]]) {
       await page.getByRole("button", { name: format === "audio" ? "Tell it in audio" : "Tell it on video" }).click();
+      await stageGeometry(page, format as "audio" | "video");
+      expect(await page.evaluate(() => ({ device: (window as any).qaDeviceRequests, recording: (window as any).qaRecordingStarts }))).toEqual({ device: 0, recording: 0 });
       await page.getByLabel(`Upload ${format}`, { exact: true }).setInputFiles(`${screenshotRoot}/${filename}`);
       const player = page.locator(`${format === "audio" ? "audio" : "video"}[controls]`);
       await player.waitFor(); expect(await player.getAttribute("src")).toMatch(/^blob:/);
-      await player.evaluate(node => new Promise<void>((resolve, reject) => {
-        const media = node as HTMLMediaElement; if (media.readyState >= 1) resolve();
-        else { media.onloadedmetadata = () => resolve(); media.onerror = () => reject(new Error("Local fixture cannot play")); }
-      }));
+      await playableLocalMedia(player);
+      if (format === "video") await videoFillsStage(page, player);
       await noOverflow(page);
       await page.getByRole("button", { name: "Discard recording / retake" }).click();
       expect(await page.locator("audio[controls],video[controls]").count()).toBe(0);
+      await stageGeometry(page, format as "audio" | "video");
     }
+    expect(await page.evaluate(() => ({ device: (window as any).qaDeviceRequests, recording: (window as any).qaRecordingStarts }))).toEqual({ device: 0, recording: 0 });
     expect(payloads.length).toBe(0);
   } finally { await browser.close(); }
 }, 90_000);
@@ -121,14 +219,30 @@ test("story studio: fake-device recording starts only on click and stops all tra
   try {
     await open(page); expect(await page.evaluate(() => (window as any).qaStreams.length)).toBe(0);
     for (const format of ["audio", "video"] as const) {
+      const before = await page.evaluate(() => ({ device: (window as any).qaDeviceRequests, recording: (window as any).qaRecordingStarts }));
       await page.getByRole("button", { name: format === "audio" ? "Tell it in audio" : "Tell it on video" }).click();
+      await stageGeometry(page, format);
+      expect(await page.evaluate(() => ({ device: (window as any).qaDeviceRequests, recording: (window as any).qaRecordingStarts }))).toEqual(before);
       await page.getByRole("button", { name: format === "audio" ? "Enable microphone" : "Enable camera & microphone", exact: true }).click();
+      await page.getByRole("button", { name: "Start recording", exact: true }).waitFor();
+      expect(await page.evaluate(() => ({ device: (window as any).qaDeviceRequests, recording: (window as any).qaRecordingStarts }))).toEqual({ device: before.device + 1, recording: before.recording });
+      if (format === "video") {
+        const livePlayer = page.getByLabel("Live camera preview, not submitted", { exact: true });
+        await livePlayer.waitFor(); await videoFillsStage(page, livePlayer);
+        expect(await livePlayer.evaluate(node => (node as HTMLVideoElement).srcObject instanceof MediaStream)).toBe(true);
+      }
       await page.getByRole("button", { name: "Start recording", exact: true }).click();
+      expect(await page.evaluate(() => (window as any).qaRecordingStarts)).toBe(before.recording + 1);
       await page.waitForTimeout(1300);
       await page.getByRole("button", { name: "Stop recording", exact: true }).click();
-      await page.locator(`${format}[controls]`).waitFor();
+      const player = page.locator(`${format}[controls]`);
+      await player.waitFor();
       expect(await page.evaluate(() => (window as any).qaStreams.flatMap((stream: MediaStream) => stream.getTracks()).every((track: MediaStreamTrack) => track.readyState === "ended"))).toBe(true);
+      await playableLocalMedia(player);
+      if (format === "video") await videoFillsStage(page, player);
+      await noOverflow(page);
       await page.getByRole("button", { name: "Discard recording / retake" }).click();
+      expect(await page.locator("audio[controls],video[controls]").count()).toBe(0);
     }
   } finally { await browser.close(); }
 }, 90_000);

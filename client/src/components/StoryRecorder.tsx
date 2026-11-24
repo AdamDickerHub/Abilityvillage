@@ -134,27 +134,26 @@ export default function StoryRecorder({ format, media, onChange, onBusyChange }:
     change.current({ blob: file, mime, name: file.name });
   };
   return <div className="space-y-5">
-    <div className="overflow-hidden rounded-2xl bg-slate-950 text-white">
-      <div className="flex min-h-48 flex-col items-center justify-center gap-3 p-6 sm:min-h-64">
-        {previewUrl ? <>
-          {format === "video" ? <video aria-label="Review your video" controls playsInline preload="metadata" src={previewUrl} className="max-h-80 w-full rounded-lg" /> : <><Mic aria-hidden="true" className="h-12 w-12 text-teal-200" /><audio aria-label="Review your audio" controls preload="metadata" src={previewUrl} className="w-full max-w-lg" /></>}
-          <p className="max-w-full break-all text-sm text-slate-200">{media?.name} · {media ? (media.blob.size / 1024 / 1024).toFixed(1) : 0} MB · not sent</p>
-        </> : deviceReady && format === "video" ? <video ref={liveVideo} aria-label="Live camera preview, not submitted" autoPlay muted playsInline className="max-h-80 w-full rounded-lg" /> : <>
-          {format === "audio" ? <Mic aria-hidden="true" className="h-12 w-12 text-teal-200" /> : <Video aria-hidden="true" className="h-12 w-12 text-teal-200" />}
-          <p className="font-serif text-xl">{recording ? "Your voice, in your own words." : deviceReady ? "Microphone on. Not recording yet." : format === "video" ? "Your camera is off." : "Your microphone is off."}</p>
-          <p className="max-w-sm text-center text-sm leading-6 text-slate-300">{deviceReady ? "You choose when recording starts." : "No device access is requested until you choose to enable it."}</p>
-        </>}
+    <div className="overflow-hidden rounded-2xl border border-slate-700 bg-slate-950 text-white shadow-xl shadow-slate-950/10">
+      <div data-testid="story-recording-stage" role="region" aria-label={format === "video" ? "Video recording screen" : "Audio recording screen"} className={`relative flex w-full min-w-0 items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_center,_#163f50_0%,_#071421_75%)] ${format === "video" ? "aspect-[4/3] min-h-64 sm:aspect-video sm:min-h-80" : "min-h-64 sm:min-h-80"}`}>
+        {previewUrl ? format === "video" ? <video aria-label="Review your video" controls playsInline preload="metadata" src={previewUrl} className="absolute inset-0 h-full w-full bg-slate-950 object-contain" /> : <div className="flex w-full flex-col items-center gap-5 p-6"><Mic aria-hidden="true" className="h-16 w-16 text-teal-200" /><audio aria-label="Review your audio" controls preload="metadata" src={previewUrl} className="w-full max-w-2xl" /></div>
+          : deviceReady && format === "video" ? <video ref={liveVideo} aria-label="Live camera preview, not submitted" autoPlay muted playsInline className="absolute inset-0 h-full w-full bg-slate-950 object-contain" /> : <div className="flex flex-col items-center gap-4 px-5 py-6 text-center sm:gap-6 sm:p-10">
+          <span className="flex h-16 w-16 items-center justify-center rounded-full border border-teal-200/30 bg-teal-200/5 sm:h-24 sm:w-24">{format === "audio" ? <Mic aria-hidden="true" className="h-8 w-8 text-teal-200 sm:h-12 sm:w-12" /> : <Video aria-hidden="true" className="h-8 w-8 text-teal-200 sm:h-12 sm:w-12" />}</span>
+          <p className="font-serif text-2xl sm:text-4xl">{recording ? "Your voice, in your own words." : deviceReady ? "Microphone on. Not recording yet." : format === "video" ? "Your camera is off." : "Your microphone is off."}</p>
+          <p className="max-w-md text-sm leading-6 text-slate-300 sm:text-base sm:leading-7">{deviceReady ? "You choose when recording starts." : "No device access is requested until you choose to enable it."}</p>
+        </div>}
       </div>
+      {media && <p className="max-w-full break-all px-5 py-3 text-sm text-slate-200">{media.name} · {(media.blob.size / 1024 / 1024).toFixed(1)} MB · not sent</p>}
       <p role="status" aria-live="polite" className={`px-5 py-3 text-sm font-semibold ${recording ? "bg-red-900 text-white" : "bg-teal-950 text-teal-100"}`}>{recording ? `Recording · ${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")} / 5:00` : media ? "Ready to review. This file is still only on your device." : deviceReady ? "Device enabled · recording has not started" : "Nothing is being recorded or uploaded."}</p>
     </div>
-    <div className="flex flex-wrap gap-3">
+    <div className="flex flex-wrap items-center justify-center gap-3">
       {!media && !deviceReady && <Button type="button" size="lg" disabled={requesting} onClick={enableDevice} className="bg-teal-700 text-white hover:bg-teal-800">{requesting ? "Waiting for permission…" : format === "video" ? "Enable camera & microphone" : "Enable microphone"}</Button>}
       {deviceReady && !recording && <><Button type="button" size="lg" onClick={startRecording} className="bg-teal-700 text-white hover:bg-teal-800"><Circle aria-hidden="true" className="h-4 w-4" />Start recording</Button><Button type="button" size="lg" variant="outline" onClick={() => { stopTracks(); setDeviceReady(false); busy.current(false); }}>Turn device off</Button></>}
       {recording && <Button type="button" size="lg" onClick={stopRecording} className="bg-red-800 text-white hover:bg-red-900"><Square aria-hidden="true" className="h-4 w-4" />Stop recording</Button>}
       {media && <Button type="button" variant="outline" size="lg" onClick={() => change.current(null)}><Trash2 aria-hidden="true" className="h-4 w-4" />Discard recording / retake</Button>}
       {!deviceReady && !recording && !media && <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-800 focus-within:ring-2 focus-within:ring-teal-700"><Upload aria-hidden="true" className="h-4 w-4" />Upload {format === "audio" ? "audio" : "video"}<input aria-label={`Upload ${format}`} type="file" accept={(format === "audio" ? [...AUDIO_TYPES, ".mp3", ".wav", ".ogg", ".m4a", ".webm"] : [...VIDEO_TYPES, ".mp4", ".mov", ".webm"]).join(",")} className="sr-only" onChange={event => { useFile(event.target.files?.[0]); event.target.value = ""; }} /></label>}
     </div>
-    <p className="text-sm leading-6 text-slate-600">Record up to 5 minutes, or upload a file up to 25 MB. {format === "audio" ? "MP3, WAV, OGG, M4A and WebM are supported." : "MP4, MOV and WebM are supported."} Review, discard or retake before sending. No AI transcription is used.</p>
+    <p className="px-4 pb-4 text-sm leading-6 text-slate-600">Record up to 5 minutes, or upload a file up to 25 MB. {format === "audio" ? "MP3, WAV, OGG, M4A and WebM are supported." : "MP4, MOV and WebM are supported."} Review, discard or retake before sending. No AI transcription is used.</p>
     {error && <p role="alert" className="rounded-xl bg-red-50 p-4 text-sm font-semibold text-red-800">{error}</p>}
   </div>;
 }
