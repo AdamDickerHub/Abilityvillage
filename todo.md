@@ -3288,4 +3288,4 @@ Release18279189, fresh index-Bgk5ogfw.js:736 focused source checks, TypeScript/b
 - [x] Add public discovery/metadata/sitemap while preserving private noindex/404 and all held workflows
 - [x] Harden the existing family-story public projection to exclude private contact/moderation fields
 - [x] Complete final focused preview, real synthetic persistence/withdrawal, responsive/keyboard/security and type/build checks — all 332 combined tests and eight preview browser cases pass; three actual harmless formats persisted and withdrawn; final cache-protection 72 backend/integration checks, TypeScript/build/diff and responsive visuals pass
-- [ ] Publish the validated checkpoint and verify exact fresh production entry and real trusted public journeys
+- [x] Publish the validated checkpoint and verify exact fresh production entry and real trusted public journeys — 2a7cad7b / index-Dk-6KSmI.js confirmed after waiting through old release; six trusted raw cards/sitemap/private403 and all seven production-safe browser cases pass (mocked admin correctly skipped); both real phone discovery journeys and opened footer link pass; published desktop/phone visuals reviewed
