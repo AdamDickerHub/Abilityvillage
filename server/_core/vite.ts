@@ -21,6 +21,7 @@ import { getCanonicalUrl } from "../../shared/canonicalUrl";
 import { getIndexingPath, getRobotsPolicy } from "../../shared/publicIndexingPolicy";
 import { getPublicConditionBySlug } from "../../shared/publicConditionRegistry";
 import { getPublicPageResponse, type PublicPageResponse } from "../publicPageResponse";
+import { STORY_STUDIO_SHARE } from "../../shared/storyStudioMetadata";
 const CANONICAL_ORIGIN = "https://abilityvillage.com";
 const DEFAULT_PREVIEW_IMAGE = `${CANONICAL_ORIGIN}/manus-storage/ability-village-link-preview_aa85d366.jpg`;
 const SHOP_PREVIEW_IMAGE = `${CANONICAL_ORIGIN}/manus-storage/ability-village-shop-preview_92b590c7.jpg`;
@@ -164,11 +165,7 @@ function previewForRoute(requestUrl: string): RoutePreview {
   const path = getIndexingPath(requestUrl);
   const privateRobots = getRobotsPolicy(path);
   if (privateRobots === "noindex, nofollow") return PRIVATE_WORKSPACE_PREVIEW;
-  if (path === "/share-your-story") return {
-    ...DEFAULT_PREVIEW,
-    title: "Share Your Story | Ability Village",
-    description: "Write, record or upload your Ability Village story. Review it before sending. Private by default, with separate permission required for publication.",
-  };
+  if (path === "/share-your-story") return STORY_STUDIO_SHARE;
   const conditionMatch = path.match(/^\/conditions\/([^/]+)(\/resource-pack)?$/);
   const condition = conditionMatch ? getPublicConditionBySlug(conditionMatch[1]) : null;
   if (condition) return {

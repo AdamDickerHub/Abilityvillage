@@ -9,6 +9,7 @@ import StoryRecorder, { type StoryMedia } from "@/components/StoryRecorder";
 import { trpc } from "@/lib/trpc";
 import { OLLIE_MASCOT } from "@shared/ollieMascotBase";
 import { hubWebsiteContent, PUBLIC_HUB_WEBSITE_KEYS } from "@shared/hubWebsiteContent";
+import { STORY_STUDIO_SHARE } from "@shared/storyStudioMetadata";
 
 const formats = [
   { id: "video", label: "Tell it on video", description: "Record or upload a video.", icon: Video },
@@ -114,7 +115,7 @@ export default function ShareYourStory() {
   };
   const titleField = <label className="block text-sm font-bold">Story title <span className="font-normal">(required)</span><input required minLength={3} maxLength={160} value={title} onChange={event => setTitle(event.target.value)} className={fieldClass} placeholder="A moment that mattered to me" /></label>;
   return <div className="min-h-screen bg-[#faf8f3] text-slate-900">
-    <SEO title="Share Your Story" description="Write, record or upload your Ability Village story. Review it before sending. Private by default, with separate permission required for publication." url="/share-your-story" />
+    <SEO title={STORY_STUDIO_SHARE.pageTitle} titleSuffix={STORY_STUDIO_SHARE.titleSuffix} description={STORY_STUDIO_SHARE.description} image={STORY_STUDIO_SHARE.image} imageAlt={STORY_STUDIO_SHARE.imageAlt} imageWidth={STORY_STUDIO_SHARE.imageWidth} imageHeight={STORY_STUDIO_SHARE.imageHeight} url="/share-your-story" />
     <Header />
     <main className="pt-[88px]">
       <section className="bg-slate-950 text-white">
