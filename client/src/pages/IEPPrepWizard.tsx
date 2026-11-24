@@ -6,7 +6,7 @@
  * - Your legal rights
  * Printable and shareable.
  */
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo, useId } from "react";
 import { Link } from "wouter";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -135,6 +135,7 @@ function buildChecklist(answers: PrepAnswers): Section[] {
 }
 
 export default function IEPPrepWizardPage() {
+  const controlId = useId();
   const { value: storedDraft, setValue: setStoredDraft, clear: clearStoredDraft, lastSavedAt } = useLocalDraft<IepPrepDraft>({
     key: "av-iep-prep-draft:v1",
     initialValue: { step: 1, answers: {}, conditionSearch: "", checkedItems: [] },
@@ -220,7 +221,7 @@ export default function IEPPrepWizardPage() {
               <ChevronRight className="w-3.5 h-3.5" />
               <span className="text-white">IEP Prep Wizard</span>
             </nav>
-            <span className="inline-block text-xs font-semibold px-3 py-1 rounded-full text-white mb-3" style={{ backgroundColor: "oklch(0.72 0.15 55)" }}>Free Tool</span>
+            <span className="inline-block text-xs font-semibold px-3 py-1 rounded-full text-white mb-3" style={{ backgroundColor: "oklch(0.72 0.15 55)", color: "oklch(0.22 0.06 240)" }}>Free Tool</span>
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>IEP Meeting Prep Wizard</h1>
             <p className="text-gray-300 text-lg max-w-xl">Get a customized checklist for your next IEP meeting — what to bring, questions to ask, accommodations to request, and your legal rights.</p>
           </div>
@@ -228,7 +229,7 @@ export default function IEPPrepWizardPage() {
 
           <div className="container py-12">
             {lastSavedAt && hasStartedDraft && (
-              <div className="mx-auto mb-5 flex max-w-2xl items-center justify-end gap-1.5 text-xs text-gray-400">
+              <div className="mx-auto mb-5 flex max-w-2xl items-center justify-end gap-1.5 text-xs text-gray-600">
                 <CheckCircle className="h-3.5 w-3.5 text-teal-600" /> Saved on this device
               </div>
             )}
@@ -236,17 +237,18 @@ export default function IEPPrepWizardPage() {
             <div className="max-w-2xl mx-auto">
               <div className="flex items-center gap-2 mb-6">
                 {[1,2,3].map(i => <div key={i} className="h-1.5 flex-1 rounded-full" style={{ backgroundColor: i < 1 ? "oklch(0.48 0.12 192)" : "oklch(0.90 0.01 240)" }} />)}
-                <span className="text-xs text-gray-400 font-medium flex-shrink-0">1/3</span>
+                <span className="text-xs text-gray-600 font-medium flex-shrink-0">1/3</span>
               </div>
-              <h2 className="text-2xl font-bold text-gray-900 mb-6" style={{ fontFamily: "'Playfair Display', serif" }}>What is your child's primary disability or condition?</h2>
+              <h2 className="text-2xl font-bold text-gray-900 mb-6" style={{ fontFamily: "'Playfair Display', serif" }}><label htmlFor={`${controlId}-condition`}>What is your child's primary disability or condition?</label></h2>
+              <p id={`${controlId}-condition-hint`} className="text-sm text-gray-600 mb-3">Optional — leave blank to use a general checklist.</p>
               <div className="relative mb-4">
-                <input autoFocus type="text" placeholder="Search conditions (e.g. Autism, ADHD, Down Syndrome...)" value={conditionSearch} onChange={e => setConditionSearch(e.target.value)}
+                <input id={`${controlId}-condition`} aria-describedby={`${controlId}-condition-hint`} autoFocus type="text" placeholder="Search conditions (e.g. Autism, ADHD, Down Syndrome...)" value={conditionSearch} onChange={e => setConditionSearch(e.target.value)}
                   className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400 bg-white" />
               </div>
               {filteredConditions.length > 0 && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4">
                   {filteredConditions.map(c => (
-                    <button key={c.slug} onClick={() => { setAnswers(a => ({ ...a, condition: c.slug, conditionName: c.name })); setConditionSearch(c.name); }}
+                    <button key={c.slug} aria-pressed={answers.condition === c.slug} onClick={() => { setAnswers(a => ({ ...a, condition: c.slug, conditionName: c.name })); setConditionSearch(c.name); }}
                       className="flex items-center gap-3 p-3 rounded-xl border-2 bg-white hover:border-teal-400 hover:shadow-sm transition-all text-left"
                       style={{ borderColor: answers.condition === c.slug ? "oklch(0.48 0.12 192)" : "oklch(0.90 0.01 240)" }}
                     >
@@ -256,7 +258,7 @@ export default function IEPPrepWizardPage() {
                 </div>
               )}
               <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-                <button onClick={() => { setAnswers(a => ({ ...a, condition: "other", conditionName: conditionSearch || "my child's disability" })); continueFromCondition(); }} className="text-sm text-gray-400 hover:text-gray-600 transition-colors underline">Skip / Use general checklist</button>
+                <button onClick={() => { setAnswers(a => ({ ...a, condition: "other", conditionName: conditionSearch || "my child's disability" })); continueFromCondition(); }} className="text-sm text-gray-600 hover:text-gray-600 transition-colors underline">Skip / Use general checklist</button>
                 <button onClick={continueFromCondition} className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 active:scale-[0.97]" style={{ backgroundColor: "oklch(0.48 0.12 192)" }}>
                   Next <ChevronRight className="h-4 w-4" />
                 </button>
@@ -268,12 +270,13 @@ export default function IEPPrepWizardPage() {
             <div className="max-w-2xl mx-auto">
               <div className="flex items-center gap-2 mb-6">
                 {[1,2,3].map(i => <div key={i} className="h-1.5 flex-1 rounded-full" style={{ backgroundColor: i < 2 ? "oklch(0.48 0.12 192)" : "oklch(0.90 0.01 240)" }} />)}
-                <span className="text-xs text-gray-400 font-medium flex-shrink-0">2/3</span>
+                <span className="text-xs text-gray-600 font-medium flex-shrink-0">2/3</span>
               </div>
-              <h2 className="text-2xl font-bold text-gray-900 mb-6" style={{ fontFamily: "'Playfair Display', serif" }}>What age group is your child in?</h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <h2 id={`${controlId}-age-label`} className="text-2xl font-bold text-gray-900 mb-6" style={{ fontFamily: "'Playfair Display', serif" }}>What age group is your child in?</h2>
+              <p id={`${controlId}-age-hint`} className="text-sm text-gray-600 mb-3">Required — select an age group to continue.</p>
+              <div role="group" aria-labelledby={`${controlId}-age-label`} aria-describedby={`${controlId}-age-hint`} className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {AGE_GROUPS.map(a => (
-                  <button key={a.value} onClick={() => { setAnswers(prev => ({ ...prev, ageGroup: a.value })); }}
+                  <button key={a.value} aria-pressed={answers.ageGroup === a.value} onClick={() => { setAnswers(prev => ({ ...prev, ageGroup: a.value })); }}
                     className="p-4 rounded-2xl border-2 bg-white text-sm font-semibold text-gray-700 hover:border-teal-400 hover:shadow-sm transition-all text-left active:scale-[0.97]"
                     style={{ borderColor: answers.ageGroup === a.value ? "oklch(0.48 0.12 192)" : "oklch(0.90 0.01 240)" }}
                   >{a.label}</button>
@@ -290,10 +293,11 @@ export default function IEPPrepWizardPage() {
             <div className="max-w-2xl mx-auto">
               <div className="flex items-center gap-2 mb-6">
                 {[1,2,3].map(i => <div key={i} className="h-1.5 flex-1 rounded-full" style={{ backgroundColor: i < 3 ? "oklch(0.48 0.12 192)" : "oklch(0.90 0.01 240)" }} />)}
-                <span className="text-xs text-gray-400 font-medium flex-shrink-0">3/3</span>
+                <span className="text-xs text-gray-600 font-medium flex-shrink-0">3/3</span>
               </div>
-              <h2 className="text-2xl font-bold text-gray-900 mb-6" style={{ fontFamily: "'Playfair Display', serif" }}>What state are you in?</h2>
-              <select value={answers.state ?? ""} onChange={e => setAnswers(a => ({ ...a, state: e.target.value }))}
+              <h2 className="text-2xl font-bold text-gray-900 mb-6" style={{ fontFamily: "'Playfair Display', serif" }}><label htmlFor={`${controlId}-state`}>What state are you in?</label></h2>
+              <p id={`${controlId}-state-hint`} className="text-sm text-gray-600 mb-3">Required — select your state to generate the checklist.</p>
+              <select id={`${controlId}-state`} aria-describedby={`${controlId}-state-hint`} aria-required="true" value={answers.state ?? ""} onChange={e => setAnswers(a => ({ ...a, state: e.target.value }))}
                 className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400 bg-white mb-4"
               >
                 <option value="">Select your state...</option>
@@ -327,7 +331,7 @@ export default function IEPPrepWizardPage() {
                   <button onClick={() => window.print()} className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-gray-200 text-sm font-medium text-gray-600 hover:bg-gray-50 transition-colors print:hidden">
                     <Printer className="h-4 w-4" /> Print
                   </button>
-                  <button onClick={() => { clearStoredDraft(); setStep(1); setAnswers({}); setConditionSearch(""); setCheckedItems(new Set()); }} className="flex items-center gap-2 px-3 py-2.5 rounded-xl text-sm text-gray-400 hover:text-gray-600 transition-colors hover:bg-gray-100 print:hidden">
+                  <button onClick={() => { clearStoredDraft(); setStep(1); setAnswers({}); setConditionSearch(""); setCheckedItems(new Set()); }} className="flex items-center gap-2 px-3 py-2.5 rounded-xl text-sm text-gray-600 hover:text-gray-600 transition-colors hover:bg-gray-100 print:hidden">
                     <RotateCcw className="h-4 w-4" /> Redo
                   </button>
                 </div>
@@ -345,14 +349,14 @@ export default function IEPPrepWizardPage() {
                         const key = `${section.title}-${idx}`;
                         const checked = checkedItems.has(key);
                         return (
-                          <li key={key} className={`flex items-start gap-3 px-5 py-3.5 cursor-pointer hover:bg-gray-50 transition-colors ${checked ? "opacity-60" : ""}`} onClick={() => toggleItem(key)}>
-                            <div className={`w-5 h-5 rounded border-2 flex-shrink-0 mt-0.5 flex items-center justify-center transition-all ${checked ? "border-teal-500 bg-teal-500" : "border-gray-300"}`}>
-                              {checked && <CheckCircle className="h-3.5 w-3.5 text-white" />}
-                            </div>
-                            <div className="flex-1">
-                              <p className={`text-sm text-gray-800 ${checked ? "line-through" : ""}`}>{item.text}</p>
-                              {item.note && <p className="text-xs text-gray-400 mt-0.5 italic">{item.note}</p>}
-                            </div>
+                          <li key={key} className="hover:bg-gray-50 transition-colors">
+                            <label className="flex items-start gap-3 px-5 py-3.5 cursor-pointer">
+                              <input type="checkbox" checked={checked} onChange={() => toggleItem(key)} className="w-5 h-5 flex-shrink-0 mt-0.5 accent-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700" />
+                              <span className="flex-1">
+                                <span className={`block text-sm text-gray-800 ${checked ? "line-through" : ""}`}>{item.text}</span>
+                                {item.note && <span className="block text-xs text-gray-600 mt-0.5 italic">{item.note}</span>}
+                              </span>
+                            </label>
                           </li>
                         );
                       })}
@@ -364,7 +368,7 @@ export default function IEPPrepWizardPage() {
               <div className="mt-8 p-6 rounded-2xl text-center" style={{ backgroundColor: "oklch(0.22 0.06 240)" }}>
                 <p className="text-white font-semibold mb-2">Need an IEP advocate?</p>
                 <p className="text-gray-400 text-sm mb-4">Find a certified IEP specialist or disability advocate in our directory who can attend the meeting with you.</p>
-                <Link href="/advocates/iep" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm transition-all hover:-translate-y-0.5" style={{ backgroundColor: "oklch(0.72 0.15 55)", color: "white" }}>
+                <Link href="/advocates/iep" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm transition-all hover:-translate-y-0.5" style={{ backgroundColor: "oklch(0.72 0.15 55)", color: "oklch(0.22 0.06 240)" }}>
                   Find an IEP Advocate <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>

@@ -119,8 +119,8 @@ export default function FeatureRequestsPage() {
                   </div>
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-1">Category</label>
-                      <select value={form.category} onChange={e => setForm(f => ({ ...f, category: e.target.value as any }))}
+                      <label htmlFor="feature-request-category" className="block text-sm font-semibold text-gray-700 mb-1">Feature request category</label>
+                      <select id="feature-request-category" value={form.category} onChange={e => setForm(f => ({ ...f, category: e.target.value as any }))}
                         className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400">
                         <option value="general">General</option>
                         <option value="directory">Directory</option>
@@ -132,8 +132,8 @@ export default function FeatureRequestsPage() {
                       </select>
                     </div>
                     <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-1">Priority</label>
-                      <select value={form.priority} onChange={e => setForm(f => ({ ...f, priority: e.target.value as any }))}
+                      <label htmlFor="feature-request-priority" className="block text-sm font-semibold text-gray-700 mb-1">Feature request priority</label>
+                      <select id="feature-request-priority" value={form.priority} onChange={e => setForm(f => ({ ...f, priority: e.target.value as any }))}
                         className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400">
                         <option value="low">Low — Nice to have</option>
                         <option value="medium">Medium — Would help</option>

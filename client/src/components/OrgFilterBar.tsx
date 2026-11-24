@@ -2,7 +2,7 @@
  * OrgFilterBar — search + cascading country → state/province filter + AI natural language search.
  * Used on all Community pages to filter org cards by name/keyword, country, state/province, and type.
  */
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useId } from "react";
 import {
   Search, X, ExternalLink, Sparkles, Brain, Lightbulb,
   RefreshCw, ArrowRight, ChevronDown, ChevronUp, MapPin, Filter,
@@ -212,14 +212,16 @@ function FilterChip({ label, onRemove, accentColor }: { label: string; onRemove:
     <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold border"
       style={{ backgroundColor: `${accentColor}12`, borderColor: `${accentColor}25`, color: accentColor }}>
       {label}
-      <button onClick={onRemove} className="ml-0.5 hover:opacity-70 transition-opacity">
-        <X className="h-3 w-3" />
+      <button onClick={onRemove} aria-label={`Remove filter ${label}`} className="ml-0.5 hover:opacity-70 transition-opacity">
+        <X className="h-3 w-3" aria-hidden="true" />
       </button>
     </span>
   );
 }
 
 export default function OrgFilterBar({ orgs, accentColor = "oklch(0.48 0.12 192)" }: OrgFilterBarProps) {
+  const keywordSearchId = useId();
+  const aiSearchId = useId();
   const [query, setQuery] = useState("");
   const [activeCountry, setActiveCountry] = useState<string>("All");
   const [activeState, setActiveState] = useState<string>("All");
@@ -383,13 +385,14 @@ export default function OrgFilterBar({ orgs, accentColor = "oklch(0.48 0.12 192)
           <div className="rounded-xl border-2 p-4 mb-3"
             style={{ borderColor: `${accentColor}30`, backgroundColor: `${accentColor}05` }}>
             <div className="flex items-start gap-2 mb-3">
-              <Sparkles className="h-4 w-4 mt-0.5 flex-shrink-0" style={{ color: accentColor }} />
-              <p className="text-sm text-gray-600">
+              <Sparkles className="h-4 w-4 mt-0.5 flex-shrink-0" style={{ color: accentColor }} aria-hidden="true" />
+              <label htmlFor={aiSearchId} className="text-sm text-gray-600">
                 Describe your situation in plain language and AI will find the most relevant organizations for you.
-              </p>
+              </label>
             </div>
             <div className="flex gap-2">
               <input
+                id={aiSearchId}
                 type="text"
                 placeholder="e.g. I'm a parent of a child with autism looking for legal help with IEP"
                 value={aiDraftQuery}
@@ -451,10 +454,14 @@ export default function OrgFilterBar({ orgs, accentColor = "oklch(0.48 0.12 192)
         /* -- Keyword + cascading filter mode -- */
         <div className="mb-5">
           {/* Search bar + filter toggle */}
+          <label htmlFor={keywordSearchId} className="block text-xs font-semibold text-gray-700 mb-2">
+            Search organizations
+          </label>
           <div className="flex gap-2 mb-3">
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" aria-hidden="true" />
               <input
+                id={keywordSearchId}
                 type="text"
                 placeholder="Search organizations..."
                 value={query}
@@ -464,8 +471,9 @@ export default function OrgFilterBar({ orgs, accentColor = "oklch(0.48 0.12 192)
               />
               {query && (
                 <button onClick={() => setQuery("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors">
-                  <X className="h-4 w-4" />
+                  aria-label="Clear organization search"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-600 hover:text-gray-700 transition-colors">
+                  <X className="h-4 w-4" aria-hidden="true" />
                 </button>
               )}
             </div>
@@ -615,8 +623,9 @@ export default function OrgFilterBar({ orgs, accentColor = "oklch(0.48 0.12 192)
                       item={{ id: `org-${name}`, type: "org", title: name, subtitle: region, url, tags }}
                       accentColor={accentColor} size="sm" />
                     <a href={url} target="_blank" rel="noopener noreferrer"
+                      aria-label={`Visit website for ${name}`}
                       className="p-1.5 rounded-lg hover:bg-gray-100 transition-colors">
-                      <ExternalLink className="h-4 w-4 text-gray-400" />
+                      <ExternalLink className="h-4 w-4 text-gray-600" aria-hidden="true" />
                     </a>
                   </div>
                 </div>

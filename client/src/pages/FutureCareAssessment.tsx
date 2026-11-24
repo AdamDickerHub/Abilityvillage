@@ -8,7 +8,7 @@
  *  3. Question-by-question flow (20 questions, autosaved)
  *  4. Results screen with tier, score, category breakdown, and next steps
  */
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useId } from "react";
 import { Link, useLocation } from "wouter";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -47,7 +47,7 @@ interface CategoryScore {
 
 const ANSWER_OPTIONS: { value: Answer; label: string; color: string; bg: string }[] = [
   { value: "yes", label: "Yes, this is in place", color: "oklch(0.48 0.15 145)", bg: "oklch(0.96 0.03 145)" },
-  { value: "partial", label: "Partially / In progress", color: "oklch(0.65 0.15 55)", bg: "oklch(0.97 0.03 55)" },
+  { value: "partial", label: "Partially / In progress", color: "oklch(0.48 0.12 55)", bg: "oklch(0.97 0.03 55)" },
   { value: "no", label: "No, not yet", color: "oklch(0.55 0.15 20)", bg: "oklch(0.97 0.02 20)" },
   { value: "dont_know", label: "I'm not sure", color: "oklch(0.50 0.05 240)", bg: "oklch(0.96 0.01 240)" },
 ];
@@ -76,7 +76,7 @@ const TIER_CONFIG = {
   important_gaps: {
     label: "Important Gaps to Address",
     icon: AlertCircle,
-    color: "oklch(0.65 0.15 55)",
+    color: "oklch(0.48 0.12 55)",
     bg: "oklch(0.97 0.03 55)",
     border: "oklch(0.85 0.10 55)",
     desc: "You have a foundation in place but there are meaningful gaps that need attention. Focus on the sections scoring below 50% first.",
@@ -106,6 +106,7 @@ const TIER_CONFIG = {
 export default function FutureCareAssessment() {
   const [, navigate] = useLocation();
   const { isAuthenticated, user } = useAuth();
+  const profileFormId = useId();
 
   // Screen: "intro" | "profile" | "questions" | "results"
   const [screen, setScreen] = useState<"intro" | "profile" | "questions" | "results">("intro");
@@ -261,7 +262,7 @@ export default function FutureCareAssessment() {
               >
                 Begin Assessment <ChevronRight className="h-5 w-5" />
               </button>
-              <p className="text-sm text-gray-400 mt-3">
+              <p className="text-sm text-gray-600 mt-3">
                 {isAuthenticated ? "Your progress will be saved automatically." : "You'll be asked to sign in to save your results."}
               </p>
             </div>
@@ -297,9 +298,9 @@ export default function FutureCareAssessment() {
                     </div>
                     <div>
                       <div className="font-semibold text-sm" style={{ color: "oklch(0.22 0.06 240)" }}>{p.personName}</div>
-                      <div className="text-xs text-gray-400">{p.planTitle ?? "My Future Care Plan"}</div>
+                      <div className="text-xs text-gray-600">{p.planTitle ?? "My Future Care Plan"}</div>
                     </div>
-                    <ChevronRight className="h-4 w-4 text-gray-400 ml-auto" />
+                    <ChevronRight className="h-4 w-4 text-gray-600 ml-auto" />
                   </button>
                 ))}
               </div>
@@ -311,9 +312,11 @@ export default function FutureCareAssessment() {
               </h3>
               <div className="space-y-3">
                 <div>
-                  <label className="block text-xs font-medium text-gray-600 mb-1">Person's name *</label>
+                  <label htmlFor={`${profileFormId}-person-name`} className="block text-xs font-medium text-gray-600 mb-1">Person's name (required)</label>
                   <input
+                    id={`${profileFormId}-person-name`}
                     type="text"
+                    aria-required="true"
                     placeholder="e.g. Jamie"
                     value={newPersonName}
                     onChange={(e) => setNewPersonName(e.target.value)}
@@ -321,8 +324,9 @@ export default function FutureCareAssessment() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-gray-600 mb-1">Country</label>
+                  <label htmlFor={`${profileFormId}-country`} className="block text-xs font-medium text-gray-600 mb-1">Country</label>
                   <select
+                    id={`${profileFormId}-country`}
                     value={newCountry}
                     onChange={(e) => setNewCountry(e.target.value)}
                     className="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400"
@@ -362,7 +366,7 @@ export default function FutureCareAssessment() {
           <div className="container max-w-2xl py-12">
             {/* Progress */}
             <div className="mb-8">
-              <div className="flex items-center justify-between text-xs text-gray-400 mb-2">
+              <div className="flex items-center justify-between text-xs text-gray-600 mb-2">
                 <span>Question {currentQ + 1} of {questions.length}</span>
                 <span>{progress}% complete</span>
               </div>
@@ -395,6 +399,7 @@ export default function FutureCareAssessment() {
                     key={value}
                     onClick={() => handleAnswer(value)}
                     disabled={saving}
+                    aria-pressed={isSelected}
                     className="w-full flex items-center gap-4 p-4 rounded-xl border-2 text-left transition-all duration-150 disabled:opacity-60"
                     style={{
                       borderColor: isSelected ? color : "oklch(0.90 0.01 240)",
@@ -407,10 +412,10 @@ export default function FutureCareAssessment() {
                     >
                       {isSelected && <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: color }} />}
                     </div>
-                    <span className="font-medium text-sm" style={{ color: isSelected ? color : "oklch(0.30 0.05 240)" }}>
+                    <span className="font-medium text-sm" style={{ color: isSelected ? (value === "partial" ? "oklch(0.48 0.12 55)" : color) : "oklch(0.30 0.05 240)" }}>
                       {label}
                     </span>
-                    {saving && isSelected && <Loader2 className="h-4 w-4 animate-spin ml-auto text-gray-400" />}
+                    {saving && isSelected && <Loader2 className="h-4 w-4 animate-spin ml-auto text-gray-600" />}
                   </button>
                 );
               })}
@@ -421,7 +426,7 @@ export default function FutureCareAssessment() {
               <button
                 onClick={handleBack}
                 disabled={currentQ === 0}
-                className="inline-flex items-center gap-1 text-sm text-gray-400 hover:text-gray-600 disabled:opacity-30 transition-colors"
+                className="inline-flex items-center gap-1 text-sm text-gray-600 hover:text-gray-600 disabled:opacity-30 transition-colors"
               >
                 <ChevronLeft className="h-4 w-4" /> Previous
               </button>
@@ -476,7 +481,7 @@ export default function FutureCareAssessment() {
               <div className="space-y-4">
                 {Object.entries(results.categoryScores ?? {}).map(([cat, scores]: [string, any]) => {
                   const pct = scores?.pct ?? 0;
-                  const barColor = pct >= 80 ? "oklch(0.48 0.15 145)" : pct >= 50 ? "oklch(0.65 0.15 55)" : "oklch(0.55 0.15 20)";
+                  const barColor = pct >= 80 ? "oklch(0.48 0.15 145)" : pct >= 50 ? "oklch(0.48 0.12 55)" : "oklch(0.55 0.15 20)";
                   return (
                     <div key={cat}>
                       <div className="flex items-center justify-between text-xs mb-1.5">
@@ -548,7 +553,7 @@ export default function FutureCareAssessment() {
     <div className="min-h-screen flex flex-col bg-white">
       <Header />
       <main className="flex-1 pt-[88px] flex items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-gray-400" />
+        <Loader2 className="h-8 w-8 animate-spin text-gray-600" />
       </main>
       <Footer />
     </div>

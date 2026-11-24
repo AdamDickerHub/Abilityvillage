@@ -13,6 +13,9 @@
     "test": "pnpm generate:client-routes && vitest run",
     "test:full": "vitest run --reporter=verbose",
     "test:browser": "vitest run server/*Browser.test.ts --reporter=verbose",
+    "test:a11y": "pnpm generate:client-routes && vitest run server/accessibilityRegressionBrowser.test.ts server/accessibilityFormStatesBrowser.test.ts server/sharedControlAccessibilityBrowser.test.ts --reporter=verbose",
+    "audit:a11y": "pnpm generate:client-routes && tsx scripts/audit-accessibility.ts",
+    "audit:form-labels": "tsx scripts/audit-form-labels.ts",
     "db:push": "drizzle-kit generate && drizzle-kit migrate"
   },
   "dependencies": {
@@ -92,6 +95,7 @@
     "zod": "^4.1.12"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@builder.io/vite-plugin-jsx-loc": "^0.1.1",
     "@tailwindcss/typography": "^0.5.15",
     "@tailwindcss/vite": "^4.1.3",

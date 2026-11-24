@@ -69,7 +69,6 @@ function HubRoute({ hub, index, theme }: { hub: DirectoryGroup["hubs"][number]; 
     <Link
       href={hub.rootPath}
       className="group relative flex gap-4 py-5 first:pt-0 last:pb-0 focus:outline-none"
-      aria-label={`Explore ${hub.title}`}
     >
       <div className="relative z-10 flex w-20 shrink-0 items-start justify-center pt-0.5">
         {getHubBadge(hub.id) ? <HubBadge hubId={hub.id} className="w-20" /> : <HubVisualMark

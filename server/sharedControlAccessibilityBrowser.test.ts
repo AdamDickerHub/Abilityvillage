@@ -2,7 +2,7 @@ import { chromium, type Page } from "playwright-core";
 import { expect, test } from "vitest";
 import fs from "node:fs";
 
-const base = process.env.ACCESSIBILITY_TEST_BASE || "http://localhost:3000";
+const base = process.env.ACCESSIBILITY_TEST_BASE || process.env.A11Y_BASE_URL || "http://localhost:3000";
 const output = `/home/ubuntu/reports/november24-a11y${base === "https://abilityvillage.com" ? "/production" : ""}`;
 fs.mkdirSync(output, { recursive: true });
 const launch = { executablePath: "/usr/bin/chromium", headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"] };
@@ -37,6 +37,10 @@ async function readableLogo(page: Page, width: number) {
   expect((lum(bg.slice(0, 3).map(v => v * bg[3] / 255)) + 0.05) / (lum(rgb) + 0.05)).toBeGreaterThanOrEqual(4.5);
 }
 async function localSetup(page: Page) {
+  await page.context().route("**/*", route => {
+    if (!["GET", "HEAD"].includes(route.request().method()) || /pageInterest\.record|telemetry\.report|google-analytics|googletagmanager|\/umami/.test(route.request().url())) return route.abort();
+    return route.fallback();
+  });
   await page.context().route("https://ipapi.co/**", route => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ country_code: "US", country_name: "United States" }) }));
   await page.addInitScript(items => {
     localStorage.setItem("abilityhub_region", "usa");

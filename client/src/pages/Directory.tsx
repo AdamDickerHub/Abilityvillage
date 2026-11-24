@@ -2,7 +2,7 @@
    Design: Grounded Warmth — Playfair Display + DM Sans, teal/orange palette
 */
 import PageLayout from "@/components/PageLayout";
-import { useState, useMemo, lazy, Suspense, useCallback, useEffect, useRef } from "react";
+import { useState, useMemo, lazy, Suspense, useCallback, useEffect, useRef, useId } from "react";
 import { Link, useLocation, useSearch } from "wouter";
 import {
   Search, MapPin, Building2, Globe, Phone,
@@ -562,7 +562,7 @@ function ListingCard({ listing, distanceKm, isVerified, showDistancePrompt, dist
         <div className="border-t border-gray-50 pt-3 flex items-center justify-between gap-2 mt-auto">
           <div className="text-xs text-gray-400">
             {listing.phone && (
-              <a href={`tel:${listing.phone.replace(/\D/g, "")}`} className="flex items-center gap-1 hover:text-teal-600 transition-colors">
+              <a href={`tel:${listing.phone.replace(/\D/g, "")}`} className="flex items-center gap-1 text-gray-600 hover:text-teal-700 transition-colors">
                 <Phone className="h-3 w-3" /> {listing.phone}
               </a>
             )}
@@ -586,8 +586,8 @@ function ListingCard({ listing, distanceKm, isVerified, showDistancePrompt, dist
               title={isBookmarked ? "Remove favorite provider" : "Favorite this provider"}
               className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition-all duration-150 ${
                 isBookmarked
-                  ? "text-orange-500 bg-orange-50 hover:bg-orange-100"
-                  : "text-gray-400 hover:text-orange-500 hover:bg-orange-50"
+                  ? "text-orange-700 bg-orange-50 hover:bg-orange-100"
+                  : "text-gray-600 hover:text-orange-700 hover:bg-orange-50"
               }`}
             >
               <Bookmark className={`h-3.5 w-3.5 ${isBookmarked ? "fill-current" : ""}`} />
@@ -738,6 +738,7 @@ function StaticListingGrid({
 }
 
 export default function DirectoryPage() {
+  const directoryId = useId();
   const search = useSearch();
   const [, setLocation] = useLocation();
   const { region: selectedRegion, country: detectedCountry, state: detectedState, city: detectedCity, isDetecting } = useGeo();
@@ -1760,13 +1761,14 @@ export default function DirectoryPage() {
         <div className="mb-6 bg-white rounded-2xl border border-gray-200 shadow-md p-4">
           <div className="flex items-center gap-2 mb-3">
             <Search className="h-5 w-5 text-teal-600" />
-            <h2 className="text-base font-bold text-gray-900">{activeListingType === "Organization" ? "Search Organizations" : "Search Professionals"}</h2>
-            <span className="ml-auto text-xs text-gray-400">{totalMatchedListings.toLocaleString()} {activeListingType === "Organization" ? "organizations" : "professionals"}</span>
+            <h2 className="text-base font-bold text-gray-900"><label htmlFor={`${directoryId}-search`}>{activeListingType === "Organization" ? "Search Organizations" : "Search Professionals"}</label></h2>
+            <span className="ml-auto text-xs text-gray-600">{totalMatchedListings.toLocaleString()} {activeListingType === "Organization" ? "organizations" : "professionals"}</span>
           </div>
             <div className="flex flex-wrap gap-3 sm:flex-nowrap">
             <div className="relative min-w-0 flex-1 basis-full sm:basis-auto">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
               <input
+                id={`${directoryId}-search`}
                 type="text"
                 value={searchInput}
                 onChange={e => handleSearchInput(e.target.value)}
@@ -1780,7 +1782,7 @@ export default function DirectoryPage() {
                   </span>
                 )}
                 {searchInput && (
-                  <button onClick={() => { setSearchInput(""); setSearchQuery(""); }} className="text-gray-400 hover:text-gray-600 transition-colors">
+                  <button onClick={() => { setSearchInput(""); setSearchQuery(""); }} aria-label="Clear search" className="text-gray-600 hover:text-gray-800 transition-colors">
                     <X className="h-4 w-4" />
                   </button>
                 )}
@@ -1790,8 +1792,9 @@ export default function DirectoryPage() {
             <div className="flex rounded-xl border border-gray-200 overflow-hidden bg-white shadow-sm flex-shrink-0">
               <button
                 onClick={() => setViewMode("list")}
+                aria-label="List view"
                 className={`flex items-center gap-1.5 px-3 py-3 text-sm font-medium transition-colors ${
-                  viewMode === "list" ? "bg-teal-600 text-white" : "text-gray-600 hover:bg-gray-50"
+                  viewMode === "list" ? "bg-teal-700 text-white" : "text-gray-600 hover:bg-gray-50"
                 }`}
                 title="List view"
               >
@@ -1800,8 +1803,9 @@ export default function DirectoryPage() {
               </button>
               <button
                 onClick={() => setViewMode("map")}
+                aria-label="Near Me map view"
                 className={`flex items-center gap-1.5 px-3 py-3 text-sm font-medium transition-colors ${
-                  viewMode === "map" ? "bg-teal-600 text-white" : "text-gray-600 hover:bg-gray-50"
+                  viewMode === "map" ? "bg-teal-700 text-white" : "text-gray-600 hover:bg-gray-50"
                 }`}
                 title="Map view"
               >
@@ -1829,6 +1833,7 @@ export default function DirectoryPage() {
             <button
               type="button"
               onClick={handleSaveCurrentSearch}
+              aria-label={currentSearchSaved ? "Search saved" : "Save this search"}
               disabled={isAuthenticated && (currentSearchSaved || saveSearchMutation.isPending)}
               className={`flex items-center gap-2 px-4 py-3 rounded-xl border text-sm font-bold transition-colors flex-shrink-0 ${
                 currentSearchSaved
@@ -1911,7 +1916,7 @@ export default function DirectoryPage() {
             ))}
             <button
               onClick={clearAllFilters}
-              className="text-xs text-gray-400 hover:text-gray-600 underline ml-1 transition-colors"
+              className="text-xs text-gray-600 hover:text-gray-800 underline ml-1 transition-colors"
             >
               Clear all
             </button>
@@ -2024,7 +2029,7 @@ export default function DirectoryPage() {
                   </button>
                 </div>
                 <div className="flex items-center justify-between mb-2">
-                  <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Distance Radius</p>
+                  <label htmlFor={`${directoryId}-radius`} className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Distance Radius</label>
 	                  <div className="flex items-center gap-2">
 	                    <span className="text-xs font-medium text-teal-700">
 	                      {formatRadius(radiusKm, distanceUnit)}
@@ -2041,11 +2046,13 @@ export default function DirectoryPage() {
                   </div>
                 </div>
                 <input
+                  id={`${directoryId}-radius`}
                   type="range"
                   min={10}
                   max={500}
                   step={10}
                   value={radiusKm ?? 500}
+                  aria-valuetext={formatRadius(radiusKm, distanceUnit)}
                   onChange={e => {
                     const val = Number(e.target.value);
                     setRadiusKm(val >= 500 ? null : val);
@@ -2071,7 +2078,7 @@ export default function DirectoryPage() {
 	                </div>
 	                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-indigo-100 bg-white px-3 py-2">
 	                  <div>
-	                    <p className="text-xs font-bold text-indigo-950">Only show results within my saved radius</p>
+	                    <p id={`${directoryId}-strict-radius-label`} className="text-xs font-bold text-indigo-950">Only show results within my saved radius</p>
 	                    <p className="mt-0.5 text-xs text-indigo-800">When on, results outside {formatRadius(radiusKm, distanceUnit).toLowerCase()} are hidden instead of only sorted lower.</p>
 	                  </div>
 	                  <button
@@ -2079,9 +2086,10 @@ export default function DirectoryPage() {
 	                    onClick={() => setStrictRadiusOnly(value => !value)}
 	                    className={`inline-flex items-center rounded-full border px-1 py-1 text-xs font-bold transition-colors ${strictRadiusOnly ? "border-indigo-700 bg-indigo-700 text-white" : "border-indigo-200 bg-indigo-50 text-indigo-800"}`}
 	                    aria-pressed={strictRadiusOnly}
+	                    aria-labelledby={`${directoryId}-strict-radius-label ${directoryId}-strict-radius-state`}
 	                  >
 	                    <span className={`mr-2 inline-flex h-5 w-5 rounded-full bg-white shadow-sm transition-transform ${strictRadiusOnly ? "translate-x-5" : "translate-x-0"}`} aria-hidden="true" />
-	                    <span className="px-2">{strictRadiusOnly ? "On" : "Off"}</span>
+	                    <span id={`${directoryId}-strict-radius-state`} className="px-2">{strictRadiusOnly ? "On" : "Off"}</span>
 	                  </button>
 	                </div>
 	                <button
@@ -2244,8 +2252,9 @@ export default function DirectoryPage() {
               </span>
               {/* Sort dropdown */}
               <div className="ml-auto flex items-center gap-2">
-                <label className="text-xs text-gray-500 font-medium whitespace-nowrap">Sort by:</label>
+                <label htmlFor={`${directoryId}-sort`} className="text-xs text-gray-500 font-medium whitespace-nowrap">Sort by:</label>
                 <select
+                  id={`${directoryId}-sort`}
                   value={dbSortBy}
                   onChange={e => { setDbSortBy(e.target.value as typeof dbSortBy); setDbOffset(0); }}
                   className="text-xs border border-gray-200 rounded-lg px-2.5 py-1.5 bg-white text-gray-700 font-medium focus:outline-none focus:ring-2 focus:ring-teal-400 cursor-pointer"
@@ -2403,20 +2412,22 @@ export default function DirectoryPage() {
   );
 }
 // ── Reviews Panel ─────────────────────────────────────────────────────────────
-function StarRating({ rating, size = "sm", interactive = false, onRate }: { rating: number; size?: "sm" | "md"; interactive?: boolean; onRate?: (r: number) => void }) {
+function StarRating({ rating, size = "sm", interactive = false, onRate, labelledBy }: { rating: number; size?: "sm" | "md"; interactive?: boolean; onRate?: (r: number) => void; labelledBy?: string }) {
   const [hovered, setHovered] = useState(0);
   const display = interactive ? (hovered || rating) : rating;
   return (
-    <div className="flex items-center gap-0.5">
+    <div className="flex items-center gap-0.5" role={interactive ? "group" : "img"} aria-labelledby={interactive ? labelledBy : undefined} aria-label={interactive ? undefined : `${rating} out of 5 stars`}>
       {[1, 2, 3, 4, 5].map(i => (
         <button key={i} type="button"
+          aria-label={`Rate ${i} out of 5 stars`}
+          aria-pressed={interactive ? rating === i : undefined}
           disabled={!interactive}
           onClick={() => interactive && onRate?.(i)}
           onMouseEnter={() => interactive && setHovered(i)}
           onMouseLeave={() => interactive && setHovered(0)}
           className={`${interactive ? "cursor-pointer hover:scale-110 transition-transform" : "cursor-default"}`}
         >
-          <Star className={`${size === "sm" ? "h-3.5 w-3.5" : "h-5 w-5"} ${i <= display ? "fill-amber-400 text-amber-400" : "text-gray-200"}`} />
+          <Star className={`${size === "sm" ? "h-3.5 w-3.5" : "h-5 w-5"} ${i <= display ? interactive ? "fill-amber-400 text-amber-700" : "fill-amber-400 text-amber-400" : interactive ? "text-gray-500" : "text-gray-200"}`} />
         </button>
       ))}
     </div>
@@ -2424,6 +2435,7 @@ function StarRating({ rating, size = "sm", interactive = false, onRate }: { rati
 }
 
 function ReviewsPanel({ listing }: { listing: Listing }) {
+  const reviewFormId = useId();
   const [showForm, setShowForm] = useState(false);
   const [rating, setRating] = useState(0);
   const [title, setTitle] = useState("");
@@ -2457,12 +2469,15 @@ function ReviewsPanel({ listing }: { listing: Listing }) {
       {showForm && !submitted && (
         <div className="bg-gray-50 rounded-xl p-3 mb-3 space-y-2">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-medium text-gray-600">Your rating:</span>
-            <StarRating rating={rating} size="md" interactive onRate={setRating} />
+            <span id={`${reviewFormId}-rating-label`} className="text-xs font-medium text-gray-600">Your rating (required):</span>
+            <StarRating rating={rating} size="md" interactive onRate={setRating} labelledBy={`${reviewFormId}-rating-label`} />
           </div>
-          <input value={reviewerName} onChange={e => setReviewerName(e.target.value)} placeholder="Your name (optional)" className="w-full px-2.5 py-2 rounded-lg border border-gray-200 text-xs focus:outline-none focus:ring-1 focus:ring-teal-400" />
-          <input value={title} onChange={e => setTitle(e.target.value)} placeholder="Review title (optional)" className="w-full px-2.5 py-2 rounded-lg border border-gray-200 text-xs focus:outline-none focus:ring-1 focus:ring-teal-400" />
-          <textarea value={body} onChange={e => setBody(e.target.value)} placeholder="Share your experience with this provider..." rows={3} className="w-full px-2.5 py-2 rounded-lg border border-gray-200 text-xs focus:outline-none focus:ring-1 focus:ring-teal-400 resize-none" />
+          <label htmlFor={`${reviewFormId}-name`} className="block text-xs font-medium text-gray-600">Your name (optional)</label>
+          <input id={`${reviewFormId}-name`} value={reviewerName} onChange={e => setReviewerName(e.target.value)} placeholder="Your name (optional)" className="w-full px-2.5 py-2 rounded-lg border border-gray-200 text-xs focus:outline-none focus:ring-1 focus:ring-teal-400" />
+          <label htmlFor={`${reviewFormId}-title`} className="block text-xs font-medium text-gray-600">Review title (optional)</label>
+          <input id={`${reviewFormId}-title`} value={title} onChange={e => setTitle(e.target.value)} placeholder="Review title (optional)" className="w-full px-2.5 py-2 rounded-lg border border-gray-200 text-xs focus:outline-none focus:ring-1 focus:ring-teal-400" />
+          <label htmlFor={`${reviewFormId}-body`} className="block text-xs font-medium text-gray-600">Share your experience with this provider (required, at least 10 characters)</label>
+          <textarea id={`${reviewFormId}-body`} value={body} onChange={e => setBody(e.target.value)} placeholder="Share your experience with this provider..." rows={3} className="w-full px-2.5 py-2 rounded-lg border border-gray-200 text-xs focus:outline-none focus:ring-1 focus:ring-teal-400 resize-none" />
           <div className="flex gap-2">
             <button
               onClick={() => postMutation.mutate({ listingId: listing.id, reviewerName: reviewerName || "Anonymous", reviewerRole: reviewerRole || undefined, rating, title: title || undefined, body })}
@@ -2486,7 +2501,7 @@ function ReviewsPanel({ listing }: { listing: Listing }) {
           <div className="flex items-center gap-3 text-xs text-gray-400">
             <span>{r.reviewerName}</span>
             {r.reviewerRole && <span>· {r.reviewerRole}</span>}
-            <button onClick={() => helpfulMutation.mutate({ reviewId: r.id })} className="flex items-center gap-1 hover:text-teal-600 transition-colors ml-auto">
+            <button onClick={() => helpfulMutation.mutate({ reviewId: r.id })} className="flex items-center gap-1 text-gray-600 hover:text-teal-700 transition-colors ml-auto">
               <ThumbsUp className="h-3 w-3" /> Helpful ({r.helpfulCount})
             </button>
           </div>

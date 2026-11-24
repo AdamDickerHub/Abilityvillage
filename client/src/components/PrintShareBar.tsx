@@ -27,6 +27,12 @@ export default function PrintShareBar({
   const bookmarkId = `guide-${title}`;
   const saved = isBookmarked(bookmarkId);
 
+  // Hub accents can be too light for control text; preserve them in the tint,
+  // while using the existing navy for a consistently readable foreground.
+  const controlInk = "#17324a";
+  const controlBorder = `color-mix(in srgb, ${accentColor} 50%, ${controlInk})`;
+  const controlTint = `color-mix(in srgb, ${accentColor} 6%, white)`;
+
   const handlePrint = () => {
     const url = shareUrl ?? window.location.href;
     const printWindow = window.open(url, "_blank");
@@ -81,54 +87,58 @@ export default function PrintShareBar({
   return (
     <div className="flex items-center gap-2 flex-wrap">
       <button
+        type="button"
         onClick={handlePrint}
         className={btnBase}
         style={{
-          borderColor: `${accentColor}30`,
-          color: accentColor,
-          backgroundColor: `${accentColor}08`,
+          borderColor: controlBorder,
+          color: controlInk,
+          backgroundColor: controlTint,
         }}
         title="Print this guide"
       >
-        <Printer className="h-3.5 w-3.5" />
+        <Printer className="h-3.5 w-3.5" aria-hidden="true" />
         Print Guide
       </button>
       <button
+        type="button"
         onClick={handleShare}
         className={btnBase}
         style={{
-          borderColor: copied ? "oklch(0.55 0.15 140 / 0.4)" : `${accentColor}30`,
-          color: copied ? "oklch(0.45 0.15 140)" : accentColor,
-          backgroundColor: copied ? "oklch(0.55 0.15 140 / 0.08)" : `${accentColor}08`,
+          borderColor: copied ? "oklch(0.45 0.15 140)" : controlBorder,
+          color: copied ? "oklch(0.45 0.15 140)" : controlInk,
+          backgroundColor: copied ? "oklch(0.55 0.15 140 / 0.08)" : controlTint,
         }}
         title="Share this guide"
       >
         {copied ? (
           <>
-            <Check className="h-3.5 w-3.5" />
+            <Check className="h-3.5 w-3.5" aria-hidden="true" />
             Link Copied!
           </>
         ) : (
           <>
-            <Share2 className="h-3.5 w-3.5" />
+            <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
             Share
           </>
         )}
       </button>
       <button
+        type="button"
         onClick={handleBookmark}
         className={btnBase}
         style={{
-          borderColor: saved ? `${accentColor}50` : `${accentColor}30`,
-          color: saved ? accentColor : accentColor,
-          backgroundColor: saved ? `${accentColor}15` : `${accentColor}08`,
+          borderColor: controlBorder,
+          color: controlInk,
+          backgroundColor: saved ? `color-mix(in srgb, ${accentColor} 12%, white)` : controlTint,
         }}
         title={saved ? "Remove from saved resources" : "Save this guide"}
       >
         <Bookmark
+          aria-hidden="true"
           className="h-3.5 w-3.5 transition-all duration-200"
-          fill={saved ? accentColor : "none"}
-          stroke={accentColor}
+          fill={saved ? controlInk : "none"}
+          stroke={controlInk}
           strokeWidth={2}
         />
         {saved ? "Saved" : "Save Guide"}

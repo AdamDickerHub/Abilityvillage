@@ -2,7 +2,7 @@
  * SubmitOrgModal — lets anyone suggest a missing organization for the directory.
  * Submits via the public `directory.submitOrgSuggestion` tRPC procedure.
  */
-import { useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { X, Building2, CheckCircle2, Loader2, PlusCircle } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { CATEGORIES, REGION_LABELS } from "@/data/listings";
@@ -23,7 +23,27 @@ const REGION_OPTIONS = Object.entries(REGION_LABELS).map(([value, info]) => ({
 
 const CATEGORY_OPTIONS = CATEGORIES.filter(c => c !== "All");
 
+// Keep the field component outside the form render so typing never remounts
+// the input and loses keyboard focus. Labels/errors retain their instance IDs.
+function SuggestionField({ label, name, required, children, hint, formId, errors }: {
+  label: string; name: string; required?: boolean; children: React.ReactNode; hint?: string;
+  formId: string; errors: Record<string, string>;
+}) {
+  const id = `${formId}-${name}`;
+  return <div>
+    <label htmlFor={id} className="block text-sm font-semibold text-gray-700 mb-1">
+      {label}{required && <span className="text-red-700 ml-0.5">*</span>}
+    </label>
+    {children}
+    {hint && !errors[name] && <p id={`${id}-hint`} className="text-xs text-gray-600 mt-1">{hint}</p>}
+    {errors[name] && <p id={`${id}-error`} className="text-xs text-red-700 mt-1">{errors[name]}</p>}
+  </div>;
+}
+
 export default function SubmitOrgModal({ open, onClose, defaultRegion }: Props) {
+  const formId = useId();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<() => void>(() => {});
   const [form, setForm] = useState({
     orgName: "",
     category: "",
@@ -47,6 +67,26 @@ export default function SubmitOrgModal({ open, onClose, defaultRegion }: Props) 
   const submitMutation = trpc.directory.submitOrgSuggestion.useMutation({
     onSuccess: () => setSubmitted(true),
   });
+
+  useEffect(() => {
+    if (!open) return;
+    const previous = document.activeElement as HTMLElement | null;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const focusable = () => Array.from(dialogRef.current?.querySelectorAll<HTMLElement>('button:not(:disabled), input:not([tabindex="-1"]):not(:disabled), select:not(:disabled), textarea:not(:disabled), a[href]') ?? []).filter(node => node.getClientRects().length > 0);
+    focusable()[0]?.focus();
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); closeRef.current(); }
+      if (event.key === "Tab") {
+        const controls = focusable();
+        const first = controls[0], last = controls.at(-1);
+        if (event.shiftKey && (document.activeElement === first || !dialogRef.current?.contains(document.activeElement))) { event.preventDefault(); last?.focus(); }
+        else if (!event.shiftKey && (document.activeElement === last || !dialogRef.current?.contains(document.activeElement))) { event.preventDefault(); first?.focus(); }
+      }
+    };
+    document.addEventListener("keydown", handleKey, true);
+    return () => { document.removeEventListener("keydown", handleKey, true); document.body.style.overflow = overflow; previous?.focus(); };
+  }, [open]);
 
   if (!open) return null;
 
@@ -102,30 +142,29 @@ export default function SubmitOrgModal({ open, onClose, defaultRegion }: Props) 
     setErrors({});
     onClose();
   };
+  closeRef.current = handleClose;
 
-  const Field = ({
-    label, name, required, children, hint,
-  }: {
-    label: string; name: string; required?: boolean; children: React.ReactNode; hint?: string;
-  }) => (
-    <div>
-      <label className="block text-sm font-semibold text-gray-700 mb-1">
-        {label}{required && <span className="text-red-500 ml-0.5">*</span>}
-      </label>
-      {children}
-      {hint && !errors[name] && <p className="text-xs text-gray-400 mt-1">{hint}</p>}
-      {errors[name] && <p className="text-xs text-red-500 mt-1">{errors[name]}</p>}
-    </div>
-  );
+  const fieldId = (name: string) => `${formId}-${name}`;
+  const fieldAccessibility = (name: string, hasHint = false) => ({
+    id: fieldId(name),
+    "aria-invalid": errors[name] ? true : undefined,
+    "aria-describedby": errors[name]
+      ? `${fieldId(name)}-error`
+      : hasHint ? `${fieldId(name)}-hint` : undefined,
+  });
 
   const inputCls = (name: string) =>
-    `w-full px-3 py-2 rounded-lg border text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 ${
-      errors[name] ? "border-red-400 bg-red-50" : "border-gray-200 bg-white"
+    `w-full px-3 py-2 rounded-lg border text-sm focus:outline-none focus:ring-2 focus:ring-teal-700 ${
+      errors[name] ? "border-red-600 bg-red-50" : "border-gray-500 bg-white"
     }`;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ backgroundColor: "rgba(0,0,0,0.5)" }}>
+    <div className="fixed inset-0 z-[240] flex items-center justify-center p-4" style={{ backgroundColor: "rgba(0,0,0,0.5)" }}>
       <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={`${formId}-dialog-title`}
         className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col"
         style={{ animation: "scale-in 0.18s cubic-bezier(0.23,1,0.32,1)" }}
       >
@@ -135,11 +174,11 @@ export default function SubmitOrgModal({ open, onClose, defaultRegion }: Props) 
             <PlusCircle className="h-5 w-5" style={{ color: "oklch(0.65 0.15 55)" }} />
           </div>
           <div>
-            <h2 className="text-base font-bold text-gray-900">Submit an Organization</h2>
+            <h2 id={`${formId}-dialog-title`} className="text-base font-bold text-gray-900">Submit an Organization</h2>
             <p className="text-xs text-gray-500">Help us grow the directory — we review every submission</p>
           </div>
-          <button onClick={handleClose} className="ml-auto text-gray-400 hover:text-gray-600 transition-colors">
-            <X className="h-5 w-5" />
+          <button onClick={handleClose} aria-label="Close" className="ml-auto text-gray-600 hover:text-gray-800 transition-colors">
+            <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
@@ -165,94 +204,102 @@ export default function SubmitOrgModal({ open, onClose, defaultRegion }: Props) 
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="sm:col-span-2">
-                    <Field label="Organization Name" name="orgName" required>
+                    <SuggestionField formId={formId} errors={errors} label="Organization Name" name="orgName" required>
                       <input
+                        {...fieldAccessibility("orgName")}
                         type="text"
                         value={form.orgName}
                         onChange={e => set("orgName", e.target.value)}
                         placeholder="e.g. Costa Rica Disability Foundation"
                         className={inputCls("orgName")}
                       />
-                    </Field>
+                    </SuggestionField>
                   </div>
-                  <Field label="Category / Service Type" name="category" required>
-                    <select value={form.category} onChange={e => set("category", e.target.value)} className={inputCls("category")}>
+                  <SuggestionField formId={formId} errors={errors} label="Category / Service Type" name="category" required>
+                    <select {...fieldAccessibility("category")} value={form.category} onChange={e => set("category", e.target.value)} className={inputCls("category")}>
                       <option value="">Select a category…</option>
                       {CATEGORY_OPTIONS.map(c => <option key={c} value={c}>{c}</option>)}
                     </select>
-                  </Field>
-                  <Field label="Region" name="region" required>
-                    <select value={form.region} onChange={e => set("region", e.target.value)} className={inputCls("region")}>
+                  </SuggestionField>
+                  <SuggestionField formId={formId} errors={errors} label="Region" name="region" required>
+                    <select {...fieldAccessibility("region")} value={form.region} onChange={e => set("region", e.target.value)} className={inputCls("region")}>
                       <option value="">Select a region…</option>
                       {REGION_OPTIONS.map(r => <option key={r.value} value={r.value}>{r.label}</option>)}
                     </select>
-                  </Field>
-                  <Field label="Country" name="country" required>
+                  </SuggestionField>
+                  <SuggestionField formId={formId} errors={errors} label="Country" name="country" required>
                     <input
+                      {...fieldAccessibility("country")}
                       type="text"
                       value={form.country}
                       onChange={e => set("country", e.target.value)}
                       placeholder="e.g. Costa Rica"
                       className={inputCls("country")}
                     />
-                  </Field>
-                  <Field label="City" name="city" required>
+                  </SuggestionField>
+                  <SuggestionField formId={formId} errors={errors} label="City" name="city" required>
                     <input
+                      {...fieldAccessibility("city")}
                       type="text"
                       value={form.city}
                       onChange={e => set("city", e.target.value)}
                       placeholder="e.g. San José"
                       className={inputCls("city")}
                     />
-                  </Field>
-                  <Field label="State / Province" name="state">
+                  </SuggestionField>
+                  <SuggestionField formId={formId} errors={errors} label="State / Province" name="state">
                     <input
+                      {...fieldAccessibility("state")}
                       type="text"
                       value={form.state}
                       onChange={e => set("state", e.target.value)}
                       placeholder="Optional"
                       className={inputCls("state")}
                     />
-                  </Field>
-                  <Field label="Phone" name="phone">
+                  </SuggestionField>
+                  <SuggestionField formId={formId} errors={errors} label="Phone" name="phone">
                     <input
+                      {...fieldAccessibility("phone")}
                       type="tel"
                       value={form.phone}
                       onChange={e => set("phone", e.target.value)}
                       placeholder="+506 2234-5678"
                       className={inputCls("phone")}
                     />
-                  </Field>
-                  <Field label="Website" name="website" hint="Must start with https://">
+                  </SuggestionField>
+                  <SuggestionField formId={formId} errors={errors} label="Website" name="website" hint="Must start with https://">
                     <input
+                      {...fieldAccessibility("website", true)}
                       type="url"
                       value={form.website}
                       onChange={e => set("website", e.target.value)}
                       placeholder="https://example.org"
                       className={inputCls("website")}
                     />
-                  </Field>
+                  </SuggestionField>
                   <div className="sm:col-span-2">
-                    <Field label="Description" name="description" required hint="What services does this organization provide?">
+                    <SuggestionField formId={formId} errors={errors} label="Description" name="description" required hint="What services does this organization provide?">
                       <textarea
+                        {...fieldAccessibility("description", true)}
                         value={form.description}
                         onChange={e => set("description", e.target.value)}
                         rows={3}
                         placeholder="Briefly describe what this organization does and who it serves…"
                         className={inputCls("description")}
                       />
-                    </Field>
+                    </SuggestionField>
                   </div>
                   <div className="sm:col-span-2">
-                    <Field label="Conditions / Disabilities Served" name="conditions" hint="Optional — e.g. Autism, Down Syndrome, Cerebral Palsy">
+                    <SuggestionField formId={formId} errors={errors} label="Conditions / Disabilities Served" name="conditions" hint="Optional — e.g. Autism, Down Syndrome, Cerebral Palsy">
                       <input
+                        {...fieldAccessibility("conditions", true)}
                         type="text"
                         value={form.conditions}
                         onChange={e => set("conditions", e.target.value)}
                         placeholder="Autism, ADHD, Down Syndrome…"
                         className={inputCls("conditions")}
                       />
-                    </Field>
+                    </SuggestionField>
                   </div>
                 </div>
               </div>
@@ -264,26 +311,28 @@ export default function SubmitOrgModal({ open, onClose, defaultRegion }: Props) 
                   <h3 className="text-sm font-bold text-gray-800 uppercase tracking-wider">Your Contact Info</h3>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <Field label="Your Name" name="submitterName" required>
+                  <SuggestionField formId={formId} errors={errors} label="Your Name" name="submitterName" required>
                     <input
+                      {...fieldAccessibility("submitterName")}
                       type="text"
                       value={form.submitterName}
                       onChange={e => set("submitterName", e.target.value)}
                       placeholder="Full name"
                       className={inputCls("submitterName")}
                     />
-                  </Field>
-                  <Field label="Your Email" name="submitterEmail" required hint="We'll only contact you if we need more info">
+                  </SuggestionField>
+                  <SuggestionField formId={formId} errors={errors} label="Your Email" name="submitterEmail" required hint="We'll only contact you if we need more info">
                     <input
+                      {...fieldAccessibility("submitterEmail", true)}
                       type="email"
                       value={form.submitterEmail}
                       onChange={e => set("submitterEmail", e.target.value)}
                       placeholder="you@example.com"
                       className={inputCls("submitterEmail")}
                     />
-                  </Field>
-                  <Field label="Your Relationship to This Org" name="submitterRelationship">
-                    <select value={form.submitterRelationship} onChange={e => set("submitterRelationship", e.target.value)} className={inputCls("submitterRelationship")}>
+                  </SuggestionField>
+                  <SuggestionField formId={formId} errors={errors} label="Your Relationship to This Org" name="submitterRelationship">
+                    <select {...fieldAccessibility("submitterRelationship")} value={form.submitterRelationship} onChange={e => set("submitterRelationship", e.target.value)} className={inputCls("submitterRelationship")}>
                       <option value="">Select…</option>
                       <option value="Staff member">Staff member</option>
                       <option value="Volunteer">Volunteer</option>
@@ -292,17 +341,18 @@ export default function SubmitOrgModal({ open, onClose, defaultRegion }: Props) 
                       <option value="Community member">Community member</option>
                       <option value="Other">Other</option>
                     </select>
-                  </Field>
+                  </SuggestionField>
                   <div className="sm:col-span-2">
-                    <Field label="Additional Notes" name="additionalNotes">
+                    <SuggestionField formId={formId} errors={errors} label="Additional Notes" name="additionalNotes">
                       <textarea
+                        {...fieldAccessibility("additionalNotes")}
                         value={form.additionalNotes}
                         onChange={e => set("additionalNotes", e.target.value)}
                         rows={2}
                         placeholder="Anything else we should know…"
                         className={inputCls("additionalNotes")}
                       />
-                    </Field>
+                    </SuggestionField>
                   </div>
                 </div>
               </div>
@@ -310,7 +360,7 @@ export default function SubmitOrgModal({ open, onClose, defaultRegion }: Props) 
 
             {/* Footer */}
             <div className="px-6 py-4 border-t border-gray-100 flex items-center justify-between gap-3 flex-shrink-0 bg-gray-50 rounded-b-2xl">
-              <p className="text-xs text-gray-400">All submissions are reviewed before being added.</p>
+              <p className="text-xs text-gray-600">All submissions are reviewed before being added.</p>
               <div className="flex gap-2">
                 <button type="button" onClick={handleClose} className="px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100 transition-colors">
                   Cancel

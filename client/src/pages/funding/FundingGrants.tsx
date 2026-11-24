@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Link } from "wouter";
 import HubLayout, { HubNavItem } from "@/components/HubLayout";
 import GuideActions from "@/components/GuideActions";
@@ -64,6 +64,8 @@ const TYPES = ["All Types", "Emergency", "Scholarship", "Equipment", "Treatment"
 const REGIONS = ["All Regions", "USA", "International", "UK/International", "USA/Canada", "USA/International", "USA (Regional)"];
 
 export default function FundingGrants() {
+  const conditionId = useId();
+  const typeId = useId();
   const [search, setSearch] = useState("");
   const [condition, setCondition] = useState("All Conditions");
   const [type, setType] = useState("All Types");
@@ -89,17 +91,23 @@ export default function FundingGrants() {
       </div>
 
       {/* FILTERS */}
-      <div className="flex flex-col sm:flex-row gap-3 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-end gap-3 mb-6">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
           <input type="text" placeholder="Search grants..." value={search} onChange={e => setSearch(e.target.value)} className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 bg-white text-sm focus:outline-none focus:ring-2 shadow-sm" />
         </div>
-        <select value={condition} onChange={e => setCondition(e.target.value)} className="px-4 py-2.5 rounded-xl border border-gray-200 bg-white text-sm focus:outline-none shadow-sm">
-          {CONDITIONS.map(c => <option key={c}>{c}</option>)}
-        </select>
-        <select value={type} onChange={e => setType(e.target.value)} className="px-4 py-2.5 rounded-xl border border-gray-200 bg-white text-sm focus:outline-none shadow-sm">
-          {TYPES.map(t => <option key={t}>{t}</option>)}
-        </select>
+        <div className="flex flex-col gap-1">
+          <label htmlFor={conditionId} className="text-sm font-medium text-gray-700">Condition</label>
+          <select id={conditionId} value={condition} onChange={e => setCondition(e.target.value)} className="px-4 py-2.5 rounded-xl border border-gray-200 bg-white text-sm focus:outline-none shadow-sm">
+            {CONDITIONS.map(c => <option key={c}>{c}</option>)}
+          </select>
+        </div>
+        <div className="flex flex-col gap-1">
+          <label htmlFor={typeId} className="text-sm font-medium text-gray-700">Grant type</label>
+          <select id={typeId} value={type} onChange={e => setType(e.target.value)} className="px-4 py-2.5 rounded-xl border border-gray-200 bg-white text-sm focus:outline-none shadow-sm">
+            {TYPES.map(t => <option key={t}>{t}</option>)}
+          </select>
+        </div>
       </div>
 
       <div className="text-sm text-gray-500 mb-4">{filtered.length} grants found</div>

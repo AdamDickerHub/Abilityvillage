@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { Link, useLocation } from "wouter";
 import {
   ArrowUpRight,
@@ -39,7 +39,8 @@ export default function HubWebsiteHeader({
   const [mobileOpen, setMobileOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const [location] = useLocation();
-  const menuId = `hub-website-${websiteKey}-navigation`;
+  const headerId = useId();
+  const menuId = `hub-website-${websiteKey}-${headerId}-navigation`;
   const crisisHref = getHubWebsiteCrisisHref(websiteKey);
   const homeHref = getHubWebsiteHomeHref(websiteKey);
   const focusClass =
@@ -97,7 +98,6 @@ export default function HubWebsiteHeader({
         <Link
           href={homeHref}
           onClick={returnToHubHome}
-          aria-label={`${website.name} home — Ability Village`}
           className={`flex min-w-0 items-center gap-3 rounded-md lg:max-w-[42%] ${focusClass}`}
         >
           <span className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-[var(--hub-accent)] sm:flex">
@@ -122,6 +122,7 @@ export default function HubWebsiteHeader({
               {website.name}
             </span>
           </span>
+          <span className="sr-only">Home</span>
         </Link>
 
         <nav
@@ -225,7 +226,6 @@ export default function HubWebsiteHeader({
             </a>
             <a
               href="https://abilityvillage.com/hubs"
-              aria-label="All Ability Village hubs"
               className="inline-flex items-center gap-1 text-base leading-5 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white"
             >
               <span className="hidden sm:inline">All Ability Village hubs</span>

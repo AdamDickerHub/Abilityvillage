@@ -239,7 +239,7 @@ export default function MainNavigation({
                   className={
                     hubMode
                       ? "hidden"
-                      : "hidden text-xs leading-none text-slate-500 sm:block"
+                      : "hidden text-xs leading-none text-slate-600 sm:block"
                   }
                 >
                   Answers, resources & support

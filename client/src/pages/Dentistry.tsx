@@ -288,7 +288,7 @@ export default function DentistryPage() {
 		                    <Link href={NEW_YORK_DENTIST_DIRECTORY_HREF} className="inline-flex items-center gap-2 rounded-xl border border-teal-300 bg-white px-5 py-3 text-sm font-bold text-teal-900 transition-colors hover:bg-teal-100"><MapPin className="h-4 w-4" />Browse New York dental listings</Link>
                   </div>
                 </div>
-                <Link href="/petiton_for_dental_care" className="group relative isolate min-h-[330px] overflow-hidden bg-slate-950 p-7 text-white sm:p-9" aria-label="Open the Dental Access for Every Ability petition for special-needs dental care">
+                <Link href="/petiton_for_dental_care" className="group relative isolate min-h-[330px] overflow-hidden bg-slate-950 p-7 text-white sm:p-9">
                   <img src="/manus-storage/dental-access-petition-special-needs_f8f8c8fb.jpg" alt="A wheelchair user, caregiver, and dentist preparing together for an inclusive dental visit" className="absolute inset-0 -z-10 h-full w-full object-cover object-right" />
                   <div className="absolute inset-0 -z-10 bg-gradient-to-r from-slate-950 via-slate-950/85 to-slate-950/35" aria-hidden="true" />
                   <p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-100">Dental Access petition</p>

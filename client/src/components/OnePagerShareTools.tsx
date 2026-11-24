@@ -53,9 +53,9 @@ export default function OnePagerShareTools({ audience, pagePath, title, compact 
       {!compact && <span className="mr-1 inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600"><Share2 className="h-4 w-4" aria-hidden="true" /> Share</span>}
       <button type="button" onClick={() => open("facebook")} className={buttonClass} aria-label="Share on Facebook" title="Share on Facebook"><Facebook className="h-4 w-4" aria-hidden="true" />{!compact && <span>Facebook</span>}</button>
       <button type="button" onClick={() => open("linkedin")} className={buttonClass} aria-label="Share on LinkedIn" title="Share on LinkedIn"><Linkedin className="h-4 w-4" aria-hidden="true" />{!compact && <span>LinkedIn</span>}</button>
-      <button type="button" onClick={() => open("x")} className={buttonClass} aria-label="Share on X" title="Share on X"><span className="text-base font-black leading-none" aria-hidden="true">𝕏</span>{!compact && <span>X</span>}</button>
+      <button type="button" onClick={() => open("x")} className={buttonClass} title="Share on X"><span className="sr-only">Share on </span><span className="text-base font-black leading-none" aria-hidden="true">𝕏</span>{!compact ? <span>X</span> : <span className="sr-only">X</span>}</button>
       <a href={emailUrl} onClick={() => track("share:email", "share", "email")} className={buttonClass} aria-label="Share by email" title="Share by email"><Mail className="h-4 w-4" aria-hidden="true" />{!compact && <span>Email</span>}</a>
-      <button type="button" onClick={() => void copyLink()} className={buttonClass} aria-label="Copy share link" title="Copy share link">{copied ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}{!compact && <span>{copied ? "Copied" : "Copy link"}</span>}</button>
+      <button type="button" onClick={() => void copyLink()} className={buttonClass} aria-label={copied ? "Copied share link" : "Copy link for this overview"} title="Copy share link">{copied ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}{!compact && <span>{copied ? "Copied" : "Copy link"}</span>}</button>
       <span className="sr-only" role="status" aria-live="polite">{copied ? "Share link copied" : ""}</span>
     </div>
   );

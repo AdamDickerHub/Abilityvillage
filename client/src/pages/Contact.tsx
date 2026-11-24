@@ -112,13 +112,14 @@ export default function ContactPage() {
                 <form noValidate onSubmit={handleSubmit} className="relative space-y-6 rounded-3xl border border-slate-100 bg-white p-5 shadow-sm sm:p-7">
                   <HoneypotField value={websiteConfirm} onChange={setWebsiteConfirm} />
                   {/* Contact type */}
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-3">What can we help you with?</label>
+                  <fieldset>
+                    <legend className="block text-sm font-semibold text-gray-700 mb-3">What can we help you with?</legend>
                     <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                       {contactTypes.map(({ value, label, icon: Icon }) => (
                         <button
                           key={value}
                           type="button"
+                          aria-pressed={type === value}
                           onClick={() => setType(value)}
                           className={`flex items-center gap-2 p-3 rounded-xl border-2 text-sm font-medium transition-all ${
                             type === value ? "border-[oklch(0.48_0.12_192)] bg-[oklch(0.94_0.04_192)] text-[oklch(0.48_0.12_192)]" : "border-gray-200 text-gray-600 hover:border-gray-300"
@@ -129,36 +130,36 @@ export default function ContactPage() {
                         </button>
                       ))}
                     </div>
-                  </div>
+                  </fieldset>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-2">Full Name *</label>
-                      <input required aria-invalid={!!errors.name} aria-describedby={errors.name ? "contact-name-error" : undefined} type="text" value={form.name} onChange={e => { setForm({...form, name: e.target.value}); if (errors.name) setErrors(current => ({ ...current, name: "" })); }}
+                      <label htmlFor="contact-name" className="block text-sm font-semibold text-gray-700 mb-2">Full Name *</label>
+                      <input id="contact-name" required aria-invalid={!!errors.name} aria-describedby={errors.name ? "contact-name-error" : undefined} type="text" value={form.name} onChange={e => { setForm({...form, name: e.target.value}); if (errors.name) setErrors(current => ({ ...current, name: "" })); }}
                         className={`w-full px-4 py-3 rounded-xl border text-sm focus:outline-none focus:ring-2 ${errors.name ? "border-red-400 focus:ring-red-200" : "border-gray-200"}`} placeholder="Your full name" />
                       {errors.name && <p id="contact-name-error" className="mt-1.5 text-xs font-medium text-red-600" role="alert">{errors.name}</p>}
                     </div>
                     <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-2">Email Address *</label>
-                      <input required aria-invalid={!!errors.email} aria-describedby={errors.email ? "contact-email-error" : undefined} type="email" value={form.email} onChange={e => { setForm({...form, email: e.target.value}); if (errors.email) setErrors(current => ({ ...current, email: "" })); }}
+                      <label htmlFor="contact-email" className="block text-sm font-semibold text-gray-700 mb-2">Email Address *</label>
+                      <input id="contact-email" required aria-invalid={!!errors.email} aria-describedby={errors.email ? "contact-email-error" : undefined} type="email" value={form.email} onChange={e => { setForm({...form, email: e.target.value}); if (errors.email) setErrors(current => ({ ...current, email: "" })); }}
                         className={`w-full px-4 py-3 rounded-xl border text-sm focus:outline-none focus:ring-2 ${errors.email ? "border-red-400 focus:ring-red-200" : "border-gray-200"}`} placeholder="your@email.com" />
                       {errors.email && <p id="contact-email-error" className="mt-1.5 text-xs font-medium text-red-600" role="alert">{errors.email}</p>}
                     </div>
                     <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-2">Phone Number</label>
-                      <input type="tel" value={form.phone} onChange={e => setForm({...form, phone: e.target.value})}
+                      <label htmlFor="contact-phone" className="block text-sm font-semibold text-gray-700 mb-2">Phone Number (optional)</label>
+                      <input id="contact-phone" type="tel" value={form.phone} onChange={e => setForm({...form, phone: e.target.value})}
                         className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2" placeholder="+1 (555) 000-0000" />
                     </div>
                     <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-2">Organization (if applicable)</label>
-                      <input type="text" value={form.organization} onChange={e => setForm({...form, organization: e.target.value})}
+                      <label htmlFor="contact-organization" className="block text-sm font-semibold text-gray-700 mb-2">Organization (if applicable, optional)</label>
+                      <input id="contact-organization" type="text" value={form.organization} onChange={e => setForm({...form, organization: e.target.value})}
                         className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2" placeholder="Organization name" />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">Message *</label>
-                    <textarea required aria-invalid={!!errors.message} aria-describedby={errors.message ? "contact-message-error" : undefined} value={form.message} onChange={e => { setForm({...form, message: e.target.value}); if (errors.message) setErrors(current => ({ ...current, message: "" })); }}
+                    <label htmlFor="contact-message" className="block text-sm font-semibold text-gray-700 mb-2">Message *</label>
+                    <textarea id="contact-message" required aria-invalid={!!errors.message} aria-describedby={errors.message ? "contact-message-error" : undefined} value={form.message} onChange={e => { setForm({...form, message: e.target.value}); if (errors.message) setErrors(current => ({ ...current, message: "" })); }}
                       rows={5} className={`w-full px-4 py-3 rounded-xl border text-sm focus:outline-none focus:ring-2 resize-none ${errors.message ? "border-red-400 focus:ring-red-200" : "border-gray-200"}`}
                       placeholder="Tell us how we can help..." />
                     {errors.message && <p id="contact-message-error" className="mt-1.5 text-xs font-medium text-red-600" role="alert">{errors.message}</p>}

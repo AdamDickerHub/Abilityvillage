@@ -77,13 +77,13 @@
   --secondary: oklch(0.96 0.02 80);
   --secondary-foreground: oklch(0.22 0.06 240);
   --accent: oklch(0.72 0.15 55);
-  --accent-foreground: oklch(0.99 0 0);
+  --accent-foreground: oklch(0.22 0.06 240);
   --muted: oklch(0.96 0.005 240);
   --muted-foreground: oklch(0.52 0.02 240);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.985 0 0);
   --border: oklch(0.90 0.01 240);
-  --input: oklch(0.90 0.01 240);
+  --input: #64748b;
   --ring: oklch(0.48 0.12 192);
   --background: oklch(1 0 0);
   --foreground: oklch(0.22 0.06 240);
@@ -192,7 +192,7 @@
   }
   .btn-orange {
     background-color: oklch(0.72 0.15 55);
-    color: white;
+    color: oklch(0.22 0.06 240);
     @apply px-6 py-3 rounded-lg font-semibold transition-all duration-200;
   }
   .btn-orange:hover {
@@ -309,3 +309,14 @@ html[data-hub-menus="stacked"] nav.sticky.top-\[88px\] { top: 144px; }
 [data-testid="ability-main-menu"] button { min-height: 44px; min-width: 44px; }
 
 html[data-hub-menus="stacked"] h2.scroll-mt-32 { scroll-margin-top: 200px; }
+
+/* Native and shared form controls retain their local validation colors while
+   providing a clear keyboard focus outline on both light and dark surfaces. */
+:where(input, textarea, select, button, a[href], summary, [role="combobox"]):focus-visible {
+  outline: 2px solid #006b6b;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
+}
+:where(input, textarea)::placeholder {
+  opacity: 1;
+}

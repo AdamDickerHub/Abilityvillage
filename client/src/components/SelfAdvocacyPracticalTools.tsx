@@ -452,7 +452,6 @@ export default function SelfAdvocacyPracticalTools({
                 href={practicalToolHref(item.id)}
                 data-testid="practical-tool-result"
                 data-tool-id={item.id}
-                aria-label={item.title}
                 className="flex h-full min-h-11 min-w-0 flex-col rounded-xl border border-slate-200 bg-white p-4 text-slate-800 hover:border-teal-600 hover:bg-teal-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2"
               >
                 <span className="text-sm font-semibold text-teal-800">

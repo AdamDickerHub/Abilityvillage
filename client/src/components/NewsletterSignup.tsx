@@ -226,7 +226,7 @@ export default function NewsletterSignup({ variant = "inline", className = "" }:
             {subscribe.isPending ? <Loader2 className="h-4 w-4 animate-spin mx-auto" /> : "Subscribe Free"}
           </button>
         </form>
-        <p className="text-xs text-gray-400 mt-2 text-center">No spam. Unsubscribe anytime.</p>
+        <p className="text-xs text-gray-600 mt-2 text-center">No spam. Unsubscribe anytime.</p>
       </div>
     );
   }

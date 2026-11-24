@@ -1,7 +1,7 @@
 /* Community Q&A Board — redesigned with modern forum layout
  * Features: featured questions, category tags, better cards, improved detail view
  */
-import { useState, useMemo, useCallback, useEffect } from "react";
+import { useState, useMemo, useCallback, useEffect, useId } from "react";
 import { Link } from "wouter";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -181,6 +181,8 @@ function AskQuestionModal({ onClose, onSuccess }: { onClose: () => void; onSucce
 
 export default function CommunityAskPage() {
   const { isAuthenticated } = useAuth();
+  const conditionFilterId = useId();
+  const regionFilterId = useId();
   const [conditionFilter, setConditionFilter] = useState("");
   const [regionFilter, setRegionFilter] = useState("");
   const [roleFilter, setRoleFilter] = useState("");
@@ -510,16 +512,16 @@ export default function CommunityAskPage() {
                   </div>
                   <div className="space-y-3">
                     <div>
-                      <label className="text-xs font-medium text-gray-500 mb-1 block">Condition</label>
-                      <select value={conditionFilter} onChange={e => setConditionFilter(e.target.value)}
+                      <label htmlFor={conditionFilterId} className="text-xs font-medium text-gray-500 mb-1 block">Condition</label>
+                      <select id={conditionFilterId} value={conditionFilter} onChange={e => setConditionFilter(e.target.value)}
                         className="w-full px-2.5 py-2 rounded-xl border border-gray-200 text-xs focus:outline-none focus:ring-2 focus:ring-teal-400">
                         <option value="">All conditions</option>
                         {conditions.slice(0, 50).map(c => <option key={c.slug} value={c.slug}>{c.name}</option>)}
                       </select>
                     </div>
                     <div>
-                      <label className="text-xs font-medium text-gray-500 mb-1 block">Region</label>
-                      <select value={regionFilter} onChange={e => setRegionFilter(e.target.value)}
+                      <label htmlFor={regionFilterId} className="text-xs font-medium text-gray-500 mb-1 block">Region</label>
+                      <select id={regionFilterId} value={regionFilter} onChange={e => setRegionFilter(e.target.value)}
                         className="w-full px-2.5 py-2 rounded-xl border border-gray-200 text-xs focus:outline-none focus:ring-2 focus:ring-teal-400">
                         <option value="">All regions</option>
                         {REGION_OPTIONS.map(r => <option key={r.value} value={r.value}>{r.label}</option>)}

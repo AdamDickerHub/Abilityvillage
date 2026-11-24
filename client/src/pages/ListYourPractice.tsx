@@ -480,7 +480,7 @@ export default function ListYourPractice() {
                       {isDone ? <CheckCircle2 className="w-4 h-4" /> : n}
                     </div>
                     <span className="text-sm hidden sm:block font-medium"
-                      style={{ color: isActive ? "oklch(0.48 0.12 192)" : isDone ? "oklch(0.48 0.12 192)" : "oklch(0.65 0.02 240)" }}>
+                      style={{ color: isActive ? "oklch(0.48 0.12 192)" : isDone ? "oklch(0.48 0.12 192)" : "oklch(0.50 0.02 240)" }}>
                       {label}
                     </span>
                     {i < 3 && <div className="flex-1 h-0.5 mx-2" style={{ backgroundColor: isDone ? "oklch(0.48 0.12 192)" : "oklch(0.90 0.01 240)" }} />}
@@ -498,12 +498,12 @@ export default function ListYourPractice() {
             {/* Step 1 — Listing Type */}
             {step === 1 && (
               <div>
-                <h2 className="text-3xl font-bold mb-2" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
+                <h2 id="listing-type-label" className="text-3xl font-bold mb-2" style={{ fontFamily: "'Playfair Display', serif", color: "oklch(0.22 0.06 240)" }}>
                   What are you listing?
                 </h2>
                 <p className="text-gray-500 mb-8">Choose the type that best describes your listing.</p>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                <div role="group" aria-labelledby="listing-type-label" className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                   {[
                     {
                       value: "individual" as const,
@@ -523,6 +523,7 @@ export default function ListYourPractice() {
                     <button
                       key={value}
                       onClick={() => update("listingType", value)}
+                      aria-pressed={form.listingType === value}
                       className="p-6 rounded-2xl border-2 text-left transition-all"
                       style={{
                         borderColor: form.listingType === value ? "oklch(0.48 0.12 192)" : "oklch(0.88 0.01 240)",
@@ -547,15 +548,16 @@ export default function ListYourPractice() {
                   ))}
                 </div>
                 {errors.listingType && (
-                  <p className="text-red-500 text-sm flex items-center gap-1 mb-4">
+                  <p className="text-red-700 text-sm flex items-center gap-1 mb-4">
                     <AlertCircle className="w-4 h-4" /> {errors.listingType}
                   </p>
                 )}
 
                 {/* Practice Type */}
                 <div className="mt-6">
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Practice / Service Type *</label>
+                  <label htmlFor="listing-practice-type" className="block text-sm font-medium text-gray-700 mb-2">Practice / Service Type *</label>
                   <select
+                    id="listing-practice-type"
                     value={form.practiceType}
                     onChange={e => update("practiceType", e.target.value)}
                     className="w-full rounded-xl border px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2"
@@ -569,7 +571,7 @@ export default function ListYourPractice() {
                       <option key={pt.value} value={pt.value}>{pt.label}</option>
                     ))}
                   </select>
-                  {errors.practiceType && <p className="text-red-500 text-xs mt-1">{errors.practiceType}</p>}
+                  {errors.practiceType && <p className="text-red-700 text-xs mt-1">{errors.practiceType}</p>}
                 </div>
               </div>
             )}
@@ -584,31 +586,34 @@ export default function ListYourPractice() {
                 <div className="space-y-5">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1.5">First Name *</label>
+                      <label htmlFor="listing-first-name" className="block text-sm font-medium text-gray-700 mb-1.5">First Name *</label>
                       <Input
+                        id="listing-first-name"
                         value={form.firstName}
                         onChange={e => update("firstName", e.target.value)}
                         placeholder="e.g. Sarah"
                         className={errors.firstName ? "border-red-400" : ""}
                       />
-                      {errors.firstName && <p className="text-red-500 text-xs mt-1">{errors.firstName}</p>}
+                      {errors.firstName && <p className="text-red-700 text-xs mt-1">{errors.firstName}</p>}
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1.5">Last Name *</label>
+                      <label htmlFor="listing-last-name" className="block text-sm font-medium text-gray-700 mb-1.5">Last Name *</label>
                       <Input
+                        id="listing-last-name"
                         value={form.lastName}
                         onChange={e => update("lastName", e.target.value)}
                         placeholder="e.g. Johnson"
                         className={errors.lastName ? "border-red-400" : ""}
                       />
-                      {errors.lastName && <p className="text-red-500 text-xs mt-1">{errors.lastName}</p>}
+                      {errors.lastName && <p className="text-red-700 text-xs mt-1">{errors.lastName}</p>}
                     </div>
                   </div>
 
                   {form.listingType === "individual" && (
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1.5">Professional Title</label>
+                      <label htmlFor="listing-title" className="block text-sm font-medium text-gray-700 mb-1.5">Professional Title</label>
                       <Input
+                        id="listing-title"
                         value={form.title}
                         onChange={e => update("title", e.target.value)}
                         placeholder="e.g. Board Certified Behavior Analyst (BCBA)"
@@ -617,10 +622,11 @@ export default function ListYourPractice() {
                   )}
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                    <label htmlFor="listing-organization" className="block text-sm font-medium text-gray-700 mb-1.5">
                       {form.listingType === "organization" ? "Organization Name" : "Practice / Organization Name"}
                     </label>
                     <Input
+                      id="listing-organization"
                       value={form.organization}
                       onChange={e => update("organization", e.target.value)}
                       placeholder="e.g. Bright Futures Therapy Center (optional)"
@@ -629,10 +635,11 @@ export default function ListYourPractice() {
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1.5">Email Address *</label>
+                      <label htmlFor="listing-email" className="block text-sm font-medium text-gray-700 mb-1.5">Email Address *</label>
                       <div className="relative">
-                        <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                        <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-600" />
                         <Input
+                          id="listing-email"
                           type="email"
                           value={form.email}
                           onChange={e => update("email", e.target.value)}
@@ -640,13 +647,14 @@ export default function ListYourPractice() {
                           className={`pl-9 ${errors.email ? "border-red-400" : ""}`}
                         />
                       </div>
-                      {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
+                      {errors.email && <p className="text-red-700 text-xs mt-1">{errors.email}</p>}
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1.5">Phone Number *</label>
+                      <label htmlFor="listing-phone" className="block text-sm font-medium text-gray-700 mb-1.5">Phone Number *</label>
                       <div className="relative">
-                        <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                        <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-600" />
                         <Input
+                          id="listing-phone"
                           type="tel"
                           value={form.phone}
                           onChange={e => update("phone", e.target.value)}
@@ -654,15 +662,16 @@ export default function ListYourPractice() {
                           className={`pl-9 ${errors.phone ? "border-red-400" : ""}`}
                         />
                       </div>
-                      {errors.phone && <p className="text-red-500 text-xs mt-1">{errors.phone}</p>}
+                      {errors.phone && <p className="text-red-700 text-xs mt-1">{errors.phone}</p>}
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1.5">Website</label>
+                    <label htmlFor="listing-website" className="block text-sm font-medium text-gray-700 mb-1.5">Website</label>
                     <div className="relative">
-                      <Globe className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                      <Globe className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-600" />
                       <Input
+                        id="listing-website"
                         type="url"
                         value={form.website}
                         onChange={e => update("website", e.target.value)}
@@ -674,8 +683,8 @@ export default function ListYourPractice() {
 
                   {/* Logo / Photo Upload */}
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1.5">
-                      Logo or Photo <span className="text-gray-400 font-normal">(optional)</span>
+                    <label htmlFor="listing-image" className="block text-sm font-medium text-gray-700 mb-1.5">
+                      Logo or Photo <span className="text-gray-600 font-normal">(optional)</span>
                     </label>
                     <p className="text-xs text-gray-500 mb-3">Upload your clinic logo or a professional photo. JPG, PNG, or WebP — max 5 MB.</p>
 
@@ -709,7 +718,7 @@ export default function ListYourPractice() {
                             </p>
                           )}
                           {imageError && (
-                            <p className="text-sm text-red-500 flex items-center gap-1.5 mb-2">
+                            <p className="text-sm text-red-700 flex items-center gap-1.5 mb-2">
                               <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" /> {imageError}
                             </p>
                           )}
@@ -717,13 +726,14 @@ export default function ListYourPractice() {
                           {/* Prominent action buttons */}
                           <div className="flex flex-wrap gap-2 mt-1">
                             {/* Change image — re-opens file picker */}
-                            <label className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-300 bg-white text-xs font-medium text-gray-700 hover:border-[oklch(0.48_0.12_192)] hover:text-[oklch(0.48_0.12_192)] cursor-pointer transition-all duration-150">
+                            <label className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-300 bg-white text-xs font-medium text-gray-700 hover:border-[oklch(0.48_0.12_192)] hover:text-[oklch(0.48_0.12_192)] cursor-pointer transition-all duration-150 focus-within:ring-2 focus-within:ring-teal-700 focus-within:ring-offset-2">
                               <ImagePlus className="w-3.5 h-3.5" />
                               Change image
                               <input
+                                id="listing-image"
                                 type="file"
                                 accept="image/jpeg,image/png,image/gif,image/webp"
-                                className="hidden"
+                                className="sr-only"
                                 onChange={handleImageChange}
                               />
                             </label>
@@ -742,23 +752,24 @@ export default function ListYourPractice() {
                       </div>
                     ) : (
                       <label
-                        className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-gray-300 rounded-xl cursor-pointer hover:border-[oklch(0.48_0.12_192)] hover:bg-[oklch(0.97_0.02_192)] transition-all duration-200 group"
+                        className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-gray-300 rounded-xl cursor-pointer hover:border-[oklch(0.48_0.12_192)] hover:bg-[oklch(0.97_0.02_192)] transition-all duration-200 group focus-within:ring-2 focus-within:ring-teal-700 focus-within:ring-offset-2"
                       >
-                        <div className="flex flex-col items-center gap-2 text-gray-400 group-hover:text-[oklch(0.48_0.12_192)] transition-colors">
+                        <div className="flex flex-col items-center gap-2 text-gray-600 group-hover:text-[oklch(0.48_0.12_192)] transition-colors">
                           <ImagePlus className="w-8 h-8" />
                           <span className="text-sm font-medium">Click to upload image</span>
                           <span className="text-xs">JPG, PNG, WebP up to 5 MB</span>
                         </div>
                         <input
+                          id="listing-image"
                           type="file"
                           accept="image/jpeg,image/png,image/gif,image/webp"
-                          className="hidden"
+                          className="sr-only"
                           onChange={handleImageChange}
                         />
                       </label>
                     )}
                     {imageError && !imagePreview && (
-                      <p className="text-red-500 text-xs mt-1 flex items-center gap-1">
+                      <p className="text-red-700 text-xs mt-1 flex items-center gap-1">
                         <AlertCircle className="w-3.5 h-3.5" /> {imageError}
                       </p>
                     )}
@@ -795,7 +806,7 @@ export default function ListYourPractice() {
                           {COUNTRIES.map(c => <option key={c.value} value={c.value}>{c.label}</option>)}
                         </select>
                         <p className="mt-1 text-xs text-gray-500">Choose the broad service region first. The next dropdown will show only valid locations for it.</p>
-                        {errors.country && <p className="text-red-500 text-xs mt-1">{errors.country}</p>}
+                        {errors.country && <p className="text-red-700 text-xs mt-1">{errors.country}</p>}
                       </div>
                       <div>
                         <label htmlFor="listing-location" className="block text-sm font-medium text-gray-700 mb-1.5">{locationLabel} *</label>
@@ -805,13 +816,13 @@ export default function ListYourPractice() {
                           value={form.state}
                           onChange={e => update("state", e.target.value)}
                           disabled={!form.country}
-                          className="w-full rounded-xl border px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-400"
+                          className="w-full rounded-xl border px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-600"
                           style={{ borderColor: errors.state ? "oklch(0.55 0.20 25)" : "oklch(0.85 0.01 240)" }}
                         >
                           <option value="">{form.country ? `Select ${locationLabel.toLowerCase()}...` : "Select a region first"}</option>
                           {locationOptions.map(option => <option key={option.value} value={option.label}>{option.label}</option>)}
                         </select>
-                        {errors.state && <p className="text-red-500 text-xs mt-1">{errors.state}</p>}
+                        {errors.state && <p className="text-red-700 text-xs mt-1">{errors.state}</p>}
                       </div>
                       <div>
                         <label htmlFor="listing-city" className="block text-sm font-medium text-gray-700 mb-1.5">City *</label>
@@ -824,7 +835,7 @@ export default function ListYourPractice() {
                           placeholder="e.g. Toronto"
                           className={errors.city ? "border-red-400" : ""}
                         />
-                        {errors.city && <p className="text-red-500 text-xs mt-1">{errors.city}</p>}
+                        {errors.city && <p className="text-red-700 text-xs mt-1">{errors.city}</p>}
                       </div>
                       <div>
                         <label htmlFor="listing-postal-code" className="block text-sm font-medium text-gray-700 mb-1.5">Postal / ZIP Code</label>
@@ -853,29 +864,31 @@ export default function ListYourPractice() {
 
                   {/* Description */}
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1.5">Description *</label>
+                    <label htmlFor="listing-description" className="block text-sm font-medium text-gray-700 mb-1.5">Description *</label>
                     <Textarea
+                      id="listing-description"
                       value={form.bio}
                       onChange={e => update("bio", e.target.value)}
                       placeholder="Describe your practice, services, approach, and what makes you unique. This is what families will read first."
                       rows={4}
                       className={errors.bio ? "border-red-400" : ""}
                     />
-                    <p className="text-xs text-gray-400 mt-1">{form.bio.length}/3000 characters</p>
-                    {errors.bio && <p className="text-red-500 text-xs mt-1">{errors.bio}</p>}
+                    <p className="text-xs text-gray-600 mt-1">{form.bio.length}/3000 characters</p>
+                    {errors.bio && <p className="text-red-700 text-xs mt-1">{errors.bio}</p>}
                   </div>
 
                   {/* Specializations */}
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1.5">
-                      Specializations * <span className="text-gray-400 font-normal">(select all that apply)</span>
-                    </label>
-                    <div className="flex flex-wrap gap-2">
+                    <p id="listing-specializations-label" className="block text-sm font-medium text-gray-700 mb-1.5">
+                      Specializations * <span className="text-gray-600 font-normal">(select all that apply)</span>
+                    </p>
+                    <div role="group" aria-labelledby="listing-specializations-label" className="flex flex-wrap gap-2">
                       {SPECIALIZATIONS.map(s => (
                         <button
                           key={s}
                           type="button"
                           onClick={() => toggleArray("specialties", s)}
+                          aria-pressed={form.specialties.includes(s)}
                           className="px-3 py-1.5 rounded-full text-sm border transition-colors"
                           style={{
                             backgroundColor: form.specialties.includes(s) ? "oklch(0.48 0.12 192)" : "white",
@@ -887,32 +900,33 @@ export default function ListYourPractice() {
                         </button>
                       ))}
                     </div>
-                    {errors.specialties && <p className="text-red-500 text-xs mt-1">{errors.specialties}</p>}
+                    {errors.specialties && <p className="text-red-700 text-xs mt-1">{errors.specialties}</p>}
                   </div>
 
                   {/* Conditions */}
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1.5">
-                      Conditions Served * <span className="text-gray-400 font-normal">(select all that apply)</span>
-                    </label>
-                    <div className="flex flex-wrap gap-2">
+                    <p id="listing-conditions-label" className="block text-sm font-medium text-gray-700 mb-1.5">
+                      Conditions Served * <span className="text-gray-600 font-normal">(select all that apply)</span>
+                    </p>
+                    <div role="group" aria-labelledby="listing-conditions-label" className="flex flex-wrap gap-2">
                       {CONDITIONS_LIST.map(c => (
                         <button
                           key={c}
                           type="button"
                           onClick={() => toggleArray("conditions", c)}
+                          aria-pressed={form.conditions.includes(c)}
                           className="px-3 py-1.5 rounded-full text-sm border transition-colors"
                           style={{
                             backgroundColor: form.conditions.includes(c) ? "oklch(0.72 0.15 55)" : "white",
                             borderColor: form.conditions.includes(c) ? "oklch(0.72 0.15 55)" : "oklch(0.85 0.01 240)",
-                            color: form.conditions.includes(c) ? "white" : "oklch(0.40 0.02 240)",
+                            color: form.conditions.includes(c) ? "oklch(0.22 0.06 240)" : "oklch(0.40 0.02 240)",
                           }}
                         >
                           {c}
                         </button>
                       ))}
                     </div>
-                    {errors.conditions && <p className="text-red-500 text-xs mt-1">{errors.conditions}</p>}
+                    {errors.conditions && <p className="text-red-700 text-xs mt-1">{errors.conditions}</p>}
                   </div>
                 </div>
               </div>
@@ -967,18 +981,18 @@ export default function ListYourPractice() {
                           style={{ accentColor: "oklch(0.48 0.12 192)" }}
                         />
                         <span className="text-sm text-gray-600">
-                          {label} {required && <span className="text-red-500">*</span>}
+                          {label} {required && <span className="text-red-700">*</span>}
                         </span>
                       </label>
                     ))}
-                    {errors.acceptTerms && <p className="text-red-500 text-xs">{errors.acceptTerms}</p>}
-                    {errors.acceptPrivacy && <p className="text-red-500 text-xs">{errors.acceptPrivacy}</p>}
+                    {errors.acceptTerms && <p className="text-red-700 text-xs">{errors.acceptTerms}</p>}
+                    {errors.acceptPrivacy && <p className="text-red-700 text-xs">{errors.acceptPrivacy}</p>}
                   </div>
 
                   {/* Server error */}
                   {serverError && (
                     <div className="flex items-start gap-3 p-4 rounded-xl bg-red-50 border border-red-200">
-                      <AlertCircle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
+                      <AlertCircle className="w-5 h-5 text-red-700 flex-shrink-0 mt-0.5" />
                       <p className="text-sm text-red-700">{serverError}</p>
                     </div>
                   )}
@@ -1008,7 +1022,7 @@ export default function ListYourPractice() {
                   onClick={handleSubmit}
                   disabled={submitMutation.isPending}
                   className="text-white px-8 flex items-center gap-2"
-                  style={{ backgroundColor: "oklch(0.72 0.15 55)" }}
+                  style={{ backgroundColor: "oklch(0.72 0.15 55)", color: "oklch(0.22 0.06 240)" }}
                 >
                   {submitMutation.isPending ? (
                     <>
@@ -1070,10 +1084,11 @@ export default function ListYourPractice() {
             {/* Zoom */}
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Zoom</label>
+                <label htmlFor="listing-crop-zoom" className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Zoom</label>
                 <span className="text-xs text-teal-700 font-medium">{Math.round(cropZoom * 100)}%</span>
               </div>
               <input
+                id="listing-crop-zoom"
                 type="range"
                 min={0.5}
                 max={3}
@@ -1082,26 +1097,27 @@ export default function ListYourPractice() {
                 onChange={e => setCropZoom(Number(e.target.value))}
                 className="w-full h-1.5 rounded-full accent-teal-600 cursor-pointer"
               />
-              <div className="flex justify-between text-xs text-gray-400 mt-0.5">
+              <div className="flex justify-between text-xs text-gray-600 mt-0.5">
                 <span>50%</span><span>300%</span>
               </div>
             </div>
             {/* Rotate */}
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Rotate</label>
+                <label htmlFor="listing-crop-rotate" className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Rotate</label>
                 <div className="flex items-center gap-1">
                   <span className="text-xs text-teal-700 font-medium">{cropRotate}°</span>
                   {cropRotate !== 0 && (
                     <button
                       type="button"
                       onClick={() => setCropRotate(0)}
-                      className="text-xs text-gray-400 hover:text-gray-600 underline"
+                      className="text-xs text-gray-600 hover:text-gray-600 underline"
                     >Reset</button>
                   )}
                 </div>
               </div>
               <input
+                id="listing-crop-rotate"
                 type="range"
                 min={-180}
                 max={180}
@@ -1110,13 +1126,13 @@ export default function ListYourPractice() {
                 onChange={e => setCropRotate(Number(e.target.value))}
                 className="w-full h-1.5 rounded-full accent-teal-600 cursor-pointer"
               />
-              <div className="flex justify-between text-xs text-gray-400 mt-0.5">
+              <div className="flex justify-between text-xs text-gray-600 mt-0.5">
                 <span>-180°</span><span>+180°</span>
               </div>
             </div>
           </div>
 
-          <p className="text-xs text-center text-gray-400 mb-2">
+          <p className="text-xs text-center text-gray-600 mb-2">
             Tip: The crop defaults to a 1:1 square, ideal for logos. Drag to resize or reposition.
           </p>
 

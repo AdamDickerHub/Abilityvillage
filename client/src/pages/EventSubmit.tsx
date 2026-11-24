@@ -184,6 +184,7 @@ export default function EventSubmit() {
               className="relative space-y-6 rounded-3xl border border-slate-100 bg-white p-5 shadow-sm sm:p-7"
             >
               <HoneypotField value={websiteConfirm} onChange={setWebsiteConfirm} />
+              <p className="text-sm text-gray-700">Fields marked with * are required. All other fields are optional.</p>
               {error && (
                 <div className="flex items-center gap-2 bg-red-50 border border-red-200 rounded-lg p-4 text-sm text-red-700">
                   <AlertCircle className="h-4 w-4 shrink-0" />
@@ -196,8 +197,8 @@ export default function EventSubmit() {
                 <h2 className="text-lg font-bold text-gray-900 border-b border-gray-100 pb-3">Basic Information</h2>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5">Event Title *</label>
-                  <input
+                  <label htmlFor="event-title" className="block text-sm font-medium text-gray-700 mb-1.5">Event Title *</label>
+                  <input id="event-title"
                     type="text"
                     required aria-invalid={!!errors.title} aria-describedby={errors.title ? "event-title-error" : undefined}
                     value={form.title}
@@ -209,8 +210,8 @@ export default function EventSubmit() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5">Organizer / Organization</label>
-                  <input
+                  <label htmlFor="event-organizer" className="block text-sm font-medium text-gray-700 mb-1.5">Organizer / Organization</label>
+                  <input id="event-organizer"
                     type="text"
                     value={form.organizer}
                     onChange={e => update("organizer", e.target.value)}
@@ -220,15 +221,15 @@ export default function EventSubmit() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5">Confirmation Email *</label>
-                  <input type="email" required aria-invalid={!!errors.submitterEmail} aria-describedby={errors.submitterEmail ? "event-email-error" : undefined} value={form.submitterEmail} onChange={e => update("submitterEmail", e.target.value)} placeholder="you@example.com" className={`w-full px-3 py-2.5 text-sm border rounded-lg focus:outline-none focus:ring-2 ${errors.submitterEmail ? "border-red-400 focus:ring-red-200" : "border-gray-200 focus:ring-teal-500"}`} />
+                  <label htmlFor="event-email" className="block text-sm font-medium text-gray-700 mb-1.5">Confirmation Email *</label>
+                  <input id="event-email" type="email" required aria-invalid={!!errors.submitterEmail} aria-describedby={errors.submitterEmail ? "event-email-error" : undefined} value={form.submitterEmail} onChange={e => update("submitterEmail", e.target.value)} placeholder="you@example.com" className={`w-full px-3 py-2.5 text-sm border rounded-lg focus:outline-none focus:ring-2 ${errors.submitterEmail ? "border-red-400 focus:ring-red-200" : "border-gray-200 focus:ring-teal-500"}`} />
                   {errors.submitterEmail && <p id="event-email-error" className="mt-1.5 text-xs font-medium text-red-600" role="alert">{errors.submitterEmail}</p>}
                   <p className="mt-1.5 text-xs text-gray-500">We will send your receipt and review updates to this address.</p>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5">Event Type *</label>
-                  <select
+                  <label htmlFor="event-type" className="block text-sm font-medium text-gray-700 mb-1.5">Event Type *</label>
+                  <select id="event-type"
                     required
                     value={form.eventType}
                     onChange={e => update("eventType", e.target.value)}
@@ -241,8 +242,8 @@ export default function EventSubmit() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5">Description *</label>
-                  <textarea
+                  <label htmlFor="event-description" className="block text-sm font-medium text-gray-700 mb-1.5">Description *</label>
+                  <textarea id="event-description"
                     rows={4}
                     required aria-invalid={!!errors.description} aria-describedby={errors.description ? "event-description-error" : undefined}
                     value={form.description}
@@ -254,8 +255,8 @@ export default function EventSubmit() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5">Tags (comma-separated)</label>
-                  <input
+                  <label htmlFor="event-tags" className="block text-sm font-medium text-gray-700 mb-1.5">Tags (comma-separated)</label>
+                  <input id="event-tags"
                     type="text"
                     value={form.tags}
                     onChange={e => update("tags", e.target.value)}
@@ -273,8 +274,8 @@ export default function EventSubmit() {
 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1.5">Start Date *</label>
-                    <input
+                    <label htmlFor="event-date-start" className="block text-sm font-medium text-gray-700 mb-1.5">Start Date *</label>
+                    <input id="event-date-start"
                       type="date"
                       required aria-invalid={!!errors.dateStart} aria-describedby={errors.dateStart ? "event-date-error" : undefined}
                       value={form.dateStart}
@@ -284,8 +285,8 @@ export default function EventSubmit() {
                     {errors.dateStart && <p id="event-date-error" className="mt-1.5 text-xs font-medium text-red-600" role="alert">{errors.dateStart}</p>}
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1.5">End Date</label>
-                    <input
+                    <label htmlFor="event-date-end" className="block text-sm font-medium text-gray-700 mb-1.5">End Date</label>
+                    <input id="event-date-end"
                       type="date"
                       value={form.dateEnd}
                       onChange={e => update("dateEnd", e.target.value)}
@@ -295,8 +296,8 @@ export default function EventSubmit() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5">Time (optional)</label>
-                  <input
+                  <label htmlFor="event-time" className="block text-sm font-medium text-gray-700 mb-1.5">Time (optional)</label>
+                  <input id="event-time"
                     type="text"
                     value={form.timeDisplay}
                     onChange={e => update("timeDisplay", e.target.value)}
@@ -338,8 +339,8 @@ export default function EventSubmit() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5">Venue / Location Name</label>
-                  <input
+                  <label htmlFor="event-location" className="block text-sm font-medium text-gray-700 mb-1.5">Venue / Location Name</label>
+                  <input id="event-location"
                     type="text"
                     value={form.location}
                     onChange={e => update("location", e.target.value)}
@@ -350,8 +351,8 @@ export default function EventSubmit() {
 
                 <div className="grid grid-cols-3 gap-3">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1.5">City</label>
-                    <input
+                    <label htmlFor="event-city" className="block text-sm font-medium text-gray-700 mb-1.5">City</label>
+                    <input id="event-city"
                       type="text"
                       value={form.city}
                       onChange={e => update("city", e.target.value)}
@@ -360,8 +361,8 @@ export default function EventSubmit() {
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1.5">State / Province</label>
-                    <input
+                    <label htmlFor="event-state" className="block text-sm font-medium text-gray-700 mb-1.5">State / Province</label>
+                    <input id="event-state"
                       type="text"
                       value={form.state}
                       onChange={e => update("state", e.target.value)}
@@ -370,8 +371,8 @@ export default function EventSubmit() {
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1.5">Country</label>
-                    <input
+                    <label htmlFor="event-country" className="block text-sm font-medium text-gray-700 mb-1.5">Country</label>
+                    <input id="event-country"
                       type="text"
                       value={form.country}
                       onChange={e => update("country", e.target.value)}
@@ -402,8 +403,8 @@ export default function EventSubmit() {
 
                 {!form.isFree && (
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1.5">Price / Cost</label>
-                    <input
+                    <label htmlFor="event-price" className="block text-sm font-medium text-gray-700 mb-1.5">Price / Cost</label>
+                    <input id="event-price"
                       type="text"
                       value={form.priceDisplay}
                       onChange={e => update("priceDisplay", e.target.value)}
@@ -414,8 +415,8 @@ export default function EventSubmit() {
                 )}
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5">Event Website</label>
-                  <input
+                  <label htmlFor="event-website" className="block text-sm font-medium text-gray-700 mb-1.5">Event Website</label>
+                  <input id="event-website"
                     type="url"
                     value={form.website}
                     onChange={e => update("website", e.target.value)}
@@ -425,8 +426,8 @@ export default function EventSubmit() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5">Registration URL</label>
-                  <input
+                  <label htmlFor="event-registration-url" className="block text-sm font-medium text-gray-700 mb-1.5">Registration URL</label>
+                  <input id="event-registration-url"
                     type="url"
                     value={form.registrationUrl}
                     onChange={e => update("registrationUrl", e.target.value)}
@@ -441,7 +442,7 @@ export default function EventSubmit() {
                 <button
                   type="submit"
                   disabled={submitMutation.isPending}
-                  className="flex-1 bg-teal-600 hover:bg-teal-700 disabled:opacity-60 text-white font-semibold py-3.5 rounded-xl transition-colors shadow-sm text-sm"
+                  className="flex-1 bg-teal-700 hover:bg-teal-800 disabled:opacity-60 text-white font-semibold py-3.5 rounded-xl transition-colors shadow-sm text-sm"
                 >
                   {submitMutation.isPending ? "Submitting..." : "Submit Event for Review"}
                 </button>

@@ -4,7 +4,7 @@
  *
  * Families can request a trained Navigator to help them work through their plan.
  */
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Link } from "wouter";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -220,6 +220,8 @@ function NavigatorTimeline({ currentStatus = "new", requestId }: { currentStatus
 }
 
 export default function FutureCareNavigator() {
+  const countrySelectId = useId();
+  const helpTypeSelectId = useId();
   const { isAuthenticated, user } = useAuth();
   const [submitted, setSubmitted] = useState(false);
   const [submittedRequestId, setSubmittedRequestId] = useState<number | undefined>();
@@ -379,8 +381,9 @@ export default function FutureCareNavigator() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-gray-600 mb-1">Country *</label>
+                    <label htmlFor={countrySelectId} className="block text-xs font-medium text-gray-600 mb-1">Country *</label>
                     <select
+                      id={countrySelectId}
                       required
                       value={form.location}
                       onChange={(e) => setForm({ ...form, location: e.target.value })}
@@ -416,8 +419,9 @@ export default function FutureCareNavigator() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-gray-600 mb-1">What do you need help with? *</label>
+                  <label htmlFor={helpTypeSelectId} className="block text-xs font-medium text-gray-600 mb-1">What do you need help with? *</label>
                   <select
+                    id={helpTypeSelectId}
                     required
                     value={form.helpType}
                     onChange={(e) => setForm({ ...form, helpType: e.target.value as typeof form.helpType })}

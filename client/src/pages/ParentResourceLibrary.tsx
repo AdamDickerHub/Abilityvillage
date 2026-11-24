@@ -6,7 +6,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import { Download, Printer, ExternalLink, BookOpen, FileText, Star, ChevronRight, Search, Filter } from "lucide-react";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { ResourceReviewMeta } from "@/components/ResourceReviewMeta";
 
 const TEAL = "oklch(0.48 0.12 192)";
@@ -83,6 +83,7 @@ const TYPE_COLORS: Record<ResourceItem["type"], string> = {
 };
 
 export default function ParentResourceLibrary() {
+  const typeFilterId = useId();
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
   const [activeType, setActiveType] = useState<string>("All");
@@ -177,14 +178,20 @@ export default function ParentResourceLibrary() {
                   style={{ "--tw-ring-color": TEAL } as React.CSSProperties}
                 />
               </div>
-              <select
-                value={activeType}
-                onChange={e => setActiveType(e.target.value)}
-                className="px-3 py-2.5 rounded-xl border border-gray-200 text-sm text-gray-700 focus:outline-none"
-              >
-                <option value="All">All Types</option>
-                {Object.entries(TYPE_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-              </select>
+              <div className="flex items-center gap-2">
+                <label htmlFor={typeFilterId} className="text-sm font-medium text-gray-700 whitespace-nowrap">
+                  Resource type
+                </label>
+                <select
+                  id={typeFilterId}
+                  value={activeType}
+                  onChange={e => setActiveType(e.target.value)}
+                  className="px-3 py-2.5 rounded-xl border border-gray-200 text-sm text-gray-700 focus:outline-none"
+                >
+                  <option value="All">All Types</option>
+                  {Object.entries(TYPE_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+                </select>
+              </div>
             </div>
             <div className="flex flex-wrap gap-2">
               {CATEGORIES.map(cat => (

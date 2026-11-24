@@ -635,8 +635,8 @@ export default function EventsCalendar() {
               </div>
 
               {/* Submit event CTA */}
-              <Link href="/events/submit" className="shrink-0 flex items-center gap-1.5 text-sm font-semibold text-white bg-orange-500 hover:bg-orange-600 px-4 py-2 rounded-lg transition-colors shadow-sm">
-                <Plus className="h-4 w-4" /> Submit Event
+              <Link href="/events/submit" className="shrink-0 flex items-center gap-1.5 text-sm font-semibold text-white bg-orange-700 hover:bg-orange-800 px-4 py-2 rounded-lg transition-colors shadow-sm">
+                <Plus aria-hidden="true" focusable="false" className="h-4 w-4" /> Submit Event
               </Link>
             </div>
 
@@ -712,18 +712,20 @@ export default function EventsCalendar() {
                     <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
                       <button
                         onClick={prevMonth}
+                        aria-label="Previous calendar month"
                         className="p-2 rounded-lg hover:bg-gray-100 transition-colors text-gray-600"
                       >
-                        <ChevronLeft className="h-5 w-5" />
+                        <ChevronLeft aria-hidden="true" focusable="false" className="h-5 w-5" />
                       </button>
                       <h2 className="text-xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>
                         {MONTHS[calMonth]} {calYear}
                       </h2>
                       <button
                         onClick={nextMonth}
+                        aria-label="Next calendar month"
                         className="p-2 rounded-lg hover:bg-gray-100 transition-colors text-gray-600"
                       >
-                        <ChevronRight className="h-5 w-5" />
+                        <ChevronRight aria-hidden="true" focusable="false" className="h-5 w-5" />
                       </button>
                     </div>
 
@@ -901,8 +903,8 @@ export default function EventsCalendar() {
             <p className="text-teal-200 mb-6 max-w-xl mx-auto">
               Submit a conference, workshop, support group, or any disability-related event and we'll add it to the calendar for the community.
             </p>
-            <Link href="/events/submit" className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-3 rounded-xl transition-colors shadow-lg">
-              <Plus className="h-5 w-5" /> Submit an Event
+            <Link href="/events/submit" className="inline-flex items-center gap-2 bg-orange-700 hover:bg-orange-800 text-white font-semibold px-6 py-3 rounded-xl transition-colors shadow-lg">
+              <Plus aria-hidden="true" focusable="false" className="h-5 w-5" /> Submit an Event
             </Link>
           </div>
         </section>

@@ -4,7 +4,7 @@
  * from the Ability Village directory dataset, with state selector, condition filter,
  * insurance/telehealth filters, keyword search, and pagination.
  */
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useId } from "react";
 import { Link, useSearch } from "wouter";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -119,6 +119,7 @@ function ProfessionalCard({ pro, verified }: { pro: any; verified?: boolean }) {
 }
 
 export default function ProfessionalsPage() {
+  const stateSelectId = useId();
   const search = useSearch();
   const query = useMemo(() => new URLSearchParams(search), [search]);
   const [selectedState, setSelectedState] = useState(() => query.get("state") || "NY");
@@ -213,7 +214,7 @@ export default function ProfessionalsPage() {
                 Search 28,000+ therapists, doctors, specialists, and educators across all 50 states — filtered by condition, specialty, and location.
               </p>
               {/* Search bar */}
-              <div className="flex flex-col sm:flex-row gap-3">
+              <div className="flex flex-col sm:flex-row sm:items-end gap-3">
                 <div className="relative flex-1">
                   <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
                   <input
@@ -224,16 +225,20 @@ export default function ProfessionalsPage() {
                     className="w-full pl-12 pr-4 py-3.5 rounded-xl bg-white text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400 shadow-lg"
                   />
                 </div>
-                <select
-                  value={selectedState}
-                  onChange={e => { setSelectedState(e.target.value); setPage(0); }}
-                  className="py-3.5 px-4 rounded-xl bg-white text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400 shadow-lg min-w-[160px]"
-                >
-                  <option value="">All States</option>
-                  {US_STATES.map(([code, name]) => (
-                    <option key={code} value={code}>{name}</option>
-                  ))}
-                </select>
+                <div className="flex flex-col gap-1.5">
+                  <label htmlFor={stateSelectId} className="text-sm font-medium text-white">State</label>
+                  <select
+                    id={stateSelectId}
+                    value={selectedState}
+                    onChange={e => { setSelectedState(e.target.value); setPage(0); }}
+                    className="py-3.5 px-4 rounded-xl bg-white text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400 shadow-lg min-w-[160px]"
+                  >
+                    <option value="">All States</option>
+                    {US_STATES.map(([code, name]) => (
+                      <option key={code} value={code}>{name}</option>
+                    ))}
+                  </select>
+                </div>
               </div>
             </div>
           </div>

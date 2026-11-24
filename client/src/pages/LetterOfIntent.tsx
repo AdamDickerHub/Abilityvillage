@@ -277,7 +277,7 @@ function StepLegal({ data, update }: { data: LOIData; update: (k: keyof LOIData,
   return (
     <div>
       <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-6 flex items-start gap-3">
-        <Info className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+        <Info aria-hidden="true" focusable="false" className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
         <p className="text-sm text-amber-800">This section contains sensitive legal and financial information. Keep this document secure and share only with trusted individuals and professionals.</p>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4">
@@ -514,15 +514,15 @@ export default function LetterOfIntentPage() {
             </p>
             <div className="flex flex-wrap gap-3">
               <div className="flex items-center gap-2 bg-white/10 rounded-xl px-4 py-2">
-                <FileText className="h-4 w-4 text-teal-300" />
+                <FileText aria-hidden="true" focusable="false" className="h-4 w-4 text-teal-300" />
                 <span className="text-sm text-white font-medium">9 sections</span>
               </div>
               <div className="flex items-center gap-2 bg-white/10 rounded-xl px-4 py-2">
-                <Save className="h-4 w-4 text-teal-300" />
+                <Save aria-hidden="true" focusable="false" className="h-4 w-4 text-teal-300" />
                 <span className="text-sm text-white font-medium">Auto-saved to browser</span>
               </div>
               <div className="flex items-center gap-2 bg-white/10 rounded-xl px-4 py-2">
-                <Printer className="h-4 w-4 text-teal-300" />
+                <Printer aria-hidden="true" focusable="false" className="h-4 w-4 text-teal-300" />
                 <span className="text-sm text-white font-medium">Print or PDF anytime</span>
               </div>
             </div>
@@ -533,7 +533,7 @@ export default function LetterOfIntentPage() {
         <div className="bg-amber-50 border-b border-amber-200">
           <div className="container py-3">
             <div className="flex items-start gap-3">
-              <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+              <AlertTriangle aria-hidden="true" focusable="false" className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
               <p className="text-sm text-amber-800">
                 <strong>This is a personal planning document, not a legal document.</strong> It does not replace a will, Special Needs Trust, or guardianship order. Consult a{" "}
                 <a href="https://www.specialneedsalliance.org/find-an-attorney" target="_blank" rel="noopener noreferrer" className="underline font-medium">disability-focused estate attorney</a>{" "}
@@ -572,7 +572,7 @@ export default function LetterOfIntentPage() {
                             : "text-gray-600 hover:bg-gray-50"
                         }`}
                       >
-                        <Icon className={`h-4 w-4 shrink-0 ${isActive ? "text-teal-600" : "text-gray-400"}`} />
+                        <Icon aria-hidden="true" focusable="false" className={`h-4 w-4 shrink-0 ${isActive ? "text-teal-600" : "text-gray-400"}`} />
                         <span className="leading-tight">{s.title}</span>
                       </button>
                     );
@@ -586,14 +586,14 @@ export default function LetterOfIntentPage() {
                       saved ? "bg-green-100 text-green-700" : "bg-teal-600 hover:bg-teal-700 text-white"
                     }`}
                   >
-                    {saved ? <CheckCircle className="h-4 w-4" /> : <Save className="h-4 w-4" />}
+                    {saved ? <CheckCircle aria-hidden="true" focusable="false" className="h-4 w-4" /> : <Save aria-hidden="true" focusable="false" className="h-4 w-4" />}
                     {saved ? "Saved!" : "Save Progress"}
                   </button>
                   <button
                     onClick={handlePrint}
                     className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-semibold bg-gray-100 hover:bg-gray-200 text-gray-700 transition-all"
                   >
-                    <Printer className="h-4 w-4" />
+                    <Printer aria-hidden="true" focusable="false" className="h-4 w-4" />
                     Print / Save PDF
                   </button>
                   <a
@@ -603,7 +603,7 @@ export default function LetterOfIntentPage() {
                     rel="noopener noreferrer"
                     className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-semibold border-2 border-dashed border-teal-300 text-teal-700 hover:bg-teal-50 transition-all"
                   >
-                    <Download className="h-4 w-4" />
+                    <Download aria-hidden="true" focusable="false" className="h-4 w-4" />
                     Download Blank Template
                   </a>
                   <p className="text-[10px] text-gray-400 text-center leading-relaxed">
@@ -619,7 +619,7 @@ export default function LetterOfIntentPage() {
                 {/* Step header */}
                 <div className="flex items-start gap-4 mb-6 pb-6 border-b border-gray-100">
                   <div className="w-12 h-12 rounded-xl bg-teal-100 flex items-center justify-center shrink-0">
-                    {(() => { const Icon = STEPS[step].icon; return <Icon className="h-6 w-6 text-teal-600" />; })()}
+                    {(() => { const Icon = STEPS[step].icon; return <Icon aria-hidden="true" focusable="false" className="h-6 w-6 text-teal-600" />; })()}
                   </div>
                   <div>
                     <div className="text-xs font-semibold text-teal-600 uppercase tracking-widest mb-1">
@@ -642,7 +642,7 @@ export default function LetterOfIntentPage() {
                     disabled={step === 0}
                     className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-gray-100 hover:bg-gray-200 text-gray-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
                   >
-                    <ChevronLeft className="h-4 w-4" />
+                    <ChevronLeft aria-hidden="true" focusable="false" className="h-4 w-4" />
                     Previous
                   </button>
 
@@ -651,6 +651,8 @@ export default function LetterOfIntentPage() {
                       <button
                         key={i}
                         onClick={() => goToStep(i)}
+                        aria-label={`Go to section ${i + 1} of ${STEPS.length}: ${STEPS[i].title}`}
+                        aria-current={i === step ? "step" : undefined}
                         className={`w-2 h-2 rounded-full transition-all ${i === step ? "bg-teal-500 w-4" : "bg-gray-300 hover:bg-gray-400"}`}
                       />
                     ))}
@@ -663,14 +665,14 @@ export default function LetterOfIntentPage() {
                       style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
                     >
                       Next Section
-                      <ChevronRight className="h-4 w-4" />
+                      <ChevronRight aria-hidden="true" focusable="false" className="h-4 w-4" />
                     </button>
                   ) : (
                     <button
                       onClick={handlePrint}
                       className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-green-600 hover:bg-green-700 transition-all"
                     >
-                      <Printer className="h-4 w-4" />
+                      <Printer aria-hidden="true" focusable="false" className="h-4 w-4" />
                       Print / Save PDF
                     </button>
                   )}
@@ -680,7 +682,7 @@ export default function LetterOfIntentPage() {
               {/* Tips */}
               <div className="mt-6 bg-blue-50 border border-blue-200 rounded-2xl p-5">
                 <div className="flex items-start gap-3">
-                  <Info className="h-5 w-5 text-blue-600 shrink-0 mt-0.5" />
+                  <Info aria-hidden="true" focusable="false" className="h-5 w-5 text-blue-600 shrink-0 mt-0.5" />
                   <div>
                     <p className="text-sm font-semibold text-blue-800 mb-1">Tips for this section</p>
                     <ul className="text-sm text-blue-700 space-y-1 list-disc list-inside">

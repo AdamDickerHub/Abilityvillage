@@ -337,7 +337,7 @@ export default function VeteransPage() {
 	          <section>
 	            <div className="flex items-center gap-3 mb-3">
 	              <div className="h-1 w-10 rounded-full" style={{ backgroundColor: orange }} />
-	              <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: orange }}>First-claim orientation</span>
+	              <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: "#a94d00" }}>First-claim orientation</span>
 	            </div>
 	            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-3">
 	              <h2 className="text-3xl font-bold" style={{ fontFamily: "'Playfair Display', serif", color: navy }}>
@@ -388,7 +388,7 @@ export default function VeteransPage() {
           <section>
             <div className="flex items-center gap-3 mb-3">
               <div className="h-1 w-10 rounded-full" style={{ backgroundColor: orange }} />
-              <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: orange }}>Mental Health</span>
+              <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: "#a94d00" }}>Mental Health</span>
             </div>
             <h2 className="text-3xl font-bold mb-3" style={{ fontFamily: "'Playfair Display', serif", color: navy }}>
               PTSD & Mental Health Resources
@@ -401,11 +401,11 @@ export default function VeteransPage() {
                 { title: "Give an Hour", desc: "Free mental health care from volunteer licensed providers for military families — no insurance required, no copay.", urgent: false },
               ].map(({ title, desc, urgent }) => (
                 <div key={title} className={`p-6 rounded-xl border-2 ${urgent ? "border-red-200 bg-red-50" : "border-gray-100 bg-white"}`}>
-                  {urgent && <div className="text-xs font-bold text-red-600 uppercase tracking-widest mb-2">Crisis Support</div>}
+                  {urgent && <div className="text-xs font-bold text-red-700 uppercase tracking-widest mb-2">Crisis Support</div>}
                   <h3 className="font-bold text-gray-900 mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>{title}</h3>
                   <p className="text-sm text-gray-600 leading-relaxed">{desc}</p>
                   {urgent && (
-                    <a href="tel:988" className="inline-flex items-center gap-2 mt-3 text-sm font-bold text-red-600">
+                    <a href="tel:988" className="inline-flex items-center gap-2 mt-3 text-sm font-bold text-red-700">
                       <Phone className="h-4 w-4" /> Call 988 Now
                     </a>
                   )}
@@ -448,7 +448,7 @@ export default function VeteransPage() {
           <section>
             <div className="flex items-center gap-3 mb-3">
               <div className="h-1 w-10 rounded-full" style={{ backgroundColor: orange }} />
-              <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: orange }}>Organizations</span>
+              <span className="text-sm font-semibold uppercase tracking-widest" style={{ color: "#a94d00" }}>Organizations</span>
             </div>
             <h2 className="text-3xl font-bold mb-3" style={{ fontFamily: "'Playfair Display', serif", color: navy }}>
               Veteran Support Organizations
@@ -523,7 +523,7 @@ export default function VeteransPage() {
               Ability Village connects veterans with the benefits, mental health support, and community they've earned through their service.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/directory?q=veteran+disability" className="px-8 py-4 rounded-xl text-white font-bold text-sm transition-all hover:-translate-y-0.5 shadow-lg" style={{ backgroundColor: orange }}>
+              <Link href="/directory?q=veteran+disability" className="px-8 py-4 rounded-xl text-white font-bold text-sm transition-all hover:-translate-y-0.5 shadow-lg" style={{ backgroundColor: orange, color: navy }}>
                 Find Veteran Services
               </Link>
               <Link href="/contact" className="px-8 py-4 rounded-xl border-2 border-white text-white font-semibold text-sm hover:bg-white/10 transition-all">

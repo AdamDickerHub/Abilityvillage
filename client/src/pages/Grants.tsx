@@ -514,8 +514,8 @@ function SavedGrantsDrawer({
               </span>
             )}
           </div>
-          <button onClick={onClose} className="p-2 rounded-lg hover:bg-gray-100 text-gray-500 transition-colors">
-            <X className="h-5 w-5" />
+          <button onClick={onClose} aria-label="Close saved grants drawer" className="p-2 rounded-lg hover:bg-gray-100 text-gray-500 transition-colors">
+            <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
@@ -702,7 +702,9 @@ export default function GrantsPage() {
               {/* Search */}
               <div className="relative flex-shrink-0 w-full md:w-72">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+                <label htmlFor="grants-search" className="sr-only">Search grants and therapies</label>
                 <input
+                  id="grants-search"
                   type="text"
                   placeholder="Search grants, therapies..."
                   value={search}
@@ -710,8 +712,8 @@ export default function GrantsPage() {
                   className="w-full pl-9 pr-4 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
                 />
                 {search && (
-                  <button onClick={() => setSearch("")} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
-                    <X className="h-4 w-4" />
+                  <button onClick={() => setSearch("")} aria-label="Clear grant search" className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
+                    <X className="h-4 w-4" aria-hidden="true" />
                   </button>
                 )}
               </div>

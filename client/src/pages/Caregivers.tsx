@@ -533,8 +533,8 @@ export default function CaregiversPage() {
                         <div className="font-bold text-gray-900 text-sm" style={{ fontFamily: "'Playfair Display', serif" }}>{title}</div>
                         <div className="text-xs text-gray-500 mt-0.5">{region}</div>
                       </div>
-                      <a href={link} target="_blank" rel="noopener noreferrer" className="flex-shrink-0 p-1.5 rounded-lg hover:bg-gray-100 transition-colors">
-                        <ExternalLink className="h-3.5 w-3.5 text-gray-400" />
+                      <a href={link} target="_blank" rel="noopener noreferrer" aria-label={`Visit website for ${title}`} className="flex-shrink-0 p-1.5 rounded-lg hover:bg-gray-100 transition-colors">
+                        <ExternalLink aria-hidden="true" focusable="false" className="h-3.5 w-3.5 text-gray-400" />
                       </a>
                     </div>
                     <p className="text-sm text-gray-600 leading-relaxed mt-2">{desc}</p>
