@@ -52,6 +52,13 @@ export default function HistoryHub() {
         breadcrumbs={[{ name: "Community", url: "/community" }, { name: "History Resource Hub", url: "/history" }]}
       />
 
+      <section className="bg-teal-950 py-10 text-white" aria-labelledby="community-stories">
+        <div className="container grid items-center gap-6 md:grid-cols-[1fr_auto]">
+          <div><p className="text-xs font-bold uppercase tracking-widest text-teal-200">Your voice belongs here</p><h2 id="community-stories" className="mt-3 font-serif text-3xl font-bold">Tell your story, in your own way.</h2><p className="mt-3 max-w-2xl text-base leading-7 text-teal-50">Adults can write, record audio or share a video about their own experience. Review it first, send it privately, and choose whether you want a conversation about featuring it. Nothing is published automatically.</p></div>
+          <Link href="/share-your-story" className="inline-flex min-h-11 w-fit items-center justify-center rounded-xl bg-white px-6 py-3 font-bold text-teal-950 focus-visible:ring-2 focus-visible:ring-amber-300">Share your story <span aria-hidden="true" className="ml-2">→</span></Link>
+        </div>
+      </section>
+
       <section className="bg-slate-50 py-12">
         <div className="container grid gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-center">
           <div>

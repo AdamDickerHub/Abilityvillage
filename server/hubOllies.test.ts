@@ -172,6 +172,21 @@ const original = (path: string) =>
     encoding: "utf8",
     maxBuffer: 8 * 1024 * 1024,
   });
+// Only the three user-authorized November 24 story routes are new. Freeze all
+// remaining route/identity bytes against the unchanged original baseline.
+function withoutNovember24StoryRoutes(text: string, path: string) {
+  const additions = path === "client/src/App.tsx" ? [
+    'const ShareYourStory = lazy(() => import("./pages/ShareYourStory"));',
+    'const WithdrawStory = lazy(() => import("./pages/WithdrawStory"));',
+    'const AdminStoryStudio = lazy(() => import("./pages/AdminStoryStudio"));',
+    '      <Route path="/admin/story-studio" component={AdminStoryStudio} />',
+    '      <Route path="/share-your-story/withdraw" component={WithdrawStory} />',
+    '      <Route path="/share-your-story" component={ShareYourStory} />',
+  ] : path === "shared/clientRouteRegistry.ts" ? [
+    '  "/admin/story-studio",', '  "/share-your-story",', '  "/share-your-story/withdraw",',
+  ] : [];
+  return additions.reduce((value, line) => value.replace(`${line}\n`, ""), text);
+}
 const decode = (value: string) =>
   value
     .replace(/&amp;/g, "&")
@@ -429,7 +444,7 @@ describe("Hub Ollies: 28 unique themed roots, two approved standard roots and tw
       "shared/canonicalUrl.ts",
       "client/src/App.tsx",
     ])
-      expect(source(path), `${path}: original routing/identity bytes`).toBe(
+      expect(withoutNovember24StoryRoutes(source(path), path), `${path}: original routing/identity bytes`).toBe(
         original(path)
       );
   });

@@ -1,4 +1,4 @@
-import { boolean, index, int, mysqlEnum, mysqlTable, text, timestamp, uniqueIndex, varchar } from "drizzle-orm/mysql-core";
+import { bigint, boolean, index, int, mysqlEnum, mysqlTable, text, timestamp, uniqueIndex, varchar } from "drizzle-orm/mysql-core";
 
 /**
  * Core user table backing auth flow.
@@ -2577,3 +2577,44 @@ export const outrankDeliveryReceipts = mysqlTable("outrank_delivery_receipts", {
 }));
 
 export type OutrankDeliveryReceipt = typeof outrankDeliveryReceipts.$inferSelect;
+
+/**
+ * Private Ability Village Story Studio intake. Consideration is NOT publication
+ * consent. No connection to family_stories or Magazine release workflows.
+ * Millisecond UTC timestamps are supplied by the server, not the client.
+ * Nullable identity/format fields permit withdrawal to leave only a tombstone.
+ */
+export const storyStudioSubmissions = mysqlTable("story_studio_submissions", {
+  id: varchar("id", { length: 36 }).primaryKey(),
+  title: varchar("title", { length: 160 }).notNull(),
+  content: text("content"),
+  format: mysqlEnum("format", ["text", "audio", "video"]),
+  displayName: varchar("display_name", { length: 80 }),
+  identityPreference: mysqlEnum("identity_preference", ["first_name", "pseudonym", "anonymous"]),
+  contactEmail: varchar("contact_email", { length: 320 }),
+  topic: varchar("topic", { length: 64 }),
+  consideration: boolean("consideration").default(false).notNull(),
+  consentVersion: varchar("consent_version", { length: 64 }).default("story-studio-2026-11-24").notNull(),
+  adultConfirmed: boolean("adult_confirmed").notNull(),
+  reviewConsent: boolean("review_consent").notNull(),
+  ownStoryConfirmed: boolean("own_story_confirmed").notNull(),
+  reviewedStory: boolean("reviewed_story").notNull(),
+  // Storage contains only authenticated ciphertext. Never a plaintext URL.
+  mediaKey: text("media_key"),
+  mediaMime: varchar("media_mime", { length: 80 }),
+  mediaBytes: int("media_bytes"),
+  wrappedMediaKey: text("wrapped_media_key"),
+  withdrawalHash: varchar("withdrawal_hash", { length: 64 }).notNull(),
+  status: mysqlEnum("status", ["received", "needs_follow_up", "ready_for_contact", "declined", "withdrawn"]).default("received").notNull(),
+  adminNotes: text("admin_notes"),
+  reviewedByUserId: int("reviewed_by_user_id"),
+  createdAtMs: bigint("created_at_ms", { mode: "number" }).notNull(),
+  updatedAtMs: bigint("updated_at_ms", { mode: "number" }).notNull(),
+  reviewedAtMs: bigint("reviewed_at_ms", { mode: "number" }),
+}, table => ({
+  withdrawalHashUnique: uniqueIndex("story_studio_withdrawal_hash_unique").on(table.withdrawalHash),
+  createdIdx: index("story_studio_created_idx").on(table.createdAtMs),
+  emailCreatedIdx: index("story_studio_email_created_idx").on(table.contactEmail, table.createdAtMs),
+}));
+export type StoryStudioSubmission = typeof storyStudioSubmissions.$inferSelect;
+export type InsertStoryStudioSubmission = typeof storyStudioSubmissions.$inferInsert;

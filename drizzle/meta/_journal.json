@@ -463,6 +463,13 @@
       "when": 1793395500267,
       "tag": "0065_glossy_retro_girl",
       "breakpoints": true
+    },
+    {
+      "idx": 66,
+      "version": "5",
+      "when": 1795541888834,
+      "tag": "0066_chief_guardian",
+      "breakpoints": true
     }
   ]
 }

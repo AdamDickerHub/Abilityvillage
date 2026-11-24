@@ -22,6 +22,7 @@ const staticPages = [
   { url: "/directory", priority: "0.9", changefreq: "daily" as const },
   { url: "/veterans/entrepreneurship", priority: "0.8", changefreq: "monthly" as const },
   { url: "/professionals", priority: "0.8", changefreq: "weekly" as const },
+  { url: "/share-your-story", priority: "0.7", changefreq: "monthly" as const },
   { url: "/resources", priority: "0.8", changefreq: "weekly" as const },
   { url: "/hubs", priority: "0.8", changefreq: "monthly" as const },
   { url: "/podcasts", priority: "0.8", changefreq: "weekly" as const },

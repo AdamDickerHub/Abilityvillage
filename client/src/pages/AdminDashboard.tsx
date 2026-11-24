@@ -438,6 +438,8 @@ export default function AdminDashboard() {
               </div>
             </div>
 
+            <Link href="/admin/story-studio" className="mb-5 inline-flex min-h-11 items-center gap-2 rounded-lg border border-teal-200/40 bg-teal-500/20 px-4 py-2 text-sm font-bold text-white focus-visible:ring-2 focus-visible:ring-amber-300"><MessageSquare aria-hidden="true" className="h-4 w-4" />Private story review</Link>
+
             {/* Stats row */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {[

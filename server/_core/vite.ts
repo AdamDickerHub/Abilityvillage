@@ -164,6 +164,11 @@ function previewForRoute(requestUrl: string): RoutePreview {
   const path = getIndexingPath(requestUrl);
   const privateRobots = getRobotsPolicy(path);
   if (privateRobots === "noindex, nofollow") return PRIVATE_WORKSPACE_PREVIEW;
+  if (path === "/share-your-story") return {
+    ...DEFAULT_PREVIEW,
+    title: "Share Your Story | Ability Village",
+    description: "Write, record or upload your Ability Village story. Review it before sending. Private by default, with separate permission required for publication.",
+  };
   const conditionMatch = path.match(/^\/conditions\/([^/]+)(\/resource-pack)?$/);
   const condition = conditionMatch ? getPublicConditionBySlug(conditionMatch[1]) : null;
   if (condition) return {

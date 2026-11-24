@@ -31,6 +31,7 @@ const menuItems = [
   { icon: LayoutDashboard, label: "Page 1", path: "/" },
   { icon: Users, label: "Page 2", path: "/some-path" },
 ];
+type DashboardNavigationItem = { icon: typeof LayoutDashboard; label: string; path: string };
 
 const SIDEBAR_WIDTH_KEY = "sidebar-width";
 const DEFAULT_WIDTH = 280;
@@ -39,8 +40,10 @@ const MAX_WIDTH = 480;
 
 export default function DashboardLayout({
   children,
+  navigation = menuItems,
 }: {
   children: React.ReactNode;
+  navigation?: DashboardNavigationItem[];
 }) {
   const [sidebarWidth, setSidebarWidth] = useState(() => {
     const saved = localStorage.getItem(SIDEBAR_WIDTH_KEY);
@@ -88,7 +91,7 @@ export default function DashboardLayout({
         } as CSSProperties
       }
     >
-      <DashboardLayoutContent setSidebarWidth={setSidebarWidth}>
+      <DashboardLayoutContent setSidebarWidth={setSidebarWidth} navigation={navigation}>
         {children}
       </DashboardLayoutContent>
     </SidebarProvider>
@@ -98,11 +101,13 @@ export default function DashboardLayout({
 type DashboardLayoutContentProps = {
   children: React.ReactNode;
   setSidebarWidth: (width: number) => void;
+  navigation: DashboardNavigationItem[];
 };
 
 function DashboardLayoutContent({
   children,
   setSidebarWidth,
+  navigation,
 }: DashboardLayoutContentProps) {
   const { user, logout } = useAuth();
   const [location, setLocation] = useLocation();
@@ -110,7 +115,7 @@ function DashboardLayoutContent({
   const isCollapsed = state === "collapsed";
   const [isResizing, setIsResizing] = useState(false);
   const sidebarRef = useRef<HTMLDivElement>(null);
-  const activeMenuItem = menuItems.find(item => item.path === location);
+  const activeMenuItem = navigation.find(item => item.path === location);
   const isMobile = useIsMobile();
 
   useEffect(() => {
@@ -178,7 +183,7 @@ function DashboardLayoutContent({
 
           <SidebarContent className="gap-0">
             <SidebarMenu className="px-2 py-1">
-              {menuItems.map(item => {
+              {navigation.map(item => {
                 const isActive = location === item.path;
                 return (
                   <SidebarMenuItem key={item.path}>

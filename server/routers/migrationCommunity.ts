@@ -32,8 +32,14 @@ export const migrationCommunityRouter = router({
   stories: router({
     list: publicProcedure.input(z.object({ role: z.string().optional(), condition: z.string().optional(), lifeStage: z.string().optional(), region: z.string().optional() }).optional()).query(async ({ input }) => {
       const db = await getDb(); if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
-      const rows = await db.select().from(familyStories).where(eq(familyStories.status, "approved")).orderBy(desc(familyStories.createdAt)).limit(100);
-      return rows.filter(row => (!input?.role || row.authorRole === input.role) && (!input?.condition || row.condition === input.condition) && (!input?.lifeStage || row.lifeStage === input.lifeStage) && (!input?.region || row.region === input.region));
+      // Public projection: approval of a story never exposes its private contact
+      // email, administrative notes, follow-up dates or reviewer metadata.
+      const rows = await db.select({ id: familyStories.id, title: familyStories.title, content: familyStories.content,
+        authorRole: familyStories.authorRole, displayName: familyStories.displayName, identityPreference: familyStories.identityPreference,
+        condition: familyStories.condition, lifeStage: familyStories.lifeStage, region: familyStories.region,
+      }).from(familyStories).where(and(eq(familyStories.status, "approved"), eq(familyStories.publicationConsent, true))).orderBy(desc(familyStories.createdAt)).limit(100);
+      return rows.filter(row => (!input?.role || row.authorRole === input.role) && (!input?.condition || row.condition === input.condition) && (!input?.lifeStage || row.lifeStage === input.lifeStage) && (!input?.region || row.region === input.region))
+        .map(row => ({ ...row, displayName: row.identityPreference === "anonymous" ? "Anonymous" : row.displayName }));
     }),
     submit: publicProcedure.input(storyInput).mutation(async ({ input }) => {
       if (isHoneypotTriggered(input.websiteConfirm)) return { success: true, blocked: true };

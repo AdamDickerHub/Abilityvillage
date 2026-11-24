@@ -43,6 +43,7 @@ const footerGroups = [
     links: [
       ["Get Involved", "/get-involved"],
       ["Volunteer with Ability Village", "/volunteers#volunteer-application"],
+      ["Share your story", "/share-your-story"],
       ["Partnerships", "/contact"],
       ["Sponsorship information", "/sponsors"],
       ["Browse merchandise", "/shop"],

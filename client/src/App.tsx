@@ -132,6 +132,9 @@ const TopFiftyGoals = lazy(() => import("./pages/parents/TopFiftyGoals"));
 const FindRepresentatives = lazy(() => import("./pages/advocates/FindRepresentatives"));
 const EvaluationsAssessments = lazy(() => import("./pages/education/EvaluationsAssessments"));
 const Stories = lazy(() => import("./pages/parents/Stories"));
+const ShareYourStory = lazy(() => import("./pages/ShareYourStory"));
+const WithdrawStory = lazy(() => import("./pages/WithdrawStory"));
+const AdminStoryStudio = lazy(() => import("./pages/AdminStoryStudio"));
 const Employment = lazy(() => import("./pages/Employment"));
 const AdminMigrationSubmissions = lazy(() => import("./pages/AdminMigrationSubmissions"));
 const StartWithYourSituation = lazy(() => import("./pages/StartWithYourSituation"));
@@ -546,6 +549,7 @@ function Router() {
       <Route path="/admin/one-pager-leads" component={AdminOnePagerLeads} />
       <Route path="/admin/hub-task-insights" component={AdminHubTaskInsights} />
       <Route path="/admin/page-interest" component={AdminPageInterest} />
+      <Route path="/admin/story-studio" component={AdminStoryStudio} />
       <Route path="/admin/member-signups" component={AdminMemberSignupRequests} />
       <Route path="/admin/approvals" component={AdminApprovals} />
       <Route path="/admin/migration-submissions" component={AdminMigrationSubmissions} />
@@ -685,6 +689,8 @@ function Router() {
       <Route path="/parents/resource-pack" component={ParentsResourcePack} />
       <Route path="/parents/top-50-goals" component={TopFiftyGoals} />
       <Route path="/parents/stories" component={Stories} />
+      <Route path="/share-your-story/withdraw" component={WithdrawStory} />
+      <Route path="/share-your-story" component={ShareYourStory} />
       {/* Caregivers Resource Hub sub-pages */}
       <Route path="/caregivers/family" component={CaregiversFamily} />
       <Route path="/caregivers/professional" component={CaregiversProfessional} />

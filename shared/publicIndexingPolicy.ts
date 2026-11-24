@@ -10,6 +10,7 @@ export function getIndexingPath(requestUrl: string): string {
 export function getRobotsPolicy(requestUrl: string): string | null {
   const pathname = getIndexingPath(requestUrl);
   if (/^\/(?:admin|editors|cms-preview|account|my-listing|claim-listing)(?:\/|$)/.test(pathname)
+    || pathname === "/share-your-story/withdraw"
     || /^\/caregivers\/plan\/shared(?:\/|$)/.test(pathname)
     || /^\/tools\/speech-progress-tracker\/(?:dashboard|person|invite|share)(?:\/|$)/.test(pathname)) {
     return "noindex, nofollow";
