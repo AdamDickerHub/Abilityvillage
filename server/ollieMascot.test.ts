@@ -306,14 +306,15 @@ describe("Ollie additive-change preservation safeguards (HEAD byte baseline)", (
     expect(stripped.replace(/\s+/g, " ").trim()).toBe(original(path).replace(/\s+/g, " ").trim());
   });
 
-  it("preserves the original main-menu icon and wordmark after navigation extraction", () => {
+  it("preserves main-menu icon and wordmark, allowing the approved contrast and decorative-icon accessibility fixes", () => {
     const baseline = original("client/src/components/Header.tsx");
     const current = source("client/src/components/MainNavigation.tsx");
     const compact = (text: string) => text.replace(/>\s+</g, "><").replace(/\s+/g, " ").trim();
+    const originalAccessibleArtwork = (text: string) => text.replace('<Accessibility aria-hidden="true"', '<Accessibility').replace('text-[#a94d00]', 'text-[oklch(0.72_0.15_55)]');
     for (const marker of ["<Accessibility", "<span className=\"text-[oklch(0.48_0.12_192)]\">Ability</span>"]) {
       const select = (text: string) => nodes(text, ts.isJsxElement).filter(node => node.openingElement.tagName.getText() === "span" && node.getText().includes(marker)).sort((a, b) => a.getWidth() - b.getWidth())[0]?.getText();
       expect(select(current), marker).toBeDefined();
-      expect(compact(select(current)!)).toBe(compact(select(baseline)!));
+      expect(compact(originalAccessibleArtwork(select(current)!))).toBe(compact(select(baseline)!));
     }
   });
 

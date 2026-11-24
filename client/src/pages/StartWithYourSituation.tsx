@@ -91,7 +91,7 @@ function LocationGuidance() {
 
   const openLocationSelector = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
-    window.setTimeout(() => document.querySelector<HTMLButtonElement>('[aria-label="Select your location"]')?.click(), 250);
+    window.setTimeout(() => document.querySelector<HTMLButtonElement>('[data-testid="location-selector-trigger"]')?.click(), 250);
   };
 
   return (

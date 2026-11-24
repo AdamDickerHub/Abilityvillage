@@ -2,7 +2,7 @@
    Variants: "hero" (full-width, homepage), "sidebar" (compact, blog sidebar), "inline" (mid-page)
    On success: shows inline success panel with CSS confetti burst animation.
 */
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useId } from "react";
 import { Mail, CheckCircle2, Loader2, Bell, Sparkles } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { useAnalytics } from "@/hooks/useAnalytics";
@@ -93,6 +93,7 @@ interface Props {
 }
 
 export default function NewsletterSignup({ variant = "inline", className = "" }: Props) {
+  const regionId = useId();
   const { trackConversion } = useAnalytics();
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
@@ -193,6 +194,7 @@ export default function NewsletterSignup({ variant = "inline", className = "" }:
           <HoneypotField value={websiteConfirm} onChange={setWebsiteConfirm} />
           <input
             type="email"
+            aria-label="Newsletter email"
             value={email}
             onChange={e => setEmail(e.target.value)}
             placeholder="your@email.com"
@@ -200,15 +202,21 @@ export default function NewsletterSignup({ variant = "inline", className = "" }:
             className="w-full px-3 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2"
             style={{ "--tw-ring-color": "oklch(0.48 0.12 192 / 0.3)" } as React.CSSProperties}
           />
-          <select
-            value={region}
-            onChange={e => setRegion(e.target.value as Region)}
-            className="w-full px-3 py-2.5 rounded-lg border border-gray-200 text-sm text-gray-600 focus:outline-none focus:ring-2 bg-white"
-          >
-            {REGION_OPTIONS.map(r => (
-              <option key={r.value} value={r.value}>{r.label}</option>
-            ))}
-          </select>
+          <div className="space-y-1">
+            <label htmlFor={regionId} className="block text-xs text-gray-600">
+              Newsletter region
+            </label>
+            <select
+              id={regionId}
+              value={region}
+              onChange={e => setRegion(e.target.value as Region)}
+              className="w-full px-3 py-2.5 rounded-lg border border-gray-200 text-sm text-gray-600 focus:outline-none focus:ring-2 bg-white"
+            >
+              {REGION_OPTIONS.map(r => (
+                <option key={r.value} value={r.value}>{r.label}</option>
+              ))}
+            </select>
+          </div>
           <button
             type="submit"
             disabled={subscribe.isPending || !email.trim()}
@@ -242,6 +250,7 @@ export default function NewsletterSignup({ variant = "inline", className = "" }:
               <HoneypotField value={websiteConfirm} onChange={setWebsiteConfirm} />
               <input
                 type="text"
+                aria-label="Newsletter name (optional)"
                 value={name}
                 onChange={e => setName(e.target.value)}
                 placeholder="Your name (optional)"
@@ -249,6 +258,7 @@ export default function NewsletterSignup({ variant = "inline", className = "" }:
               />
               <input
                 type="email"
+                aria-label="Newsletter email"
                 value={email}
                 onChange={e => setEmail(e.target.value)}
                 placeholder="your@email.com"
@@ -305,6 +315,7 @@ export default function NewsletterSignup({ variant = "inline", className = "" }:
           <HoneypotField value={websiteConfirm} onChange={setWebsiteConfirm} />
           <input
             type="email"
+            aria-label="Newsletter email"
             value={email}
             onChange={e => setEmail(e.target.value)}
             placeholder="your@email.com"

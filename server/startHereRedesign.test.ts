@@ -53,7 +53,7 @@ describe("Start Here redesign", () => {
     ].forEach((href) => expect(page.includes(`href="${href}"`) || page.includes(`href: "${href}"`)).toBe(true));
     expect(page).toContain("Programs and services vary by country and region.");
     expect(page).toContain("does not filter every guide or resource here");
-    expect(page).toContain('[aria-label="Select your location"]');
+    expect(page).toContain('[data-testid="location-selector-trigger"]');
     expect(page).toContain("Need immediate crisis or safety information?");
   });
 

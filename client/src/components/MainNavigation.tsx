@@ -222,10 +222,10 @@ export default function MainNavigation({
             <NavLink
               href="/"
               className="flex min-w-0 items-center gap-2.5 pr-2 lg:flex-none lg:gap-3"
-              aria-label="Ability Village home"
+              data-testid="main-logo-link"
             >
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[linear-gradient(135deg,oklch(0.48_0.12_192),oklch(0.40_0.12_192))] text-white">
-                <Accessibility className="h-6 w-6" />
+                <Accessibility aria-hidden="true" className="h-6 w-6" />
               </span>
               <span className="min-w-0">
                 <span
@@ -233,7 +233,7 @@ export default function MainNavigation({
                   style={{ fontFamily: "'Playfair Display', serif" }}
                 >
                   <span className="text-[oklch(0.48_0.12_192)]">Ability</span>
-                  <span className="text-[oklch(0.72_0.15_55)]">Village</span>
+                  <span className="text-[#a94d00]">Village</span>
                 </span>
                 <span
                   className={
@@ -245,6 +245,7 @@ export default function MainNavigation({
                   Answers, resources & support
                 </span>
               </span>
+              <span className="sr-only"> — Home</span>
             </NavLink>
 
             <nav

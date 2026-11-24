@@ -43,7 +43,7 @@ test("Start Here gives first-time visitors clear mobile and desktop paths withou
     await updateLocation.scrollIntoViewIfNeeded();
     await updateLocation.click();
     await phonePage.waitForTimeout(350);
-    expect(await phonePage.getByRole("button", { name: "Select your location" }).getAttribute("aria-expanded")).toBe("true");
+    expect(await phonePage.getByRole("button", { name: / — Select your location$/ }).getAttribute("aria-expanded")).toBe("true");
     expect(await phonePage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
     const homePage = await phone.newPage();

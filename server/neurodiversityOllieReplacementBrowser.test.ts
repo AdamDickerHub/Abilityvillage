@@ -307,7 +307,7 @@ async function originalMenus(page: Page, item: Case) {
     (await page.locator("main h1").boundingBox())!.y
   ).toBeGreaterThanOrEqual(144);
   await visibleLink(
-    main.getByRole("link", { name: "Ability Village home", exact: true }),
+    main.getByRole("link", { name: /Ability\s*Village.*Home/i }),
     `${CENTRAL}/`,
     page
   );

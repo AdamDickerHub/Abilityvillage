@@ -231,7 +231,7 @@ async function unchangedNavigation(page: Page, item: Case) {
     }
   } else {
     const header = page.locator("header").first();
-    expect(await header.getByRole("link", { name: "Ability Village home", exact: true }).getAttribute("href")).toBe("/");
+    expect(await header.getByRole("link", { name: /Ability\s*Village.*Home/i }).getAttribute("href")).toBe("/");
     expect(await header.getByRole("link", { name: "Urgent support", exact: true }).getAttribute("href")).toBe("/crisis-support");
     const mobile = item.width < 1024;
     if (mobile) await header.getByTestId("mobile-menu-toggle").click();

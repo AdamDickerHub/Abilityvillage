@@ -231,7 +231,7 @@ async function expectWithinViewport(page: Page, locator: Locator) {
 }
 
 async function expectLogo(header: Locator) {
-  const logo = header.getByRole("link", { name: "Ability Village home", exact: true });
+  const logo = header.getByRole("link", { name: /Ability\s*Village.*Home/i });
   expect(await logo.count()).toBe(1);
   expect(await logo.isVisible()).toBe(true);
   // Preserve the original menu icon/wordmark, not the newer body/footer emblem.

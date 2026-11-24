@@ -32,7 +32,7 @@ describe("Shared main menu above all existing hub menus", () => {
       expect(own).toBeGreaterThan(global);
       expect(html).toContain('top-14');
       expect(html).toContain(`data-hub-website="${key}"`);
-      expect(html).toContain('aria-label="Ability Village home"');
+      expect(html).toContain('data-testid="main-logo-link"');
       expect(html).toContain('href="https://abilityvillage.com/"');
       expect(html).toContain('href="https://abilityvillage.com/hubs"');
       expect(html).toContain('href="https://abilityvillage.com/start-with-your-situation"');

@@ -5,6 +5,7 @@
 import { X, Bookmark, ExternalLink, BookOpen, Trash2, Building2, Headphones } from "lucide-react";
 import { useBookmarksContext } from "@/contexts/BookmarksContext";
 import { Link } from "wouter";
+import { useEffect, useId, useRef } from "react";
 
 interface SavedResourcesPanelProps {
   open: boolean;
@@ -14,6 +15,40 @@ interface SavedResourcesPanelProps {
 export default function SavedResourcesPanel({ open, onClose }: SavedResourcesPanelProps) {
   const { bookmarks, removeBookmark, clearAll } = useBookmarksContext();
 
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const onCloseRef = useRef(onClose);
+  const headingId = useId();
+  useEffect(() => { onCloseRef.current = onClose; }, [onClose]);
+  useEffect(() => {
+    if (!open) return;
+    const previousFocus = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onCloseRef.current();
+      } else if (event.key === "Tab") {
+        const controls = Array.from(drawerRef.current?.querySelectorAll<HTMLElement>("a[href], button:not([disabled])") ?? []).filter(el => el.getClientRects().length > 0);
+        const first = controls[0], last = controls[controls.length - 1];
+        if (event.shiftKey && (document.activeElement === first || !drawerRef.current?.contains(document.activeElement))) {
+          event.preventDefault(); last?.focus();
+        } else if (!event.shiftKey && (document.activeElement === last || !drawerRef.current?.contains(document.activeElement))) {
+          event.preventDefault(); first?.focus();
+        }
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKey);
+      if (previousFocus?.isConnected && !previousFocus.closest("[inert]")) previousFocus.focus();
+      else document.querySelector<HTMLButtonElement>('[data-testid="mobile-menu-toggle"]')?.focus();
+    };
+  }, [open]);
+
   const orgs = bookmarks.filter((b) => b.type === "org");
   const guides = bookmarks.filter((b) => b.type === "guide");
   const podcasts = bookmarks.filter((b) => b.type === "podcast" || b.type === "episode");
@@ -22,14 +57,21 @@ export default function SavedResourcesPanel({ open, onClose }: SavedResourcesPan
     <>
       {/* Backdrop */}
       <div
-        className="fixed inset-0 z-50 bg-black/30 transition-opacity duration-300"
+        aria-hidden="true"
+        className="fixed inset-0 z-[240] bg-black/30 transition-opacity duration-300"
         style={{ opacity: open ? 1 : 0, pointerEvents: open ? "auto" : "none" }}
         onClick={onClose}
       />
 
       {/* Drawer */}
       <div
-        className="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl flex flex-col transition-transform duration-300"
+        ref={drawerRef}
+        role="dialog"
+        aria-modal={open ? true : undefined}
+        aria-labelledby={headingId}
+        aria-hidden={!open}
+        inert={!open}
+        className="fixed top-0 right-0 z-[240] h-full w-full max-w-md bg-white shadow-2xl flex flex-col transition-transform duration-300"
         style={{ transform: open ? "translateX(0)" : "translateX(100%)" }}
       >
         {/* Header */}
@@ -42,7 +84,7 @@ export default function SavedResourcesPanel({ open, onClose }: SavedResourcesPan
               <Bookmark className="h-5 w-5" style={{ color: "oklch(0.48 0.12 192)" }} fill="oklch(0.48 0.12 192)" />
             </div>
             <div>
-              <h2 className="font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>
+              <h2 id={headingId} className="font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>
                 Saved Resources
               </h2>
               <p className="text-xs text-gray-500">
@@ -53,10 +95,13 @@ export default function SavedResourcesPanel({ open, onClose }: SavedResourcesPan
             </div>
           </div>
           <button
+            ref={closeRef}
+            type="button"
+            aria-label="Close saved resources"
             onClick={onClose}
             className="p-2 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
           >
-            <X className="h-5 w-5" />
+            <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
@@ -121,16 +166,18 @@ export default function SavedResourcesPanel({ open, onClose }: SavedResourcesPan
                               rel="noopener noreferrer"
                               className="p-1.5 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-200 transition-colors"
                               title="Visit website"
+                              aria-label={`Visit website for ${b.title}`}
                             >
-                              <ExternalLink className="h-3.5 w-3.5" />
+                              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                             </a>
                           )}
                           <button
                             onClick={() => removeBookmark(b.id)}
                             className="p-1.5 rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-50 transition-colors"
                             title="Remove bookmark"
+                            aria-label={`Remove ${b.title} from saved resources`}
                           >
-                            <Trash2 className="h-3.5 w-3.5" />
+                            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>
                         </div>
                       </div>
@@ -169,16 +216,18 @@ export default function SavedResourcesPanel({ open, onClose }: SavedResourcesPan
                               onClick={onClose}
                               className="p-1.5 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-200 transition-colors"
                               title="Go to guide"
+                              aria-label={`Go to guide: ${b.title}`}
                             >
-                              <ExternalLink className="h-3.5 w-3.5" />
+                              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                             </Link>
                           )}
                           <button
                             onClick={() => removeBookmark(b.id)}
                             className="p-1.5 rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-50 transition-colors"
                             title="Remove bookmark"
+                            aria-label={`Remove ${b.title} from saved resources`}
                           >
-                            <Trash2 className="h-3.5 w-3.5" />
+                            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>
                         </div>
                       </div>
@@ -196,7 +245,7 @@ export default function SavedResourcesPanel({ open, onClose }: SavedResourcesPan
                     {podcasts.map((b) => (
                       <div key={`${b.type}-${b.id}`} className="flex items-start gap-3 p-4 rounded-xl border border-gray-100 bg-gray-50 hover:bg-white hover:shadow-sm transition-all">
                         <div className="flex-1 min-w-0"><div className="font-semibold text-sm text-gray-900 leading-tight">{b.title}</div>{b.subtitle && <div className="text-xs text-gray-500 mt-0.5">{b.subtitle}</div>}</div>
-                        <div className="flex items-center gap-1 flex-shrink-0">{b.href && <Link href={b.href} onClick={onClose} className="p-1.5 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-200" title="Open podcast"><ExternalLink className="h-3.5 w-3.5" /></Link>}<button onClick={() => removeBookmark(b.id, b.type)} className="p-1.5 rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-50" title="Remove from listening list"><Trash2 className="h-3.5 w-3.5" /></button></div>
+                        <div className="flex items-center gap-1 flex-shrink-0">{b.href && <Link href={b.href} onClick={onClose} className="p-1.5 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-200" title="Open podcast" aria-label={`Open podcast: ${b.title}`}><ExternalLink className="h-3.5 w-3.5" aria-hidden="true" /></Link>}<button onClick={() => removeBookmark(b.id, b.type)} className="p-1.5 rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-50" title="Remove from listening list" aria-label={`Remove ${b.title} from listening list`}><Trash2 className="h-3.5 w-3.5" aria-hidden="true" /></button></div>
                       </div>
                     ))}
                   </div>

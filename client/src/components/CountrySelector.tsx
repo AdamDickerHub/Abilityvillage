@@ -183,16 +183,17 @@ export default function CountrySelector() {
       <button
         onClick={() => setOpen(!open)}
         className="flex items-center gap-1.5 text-xs font-medium text-white/90 hover:text-white transition-colors py-0.5 px-2 rounded-md hover:bg-white/10"
-        aria-label="Select your location"
+        data-testid="location-selector-trigger"
+        aria-label={`${displayLabel} — Select your location`}
         aria-expanded={open}
       >
         {isDetecting ? (
-          <Globe className="h-3 w-3 animate-pulse" />
+          <Globe aria-hidden="true" className="h-3 w-3 animate-pulse" />
         ) : (
-          <span className="text-sm leading-none">{displayFlag}</span>
+          <span aria-hidden="true" className="text-sm leading-none">{displayFlag}</span>
         )}
         <span className="hidden sm:inline max-w-[120px] truncate">{displayLabel}</span>
-        <ChevronDown className={`h-3 w-3 transition-transform duration-150 flex-shrink-0 ${open ? "rotate-180" : ""}`} />
+        <ChevronDown aria-hidden="true" className={`h-3 w-3 transition-transform duration-150 flex-shrink-0 ${open ? "rotate-180" : ""}`} />
       </button>
 
       {open && (
@@ -227,6 +228,7 @@ export default function CountrySelector() {
               type="text"
               value={search}
               onChange={e => setSearch(e.target.value)}
+              aria-label={step === "region" ? "Search regions" : step === "level2" ? `Search ${hierarchy?.level2Label?.toLowerCase() ?? "locations"}` : `Search ${hierarchy?.level3Label?.toLowerCase() ?? "locations"}`}
               placeholder={
                 step === "region" ? "Search regions…" :
                 step === "level2" ? `Search ${hierarchy?.level2Label?.toLowerCase() ?? ""}…` :
