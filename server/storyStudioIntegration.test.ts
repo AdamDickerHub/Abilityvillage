@@ -47,6 +47,7 @@ describe("story studio discovery, route and held-workflow integration", () => {
   });
   it("keeps drafts temporary, explicit consent unchecked and publication outside this workflow", () => {
     const ui = source("client/src/pages/ShareYourStory.tsx");
+    expect(ui).toContain('setFormat] = useState<Format>("video")');
     expect(ui).not.toMatch(/localStorage\.setItem|sessionStorage\.setItem|invokeLLM|generateSpeech/);
     expect(ui).toContain("setConsideration] = useState(false)");
     expect(ui).toContain('setReviewConsent] = useState(false)');

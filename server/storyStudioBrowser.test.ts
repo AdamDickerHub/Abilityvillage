@@ -12,8 +12,12 @@ fs.mkdirSync(screenshotOutput, { recursive: true });
 async function open(page: Page) {
   await page.goto(`${baseURL}/share-your-story`, { waitUntil: "domcontentloaded" });
   await page.getByRole("heading", { name: "How would you like to share?" }).waitFor({ timeout: 45_000 });
+  expect(await page.getByRole("button", { name: "Tell it on video" }).getAttribute("aria-pressed")).toBe("true");
+  await page.getByText("Your camera is off.", { exact: true }).waitFor();
+  expect(await page.getByRole("button", { name: "Enable camera & microphone", exact: true }).isVisible()).toBe(true);
 }
 async function fillText(page: Page) {
+  await page.getByRole("button", { name: "Write your story" }).click();
   await page.getByLabel("Story title").fill("QA sample — not a real contributor");
   await page.getByLabel("Your story (50–12,000 characters)").fill(text);
   await page.getByRole("button", { name: "Review my story" }).click();
@@ -47,6 +51,7 @@ for (const width of [1280, 390]) {
       const img = page.locator(`img[alt*="Ollie the Otter"]`).first();
       await img.evaluate(async node => { await (node as HTMLImageElement).decode(); });
       await page.screenshot({ path: `${screenshotOutput}/studio-${width}.png`, fullPage: true });
+      await page.getByRole("button", { name: "Write your story" }).click();
       await page.getByLabel("Story title").focus(); await page.keyboard.type("QA sample — not a real contributor");
       await page.keyboard.press("Tab"); expect(await page.getByLabel("Your story (50–12,000 characters)").evaluate(node => node === document.activeElement)).toBe(true);
       await page.getByLabel("Your story (50–12,000 characters)").fill(text);

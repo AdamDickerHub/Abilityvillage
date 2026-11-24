@@ -28,7 +28,7 @@ async function mediaBase64(blob: Blob) {
   });
 }
 export default function ShareYourStory() {
-  const [format, setFormat] = useState<Format>("text");
+  const [format, setFormat] = useState<Format>("video");
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
   const [topic, setTopic] = useState("general");

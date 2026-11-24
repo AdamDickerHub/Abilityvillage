@@ -31,6 +31,7 @@ try {
   for (const format of ["text", "audio", "video"] as const) {
     await page.goto(`${baseURL}/share-your-story`, { waitUntil: "domcontentloaded" });
     await page.getByRole("heading", { name: "How would you like to share?" }).waitFor({ timeout: 45000 });
+    await page.getByRole("button", { name: format === "text" ? "Write your story" : format === "audio" ? "Tell it in audio" : "Tell it on video" }).click();
     await page.getByLabel("Story title").fill(`QA acceptance only — ${format} — not a real contributor`);
     let expected: Buffer | undefined;
     if (format === "text") await page.getByLabel("Your story (50–12,000 characters)").fill("QA acceptance sample only. This is not a personal story, a real contributor or real advice. The sample verifies private persistence and withdrawal.");
