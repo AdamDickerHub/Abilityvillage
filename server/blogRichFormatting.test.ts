@@ -38,4 +38,10 @@ describe("Outrank rich article rendering", () => {
     expect(source).toContain("xl:sticky xl:top-28");
     expect(source).toContain("!isOutrankPost");
   });
+
+  it("uses sidebar columns only for articles with enough headings and centers short articles", () => {
+    const source = readFileSync(resolve(root, "client/src/pages/BlogPost.tsx"), "utf8");
+    expect(source).toContain('richArticle && richArticle.headings.length >= 3 ? "xl:grid-cols-[15rem_minmax(0,1fr)]" : "max-w-3xl mx-auto"');
+    expect(source).not.toContain('className="grid items-start gap-10 xl:grid-cols-[15rem_minmax(0,1fr)]"');
+  });
 });

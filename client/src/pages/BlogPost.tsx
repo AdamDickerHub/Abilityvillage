@@ -335,7 +335,7 @@ export default function BlogPost() {
                   </ol>
                 </details>
               )}
-              <div className="grid items-start gap-10 xl:grid-cols-[15rem_minmax(0,1fr)]">
+              <div className={`grid items-start gap-10 ${richArticle && richArticle.headings.length >= 3 ? "xl:grid-cols-[15rem_minmax(0,1fr)]" : "max-w-3xl mx-auto"}`}>
                 {richArticle && richArticle.headings.length >= 3 && (
                   <aside className="order-2 hidden xl:order-1 xl:block xl:sticky xl:top-28">
                     <nav aria-label="Article sections" className="max-h-[calc(100vh-9rem)] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
