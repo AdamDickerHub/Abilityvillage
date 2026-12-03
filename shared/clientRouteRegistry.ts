@@ -26,6 +26,7 @@ export const CLIENT_STATIC_ROUTES = [
   "/brain-health",
   "/kinship-care",
   "/emotional-sensory-support",
+  "/faith",
   "/community-participation",
   "/conditions",
   "/parents/partner-with-us",

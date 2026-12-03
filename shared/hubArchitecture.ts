@@ -1,5 +1,6 @@
 import { getHubPageTitles } from "./hubTitles";
 import { ADDITIONAL_HUBS } from "./additionalHubContent";
+import { FAITH_HUB } from "./faithHub";
 
 export type HubGroupId =
   | "family-everyday"
@@ -71,6 +72,23 @@ export const HUB_GROUPS: readonly HubGroup[] = [
 ] as const;
 
 const HUB_ARCHITECTURE_RECORDS: readonly HubArchitectureRecord[] = [
+  {
+    id: FAITH_HUB.id,
+    rootPath: FAITH_HUB.rootPath,
+    title: FAITH_HUB.name,
+    currentTitle: FAITH_HUB.name,
+    description: FAITH_HUB.description,
+    groupId: "community-participation",
+    relatedHubIds: ["communication-accessibility", "emotional-sensory-support", "parents", "caregivers"],
+    primaryContentHome: FAITH_HUB.rootPath,
+    contentOwner: null,
+    reviewStatus: "published content retained",
+    topics: [
+      { label: "Plan an accessible visit", href: "/faith#plan-a-visit", description: "Ask about access and choose how you want to participate.", actionLabel: "Plan a visit", actionHref: "/faith#plan-a-visit" },
+      { label: "Welcome everyone", href: "/faith#welcome-everyone", description: "Build meaningful participation with disabled people and families.", actionLabel: "Explore inclusion guidance", actionHref: "/faith#welcome-everyone" },
+      { label: "Watch Gabe Self’s video", href: "/faith#featured-video", description: "A church-focused conversation about access and belonging.", actionLabel: "Open the featured video", actionHref: "/faith#featured-video" },
+    ],
+  },
   {
     id: "parents",
     rootPath: "/parents",

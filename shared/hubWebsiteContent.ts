@@ -1,6 +1,7 @@
 import { ADDITIONAL_HUBS } from "./additionalHubContent";
 import { getHubBadge } from "./hubBadges";
 import { getHubPageTitles } from "./hubTitles";
+import { FAITH_HUB } from "./faithHub";
 
 export const PUBLIC_HUB_WEBSITE_KEYS = [
   "parents",
@@ -33,6 +34,7 @@ export const PUBLIC_HUB_WEBSITE_KEYS = [
   "brain-health",
   "kinship-care",
   "emotional-sensory-support",
+  "faith",
 ] as const;
 export type HubWebsiteContentKey = (typeof PUBLIC_HUB_WEBSITE_KEYS)[number];
 export type HubWebsiteNavigationItem = { label: string; href: string };
@@ -57,6 +59,30 @@ export type HubWebsiteContent = {
 
 /** Reviewed public hub identities; this registry does not connect domains or collect information. */
 export const hubWebsiteContent: Record<string, HubWebsiteContent> = {
+  faith: {
+    key: "faith",
+    name: FAITH_HUB.name,
+    rootPath: FAITH_HUB.rootPath,
+    seoTitle: FAITH_HUB.seoTitle,
+    description: FAITH_HUB.description,
+    tagline: FAITH_HUB.tagline,
+    accentColor: FAITH_HUB.accentColor,
+    image: FAITH_HUB.shareImage,
+    imageAlt: "Ability Village community support",
+    imageWidth: 1200,
+    imageHeight: 630,
+    crisisHref: "/crisis-support",
+    navigation: [
+      { label: "Start here", href: "/faith#start-here" },
+      { label: "Video", href: "/faith#featured-video" },
+      { label: "Access checklist", href: "/faith#access-checklist" },
+      { label: "Resources", href: "/faith#resources" },
+    ],
+    actions: [
+      { label: "Plan an accessible visit", href: "/faith#plan-a-visit" },
+      { label: "Welcome everyone", href: "/faith#welcome-everyone" },
+    ],
+  },
   parents: {
     key: "parents",
     name: "Parents & Families",

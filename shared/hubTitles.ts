@@ -121,6 +121,10 @@ export const HUB_PAGE_TITLES = {
     menuLabel: "Emotional Regulation & Sensory Support",
     seoTitle: "Emotional Regulation & Sensory Support Resources | Ability Village",
   },
+  faith: {
+    menuLabel: "Faith Hub",
+    seoTitle: "Faith, Disability Inclusion & Accessible Worship | Ability Village",
+  },
 } as const;
 
 export type HubTitleKey = keyof typeof HUB_PAGE_TITLES;

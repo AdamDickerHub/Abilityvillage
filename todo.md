@@ -3316,3 +3316,13 @@ Release18279189, fresh index-Bgk5ogfw.js:736 focused source checks, TypeScript/b
 - [x] Repair the observed short-article desktop column issue without altering long-article navigation or editor protection
 - [x] Complete focused regression/type/build checks and desktop/phone article, full-photo, source-link, blog-card and long-article navigation verification — 102 focused tests and five read-only preview browser cases pass; actual 768px/358px reading columns, original 600×800 image proportions and navigation-to-top confirmed
 - [ ] Save and verify the published layout checkpoint; preserve all unrelated holds and finish with the live article at page top
+
+## December 3 — Faith Hub and Gabe Self’s video
+- [x] Confirm no existing Faith Hub, obtain explicit creation approval, and verify the supplied video’s speaker/title/publisher.
+- [x] Build `/faith` with the supplied video in the hero, attribution, privacy-enhanced click-to-load/no autoplay, external fallback and honest caption status.
+- [x] Add visitor/family and leader paths, written topic summary, optional memory-only access checklist, reviewed resources and related hubs; label Christian resource contexts while welcoming different traditions.
+- [x] Add Faith Hub under Explore Our Hubs, `/hubs`, Community & Belonging footer, initial/client metadata and sitemap; preserve all existing 30 hubs and 17 exact aliases.
+- [x] Finish focused regression and final TypeScript/build/diff checks: 109 focused source/render/metadata/footer checks and all seven real-browser cases pass, including 1280/390/320 layouts, scoped axe rules, keyboard checklist/hash reload, no initial YouTube requests, explicit embed lifecycle, desktop/phone directory and actual Explore menu discovery, and canonical/sitemap/private404 safeguards. Test setup now seeds location only in the top frame; existing third-party services were not changed.
+- [x] Prepare the tested checkpoint handoff and finish the preview at `/faith` page top with video unloaded. Desktop hero and 320px hero/390px checklist visually reviewed; original YouTube player separately rendered the correct video without autoplay. Ready to publish; no direct publish tool is available, and live deployment is not claimed.
+- [ ] Publish the Faith Hub checkpoint through the project Publish control, then verify the fresh live `/faith` route and discovery links.
+- November 28 blog-layout checkpoint c1c35cab was saved; its outstanding live-layout verification is outside this Faith Hub request and is not claimed complete here.
