@@ -55,6 +55,7 @@ const currentNames = {
   "kinship-care": "Kinship Care",
   "emotional-sensory-support": "Emotional Regulation & Sensory Support",
   faith: "Faith Hub",
+  finance: "Finance Hub",
 } as const satisfies Record<HubWebsiteContentKey, string>;
 
 const groupNames = [
@@ -102,9 +103,9 @@ function expectFullHubList(
 ) {
   const nav = currentHubNavigation(html);
   const links = anchors(nav);
-  expect(links).toHaveLength(31);
-  expect(new Set(links.map(link => link.label)).size).toBe(31);
-  expect(new Set(links.map(link => link.href)).size).toBe(31);
+  expect(links).toHaveLength(32);
+  expect(new Set(links.map(link => link.label)).size).toBe(32);
+  expect(new Set(links.map(link => link.href)).size).toBe(32);
   expect(links.map(link => link.label).sort()).toEqual(
     Object.values(currentNames).sort()
   );
@@ -149,8 +150,8 @@ function expectBrandAndSafety(
 }
 
 describe("Complete published current-hub registry", () => {
-  it("contains exactly 31 published hubs with no duplicate keys, names, roots or destinations", () => {
-    expect(FOOTER_HUBS).toHaveLength(31);
+  it("contains exactly 32 published hubs with no duplicate keys, names, roots or destinations", () => {
+    expect(FOOTER_HUBS).toHaveLength(32);
     expect(FOOTER_HUBS.map(hub => hub.key).sort()).toEqual(
       Object.keys(currentNames).sort()
     );
@@ -158,7 +159,7 @@ describe("Complete published current-hub registry", () => {
       ...PUBLIC_HUB_WEBSITE_KEYS,
     ]);
     for (const property of ["key", "name", "rootPath", "href"] as const) {
-      expect(new Set(FOOTER_HUBS.map(hub => hub[property])).size).toBe(31);
+      expect(new Set(FOOTER_HUBS.map(hub => hub[property])).size).toBe(32);
     }
   });
 
@@ -179,8 +180,8 @@ describe("Complete published current-hub registry", () => {
       HUB_GROUPS.map(({ id, title }) => ({ id, title }))
     );
     const groupedHubs = FOOTER_HUB_GROUPS.flatMap(group => group.hubs);
-    expect(groupedHubs).toHaveLength(31);
-    expect(new Set(groupedHubs.map(hub => hub.key)).size).toBe(31);
+    expect(groupedHubs).toHaveLength(32);
+    expect(new Set(groupedHubs.map(hub => hub.key)).size).toBe(32);
     expect(FOOTER_HUB_GROUPS.every(group => group.hubs.length > 0)).toBe(true);
     expect(
       FOOTER_HUB_GROUPS.find(group => group.id === "family-everyday")?.hubs
@@ -194,7 +195,7 @@ describe("Complete published current-hub registry", () => {
     expect(FOOTER_HUB_GROUPS.find(group => group.id === "community-participation")?.hubs).toContainEqual(
       expect.objectContaining({ key: "gardening", name: currentNames.gardening, href: "https://abilityvillage.com/gardening" })
     );
-    expect(HUB_ARCHITECTURE).toHaveLength(31);
+    expect(HUB_ARCHITECTURE).toHaveLength(32);
     expect(HUB_ARCHITECTURE.some(hub => hub.id === "new-roots")).toBe(true);
     for (const existingHub of HUB_ARCHITECTURE) {
       expect(
@@ -213,7 +214,7 @@ describe("Complete published current-hub registry", () => {
 });
 
 describe("Rendered current-hub footer navigation", () => {
-  it("renders all 31 central-footer links only once under Hubs with readable text and focus rings", () => {
+  it("renders all 32 central-footer links only once under Hubs with readable text and focus rings", () => {
     const html = render(createElement(Footer));
     expectFullHubList(html);
     expect(

@@ -16,6 +16,7 @@ import {
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
+import { getHubBadge } from "@shared/hubBadges";
 import {
   FAITH_HUB,
   FAITH_VIDEO,
@@ -23,6 +24,8 @@ import {
   FAITH_CHECKLIST,
   FAITH_RESOURCES,
   FAITH_RELATED_HUBS,
+  FAITH_DIVISION,
+  FAITH_VISIT_GUIDE,
 } from "@shared/faithHub";
 
 const focus =
@@ -260,12 +263,21 @@ export default function FaithHub() {
                 />{" "}
                 Faith, access & belonging
               </p>
-              <h1
-                id="faith-title"
-                className="mt-4 font-serif text-5xl font-bold leading-tight text-[#172c47] sm:text-6xl"
-              >
-                Faith Hub
-              </h1>
+              <div className="mt-4 flex flex-wrap items-center gap-5">
+                <img
+                  src={getHubBadge("faith")!.src}
+                  alt={getHubBadge("faith")!.alt}
+                  width={640}
+                  height={640}
+                  className="h-28 w-28 shrink-0 object-contain sm:h-36 sm:w-36"
+                />
+                <h1
+                  id="faith-title"
+                  className="font-serif text-5xl font-bold leading-tight text-[#172c47] sm:text-6xl"
+                >
+                  Faith Hub
+                </h1>
+              </div>
               <p className="mt-4 font-serif text-2xl font-semibold leading-snug text-[#614127] sm:text-3xl">
                 {FAITH_HUB.tagline}
               </p>
@@ -274,6 +286,12 @@ export default function FaithHub() {
                 and the people who support them. Find practical ways to plan a
                 visit, welcome families, and turn an invitation into meaningful
                 participation.
+              </p>
+              <p className="mt-4 max-w-xl text-base leading-7 text-slate-700">
+                We’re opening with the{" "}
+                <strong>Christian Division, led by Gabe Self</strong>. As
+                leaders from other faith traditions step forward, we’ll add
+                divisions they can lead and shape.
               </p>
               <p className="mt-4 max-w-xl text-base leading-7 text-slate-700">
                 All faith traditions—and people exploring whether a faith
@@ -316,6 +334,7 @@ export default function FaithHub() {
           <div className="container flex max-w-7xl flex-wrap gap-x-6 gap-y-1 py-3">
             {[
               ["Start here", "start-here"],
+              ["Christian Division", "christian-division"],
               ["Video summary", "video-summary"],
               ["Plan a visit", "plan-a-visit"],
               ["Welcome everyone", "welcome-everyone"],
@@ -369,6 +388,101 @@ export default function FaithHub() {
                 </a>
               </article>
             ))}
+          </div>
+          <div className="mt-7 border-t border-[#d8cebc] pt-5">
+            <Link
+              href={FAITH_VISIT_GUIDE.path}
+              className={`inline-flex min-h-11 items-center gap-2 text-base font-bold text-[#614127] underline underline-offset-4 ${focus}`}
+            >
+              Planning a visit? Read Before You Visit{" "}
+              <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+            </Link>
+            <p className="mt-2 text-base leading-7 text-slate-700">
+              The companion family guide has six questions to choose from, a
+              phone or email script, and a simple first-visit plan.
+            </p>
+          </div>
+        </section>
+
+        <section
+          aria-labelledby="christian-division"
+          className="border-y border-[#e1d7c4] bg-[#f1eadc]"
+        >
+          <div className="container max-w-7xl py-12 sm:py-16">
+            <p className="text-sm font-bold uppercase tracking-wide text-[#614127]">
+              Our first faith division
+            </p>
+            <h2
+              id="christian-division"
+              tabIndex={-1}
+              className={`mt-3 ${sectionHeading}`}
+            >
+              {FAITH_DIVISION.name}
+            </h2>
+            <p className="mt-4 text-lg font-bold text-[#614127]">
+              Led by {FAITH_DIVISION.leader}
+            </p>
+            <blockquote className="mt-6 border-l-4 border-[#a78b64] pl-5 font-serif text-3xl font-semibold leading-snug text-[#172c47]">
+              “{FAITH_DIVISION.verse}”
+              <cite className="mt-2 block font-sans text-base font-semibold not-italic">
+                — {FAITH_DIVISION.verseReference}
+              </cite>
+            </blockquote>
+            <div className="mt-7 grid gap-7 text-base leading-8 text-slate-700 lg:grid-cols-2 lg:gap-12">
+              <div>
+                <p>
+                  Faith can be a source of comfort, connection, and purpose. It
+                  can also bring up hard questions when you’re caregiving,
+                  grieving, living with a disability, or looking for a church
+                  where you can participate in ways that work for you.
+                </p>
+                <p className="mt-4">
+                  In the Christian Division, Isaiah 6:8 invites us to show up
+                  for each other. That can mean bringing a meal, making room for
+                  someone’s communication device, or listening when someone has
+                  had a hard week.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-serif text-2xl font-bold text-[#172c47]">
+                  Looking for ways to serve?
+                </h3>
+                <p className="mt-3">
+                  Ask what would help and offer something specific: a meal, a
+                  ride, or a check-in at a time the person chooses. Respect a
+                  person’s choice to accept, decline, or ask for a different
+                  kind of support.
+                </p>
+                <p className="mt-4 text-sm leading-6">
+                  Gabe’s welcome recording is planned. The welcome script in the
+                  supplied draft is for Gabe to review; it is not a recorded
+                  video or transcript.
+                </p>
+              </div>
+            </div>
+            <div className="mt-8 border-t border-[#c9b99f] pt-6">
+              <h3
+                id="lead-a-division"
+                tabIndex={-1}
+                className={`font-serif text-2xl font-bold ${sectionHeading}`}
+              >
+                Lead a faith division
+              </h3>
+              <p className="mt-3 max-w-3xl text-base leading-7 text-slate-700">
+                If you’d like to lead a division for your faith tradition, tell
+                Ability Village about your community, the resources you’d like
+                to share, and how you’d help make them accessible. Additional
+                divisions will be added as leaders step forward; they are not
+                active programs yet.
+              </p>
+              <Link
+                href={FAITH_DIVISION.invitationHref}
+                className={`mt-3 inline-flex min-h-11 items-center gap-2 text-base font-bold text-[#614127] underline underline-offset-4 ${focus}`}
+              >
+                Contact Ability Village about leading a division{" "}
+                <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+              </Link>
+            </div>
           </div>
         </section>
 
@@ -447,6 +561,13 @@ export default function FaithHub() {
                 submit here.
               </footer>
             </blockquote>
+            <Link
+              href={FAITH_VISIT_GUIDE.path}
+              className={`mt-5 inline-flex min-h-11 items-center gap-2 text-base font-bold text-[#614127] underline underline-offset-4 ${focus}`}
+            >
+              Open the Before You Visit family guide{" "}
+              <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+            </Link>
           </section>
           <section aria-labelledby="welcome-everyone">
             <h2 id="welcome-everyone" tabIndex={-1} className={sectionHeading}>

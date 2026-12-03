@@ -17,6 +17,8 @@ import Home from "./pages/Home";
 import SupportHubs from "./pages/SupportHubs";
 import AdditionalHub from "./pages/AdditionalHub";
 const FaithHub = lazy(() => import("./pages/FaithHub"));
+const FaithBeforeYouVisit = lazy(() => import("./pages/FaithBeforeYouVisit"));
+const FinanceHub = lazy(() => import("./pages/FinanceHub"));
 const CommunityParticipation = lazy(() => import("./pages/CommunityParticipation"));
 const DirectoryPage = lazy(() => import("./pages/Directory"));
 const ContinentDirectory = lazy(() => import("./pages/ContinentDirectory"));
@@ -430,6 +432,7 @@ const hubRootPages = {
   "kinship-care": KinshipCareHub,
   "emotional-sensory-support": EmotionalSensorySupportHub,
   faith: FaithHub,
+  finance: FinanceHub,
 } satisfies Record<HubWebsiteContentKey, ComponentType>;
 
 function Router() {
@@ -462,6 +465,8 @@ function Router() {
       <Route path="/kinship-care" component={KinshipCareHub} />
       <Route path="/emotional-sensory-support" component={EmotionalSensorySupportHub} />
       <Route path="/faith" component={FaithHub} />
+      <Route path="/faith/before-you-visit" component={FaithBeforeYouVisit} />
+      <Route path="/finance" component={FinanceHub} />
       <Route path="/community-participation" component={CommunityParticipation} />
       <Route path="/conditions" component={ConditionsPage} />
       <Route path="/parents/partner-with-us" component={HubPartnerWithUs} />

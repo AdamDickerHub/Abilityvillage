@@ -1,6 +1,7 @@
 import { getHubPageTitles } from "./hubTitles";
 import { ADDITIONAL_HUBS } from "./additionalHubContent";
 import { FAITH_HUB } from "./faithHub";
+import { FINANCE_HUB } from "./financeHub";
 
 export type HubGroupId =
   | "family-everyday"
@@ -73,6 +74,16 @@ export const HUB_GROUPS: readonly HubGroup[] = [
 
 const HUB_ARCHITECTURE_RECORDS: readonly HubArchitectureRecord[] = [
   {
+    id: "finance", rootPath: FINANCE_HUB.rootPath, title: FINANCE_HUB.name, currentTitle: FINANCE_HUB.name,
+    description: FINANCE_HUB.description, groupId: "learning-rights", relatedHubIds: ["funding", "parents", "caregivers", "veterans"],
+    primaryContentHome: FINANCE_HUB.rootPath, contentOwner: "Gabe Self", reviewStatus: "published content retained",
+    topics: [
+      { label: "Make a monthly plan", href: "/finance#monthly-planner", description: "Organize income, bills and care-related costs privately.", actionLabel: "Open the monthly planner", actionHref: "/finance#monthly-planner" },
+      { label: "Explore financial education", href: "/finance#education-sessions", description: "Prepare questions and review clearly labeled external education sessions.", actionLabel: "Explore education sessions", actionHref: "/finance#education-sessions" },
+      { label: "Disability funding and benefits", href: "/funding", description: "Find the separate benefits and funding pathways.", actionLabel: "Visit Funding & Benefits", actionHref: "/funding" },
+    ],
+  },
+  {
     id: FAITH_HUB.id,
     rootPath: FAITH_HUB.rootPath,
     title: FAITH_HUB.name,
@@ -81,10 +92,10 @@ const HUB_ARCHITECTURE_RECORDS: readonly HubArchitectureRecord[] = [
     groupId: "community-participation",
     relatedHubIds: ["communication-accessibility", "emotional-sensory-support", "parents", "caregivers"],
     primaryContentHome: FAITH_HUB.rootPath,
-    contentOwner: null,
+    contentOwner: "Gabe Self — Christian Division",
     reviewStatus: "published content retained",
     topics: [
-      { label: "Plan an accessible visit", href: "/faith#plan-a-visit", description: "Ask about access and choose how you want to participate.", actionLabel: "Plan a visit", actionHref: "/faith#plan-a-visit" },
+      { label: "Before You Visit family guide", href: "/faith/before-you-visit", description: "Choose access questions, a first-contact script, and a visit on your terms.", actionLabel: "Read Before You Visit", actionHref: "/faith/before-you-visit" },
       { label: "Welcome everyone", href: "/faith#welcome-everyone", description: "Build meaningful participation with disabled people and families.", actionLabel: "Explore inclusion guidance", actionHref: "/faith#welcome-everyone" },
       { label: "Watch Gabe Self’s video", href: "/faith#featured-video", description: "A church-focused conversation about access and belonging.", actionLabel: "Open the featured video", actionHref: "/faith#featured-video" },
     ],

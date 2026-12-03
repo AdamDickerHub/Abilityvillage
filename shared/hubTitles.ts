@@ -125,6 +125,10 @@ export const HUB_PAGE_TITLES = {
     menuLabel: "Faith Hub",
     seoTitle: "Faith, Disability Inclusion & Accessible Worship | Ability Village",
   },
+  finance: {
+    menuLabel: "Finance Hub",
+    seoTitle: "Financial Education, Budgeting & Family Money Support | Ability Village",
+  },
 } as const;
 
 export type HubTitleKey = keyof typeof HUB_PAGE_TITLES;

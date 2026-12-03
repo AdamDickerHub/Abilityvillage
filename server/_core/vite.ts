@@ -22,6 +22,7 @@ import { getIndexingPath, getRobotsPolicy } from "../../shared/publicIndexingPol
 import { getPublicConditionBySlug } from "../../shared/publicConditionRegistry";
 import { getPublicPageResponse, type PublicPageResponse } from "../publicPageResponse";
 import { STORY_STUDIO_SHARE } from "../../shared/storyStudioMetadata";
+import { getFaithGuideMetadata } from "../../shared/faithHub";
 const CANONICAL_ORIGIN = "https://abilityvillage.com";
 const DEFAULT_PREVIEW_IMAGE = `${CANONICAL_ORIGIN}/manus-storage/ability-village-link-preview_aa85d366.jpg`;
 const SHOP_PREVIEW_IMAGE = `${CANONICAL_ORIGIN}/manus-storage/ability-village-shop-preview_92b590c7.jpg`;
@@ -166,6 +167,8 @@ function previewForRoute(requestUrl: string): RoutePreview {
   const privateRobots = getRobotsPolicy(path);
   if (privateRobots === "noindex, nofollow") return PRIVATE_WORKSPACE_PREVIEW;
   if (path === "/share-your-story") return STORY_STUDIO_SHARE;
+  const faithGuide = getFaithGuideMetadata(path);
+  if (faithGuide) return faithGuide;
   const conditionMatch = path.match(/^\/conditions\/([^/]+)(\/resource-pack)?$/);
   const condition = conditionMatch ? getPublicConditionBySlug(conditionMatch[1]) : null;
   if (condition) return {

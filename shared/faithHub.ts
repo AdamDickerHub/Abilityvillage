@@ -148,3 +148,51 @@ export const FAITH_RELATED_HUBS = [
     description: "Make room for the needs of caregivers and supporters.",
   },
 ] as const;
+
+/** User-supplied December 3 drafts; the welcome script remains a recording draft, not a published video. */
+export const FAITH_DIVISION = {
+  name: "Christian Division",
+  leader: "Gabe Self",
+  verse: "Here am I; send me.",
+  verseReference: "Isaiah 6:8",
+  invitationHref: "/contact",
+  welcomeRecordingStatus:
+    "Gabe’s welcome recording is planned. The supplied script is for his review; no new welcome video has been recorded or added here.",
+  sourceUrl:
+    "https://drive.google.com/file/d/1ia_cVktqqsNgIOTZl38hUos_DVY6amk7/view",
+} as const;
+
+export const FAITH_VISIT_GUIDE = {
+  path: "/faith/before-you-visit",
+  title: "Before You Visit",
+  seoTitle:
+    "Before You Visit — Accessible Church Family Guide | Ability Village",
+  description:
+    "Choose practical questions about church access, sensory needs, communication and children’s programs. Prepare a first visit on your family’s terms with Ability Village’s Faith Hub.",
+  downloadUrl:
+    "/manus-storage/public/before-you-visit-family-guide_7db04839.docx",
+  sourceUrl:
+    "https://drive.google.com/file/d/1EVKkf3MfQ7GgFKDXLr3e2j06VR1d_W0m/view",
+  script:
+    "Hi, we’re thinking about visiting this Sunday. We’d like to know what to expect and talk through a couple of access needs. We may need seating near an exit and a quieter place to take a break. Could you tell me what’s available and who we can check in with when we arrive?",
+  questions: [
+    "Can you share the service order, typical length, and what the music or lighting is like?",
+    "Where are the accessible entrance, parking, seating, and restrooms?",
+    "Is there a quiet place to take a break? Can we leave and return during the service?",
+    "Are captions, assistive listening devices, sign language interpretation, or large-print materials available?",
+    "Can participants use communication devices, headphones, and other supports during worship and activities?",
+    "If we’re interested in the children’s program, can we meet the leader or see the room first? Can a caregiver stay if requested?",
+  ],
+} as const;
+
+export function getFaithGuideMetadata(path: string) {
+  if (path !== FAITH_VISIT_GUIDE.path) return undefined;
+  return {
+    title: FAITH_VISIT_GUIDE.seoTitle,
+    description: FAITH_VISIT_GUIDE.description,
+    image: `https://abilityvillage.com${FAITH_HUB.shareImage}`,
+    imageAlt: "Ability Village Before You Visit family guide",
+    imageWidth: 1200,
+    imageHeight: 630,
+  };
+}

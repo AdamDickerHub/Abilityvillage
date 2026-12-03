@@ -2,6 +2,8 @@ export type HubBadgeRecord = { id:string; src:string; alt:string; width:number; 
 
 /** Exact user-supplied hub artwork; not professional verification or certification. */
 export const HUB_BADGES: Record<string,HubBadgeRecord> = {
+  "faith": { id: "faith", src: "/manus-storage/public/faith-badge_ac8ef5be.webp", alt: "Ability Village Faith Hub badge with a lantern symbol for spiritual support", width: 640, height: 640, filename: "Faith Support - Badge.png" },
+  "finance": { id: "finance", src: "/manus-storage/public/finance-badge_b2f2edf1.webp", alt: "Ability Village Finance Hub badge with household budgeting artwork", width: 640, height: 640, filename: "Finance - Badge.png" },
   "dentistry": {
     "id": "dentistry",
     "src": "/manus-storage/dentistry-hub-badge_4471d081.webp",

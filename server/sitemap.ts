@@ -42,6 +42,8 @@ const staticPages = [
   { url: "/kinship-care", priority: "0.7", changefreq: "monthly" as const },
   { url: "/emotional-sensory-support", priority: "0.7", changefreq: "monthly" as const },
   { url: "/faith", priority: "0.7", changefreq: "monthly" as const },
+  { url: "/faith/before-you-visit", priority: "0.6", changefreq: "monthly" as const },
+  { url: "/finance", priority: "0.7", changefreq: "monthly" as const },
   { url: "/magazine", priority: "0.8", changefreq: "monthly" as const },
   { url: "/events", priority: "0.8", changefreq: "daily" as const },
   { url: "/blog", priority: "0.8", changefreq: "weekly" as const },

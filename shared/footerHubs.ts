@@ -45,7 +45,7 @@ const FOOTER_TOPIC_DEFINITIONS = [
   { id: "learning-neurodiversity", title: "Learning & Neurodiversity", keys: ["self-advocates", "autism-neurodiversity", "education", "childrens-education", "emotional-sensory-support", "brain-health"] },
   { id: "families-care", title: "Families & Care", keys: ["parents", "caregivers", "foster-care", "kinship-care"] },
   { id: "health-wellbeing", title: "Health & Wellbeing", keys: ["dentistry", "womens-health", "mens-health", "mental-health-trauma", "health-nutrition", "fitness-movement"] },
-  { id: "rights-independence", title: "Rights & Independence", keys: ["advocates", "funding", "housing", "veterans", "wandering-safety"] },
+  { id: "rights-independence", title: "Rights & Independence", keys: ["advocates", "funding", "finance", "housing", "veterans", "wandering-safety"] },
   { id: "community-belonging", title: "Community & Belonging", keys: ["new-roots", "gardening", "volunteers", "history", "santa-kindness", "faith"] },
   { id: "technology-travel", title: "Technology & Travel", keys: ["technology", "communication-accessibility", "medical-tourism", "travel-recreation"] },
 ] as const satisfies readonly { id: string; title: string; keys: readonly HubWebsiteContentKey[] }[];

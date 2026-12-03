@@ -139,14 +139,14 @@ for (const width of [1280, 390, 320]) {
       await checkbox.focus();
       await checkbox.press("Space");
       expect(await checkbox.isChecked()).toBe(true);
-      expect(await page.getByRole("status").textContent()).toContain(
+      expect(await page.locator("main").getByRole("status").textContent()).toContain(
         "1 of 6 topics reviewed"
       );
       await page
         .getByRole("button", { name: "Clear checklist", exact: true })
         .click();
       expect(await checkbox.isChecked()).toBe(false);
-      expect(await page.getByRole("status").textContent()).toContain(
+      expect(await page.locator("main").getByRole("status").textContent()).toContain(
         "0 of 6 topics reviewed"
       );
       await page.screenshot({ path: `${output}/faith-${width}-checklist.png` });
@@ -272,7 +272,7 @@ for (const width of [1280, 390]) {
       expect(new URL(page.url()).pathname).toBe("/faith");
       const footer = page.getByTestId("footer-hub-navigation");
       expect(await footer.locator('a[href="/faith"]').count()).toBe(1);
-      expect(await footer.locator("a").count()).toBe(31);
+      expect(await footer.locator("a").count()).toBe(32);
       expect(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth

@@ -2,6 +2,7 @@ import { ADDITIONAL_HUBS } from "./additionalHubContent";
 import { getHubBadge } from "./hubBadges";
 import { getHubPageTitles } from "./hubTitles";
 import { FAITH_HUB } from "./faithHub";
+import { FINANCE_HUB } from "./financeHub";
 
 export const PUBLIC_HUB_WEBSITE_KEYS = [
   "parents",
@@ -35,6 +36,7 @@ export const PUBLIC_HUB_WEBSITE_KEYS = [
   "kinship-care",
   "emotional-sensory-support",
   "faith",
+  "finance",
 ] as const;
 export type HubWebsiteContentKey = (typeof PUBLIC_HUB_WEBSITE_KEYS)[number];
 export type HubWebsiteNavigationItem = { label: string; href: string };
@@ -59,6 +61,23 @@ export type HubWebsiteContent = {
 
 /** Reviewed public hub identities; this registry does not connect domains or collect information. */
 export const hubWebsiteContent: Record<string, HubWebsiteContent> = {
+  finance: {
+    key: "finance", name: FINANCE_HUB.name, rootPath: FINANCE_HUB.rootPath,
+    seoTitle: FINANCE_HUB.seoTitle, description: FINANCE_HUB.description,
+    tagline: FINANCE_HUB.tagline, accentColor: FINANCE_HUB.accentColor,
+    image: FINANCE_HUB.shareImage, imageAlt: "Ability Village community support", imageWidth: 1200, imageHeight: 630,
+    crisisHref: "/crisis-support",
+    navigation: [
+      { label: "Start here", href: "/finance#start-here" },
+      { label: "Monthly planner", href: "/finance#monthly-planner" },
+      { label: "Education sessions", href: "/finance#education-sessions" },
+      { label: "Resources", href: "/finance#resources" },
+    ],
+    actions: [
+      { label: "Build a monthly plan", href: "/finance#monthly-planner" },
+      { label: "Find disability benefits", href: "/funding" },
+    ],
+  },
   faith: {
     key: "faith",
     name: FAITH_HUB.name,
@@ -74,8 +93,9 @@ export const hubWebsiteContent: Record<string, HubWebsiteContent> = {
     crisisHref: "/crisis-support",
     navigation: [
       { label: "Start here", href: "/faith#start-here" },
+      { label: "Christian Division", href: "/faith#christian-division" },
       { label: "Video", href: "/faith#featured-video" },
-      { label: "Access checklist", href: "/faith#access-checklist" },
+      { label: "Before You Visit", href: "/faith/before-you-visit" },
       { label: "Resources", href: "/faith#resources" },
     ],
     actions: [

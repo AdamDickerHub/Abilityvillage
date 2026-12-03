@@ -45,7 +45,7 @@ const source = (path: string) =>
   readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
 describe("Faith Hub integration", () => {
-  it("adds exactly one hub and retains all thirty existing public hub roots in order", () => {
+  it("retains all thirty original public hub roots plus the authorized Faith and Finance additions in order", () => {
     const previous = execFileSync(
       "git",
       ["show", "c1c35ca:shared/hubWebsiteContent.ts"],
@@ -58,12 +58,14 @@ describe("Faith Hub integration", () => {
         .matchAll(/"([a-z-]+)"/g),
     ].map(match => match[1]);
     expect(keys).toHaveLength(30);
-    expect(PUBLIC_HUB_WEBSITE_KEYS.filter(key => key !== "faith")).toEqual(
-      keys
-    );
-    expect(PUBLIC_HUB_WEBSITE_KEYS).toHaveLength(31);
-    expect(HUB_ARCHITECTURE).toHaveLength(31);
-    expect(new Set(HUB_ARCHITECTURE.map(hub => hub.rootPath)).size).toBe(31);
+    expect(
+      PUBLIC_HUB_WEBSITE_KEYS.filter(
+        key => key !== "faith" && key !== "finance"
+      )
+    ).toEqual(keys);
+    expect(PUBLIC_HUB_WEBSITE_KEYS).toHaveLength(32);
+    expect(HUB_ARCHITECTURE).toHaveLength(32);
+    expect(new Set(HUB_ARCHITECTURE.map(hub => hub.rootPath)).size).toBe(32);
   });
   it("is discoverable under community participation and Community & Belonging", () => {
     const hub = getGroupedPublishedHubs()
@@ -158,8 +160,11 @@ describe("Faith Hub public content and media safeguards", () => {
       ...hubWebsiteContent.faith.navigation.map(item => item.href),
       ...hubWebsiteContent.faith.actions.map(item => item.href),
     ];
-    for (const href of targets)
-      expect(html).toContain(`id="${href.split("#")[1]}" tabindex="-1"`);
+    for (const href of targets) {
+      if (href.includes("#"))
+        expect(html).toContain(`id="${href.split("#")[1]}" tabindex="-1"`);
+      else expect(href).toBe("/faith/before-you-visit");
+    }
     expect(html).toContain('aria-label="On this page"');
     expect(html).toContain("All faith traditions");
   });
