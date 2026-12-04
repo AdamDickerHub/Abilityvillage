@@ -49,6 +49,7 @@ const aboutLinks = [
 
 const primaryLinks = [
   { label: "Start Here", href: "/start-with-your-situation", emphasized: true },
+  { label: "Conditions A–Z", href: "/conditions", emphasized: false },
   { label: "Resources & Tools", href: "/resources", emphasized: false },
   { label: "Magazine", href: "/magazine", emphasized: false },
   { label: "Get Involved", href: "/get-involved", emphasized: false },
@@ -108,7 +109,7 @@ export default function MainNavigation({
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     drawer.current?.querySelector<HTMLButtonElement>("button")?.focus();
-    const desktop = window.matchMedia("(min-width: 1024px)");
+    const desktop = window.matchMedia("(min-width: 1280px)");
     const closeOnDesktop = () => {
       if (desktop.matches) setMobileOpen(false);
     };
@@ -215,7 +216,7 @@ export default function MainNavigation({
             </div>
           </div>
         )}
-        <div className="container">
+        <div className="container 2xl:max-w-[1440px]">
           <div
             className={`relative flex ${hubMode ? "h-14" : "h-16"} items-center justify-between gap-2`}
           >
@@ -250,7 +251,7 @@ export default function MainNavigation({
 
             <nav
               aria-label="Primary navigation"
-              className="hidden min-w-0 items-center gap-0.5 lg:flex"
+              className="hidden shrink-0 items-center gap-0.5 xl:flex"
             >
               {hubMode && (
                 <NavLink
@@ -318,9 +319,11 @@ export default function MainNavigation({
             <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
               <NavLink
                 href="/directory"
-                className="hidden items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-bold text-teal-800 transition-colors hover:bg-teal-50 hover:text-teal-950 xl:inline-flex"
+                title="Search Directory"
+                className="hidden min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-bold text-teal-800 transition-colors hover:bg-teal-50 hover:text-teal-950 xl:inline-flex"
               >
-                <Search className="h-4 w-4" /> Search Directory
+                <Search aria-hidden="true" className="h-4 w-4" />
+                <span className="sr-only 2xl:not-sr-only">Search Directory</span>
               </NavLink>
               <button
                 type="button"
@@ -340,7 +343,7 @@ export default function MainNavigation({
                 type="button"
                 ref={menuToggle}
                 onClick={() => setMobileOpen(true)}
-                className="inline-flex rounded-lg p-2 text-slate-700 transition-colors hover:bg-slate-100 hover:text-teal-900 lg:hidden"
+                className="inline-flex rounded-lg p-2 text-slate-700 transition-colors hover:bg-slate-100 hover:text-teal-900 xl:hidden"
                 aria-expanded={mobileOpen}
                 aria-controls="mobile-primary-navigation"
                 aria-label="Open main menu"
@@ -504,7 +507,7 @@ export default function MainNavigation({
       {mobileOpen && (
         <div
           id="mobile-primary-navigation"
-          className="fixed inset-0 z-[230] bg-slate-950/40 lg:hidden"
+          className="fixed inset-0 z-[230] bg-slate-950/40 xl:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Main menu"
