@@ -26,8 +26,8 @@ describe("directory result presentation", () => {
   });
 
   it("restores distance sort from saved directory URLs and offers a New York closest-first control", () => {
-    expect(directory).toContain('const urlSortByDistance = params.get("sort") === "distance";');
-    expect(directory).toContain('setDbSortBy(urlSortByDistance ? "distance" : "relevance");');
+    expect(directory).toContain('const urlSortBy = normalizeDirectorySort(params.get("sort"));');
+    expect(directory).toContain('setDbSortBy(urlSortBy);');
     expect(directory).toContain('const isNewYorkScope = activeRegion === "usa" && geoState === "New York";');
     expect(directory).toContain('aria-label="New York distance sorting"');
     expect(directory).toContain("Only New York results are included.");

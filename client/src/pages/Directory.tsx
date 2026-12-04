@@ -18,7 +18,7 @@ import { trpc } from "@/lib/trpc";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { startLogin } from "@/const";
 import { useGeo, type Region } from "@/contexts/GeoContext";
-import { normalizeDirectoryListingType, normalizeDirectoryLocationScope, type DirectoryListingType, type DirectoryRegion } from "@/lib/directoryLocation";
+import { normalizeDirectoryListingType, normalizeDirectorySort, type DirectorySort, normalizeDirectoryLocationScope, type DirectoryListingType, type DirectoryRegion } from "@/lib/directoryLocation";
 import SEO from "@/components/SEO";
 import RecentlyViewed from "@/components/RecentlyViewed";
 import { getConditionSearchTerms } from "@shared/conditionSearch";
@@ -134,7 +134,9 @@ interface CompactLocationSelectorProps {
   isAuthenticated: boolean;
   hasAccountLocation: boolean;
   distanceActive: boolean;
-  filteredCount: number;
+  filteredCount: number | null;
+  stateCounts?: { total: number; values: Record<string, number> };
+  countsFetching: boolean;
   onRegionChange: (r: RegionKey) => void;
   onCountryChange: (c: string) => void;
   onStateChange: (s: string) => void;
@@ -145,9 +147,10 @@ interface CompactLocationSelectorProps {
 
 function CompactLocationSelector({
   activeRegion, geoCountry, geoState, cityFilter, searchInput,
-  isAuthenticated, hasAccountLocation, distanceActive, filteredCount,
+  isAuthenticated, hasAccountLocation, distanceActive, filteredCount, stateCounts, countsFetching,
   onRegionChange, onCountryChange, onStateChange, onCityChange, onSearchInput, onUseAccountZip,
 }: CompactLocationSelectorProps) {
+  const locationId = useId();
   // Derive available countries / states for the active region
   const countries: CountryData[] | null = activeRegion !== "all"
     ? (REGION_COUNTRIES[activeRegion as Region] ?? null)
@@ -174,18 +177,19 @@ function CompactLocationSelector({
             <h2 id="directory-location-heading" className="text-base font-bold text-gray-900">Choose your location</h2>
           </div>
           <p className="mt-1 text-xs leading-relaxed text-gray-500">
-            Narrow professionals by country, state or province, and city. Sign in with a saved ZIP or postal code to see source-backed distance labels.
+            Narrow listings by country, state or province, and city. Sign in with a saved ZIP or postal code to see source-backed distance labels.
           </p>
         </div>
         <div className="rounded-full bg-teal-50 px-3 py-1 text-xs font-bold text-teal-700">
-          {filteredCount.toLocaleString()} results
+          {filteredCount === null ? "Loading results…" : `${filteredCount.toLocaleString()} results`}
         </div>
       </div>
 
       <div className="grid gap-3 lg:grid-cols-[1.05fr_1.05fr_1.05fr_1.1fr_auto] lg:items-end">
         <label className="block">
-          <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">Country / Region</span>
+          <span className="text-xs font-semibold uppercase tracking-wider text-gray-500" id={`${locationId}-region-label`}>Country / Region</span>
           <select
+            aria-labelledby={`${locationId}-region-label`}
             value={activeRegion}
             onChange={(event) => onRegionChange(event.target.value as RegionKey)}
             className="mt-2 w-full rounded-xl border border-gray-200 bg-white px-3 py-3 text-sm font-semibold text-gray-800 focus:outline-none focus:ring-2 focus:ring-teal-500"
@@ -203,7 +207,7 @@ function CompactLocationSelector({
             <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">Country</span>
             <select
               value={geoCountry}
-              onChange={(event) => { onCountryChange(event.target.value); onStateChange(""); }}
+              onChange={(event) => { onCountryChange(event.target.value); }}
               className="mt-2 w-full rounded-xl border border-gray-200 bg-white px-3 py-3 text-sm font-semibold text-gray-800 focus:outline-none focus:ring-2 focus:ring-teal-500"
             >
               <option value="">All countries in {selectedRegionLabel}</option>
@@ -217,16 +221,21 @@ function CompactLocationSelector({
         )}
 
         <label className="block">
-          <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">State / Province</span>
+          <span className="text-xs font-semibold uppercase tracking-wider text-gray-500" id={`${locationId}-state-label`}>State / Province</span>
           <select
+            aria-labelledby={`${locationId}-state-label`}
             value={geoState}
             onChange={(event) => onStateChange(event.target.value)}
-            disabled={!stateList}
+            disabled={!stateList && activeRegion !== "all"}
             className="mt-2 w-full rounded-xl border border-gray-200 bg-white px-3 py-3 text-sm font-semibold text-gray-800 focus:outline-none focus:ring-2 focus:ring-teal-500 disabled:bg-gray-50 disabled:text-gray-400"
           >
-            <option value="">{stateList ? "All states / provinces" : countries ? "Choose a country first" : "Not required"}</option>
+            <option value="">{stateList || activeRegion === "all" ? "All states / provinces" : countries ? "Choose a country first" : "Not required"}</option>
+            {activeRegion === "all" && <>
+              <optgroup label="United States">{USA_STATES.map(state => <option key={state} value={`usa:${state}`}>{filterOptionLabel(`${state} — USA`, stateCounts?.values[`usa:${state === "District of Columbia" ? "Washington D.C." : state}`], countsFetching)}</option>)}</optgroup>
+              <optgroup label="Canada">{CANADA_PROVINCES.map(state => <option key={state} value={`canada:${state}`}>{filterOptionLabel(`${state} — Canada`, stateCounts?.values[`canada:${state === "Quebec" ? "Québec" : state === "Newfoundland and Labrador" ? "Newfoundland & Labrador" : state}`], countsFetching)}</option>)}</optgroup>
+            </>}
             {stateList?.map(state => (
-              <option key={state} value={state}>{state}</option>
+              <option key={state} value={state}>{activeRegion === "usa" || activeRegion === "canada" ? filterOptionLabel(state, stateCounts?.values[`${activeRegion}:${state === "District of Columbia" ? "Washington D.C." : state === "Quebec" ? "Québec" : state === "Newfoundland and Labrador" ? "Newfoundland & Labrador" : state}`], countsFetching) : state}</option>
             ))}
           </select>
         </label>
@@ -373,10 +382,9 @@ function matchesPublishedProfession(value: unknown, profession: string): boolean
 }
 
 function resolveDirectoryListingType(urlType: string, condition: string): DirectoryListingType {
-  const normalized = normalizeDirectoryListingType(urlType, condition);
-  // Full Directory is a professional discovery view by default. Organizations remain
-  // available only from an explicit organization route; they never leak into healthcare.
-  return normalized === "all" ? "Professional" : normalized;
+  // The main directory includes both public listing types. Explicit healthcare
+  // and condition-support links retain their professional-only defaults.
+  return normalizeDirectoryListingType(urlType, condition);
 }
 
 function normalizePreferredRadiusKm(value: unknown): number | null {
@@ -620,6 +628,7 @@ function DbDirectoryCard({
   isAuthenticated,
   onOpen,
   onUpdateLocation,
+  showListingType = false,
 }: {
   listing: any;
   distanceKm?: number;
@@ -627,6 +636,7 @@ function DbDirectoryCard({
   isAuthenticated: boolean;
   onOpen: () => void;
   onUpdateLocation: () => void;
+  showListingType?: boolean;
 }) {
   const { bookmarks, addBookmark, removeBookmark } = useBookmarksContext();
   const bookmarkId = `db-${listing.id}`;
@@ -648,7 +658,7 @@ function DbDirectoryCard({
     .slice(0, 2) as string[];
 
   return (
-    <article className="flex w-full min-w-0 cursor-pointer flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-200 hover:border-teal-200 hover:shadow-md" onClick={onOpen}>
+    <article data-listing-id={listing.id} data-listing-type={listing.type} className="flex w-full min-w-0 cursor-pointer flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-200 hover:border-teal-200 hover:shadow-md" onClick={onOpen}>
       <div className="flex min-w-0 flex-col gap-3">
         <div className="flex min-w-0 flex-col gap-3">
           <div className="min-w-0 flex-1">
@@ -656,6 +666,7 @@ function DbDirectoryCard({
             <h3 className="mt-1 break-words text-base font-bold leading-snug text-slate-950 transition-colors group-hover:text-teal-700">{listing.name}</h3>
           </div>
           <div className="flex max-w-full flex-wrap items-center gap-1.5" onClick={event => event.stopPropagation()}>
+            {showListingType && <span className="rounded-full bg-slate-100 px-2 py-1 text-xs font-bold text-slate-700">{listing.type === "Organization" ? "Organization" : "Individual professional"}</span>}
             {hasPreciseDistance && <span className="inline-flex items-center gap-1 rounded-full border border-indigo-100 bg-indigo-50 px-2 py-1 text-xs font-bold text-indigo-700"><Navigation className="h-3 w-3" /> {formatDistance(distanceKm!, distanceUnit)}<button type="button" onClick={onUpdateLocation} className="font-bold underline underline-offset-2 hover:text-indigo-950">Update location</button></span>}
             {listing.verified && <span className="inline-flex items-center gap-1 rounded-full border border-emerald-100 bg-emerald-50 px-2 py-1 text-xs font-bold text-emerald-700"><Shield className="h-3 w-3" /> Verified</span>}
             {sourceBackedAddress && <span title="A numbered address and its public source page are retained for this listing." className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2 py-1 text-xs font-bold text-slate-700"><Shield className="h-3 w-3" /> Source-linked</span>}
@@ -769,7 +780,7 @@ export default function DirectoryPage() {
   const urlVeteranBranch = params.get("veteranBranch") ?? "";
   const urlVeteranEra = params.get("veteranEra") ?? "";
   const urlVeteranBenefit = params.get("veteranBenefit") ?? "";
-  const urlSortByDistance = params.get("sort") === "distance";
+  const urlSortBy = normalizeDirectorySort(params.get("sort"));
   const nearbyRequested = params.get("nearby") === "1";
   // A selected condition is its own durable filter, not merely a search term.
   // This lets visitors refine a search without losing the condition context.
@@ -839,7 +850,7 @@ export default function DirectoryPage() {
     debounceRef.current = setTimeout(() => setSearchQuery(val), 280);
   };
 
-  const resolvedInitialCategory = CATEGORIES.find(category => category.toLowerCase() === (effectiveUrlCategory || effectiveUrlType).toLowerCase()) ?? "all";
+  const resolvedInitialCategory = CATEGORIES.find(category => category.toLowerCase() !== "all" && category.toLowerCase() === (effectiveUrlCategory || effectiveUrlType).toLowerCase()) ?? "all";
   const [activeCategory, setActiveCategory] = useState<string>(resolvedInitialCategory);
   const initialListingType: DirectoryListingType = resolveDirectoryListingType(effectiveUrlType, urlCondition);
   const [activeListingType, setActiveListingType] = useState<"Organization" | "Professional" | "all">(initialListingType);
@@ -881,15 +892,15 @@ export default function DirectoryPage() {
     setVeteranBranchFilter(urlVeteranBranch);
     setVeteranEraFilter(urlVeteranEra);
     setVeteranBenefitFilter(urlVeteranBenefit);
-    setDbSortBy(urlSortByDistance ? "distance" : "relevance");
+    setDbSortBy(urlSortBy);
     setSearchInput(urlDiscoveryQuery);
     setSearchQuery(urlDiscoveryQuery);
     setConditionFilter(urlCondition);
-    const matchingCategory = CATEGORIES.find(category => category.toLowerCase() === (effectiveUrlCategory || effectiveUrlType).toLowerCase());
+    const matchingCategory = CATEGORIES.find(category => category.toLowerCase() !== "all" && category.toLowerCase() === (effectiveUrlCategory || effectiveUrlType).toLowerCase());
     setActiveCategory(matchingCategory ?? "all");
     setActiveListingType(resolveDirectoryListingType(effectiveUrlType, urlCondition));
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [urlLocationScope, urlService, urlSedationOnly, urlDiscoveryQuery, effectiveUrlType, effectiveUrlCategory, urlCondition, effectiveUrlProfession, effectiveUrlInsurance, urlLanguage, urlAgeGroup, urlVisitType, urlAvailability, urlTelehealth, urlAdaAccessible, urlVeteranBranch, urlVeteranEra, urlVeteranBenefit, urlSortByDistance]);
+  }, [urlLocationScope, urlService, urlSedationOnly, urlDiscoveryQuery, effectiveUrlType, effectiveUrlCategory, urlCondition, effectiveUrlProfession, effectiveUrlInsurance, urlLanguage, urlAgeGroup, urlVisitType, urlAvailability, urlTelehealth, urlAdaAccessible, urlVeteranBranch, urlVeteranEra, urlVeteranBenefit, urlSortBy]);
 
   // Nearby condition searches reuse the visitor's selected country or region.
   // No device location is requested unless the visitor deliberately chooses it on the map.
@@ -921,21 +932,6 @@ export default function DirectoryPage() {
   const [strictRadiusOnly, setStrictRadiusOnly] = useState(false);
   const [visibleCount, setVisibleCount] = useState(STATIC_DIRECTORY_PAGE_SIZE);
   const [staticDistanceVersion, setStaticDistanceVersion] = useState(0);
-  const updateDirectoryLocationScope = useCallback((scope: {
-    region: RegionKey;
-    country?: string;
-    state?: string;
-    city?: string;
-  }) => {
-    const nextParams = new URLSearchParams(search);
-    ["region", "country", "state", "province", "city", "nearby"].forEach(key => nextParams.delete(key));
-    if (scope.region !== "all") nextParams.set("region", scope.region);
-    if (scope.country?.trim()) nextParams.set("country", scope.country.trim());
-    if (scope.state?.trim()) nextParams.set("state", scope.state.trim());
-    if (scope.city?.trim()) nextParams.set("city", scope.city.trim());
-    const nextSearch = nextParams.toString();
-    setLocation(`/directory${nextSearch ? `?${nextSearch}` : ""}`);
-  }, [search, setLocation]);
   const nearbyLocationLabel = geoState || geoCountry || (activeRegion !== "all" ? REGION_LABELS[activeRegion]?.label : "your selected location");
   const distanceUnit: DistanceUnit = accountLocationQuery.data?.distanceUnit === "kilometers" ? "kilometers" : "miles";
   const updateLocationFromDirectory = useCallback(() => {
@@ -1203,7 +1199,7 @@ export default function DirectoryPage() {
 
   // ── DB-backed search (39,000+ records from the directory) ──
   const [dbOffset, setDbOffset] = useState(0);
-  const [dbSortBy, setDbSortBy] = useState<"relevance" | "name_asc" | "name_desc" | "newest" | "distance">(urlSortByDistance ? "distance" : "relevance");
+  const [dbSortBy, setDbSortBy] = useState<DirectorySort>(urlSortBy);
   const [selectedDbListing, setSelectedDbListing] = useState<any | null>(null);
   const DB_PAGE_SIZE = 20;
   // Reset DB page when filters change
@@ -1224,7 +1220,7 @@ export default function DirectoryPage() {
     if (caEntry) return caEntry[0];
     return geoState;
   }, [activeRegion, geoState]);
-  const { data: dbData, isFetching: dbFetching } = trpc.directory.search.useQuery({
+  const { data: dbData, isFetching: dbFetching, isError: dbError, refetch: retryDirectorySearch } = trpc.directory.search.useQuery({
     query: searchQuery || undefined,
     condition: conditionFilter || undefined,
     conditionTerms: conditionSearchTerms,
@@ -1277,7 +1273,7 @@ export default function DirectoryPage() {
     veteranEra: veteranEraFilter || undefined,
     veteranBenefit: veteranBenefitFilter || undefined,
     category: activeCategory !== "all" ? activeCategory : undefined,
-    type: activeListingType === "Organization" ? "Organization" as const : "Professional" as const,
+    type: activeListingType,
     sortBy: dbSortBy,
     originLat: isAuthenticated && userLocation ? userLocation.lat : undefined,
     originLng: isAuthenticated && userLocation ? userLocation.lng : undefined,
@@ -1322,7 +1318,7 @@ export default function DirectoryPage() {
     if (geoCountry) next.set("country", geoCountry);
     if (geoState) next.set("state", geoState);
     if (cityFilter) next.set("city", cityFilter);
-    if (activeListingType !== "all") next.set("type", activeListingType);
+    if (activeListingType !== "all" || conditionFilter) next.set("type", activeListingType);
     if (conditionFilter) next.set("condition", conditionFilter);
     if (activeCategory !== "all") next.set("category", activeCategory);
     if (serviceFilter) next.set("service", serviceFilter);
@@ -1339,11 +1335,30 @@ export default function DirectoryPage() {
     if (veteranEraFilter) next.set("veteranEra", veteranEraFilter);
     if (veteranBenefitFilter) next.set("veteranBenefit", veteranBenefitFilter);
     if (searchQuery) next.set("q", searchQuery);
-    if (dbSortBy === "distance") next.set("sort", "distance");
+    if (dbSortBy !== "relevance") next.set("sort", dbSortBy);
     if (strictRadiusOnly && radiusKm !== null) next.set("radiusKm", String(radiusKm));
     const query = next.toString();
     return `/directory${query ? `?${query}` : ""}`;
   }, [activeRegion, geoCountry, geoState, cityFilter, activeListingType, conditionFilter, activeCategory, serviceFilter, professionFilter, insuranceFilter, languageFilter, ageGroupFilter, visitTypeFilter, availabilityFilter, telehealthFilter, adaAccessibleFilter, publishedSedationOnly, veteranBranchFilter, veteranEraFilter, veteranBenefitFilter, searchQuery, dbSortBy, strictRadiusOnly, radiusKm]);
+
+  const changeDirectoryFilters = (changes: Record<string, string | null>) => {
+    const next = new URLSearchParams(currentSavedSearchQuery.split("?")[1] ?? "");
+    if (urlType.toLowerCase() === "healthcare" && activeListingType === "Professional") next.set("type", "healthcare");
+    if (dentalHubOrigin) next.set("via", "dental-hub");
+    for (const [key, value] of Object.entries(changes)) {
+      if (value) next.set(key, value); else next.delete(key);
+    }
+    // An explicit all scope must survive condition selection and reload.
+    if (next.has("condition") && !next.has("type")) next.set("type", activeListingType);
+    const query = next.toString();
+    setLocation(`/directory${query ? `?${query}` : ""}`);
+  };
+  const updateDirectoryLocationScope = (scope: { region: RegionKey; country?: string; state?: string; city?: string }) => {
+    changeDirectoryFilters({ region: scope.region === "all" ? null : scope.region,
+      country: scope.country ?? null, state: scope.state ?? null, city: scope.city ?? null,
+      province: null, nearby: null });
+  };
+
 
   const currentSavedSearchLabel = useMemo(() => buildSavedSearchLabel([
     activeListingType !== "all" ? activeListingType : "Full Directory",
@@ -1442,7 +1457,8 @@ export default function DirectoryPage() {
   const visibleRestOrganizations = visibleRest.filter(listing => listing.type === "Organization");
   const hasHealthcareProfessionalScope = urlType.trim().toLowerCase() === "healthcare" || activeCategory === "Rehabilitation" || activeCategory === "Inclusive Dentistry";
   const removeUrlFilter = (key: string) => {
-    const nextParams = new URLSearchParams(search);
+    const nextParams = new URLSearchParams(currentSavedSearchQuery.split("?")[1] ?? "");
+    if (hasHealthcareProfessionalScope) nextParams.set("type", "healthcare");
     nextParams.delete(key);
     const nextSearch = nextParams.toString();
     setLocation(`/directory${nextSearch ? `?${nextSearch}` : ""}`);
@@ -1453,17 +1469,17 @@ export default function DirectoryPage() {
   if (activeRegion !== "all") {
     activeFilters.push({
       label: `${REGION_LABELS[activeRegion]?.flag ?? ""} ${REGION_LABELS[activeRegion]?.label ?? activeRegion}`,
-      onRemove: () => { setActiveRegion("all"); setGeoCountry(""); setGeoState(""); },
+      onRemove: () => updateDirectoryLocationScope({ region: "all" }),
     });
   }
   if (geoCountry) {
-    activeFilters.push({ label: `📍 ${geoCountry}`, onRemove: () => { setGeoCountry(""); setGeoState(""); } });
+    activeFilters.push({ label: `📍 ${geoCountry}`, onRemove: () => updateDirectoryLocationScope({ region: activeRegion }) });
   }
   if (geoState) {
-    activeFilters.push({ label: `📌 ${geoState}`, onRemove: () => setGeoState("") });
+    activeFilters.push({ label: `📌 ${geoState}`, onRemove: () => updateDirectoryLocationScope({ region: activeRegion, country: geoCountry }) });
   }
   if (cityFilter) {
-    activeFilters.push({ label: `City: ${cityFilter}`, onRemove: () => setCityFilter("") });
+    activeFilters.push({ label: `City: ${cityFilter}`, onRemove: () => updateDirectoryLocationScope({ region: activeRegion, country: geoCountry, state: geoState }) });
   }
   if (serviceFilter) {
     activeFilters.push({ label: `Service: ${serviceFilter}`, onRemove: () => setServiceFilter("") });
@@ -1484,12 +1500,7 @@ export default function DirectoryPage() {
     activeFilters.push({
       label: `Condition: ${conditionFilter}`,
       onRemove: () => {
-        setConditionFilter("");
-        const nextParams = new URLSearchParams(search);
-        nextParams.delete("condition");
-        nextParams.delete("type");
-        const nextSearch = nextParams.toString();
-        setLocation(`/directory${nextSearch ? `?${nextSearch}` : ""}`);
+        changeDirectoryFilters({ condition: null });
       },
     });
   }
@@ -1522,7 +1533,7 @@ export default function DirectoryPage() {
     activeFilters.push({ label: `ADA accessible: ${adaAccessibleFilter === "yes" ? "Yes — published" : "No — published"}`, onRemove: () => { setAdaAccessibleFilter(""); removeUrlFilter("adaAccessible"); } });
   }
   if (activeListingType !== "all" && !hasHealthcareProfessionalScope) {
-    activeFilters.push({ label: activeListingType, onRemove: () => setActiveListingType("all") });
+    activeFilters.push({ label: activeListingType, onRemove: () => changeDirectoryFilters({ type: "all" }) });
   }
   if (searchQuery) {
     activeFilters.push({ label: `🔍 "${searchQuery}"`, onRemove: () => { setSearchInput(""); setSearchQuery(""); } });
@@ -1554,6 +1565,10 @@ export default function DirectoryPage() {
     setUserLocation(null);
     setRadiusKm(null);
     setStrictRadiusOnly(false);
+    setDbSortBy("relevance");
+    setDbOffset(0);
+    if (debounceRef.current) clearTimeout(debounceRef.current);
+    setLocation(hasHealthcareProfessionalScope ? "/directory?type=healthcare" : "/directory");
   };
 
   const directoryHref = (overrides: Partial<{
@@ -1574,7 +1589,7 @@ export default function DirectoryPage() {
       condition: conditionFilter,
       ...overrides,
     };
-    if (values.type !== "all") next.set("type", values.type);
+    if (values.type !== "all" || values.condition) next.set("type", values.type);
     if (values.condition) next.set("condition", values.condition);
     if (values.region !== "all") next.set("region", values.region);
     if (values.country) next.set("country", values.country);
@@ -1598,11 +1613,12 @@ export default function DirectoryPage() {
     ...(geoState ? [{ name: geoState, href: directoryHref({ city: "" }) }] : []),
     ...(cityFilter ? [{ name: cityFilter, href: directoryHref() }] : []),
   ];
-  const locationTitle = geoState || geoCountry || cityFilter || (activeRegion !== "all" ? REGION_LABELS[activeRegion]?.label : null) || detectedState || detectedCity || detectedCountry;
+  const locationTitle = geoState || geoCountry || cityFilter || (activeRegion !== "all" ? REGION_LABELS[activeRegion]?.label : null);
   const isDentistDirectory = activeListingType === "Professional" && professionFilter.trim().toLowerCase() === "dentist";
   const isHealthcareDirectory = !isDentistDirectory && (isLegacyDentistryDefault || effectiveUrlType.trim().toLowerCase() === "healthcare" || activeCategory === "Rehabilitation" || activeCategory === "Inclusive Dentistry");
   const isNewYorkScope = activeRegion === "usa" && geoState === "New York";
-  const isFullDirectory = !conditionFilter && !isHealthcareDirectory && !isDentistDirectory && activeListingType === "Professional";
+  const isFullDirectory = !conditionFilter && !isHealthcareDirectory && !isDentistDirectory && activeListingType === "all";
+  const resultTypeLabel = activeListingType === "all" ? "Listings" : activeListingType === "Organization" ? "Organizations" : "Professionals";
   const professionalResultLabel = isDentistDirectory ? "Dentists" : isHealthcareDirectory ? "Healthcare Professionals" : "Professionals";
   const directoryTitle = conditionFilter
     ? `${locationTitle ? `${locationTitle} ` : ""}${conditionFilter}${isDentistDirectory ? " Dentist Directory" : ` ${listingTypeLabel}`}`
@@ -1650,7 +1666,7 @@ export default function DirectoryPage() {
             ? "Search published dentist classifications by exact location, published insurance detail, and other available provider fields."
             : isHealthcareDirectory || activeListingType === "Professional"
             ? "Search published disability and healthcare professionals by name, specialty, condition, service, and exact location."
-            : "Search disability organizations by service, condition, and exact location."}
+            : activeListingType === "all" ? "Search all public professionals and organizations by state, province, condition, name, specialty, and service." : "Search disability organizations by service, condition, and exact location."}
         url={directoryCanonicalHref}
         breadcrumbs={[
           ...directoryBreadcrumb.map(({ name, href }) => ({ name, url: href })),
@@ -1660,14 +1676,14 @@ export default function DirectoryPage() {
       <PageLayout
       title={directoryTitle}
       subtitle={conditionFilter
-        ? `Professional support matched to ${conditionFilter}. Use the exact country, state or province, and city controls to narrow the results.`
+        ? `Published ${resultTypeLabel.toLowerCase()} matched to ${conditionFilter}. Use the exact country, state or province, and city controls to narrow the results.`
         : isDentistDirectory
           ? "Published dentist classifications. Use exact location and source-published details to narrow results."
           : isHealthcareDirectory || activeListingType === "Professional"
           ? "Published professionals across 100+ countries. Results match professional details; location controls determine geographic scope."
-          : "Published disability-support organizations across 100+ countries. Use location controls to narrow geographic scope."}
+          : activeListingType === "all" ? "All public professionals and organizations in one directory. Filter by state or province and condition, then sort the matching results." : "Published disability-support organizations across 100+ countries. Use location controls to narrow geographic scope."}
       heroColor="oklch(0.22 0.06 240)"
-      badge={`${totalMatchedListings.toLocaleString()} ${activeListingType === "Organization" ? "Organizations" : "Professionals"}`}
+      badge={`${dbFetching && !dbData ? "Loading" : totalMatchedListings.toLocaleString()} ${resultTypeLabel}`}
       breadcrumb={directoryBreadcrumb.map(({ name, href }) => ({ label: name, href }))}
       breadcrumbAccessory={<RecentlyViewed variant="light" excludeHref={directorySearchHref} className="mb-4" onOpenProfile={openRecentProfile} />}
     >
@@ -1698,15 +1714,62 @@ export default function DirectoryPage() {
           isAuthenticated={isAuthenticated}
           hasAccountLocation={Boolean(accountLocationQuery.data)}
           distanceActive={Boolean(userLocation && isAuthenticated)}
-          filteredCount={totalMatchedListings}
+          filteredCount={dbData ? dbTotal : null}
+          stateCounts={filterCounts?.state}
+          countsFetching={filterCountsFetching}
           onRegionChange={(r) => updateDirectoryLocationScope({ region: r })}
           onCountryChange={(country) => updateDirectoryLocationScope({ region: activeRegion, country })}
-          onStateChange={(state) => updateDirectoryLocationScope({ region: activeRegion, country: geoCountry, state })}
+          onStateChange={(state) => {
+            const [region, ...parts] = state.split(":");
+            if (activeRegion === "all" && (region === "usa" || region === "canada")) updateDirectoryLocationScope({ region, state: parts.join(":") });
+            else updateDirectoryLocationScope({ region: activeRegion, country: geoCountry, state });
+          }}
           onCityChange={(city) => updateDirectoryLocationScope({ region: activeRegion, country: geoCountry, state: geoState, city })}
           onSearchInput={handleSearchInput}
           onUseAccountZip={activateSavedPostalDistance}
         />
 
+
+        <section className="mb-6 rounded-2xl border border-teal-200 bg-teal-50/60 p-4" aria-labelledby="directory-browse-heading">
+          <h2 id="directory-browse-heading" className="text-base font-bold text-slate-950">Browse the directory</h2>
+          <p className="mt-1 text-sm leading-6 text-slate-700">Choose a listing type and condition. State / province sorting groups results by country; listings without a recorded state appear last.</p>
+          <div className="mt-4 grid min-w-0 gap-4 md:grid-cols-3 md:items-start">
+            <label className="block">
+              <span className="text-xs font-semibold uppercase tracking-wider text-slate-700" id={`${directoryId}-type-label`}>Listing type</span>
+              <select aria-labelledby={`${directoryId}-type-label`} value={activeListingType} disabled={hasHealthcareProfessionalScope || isDentistDirectory} onChange={event => changeDirectoryFilters({ type: event.target.value, profession: null, insurance: null, ageGroup: null, visitType: null, availability: null, telehealth: null, adaAccessible: null, sedation: null })} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700 disabled:bg-slate-100">
+                <option value="all">All listings — professionals &amp; organizations</option>
+                <option value="Professional">Professionals</option>
+                <option value="Organization">Organizations</option>
+              </select>
+              {(hasHealthcareProfessionalScope || isDentistDirectory) && <span className="mt-1 block text-xs text-slate-600">This specialized search stays professional-only. <Link href="/directory" className="underline text-teal-800">Open all listings</Link></span>}
+            </label>
+              <label className="block">
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate-700" id={`${directoryId}-condition-label`}>Condition</span>
+                <select aria-labelledby={`${directoryId}-condition-label`} value={conditionFilter} onChange={(event) => changeDirectoryFilters({ condition: event.target.value })} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
+                  <option value="">{!filterCounts && filterCountsFetching ? "Loading matching conditions…" : filterCounts && filterCounts.condition.total === 0 ? "No matching conditions" : filterOptionLabel("Any condition", filterCounts?.condition.total, filterCountsFetching)}</option>
+                  {visibleConditionFilterOptions.map(option => <option key={option} value={option}>{filterOptionLabel(option, filterCounts?.condition.values[option], filterCountsFetching)}</option>)}
+                </select>
+                <span className="mt-1 block text-xs text-slate-500">{activeListingType === "Professional" ? "Only conditions with matching professionals are listed." : "Only conditions with matching public listings in the current location and listing type appear. Counts reflect your other filters."}</span>
+              </label>
+              {/* Sort dropdown */}
+              <div className="min-w-0">
+                <label htmlFor={`${directoryId}-sort`} className="block text-xs font-semibold uppercase tracking-wider text-slate-700">Sort by:</label>
+                <select
+                  id={`${directoryId}-sort`}
+                  value={dbSortBy}
+                  onChange={e => changeDirectoryFilters({ sort: e.target.value === "relevance" ? null : e.target.value })}
+                  className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700"
+                >
+                  <option value="relevance">Best Match</option>
+                  <option value="state_asc">State / province A → Z (by country)</option>
+                  <option value="name_asc">A → Z</option>
+                  <option value="name_desc">Z → A</option>
+                  <option value="newest">Recently Added</option>
+                  {isAuthenticated && userLocation && <option value="distance">Distance from my ZIP</option>}
+                </select>
+              </div>
+          </div>
+        </section>
         {activeListingType !== "Organization" && (
           <section className="mb-6 rounded-2xl border border-teal-100 bg-teal-50/70 p-4" aria-labelledby="quick-specialty-finder-heading">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
@@ -1717,7 +1780,7 @@ export default function DirectoryPage() {
               </div>
               <label className="block min-w-0 sm:w-[23rem]">
                 <span className="sr-only">Find a specialty</span>
-                <select value={professionFilter} onChange={event => { setProfessionFilter(event.target.value); setShowFilters(true); }} className="w-full rounded-xl border border-teal-200 bg-white px-3 py-3 text-sm font-bold text-slate-900 outline-none focus:border-teal-700 focus:ring-4 focus:ring-teal-100">
+                <select value={professionFilter} onChange={event => { changeDirectoryFilters({ profession: event.target.value, ...(event.target.value ? { type: "Professional" } : {}) }); setShowFilters(true); }} className="w-full rounded-xl border border-teal-200 bg-white px-3 py-3 text-sm font-bold text-slate-900 outline-none focus:border-teal-700 focus:ring-4 focus:ring-teal-100">
                   <option value="">{filterOptionLabel("Any specialty", filterCounts?.profession.total, filterCountsFetching)}</option>
                   {visibleProfessionFilterOptions.map(option => <option key={option} value={option}>{filterOptionLabel(option, filterCounts?.profession.values[option], filterCountsFetching)}</option>)}
                 </select>
@@ -1741,28 +1804,12 @@ export default function DirectoryPage() {
           </section>
         )}
 
-        <DirectoryCoverageReport />
-
-        <section id="why-use-this-directory" className="mb-6 border-y border-teal-100 bg-teal-50/70 py-5 scroll-mt-28" aria-labelledby="why-use-directory-heading">
-          <div className="mx-auto grid max-w-5xl gap-5 px-5 md:grid-cols-[1fr_1.35fr] md:items-start">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-800">How Ability Village directory results work</p>
-              <h2 id="why-use-directory-heading" className="mt-2 text-2xl font-bold text-slate-950" style={{ fontFamily: "'Playfair Display', serif" }}>Why use this directory?</h2>
-            </div>
-            <div className="space-y-2 text-sm leading-6 text-slate-700">
-              <p><strong>Start with location.</strong> Your country, state or province, and city selections are authoritative. Broaden them only when you choose to.</p>
-              <p><strong>Use published details.</strong> Search and filters match provider names, specialties, services, conditions, and other information recorded in a listing—not streets or location labels.</p>
-              <p><strong>Confirm before deciding.</strong> Listings are a discovery aid, not a clinical recommendation or guarantee of availability, insurance coverage, accessibility, or fit. Contact the provider directly to verify current details.</p>
-            </div>
-          </div>
-        </section>
-
         {/* ── Prominent Search Bar ── */}
         <div className="mb-6 bg-white rounded-2xl border border-gray-200 shadow-md p-4">
           <div className="flex items-center gap-2 mb-3">
             <Search className="h-5 w-5 text-teal-600" />
-            <h2 className="text-base font-bold text-gray-900"><label htmlFor={`${directoryId}-search`}>{activeListingType === "Organization" ? "Search Organizations" : "Search Professionals"}</label></h2>
-            <span className="ml-auto text-xs text-gray-600">{totalMatchedListings.toLocaleString()} {activeListingType === "Organization" ? "organizations" : "professionals"}</span>
+            <h2 className="text-base font-bold text-gray-900"><label htmlFor={`${directoryId}-search`}>{activeListingType === "all" ? "Search All Listings" : activeListingType === "Organization" ? "Search Organizations" : "Search Professionals"}</label></h2>
+            <span className="ml-auto text-xs text-gray-600">{dbData ? totalMatchedListings.toLocaleString() : "Loading"} {resultTypeLabel.toLowerCase()}</span>
           </div>
             <div className="flex flex-wrap gap-3 sm:flex-nowrap">
             <div className="relative min-w-0 flex-1 basis-full sm:basis-auto">
@@ -1854,7 +1901,7 @@ export default function DirectoryPage() {
             <p role="status" className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-950">That looks like a location rather than a provider detail. Use the country, state or province, and city controls above to choose where to search.</p>
           )}
           {/* Submit org link */}
-          <div className="mt-3 pt-3 border-t border-gray-100 flex items-center justify-between">
+          <div className="mt-3 flex flex-col items-start gap-3 border-t border-gray-100 pt-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-3">
               <p className="text-xs text-gray-500">Can't find a {activeListingType === "Organization" ? "support organization" : "professional"}? Help us grow the directory.</p>
               <Link href="/medical-tourism" className="inline-flex items-center gap-1 text-xs font-semibold text-teal-700 hover:text-teal-900">
@@ -1863,7 +1910,7 @@ export default function DirectoryPage() {
             </div>
             <button
               onClick={() => setShowSubmitModal(true)}
-              className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-orange-50 text-orange-700 border border-orange-200 hover:bg-orange-100 transition-colors"
+              className="flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg border border-orange-200 bg-orange-50 px-3 py-1.5 text-xs font-semibold text-orange-700 transition-colors hover:bg-orange-100"
             >
               <PlusCircle className="h-3.5 w-3.5" />
               Submit an Organization
@@ -1944,19 +1991,11 @@ export default function DirectoryPage() {
             <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               <label className="block">
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Profession</span>
-                <select value={professionFilter} onChange={(event) => setProfessionFilter(event.target.value)} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
+                <select value={professionFilter} onChange={(event) => changeDirectoryFilters({ profession: event.target.value, ...(event.target.value ? { type: "Professional" } : {}) })} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
                   <option value="">{filterOptionLabel("Any profession", filterCounts?.profession.total, filterCountsFetching)}</option>
                   {visibleProfessionFilterOptions.map(option => <option key={option} value={option}>{filterOptionLabel(option, filterCounts?.profession.values[option], filterCountsFetching)}</option>)}
                 </select>
                 <span className="mt-1 block text-xs text-slate-500">Only specialties with matching professionals are listed.</span>
-              </label>
-              <label className="block">
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Condition</span>
-                <select value={conditionFilter} onChange={(event) => setConditionFilter(event.target.value)} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
-                  <option value="">{!filterCounts && filterCountsFetching ? "Loading matching conditions…" : filterCounts && filterCounts.condition.total === 0 ? "No matching conditions" : filterOptionLabel("Any condition", filterCounts?.condition.total, filterCountsFetching)}</option>
-                  {visibleConditionFilterOptions.map(option => <option key={option} value={option}>{filterOptionLabel(option, filterCounts?.condition.values[option], filterCountsFetching)}</option>)}
-                </select>
-                <span className="mt-1 block text-xs text-slate-500">Only conditions with matching professionals are listed.</span>
               </label>
               <label className="block">
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Insurance</span>
@@ -2207,41 +2246,10 @@ export default function DirectoryPage() {
           </section>
         )}
 
-        {/* Curated listing results: keep mixed types distinct and correctly labeled. */}
-        {viewMode === "list" && activeListingType !== "all" && visibleFeatured.length > 0 && <StaticListingGrid title={conditionFilter ? "Featured Matches" : `Featured ${activeListingType === "Professional" ? professionalResultLabel : "Organizations"}`} items={visibleFeatured} distanceMap={distanceMap} distanceUnit={distanceUnit} isAuthenticated={isAuthenticated} onUpdateLocation={updateLocationFromDirectory} claimVerifiedSet={claimVerifiedSet} />}
-        {viewMode === "list" && activeListingType !== "all" && visibleRest.length > 0 && <StaticListingGrid title={conditionFilter ? "Additional Matches" : `More ${activeListingType === "Professional" ? professionalResultLabel : "Organizations"}`} items={visibleRest} distanceMap={distanceMap} distanceUnit={distanceUnit} isAuthenticated={isAuthenticated} onUpdateLocation={updateLocationFromDirectory} claimVerifiedSet={claimVerifiedSet} />}
-        {viewMode === "list" && activeListingType === "all" && <>
-          <StaticListingGrid title="Featured Professionals" items={visibleFeaturedProfessionals} distanceMap={distanceMap} distanceUnit={distanceUnit} isAuthenticated={isAuthenticated} onUpdateLocation={updateLocationFromDirectory} claimVerifiedSet={claimVerifiedSet} />
-          <StaticListingGrid title="Featured Organizations" items={visibleFeaturedOrganizations} distanceMap={distanceMap} distanceUnit={distanceUnit} isAuthenticated={isAuthenticated} onUpdateLocation={updateLocationFromDirectory} claimVerifiedSet={claimVerifiedSet} />
-          <StaticListingGrid title="Professionals" items={visibleRestProfessionals} distanceMap={distanceMap} distanceUnit={distanceUnit} isAuthenticated={isAuthenticated} onUpdateLocation={updateLocationFromDirectory} claimVerifiedSet={claimVerifiedSet} />
-          <StaticListingGrid title="Organizations" items={visibleRestOrganizations} distanceMap={distanceMap} distanceUnit={distanceUnit} isAuthenticated={isAuthenticated} onUpdateLocation={updateLocationFromDirectory} claimVerifiedSet={claimVerifiedSet} />
-        </>}
-
-        {/* Load More pagination */}
-        {viewMode === "list" && hasMore && (
-          <div className="mt-8 text-center">
-            <p className="text-sm text-gray-500 mb-3">
-              Showing <strong>{totalVisible.toLocaleString()}</strong> of <strong>{filtered.length.toLocaleString()}</strong> listings
-            </p>
-            <button
-              onClick={() => setVisibleCount(c => c + STATIC_DIRECTORY_PAGE_SIZE)}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm text-white transition-all hover:-translate-y-0.5 shadow-sm"
-              style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
-            >
-              Load More Listings
-            </button>
-          </div>
-        )}
-        {viewMode === "list" && !hasMore && filtered.length > STATIC_DIRECTORY_PAGE_SIZE && (
-          <div className="mt-6 text-center text-sm text-gray-400">
-            All {filtered.length.toLocaleString()} listings shown
-          </div>
-        )}
-
         {/* ── DB-backed directory results (39,000+ from the directory) ── */}
         {viewMode === "list" && (
-          <div className="mt-12">
-            {/* Section header with sort dropdown */}
+          <div className="mt-12" data-testid="directory-results" aria-busy={dbFetching}>
+            {/* Complete public result set */}
             <div className="flex flex-wrap items-center gap-3 mb-3">
               <div className="h-1 w-10 rounded-full" style={{ backgroundColor: "oklch(0.48 0.12 192)" }} />
               <h2 className="text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>
@@ -2250,28 +2258,13 @@ export default function DirectoryPage() {
               <span className="text-xs px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-100 font-semibold">
                 {dbFetching ? "Loading..." : `${dbTotal.toLocaleString()} results`}
               </span>
-              {/* Sort dropdown */}
-              <div className="ml-auto flex items-center gap-2">
-                <label htmlFor={`${directoryId}-sort`} className="text-xs text-gray-500 font-medium whitespace-nowrap">Sort by:</label>
-                <select
-                  id={`${directoryId}-sort`}
-                  value={dbSortBy}
-                  onChange={e => { setDbSortBy(e.target.value as typeof dbSortBy); setDbOffset(0); }}
-                  className="text-xs border border-gray-200 rounded-lg px-2.5 py-1.5 bg-white text-gray-700 font-medium focus:outline-none focus:ring-2 focus:ring-teal-400 cursor-pointer"
-                >
-                  <option value="relevance">Best Match</option>
-                  <option value="name_asc">A → Z</option>
-                  <option value="name_desc">Z → A</option>
-                  <option value="newest">Recently Added</option>
-                  {isAuthenticated && userLocation && <option value="distance">Distance from my ZIP</option>}
-                </select>
-              </div>
+
             </div>
             <p className="text-sm text-gray-500 mb-5">
               {conditionFilter
                 ? isDentistDirectory
                   ? `Published dentist classifications matched to ${conditionFilter}. A condition match is source-reported information, not a guarantee of care fit, availability, insurance, accommodations, or treatment.`
-                  : `Professional matches for ${conditionFilter}, including therapists, doctors, specialists, and support services. Click any card for full details.`
+                  : `Published ${resultTypeLabel.toLowerCase()} matched to ${conditionFilter}. Click a card for source-reported details and confirm current support directly.`
                 : isDentistDirectory
                   ? "Published dentist classifications in the Ability Village directory. Insurance details are discovery signals only; confirm current participation and care directly with the practice."
                   : activeListingType === "Professional"
@@ -2293,7 +2286,12 @@ export default function DirectoryPage() {
               className="mb-5"
             />
 
-            {dbFetching && dbOffset === 0 ? (
+            {dbError ? (
+              <div role="alert" className="rounded-xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-950">
+                <p>The full directory could not load. Your filters are kept; please try again.</p>
+                <button type="button" onClick={() => void retryDirectorySearch()} className="mt-3 min-h-11 rounded-lg bg-teal-800 px-4 py-2 font-bold text-white">Try loading directory again</button>
+              </div>
+            ) : dbFetching && dbOffset === 0 ? (
               <div className="flex items-center justify-center py-12">
                 <Loader2 className="h-8 w-8 animate-spin text-teal-600" />
                 <span className="ml-3 text-gray-500">Loading directory...</span>
@@ -2307,14 +2305,14 @@ export default function DirectoryPage() {
             ) : (
               <>
                 <div className="space-y-9">
-                  {([
+                  {(activeListingType === "all" ? [{ key: "all", label: "All listings", items: readableDbResults }] : [
                     { key: "Professional", label: "Professionals", items: activeListingType === "Organization" ? [] : dbProfessionalResults },
                     { key: "Organization", label: "Organizations", items: activeListingType === "Professional" ? [] : dbOrganizationResults },
-                  ] as const).map(section => section.items.length > 0 && (
+                  ]).map(section => section.items.length > 0 && (
                     <section key={section.key} aria-labelledby={`directory-${section.key.toLowerCase()}-heading`}>
                       {activeListingType === "all" && <div className="mb-4 flex items-center gap-3"><h3 id={`directory-${section.key.toLowerCase()}-heading`} className="text-xl font-bold text-slate-900" style={{ fontFamily: "'Playfair Display', serif" }}>{section.label}</h3><span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-600">{section.items.length} on this page</span></div>}
                       <div className="grid min-w-0 grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-                        {section.items.map((listing: any) => <DbDirectoryCard key={listing.id} listing={listing} distanceKm={dbDistanceMap[String(listing.id)]} distanceUnit={distanceUnit} isAuthenticated={isAuthenticated} onUpdateLocation={updateLocationFromDirectory} onOpen={() => {
+                        {section.items.map((listing: any) => <DbDirectoryCard key={listing.id} showListingType={activeListingType === "all"} listing={listing} distanceKm={dbDistanceMap[String(listing.id)]} distanceUnit={distanceUnit} isAuthenticated={isAuthenticated} onUpdateLocation={updateLocationFromDirectory} onOpen={() => {
                           setSelectedDbListing(listing);
                           trackRecentlyViewed({ id: `profile:${listing.id}`, kind: "profile", title: listing.name, subtitle: [listing.type, listing.city, listing.state].filter(Boolean).join(" · "), href: `/directory?type=${encodeURIComponent(listing.type)}&q=${encodeURIComponent(listing.name)}`, data: { listing } });
                         }} />)}
@@ -2354,6 +2352,53 @@ export default function DirectoryPage() {
             )}
           </div>
         )}
+
+        {/* Curated listing results: keep mixed types distinct and correctly labeled. */}
+        {viewMode === "list" && activeListingType !== "all" && visibleFeatured.length > 0 && <StaticListingGrid title={conditionFilter ? "Featured Matches" : `Featured ${activeListingType === "Professional" ? professionalResultLabel : "Organizations"}`} items={visibleFeatured} distanceMap={distanceMap} distanceUnit={distanceUnit} isAuthenticated={isAuthenticated} onUpdateLocation={updateLocationFromDirectory} claimVerifiedSet={claimVerifiedSet} />}
+        {viewMode === "list" && activeListingType !== "all" && visibleRest.length > 0 && <StaticListingGrid title={conditionFilter ? "Additional Matches" : `More ${activeListingType === "Professional" ? professionalResultLabel : "Organizations"}`} items={visibleRest} distanceMap={distanceMap} distanceUnit={distanceUnit} isAuthenticated={isAuthenticated} onUpdateLocation={updateLocationFromDirectory} claimVerifiedSet={claimVerifiedSet} />}
+        {viewMode === "list" && activeListingType === "all" && <>
+          <StaticListingGrid title="Featured Professionals" items={visibleFeaturedProfessionals} distanceMap={distanceMap} distanceUnit={distanceUnit} isAuthenticated={isAuthenticated} onUpdateLocation={updateLocationFromDirectory} claimVerifiedSet={claimVerifiedSet} />
+          <StaticListingGrid title="Featured Organizations" items={visibleFeaturedOrganizations} distanceMap={distanceMap} distanceUnit={distanceUnit} isAuthenticated={isAuthenticated} onUpdateLocation={updateLocationFromDirectory} claimVerifiedSet={claimVerifiedSet} />
+          <StaticListingGrid title="Professionals" items={visibleRestProfessionals} distanceMap={distanceMap} distanceUnit={distanceUnit} isAuthenticated={isAuthenticated} onUpdateLocation={updateLocationFromDirectory} claimVerifiedSet={claimVerifiedSet} />
+          <StaticListingGrid title="Organizations" items={visibleRestOrganizations} distanceMap={distanceMap} distanceUnit={distanceUnit} isAuthenticated={isAuthenticated} onUpdateLocation={updateLocationFromDirectory} claimVerifiedSet={claimVerifiedSet} />
+        </>}
+
+        {/* Load More pagination */}
+        {viewMode === "list" && hasMore && (
+          <div className="mt-8 text-center">
+            <p className="text-sm text-gray-500 mb-3">
+              Showing <strong>{totalVisible.toLocaleString()}</strong> of <strong>{filtered.length.toLocaleString()}</strong> listings
+            </p>
+            <button
+              onClick={() => setVisibleCount(c => c + STATIC_DIRECTORY_PAGE_SIZE)}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm text-white transition-all hover:-translate-y-0.5 shadow-sm"
+              style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
+            >
+              Load More Listings
+            </button>
+          </div>
+        )}
+        {viewMode === "list" && !hasMore && filtered.length > STATIC_DIRECTORY_PAGE_SIZE && (
+          <div className="mt-6 text-center text-sm text-gray-400">
+            All {filtered.length.toLocaleString()} listings shown
+          </div>
+        )}
+
+        <DirectoryCoverageReport />
+
+        <section id="why-use-this-directory" className="mb-6 border-y border-teal-100 bg-teal-50/70 py-5 scroll-mt-28" aria-labelledby="why-use-directory-heading">
+          <div className="mx-auto grid max-w-5xl gap-5 px-5 md:grid-cols-[1fr_1.35fr] md:items-start">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-800">How Ability Village directory results work</p>
+              <h2 id="why-use-directory-heading" className="mt-2 text-2xl font-bold text-slate-950" style={{ fontFamily: "'Playfair Display', serif" }}>Why use this directory?</h2>
+            </div>
+            <div className="space-y-2 text-sm leading-6 text-slate-700">
+              <p><strong>Start with location.</strong> Your country, state or province, and city selections are authoritative. Broaden them only when you choose to.</p>
+              <p><strong>Use published details.</strong> Search and filters match provider names, specialties, services, conditions, and other information recorded in a listing—not streets or location labels.</p>
+              <p><strong>Confirm before deciding.</strong> Listings are a discovery aid, not a clinical recommendation or guarantee of availability, insurance coverage, accessibility, or fit. Contact the provider directly to verify current details.</p>
+            </div>
+          </div>
+        </section>
 
         {/* Browse by region summary (list mode only) */}
         {viewMode === "list" && activeRegion === "all" && filtered.length > 0 && (

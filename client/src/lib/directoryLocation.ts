@@ -17,6 +17,7 @@ export type DirectoryLocationScope = {
 
 export function normalizeDirectoryListingType(urlType: string, condition: string): DirectoryListingType {
   const normalized = urlType.trim().toLowerCase();
+  if (normalized === "all") return "all";
   if (normalized === "organization") return "Organization";
   if (normalized === "professional" || normalized === "healthcare") return "Professional";
   return condition.trim() ? "Professional" : "all";
@@ -84,4 +85,12 @@ export function buildDirectoryLocationHref({
 
   const query = params.toString();
   return `/directory${query ? `?${query}` : ""}`;
+}
+
+export type DirectorySort = "relevance" | "name_asc" | "name_desc" | "newest" | "distance" | "state_asc";
+
+export function normalizeDirectorySort(value: string | null): DirectorySort {
+  return ["name_asc", "name_desc", "newest", "distance", "state_asc"].includes(value ?? "")
+    ? value as DirectorySort
+    : "relevance";
 }

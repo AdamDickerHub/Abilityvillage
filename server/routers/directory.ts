@@ -97,7 +97,7 @@ const directorySearchInputSchema = z.object({
   sedationOnly: z.boolean().optional().default(false),
   category: z.string().max(128).optional(),
   type: z.enum(["Organization", "Professional", "all"]).default("all"),
-  sortBy: z.enum(["relevance", "name_asc", "name_desc", "newest", "distance"]).default("relevance"),
+  sortBy: z.enum(["relevance", "name_asc", "name_desc", "newest", "distance", "state_asc"]).default("relevance"),
   originLat: z.number().min(-90).max(90).optional(),
   originLng: z.number().min(-180).max(180).optional(),
   strictRadiusOnly: z.boolean().optional().default(false),
@@ -107,7 +107,7 @@ const directorySearchInputSchema = z.object({
 });
 
 type DirectorySearchInput = z.infer<typeof directorySearchInputSchema>;
-type DirectoryFacetKey = "profession" | "condition" | "insurance" | "language" | "ageGroup" | "visitType" | "availability" | "adaAccessible" | "sedation" | "veteranBranch" | "veteranEra" | "veteranBenefit";
+type DirectoryFacetKey = "state" | "profession" | "condition" | "insurance" | "language" | "ageGroup" | "visitType" | "availability" | "adaAccessible" | "sedation" | "veteranBranch" | "veteranEra" | "veteranBenefit";
 
 const DIRECTORY_FACET_PROFESSIONS = [
   "Acupuncturist", "Allergist / Immunologist", "Behavior analyst", "Cardiologist", "Chiropractor", "Clinic/center",
@@ -132,6 +132,65 @@ const DIRECTORY_FACET_ADA = ["yes", "no"] as const;
 
 function getDirectoryRows(result: any): any[] {
   return Array.isArray(result?.[0]) ? result[0] : Array.isArray(result) ? result : [];
+}
+
+function directoryStateNameExpression() {
+  const expandedState = (hierarchy: typeof USA) => sql`CASE UPPER(TRIM(COALESCE(state, '')))
+    ${sql.join(hierarchy.level2.map(({ value, label }) => sql`WHEN ${value.toUpperCase()} THEN ${label.toLowerCase()}`), sql` `)}
+    ${hierarchy.region === "usa" ? sql`WHEN 'DISTRICT OF COLUMBIA' THEN 'washington d.c.' WHEN 'WASHINGTON DC' THEN 'washington d.c.'` : sql`WHEN 'QUEBEC' THEN 'québec' WHEN 'NEWFOUNDLAND AND LABRADOR' THEN 'newfoundland & labrador'`}
+    ELSE LOWER(TRIM(COALESCE(state, ''))) END`;
+  // Expand codes only in their own country; e.g. Australia's WA is not Washington.
+  return sql`CASE
+    WHEN LOWER(TRIM(country)) IN ('canada', 'ca') THEN ${expandedState(CANADA)}
+    WHEN LOWER(TRIM(country)) IN ('usa', 'us', 'u.s.', 'u.s.a.', 'united states', 'united states of america') THEN ${expandedState(USA)}
+    ELSE LOWER(TRIM(COALESCE(state, ''))) END`;
+}
+
+function directoryStateSelectionPredicate(stateCode: string, fullName: string | undefined, region: string | undefined) {
+  const exact = fullName ? sql`(UPPER(TRIM(state)) = ${stateCode} OR LOWER(TRIM(state)) = LOWER(${fullName}))` : sql`UPPER(TRIM(state)) = ${stateCode}`;
+  if (region === "canada" && stateCode === "QC") return sql`(${exact} OR LOWER(TRIM(state)) = 'quebec')`;
+  if (region === "canada" && stateCode === "NL") return sql`(${exact} OR LOWER(TRIM(state)) = 'newfoundland and labrador')`;
+  if (region !== "canada" && stateCode === "DC") return sql`(${exact} OR LOWER(TRIM(state)) IN ('district of columbia', 'washington dc'))`;
+  return exact;
+}
+
+function directoryStateOrderBy() {
+  // Keep this in SQL so the complete match set is ordered before LIMIT/OFFSET.
+  const stateSortKey = directoryStateNameExpression();
+  return sql`ORDER BY (NULLIF(TRIM(state), '') IS NULL) ASC,
+    LOWER(TRIM(country)) ASC, ${stateSortKey} ASC, LOWER(TRIM(name)) ASC, id ASC`;
+}
+
+async function getStateFacetCounts(
+  db: NonNullable<Awaited<ReturnType<typeof getDb>>>,
+  input: DirectorySearchInput,
+  distanceKmExpression: ReturnType<typeof sql>,
+) {
+  const normalizedRegion = sql`CASE
+    WHEN LOWER(TRIM(country)) IN ('canada', 'ca') THEN 'canada'
+    WHEN LOWER(TRIM(country)) IN ('usa', 'us', 'u.s.', 'u.s.a.', 'united states', 'united states of america') THEN 'usa'
+    ELSE NULL END`;
+  const result = await db.execute(sql`SELECT ${normalizedRegion} AS facetRegion,
+    ${directoryStateNameExpression()} AS facetState, COUNT(*) AS total
+    FROM directory_listings ${buildFacetWhere(input, "state", distanceKmExpression)}
+    GROUP BY facetRegion, facetState`) as any;
+  const values: Record<string, number> = {};
+  const canonicalKeys = new Map<string, string>();
+  for (const hierarchy of [USA, CANADA]) {
+    for (const { label } of hierarchy.level2) {
+      const key = `${hierarchy.region}:${label}`;
+      values[key] = 0;
+      canonicalKeys.set(`${hierarchy.region}:${label.toLowerCase()}`, key);
+    }
+  }
+  let total = 0;
+  for (const row of getDirectoryRows(result)) {
+    const count = Number(row.total ?? 0);
+    total += count;
+    const key = canonicalKeys.get(`${row.facetRegion}:${row.facetState}`);
+    if (key) values[key] += count;
+  }
+  return { total, values };
 }
 
 function workbookOrLegacyPredicate(workbook: ReturnType<typeof sql>, legacy: ReturnType<typeof sql>) {
@@ -227,7 +286,7 @@ function buildFacetWhere(input: DirectorySearchInput, exclude: DirectoryFacetKey
   if (normalizedConditionTerms.length > 0) add("condition", conditionPredicate(normalizedConditionTerms));
   if (region && region !== "all") add(null, sql`region = ${region}`);
   if (country?.trim()) add(null, sql`LOWER(country) = LOWER(${country.trim()})`);
-  if (normalizedState) add(null, expandedStateName ? sql`(UPPER(TRIM(state)) = ${normalizedState} OR LOWER(TRIM(state)) = LOWER(${expandedStateName}))` : sql`UPPER(TRIM(state)) = ${normalizedState}`);
+  if (normalizedState) add("state", directoryStateSelectionPredicate(normalizedState, expandedStateName, region));
   if (city?.trim()) add(null, sql`LOWER(city) = LOWER(${city.trim()})`);
   if (service?.trim()) {
     const serviceTerm = `%${service.trim()}%`;
@@ -371,9 +430,7 @@ export const directoryRouter = router({
         whereParts.push(sql`LOWER(country) = LOWER(${normalizedCountry!})`);
       }
       if (hasState) {
-        whereParts.push(expandedStateName
-          ? sql`(UPPER(TRIM(state)) = ${normalizedState!} OR LOWER(TRIM(state)) = LOWER(${expandedStateName}))`
-          : sql`UPPER(TRIM(state)) = ${normalizedState!}`);
+        whereParts.push(directoryStateSelectionPredicate(normalizedState!, expandedStateName, region));
       }
       if (hasCity) {
         whereParts.push(sql`LOWER(city) = LOWER(${normalizedCity!})`);
@@ -468,6 +525,8 @@ export const directoryRouter = router({
         ? sql`ORDER BY name ASC`
         : sortBy === "name_desc"
         ? sql`ORDER BY name DESC`
+        : sortBy === "state_asc"
+        ? directoryStateOrderBy()
         : sortBy === "newest"
         ? sql`ORDER BY id DESC`
         : sortBy === "distance" && hasDistanceOrigin
@@ -531,9 +590,9 @@ export const directoryRouter = router({
     }),
 
   /**
-   * Count the complete public professional records matching each visible filter
-   * choice. Each facet excludes only its own active value, so a visitor can see
-   * the result total they would get before changing that particular control.
+   * Count complete public records matching each visible filter choice. Conditions
+   * follow the requested listing type; provider and Veterans facets retain their
+   * own scopes. Each facet excludes only its own active value.
    */
   getFilterCounts: publicProcedure
     .input(directorySearchInputSchema)
@@ -568,9 +627,9 @@ export const directoryRouter = router({
       const organizationInput = { ...input, type: "Organization" as const };
       const conditionOptions = Array.from(new Set(conditions.map(condition => condition.name))).sort((a, b) => a.localeCompare(b));
 
-      const [profession, condition, insurance, language, ageGroup, visitType, availability, adaAccessible, sedation, veteranBranch, veteranEra, veteranBenefit] = await Promise.all([
+      const [profession, condition, insurance, language, ageGroup, visitType, availability, adaAccessible, sedation, veteranBranch, veteranEra, veteranBenefit, state] = await Promise.all([
         getFacetCountSet(db, professionalInput, "profession", DIRECTORY_FACET_PROFESSIONS, professionPredicate, distanceKmExpression),
-        getFacetCountSet(db, professionalInput, "condition", conditionOptions, option => conditionPredicate(getConditionSearchTerms(option)), distanceKmExpression),
+        getFacetCountSet(db, input, "condition", conditionOptions, option => conditionPredicate(getConditionSearchTerms(option)), distanceKmExpression),
         getFacetCountSet(db, professionalInput, "insurance", DIRECTORY_FACET_INSURANCE, insurancePredicate, distanceKmExpression),
         getFacetCountSet(db, professionalInput, "language", ["English"], option => sql`languages LIKE ${`%${option}%`}`, distanceKmExpression),
         getFacetCountSet(db, professionalInput, "ageGroup", DIRECTORY_FACET_AGE_GROUPS, ageGroupPredicate, distanceKmExpression),
@@ -581,9 +640,10 @@ export const directoryRouter = router({
         getFacetCountSet(db, organizationInput, "veteranBranch", VETERANS_MILITARY_BRANCHES, value => veteransFacetPredicate("Veterans branch", value), distanceKmExpression),
         getFacetCountSet(db, organizationInput, "veteranEra", VETERANS_SERVICE_ERAS, value => veteransFacetPredicate("Veterans service era", value), distanceKmExpression),
         getFacetCountSet(db, organizationInput, "veteranBenefit", VETERANS_BENEFIT_CATEGORIES, value => veteransFacetPredicate("Veterans benefit", value), distanceKmExpression),
+        getStateFacetCounts(db, input, distanceKmExpression),
       ]);
 
-      return { profession, condition, insurance, language, ageGroup, visitType, availability, adaAccessible, sedation, veteranBranch, veteranEra, veteranBenefit };
+      return { profession, condition, insurance, language, ageGroup, visitType, availability, adaAccessible, sedation, veteranBranch, veteranEra, veteranBenefit, state };
     }),
 
   /** Get a single listing by ID */

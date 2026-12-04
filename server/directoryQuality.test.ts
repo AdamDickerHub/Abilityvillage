@@ -97,7 +97,9 @@ describe("directory quality safeguards", () => {
     expect(selector).toContain("setLocation(buildDirectoryLocationHref");
     expect(directory).toContain("normalizeDirectoryLocationScope");
     expect(directory).toContain("updateDirectoryLocationScope");
-    expect(directory).toContain('["region", "country", "state", "province", "city", "nearby"]');
+    expect(directory).toContain('changeDirectoryFilters({ region: scope.region === "all" ? null : scope.region');
+    expect(directory).toContain('country: scope.country ?? null, state: scope.state ?? null, city: scope.city ?? null');
+    expect(directory).toContain('province: null, nearby: null');
     expect(locationContract).toContain('params.set("state", level2Label.trim())');
   });
 
