@@ -272,21 +272,16 @@ export default function MainNavigation({
                 onMouseEnter={() => openMenuPanel("hubs")}
                 onMouseLeave={schedulePanelClose}
               >
-                <NavLink
-                  href="/hubs"
-                  className="whitespace-nowrap rounded-l-lg px-2 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-teal-900"
-                >
-                  Explore Our Hubs
-                </NavLink>
                 <button
                   type="button"
                   aria-expanded={openPanel === "hubs"}
                   aria-controls="header-hubs-panel"
                   onClick={() => openMenuPanel("hubs")}
-                  className={`inline-flex rounded-r-lg py-2 pl-0.5 pr-2 text-sm transition-colors ${openPanel === "hubs" ? "bg-teal-50 text-teal-900" : "text-slate-700 hover:bg-slate-50 hover:text-teal-900"}`}
-                  aria-label="Open Explore Our Hubs menu"
+                  className={`inline-flex min-h-11 items-center gap-1 whitespace-nowrap rounded-lg px-2 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2 ${openPanel === "hubs" ? "bg-teal-50 text-teal-900" : "text-slate-700 hover:bg-slate-50 hover:text-teal-900"}`}
                 >
+                  Hubs
                   <ChevronDown
+                    aria-hidden="true"
                     className={`h-3.5 w-3.5 transition-transform ${openPanel === "hubs" ? "rotate-180" : ""}`}
                   />
                 </button>
@@ -319,11 +314,10 @@ export default function MainNavigation({
             <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
               <NavLink
                 href="/directory"
-                title="Search Directory"
-                className="hidden min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-bold text-teal-800 transition-colors hover:bg-teal-50 hover:text-teal-950 xl:inline-flex"
+                className="hidden min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-bold text-teal-800 transition-colors hover:bg-teal-50 hover:text-teal-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2 xl:inline-flex"
               >
                 <Search aria-hidden="true" className="h-4 w-4" />
-                <span className="sr-only 2xl:not-sr-only">Search Directory</span>
+                <span>Directory</span>
               </NavLink>
               <button
                 type="button"
@@ -562,7 +556,14 @@ export default function MainNavigation({
                 onClick={closeMobileMenu}
                 className="block rounded-xl px-4 py-3 text-base font-bold text-slate-800 hover:bg-slate-50"
               >
-                Explore Our Hubs
+                Hubs
+              </NavLink>
+              <NavLink
+                href="/directory"
+                onClick={closeMobileMenu}
+                className="flex min-h-11 items-center gap-3 rounded-xl bg-teal-50 px-4 py-3 text-base font-bold text-teal-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2"
+              >
+                <Search aria-hidden="true" className="h-4 w-4 shrink-0" /> Directory
               </NavLink>
               <NavLink
                 href="/self-advocates"
@@ -633,13 +634,6 @@ export default function MainNavigation({
               </details>
             </nav>
             <div className="mt-auto space-y-3 border-t border-slate-200 px-5 py-5">
-              <NavLink
-                href="/directory"
-                onClick={closeMobileMenu}
-                className="flex items-center gap-3 rounded-xl bg-teal-50 px-4 py-3 text-sm font-bold text-teal-900"
-              >
-                <Search className="h-4 w-4" /> Search Directory
-              </NavLink>
               <NavLink
                 href="/find-help"
                 onClick={closeMobileMenu}

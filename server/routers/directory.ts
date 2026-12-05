@@ -5,6 +5,7 @@
  *  3. Admin review of suggestions
  */
 import { z } from "zod";
+import { createHash } from "node:crypto";
 import { sql } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 import { adminProcedure, publicProcedure, protectedProcedure, router } from "../_core/trpc";
@@ -19,6 +20,8 @@ import { CANADA, USA } from "../../client/src/data/locationHierarchy";
 import { VETERANS_BENEFIT_CATEGORIES, VETERANS_MILITARY_BRANCHES, VETERANS_SERVICE_ERAS } from "../../shared/veteransDirectory";
 import { NY_DENTAL_WORKBOOK_SOURCE_PREFIX } from "../../shared/nyDentalWorkbook";
 import { nyDentalWorkbookBySourceId } from "./nyDentalWorkbook";
+import { DIRECTORY_RESOURCE_TOPICS, DIRECTORY_RESOURCE_TOPIC_VALUES, type DirectoryResourceTopic } from "../../shared/directoryResourceTopics";
+import { makeRequest, type GeocodingResult } from "../_core/map";
 
 const submitOrgSchema = z.object({
   orgName: z.string().min(2).max(256),
@@ -78,6 +81,9 @@ const directorySearchInputSchema = z.object({
   query: z.string().max(200).optional(),
   condition: z.string().max(200).optional(),
   conditionTerms: z.array(z.string().max(200)).max(12).optional(),
+  additionalConditions: z.array(z.string().trim().min(1).max(200)).max(8).optional(),
+  conditionMatch: z.enum(["any", "all"]).default("any"),
+  resourceTopic: z.enum(DIRECTORY_RESOURCE_TOPIC_VALUES).optional(),
   region: z.string().max(64).optional(),
   country: z.string().max(128).optional(),
   state: z.string().max(128).optional(),
@@ -95,19 +101,52 @@ const directorySearchInputSchema = z.object({
   veteranEra: z.string().max(160).optional(),
   veteranBenefit: z.string().max(160).optional(),
   sedationOnly: z.boolean().optional().default(false),
-  category: z.string().max(128).optional(),
+  category: z.string().max(256).optional(),
   type: z.enum(["Organization", "Professional", "all"]).default("all"),
   sortBy: z.enum(["relevance", "name_asc", "name_desc", "newest", "distance", "state_asc"]).default("relevance"),
   originLat: z.number().min(-90).max(90).optional(),
   originLng: z.number().min(-180).max(180).optional(),
   strictRadiusOnly: z.boolean().optional().default(false),
   radiusKm: z.number().positive().max(5000).optional(),
-  limit: z.number().min(1).max(50).default(20),
-  offset: z.number().min(0).default(0),
+  limit: z.number().int().min(1).max(50).default(20),
+  offset: z.number().int().min(0).default(0),
+}).superRefine((value, ctx) => {
+  if ((value.originLat === undefined) !== (value.originLng === undefined)) {
+    ctx.addIssue({ code: "custom", path: ["originLat"], message: "Provide both origin latitude and longitude." });
+  }
+  if (value.strictRadiusOnly && (value.originLat === undefined || value.originLng === undefined || !value.radiusKm)) {
+    ctx.addIssue({ code: "custom", path: ["radiusKm"], message: "A radius search requires an origin and radius." });
+  }
 });
 
 type DirectorySearchInput = z.infer<typeof directorySearchInputSchema>;
-type DirectoryFacetKey = "state" | "profession" | "condition" | "insurance" | "language" | "ageGroup" | "visitType" | "availability" | "adaAccessible" | "sedation" | "veteranBranch" | "veteranEra" | "veteranBenefit";
+type DirectoryFacetKey = "resourceTopic" | "category" | "state" | "profession" | "condition" | "insurance" | "language" | "ageGroup" | "visitType" | "availability" | "adaAccessible" | "sedation" | "veteranBranch" | "veteranEra" | "veteranBenefit";
+
+const DIRECTORY_COUNT_CACHE_TTL_MS = 30_000;
+const DIRECTORY_COUNT_CACHE_MAX = 64;
+const directoryCountCaches = new WeakMap<object, Map<string, Promise<unknown>>>();
+
+function cachedDirectoryCounts<T>(db: object, input: DirectorySearchInput, load: () => Promise<T>): Promise<T> {
+  // Never retain visitor origins or free-text queries, even as cache keys. Counts
+  // for those contexts still use all original predicates, without shared caching.
+  if (input.query?.trim() || input.originLat !== undefined || input.originLng !== undefined) return load();
+  const context = Object.entries(input).filter(([key]) => !["limit", "offset", "sortBy"].includes(key)).sort(([a], [b]) => a.localeCompare(b));
+  const key = createHash("sha256").update(JSON.stringify(context)).digest("hex");
+  let cache = directoryCountCaches.get(db);
+  if (!cache) { cache = new Map(); directoryCountCaches.set(db, cache); }
+  const existing = cache.get(key);
+  if (existing) return existing as Promise<T>;
+  if (cache.size >= DIRECTORY_COUNT_CACHE_MAX) cache.delete(cache.keys().next().value!);
+  const pending = load();
+  cache.set(key, pending);
+  const remove = () => { if (cache.get(key) === pending) cache.delete(key); };
+  pending.then(() => {
+    // Expire proactively, including when no later request arrives to prune keys.
+    const timer = setTimeout(remove, DIRECTORY_COUNT_CACHE_TTL_MS);
+    timer.unref?.();
+  }, remove);
+  return pending;
+}
 
 const DIRECTORY_FACET_PROFESSIONS = [
   "Acupuncturist", "Allergist / Immunologist", "Behavior analyst", "Cardiologist", "Chiropractor", "Clinic/center",
@@ -200,10 +239,84 @@ function workbookOrLegacyPredicate(workbook: ReturnType<typeof sql>, legacy: Ret
 function conditionPredicate(terms: string[]) {
   const uniqueTerms = Array.from(new Set(terms.map(term => term.trim()).filter(Boolean)));
   const predicates = uniqueTerms.map(term => {
+    // Short condition abbreviations (ADD, ASD, IDD) must be whole tokens, not
+    // incidental text such as "address" or "additional" in a service description.
+    const shortAlias = /^[a-z0-9]{2,4}$/i.test(term);
+    const pattern = `(^|[^[:alnum:]])${term.toLowerCase()}([^[:alnum:]]|$)`;
     const likeTerm = `%${term}%`;
-    return workbookOrLegacyPredicate(sql`conditions LIKE ${likeTerm}`, sql`(conditions LIKE ${likeTerm} OR description LIKE ${likeTerm} OR services LIKE ${likeTerm} OR specialties LIKE ${likeTerm})`);
+    return shortAlias
+      ? workbookOrLegacyPredicate(sql`LOWER(COALESCE(conditions, '')) REGEXP ${pattern}`, sql`(LOWER(COALESCE(conditions, '')) REGEXP ${pattern} OR LOWER(COALESCE(description, '')) REGEXP ${pattern} OR LOWER(COALESCE(services, '')) REGEXP ${pattern} OR LOWER(COALESCE(specialties, '')) REGEXP ${pattern})`)
+      : workbookOrLegacyPredicate(sql`conditions LIKE ${likeTerm}`, sql`(conditions LIKE ${likeTerm} OR description LIKE ${likeTerm} OR services LIKE ${likeTerm} OR specialties LIKE ${likeTerm})`);
   });
   return predicates.length > 0 ? sql`(${sql.join(predicates, sql` OR `)})` : sql`1 = 0`;
+}
+
+function selectedConditionPredicate(input: DirectorySearchInput) {
+  // Synonyms of one condition are always OR; any/all applies only BETWEEN
+  // independently selected conditions, never to a condition's aliases.
+  const selected = Array.from(new Set([input.condition, ...(input.additionalConditions ?? [])].map(value => value?.trim()).filter((value): value is string => Boolean(value))));
+  const groups = selected.map(value => conditionPredicate([
+    ...getConditionSearchTerms(value), ...(value === input.condition?.trim() ? input.conditionTerms ?? [] : []),
+  ]));
+  if (!selected.length && input.conditionTerms?.length) groups.push(conditionPredicate(input.conditionTerms));
+  return groups.length ? sql`(${sql.join(groups, input.conditionMatch === "all" ? sql` AND ` : sql` OR `)})` : null;
+}
+
+function fixedFacetText(columns: ReturnType<typeof sql>[]) {
+  // Fixed catalogue terms never contain a newline. The separator prevents phrases
+  // matching across field boundaries, while NULL fields behave like no match.
+  return sql`CONCAT_WS(CHAR(10), ${sql.join(columns, sql`, `)})`;
+}
+
+function conditionFacetPredicate(option: string) {
+  const terms = Array.from(new Set(getConditionSearchTerms(option).map(term => term.trim()).filter(Boolean)));
+  // Keep general caller-provided LIKE patterns on the original path. Catalogue
+  // labels are literal; reject optimization if future catalogue terms add wildcards.
+  if (terms.some(term => /[%_\\\n\r]/.test(term))) return conditionPredicate(terms);
+  const text = fixedFacetText([sql`conditions`, sql`description`, sql`services`, sql`specialties`]);
+  const matches = (column: ReturnType<typeof sql>) => sql`(${sql.join(terms.map(term => /^[a-z0-9]{2,4}$/i.test(term)
+    ? sql`LOWER(${column}) REGEXP ${`(^|[^[:alnum:]])${term.toLowerCase()}([^[:alnum:]]|$)`}`
+    : sql`${column} LIKE ${`%${term}%`}`), sql` OR `)})`;
+  return workbookOrLegacyPredicate(matches(sql`conditions`), matches(text));
+}
+
+function resourceTopicFacetPredicate(value: DirectoryResourceTopic) {
+  const topic = DIRECTORY_RESOURCE_TOPICS.find(topic => topic.value === value)!;
+  if (topic.terms.some(term => /[%_\\\n\r]/.test(term))) return resourceTopicPredicate(value);
+  const text = fixedFacetText([sql`name`, sql`category`, sql`services`, sql`specialties`, sql`description`]);
+  return sql`(${sql.join(topic.terms.map(term => sql`${text} LIKE ${`%${term}%`}`), sql` OR `)})`;
+}
+
+function resourceTopicPredicate(value: DirectoryResourceTopic) {
+  const topic = DIRECTORY_RESOURCE_TOPICS.find(topic => topic.value === value)!;
+  return sql`(${sql.join(topic.terms.map(term => {
+    const pattern = `%${term}%`;
+    return sql`(name LIKE ${pattern} OR category LIKE ${pattern} OR services LIKE ${pattern} OR specialties LIKE ${pattern} OR description LIKE ${pattern})`;
+  }), sql` OR `)})`;
+}
+
+function trustedDirectoryCoordinates() {
+  // A geocode is not source evidence by itself. Require the retained source page,
+  // numbered current address, matching reviewed snapshot, and valid coordinates.
+  return sql`coordinateSource = 'published_street_address_geocode'
+    AND coordinateAddress IS NOT NULL
+    AND LOWER(TRIM(COALESCE(sourceUrl, ''))) REGEXP '^https?://'
+    AND LENGTH(TRIM(COALESCE(address, ''))) >= 6 AND address REGEXP '[0-9]'
+    AND TRIM(coordinateAddress) = TRIM(address)
+    AND lat REGEXP '^-?[0-9]+([.][0-9]+)?$'
+    AND lng REGEXP '^-?[0-9]+([.][0-9]+)?$'
+    AND CAST(lat AS DECIMAL(10,7)) BETWEEN -90 AND 90
+    AND CAST(lng AS DECIMAL(10,7)) BETWEEN -180 AND 180`;
+}
+
+function directoryDistanceExpression(input: DirectorySearchInput) {
+  if (!Number.isFinite(input.originLat) || !Number.isFinite(input.originLng)) return sql`NULL`;
+  return sql`CASE WHEN ${trustedDirectoryCoordinates()}
+    THEN 6371.0088 * ACOS(LEAST(1, GREATEST(-1,
+      COS(RADIANS(${input.originLat!})) * COS(RADIANS(CAST(lat AS DECIMAL(10,7))))
+      * COS(RADIANS(CAST(lng AS DECIMAL(10,7))) - RADIANS(${input.originLng!}))
+      + SIN(RADIANS(${input.originLat!})) * SIN(RADIANS(CAST(lat AS DECIMAL(10,7))))
+    ))) ELSE NULL END`;
 }
 
 function professionPredicate(profession: string) {
@@ -271,7 +384,6 @@ function buildFacetWhere(input: DirectorySearchInput, exclude: DirectoryFacetKey
     if (facet !== exclude) whereParts.push(part);
   };
   const normalizedQuery = query?.trim() ?? "";
-  const normalizedConditionTerms = Array.from(new Set([condition, ...(conditionTerms ?? [])].map(term => term?.trim()).filter((term): term is string => Boolean(term))));
   const normalizedState = state?.trim().toUpperCase();
   const locationHierarchy = region === "canada" ? CANADA : USA;
   const stateNameByCode = Object.fromEntries(locationHierarchy.level2.map(({ value, label }) => [value.toUpperCase(), label]));
@@ -283,7 +395,9 @@ function buildFacetWhere(input: DirectorySearchInput, exclude: DirectoryFacetKey
     const likeQuery = `%${normalizedQuery}%`;
     add(null, sql`(name LIKE ${likeQuery} OR description LIKE ${likeQuery} OR services LIKE ${likeQuery} OR specialties LIKE ${likeQuery} OR conditions LIKE ${likeQuery} OR category LIKE ${likeQuery})`);
   }
-  if (normalizedConditionTerms.length > 0) add("condition", conditionPredicate(normalizedConditionTerms));
+  const conditionFilter = selectedConditionPredicate(input);
+  if (conditionFilter) add("condition", conditionFilter);
+  if (input.resourceTopic) add("resourceTopic", resourceTopicPredicate(input.resourceTopic));
   if (region && region !== "all") add(null, sql`region = ${region}`);
   if (country?.trim()) add(null, sql`LOWER(country) = LOWER(${country.trim()})`);
   if (normalizedState) add("state", directoryStateSelectionPredicate(normalizedState, expandedStateName, region));
@@ -308,7 +422,7 @@ function buildFacetWhere(input: DirectorySearchInput, exclude: DirectoryFacetKey
   if (veteranEra?.trim()) add("veteranEra", veteransFacetPredicate("Veterans service era", veteranEra.trim()));
   if (veteranBenefit?.trim()) add("veteranBenefit", veteransFacetPredicate("Veterans benefit", veteranBenefit.trim()));
   if (sedationOnly) add("sedation", sql`services LIKE '%Published sedation option%'`);
-  if (category?.trim() && category !== "all") add(null, sql`category LIKE ${`%${category.trim()}%`}`);
+  if (category?.trim() && category !== "all") add("category", sql`LOWER(TRIM(category)) = LOWER(${category.trim()})`);
   if (type !== "all") add(null, sql`type = ${type}`);
   if (strictRadiusOnly && Number.isFinite(input.originLat) && Number.isFinite(input.originLng) && radiusKm) {
     add(null, sql`${distanceKmExpression} <= ${radiusKm}`);
@@ -325,8 +439,35 @@ async function getFacetCountSet(
   predicate: (option: string) => ReturnType<typeof sql>,
   distanceKmExpression: ReturnType<typeof sql>,
 ) {
-  const selectParts = options.map((option, index) => sql`SUM(CASE WHEN ${predicate(option)} THEN 1 ELSE 0 END) AS ${sql.raw(`facet_${index}`)}`);
-  const result = await db.execute(sql`SELECT COUNT(*) AS total, ${sql.join(selectParts, sql`, `)} FROM directory_listings ${buildFacetWhere(input, facet, distanceKmExpression)}`) as any;
+  // Imports repeat the same published classifications thousands of times. Apply
+  // every active scope/safety predicate BEFORE grouping, then evaluate the exact
+  // same classification predicate once per group, weighted by its full row count.
+  // Keep sourceId's workbook/non-workbook branch separate without grouping on an
+  // otherwise unique source identifier. No narrative becomes workbook evidence.
+  const workbookClass = sql`CASE WHEN sourceId LIKE ${`${NY_DENTAL_WORKBOOK_SOURCE_PREFIX}%`} THEN ${NY_DENTAL_WORKBOOK_SOURCE_PREFIX} ELSE NULL END`;
+  const groupedColumns = facet === "profession" ? sql`category, specialties`
+    : facet === "condition" ? sql`conditions, description, services, specialties, ${workbookClass} AS sourceId`
+    : null;
+  // HEX keys prevent a case/accent-insensitive DB collation from merging source
+  // strings whose REGEXP behavior differs; include the columns for strict SQL modes.
+  // Group by the SELECT position for the source class so its parameters precede
+  // the WHERE parameters, just as in the ungrouped aggregate.
+  const groupBy = facet === "profession" ? sql`category, specialties, HEX(category), HEX(specialties)`
+    : sql`conditions, description, services, specialties, HEX(conditions), HEX(description), HEX(services), HEX(specialties), 5`;
+  const from = groupedColumns
+    ? sql`(SELECT ${groupedColumns}, COUNT(*) AS facetWeight FROM directory_listings ${buildFacetWhere(input, facet, distanceKmExpression)} GROUP BY ${groupBy}) AS facetGroups`
+    : sql`directory_listings ${buildFacetWhere(input, facet, distanceKmExpression)}`;
+  const weight = groupedColumns ? sql`facetWeight` : sql`1`;
+  const total = groupedColumns ? sql`COALESCE(SUM(facetWeight), 0)` : sql`COUNT(*)`;
+  // Inlining fixed labels allows TiDB to compile constant expressions once. Keep
+  // escaped profession patterns parameterized: MySQL literal backslash handling
+  // must not change token matching. Caller-supplied filters always stay parameters.
+  const selectParts = options.map((option, index) => {
+    const match = predicate(option);
+    if (facet !== "profession" || !/[\\^$.*+?()[\]{}|]/.test(option)) match.inlineParams();
+    return sql`SUM(CASE WHEN ${match} THEN ${weight} ELSE 0 END) AS ${sql.raw(`facet_${index}`)}`;
+  });
+  const result = await db.execute(sql`SELECT ${total} AS total, ${sql.join(selectParts, sql`, `)} FROM ${from}`) as any;
   const row = getDirectoryRows(result)[0] ?? {};
   return {
     total: Number(row.total ?? 0),
@@ -334,7 +475,68 @@ async function getFacetCountSet(
   };
 }
 
+async function getDynamicDirectoryFacet(
+  db: NonNullable<Awaited<ReturnType<typeof getDb>>>, input: DirectorySearchInput,
+  facet: "category" | "language", distanceKmExpression: ReturnType<typeof sql>,
+) {
+  const column = facet === "category" ? sql`category` : sql`languages`;
+  const result = await db.execute(sql`SELECT ${column} AS facetValue, COUNT(*) AS total
+    FROM directory_listings ${buildFacetWhere(input, facet, distanceKmExpression)} GROUP BY ${column}`);
+  const values: Record<string, number> = facet === "language" ? { English: 0 } : {};
+  let total = 0;
+  for (const row of getDirectoryRows(result)) {
+    const count = Number(row.total ?? 0);
+    total += count;
+    const raw = facet === "category" ? [row.facetValue] : safeParseJson(row.facetValue, []);
+    const options = Array.isArray(raw) ? raw : typeof raw === "string" ? [raw] : [];
+    for (const value of Array.from(new Set(options.filter((value): value is string => typeof value === "string").map(value => value.trim()).filter(value => value && value !== "null")))) {
+      // Avoid prototype-key collisions in source-provided labels.
+      Object.defineProperty(values, value, { value: (Object.hasOwn(values, value) ? values[value] : 0) + count, writable: true, enumerable: true, configurable: true });
+    }
+  }
+  return { total, values };
+}
+
 export const directoryRouter = router({
+  /** Explicit ZIP lookup only; no IP/device inference or visitor-location storage. */
+  resolveUsZip: publicProcedure
+    .input(z.object({ zip: z.string().trim().regex(/^\d{5}(?:-\d{4})?$/, "Enter a valid U.S. ZIP code.") }))
+    .mutation(async ({ input }) => {
+      const postalCode = input.zip.slice(0, 5);
+      let timeout: ReturnType<typeof setTimeout> | undefined;
+      let result: GeocodingResult;
+      try {
+        result = await Promise.race([
+          makeRequest<GeocodingResult>("/maps/api/geocode/json", { components: `postal_code:${postalCode}|country:US` }),
+          new Promise<never>((_, reject) => {
+            timeout = setTimeout(() => reject(new Error("timeout")), 8_000);
+          }),
+        ]);
+      } catch {
+        // Provider messages can contain request URLs/credentials. Never surface them.
+        throw new TRPCError({ code: "SERVICE_UNAVAILABLE", message: "ZIP lookup is temporarily unavailable. Please try again." });
+      } finally {
+        if (timeout) clearTimeout(timeout);
+      }
+      if (result?.status === "ZERO_RESULTS") {
+        throw new TRPCError({ code: "NOT_FOUND", message: "No U.S. location was found for that ZIP code." });
+      }
+      if (result?.status !== "OK" || !Array.isArray(result.results)) {
+        throw new TRPCError({ code: "SERVICE_UNAVAILABLE", message: "ZIP lookup is temporarily unavailable. Please try again." });
+      }
+      for (const candidate of result.results) {
+        const components = candidate.address_components;
+        if (!Array.isArray(components) || !candidate.types?.includes("postal_code")) continue;
+        const component = (type: string) => components.find(item => item.types.includes(type));
+        if (component("country")?.short_name !== "US" || component("postal_code")?.long_name.slice(0, 5) !== postalCode) continue;
+        const lat = candidate.geometry?.location?.lat;
+        const lng = candidate.geometry?.location?.lng;
+        if (!Number.isFinite(lat) || !Number.isFinite(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) continue;
+        return { lat, lng, postalCode, state: component("administrative_area_level_1")?.short_name, city: component("locality")?.long_name ?? component("postal_town")?.long_name };
+      }
+      throw new TRPCError({ code: "NOT_FOUND", message: "No matching U.S. ZIP location was returned. Try another ZIP code." });
+    }),
+
   /**
    * Search the DB-backed directory of 39,000+ organizations and professionals.
    * Supports keyword search, region/state/category/type filters, and pagination.
@@ -347,21 +549,12 @@ export const directoryRouter = router({
 
       const { query, condition, conditionTerms, region, country, state, city, service, profession, insurance, language, ageGroup, visitType, availability, telehealth, adaAccessible, veteranBranch, veteranEra, veteranBenefit, sedationOnly, category, type, sortBy, originLat, originLng, strictRadiusOnly, radiusKm, limit, offset } = input;
       const hasDistanceOrigin = Number.isFinite(originLat) && Number.isFinite(originLng);
-      if (hasDistanceOrigin && !ctx.user) {
-        throw new TRPCError({ code: "UNAUTHORIZED", message: "Sign in to sort listings by distance." });
-      }
       const q = query?.trim() ? `%${query.trim()}%` : null;
       const normalizedFreeText = query?.trim() ?? "";
-      const normalizedConditionTerms = Array.from(new Set(
-        [condition, ...(conditionTerms ?? [])]
-          .map(term => term?.trim())
-          .filter((term): term is string => Boolean(term))
-      ));
       const likeQ = q ?? "%";
 
       // Build the WHERE conditions using sql template
       const hasQuery = !!q;
-      const hasCondition = normalizedConditionTerms.length > 0;
       const hasRegion = !!(region && region !== "all");
       const normalizedCountry = country?.trim();
       const hasCountry = !!normalizedCountry;
@@ -394,17 +587,7 @@ export const directoryRouter = router({
       // Provider coordinates are trusted only when the row explicitly records that
       // they were derived from that listing's published street address. Visitor
       // coordinates are received only for this query and are never persisted.
-      const distanceKmExpression = hasDistanceOrigin
-        ? sql`CASE WHEN coordinateSource = 'published_street_address_geocode'
-                    AND coordinateAddress IS NOT NULL
-                    AND lat REGEXP '^-?[0-9]+(\\.[0-9]+)?$'
-                    AND lng REGEXP '^-?[0-9]+(\\.[0-9]+)?$'
-                   THEN 6371.0088 * ACOS(LEAST(1, GREATEST(-1,
-                     COS(RADIANS(${originLat!})) * COS(RADIANS(CAST(lat AS DECIMAL(10,7))))
-                     * COS(RADIANS(CAST(lng AS DECIMAL(10,7))) - RADIANS(${originLng!}))
-                     + SIN(RADIANS(${originLat!})) * SIN(RADIANS(CAST(lat AS DECIMAL(10,7))))
-                   ))) ELSE NULL END`
-        : sql`NULL`;
+      const distanceKmExpression = directoryDistanceExpression(input);
 
       // Compose WHERE clause pieces
       const whereParts: ReturnType<typeof sql>[] = [];
@@ -420,9 +603,9 @@ export const directoryRouter = router({
         // belongs to the dedicated country/state/city controls, not a provider match.
         whereParts.push(sql`(name LIKE ${likeQ} OR description LIKE ${likeQ} OR services LIKE ${likeQ} OR specialties LIKE ${likeQ} OR conditions LIKE ${likeQ} OR category LIKE ${likeQ})`);
       }
-      if (hasCondition) {
-        whereParts.push(conditionPredicate(normalizedConditionTerms));
-      }
+      const conditionFilter = selectedConditionPredicate(input);
+      if (conditionFilter) whereParts.push(conditionFilter);
+      if (input.resourceTopic) whereParts.push(resourceTopicPredicate(input.resourceTopic));
       if (hasRegion) {
         whereParts.push(sql`region = ${region}`);
       }
@@ -500,7 +683,7 @@ export const directoryRouter = router({
       if (veteranEra?.trim()) whereParts.push(sql`services LIKE ${`%Veterans service era: ${veteranEra.trim()}%`}`);
       if (veteranBenefit?.trim()) whereParts.push(sql`services LIKE ${`%Veterans benefit: ${veteranBenefit.trim()}%`}`);
       if (hasCategory) {
-        whereParts.push(sql`category LIKE ${`%${category}%`}`);
+        whereParts.push(sql`LOWER(TRIM(category)) = LOWER(${category!.trim()})`);
       }
       if (hasType) {
         whereParts.push(sql`type = ${type}`);
@@ -539,6 +722,8 @@ export const directoryRouter = router({
         sql`SELECT id, sourceId, sourceUrl, name, type, category, region, country, state, city,
                    address, phone, website, description, services, conditions, 
                    specialties, insurance, languages, rating, reviews, verified, featured,
+                   CASE WHEN ${trustedDirectoryCoordinates()} THEN CAST(lat AS DECIMAL(10,7)) ELSE NULL END AS trustedLat,
+                   CASE WHEN ${trustedDirectoryCoordinates()} THEN CAST(lng AS DECIMAL(10,7)) ELSE NULL END AS trustedLng,
                    ${distanceKmExpression} AS distanceKm
             FROM directory_listings 
             ${whereClause}
@@ -577,6 +762,10 @@ export const directoryRouter = router({
           conditions: safeParseJson(row.conditions, []),
           specialties: safeParseJson(row.specialties, []),
           insurance: safeParseJson(row.insurance, []),
+          lat: row.trustedLat != null && Number.isFinite(Number(row.trustedLat)) ? Number(row.trustedLat) : null,
+          lng: row.trustedLng != null && Number.isFinite(Number(row.trustedLng)) ? Number(row.trustedLng) : null,
+          coordinateSource: row.trustedLat != null && row.trustedLng != null ? "published_street_address_geocode" : null,
+          coordinateAddress: row.trustedLat != null && row.trustedLng != null ? row.address : null,
           distanceKm: row.distanceKm != null && Number.isFinite(Number(row.distanceKm)) ? Number(row.distanceKm) : null,
           languages: safeParseJson(row.languages, []),
           rating: row.rating ? parseFloat(row.rating) : null,
@@ -590,9 +779,9 @@ export const directoryRouter = router({
     }),
 
   /**
-   * Count complete public records matching each visible filter choice. Conditions
-   * follow the requested listing type; provider and Veterans facets retain their
-   * own scopes. Each facet excludes only its own active value.
+   * Count complete public records matching each visible filter choice. Conditions,
+   * topics, professions, insurance, categories and languages follow the requested
+   * listing type; clinical/Veterans facets retain their own scopes. Each facet excludes only its own active value.
    */
   getFilterCounts: publicProcedure
     .input(directorySearchInputSchema)
@@ -600,11 +789,7 @@ export const directoryRouter = router({
       const db = await getDb();
       if (!db) return null;
 
-      const hasDistanceOrigin = Number.isFinite(input.originLat) && Number.isFinite(input.originLng);
-      if (hasDistanceOrigin && !ctx.user) {
-        throw new TRPCError({ code: "UNAUTHORIZED", message: "Sign in to sort listings by distance." });
-      }
-
+      return cachedDirectoryCounts(db, input, async () => {
       const normalizedFreeText = input.query?.trim() ?? "";
       const streetLikeQuery = /\d/.test(normalizedFreeText) && /\b(?:st\.?|street|rd\.?|road|ave\.?|avenue|blvd\.?|boulevard|dr\.?|drive|ln\.?|lane|suite|ste\.?|postal|zip)\b/i.test(normalizedFreeText);
       const locationTermQuery = normalizedFreeText && !streetLikeQuery
@@ -612,26 +797,16 @@ export const directoryRouter = router({
         : [[], null] as unknown as [unknown[], unknown];
       if (streetLikeQuery || locationTermQuery[0].length > 0) return null;
 
-      const distanceKmExpression = hasDistanceOrigin
-        ? sql`CASE WHEN coordinateSource = 'published_street_address_geocode'
-                    AND coordinateAddress IS NOT NULL
-                    AND lat REGEXP '^-?[0-9]+(\.[0-9]+)?$'
-                    AND lng REGEXP '^-?[0-9]+(\.[0-9]+)?$'
-                   THEN 6371.0088 * ACOS(LEAST(1, GREATEST(-1,
-                     COS(RADIANS(${input.originLat!})) * COS(RADIANS(CAST(lat AS DECIMAL(10,7))))
-                     * COS(RADIANS(CAST(lng AS DECIMAL(10,7))) - RADIANS(${input.originLng!}))
-                     + SIN(RADIANS(${input.originLat!})) * SIN(RADIANS(CAST(lat AS DECIMAL(10,7))))
-                   ))) ELSE NULL END`
-        : sql`NULL`;
+      const distanceKmExpression = directoryDistanceExpression(input);
       const professionalInput = { ...input, type: "Professional" as const };
       const organizationInput = { ...input, type: "Organization" as const };
       const conditionOptions = Array.from(new Set(conditions.map(condition => condition.name))).sort((a, b) => a.localeCompare(b));
 
-      const [profession, condition, insurance, language, ageGroup, visitType, availability, adaAccessible, sedation, veteranBranch, veteranEra, veteranBenefit, state] = await Promise.all([
-        getFacetCountSet(db, professionalInput, "profession", DIRECTORY_FACET_PROFESSIONS, professionPredicate, distanceKmExpression),
-        getFacetCountSet(db, input, "condition", conditionOptions, option => conditionPredicate(getConditionSearchTerms(option)), distanceKmExpression),
-        getFacetCountSet(db, professionalInput, "insurance", DIRECTORY_FACET_INSURANCE, insurancePredicate, distanceKmExpression),
-        getFacetCountSet(db, professionalInput, "language", ["English"], option => sql`languages LIKE ${`%${option}%`}`, distanceKmExpression),
+      const [profession, condition, insurance, language, ageGroup, visitType, availability, adaAccessible, sedation, veteranBranch, veteranEra, veteranBenefit, state, resourceTopic, category] = await Promise.all([
+        getFacetCountSet(db, input, "profession", DIRECTORY_FACET_PROFESSIONS, professionPredicate, distanceKmExpression),
+        getFacetCountSet(db, input, "condition", conditionOptions, conditionFacetPredicate, distanceKmExpression),
+        getFacetCountSet(db, input, "insurance", DIRECTORY_FACET_INSURANCE, insurancePredicate, distanceKmExpression),
+        getDynamicDirectoryFacet(db, input, "language", distanceKmExpression),
         getFacetCountSet(db, professionalInput, "ageGroup", DIRECTORY_FACET_AGE_GROUPS, ageGroupPredicate, distanceKmExpression),
         getFacetCountSet(db, professionalInput, "visitType", DIRECTORY_FACET_VISIT_TYPES, visitTypePredicate, distanceKmExpression),
         getFacetCountSet(db, professionalInput, "availability", DIRECTORY_FACET_AVAILABILITY, availabilityPredicate, distanceKmExpression),
@@ -641,9 +816,12 @@ export const directoryRouter = router({
         getFacetCountSet(db, organizationInput, "veteranEra", VETERANS_SERVICE_ERAS, value => veteransFacetPredicate("Veterans service era", value), distanceKmExpression),
         getFacetCountSet(db, organizationInput, "veteranBenefit", VETERANS_BENEFIT_CATEGORIES, value => veteransFacetPredicate("Veterans benefit", value), distanceKmExpression),
         getStateFacetCounts(db, input, distanceKmExpression),
+        getFacetCountSet(db, input, "resourceTopic", DIRECTORY_RESOURCE_TOPIC_VALUES, value => resourceTopicFacetPredicate(value as DirectoryResourceTopic), distanceKmExpression),
+        getDynamicDirectoryFacet(db, input, "category", distanceKmExpression),
       ]);
 
-      return { profession, condition, insurance, language, ageGroup, visitType, availability, adaAccessible, sedation, veteranBranch, veteranEra, veteranBenefit, state };
+      return { profession, condition, insurance, language, ageGroup, visitType, availability, adaAccessible, sedation, veteranBranch, veteranEra, veteranBenefit, state, resourceTopic, category };
+      });
     }),
 
   /** Get a single listing by ID */

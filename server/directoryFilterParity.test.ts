@@ -41,7 +41,7 @@ describe("directory filter parity", () => {
     expect(router).toContain("type: \"Professional\" as const");
     expect(directory).toContain("filterOptionLabel");
     expect(directory).toContain("trpc.directory.getFilterCounts.useQuery");
-    expect(directory).toContain("Counts show complete professional records matching your location and other active filters");
+    expect(directory).toContain("Counts reflect your other filters.");
   });
 
   it("preserves exact location, professional-only, and no-address-search safeguards", () => {

@@ -55,12 +55,13 @@ describe("Conditions A–Z primary navigation", () => {
       expect(html).not.toContain('target="_blank"');
       expect(html).not.toContain('rel="noopener"');
 
+      expect(html).toMatch(/<button[^>]*aria-controls="header-hubs-panel"[^>]*>[\s\S]*?Hubs/);
       for (const href of [
         "/start-with-your-situation",
         "/resources",
         "/magazine",
         "/get-involved",
-        "/hubs",
+        "/directory",
       ]) {
         expect(html).toContain(`href="${href}"`);
       }

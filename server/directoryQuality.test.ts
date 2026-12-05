@@ -37,18 +37,18 @@ describe("directory quality safeguards", () => {
     expect(directory).toContain("function DbDirectoryCard");
     expect(directory).toContain("break-words text-base font-bold leading-snug");
     expect(directory).toContain("hasSourceBackedStreetAddress");
-    expect(directory).toContain("hasSourceBackedProviderWebsite");
-    expect(directory).toContain("Distance will appear when a distinct source-backed street address is available for this listing.");
+    expect(directory).toContain("getRecordedProviderWebsite");
+    expect(directory).toContain("Distance appears only when source-backed address coordinates are available.");
     expect(directory).toContain("Published address:");
     expect(directory).toContain("Specialty:");
     expect(directory).toContain("Practice affiliation:");
-    expect(directory).toContain("{sourceBackedWebsite && <a href={sourceBackedWebsite}");
-    expect(directory).toContain(">Website</a>");
+    expect(directory).toContain("{recordedWebsite && <a href={recordedWebsite}");
+    expect(directory).toContain(">Recorded website</a>");
     expect(directory).toContain("flex max-w-full flex-wrap items-center gap-1.5");
     expect(directory).toContain("grid min-w-0 grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3");
   });
 
-  it("requires the retained public source page before exposing a provider address or website", () => {
+  it("requires the retained public source page for street addresses while safe recorded websites are separately labeled", () => {
     const completeRecord = {
       address: "120 Main Street",
       sourceUrl: "https://provider.example.org/contact",
@@ -60,7 +60,7 @@ describe("directory quality safeguards", () => {
     expect(hasSourceBackedProviderWebsite({ address: "120 Main Street", sourceUrl: "https://provider.example.org/contact" })).toBe(false);
     expect(hasSourceBackedStreetAddress({ address: "Main Street", sourceUrl: "https://provider.example.org/contact" })).toBe(false);
     expect(directory).toContain("{sourceBackedAddress && (listing as any).sourceUrl && (");
-    expect(directory).toContain("{sourceBackedWebsite && <a href={sourceBackedWebsite}");
+    expect(directory).toContain("{recordedWebsite && <a href={recordedWebsite}");
   });
 
   it("separates mixed directory results into professional and organization sections", () => {
@@ -106,7 +106,7 @@ describe("directory quality safeguards", () => {
   it("normalizes healthcare into professional-only result labels", () => {
     const locationContract = readFileSync(new URL("../client/src/lib/directoryLocation.ts", import.meta.url), "utf8");
     expect(locationContract).toContain('normalized === "professional" || normalized === "healthcare"');
-    expect(directory).toContain('const professionalResultLabel = isHealthcareDirectory ? "Healthcare Professionals" : "Professionals"');
+    expect(directory).toContain('const professionalResultLabel = isDentistDirectory ? "Dentists" : isHealthcareDirectory ? "Healthcare Professionals" : "Professionals"');
     expect(directory).toContain('activeListingType === "Professional" ? professionalResultLabel');
     expect(directory).toContain('activeListingType === "Organization" ? [] : dbProfessionalResults');
   });
@@ -136,7 +136,7 @@ describe("directory quality safeguards", () => {
     expect(directory).toContain("ADA accessible");
     expect(localDiscovery).toContain("professionalOnly?: boolean");
     expect(localDiscovery).toContain('params.set("type", "Professional")');
-    expect(dentistry).toContain("professionalOnly />");
+    expect(dentistry).toContain("professionalOnly nyDentalWorkbookOnly />");
   });
 
   it("orders complete database matches by trusted distance before applying the requested page", () => {
@@ -145,7 +145,7 @@ describe("directory quality safeguards", () => {
     expect(router).toContain("ORDER BY (${distanceKmExpression} IS NULL) ASC, ${distanceKmExpression} ASC, name ASC");
     expect(router).toContain("LIMIT ${limit} OFFSET ${offset}");
     expect(directory).toContain("The server calculates and orders complete database matches before pagination.");
-    expect(directory).toContain("originLat: isAuthenticated && userLocation ? userLocation.lat : undefined");
+    expect(directory).toContain("originLat: userLocation ? userLocation.lat : undefined");
     expect(directory).not.toContain("Calculating distance for visible professional and organization results");
   });
 });

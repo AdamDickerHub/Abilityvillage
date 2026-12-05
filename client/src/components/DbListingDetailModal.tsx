@@ -5,9 +5,11 @@
  */
 import { X, MapPin, Phone, Mail, Globe, Shield, Bookmark, Star, Languages, Heart } from "lucide-react";
 import { useBookmarksContext } from "@/contexts/BookmarksContext";
+import { getRecordedProviderWebsite } from "@/lib/directorySourceProvenance";
 import { getPrimarySpecialty } from "@/lib/directoryPresentation";
 import NyDentalWorkbookEvidence from "@/components/NyDentalWorkbookEvidence";
 import type { NyDentalWorkbookRecord } from "@shared/nyDentalWorkbook";
+import { useEffect, useRef, useId } from "react";
 
 interface DbListing {
   id: number;
@@ -43,6 +45,27 @@ interface Props {
 
 export default function DbListingDetailModal({ listing, onClose, distanceLabel, showDistancePrompt, onSignInForDistance, onUpdateLocation }: Props) {
   const { bookmarks, addBookmark, removeBookmark } = useBookmarksContext();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const headingId = useId();
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
+  useEffect(() => {
+    if (!listing) return;
+    const previous = document.activeElement as HTMLElement | null;
+    const oldOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    dialogRef.current?.querySelector<HTMLElement>("button")?.focus();
+    const keys = (event: KeyboardEvent) => {
+      if (event.key === "Escape") { event.preventDefault(); closeRef.current(); }
+      if (event.key !== "Tab") return;
+      const nodes = Array.from(dialogRef.current?.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], input, select, textarea, [tabindex="0"]') ?? []).filter(node => node.getClientRects().length > 0);
+      const first = nodes[0]; const last = nodes[nodes.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+      if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+    };
+    document.addEventListener("keydown", keys);
+    return () => { document.body.style.overflow = oldOverflow; document.removeEventListener("keydown", keys); previous?.focus({ preventScroll: true }); };
+  }, [listing?.id]);
 
   if (!listing) return null;
 
@@ -87,10 +110,16 @@ export default function DbListingDetailModal({ listing, onClose, distanceLabel, 
     try { return JSON.parse(listing.languages as unknown as string); } catch { return []; }
   })();
   const primarySpecialty = getPrimarySpecialty(listing);
+  const recordedWebsite = getRecordedProviderWebsite(listing);
+  const sourceLink = getRecordedProviderWebsite({ website: listing.sourceUrl });
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      ref={dialogRef}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={headingId}
+      className="fixed inset-0 z-[240] flex items-center justify-center p-4"
       style={{ backgroundColor: "rgba(0,0,0,0.5)", backdropFilter: "blur(4px)" }}
       onClick={e => { if (e.target === e.currentTarget) onClose(); }}
     >
@@ -118,7 +147,7 @@ export default function DbListingDetailModal({ listing, onClose, distanceLabel, 
                 </span>
               )}
             </div>
-            <h2 className="text-xl font-bold text-gray-900 leading-snug" style={{ fontFamily: "'Playfair Display', serif" }}>
+            <h2 id={headingId} className="text-xl font-bold text-gray-900 leading-snug" style={{ fontFamily: "'Playfair Display', serif" }}>
               {listing.name}
             </h2>
             <p className="text-sm text-teal-700 font-semibold mt-0.5">{listing.workbookEvidence ? listing.workbookEvidence.recordType : `Primary specialty: ${primarySpecialty}`}</p>
@@ -138,6 +167,7 @@ export default function DbListingDetailModal({ listing, onClose, distanceLabel, 
             </button>
             <button
               onClick={onClose}
+              aria-label="Close listing details"
               className="p-2 rounded-xl text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-all"
             >
               <X className="h-5 w-5" />
@@ -170,7 +200,7 @@ export default function DbListingDetailModal({ listing, onClose, distanceLabel, 
                 <div className="flex flex-wrap items-start justify-between gap-2.5 rounded-xl border border-indigo-100 bg-indigo-50 px-3 py-2 text-sm text-indigo-800">
                   <div className="flex items-start gap-2.5">
                     <MapPin className="h-4 w-4 flex-shrink-0 mt-0.5" />
-                    <span><strong>{distanceLabel}</strong> from your saved ZIP or postal code.</span>
+                    <span><strong>{distanceLabel}</strong> from your selected ZIP or location. Approximate straight-line distance, not driving distance.</span>
                   </div>
                   {onUpdateLocation && (
                     <button
@@ -190,7 +220,7 @@ export default function DbListingDetailModal({ listing, onClose, distanceLabel, 
                   className="flex items-start gap-2.5 rounded-xl border border-indigo-100 bg-indigo-50 px-3 py-2 text-left text-sm font-semibold text-indigo-800 hover:bg-indigo-100 transition-colors"
                 >
                   <MapPin className="h-4 w-4 flex-shrink-0 mt-0.5" />
-                  <span>Sign in and add a ZIP or postal code to see distance from your location.</span>
+                  <span>Enter a U.S. ZIP code to see distance where source-backed address coordinates are available. No account required.</span>
                 </button>
               )}
               {listing.phone && (
@@ -205,20 +235,20 @@ export default function DbListingDetailModal({ listing, onClose, distanceLabel, 
                   <span>{listing.email}</span>
                 </a>
               )}
-              {listing.website && (
+              {recordedWebsite && (
                 <a
-                  href={listing.website.startsWith("http") ? listing.website : `https://${listing.website}`}
+                  href={recordedWebsite}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2.5 text-sm font-semibold text-teal-700 hover:text-teal-900 transition-colors"
                 >
                   <Globe className="h-4 w-4 flex-shrink-0" />
-                  <span className="truncate">{listing.website.replace(/^https?:\/\//, "")}</span>
+                  <span className="truncate">{recordedWebsite.replace(/^https?:\/\//, "")}</span>
                 </a>
               )}
-              {listing.sourceUrl && (
+              {sourceLink && (
                 <a
-                  href={listing.sourceUrl}
+                  href={sourceLink}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2.5 text-sm font-semibold text-slate-600 hover:text-teal-800 transition-colors"
@@ -281,9 +311,9 @@ export default function DbListingDetailModal({ listing, onClose, distanceLabel, 
 
         {/* Footer actions */}
         <div className="px-6 pb-6 flex gap-3">
-          {listing.website && (
+          {recordedWebsite && (
             <a
-              href={listing.website.startsWith("http") ? listing.website : `https://${listing.website}`}
+              href={recordedWebsite}
               target="_blank"
               rel="noopener noreferrer"
               className="flex-1 text-center py-3 rounded-xl text-sm font-semibold text-white transition-all hover:opacity-90 hover:-translate-y-0.5"

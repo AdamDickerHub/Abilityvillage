@@ -12,16 +12,16 @@ describe("directory result presentation", () => {
     expect(getPrimarySpecialty({ type: "Professional", category: "Dentist", specialties: ["Dentist", "Pediatric Dentistry"] })).toBe("Dentist");
     expect(getPrimarySpecialty({ type: "Professional", category: "Therapist", specialties: [] })).toBe("Therapist");
     expect(getPrimarySpecialty({ type: "Professional", specialties: [] })).toBe("Healthcare provider");
-    expect(directory).toContain("Primary specialty: {primarySpecialty}");
-    expect(detailModal).toContain("Primary specialty: {primarySpecialty}");
+    expect(directory).toContain("`Primary specialty: ${primarySpecialty}`");
+    expect(detailModal).toContain("`Primary specialty: ${primarySpecialty}`");
     expect(directory).not.toContain('>{listing.type}</p>');
     expect(detailModal).not.toContain('>{listing.type}</p>');
   });
 
-  it("renders source-backed distance as a numeric miles-away label when the member location is available", () => {
+  it("renders source-backed distance as a numeric miles-away label when an explicitly selected visitor location is available", () => {
     expect(directory).toContain('return `${rounded} ${rounded === 1 ? "mile" : "miles"} away`;');
     expect(router).toContain("coordinateSource = 'published_street_address_geocode'");
-    expect(directory).toContain("Sign in to see distance where an address is available");
+    expect(directory).toContain("Enter ZIP to see distance where address coordinates are available");
     expect(directory).toContain("distanceLabel={selectedDbDistanceLabel}");
   });
 
@@ -31,7 +31,7 @@ describe("directory result presentation", () => {
     expect(directory).toContain('const isNewYorkScope = activeRegion === "usa" && geoState === "New York";');
     expect(directory).toContain('aria-label="New York distance sorting"');
     expect(directory).toContain("Only New York results are included.");
-    expect(directory).toContain("Sort New York by distance");
+    expect(directory).toContain("Enter ZIP for closest first");
     expect(directory).toContain("Closest first");
   });
 

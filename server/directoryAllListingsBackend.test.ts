@@ -28,7 +28,7 @@ let fixtureDb: InstanceType<typeof DatabaseSync>;
 const columns = [
   "id", "sourceId", "sourceUrl", "name", "type", "category", "region", "country", "state", "city",
   "address", "phone", "website", "description", "services", "conditions", "specialties", "insurance",
-  "languages", "rating", "reviews", "verified", "featured",
+  "languages", "rating", "reviews", "verified", "featured", "coordinateSource", "coordinateAddress", "lat", "lng",
 ];
 function seed(rows: Array<Record<string, SQLInputValue>>) {
   const insert = fixtureDb.prepare(`INSERT INTO directory_listings (${columns.join(", ")}) VALUES (${columns.map(() => "?").join(", ")})`);
@@ -46,6 +46,12 @@ beforeEach(() => {
   execute.mockReset(); getDb.mockReset();
   fixtureDb = new DatabaseSync(":memory:");
   fixtureDb.exec(`CREATE TABLE directory_listings (${columns.map(column => `${column} ${column === "id" ? "INTEGER" : "TEXT"}`).join(", ")})`);
+  fixtureDb.function("RADIANS", value => Number(value) * Math.PI / 180);
+  fixtureDb.function("COS", value => Math.cos(Number(value)));
+  fixtureDb.function("SIN", value => Math.sin(Number(value)));
+  fixtureDb.function("ACOS", value => Math.acos(Number(value)));
+  fixtureDb.function("LEAST", { varargs: true }, (...values) => Math.min(...values.map(Number)));
+  fixtureDb.function("GREATEST", { varargs: true }, (...values) => Math.max(...values.map(Number)));
   fixtureDb.function("regexp", (pattern, value) => Number(new RegExp(String(pattern).replaceAll("[:alnum:]", "a-zA-Z0-9")).test(String(value ?? ""))));
   execute.mockImplementation(async statement => {
     const query = dialect.sqlToQuery(statement);
@@ -100,13 +106,13 @@ describe("all-listings public directory search", () => {
 describe("condition facet scope", () => {
   it.each([
     ["all", 2], ["Professional", 1], ["Organization", 1],
-  ] as const)("counts conditions in the actual %s scope without changing specialized facets", async (type, total) => {
+  ] as const)("counts conditions in the actual %s scope while matching profession/insurance/language scope and preserving clinical/Veterans facets", async (type, total) => {
     seed([{ id: 1, type: "Professional" }, { id: 2, type: "Organization" }]);
     const result = await caller().getFilterCounts({ type, condition: "Not the selected condition" });
     expect(result?.condition.total).toBe(total);
     expect(result?.condition.values["Autism Spectrum Disorder (ASD)"]).toBe(total);
     const queries = compiledQueries();
-    expect(queries).toHaveLength(13);
+    expect(queries).toHaveLength(15);
     const conditionWhere = whereSql(queries[1]);
     if (type === "all") {
       expect(conditionWhere).not.toMatch(/\btype =/);
@@ -115,7 +121,13 @@ describe("condition facet scope", () => {
       expect(queries[1].params.at(-1)).toBe(type);
     }
     expect(queries[1].params).not.toContain("%Not the selected condition%");
-    for (const index of [0, 2, 3, 4, 5, 6, 7, 8]) {
+    for (const index of [0, 2, 3]) {
+      const where = whereSql(queries[index]);
+      if (type === "all") expect(where).not.toMatch(/\btype =/);
+      else { expect(where).toMatch(/\btype = \?/); expect(queries[index].params.at(-1)).toBe(type); }
+      expect(queries[index].params).toContain("%Not the selected condition%");
+    }
+    for (const index of [4, 5, 6, 7, 8]) {
       expect(whereSql(queries[index])).toMatch(/\btype = \?/);
       expect(queries[index].params.at(-1)).toBe("Professional");
       expect(queries[index].params).toContain("%Not the selected condition%");
@@ -137,7 +149,7 @@ describe("condition facet scope", () => {
     expect(conditionQuery.params).toContain("New York");
     expect(conditionQuery.params).toContain("%Medicaid%");
     expect(conditionQuery.params).toContain(`${NY_DENTAL_WORKBOOK_SOURCE_PREFIX}%`);
-    expect(conditionQuery.sql).toContain("CASE WHEN sourceId LIKE ? THEN conditions LIKE ? ELSE");
+    expect(conditionQuery.sql).toContain(`CASE WHEN sourceId LIKE '${NY_DENTAL_WORKBOOK_SOURCE_PREFIX}%' THEN (conditions LIKE`);
   });
 });
 
@@ -162,8 +174,8 @@ describe("state facet counts", () => {
     expect(result?.state.values["canada:Québec"]).toBe(0);
     expect(Object.keys(result!.state.values)).toHaveLength(USA.level2.length + CANADA.level2.length);
     const queries = compiledQueries();
-    expect(queries.filter(query => query.sql.includes("GROUP BY"))).toHaveLength(1);
-    const query = queries.at(-1)!;
+    expect(queries.filter(query => query.sql.includes("GROUP BY facetRegion, facetState"))).toHaveLength(1);
+    const query = queries.find(query => query.sql.includes("GROUP BY facetRegion, facetState"))!;
     expect(query.sql).toContain("GROUP BY facetRegion, facetState");
     expect(query.sql).not.toMatch(/LIMIT|OFFSET|INSERT|UPDATE|DELETE/);
     expect(whereSql(query)).not.toMatch(/\btype =|UPPER\(TRIM\(state\)\) =/);
@@ -181,7 +193,7 @@ describe("state facet counts", () => {
     const result = await caller().getFilterCounts({ type, region: "usa", country: "United States", state: "NY", city: "Albany", condition: "Autism", profession: "Dentist", insurance: "Medicaid" });
     expect(result?.state.total).toBe(1);
     expect(result?.state.values[type === "Professional" ? "usa:New York" : "usa:Alabama"]).toBe(1);
-    const query = compiledQueries().at(-1)!;
+    const query = compiledQueries().find(query => query.sql.includes("GROUP BY facetRegion, facetState"))!;
     const where = whereSql(query);
     expect(where).toContain("type = ?");
     expect(query.params.at(-1)).toBe(type);
@@ -257,10 +269,14 @@ describe("unchanged strict search and distance boundaries", () => {
     expect(routerSource).toContain("workbookEvidence: nyDentalWorkbookBySourceId.get(row.sourceId) ?? null");
   });
 
-  it("rejects unauthenticated distance origins in search and counts even with state sorting", async () => {
+  it("accepts anonymous explicit origins without granting unverified listing coordinates", async () => {
+    seed([{ id: 1, lat: "40", lng: "-74", coordinateSource: "city_center" }]);
     const input = { type: "all" as const, sortBy: "state_asc" as const, originLat: 40, originLng: -74, strictRadiusOnly: true, radiusKm: 20 };
-    await expect(caller().search(input)).rejects.toMatchObject({ code: "UNAUTHORIZED" });
-    await expect(caller().getFilterCounts(input)).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+    expect((await caller().search(input)).total).toBe(0);
+    expect((await caller().getFilterCounts(input))?.state.total).toBe(0);
+    execute.mockClear();
+    await expect(caller().search({ originLat: 40 })).rejects.toMatchObject({ code: "BAD_REQUEST" });
+    await expect(caller().getFilterCounts({ originLat: 40, originLng: 190 })).rejects.toMatchObject({ code: "BAD_REQUEST" });
     expect(execute).not.toHaveBeenCalled();
   });
 

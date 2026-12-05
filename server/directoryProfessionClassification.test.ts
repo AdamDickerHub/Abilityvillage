@@ -34,8 +34,8 @@ describe("directory profession classification", () => {
     expect(directory).toContain("No complete, location-identified dentist records were found for these published filters.");
     expect(directory).toContain("A missing result is not a statement about a practice’s services or insurance.");
     expect(dentistry).toContain("hasNewYorkDentistMatches");
-    expect(dentistry).toContain("we do not substitute general medical listings");
-    expect(dentistry).toContain("Add the Medicaid filter only when an office has published an insurance detail");
+    expect(dentistry).toContain("New York searches open only the approved workbook collection.");
+    expect(dentistry).toContain("insurance and telehealth are not confirmed in this workbook.");
     expect(dentistry).not.toContain("9 New York Dentist + Medicaid");
   });
 });

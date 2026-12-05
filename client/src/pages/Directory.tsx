@@ -24,14 +24,18 @@ import RecentlyViewed from "@/components/RecentlyViewed";
 import { getConditionSearchTerms } from "@shared/conditionSearch";
 import { VETERANS_BENEFIT_CATEGORIES, VETERANS_MILITARY_BRANCHES, VETERANS_SERVICE_ERAS } from "@shared/veteransDirectory";
 import { trackRecentlyViewed, type RecentlyViewedItem } from "@/lib/recentlyViewed";
-import { hasSourceBackedProviderWebsite, hasSourceBackedStreetAddress } from "@/lib/directorySourceProvenance";
+import { getRecordedProviderWebsite, hasSourceBackedStreetAddress } from "@/lib/directorySourceProvenance";
 import { getPrimarySpecialty, readPublishedSpecialties } from "@/lib/directoryPresentation";
 
 import { NY_DENTAL_WORKBOOK_PATH } from "@shared/nyDentalWorkbook";
 import NyDentalWorkbookEvidence from "@/components/NyDentalWorkbookEvidence";
+import DirectoryZipSearch from "@/components/DirectoryZipSearch";
+import DirectoryFinancialHelp from "@/components/DirectoryFinancialHelp";
+import { DIRECTORY_RESOURCE_TOPICS, normalizeDirectoryResourceTopic } from "@shared/directoryResourceTopics";
 import { AdSenseInContent } from "@/components/AdSenseUnit";
 import { useAnalytics } from "@/hooks/useAnalytics";
 import { loadMapScript } from "@/components/Map";
+import { createBrowserMapGeocode, resolveDirectoryMapLocation } from "@/lib/directoryMapLocations";
 import { conditions } from "@/data/conditions";
 import {
   AFRICA_COUNTRIES,
@@ -177,7 +181,7 @@ function CompactLocationSelector({
             <h2 id="directory-location-heading" className="text-base font-bold text-gray-900">Choose your location</h2>
           </div>
           <p className="mt-1 text-xs leading-relaxed text-gray-500">
-            Narrow listings by country, state or province, and city. Sign in with a saved ZIP or postal code to see source-backed distance labels.
+            Choose any U.S. state and city, or enter your ZIP below to find nearby support. No account is needed to search.
           </p>
         </div>
         <div className="rounded-full bg-teal-50 px-3 py-1 text-xs font-bold text-teal-700">
@@ -185,7 +189,7 @@ function CompactLocationSelector({
         </div>
       </div>
 
-      <div className="grid gap-3 lg:grid-cols-[1.05fr_1.05fr_1.05fr_1.1fr_auto] lg:items-end">
+      <div className="grid gap-3 lg:grid-cols-4 lg:items-end">
         <label className="block">
           <span className="text-xs font-semibold uppercase tracking-wider text-gray-500" id={`${locationId}-region-label`}>Country / Region</span>
           <select
@@ -217,7 +221,7 @@ function CompactLocationSelector({
             </select>
           </label>
         ) : (
-          <div className="hidden lg:block" aria-hidden="true" />
+          <div className="hidden" aria-hidden="true" />
         )}
 
         <label className="block">
@@ -250,15 +254,7 @@ function CompactLocationSelector({
           />
         </label>
 
-        <button
-          type="button"
-          onClick={onUseAccountZip}
-          className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-bold transition-colors ${distanceActive ? "border-teal-700 bg-teal-700 text-white" : "border-teal-200 bg-teal-50 text-teal-800 hover:bg-teal-100"}`}
-          title={isAuthenticated ? "Use your saved account ZIP or postal code for distance labels" : "Sign in to see distance from your saved ZIP or postal code"}
-        >
-          <Navigation className="h-4 w-4" />
-          {distanceActive ? "Distance on" : isAuthenticated ? hasAccountLocation ? "Use account ZIP" : "Add ZIP for distance" : "Sign in for distance"}
-        </button>
+
       </div>
     </section>
   );
@@ -353,8 +349,8 @@ type VisitTypeFilter = "" | "in_office" | "telehealth";
 type AvailabilityFilter = "" | "accepting_new_patients" | "waitlist";
 
 function filterOptionLabel(label: string, count: number | undefined, isLoading: boolean): string {
-  if (typeof count === "number") return `${label} (${count.toLocaleString()})`;
-  return isLoading ? `${label} (loading…)` : label;
+  if (isLoading) return `${label} (updating…)`;
+  return typeof count === "number" ? `${label} (${count.toLocaleString()})` : label;
 }
 
 function normalizeAgeGroupFilter(value: string): AgeGroupFilter {
@@ -442,8 +438,7 @@ function getCachedListingCoordinate(
 ): { lat: number; lng: number } | null | undefined {
   if (!cache) return undefined;
   const preciseKey = listingLocationKey(listing);
-  const legacyKey = [listing.city, listing.country].filter(Boolean).join(", ");
-  return cache[preciseKey] ?? cache[legacyKey];
+  return cache[preciseKey];
 }
 
 // Derive credential badges from category + services
@@ -478,7 +473,7 @@ function ListingCard({ listing, distanceKm, isVerified, showDistancePrompt, dist
   const sourceBackedAddress = hasSourceBackedStreetAddress(listing)
     ? [listing.address, listing.city, listing.state, listing.country].filter(Boolean).join(", ")
     : null;
-  const sourceBackedWebsite = hasSourceBackedProviderWebsite(listing) ? listing.website.trim() : null;
+  const recordedWebsite = getRecordedProviderWebsite(listing);
   const locality = [listing.city, listing.state, listing.country].filter(Boolean).join(", ");
   const publishedPracticeAffiliation = [
     (listing as any).practiceAffiliation,
@@ -521,8 +516,8 @@ function ListingCard({ listing, distanceKm, isVerified, showDistancePrompt, dist
                 </span>
               )}
               {showDistancePrompt && (
-                <button type="button" onClick={() => startLogin()} className="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full text-indigo-700 bg-indigo-50 border border-indigo-100 hover:bg-indigo-100 transition-colors">
-                  <Navigation className="h-3 w-3" /> Sign in to see distance
+                <button type="button" onClick={onUpdateLocation} className="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full text-indigo-700 bg-indigo-50 border border-indigo-100 hover:bg-indigo-100 transition-colors">
+                  <Navigation className="h-3 w-3" /> Enter ZIP for distance
                 </button>
               )}
                 <span className="text-xs text-gray-400">
@@ -567,7 +562,7 @@ function ListingCard({ listing, distanceKm, isVerified, showDistancePrompt, dist
             <span className="text-xs px-2 py-0.5 rounded-full bg-teal-50 text-teal-400">+{(listing.conditions ?? []).length - 3}</span>
           )}
         </div>
-        <div className="border-t border-gray-50 pt-3 flex items-center justify-between gap-2 mt-auto">
+        <div className="border-t border-gray-50 pt-3 flex flex-wrap items-center justify-between gap-2 mt-auto">
           <div className="text-xs text-gray-400">
             {listing.phone && (
               <a href={`tel:${listing.phone.replace(/\D/g, "")}`} className="flex items-center gap-1 text-gray-600 hover:text-teal-700 transition-colors">
@@ -575,7 +570,7 @@ function ListingCard({ listing, distanceKm, isVerified, showDistancePrompt, dist
               </a>
             )}
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {sourceBackedAddress && (listing as any).sourceUrl && (
               <a href={(listing as any).sourceUrl} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-slate-600 underline underline-offset-2 hover:text-teal-700">Address source</a>
             )}
@@ -601,15 +596,15 @@ function ListingCard({ listing, distanceKm, isVerified, showDistancePrompt, dist
               <Bookmark className={`h-3.5 w-3.5 ${isBookmarked ? "fill-current" : ""}`} />
               <span>{isBookmarked ? "Saved" : "Favorite"}</span>
             </button>
-            {sourceBackedWebsite && (
+            {recordedWebsite && (
               <a
-                href={sourceBackedWebsite}
+                href={recordedWebsite}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg text-white transition-all hover:opacity-90"
                 style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
               >
-                Website <ExternalLink className="h-3 w-3" />
+                Recorded website <ExternalLink className="h-3 w-3" />
               </a>
             )}
           </div>
@@ -644,7 +639,7 @@ function DbDirectoryCard({
   const location = [listing.address, listing.city, listing.state, listing.country].filter(Boolean).join(", ");
   const locality = [listing.city, listing.state, listing.country].filter(Boolean).join(", ");
   const sourceBackedAddress = hasSourceBackedStreetAddress(listing) ? location : null;
-  const sourceBackedWebsite = hasSourceBackedProviderWebsite(listing) ? listing.website.trim() : null;
+  const recordedWebsite = getRecordedProviderWebsite(listing);
   const hasPreciseDistance = hasSourceBackedStreetAddress(listing) && typeof distanceKm === "number" && Number.isFinite(distanceKm);
   const publishedSpecialties = readPublishedSpecialties(listing.specialties).slice(0, 3);
   const primarySpecialty = getPrimarySpecialty(listing);
@@ -658,7 +653,7 @@ function DbDirectoryCard({
     .slice(0, 2) as string[];
 
   return (
-    <article data-listing-id={listing.id} data-listing-type={listing.type} className="flex w-full min-w-0 cursor-pointer flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-200 hover:border-teal-200 hover:shadow-md" onClick={onOpen}>
+    <article data-listing-id={listing.id} data-listing-type={listing.type} className="flex w-full min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-200 hover:border-teal-200 hover:shadow-md" onClick={onOpen}>
       <div className="flex min-w-0 flex-col gap-3">
         <div className="flex min-w-0 flex-col gap-3">
           <div className="min-w-0 flex-1">
@@ -682,15 +677,16 @@ function DbDirectoryCard({
           {publishedServiceHighlights.map(service => <span key={service} className="rounded-full border border-teal-100 bg-teal-50 px-2 py-1 text-xs font-semibold text-teal-800">{service.replace(/^Published /, "")}</span>)}
           {publishedConditionHighlights.map(condition => <span key={condition} className="rounded-full border border-orange-100 bg-orange-50 px-2 py-1 text-xs font-semibold text-orange-800">{listing.workbookEvidence ? "Workbook lists" : "Supports"}: {condition}</span>)}
         </div>}
+        {listing.insurance?.length > 0 ? <p className="text-xs leading-5 text-slate-700"><strong>Recorded insurance:</strong> {listing.insurance.join(", ")}. Confirm current participation with the provider.</p> : <p className="text-xs leading-5 text-slate-500">Insurance not recorded — contact the provider.</p>}
         {listing.workbookEvidence && <NyDentalWorkbookEvidence record={listing.workbookEvidence} compact />}
         {listing.description && <p className="line-clamp-3 text-sm leading-relaxed text-slate-600">{listing.description}</p>}
-        {!hasPreciseDistance && isAuthenticated && <p className="text-xs leading-relaxed text-slate-500">Distance will appear when a distinct source-backed street address is available for this listing.</p>}
-        {!isAuthenticated && <button type="button" onClick={(event) => { event.stopPropagation(); startLogin(); }} className="w-fit text-xs font-bold text-indigo-700 underline underline-offset-2 hover:text-indigo-950">Sign in to see distance where an address is available</button>}
-        <div className="mt-auto flex items-center gap-2 border-t border-slate-100 pt-3">
+        {!hasPreciseDistance && isAuthenticated && <p className="text-xs leading-relaxed text-slate-500">Distance appears only when source-backed address coordinates are available. A missing distance does not exclude this listing.</p>}
+        {!isAuthenticated && <button type="button" onClick={(event) => { event.stopPropagation(); onUpdateLocation(); }} className="w-fit text-xs font-bold text-indigo-700 underline underline-offset-2 hover:text-indigo-950">Enter ZIP to see distance where address coordinates are available</button>}
+        <div className="mt-auto flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
           {listing.phone && <a href={`tel:${listing.phone}`} onClick={event => event.stopPropagation()} className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-teal-700"><Phone className="h-3 w-3" />{listing.phone}</a>}
           {sourceBackedAddress && listing.sourceUrl && <a href={listing.sourceUrl} target="_blank" rel="noopener noreferrer" onClick={event => event.stopPropagation()} className="text-xs font-bold text-slate-600 underline underline-offset-2 hover:text-teal-700">Address source</a>}
-          {sourceBackedWebsite && <a href={sourceBackedWebsite} target="_blank" rel="noopener noreferrer" onClick={event => event.stopPropagation()} className="text-xs font-bold text-slate-600 underline underline-offset-2 hover:text-teal-700">Website</a>}
-          <span className="ml-auto text-xs font-bold text-teal-700">View details <ChevronRight className="inline h-3 w-3" /></span>
+          {recordedWebsite && <a href={recordedWebsite} target="_blank" rel="noopener noreferrer" onClick={event => event.stopPropagation()} className="text-xs font-bold text-slate-600 underline underline-offset-2 hover:text-teal-700">Recorded website</a>}
+          <button type="button" onClick={event => { event.stopPropagation(); onOpen(); }} aria-label={`View details for ${listing.name}`} className="ml-auto min-h-11 rounded-lg px-2 text-xs font-bold text-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700">View details <ChevronRight aria-hidden="true" className="inline h-3 w-3" /></button>
         </div>
       </div>
     </article>
@@ -742,7 +738,7 @@ function StaticListingGrid({
         <span className="rounded-full border border-teal-100 bg-teal-50 px-2 py-0.5 text-xs font-bold text-teal-700">{items.length}</span>
       </div>
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {items.map(listing => <ListingCard key={listing.id} listing={listing} distanceKm={distanceMap[listing.id]} distanceUnit={distanceUnit} onUpdateLocation={isAuthenticated ? onUpdateLocation : undefined} isVerified={claimVerifiedSet.has(listing.id)} showDistancePrompt={!isAuthenticated} />)}
+        {items.map(listing => <ListingCard key={listing.id} listing={listing} distanceKm={distanceMap[listing.id]} distanceUnit={distanceUnit} onUpdateLocation={onUpdateLocation} isVerified={claimVerifiedSet.has(listing.id)} showDistancePrompt={!isAuthenticated} />)}
       </div>
     </section>
   );
@@ -761,8 +757,16 @@ export default function DirectoryPage() {
   const urlRegion = params.get("region") as RegionKey | null;
   const urlQuery = params.get("q") ?? "";
   const urlCondition = params.get("condition") ?? "";
+  const additionalConditions = useMemo<string[]>(() => {
+    try {
+      const values: unknown = JSON.parse(params.get("conditions") ?? "[]");
+      return Array.isArray(values) ? Array.from(new Set(values.filter((value): value is string => typeof value === "string" && CONDITION_FILTER_OPTIONS.includes(value) && value !== urlCondition))).slice(0, 8) : [];
+    } catch { return []; }
+  }, [params, urlCondition]);
+  const conditionMatch: "all" | "any" = params.get("conditionMatch") === "all" ? "all" : "any";
   const urlSpecialty = params.get("specialty") ?? "";
   const urlService = params.get("service") ?? urlSpecialty;
+  const urlResourceTopic = normalizeDirectoryResourceTopic(params.get("resourceTopic"));
   const urlSedationOnly = params.get("sedation") === "published";
   const urlType = params.get("type") ?? "";
   const urlCategory = params.get("category") ?? "";
@@ -781,6 +785,9 @@ export default function DirectoryPage() {
   const urlVeteranEra = params.get("veteranEra") ?? "";
   const urlVeteranBenefit = params.get("veteranBenefit") ?? "";
   const urlSortBy = normalizeDirectorySort(params.get("sort"));
+  const parsedRadius = Number(params.get("radiusKm"));
+  const urlRadiusKm = params.has("radiusKm") && Number.isFinite(parsedRadius) && parsedRadius >= 10 && parsedRadius < 500 ? Math.round(parsedRadius) : null;
+  const urlStrictRadiusOnly = urlRadiusKm !== null && params.get("strictRadiusOnly") !== "0";
   const nearbyRequested = params.get("nearby") === "1";
   // A selected condition is its own durable filter, not merely a search term.
   // This lets visitors refine a search without losing the condition context.
@@ -817,6 +824,7 @@ export default function DirectoryPage() {
   const [geoState, setGeoState] = useState<string>(resolvedInitialState);
   const [cityFilter, setCityFilter] = useState<string>(urlLocationScope.city);
   const [serviceFilter, setServiceFilter] = useState<string>(urlService);
+  const [resourceTopicFilter, setResourceTopicFilter] = useState(urlResourceTopic);
   const [professionFilter, setProfessionFilter] = useState(effectiveUrlProfession);
   const [insuranceFilter, setInsuranceFilter] = useState(effectiveUrlInsurance);
   const [languageFilter, setLanguageFilter] = useState(urlLanguage);
@@ -847,10 +855,10 @@ export default function DirectoryPage() {
   const handleSearchInput = (val: string) => {
     setSearchInput(val);
     if (debounceRef.current) clearTimeout(debounceRef.current);
-    debounceRef.current = setTimeout(() => setSearchQuery(val), 280);
+    debounceRef.current = setTimeout(() => { setSearchQuery(val); changeDirectoryFilters({ q: val.trim() || null }); }, 280);
   };
 
-  const resolvedInitialCategory = CATEGORIES.find(category => category.toLowerCase() !== "all" && category.toLowerCase() === (effectiveUrlCategory || effectiveUrlType).toLowerCase()) ?? "all";
+  const resolvedInitialCategory = effectiveUrlCategory.trim() && effectiveUrlCategory.trim().toLowerCase() !== "all" ? effectiveUrlCategory.trim() : CATEGORIES.find(category => category.toLowerCase() !== "all" && category.toLowerCase() === effectiveUrlType.toLowerCase()) ?? "all";
   const [activeCategory, setActiveCategory] = useState<string>(resolvedInitialCategory);
   const initialListingType: DirectoryListingType = resolveDirectoryListingType(effectiveUrlType, urlCondition);
   const [activeListingType, setActiveListingType] = useState<"Organization" | "Professional" | "all">(initialListingType);
@@ -879,7 +887,9 @@ export default function DirectoryPage() {
     setGeoCountry(urlLocationScope.country);
     setGeoState(urlLocationScope.state);
     setCityFilter(urlLocationScope.city);
+    if (debounceRef.current) clearTimeout(debounceRef.current);
     setServiceFilter(urlService);
+    setResourceTopicFilter(urlResourceTopic);
     setPublishedSedationOnly(urlSedationOnly);
     setProfessionFilter(effectiveUrlProfession);
     setInsuranceFilter(effectiveUrlInsurance);
@@ -896,11 +906,11 @@ export default function DirectoryPage() {
     setSearchInput(urlDiscoveryQuery);
     setSearchQuery(urlDiscoveryQuery);
     setConditionFilter(urlCondition);
-    const matchingCategory = CATEGORIES.find(category => category.toLowerCase() !== "all" && category.toLowerCase() === (effectiveUrlCategory || effectiveUrlType).toLowerCase());
+    const matchingCategory = effectiveUrlCategory.trim() && effectiveUrlCategory.trim().toLowerCase() !== "all" ? effectiveUrlCategory.trim() : CATEGORIES.find(category => category.toLowerCase() !== "all" && category.toLowerCase() === effectiveUrlType.toLowerCase());
     setActiveCategory(matchingCategory ?? "all");
     setActiveListingType(resolveDirectoryListingType(effectiveUrlType, urlCondition));
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [urlLocationScope, urlService, urlSedationOnly, urlDiscoveryQuery, effectiveUrlType, effectiveUrlCategory, urlCondition, effectiveUrlProfession, effectiveUrlInsurance, urlLanguage, urlAgeGroup, urlVisitType, urlAvailability, urlTelehealth, urlAdaAccessible, urlVeteranBranch, urlVeteranEra, urlVeteranBenefit, urlSortBy]);
+  }, [urlLocationScope, urlService, urlResourceTopic, urlSedationOnly, urlDiscoveryQuery, effectiveUrlType, effectiveUrlCategory, urlCondition, effectiveUrlProfession, effectiveUrlInsurance, urlLanguage, urlAgeGroup, urlVisitType, urlAvailability, urlTelehealth, urlAdaAccessible, urlVeteranBranch, urlVeteranEra, urlVeteranBenefit, urlSortBy]);
 
   // Nearby condition searches reuse the visitor's selected country or region.
   // No device location is requested unless the visitor deliberately chooses it on the map.
@@ -918,7 +928,7 @@ export default function DirectoryPage() {
     }
   }, [nearbyRequested, urlRegion, selectedRegion, savedLocationSelection]);
 
-  const [showFilters, setShowFilters] = useState(false);
+  const [showFilters, setShowFilters] = useState(true);
   const [viewMode, setViewMode] = useState<"list" | "map">("list");
   const [showSubmitModal, setShowSubmitModal] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
@@ -926,28 +936,31 @@ export default function DirectoryPage() {
   const { bookmarks, addBookmark, removeBookmark } = useBookmarksContext();
   // User's resolved geolocation for distance sorting
   const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
+  const [distanceOriginLabel, setDistanceOriginLabel] = useState("");
   const savedPostalActivationRef = useRef<string | null>(null);
+  const distanceRequestVersion = useRef(0);
   // Radius filter in km (null = no limit). Only active when userLocation is set.
-  const [radiusKm, setRadiusKm] = useState<number | null>(null);
-  const [strictRadiusOnly, setStrictRadiusOnly] = useState(false);
+  const [radiusKm, setRadiusKm] = useState<number | null>(urlRadiusKm);
+  const [strictRadiusOnly, setStrictRadiusOnly] = useState(urlStrictRadiusOnly);
+  const [zipResetVersion, setZipResetVersion] = useState(0);
+  useEffect(() => { setRadiusKm(urlRadiusKm); setStrictRadiusOnly(urlStrictRadiusOnly); }, [urlRadiusKm, urlStrictRadiusOnly]);
   const [visibleCount, setVisibleCount] = useState(STATIC_DIRECTORY_PAGE_SIZE);
   const [staticDistanceVersion, setStaticDistanceVersion] = useState(0);
   const nearbyLocationLabel = geoState || geoCountry || (activeRegion !== "all" ? REGION_LABELS[activeRegion]?.label : "your selected location");
   const distanceUnit: DistanceUnit = accountLocationQuery.data?.distanceUnit === "kilometers" ? "kilometers" : "miles";
   const updateLocationFromDirectory = useCallback(() => {
-    setLocation("/account?tab=settings#location-preferences");
-  }, [setLocation]);
+    const section = document.getElementById("directory-zip-search");
+    section?.scrollIntoView({ behavior: "auto", block: "center" });
+    section?.querySelector<HTMLInputElement>("input")?.focus({ preventScroll: true });
+  }, []);
 
   const handleUserLocation = useCallback((lat: number, lng: number) => {
-    if (!isAuthenticated) {
-      setLocationFeedback("Sign in to show distance from your location. You can still search any city or state.");
-      return;
-    }
+    if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return;
+    distanceRequestVersion.current++;
     setUserLocation({ lat, lng });
     setDbSortBy("distance");
-    // Switch to list view so the user sees the sorted results
-    setViewMode("list");
-  }, [isAuthenticated]);
+    setDistanceOriginLabel("your selected location");
+  }, []);
 
   const [locationFeedback, setLocationFeedback] = useState<string | null>(null);
   const activateSavedPostalDistance = useCallback(async () => {
@@ -961,6 +974,7 @@ export default function DirectoryPage() {
       setLocation("/account");
       return;
     }
+    const requestVersion = ++distanceRequestVersion.current;
     setLocationFeedback("Using your saved ZIP or postal code to calculate approximate distance…");
     try {
       await loadMapScript();
@@ -975,12 +989,15 @@ export default function DirectoryPage() {
           resolve(location);
         });
       });
+      if (requestVersion !== distanceRequestVersion.current) return;
       if (!coordinates) throw new Error("Postal code not found");
       setRadiusKm(normalizePreferredRadiusKm(preference.preferredRadiusKm));
       handleUserLocation(coordinates.lat, coordinates.lng);
+      setDistanceOriginLabel(`account ZIP / postal code ${preference.postalCode}`);
       savedPostalActivationRef.current = `${preference.countryCode}:${preference.postalCode}`;
       setLocationFeedback("Approximate distances are based on your saved ZIP or postal code. Your coordinates are not saved.");
     } catch {
+      if (requestVersion !== distanceRequestVersion.current) return;
       setLocationFeedback("We could not locate that ZIP or postal code. Update it in Account Settings, or use city and state filters instead.");
     }
   }, [accountLocationQuery.data, handleUserLocation, isAuthenticated, setLocation]);
@@ -1027,6 +1044,8 @@ export default function DirectoryPage() {
       const matchCity = !cityFilter || l.city.toLowerCase() === cityFilter.trim().toLowerCase();
       const serviceText = [l.category, l.description, ...(l.services ?? []), ...(l.conditions ?? [])].join(" ").toLowerCase();
       const matchService = !serviceFilter || serviceText.includes(serviceFilter.trim().toLowerCase());
+      const topic = DIRECTORY_RESOURCE_TOPICS.find(option => option.value === resourceTopicFilter);
+      const matchResourceTopic = !topic || topic.terms.some(term => serviceText.includes(term));
       const matchPublishedSedation = !publishedSedationOnly || serviceText.includes("published sedation option");
       const insuranceText = (l.insurance ?? []).join(" ").toLowerCase();
       const matchProfession = !professionFilter || matchesPublishedProfession([l.category, ...(l.specialties ?? [])], professionFilter);
@@ -1074,9 +1093,10 @@ export default function DirectoryPage() {
         (l.services ?? []).some(s => s.toLowerCase().includes(q)) ||
         (l.specialties ?? []).some(s => s.toLowerCase().includes(q))
       ));
-      const matchCondition = conditionSearchTerms.length === 0 ||
-        conditionSearchTerms.some(term => conditionText.includes(term.toLowerCase()));
-      return matchRegion && matchCountry && matchState && matchCity && matchCategory && matchListingType && matchService && matchPublishedSedation && matchProfession && matchInsurance && matchLanguage && matchAgeGroup && matchVisitType && matchAvailability && matchTelehealth && matchAdaAccessible && matchSearch && matchCondition;
+      const groups = [conditionSearchTerms, ...additionalConditions.map(value => getConditionSearchTerms(value))].filter(terms => terms.length > 0);
+      const matchesGroup = (terms: string[]) => terms.some(term => conditionText.includes(term.toLowerCase()));
+      const matchCondition = groups.length === 0 || (conditionMatch === "all" ? groups.every(matchesGroup) : groups.some(matchesGroup));
+      return matchRegion && matchCountry && matchState && matchCity && matchCategory && matchListingType && matchService && matchResourceTopic && matchPublishedSedation && matchProfession && matchInsurance && matchLanguage && matchAgeGroup && matchVisitType && matchAvailability && matchTelehealth && matchAdaAccessible && matchSearch && matchCondition;
     });
 
     const completeAndUnique = base.filter((listing, index, values) => {
@@ -1114,20 +1134,22 @@ export default function DirectoryPage() {
       }
     }
     return completeAndUnique;
-  }, [activeRegion, geoCountry, geoState, cityFilter, serviceFilter, publishedSedationOnly, professionFilter, insuranceFilter, languageFilter, ageGroupFilter, visitTypeFilter, availabilityFilter, telehealthFilter, adaAccessibleFilter, searchQuery, conditionSearchTerms, activeCategory, activeListingType, userLocation, radiusKm, strictRadiusOnly, staticDistanceVersion]);
+  }, [activeRegion, geoCountry, geoState, cityFilter, serviceFilter, resourceTopicFilter, publishedSedationOnly, professionFilter, insuranceFilter, languageFilter, ageGroupFilter, visitTypeFilter, availabilityFilter, telehealthFilter, adaAccessibleFilter, searchQuery, conditionSearchTerms, additionalConditions, conditionMatch, activeCategory, activeListingType, userLocation, radiusKm, strictRadiusOnly, staticDistanceVersion]);
 
   useEffect(() => {
-    if (!isAuthenticated || !userLocation || viewMode !== "list") return;
+    if (!userLocation || viewMode !== "list") return;
     const visibleStaticListings = filtered.slice(0, visibleCount).filter(l => hasSourceBackedStreetAddress(l));
     if (visibleStaticListings.length === 0) return;
 
     let cancelled = false;
+    const controller = new AbortController();
     const resolveVisibleStaticDistances = async () => {
       try {
         await loadMapScript();
         if (cancelled || !window.google?.maps) return;
 
         const geocoder = new window.google.maps.Geocoder();
+        const geocode = createBrowserMapGeocode(geocoder);
         const cache = ((window as any).__abilityHubGeoCache ??= {}) as Record<string, { lat: number; lng: number } | null>;
         let changed = false;
 
@@ -1138,22 +1160,16 @@ export default function DirectoryPage() {
 
           let coordinate: { lat: number; lng: number } | null | undefined;
           try {
-            const stored = sessionStorage.getItem(`ability-village-directory-geocode:${locationText}`);
+            const stored = sessionStorage.getItem(`ability-village-directory-street-geocode-v2:${locationText}`);
             coordinate = stored ? JSON.parse(stored) : undefined;
           } catch {
             coordinate = undefined;
           }
 
           if (coordinate === undefined) {
-            coordinate = await new Promise<{ lat: number; lng: number } | null>(resolve => {
-              geocoder.geocode({ address: locationText }, (results, status) => {
-                const location = status === "OK" && results?.[0]?.geometry?.location
-                  ? { lat: results[0].geometry.location.lat(), lng: results[0].geometry.location.lng() }
-                  : null;
-                resolve(location);
-              });
-            });
-            try { sessionStorage.setItem(`ability-village-directory-geocode:${locationText}`, JSON.stringify(coordinate)); } catch {}
+            const resolved = await resolveDirectoryMapLocation(listing, geocode, controller.signal);
+            coordinate = resolved.position?.precision === "street" ? { lat: resolved.position.lat, lng: resolved.position.lng } : null;
+            try { sessionStorage.setItem(`ability-village-directory-street-geocode-v2:${locationText}`, JSON.stringify(coordinate)); } catch {}
           }
 
           cache[locationText] = coordinate ?? null;
@@ -1169,7 +1185,7 @@ export default function DirectoryPage() {
     };
 
     void resolveVisibleStaticDistances();
-    return () => { cancelled = true; };
+    return () => { cancelled = true; controller.abort(); };
   }, [filtered, isAuthenticated, userLocation, viewMode, visibleCount]);
 
   // Pre-compute a distanceKm map for all filtered listings when userLocation is set
@@ -1179,6 +1195,7 @@ export default function DirectoryPage() {
     if (!cache) return {};
     const map: Record<string, number> = {};
     for (const l of filtered) {
+      if (!hasSourceBackedStreetAddress(l)) continue;
       const pos = getCachedListingCoordinate(l, cache);
       map[l.id] = pos ? haversineKm(userLocation.lat, userLocation.lng, pos.lat, pos.lng) : Infinity;
     }
@@ -1190,7 +1207,7 @@ export default function DirectoryPage() {
   const claimVerifiedSet = useMemo(() => new Set(claimVerifiedIds ?? []), [claimVerifiedIds]);
 
   // Reset pagination when filters change
-  const prevFilterKey = useMemo(() => `${activeRegion}-${geoCountry}-${geoState}-${cityFilter}-${serviceFilter}-${professionFilter}-${insuranceFilter}-${languageFilter}-${ageGroupFilter}-${visitTypeFilter}-${availabilityFilter}-${telehealthFilter}-${adaAccessibleFilter}-${activeCategory}-${activeListingType}-${conditionFilter}-${searchQuery}`, [activeRegion, geoCountry, geoState, cityFilter, serviceFilter, professionFilter, insuranceFilter, languageFilter, ageGroupFilter, visitTypeFilter, availabilityFilter, telehealthFilter, adaAccessibleFilter, activeCategory, activeListingType, conditionFilter, searchQuery]);
+  const prevFilterKey = useMemo(() => `${additionalConditions.join("|")}-${conditionMatch}-${activeRegion}-${geoCountry}-${geoState}-${cityFilter}-${serviceFilter}-${resourceTopicFilter}-${professionFilter}-${insuranceFilter}-${languageFilter}-${ageGroupFilter}-${visitTypeFilter}-${availabilityFilter}-${telehealthFilter}-${adaAccessibleFilter}-${activeCategory}-${activeListingType}-${conditionFilter}-${searchQuery}`, [additionalConditions, conditionMatch, activeRegion, geoCountry, geoState, cityFilter, serviceFilter, resourceTopicFilter, professionFilter, insuranceFilter, languageFilter, ageGroupFilter, visitTypeFilter, availabilityFilter, telehealthFilter, adaAccessibleFilter, activeCategory, activeListingType, conditionFilter, searchQuery]);
   const [lastFilterKey, setLastFilterKey] = useState(prevFilterKey);
   if (prevFilterKey !== lastFilterKey) {
     setLastFilterKey(prevFilterKey);
@@ -1203,7 +1220,7 @@ export default function DirectoryPage() {
   const [selectedDbListing, setSelectedDbListing] = useState<any | null>(null);
   const DB_PAGE_SIZE = 20;
   // Reset DB page when filters change
-  const dbFilterKey = useMemo(() => `${activeRegion}-${geoCountry}-${geoState}-${cityFilter}-${serviceFilter}-${professionFilter}-${insuranceFilter}-${languageFilter}-${ageGroupFilter}-${visitTypeFilter}-${availabilityFilter}-${telehealthFilter}-${adaAccessibleFilter}-${publishedSedationOnly}-${veteranBranchFilter}-${veteranEraFilter}-${veteranBenefitFilter}-${activeCategory}-${activeListingType}-${conditionFilter}-${searchQuery}-${isAuthenticated}-${userLocation?.lat ?? ""}-${userLocation?.lng ?? ""}-${dbSortBy}-${strictRadiusOnly}-${radiusKm ?? ""}`, [activeRegion, geoCountry, geoState, cityFilter, serviceFilter, professionFilter, insuranceFilter, languageFilter, ageGroupFilter, visitTypeFilter, availabilityFilter, telehealthFilter, adaAccessibleFilter, publishedSedationOnly, veteranBranchFilter, veteranEraFilter, veteranBenefitFilter, activeCategory, activeListingType, conditionFilter, searchQuery, isAuthenticated, userLocation, dbSortBy, strictRadiusOnly, radiusKm]);
+  const dbFilterKey = useMemo(() => `${additionalConditions.join("|")}-${conditionMatch}-${activeRegion}-${geoCountry}-${geoState}-${cityFilter}-${serviceFilter}-${resourceTopicFilter}-${professionFilter}-${insuranceFilter}-${languageFilter}-${ageGroupFilter}-${visitTypeFilter}-${availabilityFilter}-${telehealthFilter}-${adaAccessibleFilter}-${publishedSedationOnly}-${veteranBranchFilter}-${veteranEraFilter}-${veteranBenefitFilter}-${activeCategory}-${activeListingType}-${conditionFilter}-${searchQuery}-${isAuthenticated}-${userLocation?.lat ?? ""}-${userLocation?.lng ?? ""}-${dbSortBy}-${strictRadiusOnly}-${radiusKm ?? ""}`, [additionalConditions, conditionMatch, activeRegion, geoCountry, geoState, cityFilter, serviceFilter, resourceTopicFilter, professionFilter, insuranceFilter, languageFilter, ageGroupFilter, visitTypeFilter, availabilityFilter, telehealthFilter, adaAccessibleFilter, publishedSedationOnly, veteranBranchFilter, veteranEraFilter, veteranBenefitFilter, activeCategory, activeListingType, conditionFilter, searchQuery, isAuthenticated, userLocation, dbSortBy, strictRadiusOnly, radiusKm]);
   const [lastDbFilterKey, setLastDbFilterKey] = useState(dbFilterKey);
   if (dbFilterKey !== lastDbFilterKey) {
     setLastDbFilterKey(dbFilterKey);
@@ -1224,11 +1241,14 @@ export default function DirectoryPage() {
     query: searchQuery || undefined,
     condition: conditionFilter || undefined,
     conditionTerms: conditionSearchTerms,
+    additionalConditions,
+    conditionMatch,
     region: activeRegion !== "all" ? activeRegion : undefined,
     country: geoCountry || undefined,
     state: dbStateFilter,
     city: cityFilter || undefined,
     service: serviceFilter || undefined,
+    resourceTopic: resourceTopicFilter || undefined,
     profession: professionFilter || undefined,
     insurance: insuranceFilter || undefined,
     language: languageFilter || undefined,
@@ -1244,10 +1264,10 @@ export default function DirectoryPage() {
     category: activeCategory !== "all" ? activeCategory : undefined,
     type: activeListingType,
     sortBy: dbSortBy,
-    originLat: isAuthenticated && userLocation ? userLocation.lat : undefined,
-    originLng: isAuthenticated && userLocation ? userLocation.lng : undefined,
-    strictRadiusOnly: isAuthenticated && !!userLocation && strictRadiusOnly,
-    radiusKm: isAuthenticated && userLocation && strictRadiusOnly ? radiusKm ?? undefined : undefined,
+    originLat: userLocation ? userLocation.lat : undefined,
+    originLng: userLocation ? userLocation.lng : undefined,
+    strictRadiusOnly: !!userLocation && strictRadiusOnly,
+    radiusKm: userLocation && strictRadiusOnly ? radiusKm ?? undefined : undefined,
     limit: DB_PAGE_SIZE,
     offset: dbOffset,
   }, { keepPreviousData: true, enabled: !useNyDentalWorkbook } as any);
@@ -1255,11 +1275,14 @@ export default function DirectoryPage() {
     query: searchQuery || undefined,
     condition: conditionFilter || undefined,
     conditionTerms: conditionSearchTerms,
+    additionalConditions,
+    conditionMatch,
     region: activeRegion !== "all" ? activeRegion : undefined,
     country: geoCountry || undefined,
     state: dbStateFilter,
     city: cityFilter || undefined,
     service: serviceFilter || undefined,
+    resourceTopic: resourceTopicFilter || undefined,
     profession: professionFilter || undefined,
     insurance: insuranceFilter || undefined,
     language: languageFilter || undefined,
@@ -1275,14 +1298,14 @@ export default function DirectoryPage() {
     category: activeCategory !== "all" ? activeCategory : undefined,
     type: activeListingType,
     sortBy: dbSortBy,
-    originLat: isAuthenticated && userLocation ? userLocation.lat : undefined,
-    originLng: isAuthenticated && userLocation ? userLocation.lng : undefined,
-    strictRadiusOnly: isAuthenticated && !!userLocation && strictRadiusOnly,
-    radiusKm: isAuthenticated && userLocation && strictRadiusOnly ? radiusKm ?? undefined : undefined,
+    originLat: userLocation ? userLocation.lat : undefined,
+    originLng: userLocation ? userLocation.lng : undefined,
+    strictRadiusOnly: !!userLocation && strictRadiusOnly,
+    radiusKm: userLocation && strictRadiusOnly ? radiusKm ?? undefined : undefined,
     limit: DB_PAGE_SIZE,
     offset: 0,
-  }), [searchQuery, conditionFilter, conditionSearchTerms, activeRegion, geoCountry, dbStateFilter, cityFilter, serviceFilter, professionFilter, insuranceFilter, languageFilter, ageGroupFilter, visitTypeFilter, availabilityFilter, telehealthFilter, adaAccessibleFilter, publishedSedationOnly, veteranBranchFilter, veteranEraFilter, veteranBenefitFilter, activeCategory, activeListingType, dbSortBy, isAuthenticated, userLocation, strictRadiusOnly, radiusKm]);
-  const { data: filterCounts, isFetching: filterCountsFetching } = trpc.directory.getFilterCounts.useQuery(
+  }), [searchQuery, conditionFilter, conditionSearchTerms, additionalConditions, conditionMatch, activeRegion, geoCountry, dbStateFilter, cityFilter, serviceFilter, resourceTopicFilter, professionFilter, insuranceFilter, languageFilter, ageGroupFilter, visitTypeFilter, availabilityFilter, telehealthFilter, adaAccessibleFilter, publishedSedationOnly, veteranBranchFilter, veteranEraFilter, veteranBenefitFilter, activeCategory, activeListingType, dbSortBy, isAuthenticated, userLocation, strictRadiusOnly, radiusKm]);
+  const { data: filterCounts, isFetching: filterCountsFetching, isError: filterCountsError, refetch: retryFilterCounts } = trpc.directory.getFilterCounts.useQuery(
     filterCountInput,
     { staleTime: 30_000, keepPreviousData: true, enabled: !useNyDentalWorkbook } as any,
   );
@@ -1292,8 +1315,15 @@ export default function DirectoryPage() {
   }, [conditionFilter, filterCounts]);
   const visibleProfessionFilterOptions = useMemo(() => {
     if (!filterCounts) return professionFilter ? [professionFilter] : [];
-    return PROFESSIONAL_FILTER_OPTIONS.filter(option => filterCounts.profession.values[option] > 0 || option === professionFilter);
+    return Array.from(new Set([...PROFESSIONAL_FILTER_OPTIONS, ...Object.keys(filterCounts.profession.values)])).filter(option => filterCounts.profession.values[option] > 0 || option === professionFilter).sort((a, b) => a.localeCompare(b));
   }, [filterCounts, professionFilter]);
+  const categoryOptions = useMemo(() => Array.from(new Set([
+    ...Object.keys(filterCounts?.category.values ?? {}),
+    ...(activeCategory !== "all" ? [activeCategory] : []),
+  ])).filter(Boolean).sort((a, b) => a.localeCompare(b)), [filterCounts, activeCategory]);
+  const languageOptions = useMemo(() => Array.from(new Set([
+    ...LANGUAGE_FILTER_OPTIONS, ...Object.keys(filterCounts?.language.values ?? {}), ...(languageFilter ? [languageFilter] : []),
+  ])).sort((a, b) => a.localeCompare(b)), [filterCounts, languageFilter]);
   const visibleVeteranBranches = useMemo(() => VETERANS_MILITARY_BRANCHES.filter(option => (filterCounts?.veteranBranch.values[option] ?? 0) > 0 || option === veteranBranchFilter), [filterCounts, veteranBranchFilter]);
   const visibleVeteranEras = useMemo(() => VETERANS_SERVICE_ERAS.filter(option => (filterCounts?.veteranEra.values[option] ?? 0) > 0 || option === veteranEraFilter), [filterCounts, veteranEraFilter]);
   const visibleVeteranBenefits = useMemo(() => VETERANS_BENEFIT_CATEGORIES.filter(option => (filterCounts?.veteranBenefit.values[option] ?? 0) > 0 || option === veteranBenefitFilter), [filterCounts, veteranBenefitFilter]);
@@ -1306,7 +1336,7 @@ export default function DirectoryPage() {
       : []),
   ), [dbResults]);
   const saveSearchMutation = trpc.savedDirectorySearches.save.useMutation({
-    onSuccess: () => trpcUtils.savedDirectorySearches.getAll.invalidate(),
+    onSuccess: () => { void trpcUtils.savedDirectorySearches.getAll.invalidate(); window.scrollTo({ top: 0, behavior: "auto" }); },
   });
   const removeSearchMutation = trpc.savedDirectorySearches.remove.useMutation({
     onSuccess: () => trpcUtils.savedDirectorySearches.getAll.invalidate(),
@@ -1320,8 +1350,11 @@ export default function DirectoryPage() {
     if (cityFilter) next.set("city", cityFilter);
     if (activeListingType !== "all" || conditionFilter) next.set("type", activeListingType);
     if (conditionFilter) next.set("condition", conditionFilter);
+    if (additionalConditions.length) next.set("conditions", JSON.stringify(additionalConditions));
+    if (additionalConditions.length && conditionMatch === "all") next.set("conditionMatch", "all");
     if (activeCategory !== "all") next.set("category", activeCategory);
     if (serviceFilter) next.set("service", serviceFilter);
+    if (resourceTopicFilter) next.set("resourceTopic", resourceTopicFilter);
     if (professionFilter) next.set("profession", professionFilter);
     if (insuranceFilter) next.set("insurance", insuranceFilter);
     if (languageFilter) next.set("language", languageFilter);
@@ -1336,10 +1369,10 @@ export default function DirectoryPage() {
     if (veteranBenefitFilter) next.set("veteranBenefit", veteranBenefitFilter);
     if (searchQuery) next.set("q", searchQuery);
     if (dbSortBy !== "relevance") next.set("sort", dbSortBy);
-    if (strictRadiusOnly && radiusKm !== null) next.set("radiusKm", String(radiusKm));
+    if (radiusKm !== null) { next.set("radiusKm", String(radiusKm)); if (!strictRadiusOnly) next.set("strictRadiusOnly", "0"); }
     const query = next.toString();
     return `/directory${query ? `?${query}` : ""}`;
-  }, [activeRegion, geoCountry, geoState, cityFilter, activeListingType, conditionFilter, activeCategory, serviceFilter, professionFilter, insuranceFilter, languageFilter, ageGroupFilter, visitTypeFilter, availabilityFilter, telehealthFilter, adaAccessibleFilter, publishedSedationOnly, veteranBranchFilter, veteranEraFilter, veteranBenefitFilter, searchQuery, dbSortBy, strictRadiusOnly, radiusKm]);
+  }, [activeRegion, geoCountry, geoState, cityFilter, activeListingType, conditionFilter, additionalConditions, conditionMatch, activeCategory, serviceFilter, resourceTopicFilter, professionFilter, insuranceFilter, languageFilter, ageGroupFilter, visitTypeFilter, availabilityFilter, telehealthFilter, adaAccessibleFilter, publishedSedationOnly, veteranBranchFilter, veteranEraFilter, veteranBenefitFilter, searchQuery, dbSortBy, strictRadiusOnly, radiusKm]);
 
   const changeDirectoryFilters = (changes: Record<string, string | null>) => {
     const next = new URLSearchParams(currentSavedSearchQuery.split("?")[1] ?? "");
@@ -1365,6 +1398,7 @@ export default function DirectoryPage() {
     conditionFilter,
     activeCategory !== "all" ? activeCategory : undefined,
     serviceFilter,
+    DIRECTORY_RESOURCE_TOPICS.find(option => option.value === resourceTopicFilter)?.label,
     professionFilter,
     insuranceFilter,
     languageFilter,
@@ -1375,7 +1409,7 @@ export default function DirectoryPage() {
     adaAccessibleFilter ? `ADA ${adaAccessibleFilter}` : undefined,
     geoState || geoCountry || (activeRegion !== "all" ? REGION_LABELS[activeRegion]?.label : undefined),
     strictRadiusOnly && userLocation ? formatRadius(radiusKm, distanceUnit) : undefined,
-  ]), [activeListingType, conditionFilter, activeCategory, serviceFilter, professionFilter, insuranceFilter, languageFilter, ageGroupFilter, visitTypeFilter, availabilityFilter, telehealthFilter, adaAccessibleFilter, geoState, geoCountry, activeRegion, strictRadiusOnly, userLocation, radiusKm, distanceUnit]);
+  ]), [activeListingType, conditionFilter, additionalConditions, conditionMatch, activeCategory, serviceFilter, resourceTopicFilter, professionFilter, insuranceFilter, languageFilter, ageGroupFilter, visitTypeFilter, availabilityFilter, telehealthFilter, adaAccessibleFilter, geoState, geoCountry, activeRegion, strictRadiusOnly, userLocation, radiusKm, distanceUnit]);
 
   const savedSearches = savedSearchesQuery.data ?? [];
   const currentSearchSaved = savedSearches.some(saved => saved.queryString === currentSavedSearchQuery);
@@ -1396,7 +1430,10 @@ export default function DirectoryPage() {
         type: activeListingType,
         category: activeCategory,
         condition: conditionFilter,
+        additionalConditions,
+        conditionMatch,
         service: serviceFilter,
+        resourceTopic: resourceTopicFilter,
         profession: professionFilter,
         insurance: insuranceFilter,
         language: languageFilter,
@@ -1482,28 +1519,30 @@ export default function DirectoryPage() {
     activeFilters.push({ label: `City: ${cityFilter}`, onRemove: () => updateDirectoryLocationScope({ region: activeRegion, country: geoCountry, state: geoState }) });
   }
   if (serviceFilter) {
-    activeFilters.push({ label: `Service: ${serviceFilter}`, onRemove: () => setServiceFilter("") });
+    activeFilters.push({ label: `Service: ${serviceFilter}`, onRemove: () => changeDirectoryFilters({ service: null, specialty: null }) });
   }
+  if (resourceTopicFilter) activeFilters.push({ label: `Need: ${DIRECTORY_RESOURCE_TOPICS.find(option => option.value === resourceTopicFilter)?.label}`, onRemove: () => changeDirectoryFilters({ resourceTopic: null }) });
   if (strictRadiusOnly && userLocation && radiusKm !== null) {
-    activeFilters.push({ label: formatRadius(radiusKm, distanceUnit), onRemove: () => setStrictRadiusOnly(false) });
+    activeFilters.push({ label: formatRadius(radiusKm, distanceUnit), onRemove: () => changeDirectoryFilters({ strictRadiusOnly: "0" }) });
   }
   if (publishedSedationOnly) {
-    activeFilters.push({ label: "Published sedation option", onRemove: () => setPublishedSedationOnly(false) });
+    activeFilters.push({ label: "Published sedation option", onRemove: () => changeDirectoryFilters({ sedation: null }) });
   }
-  if (veteranBranchFilter) activeFilters.push({ label: `Veterans branch: ${veteranBranchFilter}`, onRemove: () => setVeteranBranchFilter("") });
-  if (veteranEraFilter) activeFilters.push({ label: `Service era: ${veteranEraFilter}`, onRemove: () => setVeteranEraFilter("") });
-  if (veteranBenefitFilter) activeFilters.push({ label: `Benefit: ${veteranBenefitFilter}`, onRemove: () => setVeteranBenefitFilter("") });
+  if (veteranBranchFilter) activeFilters.push({ label: `Veterans branch: ${veteranBranchFilter}`, onRemove: () => changeDirectoryFilters({ veteranBranch: null }) });
+  if (veteranEraFilter) activeFilters.push({ label: `Service era: ${veteranEraFilter}`, onRemove: () => changeDirectoryFilters({ veteranEra: null }) });
+  if (veteranBenefitFilter) activeFilters.push({ label: `Benefit: ${veteranBenefitFilter}`, onRemove: () => changeDirectoryFilters({ veteranBenefit: null }) });
   if (activeCategory !== "all") {
-    activeFilters.push({ label: `🏷 ${activeCategory}`, onRemove: () => setActiveCategory("all") });
+    activeFilters.push({ label: `🏷 ${activeCategory}`, onRemove: () => changeDirectoryFilters({ category: null }) });
   }
   if (conditionFilter) {
     activeFilters.push({
       label: `Condition: ${conditionFilter}`,
       onRemove: () => {
-        changeDirectoryFilters({ condition: null });
+        changeDirectoryFilters({ condition: null, conditions: null, conditionMatch: null });
       },
     });
   }
+  for (const extra of additionalConditions) activeFilters.push({ label: `Additional condition: ${extra}`, onRemove: () => changeDirectoryFilters({ conditions: JSON.stringify(additionalConditions.filter(value => value !== extra)) }) });
   if (professionFilter) {
     activeFilters.push({ label: `Profession: ${professionFilter}`, onRemove: () => { setProfessionFilter(""); removeUrlFilter("profession"); } });
   }
@@ -1536,7 +1575,7 @@ export default function DirectoryPage() {
     activeFilters.push({ label: activeListingType, onRemove: () => changeDirectoryFilters({ type: "all" }) });
   }
   if (searchQuery) {
-    activeFilters.push({ label: `🔍 "${searchQuery}"`, onRemove: () => { setSearchInput(""); setSearchQuery(""); } });
+    activeFilters.push({ label: `🔍 "${searchQuery}"`, onRemove: () => { if (debounceRef.current) clearTimeout(debounceRef.current); setSearchInput(""); setSearchQuery(""); changeDirectoryFilters({ q: null, location: null }); } });
   }
 
   const clearAllFilters = () => {
@@ -1545,6 +1584,8 @@ export default function DirectoryPage() {
     setGeoState("");
     setCityFilter("");
     setServiceFilter("");
+    setResourceTopicFilter("");
+    setDistanceOriginLabel("");
     setPublishedSedationOnly(false);
     setVeteranBranchFilter("");
     setVeteranEraFilter("");
@@ -1562,7 +1603,11 @@ export default function DirectoryPage() {
     setActiveListingType(hasHealthcareProfessionalScope ? "Professional" : "all");
     setSearchInput("");
     setSearchQuery("");
+    distanceRequestVersion.current++;
     setUserLocation(null);
+    setZipResetVersion(version => version + 1);
+    const preference = accountLocationQuery.data;
+    if (preference) savedPostalActivationRef.current = `${preference.countryCode}:${preference.postalCode}`;
     setRadiusKm(null);
     setStrictRadiusOnly(false);
     setDbSortBy("relevance");
@@ -1681,7 +1726,7 @@ export default function DirectoryPage() {
           ? "Published dentist classifications. Use exact location and source-published details to narrow results."
           : isHealthcareDirectory || activeListingType === "Professional"
           ? "Published professionals across 100+ countries. Results match professional details; location controls determine geographic scope."
-          : activeListingType === "all" ? "All public professionals and organizations in one directory. Filter by state or province and condition, then sort the matching results." : "Published disability-support organizations across 100+ countries. Use location controls to narrow geographic scope."}
+          : activeListingType === "all" ? "Search professionals, organizations, and practical support by condition, occupation, service, insurance, and location. Find grants and financial assistance, or enter a U.S. ZIP to look nearby." : "Published disability-support organizations across 100+ countries. Use location controls to narrow geographic scope."}
       heroColor="oklch(0.22 0.06 240)"
       badge={`${dbFetching && !dbData ? "Loading" : totalMatchedListings.toLocaleString()} ${resultTypeLabel}`}
       breadcrumb={directoryBreadcrumb.map(({ name, href }) => ({ label: name, href }))}
@@ -1713,7 +1758,7 @@ export default function DirectoryPage() {
           searchInput={searchInput}
           isAuthenticated={isAuthenticated}
           hasAccountLocation={Boolean(accountLocationQuery.data)}
-          distanceActive={Boolean(userLocation && isAuthenticated)}
+          distanceActive={Boolean(userLocation)}
           filteredCount={dbData ? dbTotal : null}
           stateCounts={filterCounts?.state}
           countsFetching={filterCountsFetching}
@@ -1729,11 +1774,28 @@ export default function DirectoryPage() {
           onUseAccountZip={activateSavedPostalDistance}
         />
 
+        <div className="mb-6 rounded-2xl border border-teal-100 bg-white px-4 pb-4">
+          <DirectoryZipSearch key={zipResetVersion}
+            activeLabel={distanceOriginLabel}
+            onUseAccountZip={isAuthenticated && accountLocationQuery.data ? activateSavedPostalDistance : undefined}
+            onResolved={origin => {
+              handleUserLocation(origin.lat, origin.lng);
+              setDistanceOriginLabel(`ZIP ${origin.postalCode}${origin.city ? ` — ${origin.city}` : ""}`);
+              changeDirectoryFilters({ region: "usa", country: null, city: null, state: geoState && USA_STATES.includes(geoState) ? geoState : null, sort: "distance" });
+            }}
+            onClear={() => {
+              distanceRequestVersion.current++; setUserLocation(null); setDistanceOriginLabel(""); setStrictRadiusOnly(false); setRadiusKm(null);
+              changeDirectoryFilters({ sort: null, radiusKm: null, strictRadiusOnly: null });
+            }}
+          />
+        </div>
+
 
         <section className="mb-6 rounded-2xl border border-teal-200 bg-teal-50/60 p-4" aria-labelledby="directory-browse-heading">
           <h2 id="directory-browse-heading" className="text-base font-bold text-slate-950">Browse the directory</h2>
-          <p className="mt-1 text-sm leading-6 text-slate-700">Choose a listing type and condition. State / province sorting groups results by country; listings without a recorded state appear last.</p>
-          <div className="mt-4 grid min-w-0 gap-4 md:grid-cols-3 md:items-start">
+          <p className="mt-1 text-sm leading-6 text-slate-700">Combine a condition with what you need: a professional, grants and financial help, therapy, housing, or another service. Any condition keeps the search open to all conditions.</p>
+          {filterCountsError && <p role="alert" className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950">Filter choices and counts could not load. Your directory results and selected filters remain available. <button type="button" onClick={() => void retryFilterCounts()} className="min-h-11 font-bold underline underline-offset-2">Retry filter choices</button></p>}
+          <div className="mt-4 grid min-w-0 gap-4 md:grid-cols-2 xl:grid-cols-3 md:items-start">
             <label className="block">
               <span className="text-xs font-semibold uppercase tracking-wider text-slate-700" id={`${directoryId}-type-label`}>Listing type</span>
               <select aria-labelledby={`${directoryId}-type-label`} value={activeListingType} disabled={hasHealthcareProfessionalScope || isDentistDirectory} onChange={event => changeDirectoryFilters({ type: event.target.value, profession: null, insurance: null, ageGroup: null, visitType: null, availability: null, telehealth: null, adaAccessible: null, sedation: null })} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700 disabled:bg-slate-100">
@@ -1745,11 +1807,33 @@ export default function DirectoryPage() {
             </label>
               <label className="block">
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-700" id={`${directoryId}-condition-label`}>Condition</span>
-                <select aria-labelledby={`${directoryId}-condition-label`} value={conditionFilter} onChange={(event) => changeDirectoryFilters({ condition: event.target.value })} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
+                <select aria-labelledby={`${directoryId}-condition-label`} value={conditionFilter} onChange={(event) => changeDirectoryFilters({ condition: event.target.value || null, ...(!event.target.value ? { conditions: null, conditionMatch: null } : {}) })} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
                   <option value="">{!filterCounts && filterCountsFetching ? "Loading matching conditions…" : filterCounts && filterCounts.condition.total === 0 ? "No matching conditions" : filterOptionLabel("Any condition", filterCounts?.condition.total, filterCountsFetching)}</option>
                   {visibleConditionFilterOptions.map(option => <option key={option} value={option}>{filterOptionLabel(option, filterCounts?.condition.values[option], filterCountsFetching)}</option>)}
                 </select>
                 <span className="mt-1 block text-xs text-slate-500">{activeListingType === "Professional" ? "Only conditions with matching professionals are listed." : "Only conditions with matching public listings in the current location and listing type appear. Counts reflect your other filters."}</span>
+              </label>
+              <label className="block min-w-0">
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">What do you need?</span>
+                <select aria-label="What do you need?" value={resourceTopicFilter} onChange={event => changeDirectoryFilters({ resourceTopic: event.target.value || null, ...(event.target.value === "grants_financial" ? { type: "all", profession: null, insurance: null, category: null, ageGroup: null, availability: null, visitType: null, telehealth: null, adaAccessible: null, sedation: null } : {}) })} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:ring-2 focus:ring-teal-700">
+                  <option value="">{filterOptionLabel("Any service or resource", filterCounts?.resourceTopic.total, filterCountsFetching)}</option>
+                  {DIRECTORY_RESOURCE_TOPICS.map(option => <option key={option.value} value={option.value}>{filterOptionLabel(option.label, filterCounts?.resourceTopic.values[option.value], filterCountsFetching)}</option>)}
+                </select>
+                {resourceTopicFilter === "grants_financial" && <span className="mt-1 block text-xs leading-5 text-slate-600">Matches recorded funding information, not a guarantee of eligibility or an open application. <Link href="/grants" className="font-semibold text-teal-800 underline">Explore the grants guide</Link></span>}
+              </label>
+              <label className="block min-w-0">
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Profession / occupation</span>
+                <select aria-label="Profession / occupation" value={professionFilter} onChange={event => changeDirectoryFilters({ profession: event.target.value || null, ...(event.target.value ? { type: "Professional" } : {}) })} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:ring-2 focus:ring-teal-700">
+                  <option value="">{filterOptionLabel("Any profession", filterCounts?.profession.total, filterCountsFetching)}</option>
+                  {visibleProfessionFilterOptions.map(option => <option key={option} value={option}>{filterOptionLabel(option, filterCounts?.profession.values[option], filterCountsFetching)}</option>)}
+                </select>
+              </label>
+              <label className="block min-w-0">
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Recorded category / specialty</span>
+                <select aria-label="Recorded category / specialty" value={activeCategory} onChange={event => changeDirectoryFilters({ category: event.target.value === "all" ? null : event.target.value })} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:ring-2 focus:ring-teal-700">
+                  <option value="all">{filterOptionLabel("Any category", filterCounts?.category.total, filterCountsFetching)}</option>
+                  {categoryOptions.map(option => <option key={option} value={option}>{filterOptionLabel(option, filterCounts?.category.values[option], filterCountsFetching)}</option>)}
+                </select>
               </label>
               {/* Sort dropdown */}
               <div className="min-w-0">
@@ -1757,7 +1841,7 @@ export default function DirectoryPage() {
                 <select
                   id={`${directoryId}-sort`}
                   value={dbSortBy}
-                  onChange={e => changeDirectoryFilters({ sort: e.target.value === "relevance" ? null : e.target.value })}
+                  onChange={e => { changeDirectoryFilters({ sort: e.target.value === "relevance" ? null : e.target.value }); if (e.target.value === "distance" && !userLocation) updateLocationFromDirectory(); }}
                   className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700"
                 >
                   <option value="relevance">Best Match</option>
@@ -1765,29 +1849,17 @@ export default function DirectoryPage() {
                   <option value="name_asc">A → Z</option>
                   <option value="name_desc">Z → A</option>
                   <option value="newest">Recently Added</option>
-                  {isAuthenticated && userLocation && <option value="distance">Distance from my ZIP</option>}
+                  <option value="distance">Distance from my ZIP</option>
                 </select>
+                {dbSortBy === "distance" && !userLocation && <p className="mt-1 text-xs leading-5 text-indigo-900">Enter your ZIP above to activate distance sorting. ZIP origins are not stored in shared links or saved searches.{urlRadiusKm !== null && " Your saved radius will apply after you enter a ZIP."}</p>}
               </div>
           </div>
+          {conditionFilter && <div className="mt-4 grid min-w-0 gap-3 border-t border-teal-200 pt-4 sm:grid-cols-2">
+            <label className="block min-w-0"><span className="text-xs font-semibold text-slate-700">Add another condition</span><select aria-label="Add another condition" value="" onChange={event => { if (event.target.value) changeDirectoryFilters({ conditions: JSON.stringify([...additionalConditions, event.target.value]) }); }} disabled={additionalConditions.length >= 8} className="mt-1 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-950"><option value="">Choose an additional condition</option>{visibleConditionFilterOptions.filter(option => option !== conditionFilter && !additionalConditions.includes(option)).map(option => <option key={option} value={option}>{filterOptionLabel(option, filterCounts?.condition.values[option], filterCountsFetching)}</option>)}</select></label>
+            <label className="block min-w-0"><span className="text-xs font-semibold text-slate-700">Match selected conditions</span><select aria-label="Match selected conditions" value={conditionMatch} onChange={event => changeDirectoryFilters({ conditionMatch: event.target.value })} className="mt-1 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-950"><option value="any">Any selected condition (OR)</option><option value="all">All selected conditions (AND)</option></select><span className="mt-1 block text-xs leading-5 text-slate-600">Matches recorded condition or service information, not an assessment of clinical fit.</span></label>
+          </div>}
         </section>
-        {activeListingType !== "Organization" && (
-          <section className="mb-6 rounded-2xl border border-teal-100 bg-teal-50/70 p-4" aria-labelledby="quick-specialty-finder-heading">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-800">Quick filter</p>
-                <h2 id="quick-specialty-finder-heading" className="mt-1 text-base font-bold text-slate-950">Find a specialty</h2>
-                <p className="mt-1 text-sm leading-5 text-slate-700">Only specialties with matching published professionals in the current location and filter scope appear here.</p>
-              </div>
-              <label className="block min-w-0 sm:w-[23rem]">
-                <span className="sr-only">Find a specialty</span>
-                <select value={professionFilter} onChange={event => { changeDirectoryFilters({ profession: event.target.value, ...(event.target.value ? { type: "Professional" } : {}) }); setShowFilters(true); }} className="w-full rounded-xl border border-teal-200 bg-white px-3 py-3 text-sm font-bold text-slate-900 outline-none focus:border-teal-700 focus:ring-4 focus:ring-teal-100">
-                  <option value="">{filterOptionLabel("Any specialty", filterCounts?.profession.total, filterCountsFetching)}</option>
-                  {visibleProfessionFilterOptions.map(option => <option key={option} value={option}>{filterOptionLabel(option, filterCounts?.profession.values[option], filterCountsFetching)}</option>)}
-                </select>
-              </label>
-            </div>
-          </section>
-        )}
+        {resourceTopicFilter === "grants_financial" && <DirectoryFinancialHelp condition={conditionFilter} region={activeRegion} />}
 
         {isNewYorkScope && (
           <section className="mb-6 flex flex-col gap-4 rounded-2xl border border-indigo-200 bg-indigo-50 p-4 sm:flex-row sm:items-center sm:justify-between" aria-label="New York distance sorting">
@@ -1795,11 +1867,11 @@ export default function DirectoryPage() {
               <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-indigo-700" />
               <div>
                 <h2 className="text-sm font-bold text-indigo-950">New York is your active directory scope</h2>
-                <p className="mt-1 text-sm leading-6 text-indigo-900">Only New York results are included. Use your saved ZIP or postal code to rank listings with source-backed addresses closest first.</p>
+                <p className="mt-1 text-sm leading-6 text-indigo-900">Only New York results are included. Enter your ZIP above to rank listings with source-backed addresses closest first.</p>
               </div>
             </div>
-            <button type="button" onClick={activateSavedPostalDistance} className={`inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition-colors ${userLocation && dbSortBy === "distance" ? "bg-indigo-700 text-white" : "border border-indigo-200 bg-white text-indigo-800 hover:bg-indigo-100"}`}>
-              <Navigation className="h-4 w-4" /> {userLocation && dbSortBy === "distance" ? "Closest first" : isAuthenticated ? "Sort New York by distance" : "Sign in for closest first"}
+            <button type="button" onClick={updateLocationFromDirectory} className={`inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition-colors ${userLocation && dbSortBy === "distance" ? "bg-indigo-700 text-white" : "border border-indigo-200 bg-white text-indigo-800 hover:bg-indigo-100"}`}>
+              <Navigation className="h-4 w-4" /> {userLocation && dbSortBy === "distance" ? "Closest first" : "Enter ZIP for closest first"}
             </button>
           </section>
         )}
@@ -1829,7 +1901,7 @@ export default function DirectoryPage() {
                   </span>
                 )}
                 {searchInput && (
-                  <button onClick={() => { setSearchInput(""); setSearchQuery(""); }} aria-label="Clear search" className="text-gray-600 hover:text-gray-800 transition-colors">
+                  <button onClick={() => { if (debounceRef.current) clearTimeout(debounceRef.current); setSearchInput(""); setSearchQuery(""); changeDirectoryFilters({ q: null, location: null }); }} aria-label="Clear search" className="text-gray-600 hover:text-gray-800 transition-colors">
                     <X className="h-4 w-4" />
                   </button>
                 )}
@@ -1863,7 +1935,7 @@ export default function DirectoryPage() {
 
             <button
               onClick={() => setShowFilters(!showFilters)}
-              aria-label="Toggle directory filters"
+              aria-label="Toggle directory filters" aria-controls={`${directoryId}-filters`}
               aria-expanded={showFilters}
               className={`flex items-center gap-2 px-4 py-3 rounded-xl border text-sm font-medium transition-colors flex-shrink-0 ${
                 showFilters || activeCategory !== "all" || publishedSedationOnly
@@ -1872,7 +1944,7 @@ export default function DirectoryPage() {
               }`}
             >
               <Filter className="h-4 w-4" />
-              <span className="hidden sm:inline">Filters</span>
+              <span>Filters</span>
               {(activeCategory !== "all" || publishedSedationOnly) && (
                 <span className="ml-1 px-1.5 py-0.5 rounded-full text-xs bg-teal-600 text-white">{Number(activeCategory !== "all") + Number(publishedSedationOnly)}</span>
               )}
@@ -1894,7 +1966,7 @@ export default function DirectoryPage() {
             </button>
           </div>
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <p className="text-gray-500">Use the location controls above to set geography. Search matches published professional details, not street addresses or place names. Create or complete an account with a ZIP or postal code to see available distance labels.</p>
+            <p className="text-gray-500">Use the location controls above to set geography. Search matches recorded names, occupations, services, and conditions. Enter a ZIP above for distance; use city and state for geographic filtering.</p>
             {locationFeedback && <p className="font-medium text-teal-800" role="status">{locationFeedback}</p>}
           </div>
           {dbData?.queryRejectedAsLocation && (
@@ -1971,27 +2043,31 @@ export default function DirectoryPage() {
         )}
 
         {showFilters && activeListingType !== "Professional" && (
-          <section className="mb-6 rounded-xl border border-blue-200 bg-blue-50/60 p-4" aria-labelledby="veterans-directory-filter-heading">
-            <div><p className="text-xs font-bold uppercase tracking-[0.14em] text-blue-800">Veterans Resource Directory</p><h2 id="veterans-directory-filter-heading" className="mt-1 text-base font-bold text-slate-950">Veterans service filters</h2><p className="mt-1 text-sm leading-6 text-slate-700">Find approved Veterans resources by the branch, service era, or benefit-navigation area they publish. Options appear only when a matching organization is available in the current location and filter scope.</p></div>
+          <details className="mb-6 rounded-xl border border-blue-200 bg-blue-50/60 p-4" aria-labelledby="veterans-directory-filter-heading">
+            <summary className="cursor-pointer text-sm font-bold text-blue-950">Veterans service filters</summary><div className="mt-3"><p className="text-xs font-bold uppercase tracking-[0.14em] text-blue-800">Veterans Resource Directory</p><h2 id="veterans-directory-filter-heading" className="mt-1 text-base font-bold text-slate-950">Veterans service filters</h2><p className="mt-1 text-sm leading-6 text-slate-700">Find approved Veterans resources by the branch, service era, or benefit-navigation area they publish. Options appear only when a matching organization is available in the current location and filter scope.</p></div>
             <div className="mt-4 grid gap-3 sm:grid-cols-3">
-              <label className="block"><span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Branch</span><select value={veteranBranchFilter} onChange={event => setVeteranBranchFilter(event.target.value)} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900"><option value="">{filterOptionLabel("Any branch", filterCounts?.veteranBranch.total, filterCountsFetching)}</option>{visibleVeteranBranches.map(option => <option key={option} value={option}>{filterOptionLabel(option, filterCounts?.veteranBranch.values[option], filterCountsFetching)}</option>)}</select></label>
-              <label className="block"><span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Service era</span><select value={veteranEraFilter} onChange={event => setVeteranEraFilter(event.target.value)} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900"><option value="">{filterOptionLabel("Any service era", filterCounts?.veteranEra.total, filterCountsFetching)}</option>{visibleVeteranEras.map(option => <option key={option} value={option}>{filterOptionLabel(option, filterCounts?.veteranEra.values[option], filterCountsFetching)}</option>)}</select></label>
-              <label className="block"><span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Benefit navigation</span><select value={veteranBenefitFilter} onChange={event => setVeteranBenefitFilter(event.target.value)} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900"><option value="">{filterOptionLabel("Any benefit area", filterCounts?.veteranBenefit.total, filterCountsFetching)}</option>{visibleVeteranBenefits.map(option => <option key={option} value={option}>{filterOptionLabel(option, filterCounts?.veteranBenefit.values[option], filterCountsFetching)}</option>)}</select></label>
+              <label className="block"><span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Branch</span><select aria-label="Branch" value={veteranBranchFilter} onChange={event => changeDirectoryFilters({ veteranBranch: event.target.value || null, ...(event.target.value ? { type: "Organization" } : {}) })} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900"><option value="">{filterOptionLabel("Any branch", filterCounts?.veteranBranch.total, filterCountsFetching)}</option>{visibleVeteranBranches.map(option => <option key={option} value={option}>{filterOptionLabel(option, filterCounts?.veteranBranch.values[option], filterCountsFetching)}</option>)}</select></label>
+              <label className="block"><span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Service era</span><select aria-label="Service era" value={veteranEraFilter} onChange={event => changeDirectoryFilters({ veteranEra: event.target.value || null, ...(event.target.value ? { type: "Organization" } : {}) })} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900"><option value="">{filterOptionLabel("Any service era", filterCounts?.veteranEra.total, filterCountsFetching)}</option>{visibleVeteranEras.map(option => <option key={option} value={option}>{filterOptionLabel(option, filterCounts?.veteranEra.values[option], filterCountsFetching)}</option>)}</select></label>
+              <label className="block"><span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Benefit navigation</span><select aria-label="Benefit navigation" value={veteranBenefitFilter} onChange={event => changeDirectoryFilters({ veteranBenefit: event.target.value || null, ...(event.target.value ? { type: "Organization" } : {}) })} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900"><option value="">{filterOptionLabel("Any benefit area", filterCounts?.veteranBenefit.total, filterCountsFetching)}</option>{visibleVeteranBenefits.map(option => <option key={option} value={option}>{filterOptionLabel(option, filterCounts?.veteranBenefit.values[option], filterCountsFetching)}</option>)}</select></label>
             </div>
-          </section>
+          </details>
         )}
 
         {/* Professional-only filters. Location remains above; free-text search never matches addresses. */}
         {showFilters && (
-          <section className="mb-6 space-y-4 rounded-xl border border-gray-200 bg-white p-4 shadow-sm" aria-labelledby="professional-filter-heading">
+          <section id={`${directoryId}-filters`} className="mb-6 space-y-4 rounded-xl border border-gray-200 bg-white p-4 shadow-sm" aria-labelledby="professional-filter-heading">
             <div>
-              <h2 id="professional-filter-heading" className="text-base font-bold text-slate-950">Healthcare Professional filters</h2>
-              <p className="mt-1 text-sm text-slate-700">Apply one or more published professional details. Counts show complete professional records matching your location and other active filters before you choose an option.</p>
+              <h2 id="professional-filter-heading" className="text-base font-bold text-slate-950">More directory filters</h2>
+              <p className="mt-1 text-sm text-slate-700">Insurance, language, age, visit, availability, and accessibility details are available when recorded. Provider-detail filters switch to professional results so the visible counts and listings agree. Unknown information does not mean a service or insurance is unavailable.</p>
             </div>
+            <label className="block">
+              <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Specific service or support</span>
+              <input value={serviceFilter} onChange={event => changeDirectoryFilters({ service: event.target.value || null })} placeholder="e.g., speech therapy, respite, financial assistance" className="mt-2 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-950 outline-none focus:ring-2 focus:ring-teal-700" />
+            </label>
             <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               <label className="block">
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Profession</span>
-                <select value={professionFilter} onChange={(event) => changeDirectoryFilters({ profession: event.target.value, ...(event.target.value ? { type: "Professional" } : {}) })} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
+                <select aria-label="Profession" value={professionFilter} onChange={(event) => changeDirectoryFilters({ profession: event.target.value, ...(event.target.value ? { type: "Professional" } : {}) })} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
                   <option value="">{filterOptionLabel("Any profession", filterCounts?.profession.total, filterCountsFetching)}</option>
                   {visibleProfessionFilterOptions.map(option => <option key={option} value={option}>{filterOptionLabel(option, filterCounts?.profession.values[option], filterCountsFetching)}</option>)}
                 </select>
@@ -1999,42 +2075,42 @@ export default function DirectoryPage() {
               </label>
               <label className="block">
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Insurance</span>
-                <select value={insuranceFilter} onChange={(event) => setInsuranceFilter(event.target.value)} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
+                <select aria-label="Insurance" value={insuranceFilter} onChange={(event) => changeDirectoryFilters({ insurance: event.target.value || null, ...(event.target.value ? { type: "Professional" } : {}) })} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
                   <option value="">{filterOptionLabel("Any published insurance detail", filterCounts?.insurance.total, filterCountsFetching)}</option>
                   {INSURANCE_FILTER_OPTIONS.map(option => <option key={option.value} value={option.value}>{filterOptionLabel(option.label, filterCounts?.insurance.values[option.value], filterCountsFetching)}</option>)}
                 </select>
               </label>
               <label className="block">
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Language</span>
-                <select value={languageFilter} onChange={(event) => setLanguageFilter(event.target.value)} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
+                <select aria-label="Language" value={languageFilter} onChange={(event) => changeDirectoryFilters({ language: event.target.value || null, ...(event.target.value ? { type: "Professional" } : {}) })} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
                   <option value="">{filterOptionLabel("Any published language", filterCounts?.language.total, filterCountsFetching)}</option>
-                  {LANGUAGE_FILTER_OPTIONS.map(option => <option key={option} value={option}>{filterOptionLabel(option, filterCounts?.language.values[option], filterCountsFetching)}</option>)}
+                  {languageOptions.map(option => <option key={option} value={option}>{filterOptionLabel(option, filterCounts?.language.values[option], filterCountsFetching)}</option>)}
                 </select>
               </label>
               <label className="block">
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Age group</span>
-                <select value={ageGroupFilter} onChange={(event) => setAgeGroupFilter(event.target.value as typeof ageGroupFilter)} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
+                <select aria-label="Age group" value={ageGroupFilter} onChange={(event) => changeDirectoryFilters({ ageGroup: event.target.value || null, ...(event.target.value ? { type: "Professional" } : {}) })} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
                   <option value="">{filterOptionLabel("Any age group", filterCounts?.ageGroup.total, filterCountsFetching)}</option>
                   {AGE_GROUP_FILTER_OPTIONS.map(option => <option key={option.value} value={option.value}>{filterOptionLabel(option.label, filterCounts?.ageGroup.values[option.value], filterCountsFetching)}</option>)}
                 </select>
               </label>
               <label className="block">
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Visit type</span>
-                <select value={visitTypeFilter} onChange={(event) => setVisitTypeFilter(event.target.value as VisitTypeFilter)} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
+                <select aria-label="Visit type" value={visitTypeFilter} onChange={(event) => changeDirectoryFilters({ visitType: event.target.value || null, ...(event.target.value ? { type: "Professional" } : {}) })} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
                   <option value="">{filterOptionLabel("Any published visit type", filterCounts?.visitType.total, filterCountsFetching)}</option>
                   {VISIT_TYPE_FILTER_OPTIONS.map(option => <option key={option.value} value={option.value}>{filterOptionLabel(option.label, filterCounts?.visitType.values[option.value], filterCountsFetching)}</option>)}
                 </select>
               </label>
               <label className="block">
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Availability</span>
-                <select value={availabilityFilter} onChange={(event) => setAvailabilityFilter(event.target.value as AvailabilityFilter)} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
+                <select aria-label="Availability" value={availabilityFilter} onChange={(event) => changeDirectoryFilters({ availability: event.target.value || null, ...(event.target.value ? { type: "Professional" } : {}) })} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
                   <option value="">{filterOptionLabel("Any published availability detail", filterCounts?.availability.total, filterCountsFetching)}</option>
                   {AVAILABILITY_FILTER_OPTIONS.map(option => <option key={option.value} value={option.value}>{filterOptionLabel(option.label, filterCounts?.availability.values[option.value], filterCountsFetching)}</option>)}
                 </select>
               </label>
               <label className="block">
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">ADA accessible</span>
-                <select value={adaAccessibleFilter} onChange={(event) => setAdaAccessibleFilter(event.target.value as typeof adaAccessibleFilter)} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
+                <select aria-label="ADA accessible" value={adaAccessibleFilter} onChange={(event) => changeDirectoryFilters({ adaAccessible: event.target.value || null, ...(event.target.value ? { type: "Professional" } : {}) })} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700">
                   <option value="">{filterOptionLabel("Any published detail", filterCounts?.adaAccessible.total, filterCountsFetching)}</option><option value="yes">{filterOptionLabel("Yes — source mentions accessibility", filterCounts?.adaAccessible.values.yes, filterCountsFetching)}</option><option value="no">{filterOptionLabel("No — source states unavailable", filterCounts?.adaAccessible.values.no, filterCountsFetching)}</option>
                 </select>
               </label>
@@ -2045,7 +2121,7 @@ export default function DirectoryPage() {
                   <p className="text-sm font-bold text-teal-950">Dental detail: published sedation option</p>
                   <p className="mt-1 max-w-2xl text-xs leading-5 text-teal-900">This optional filter shows reviewed listings whose source text explicitly mentioned sedation. Confirm current availability, clinical fit, and scheduling with the provider.</p>
                 </div>
-                <button type="button" onClick={() => setPublishedSedationOnly(!publishedSedationOnly)} className={`rounded-lg px-4 py-2 text-xs font-bold transition-colors ${publishedSedationOnly ? "bg-teal-700 text-white" : "border border-teal-300 bg-white text-teal-800 hover:bg-teal-100"}`}>
+                <button type="button" onClick={() => changeDirectoryFilters({ sedation: publishedSedationOnly ? null : "published", ...(!publishedSedationOnly ? { type: "Professional" } : {}) })} className={`rounded-lg px-4 py-2 text-xs font-bold transition-colors ${publishedSedationOnly ? "bg-teal-700 text-white" : "border border-teal-300 bg-white text-teal-800 hover:bg-teal-100"}`}>
                   {publishedSedationOnly ? "Sedation filter on" : filterOptionLabel("Show published sedation", filterCounts?.sedation.values.published, filterCountsFetching)}
                 </button>
               </div>
@@ -2057,11 +2133,11 @@ export default function DirectoryPage() {
                 <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <p className="text-sm font-bold text-indigo-950">Distance sorting</p>
-                    <p className="mt-1 text-xs leading-5 text-indigo-900">Use your saved account ZIP or postal code to rank the complete matching result set by available source-backed distance before pagination.</p>
+                    <p className="mt-1 text-xs leading-5 text-indigo-900">Use your entered ZIP or selected location to rank the complete matching result set by available source-backed distance before pagination.</p>
                   </div>
                   <button
                     type="button"
-                    onClick={() => { setDbSortBy("distance"); setViewMode("list"); }}
+                    onClick={() => { changeDirectoryFilters({ sort: "distance" }); setViewMode("list"); }}
                     className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-bold transition-colors ${dbSortBy === "distance" ? "bg-indigo-700 text-white" : "border border-indigo-200 bg-white text-indigo-800 hover:bg-indigo-100"}`}
                   >
                     <Navigation className="h-3.5 w-3.5" /> Sort by distance
@@ -2075,7 +2151,7 @@ export default function DirectoryPage() {
 	                    </span>
 	                    {radiusKm !== null && (
                       <button
-                        onClick={() => setRadiusKm(null)}
+                        onClick={() => changeDirectoryFilters({ radiusKm: null, strictRadiusOnly: null })}
                         className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-teal-50 text-teal-700 border border-teal-200 hover:bg-teal-100 transition-colors"
                         title="Clear radius filter"
                       >
@@ -2094,7 +2170,7 @@ export default function DirectoryPage() {
                   aria-valuetext={formatRadius(radiusKm, distanceUnit)}
                   onChange={e => {
                     const val = Number(e.target.value);
-                    setRadiusKm(val >= 500 ? null : val);
+                    changeDirectoryFilters({ radiusKm: val >= 500 ? null : String(val), strictRadiusOnly: strictRadiusOnly ? null : "0" });
                   }}
                   className="w-full h-2 rounded-full accent-teal-600 cursor-pointer"
                 />
@@ -2108,7 +2184,7 @@ export default function DirectoryPage() {
                     <button
                       key={km}
                       type="button"
-                      onClick={() => setRadiusKm(km >= 500 ? null : km)}
+                      onClick={() => changeDirectoryFilters({ radiusKm: km >= 500 ? null : String(km), strictRadiusOnly: strictRadiusOnly ? null : "0" })}
 	                      className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${(radiusKm ?? 500) === km ? "bg-indigo-700 text-white" : "bg-white text-indigo-800 border border-indigo-100 hover:bg-indigo-100"}`}
 	                    >
 	                      {formatRadiusPreset(km, distanceUnit)}
@@ -2117,12 +2193,12 @@ export default function DirectoryPage() {
 	                </div>
 	                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-indigo-100 bg-white px-3 py-2">
 	                  <div>
-	                    <p id={`${directoryId}-strict-radius-label`} className="text-xs font-bold text-indigo-950">Only show results within my saved radius</p>
+	                    <p id={`${directoryId}-strict-radius-label`} className="text-xs font-bold text-indigo-950">Only show results within this radius</p>
 	                    <p className="mt-0.5 text-xs text-indigo-800">When on, results outside {formatRadius(radiusKm, distanceUnit).toLowerCase()} are hidden instead of only sorted lower.</p>
 	                  </div>
 	                  <button
 	                    type="button"
-	                    onClick={() => setStrictRadiusOnly(value => !value)}
+	                    onClick={() => changeDirectoryFilters({ radiusKm: String(radiusKm ?? 80), strictRadiusOnly: strictRadiusOnly ? "0" : null })}
 	                    className={`inline-flex items-center rounded-full border px-1 py-1 text-xs font-bold transition-colors ${strictRadiusOnly ? "border-indigo-700 bg-indigo-700 text-white" : "border-indigo-200 bg-indigo-50 text-indigo-800"}`}
 	                    aria-pressed={strictRadiusOnly}
 	                    aria-labelledby={`${directoryId}-strict-radius-label ${directoryId}-strict-radius-state`}
@@ -2145,14 +2221,14 @@ export default function DirectoryPage() {
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <p className="text-sm font-bold text-indigo-950">Sort by distance</p>
-                    <p className="mt-1 max-w-2xl text-xs leading-5 text-indigo-900">Sign in and add your ZIP or postal code to see available source-backed distance on professionals, then rank the complete matching result set before pagination.</p>
+                    <p className="mt-1 max-w-2xl text-xs leading-5 text-indigo-900">Enter a U.S. ZIP above to see available source-backed distances and sort the complete matching result set before pagination. No account required.</p>
                   </div>
                   <button
                     type="button"
-                    onClick={activateSavedPostalDistance}
+                    onClick={updateLocationFromDirectory}
                     className="inline-flex items-center gap-2 rounded-lg border border-indigo-200 bg-white px-4 py-2 text-xs font-bold text-indigo-800 hover:bg-indigo-100 transition-colors"
                   >
-                    <Navigation className="h-3.5 w-3.5" /> {isAuthenticated ? "Use account ZIP" : "Sign in for distance"}
+                    <Navigation className="h-3.5 w-3.5" /> Enter a ZIP for distance
                   </button>
                 </div>
               </div>
@@ -2166,9 +2242,9 @@ export default function DirectoryPage() {
             <div className="flex items-center gap-2 mb-4">
               <MapPin className="h-5 w-5" style={{ color: "oklch(0.48 0.12 192)" }} />
               <h2 className="text-xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>
-                Near Me — {filtered.length.toLocaleString()} listings
+                Directory map — {dbTotal.toLocaleString()} matches
               </h2>
-              <span className="text-xs text-gray-500 ml-1">Click a pin to see details</span>
+              <span className="text-xs text-gray-500 ml-1">Pins show this results page; locality-only pins are approximate.</span>
             </div>
             <Suspense fallback={
               <div className="w-full h-[520px] rounded-2xl bg-gray-100 flex items-center justify-center">
@@ -2179,12 +2255,17 @@ export default function DirectoryPage() {
               </div>
             }>
               <DirectoryMap
-                listings={filtered}
+                listings={readableDbResults}
                 activeRegion={activeRegion}
-                onUserLocation={handleUserLocation}
+                onUserLocation={(lat, lng) => { handleUserLocation(lat, lng); changeDirectoryFilters({ sort: "distance" }); }}
                 radiusKm={radiusKm}
                 userLocation={userLocation}
                 distanceUnit={distanceUnit}
+                onSelectListing={setSelectedDbListing}
+                onUserLocationError={setLocationFeedback}
+                totalMatchedListings={dbTotal}
+                currentPageLabel={`Results ${readableDbResults.length ? dbOffset + 1 : 0}–${dbOffset + readableDbResults.length}`}
+                isLoading={dbFetching}
               />
             </Suspense>
           </div>
@@ -2204,51 +2285,24 @@ export default function DirectoryPage() {
         )}
 
         {/* Distance-sorted banner */}
-        {viewMode === "list" && userLocation && (
+        {viewMode === "list" && userLocation && dbSortBy === "distance" && (
           <div className="mb-5 flex items-center gap-2 px-4 py-3 rounded-xl bg-teal-50 border border-teal-200 text-sm text-teal-800">
             <Navigation className="h-4 w-4 flex-shrink-0" style={{ color: "oklch(0.48 0.12 192)" }} />
-	            <span><strong>Visible directory cards sorted by distance</strong> from your saved account ZIP or postal code{strictRadiusOnly && radiusKm !== null ? `; limited to ${formatRadius(radiusKm, distanceUnit).toLowerCase()}` : ""}</span>
+	            <span><strong>Matching records sorted by available distance</strong> from {distanceOriginLabel || "your selected location"}; source-backed coordinates first, unknown distances last{strictRadiusOnly && radiusKm !== null ? `; limited to ${formatRadius(radiusKm, distanceUnit).toLowerCase()}` : ""}</span>
 	            <button
 	              onClick={updateLocationFromDirectory}
 	              className="ml-auto text-xs text-teal-600 hover:text-teal-800 underline"
 	            >Update Location</button>
 	            <button
-	              onClick={() => { setUserLocation(null); setDbSortBy("relevance"); setLocationFeedback(null); }}
+	              onClick={() => { distanceRequestVersion.current++; setUserLocation(null); setDistanceOriginLabel(""); setLocationFeedback(null); changeDirectoryFilters({ sort: null, radiusKm: null, strictRadiusOnly: null }); }}
 	              className="text-xs text-teal-600 hover:text-teal-800 underline"
 	            >Clear</button>
           </div>
         )}
 
-        {/* Logged-out distance prompt inside results */}
-        {viewMode === "list" && !isAuthenticated && (filtered.length > 0 || dbTotal > 0) && (
-          <section className="mb-6 rounded-2xl border border-indigo-100 bg-indigo-50/80 px-4 py-3" aria-label="Sign in for distance">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-start gap-3">
-                <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white">
-                  <Navigation className="h-4 w-4" />
-                </div>
-                <div>
-                  <h2 className="text-sm font-bold text-indigo-950">Sign in for distance</h2>
-                  <p className="mt-1 text-sm leading-relaxed text-indigo-900">
-                    Create or complete an account with your ZIP or postal code to see approximate distance on every professional and organization card and sort nearby results first.
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => startLogin()}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-indigo-200 bg-white px-4 py-2.5 text-sm font-bold text-indigo-800 transition-colors hover:bg-indigo-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
-              >
-                <Navigation className="h-4 w-4" />
-                Sign in for distance
-              </button>
-            </div>
-          </section>
-        )}
-
         {/* ── DB-backed directory results (39,000+ from the directory) ── */}
-        {viewMode === "list" && (
-          <div className="mt-12" data-testid="directory-results" aria-busy={dbFetching}>
+        {(viewMode === "list" || viewMode === "map") && (
+          <div className="mt-8" data-testid="directory-results" aria-busy={dbFetching}>
             {/* Complete public result set */}
             <div className="flex flex-wrap items-center gap-3 mb-3">
               <div className="h-1 w-10 rounded-full" style={{ backgroundColor: "oklch(0.48 0.12 192)" }} />
@@ -2406,7 +2460,7 @@ export default function DirectoryPage() {
             {(["usa", "canada", "uk", "europe", "africa", "south-america", "middle-east", "asia-pacific"] as const).map(r => (
               <button
                 key={r}
-                onClick={() => { setActiveRegion(r); setGeoCountry(""); setGeoState(""); }}
+                onClick={() => updateDirectoryLocationScope({ region: r })}
                 className="p-5 bg-white rounded-2xl border border-gray-100 hover:border-teal-200 hover:shadow-md transition-all text-left group"
               >
                 <div className="text-3xl mb-2">{REGION_LABELS[r].flag}</div>
@@ -2447,9 +2501,9 @@ export default function DirectoryPage() {
       <DbListingDetailModal
         listing={selectedDbListing}
 	        distanceLabel={selectedDbDistanceLabel}
-	        showDistancePrompt={!isAuthenticated && Boolean(selectedDbListing)}
-	        onSignInForDistance={() => startLogin()}
-	        onUpdateLocation={isAuthenticated ? updateLocationFromDirectory : undefined}
+	        showDistancePrompt={!userLocation && Boolean(selectedDbListing)}
+	        onSignInForDistance={() => { setSelectedDbListing(null); updateLocationFromDirectory(); }}
+	        onUpdateLocation={() => { setSelectedDbListing(null); updateLocationFromDirectory(); }}
 	        onClose={() => setSelectedDbListing(null)}
 	      />
       </PageLayout>

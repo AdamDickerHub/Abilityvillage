@@ -45,8 +45,8 @@ for (const width of [1280, 390, 320]) {
       await page.goto("/", { waitUntil: "domcontentloaded" });
       if (width < 1280) {
         await page.getByRole("button", { name: "Open main menu", exact: true }).click();
-        await page.getByRole("dialog", { name: "Main menu" }).getByRole("link", { name: "Search Directory", exact: true }).click();
-      } else await page.getByRole("link", { name: "Search Directory", exact: true }).first().click();
+        await page.getByRole("dialog", { name: "Main menu" }).getByRole("link", { name: "Directory", exact: true }).click();
+      } else await page.getByRole("link", { name: "Directory", exact: true }).first().click();
       await ready(page);
       console.log(`[${width}px] full directory loaded`);
       expect(new URL(page.url()).pathname).toBe("/directory");
@@ -59,7 +59,7 @@ for (const width of [1280, 390, 320]) {
       expect(await state.isEnabled()).toBe(true);
       expect(await conditionSelect.isVisible()).toBe(true);
       expect(await page.getByText(`${all.total.toLocaleString()} Listings`, { exact: true }).count()).toBe(1);
-      expect(await page.getByRole("button", { name: "Toggle directory filters" }).getAttribute("aria-expanded")).toBe("false");
+      expect(await page.getByRole("button", { name: "Toggle directory filters" }).getAttribute("aria-expanded")).toBe("true");
       await sort.selectOption("name_asc");
       await ready(page);
       expect(await ids(page)).toEqual(all.results.map((record: any) => String(record.id)));

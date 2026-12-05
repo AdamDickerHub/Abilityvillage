@@ -28,3 +28,17 @@ export function hasSourceBackedProviderWebsite(
   const website = typeof listing.website === "string" ? listing.website.trim() : "";
   return hasSourceBackedStreetAddress(listing) && /^https?:\/\//i.test(website);
 }
+
+/** A recorded website is useful even when address provenance is absent.
+ * This validates a navigable URL, not ownership, freshness, or endorsement.
+ * Street addresses and numeric distances still use their stricter evidence gate.
+ */
+export function getRecordedProviderWebsite(listing: DirectorySourceCandidate): string | null {
+  if (typeof listing.website !== "string") return null;
+  const value = listing.website.trim();
+  if (!/^https?:\/\//i.test(value)) return null;
+  try {
+    const url = new URL(value);
+    return url.hostname && !url.username && !url.password ? url.href : null;
+  } catch { return null; }
+}
