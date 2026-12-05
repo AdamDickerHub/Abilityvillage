@@ -130,6 +130,24 @@ describe("restored published resource filters", () => {
     expect(all?.language.values).toEqual({ English: 2, Spanish: 2, French: 1 });
   });
 
+  it("counts provider choices in their explicit professional destination scope without changing general API scopes", async () => {
+    seed([
+      { id: 1, type: "Professional", category: "Dentist", insurance: "[]", languages: '["English"]' },
+      { id: 2, type: "Organization", category: "Dentist", insurance: "[]", languages: '["English"]' },
+      { id: 3, type: "Professional", category: "Dentist", insurance: '["Medicaid"]', languages: '["Spanish"]' },
+    ]);
+    const counts = await caller().getFilterCounts({ type: "all", professionalChoicesOnly: true });
+    expect(counts?.insurance.values.__unknown__).toBe((await caller().search({ type: "Professional", insurance: "__unknown__" })).total);
+    expect(counts?.profession.values.Dentist).toBe(2);
+    expect(counts?.language.values.English).toBe(1);
+    expect(counts?.condition.total).toBe(3);
+    expect(counts?.category.total).toBe(3);
+    const general = await caller().getFilterCounts({ type: "all" });
+    expect(general?.insurance.values.__unknown__).toBe(2);
+    expect(general?.profession.values.Dentist).toBe(3);
+    expect(general?.language.values.English).toBe(2);
+  });
+
   it("normalizes only known durable resource topic values", () => {
     expect(normalizeDirectoryResourceTopic(" GRANTS_FINANCIAL ")).toBe("grants_financial");
     expect(normalizeDirectoryResourceTopic("made-up")).toBe("");

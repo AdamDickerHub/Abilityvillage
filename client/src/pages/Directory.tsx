@@ -1272,6 +1272,7 @@ export default function DirectoryPage() {
     offset: dbOffset,
   }, { keepPreviousData: true, enabled: !useNyDentalWorkbook } as any);
   const filterCountInput = useMemo(() => ({
+    professionalChoicesOnly: true,
     query: searchQuery || undefined,
     condition: conditionFilter || undefined,
     conditionTerms: conditionSearchTerms,

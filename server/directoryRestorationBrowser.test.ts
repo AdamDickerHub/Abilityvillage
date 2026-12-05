@@ -21,7 +21,16 @@ async function api(context: BrowserContext, input: Record<string, unknown>) {
   const payload = await response.json(); expect(payload.error).toBeUndefined(); return payload.result.data.json;
 }
 async function ready(page: Page) {
-  await page.waitForFunction(() => document.querySelector('[data-testid="directory-results"]')?.getAttribute("aria-busy") === "false", undefined, { timeout: 60000 });
+  const requests: string[] = [];
+  const capture = (response: any) => { const url = new URL(response.url()); if (url.origin === new URL(page.url()).origin && url.pathname.startsWith("/api/trpc/")) requests.push(`${response.status()} ${url.pathname}`); };
+  page.on("response", capture);
+  try {
+    await page.waitForFunction(() => document.querySelector('[data-testid="directory-results"]')?.getAttribute("aria-busy") === "false", undefined, { timeout: 60000 });
+  } catch (error) {
+    console.error("Directory initialization evidence", { url: page.url(), requests, body: (await page.locator("body").innerText()).slice(0, 5000) });
+    await page.screenshot({ path: `${evidence}/initialization-failure.png`, fullPage: false });
+    throw error;
+  } finally { page.off("response", capture); }
 }
 async function expectIds(page: Page, rows: any[]) {
   await page.waitForFunction(expected => JSON.stringify([...document.querySelectorAll('[data-testid="directory-results"] article')].map(element => element.getAttribute("data-listing-id"))) === JSON.stringify(expected), rows.map(row => String(row.id)), { timeout: 45000 });
@@ -72,6 +81,20 @@ test("recorded occupations distinguish therapists from assistants using the real
     expect(await page.getByLabel("Profession / occupation", { exact: true }).inputValue()).toBe("Occupational Therapist");
     await page.getByLabel("Profession / occupation", { exact: true }).selectOption("Occupational Therapy Assistant"); await expectIds(page, assistant.results);
     await noOverflow(page);
+  } finally { await close(); }
+}, 150000);
+
+test("provider-choice insurance counts equal the professional results selected from all listings", async () => {
+  const { page, context, close } = await setup(320);
+  try {
+    await page.goto("/directory?region=usa&sort=name_asc", { waitUntil: "domcontentloaded" }); await ready(page);
+    const expected = await api(context, { type: "Professional", insurance: "__unknown__" });
+    await page.waitForFunction(() => /Not listed.*\([\d,]+\)/.test(document.querySelector('select[aria-label="Insurance"] option[value="__unknown__"]')?.textContent ?? ""), undefined, { timeout: 60000 });
+    const option = await page.getByLabel("Insurance", { exact: true }).locator('option[value="__unknown__"]').innerText();
+    expect(Number(option.match(/\(([\d,]+)\)$/)![1].replaceAll(",", ""))).toBe(expected.total);
+    await page.getByLabel("Insurance", { exact: true }).selectOption("__unknown__"); await expectIds(page, expected.results);
+    expect(await page.getByLabel("Listing type", { exact: true }).inputValue()).toBe("Professional");
+    await page.reload({ waitUntil: "domcontentloaded" }); await expectIds(page, expected.results); await noOverflow(page);
   } finally { await close(); }
 }, 150000);
 

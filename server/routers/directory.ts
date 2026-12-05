@@ -784,7 +784,7 @@ export const directoryRouter = router({
    * listing type; clinical/Veterans facets retain their own scopes. Each facet excludes only its own active value.
    */
   getFilterCounts: publicProcedure
-    .input(directorySearchInputSchema)
+    .input(directorySearchInputSchema.and(z.object({ professionalChoicesOnly: z.boolean().optional() })))
     .query(async ({ input, ctx }) => {
       const db = await getDb();
       if (!db) return null;
@@ -800,13 +800,16 @@ export const directoryRouter = router({
       const distanceKmExpression = directoryDistanceExpression(input);
       const professionalInput = { ...input, type: "Professional" as const };
       const organizationInput = { ...input, type: "Organization" as const };
+      // Directory provider controls change listing type on selection. Count their
+      // destination scope, while other API callers retain explicit mixed scopes.
+      const providerChoicesInput = input.professionalChoicesOnly ? professionalInput : input;
       const conditionOptions = Array.from(new Set(conditions.map(condition => condition.name))).sort((a, b) => a.localeCompare(b));
 
       const [profession, condition, insurance, language, ageGroup, visitType, availability, adaAccessible, sedation, veteranBranch, veteranEra, veteranBenefit, state, resourceTopic, category] = await Promise.all([
-        getFacetCountSet(db, input, "profession", DIRECTORY_FACET_PROFESSIONS, professionPredicate, distanceKmExpression),
+        getFacetCountSet(db, providerChoicesInput, "profession", DIRECTORY_FACET_PROFESSIONS, professionPredicate, distanceKmExpression),
         getFacetCountSet(db, input, "condition", conditionOptions, conditionFacetPredicate, distanceKmExpression),
-        getFacetCountSet(db, input, "insurance", DIRECTORY_FACET_INSURANCE, insurancePredicate, distanceKmExpression),
-        getDynamicDirectoryFacet(db, input, "language", distanceKmExpression),
+        getFacetCountSet(db, providerChoicesInput, "insurance", DIRECTORY_FACET_INSURANCE, insurancePredicate, distanceKmExpression),
+        getDynamicDirectoryFacet(db, providerChoicesInput, "language", distanceKmExpression),
         getFacetCountSet(db, professionalInput, "ageGroup", DIRECTORY_FACET_AGE_GROUPS, ageGroupPredicate, distanceKmExpression),
         getFacetCountSet(db, professionalInput, "visitType", DIRECTORY_FACET_VISIT_TYPES, visitTypePredicate, distanceKmExpression),
         getFacetCountSet(db, professionalInput, "availability", DIRECTORY_FACET_AVAILABILITY, availabilityPredicate, distanceKmExpression),
