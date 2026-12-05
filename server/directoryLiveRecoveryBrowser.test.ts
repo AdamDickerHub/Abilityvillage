@@ -8,7 +8,18 @@ async function setup() {
   context.setDefaultTimeout(25000);
   await context.addInitScript(() => { if (window.top === window) localStorage.setItem("abilityhub_region", "usa"); });
   await context.route("**/*", route => {
-    if (!["GET", "HEAD"].includes(route.request().method())) return route.abort();
+    const request = route.request();
+    // The public ZIP resolver is a POST procedure, but only performs a transient
+    // provider lookup. Permit this exact test ZIP; never permit business writes.
+    let exactZipLookup = false;
+    if (request.method() === "POST" && new URL(request.url()).pathname === "/api/trpc/directory.resolveUsZip") {
+      try {
+        const payload = request.postDataJSON();
+        const inputs = Object.values(payload) as Array<{ json?: { zip?: string } }>;
+        exactZipLookup = inputs.length === 1 && inputs[0]?.json?.zip === "10001";
+      } catch { /* malformed requests remain blocked */ }
+    }
+    if (!["GET", "HEAD"].includes(request.method()) && !exactZipLookup) return route.abort();
     return route.continue();
   });
   const page = await context.newPage();
