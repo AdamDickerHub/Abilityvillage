@@ -705,18 +705,18 @@ export const directoryRouter = router({
       // Get paginated results
       // Build ORDER BY based on sortBy
       const orderByClause = sortBy === "name_asc"
-        ? sql`ORDER BY name ASC`
+        ? sql`ORDER BY name ASC, id ASC`
         : sortBy === "name_desc"
-        ? sql`ORDER BY name DESC`
+        ? sql`ORDER BY name DESC, id ASC`
         : sortBy === "state_asc"
         ? directoryStateOrderBy()
         : sortBy === "newest"
         ? sql`ORDER BY id DESC`
         : sortBy === "distance" && hasDistanceOrigin
-        ? sql`ORDER BY (${distanceKmExpression} IS NULL) ASC, ${distanceKmExpression} ASC, name ASC`
+        ? sql`ORDER BY (${distanceKmExpression} IS NULL) ASC, ${distanceKmExpression} ASC, name ASC, id ASC`
         : sortBy === "distance"
-        ? sql`ORDER BY featured DESC, verified DESC, rating DESC, name ASC`
-        : sql`ORDER BY featured DESC, verified DESC, rating DESC, name ASC`;
+        ? sql`ORDER BY featured DESC, verified DESC, rating DESC, name ASC, id ASC`
+        : sql`ORDER BY featured DESC, verified DESC, rating DESC, name ASC, id ASC`;
 
       const rowsResult = await db.execute(
         sql`SELECT id, sourceId, sourceUrl, name, type, category, region, country, state, city,
@@ -737,9 +737,9 @@ export const directoryRouter = router({
       const results = rawRows.flatMap((row: any) => {
         const normalizedType = normalizeDirectoryType(row.type);
         if (!hasMeaningfulDirectoryRecord(row, normalizedType)) return [];
-        const dedupeKey = normalizedDirectoryKey(row.website)
-          ? `website:${normalizedDirectoryKey(row.website)}`
-          : [normalizedType, row.name, row.address, row.city, row.state, row.country].map(normalizedDirectoryKey).join("|");
+        // Each eligible database ID is one counted listing. Shared practice sites
+        // are not identities: distinct offices/providers must survive pagination.
+        const dedupeKey = String(row.id);
         if (seen.has(dedupeKey)) return [];
         seen.add(dedupeKey);
         return [{

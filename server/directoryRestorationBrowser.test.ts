@@ -174,6 +174,30 @@ test("an outstanding count request never blocks actual listing results", async (
   } finally { release(); await close(); }
 }, 45000);
 
+test("shared-website offices remain visible with count-consistent radius pages", async () => {
+  const { page, context, close } = await setup(320);
+  try {
+    const common = { originLat: 40.7536854, originLng: -73.9991637, sortBy: "distance", strictRadiusOnly: true, radiusKm: 80 };
+    const full = await api(context, { ...common, limit: 50 });
+    const first = await api(context, common);
+    const next = await api(context, { ...common, offset: 20 });
+    expect(full.total).toBeGreaterThan(20);
+    expect(full.total).toBeLessThanOrEqual(50);
+    expect(full.results).toHaveLength(full.total);
+    expect([...first.results, ...next.results].map((row: any) => row.id)).toEqual(full.results.map((row: any) => row.id));
+    expect(full.results.some((row: any) => Number(row.id) === 534491)).toBe(true);
+    expect(full.results.some((row: any) => Number(row.id) === 534489)).toBe(true);
+    await page.goto("/directory?region=usa&sort=distance&radiusKm=80", { waitUntil: "domcontentloaded" }); await ready(page);
+    await page.getByLabel("U.S. ZIP code", { exact: true }).fill("10001");
+    await page.getByRole("button", { name: "Search near ZIP", exact: true }).click();
+    await page.getByText(/Using ZIP 10001\./).waitFor({ timeout: 45000 }); await expectIds(page, first.results);
+    expect(await page.locator('[data-testid="directory-results"] article').count()).toBe(20);
+    await page.getByRole("button", { name: "Next →", exact: true }).click(); await expectIds(page, next.results);
+    expect(await page.locator('[data-testid="directory-results"] article').count()).toBe(full.total - 20);
+    await noOverflow(page);
+  } finally { await close(); }
+}, 150000);
+
 for (const width of [1280, 390, 320]) test(`the actual map uses the real database page, keeps pagination, and opens record details at ${width}px`, async () => {
   const { page, context, close } = await setup(width);
   try {

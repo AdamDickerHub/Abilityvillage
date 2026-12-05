@@ -101,6 +101,40 @@ describe("all-listings public directory search", () => {
     expect(result.results.map(row => row.id).sort()).toEqual([1, 2]);
     expect(compiledQueries().every(query => query.sql.includes("id REGEXP '^[0-9]+$'"))).toBe(true);
   });
+
+  it.each(["relevance", "name_asc", "name_desc", "newest", "distance", "state_asc"] as const)("preserves separate shared-website records and stable page slices for %s", async sortBy => {
+    seed([6, 4, 2, 5, 3, 1].map(id => ({
+      id, name: "Shared Practice", website: "https://practice.example.org", address: `${id} Main Street`,
+      sourceUrl: "https://practice.example.org/locations", coordinateSource: "published_street_address_geocode",
+      coordinateAddress: `${id} Main Street`, lat: "40.75", lng: "-74.00",
+    })));
+    const input = { type: "all" as const, sortBy, originLat: 40.75, originLng: -74.00 };
+    const full = await caller().search({ ...input, limit: 50 });
+    const first = await caller().search({ ...input, limit: 3 });
+    const next = await caller().search({ ...input, limit: 3, offset: 3 });
+    expect(full.total).toBe(6);
+    expect(full.results).toHaveLength(6);
+    expect(first.results.map(row => row.id)).toEqual(full.results.slice(0, 3).map(row => row.id));
+    expect(next.results.map(row => row.id)).toEqual(full.results.slice(3, 6).map(row => row.id));
+    expect([...first.results, ...next.results].map(row => row.id)).toEqual(full.results.map(row => row.id));
+    expect(full.results.map(row => row.id)).toEqual(sortBy === "newest" ? [6, 5, 4, 3, 2, 1] : [1, 2, 3, 4, 5, 6]);
+  });
+
+  it("keeps radius totals equal to complete shared-website cards across the page boundary", async () => {
+    seed([1, 2, 3, 4].map(id => ({
+      id, name: `Office ${id}`, website: "https://practice.example.org", address: `${id} Main Street`,
+      sourceUrl: "https://practice.example.org/locations", coordinateSource: "published_street_address_geocode",
+      coordinateAddress: `${id} Main Street`, lat: "40.75", lng: "-74.00",
+    })));
+    const input = { type: "all" as const, sortBy: "distance" as const, originLat: 40.75, originLng: -74.00, strictRadiusOnly: true, radiusKm: 80 };
+    const full = await caller().search({ ...input, limit: 50 });
+    const first = await caller().search({ ...input, limit: 2 });
+    const next = await caller().search({ ...input, limit: 2, offset: 2 });
+    expect(full.results).toHaveLength(full.total);
+    expect(full.total).toBe(4);
+    expect([...first.results, ...next.results].map(row => row.id)).toEqual(full.results.map(row => row.id));
+    expect(full.results.every(row => typeof row.distanceKm === "number" && row.distanceKm <= 80)).toBe(true);
+  });
 });
 
 describe("condition facet scope", () => {
@@ -290,7 +324,7 @@ describe("unchanged strict search and distance boundaries", () => {
       expect(whereSql(query)).toContain("ELSE NULL END <= ?");
       expect(query.params).toContain(20);
     }
-    expect(queries[1].sql).toMatch(/ORDER BY \(CASE[\s\S]*?IS NULL\) ASC, CASE[\s\S]*?ASC, name ASC\s+LIMIT/);
+    expect(queries[1].sql).toMatch(/ORDER BY \(CASE[\s\S]*?IS NULL\) ASC, CASE[\s\S]*?ASC, name ASC, id ASC\s+LIMIT/);
   });
 });
 

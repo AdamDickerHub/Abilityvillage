@@ -24,6 +24,15 @@ describe("directory quality safeguards", () => {
     expect(directory).toContain("const readableDbResults = useMemo");
   });
 
+  it("uses database record identity for counted cards without merging shared-website locations", () => {
+    const databaseCards = directory.split("const readableDbResults = useMemo")[1].split("const dbProfessionalResults")[0];
+    expect(router).toContain("const dedupeKey = String(row.id);");
+    expect(databaseCards).toContain('const key = String(result.id ?? "");');
+    expect(databaseCards).not.toContain("result.website");
+    expect(router).toContain("ORDER BY name ASC, id ASC");
+    expect(router).toContain("ORDER BY name DESC, id ASC");
+  });
+
   it("excludes legacy Autism Speaks imports from all public directory pathways", () => {
     expect(router).toContain("const publicAutismSpeaksExclusion");
     expect(router).toContain("LOWER(name) NOT LIKE '%autism speaks%'");

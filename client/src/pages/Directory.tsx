@@ -1466,9 +1466,9 @@ export default function DirectoryPage() {
     return orderedDbResults.filter((result: any) => {
       const type = result.type === "Professional" || result.type === "Organization" ? result.type : null;
       if (!type || !String(result.name ?? "").trim() || !String(result.category ?? "").trim() || !String(result.country ?? "").trim() || !(String(result.city ?? "").trim() || String(result.state ?? "").trim() || hasSourceBackedStreetAddress(result))) return false;
-      const key = String(result.website ?? "").trim()
-        ? `website:${String(result.website).trim().toLowerCase()}`
-        : [type, result.name, result.address, result.city, result.state, result.country].map(value => String(value ?? "").trim().toLowerCase()).join("|");
+      // Database counts and pages refer to listing IDs, not shared websites.
+      const key = String(result.id ?? "");
+      if (!key) return false;
       if (seen.has(key)) return false;
       seen.add(key);
       return true;
