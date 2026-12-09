@@ -21,6 +21,10 @@ const FaithBeforeYouVisit = lazy(() => import("./pages/FaithBeforeYouVisit"));
 const FinanceHub = lazy(() => import("./pages/FinanceHub"));
 const CommunityParticipation = lazy(() => import("./pages/CommunityParticipation"));
 const DirectoryPage = lazy(() => import("./pages/Directory"));
+const BrandResourceCenter = lazy(() => import("./pages/BrandResourceCenter"));
+const BrandGuidelines = lazy(() => import("./pages/BrandGuidelines"));
+const BrandVerification = lazy(() => import("./pages/BrandVerification"));
+const AdminBrandAuthorizations = lazy(() => import("./pages/AdminBrandAuthorizations"));
 const ContinentDirectory = lazy(() => import("./pages/ContinentDirectory"));
 import DentistryPage from "./pages/Dentistry";
 const DentalAccessPetition = lazy(() => import("./pages/DentalAccessPetition"));
@@ -449,6 +453,10 @@ function Router() {
       <Route path="/directory/central-america" component={ContinentDirectory} />
       <Route path="/directory/caribbean" component={ContinentDirectory} />
       <Route path="/directory" component={DirectoryPage} />
+      <Route path="/brand/guidelines" component={BrandGuidelines} />
+      <Route path="/brand/verify/:id">{({ id }) => <BrandVerification id={id} />}</Route>
+      <Route path="/brand" component={BrandResourceCenter} />
+      <Route path="/admin/brand-authorizations" component={AdminBrandAuthorizations} />
       <Route path="/hubs" component={SupportHubs} />
       <Route path="/support-hubs" component={SupportHubs} />
       <Route path="/new-roots" component={NewRoots} />

@@ -52,6 +52,7 @@ const staticPages = [
   { url: "/contact", priority: "0.5", changefreq: "monthly" as const },
   { url: "/privacy", priority: "0.3", changefreq: "monthly" as const },
   { url: "/terms", priority: "0.3", changefreq: "monthly" as const },
+  { url: "/brand/guidelines", priority: "0.4", changefreq: "monthly" as const },
   { url: "/accessibility", priority: "0.3", changefreq: "monthly" as const },
   { url: "/editorial-standards", priority: "0.4", changefreq: "monthly" as const },
   ...COMMUNITY_HUB_REGISTRY.map(({ href }) => ({ url: href, priority: "0.8", changefreq: "monthly" as const })),

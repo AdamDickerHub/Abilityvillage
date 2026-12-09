@@ -82,6 +82,7 @@ import { pageInterestRouter } from "./routers/pageInterest";
 import { magazineEditorialIntakeRouter } from "./routers/magazineEditorialIntake";
 import { memberSignupRouter } from "./routers/memberSignup";
 import { storyStudioRouter } from "./routers/storyStudio";
+import { brandAuthorizationRouter } from "./routers/brandAuthorization";
 import { storagePut } from "./storage";
 import { invokeLLM } from "./_core/llm";
 import { isHoneypotTriggered } from "./_core/antiSpam";
@@ -111,6 +112,7 @@ const siteContentProcedure = protectedProcedure.use(async ({ ctx, next }) => {
 
 export const appRouter = router({
   system: systemRouter,
+  brandAuthorization: brandAuthorizationRouter,
   fcp: fcpRouter,
   events: eventsRouter,
   speech: speechRouter,

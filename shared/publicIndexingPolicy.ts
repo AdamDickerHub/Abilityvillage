@@ -11,11 +11,12 @@ export function getRobotsPolicy(requestUrl: string): string | null {
   const pathname = getIndexingPath(requestUrl);
   if (/^\/(?:admin|editors|cms-preview|account|my-listing|claim-listing)(?:\/|$)/.test(pathname)
     || pathname === "/share-your-story/withdraw"
+    || pathname === "/brand"
     || /^\/caregivers\/plan\/shared(?:\/|$)/.test(pathname)
     || /^\/tools\/speech-progress-tracker\/(?:dashboard|person|invite|share)(?:\/|$)/.test(pathname)) {
     return "noindex, nofollow";
   }
-  if (pathname === "/veterans/directory/submit" || pathname === "/embed/dental-access-petition" || pathname === "/404") {
+  if (pathname === "/veterans/directory/submit" || pathname === "/embed/dental-access-petition" || pathname === "/404" || /^\/brand\/verify(?:\/|$)/.test(pathname)) {
     return "noindex, follow";
   }
   return null;

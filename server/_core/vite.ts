@@ -165,6 +165,8 @@ function escapeHtml(value: string) {
 function previewForRoute(requestUrl: string): RoutePreview {
   const path = getIndexingPath(requestUrl);
   const privateRobots = getRobotsPolicy(path);
+  if (path === "/brand") return { ...DEFAULT_PREVIEW, title: "Brand Resource Center | Ability Village", description: "Review your authorized Ability Village branding, usage agreement and revocable embed codes.", robots: "noindex, nofollow" };
+  if (path === "/brand/guidelines") return { ...DEFAULT_PREVIEW, title: "Brand Usage Guidelines | Ability Village", description: "Rules for authorized Ability Village logos, hub badges and Ollie branding, with current usage terms and truthful relationship labels." };
   if (privateRobots === "noindex, nofollow") return PRIVATE_WORKSPACE_PREVIEW;
   if (path === "/share-your-story") return STORY_STUDIO_SHARE;
   const faithGuide = getFaithGuideMetadata(path);

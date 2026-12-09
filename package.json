@@ -4,7 +4,7 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
-    "generate:client-routes": "node scripts/generate-client-route-registry.mjs",
+    "generate:client-routes": "node scripts/generate-client-route-registry.mjs && node scripts/generate-manus-route-manifest.mjs",
     "dev": "pnpm generate:client-routes && NODE_ENV=development tsx watch server/_core/index.ts",
     "build": "pnpm generate:client-routes && vite build && esbuild server/_core/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist",
     "start": "NODE_ENV=production node dist/index.js",

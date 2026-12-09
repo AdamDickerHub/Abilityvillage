@@ -49,6 +49,7 @@ import SEO from "@/components/SEO";
 type Tab = "saved" | "settings";
 
 const MY_TOOLS = [
+  { href: "/brand", icon: Shield, label: "My Authorized Branding", desc: "Review permissions, agreements and revocable embed codes", color: "oklch(0.48 0.12 192)" },
   { href: "/toolkit", icon: Zap, label: "My Disability Toolkit", desc: "Personalized resource dashboard", color: "oklch(0.72 0.15 55)" },
   { href: "/benefits-calculator", icon: Calculator, label: "Benefits Calculator", desc: "Find benefits you qualify for", color: "oklch(0.55 0.15 140)" },
   { href: "/iep-prep", icon: GraduationCap, label: "IEP Prep Wizard", desc: "Customized meeting checklist", color: "oklch(0.55 0.15 260)" },

@@ -18,6 +18,7 @@ import { registerOutrankWebhook } from "../outrankWebhook";
 import { registerFundraisingProviderWebhook } from "../fundraisingProvider";
 import { registerSponsorshipStripeWebhook } from "../sponsorshipStripe";
 import { registerPetitionFlyerDownload } from "../petitionFlyerDownload";
+import { registerBrandAuthorizationRoutes } from "../brandAuthorizationHttp";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -55,6 +56,7 @@ async function startServer() {
   registerOutrankWebhook(app);
   registerFundraisingProviderWebhook(app);
   registerPetitionFlyerDownload(app);
+  registerBrandAuthorizationRoutes(app);
   // Scheduled endpoints — must be registered BEFORE tRPC to avoid fallthrough
   app.post("/api/scheduled/publish-blog-post", publishBlogPostHandler);
   app.post("/api/scheduled/automated-blog-writer", automatedBlogWriterHandler);

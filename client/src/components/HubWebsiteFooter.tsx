@@ -16,6 +16,8 @@ const mainSiteLinks = [
   },
   { label: "About Ability Village", href: "https://abilityvillage.com/about" },
   { label: "Contact", href: "https://abilityvillage.com/contact" },
+  { label: "Brand resource center", href: "https://abilityvillage.com/brand" },
+  { label: "Brand usage guidelines", href: "https://abilityvillage.com/brand/guidelines" },
   {
     label: "Resource standards",
     href: "https://abilityvillage.com/resource-standards",

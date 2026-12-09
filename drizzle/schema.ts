@@ -18,6 +18,8 @@ export const users = mysqlTable("users", {
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
 
+export { brandAuthorizations, brandAuthorizationEvents } from "./brandAuthorizationSchema";
+
 /**
  * A private discovery preference captured immediately after sign-in. It is never
  * exposed in public profiles or directory cards; browser-only geocoding converts

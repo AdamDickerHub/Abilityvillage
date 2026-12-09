@@ -11,6 +11,9 @@ export const CLIENT_STATIC_ROUTES = [
   "/directory/central-america",
   "/directory/caribbean",
   "/directory",
+  "/brand/guidelines",
+  "/brand",
+  "/admin/brand-authorizations",
   "/hubs",
   "/support-hubs",
   "/new-roots",
@@ -357,6 +360,7 @@ export const CLIENT_STATIC_ROUTES = [
 ] as const;
 
 export const CLIENT_DYNAMIC_ROUTES = [
+  "/brand/verify/:id",
   "/veterans/ai-transition/academy/:moduleId",
   "/podcasts/:slug",
   "/podcasts/:showSlug/episodes/:episodeSlug",
