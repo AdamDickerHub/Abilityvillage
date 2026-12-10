@@ -306,25 +306,26 @@ export default function ConditionDetailPage() {
             ))}
           </div>
           {/* Action buttons row — compact, always visible */}
-          <div className="flex items-center gap-2 py-1.5 border-t border-gray-100">
-            <Link href={conditionDirectoryHref} className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold text-white transition-all hover:opacity-90 whitespace-nowrap" style={{ backgroundColor: colors.badge }}>
+          <div className="flex items-center gap-2 overflow-x-auto py-2 border-t border-gray-100 scrollbar-hide">
+            <Link href={conditionDirectoryHref} className="flex shrink-0 items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-white transition-all hover:opacity-90 whitespace-nowrap" style={{ backgroundColor: colors.badge }}>
               <Users className="h-3 w-3" />
               Find Support
             </Link>
             <ShareButton condition={condition} />
-            <Link href={`/conditions/${condition.slug}/resource-pack`} className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium border border-gray-200 text-gray-600 hover:bg-gray-50 transition-colors whitespace-nowrap">
+            <Link href={`/conditions/${condition.slug}/resource-pack`} className="flex shrink-0 items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-gray-200 text-gray-700 hover:bg-gray-50 transition-colors whitespace-nowrap">
               📄 Resource Pack
             </Link>
             {/* Copy tab link button */}
             <button
               onClick={copyTabLink}
               title={copiedTab ? "Copied!" : "Copy link to this tab"}
-              className="ml-auto flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium border border-gray-200 text-gray-500 hover:bg-gray-50 hover:text-gray-700 transition-colors whitespace-nowrap"
+              aria-label={copiedTab ? "Link copied" : "Copy link to this tab"}
+              className="ml-auto flex shrink-0 items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-gray-200 text-gray-700 hover:bg-gray-50 hover:text-gray-700 transition-colors whitespace-nowrap"
             >
               {copiedTab
                 ? <ClipboardCheck className="h-3.5 w-3.5 text-green-500" />
                 : <Clipboard className="h-3.5 w-3.5" />}
-              {copiedTab ? "Copied!" : "Copy tab link"}
+              <span className="hidden sm:inline">{copiedTab ? "Copied!" : "Copy tab link"}</span>
             </button>
           </div>
         </div>

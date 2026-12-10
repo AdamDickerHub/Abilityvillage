@@ -161,16 +161,17 @@ function EventCard({ event, compact = false }: { event: EventRow; compact?: bool
 
         {/* Meta */}
         <div className="space-y-1.5 text-sm text-gray-600">
-          <div className="flex items-center gap-2">
-            <Calendar className="h-3.5 w-3.5 text-teal-500 shrink-0" />
+          <div className="flex items-start gap-2">
+            <Calendar className="mt-0.5 h-3.5 w-3.5 text-teal-600 shrink-0" aria-hidden="true" />
             <span>{event.dateDisplay || formatShortDate(event.dateStart)}</span>
-            {event.timeDisplay && (
-              <>
-                <Clock className="h-3.5 w-3.5 text-gray-400 shrink-0" />
-                <span>{event.timeDisplay}</span>
-              </>
-            )}
           </div>
+          {/* Some date texts already include the time; don't repeat it. */}
+          {event.timeDisplay && !(event.dateDisplay ?? "").includes(event.timeDisplay) && (
+            <div className="flex items-center gap-2">
+              <Clock className="h-3.5 w-3.5 text-gray-500 shrink-0" aria-hidden="true" />
+              <span>{event.timeDisplay}</span>
+            </div>
+          )}
           {event.organizer && (
             <div className="flex items-center gap-2">
               <Users className="h-3.5 w-3.5 text-teal-500 shrink-0" />
@@ -445,6 +446,15 @@ export default function EventsCalendar() {
     });
   }, [allEvents, typeFilter, freeOnly, virtualOnly, search]);
 
+  // "Upcoming" means today onwards: the page loads past events too, for the calendar.
+  const upcomingEvents = useMemo(() => {
+    const now = new Date();
+    const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    return filteredEvents
+      .filter(ev => ev.dateStart && ev.dateStart !== "TBA" && ev.dateStart.slice(0, 10) >= today)
+      .sort((a, b) => a.dateStart!.localeCompare(b.dateStart!));
+  }, [filteredEvents]);
+
   // Calendar events: apply calendar search + hidden types filter
   const calendarEvents = useMemo(() => {
     return allEvents.filter(ev => {
@@ -557,15 +567,16 @@ export default function EventsCalendar() {
         </section>
 
         {/* ── Sticky Filter Bar ── */}
-        <div className="bg-white border-b border-gray-200 sticky top-[88px] z-30 shadow-sm">
+        <div className="bg-white border-b border-gray-200 shadow-sm md:sticky md:top-[88px] md:z-30">
           <div className="container py-3">
             <div className="flex flex-col md:flex-row gap-3 items-start md:items-center">
               {/* Search */}
-              <div className="relative flex-1 max-w-md">
+              <div className="relative w-full flex-1 md:max-w-md">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
                 <input
                   type="text"
                   placeholder="Search events, organizers, locations..."
+                  aria-label="Search events, organizers and locations"
                   value={search}
                   onChange={e => setSearch(e.target.value)}
                   className="w-full pl-9 pr-4 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
@@ -841,13 +852,13 @@ export default function EventsCalendar() {
                       All Upcoming Events
                     </h3>
                     <div className="space-y-3 max-h-[600px] overflow-y-auto pr-1">
-                      {filteredEvents.slice(0, 20).map(ev => (
+                      {upcomingEvents.slice(0, 20).map(ev => (
                         <EventCard key={ev.id} event={ev} compact />
                       ))}
-                      {filteredEvents.length > 20 && (
+                      {upcomingEvents.length > 20 && (
                         <p className="text-sm text-center text-gray-500 py-2">
-                          Showing 20 of {filteredEvents.length} events.{" "}
-                          <button onClick={() => setViewMode("list")} className="text-teal-600 hover:underline">View all →</button>
+                          Showing 20 of {upcomingEvents.length} upcoming events.{" "}
+                          <button onClick={() => setViewMode("list")} className="text-teal-700 hover:underline">View all →</button>
                         </p>
                       )}
                       {filteredEvents.length === 0 && (

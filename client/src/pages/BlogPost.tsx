@@ -132,7 +132,7 @@ export default function BlogPost() {
         headline: post.title,
         description,
         ...(image ? { image } : {}),
-        author: { "@type": "Organization", name: post.author && post.author.trim().toLowerCase() !== "outrank" ? post.author : "Ability Village" },
+        author: { "@type": "Organization", name: displayAuthor(post.author) },
         publisher: { "@type": "Organization", name: "Ability Village", url: CANONICAL_SITE_ORIGIN, logo: { "@type": "ImageObject", url: `${CANONICAL_SITE_ORIGIN}/favicon.svg` } },
         datePublished: post.publishedAt ? new Date(post.publishedAt).toISOString() : undefined,
         dateModified: post.updatedAt ? new Date(post.updatedAt).toISOString() : undefined,
@@ -233,7 +233,7 @@ export default function BlogPost() {
                 <div className="flex flex-wrap items-center gap-4 text-sm" style={{ color: "oklch(0.72 0.04 240)" }}>
                   <span className="flex items-center gap-1.5">
                     <User className="w-4 h-4" />
-                    {post.author ?? "Ability Village Team"}
+                    {displayAuthor(post.author)}
                   </span>
                   <span className="flex items-center gap-1.5">
                     <Calendar className="w-4 h-4" />
@@ -633,6 +633,13 @@ function headingSlug(text: string, usedSlugs: Set<string>) {
 export type ArticleHeading = { id: string; text: string; level: 2 | 3 };
 
 /** Question/answer pairs from an article's "FAQ" / "Frequently asked questions" section (markdown). */
+/** Import tools wrote their own names as the author; readers see the editorial team instead. */
+export function displayAuthor(author: string | null | undefined): string {
+  const name = author?.trim() ?? "";
+  if (!name || /automatic import|^outrank$|babylovegrowth|import$/i.test(name)) return "Ability Village Editorial Team";
+  return name;
+}
+
 export function extractArticleFaqs(markdown: string): Array<{ question: string; answer: string }> {
   const lines = markdown.split(/\r?\n/);
   const start = lines.findIndex(line => /^#{1,3}\s+.*(faq|frequently asked)/i.test(line));
