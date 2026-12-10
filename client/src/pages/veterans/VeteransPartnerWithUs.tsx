@@ -141,7 +141,7 @@ export default function VeteransPartnerWithUs() {
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-teal-200">Veterans Resource Network</p>
           <div className="mt-3 grid gap-8 lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-end">
             <div>
-              <h1 className="font-serif text-4xl font-bold leading-tight md:text-5xl">Build a clearer path to support.</h1>
+              <h2 className="font-serif text-4xl font-bold leading-tight md:text-5xl">Build a clearer path to support.</h2>
               <p className="mt-5 max-w-3xl text-base leading-7 text-slate-200 md:text-lg">Ability Village welcomes Veterans-serving organizations, community partners, service providers, and nonprofits that want to help Veterans and families find practical next steps. Partnership begins with clear, accurate information—not a promise of placement or endorsement.</p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link href={SUBMISSION_PATH} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-teal-300 px-5 py-3 text-sm font-extrabold text-slate-950 transition-colors hover:bg-teal-200"><FileText className="h-4 w-4" />Submit a Veterans resource</Link>

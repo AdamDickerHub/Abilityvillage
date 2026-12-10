@@ -215,8 +215,12 @@ async function buildConditionsSitemap() {
 
 async function buildBlogSitemap() {
   const db = await requireSitemapDb();
-  const rows = rawRows(await db.execute(sql`SELECT slug, COALESCE(updatedAt,publishedAt,createdAt) AS last_modified FROM blog_posts WHERE published=true ORDER BY publishedAt DESC, id DESC`));
-  return urlset(rows.filter(hasPublicSlug).map(row => ({ loc: `${SITE_URL}/blog/${encodeURIComponent(String(row.slug))}`, lastmod: toLastMod(row.last_modified), priority: "0.7", changefreq: "monthly" as const })));
+  const rows = rawRows(await db.execute(sql`SELECT slug, title, COALESCE(updatedAt,publishedAt,createdAt) AS last_modified FROM blog_posts WHERE published=true ORDER BY publishedAt DESC, id DESC`));
+  // Rows are newest first; a republished copy of an article keeps only its first (oldest) URL.
+  const firstByTitle = new Map<string, unknown>();
+  for (const row of rows) if (row.title) firstByTitle.set(String(row.title), row.slug);
+  const unique = rows.filter(row => !row.title || firstByTitle.get(String(row.title)) === row.slug);
+  return urlset(unique.filter(hasPublicSlug).map(row => ({ loc: `${SITE_URL}/blog/${encodeURIComponent(String(row.slug))}`, lastmod: toLastMod(row.last_modified), priority: "0.7", changefreq: "monthly" as const })));
 }
 
 async function buildEventsSitemap() {

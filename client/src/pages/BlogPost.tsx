@@ -121,7 +121,7 @@ export default function BlogPost() {
     const faqs = extractArticleFaqs(post.content);
     const description = post.excerpt ?? post.content.slice(0, 300).replace(/[#*`>\[\]]/g, "").replace(/\s+/g, " ").trim();
     const image = post.coverImage ? (post.coverImage.startsWith("http") ? post.coverImage : `${CANONICAL_SITE_ORIGIN}${post.coverImage}`) : undefined;
-    const url = `/blog/${post.slug}`;
+    const url = `/blog/${(post as { canonicalSlug?: string }).canonicalSlug ?? post.slug}`;
     return {
       description,
       image,

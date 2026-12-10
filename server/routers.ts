@@ -91,7 +91,7 @@ import { requireCmsScope } from "./cmsPermissions";
 import { hashOutrankToken, issueOutrankToken, OUTRANK_TOKEN_SETTING_KEY } from "./outrankToken";
 import { parseOutrankMarkdownDraft } from "./outrankDraftRecovery";
 import { contactSubmissions, newsletterSubscribers, savedDirectorySearches, userLocationPreferences, volunteerApplications } from "../drizzle/schema";
-import { desc, eq } from "drizzle-orm";
+import { desc, eq, sql } from "drizzle-orm";
 
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
   if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN", message: "Admin only" });
@@ -557,7 +557,15 @@ export const appRouter = router({
         if (!await getDb()) throw new TRPCError({ code: "SERVICE_UNAVAILABLE", message: "This article is temporarily unavailable. Please try again shortly." });
         const post = await getBlogPostBySlug(input.slug);
         if (!post) throw new TRPCError({ code: "NOT_FOUND" });
-        return post;
+        // When the same article was published twice, point search engines at the first copy.
+        let canonicalSlug: string = post.slug;
+        try {
+          const db = await getDb();
+          const rows: any = await db!.execute(sql`SELECT slug FROM blog_posts WHERE published=true AND title=${post.title} ORDER BY publishedAt ASC, id ASC LIMIT 1`);
+          const first = (Array.isArray(rows?.[0]) ? rows[0] : rows)?.[0]?.slug;
+          if (typeof first === "string" && first) canonicalSlug = first;
+        } catch { /* keep self-canonical */ }
+        return { ...post, canonicalSlug };
       }),
 
     getAll: editorProcedure.query(async () => getAllBlogPosts()),
