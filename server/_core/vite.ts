@@ -346,7 +346,9 @@ export function serveStatic(app: Express) {
       const indexable = response.status === 200 && !(response.robots ?? "").includes("noindex") && !getRobotsPolicy(req.originalUrl);
       const rendered = indexable ? await renderPageBody(req.originalUrl) : null;
       const body = rendered?.html ?? null;
-      if (rendered) page = injectQueryState(applySsrHead(page.replace('<div id="root"></div>', `<div id="root">${rendered.html}</div>`), rendered.head), rendered.state);
+      // A page's own noindex only counts when its data really loaded (never for a timeout or failed read).
+      const head = rendered?.head && rendered.complete === false ? { ...rendered.head, robots: undefined } : rendered?.head ?? null;
+      if (rendered) page = injectQueryState(applySsrHead(page.replace('<div id="root"></div>', `<div id="root">${rendered.html}</div>`), head), rendered.state);
       res.status(response.status).set({
         "Content-Type": "text/html",
         // Rendered public pages are cached at the edge briefly; private shells are not.

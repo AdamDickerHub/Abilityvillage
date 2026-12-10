@@ -77,6 +77,8 @@ export function applySsrHead(page: string, head: SsrHead | null): string {
   out = setMeta(out, "property", "og:site_name", head.siteName);
   out = setMeta(out, "name", "twitter:title", head.title);
   out = setMeta(out, "name", "twitter:description", head.description);
+  // A page may only make itself stricter: its own noindex wins, it can never lift one.
+  if (typeof head.robots === "string" && /\bnoindex\b/.test(head.robots)) out = setMeta(out, "name", "robots", head.robots);
   // Honour a page's own canonical, on this site only, where it names a more exact URL than the request:
   // a republished blog article's original, a listing's id-and-name URL, a browse page's ?page=N.
   if (typeof head.canonical === "string" && /^https:\/\/abilityvillage\.com\/(?:blog\/[^/?#]+|directory\/listing\/\d+-[a-z0-9-]+|directory\/[a-z0-9-]+(?:\/[a-z0-9-]+)?\?page=\d+)$/.test(head.canonical)) {

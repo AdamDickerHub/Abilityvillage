@@ -65,8 +65,8 @@ export async function render(url: string, options: RenderOptions = {}): Promise<
     }
     const state = dehydrate(queryClient, { shouldDehydrateQuery: query => query.state.status === "success" });
     // superjson keeps Dates and other types intact for the browser.
-    // A query still loading after the deadline means the HTML shows a loading state.
-    const complete = !queryClient.getQueryCache().getAll().some(query => query.state.status === "pending" && Boolean(query.options.queryFn));
+    // A query still loading after the deadline, or one that failed, means the HTML may not show the real page.
+    const complete = !queryClient.getQueryCache().getAll().some(query => (query.state.status === "pending" && Boolean(query.options.queryFn)) || query.state.status === "error");
     return { html, head: store.head, state: state.queries.length ? superjson.stringify(state) : null, complete };
   });
 }
