@@ -5,7 +5,9 @@ import { describe, expect, it } from "vitest";
 import { CANONICAL_SITE_ORIGIN, getCanonicalUrl } from "../shared/canonicalUrl";
 import { getRobotsPolicy } from "../shared/publicIndexingPolicy";
 import { getHubPageTitles } from "../shared/hubTitles";
-import { getHubWebsiteContentForRoot, hubWebsiteContent } from "../shared/hubWebsiteContent";
+import { hubWebsiteContent } from "../shared/hubWebsiteContent";
+import { getHubWebsiteSummaryForRoot } from "../shared/hubWebsiteIndex";
+import { SEO_KEYWORD_OVERRIDES } from "../shared/seoKeywordTitles";
 
 const root = resolve(import.meta.dirname, "..");
 const source = (path: string) => readFileSync(resolve(root, path), "utf8");
@@ -72,7 +74,8 @@ function effectHarness(requestUrl: string) {
       react, "@shared/canonicalUrl": canonical,
       "@shared/publicIndexingPolicy": { getRobotsPolicy },
       "@shared/hubTitles": { getHubPageTitles },
-      "@shared/hubWebsiteContent": { getHubWebsiteContentForRoot }, ...mocks,
+      "@shared/hubWebsiteIndex": { getHubWebsiteSummaryForRoot },
+      "@shared/seoKeywordTitles": { SEO_KEYWORD_OVERRIDES }, ...mocks,
     };
     const require = (name: string) => {
       if (!(name in imports)) throw new Error(`Missing isolated import ${name}`);
@@ -81,7 +84,9 @@ function effectHarness(requestUrl: string) {
     new Function("require", "exports", "module", "document", "window", "jsx", code)(require, module.exports, module, document, window, jsx);
     return module.exports;
   }
-  const SEO = load("client/src/components/SEO.tsx").default;
+  const seoModule = load("client/src/components/SEO.tsx");
+  const SEO = seoModule.default;
+  const fitTitle = seoModule.fitTitle as (title: string) => string;
   function applySEO(props: Record<string, unknown> = {}) {
     SEO(props);
     effects.splice(0).forEach(effect => effect());
@@ -91,7 +96,7 @@ function effectHarness(requestUrl: string) {
   const seedCanonical = (href = "https://abilityvillage.com") => {
     const element = document.createElement("link"); element.rel = "canonical"; element.href = href; document.head.appendChild(element);
   };
-  return { document, window, load, effects, applySEO, meta, canonicals, seedCanonical };
+  return { document, window, load, effects, applySEO, meta, canonicals, seedCanonical, fitTitle };
 }
 
 describe("shared canonical metadata policy", () => {
@@ -195,7 +200,9 @@ describe("actual shared SEO effects", () => {
   it.each(Object.values(hubWebsiteContent))("preserves $key hub titles, images, dimensions and branding", hub => {
     const h = effectHarness(`https://abilityvillage.com${hub.rootPath}/?utm_source=share`);
     h.applySEO({ title: "Caller title", image: "/unused.jpg", imageWidth: 1, imageHeight: 2 });
-    expect(h.document.title).toBe(getHubPageTitles(hub.rootPath)?.seoTitle);
+    // Keyword overrides win over the hub's own SEO title, and long titles are trimmed for search results.
+    const expectedTitle = SEO_KEYWORD_OVERRIDES[hub.rootPath]?.title ?? getHubPageTitles(hub.rootPath)?.seoTitle;
+    expect(h.document.title).toBe(h.fitTitle(expectedTitle!));
     expect(h.meta("og:image")).toBe(`${CANONICAL_SITE_ORIGIN}${hub.image}`);
     expect(h.meta("og:image:width")).toBe(String(hub.imageWidth ?? 1440));
     expect(h.meta("og:image:height")).toBe(String(hub.imageHeight ?? 960));
@@ -209,8 +216,10 @@ describe("actual shared SEO effects", () => {
     expect(h.meta("og:image:width")).toBe("800"); expect(h.meta("og:image:height")).toBe("1200");
     expect(h.meta("twitter:image:alt", "name")).toBe("Magazine cover");
     expect(h.document.querySelectorAll("script[data-av-jsonld]")).toHaveLength(2);
+    // Every page now gets an automatic breadcrumb schema, so a preserving update adds one more script
+    // instead of removing the page's existing structured data.
     h.applySEO({ title: "Magazine", preserveExistingJsonLd: true });
-    expect(h.document.querySelectorAll("script[data-av-jsonld]")).toHaveLength(2);
+    expect(h.document.querySelectorAll("script[data-av-jsonld]")).toHaveLength(3);
   });
 });
 
@@ -247,8 +256,8 @@ describe("page canonical integration", () => {
     for (const filter of ["q", "condition", "profession", "insurance", "language", "ageGroup", "visitType", "availability", "country", "city", "sort", "nearby"]) {
       expect(directory).toContain(`params.get("${filter}")`);
     }
-    expect(directory).toContain("trpc.accountLocation.get.useQuery(undefined, { enabled: isAuthenticated })");
-    expect(directory).toContain("trpc.savedDirectorySearches.getAll.useQuery(undefined, { enabled: isAuthenticated })");
+    expect(directory).toContain("trpc.accountLocation.get.useQuery(undefined, { enabled: isAuthenticated && inBrowser })");
+    expect(directory).toContain("trpc.savedDirectorySearches.getAll.useQuery(undefined, { enabled: isAuthenticated && inBrowser })");
     expect(directory).not.toMatch(/(?:window\.location\.(?:href|search)|window\.location)\s*=/);
   });
   it("podcast declares one shared SEO and never appends a canonical itself", () => {
@@ -296,7 +305,9 @@ describe("page canonical integration", () => {
     expect(h.canonicals()).toHaveLength(1);
     expect(h.canonicals()[0].href).toBe(`${CANONICAL_SITE_ORIGIN}/podcasts/test-show/episodes/test-episode`);
     expect(h.document.title).toBe("Test Episode | Test Show | AbilityVillage");
-    const schema = JSON.parse(h.document.querySelectorAll("script[data-av-jsonld]")[0].textContent);
+    const schemas = h.document.querySelectorAll("script[data-av-jsonld]").map(script => JSON.parse(script.textContent));
+    expect(schemas.map(item => item["@type"])).toEqual(["BreadcrumbList", "PodcastEpisode"]);
+    const schema = schemas.find(item => item["@type"] === "PodcastEpisode");
     expect(schema["@type"]).toBe("PodcastEpisode");
     expect(schema.partOfSeries.url).toBe(`${CANONICAL_SITE_ORIGIN}/podcasts/test-show`);
     expect(schema.associatedMedia.contentUrl).toBe("https://publisher.example/audio.mp3");
@@ -306,25 +317,36 @@ describe("page canonical integration", () => {
     const request = "https://parents.abilityvillage.com/blog/test-article?utm_source=share";
     const h = effectHarness(request);
     const post = { slug: "test-article", title: "Test article", content: "Public article", excerpt: "Article summary", category: "community", author: "Ability Village", publishedAt: new Date("2026-10-01"), coverImage: "/cover.jpg" };
+    const seoMarker = () => null;
+    // BlogPost now declares its head tags through the shared SEO component (so the server render includes them).
     const BlogPost = h.load("client/src/pages/BlogPost.tsx", {
-      react: { useEffect: (effect: () => void) => h.effects.push(effect), useMemo: () => null },
+      react: { useEffect: (effect: () => void) => h.effects.push(effect), useMemo: () => null, useState: (value: unknown) => [value, () => {}] },
       wouter: { useParams: () => ({ slug: post.slug }), Link: () => null },
       dompurify: { default: { sanitize: (html: string) => html } }, marked: { marked: { parse: (html: string) => html } },
       "@/lib/trpc": { trpc: { blog: { getPost: { useQuery: () => ({ data: post, isLoading: false }) }, getPosts: { useQuery: () => ({ data: { posts: [] } }) } } } },
       "@/components/Header": () => null, "@/components/Footer": () => null,
       sonner: { toast: { success: () => {} } }, "lucide-react": {},
-      "@/data/listings": { listings: [] }, "@/components/SEO": () => null,
+      "@shared/directoryPages": { listingPath: () => "/directory" }, "@/components/SEO": { default: seoMarker },
       "@/components/ProtectedDownloadButton": () => null,
     }).default;
+    function applyRenderedMetadata(tree: any) {
+      if (!tree || typeof tree !== "object") return;
+      if (tree.component === seoMarker) h.applySEO(tree.props);
+      for (const child of tree.children ?? []) {
+        if (Array.isArray(child)) child.forEach(applyRenderedMetadata);
+        else applyRenderedMetadata(child);
+      }
+    }
     h.seedCanonical(); h.seedCanonical("https://parents.abilityvillage.com/blog/test-article");
-    BlogPost(); h.effects.splice(0).forEach(effect => effect());
+    applyRenderedMetadata(BlogPost());
     expect(h.canonicals()).toHaveLength(1);
     expect(h.canonicals()[0].href).toBe(`${CANONICAL_SITE_ORIGIN}/blog/test-article`);
     expect(h.meta("og:url")).toBe(`${CANONICAL_SITE_ORIGIN}/blog/test-article`);
     expect(h.document.title).toBe("Test article | Ability Village");
-    const schema = JSON.parse(h.document.getElementById("blog-post-ld")!.textContent);
+    const schemas = h.document.querySelectorAll("script[data-av-jsonld]").map(script => JSON.parse(script.textContent));
+    const schema = schemas.find(item => item["@type"] === "Article");
     expect(schema.publisher.url).toBe(CANONICAL_SITE_ORIGIN);
-    expect(schema.url).toBe(`${CANONICAL_SITE_ORIGIN}/blog/test-article`);
+    expect(schema.mainEntityOfPage).toBe(`${CANONICAL_SITE_ORIGIN}/blog/test-article`);
     expect(h.window.location.href).toBe(request);
   });
 });

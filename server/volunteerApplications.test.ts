@@ -35,7 +35,7 @@ describe("volunteer application workflow", () => {
     expect(volunteers).toContain('id="volunteer-application"');
     expect(volunteers).toContain("HoneypotField");
     expect(volunteers).toContain("Send volunteer application");
-    expect(getInvolved).toContain('href: "/volunteers#volunteer-application"');
+    expect(getInvolved).toContain('href="/volunteers#volunteer-application"');
     expect(admin).toContain('"volunteer-applications"');
     expect(admin).toContain("Volunteer Applications");
     expect(admin).toContain("Opened from email");

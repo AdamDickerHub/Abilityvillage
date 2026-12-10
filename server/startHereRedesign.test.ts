@@ -97,12 +97,17 @@ describe("Start Here redesign", () => {
     expect(page).toContain("hidden min-h-[280px]");
   });
 
-  it("aligns the homepage first-visit action with Start Here while keeping hubs distinct", () => {
-    expect(home).toContain("A clear starting place for disability support.");
-    expect(home).toContain("Three ways to begin");
-    expect(home).toContain('href="/start-with-your-situation"');
-    expect(home).toContain("Explore our hubs");
+  it("keeps the redesigned homepage's first-visit paths clear while keeping hubs distinct", () => {
+    // The home page redesign replaced the "Three ways to begin" Start Here block with a search,
+    // two direct paths (directory and conditions), an always-visible crisis link, and the hub grid.
+    expect(home).toContain("Disability support, guides and services in one place");
+    expect(home).toContain('<Link href="/crisis-support"');
+    expect(home).toContain("Need help now? Crisis support");
+    expect(home).toContain("Find support near you");
+    expect(home).toContain("Browse conditions");
+    expect(home).toContain("Choose a hub");
     expect(home).toContain('href="/hubs"');
+    expect(home.match(/<h1\b/g)).toHaveLength(1);
     expect(home).not.toContain("HERO_START_HERE_HUBS");
   });
 });

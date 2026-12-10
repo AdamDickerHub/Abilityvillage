@@ -26,7 +26,7 @@ const publicSurfaceTerms = [
 
 describe("Across the Miles held public page", () => {
   it("registers a direct public Magazine path and preserves discovery from the Magazine roadmap", () => {
-    expect(app).toContain('import AcrossTheMiles from "./pages/AcrossTheMiles";');
+    expect(app).toContain('const AcrossTheMiles = lazy(() => import("./pages/AcrossTheMiles"));');
     expect(app).toContain('<Route path="/magazine/across-the-miles" component={AcrossTheMiles} />');
     expect(magazine).toContain('href: "/magazine/across-the-miles"');
     expect(magazine).toContain("Explore Across the Miles");

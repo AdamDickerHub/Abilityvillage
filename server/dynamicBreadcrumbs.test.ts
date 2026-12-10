@@ -18,8 +18,9 @@ describe("dynamic condition and directory breadcrumbs", () => {
   it("adds category-aware visual and schema breadcrumbs to condition pages", () => {
     expect(conditionDetail).toContain('import Breadcrumb from "@/components/Breadcrumb"');
     expect(conditionDetail).toContain('name: categoryLabel, href: `/conditions#${condition.category}`');
-    expect(conditionDetail).toContain('"name": CATEGORY_LABELS[condition.category]');
-    expect(conditionDetail).toContain('"@type": "BreadcrumbList"');
+    // The schema BreadcrumbList is now built by the shared SEO component from its breadcrumbs prop.
+    expect(conditionDetail).toContain('breadcrumbs={[{ name: "Conditions A–Z", url: "/conditions" }, { name: condition.name, url: `/conditions/${condition.slug}` }]}');
+    expect(readFileSync(resolve(process.cwd(), "client/src/components/SEO.tsx"), "utf8")).toContain('"@type": "BreadcrumbList"');
     expect(conditionDetail).toContain('overflow-hidden pt-[88px]');
     expect(conditions).toContain('import Breadcrumb from "@/components/Breadcrumb"');
     expect(conditions).toContain('items={[{ name: "Conditions A–Z" }]}');

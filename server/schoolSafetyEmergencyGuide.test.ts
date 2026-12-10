@@ -2,13 +2,13 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
-const root = "/home/ubuntu/abilityhub";
+const root = resolve(import.meta.dirname, "..");
 const read = (path: string) => readFileSync(resolve(root, path), "utf8");
 
 describe("School Safety & Emergency Planning guide", () => {
   const guide = read("client/src/pages/education/SchoolSafetyEmergencyGuide.tsx");
   const hub = read("client/src/pages/EducationHub.tsx");
-  const resources = read("client/src/pages/Resources.tsx");
+  const sitemapPages = read("server/generatedSitemapPages.json");
   const app = read("client/src/App.tsx");
 
   it("preserves both the family and individualized-support planning paths", () => {
@@ -34,10 +34,10 @@ describe("School Safety & Emergency Planning guide", () => {
     expect(guide).toContain("Ability_Village_School_Threats_and_Emergency_Safety_Guide_Disabilities_Special_Needs_8f18fe73.pdf");
   });
 
-  it("makes the guide discoverable from Education, Resources, and its direct route", () => {
-    expect(hub).toContain('href="/education/school-safety-emergency-guide"');
-    expect(hub).toContain("School Safety & Emergency Planning");
-    expect(resources).toContain('href: "/education/school-safety-emergency-guide"');
+  it("makes the guide discoverable from Education, the sitemap, and its direct route", () => {
+    expect(hub).toContain('title: "School Safety & Emergency Planning"');
+    expect(hub).toContain('href: "/education/school-safety-emergency-guide"');
+    expect(sitemapPages).toContain('"/education/school-safety-emergency-guide"');
     expect(app).toContain('path="/education/school-safety-emergency-guide"');
   });
 });

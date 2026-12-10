@@ -36,11 +36,16 @@ describe("child-friendly History Resource Hub", () => {
   it("registers both public routes and exposes the hub through Resources and the sitemap", () => {
     const app = readFileSync(resolve(root, "client/src/App.tsx"), "utf8");
     const resources = readFileSync(resolve(root, "client/src/pages/Resources.tsx"), "utf8");
+    const registry = readFileSync(resolve(root, "shared/communityHubs.ts"), "utf8");
     const sitemap = readFileSync(resolve(root, "server/sitemap.ts"), "utf8");
     expect(app).toContain('path="/history" component={HistoryHub}');
     expect(app).toContain('path="/history/what-was-9-11" component={History911}');
-    expect(resources).toContain('title: "History Resource Hub"');
-    expect(sitemap).toContain('{ url: "/history", priority: "0.7"');
+    // Resources now sends visitors to the hub directory rather than listing each hub itself.
+    expect(resources).toContain('<Link href="/hubs"');
+    expect(resources).toContain("Explore by Hub");
+    // Hub roots enter the sitemap through the community-hub registry; the lesson is listed directly.
+    expect(registry).toContain('href: "/history"');
+    expect(sitemap).toContain('...COMMUNITY_HUB_REGISTRY.map(({ href }) => ({ url: href, priority: "0.8"');
     expect(sitemap).toContain('{ url: "/history/what-was-9-11", priority: "0.7"');
   });
 });

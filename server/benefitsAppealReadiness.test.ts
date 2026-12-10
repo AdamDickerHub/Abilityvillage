@@ -25,7 +25,8 @@ describe("Benefits Appeal-Readiness Toolkit", () => {
 
   it("registers the canonical public route and connects the priority resource surfaces", () => {
     expect(app).toContain('path="/benefits/appeal-readiness"');
-    for (const page of ["client/src/pages/FundingHub.tsx", "client/src/pages/Parents.tsx", "client/src/pages/Caregivers.tsx", "client/src/pages/Advocates.tsx"]) {
+    // Caregivers became a progressive start-guide page and routes funding questions through /funding instead.
+    for (const page of ["client/src/pages/FundingHub.tsx", "client/src/pages/Parents.tsx", "client/src/pages/Advocates.tsx"]) {
       expect(read(page)).toContain("AppealReadinessCta");
     }
     expect(read("client/src/pages/ParentResourceLibrary.tsx")).toContain("benefits/appeal-readiness");

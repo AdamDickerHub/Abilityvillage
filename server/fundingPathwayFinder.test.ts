@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { hubWebsiteContent } from "../shared/hubWebsiteContent";
 
 const finder = readFileSync(new URL("../client/src/pages/FundingPathwayFinder.tsx", import.meta.url), "utf8");
 const fundingHub = readFileSync(new URL("../client/src/pages/FundingHub.tsx", import.meta.url), "utf8");
@@ -20,7 +21,10 @@ describe("Funding Pathway Finder", () => {
   });
 
   it("is linked from Funding and registered as a public tool route", () => {
-    expect(fundingHub).toContain('href="/tools/funding-pathway-finder"');
+    // The Funding hub hero is driven by its shared hub website content.
+    expect(fundingHub).toContain('hubWebsiteContent["funding"]');
+    expect(hubWebsiteContent.funding.actions).toContainEqual({ label: "Find my funding path", href: "/tools/funding-pathway-finder" });
+    expect(hubWebsiteContent.funding.navigation).toContainEqual({ label: "Start here", href: "/tools/funding-pathway-finder" });
     expect(app).toContain('path="/tools/funding-pathway-finder"');
     expect(finder).toContain('href: "/tools/funding-meeting-checklist"');
     expect(finder).toContain('href: "/benefits-appeal-readiness"');
@@ -48,7 +52,7 @@ describe("editor-controlled hub pathway order", () => {
   it("keeps recommendation and ordering controls editor-only while leaving public Explore this hub links intact", () => {
     expect(hubNavigation).toContain('Editor controls: order &amp; recommendations');
     expect(hubNavigation).toContain('canEdit = user?.role === "admin" || user?.role === "editor"');
-    expect(hubNavigation).toContain('aria-label="Jump to a section of this hub"');
+    expect(hubNavigation).toContain('aria-label="Explore this hub"');
     expect(hubNavigation).toContain('Mark recommended');
     expect(pathwayRouter).toContain('updateRecommendations');
     expect(hubNavigation).toContain("Restore hub starter set");

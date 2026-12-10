@@ -4,8 +4,7 @@ import { resolve } from "node:path";
 
 const merchandise = readFileSync(resolve(process.cwd(), "client/src/pages/Merchandise.tsx"), "utf8");
 const app = readFileSync(resolve(process.cwd(), "client/src/App.tsx"), "utf8");
-const resources = readFileSync(resolve(process.cwd(), "client/src/pages/Resources.tsx"), "utf8");
-const header = readFileSync(resolve(process.cwd(), "client/src/components/Header.tsx"), "utf8");
+const footer = readFileSync(resolve(process.cwd(), "client/src/components/Footer.tsx"), "utf8");
 const account = readFileSync(resolve(process.cwd(), "client/src/pages/Account.tsx"), "utf8");
 const getInvolved = readFileSync(resolve(process.cwd(), "client/src/pages/GetInvolved.tsx"), "utf8");
 
@@ -18,13 +17,11 @@ describe("Ability Village shirt discovery", () => {
     expect(merchandise).toContain('Purchases are completed on Polar Magic Designs.');
   });
 
-  it("keeps the merchandise page easy to discover through Resources, navigation, and legacy store URLs", () => {
+  it("keeps the merchandise page easy to discover through site navigation and legacy store URLs", () => {
     expect(app).toContain('path="/shop" component={MerchandisePage}');
     expect(app).toContain('<RedirectTo to="/shop" />');
-    expect(resources).toContain('Ability Village Shirts');
-    expect(resources).toContain('href: "/shop"');
-    expect(header).toContain('label: "Ability Village Shirts"');
-    expect(header).toContain('href: "/shop"');
+    // The redesigned site links the shop from the footer's Get Involved column.
+    expect(footer).toContain('["Browse merchandise", "/shop"]');
   });
 
   it("offers merchandise support at the free sign-up entry point without blocking registration", () => {
@@ -34,10 +31,11 @@ describe("Ability Village shirt discovery", () => {
   });
 
   it("explains on Get Involved how merchandise purchases support Ability Village", () => {
-    expect(getInvolved).toContain("Support through merchandise");
-    expect(getInvolved).toContain("$2.00 from every shirt sold");
-    expect(getInvolved).toContain("free guides, tools, hub resources, and directory-improvement work");
+    expect(getInvolved).toContain("Optional merchandise support");
+    expect(getInvolved).toContain("review the current store page for product, contribution, shipping, and return details before ordering");
     expect(getInvolved).toContain('href="/shop"');
-    expect(getInvolved).toContain("Ability Village does not collect payment, size, shipping, or order information");
+    // The donation and no-payment-collection disclosures now live on the shop page itself.
+    expect(merchandise).toContain("$2.00 from every shirt sold");
+    expect(merchandise).toContain("Ability Village does not collect payment, size, shipping, or order information");
   });
 });

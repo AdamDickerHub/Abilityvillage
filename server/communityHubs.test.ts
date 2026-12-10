@@ -35,17 +35,18 @@ describe("COMMUNITY_HUBS", () => {
   });
 
   it("renders each homepage hub choice as a direct link instead of requiring a second open action", () => {
-    expect(homePage).toContain('href={hub.href}');
-    expect(homePage).toContain('aria-label={`Open ${hub.label} hub`}');
+    // The redesigned home page lists every hub (grouped by the hub architecture) as a single direct link.
+    expect(homePage).toContain("const ORDERED_HUBS = HUB_GROUPS.flatMap(group => HUB_ARCHITECTURE.filter(hub => hub.groupId === group.id));");
+    expect(homePage).toContain("<Link href={hub.rootPath}");
+    expect(homePage).toContain("{hub.title}</span>");
     expect(homePage).not.toContain("setSelectedHubId");
     expect(homePage).not.toContain("recentlyAdded.hubs.map");
     expect(homePage).not.toContain("COMMUNITY SPOTLIGHT");
   });
 
-  it("keeps returning-visitor recall local and visibly signals clickable hub cards", () => {
-    expect(homePage).toContain("abilityvillage.recentHubIds.v1");
-    expect(homePage).toContain("Saved only on this device");
-    expect(homePage).toContain("motion-safe:hover:-translate-y-0.5");
-    expect(homePage).toContain("motion-reduce:transform-none");
+  it("visibly signals clickable hub cards with hover and keyboard focus styles", () => {
+    // The old device-local "recent hubs" recall was removed in the home page redesign.
+    expect(homePage).not.toContain("abilityvillage.recentHubIds.v1");
+    expect(homePage).toContain("hover:border-teal-400 hover:bg-teal-50/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700");
   });
 });

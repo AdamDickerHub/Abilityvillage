@@ -31,8 +31,8 @@ describe("recently viewed navigation", () => {
     expect(conditionDetail).toContain('id: `condition:${condition.slug}`');
     expect(conditionDetail).toContain('<RecentlyViewed variant="light" excludeHref={`/conditions/${condition.slug}`}');
     expect(professionals).toContain('id: `directory:professionals:${professionalsHref}`');
-    expect(directory).toContain('id: `directory:${directoryCanonicalHref}`');
-    expect(directory).toContain('id: `profile:${r.id}`');
+    expect(directory).toContain("id: `directory:${directorySearchHref}`");
+    expect(directory).toContain("id: `profile:${listing.id}`");
     expect(directory).toContain("const openRecentProfile");
     expect(directory).toContain("breadcrumbAccessory={<RecentlyViewed");
   });

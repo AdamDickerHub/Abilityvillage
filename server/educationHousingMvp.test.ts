@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { hubWebsiteContent } from "../shared/hubWebsiteContent";
 
 const root = resolve(import.meta.dirname, "..");
 const read = (relativePath: string) => readFileSync(resolve(root, relativePath), "utf8");
@@ -28,7 +29,11 @@ describe("Education and Housing planning MVPs", () => {
     const housing = read("client/src/pages/HousingHub.tsx");
     expect(app).toContain('/tools/education-planning-template');
     expect(app).toContain('/tools/housing-comparison-planner');
-    expect(education).toContain('/tools/education-planning-template');
-    expect(housing).toContain('/tools/housing-comparison-planner');
+    // Education links the template through its school-support tools section.
+    expect(education).toContain("<EducationSchoolSupportTools />");
+    expect(read("client/src/components/EducationSchoolSupportTools.tsx")).toContain('/tools/education-planning-template');
+    // Housing links the planner through its hub hero actions.
+    expect(housing).toContain('hubWebsiteContent["housing"]');
+    expect(hubWebsiteContent.housing.actions).toContainEqual({ label: "Compare housing options", href: "/tools/housing-comparison-planner" });
   });
 });

@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { COMMUNITY_HUB_REGISTRY } from "../shared/communityHubs";
 import { HUB_PARTNERSHIP_PROFILES } from "../shared/hubPartnershipProfiles";
 
-const root = "/home/ubuntu/abilityhub";
+const root = resolve(import.meta.dirname, "..");
 const read = (relative: string) => readFileSync(resolve(root, relative), "utf8");
 
 const expectedHubRoots = COMMUNITY_HUB_REGISTRY
@@ -47,7 +47,7 @@ describe("hub-specific partner-with-us pages", () => {
     const page = read("client/src/pages/HubPartnerWithUs.tsx");
     const vite = read("server/_core/vite.ts");
 
-    expect(app).toContain('import HubPartnerWithUs from "./pages/HubPartnerWithUs"');
+    expect(app).toContain('const HubPartnerWithUs = lazy(() => import("./pages/HubPartnerWithUs"));');
     for (const profile of HUB_PARTNERSHIP_PROFILES) {
       expect(app).toContain(`<Route path="${profile.pagePath}" component={HubPartnerWithUs} />`);
     }

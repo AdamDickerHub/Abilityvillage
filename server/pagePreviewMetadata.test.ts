@@ -34,11 +34,12 @@ describe("crawler-visible page preview images", () => {
     expect(page).toContain('Dental Access for Every Ability Petition — Special-Needs Dental Care');
   });
 
-  it("keeps the direct gardening route on the generic site preview after its public discovery promotion is retired", () => {
+  it("delivers the Gardening hub's own preview now that it is one of the public hubs", () => {
     const page = injectRouteCanonical(baseDocument, "/gardening?utm_source=social");
-    expect(page).toContain("Ability Village — Global Disability &amp; Special Needs Support");
-    expect(page).not.toContain("Gardening for Every Ability — Gardens4Us Community Hub");
-    expect(page).not.toContain("patrice_b89ac5c3.jpg");
+    expect(page).toContain("<title>Gardening &amp; Gardens4Us Community</title>");
+    expect(page).toContain('<meta property="og:image" content="https://abilityvillage.com/manus-storage/patrice_b89ac5c3.jpg" />');
+    expect(page).toContain('<meta property="og:site_name" content="Ability Village · Gardening" />');
+    expect(page).not.toContain("<title>Ability Village — Global Disability &amp; Special Needs Support</title>");
     expect(page).toContain('<link rel="canonical" href="https://abilityvillage.com/gardening" />');
   });
 

@@ -48,8 +48,10 @@ describe("Version 1 migration safeguards", () => {
   });
 
   it("keeps current guides canonical and removes public predecessor artifacts from discovery", () => {
-    const sitemap = readFileSync(new URL("../server/sitemap.ts", import.meta.url), "utf8");
-    const header = readFileSync(new URL("../client/src/components/Header.tsx", import.meta.url), "utf8");
+    // Static sitemap URLs now come from the curated list in sitemap.ts plus the generated public-page list.
+    const sitemap = readFileSync(new URL("../server/sitemap.ts", import.meta.url), "utf8")
+      + readFileSync(new URL("../server/generatedSitemapPages.json", import.meta.url), "utf8");
+    const resources = readFileSync(new URL("../client/src/pages/Resources.tsx", import.meta.url), "utf8");
     const guide = readFileSync(new URL("../client/src/pages/OriginalSiteMigrationGuides.tsx", import.meta.url), "utf8");
     const sourceRoot = new URL("../client/src/", import.meta.url);
 
@@ -58,9 +60,11 @@ describe("Version 1 migration safeguards", () => {
     });
     ["/start-here", "/how-to-use", "/legal-advocacy", "/taxes", "/communication-choices", "/behavioral-assessments", "/community-health-centers", "/readiness", "/international-rights-benefits"].forEach(route => {
       expect(sitemap).not.toContain(`url: \"${route}\"`);
+      expect(sitemap).not.toContain(`"${route}"`);
     });
-    expect(header).toContain('href: "/guides/getting-started"');
-    expect(header).toContain('href: "/advocates/legal-navigator"');
+    // The redesigned header no longer lists individual guides; Resources is their discovery surface.
+    expect(resources).toContain('href: "/guides/getting-started"');
+    expect(resources).toContain('href: "/advocates/legal-navigator"');
     expect(guide).toContain("AbilityVillageResourceGuide");
     expect(existsSync(new URL("components/LegacyLoginModal.tsx", sourceRoot))).toBe(false);
   });

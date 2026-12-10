@@ -1,22 +1,26 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { getPrioritizedHubGroups } from "../shared/hubNavigation";
+import { FOOTER_HUBS, FOOTER_TOPIC_GROUPS } from "../shared/footerHubs";
 
 const root = resolve(import.meta.dirname, "..");
 const source = (path: string) => readFileSync(resolve(root, path), "utf8");
 const page = source("client/src/pages/NewRoots.tsx");
 const library = source("client/src/data/newRootsResources.ts");
 const app = source("client/src/App.tsx");
-const header = source("client/src/components/Header.tsx");
-const footer = source("client/src/components/Footer.tsx");
 
 describe("New Roots country-specific newcomer hub", () => {
   it("registers a distinct public New Roots route and makes it discoverable", () => {
-    expect(app).toContain('import NewRoots from "./pages/NewRoots"');
+    expect(app).toContain('const NewRoots = lazy(() => import("./pages/NewRoots"));');
     expect(app).toContain('<Route path="/new-roots" component={NewRoots} />');
-    expect(header).toContain('href="/new-roots"');
-    expect(footer).toContain('["New Roots — Newcomer Support", "/new-roots"]');
-    expect(source("client/src/pages/SupportHubs.tsx")).toContain("New Roots — Newcomer Support");
+    // The main menu, the hubs page and the footer are all generated from the shared hub indexes.
+    const menuHubs = getPrioritizedHubGroups().flatMap(group => group.hubs);
+    expect(menuHubs).toContainEqual(expect.objectContaining({ rootPath: "/new-roots", title: "New Roots — Newcomer Support" }));
+    expect(source("client/src/components/MainNavigation.tsx")).toContain("getPrioritizedHubGroups");
+    expect(source("client/src/pages/SupportHubs.tsx")).toContain("getPrioritizedHubGroups");
+    expect(FOOTER_HUBS.map(hub => hub.rootPath)).toContain("/new-roots");
+    expect(FOOTER_TOPIC_GROUPS.flatMap(group => group.hubs.map(hub => hub.key))).toContain("new-roots");
   });
 
   it("asks for country first, retains only the country selection on-device, and never requires an account", () => {

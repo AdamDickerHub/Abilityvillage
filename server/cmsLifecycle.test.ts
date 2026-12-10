@@ -15,8 +15,12 @@ function adminContext(): TrpcContext {
   };
 }
 
+// Integration test: it writes (and then deletes) real CMS rows, so it needs a live database.
+// Skipped when DATABASE_URL is not configured (plain local/CI runs).
+const HAS_DATABASE = Boolean(process.env.DATABASE_URL);
+
 describe("CMS public lifecycle", () => {
-  it("publishes due scheduled pages, exposes CMS navigation, and serves active redirects", async () => {
+  it.skipIf(!HAS_DATABASE)("publishes due scheduled pages, exposes CMS navigation, and serves active redirects", async () => {
     const caller = appRouter.createCaller(adminContext());
     const suffix = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
     const slug = `cms-lifecycle-${suffix}`;
