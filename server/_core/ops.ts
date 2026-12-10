@@ -169,7 +169,8 @@ async function zipCentroidBatch(db: mysql.Connection, batchSize = 1500) {
   const resolved: Array<[number, number, number, string]> = [];
   const unresolved: number[] = [];
   for (const row of batch) {
-    const zips = String(row.address ?? "").match(/\b\d{5}(?=(?:-\d{4})?\b)/g) ?? [];
+    // ZIPs appear as 12345, 12345-6789 or 123456789 (ZIP+4 without a hyphen); use the last one.
+    const zips = Array.from(String(row.address ?? "").matchAll(/\b(\d{5})(?:-?\d{4})?\b/g), match => match[1]);
     const zip = zips[zips.length - 1];
     const hit = zip ? zipcodes.lookup(zip) : undefined;
     const listingState = String(row.state ?? "").trim().toUpperCase();
@@ -209,6 +210,7 @@ export function registerOpsRoutes(app: Express) {
       if (req.params.op === "directory-filter-coverage") return res.json(await withDb(process.env.DATABASE_URL, filterCoverage));
       if (req.params.op === "listings-apply-condition-tags") return res.json(await withDb(process.env.DATABASE_URL, db => applyConditionTags(db, (req.body?.tags ?? {}) as Record<string, string[]>)));
       if (req.params.op === "table-counts") return res.json({ current: await withDb(process.env.DATABASE_URL, allTableCounts), manus: await withDb(process.env.MANUS_DATABASE_URL, allTableCounts) });
+      if (req.params.op === "listings-zip-centroids-reset") return res.json(await withDb(process.env.DATABASE_URL, async db => { const [r] = await db.query("UPDATE directory_listings SET coordinateSource = NULL WHERE coordinateSource = 'zip_unresolved'") as unknown as [{ affectedRows: number }]; return { reset: r.affectedRows }; }));
       if (req.params.op === "listings-zip-centroids") return res.json(await withDb(process.env.DATABASE_URL, db => zipCentroidBatch(db)));
       if (req.params.op === "events-archive-past") return res.json(await withDb(process.env.DATABASE_URL, db => archivePastEvents(db, `events_archive_${new Date().toISOString().slice(0, 10).replace(/-/g, "")}`)));
       return res.status(404).json({ error: "unknown operation" });
