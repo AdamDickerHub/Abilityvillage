@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
@@ -34,6 +34,17 @@ export default function Sponsors() {
   const saveProfile = trpc.sponsorship.saveProfile.useMutation();
   const createCampaign = trpc.sponsorship.createCampaign.useMutation();
   const createCheckout = trpc.sponsorshipPayments.createCheckout.useMutation();
+  const confirmCheckout = trpc.sponsorshipPayments.confirmCheckout.useMutation();
+  // Back from Stripe: confirm the payment with Stripe directly (no webhook needed).
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const campaignId = Number(params.get("campaign"));
+    if (params.get("checkout") !== "success" || !campaignId || !isAuthenticated) return;
+    confirmCheckout.mutateAsync({ campaignId })
+      .then(result => { if (result.paid) { toast.success("Payment received. Your campaign is now waiting for approval."); void workspaceQuery.refetch(); } })
+      .catch(() => toast.message("We're confirming your payment. This can take a moment."));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isAuthenticated]);
   const inventory = inventoryQuery.data ?? [];
   const cart = useMemo(() => inventory.filter((item: any) => cartIds.includes(item.id)), [inventory, cartIds]);
   const conditions = cart.filter((item: any) => item.inventoryType === "condition").length;

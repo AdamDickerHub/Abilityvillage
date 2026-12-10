@@ -1,5 +1,6 @@
 import mysql from "mysql2/promise";
 import { archivePastEvents } from "../eventsArchive";
+import { sweepPendingSponsorshipCheckouts } from "../sponsorshipStripe";
 import { mysqlPoolOptions } from "./mysqlConfig";
 import type { Express, Request, RequestHandler, Response } from "express";
 import { timingSafeEqual } from "node:crypto";
@@ -106,7 +107,13 @@ export function registerCronRoutes(app: Express, handlers: Handlers) {
     } catch (error) {
       membersSynced = `error: ${String(error).slice(0, 120)}`;
     }
-    res.set("Cache-Control", "no-store").json({ ok: true, ran: results.length, results, pastEvents, membersSynced });
+    let sponsorCheckouts: unknown = null;
+    try {
+      sponsorCheckouts = await sweepPendingSponsorshipCheckouts();
+    } catch (error) {
+      sponsorCheckouts = `error: ${String(error).slice(0, 120)}`;
+    }
+    res.set("Cache-Control", "no-store").json({ ok: true, ran: results.length, results, pastEvents, membersSynced, sponsorCheckouts });
   });
 }
 

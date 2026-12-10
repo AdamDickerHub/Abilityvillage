@@ -4,6 +4,7 @@ import { sql } from "drizzle-orm";
 import { z } from "zod";
 import { getDb } from "../db";
 import { protectedProcedure, router } from "../_core/trpc";
+import { confirmSponsorshipCheckout } from "../sponsorshipStripe";
 
 function getStripe() {
   const key = process.env.STRIPE_SECRET_KEY;
@@ -27,6 +28,15 @@ export const sponsorshipPaymentsRouter = router({
     await db.execute(sql`UPDATE sponsorship_campaigns SET status='pending_payment',stripe_checkout_session_id=${session.id} WHERE id=${Number(campaign.id)} AND user_id=${ctx.user.id}`);
     if (!session.url) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Secure checkout could not be created." });
     return { url: session.url };
+  }),
+  /** Called when the buyer returns from Stripe: checks the payment with Stripe and completes it. */
+  confirmCheckout: protectedProcedure.input(z.object({ campaignId: z.number().int().positive() })).mutation(async ({ input, ctx }) => {
+    const db = await getDb(); if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
+    const campaign = asCampaign((await db.execute(sql`SELECT status, stripe_checkout_session_id AS sessionId FROM sponsorship_campaigns WHERE id=${input.campaignId} AND user_id=${ctx.user.id} LIMIT 1`)) as unknown);
+    if (!campaign) throw new TRPCError({ code: "NOT_FOUND", message: "Campaign not found" });
+    if (String(campaign.status) !== "pending_payment" || !campaign.sessionId) return { paid: String(campaign.status) !== "draft" && String(campaign.status) !== "pending_payment" };
+    getStripe();
+    return { paid: await confirmSponsorshipCheckout(String(campaign.sessionId)) };
   }),
 });
 
