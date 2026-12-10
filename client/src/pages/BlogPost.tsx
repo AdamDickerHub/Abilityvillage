@@ -3,7 +3,7 @@
  * Design: Grounded Warmth — Playfair Display headlines, DM Sans body
  */
 import { Link, useParams } from "wouter";
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import DOMPurify from "dompurify";
 import { marked } from "marked";
 import { trpc } from "@/lib/trpc";
@@ -28,7 +28,7 @@ import {
   ShieldCheck,
   UserRound,
 } from "lucide-react";
-import { listings, type Listing } from "@/data/listings";
+import type { Listing } from "@/data/listings";
 import SEO from "@/components/SEO";
 import ProtectedDownloadButton from "@/components/ProtectedDownloadButton";
 import { CANONICAL_SITE_ORIGIN } from "@shared/canonicalUrl";
@@ -47,7 +47,7 @@ const CATEGORY_TO_KEYWORDS: Record<string, string[]> = {
   foster_care: ["foster", "family", "child", "social worker"],
 };
 
-function getRelatedPractices(post: { category: string; tags?: string | null; title: string }, count = 3): Listing[] {
+function getRelatedPractices(listings: Listing[], post: { category: string; tags?: string | null; title: string }, count = 3): Listing[] {
   const keywords = [
     ...(CATEGORY_TO_KEYWORDS[post.category] ?? []),
     ...(post.tags ? post.tags.split(",").map(t => t.trim().toLowerCase()) : []),
@@ -486,7 +486,15 @@ export default function BlogPost() {
 
 // -- RELATED PRACTICES COMPONENT ----------------------------------------------
 function RelatedPractices({ post }: { post: { category: string; tags?: string | null; title: string } }) {
-  const practices = getRelatedPractices(post, 3);
+  // The full static directory (~1 MB) loads after the article, in the browser only.
+  const [listings, setListings] = useState<Listing[] | null>(null);
+  useEffect(() => {
+    let active = true;
+    void import("@/data/listings").then(module => { if (active) setListings(module.listings); }).catch(() => undefined);
+    return () => { active = false; };
+  }, []);
+  if (!listings) return null;
+  const practices = getRelatedPractices(listings, post, 3);
 
   // Fallback: show top 3 featured listings when no specific matches are found
   const isFallback = practices.length === 0;
