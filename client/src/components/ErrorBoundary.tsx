@@ -3,6 +3,7 @@ import { Component, ReactNode, useEffect } from "react";
 import { Link } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { buildCrashReport, markCrashReported } from "@/lib/crashTelemetry";
+import { isChunkLoadError, reloadForFreshChunks } from "@/lib/chunkRecovery";
 
 interface Props {
   children: ReactNode;
@@ -40,12 +41,20 @@ class ErrorBoundary extends Component<Props, State> {
     return { hasError: true, error };
   }
 
+  componentDidCatch(error: Error) {
+    // A script file failed to download: reload once rather than show the error page.
+    if (isChunkLoadError(error) && reloadForFreshChunks()) this.setState({ reloading: true } as Partial<State> as State);
+  }
+
   private retry = () => {
     this.setState({ hasError: false, error: null });
     window.location.reload();
   };
 
   render() {
+    if ((this.state as { reloading?: boolean }).reloading) {
+      return <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4 text-slate-700" role="status" aria-live="polite"><p>Loading the latest version of this page…</p></main>;
+    }
     if (this.state.hasError) {
       return (
         <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-10 text-slate-900">

@@ -3,6 +3,7 @@ import { COOKIE_NAME, UNAUTHED_ERR_MSG } from '@shared/const';
 import { QueryClient, QueryClientProvider, hydrate } from "@tanstack/react-query";
 import { httpBatchLink, httpLink, splitLink, TRPCClientError } from "@trpc/client";
 import { createRoot, hydrateRoot } from "react-dom/client";
+import { reloadForFreshChunks } from "@/lib/chunkRecovery";
 import superjson from "superjson";
 import App from "./App";
 import { startLogin } from "./const";
@@ -123,5 +124,7 @@ const tree = (
 );
 // Server-rendered pages are hydrated; differences (saved items, signed-in
 // state) are re-rendered on the client without a visible reload.
+// Vite reports a failed script preload here; fetch the current files once instead of failing.
+window.addEventListener("vite:preloadError", event => { if (reloadForFreshChunks()) event.preventDefault(); });
 if (rootElement.hasChildNodes()) hydrateRoot(rootElement, tree, { onRecoverableError: () => undefined });
 else createRoot(rootElement).render(tree);
