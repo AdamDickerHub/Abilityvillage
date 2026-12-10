@@ -22,7 +22,7 @@ async function listingBreakdown(db: mysql.Connection) {
   const pick = (...names: string[]) => names.find(n => cols.has(n));
   const group = async (col: string | undefined, limit = 25) => col ? rows(db, `SELECT \`${col}\` AS v, COUNT(*) n FROM directory_listings GROUP BY \`${col}\` ORDER BY n DESC LIMIT ${limit}`) : [];
   return {
-    columns: [...cols],
+    columns: Array.from(cols),
     total: Number((await rows(db, "SELECT COUNT(*) n FROM directory_listings"))[0].n),
     byType: await group(pick("type")),
     byState: await group(pick("stateCode", "state", "state_code")),
@@ -60,6 +60,27 @@ async function archivePastEvents(db: mysql.Connection) {
   return { today, backupTable: backup, copied: copied.affectedRows, deleted: deleted.affectedRows, remaining };
 }
 
+
+async function locationGaps(db: mysql.Connection) {
+  const q = async (where: string) => Number((await rows(db, `SELECT COUNT(*) n FROM directory_listings WHERE ${where}`))[0].n);
+  const noState = "TRIM(COALESCE(state, '')) = ''";
+  const zip5 = "COALESCE(zipCode, '') REGEXP '^[0-9]{5}'";
+  const addrZip = "COALESCE(address, '') REGEXP '[0-9]{5}(-[0-9]{4})?[[:space:]]*$'";
+  const nyCity = "LOWER(TRIM(city)) IN ('new york','brooklyn','bronx','queens','staten island','manhattan','yonkers','buffalo','rochester','albany','syracuse')";
+  return {
+    noState: await q(noState),
+    noStateWithZip: await q(`${noState} AND ${zip5}`),
+    noStateWithZipInAddress: await q(`${noState} AND NOT ${zip5} AND ${addrZip}`),
+    noStateNyCityName: await q(`${noState} AND ${nyCity}`),
+    hiddenNoCategory: await q("TRIM(COALESCE(category, '')) = ''"),
+    hiddenNoCountry: await q("TRIM(COALESCE(country, '')) = ''"),
+    hiddenNoLocation: await q("TRIM(COALESCE(city, '')) = '' AND TRIM(COALESCE(state, '')) = '' AND TRIM(COALESCE(address, '')) = ''"),
+    hiddenNoCountryButUsState: await q("TRIM(COALESCE(country, '')) = '' AND UPPER(TRIM(state)) REGEXP '^[A-Z]{2}$'"),
+    hiddenNoCategoryWithType: await q("TRIM(COALESCE(category, '')) = '' AND TRIM(COALESCE(type, '')) <> ''"),
+    sampleNoState: await rows(db, `SELECT id, name, city, zipCode, LEFT(address, 60) address, country FROM directory_listings WHERE ${noState} ORDER BY RAND() LIMIT 8`),
+  };
+}
+
 export function registerOpsRoutes(app: Express) {
   app.post("/api/ops/:op", async (req: Request, res: Response) => {
     if (!authenticateCronRequest(req)) return res.status(401).json({ error: "unauthorized" });
@@ -70,6 +91,7 @@ export function registerOpsRoutes(app: Express) {
           manus: await withDb(process.env.MANUS_DATABASE_URL, directoryReport),
         });
       }
+      if (req.params.op === "directory-location-gaps") return res.json(await withDb(process.env.DATABASE_URL, locationGaps));
       if (req.params.op === "events-archive-past") return res.json(await withDb(process.env.DATABASE_URL, archivePastEvents));
       return res.status(404).json({ error: "unknown operation" });
     } catch (error) {
