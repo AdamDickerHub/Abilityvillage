@@ -146,6 +146,14 @@ async function applyConditionTags(db: mysql.Connection, tags: Record<string, str
   return { matched, updated, perLabel, backupTable: backup };
 }
 
+
+async function allTableCounts(db: mysql.Connection) {
+  const tables = await rows(db, "SELECT table_name AS t FROM information_schema.tables WHERE table_schema = DATABASE()");
+  const out: Record<string, number> = {};
+  for (const { t } of tables) out[String(t)] = Number((await rows(db, `SELECT COUNT(*) n FROM \`${String(t).replace(/`/g, "")}\``))[0].n);
+  return out;
+}
+
 export function registerOpsRoutes(app: Express) {
   app.post("/api/ops/:op", async (req: Request, res: Response) => {
     if (!authenticateCronRequest(req)) return res.status(401).json({ error: "unauthorized" });
@@ -161,6 +169,7 @@ export function registerOpsRoutes(app: Express) {
       if (req.params.op === "listings-delete-no-zip-no-website") return res.json(await withDb(process.env.DATABASE_URL, deleteNoZip));
       if (req.params.op === "directory-filter-coverage") return res.json(await withDb(process.env.DATABASE_URL, filterCoverage));
       if (req.params.op === "listings-apply-condition-tags") return res.json(await withDb(process.env.DATABASE_URL, db => applyConditionTags(db, (req.body?.tags ?? {}) as Record<string, string[]>)));
+      if (req.params.op === "table-counts") return res.json({ current: await withDb(process.env.DATABASE_URL, allTableCounts), manus: await withDb(process.env.MANUS_DATABASE_URL, allTableCounts) });
       if (req.params.op === "events-archive-past") return res.json(await withDb(process.env.DATABASE_URL, db => archivePastEvents(db, `events_archive_${new Date().toISOString().slice(0, 10).replace(/-/g, "")}`)));
       return res.status(404).json({ error: "unknown operation" });
     } catch (error) {
