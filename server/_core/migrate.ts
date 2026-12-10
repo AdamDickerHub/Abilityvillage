@@ -20,7 +20,12 @@ function pool(kind: "source" | "target"): Pool {
   const opts = { connectionLimit: 4, dateStrings: true, supportBigNumbers: true, bigNumberStrings: true };
   // The source is read as-is; never redirect it to another schema.
   if (kind === "source") return (source ??= createPool(mysqlPoolOptions(url, opts, { defaultDatabase: false })));
-  return (target ??= createPool(mysqlPoolOptions(url, opts)));
+  if (!target) {
+    target = createPool(mysqlPoolOptions(url, opts));
+    // Tables are copied in name order, so parents may arrive after children.
+    target.on("connection", connection => { connection.query("SET SESSION foreign_key_checks = 0"); });
+  }
+  return target;
 }
 
 const ident = (name: string) => {
@@ -383,11 +388,19 @@ export function registerMigrationCron(app: Express) {
     }
     const state = Object.fromEntries(rows.map(row => [String(row.k), String(row.v)]));
     const phase = state.phase ?? "ping";
-    if (phase === "finished") return res.json({ phase });
     const [locked] = await t.query<RowDataPacket[]>("SELECT GET_LOCK('av_migration', 0) AS got");
     if (Number(locked[0]?.got) !== 1) return res.json({ phase, skipped: "busy" });
     const setState = (k: string, v: string) => t.query("INSERT INTO _av_migration_state (k, v) VALUES (?, ?) ON DUPLICATE KEY UPDATE v = VALUES(v)", [k, v]);
     try {
+      if (phase === "finished") {
+        const key = (process.env.VERCEL_DEPLOYMENT_ID || process.env.VERCEL_URL || "local").slice(0, 64);
+        if (state.crawl_done === key) return res.json({ phase, crawled: true });
+        const { crawlBatch } = await import("./crawlCompare");
+        const result = await crawlBatch(t, key, 230_000);
+        if (result.done) await setState("crawl_done", key);
+        console.log(`[migration] ${JSON.stringify({ phase: "crawl", deployment: key, ...result }).slice(0, 20000)}`);
+        return res.json({ phase: "crawl", checked: result.checked });
+      }
       const step = phase === "verify" ? "status" : phase;
       const response = await runStep(step, state.files_offset ?? "0");
       const result = response.body;
