@@ -45,11 +45,12 @@ async function load(): Promise<Render | null> {
 }
 
 /** Server-renders the page body for a URL, or null when unavailable/failed. */
-export async function renderPageBody(url: string): Promise<{ html: string; head: SsrHead | null; state?: unknown; complete?: boolean } | null> {
+export async function renderPageBody(url: string, options: { data?: boolean } = {}): Promise<{ html: string; head: SsrHead | null; state?: unknown; complete?: boolean } | null> {
   const render = await load();
   if (!render) return null;
   try {
-    return await render(url, { fetch: ssrFetch });
+    // data:false renders once without database reads: fast, for titles and static text.
+    return await render(url, options.data === false ? {} : { fetch: ssrFetch });
   } catch (error) {
     console.error("[ssr] render failed", url.split("?")[0], error instanceof Error ? error.message.slice(0, 200) : error);
     return null;

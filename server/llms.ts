@@ -21,9 +21,10 @@ const textOf = (html: string) => html
 async function build(): Promise<Entry[]> {
   const paths = staticPages.map(page => page.url);
   const entries: Entry[] = [];
-  for (let i = 0; i < paths.length; i += 6) {
-    const batch = await Promise.all(paths.slice(i, i + 6).map(async path => {
-      const rendered = await renderPageBody(path);
+  // Static guide pages: one render pass with no database reads keeps this to about a second.
+  for (let i = 0; i < paths.length; i += 24) {
+    const batch = await Promise.all(paths.slice(i, i + 24).map(async path => {
+      const rendered = await renderPageBody(path, { data: false });
       if (!rendered?.head?.title) return null;
       return { path, title: String(rendered.head.title).replace(/\s*\|\s*Ability Village.*$/, ""), description: String(rendered.head.description ?? ""), text: textOf(rendered.html) };
     }));
@@ -70,13 +71,13 @@ export function registerLlmsRoutes(app: Express) {
       "",
       ...order.filter(name => grouped.has(name)).flatMap(name => [`## ${name}`, "", ...grouped.get(name)!.map(e => `- [${e.title}](${SITE}${e.path})${e.description ? `: ${e.description}` : ""}`), ""]),
     ].join("\n");
-    res.set({ "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600, s-maxage=86400" }).send(body);
+    res.set({ "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800" }).send(body);
   });
 
   app.get("/llms-full.txt", async (_req: Request, res: Response) => {
     const list = await entries();
     const body = ["# Ability Village: full text of the main guides", "", `Source: ${SITE}. General information, not professional advice.`, ""]
       .concat(list.map(e => `## ${e.title}\n\nURL: ${SITE}${e.path}\n\n${e.text.slice(0, 12000)}\n`)).join("\n");
-    res.set({ "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600, s-maxage=86400" }).send(body);
+    res.set({ "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800" }).send(body);
   });
 }
