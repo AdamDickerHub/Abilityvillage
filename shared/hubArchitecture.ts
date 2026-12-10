@@ -1,5 +1,5 @@
 import { getHubPageTitles } from "./hubTitles";
-import { ADDITIONAL_HUBS } from "./additionalHubContent";
+import { ADDITIONAL_HUBS } from "./additionalHubIndex";
 import { FAITH_HUB } from "./faithHub";
 import { FINANCE_HUB } from "./financeHub";
 

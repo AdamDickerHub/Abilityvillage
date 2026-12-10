@@ -6,7 +6,6 @@ import { useState, useEffect, useRef, useId } from "react";
 import { Mail, CheckCircle2, Loader2, Bell, Sparkles } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { useAnalytics } from "@/hooks/useAnalytics";
-import { toast } from "sonner";
 import HoneypotField from "@/components/forms/HoneypotField";
 
 type Variant = "hero" | "sidebar" | "inline";
@@ -107,17 +106,12 @@ export default function NewsletterSignup({ variant = "inline", className = "" }:
     onSuccess: (data) => {
       if (data.alreadySubscribed) {
         setAlreadySubscribed(true);
-        toast.info("You're already subscribed to our newsletter.");
       } else {
         setSubmitted(true);
         setShowConfetti(true);
         // Confetti runs for ~1.5s then stops
         setTimeout(() => setShowConfetti(false), 1800);
-        toast.success("Check your email to confirm your subscription!");
       }
-    },
-    onError: () => {
-      toast.error("Something went wrong. Please try again.");
     },
   });
 
@@ -225,6 +219,7 @@ export default function NewsletterSignup({ variant = "inline", className = "" }:
           >
             {subscribe.isPending ? <Loader2 className="h-4 w-4 animate-spin mx-auto" /> : "Subscribe Free"}
           </button>
+                  {subscribe.isError && <p role="alert" className="mt-2 text-sm font-medium text-red-700">Something went wrong. Please try again.</p>}
         </form>
         <p className="text-xs text-gray-600 mt-2 text-center">No spam. Unsubscribe anytime.</p>
       </div>
@@ -273,7 +268,8 @@ export default function NewsletterSignup({ variant = "inline", className = "" }:
               >
                 {subscribe.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : "Subscribe Free"}
               </button>
-            </form>
+                      {subscribe.isError && <p role="alert" className="mt-2 text-sm font-medium text-red-700">Something went wrong. Please try again.</p>}
+        </form>
             <div className="flex flex-wrap justify-center gap-2 mb-4">
               {REGION_OPTIONS.filter(r => r.value !== "all").map(r => (
                 <button
@@ -330,6 +326,7 @@ export default function NewsletterSignup({ variant = "inline", className = "" }:
           >
             {subscribe.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : "Subscribe"}
           </button>
+                  {subscribe.isError && <p role="alert" className="mt-2 text-sm font-medium text-red-700">Something went wrong. Please try again.</p>}
         </form>
       </div>
     </div>

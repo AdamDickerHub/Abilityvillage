@@ -3,7 +3,7 @@
  * Falls back to "all" if detection fails
  */
 import { createContext, useContext, useState, useEffect, ReactNode } from "react";
-import { AFRICA_ISO_CODES, SOUTH_AMERICA_ISO_CODES, MIDDLE_EAST_ISO_CODES, ASIA_PACIFIC_ISO_CODES, CENTRAL_AMERICA_ISO_CODES, CARIBBEAN_ISO_CODES } from "@/data/regions";
+import { AFRICA_ISO_CODES, SOUTH_AMERICA_ISO_CODES, MIDDLE_EAST_ISO_CODES, ASIA_PACIFIC_ISO_CODES, CENTRAL_AMERICA_ISO_CODES, CARIBBEAN_ISO_CODES } from "@/data/regionIsoCodes";
 
 export type Region = "all" | "usa" | "canada" | "uk" | "europe" | "africa" | "south-america" | "middle-east" | "asia-pacific" | "central-america" | "caribbean";
 

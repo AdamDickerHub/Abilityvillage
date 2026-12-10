@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type AnchorHTMLAttributes } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type AnchorHTMLAttributes } from "react";
 import { Link, useLocation } from "wouter";
 import {
   Accessibility,
@@ -16,7 +16,7 @@ import {
   X,
 } from "lucide-react";
 import CountrySelector from "./CountrySelector";
-import SavedResourcesPanel from "./SavedResourcesPanel";
+const SavedResourcesPanel = lazy(() => import("./SavedResourcesPanel"));
 import HubVisualMark from "./HubVisualMark";
 import { useBookmarksContext } from "@/contexts/BookmarksContext";
 import { useAuth } from "@/_core/hooks/useAuth";
@@ -74,6 +74,8 @@ export default function MainNavigation({
   const [openPanel, setOpenPanel] = useState<OpenPanel>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [savedPanelOpen, setSavedPanelOpen] = useState(false);
+  const [savedPanelLoaded, setSavedPanelLoaded] = useState(false);
+  useEffect(() => { if (savedPanelOpen) setSavedPanelLoaded(true); }, [savedPanelOpen]);
   const [scrolled, setScrolled] = useState(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [location] = useLocation();
@@ -709,10 +711,14 @@ export default function MainNavigation({
         </div>
       )}
 
-      <SavedResourcesPanel
-        open={savedPanelOpen}
-        onClose={() => setSavedPanelOpen(false)}
-      />
+      {(savedPanelOpen || savedPanelLoaded) && (
+        <Suspense fallback={null}>
+          <SavedResourcesPanel
+            open={savedPanelOpen}
+            onClose={() => setSavedPanelOpen(false)}
+          />
+        </Suspense>
+      )}
     </>
   );
 }

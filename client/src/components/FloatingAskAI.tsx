@@ -1,13 +1,15 @@
 /* Floating Ask AI Button — appears on all pages, bottom-right corner
  * Opens the AI Search Assistant modal
  */
-import { useLayoutEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { useLocation } from "wouter";
-import AISearchAssistant from "./AISearchAssistant";
+const AISearchAssistant = lazy(() => import("./AISearchAssistant"));
 
 export default function FloatingAskAI() {
   const [isOpen, setIsOpen] = useState(false);
+  const [assistantLoaded, setAssistantLoaded] = useState(false);
+  useEffect(() => { if (isOpen) setAssistantLoaded(true); }, [isOpen]);
   const [showLabel, setShowLabel] = useState(true);
   const [hubStartPathsClear, setHubStartPathsClear] = useState(true);
   const [location] = useLocation();
@@ -100,11 +102,16 @@ export default function FloatingAskAI() {
       </div>
 
       {/* AI Search modal */}
-      <AISearchAssistant
-        isOpen={isOpen}
-        onClose={closeAssistant}
-        initialQuery=""
-      />
+      {/* Loaded on first open, so its code stays out of every page's first download. */}
+      {(isOpen || assistantLoaded) && (
+        <Suspense fallback={null}>
+          <AISearchAssistant
+            isOpen={isOpen}
+            onClose={closeAssistant}
+            initialQuery=""
+          />
+        </Suspense>
+      )}
     </>
   );
 }

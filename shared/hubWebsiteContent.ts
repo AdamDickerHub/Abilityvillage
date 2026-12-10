@@ -1,4 +1,4 @@
-import { ADDITIONAL_HUBS } from "./additionalHubContent";
+import { ADDITIONAL_HUBS } from "./additionalHubIndex";
 import { getHubBadge } from "./hubBadges";
 import { getHubPageTitles } from "./hubTitles";
 import { FAITH_HUB } from "./faithHub";

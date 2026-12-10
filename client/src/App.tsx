@@ -1,5 +1,4 @@
-import { Toaster } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
+const Toaster = lazy(() => import("@/components/ui/sonner").then(module => ({ default: module.Toaster })));
 import NotFound from "@/pages/NotFound";
 import { Route, Switch, useLocation } from "wouter";
 import { lazy, Suspense, useEffect, type ComponentType } from "react";
@@ -874,14 +873,14 @@ function App() {
       <ThemeProvider defaultTheme="light">
         <GeoProvider>
           <BookmarksProvider>
-            <TooltipProvider>
-              <Toaster />
+            <>
+              <Suspense fallback={null}><Toaster /></Suspense>
               <Suspense fallback={<main className="container py-28" role="status" aria-live="polite"><p>Loading this page…</p></main>}><Router /></Suspense>
               <ScrollToTop />
               <CanonicalRoute />
               <PublicPageInterestTracker />
               <SiteOverlays />
-            </TooltipProvider>
+            </>
           </BookmarksProvider>
         </GeoProvider>
       </ThemeProvider>
