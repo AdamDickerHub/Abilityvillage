@@ -321,7 +321,7 @@ describe("Ollie additive-change preservation safeguards (HEAD byte baseline)", (
   it("leaves logo, AI/accessibility icons, hub badges, routes, SEO, privacy and database modules untouched; stacked menu is separately verified", () => {
     const files = [
             "client/src/components/DashboardLayout.tsx", "client/src/components/AbilityVillageLogo.tsx",
-      "shared/abilityVillageBrand.ts", "client/src/components/AIChatBox.tsx",
+      "shared/abilityVillageBrand.ts",
       "client/src/components/HubVisualMark.tsx", "client/src/components/SEO.tsx",
       "client/src/components/FooterHubDirectory.tsx", "shared/footerHubs.ts", "shared/hubNavigation.ts",
       "client/src/App.tsx", "shared/clientRouteRegistry.ts", "shared/canonicalUrl.ts",

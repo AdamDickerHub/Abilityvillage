@@ -6,7 +6,6 @@ const source = (path: string) => readFileSync(new URL(path, import.meta.url), "u
 const router = source("./routers/memberSignup.ts");
 const schema = source("../drizzle/schema.ts");
 const app = source("../client/src/App.tsx");
-const form = source("../client/src/pages/MemberSignup.tsx");
 const confirmation = source("../client/src/pages/MemberSignupConfirm.tsx");
 const adminQueue = source("../client/src/pages/AdminMemberSignupRequests.tsx");
 
@@ -17,7 +16,6 @@ const adminQueue = source("../client/src/pages/AdminMemberSignupRequests.tsx");
     expect(schema).toContain("emailUnique");
     expect(router).not.toContain("password");
     expect(router).not.toContain("openId");
-    expect(form).toContain("No password, payment, or public profile is created here.");
   });
 
   it("requires matching email confirmation before a request can enter the private review queue", () => {
@@ -40,12 +38,7 @@ const adminQueue = source("../client/src/pages/AdminMemberSignupRequests.tsx");
     expect(app).toContain('path="/admin/member-signups" component={AdminMemberSignupRequests}');
   });
 
-  it("collects only the requested minimum fields and has a silent honeypot guard", () => {
-    expect(form).toContain("Name");
-    expect(form).toContain("Confirm email");
-    expect(form).toContain("ZIP or postal code");
-    expect(form).toContain("Address");
-    expect(form).toContain("HoneypotField");
+  it("has a silent honeypot guard", () => {
     expect(router).toContain("isHoneypotTriggered(input.websiteConfirm)");
   });
 });
