@@ -28,6 +28,7 @@ import { ABILITY_VILLAGE_LOGO } from "@shared/abilityVillageBrand";
 
 const FEATURED_HUB_IDS = [
   "parents",
+  "self-advocates",
   "education",
   "caregivers",
   "veterans",
