@@ -16,6 +16,7 @@ export function getRobotsPolicy(requestUrl: string): string | null {
     || /^\/tools\/speech-progress-tracker\/(?:dashboard|person|invite|share)(?:\/|$)/.test(pathname)) {
     return "noindex, nofollow";
   }
+  if (/^\/(?:login|signup|forgot|reset)$/.test(pathname)) return "noindex, follow";
   if (pathname === "/veterans/directory/submit" || pathname === "/embed/dental-access-petition" || pathname === "/404" || /^\/brand\/verify(?:\/|$)/.test(pathname)) {
     return "noindex, follow";
   }

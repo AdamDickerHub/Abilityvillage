@@ -13,6 +13,10 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import { GeoProvider } from "./contexts/GeoContext";
 import { BookmarksProvider } from "./contexts/BookmarksContext";
 const ConditionDetailPage = lazy(() => import("./pages/ConditionDetail"));
+const LoginPage = lazy(() => import("./pages/AuthPages").then(m => ({ default: m.LoginPage })));
+const SignupPage = lazy(() => import("./pages/AuthPages").then(m => ({ default: m.SignupPage })));
+const ForgotPasswordPage = lazy(() => import("./pages/AuthPages").then(m => ({ default: m.ForgotPasswordPage })));
+const ResetPasswordPage = lazy(() => import("./pages/AuthPages").then(m => ({ default: m.ResetPasswordPage })));
 import Home from "./pages/Home";
 import SupportHubs from "./pages/SupportHubs";
 import AdditionalHub from "./pages/AdditionalHub";
@@ -55,7 +59,6 @@ const BlogPostPage = lazy(() => import("./pages/BlogPost"));
 const AbilityVillageMagazine = lazy(() => import("./pages/AbilityVillageMagazine"));
 const AcrossTheMiles = lazy(() => import("./pages/AcrossTheMiles"));
 const AccountPage = lazy(() => import("./pages/Account"));
-const MemberSignup = lazy(() => import("./pages/MemberSignup"));
 const MemberSignupConfirm = lazy(() => import("./pages/MemberSignupConfirm"));
 const GivePage = lazy(() => import("./pages/Give"));
 const AdminFundraising = lazy(() => import("./pages/AdminFundraising"));
@@ -522,7 +525,10 @@ function Router() {
       <Route path="/podcasts/:showSlug/episodes/:episodeSlug" component={PodcastEpisodePage} />
       <Route path="/newsletter/confirm" component={NewsletterConfirm} />
       <Route path="/signup/confirm" component={MemberSignupConfirm} />
-      <Route path="/signup" component={MemberSignup} />
+      <Route path="/signup" component={SignupPage} />
+      <Route path="/login" component={LoginPage} />
+      <Route path="/forgot" component={ForgotPasswordPage} />
+      <Route path="/reset" component={ResetPasswordPage} />
       <Route path="/tools/care-information-sheet" component={CareInformationSheet} />
       <Route path="/tools/care-team-question-builder" component={CareTeamQuestionBuilder} />
       <Route path="/tools/medication-change-tracker" component={CaregiverMedicationTracker} />

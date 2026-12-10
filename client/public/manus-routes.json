@@ -223,6 +223,15 @@
       "path": "/signup"
     },
     {
+      "path": "/login"
+    },
+    {
+      "path": "/forgot"
+    },
+    {
+      "path": "/reset"
+    },
+    {
       "path": "/tools/care-information-sheet"
     },
     {
