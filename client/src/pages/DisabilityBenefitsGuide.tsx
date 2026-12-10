@@ -378,7 +378,7 @@ export default function DisabilityBenefitsGuidePage() {
             </div>
             <p className="text-sm text-gray-500 mb-5 print:hidden">Use this checklist at your attorney meeting or with a benefits counselor. Check off each item as you apply or complete it.</p>
             <div className="hidden print:block mb-6 pb-4 border-b border-gray-200">
-              <h1 className="text-2xl font-bold text-gray-900">Disability Benefits Checklist</h1>
+              <p className="text-2xl font-bold text-gray-900">Disability Benefits Checklist</p>
               <p className="text-sm text-gray-500 mt-1">Ability Village — abilityvillage.com/benefits-guide</p>
             </div>
             {/* Progress bar */}

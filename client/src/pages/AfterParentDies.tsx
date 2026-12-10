@@ -461,7 +461,7 @@ function AccordionSection({ item }: { item: AccordionItem }) {
   const [open, setOpen] = useState(false);
   return (
     <>
-    <SEO title="Planning Ahead for Your Child" description="Comprehensive guide for parents planning for their special needs child's future — SNT, guardianship, ABLE accounts, Letter of Intent, and housing." url="/planning-ahead" />
+    <SEO title="Planning Ahead for Your Child" description="Comprehensive guide for parents planning for their special needs child's future — SNT, guardianship, ABLE accounts, Letter of Intent, and housing." url="/planning-ahead" jsonLd={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ_ITEMS.map(item => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })) }} />
 <div className={`border rounded-xl overflow-hidden transition-all duration-200 ${open ? "border-teal-300 shadow-sm" : "border-gray-200"}`}>
       <button
         onClick={() => setOpen(o => !o)}

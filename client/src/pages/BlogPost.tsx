@@ -118,6 +118,7 @@ export default function BlogPost() {
 
   // Head tags via the shared SEO component, so the server render includes them.
   const postSeo = post ? (() => {
+    const faqs = extractArticleFaqs(post.content);
     const description = post.excerpt ?? post.content.slice(0, 300).replace(/[#*`>\[\]]/g, "").replace(/\s+/g, " ").trim();
     const image = post.coverImage ? (post.coverImage.startsWith("http") ? post.coverImage : `${CANONICAL_SITE_ORIGIN}${post.coverImage}`) : undefined;
     const url = `/blog/${post.slug}`;
@@ -137,6 +138,11 @@ export default function BlogPost() {
         dateModified: post.updatedAt ? new Date(post.updatedAt).toISOString() : undefined,
         mainEntityOfPage: `${CANONICAL_SITE_ORIGIN}${url}`,
       },
+      faqLd: faqs.length >= 2 ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: faqs.map(item => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })),
+      } : null,
     };
   })() : null;
 
@@ -169,7 +175,7 @@ export default function BlogPost() {
   };
 
   return (<div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.02 80)" }}>
-      {post && postSeo && <SEO title={post.title} description={postSeo.description} url={postSeo.url} image={postSeo.image} type="article" breadcrumbs={[{ name: "Blog", url: "/blog" }, { name: post.title, url: postSeo.url }]} jsonLd={postSeo.jsonLd} />}
+      {post && postSeo && <SEO title={post.title} description={postSeo.description} url={postSeo.url} image={postSeo.image} type="article" breadcrumbs={[{ name: "Blog", url: "/blog" }, { name: post.title, url: postSeo.url }]} jsonLd={postSeo.faqLd ? [postSeo.jsonLd, postSeo.faqLd] : postSeo.jsonLd} />}
       <Header />
       <main className="flex-1 pt-[88px]">
 
@@ -625,6 +631,32 @@ function headingSlug(text: string, usedSlugs: Set<string>) {
  * blocking executable or unsafe markup from external article exports.
  */
 export type ArticleHeading = { id: string; text: string; level: 2 | 3 };
+
+/** Question/answer pairs from an article's "FAQ" / "Frequently asked questions" section (markdown). */
+export function extractArticleFaqs(markdown: string): Array<{ question: string; answer: string }> {
+  const lines = markdown.split(/\r?\n/);
+  const start = lines.findIndex(line => /^#{1,3}\s+.*(faq|frequently asked)/i.test(line));
+  if (start < 0) return [];
+  const sectionLevel = (/^(#+)/.exec(lines[start])?.[1].length) ?? 2;
+  const faqs: Array<{ question: string; answer: string }> = [];
+  let current: { question: string; answer: string[] } | null = null;
+  const flush = () => {
+    if (current && current.answer.join(" ").trim()) faqs.push({ question: current.question, answer: current.answer.join(" ").replace(/[*_`>#]/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\s+/g, " ").trim() });
+  };
+  for (const line of lines.slice(start + 1)) {
+    const heading = /^(#+)\s+(.*)$/.exec(line);
+    const boldQuestion = /^\*\*(.+\?)\*\*\s*$/.exec(line.trim());
+    if (heading && heading[1].length <= sectionLevel) break;
+    if ((heading && heading[2].trim().endsWith("?")) || boldQuestion) {
+      flush();
+      current = { question: (heading ? heading[2] : boldQuestion![1]).replace(/[*_`]/g, "").trim(), answer: [] };
+    } else if (current && line.trim()) {
+      current.answer.push(line.trim());
+    }
+  }
+  flush();
+  return faqs.slice(0, 20);
+}
 
 function serverSanitize(html: string): string {
   return html

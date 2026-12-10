@@ -11,6 +11,8 @@ import superjson from "superjson";
 import { Router } from "wouter";
 import App from "./App";
 import { trpc } from "@/lib/trpc";
+import { SEO_PAGE_DEFAULTS } from "@shared/seoKeywordTitles";
+import { fitDescription, fitTitle } from "@/components/SEO";
 
 export type SsrHead = Record<string, unknown> & { title?: string; description?: string; canonical?: string; schemas?: object[] };
 const headStore = new AsyncLocalStorage<{ head: SsrHead | null }>();
@@ -39,6 +41,27 @@ export async function render(url: string, options: RenderOptions = {}): Promise<
       await Promise.race([Promise.allSettled(pending.map(query => queryClient.prefetchQuery({ queryKey: query.queryKey, queryFn: query.options.queryFn as never }))), deadline]);
       store.head = null;
       html = await renderBody(url, queryClient, trpcClient);
+    }
+    // Pages without their own SEO component: use the per-path defaults plus a breadcrumb trail.
+    if (!store.head) {
+      const pathname = new URL(url, "https://abilityvillage.com").pathname.replace(/\/$/, "") || "/";
+      const preset = SEO_PAGE_DEFAULTS[pathname];
+      if (preset) {
+        const parts = pathname.split("/").filter(Boolean);
+        const crumbs = parts.map((part, index) => ({
+          "@type": "ListItem", position: index + 2,
+          name: index === parts.length - 1 ? preset.title : part.replace(/[-_]+/g, " ").replace(/\b\w/g, c => c.toUpperCase()),
+          item: `https://abilityvillage.com/${parts.slice(0, index + 1).join("/")}`,
+        }));
+        store.head = {
+          title: fitTitle(`${preset.title} | Ability Village`),
+          description: fitDescription(preset.description),
+          canonical: `https://abilityvillage.com${pathname}`,
+          type: "website",
+          siteName: "Ability Village",
+          schemas: [{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://abilityvillage.com" }, ...crumbs] }],
+        };
+      }
     }
     const state = dehydrate(queryClient, { shouldDehydrateQuery: query => query.state.status === "success" });
     // superjson keeps Dates and other types intact for the browser.

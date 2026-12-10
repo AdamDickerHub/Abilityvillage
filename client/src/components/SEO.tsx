@@ -47,6 +47,11 @@ export function fitTitle(title: string, suffix = "Ability Village") {
 }
 
 export function fitDescription(description: string) {
+  // Very short descriptions read poorly in search results; add plain context.
+  if (description.trim().length < 70) {
+    const base = description.trim().replace(/[.\s]*$/, "");
+    return `${base}. Plain-language guidance, resources and next steps from Ability Village.`;
+  }
   if (description.length <= 155) return description;
   const sentences = description.match(/[^.!?]+[.!?]+/g) ?? [];
   let out = "";
@@ -55,6 +60,20 @@ export function fitDescription(description: string) {
     out += sentence;
   }
   return out.trim().length >= 70 ? out.trim() : cutAtWord(description, 155);
+}
+
+const humanize = (segment: string) => decodeURIComponent(segment).replace(/[-_]+/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+
+function autoBreadcrumbs(pathname: string, pageTitle: string): Array<{ name: string; url: string }> {
+  const parts = pathname.split("/").filter(Boolean);
+  if (!parts.length) return [];
+  return parts.map((part, index) => {
+    const url = `/${parts.slice(0, index + 1).join("/")}`;
+    const isLast = index === parts.length - 1;
+    const hubName = getHubPageTitles(url)?.menuLabel as string | undefined;
+    const name = isLast ? pageTitle.replace(/\s*[|·–—]\s*Ability Village.*$/i, "") : hubName ?? humanize(part);
+    return { name, url };
+  });
 }
 
 export default function SEO({ title, titleSuffix = "Ability Village", description, image, imageAlt, imageWidth = 1200, imageHeight = 630, url, type = "website", keywords, breadcrumbs, jsonLd, preserveExistingJsonLd = false, noindex = false, followLinks }: SEOProps) {
@@ -80,13 +99,15 @@ export default function SEO({ title, titleSuffix = "Ability Village", descriptio
 
   const schemas: object[] = [];
   // BreadcrumbList
-  if (breadcrumbs && breadcrumbs.length > 0) {
+  // Every page gets a breadcrumb trail; pages that don't pass one get it from the URL.
+  const effectiveBreadcrumbs = breadcrumbs && breadcrumbs.length > 0 ? breadcrumbs : autoBreadcrumbs(resolvedMetadataPath, fullTitle);
+  if (effectiveBreadcrumbs.length > 0) {
     schemas.push({
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL },
-        ...breadcrumbs.map((crumb, i) => ({
+        ...effectiveBreadcrumbs.map((crumb, i) => ({
           "@type": "ListItem",
           "position": i + 2,
           "name": crumb.name,

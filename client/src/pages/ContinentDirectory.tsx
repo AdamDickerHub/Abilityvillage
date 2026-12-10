@@ -30,7 +30,21 @@ export default function ContinentDirectory() {
   const continent = CONTINENTS.find((item) => item.slug === slug) ?? CONTINENTS[0];
 
   return <div className="min-h-screen bg-stone-50"><Header />
-    <SEO title={`${continent.title} Disability Support Directory`} description={continent.description} url={`/directory/${continent.slug}`} />
+    <SEO
+      title={`Disability Services Directory: ${continent.title}`}
+      description={`${continent.description} Browse ${continent.countries.length} countries.`}
+      url={`/directory/${continent.slug}`}
+      breadcrumbs={[{ name: "Directory", url: "/directory" }, { name: continent.title, url: `/directory/${continent.slug}` }]}
+      jsonLd={{
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        name: `${continent.title} Disability Services Directory`,
+        description: continent.description,
+        url: `https://abilityvillage.com/directory/${continent.slug}`,
+        about: { "@type": "Place", name: continent.title },
+        hasPart: continent.countries.slice(0, 60).map(country => ({ "@type": "WebPage", name: `${country.name} disability support directory`, url: `https://abilityvillage.com/directory?region=${continent.slug}&country=${encodeURIComponent(country.name)}` })),
+      }}
+    />
     <main className="pt-28 pb-16">
       <section className="bg-teal-950 text-white py-14"><div className="container max-w-6xl">
         <div className="flex items-center gap-3 text-teal-200 text-sm font-semibold uppercase tracking-widest"><Globe2 className="h-5 w-5" /> Regional discovery</div>

@@ -16,10 +16,21 @@ const FOSTER_NAV: HubNavItem[] = [
 const HUB_COLOR = "oklch(0.55 0.15 30)";
 const HUB_BG = "oklch(0.98 0.02 30)";
 
+const FOSTER_PARENT_FAQS = [
+            { q: "Can I foster if I have my own children?", a: "Yes. Many foster families have biological children. Your children will be interviewed as part of the home study. Most agencies require that your youngest biological child be at least 2 years older than the youngest foster child placed (to prevent competition for developmental milestones), though exceptions exist." },
+            { q: "Can I foster if I have a criminal record?", a: "It depends on the nature and recency of the offense. Convictions involving violence, sexual offenses, or child abuse are automatic disqualifiers. Many other offenses are reviewed case-by-case. Be honest on your application — agencies appreciate transparency and can often work with your history." },
+            { q: "How much does fostering cost?", a: "Fostering should not cost you money. Monthly stipends (typically $400–$1,000+ per child depending on age and needs) are designed to cover the child's expenses. Medicaid covers the child's medical needs. Many agencies also provide clothing allowances, respite care, and other supports." },
+            { q: "Can I choose the age or gender of the child?", a: "Yes. During licensing, you specify the age range, gender, and types of needs you're prepared for. You can also decline individual placements that don't feel like a good fit. Being flexible (especially about age and gender) typically leads to faster placement." },
+            { q: "What if the child is returned to their birth family?", a: "Reunification is the primary goal of foster care, and it's normal to feel grief when a child leaves. Many foster parents maintain contact with the child and birth family after reunification. Your agency should provide support during transitions. This is one of the hardest parts of fostering — and also one of the most important." },
+            { q: "What if I want to adopt the child I'm fostering?", a: "If the child's case plan changes to adoption (parental rights are terminated), you will typically be given first consideration as the adoptive family if you've expressed interest. However, this is not guaranteed — the court considers the child's best interests, which may include kinship placements." },
+            { q: "How long will a child stay in my home?", a: "Placement lengths vary enormously — from 24 hours (emergency placements) to several years. You cannot predict the length when a child arrives. Most placements are intended to be temporary, but many extend as court processes take time." },
+            { q: "Can I take vacation or travel with a foster child?", a: "Yes, with advance notice and approval from your caseworker. Out-of-state travel typically requires written permission. International travel requires court approval. Plan ahead and communicate with your agency." },
+          ];
+
 export default function FosterParents() {
   return (
     <>
-    <SEO title="Becoming a Foster Parent — Foster Care Resource Hub" description="Complete guide to becoming a foster parent — requirements, home study, training, and the matching process." url="/foster-care/parents" 
+    <SEO jsonLd={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FOSTER_PARENT_FAQS.map(item => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })) }} title="Becoming a Foster Parent — Foster Care Resource Hub" description="Complete guide to becoming a foster parent — requirements, home study, training, and the matching process." url="/foster-care/parents" 
         breadcrumbs={[
           { name: "Foster Care Resource Hub", url: "https://abilityvillage.com/foster-care" },
           { name: "Becoming a Foster Parent", url: "https://abilityvillage.com/foster-care/parents" },
@@ -234,16 +245,7 @@ export default function FosterParents() {
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-5" style={{ fontFamily: "'Playfair Display', serif" }}>Frequently Asked Questions</h2>
         <div className="space-y-3">
-          {[
-            { q: "Can I foster if I have my own children?", a: "Yes. Many foster families have biological children. Your children will be interviewed as part of the home study. Most agencies require that your youngest biological child be at least 2 years older than the youngest foster child placed (to prevent competition for developmental milestones), though exceptions exist." },
-            { q: "Can I foster if I have a criminal record?", a: "It depends on the nature and recency of the offense. Convictions involving violence, sexual offenses, or child abuse are automatic disqualifiers. Many other offenses are reviewed case-by-case. Be honest on your application — agencies appreciate transparency and can often work with your history." },
-            { q: "How much does fostering cost?", a: "Fostering should not cost you money. Monthly stipends (typically $400–$1,000+ per child depending on age and needs) are designed to cover the child's expenses. Medicaid covers the child's medical needs. Many agencies also provide clothing allowances, respite care, and other supports." },
-            { q: "Can I choose the age or gender of the child?", a: "Yes. During licensing, you specify the age range, gender, and types of needs you're prepared for. You can also decline individual placements that don't feel like a good fit. Being flexible (especially about age and gender) typically leads to faster placement." },
-            { q: "What if the child is returned to their birth family?", a: "Reunification is the primary goal of foster care, and it's normal to feel grief when a child leaves. Many foster parents maintain contact with the child and birth family after reunification. Your agency should provide support during transitions. This is one of the hardest parts of fostering — and also one of the most important." },
-            { q: "What if I want to adopt the child I'm fostering?", a: "If the child's case plan changes to adoption (parental rights are terminated), you will typically be given first consideration as the adoptive family if you've expressed interest. However, this is not guaranteed — the court considers the child's best interests, which may include kinship placements." },
-            { q: "How long will a child stay in my home?", a: "Placement lengths vary enormously — from 24 hours (emergency placements) to several years. You cannot predict the length when a child arrives. Most placements are intended to be temporary, but many extend as court processes take time." },
-            { q: "Can I take vacation or travel with a foster child?", a: "Yes, with advance notice and approval from your caseworker. Out-of-state travel typically requires written permission. International travel requires court approval. Plan ahead and communicate with your agency." },
-          ].map(item => (
+          {FOSTER_PARENT_FAQS.map(item => (
             <div key={item.q} className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
               <h4 className="font-semibold text-gray-900 mb-2 flex items-start gap-2"><Star className="h-4 w-4 shrink-0 mt-0.5" style={{ color: HUB_COLOR }} />{item.q}</h4>
               <p className="text-sm text-gray-600 pl-6">{item.a}</p>

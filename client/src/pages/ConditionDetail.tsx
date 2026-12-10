@@ -36,97 +36,43 @@ const CATEGORY_COLORS: Record<Condition["category"], { bg: string; text: string;
   "learning":      { bg: "oklch(0.97 0.02 80)",  text: "oklch(0.38 0.14 80)",  border: "oklch(0.85 0.06 80)",  badge: "oklch(0.55 0.16 80)",  icon: "📚" },
 };
 
-// SEO head manager
+// SEO: rendered through the shared SEO component so the server HTML carries
+// the title, description, MedicalCondition, FAQPage and BreadcrumbList schema.
 type HubData = ReturnType<typeof getConditionHub>;
 function ConditionSEO({ condition, hub }: { condition: Condition; hub: HubData }) {
-  useEffect(() => {
-    const title = `${condition.name} — Symptoms, Causes, Treatment | Ability Village`;
-    const desc = condition.overview.slice(0, 160);
-    const url = `https://abilityvillage.com/conditions/${condition.slug}`;
-
-    document.title = title;
-    const setMeta = (name: string, content: string, prop = false) => {
-      const attr = prop ? "property" : "name";
-      let el = document.querySelector(`meta[${attr}="${name}"]`);
-      if (!el) { el = document.createElement("meta"); el.setAttribute(attr, name); document.head.appendChild(el); }
-      el.setAttribute("content", content);
-    };
-    setMeta("description", desc);
-    setMeta("robots", getRobotsPolicy(`${window.location.pathname}${window.location.search}`) ?? "index, follow");
-    setMeta("og:title", title, true);
-    setMeta("og:description", desc, true);
-    setMeta("og:url", url, true);
-    setMeta("og:type", "article", true);
-    setMeta("og:site_name", "Ability Village", true);
-    setMeta("twitter:card", "summary_large_image");
-    setMeta("twitter:title", title);
-    setMeta("twitter:description", desc);
-
-    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
-    if (!canonical) {
-      canonical = document.createElement("link");
-      canonical.setAttribute("rel", "canonical");
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute("href", url);
-
-    // JSON-LD structured data
-    const jsonLd = {
+  const url = `https://abilityvillage.com/conditions/${condition.slug}`;
+  const schemas: object[] = [{
+    "@context": "https://schema.org",
+    "@type": "MedicalCondition",
+    "name": condition.name,
+    ...(condition.alsoKnownAs?.length ? { "alternateName": condition.alsoKnownAs } : {}),
+    "description": condition.overview,
+    ...(condition.icdCode ? { "code": { "@type": "MedicalCode", "code": condition.icdCode, "codingSystem": "ICD-10" } } : {}),
+    "signOrSymptom": condition.symptoms.map(s => ({ "@type": "MedicalSymptom", "name": s })),
+    "possibleTreatment": condition.treatments.map(t => ({ "@type": "MedicalTherapy", "name": t })),
+    "url": url,
+  }];
+  if (hub?.faq?.length) {
+    schemas.push({
       "@context": "https://schema.org",
-      "@type": "MedicalCondition",
-      "name": condition.name,
-      "alternateName": condition.alsoKnownAs ?? [],
-      "description": condition.overview,
-      "code": condition.icdCode ? { "@type": "MedicalCode", "code": condition.icdCode, "codingSystem": "ICD-10" } : undefined,
-      "signOrSymptom": condition.symptoms.map(s => ({ "@type": "MedicalSymptom", "name": s })),
-      "possibleTreatment": condition.treatments.map(t => ({ "@type": "MedicalTherapy", "name": t })),
-      "url": url,
-      "publisher": { "@type": "Organization", "name": "Ability Village", "url": "https://abilityvillage.com" }
-    };
-    let scriptEl = document.querySelector('script[data-condition-ld]');
-    if (!scriptEl) { scriptEl = document.createElement("script"); scriptEl.setAttribute("type", "application/ld+json"); scriptEl.setAttribute("data-condition-ld", "true"); document.head.appendChild(scriptEl); }
-    scriptEl.textContent = JSON.stringify(jsonLd);
-
-
-    // FAQPage JSON-LD — enables Google rich FAQ snippets in search results
-    let faqScriptEl = document.querySelector('script[data-condition-faq-ld]');
-    if (hub?.faq && hub.faq.length > 0) {
-      const faqLd = {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": hub.faq.map((item: { question: string; answer: string }) => ({
-          "@type": "Question",
-          "name": item.question,
-          "acceptedAnswer": { "@type": "Answer", "text": item.answer },
-        })),
-      };
-      if (!faqScriptEl) { faqScriptEl = document.createElement("script"); faqScriptEl.setAttribute("type", "application/ld+json"); faqScriptEl.setAttribute("data-condition-faq-ld", "true"); document.head.appendChild(faqScriptEl); }
-      faqScriptEl.textContent = JSON.stringify(faqLd);
-    } else if (faqScriptEl) {
-      faqScriptEl.remove();
-    }
-
-    // BreadcrumbList JSON-LD — shows breadcrumb trail in Google search results
-    let bcScriptEl = document.querySelector('script[data-condition-bc-ld]');
-    const bcLd = {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://abilityvillage.com" },
-        { "@type": "ListItem", "position": 2, "name": "Conditions A–Z", "item": "https://abilityvillage.com/conditions" },
-        { "@type": "ListItem", "position": 3, "name": CATEGORY_LABELS[condition.category], "item": `https://abilityvillage.com/conditions#${condition.category}` },
-        { "@type": "ListItem", "position": 4, "name": condition.name, "item": url },
-      ],
-    };
-    if (!bcScriptEl) { bcScriptEl = document.createElement("script"); bcScriptEl.setAttribute("type", "application/ld+json"); bcScriptEl.setAttribute("data-condition-bc-ld", "true"); document.head.appendChild(bcScriptEl); }
-    bcScriptEl.textContent = JSON.stringify(bcLd);
-
-    return () => {
-      document.title = "Ability Village — Your Trusted Source for Disability & Special Needs Support";
-      document.querySelectorAll('script[data-condition-ld], script[data-condition-faq-ld], script[data-condition-bc-ld]').forEach(el => el.remove());
-    };
-  }, [condition]);
-  return null;
+      "@type": "FAQPage",
+      "mainEntity": hub.faq.map((item: { question: string; answer: string }) => ({
+        "@type": "Question",
+        "name": item.question,
+        "acceptedAnswer": { "@type": "Answer", "text": item.answer },
+      })),
+    });
+  }
+  return (
+    <SEO
+      title={`${condition.name}: Symptoms, Causes & Support`}
+      description={condition.overview}
+      url={`/conditions/${condition.slug}`}
+      type="article"
+      breadcrumbs={[{ name: "Conditions A–Z", url: "/conditions" }, { name: condition.name, url: `/conditions/${condition.slug}` }]}
+      jsonLd={schemas}
+    />
+  );
 }
 
 type Tab = "overview" | "symptoms" | "diagnosis" | "treatment" | "financial" | "school" | "therapy" | "faq" | "daily-living" | "books" | "news";

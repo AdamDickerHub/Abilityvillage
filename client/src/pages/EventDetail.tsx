@@ -237,7 +237,15 @@ export default function EventDetail() {
           const label = day && !Number.isNaN(day.getTime()) ? day.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }) : "";
           return label ? `${label}: ${event.title}` : event.title;
         })()}
-        description={event.description?.slice(0, 300) || "Event details, registration, and community resources on Ability Village."}
+        description={(() => {
+          // Unique per occurrence: date, time and place first, then the event's own summary.
+          const day = event.dateStart ? new Date(`${String(event.dateStart).slice(0, 10)}T12:00:00Z`) : null;
+          const when = day && !Number.isNaN(day.getTime()) ? day.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }) : event.dateDisplay || "";
+          const where = event.isVirtual && !event.isHybrid ? "online" : [event.city, event.state, event.country].filter(Boolean).join(", ") || event.location || "";
+          const summary = (event.description || "").replace(/\s+/g, " ").trim();
+          const lead = `${event.title}${when ? ` on ${when}` : ""}${event.timeDisplay ? `, ${event.timeDisplay}` : ""}${where ? `, ${where}` : ""}${event.organizer ? `. Hosted by ${event.organizer}` : ""}.`;
+          return `${lead} ${summary}`.trim();
+        })()}
         url={`/events/${event.id}`}
         breadcrumbs={[{ name: "Events", url: "/events" }, { name: event.title, url: `/events/${event.id}` }]}
         jsonLd={{

@@ -1718,6 +1718,22 @@ export default function DirectoryPage() {
           ...directoryBreadcrumb.map(({ name, href }) => ({ name, url: href })),
           { name: directoryTitle, url: directoryCanonicalHref },
         ]}
+        jsonLd={readableDbResults.length ? {
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: directoryTitle,
+          numberOfItems: readableDbResults.length,
+          itemListElement: readableDbResults.slice(0, 20).map((result: any, index: number) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            item: {
+              "@type": result.type === "Professional" ? "MedicalBusiness" : "Organization",
+              name: String(result.name),
+              ...(result.website ? { url: String(result.website) } : {}),
+              address: { "@type": "PostalAddress", ...(result.city ? { addressLocality: String(result.city) } : {}), ...(result.state ? { addressRegion: String(result.state) } : {}), addressCountry: String(result.country) },
+            },
+          })),
+        } : undefined}
       />
       <PageLayout
       title={directoryTitle}

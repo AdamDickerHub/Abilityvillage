@@ -54,7 +54,7 @@ export default function VeteransBenefitsBackPay() {
           <section className="grid gap-6 lg:grid-cols-[1.35fr_.65fr] lg:items-start">
             <div>
               <p className="text-sm font-bold uppercase tracking-[0.16em]" style={{ color: blue }}>A practical family planning guide</p>
-              <h1 className="mt-3 font-serif text-4xl font-bold leading-tight text-[oklch(0.22_0.06_240)] md:text-5xl">Use a benefits award to build support around your child.</h1>
+              <h2 className="mt-3 font-serif text-4xl font-bold leading-tight text-[oklch(0.22_0.06_240)] md:text-5xl">Use a benefits award to build support around your child.</h2>
               <p className="mt-5 max-w-3xl text-lg leading-relaxed text-slate-700">A retroactive award can feel urgent, emotional, and full of choices. Start with the child’s needs, keep good records, and check the exact rules of the program that issued the money before making a major move.</p>
               <div className="mt-6 flex flex-wrap gap-3"><a href="#first-steps" className="rounded-xl px-5 py-3 text-sm font-semibold text-white" style={{ backgroundColor: blue }}>Start the planning checklist</a><PrintShareBar title="Veterans Benefits & Back Pay: Supporting Your Child" accentColor={blue} /></div>
             </div>

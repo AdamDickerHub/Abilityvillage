@@ -55,7 +55,7 @@ export default function HubPartnerWithUs() {
                 <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-[0.16em] text-teal-200">
                   <Handshake className="h-5 w-5" /> Review-first partnership
                 </div>
-                <h1 className="mt-3 max-w-3xl font-serif text-4xl font-bold leading-tight md:text-5xl">{profile.headline}</h1>
+                <h2 className="mt-3 max-w-3xl font-serif text-4xl font-bold leading-tight md:text-5xl">{profile.headline}</h2>
                 <p className="mt-5 max-w-3xl text-base leading-7 text-slate-200 md:text-lg">{profile.purpose}</p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <a href="#review-standards" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-teal-300 px-5 py-3 text-sm font-extrabold text-slate-950 transition-colors hover:bg-teal-200 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-slate-950">
