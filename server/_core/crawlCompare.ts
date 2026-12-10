@@ -82,7 +82,8 @@ export async function crawlBatch(target: Pool, deploymentKey: string, budgetMs: 
     server.close();
   }
   const [summary] = await target.query<RowDataPacket[]>("SELECT COUNT(*) AS n, SUM(ok) AS ok FROM _av_crawl_results WHERE run_key = ?", [deploymentKey]);
-  const [bad] = await target.query<RowDataPacket[]>("SELECT path, live_status, new_status, live_title, new_title, live_location, new_location FROM _av_crawl_results WHERE run_key = ? AND ok = FALSE ORDER BY path LIMIT 60", [deploymentKey]);
+  const [bad] = await target.query<RowDataPacket[]>("SELECT path, live_status, new_status, live_location, new_location FROM _av_crawl_results WHERE run_key = ? AND (live_status <> new_status OR COALESCE(live_location,'') <> COALESCE(new_location,'')) ORDER BY path LIMIT 200", [deploymentKey]);
+  const [titles] = await target.query<RowDataPacket[]>("SELECT COUNT(*) AS n FROM _av_crawl_results WHERE run_key = ? AND live_status = new_status AND live_title <> new_title", [deploymentKey]);
   const checked = Number(summary[0]?.n ?? 0);
-  return { total: routes.length, checked, matching: Number(summary[0]?.ok ?? 0), done: checked >= routes.length, mismatches: bad };
+  return { total: routes.length, checked, matching: Number(summary[0]?.ok ?? 0), titleChanges: Number(titles[0]?.n ?? 0), done: checked >= routes.length, statusOrRedirectDiffs: bad };
 }
