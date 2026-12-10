@@ -259,6 +259,8 @@ async function importStaticListings(db: mysql.Connection, listings: StaticListin
   const [rows] = await db.query("SELECT name, country, sourceId FROM directory_listings") as unknown as [Array<{ name: string; country: string; sourceId: string | null }>];
   const existing = new Set(rows.map(row => key(row.name, row.country)));
   const existingSource = new Set(rows.map(row => row.sourceId).filter(Boolean));
+  const [columnRows] = await db.query("SHOW COLUMNS FROM directory_listings") as unknown as [Array<{ Field: string }>];
+  const columns = new Set(columnRows.map(row => row.Field));
   const json = (value: unknown) => (Array.isArray(value) && value.length ? JSON.stringify(value) : null);
   const text = (value: unknown, max: number) => { const v = typeof value === "string" ? value.trim() : ""; return v ? v.slice(0, max) : null; };
   let inserted = 0, skipped = 0;
@@ -267,14 +269,16 @@ async function importStaticListings(db: mysql.Connection, listings: StaticListin
     if (!listing?.name || existing.has(key(listing.name, listing.country)) || existingSource.has(sourceId)) { skipped += 1; continue; }
     existing.add(key(listing.name, listing.country));
     if (dryRun) { inserted += 1; continue; }
-    await db.query(
-      `INSERT INTO directory_listings (sourceId, sourceType, name, type, category, region, country, state, city, address, phone, email, website, description, services, conditions, specialties, insurance, languages, rating, reviews, verified, featured)
-       VALUES (?, 'organization', ?, 'Organization', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      [sourceId, text(listing.name, 512), text(listing.category, 256) ?? "Disability Services", listing.region, text(listing.country, 128), text(listing.state, 128), text(listing.city, 256),
-        text(listing.address, 512), text(listing.phone, 64), text(listing.email, 320), text(listing.website, 1024), text(listing.description, 8000),
-        json(listing.services), json(listing.conditions), json(listing.specialties), json(listing.insurance), json(listing.languages),
-        listing.rating ? String(listing.rating).slice(0, 8) : null, Number(listing.reviews ?? 0) || 0, listing.verified ? 1 : 0, listing.featured ? 1 : 0],
-    );
+    const values: Record<string, unknown> = {
+      sourceId, sourceType: "organization", name: text(listing.name, 512), type: "Organization", category: text(listing.category, 256) ?? "Disability Services",
+      region: listing.region, country: text(listing.country, 128), state: text(listing.state, 128), city: text(listing.city, 256),
+      address: text(listing.address, 512), phone: text(listing.phone, 64), email: text(listing.email, 320), website: text(listing.website, 1024),
+      description: text(listing.description, 8000), services: json(listing.services), conditions: json(listing.conditions), specialties: json(listing.specialties),
+      insurance: json(listing.insurance), languages: json(listing.languages), rating: listing.rating ? String(listing.rating).slice(0, 8) : null,
+      reviews: Number(listing.reviews ?? 0) || 0, verified: listing.verified ? 1 : 0, featured: listing.featured ? 1 : 0,
+    };
+    const cols = Object.keys(values).filter(column => columns.has(column));
+    await db.query(`INSERT INTO directory_listings (${cols.map(c => `\`${c}\``).join(", ")}) VALUES (${cols.map(() => "?").join(", ")})`, cols.map(c => values[c]));
     inserted += 1;
   }
   return { received: listings.length, inserted, skipped, dryRun };
