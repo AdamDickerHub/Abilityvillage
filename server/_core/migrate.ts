@@ -390,8 +390,16 @@ export function registerMigrationCron(app: Express) {
     }
     const state = Object.fromEntries(rows.map(row => [String(row.k), String(row.v)]));
     const phase = state.phase ?? "ping";
-    const [locked] = await t.query<RowDataPacket[]>("SELECT GET_LOCK('av_migration', 0) AS got");
-    if (Number(locked[0]?.got) !== 1) return res.json({ phase, skipped: "busy" });
+    // Time-limited lease (not GET_LOCK: a timed-out request can leave a pooled
+    // connection holding a session lock on a still-warm instance).
+    const leaseUntil = Math.floor(Date.now() / 1000) + 290;
+    await t.query("INSERT IGNORE INTO _av_migration_state (k, v) VALUES ('lease', '0')");
+    const [leaseResult] = await t.query("UPDATE _av_migration_state SET v = ? WHERE k = 'lease' AND CAST(v AS UNSIGNED) < ?", [String(leaseUntil), Math.floor(Date.now() / 1000)]);
+    if (Number((leaseResult as { affectedRows?: number }).affectedRows ?? 0) !== 1) {
+      console.log(`[migration] ${JSON.stringify({ phase, skipped: "busy" })}`);
+      return res.json({ phase, skipped: "busy" });
+    }
+    console.log(`[migration] ${JSON.stringify({ tick: phase })}`);
     const setState = (k: string, v: string) => t.query("INSERT INTO _av_migration_state (k, v) VALUES (?, ?) ON DUPLICATE KEY UPDATE v = VALUES(v)", [k, v]);
     try {
       if (phase === "finished") {
@@ -422,7 +430,7 @@ export function registerMigrationCron(app: Express) {
       console.log(`[migration] ${JSON.stringify({ phase, next, status: response.status, summary }).slice(0, 15000)}`);
       return res.json({ phase, next });
     } finally {
-      await t.query("SELECT RELEASE_LOCK('av_migration')").catch(() => undefined);
+      await t.query("UPDATE _av_migration_state SET v = '0' WHERE k = 'lease' AND v = ?", [String(leaseUntil)]).catch(() => undefined);
     }
   });
 }
