@@ -154,6 +154,45 @@ async function allTableCounts(db: mysql.Connection) {
   return out;
 }
 
+
+const US_COUNTRY = "LOWER(TRIM(COALESCE(country, ''))) IN ('united states', 'usa', 'us', 'united states of america')";
+const NEEDS_ZIP_COORDS = `${US_COUNTRY} AND (coordinateSource IS NULL OR coordinateSource = '') AND address REGEXP '[0-9]{5}'`;
+
+/**
+ * Approximate coordinates from the centre of each listing's ZIP code, so distance sorting
+ * covers nearly every U.S. listing. Rows with street-geocoded coordinates are left alone.
+ * Processes one batch per call; call until remaining is 0.
+ */
+async function zipCentroidBatch(db: mysql.Connection, batchSize = 1500) {
+  const { default: zipcodes } = await import("zipcodes");
+  const batch = await rows(db, `SELECT id, address, state FROM directory_listings WHERE ${NEEDS_ZIP_COORDS} ORDER BY id LIMIT ${batchSize}`);
+  const resolved: Array<[number, number, number, string]> = [];
+  const unresolved: number[] = [];
+  for (const row of batch) {
+    const zips = String(row.address ?? "").match(/\b\d{5}(?=(?:-\d{4})?\b)/g) ?? [];
+    const zip = zips[zips.length - 1];
+    const hit = zip ? zipcodes.lookup(zip) : undefined;
+    const listingState = String(row.state ?? "").trim().toUpperCase();
+    const stateOk = !listingState || !hit || listingState === String(hit.state).toUpperCase() || listingState.length > 2;
+    if (hit && stateOk && Number.isFinite(hit.latitude) && Number.isFinite(hit.longitude)) resolved.push([Number(row.id), hit.latitude, hit.longitude, zip!]);
+    else unresolved.push(Number(row.id));
+  }
+  for (let i = 0; i < resolved.length; i += 300) {
+    const chunk = resolved.slice(i, i + 300);
+    const ids = chunk.map(([id]) => id);
+    const latCase = chunk.map(() => "WHEN ? THEN ?").join(" ");
+    const params: unknown[] = [];
+    chunk.forEach(([id, lat]) => params.push(id, String(lat)));
+    chunk.forEach(([id, , lng]) => params.push(id, String(lng)));
+    chunk.forEach(([id, , , zip]) => params.push(id, zip));
+    await db.query(`UPDATE directory_listings SET lat = CASE id ${latCase} END, lng = CASE id ${latCase} END, coordinateAddress = CASE id ${latCase} END, coordinateSource = 'zip_centroid' WHERE id IN (?)`, [...params, ids]);
+  }
+  if (unresolved.length) await db.query("UPDATE directory_listings SET coordinateSource = 'zip_unresolved' WHERE id IN (?)", [unresolved]);
+  const remaining = Number((await rows(db, `SELECT COUNT(*) n FROM directory_listings WHERE ${NEEDS_ZIP_COORDS}`))[0].n);
+  const totals = await rows(db, "SELECT COALESCE(coordinateSource, 'none') v, COUNT(*) n FROM directory_listings GROUP BY coordinateSource");
+  return { processed: batch.length, resolved: resolved.length, unresolved: unresolved.length, remaining, totals };
+}
+
 export function registerOpsRoutes(app: Express) {
   app.post("/api/ops/:op", async (req: Request, res: Response) => {
     if (!authenticateCronRequest(req)) return res.status(401).json({ error: "unauthorized" });
@@ -170,6 +209,7 @@ export function registerOpsRoutes(app: Express) {
       if (req.params.op === "directory-filter-coverage") return res.json(await withDb(process.env.DATABASE_URL, filterCoverage));
       if (req.params.op === "listings-apply-condition-tags") return res.json(await withDb(process.env.DATABASE_URL, db => applyConditionTags(db, (req.body?.tags ?? {}) as Record<string, string[]>)));
       if (req.params.op === "table-counts") return res.json({ current: await withDb(process.env.DATABASE_URL, allTableCounts), manus: await withDb(process.env.MANUS_DATABASE_URL, allTableCounts) });
+      if (req.params.op === "listings-zip-centroids") return res.json(await withDb(process.env.DATABASE_URL, db => zipCentroidBatch(db)));
       if (req.params.op === "events-archive-past") return res.json(await withDb(process.env.DATABASE_URL, db => archivePastEvents(db, `events_archive_${new Date().toISOString().slice(0, 10).replace(/-/g, "")}`)));
       return res.status(404).json({ error: "unknown operation" });
     } catch (error) {
