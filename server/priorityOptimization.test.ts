@@ -27,15 +27,6 @@ test("phone navigation prioritizes common support paths while preserving access 
   expect(header).toContain("touch-manipulation");
 });
 
-test("the phone floating AI control does not cover guided-start primary actions", () => {
-  const floatingAi = source("client/src/components/FloatingAskAI.tsx");
-  const guide = source("client/src/components/StartWithSituation.tsx");
-  expect(floatingAi).toContain("hidden items-center");
-  expect(floatingAi).toContain("md:flex");
-  expect(floatingAi).toContain("h-12 w-12");
-  expect(guide).toContain("mr-16");
-});
-
 test("admin triage remains individual and pending-first rather than adding bulk publication", () => {
   const moderation = source("client/src/pages/AdminMigrationSubmissions.tsx");
   expect(moderation).toContain("const [pendingOnly, setPendingOnly] = useState(true)");

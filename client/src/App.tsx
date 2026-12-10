@@ -281,7 +281,6 @@ const TechVisionPage = lazy(() => import("./pages/technology/TechVision"));
 const TechMobilityPage = lazy(() => import("./pages/technology/TechMobility"));
 const FlyerPage = lazy(() => import("./pages/Flyer"));
 import GeoDetectionToast from "./components/GeoDetectionToast";
-import FloatingAskAI from "./components/FloatingAskAI";
 import GlobalBackToTop from "./components/GlobalBackToTop";
 import NativeFormFieldFeedback from "./components/NativeFormFieldFeedback";
 const BenefitsCalculatorPage = lazy(() => import("./pages/BenefitsCalculator"));
@@ -353,7 +352,6 @@ function SiteOverlays() {
     {!location.startsWith("/admin") && <SiteAnnouncements />}
     <NativeFormFieldFeedback />
     <GeoDetectionToast />
-    <FloatingAskAI />
     <GlobalBackToTop />
   </>;
 }

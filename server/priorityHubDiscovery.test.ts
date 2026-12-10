@@ -22,12 +22,9 @@ describe("priority hub local discovery", () => {
     }
   });
 
-  it("renders a shared secondary navigation for top-level community pages and moves AI clear of the widget corner", () => {
+  it("renders a shared secondary navigation for top-level community pages", () => {
     const layout = read("client/src/components/PageLayout.tsx");
-    const floatingAi = read("client/src/components/FloatingAskAI.tsx");
     expect(layout).toContain("HubSecondaryNavigation");
     expect(layout).toContain("effectiveSecondaryNavigation");
-    expect(floatingAi).toContain("right-24");
-    expect(floatingAi).toContain("sm:right-28");
   });
 });
