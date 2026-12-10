@@ -76,6 +76,7 @@ describe("recorded website links are distinct from address evidence", () => {
     expect(hasSourceBackedStreetAddress({ address: "120 Main Street", website: "https://example.org" })).toBe(false);
     expect(directory).toContain('hasSourceBackedStreetAddress(listing) && typeof distanceKm === "number"');
     expect(directory).toContain("Recorded website");
-    expect(directory).toContain("Insurance not recorded — contact the provider.");
+    // Missing insurance is explained once in the filters, not repeated on every card.
+    expect(directory).toContain("Unknown information does not mean a service or insurance is unavailable.");
   });
 });

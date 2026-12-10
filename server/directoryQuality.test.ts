@@ -47,14 +47,15 @@ describe("directory quality safeguards", () => {
     expect(directory).toContain("break-words text-base font-bold leading-snug");
     expect(directory).toContain("hasSourceBackedStreetAddress");
     expect(directory).toContain("getRecordedProviderWebsite");
-    expect(directory).toContain("Distance appears only when source-backed address coordinates are available.");
+    // Explained once beside the ZIP search instead of on every card.
+    expect(readFileSync(new URL("../client/src/components/DirectoryZipSearch.tsx", import.meta.url), "utf8")).toContain("source-backed address coordinates");
     expect(directory).toContain("Published address:");
     expect(directory).toContain("Specialty:");
     expect(directory).toContain("Practice affiliation:");
     expect(directory).toContain("{recordedWebsite && <a href={recordedWebsite}");
     expect(directory).toContain(">Recorded website</a>");
     expect(directory).toContain("flex max-w-full flex-wrap items-center gap-1.5");
-    expect(directory).toContain("grid min-w-0 grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3");
+    expect(directory).toContain("grid min-w-0 grid-cols-1 gap-5 md:grid-cols-2 2xl:grid-cols-3");
   });
 
   it("requires the retained public source page for street addresses while safe recorded websites are separately labeled", () => {

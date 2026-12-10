@@ -21,7 +21,8 @@ describe("directory result presentation", () => {
   it("renders source-backed distance as a numeric miles-away label when an explicitly selected visitor location is available", () => {
     expect(directory).toContain('return `${rounded} ${rounded === 1 ? "mile" : "miles"} away`;');
     expect(router).toContain("coordinateSource = 'published_street_address_geocode'");
-    expect(directory).toContain("Enter ZIP to see distance where address coordinates are available");
+    // The ZIP prompt lives in the filters panel (DirectoryZipSearch), not on every card.
+    expect(directory).toContain("<DirectoryZipSearch");
     expect(directory).toContain("distanceLabel={selectedDbDistanceLabel}");
   });
 
