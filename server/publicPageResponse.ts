@@ -112,7 +112,7 @@ function pickPublic<T extends object, K extends keyof T>(record: T, keys: readon
 export function createPublicPageResponseResolver(dependencies: PublicPageResponseDependencies = {}) {
   const database = dependencies.getDb ?? getDb;
   const now = dependencies.now ?? (() => new Date());
-  const timeoutMs = dependencies.timeoutMs ?? 3_000;
+  const timeoutMs = dependencies.timeoutMs ?? 8_000;
   if (!Number.isFinite(timeoutMs) || timeoutMs <= 0) throw new Error("Public HTML timeout must be positive and finite.");
 
   return async function resolvePublicPageResponse(requestUrl: string): Promise<PublicPageResponse> {
