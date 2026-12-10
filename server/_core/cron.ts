@@ -1,7 +1,7 @@
 import mysql from "mysql2/promise";
 import { archivePastEvents } from "../eventsArchive";
 import { sweepPendingSponsorshipCheckouts } from "../sponsorshipStripe";
-import { rebuildBrowseIndex } from "../routers/directory";
+import { rebuildBrowseIndex, refreshPopularDirectoryCounts } from "../routers/directory";
 import { DIRECTORY_BROWSE_PAGES } from "@shared/directoryPages";
 import { mysqlPoolOptions } from "./mysqlConfig";
 import type { Express, Request, RequestHandler, Response } from "express";
@@ -121,7 +121,13 @@ export function registerCronRoutes(app: Express, handlers: Handlers) {
     } catch (error) {
       browseIndex = `error: ${String(error).slice(0, 120)}`;
     }
-    res.set("Cache-Control", "no-store").json({ ok: true, ran: results.length, results, pastEvents, membersSynced, sponsorCheckouts, browseIndex });
+    let directoryCounts: unknown = null;
+    try {
+      directoryCounts = await refreshPopularDirectoryCounts();
+    } catch (error) {
+      directoryCounts = `error: ${String(error).slice(0, 120)}`;
+    }
+    res.set("Cache-Control", "no-store").json({ ok: true, ran: results.length, results, pastEvents, membersSynced, sponsorCheckouts, browseIndex, directoryCounts });
   });
 }
 

@@ -330,10 +330,10 @@ describe("bounded exact-context count optimization", () => {
     expect(execute).toHaveBeenCalledTimes(30);
   });
 
-  it("expires successful aggregate contexts after thirty seconds", async () => {
+  it("expires successful aggregate contexts after ten minutes", async () => {
     vi.useFakeTimers(); seed([{ id: 1 }]);
     await caller().getFilterCounts({ region: "usa" });
-    await vi.advanceTimersByTimeAsync(30_001);
+    await vi.advanceTimersByTimeAsync(10 * 60_000 + 1);
     await caller().getFilterCounts({ region: "usa" });
     expect(execute).toHaveBeenCalledTimes(30);
   });

@@ -120,7 +120,7 @@ const directorySearchInputSchema = z.object({
 type DirectorySearchInput = z.infer<typeof directorySearchInputSchema>;
 type DirectoryFacetKey = "resourceTopic" | "category" | "state" | "profession" | "condition" | "insurance" | "language" | "ageGroup" | "visitType" | "availability" | "adaAccessible" | "sedation" | "veteranBranch" | "veteranEra" | "veteranBenefit";
 
-const DIRECTORY_COUNT_CACHE_TTL_MS = 30_000;
+const DIRECTORY_COUNT_CACHE_TTL_MS = 10 * 60_000;
 const DIRECTORY_COUNT_CACHE_MAX = 64;
 const directoryCountCaches = new WeakMap<object, Map<string, Promise<unknown>>>();
 
@@ -128,8 +128,18 @@ function cachedDirectoryCounts<T>(db: object, input: DirectorySearchInput, load:
   // Never retain visitor origins or free-text queries, even as cache keys. Counts
   // for those contexts still use all original predicates, without shared caching.
   if (input.query?.trim() || input.originLat !== undefined || input.originLng !== undefined) return load();
-  const context = Object.entries(input).filter(([key]) => !["limit", "offset", "sortBy"].includes(key)).sort(([a], [b]) => a.localeCompare(b));
+  const context = Object.entries(input).filter(([key, value]) => value !== undefined && !["limit", "offset", "sortBy"].includes(key)).sort(([a], [b]) => a.localeCompare(b));
   const key = createHash("sha256").update(JSON.stringify(context)).digest("hex");
+  // Shared across servers for a day: the counts only change with the daily data refresh.
+  // (Unit tests use an in-memory fake database, so they keep the plain in-memory cache.)
+  const persistedLoad = load;
+  if (!process.env.VITEST) load = (async () => {
+    const stored = await readStoredCounts(db, key);
+    if (stored !== undefined) return stored as T;
+    const fresh = await persistedLoad();
+    if (fresh !== null) void storeCounts(db, key, Object.fromEntries(context), fresh);
+    return fresh;
+  }) as () => Promise<T>;
   let cache = directoryCountCaches.get(db);
   if (!cache) { cache = new Map(); directoryCountCaches.set(db, cache); }
   const existing = cache.get(key);
@@ -144,6 +154,91 @@ function cachedDirectoryCounts<T>(db: object, input: DirectorySearchInput, load:
     timer.unref?.();
   }, remove);
   return pending;
+}
+
+
+type DirectoryCountsInput = DirectorySearchInput & { professionalChoicesOnly?: boolean };
+
+async function computeDirectoryCounts(db: NonNullable<Awaited<ReturnType<typeof getDb>>>, input: DirectoryCountsInput) {
+      const normalizedFreeText = input.query?.trim() ?? "";
+      const streetLikeQuery = /\d/.test(normalizedFreeText) && /\b(?:st\.?|street|rd\.?|road|ave\.?|avenue|blvd\.?|boulevard|dr\.?|drive|ln\.?|lane|suite|ste\.?|postal|zip)\b/i.test(normalizedFreeText);
+      const locationTermQuery = normalizedFreeText && !streetLikeQuery
+        ? await db.execute(sql`SELECT 1 FROM directory_listings WHERE LOWER(TRIM(city)) = LOWER(${normalizedFreeText}) OR LOWER(TRIM(state)) = LOWER(${normalizedFreeText}) OR LOWER(TRIM(country)) = LOWER(${normalizedFreeText}) LIMIT 1`) as unknown as [unknown[], unknown]
+        : [[], null] as unknown as [unknown[], unknown];
+      if (streetLikeQuery || locationTermQuery[0].length > 0) return null;
+
+      const distanceKmExpression = directoryDistanceExpression(input);
+      const professionalInput = { ...input, type: "Professional" as const };
+      const organizationInput = { ...input, type: "Organization" as const };
+      // Directory provider controls change listing type on selection. Count their
+      // destination scope, while other API callers retain explicit mixed scopes.
+      const providerChoicesInput = input.professionalChoicesOnly ? professionalInput : input;
+      const conditionOptions = Array.from(new Set(conditions.map(condition => condition.name))).sort((a, b) => a.localeCompare(b));
+
+      const [profession, condition, insurance, language, ageGroup, visitType, availability, adaAccessible, sedation, veteranBranch, veteranEra, veteranBenefit, state, resourceTopic, category] = await Promise.all([
+        getFacetCountSet(db, providerChoicesInput, "profession", DIRECTORY_FACET_PROFESSIONS, professionPredicate, distanceKmExpression),
+        getFacetCountSet(db, input, "condition", conditionOptions, conditionFacetPredicate, distanceKmExpression),
+        getFacetCountSet(db, providerChoicesInput, "insurance", DIRECTORY_FACET_INSURANCE, insurancePredicate, distanceKmExpression),
+        getDynamicDirectoryFacet(db, providerChoicesInput, "language", distanceKmExpression),
+        getFacetCountSet(db, professionalInput, "ageGroup", DIRECTORY_FACET_AGE_GROUPS, ageGroupPredicate, distanceKmExpression),
+        getFacetCountSet(db, professionalInput, "visitType", DIRECTORY_FACET_VISIT_TYPES, visitTypePredicate, distanceKmExpression),
+        getFacetCountSet(db, professionalInput, "availability", DIRECTORY_FACET_AVAILABILITY, availabilityPredicate, distanceKmExpression),
+        getFacetCountSet(db, professionalInput, "adaAccessible", DIRECTORY_FACET_ADA, adaPredicate, distanceKmExpression),
+        getFacetCountSet(db, professionalInput, "sedation", ["published"], () => sql`services LIKE '%Published sedation option%'`, distanceKmExpression),
+        getFacetCountSet(db, organizationInput, "veteranBranch", VETERANS_MILITARY_BRANCHES, value => veteransFacetPredicate("Veterans branch", value), distanceKmExpression),
+        getFacetCountSet(db, organizationInput, "veteranEra", VETERANS_SERVICE_ERAS, value => veteransFacetPredicate("Veterans service era", value), distanceKmExpression),
+        getFacetCountSet(db, organizationInput, "veteranBenefit", VETERANS_BENEFIT_CATEGORIES, value => veteransFacetPredicate("Veterans benefit", value), distanceKmExpression),
+        getStateFacetCounts(db, input, distanceKmExpression),
+        getFacetCountSet(db, input, "resourceTopic", DIRECTORY_RESOURCE_TOPIC_VALUES, value => resourceTopicFacetPredicate(value as DirectoryResourceTopic), distanceKmExpression),
+        getDynamicDirectoryFacet(db, input, "category", distanceKmExpression),
+      ]);
+
+      return { profession, condition, insurance, language, ageGroup, visitType, availability, adaAccessible, sedation, veteranBranch, veteranEra, veteranBenefit, state, resourceTopic, category };
+}
+
+const COUNTS_TABLE = sql.raw("directory_counts_cache");
+let countsTableReady: Promise<void> | null = null;
+function ensureCountsTable(db: any) {
+  countsTableReady ??= db.execute(sql`CREATE TABLE IF NOT EXISTS ${COUNTS_TABLE} (
+    cache_key CHAR(64) NOT NULL PRIMARY KEY, input_json TEXT NOT NULL, payload LONGTEXT NOT NULL,
+    hits INT NOT NULL DEFAULT 0, updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP)`).then(() => undefined).catch((error: unknown) => { countsTableReady = null; throw error; });
+  return countsTableReady;
+}
+async function readStoredCounts(db: any, key: string): Promise<unknown | undefined> {
+  try {
+    await ensureCountsTable(db);
+    const [row] = getDirectoryRows(await db.execute(sql`SELECT payload FROM ${COUNTS_TABLE} WHERE cache_key = ${key} AND updated_at > NOW() - INTERVAL 26 HOUR LIMIT 1`));
+    if (!row) return undefined;
+    void db.execute(sql`UPDATE ${COUNTS_TABLE} SET hits = hits + 1 WHERE cache_key = ${key}`).catch(() => undefined);
+    return JSON.parse(String(row.payload));
+  } catch {
+    return undefined;
+  }
+}
+async function storeCounts(db: any, key: string, input: Record<string, unknown>, payload: unknown) {
+  try {
+    await ensureCountsTable(db);
+    await db.execute(sql`INSERT INTO ${COUNTS_TABLE} (cache_key, input_json, payload, hits, updated_at) VALUES (${key}, ${JSON.stringify(input)}, ${JSON.stringify(payload)}, 1, NOW())
+      ON DUPLICATE KEY UPDATE payload = VALUES(payload), input_json = VALUES(input_json), updated_at = NOW()`);
+  } catch { /* the in-memory cache still serves this server */ }
+}
+
+/** Daily: recompute the most-used saved count sets so visitors rarely wait for a fresh one. */
+export async function refreshPopularDirectoryCounts(limit = 20) {
+  const db = await getDb();
+  if (!db) throw new Error("database unavailable");
+  await ensureCountsTable(db);
+  const rows = getDirectoryRows(await db.execute(sql`SELECT cache_key, input_json FROM ${COUNTS_TABLE} ORDER BY hits DESC, updated_at DESC LIMIT ${limit}`));
+  await db.execute(sql`DELETE FROM ${COUNTS_TABLE} WHERE updated_at < NOW() - INTERVAL 3 DAY`);
+  let refreshed = 0;
+  for (const row of rows) {
+    try {
+      const input = directorySearchInputSchema.and(z.object({ professionalChoicesOnly: z.boolean().optional() })).parse(JSON.parse(String(row.input_json)));
+      const payload = await computeDirectoryCounts(db, input);
+      if (payload) { await storeCounts(db, String(row.cache_key), JSON.parse(String(row.input_json)), payload); refreshed += 1; }
+    } catch { /* skip a bad saved input */ }
+  }
+  return { refreshed, of: rows.length };
 }
 
 const DIRECTORY_FACET_PROFESSIONS = [
@@ -813,42 +908,7 @@ export const directoryRouter = router({
       const db = await getDb();
       if (!db) return null;
 
-      return cachedDirectoryCounts(db, input, async () => {
-      const normalizedFreeText = input.query?.trim() ?? "";
-      const streetLikeQuery = /\d/.test(normalizedFreeText) && /\b(?:st\.?|street|rd\.?|road|ave\.?|avenue|blvd\.?|boulevard|dr\.?|drive|ln\.?|lane|suite|ste\.?|postal|zip)\b/i.test(normalizedFreeText);
-      const locationTermQuery = normalizedFreeText && !streetLikeQuery
-        ? await db.execute(sql`SELECT 1 FROM directory_listings WHERE LOWER(TRIM(city)) = LOWER(${normalizedFreeText}) OR LOWER(TRIM(state)) = LOWER(${normalizedFreeText}) OR LOWER(TRIM(country)) = LOWER(${normalizedFreeText}) LIMIT 1`) as unknown as [unknown[], unknown]
-        : [[], null] as unknown as [unknown[], unknown];
-      if (streetLikeQuery || locationTermQuery[0].length > 0) return null;
-
-      const distanceKmExpression = directoryDistanceExpression(input);
-      const professionalInput = { ...input, type: "Professional" as const };
-      const organizationInput = { ...input, type: "Organization" as const };
-      // Directory provider controls change listing type on selection. Count their
-      // destination scope, while other API callers retain explicit mixed scopes.
-      const providerChoicesInput = input.professionalChoicesOnly ? professionalInput : input;
-      const conditionOptions = Array.from(new Set(conditions.map(condition => condition.name))).sort((a, b) => a.localeCompare(b));
-
-      const [profession, condition, insurance, language, ageGroup, visitType, availability, adaAccessible, sedation, veteranBranch, veteranEra, veteranBenefit, state, resourceTopic, category] = await Promise.all([
-        getFacetCountSet(db, providerChoicesInput, "profession", DIRECTORY_FACET_PROFESSIONS, professionPredicate, distanceKmExpression),
-        getFacetCountSet(db, input, "condition", conditionOptions, conditionFacetPredicate, distanceKmExpression),
-        getFacetCountSet(db, providerChoicesInput, "insurance", DIRECTORY_FACET_INSURANCE, insurancePredicate, distanceKmExpression),
-        getDynamicDirectoryFacet(db, providerChoicesInput, "language", distanceKmExpression),
-        getFacetCountSet(db, professionalInput, "ageGroup", DIRECTORY_FACET_AGE_GROUPS, ageGroupPredicate, distanceKmExpression),
-        getFacetCountSet(db, professionalInput, "visitType", DIRECTORY_FACET_VISIT_TYPES, visitTypePredicate, distanceKmExpression),
-        getFacetCountSet(db, professionalInput, "availability", DIRECTORY_FACET_AVAILABILITY, availabilityPredicate, distanceKmExpression),
-        getFacetCountSet(db, professionalInput, "adaAccessible", DIRECTORY_FACET_ADA, adaPredicate, distanceKmExpression),
-        getFacetCountSet(db, professionalInput, "sedation", ["published"], () => sql`services LIKE '%Published sedation option%'`, distanceKmExpression),
-        getFacetCountSet(db, organizationInput, "veteranBranch", VETERANS_MILITARY_BRANCHES, value => veteransFacetPredicate("Veterans branch", value), distanceKmExpression),
-        getFacetCountSet(db, organizationInput, "veteranEra", VETERANS_SERVICE_ERAS, value => veteransFacetPredicate("Veterans service era", value), distanceKmExpression),
-        getFacetCountSet(db, organizationInput, "veteranBenefit", VETERANS_BENEFIT_CATEGORIES, value => veteransFacetPredicate("Veterans benefit", value), distanceKmExpression),
-        getStateFacetCounts(db, input, distanceKmExpression),
-        getFacetCountSet(db, input, "resourceTopic", DIRECTORY_RESOURCE_TOPIC_VALUES, value => resourceTopicFacetPredicate(value as DirectoryResourceTopic), distanceKmExpression),
-        getDynamicDirectoryFacet(db, input, "category", distanceKmExpression),
-      ]);
-
-      return { profession, condition, insurance, language, ageGroup, visitType, availability, adaAccessible, sedation, veteranBranch, veteranEra, veteranBenefit, state, resourceTopic, category };
-      });
+      return cachedDirectoryCounts(db, input, () => computeDirectoryCounts(db, input));
     }),
 
   /** One profession/state browse page, read from the precomputed browse index. */

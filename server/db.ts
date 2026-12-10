@@ -259,7 +259,13 @@ export async function getPublishedBlogPosts(
       : desc(blogPosts.publishedAt);
   return readPublicData("published blog posts", async db => {
       const [posts, totalResult, categoryRows] = await Promise.all([
-        db.select().from(blogPosts).where(and(...conditions)).orderBy(orderBy).limit(pageSize).offset(offset),
+        // Lists show title, excerpt and cover only; the full article text stays on the article page.
+        db.select({
+          id: blogPosts.id, slug: blogPosts.slug, title: blogPosts.title, excerpt: blogPosts.excerpt, category: blogPosts.category,
+          tags: blogPosts.tags, author: blogPosts.author, coverImage: blogPosts.coverImage, published: blogPosts.published,
+          publishedAt: blogPosts.publishedAt, readingTime: blogPosts.readingTime, country: blogPosts.country,
+          createdAt: blogPosts.createdAt, updatedAt: blogPosts.updatedAt,
+        }).from(blogPosts).where(and(...conditions)).orderBy(orderBy).limit(pageSize).offset(offset),
         db.select({ total: count() }).from(blogPosts).where(and(...conditions)),
         db.select({ category: blogPosts.category, total: count() }).from(blogPosts).where(eq(blogPosts.published, true)).groupBy(blogPosts.category),
       ]);
