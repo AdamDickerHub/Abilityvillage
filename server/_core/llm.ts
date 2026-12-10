@@ -1,4 +1,4 @@
-import { ENV } from "./env";
+import { TRPCError } from "@trpc/server";
 
 export type Role = "system" | "user" | "assistant" | "tool" | "function";
 
@@ -223,9 +223,12 @@ const resolveApiUrl = () => `${GEMINI_OPENAI_BASE}/chat/completions`;
 const geminiAuthHeaders = (): Record<string, string> =>
   process.env.GEMINI_API_KEY ? { authorization: `Bearer ${process.env.GEMINI_API_KEY}` } : {};
 
+export const isLlmConfigured = () => Boolean(process.env.GEMINI_API_KEY) || !process.env.VERCEL;
+
 const assertApiKey = () => {
-  if (!process.env.GEMINI_API_KEY && process.env.VERCEL) {
-    throw new Error("GEMINI_API_KEY is not configured");
+  if (!isLlmConfigured()) {
+    // Shown to visitors by the tRPC error handlers: a calm message, not a crash.
+    throw new TRPCError({ code: "SERVICE_UNAVAILABLE", message: "This AI feature is coming soon. Please check back shortly." });
   }
 };
 

@@ -220,15 +220,15 @@ async function dbStorageKeys(): Promise<string[]> {
   return Array.from(keys);
 }
 
-export function registerMigrationRunner(app: Express) {
-  app.get("/api/admin/migrate/run", async (req: Request, res: Response) => {
-    res.set("Cache-Control", "no-store");
-    const step = String(req.query.step ?? "");
-    if (!signatureOk(step, String(req.query.ts ?? ""), String(req.query.sig ?? ""))) return res.status(401).json({ error: "unauthorized" });
-    const started = Date.now();
+type StepResult = { status: number; body: Record<string, any> };
+const ok = (body: Record<string, any>): StepResult => ({ status: 200, body });
+
+async function runStep(step: string, offsetParam: string): Promise<StepResult> {
+  const req = { query: { offset: offsetParam } };
+  const started = Date.now();
     const budgetMs = 240_000;
     const safe = (error: unknown) => (error instanceof Error ? error.message.replace(/mysql:\/\/\S+/g, "mysql://***").slice(0, 300) : "error");
-    try {
+  try {
       if (step === "ping") {
         const out: Record<string, unknown> = {};
         for (const kind of ["source", "target"] as const) {
@@ -239,7 +239,7 @@ export function registerMigrationRunner(app: Express) {
             out[kind] = { ok: false, error: safe(error), code: (error as { code?: string })?.code };
           }
         }
-        return res.json(out);
+        return ok(out);
       }
       if (step === "schema") {
         const tables = await listTables("source");
@@ -250,7 +250,7 @@ export function registerMigrationRunner(app: Express) {
           const ddl = String(rows[0]?.["Create Table"] ?? "").replace(/^CREATE TABLE /, "CREATE TABLE IF NOT EXISTS ");
           try { await pool("target").query(ddl); created++; } catch (error) { failed.push({ table, error: safe(error) }); }
         }
-        return res.json({ tables: tables.length, created, failed });
+        return ok({ tables: tables.length, created, failed });
       }
       if (step === "copy") {
         await ensureProgressTable();
@@ -276,7 +276,7 @@ export function registerMigrationRunner(app: Express) {
           if (Date.now() - started >= budgetMs) break;
         }
         const [doneRows] = await pool("target").query<RowDataPacket[]>("SELECT COUNT(*) AS n FROM _av_migration_progress WHERE done = TRUE");
-        return res.json({ tablesDone: Number(doneRows[0]?.n ?? 0), tablesTotal: tables.length, thisRun: log });
+        return ok({ tablesDone: Number(doneRows[0]?.n ?? 0), tablesTotal: tables.length, thisRun: log });
       }
       if (step === "status") {
         const tables = await listTables("source");
@@ -284,7 +284,7 @@ export function registerMigrationRunner(app: Express) {
         const targetTables = new Set(await listTables("target"));
         for (const table of tables) out.push({ table, source: await countRows("source", table), target: targetTables.has(table) ? await countRows("target", table) : null });
         const mismatched = out.filter(row => row.source !== row.target);
-        return res.json({ tables: out.length, mismatched, all: out });
+        return ok({ tables: out.length, mismatched, all: out });
       }
       if (step === "files") {
         const keys = Array.from(new Set([...(CODE_STORAGE_KEYS as string[]), ...(await dbStorageKeys())])).filter(key => key && !key.includes(".."));
@@ -315,12 +315,21 @@ export function registerMigrationRunner(app: Express) {
           }));
           index += batch.length;
         }
-        return res.json({ total: keys.length, nextOffset: index, done: index >= keys.length, results, failures: failures.slice(0, 50) });
+        return ok({ total: keys.length, nextOffset: index, done: index >= keys.length, results, failures: failures.slice(0, 50) });
       }
-      return res.status(400).json({ error: "unknown step" });
+      return { status: 400, body: { error: "unknown step" } };
     } catch (error) {
-      return res.status(500).json({ error: safe(error), code: (error as { code?: string })?.code });
+      return { status: 500, body: { error: error instanceof Error ? error.message.replace(/mysql:\/\/\S+/g, "mysql://***").slice(0, 300) : "error", code: (error as { code?: string })?.code } };
     }
+}
+
+export function registerMigrationRunner(app: Express) {
+  app.get("/api/admin/migrate/run", async (req: Request, res: Response) => {
+    res.set("Cache-Control", "no-store");
+    const step = String(req.query.step ?? "");
+    if (!signatureOk(step, String(req.query.ts ?? ""), String(req.query.sig ?? ""))) return res.status(401).json({ error: "unauthorized" });
+    const result = await runStep(step, String(req.query.offset ?? "0"));
+    return res.status(result.status).json(result.body);
   });
 }
 
@@ -380,14 +389,10 @@ export function registerMigrationCron(app: Express) {
     const setState = (k: string, v: string) => t.query("INSERT INTO _av_migration_state (k, v) VALUES (?, ?) ON DUPLICATE KEY UPDATE v = VALUES(v)", [k, v]);
     try {
       const step = phase === "verify" ? "status" : phase;
-      const ts = String(Math.floor(Date.now() / 1000));
-      const sig = createHmac("sha256", process.env.CRON_SECRET ?? "").update(`${step}:${ts}`).digest("hex");
-      const origin = `${req.protocol}://${req.get("host")}`;
-      const offset = phase === "files" ? `&offset=${encodeURIComponent(state.files_offset ?? "0")}` : "";
-      const response = await fetch(`${origin}/api/admin/migrate/run?step=${step}&ts=${ts}&sig=${sig}${offset}`, { signal: AbortSignal.timeout(285_000) });
-      const result = (await response.json()) as Record<string, any>;
+      const response = await runStep(step, state.files_offset ?? "0");
+      const result = response.body;
       let next = phase;
-      if (response.ok) {
+      if (response.status === 200) {
         if (phase === "ping" && result.source?.ok && result.target?.ok) next = "schema";
         else if (phase === "schema" && !(result.failed?.length)) next = "copy";
         else if (phase === "copy" && result.tablesDone === result.tablesTotal) next = "verify";

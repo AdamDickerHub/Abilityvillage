@@ -74,6 +74,9 @@ export async function transcribeAudio(
 ): Promise<TranscriptionResponse | TranscriptionError> {
   try {
     // Step 1: Validate environment configuration
+    if (!process.env.GEMINI_API_KEY && process.env.VERCEL) {
+      return { error: "Speech transcription is coming soon.", code: "SERVICE_ERROR", details: "Transcription is not configured yet" };
+    }
     let audioBuffer: Buffer;
     let mimeType: string;
     try {
