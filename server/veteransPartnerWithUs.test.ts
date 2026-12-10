@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
-const root = "/home/ubuntu/abilityhub";
+const root = process.cwd();
 const read = (relative: string) => readFileSync(resolve(root, relative), "utf8");
 
 describe("Veterans Partner with Us page", () => {
@@ -41,7 +41,7 @@ describe("Veterans Partner with Us page", () => {
     const hub = read("client/src/pages/Veterans.tsx");
     const vite = read("server/_core/vite.ts");
 
-    expect(app).toContain('import VeteransPartnerWithUs from "./pages/veterans/VeteransPartnerWithUs"');
+    expect(app).toContain('const VeteransPartnerWithUs = lazy(() => import("./pages/veterans/VeteransPartnerWithUs"));');
     expect(app).toContain('<Route path="/veterans/partner-with-us" component={VeteransPartnerWithUs} />');
     expect(hub).toContain('href="/veterans/partner-with-us"');
     expect(hub).toContain("Partner with us");

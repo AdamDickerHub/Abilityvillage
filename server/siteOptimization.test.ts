@@ -23,14 +23,12 @@ describe("site optimization safeguards", () => {
     expect(triage).toContain('requestedTab === "jobs" || requestedTab === "removals"');
   });
 
-  it("prioritizes hero imagery and defers noncritical homepage imagery", async () => {
+  it("prioritizes hero imagery and keeps the homepage free of heavy imagery", async () => {
     const home = await source("client/src/pages/Home.tsx");
     const pageLayout = await source("client/src/components/PageLayout.tsx");
 
-    expect(home).toContain('fetchPriority="high"');
-    expect(home).toContain('loading="eager"');
-    expect(home.match(/loading="lazy"/g)?.length).toBeGreaterThanOrEqual(8);
-    expect(home.match(/decoding="async"/g)?.length).toBeGreaterThanOrEqual(9);
+    // The redesigned homepage is text and icon only: no hero video or photos to load.
+    expect(home).not.toMatch(/<img\b|<video\b/);
     expect(pageLayout).toContain('loading="eager"');
     expect(pageLayout).toContain('fetchPriority="high"');
   });

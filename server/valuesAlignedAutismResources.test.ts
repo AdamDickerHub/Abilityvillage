@@ -5,9 +5,6 @@ import { conditions } from "../client/src/data/conditions";
 // Needs a running dev server and Chromium: run with `pnpm test:browser`.
 const RUN_BROWSER_TESTS = Boolean(process.env.RUN_BROWSER_TESTS);
 
-// Needs a running dev server and Chromium: run with `pnpm test:browser`.
-const RUN_BROWSER_TESTS = Boolean(process.env.RUN_BROWSER_TESTS);
-
 describe("values-aligned autism resource presentation", () => {
   it("does not retain Autism Speaks in active condition or directory recommendations", () => {
     const autism = conditions.find((condition) => condition.slug === "autism-spectrum-disorder");

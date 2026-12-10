@@ -9,6 +9,8 @@ const app = read("../client/src/App.tsx");
 const main = read("../client/src/main.tsx");
 const html = read("../client/index.html");
 const server = read("./_core/index.ts");
+// Middleware and routes are registered in the shared app factory used by dev and Vercel.
+const appFactory = read("./_core/app.ts");
 
 // Independent acceptance map: aliases are explicitly authorized, never derived
 // from the product hostname registry or guessed from canonical hub keys.
@@ -141,7 +143,7 @@ describe("standalone hub root integration", () => {
       const key = ts.isStringLiteral(property.name) ? property.name.text : property.name.getText(file);
       return [key, property.initializer.getText(file)];
     });
-    expect(entries).toHaveLength(30);
+    expect(entries).toHaveLength(32);
     expect(entries.filter(([key]) => key === "gardening")).toEqual([["gardening", "Gardening"]]);
     expect(Object.fromEntries(entries.filter(([key]) => expectedHubs.some(hub => hub.key === key)))).toEqual(Object.fromEntries(expectedHubs.map(hub => [hub.key, hub.component])));
     expect(app).toContain('<Route path="/" component={RootPage} />');
@@ -182,22 +184,31 @@ describe("standalone hub root integration", () => {
     expect(main).not.toContain("window.location.replace");
     expect(main).not.toContain("window.setTimeout");
     expect(main).not.toContain("Continue to your resource hub");
-    expect(main).toMatch(/const queryClient = new QueryClient\(\);\s*initializePerformanceMeasurement\(\);/);
+    // Bootstrap now hydrates server-rendered HTML when present and otherwise renders once.
+    expect(main).toContain("const queryClient = new QueryClient();");
+    expect(main).toContain("initializePerformanceMeasurement();");
+    expect(main.indexOf("initializePerformanceMeasurement();")).toBeLessThan(main.indexOf("const rootElement"));
     expect(main.match(/createRoot\(/g)).toHaveLength(1);
-    expect(main).toMatch(/createRoot\(document\.getElementById\("root"\)!\)\.render\(\s*<trpc\.Provider/);
+    expect(main).toContain('const rootElement = document.getElementById("root")!;');
+    expect(main).toMatch(/const tree = \(\s*<trpc\.Provider/);
+    expect(main).toContain("if (rootElement.hasChildNodes()) hydrateRoot(rootElement, tree, { onRecoverableError: () => undefined });");
+    expect(main).toContain("else createRoot(rootElement).render(tree);");
     expect(main).toContain("<App />");
   });
 
   it("does not register obsolete hostname middleware and preserves OAuth, API, and analytics", () => {
-    expect(server).not.toContain("hubSubdomainRedirectMiddleware");
-    expect(server).not.toContain("x-forwarded-host");
-    expect(server).toContain("registerOAuthRoutes(app);");
-    expect(server).toContain("createExpressMiddleware({");
+    for (const entry of [server, appFactory]) {
+      expect(entry).not.toContain("hubSubdomainRedirectMiddleware");
+      expect(entry).not.toContain("x-forwarded-host");
+    }
+    // Manus OAuth was replaced by first-party password auth after the Vercel migration.
+    expect(appFactory).toContain("registerPasswordAuthRoutes(app);");
+    expect(appFactory).toContain("createExpressMiddleware({");
     expect(main).toContain("if (!isUnauthorized || !isProtectedBrowserPath()) return;");
     expect(main).toContain('url: "/api/trpc"');
     expect(main).toContain("reportUnhandledClientCrash");
     expect(html).toContain("G-DYVCDHKSSE");
-    expect(html).toContain("%VITE_ANALYTICS_ENDPOINT%/umami");
+    // The Manus-hosted Umami analytics script was removed in the Vercel migration; GA4 remains.
     expect(html).toContain('src="/src/main.tsx"');
   });
 });

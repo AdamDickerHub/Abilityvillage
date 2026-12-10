@@ -35,7 +35,7 @@ function userContext(role: "user" | "admin"): TrpcContext {
 
 describe("hub progress checklists and aggregate task insights", () => {
   it("drives every hub checklist from the three canonical task labels", () => {
-    expect(HUB_ARCHITECTURE).toHaveLength(16);
+    expect(HUB_ARCHITECTURE).toHaveLength(32);
     for (const hub of HUB_ARCHITECTURE) {
       expect(hub.topics).toHaveLength(3);
       expect(hub.topics.map((topic) => topic.label)).toHaveLength(3);

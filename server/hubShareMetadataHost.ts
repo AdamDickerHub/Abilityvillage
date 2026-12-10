@@ -4,11 +4,11 @@ import { getHubWebsite } from "../shared/hubWebsite";
 /**
  * HTML share metadata only — never routing, authentication, redirects or user identity.
  *
- * The Manus gateway replaces Host with the internal origin host and supplies both
- * X-Original-Host and X-Forwarded-Host. Live controls on 2026-11-05 confirmed that
- * it overwrites caller-supplied copies on both central and alias URLs. Require two
+ * On Vercel the app trusts exactly one proxy hop (server/_core/app.ts), so
+ * req.hostname is the host Vercel's edge received. The X-Original-Host /
+ * X-Forwarded-Host fallback below (from the former Manus gateway) still requires two
  * single, agreeing exact-allowlist values; never pick from comma-separated chains.
- * Do not set Express trust proxy or modify req.hostname / headers.host.
+ * Never modify req.hostname / headers.host here.
  */
 export function getHubShareMetadataHostname(
   request: Pick<Request, "hostname" | "headers">

@@ -1,32 +1,30 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
+// The hero table of contents was replaced by the shared sticky "On this hub"
+// navigation (HubSecondaryNavigation) rendered by PageLayout beneath hub heroes.
 const layout = readFileSync(new URL("../client/src/components/PageLayout.tsx", import.meta.url), "utf8");
-const contents = readFileSync(new URL("../client/src/components/HubHeroTableOfContents.tsx", import.meta.url), "utf8");
+const navigation = readFileSync(new URL("../client/src/components/HubSecondaryNavigation.tsx", import.meta.url), "utf8");
 const parents = readFileSync(new URL("../client/src/pages/Parents.tsx", import.meta.url), "utf8");
-const funding = readFileSync(new URL("../client/src/pages/FundingHub.tsx", import.meta.url), "utf8");
-const education = readFileSync(new URL("../client/src/pages/EducationHub.tsx", import.meta.url), "utf8");
-const housing = readFileSync(new URL("../client/src/pages/HousingHub.tsx", import.meta.url), "utf8");
 
 describe("hub hero table of contents", () => {
-  it("keeps an accessible hero navigation control and stable generated anchors", () => {
-    expect(contents).toContain('aria-label="Jump to a section of this hub"');
-    expect(contents).toContain('document.querySelectorAll<HTMLElement>("main h2")');
-    expect(contents).toContain("heading.classList.add(\"scroll-mt-28\")");
+  it("keeps an accessible hub navigation control and stable generated anchors", () => {
+    expect(navigation).toContain("aria-label={`Navigate ${title.toLowerCase()}`}");
+    expect(navigation).toContain('document.querySelector("[data-hub-content]")');
+    expect(navigation).toContain('querySelectorAll<HTMLElement>("h2")');
+    expect(navigation).toContain('heading.classList.add("scroll-mt-32")');
+    expect(navigation).toContain("focus:ring-2");
   });
 
   it("enables the shared control for every top-level community hub", () => {
     expect(layout).toContain('section === "community" && breadcrumb?.length === 1');
     expect(layout).not.toContain("primaryHubRoots");
-    expect(layout).toContain("effectiveHubContents");
-    expect(layout).toContain("HubHeroTableOfContents");
+    expect(layout).toContain("effectiveSecondaryNavigation");
+    expect(layout).toContain('<HubSecondaryNavigation title="On this hub" />');
   });
 
-  it("preserves tailored or automatic hero navigation for representative hubs", () => {
-    expect(parents).toContain("hubTableOfContents={[");
+  it("renders representative hubs through the shared community layout", () => {
+    expect(parents).toContain('<PageLayout section="community"');
     expect(parents).toContain('href: "#parents-guides"');
-    expect(funding).toContain('<HubHeroTableOfContents items="auto" hubKey="/funding" />');
-    expect(education).toContain('<HubHeroTableOfContents items="auto" hubKey="/education" />');
-    expect(housing).toContain('<HubHeroTableOfContents items="auto" hubKey="/housing" />');
   });
 });

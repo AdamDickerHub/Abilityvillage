@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
-const root = "/home/ubuntu/abilityhub";
+const root = process.cwd();
 const read = (relative: string) => readFileSync(resolve(root, relative), "utf8");
 
 describe("New York dentistry source-review workflow", () => {

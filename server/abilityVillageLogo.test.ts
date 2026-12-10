@@ -75,7 +75,8 @@ describe("Supplied Ability Village emblem outside menu bars", () => {
     expect(html.match(/property="og:image"[^>]*>/)?.[0]).not.toContain("ability-village-emblem");
     expect(source("client/src/pages/education/SchoolOptionsGuide.tsx")).toContain(ABILITY_VILLAGE_LOGO.url);
   });
-  it("adds the shared emblem in all four intended body branding page components", () => {
-    for (const path of ["Home", "About", "AbilityVillageOnePager", "AudienceOnePager"]) expect(source(`client/src/pages/${path}.tsx`)).toContain("<AbilityVillageLogo");
+  it("adds the shared emblem in the intended body branding page components", () => {
+    // The redesigned home page no longer carries a body emblem.
+    for (const path of ["About", "AbilityVillageOnePager", "AudienceOnePager"]) expect(source(`client/src/pages/${path}.tsx`)).toContain("<AbilityVillageLogo");
   });
 });

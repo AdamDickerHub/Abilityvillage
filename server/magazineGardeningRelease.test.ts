@@ -9,7 +9,8 @@ import { getHubWebsite, HUB_SUBDOMAIN_PREFIXES } from "../shared/hubWebsite";
 const read = (file: string) => readFileSync(file, "utf8");
 const html = read("client/index.html");
 const magazine = read("client/src/pages/AbilityVillageMagazine.tsx");
-const garden = read("client/src/pages/Gardening.tsx");
+// Gardening.tsx is prettier-formatted, so compare whitespace-normalized text.
+const garden = read("client/src/pages/Gardening.tsx").replace(/\s+/g, " ");
 const escaped = (s: string) => s.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 
 describe("New magazine preview and public Gardening hub", () => {
@@ -35,9 +36,9 @@ describe("New magazine preview and public Gardening hub", () => {
     expect((rendered.match(/name="twitter:image"/g)||[])).toHaveLength(1);
   });
   it("publishes Gardening once across all public hub registries and includes New Roots", () => {
-    expect(HUB_ARCHITECTURE).toHaveLength(30);
-    expect(PUBLIC_HUB_WEBSITE_KEYS).toHaveLength(30);
-    expect(FOOTER_HUBS).toHaveLength(30);
+    expect(HUB_ARCHITECTURE).toHaveLength(32);
+    expect(PUBLIC_HUB_WEBSITE_KEYS).toHaveLength(32);
+    expect(FOOTER_HUBS).toHaveLength(32);
     expect(HUB_ARCHITECTURE.filter(h=>h.id==='gardening')).toHaveLength(1);
     expect(HUB_ARCHITECTURE.filter(h=>h.id==='new-roots')).toHaveLength(1);
     expect(HUB_ARCHITECTURE.find(h=>h.id==='gardening')?.groupId).toBe('community-participation');

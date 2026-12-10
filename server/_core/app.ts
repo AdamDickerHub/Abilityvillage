@@ -34,7 +34,10 @@ const EDGE_CACHEABLE_PROCEDURES = new Set([
 export function createApp(options: { serveClient?: boolean } = {}): Express {
   const app = express();
   app.disable("x-powered-by");
-  app.set("trust proxy", true);
+  // Behind exactly one proxy (Vercel's edge, which sets X-Forwarded-For/-Host itself):
+  // trust that single hop so req.ip (login rate limits) and req.hostname are the real
+  // visitor and host, without trusting any longer caller-supplied chain.
+  app.set("trust proxy", 1);
   // Vercel passes a short-lived OIDC token per request; AI Gateway uses it.
   app.use((req, _res, next) => {
     rememberVercelOidcToken(req.headers["x-vercel-oidc-token"] as string | undefined);

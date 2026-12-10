@@ -30,7 +30,9 @@ describe("crawler-visible canonicalization", () => {
     const condition = readFileSync(resolve(root, "client/src/pages/ConditionDetail.tsx"), "utf8");
     expect(seo).toContain('getCanonicalUrl } from "@shared/canonicalUrl"');
     expect(seo).toContain('const fullUrl = getCanonicalUrl(url, requestUrl)');
-    expect(condition).toContain('document.querySelector(\'link[rel="canonical"]\')');
-    expect(condition).toContain('canonical.setAttribute("href", url)');
+    // Condition pages now render their canonical through the shared SEO component.
+    expect(condition).toContain('import SEO from "@/components/SEO"');
+    expect(condition).toContain("url={`/conditions/${condition.slug}`}");
+    expect(condition).not.toContain('document.querySelector(\'link[rel="canonical"]\')');
   });
 });

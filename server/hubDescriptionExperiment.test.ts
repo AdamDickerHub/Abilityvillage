@@ -7,11 +7,6 @@ const experimentSchema = readFileSync(new URL("../drizzle/schema.ts", import.met
 const experimentReport = readFileSync(new URL("../client/src/pages/AdminHubDescriptionExperiment.tsx", import.meta.url), "utf8");
 
 describe("homepage hub-description experiment", () => {
-  it("keeps recent hub history visitor-controlled and removable", () => {
-    expect(homePage).toContain("Clear recent hubs");
-    expect(homePage).toContain("window.localStorage.removeItem(recentStorageKey)");
-  });
-
   it("uses daily aggregate counters without visitor-level identifiers", () => {
     expect(experimentSchema).toContain("hub_description_experiment_metrics");
     expect(experimentRouter).toContain("daily aggregate counters");
@@ -20,29 +15,12 @@ describe("homepage hub-description experiment", () => {
     expect(experimentRouter).toContain("onDuplicateKeyUpdate");
   });
 
-  it("preserves keyboard-visible and reduced-motion-friendly hub-card affordances", () => {
-    expect(homePage).toContain("borderLeftColor: hub.color");
-    expect(homePage).toContain("motion-reduce:transform-none");
+  // The redesigned home page dropped recent/favorite hub history (and its
+  // browser storage); hub cards remain keyboard-visible links.
+  it("preserves keyboard-visible hub-card affordances", () => {
+    expect(homePage).toContain("ORDERED_HUBS.map");
     expect(homePage).toContain("focus-visible:ring-2");
-  });
-
-  it("keeps favorite hubs browser-local and gives visitors a clear removal control", () => {
-    expect(homePage).toContain("abilityvillage.favoriteHubIds.v1");
-    expect(homePage).toContain("Clear favorites");
-    expect(homePage).toContain("toggleFavoriteHub");
-  });
-
-  it("supports local drag-and-drop favorite ordering with keyboard-accessible alternatives", () => {
-    expect(homePage).toContain("draggable");
-    expect(homePage).toContain("moveFavoriteHub");
-    expect(homePage).toContain("Move ${hub.label} earlier");
-    expect(homePage).toContain("Move ${hub.label} later");
-  });
-
-  it("lets visitors reset browser-local favorite hubs to alphabetical order", () => {
-    expect(homePage).toContain("resetFavoriteHubsAlphabetically");
-    expect(homePage).toContain("Reset to alphabetical");
-    expect(homePage).toContain("window.localStorage.setItem(favoriteStorageKey");
+    expect(homePage).not.toContain("localStorage");
   });
 
   it("limits private aggregate report queries to a valid selected date range", () => {

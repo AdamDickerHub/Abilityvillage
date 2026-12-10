@@ -8,21 +8,27 @@ import { PUBLIC_HUB_WEBSITE_KEYS, getHubWebsiteContentForPath, hubWebsiteContent
 import { getHubWebsite, getHubWebsiteCrisisHref, HUB_SUBDOMAIN_PREFIXES } from "../shared/hubWebsite";
 
 const root = resolve(import.meta.dirname, "..");
-const page = readFileSync(resolve(root, "client/src/pages/Gardening.tsx"), "utf8");
+// Source is prettier-formatted across lines; compare whitespace-normalized text.
+const flatten = (text: string) =>
+  text
+    .replace(/([({>])\s*\n\s*/g, "$1")
+    .replace(/\s*\n\s*([)}<])/g, "$1")
+    .replace(/\s+/g, " ");
+const page = flatten(readFileSync(resolve(root, "client/src/pages/Gardening.tsx"), "utf8"));
 const app = readFileSync(resolve(root, "client/src/App.tsx"), "utf8");
-const header = readFileSync(resolve(root, "client/src/components/Header.tsx"), "utf8");
+const header = flatten(readFileSync(resolve(root, "client/src/components/MainNavigation.tsx"), "utf8"));
 const home = readFileSync(resolve(root, "client/src/pages/Home.tsx"), "utf8");
 const directory = readFileSync(resolve(root, "client/src/pages/SupportHubs.tsx"), "utf8");
-const masthead = readFileSync(resolve(root, "client/src/components/HubWebsiteHeader.tsx"), "utf8");
+const masthead = flatten(readFileSync(resolve(root, "client/src/components/HubWebsiteHeader.tsx"), "utf8"));
 
 describe("Published Gardening hub", () => {
-  it("preserves Gardening among all 30 public hubs without adding an alias", () => {
+  it("preserves Gardening among all 32 public hubs without adding an alias", () => {
     expect(app).toContain('<Route path="/gardening" component={Gardening} />');
-    expect(PUBLIC_HUB_WEBSITE_KEYS).toHaveLength(30);
-    expect(HUB_ARCHITECTURE).toHaveLength(30);
+    expect(PUBLIC_HUB_WEBSITE_KEYS).toHaveLength(32);
+    expect(HUB_ARCHITECTURE).toHaveLength(32);
     const hubs = getGroupedPublishedHubs().flatMap(group => group.hubs);
-    expect(hubs).toHaveLength(30);
-    expect(new Set(hubs.map(hub => hub.id)).size).toBe(30);
+    expect(hubs).toHaveLength(32);
+    expect(new Set(hubs.map(hub => hub.id)).size).toBe(32);
     expect(hubs.filter(hub => hub.id === "gardening")).toHaveLength(1);
     expect(hubs.filter(hub => hub.id === "new-roots")).toHaveLength(1);
     expect(FOOTER_HUBS.filter(hub => hub.key === "gardening")).toEqual([
@@ -41,14 +47,13 @@ describe("Published Gardening hub", () => {
     expect(page).toContain('<Header hubWebsiteKey="gardening" />');
     expect(page).toContain('<Footer hubWebsiteKey="gardening" />');
     expect(header).toContain("getPrioritizedHubGroups()");
-    expect(header).toContain("hubs: group.hubs.filter((hub) => hub.id !== LEADING_HUB_KEY)");
+    expect(header).toContain("hubs: group.hubs.filter(hub => hub.id !== LEADING_HUB_KEY)");
     expect(header.match(/groupedMenuHubs\.map/g)).toHaveLength(2);
     expect(header).toContain('data-testid="header-neurodiversity-feature"');
     expect(header).toContain('data-testid="mobile-neurodiversity-feature"');
     expect(header.match(/Browse all \{totalHubCount\} hubs/g)).toHaveLength(2);
-    expect(home).toContain("Browse ${HUB_ARCHITECTURE.length} hubs");
-    expect(home).toContain("View all {HUB_ARCHITECTURE.length} hubs");
-    expect(home).toContain("poster={ABILITY_VILLAGE_LOGO.src}");
+    // Redesigned home page: one hub grid with a live count link to /hubs.
+    expect(home).toContain("All {HUB_ARCHITECTURE.length} hubs");
     expect(directory).toContain("{visibleHubCount} of {totalHubCount} hubs shown");
     expect(masthead).toContain('<span className="text-[#0d7377]">Ability</span><span className="text-[#ad4e20]"> Village</span>');
   });

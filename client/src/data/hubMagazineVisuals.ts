@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Accessibility, Baby, BookOpen, Compass, Cpu, HandHeart, HeartPulse, Home, Landmark, Medal, Plane, Scale, Smile, Sprout, Star, UsersRound } from "lucide-react";
+import { Accessibility, Baby, BookOpen, Compass, Cpu, HandHeart, HeartPulse, Home, Landmark, Medal, Plane, PiggyBank, Scale, Smile, Sprout, Star, Sun, UsersRound } from "lucide-react";
 import { ADDITIONAL_HUB_NAMES as ADDITIONAL_HUBS } from "@shared/hubNavIndex";
 import { getHubBadge } from "@shared/hubBadges";
 
@@ -32,6 +32,8 @@ const BASE_VISUALS: Record<string, HubMagazineVisual> = {
   history: { hubId: "history", magazineLabel: "Accessible History & Storytelling", icon: Compass, accent: "#0f766e", wash: "#ecfdf5" },
   "new-roots": { hubId: "new-roots", magazineLabel: "New Roots — Newcomer Support", icon: UsersRound, accent: "#0f766e", wash: "#ecfdf5" },
   gardening: { hubId: "gardening", magazineLabel: "Gardening", icon: Sprout, accent: "#166534", wash: "#f0fdf4" },
+  faith: { hubId: "faith", magazineLabel: "Faith & Belonging", icon: Sun, accent: "#a16207", wash: "#fefce8" },
+  finance: { hubId: "finance", magazineLabel: "Finance & Money Planning", icon: PiggyBank, accent: "#0369a1", wash: "#f0f9ff" },
 };
 
 /** Labels do not imply provider approval. Each supplied badge belongs to exactly one matching hub. */

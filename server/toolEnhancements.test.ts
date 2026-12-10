@@ -120,7 +120,10 @@ describe("Speech Progress Tracker enhancements", () => {
 describe("Veterans crisis situations guide", () => {
   const guide = projectFile("client/src/pages/veterans/VeteransCrisisSituations.tsx");
   const veteransHub = projectFile("client/src/pages/Veterans.tsx");
-  const header = projectFile("client/src/components/Header.tsx");
+  // Hub navigation now comes from the Veterans hub-website header (stacked under
+  // the main navigation), whose urgent-help link points at this guide.
+  const header = projectFile("client/src/components/HubWebsiteHeader.tsx");
+  const hubWebsiteContent = projectFile("shared/hubWebsiteContent.ts");
 
   it("uses clear emergency escalation, official Veteran support routes, and a print-ready fifty-situation structure", () => {
     expect(guide).toContain("If there is immediate danger, call 911");
@@ -139,7 +142,9 @@ describe("Veterans crisis situations guide", () => {
   it("features the guide in the Veterans hub and both desktop and mobile Veterans navigation", () => {
     expect(veteransHub).toContain('href: "/veterans/crisis-situations"');
     expect(veteransHub).toContain("Top 50 Crisis Situations");
-    expect(header).toContain('["Crisis Situations", "/veterans/crisis-situations"]');
-    expect(header).toContain('href: "/veterans/crisis-situations", label: "  → Crisis Situations"');
+    expect(hubWebsiteContent).toContain('crisisHref: "/veterans/crisis-situations#emergency-hotlines"');
+    expect(header).toContain("const crisisHref = getHubWebsiteCrisisHref(websiteKey);");
+    // One urgent-help link in the desktop bar and one in the mobile menu.
+    expect(header.match(/href=\{crisisHref\}/g)).toHaveLength(2);
   });
 });

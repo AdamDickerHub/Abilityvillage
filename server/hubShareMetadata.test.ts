@@ -103,16 +103,31 @@ describe("Metadata-only gateway host guards", () => {
     expect(htmlFor(request, "/admin/dental-candidates/new-york")).toContain('content="noindex, nofollow"');
     expect(htmlFor(request, "/editors")).toContain('content="noindex, nofollow"');
   });
-  it("only the two HTML response call sites use the resolver; no redirects, diagnostics or global proxy trust", () => {
+  it("only the two HTML response call sites use the resolver; no redirects or diagnostics", () => {
+    // Production HTML is served from vite.ts; the dev-server HTML path moved to viteDev.ts.
     const source = readFileSync("server/_core/vite.ts", "utf8");
-    expect(source.match(/getHubShareMetadataHostname\(req\)/g)).toHaveLength(2);
-    expect(source).not.toContain("av_share_diagnostic");
-    expect(source).not.toContain("x-av-share");
+    const devSource = readFileSync("server/_core/viteDev.ts", "utf8");
+    expect(source.match(/getHubShareMetadataHostname\(req\)/g)).toHaveLength(1);
+    expect(devSource.match(/getHubShareMetadataHostname\(req\)/g)).toHaveLength(1);
+    for (const file of [source, devSource]) {
+      expect(file).not.toContain("av_share_diagnostic");
+      expect(file).not.toContain("x-av-share");
+    }
     const entry = readFileSync("server/_core/index.ts", "utf8");
-    expect(entry).not.toMatch(/\.set\(["']trust proxy/);
+    const app = readFileSync("server/_core/app.ts", "utf8");
     expect(entry).not.toContain("getHubShareMetadataHostname");
+    expect(app).not.toContain("getHubShareMetadataHostname");
     const helper = readFileSync("server/hubShareMetadataHost.ts", "utf8");
     expect(helper).not.toContain(".redirect(");
     expect(helper).not.toContain("req.hostname =");
+  });
+
+  it("trusts exactly one proxy hop (Vercel's edge), never an unbounded forwarded chain", () => {
+    // The app factory (server/_core/app.ts) is the real entry for both dev and Vercel.
+    const entry = readFileSync("server/_core/index.ts", "utf8");
+    const app = readFileSync("server/_core/app.ts", "utf8");
+    expect(entry).not.toMatch(/\.set\(["']trust proxy/);
+    expect(app).toContain('app.set("trust proxy", 1);');
+    expect(app).not.toMatch(/\.set\(["']trust proxy["'],\s*true/);
   });
 });

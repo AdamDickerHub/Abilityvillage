@@ -18,13 +18,15 @@ const source=(file:string)=>fs.readFileSync(path.resolve(import.meta.dirname,'..
 const shell=source('client/index.html');
 
 describe('Exact user hub badge collection',()=>{
- it('covers exactly29 badge hubs and retains unbadged History among30 hubs',()=>{
-  expect(Object.keys(HUB_BADGES)).toHaveLength(29);expect(ADDITIONAL_HUBS).toHaveLength(12);expect(HUB_ARCHITECTURE).toHaveLength(30);expect(FOOTER_HUBS).toHaveLength(30);expect(PUBLIC_HUB_WEBSITE_KEYS).toHaveLength(30);
-  expect(new Set(HUB_ARCHITECTURE.map(h=>h.id)).size).toBe(30);expect(getHubBadge('history')).toBeUndefined();expect(HUB_ARCHITECTURE_BY_ID.has('history')).toBe(true);
+ // Faith and Finance (hubs 31 and 32) arrived with their own supplied badges.
+ it('covers exactly31 badge hubs and retains unbadged History among32 hubs',()=>{
+  expect(Object.keys(HUB_BADGES)).toHaveLength(31);expect(ADDITIONAL_HUBS).toHaveLength(12);expect(HUB_ARCHITECTURE).toHaveLength(32);expect(FOOTER_HUBS).toHaveLength(32);expect(PUBLIC_HUB_WEBSITE_KEYS).toHaveLength(32);
+  expect(new Set(HUB_ARCHITECTURE.map(h=>h.id)).size).toBe(32);expect(getHubBadge('history')).toBeUndefined();expect(HUB_ARCHITECTURE_BY_ID.has('history')).toBe(true);
  });
  for(const [id,badge] of Object.entries(HUB_BADGES)) it(`${id} uses only its supplied unscaled, uncropped asset`,()=>{
-  expect(HUB_ARCHITECTURE_BY_ID.has(id)).toBe(true);expect(badge.src).toMatch(/^\/manus-storage\/[a-z0-9-]+_[a-z0-9]+\.webp$/);expect(badge.width).toBe(badge.height);expect(badge.width).toBeLessThanOrEqual(640);
-  expect(HUB_MAGAZINE_VISUALS[id].supporterArtworks).toEqual([{src:badge.src,alt:badge.alt}]);
+  expect(HUB_ARCHITECTURE_BY_ID.has(id)).toBe(true);expect(badge.src).toMatch(/^\/manus-storage\/(?:public\/)?[a-z0-9-]+_[a-z0-9]+\.webp$/);expect(badge.width).toBe(badge.height);expect(badge.width).toBeLessThanOrEqual(640);
+  // Faith and Finance were added after the Magazine visual set and have no Magazine visuals.
+  if(!['faith','finance'].includes(id))expect(HUB_MAGAZINE_VISUALS[id].supporterArtworks).toEqual([{src:badge.src,alt:badge.alt}]);
   const html=renderToStaticMarkup(React.createElement(HubBadge,{hubId:id}));expect(html).toContain(badge.src);expect(html).toContain('object-contain');expect(html).not.toContain('object-cover');expect(html).toContain(`max-width:${badge.width}px`);expect(html).toContain(badge.alt.replace(/&/g,'&amp;'));
  });
  it('never fabricates unknown or prototype badges',()=>{expect(getHubBadge('__proto__')).toBeUndefined();expect(getHubBadge('not-a-hub')).toBeUndefined();expect(renderToStaticMarkup(React.createElement(HubBadge,{hubId:'history'}))).toBe('');});

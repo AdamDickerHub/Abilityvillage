@@ -5,10 +5,12 @@ import { retrieveAvailableSources } from "./automatedBlogWriter";
 describe("automated blog writer safeguards", () => {
   const handler = readFileSync(new URL("./automatedBlogWriter.ts", import.meta.url), "utf8");
   const schema = readFileSync(new URL("../drizzle/schema.ts", import.meta.url), "utf8");
-  const entrypoint = readFileSync(new URL("./_core/index.ts", import.meta.url), "utf8");
+  // Routes are registered in the shared app factory used by both the dev server and Vercel.
+  const entrypoint = readFileSync(new URL("./_core/app.ts", import.meta.url), "utf8");
 
   it("uses only a task-identity-bound cron callback and idempotent writer records", () => {
-    expect(handler).toContain("!user.isCron || !user.taskUid");
+    expect(handler).toContain("authenticateCronRequest(req)");
+    expect(handler).toContain("!user?.isCron || !user.taskUid");
     expect(handler).toContain("WHERE schedule_cron_task_uid=${user.taskUid}");
     expect(handler).toContain("already completed today");
     expect(schema).toContain('mysqlTable("automated_blog_writers"');

@@ -7,24 +7,30 @@ const source = (path: string) => readFileSync(resolve(root, path), "utf8");
 
 test("guided discovery routes visitors to existing high-intent support paths without collecting sensitive answers", () => {
   const guide = source("client/src/components/StartWithSituation.tsx");
-  const home = source("client/src/pages/Home.tsx");
+  // The redesigned home page no longer embeds the guide; the main menu's emphasized "Start Here" link leads to it.
+  const navigation = source("client/src/components/MainNavigation.tsx");
   const routes = source("client/src/App.tsx");
 
   ["new_diagnosis", "school_iep", "benefits", "find_support", "caregiving", "adult_life", "advocacy", "future", "crisis"].forEach(id => expect(guide).toContain(`id: \"${id}\"`));
   expect(guide).toContain("guided_path_selected");
   expect(guide).toContain("not your question, health details, or location");
-  expect(home).toContain("<StartWithSituation compact />");
+  expect(navigation).toContain('{ label: "Start Here", href: "/start-with-your-situation", emphasized: true }');
   expect(routes).toContain('path="/start-with-your-situation"');
 });
 
 test("phone navigation prioritizes common support paths while preserving access to the full topic list", () => {
+  // The phone menu now lives in MainNavigation.tsx: primary paths (Start Here, Directory) come
+  // first, with every hub still reachable from the grouped list and the full /hubs page.
   const header = source("client/src/components/Header.tsx");
-  expect(header).toContain("const mobileQuickPaths");
-  expect(header).toContain("Popular paths");
-  expect(header).toContain("Browse all topics &amp; hubs");
-  expect(header).toContain('data-testid="mobile-menu-toggle"');
-  expect(header).toContain('aria-modal="true"');
-  expect(header).toContain("touch-manipulation");
+  const navigation = source("client/src/components/MainNavigation.tsx");
+  const mobileMenu = navigation.slice(navigation.indexOf('id="mobile-primary-navigation"'));
+  expect(header).toContain('import MainNavigation from "./MainNavigation";');
+  expect(navigation).toContain('data-testid="mobile-menu-toggle"');
+  expect(mobileMenu).toContain('aria-modal="true"');
+  expect(mobileMenu).toContain("{primaryLinks.map(item => (");
+  expect(mobileMenu.indexOf("{primaryLinks.map(item => (")).toBeLessThan(mobileMenu.indexOf("Browse hubs by life area"));
+  expect(mobileMenu).toContain("Browse hubs by life area");
+  expect(mobileMenu).toContain("Browse all {totalHubCount} hubs");
 });
 
 test("admin triage remains individual and pending-first rather than adding bulk publication", () => {

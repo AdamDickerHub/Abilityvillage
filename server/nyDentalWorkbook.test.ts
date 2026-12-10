@@ -11,7 +11,7 @@ import { nyDentalWorkbookRouter, nyDentalWorkbookSearchSchema } from "./routers/
 const ctx = { user: null, req: { headers: {} }, res: {} } as any;
 const caller = () => nyDentalWorkbookRouter.createCaller(ctx);
 const select = (filters: Parameters<typeof matchesNyDentalWorkbookRecord>[1]) => nyDentalWorkbookRecords.filter(record => matchesNyDentalWorkbookRecord(record, filters));
-const read = (file: string) => readFileSync(`/home/ubuntu/abilityhub/${file}`, "utf8");
+const read = (file: string) => readFileSync(`${process.cwd()}/${file}`, "utf8");
 
 beforeEach(() => {
   execute.mockReset(); getDb.mockReset();

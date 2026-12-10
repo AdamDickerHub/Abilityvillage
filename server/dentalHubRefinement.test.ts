@@ -56,6 +56,8 @@ describe("Dental and Self-Advocates hub refinements", () => {
   it("removes only the Self-Advocates local directory search box", () => {
     expect(selfAdvocates).not.toContain("HubLocalDiscovery");
     expect(selfAdvocates).toContain("Open My Life Plan Organizer");
-    expect(selfAdvocates).toContain("The 4 Pillars of Self-Advocacy");
+    // The old "4 Pillars" block was replaced by the adult-led learning path; the rest of the hub remains.
+    expect(selfAdvocates).toContain("What do you need today?");
+    expect(selfAdvocates).toContain("<SelfAdvocacyLearningEntry />");
   });
 });

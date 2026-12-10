@@ -31,8 +31,8 @@ const requested = [
 ] as const;
 
 describe("Exact user-requested hub names and SEO titles", () => {
-  it("covers the seventeen original hubs, Gardening, and twelve newly reviewed hubs", () => {
-    expect(Object.keys(HUB_PAGE_TITLES).sort()).toEqual([...requested.map(([key]) => key), "gardening", ...ADDITIONAL_HUBS.map(hub => hub.id)].sort());
+  it("covers the seventeen original hubs, Gardening, twelve newly reviewed hubs, and the Faith and Finance hubs", () => {
+    expect(Object.keys(HUB_PAGE_TITLES).sort()).toEqual([...requested.map(([key]) => key), "gardening", ...ADDITIONAL_HUBS.map(hub => hub.id), "faith", "finance"].sort());
     expect(HUB_PAGE_TITLES.gardening).toEqual({ menuLabel: "Gardening", seoTitle: "Gardening & Gardens4Us Community" });
     expect(hubWebsiteContent.gardening.name).toBe(HUB_PAGE_TITLES.gardening.menuLabel);
     expect(getHubPageTitles("/gardening")).toEqual(HUB_PAGE_TITLES.gardening);

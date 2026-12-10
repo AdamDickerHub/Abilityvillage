@@ -44,7 +44,8 @@ describe("CMS role boundaries", () => {
     await expect(appRouter.createCaller(contextFor("author")).cms.pages.list({ includeDeleted: false })).resolves.toBeInstanceOf(Array);
   });
 
-  it("allows editors to access media and affiliate management", async () => {
+  // Editor scope checks read cms permission rows, so they need a live database.
+  it.skipIf(!process.env.DATABASE_URL)("allows editors to access media and affiliate management", async () => {
     const caller = appRouter.createCaller(contextFor("editor"));
     await expect(caller.cms.media.list()).resolves.toBeInstanceOf(Array);
     await expect(caller.cms.affiliates.list()).resolves.toBeInstanceOf(Array);
@@ -56,7 +57,8 @@ describe("CMS role boundaries", () => {
     await expect(caller.cms.redirects.list()).rejects.toMatchObject({ code: "FORBIDDEN" });
   });
 
-  it("enforces Phil’s assigned editing areas while withholding unassigned affiliate controls", async () => {
+  // Needs a live database holding Phil's saved scope assignment.
+  it.skipIf(!process.env.DATABASE_URL)("enforces Phil’s assigned editing areas while withholding unassigned affiliate controls", async () => {
     const caller = appRouter.createCaller(philEditorContext());
     await expect(caller.cms.permissions.mine()).resolves.toMatchObject({ scopes: expect.arrayContaining(["pages", "site_content", "media", "ai_drafts"]) });
     await expect(caller.cms.media.list()).resolves.toBeInstanceOf(Array);

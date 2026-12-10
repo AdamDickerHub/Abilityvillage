@@ -24,7 +24,8 @@ describe("editor workspace integration", () => {
     }));
   });
 
-  it("uploads an image, saves a live content block, and exposes the update publicly", async () => {
+  // Live integration: writes to the real database and Vercel Blob storage, so it only runs when both are configured.
+  it.skipIf(!process.env.DATABASE_URL || !process.env.BLOB_READ_WRITE_TOKEN)("uploads an image, saves a live content block, and exposes the update publicly", async () => {
     const caller = appRouter.createCaller(editorContext());
     const blocks = await caller.siteContent.getAll();
     const heroImage = blocks.find(block => block.contentKey === "home.hero.image");

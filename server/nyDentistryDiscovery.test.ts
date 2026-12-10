@@ -21,13 +21,14 @@ describe("New York special-needs dentistry discovery", () => {
 
     expect(dentistry).toContain('id="new-york-special-needs-dentistry"');
 	    expect(dentistry).toContain("verified New York dental listings");
-	    expect(dentistry).toContain("Published sedation options");
-	    expect(dentistry).toContain("sedation=published");
+	    // The hub now points at the approved New York dental workbook collection rather than a
+	    // general directory query, and labels sedation as directory-reported.
+	    expect(dentistry).toContain("Directory-reported sedation options");
+	    expect(dentistry).toContain("?sedation=yes");
 	    expect(dentistry).toContain("call to ask");
-	    expect(dentistry).toContain("NEW_YORK_DENTIST_DIRECTORY_HREF");
-	    expect(dentistry).toContain('profession=Dentist"');
-	    expect(dentistry).toContain("Add the Medicaid filter only when an office has published an insurance detail");
-	    expect(dentistry).toContain("trpc.directory.search.useQuery(NEW_YORK_DENTIST_QUERY");
+	    expect(dentistry).toContain("const NEW_YORK_DENTIST_DIRECTORY_HREF = NY_DENTAL_WORKBOOK_PATH;");
+	    expect(dentistry).toContain("Approval for inclusion is not clinical verification.");
+	    expect(dentistry).toContain("trpc.nyDentalWorkbook.search.useQuery(NEW_YORK_DENTIST_QUERY");
 	    expect(dentistry).toContain('directoryQuery="" defaultProfession="Dentist" defaultCountry="United States" defaultStateOrProvince="New York"');
 	    expect(dentistry).not.toContain('defaultInsurance="Medicaid"');
 	    expect(dentistry).not.toContain('directoryQuery="sensory friendly special needs dentist"');

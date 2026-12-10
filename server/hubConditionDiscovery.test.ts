@@ -24,12 +24,11 @@ describe("hub condition discovery", () => {
     expect(education).toContain("They do not determine IEP or 504 eligibility");
   });
 
-  it("adds Veterans-relevant condition paths alongside the dedicated crisis guide", () => {
-    expect(veterans).toContain("ConditionToHubCards");
-    for (const href of ["/conditions/ptsd", "/conditions/traumatic-brain-injury", "/conditions/amputations", "/conditions/chronic-pain"]) {
-      expect(veterans).toContain(href);
-    }
+  // The Veterans hub was reorganized into a stage-first navigator and no longer renders the
+  // condition-guide cards; the dedicated crisis guide and Veterans Crisis Line must remain.
+  it("keeps the dedicated Veterans crisis guide and crisis line on the reorganized hub", () => {
     expect(veterans).toContain("988 then press 1");
+    expect(veterans).toContain("Call 988, press 1. Text 838255.");
     expect(veterans).toContain('href="/veterans/crisis-situations#top-50-issues"');
   });
 });

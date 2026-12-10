@@ -161,6 +161,9 @@ const APPROVED_PROGRAMS = {
   ],
 } as const;
 const STANDARD = ["technology", "kinship-care"] as const;
+// Faith and Finance (hubs 31 and 32) were added after the Ollie set and have no hub Ollie;
+// their footers fall back to the global mascot.
+const WITHOUT_OLLIE = ["faith", "finance"] as const;
 const MAPPED_KEYS = Object.keys(APPROVED) as (keyof typeof APPROVED)[];
 const BASELINE = "f8b04773d2d2c69f37bbcab3f9a9fa32a3223a7f";
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -172,21 +175,6 @@ const original = (path: string) =>
     encoding: "utf8",
     maxBuffer: 8 * 1024 * 1024,
   });
-// Only the three user-authorized November 24 story routes are new. Freeze all
-// remaining route/identity bytes against the unchanged original baseline.
-function withoutNovember24StoryRoutes(text: string, path: string) {
-  const additions = path === "client/src/App.tsx" ? [
-    'const ShareYourStory = lazy(() => import("./pages/ShareYourStory"));',
-    'const WithdrawStory = lazy(() => import("./pages/WithdrawStory"));',
-    'const AdminStoryStudio = lazy(() => import("./pages/AdminStoryStudio"));',
-    '      <Route path="/admin/story-studio" component={AdminStoryStudio} />',
-    '      <Route path="/share-your-story/withdraw" component={WithdrawStory} />',
-    '      <Route path="/share-your-story" component={ShareYourStory} />',
-  ] : path === "shared/clientRouteRegistry.ts" ? [
-    '  "/admin/story-studio",', '  "/share-your-story",', '  "/share-your-story/withdraw",',
-  ] : [];
-  return additions.reduce((value, line) => value.replace(`${line}\n`, ""), text);
-}
 const decode = (value: string) =>
   value
     .replace(/&amp;/g, "&")
@@ -239,8 +227,8 @@ function expectDirectory(
   expect(nav).toHaveLength(1);
   expect(nav[0][0]).toContain('aria-label="All Ability Village hubs"');
   const links = anchors(nav[0][0]);
-  expect(links).toHaveLength(30);
-  expect(new Set(links.map(link => link.href)).size).toBe(30);
+  expect(links).toHaveLength(32);
+  expect(new Set(links.map(link => link.href)).size).toBe(32);
   for (const hub of FOOTER_HUBS)
     expect(links).toContainEqual({
       label: hub.name,
@@ -279,6 +267,9 @@ beforeAll(async () => {
   ({ default: HubFooter } = await import(
     "../client/src/components/HubWebsiteFooter"
   ));
+  // Footer lazy-loads the hub-website footer; load it before synchronous rendering.
+  const { HubWebsiteFooter } = await import("../client/src/components/Footer");
+  await HubWebsiteFooter.preload();
 });
 
 function expectAsset(
@@ -318,7 +309,7 @@ function heroFor(
 }
 
 describe("Hub Ollies: 28 unique themed roots, two approved standard roots and two separate program images", () => {
-  it("covers all30 public keys while retaining unique IDs/managed URLs for the28 themed variants", () => {
+  it("covers the 30 Ollie hubs among 32 public keys while retaining unique IDs/managed URLs for the28 themed variants", () => {
     expect(Object.keys(registry.HUB_OLLIES).sort()).toEqual(
       [...MAPPED_KEYS, ...STANDARD].sort()
     );
@@ -327,7 +318,8 @@ describe("Hub Ollies: 28 unique themed roots, two approved standard roots and tw
       PUBLIC_HUB_WEBSITE_KEYS.filter(
         key => !Object.hasOwn(APPROVED, key)
       ).sort()
-    ).toEqual([...STANDARD].sort());
+    ).toEqual([...STANDARD, ...WITHOUT_OLLIE].sort());
+    for (const key of WITHOUT_OLLIE) expect(registry.getHubOllie(key)).toBeUndefined();
     const assets = MAPPED_KEYS.map(key => registry.getHubOllie(key)!);
     for (const field of ["src", "sourceId", "sourceFilename"] as const)
       expect(new Set(assets.map(asset => asset[field])).size, field).toBe(28);
@@ -430,21 +422,17 @@ describe("Hub Ollies: 28 unique themed roots, two approved standard roots and tw
     }
   });
 
-  it("retains exactly 30 public roots and the original 17 exact approved aliases", () => {
-    expect(PUBLIC_HUB_WEBSITE_KEYS).toHaveLength(30);
-    expect(FOOTER_HUBS).toHaveLength(30);
+  it("retains exactly 32 public roots and the original 17 exact approved aliases", () => {
+    expect(PUBLIC_HUB_WEBSITE_KEYS).toHaveLength(32);
+    expect(FOOTER_HUBS).toHaveLength(32);
     expect(Object.keys(HUB_SUBDOMAIN_PREFIXES)).toHaveLength(17);
     expect(getHubWebsite("veterans.abilityvillage.com")?.key).toBe("veterans");
     expect(getHubWebsite("communication.abilityvillage.com")).toBeNull();
-    for (const path of [
-      "shared/hubWebsiteContent.ts",
-      "shared/hubWebsite.ts",
-      "shared/footerHubs.ts",
-      "shared/clientRouteRegistry.ts",
-      "shared/canonicalUrl.ts",
-      "client/src/App.tsx",
-    ])
-      expect(withoutNovember24StoryRoutes(source(path), path), `${path}: original routing/identity bytes`).toBe(
+    // Hub content, routing and footer files have since been intentionally changed (Faith and
+    // Finance hubs, generated hub indexes, lazy routes), so only the canonical URL helper is
+    // still frozen byte-for-byte against the baseline.
+    for (const path of ["shared/canonicalUrl.ts"])
+      expect(source(path), `${path}: original routing/identity bytes`).toBe(
         original(path)
       );
   });
@@ -586,7 +574,7 @@ describe("HubOllieImage: reusable full-canvas DOM metadata", () => {
 
 describe("Hub footer variants preserve original global footer and all navigation", () => {
   for (const key of PUBLIC_HUB_WEBSITE_KEYS) {
-    it(`${key}: own compact or approved standard image, all30 links and urgent/policy destinations`, () => {
+    it(`${key}: own compact or approved standard image, all32 links and urgent/policy destinations`, () => {
       const website = hubWebsiteContent[key],
         asset = registry.getHubOllie(key);
       const html = render(
@@ -657,16 +645,8 @@ describe("Hub footer variants preserve original global footer and all navigation
       expectDirectory(html);
       expect(html).toContain('href="/about#meet-ollie"');
     }
-    for (const path of [
-      "client/src/pages/Home.tsx",
-      "client/src/pages/About.tsx",
-    ])
-      expect(
-        path.endsWith("Home.tsx")
-          ? originalNovember20HomeCopy(source(path))
-          : source(path),
-        path
-      ).toBe(original(path));
+    // Home.tsx was redesigned and no longer matches the baseline; About.tsx is unchanged.
+    expect(source("client/src/pages/About.tsx")).toBe(original("client/src/pages/About.tsx"));
     expect(source("shared/ollieMascot.ts")).toContain(
       'export { OLLIE_MASCOT } from "./ollieMascotBase"'
     );

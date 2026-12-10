@@ -261,19 +261,21 @@ function expectPublishedLocalHref(href: string, rootPath: string) {
 }
 
 describe("All existing hub website configurations", () => {
-  it("registers the original 18 hubs and twelve newly approved badge-defined hubs", () => {
+  it("registers the original 18 hubs, twelve badge-defined hubs, and the Faith and Finance hubs", () => {
     const allKeys = [
       ...expectedKeys,
       ...ADDITIONAL_HUBS.map(hub => hub.id),
+      "faith",
+      "finance",
     ].sort();
-    expect(PUBLIC_HUB_WEBSITE_KEYS).toHaveLength(30);
+    expect(PUBLIC_HUB_WEBSITE_KEYS).toHaveLength(32);
     expect([...PUBLIC_HUB_WEBSITE_KEYS].sort()).toEqual(allKeys);
     expect(Object.keys(hubWebsiteContent).sort()).toEqual(allKeys);
     expect(HUB_ARCHITECTURE.map(hub => hub.id).sort()).toEqual(allKeys);
     expect(
       new Set(Object.values(hubWebsiteContent).map(website => website.rootPath))
         .size
-    ).toBe(30);
+    ).toBe(32);
   });
 
   it("gives every audience a different managed image URL", () => {

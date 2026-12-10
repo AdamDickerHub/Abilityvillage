@@ -12,8 +12,12 @@ function contextFor(role: Role): TrpcContext {
   };
 }
 
+// Editor scope checks and page-content blocks live in the database; those cases
+// are skipped when no DATABASE_URL is configured.
+const hasDatabase = Boolean(process.env.DATABASE_URL);
+
 describe("editor site-content authorization", () => {
-  it("allows an editor to load approved live page-content blocks", async () => {
+  it.skipIf(!hasDatabase)("allows an editor to load approved live page-content blocks", async () => {
     const blocks = await appRouter.createCaller(contextFor("editor")).siteContent.getAll();
     expect(blocks.some(block => block.contentKey === "home.hero.titlePrefix")).toBe(true);
   });
@@ -22,7 +26,7 @@ describe("editor site-content authorization", () => {
     await expect(appRouter.createCaller(contextFor("user")).siteContent.getAll()).rejects.toMatchObject({ code: "FORBIDDEN" });
   });
 
-  it("allows an editor to save an existing page-content block", async () => {
+  it.skipIf(!hasDatabase)("allows an editor to save an existing page-content block", async () => {
     const caller = appRouter.createCaller(contextFor("editor"));
     const blocks = await caller.siteContent.getAll();
     const block = blocks.find(item => item.contentKey === "home.hero.titlePrefix");

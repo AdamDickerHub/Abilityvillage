@@ -33,17 +33,19 @@ describe("community Resource Hub naming", () => {
   });
 
   it("exposes representative labels through shared navigation and landing-page metadata", () => {
-    const header = readFileSync(resolve(root, "client/src/components/Header.tsx"), "utf8");
-    const footer = readFileSync(resolve(root, "client/src/components/Footer.tsx"), "utf8");
+    const navigation = readFileSync(resolve(root, "client/src/components/MainNavigation.tsx"), "utf8");
+    const footerDirectory = readFileSync(resolve(root, "client/src/components/FooterHubDirectory.tsx"), "utf8");
+    const footerHubs = readFileSync(resolve(root, "shared/footerHubs.ts"), "utf8");
     const parents = readFileSync(resolve(root, "client/src/pages/Parents.tsx"), "utf8");
     const fosterCare = readFileSync(resolve(root, "client/src/pages/FosterCare.tsx"), "utf8");
     const veterans = readFileSync(resolve(root, "client/src/pages/Veterans.tsx"), "utf8");
     const healthHubs = readFileSync(resolve(root, "client/src/pages/HealthHubs.tsx"), "utf8");
 
-    expect(header).toContain("COMMUNITY_HUBS.map");
-    expect(footer).toContain('["Parents Resource Hub", "/parents"]');
-    expect(footer).toContain('["Foster Care Resource Hub", "/foster-care"]');
-    expect(footer).toContain('["Veterans Resource Hub", "/veterans"]');
+    // Header and footer now render every published hub from the shared generated indexes.
+    expect(navigation).toContain("getPrioritizedHubGroups()");
+    expect(navigation).toContain("groupedMenuHubs.map");
+    expect(footerDirectory).toContain("FOOTER_TOPIC_GROUPS.map");
+    for (const key of ["parents", "foster-care", "veterans"]) expect(footerHubs).toContain(`"${key}"`);
     expect(parents).toContain('title="Parents Resource Hub"');
     expect(fosterCare).toContain('title="Foster Care Resource Hub"');
     expect(veterans).toContain('title="Veterans Resource Hub"');

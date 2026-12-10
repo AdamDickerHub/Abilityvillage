@@ -52,14 +52,16 @@ describe("Shared main menu above all existing hub menus", () => {
       expect(html).toContain('data-testid="ability-main-header"');
       expect(html).not.toContain('data-testid="hub-navigation-stack"');
       expect(html).not.toContain('data-testid="hub-website-header"');
-      expect(html).toContain('href="/hubs"');
+      // "Hubs" is now a disclosure button; the /hubs link renders inside its panel when opened.
+      expect(html).toContain('aria-controls="header-hubs-panel"');
+      expect(html).toContain('href="/start-with-your-situation"');
     });
   }
-  it("retains all thirty prioritized hubs and exact published destinations", () => {
+  it("retains all thirty-two prioritized hubs and exact published destinations", () => {
     const hubs = getPrioritizedHubGroups().flatMap(group => group.hubs);
-    expect(hubs).toHaveLength(30);
+    expect(hubs).toHaveLength(32);
     expect(hubs[0].id).toBe("self-advocates");
-    expect(new Set(hubs.map(hub => hub.rootPath)).size).toBe(30);
+    expect(new Set(hubs.map(hub => hub.rootPath)).size).toBe(32);
     const main = source("client/src/components/MainNavigation.tsx");
     expect(main).toContain('href={hub.rootPath}');
     expect(main).toContain('const NavLink = hubMode ? MainSiteLink : Link;');

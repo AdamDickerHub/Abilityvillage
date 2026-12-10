@@ -241,10 +241,14 @@ describe("unsupported static identifiers and actual guide preservation", () => {
     });
   }
   it("does not leave a prior missing noindex or old medical schema on actual condition navigation", () => {
+    // Condition metadata now goes through the shared SEO component, which resets robots from
+    // the indexing policy and replaces previously injected JSON-LD on every navigation.
     const source = read("client/src/pages/ConditionDetail.tsx");
-    expect(source).toContain('setMeta("robots", getRobotsPolicy(');
-    expect(source).toContain('?? "index, follow"');
-    expect(source).toContain("script[data-condition-ld], script[data-condition-faq-ld], script[data-condition-bc-ld]");
+    const seo = read("client/src/components/SEO.tsx");
+    expect(source).not.toContain("noindex");
+    expect(seo).toContain("const robotsPolicy = getRobotsPolicy(requestPath) ?? pageRobots;");
+    expect(seo).toContain("setMeta('meta[name=\"robots\"]', 'name=robots', robotsPolicy);");
+    expect(seo).toContain("document.querySelectorAll('script[data-av-jsonld]').forEach(el => el.remove());");
     expect(source).toContain("const condition = conditions.find(c => c.slug === slug)");
     expect(source).toContain("<ConditionSEO condition={condition} hub={hub} />");
   });

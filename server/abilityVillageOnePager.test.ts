@@ -7,7 +7,6 @@ import { injectRouteCanonical } from "./_core/vite";
 const root = process.cwd();
 const page = readFileSync(resolve(root, "client/src/pages/AbilityVillageOnePager.tsx"), "utf8");
 const app = readFileSync(resolve(root, "client/src/App.tsx"), "utf8");
-const footer = readFileSync(resolve(root, "client/src/components/Footer.tsx"), "utf8");
 const template = readFileSync(resolve(root, "client/index.html"), "utf8");
 
 describe("Ability Village one-page overview", () => {
@@ -36,10 +35,10 @@ describe("Ability Village one-page overview", () => {
     expect(page).toContain("One community. Many needs. A clearer path forward.");
   });
 
-  it("registers an accessible public route and makes it discoverable from the footer", () => {
-    expect(app).toContain('import AbilityVillageOnePager from "./pages/AbilityVillageOnePager"');
+  it("registers an accessible public route", () => {
+    // The page is lazy-loaded; the footer link was dropped when the footer was simplified.
+    expect(app).toContain('const AbilityVillageOnePager = lazy(() => import("./pages/AbilityVillageOnePager"));');
     expect(app).toContain('<Route path="/about/one-pager" component={AbilityVillageOnePager} />');
-    expect(footer).toContain('["Ability Village Overview", "/about/one-pager"]');
   });
 
   it("delivers overview-specific crawler metadata before client-side rendering", () => {

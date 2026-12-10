@@ -9,8 +9,8 @@ const source = (path: string) => readFileSync(new URL(`../${path}`, import.meta.
 describe("Organized footer and requested hub priority", () => {
   it("preserves every published hub exactly once in six clear footer topics", () => {
     const hubs = FOOTER_TOPIC_GROUPS.flatMap(group => group.hubs);
-    expect(hubs).toHaveLength(30);
-    expect(new Set(hubs.map(hub => hub.key)).size).toBe(30);
+    expect(hubs).toHaveLength(32);
+    expect(new Set(hubs.map(hub => hub.key)).size).toBe(32);
     expect(hubs.map(hub => hub.key).sort()).toEqual(FOOTER_HUBS.map(hub => hub.key).sort());
     expect(FOOTER_TOPIC_GROUPS.map(group => group.title)).toEqual([
       "Learning & Neurodiversity", "Families & Care", "Health & Wellbeing",
@@ -36,9 +36,11 @@ describe("Organized footer and requested hub priority", () => {
     expect(groups[0].hubs[0].id).toBe(LEADING_HUB_KEY);
     const actual = groups.flatMap(group => group.hubs);
     const original = getGroupedPublishedHubs().flatMap(group => group.hubs);
-    expect(actual).toHaveLength(30);
+    expect(actual).toHaveLength(32);
     expect(actual.map(hub => hub.id).sort()).toEqual(original.map(hub => hub.id).sort());
-    for (const hub of actual) expect(original).toContain(hub);
+    // Navigation entries come from the small generated nav index, so compare their shared fields.
+    for (const hub of actual)
+      expect(original).toContainEqual(expect.objectContaining({ id: hub.id, rootPath: hub.rootPath, title: hub.title, groupId: hub.groupId }));
   });
   it("lists New Roots normally and reserves only Neurodiversity for the leading entry", () => {
     const header = source("client/src/components/MainNavigation.tsx");
@@ -46,7 +48,7 @@ describe("Organized footer and requested hub priority", () => {
     expect(header).toContain('data-testid="mobile-neurodiversity-feature"');
     expect(header).toContain("hub.id !== LEADING_HUB_KEY");
     expect(header).not.toMatch(/new-roots-feature|Explore New Roots|hub.id !== "new-roots"/);
-    expect(header).toContain('<Accessibility className="h-6 w-6" />');
+    expect(header).toContain('<Accessibility aria-hidden="true" className="h-6 w-6" />');
     const directory = source("client/src/pages/SupportHubs.tsx");
     expect(directory).toContain("getPrioritizedHubGroups()");
     expect(directory).toContain('data-testid="hub-directory-neurodiversity-entry"');

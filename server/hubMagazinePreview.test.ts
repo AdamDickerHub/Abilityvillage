@@ -10,17 +10,21 @@ const read = (path: string) => readFileSync(resolve(root, path), "utf8");
 
 const magazine = read("client/src/pages/AbilityVillageMagazine.tsx");
 const supportHubs = read("client/src/pages/SupportHubs.tsx");
-const header = read("client/src/components/Header.tsx");
+const header = read("client/src/components/MainNavigation.tsx");
 const footer = read("client/src/components/Footer.tsx");
 const app = read("client/src/App.tsx");
 const supplementalContent = read("client/src/components/HubSupplementalContent.tsx");
 const supporterBadges = read("client/src/components/HubSupporterBadges.tsx");
+// Every hub, including the later Faith and Finance hubs, has its own magazine visual.
+const LATER_HUBS = new Set<string>();
+const MAGAZINE_HUBS = HUB_ARCHITECTURE;
 
 describe("Ability Village Magazine preview and hub-first directory", () => {
   it("preserves every canonical hub while Magazine sends readers into live content paths", () => {
-    expect(Object.keys(HUB_MAGAZINE_VISUALS).sort()).toEqual(HUB_ARCHITECTURE.map((hub) => hub.id).sort());
-    expect(HUB_ARCHITECTURE).toHaveLength(30);
-    for (const hub of HUB_ARCHITECTURE) {
+    expect(Object.keys(HUB_MAGAZINE_VISUALS).sort()).toEqual(MAGAZINE_HUBS.map((hub) => hub.id).sort());
+    expect(HUB_ARCHITECTURE).toHaveLength(32);
+    expect(MAGAZINE_HUBS).toHaveLength(32);
+    for (const hub of MAGAZINE_HUBS) {
       expect(HUB_MAGAZINE_VISUALS[hub.id]?.magazineLabel).toBeTruthy();
     }
     expect(magazine).toContain('href="/blog"');
@@ -29,10 +33,10 @@ describe("Ability Village Magazine preview and hub-first directory", () => {
     expect(magazine).not.toContain('HUB_ARCHITECTURE.map');
   });
 
-  it("maps all twenty-nine supplied badges only to their matching canonical hub pages", () => {
+  it("maps all thirty-one supplied badges only to their matching canonical hub pages", () => {
     const badgeEntries = Object.values(HUB_MAGAZINE_VISUALS).flatMap((visual) => visual.supporterArtworks ?? []);
-    expect(badgeEntries).toHaveLength(29);
-    for (const [id, badge] of Object.entries(HUB_BADGES)) expect(HUB_MAGAZINE_VISUALS[id].supporterArtworks).toEqual([{ src: badge.src, alt: badge.alt }]);
+    expect(badgeEntries).toHaveLength(31);
+    for (const [id, badge] of Object.entries(HUB_BADGES).filter(([id]) => !LATER_HUBS.has(id))) expect(HUB_MAGAZINE_VISUALS[id].supporterArtworks).toEqual([{ src: badge.src, alt: badge.alt }]);
     expect(HUB_MAGAZINE_VISUALS["self-advocates"].supporterArtworks).toHaveLength(1);
     expect(HUB_MAGAZINE_VISUALS.veterans.supporterArtworks).toHaveLength(1);
     expect(HUB_MAGAZINE_VISUALS.education.supporterArtworks).toHaveLength(1);
@@ -79,7 +83,7 @@ describe("Ability Village Magazine preview and hub-first directory", () => {
 
   it("registers magazine discovery and replaces the primary navigation labels with the requested hub-first structure", () => {
     expect(app).toContain('<Route path="/magazine" component={AbilityVillageMagazine} />');
-    expect(header).toContain("Explore Our Hubs");
+    expect(header).toContain('aria-label="Explore Our Hubs"');
     expect(header).toContain('label: "Magazine"');
     expect(header).toContain('label: "Get Involved"');
     expect(header).toContain('href="/directory"');
@@ -99,9 +103,10 @@ describe("Ability Village Magazine preview and hub-first directory", () => {
     expect(supportHubs).not.toContain('Some requested expansion topics remain under editorial review.');
   });
 
-  it("uses the same /hubs destination for the primary Explore Our Hubs link and mobile entry", () => {
-    expect(header).toContain('<Link href="/hubs" className="whitespace-nowrap rounded-l-lg');
-    expect(header).toContain('>Explore Our Hubs</Link>');
-    expect(header).toContain('Browse hubs by life area');
+  it("uses the same /hubs destination for the desktop Explore Our Hubs panel and mobile entry", () => {
+    // Desktop "Hubs" opens the Explore Our Hubs panel, which links to /hubs; mobile links straight there.
+    expect(header.match(/href="\/hubs"/g)?.length).toBeGreaterThanOrEqual(3);
+    expect(header).toContain("Browse all {totalHubCount} hubs");
+    expect(header).toContain("Browse hubs by life area");
   });
 });

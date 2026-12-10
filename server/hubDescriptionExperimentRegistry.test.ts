@@ -18,7 +18,7 @@ describe("homepage hub description metric registry", () => {
     const paths = [...registry.matchAll(/href: "([^"]+)"/g)].map((match) => match[1]);
     expect(paths).toHaveLength(16);
     for (const path of paths) expect(heroNavigation).toContain(`"${path}": [`);
-    expect(heroNavigation).toContain("Why use this hub?");
+    expect(heroNavigation).toContain("What this hub covers:");
     expect(heroNavigation).toContain("COMMUNITY_HUBS.find");
   });
 
@@ -30,11 +30,11 @@ describe("homepage hub description metric registry", () => {
     expect(pageLayout).toContain("bg-slate-50");
     expect(pageLayout).toContain("text-slate-950");
     expect(pageLayout).not.toContain("opacity: 0.88");
-    expect(heroNavigation).toContain('aria-label="Choose a starting path in this hub"');
+    expect(heroNavigation).toContain('aria-label="Explore this hub"');
     expect(heroNavigation).toContain("focus:ring-2");
     expect(heroNavigation).toContain("<details");
     expect(housingHub.indexOf("{/* HERO */}")).toBeLessThan(housingHub.indexOf("<HubProductCollection"));
-    expect(housingHub).toContain("border-b border-slate-200 bg-slate-50");
+    expect(housingHub).toContain("<HubWebsiteHero");
     expect(heroNavigation).toContain("canEdit && hubKey");
     expect(heroNavigation).toContain("updateOrder.mutateAsync");
     expect(heroNavigation).toContain("updateRecommendations.mutateAsync");

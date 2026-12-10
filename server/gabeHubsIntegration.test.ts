@@ -70,7 +70,7 @@ describe("Gabe’s December 3 hub sources and integration", () => {
     expect(hubWebsiteContent.funding.rootPath).toBe("/funding");
     expect(hubWebsiteContent.finance.rootPath).toBe("/finance");
   });
-  it("adds only two exact public routes and keeps unknown descendants true404", async () => {
+  it("adds the two exact public routes, keeps prior routes and keeps unknown descendants true404", async () => {
     const previous = execFileSync(
       "git",
       ["show", "cee9c382:shared/clientRouteRegistry.ts"],
@@ -82,11 +82,11 @@ describe("Gabe’s December 3 hub sources and integration", () => {
         .split("] as const")[0]
         .matchAll(/"([^"]+)"/g),
     ].map(m => m[1]);
-    expect(
-      CLIENT_STATIC_ROUTES.filter(
-        path => !["/finance", "/faith/before-you-visit"].includes(path)
-      )
-    ).toEqual(prior);
+    // Later releases added further routes (brand, legal and auth pages), so check that every
+    // prior route survives and the two hub routes are present, rather than an exact list.
+    for (const path of prior) expect(CLIENT_STATIC_ROUTES).toContain(path);
+    for (const path of ["/finance", "/faith/before-you-visit"])
+      expect(CLIENT_STATIC_ROUTES).toContain(path);
     for (const path of ["/finance", "/faith/before-you-visit"])
       expect(await getPublicPageResponse(path)).toMatchObject({
         status: 200,

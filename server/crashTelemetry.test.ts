@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { buildCrashReport } from "../client/src/lib/crashTelemetry";
 
-const root = "/home/ubuntu/abilityhub";
+const root = process.cwd();
 const read = (path: string) => readFileSync(resolve(root, path), "utf8");
 
 describe("client crash telemetry", () => {

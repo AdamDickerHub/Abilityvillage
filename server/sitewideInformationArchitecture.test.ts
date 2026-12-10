@@ -2,10 +2,12 @@ import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { HUB_ARCHITECTURE } from "../shared/hubArchitecture";
+import { ADDITIONAL_HUBS } from "../shared/additionalHubIndex";
 
 const root = resolve(import.meta.dirname, "..");
 const source = (path: string) => readFileSync(resolve(root, path), "utf8");
 const header = source("client/src/components/Header.tsx");
+const mainNavigation = source("client/src/components/MainNavigation.tsx");
 const footer = source("client/src/components/Footer.tsx");
 const resources = source("client/src/pages/Resources.tsx");
 const findHelp = source("client/src/pages/FindHelp.tsx");
@@ -28,14 +30,20 @@ describe("sitewide information architecture", () => {
   });
 
   it("uses one canonical hub taxonomy in global discovery without changing any hub roots", () => {
-    expect(HUB_ARCHITECTURE).toHaveLength(16);
-    expect(header).toContain("getGroupedPublishedHubs");
-    expect(header).toContain("Explore Our Hubs");
-    expect(header).toContain('href: "/resources"');
+    // The site now has 32 hubs; the main menu moved from Header.tsx into MainNavigation.tsx.
+    expect(HUB_ARCHITECTURE).toHaveLength(32);
+    expect(header).toContain('import MainNavigation from "./MainNavigation";');
+    expect(mainNavigation).toContain("getPrioritizedHubGroups");
+    expect(mainNavigation).toContain("Explore Our Hubs");
+    expect(mainNavigation).toContain('href: "/resources"');
     expect(footer).toContain("Explore all hubs");
     expect(footer).toContain("Resources & Tools");
+    // Single-page additional hubs intentionally link their topics to in-page sections; the
+    // multi-page hubs must keep sending topic actions to real destinations.
+    const singlePageHubIds = new Set(ADDITIONAL_HUBS.map((hub) => hub.id));
     for (const hub of HUB_ARCHITECTURE) {
       expect(hub.topics).toHaveLength(3);
+      if (singlePageHubIds.has(hub.id)) continue;
       hub.topics.forEach((topic) => expect(topic.actionHref).not.toContain("#topic-"));
     }
   });

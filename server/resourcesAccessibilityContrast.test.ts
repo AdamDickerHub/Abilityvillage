@@ -10,13 +10,14 @@ describe("Resources page accessibility contrast", () => {
   const document = read("client/index.html");
 
   it("uses readable text, borders, link labels, and focus indicators instead of color-only card cues", () => {
-    expect(resources).toContain("border-2 border-slate-300 bg-white");
-    expect(resources).toContain("hover:border-slate-700");
-    expect(resources).toContain("focus-visible:ring-4 focus-visible:ring-slate-900/30");
-    expect(resources).toContain("font-bold text-slate-950 text-sm underline");
-    expect(resources).toContain("text-xs text-slate-700 leading-relaxed");
-    expect(resources).toContain("bg-slate-900 px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-white");
-    expect(resources).toContain("View resource <ArrowRight");
+    // Redesigned resource cards: visible border, a text type label, an underlined
+    // text link label, and a visible focus ring (no color-only cues).
+    expect(resources).toContain("rounded-2xl border border-slate-200 bg-white p-5");
+    expect(resources).toContain("hover:border-teal-300");
+    expect(resources).toContain("focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2");
+    expect(resources).toContain('text-xs font-bold uppercase tracking-[0.13em] text-teal-800">{resource.type}');
+    expect(resources).toContain("text-sm leading-6 text-slate-600");
+    expect(resources).toContain("text-sm font-bold text-teal-800 underline decoration-teal-300 underline-offset-4\">Open resource <ArrowRight");
   });
 
   it("overrides the floating accessibility launcher with a high-contrast orange control and visible focus state", () => {

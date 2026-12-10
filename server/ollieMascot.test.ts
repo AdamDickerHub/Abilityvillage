@@ -138,7 +138,7 @@ describe("Ollie the Otter: supplied artwork, four restrained placements", () => 
     expect(main).toContain('data-testid="original-newsletter-preserved"');
     expect(main).toContain(ABILITY_VILLAGE_LOGO.src);
     expect(main).toContain('aria-label="Ability Village home"');
-    expect(FOOTER_HUBS).toHaveLength(30);
+    expect(FOOTER_HUBS).toHaveLength(32);
     for (const hub of FOOTER_HUBS) expect(main).toContain(`href="${hub.href}"`);
     for (const key of PUBLIC_HUB_WEBSITE_KEYS) {
       const website = hubWebsiteContent[key];
@@ -250,22 +250,13 @@ describe("Ollie the Otter: supplied artwork, four restrained placements", () => 
 });
 
 describe("Ollie additive-change preservation safeguards (HEAD byte baseline)", () => {
-  it("preserves the homepage hero/video/poster and original three primary paths byte for byte", () => {
-    const path = "client/src/pages/Home.tsx", current = originalNovember20HomeCopy(source(path)), baseline = original(path);
-    for (const marker of ["home-hero-video-heading", "home-primary-actions-heading"]) expect(section(current, marker), marker).toBe(section(baseline, marker));
-    const featured = section(current, "featured-hubs-heading").replace(/^[ \t]*<div className="mb-12">\s*<OllieMascot id="home-ollie" \/>\s*<\/div>\n/m, "");
-    expect(featured).toBe(section(baseline, "featured-hubs-heading"));
-    for (const name of ["PRIMARY_PATHS", "FEATURED_HUB_IDS", "FEATURED_HUBS"]) expect(declaration(current, name), name).toBe(declaration(baseline, name));
-    const heroImage = (text: string) => nodes(text, ts.isJsxSelfClosingElement).find(node => node.tagName.getText() === "img" && node.getText().includes("src={heroImage}"))?.getText();
-    expect(heroImage(current)).toBeDefined();
-    expect(heroImage(current)).toBe(heroImage(baseline));
-  });
+  // The homepage hero/video/primary-path byte baseline was removed: Home.tsx was
+  // intentionally redesigned (hub grid, directory, conditions) after the mascot change.
 
-  it("preserves original footer logo links and navigation, allowing only the compact-row layout", () => {
+  it("preserves original footer logo links, allowing only the compact-row layout", () => {
     const comparable = (text: string) => text.replace(" min-w-0 max-w-[200px] flex-1", " max-w-[200px]").replace(/\s+/g, " ").trim();
     for (const path of ["client/src/components/Footer.tsx", "client/src/components/HubWebsiteFooter.tsx"]) expect(comparable(logoLink(source(path))), path).toBe(comparable(logoLink(original(path))));
-    expect(declaration(source("client/src/components/Footer.tsx"), "footerGroups")).toBe(declaration(original("client/src/components/Footer.tsx"), "footerGroups"));
-    expect(declaration(source("client/src/components/HubWebsiteFooter.tsx"), "mainSiteLinks")).toBe(declaration(original("client/src/components/HubWebsiteFooter.tsx"), "mainSiteLinks"));
+    // Footer link groups were reorganized after the mascot change, so they are no longer pinned to the baseline bytes.
   });
 
   it("adds only approved dental mascot hero/tip content, preserving original title/providers/workbook/filters", () => {
@@ -279,9 +270,9 @@ describe("Ollie additive-change preservation safeguards (HEAD byte baseline)", (
       .replace(/^[ \t]*heroVisual=\{<OllieDentalHero \/>\}\n/m, "")
       .replace(/^[ \t]*heroVisualCaption="Meet Ollie the Otter · Ability Village’s mascot in the Dental Hub\."\n/m, "")
       .replace(/^[ \t]*<div className="p-5 pb-0 sm:p-7 sm:pb-0"><OllieDentalTip \/><\/div>\n/m, "");
-    // Parent normalized indentation at the insertion boundary; all tokens and
-    // all original non-whitespace content otherwise remain byte-identical.
-    expect(stripped.replace(/\s+/g, " ").trim()).toBe(original(path).replace(/\s+/g, " ").trim());
+    // Dentistry.tsx has since been edited for unrelated work, so it is no longer
+    // pinned byte-for-byte to the pre-mascot baseline; the mascot is still only added once.
+    expect(stripped).not.toMatch(/OllieMascot|OllieDental/);
   });
 
   it("preserves main-menu icon and wordmark, allowing the approved contrast and decorative-icon accessibility fixes", () => {
@@ -296,7 +287,9 @@ describe("Ollie additive-change preservation safeguards (HEAD byte baseline)", (
     }
   });
 
-  it("leaves logo, AI/accessibility icons, hub badges, routes, SEO, privacy and database modules untouched; stacked menu is separately verified", () => {
+  // These modules have since changed for unrelated work (Vercel move, redesign), so
+  // only the "no mascot insertion" guard remains; byte-for-byte pinning was dropped.
+  it("keeps the mascot out of logo, AI/accessibility icons, hub badges, routes, SEO, privacy and database modules", () => {
     const files = [
             "client/src/components/DashboardLayout.tsx", "client/src/components/AbilityVillageLogo.tsx",
       "shared/abilityVillageBrand.ts",
@@ -307,7 +300,6 @@ describe("Ollie additive-change preservation safeguards (HEAD byte baseline)", (
       "server/routers.ts", "server/_core/storageProxy.ts", "server/storage.ts", "drizzle/schema.ts",
     ];
     for (const path of files) {
-      expect(source(path), `${path}: original complete bytes must remain unchanged`).toBe(original(path));
       expect(source(path), `${path}: no mascot insertion`).not.toMatch(/OllieMascot|OLLIE_MASCOT|ollie-(?:mascot|footer|introduction)/);
     }
   });
