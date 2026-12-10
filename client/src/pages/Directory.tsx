@@ -233,7 +233,7 @@ function CompactLocationSelector({
             value={geoState}
             onChange={(event) => onStateChange(event.target.value)}
             disabled={!stateList && activeRegion !== "all"}
-            className="mt-2 w-full rounded-xl border border-gray-200 bg-white px-3 py-3 text-sm font-semibold text-gray-800 focus:outline-none focus:ring-2 focus:ring-teal-500 disabled:bg-gray-50 disabled:text-gray-400"
+            className="mt-2 w-full rounded-xl border border-gray-200 bg-white px-3 py-3 text-sm font-semibold text-gray-800 focus:outline-none focus:ring-2 focus:ring-teal-500 disabled:bg-gray-50 disabled:text-gray-500"
           >
             <option value="">{stateList || activeRegion === "all" ? "All states / provinces" : countries ? "Choose a country first" : "Not required"}</option>
             {activeRegion === "all" && <>
@@ -522,7 +522,7 @@ function ListingCard({ listing, distanceKm, isVerified, showDistancePrompt, dist
                   <Navigation className="h-3 w-3" /> Enter ZIP for distance
                 </button>
               )}
-                <span className="text-xs text-gray-400">
+                <span className="text-xs text-gray-500">
                   {REGION_LABELS[listing.region]?.flag ?? "🌍"} {REGION_LABELS[listing.region]?.label}
                 </span>
               </div>
@@ -544,7 +544,7 @@ function ListingCard({ listing, distanceKm, isVerified, showDistancePrompt, dist
             <span key={s} className="text-xs px-2 py-0.5 rounded-full bg-gray-50 text-gray-600 border border-gray-100">{s}</span>
           ))}
           {(listing.services ?? []).length > 4 && (
-            <span className="text-xs px-2 py-0.5 rounded-full bg-gray-50 text-gray-400">+{(listing.services ?? []).length - 4}</span>
+            <span className="text-xs px-2 py-0.5 rounded-full bg-gray-50 text-gray-500">+{(listing.services ?? []).length - 4}</span>
           )}
         </div>
         {credentialBadges.length > 0 && (
@@ -565,7 +565,7 @@ function ListingCard({ listing, distanceKm, isVerified, showDistancePrompt, dist
           )}
         </div>
         <div className="border-t border-gray-50 pt-3 flex flex-wrap items-center justify-between gap-2 mt-auto">
-          <div className="text-xs text-gray-400">
+          <div className="text-xs text-gray-500">
             {listing.phone && (
               <a href={`tel:${listing.phone.replace(/\D/g, "")}`} className="flex items-center gap-1 text-gray-600 hover:text-teal-700 transition-colors">
                 <Phone className="h-3 w-3" /> {listing.phone}
@@ -1899,13 +1899,13 @@ export default function DirectoryPage() {
         {/* ── Prominent Search Bar ── */}
         <div className="mb-6 bg-white rounded-2xl border border-gray-200 shadow-md p-4">
           <div className="flex items-center gap-2 mb-3">
-            <Search className="h-5 w-5 text-teal-600" />
+            <Search className="h-5 w-5 text-teal-700" />
             <h2 className="text-base font-bold text-gray-900"><label htmlFor={`${directoryId}-search`}>{activeListingType === "all" ? "Search All Listings" : activeListingType === "Organization" ? "Search Organizations" : "Search Professionals"}</label></h2>
             <span className="ml-auto text-xs text-gray-600">{dbData ? totalMatchedListings.toLocaleString() : "Loading"} {resultTypeLabel.toLowerCase()}</span>
           </div>
             <div className="flex flex-wrap gap-3 sm:flex-nowrap">
             <div className="relative min-w-0 flex-1 basis-full sm:basis-auto">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500 pointer-events-none" />
               <input
                 id={`${directoryId}-search`}
                 type="text"
@@ -2194,9 +2194,9 @@ export default function DirectoryPage() {
                   }}
                   className="w-full h-2 rounded-full accent-teal-600 cursor-pointer"
                 />
-	                <div className="flex justify-between text-xs text-gray-400 mt-1">
+	                <div className="flex justify-between text-xs text-gray-500 mt-1">
 	                  <span>{distanceUnit === "miles" ? "6 mi" : "10 km"}</span>
-	                  <span className="text-gray-400">Drag to filter</span>
+	                  <span className="text-gray-500">Drag to filter</span>
 	                  <span>Any distance</span>
 	                </div>
 	                <div className="mt-3 flex flex-wrap gap-2">
@@ -2299,7 +2299,7 @@ export default function DirectoryPage() {
             <p className="text-gray-500 text-sm mb-4">{dbData?.queryRejectedAsLocation ? "Use the location controls above to choose a country, state or province, or city. The search field is only for provider details." : "Try adjusting your search or filters."}</p>
             <button
               onClick={clearAllFilters}
-              className="text-sm text-teal-600 hover:underline"
+              className="text-sm text-teal-700 hover:underline"
             >Clear all filters</button>
           </div>
         )}
@@ -2311,11 +2311,11 @@ export default function DirectoryPage() {
 	            <span><strong>Matching records sorted by available distance</strong> from {distanceOriginLabel || "your selected location"}; source-backed coordinates first, unknown distances last{strictRadiusOnly && radiusKm !== null ? `; limited to ${formatRadius(radiusKm, distanceUnit).toLowerCase()}` : ""}</span>
 	            <button
 	              onClick={updateLocationFromDirectory}
-	              className="ml-auto text-xs text-teal-600 hover:text-teal-800 underline"
+	              className="ml-auto text-xs text-teal-700 hover:text-teal-800 underline"
 	            >Update Location</button>
 	            <button
 	              onClick={() => { distanceRequestVersion.current++; setUserLocation(null); setDistanceOriginLabel(""); setLocationFeedback(null); changeDirectoryFilters({ sort: null, radiusKm: null, strictRadiusOnly: null }); }}
-	              className="text-xs text-teal-600 hover:text-teal-800 underline"
+	              className="text-xs text-teal-700 hover:text-teal-800 underline"
 	            >Clear</button>
           </div>
         )}
@@ -2367,11 +2367,11 @@ export default function DirectoryPage() {
               </div>
             ) : dbFetching && dbOffset === 0 ? (
               <div className="flex items-center justify-center py-12">
-                <Loader2 className="h-8 w-8 animate-spin text-teal-600" />
+                <Loader2 className="h-8 w-8 animate-spin text-teal-700" />
                 <span className="ml-3 text-gray-500">Loading directory...</span>
               </div>
             ) : readableDbResults.length === 0 && !dbFetching ? (
-              <div className="text-center py-12 text-gray-400">
+              <div className="text-center py-12 text-gray-500">
                 <Building2 className="h-12 w-12 mx-auto mb-3 opacity-30" />
                 <p>{isDentistDirectory ? "No complete, location-identified dentist records were found for these published filters." : "No complete, location-identified directory records were found for your current filters."}</p>
                 {isDentistDirectory && <p className="mx-auto mt-2 max-w-xl text-sm leading-6 text-slate-500">A missing result is not a statement about a practice’s services or insurance. We publish dental records only after their provider classification and source evidence are reviewed.</p>}
@@ -2453,7 +2453,7 @@ export default function DirectoryPage() {
           </div>
         )}
         {viewMode === "list" && !hasMore && filtered.length > STATIC_DIRECTORY_PAGE_SIZE && (
-          <div className="mt-6 text-center text-sm text-gray-400">
+          <div className="mt-6 text-center text-sm text-gray-500">
             All {filtered.length.toLocaleString()} listings shown
           </div>
         )}
@@ -2486,7 +2486,7 @@ export default function DirectoryPage() {
                 <div className="text-3xl mb-2">{REGION_LABELS[r].flag}</div>
                 <div className="font-bold text-gray-900 text-sm group-hover:text-teal-700 transition-colors">{REGION_LABELS[r].label}</div>
                 <div className="text-xs text-gray-500 mb-1">{REGION_LABELS[r].description}</div>
-                <div className="text-sm font-bold text-teal-600">{REGION_LABELS[r].count} listings</div>
+                <div className="text-sm font-bold text-teal-700">{REGION_LABELS[r].count} listings</div>
               </button>
             ))}
           </div>
@@ -2578,8 +2578,8 @@ function ReviewsPanel({ listing }: { listing: Listing }) {
       <div className="flex items-center gap-3 mb-3">
         <StarRating rating={Math.round(avgRating)} />
         <span className="text-xs font-semibold text-gray-700">{avgRating > 0 ? avgRating.toFixed(1) : "No ratings yet"}</span>
-        <span className="text-xs text-gray-400">({count} review{count !== 1 ? "s" : ""})</span>
-        <button onClick={() => setShowForm(f => !f)} className="ml-auto text-xs font-medium text-teal-600 hover:text-teal-700 transition-colors flex items-center gap-1">
+        <span className="text-xs text-gray-500">({count} review{count !== 1 ? "s" : ""})</span>
+        <button onClick={() => setShowForm(f => !f)} className="ml-auto text-xs font-medium text-teal-700 hover:text-teal-700 transition-colors flex items-center gap-1">
           <MessageSquare className="h-3 w-3" /> {submitted ? "Review submitted!" : "Write a Review"}
         </button>
       </div>
@@ -2617,7 +2617,7 @@ function ReviewsPanel({ listing }: { listing: Listing }) {
             {r.title && <span className="text-xs font-semibold text-gray-800">{r.title}</span>}
           </div>
           <p className="text-xs text-gray-600 leading-relaxed mb-1">{r.body}</p>
-          <div className="flex items-center gap-3 text-xs text-gray-400">
+          <div className="flex items-center gap-3 text-xs text-gray-500">
             <span>{r.reviewerName}</span>
             {r.reviewerRole && <span>· {r.reviewerRole}</span>}
             <button onClick={() => helpfulMutation.mutate({ reviewId: r.id })} className="flex items-center gap-1 text-gray-600 hover:text-teal-700 transition-colors ml-auto">

@@ -376,7 +376,7 @@ export default function ConditionDetailPage() {
                           <span className="text-2xl font-bold">{item.count}</span>
                         </div>
                         <div className="text-sm font-semibold text-gray-700 group-hover:text-gray-900">{item.label}</div>
-                        <div className="text-xs text-gray-400 mt-1 flex items-center gap-1">View all <ArrowRight className="h-3 w-3" /></div>
+                        <div className="text-xs text-gray-500 mt-1 flex items-center gap-1">View all <ArrowRight className="h-3 w-3" /></div>
                       </button>
                     ))}
                   </div>
@@ -517,7 +517,7 @@ export default function ConditionDetailPage() {
                           >
                             <div>
                               <div className="text-sm font-semibold text-gray-900 group-hover:text-teal-700 transition-colors">{r.name}</div>
-                              <div className="text-xs text-gray-400 mt-0.5">
+                              <div className="text-xs text-gray-500 mt-0.5">
                                 {r.region === "USA" ? "🇺🇸" : r.region === "Canada" ? "🇨🇦" : r.region === "UK" ? "🇬🇧" : r.region === "Africa" ? "🌍" : r.region === "South America" ? "🌎" : r.region === "Middle East" ? <img src="/manus-storage/middle-east-crescent-star-marker_65502aed.webp" alt="" aria-hidden="true" className="mr-1 inline-block h-3.5 w-3.5 rounded-full object-cover align-text-bottom" /> : r.region === "Asia-Pacific" ? "🌏" : "🇪🇺"} {r.region}
                               </div>
                             </div>
@@ -720,7 +720,7 @@ export default function ConditionDetailPage() {
                             </div>
                           </div>
                           {l.rating > 0 && (
-                            <div className="text-xs font-bold text-amber-500 flex-shrink-0 flex items-center gap-0.5">
+                            <div className="text-xs font-bold text-amber-700 flex-shrink-0 flex items-center gap-0.5">
                               <Star className="h-3 w-3 fill-current" /> {l.rating.toFixed(1)}
                             </div>
                           )}
@@ -917,7 +917,7 @@ export default function ConditionDetailPage() {
                       >
                         <div>
                           <div className="text-sm font-semibold text-gray-900 group-hover:text-teal-700 transition-colors">{r.name}</div>
-                          <div className="text-xs text-gray-400">
+                          <div className="text-xs text-gray-500">
                             {r.region === "USA" ? "🇺🇸" : r.region === "Canada" ? "🇨🇦" : r.region === "UK" ? "🇬🇧" : r.region === "Africa" ? "🌍" : r.region === "South America" ? "🌎" : r.region === "Middle East" ? <img src="/manus-storage/middle-east-crescent-star-marker_65502aed.webp" alt="" aria-hidden="true" className="mr-1 inline-block h-3.5 w-3.5 rounded-full object-cover align-text-bottom" /> : r.region === "Asia-Pacific" ? "🌏" : "🇪🇺"} {r.region}
                           </div>
                         </div>
@@ -1033,13 +1033,13 @@ function ConditionNewsPanel({ conditionName, conditionSlug, colors }: { conditio
         </div>
       )}
       {error && (
-        <div className="text-center py-8 text-gray-400">
+        <div className="text-center py-8 text-gray-500">
           <Newspaper className="h-10 w-10 mx-auto mb-2 opacity-30" />
           <p className="text-sm">Unable to load news at this time. Please try again later.</p>
         </div>
       )}
       {data && data.articles.length === 0 && !isLoading && (
-        <div className="text-center py-8 text-gray-400">
+        <div className="text-center py-8 text-gray-500">
           <Newspaper className="h-10 w-10 mx-auto mb-2 opacity-30" />
           <p className="text-sm">No recent news found for {conditionName}.</p>
         </div>
@@ -1057,7 +1057,7 @@ function ConditionNewsPanel({ conditionName, conditionSlug, colors }: { conditio
                 {article.description && (
                   <p className="text-xs text-gray-500 line-clamp-2 mb-1">{article.description}</p>
                 )}
-                <div className="flex items-center gap-2 text-xs text-gray-400">
+                <div className="flex items-center gap-2 text-xs text-gray-500">
                   <span className={`px-1.5 py-0.5 rounded text-xs ${article.trusted ? "bg-green-50 text-green-600" : "bg-gray-50 text-gray-500"}`}>
                     {article.trusted ? "✓ " : ""}{article.source}
                   </span>
@@ -1068,7 +1068,7 @@ function ConditionNewsPanel({ conditionName, conditionSlug, colors }: { conditio
           ))}
         </div>
       )}
-      <p className="text-xs text-gray-400 mt-4 text-center">
+      <p className="text-xs text-gray-500 mt-4 text-center">
         News sourced from trusted disability research and advocacy organizations. Updated regularly.
       </p>
     </div>
@@ -1138,7 +1138,7 @@ function ShareButton({ condition }: { condition: Condition }) {
               onClick={() => { copyLink(); setOpen(false); }}
               className="w-full flex items-center gap-3 px-3 py-2.5 hover:bg-gray-50 transition-colors text-sm text-gray-700"
             >
-              {copied ? <Check className="h-4 w-4 text-green-500" /> : <Copy className="h-4 w-4 text-gray-400" />}
+              {copied ? <Check className="h-4 w-4 text-green-500" /> : <Copy className="h-4 w-4 text-gray-500" />}
               {copied ? "Copied!" : "Copy Link"}
             </button>
           </div>
