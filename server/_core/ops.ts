@@ -64,20 +64,19 @@ async function archivePastEvents(db: mysql.Connection) {
 async function locationGaps(db: mysql.Connection) {
   const q = async (where: string) => Number((await rows(db, `SELECT COUNT(*) n FROM directory_listings WHERE ${where}`))[0].n);
   const noState = "TRIM(COALESCE(state, '')) = ''";
-  const zip5 = "COALESCE(zipCode, '') REGEXP '^[0-9]{5}'";
   const addrZip = "COALESCE(address, '') REGEXP '[0-9]{5}(-[0-9]{4})?[[:space:]]*$'";
   const nyCity = "LOWER(TRIM(city)) IN ('new york','brooklyn','bronx','queens','staten island','manhattan','yonkers','buffalo','rochester','albany','syracuse')";
   return {
     noState: await q(noState),
-    noStateWithZip: await q(`${noState} AND ${zip5}`),
-    noStateWithZipInAddress: await q(`${noState} AND NOT ${zip5} AND ${addrZip}`),
+    noStateWithZipInAddress: await q(`${noState} AND ${addrZip}`),
+    noStateWithAnyZipInAddress: await q(`${noState} AND COALESCE(address, '') REGEXP '[0-9]{5}'`),
     noStateNyCityName: await q(`${noState} AND ${nyCity}`),
     hiddenNoCategory: await q("TRIM(COALESCE(category, '')) = ''"),
     hiddenNoCountry: await q("TRIM(COALESCE(country, '')) = ''"),
     hiddenNoLocation: await q("TRIM(COALESCE(city, '')) = '' AND TRIM(COALESCE(state, '')) = '' AND TRIM(COALESCE(address, '')) = ''"),
     hiddenNoCountryButUsState: await q("TRIM(COALESCE(country, '')) = '' AND UPPER(TRIM(state)) REGEXP '^[A-Z]{2}$'"),
     hiddenNoCategoryWithType: await q("TRIM(COALESCE(category, '')) = '' AND TRIM(COALESCE(type, '')) <> ''"),
-    sampleNoState: await rows(db, `SELECT id, name, city, zipCode, LEFT(address, 60) address, country FROM directory_listings WHERE ${noState} ORDER BY RAND() LIMIT 8`),
+    sampleNoState: await rows(db, `SELECT id, name, city, LEFT(address, 70) address, country, type, category FROM directory_listings WHERE ${noState} ORDER BY RAND() LIMIT 8`),
   };
 }
 
