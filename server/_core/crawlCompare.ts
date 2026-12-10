@@ -14,7 +14,7 @@ const titleOf = (html: string) => (/<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)
 
 async function fetchPage(url: string) {
   try {
-    const response = await fetch(url, { redirect: "manual", signal: AbortSignal.timeout(30_000), headers: { "User-Agent": "AbilityVillageMigrationCheck/1.0" } });
+    const response = await fetch(url, { redirect: "manual", signal: AbortSignal.timeout(15_000), headers: { "User-Agent": "AbilityVillageMigrationCheck/1.0" } });
     const type = response.headers.get("content-type") ?? "";
     const body = type.includes("html") ? await response.text() : (await response.arrayBuffer(), "");
     let location = response.headers.get("location") ?? "";
@@ -50,7 +50,15 @@ export async function crawlBatch(target: Pool, deploymentKey: string, budgetMs: 
     run_key VARCHAR(64) NOT NULL, path VARCHAR(512) NOT NULL,
     live_status INT, new_status INT, live_title VARCHAR(300), new_title VARCHAR(300), live_location VARCHAR(512), new_location VARCHAR(512), ok BOOLEAN,
     PRIMARY KEY (run_key, path(255)))`);
-  const routes = await crawlRoutes();
+  // The route list is fetched once per run key and cached in the database.
+  await target.query("CREATE TABLE IF NOT EXISTS _av_crawl_routes (run_key VARCHAR(64) PRIMARY KEY, routes LONGTEXT NOT NULL)");
+  const [cached] = await target.query<RowDataPacket[]>("SELECT routes FROM _av_crawl_routes WHERE run_key = ?", [deploymentKey]);
+  let routes: string[];
+  if (cached[0]) routes = JSON.parse(String(cached[0].routes));
+  else {
+    routes = await crawlRoutes();
+    await target.query("INSERT IGNORE INTO _av_crawl_routes (run_key, routes) VALUES (?, ?)", [deploymentKey, JSON.stringify(routes)]);
+  }
   const [done] = await target.query<RowDataPacket[]>("SELECT path FROM _av_crawl_results WHERE run_key = ?", [deploymentKey]);
   const seen = new Set(done.map(r => String(r.path)));
   const todo = routes.filter(p => !seen.has(p));
@@ -60,8 +68,8 @@ export async function crawlBatch(target: Pool, deploymentKey: string, budgetMs: 
   await new Promise<void>(resolve => server.listen(0, "127.0.0.1", resolve));
   const local = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
   try {
-    for (let i = 0; i < todo.length && Date.now() - started < budgetMs; i += 8) {
-      await Promise.all(todo.slice(i, i + 8).map(async path => {
+    for (let i = 0; i < todo.length && Date.now() - started < budgetMs; i += 12) {
+      await Promise.all(todo.slice(i, i + 12).map(async path => {
         const [live, mine] = await Promise.all([fetchPage(`${LIVE}${path}`), fetchPage(`${local}${path}`)]);
         const ok = live.status === mine.status && live.title === mine.title && live.location === mine.location;
         await target.query(

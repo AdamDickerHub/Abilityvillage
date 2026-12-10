@@ -406,14 +406,13 @@ export function registerMigrationCron(app: Express) {
         const key = (process.env.VERCEL_DEPLOYMENT_ID || process.env.VERCEL_URL || "local").slice(0, 64);
         if (state.status_logged !== key) {
           const status = await runStep("status", "0");
-          const files = await runStep("files", state.files_offset ?? "0");
-          console.log(`[migration] ${JSON.stringify({ phase: "report", tables: status.body.tables, mismatched: status.body.mismatched, totals: (status.body.all ?? []).filter((r: any) => r.source > 0).map((r: any) => `${r.table}=${r.source}/${r.target}`).join(" "), files: { total: files.body.total, results: files.body.results, failures: files.body.failures } }).slice(0, 30000)}`);
+          console.log(`[migration] ${JSON.stringify({ phase: "report", tables: status.body.tables, mismatched: status.body.mismatched, totals: (status.body.all ?? []).filter((r: any) => r.source > 0).map((r: any) => `${r.table}=${r.source}/${r.target}`).join(" "), filesOffset: state.files_offset }).slice(0, 30000)}`);
           await setState("status_logged", key);
           return res.json({ phase: "report" });
         }
         if (state.crawl_done === key) return res.json({ phase, crawled: true });
         const { crawlBatch } = await import("./crawlCompare");
-        const result = await crawlBatch(t, key, 230_000);
+        const result = await crawlBatch(t, key, 140_000);
         if (result.done) await setState("crawl_done", key);
         console.log(`[migration] ${JSON.stringify({ phase: "crawl", deployment: key, ...result }).slice(0, 20000)}`);
         return res.json({ phase: "crawl", checked: result.checked });
