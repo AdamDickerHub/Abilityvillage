@@ -12,6 +12,7 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import { GeoProvider } from "./contexts/GeoContext";
 import { BookmarksProvider } from "./contexts/BookmarksContext";
 const ConditionDetailPage = lazy(() => import("./pages/ConditionDetail"));
+const FaqPage = lazy(() => import("./pages/FaqPage"));
 const PrivacyPage = lazy(() => import("./pages/LegalPages").then(m => ({ default: m.PrivacyPage })));
 const TermsPage = lazy(() => import("./pages/LegalPages").then(m => ({ default: m.TermsPage })));
 const AccessibilityPage = lazy(() => import("./pages/LegalPages").then(m => ({ default: m.AccessibilityPage })));
@@ -531,6 +532,7 @@ function Router() {
       <Route path="/signup/confirm" component={MemberSignupConfirm} />
       <Route path="/signup" component={SignupPage} />
       <Route path="/login" component={LoginPage} />
+      <Route path="/faq" component={FaqPage} />
       <Route path="/privacy" component={PrivacyPage} />
       <Route path="/terms" component={TermsPage} />
       <Route path="/accessibility" component={AccessibilityPage} />

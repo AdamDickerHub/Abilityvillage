@@ -52,6 +52,7 @@ export const staticPages = [
   { url: "/about", priority: "0.6", changefreq: "monthly" as const },
   { url: "/about/fact-sheet", priority: "0.8", changefreq: "monthly" as const },
   { url: "/contact", priority: "0.5", changefreq: "monthly" as const },
+  { url: "/faq", priority: "0.7", changefreq: "monthly" as const },
   { url: "/privacy", priority: "0.3", changefreq: "monthly" as const },
   { url: "/terms", priority: "0.3", changefreq: "monthly" as const },
   { url: "/brand/guidelines", priority: "0.4", changefreq: "monthly" as const },

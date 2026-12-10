@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { ArrowRight, BookOpen, CalendarDays, LifeBuoy, MapPin, Mic, Search, Stethoscope, Users } from "lucide-react";
+import { ArrowRight, BookOpen, CalendarDays, HelpCircle, LifeBuoy, MapPin, Mic, Search, Stethoscope, Users } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
@@ -203,6 +203,7 @@ export default function Home() {
                 <Link href="/blog" className="inline-flex items-center gap-1 text-teal-800 hover:text-teal-950"><BookOpen className="h-4 w-4" aria-hidden="true" /> Articles</Link>
                 <Link href="/events" className="inline-flex items-center gap-1 text-teal-800 hover:text-teal-950"><CalendarDays className="h-4 w-4" aria-hidden="true" /> Events</Link>
                 <Link href="/podcasts" className="inline-flex items-center gap-1 text-teal-800 hover:text-teal-950"><Mic className="h-4 w-4" aria-hidden="true" /> Podcasts</Link>
+                <Link href="/faq" className="inline-flex items-center gap-1 text-teal-800 hover:text-teal-950"><HelpCircle className="h-4 w-4" aria-hidden="true" /> FAQ</Link>
                 <Link href="/get-involved" className="inline-flex items-center gap-1 text-teal-800 hover:text-teal-950"><Users className="h-4 w-4" aria-hidden="true" /> Get involved</Link>
               </nav>
             </div>

@@ -3,6 +3,8 @@
    Superior editorial layout: magazine-style, color-coded categories, tabbed content,
    related professionals panel, full SEO (OG + JSON-LD), breadcrumbs, A–Z nav
 */
+import ConditionFullFaq from "@/components/ConditionFullFaq";
+import { hasFullFaq } from "@/data/conditionFaqs";
 import { useEffect, useState, useMemo, useRef } from "react";
 import { Link, useParams, useLocation } from "wouter";
 import {
@@ -53,7 +55,8 @@ function ConditionSEO({ condition, hub }: { condition: Condition; hub: HubData }
     "possibleTreatment": condition.treatments.map(t => ({ "@type": "MedicalTherapy", "name": t })),
     "url": url,
   }];
-  if (hub?.faq?.length) {
+  // Conditions with a full FAQ emit their FAQPage from that section instead.
+  if (hub?.faq?.length && !hasFullFaq(condition.slug)) {
     schemas.push({
       "@context": "https://schema.org",
       "@type": "FAQPage",
@@ -649,7 +652,8 @@ export default function ConditionDetailPage() {
                 </div>
               )}
               {/* FAQ Tab */}
-              {activeTab === "faq" && hub?.faq && (
+              {activeTab === "faq" && hasFullFaq(condition.slug) && <ConditionFullFaq slug={condition.slug} conditionName={condition.name} />}
+              {activeTab === "faq" && hub?.faq && !hasFullFaq(condition.slug) && (
                 <div className="bg-white rounded-2xl border border-gray-100 p-7 shadow-sm">
                   <h2 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-3" style={{ fontFamily: "'Playfair Display', serif" }}>
                     <span className="w-8 h-8 rounded-lg flex items-center justify-center text-white" style={{ backgroundColor: colors.badge }}><HelpCircle className="h-4 w-4" /></span>
@@ -784,6 +788,9 @@ export default function ConditionDetailPage() {
                   </Link>
                 </div>
               )}
+
+              {/* Full FAQ: always in the page (for readers, search engines and AI tools), except while the FAQ tab shows it. */}
+              {hasFullFaq(condition.slug) && activeTab !== "faq" && <ConditionFullFaq slug={condition.slug} conditionName={condition.name} />}
 
               {/* Related Conditions */}
               {relatedConditionObjects.length > 0 && (
