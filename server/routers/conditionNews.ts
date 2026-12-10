@@ -23,7 +23,10 @@ async function searchFirecrawl(query: string, limit = 5): Promise<FirecrawlResul
     signal: AbortSignal.timeout(12000),
   });
 
-  if (!res.ok) return [];
+  if (!res.ok) {
+    console.warn(`[conditionNews] Firecrawl search failed: HTTP ${res.status} ${(await res.text().catch(() => "")).slice(0, 160)}`);
+    return [];
+  }
 
   const data = await res.json() as { success: boolean; data?: FirecrawlResult[] };
   return data.success && Array.isArray(data.data) ? data.data : [];
@@ -65,7 +68,8 @@ export const conditionNewsRouter = router({
       limit: z.number().min(3).max(8).default(5),
     }))
     .query(async ({ input }) => {
-      const query = `${input.conditionName} research news treatment 2024 2025`;
+      const year = new Date().getFullYear();
+      const query = `${input.conditionName} research news treatment ${year - 1} ${year}`;
 
       try {
         const results = await searchFirecrawl(query, 10);
