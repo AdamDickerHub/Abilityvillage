@@ -190,7 +190,7 @@ export default function ConditionDetailPage() {
     return conditionKeywords.some(kw => lText.includes(kw));
   }).sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (b.verified ? 1 : 0) - (a.verified ? 1 : 0));
   // Support listings come from the full directory database (the static copy is a small subset).
-  const dbSupport = trpc.directory.search.useQuery({ condition: condition.name, limit: 24 }, { staleTime: 5 * 60_000 });
+  const dbSupport = trpc.directory.search.useQuery({ condition: condition.name, limit: 8 }, { staleTime: 5 * 60_000 });
   const dbSupportListings = useMemo(
     () => (dbSupport.data?.results ?? []).map((result: Record<string, any>) => ({
       ...result, id: String(result.id), verified: false, featured: false,
@@ -765,27 +765,18 @@ export default function ConditionDetailPage() {
                             </a>
                           )}
                         </div>
-                        {!l.verified && !claimVerifiedSet.has(l.id) && (
-                          <Link
-                            href={`/claim-listing/${l.id}`}
-                            className="mt-2 flex items-center justify-center gap-1 w-full text-xs font-medium py-1.5 rounded-lg border border-dashed transition-all hover:bg-amber-50"
-                            style={{ borderColor: "oklch(0.72 0.15 55)", color: "oklch(0.55 0.14 55)" }}
-                          >
-                            <Shield className="h-3 w-3" />
-                            Claim &amp; Verify This Listing
-                          </Link>
-                        )}
                       </div>
                     ))}
                   </div>
                   <Link
-                    href={conditionDirectoryHref}
+                    href={`/directory?condition=${encodeURIComponent(condition.name)}`}
                     className="mt-5 flex items-center justify-center gap-2 w-full py-3 rounded-xl border-2 text-sm font-semibold transition-all hover:opacity-80"
                     style={{ borderColor: colors.badge, color: colors.badge }}
                   >
                     <Users className="h-4 w-4" />
-                    Search Full Directory for {condition.name} Specialists
+                    See all {supportTotal.toLocaleString()} {condition.name} listings in the directory
                   </Link>
+                  <p className="mt-3 text-center text-xs text-gray-600">Is one of these your practice? <Link href="/claim-listing" className="font-semibold underline">Claim and verify your listing</Link>.</p>
                 </div>
               )}
 
