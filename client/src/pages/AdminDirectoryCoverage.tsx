@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
-import { REGION_LABELS } from "@/data/listings";
+import { REGION_LABELS } from "@/data/listingMeta";
 
 export default function AdminDirectoryCoverage() {
   const { user, loading } = useAuth();

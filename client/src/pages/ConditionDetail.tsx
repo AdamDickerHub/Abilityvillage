@@ -13,7 +13,8 @@ import {
 } from "lucide-react";
 import { conditions, CATEGORY_LABELS, type Condition } from "@/data/conditions";
 import { getConditionHub } from "@/data/conditionsExtended";
-import { listings, REGION_LABELS } from "@/data/listings";
+import { REGION_LABELS } from "@/data/listingMeta";
+import { useStaticListings } from "@/data/useStaticListings";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Breadcrumb from "@/components/Breadcrumb";
@@ -154,6 +155,7 @@ export default function ConditionDetailPage() {
     });
   };
 
+  const staticListings = useStaticListings();
   // Fetch claim-verified listing IDs so the badge appears on approved-claim listings
   const { data: claimVerifiedIds } = trpc.profile.getVerifiedListingIds.useQuery();
   const claimVerifiedSet = useMemo(() => new Set(claimVerifiedIds ?? []), [claimVerifiedIds]);
@@ -180,7 +182,7 @@ export default function ConditionDetailPage() {
     ...condition.name.toLowerCase().split(" ").filter(w => w.length > 3),
     ...(condition.alsoKnownAs ?? []).map(a => a.toLowerCase()),
   ];
-  const relatedListings = listings.filter(l => {
+  const relatedListings = staticListings.filter(l => {
     const lText = (l.name + " " + l.description + " " + (l.conditions ?? []).join(" ") + " " + l.category).toLowerCase();
     return conditionKeywords.some(kw => lText.includes(kw));
   }).sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (b.verified ? 1 : 0) - (a.verified ? 1 : 0));

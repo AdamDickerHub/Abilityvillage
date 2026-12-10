@@ -5,7 +5,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { X, Building2, CheckCircle2, Loader2, PlusCircle } from "lucide-react";
 import { trpc } from "@/lib/trpc";
-import { CATEGORIES, REGION_LABELS } from "@/data/listings";
+import { CATEGORIES, REGION_LABELS } from "@/data/listingMeta";
 import HoneypotField from "@/components/forms/HoneypotField";
 import FormSuccessNotice from "@/components/forms/FormSuccessNotice";
 

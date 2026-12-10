@@ -9,7 +9,9 @@ import {
   ExternalLink, Shield, ChevronRight, Filter, X, Map, List, Loader2, Navigation, Bookmark, PlusCircle, CheckCircle2,
   Star, MessageSquare, ThumbsUp, Trash2
 } from "lucide-react";
-import { listings, CATEGORIES, REGION_LABELS, type Listing } from "@/data/listings";
+import { CATEGORIES, REGION_LABELS } from "@/data/listingMeta";
+import type { Listing } from "@/data/listingTypes";
+import { useStaticListings } from "@/data/useStaticListings";
 import SubmitOrgModal from "@/components/SubmitOrgModal";
 import SponsorPlacement from "@/components/SponsorPlacement";
 import DbListingDetailModal from "@/components/DbListingDetailModal";
@@ -1016,6 +1018,7 @@ export default function DirectoryPage() {
     setGeoState("");
   };
 
+  const listings = useStaticListings();
   const filtered = useMemo(() => {
     const normalizedSearch = searchQuery.trim().toLowerCase();
     const searchLooksLikeLocation = Boolean(normalizedSearch) && (
@@ -1134,7 +1137,7 @@ export default function DirectoryPage() {
       }
     }
     return completeAndUnique;
-  }, [activeRegion, geoCountry, geoState, cityFilter, serviceFilter, resourceTopicFilter, publishedSedationOnly, professionFilter, insuranceFilter, languageFilter, ageGroupFilter, visitTypeFilter, availabilityFilter, telehealthFilter, adaAccessibleFilter, searchQuery, conditionSearchTerms, additionalConditions, conditionMatch, activeCategory, activeListingType, userLocation, radiusKm, strictRadiusOnly, staticDistanceVersion]);
+  }, [listings, activeRegion, geoCountry, geoState, cityFilter, serviceFilter, resourceTopicFilter, publishedSedationOnly, professionFilter, insuranceFilter, languageFilter, ageGroupFilter, visitTypeFilter, availabilityFilter, telehealthFilter, adaAccessibleFilter, searchQuery, conditionSearchTerms, additionalConditions, conditionMatch, activeCategory, activeListingType, userLocation, radiusKm, strictRadiusOnly, staticDistanceVersion]);
 
   useEffect(() => {
     if (!userLocation || viewMode !== "list") return;
