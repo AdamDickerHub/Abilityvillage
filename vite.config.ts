@@ -4,10 +4,10 @@ import react from "@vitejs/plugin-react";
 import path from "node:path";
 import { defineConfig } from "vite";
 
-const plugins = [react(), tailwindcss(), jsxLocPlugin()];
 
-export default defineConfig(({ isSsrBuild }) => ({
-  plugins,
+export default defineConfig(({ isSsrBuild, command }) => ({
+  // jsx-loc tags every element with its source location: development only.
+  plugins: command === "serve" ? [react(), tailwindcss(), jsxLocPlugin()] : [react(), tailwindcss()],
   resolve: {
     dedupe: ['react', 'react-dom', 'react/jsx-runtime'],
     alias: {
