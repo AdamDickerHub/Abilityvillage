@@ -436,7 +436,10 @@ export function registerMigrationCron(app: Express) {
           const progress = new Map(prog.map(r => [String(r.tbl), { offset: Number(r.next_offset), done: Boolean(r.done) }]));
           const tables = (await listTables("source")).filter(name => !name.startsWith("_av_"));
           const begun = Date.now();
+          let current = "";
+          try {
           for (const table of tables) {
+            current = table;
             let st = progress.get(table) ?? { offset: 0, done: false };
             while (!st.done && Date.now() - begun < 150_000) {
               const n = await copyPage(table, st.offset, 500, "REPLACE");
@@ -444,6 +447,11 @@ export function registerMigrationCron(app: Express) {
               await t.query("INSERT INTO _av_resync_progress (tbl, next_offset, done) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE next_offset = VALUES(next_offset), done = VALUES(done)", [table, st.offset, st.done]);
             }
             if (Date.now() - begun >= 150_000) break;
+          }
+          } catch (error) {
+            // Skip a table that can't be upserted (reported), so the rest continue.
+            await report("resync-error", { table: current, error: error instanceof Error ? error.message.slice(0, 400) : "error" });
+            if (current) await t.query("INSERT INTO _av_resync_progress (tbl, next_offset, done) VALUES (?, 0, TRUE) ON DUPLICATE KEY UPDATE done = TRUE", [current]);
           }
           const [left] = await t.query<RowDataPacket[]>("SELECT COUNT(*) AS n FROM _av_resync_progress WHERE done = TRUE");
           const finished = Number(left[0]?.n ?? 0) >= tables.length;
@@ -453,6 +461,7 @@ export function registerMigrationCron(app: Express) {
             const files = await runStep("files", "0");
             await report("resync", { tables: tables.length, files: { total: files.body.total, results: files.body.results, failures: files.body.failures } });
           }
+          if (!finished) await report("resync-progress", { tablesDone: Number(left[0]?.n ?? 0), tables: tables.length });
           return res.json({ phase: "resync", finished });
         }
         if (state.status_logged !== key) {
