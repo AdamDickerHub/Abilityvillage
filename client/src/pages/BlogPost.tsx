@@ -618,11 +618,25 @@ function headingSlug(text: string, usedSlugs: Set<string>) {
  */
 export type ArticleHeading = { id: string; text: string; level: 2 | 3 };
 
+function serverSanitize(html: string): string {
+  return html
+    .replace(/<(script|style|iframe|object|embed|frame|frameset|noscript|template|form|link|meta|base)\b[\s\S]*?(<\/\1\s*>|$)/gi, "")
+    .replace(/<(script|iframe|object|embed|frame|link|meta|base|form|input|button|textarea|select)\b[^>]*>/gi, "")
+    .replace(/\s+on[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "")
+    .replace(/\s+(href|src|xlink:href|action|formaction)\s*=\s*("|')\s*(javascript|vbscript|data:text\/html)[^"']*\2/gi, "")
+    .replace(/\s+(href|src)\s*=\s*(javascript|vbscript):[^\s>]*/gi, "")
+    .replace(/\s+style\s*=\s*("[^"]*expression\([^"]*"|'[^']*expression\([^']*')/gi, "");
+}
+
 export function prepareRichArticleContent(content: string, articleTitle: string): { html: string; headings: ArticleHeading[] } {
   const rendered = marked.parse(content, { async: false, gfm: true, breaks: false }) as string;
-  const safeHtml = DOMPurify.sanitize(rendered, {
-    ADD_ATTR: ["id", "target", "rel", "loading", "decoding", "width", "height", "colspan", "rowspan"],
-  });
+  // DOMPurify needs a browser DOM. During server rendering use a conservative
+  // strip-only sanitizer; the browser re-sanitizes with DOMPurify on hydration.
+  const safeHtml = typeof window !== "undefined" && DOMPurify.isSupported
+    ? DOMPurify.sanitize(rendered, {
+        ADD_ATTR: ["id", "target", "rel", "loading", "decoding", "width", "height", "colspan", "rowspan"],
+      })
+    : serverSanitize(rendered);
 
   if (typeof window === "undefined") return { html: safeHtml, headings: [] };
 

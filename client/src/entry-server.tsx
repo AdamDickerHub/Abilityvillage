@@ -59,7 +59,7 @@ async function renderBody(url: string, queryClient: QueryClient, trpcClient: Ret
           </Router>
         </QueryClientProvider>
       </trpc.Provider>,
-      { signal: controller.signal, onError: () => undefined }
+      { signal: controller.signal, onError: error => { if (process.env.AV_SSR_DEBUG) console.error("[ssr:onError]", error instanceof Error ? error.stack?.split("\n").slice(0, 4).join(" | ") : error); } }
     );
     const chunks: Buffer[] = [];
     const sink = new PassThrough();
