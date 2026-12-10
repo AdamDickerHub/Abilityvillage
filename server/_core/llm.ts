@@ -220,7 +220,8 @@ const resolveApiUrl = () => `${GEMINI_OPENAI_BASE}/chat/completions`;
 
 // In Claude's build container a network proxy injects the key; on Vercel the
 // GEMINI_API_KEY environment variable supplies it.
-const geminiAuthHeader = () => `Bearer ${process.env.GEMINI_API_KEY || "proxy-injected"}`;
+const geminiAuthHeaders = (): Record<string, string> =>
+  process.env.GEMINI_API_KEY ? { authorization: `Bearer ${process.env.GEMINI_API_KEY}` } : {};
 
 const assertApiKey = () => {
   if (!process.env.GEMINI_API_KEY && process.env.VERCEL) {
@@ -407,7 +408,7 @@ export async function invokeLLM(params: InvokeParams): Promise<InvokeResult> {
     method: "POST",
     headers: {
       "content-type": "application/json",
-      authorization: geminiAuthHeader(),
+      ...geminiAuthHeaders(),
     },
     body: JSON.stringify(payload),
   });
@@ -438,7 +439,7 @@ export async function listLLMModels(): Promise<ModelsResponse> {
   assertApiKey();
 
   const response = await fetchWithBackoff(`${GEMINI_OPENAI_BASE}/models`, {
-    headers: { authorization: geminiAuthHeader() },
+    headers: geminiAuthHeaders(),
   });
 
   if (!response.ok) {

@@ -120,7 +120,7 @@ export async function transcribeAudio(
         method: "POST",
         headers: {
           "content-type": "application/json",
-          "x-goog-api-key": process.env.GEMINI_API_KEY || "proxy-injected",
+          ...(process.env.GEMINI_API_KEY ? { "x-goog-api-key": process.env.GEMINI_API_KEY } : {}),
         },
         body: JSON.stringify({
           contents: [{
