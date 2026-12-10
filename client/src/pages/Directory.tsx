@@ -2194,7 +2194,7 @@ export default function DirectoryPage() {
               onClick={() => setShowFilters(!showFilters)}
               aria-label="Toggle directory filters" aria-controls={`${directoryId}-filters`}
               aria-expanded={showFilters}
-              className={`flex items-center gap-2 px-4 py-3 rounded-xl border text-sm font-medium transition-colors flex-shrink-0 ${
+              className={`hidden items-center gap-2 px-4 py-3 rounded-xl border text-sm font-medium transition-colors flex-shrink-0 ${
                 showFilters || activeCategory !== "all" || publishedSedationOnly
                   ? "border-teal-500 text-teal-700 bg-teal-50"
                   : "border-gray-200 text-gray-600 bg-white hover:border-gray-300"
@@ -2223,7 +2223,7 @@ export default function DirectoryPage() {
             </button>
           </div>
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <p className="text-gray-500">Use the location controls above to set geography. Search matches recorded names, occupations, services, and conditions. Enter a ZIP above for distance; use city and state for geographic filtering.</p>
+            <p className="text-gray-500">Use the location filters to set geography. Search matches recorded names, occupations, services, and conditions. Enter a ZIP in the filters for distance; use city and state for geographic filtering.</p>
             {locationFeedback && <p className="font-medium text-teal-800" role="status">{locationFeedback}</p>}
           </div>
           {dbData?.queryRejectedAsLocation && (
@@ -2350,7 +2350,7 @@ export default function DirectoryPage() {
           <div className="text-center py-16">
             <Globe className="h-12 w-12 text-gray-200 mx-auto mb-4" />
             <h3 className="text-lg font-semibold text-gray-700 mb-2">No listings found</h3>
-            <p className="text-gray-500 text-sm mb-4">{dbData?.queryRejectedAsLocation ? "Use the location controls above to choose a country, state or province, or city. The search field is only for provider details." : "Try adjusting your search or filters."}</p>
+            <p className="text-gray-500 text-sm mb-4">{dbData?.queryRejectedAsLocation ? "Use the location filters to choose a country, state or province, or city. The search field is only for provider details." : "Try adjusting your search or filters."}</p>
             <button
               onClick={clearAllFilters}
               className="text-sm text-teal-700 hover:underline"
