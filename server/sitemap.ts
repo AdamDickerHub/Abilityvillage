@@ -1,6 +1,8 @@
 import { Express, Request, Response } from "express";
 import { sql } from "drizzle-orm";
 import { getDb } from "./db";
+import GENERATED_SITEMAP_PAGES from "./generatedSitemapPages.json";
+import { getRobotsPolicy } from "@shared/publicIndexingPolicy";
 import { COMMUNITY_HUB_REGISTRY } from "@shared/communityHubs";
 import { VETERANS_ACADEMY_MODULES, VETERANS_ACADEMY_PATH, academyModuleHref } from "@shared/veteransAcademy";
 import { PUBLIC_CONDITION_SITEMAP_SLUGS } from "@shared/publicConditionRegistry";
@@ -180,7 +182,31 @@ async function cachedXml(key: string, build: () => Promise<string>) {
 const RELEASE_DATE = (process.env.AV_BUILD_DATE || new Date().toISOString()).slice(0, 10);
 
 async function buildPagesSitemap() {
-  return urlset(staticPages.map(page => ({ loc: `${SITE_URL}${page.url}`, lastmod: RELEASE_DATE, priority: page.priority, changefreq: page.changefreq })));
+  // Curated pages keep their priority; every other indexable static route
+  // (generated at build time by scripts/generate-sitemap-pages.mjs) is added.
+  // Directory landing pages are listed once, in the directory sitemaps.
+  const directoryUrls = new Set([...DIRECTORY_SITEMAP_PAGES.professionals, ...DIRECTORY_SITEMAP_PAGES.organizations].map(page => page.url));
+  const curated = new Set(staticPages.map(page => page.url));
+  const generated = (GENERATED_SITEMAP_PAGES as string[]).filter(url => !curated.has(url) && !directoryUrls.has(url) && !getRobotsPolicy(url));
+  // Published, indexable CMS pages (same visibility as cms.publicPage) that
+  // don't point their canonical elsewhere.
+  let cms: SitemapEntry[] = [];
+  const db = await getDb().catch(() => null);
+  if (db) try {
+    const rows = rawRows(await db.execute(sql`SELECT slug, canonicalUrl, COALESCE(updatedAt,publishedAt,createdAt) AS last_modified FROM cms_pages WHERE deletedAt IS NULL AND indexable = true AND (status = 'published' OR (status = 'scheduled' AND scheduledAt <= NOW()))`));
+    cms = rows.filter(hasPublicSlug)
+      .filter(row => !row.canonicalUrl || String(row.canonicalUrl).replace(/\/$/, "") === `${SITE_URL}/${row.slug}`)
+      .filter(row => !curated.has(`/${row.slug}`) && !directoryUrls.has(`/${row.slug}`) && !(GENERATED_SITEMAP_PAGES as string[]).includes(`/${row.slug}`))
+      .map(row => ({ loc: `${SITE_URL}/${encodeURIComponent(String(row.slug))}`, lastmod: toLastMod(row.last_modified), priority: "0.6", changefreq: "monthly" as const }));
+  } catch (error) {
+    // CMS pages are an extra; a failed read must never take the pages sitemap down.
+    console.warn("[sitemap] CMS pages skipped", error instanceof Error ? error.message : error);
+  }
+  return urlset([
+    ...cms,
+    ...staticPages.filter(page => !directoryUrls.has(page.url)).map(page => ({ loc: `${SITE_URL}${page.url}`, lastmod: RELEASE_DATE, priority: page.priority, changefreq: page.changefreq })),
+    ...generated.map(url => ({ loc: `${SITE_URL}${url}`, lastmod: RELEASE_DATE, priority: url.split("/").length > 2 ? "0.6" : "0.7", changefreq: "monthly" as const })),
+  ]);
 }
 
 async function buildConditionsSitemap() {
@@ -203,7 +229,17 @@ async function buildEventsSitemap() {
 async function buildPodcastsSitemap() {
   const db = await requireSitemapDb();
   const rows = rawRows(await db.execute(sql`SELECT slug, COALESCE(updated_at,published_at,created_at) AS last_modified FROM podcast_shows WHERE status='published' ORDER BY updated_at DESC, id DESC`));
-  return urlset(rows.filter(hasPublicSlug).map(row => ({ loc: `${SITE_URL}/podcasts/${encodeURIComponent(String(row.slug))}`, lastmod: toLastMod(row.last_modified), priority: "0.7", changefreq: "weekly" as const })));
+  // Published episodes of published shows (same visibility as the episode page).
+  let episodes: Record<string, unknown>[] = [];
+  try {
+    episodes = rawRows(await db.execute(sql`SELECT s.slug AS show_slug, e.slug AS slug, COALESCE(e.updated_at,e.published_at,e.created_at) AS last_modified FROM podcast_episodes e JOIN podcast_shows s ON s.id = e.show_id WHERE e.status='published' AND s.status='published' ORDER BY e.id DESC`));
+  } catch {
+    // Episodes are an extra; never fail the podcasts sitemap because of them.
+  }
+  return urlset([
+    ...rows.filter(hasPublicSlug).map(row => ({ loc: `${SITE_URL}/podcasts/${encodeURIComponent(String(row.slug))}`, lastmod: toLastMod(row.last_modified), priority: "0.7", changefreq: "weekly" as const })),
+    ...episodes.filter(row => hasPublicSlug(row) && typeof row.show_slug === "string" && row.show_slug).map(row => ({ loc: `${SITE_URL}/podcasts/${encodeURIComponent(String(row.show_slug))}/episodes/${encodeURIComponent(String(row.slug))}`, lastmod: toLastMod(row.last_modified), priority: "0.6", changefreq: "monthly" as const })),
+  ]);
 }
 
 // The directory has no per-listing pages (filters canonicalize to /directory),

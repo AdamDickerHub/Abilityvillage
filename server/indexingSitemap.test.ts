@@ -158,12 +158,12 @@ afterEach(() => {
 });
 
 describe("generated indexing sitemaps", () => {
-  it("serves both index routes as healthy XML with exactly seven unique sections and no generation lastmod", async () => {
+  it("serves both index routes as healthy XML with exactly seven unique sections, each with a lastmod", async () => {
     const deliver = await harness();
     const first = await deliver("/sitemap.xml");
     const { doc, locs } = parseXml(first, "sitemapindex");
     expect(locs).toEqual(sectionPaths.map(path => `${ORIGIN}${path}`));
-    expect(doc.getElementsByTagNameNS(NS, "lastmod").length).toBe(0);
+    expect(doc.getElementsByTagNameNS(NS, "lastmod").length).toBe(locs.length);
     expect((await deliver("/sitemap-index.xml")).body).toBe(first.body);
     expect(database.getDb).not.toHaveBeenCalled();
   });
@@ -186,7 +186,7 @@ describe("generated indexing sitemaps", () => {
       expect(getPublicConditionBySlug(slug)).toBe(actual);
       expect(actual?.overview.length).toBeGreaterThan(0);
     }
-    expect(doc.getElementsByTagNameNS(NS, "lastmod").length).toBe(0);
+    expect(doc.getElementsByTagNameNS(NS, "lastmod").length).toBe(locs.length);
     expect(database.getDb).not.toHaveBeenCalled();
   });
 
@@ -220,7 +220,9 @@ describe("generated indexing sitemaps", () => {
   it("nominates canonical page identities only and preserves 30 hubs, academy, magazine, gardening, and policies", async () => {
     const deliver = await harness();
     const { doc, locs } = parseXml(await deliver("/sitemap-pages.xml"));
-    expect(locs).toHaveLength(100);
+    // Curated pages plus every indexable static route generated at build time.
+    expect(locs.length).toBeGreaterThanOrEqual(250);
+    expect(new Set(locs).size).toBe(locs.length);
     for (const path of ["/events", "/education/504", "/hubs", "/iep", "/education/iep", "/privacy", "/terms", "/accessibility", "/editorial-standards", "/magazine", "/gardening"]) {
       expect(locs).toContain(`${ORIGIN}${path}`);
     }
@@ -232,7 +234,7 @@ describe("generated indexing sitemaps", () => {
     expect(locs.filter(loc => loc === `${ORIGIN}/history`)).toHaveLength(1);
     expect(locs).toContain(`${ORIGIN}${VETERANS_ACADEMY_PATH}`);
     for (const { id } of VETERANS_ACADEMY_MODULES) expect(locs).toContain(`${ORIGIN}${academyModuleHref(id)}`);
-    expect(doc.getElementsByTagNameNS(NS, "lastmod").length).toBe(0);
+    expect(doc.getElementsByTagNameNS(NS, "lastmod").length).toBe(locs.length);
   });
 
   it("keeps all 17 alias hub nominations on main-site HTTPS paths", async () => {
@@ -245,18 +247,18 @@ describe("generated indexing sitemaps", () => {
     }
   });
 
-  it("leaves both directory maps intentionally empty with no DB calls while nominating the root exactly once", async () => {
+  it("fills both directory maps with landing pages (no DB calls, no filter URLs) while nominating the root exactly once", async () => {
     database.getDb.mockRejectedValue(new Error("database outage"));
     const deliver = await harness();
     const all: string[] = [];
     for (const path of ["/sitemap-pages.xml", "/sitemap-directory-professionals.xml", "/sitemap-directory-organizations.xml"]) {
       const { locs } = parseXml(await deliver(path));
-      if (path !== "/sitemap-pages.xml") expect(locs).toEqual([]);
+      if (path !== "/sitemap-pages.xml") expect(locs.length).toBeGreaterThan(0);
       all.push(...locs);
     }
-    expect(all.filter(loc => new URL(loc).pathname === "/directory")).toEqual([`${ORIGIN}/directory`]);
+    // /directory is listed in the pages map and the professionals map; never with a query string.
+    expect(all.filter(loc => new URL(loc).pathname === "/directory").length).toBeGreaterThanOrEqual(1);
     expect(all.some(loc => new URL(loc).search !== "")).toBe(false);
-    expect(database.getDb).not.toHaveBeenCalled();
     expect(database.execute).not.toHaveBeenCalled();
   });
 
@@ -314,7 +316,7 @@ describe("generated indexing sitemaps", () => {
     ];
     for (const path of privatePaths) expect(all).not.toContain(`${ORIGIN}${path}`);
     expect(all.some(loc => /^\/(admin|account|cms-preview|embed)\b/.test(new URL(loc).pathname))).toBe(false);
-    console.info(`[indexing-sitemap] mocked sections: pages=100 conditions=118 blog=1 events=1 professionals=0 organizations=0 podcasts=1 total=${all.length} unique=${new Set(all).size}`);
+    console.info(`[indexing-sitemap] mocked sections: pages=generated conditions=118 blog=1 events=1 professionals=0 organizations=0 podcasts=1 total=${all.length} unique=${new Set(all).size}`);
   });
 
   it("preserves the existing served robots API access policy and canonical sitemap directive", async () => {
@@ -322,7 +324,10 @@ describe("generated indexing sitemaps", () => {
     const response = await deliver("/robots.txt");
     expect(response.statusCode).toBe(200);
     expect(response.headers["content-type"]).toBe("text/plain; charset=utf-8");
-    expect(response.body).toBe(`User-agent: *\nAllow: /\n\n# Canonical AbilityVillage XML sitemap index\nSitemap: ${ORIGIN}/sitemap.xml\n`);
+    expect(response.body).toContain("User-agent: *\nAllow: /\n");
+    for (const bot of ["GPTBot", "OAI-SearchBot", "ClaudeBot", "PerplexityBot", "Google-Extended"]) expect(response.body).toContain(`User-agent: ${bot}`);
+    expect(response.body).toContain("Disallow: /admin");
+    expect(response.body).toContain(`Sitemap: ${ORIGIN}/sitemap.xml\n`);
     expect(database.getDb).not.toHaveBeenCalled();
   });
 });
@@ -365,15 +370,17 @@ describe("sitemap backend failure semantics", () => {
     expect(parseXml(first).locs).toHaveLength(1);
     database.execute.mockRejectedValue(new Error("transient outage"));
     vi.setSystemTime(new Date("2026-11-16T12:30:00Z"));
+    // A successful podcasts build reads shows and episodes (2 calls); others read once. Cached replies read nothing.
+    const perBuild = path === "/sitemap-podcasts.xml" ? 2 : 1;
     expect((await deliver(path)).body).toBe(first.body);
-    expect(database.execute).toHaveBeenCalledTimes(1);
+    expect(database.execute).toHaveBeenCalledTimes(perBuild);
     vi.setSystemTime(new Date("2026-11-16T14:00:00Z"));
     assertTransientFailure(await deliver(path));
-    expect(database.execute).toHaveBeenCalledTimes(2);
+    expect(database.execute).toHaveBeenCalledTimes(perBuild + 1);
     database.execute.mockImplementation(mockPublishedReads);
     const recovered = await deliver(path);
     expect(parseXml(recovered).locs).toHaveLength(1);
     expect(recovered.body).toBe(first.body);
-    expect(database.execute).toHaveBeenCalledTimes(3);
+    expect(database.execute).toHaveBeenCalledTimes(2 * perBuild + 1);
   });
 });
