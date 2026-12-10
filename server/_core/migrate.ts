@@ -23,7 +23,11 @@ function pool(kind: "source" | "target"): Pool {
   if (!target) {
     target = createPool(mysqlPoolOptions(url, opts));
     // Tables are copied in name order, so parents may arrive after children.
-    target.on("connection", connection => { connection.query("SET SESSION foreign_key_checks = 0"); });
+    target.on("connection", connection => {
+      connection.query("SET SESSION foreign_key_checks = 0");
+      // Match the Manus source, which stores some legacy empty enum values.
+      connection.query("SET SESSION sql_mode = ''");
+    });
   }
   return target;
 }
@@ -429,10 +433,10 @@ export function registerMigrationCron(app: Express) {
         const key = (process.env.AV_BUILD_ID || process.env.VERCEL_DEPLOYMENT_ID || "local").slice(0, 64);
         // Final resync after the DNS switch: upsert every row again so edits
         // made on Manus since the first copy are kept. Bump RESYNC_TOKEN to run.
-        const RESYNC_TOKEN = "after-switch-1";
+        const RESYNC_TOKEN = "after-switch-2";
         if (process.env.MIGRATION_RESYNC === "1" && state.resync_done !== RESYNC_TOKEN) {
-          await t.query("CREATE TABLE IF NOT EXISTS _av_resync_progress (tbl VARCHAR(64) PRIMARY KEY, next_offset BIGINT NOT NULL DEFAULT 0, done BOOLEAN NOT NULL DEFAULT FALSE)");
-          const [prog] = await t.query<RowDataPacket[]>("SELECT tbl, next_offset, done FROM _av_resync_progress");
+          await t.query("CREATE TABLE IF NOT EXISTS _av_resync2_progress (tbl VARCHAR(64) PRIMARY KEY, next_offset BIGINT NOT NULL DEFAULT 0, done BOOLEAN NOT NULL DEFAULT FALSE)");
+          const [prog] = await t.query<RowDataPacket[]>("SELECT tbl, next_offset, done FROM _av_resync2_progress");
           const progress = new Map(prog.map(r => [String(r.tbl), { offset: Number(r.next_offset), done: Boolean(r.done) }]));
           const tables = (await listTables("source")).filter(name => !name.startsWith("_av_"));
           const begun = Date.now();
@@ -444,16 +448,16 @@ export function registerMigrationCron(app: Express) {
             while (!st.done && Date.now() - begun < 150_000) {
               const n = await copyPage(table, st.offset, 500, "REPLACE");
               st = { offset: st.offset + n, done: n < 500 };
-              await t.query("INSERT INTO _av_resync_progress (tbl, next_offset, done) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE next_offset = VALUES(next_offset), done = VALUES(done)", [table, st.offset, st.done]);
+              await t.query("INSERT INTO _av_resync2_progress (tbl, next_offset, done) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE next_offset = VALUES(next_offset), done = VALUES(done)", [table, st.offset, st.done]);
             }
             if (Date.now() - begun >= 150_000) break;
           }
           } catch (error) {
             // Skip a table that can't be upserted (reported), so the rest continue.
             await report("resync-error", { table: current, error: error instanceof Error ? error.message.slice(0, 400) : "error" });
-            if (current) await t.query("INSERT INTO _av_resync_progress (tbl, next_offset, done) VALUES (?, 0, TRUE) ON DUPLICATE KEY UPDATE done = TRUE", [current]);
+            if (current) await t.query("INSERT INTO _av_resync2_progress (tbl, next_offset, done) VALUES (?, 0, TRUE) ON DUPLICATE KEY UPDATE done = TRUE", [current]);
           }
-          const [left] = await t.query<RowDataPacket[]>("SELECT COUNT(*) AS n FROM _av_resync_progress WHERE done = TRUE");
+          const [left] = await t.query<RowDataPacket[]>("SELECT COUNT(*) AS n FROM _av_resync2_progress WHERE done = TRUE");
           const finished = Number(left[0]?.n ?? 0) >= tables.length;
           if (finished) {
             await setState("resync_done", RESYNC_TOKEN);
