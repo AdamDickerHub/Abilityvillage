@@ -186,7 +186,18 @@ export default function ConditionDetailPage() {
     const lText = (l.name + " " + l.description + " " + (l.conditions ?? []).join(" ") + " " + l.category).toLowerCase();
     return conditionKeywords.some(kw => lText.includes(kw));
   }).sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (b.verified ? 1 : 0) - (a.verified ? 1 : 0));
-  const featuredListings = relatedListings.slice(0, 6);
+  // Support listings come from the full directory database (the static copy is a small subset).
+  const dbSupport = trpc.directory.search.useQuery({ condition: condition.name, limit: 24 }, { staleTime: 5 * 60_000 });
+  const dbSupportListings = useMemo(
+    () => (dbSupport.data?.results ?? []).map((result: Record<string, any>) => ({
+      ...result, id: String(result.id), verified: false, featured: false,
+      city: result.city ?? "", state: result.state ?? "", description: result.description ?? "",
+      services: result.services ?? [], conditions: result.conditions ?? [],
+    })) as unknown as typeof relatedListings,
+    [dbSupport.data],
+  );
+  const featuredListings = dbSupportListings.length ? dbSupportListings : relatedListings.slice(0, 6);
+  const supportTotal = dbSupport.data?.total ?? relatedListings.length;
 
   // Sibling conditions (same category)
   const siblingConditions = conditions
@@ -274,7 +285,7 @@ export default function ConditionDetailPage() {
                 </div>
                 <div>
                   <div className="text-white/60 text-xs uppercase tracking-wider mb-1">Support Available</div>
-                  <div className="text-white font-semibold text-sm">{relatedListings.length > 0 ? `${relatedListings.length} organizations` : "See directory"}</div>
+                  <div className="text-white font-semibold text-sm">{supportTotal > 0 ? `${supportTotal.toLocaleString()} listings` : "See directory"}</div>
                 </div>
               </div>
             </div>
@@ -696,9 +707,9 @@ export default function ConditionDetailPage() {
                       <Users className="h-5 w-5" style={{ color: colors.badge }} />
                       Organizations & Professionals
                     </h2>
-                    {relatedListings.length > 6 && (
-                      <Link href={conditionDirectoryHref} className="text-xs font-semibold hover:underline" style={{ color: colors.badge }}>
-                        View all {relatedListings.length} →
+                    {supportTotal > featuredListings.length && (
+                      <Link href={`/directory?condition=${encodeURIComponent(condition.name)}`} className="text-xs font-semibold hover:underline" style={{ color: colors.badge }}>
+                        View all {supportTotal.toLocaleString()} →
                       </Link>
                     )}
                   </div>
@@ -838,7 +849,7 @@ export default function ConditionDetailPage() {
                   )}
                   <div className="p-3 rounded-xl bg-gray-50">
                     <div className="text-xs text-gray-500 mb-1">Support Organizations</div>
-                    <div className="font-semibold text-gray-900 text-sm">{relatedListings.length > 0 ? `${relatedListings.length} found` : "Search directory"}</div>
+                    <div className="font-semibold text-gray-900 text-sm">{supportTotal > 0 ? `${supportTotal.toLocaleString()} found` : "Search directory"}</div>
                   </div>
                 </div>
 
