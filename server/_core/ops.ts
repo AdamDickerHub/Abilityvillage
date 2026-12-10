@@ -1,4 +1,6 @@
 import { firecrawlSearch } from "../firecrawl";
+import { rebuildBrowseIndex } from "../routers/directory";
+import { DIRECTORY_BROWSE_PAGES } from "@shared/directoryPages";
 /**
  * Fixed maintenance operations, callable only with the cron secret. No free-form SQL.
  *   POST /api/ops/directory-report      row counts per table (both databases) and listing breakdowns
@@ -217,6 +219,21 @@ export function registerOpsRoutes(app: Express) {
         const gemini = process.env.GEMINI_API_KEY ? await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=1", { headers: { "x-goog-api-key": process.env.GEMINI_API_KEY } }).then(r => r.status).catch(() => 0) : "not set";
         return res.json({ firecrawl, stripe, gemini });
       }
+      if (req.params.op === "browse-index-rebuild") {
+        const started = Date.now();
+        return res.json({ counts: await rebuildBrowseIndex(DIRECTORY_BROWSE_PAGES), ms: Date.now() - started });
+      }
+      if (req.params.op === "directory-indexes") return res.json(await withDb(process.env.DATABASE_URL, async db => {
+        // Idempotent: the listing page's "similar listings" lookup needs (state, category).
+        try {
+          await db.query("CREATE INDEX IF NOT EXISTS idx_directory_listings_state_category ON directory_listings (state, category)");
+        } catch {
+          // TEXT columns need a prefix length.
+          await db.query("CREATE INDEX IF NOT EXISTS idx_directory_listings_state_category ON directory_listings (state(64), category(128))");
+        }
+        const [rows] = await db.query("SHOW INDEX FROM directory_listings") as unknown as [Array<{ Key_name: string; Column_name: string }>];
+        return rows.map(row => `${row.Key_name}:${row.Column_name}`);
+      }));
       if (req.params.op === "table-counts") return res.json({ current: await withDb(process.env.DATABASE_URL, allTableCounts), manus: await withDb(process.env.MANUS_DATABASE_URL, allTableCounts) });
       if (req.params.op === "listings-zip-centroids-reset") return res.json(await withDb(process.env.DATABASE_URL, async db => { const [r] = await db.query("UPDATE directory_listings SET coordinateSource = NULL WHERE coordinateSource = 'zip_unresolved'") as unknown as [{ affectedRows: number }]; return { reset: r.affectedRows }; }));
       if (req.params.op === "listings-zip-centroids") return res.json(await withDb(process.env.DATABASE_URL, db => zipCentroidBatch(db)));

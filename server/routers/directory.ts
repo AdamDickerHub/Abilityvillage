@@ -851,6 +851,11 @@ export const directoryRouter = router({
       });
     }),
 
+  /** One profession/state browse page, read from the precomputed browse index. */
+  browsePage: publicProcedure
+    .input(z.object({ slug: z.string().regex(/^[a-z0-9-]{1,64}$/), state: z.string().max(64).optional(), page: z.number().int().min(1).max(200).default(1) }))
+    .query(async ({ input }) => getBrowsePage(input.slug, input.state ?? null, input.page)),
+
   /** Everything a listing's own page needs: public fields, similar listings nearby, and whether it is indexable. */
   getListingPage: publicProcedure
     .input(z.object({ id: z.number().int().positive() }))
@@ -870,7 +875,8 @@ export const directoryRouter = router({
       let similar: Array<{ id: number; name: string; category: string | null; city: string | null; state: string | null }> = [];
       let similarTotal = 0;
       if (state && category) {
-        const sameScope = sql`${PUBLIC_LISTING_WHERE} AND id <> ${input.id} AND TRIM(state) = ${state} AND TRIM(category) = ${category} AND LOWER(TRIM(type)) = ${String(row.type).trim().toLowerCase()}`;
+        // Exact column values (no functions on the columns) so the (state, category) index is used.
+        const sameScope = sql`state = ${row.state} AND category = ${row.category} AND id <> ${input.id} AND type = ${row.type} AND ${PUBLIC_LISTING_WHERE}`;
         const [similarRows, countRows] = await Promise.all([
           db.execute(sql`SELECT id, name, category, city, state FROM directory_listings WHERE ${sameScope}
             ORDER BY (TRIM(COALESCE(city, '')) = ${str(row.city) ?? ""}) DESC, featured DESC, verified DESC, id ASC LIMIT 6`),
@@ -1267,3 +1273,88 @@ export async function countBrowsePageByState(filter: Record<string, unknown>) {
   const input = directorySearchInputSchema.parse(filter);
   return getStateFacetCounts(db, input, directoryDistanceExpression(input));
 }
+
+// ---------------------------------------------------------------------------
+// Browse-page index: which public listings belong on each /directory/:slug page,
+// precomputed so a page (and its per-state counts) is one indexed lookup instead
+// of a full scan. Rebuilt daily by cron; rebuilding swaps in a complete new table.
+// ---------------------------------------------------------------------------
+const BROWSE_INDEX = "directory_browse_index";
+
+export async function rebuildBrowseIndex(pages: ReadonlyArray<{ slug: string; filter: Record<string, unknown> }>) {
+  const db = await getDb();
+  if (!db) throw new Error("database unavailable");
+  const fresh = sql.raw(`${BROWSE_INDEX}_new`);
+  await db.execute(sql`DROP TABLE IF EXISTS ${fresh}`);
+  await db.execute(sql`CREATE TABLE ${fresh} (
+    slug VARCHAR(64) NOT NULL, listing_id INT NOT NULL, state_name VARCHAR(128) NULL, rank_no INT NOT NULL,
+    PRIMARY KEY (slug, listing_id), KEY slug_rank (slug, rank_no), KEY slug_state_rank (slug, state_name, rank_no))`);
+  const counts: Record<string, number> = {};
+  for (const page of pages) {
+    const input = directorySearchInputSchema.parse(page.filter);
+    const where = buildFacetWhere(input, null, directoryDistanceExpression(input));
+    await db.execute(sql`INSERT INTO ${fresh} (slug, listing_id, state_name, rank_no)
+      SELECT ${page.slug}, id,
+        CASE WHEN LOWER(TRIM(country)) IN ('usa', 'us', 'u.s.', 'u.s.a.', 'united states', 'united states of america') THEN ${directoryStateNameExpression()} ELSE NULL END,
+        ROW_NUMBER() OVER (ORDER BY featured DESC, verified DESC, rating DESC, name ASC, id ASC)
+      FROM directory_listings ${where}`);
+    const [row] = getDirectoryRows(await db.execute(sql`SELECT COUNT(*) AS total FROM ${fresh} WHERE slug = ${page.slug}`));
+    counts[page.slug] = Number(row?.total ?? 0);
+  }
+  const live = sql.raw(BROWSE_INDEX);
+  const old = sql.raw(`${BROWSE_INDEX}_old`);
+  await db.execute(sql`CREATE TABLE IF NOT EXISTS ${live} LIKE ${fresh}`);
+  await db.execute(sql`DROP TABLE IF EXISTS ${old}`);
+  await db.execute(sql`RENAME TABLE ${live} TO ${old}, ${fresh} TO ${live}`);
+  await db.execute(sql`DROP TABLE IF EXISTS ${old}`);
+  browsePageCache.clear();
+  return counts;
+}
+
+const browsePageCache = new Map<string, { at: number; value: unknown }>();
+const BROWSE_CACHE_MS = 15 * 60 * 1000;
+
+/** Per-state counts for every browse page (sitemap and page links). */
+export async function browseStateCounts(): Promise<Record<string, Record<string, number>>> {
+  const db = await getDb();
+  if (!db) throw new Error("database unavailable");
+  const rows = getDirectoryRows(await db.execute(sql`SELECT slug, COALESCE(state_name, '') AS state_name, COUNT(*) AS total FROM ${sql.raw(BROWSE_INDEX)} GROUP BY slug, state_name`));
+  const out: Record<string, Record<string, number>> = {};
+  for (const row of rows) (out[String(row.slug)] ??= {})[String(row.state_name)] = Number(row.total);
+  return out;
+}
+
+export async function getBrowsePage(slug: string, stateName: string | null, page: number) {
+  const key = `${slug}|${stateName ?? ""}|${page}`;
+  const hit = browsePageCache.get(key);
+  if (hit && Date.now() - hit.at < BROWSE_CACHE_MS) return hit.value as BrowsePageResult;
+  const db = await getDb();
+  if (!db) throw new Error("database unavailable");
+  const table = sql.raw(BROWSE_INDEX);
+  const scope = stateName ? sql`b.slug = ${slug} AND b.state_name = ${stateName.toLowerCase()}` : sql`b.slug = ${slug}`;
+  const offset = (page - 1) * 24;
+  const [rows, totals, states] = await Promise.all([
+    db.execute(sql`SELECT l.id, l.name, l.category, l.city, l.state, l.phone, l.conditions
+      FROM ${table} b JOIN directory_listings l ON l.id = b.listing_id
+      WHERE ${scope} ORDER BY b.rank_no ASC LIMIT 24 OFFSET ${offset}`),
+    db.execute(sql`SELECT COUNT(*) AS total FROM ${table} b WHERE ${scope}`),
+    db.execute(sql`SELECT state_name, COUNT(*) AS total FROM ${table} WHERE slug = ${slug} AND state_name IS NOT NULL AND state_name <> '' GROUP BY state_name`),
+  ]);
+  const str = (value: unknown) => (typeof value === "string" && value.trim() ? value.trim() : null);
+  const value: BrowsePageResult = {
+    total: Number(getDirectoryRows(totals)[0]?.total ?? 0),
+    results: getDirectoryRows(rows).map((row: any) => ({
+      id: Number(row.id), name: String(row.name).trim(), category: str(row.category), city: str(row.city), state: str(row.state), phone: str(row.phone),
+      conditions: (safeParseJson(row.conditions, []) as unknown[]).filter((item): item is string => typeof item === "string"),
+    })),
+    states: getDirectoryRows(states).map((row: any) => ({ state: String(row.state_name), count: Number(row.total) })),
+  };
+  browsePageCache.set(key, { at: Date.now(), value });
+  return value;
+}
+
+export type BrowsePageResult = {
+  total: number;
+  results: Array<{ id: number; name: string; category: string | null; city: string | null; state: string | null; phone: string | null; conditions: string[] }>;
+  states: Array<{ state: string; count: number }>;
+};

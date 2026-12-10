@@ -19,11 +19,10 @@ export default function DirectoryBrowse({ slug, state: stateParam }: { slug: str
   const pageNumber = Math.min(Math.max(Number(new URLSearchParams(search).get("page")) || 1, 1), 200);
 
   const filter = page?.filter ?? {};
-  const results = trpc.directory.search.useQuery(
-    { ...filter, ...(state ? { region: "usa", state: state.code } : {}), limit: PAGE_SIZE, offset: (pageNumber - 1) * PAGE_SIZE },
+  const results = trpc.directory.browsePage.useQuery(
+    { slug, ...(state ? { state: state.name } : {}), page: pageNumber },
     { enabled: Boolean(page) && (!stateParam || Boolean(state)) },
   );
-  const counts = trpc.directory.getFilterCounts.useQuery(filter, { enabled: Boolean(page) && (!stateParam || Boolean(state)) });
 
   if (!page || (stateParam && !state)) return <NotFound />;
 
@@ -35,10 +34,11 @@ export default function DirectoryBrowse({ slug, state: stateParam }: { slug: str
   const base = browsePath(page.slug, state?.name);
   const url = pageNumber > 1 ? `${base}?page=${pageNumber}` : base;
 
-  const stateCounts = Object.entries(counts.data?.state?.values ?? {})
-    .filter(([key, count]) => key.startsWith("usa:") && count >= MIN_BROWSE_STATE_LISTINGS)
-    .map(([key, count]) => ({ name: key.slice(4), count, resolved: resolveUsState(key.slice(4)) }))
-    .filter(item => item.resolved)
+  const stateCounts = (results.data?.states ?? [])
+    .filter(item => item.count >= MIN_BROWSE_STATE_LISTINGS)
+    .map(item => ({ count: item.count, resolved: resolveUsState(item.state) }))
+    .filter((item): item is { count: number; resolved: { code: string; name: string } } => item.resolved !== null)
+    .map(item => ({ name: item.resolved.name, count: item.count, resolved: item.resolved }))
     .sort((a, b) => a.name.localeCompare(b.name));
 
   const title = `${page.label}${where}${state ? "" : " for disabilities & special needs"}${pageNumber > 1 ? ` – page ${pageNumber}` : ""}`;

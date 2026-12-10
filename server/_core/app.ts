@@ -28,6 +28,7 @@ import { registerLlmsRoutes } from "../llms";
 const EDGE_CACHEABLE_PROCEDURES = new Set([
   "directory.search", "directory.getFilterCounts", "directory.getCoverageReport",
   "blog.getPosts", "blog.getPost", "events.list", "events.getById",
+  "directory.browsePage", "directory.getListingPage", "podcasts.bySlug", "podcasts.list", "podcastEpisodes.byPath",
 ]);
 
 export function createApp(options: { serveClient?: boolean } = {}): Express {

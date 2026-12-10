@@ -1,6 +1,8 @@
 import mysql from "mysql2/promise";
 import { archivePastEvents } from "../eventsArchive";
 import { sweepPendingSponsorshipCheckouts } from "../sponsorshipStripe";
+import { rebuildBrowseIndex } from "../routers/directory";
+import { DIRECTORY_BROWSE_PAGES } from "@shared/directoryPages";
 import { mysqlPoolOptions } from "./mysqlConfig";
 import type { Express, Request, RequestHandler, Response } from "express";
 import { timingSafeEqual } from "node:crypto";
@@ -113,7 +115,13 @@ export function registerCronRoutes(app: Express, handlers: Handlers) {
     } catch (error) {
       sponsorCheckouts = `error: ${String(error).slice(0, 120)}`;
     }
-    res.set("Cache-Control", "no-store").json({ ok: true, ran: results.length, results, pastEvents, membersSynced, sponsorCheckouts });
+    let browseIndex: unknown = null;
+    try {
+      browseIndex = await rebuildBrowseIndex(DIRECTORY_BROWSE_PAGES);
+    } catch (error) {
+      browseIndex = `error: ${String(error).slice(0, 120)}`;
+    }
+    res.set("Cache-Control", "no-store").json({ ok: true, ran: results.length, results, pastEvents, membersSynced, sponsorCheckouts, browseIndex });
   });
 }
 

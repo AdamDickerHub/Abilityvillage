@@ -6,9 +6,9 @@ import { getRobotsPolicy } from "@shared/publicIndexingPolicy";
 import { COMMUNITY_HUB_REGISTRY } from "@shared/communityHubs";
 import { VETERANS_ACADEMY_MODULES, VETERANS_ACADEMY_PATH, academyModuleHref } from "@shared/veteransAcademy";
 import { PUBLIC_CONDITION_SITEMAP_SLUGS } from "@shared/publicConditionRegistry";
-import { DIRECTORY_BROWSE_PAGES, MIN_BROWSE_LISTINGS, MIN_BROWSE_STATE_LISTINGS, browsePath, listingPath } from "@shared/directoryPages";
+import { DIRECTORY_BROWSE_PAGES, MIN_BROWSE_LISTINGS, MIN_BROWSE_STATE_LISTINGS, browsePath, listingPath, resolveUsState } from "@shared/directoryPages";
 import { PUBLIC_LISTING_WHERE, LISTING_PAGE_INDEXABLE } from "./directoryPublic";
-import { countBrowsePageByState } from "./routers/directory";
+import { browseStateCounts } from "./routers/directory";
 import { SELF_ADVOCACY_CHAPTERS, SELF_ADVOCACY_LEARNING_ROOT, selfAdvocacyChapterHref } from "@shared/selfAdvocacyLearning";
 
 const SITE_URL = "https://abilityvillage.com";
@@ -320,19 +320,17 @@ async function buildListingsSitemap(chunk: number) {
 
 async function buildBrowseSitemap() {
   const entries: SitemapEntry[] = [];
-  // A few at a time: each is one grouped COUNT over the listings table.
-  for (let index = 0; index < DIRECTORY_BROWSE_PAGES.length; index += 4) {
-    const batch = DIRECTORY_BROWSE_PAGES.slice(index, index + 4);
-    const counts = await Promise.all(batch.map(page => countBrowsePageByState(page.filter)));
-    batch.forEach((page, position) => {
-      const { total, values } = counts[position];
-      if (total < MIN_BROWSE_LISTINGS) return;
-      entries.push({ loc: `${SITE_URL}${browsePath(page.slug)}`, lastmod: RELEASE_DATE, priority: "0.8", changefreq: "weekly" });
-      for (const [key, count] of Object.entries(values)) {
-        if (!key.startsWith("usa:") || count < MIN_BROWSE_STATE_LISTINGS) continue;
-        entries.push({ loc: `${SITE_URL}${browsePath(page.slug, key.slice(4))}`, lastmod: RELEASE_DATE, priority: "0.7", changefreq: "weekly" });
-      }
-    });
+  const counts = await browseStateCounts();
+  for (const page of DIRECTORY_BROWSE_PAGES) {
+    const byState = counts[page.slug] ?? {};
+    const total = Object.values(byState).reduce((sum, count) => sum + count, 0);
+    if (total < MIN_BROWSE_LISTINGS) continue;
+    entries.push({ loc: `${SITE_URL}${browsePath(page.slug)}`, lastmod: RELEASE_DATE, priority: "0.8", changefreq: "weekly" });
+    for (const [stateName, count] of Object.entries(byState)) {
+      const state = resolveUsState(stateName);
+      if (!state || count < MIN_BROWSE_STATE_LISTINGS) continue;
+      entries.push({ loc: `${SITE_URL}${browsePath(page.slug, state.name)}`, lastmod: RELEASE_DATE, priority: "0.7", changefreq: "weekly" });
+    }
   }
   return urlset(entries);
 }
