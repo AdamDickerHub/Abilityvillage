@@ -1,3 +1,4 @@
+import { registerOpsRoutes } from "./ops";
 import express, { type Express } from "express";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
 import { registerPasswordAuthRoutes } from "./passwordAuth";
@@ -55,6 +56,7 @@ export function createApp(options: { serveClient?: boolean } = {}): Express {
   app.post("/api/scheduled/publish-blog-post", publishBlogPostHandler);
   app.post("/api/scheduled/automated-blog-writer", automatedBlogWriterHandler);
   app.post("/api/scheduled/foster-care-source-review", fosterCareSourceReviewHandler);
+  registerOpsRoutes(app);
   registerCronRoutes(app, {
     "/api/scheduled/publish-blog-post": publishBlogPostHandler,
     "/api/scheduled/automated-blog-writer": automatedBlogWriterHandler,
