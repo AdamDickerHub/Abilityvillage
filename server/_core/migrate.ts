@@ -403,14 +403,17 @@ export function registerMigrationCron(app: Express) {
     const setState = (k: string, v: string) => t.query("INSERT INTO _av_migration_state (k, v) VALUES (?, ?) ON DUPLICATE KEY UPDATE v = VALUES(v)", [k, v]);
     try {
       if (phase === "finished") {
-        const key = (process.env.VERCEL_DEPLOYMENT_ID || process.env.VERCEL_URL || "local").slice(0, 64);
+        const key = (process.env.AV_BUILD_ID || process.env.VERCEL_DEPLOYMENT_ID || "local").slice(0, 64);
         if (state.status_logged !== key) {
           const status = await runStep("status", "0");
           console.log(`[migration] ${JSON.stringify({ phase: "report", tables: status.body.tables, mismatched: status.body.mismatched, totals: (status.body.all ?? []).filter((r: any) => r.source > 0).map((r: any) => `${r.table}=${r.source}/${r.target}`).join(" "), filesOffset: state.files_offset }).slice(0, 30000)}`);
           await setState("status_logged", key);
           return res.json({ phase: "report" });
         }
-        if (state.crawl_done === key) return res.json({ phase, crawled: true });
+        if (state.crawl_done === key) {
+          console.log(`[migration] ${JSON.stringify({ phase: "idle", crawledBuild: key })}`);
+          return res.json({ phase, crawled: true });
+        }
         const { crawlBatch } = await import("./crawlCompare");
         const result = await crawlBatch(t, key, 140_000);
         if (result.done) await setState("crawl_done", key);
