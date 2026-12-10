@@ -797,6 +797,7 @@ export default function DirectoryPage() {
   const urlCountry = params.get("country") ?? "";
   const urlCity = params.get("city") ?? "";
   const urlProfession = params.get("profession") ?? "";
+  const urlGroup = params.get("group");
   const urlInsurance = params.get("insurance") ?? "";
   const urlLanguage = params.get("language") ?? "";
   const urlAgeGroup = params.get("ageGroup") ?? "";
@@ -885,6 +886,8 @@ export default function DirectoryPage() {
   const [activeCategory, setActiveCategory] = useState<string>(resolvedInitialCategory);
   const initialListingType: DirectoryListingType = resolveDirectoryListingType(effectiveUrlType, urlCondition);
   const [activeListingType, setActiveListingType] = useState<"Organization" | "Professional" | "all">(initialListingType);
+  // Professionals split into medical & therapy vs non-medical helpers (advocates, coaches, educators…).
+  const professionalGroup: "medical" | "support" | undefined = activeListingType === "Professional" && (urlGroup === "medical" || urlGroup === "support") ? urlGroup : undefined;
   // Phones keep filters behind a button; links to the ZIP search open them.
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   useEffect(() => {
@@ -1267,6 +1270,7 @@ export default function DirectoryPage() {
     return geoState;
   }, [activeRegion, geoState]);
   const { data: dbData, isFetching: dbFetching, isError: dbError, refetch: retryDirectorySearch } = trpc.directory.search.useQuery({
+    professionalGroup,
     query: searchQuery || undefined,
     condition: conditionFilter || undefined,
     conditionTerms: conditionSearchTerms,
@@ -1302,6 +1306,7 @@ export default function DirectoryPage() {
   }, { keepPreviousData: true, enabled: !useNyDentalWorkbook } as any);
   const filterCountInput = useMemo(() => ({
     professionalChoicesOnly: true,
+    professionalGroup,
     query: searchQuery || undefined,
     condition: conditionFilter || undefined,
     conditionTerms: conditionSearchTerms,
@@ -1334,7 +1339,7 @@ export default function DirectoryPage() {
     radiusKm: userLocation && strictRadiusOnly ? radiusKm ?? undefined : undefined,
     limit: DB_PAGE_SIZE,
     offset: 0,
-  }), [searchQuery, conditionFilter, conditionSearchTerms, additionalConditions, conditionMatch, activeRegion, geoCountry, dbStateFilter, cityFilter, serviceFilter, resourceTopicFilter, professionFilter, insuranceFilter, languageFilter, ageGroupFilter, visitTypeFilter, availabilityFilter, telehealthFilter, adaAccessibleFilter, publishedSedationOnly, veteranBranchFilter, veteranEraFilter, veteranBenefitFilter, activeCategory, activeListingType, dbSortBy, isAuthenticated, userLocation, strictRadiusOnly, radiusKm]);
+  }), [professionalGroup, searchQuery, conditionFilter, conditionSearchTerms, additionalConditions, conditionMatch, activeRegion, geoCountry, dbStateFilter, cityFilter, serviceFilter, resourceTopicFilter, professionFilter, insuranceFilter, languageFilter, ageGroupFilter, visitTypeFilter, availabilityFilter, telehealthFilter, adaAccessibleFilter, publishedSedationOnly, veteranBranchFilter, veteranEraFilter, veteranBenefitFilter, activeCategory, activeListingType, dbSortBy, isAuthenticated, userLocation, strictRadiusOnly, radiusKm]);
   const { data: filterCounts, isFetching: filterCountsFetching, isError: filterCountsError, refetch: retryFilterCounts } = trpc.directory.getFilterCounts.useQuery(
     filterCountInput,
     { staleTime: 30_000, keepPreviousData: true, enabled: !useNyDentalWorkbook } as any,
@@ -1379,6 +1384,7 @@ export default function DirectoryPage() {
     if (geoState) next.set("state", geoState);
     if (cityFilter) next.set("city", cityFilter);
     if (activeListingType !== "all" || conditionFilter) next.set("type", activeListingType);
+    if (professionalGroup) next.set("group", professionalGroup);
     if (conditionFilter) next.set("condition", conditionFilter);
     if (additionalConditions.length) next.set("conditions", JSON.stringify(additionalConditions));
     if (additionalConditions.length && conditionMatch === "all") next.set("conditionMatch", "all");
@@ -1402,7 +1408,7 @@ export default function DirectoryPage() {
     if (radiusKm !== null) { next.set("radiusKm", String(radiusKm)); if (!strictRadiusOnly) next.set("strictRadiusOnly", "0"); }
     const query = next.toString();
     return `/directory${query ? `?${query}` : ""}`;
-  }, [activeRegion, geoCountry, geoState, cityFilter, activeListingType, conditionFilter, additionalConditions, conditionMatch, activeCategory, serviceFilter, resourceTopicFilter, professionFilter, insuranceFilter, languageFilter, ageGroupFilter, visitTypeFilter, availabilityFilter, telehealthFilter, adaAccessibleFilter, publishedSedationOnly, veteranBranchFilter, veteranEraFilter, veteranBenefitFilter, searchQuery, dbSortBy, strictRadiusOnly, radiusKm]);
+  }, [activeRegion, geoCountry, geoState, cityFilter, activeListingType, professionalGroup, conditionFilter, additionalConditions, conditionMatch, activeCategory, serviceFilter, resourceTopicFilter, professionFilter, insuranceFilter, languageFilter, ageGroupFilter, visitTypeFilter, availabilityFilter, telehealthFilter, adaAccessibleFilter, publishedSedationOnly, veteranBranchFilter, veteranEraFilter, veteranBenefitFilter, searchQuery, dbSortBy, strictRadiusOnly, radiusKm]);
 
   const changeDirectoryFilters = (changes: Record<string, string | null>) => {
     const next = new URLSearchParams(currentSavedSearchQuery.split("?")[1] ?? "");
@@ -2112,16 +2118,25 @@ export default function DirectoryPage() {
         <div className="min-w-0">
           <div className="mb-4 flex flex-wrap items-center gap-2">
             <div role="group" aria-label="Listing type" className="inline-flex rounded-xl border border-slate-300 bg-white p-1">
-              {([["all", "All"], ["Professional", "Professionals"], ["Organization", "Organizations"]] as const).map(([value, label]) => (
-                <button
-                  key={value}
-                  type="button"
-                  aria-pressed={activeListingType === value}
-                  disabled={(hasHealthcareProfessionalScope || isDentistDirectory) && value !== "Professional"}
-                  onClick={() => changeDirectoryFilters({ type: value, profession: null, insurance: null, ageGroup: null, visitType: null, availability: null, telehealth: null, adaAccessible: null, sedation: null })}
-                  className={`min-h-10 rounded-lg px-3 text-sm font-semibold transition ${activeListingType === value ? "bg-teal-800 text-white" : "text-slate-700 hover:bg-slate-100"} disabled:opacity-40`}
-                >{label}</button>
-              ))}
+              {/* Three lists, as on the original directory: professionals, non-medical helpers, organizations. */}
+              {([
+                ["all", null, "All"],
+                ["Professional", "medical", "Professionals"],
+                ["Professional", "support", "Non-medical helpers"],
+                ["Organization", null, "Organizations"],
+              ] as const).map(([value, group, label]) => {
+                const pressed = activeListingType === value && (value !== "Professional" || professionalGroup === group || (!professionalGroup && group === "medical"));
+                return (
+                  <button
+                    key={label}
+                    type="button"
+                    aria-pressed={pressed}
+                    disabled={(hasHealthcareProfessionalScope || isDentistDirectory) && value !== "Professional"}
+                    onClick={() => changeDirectoryFilters({ type: value, group, profession: null, insurance: null, ageGroup: null, visitType: null, availability: null, telehealth: null, adaAccessible: null, sedation: null })}
+                    className={`min-h-10 rounded-lg px-3 text-sm font-semibold transition ${pressed ? "bg-teal-800 text-white" : "text-slate-700 hover:bg-slate-100"} disabled:opacity-40`}
+                  >{label}</button>
+                );
+              })}
             </div>
             <button type="button" onClick={() => setMobileFiltersOpen(open => !open)} aria-expanded={mobileFiltersOpen} aria-controls="directory-filter-panel" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 lg:hidden">
               <SlidersHorizontal className="h-4 w-4" aria-hidden="true" /> {mobileFiltersOpen ? "Hide filters" : "Filters"}{activeFilters.length ? ` (${activeFilters.length})` : ""}

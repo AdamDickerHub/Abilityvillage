@@ -103,6 +103,8 @@ const directorySearchInputSchema = z.object({
   sedationOnly: z.boolean().optional().default(false),
   category: z.string().max(256).optional(),
   type: z.enum(["Organization", "Professional", "all"]).default("all"),
+  // Within professionals: medical & therapy vs non-medical helpers (advocates, coaches, educators…).
+  professionalGroup: z.enum(["medical", "support"]).optional(),
   sortBy: z.enum(["relevance", "name_asc", "name_desc", "newest", "distance", "state_asc"]).default("relevance"),
   originLat: z.number().min(-90).max(90).optional(),
   originLng: z.number().min(-180).max(180).optional(),
@@ -295,6 +297,15 @@ function resourceTopicPredicate(value: DirectoryResourceTopic) {
   }), sql` OR `)})`;
 }
 
+// Non-medical helpers, recognised from the listing's own category or specialties.
+const SUPPORT_PROFESSION_PATTERN = "(advoca|attorney|lawyer|legal|coach|consultant|educator|tutor|teacher|special educat|reading specialist|financial|planner|housing|support group|mentor|navigator|case manag|life skills)";
+function supportProfessionalPredicate() {
+  return sql`(LOWER(COALESCE(category, '')) REGEXP ${SUPPORT_PROFESSION_PATTERN} OR LOWER(COALESCE(specialties, '')) REGEXP ${SUPPORT_PROFESSION_PATTERN})`;
+}
+function professionalGroupPredicate(group: "medical" | "support") {
+  return group === "support" ? supportProfessionalPredicate() : sql`NOT ${supportProfessionalPredicate()}`;
+}
+
 function trustedDirectoryCoordinates() {
   // A geocode is not source evidence by itself. Require the retained source page,
   // numbered current address, matching reviewed snapshot, and valid coordinates.
@@ -434,6 +445,7 @@ function buildFacetWhere(input: DirectorySearchInput, exclude: DirectoryFacetKey
   if (sedationOnly) add("sedation", sql`services LIKE '%Published sedation option%'`);
   if (category?.trim() && category !== "all") add("category", sql`LOWER(TRIM(category)) = LOWER(${category.trim()})`);
   if (type !== "all") add(null, sql`type = ${type}`);
+  if (type === "Professional" && input.professionalGroup) add(null, professionalGroupPredicate(input.professionalGroup));
   if (strictRadiusOnly && Number.isFinite(input.originLat) && Number.isFinite(input.originLng) && radiusKm) {
     add(null, sql`${distanceKmExpression} <= ${radiusKm}`);
   }
@@ -698,6 +710,7 @@ export const directoryRouter = router({
       if (hasType) {
         whereParts.push(sql`type = ${type}`);
       }
+      if (type === "Professional" && input.professionalGroup) whereParts.push(professionalGroupPredicate(input.professionalGroup));
       if (strictRadiusOnly && hasDistanceOrigin && radiusKm) {
         whereParts.push(sql`${distanceKmExpression} <= ${radiusKm}`);
       }
