@@ -68,6 +68,37 @@ async function locationGaps(db: mysql.Connection) {
   };
 }
 
+
+// A listing "has a postal code" when its address carries a US ZIP, a Canadian or UK postcode, or a 4-6 digit code.
+const HAS_POSTAL = "(COALESCE(address, '') REGEXP '[0-9]{4,6}' OR UPPER(COALESCE(address, '')) REGEXP '[A-Z][0-9][A-Z][[:space:]]?[0-9][A-Z][0-9]' OR UPPER(COALESCE(address, '')) REGEXP '[A-Z]{1,2}[0-9][A-Z0-9]?[[:space:]]?[0-9][A-Z]{2}')";
+const HAS_WEBSITE = "TRIM(COALESCE(website, '')) REGEXP '^(https?://)?[a-z0-9-]+[.][a-z]'";
+const NO_ZIP_NO_SITE = `NOT ${HAS_POSTAL} AND NOT ${HAS_WEBSITE}`;
+
+async function noZipReport(db: mysql.Connection) {
+  const n = async (where: string) => Number((await rows(db, `SELECT COUNT(*) n FROM directory_listings WHERE ${where}`))[0].n);
+  return {
+    total: await n("1=1"),
+    withPostal: await n(HAS_POSTAL),
+    withWebsite: await n(HAS_WEBSITE),
+    toDelete: await n(NO_ZIP_NO_SITE),
+    toDeleteByType: await rows(db, `SELECT type v, COUNT(*) n FROM directory_listings WHERE ${NO_ZIP_NO_SITE} GROUP BY type ORDER BY n DESC`),
+    toDeleteByCountry: await rows(db, `SELECT country v, COUNT(*) n FROM directory_listings WHERE ${NO_ZIP_NO_SITE} GROUP BY country ORDER BY n DESC LIMIT 10`),
+    toDeleteWithPhone: await n(`${NO_ZIP_NO_SITE} AND TRIM(COALESCE(phone, '')) <> ''`),
+    toDeleteWithAddress: await n(`${NO_ZIP_NO_SITE} AND TRIM(COALESCE(address, '')) <> ''`),
+    sample: await rows(db, `SELECT id, name, type, city, state, LEFT(address, 50) address, phone FROM directory_listings WHERE ${NO_ZIP_NO_SITE} ORDER BY RAND() LIMIT 10`),
+  };
+}
+
+async function deleteNoZip(db: mysql.Connection) {
+  const backup = `directory_listings_removed_${new Date().toISOString().slice(0, 10).replace(/-/g, "")}`;
+  await db.query(`CREATE TABLE IF NOT EXISTS \`${backup}\` LIKE directory_listings`);
+  const [copied] = await db.query(`INSERT IGNORE INTO \`${backup}\` SELECT * FROM directory_listings WHERE ${NO_ZIP_NO_SITE}`) as unknown as [{ affectedRows: number }];
+  const missing = Number((await rows(db, `SELECT COUNT(*) n FROM directory_listings d WHERE ${NO_ZIP_NO_SITE} AND NOT EXISTS (SELECT 1 FROM \`${backup}\` b WHERE b.id = d.id)`))[0].n);
+  if (missing > 0) return { error: "backup incomplete, nothing deleted", missing };
+  const [deleted] = await db.query(`DELETE FROM directory_listings WHERE ${NO_ZIP_NO_SITE}`) as unknown as [{ affectedRows: number }];
+  return { backupTable: backup, copied: copied.affectedRows, deleted: deleted.affectedRows, remaining: Number((await rows(db, "SELECT COUNT(*) n FROM directory_listings"))[0].n) };
+}
+
 export function registerOpsRoutes(app: Express) {
   app.post("/api/ops/:op", async (req: Request, res: Response) => {
     if (!authenticateCronRequest(req)) return res.status(401).json({ error: "unauthorized" });
@@ -79,6 +110,8 @@ export function registerOpsRoutes(app: Express) {
         });
       }
       if (req.params.op === "directory-location-gaps") return res.json(await withDb(process.env.DATABASE_URL, locationGaps));
+      if (req.params.op === "listings-no-zip-report") return res.json(await withDb(process.env.DATABASE_URL, noZipReport));
+      if (req.params.op === "listings-delete-no-zip-no-website") return res.json(await withDb(process.env.DATABASE_URL, deleteNoZip));
       if (req.params.op === "events-archive-past") return res.json(await withDb(process.env.DATABASE_URL, db => archivePastEvents(db, `events_archive_${new Date().toISOString().slice(0, 10).replace(/-/g, "")}`)));
       return res.status(404).json({ error: "unknown operation" });
     } catch (error) {
