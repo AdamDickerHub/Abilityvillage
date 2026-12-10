@@ -401,7 +401,7 @@ function buildFacetWhere(input: DirectorySearchInput, exclude: DirectoryFacetKey
     publicAutismSpeaksExclusion,
   ];
   const add = (facet: DirectoryFacetKey | null, part: ReturnType<typeof sql>) => {
-    if (facet !== exclude) whereParts.push(part);
+    if (facet === null || facet !== exclude) whereParts.push(part);
   };
   const normalizedQuery = query?.trim() ?? "";
   const normalizedState = state?.trim().toUpperCase();
