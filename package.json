@@ -6,7 +6,7 @@
   "scripts": {
     "generate:client-routes": "node scripts/generate-client-route-registry.mjs && node scripts/generate-manus-route-manifest.mjs",
     "dev": "pnpm generate:client-routes && NODE_ENV=development tsx watch server/_core/index.ts",
-    "build": "pnpm generate:client-routes && vite build && esbuild server/_core/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist",
+    "build": "pnpm generate:client-routes && vite build && vite build --ssr src/entry-server.tsx --outDir ../dist/server && esbuild server/_core/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist",
     "start": "NODE_ENV=production node dist/index.js",
     "check": "pnpm generate:client-routes && tsc --noEmit",
     "format": "prettier --write .",
@@ -17,7 +17,7 @@
     "audit:a11y": "pnpm generate:client-routes && tsx scripts/audit-accessibility.ts",
     "audit:form-labels": "tsx scripts/audit-form-labels.ts",
     "db:push": "drizzle-kit generate && drizzle-kit migrate",
-    "vercel-build": "pnpm generate:client-routes && vite build && node scripts/build-vercel-output.mjs"
+    "vercel-build": "pnpm generate:client-routes && vite build && vite build --ssr src/entry-server.tsx --outDir ../dist/server && node scripts/build-vercel-output.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.693.0",

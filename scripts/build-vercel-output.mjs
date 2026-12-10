@@ -26,6 +26,12 @@ await cp(dist, path.join(out, "static"), { recursive: true });
 await rm(path.join(out, "static", "index.html"), { force: true });
 await rm(path.join(out, "static", "robots.txt"), { force: true });
 await copyFile(path.join(dist, "index.html"), path.join(fn, "template", "index.html"));
+// Server-rendering bundle (vite build --ssr), loaded at runtime by server/_core/ssr.ts.
+const ssrDir = path.join(root, "dist", "server");
+if (existsSync(path.join(ssrDir, "entry-server.js"))) {
+  await cp(ssrDir, path.join(fn, "ssr"), { recursive: true });
+  await writeFile(path.join(fn, "ssr", "package.json"), JSON.stringify({ type: "module" }));
+}
 
 
 await build({

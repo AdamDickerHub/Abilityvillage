@@ -2,7 +2,7 @@ import { trpc } from "@/lib/trpc";
 import { COOKIE_NAME, UNAUTHED_ERR_MSG } from '@shared/const';
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { httpBatchLink, httpLink, splitLink, TRPCClientError } from "@trpc/client";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import superjson from "superjson";
 import App from "./App";
 import { startLogin } from "./const";
@@ -104,10 +104,15 @@ if (typeof window !== "undefined") {
   window.addEventListener("unhandledrejection", event => reportUnhandledClientCrash("unhandled-rejection", event.reason));
 }
 
-createRoot(document.getElementById("root")!).render(
+const rootElement = document.getElementById("root")!;
+const tree = (
   <trpc.Provider client={trpcClient} queryClient={queryClient}>
     <QueryClientProvider client={queryClient}>
       <App />
     </QueryClientProvider>
   </trpc.Provider>
 );
+// Server-rendered pages are hydrated; differences (saved items, signed-in
+// state) are re-rendered on the client without a visible reload.
+if (rootElement.hasChildNodes()) hydrateRoot(rootElement, tree, { onRecoverableError: () => undefined });
+else createRoot(rootElement).render(tree);

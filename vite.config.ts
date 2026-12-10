@@ -6,7 +6,7 @@ import { defineConfig } from "vite";
 
 const plugins = [react(), tailwindcss(), jsxLocPlugin()];
 
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins,
   resolve: {
     dedupe: ['react', 'react-dom', 'react/jsx-runtime'],
@@ -22,6 +22,8 @@ export default defineConfig({
   envDir: path.resolve(import.meta.dirname),
   root: path.resolve(import.meta.dirname, "client"),
   publicDir: path.resolve(import.meta.dirname, "client", "public"),
+  // SSR build: bundle every dependency so only one copy of React is loaded.
+  ssr: isSsrBuild ? { noExternal: true } : undefined,
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
@@ -34,4 +36,4 @@ export default defineConfig({
       deny: ["**/.*"],
     },
   },
-});
+}));
