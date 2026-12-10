@@ -1,3 +1,4 @@
+import { SEO_KEYWORD_OVERRIDES } from "@shared/seoKeywordTitles";
 import { useEffect } from "react";
 import { getHubPageTitles } from "@shared/hubTitles";
 import { getHubWebsiteContentForRoot } from "@shared/hubWebsiteContent";
@@ -62,8 +63,9 @@ export default function SEO({ title, titleSuffix = "Ability Village", descriptio
   const resolvedMetadataPath = new URL(fullUrl).pathname;
   const pageTitles = getHubPageTitles(resolvedMetadataPath);
   const hubWebsite = getHubWebsiteContentForRoot(resolvedMetadataPath);
-  const fullTitle = fitTitle(pageTitles?.seoTitle ?? (title ? `${title} | ${titleSuffix}` : DEFAULT_TITLE), titleSuffix);
-  const fullDesc = fitDescription(description ?? DEFAULT_DESC);
+  const keywordOverride = SEO_KEYWORD_OVERRIDES[resolvedMetadataPath];
+  const fullTitle = fitTitle(keywordOverride?.title ?? pageTitles?.seoTitle ?? (title ? `${title} | ${titleSuffix}` : DEFAULT_TITLE), titleSuffix);
+  const fullDesc = fitDescription(keywordOverride?.description ?? description ?? DEFAULT_DESC);
   const fullImage = hubWebsite?.image ?? image ?? DEFAULT_IMAGE;
   const fullImageAlt = hubWebsite?.imageAlt ?? imageAlt ?? `${fullTitle} preview`;
   const effectiveImageWidth = hubWebsite ? (hubWebsite.imageWidth ?? 1440) : imageWidth;
