@@ -235,7 +235,7 @@ export default function EventDetail() {
           // Recurring events share a name; the date keeps each page's title unique.
           const day = event.dateStart ? new Date(`${String(event.dateStart).slice(0, 10)}T12:00:00Z`) : null;
           const label = day && !Number.isNaN(day.getTime()) ? day.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }) : "";
-          return label ? `${event.title} · ${label}` : event.title;
+          return label ? `${label}: ${event.title}` : event.title;
         })()}
         description={event.description?.slice(0, 300) || "Event details, registration, and community resources on Ability Village."}
         url={`/events/${event.id}`}
