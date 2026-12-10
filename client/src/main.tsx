@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider, hydrate } from "@tanstack/react-query
 import { httpBatchLink, httpLink, splitLink, TRPCClientError } from "@trpc/client";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { reloadForFreshChunks } from "@/lib/chunkRecovery";
+import { watchChatWidget } from "@/lib/chatWidgetState";
 import superjson from "superjson";
 import App from "./App";
 import { startLogin } from "./const";
@@ -126,5 +127,6 @@ const tree = (
 // state) are re-rendered on the client without a visible reload.
 // Vite reports a failed script preload here; fetch the current files once instead of failing.
 window.addEventListener("vite:preloadError", event => { if (reloadForFreshChunks()) event.preventDefault(); });
+window.addEventListener("load", () => watchChatWidget(), { once: true });
 if (rootElement.hasChildNodes()) hydrateRoot(rootElement, tree, { onRecoverableError: () => undefined });
 else createRoot(rootElement).render(tree);

@@ -329,3 +329,6 @@ html[data-hub-menus="stacked"] h2.scroll-mt-32 { scroll-margin-top: 200px; }
 
 /* The uchatbots bubble sits bottom-right (inside its own shadow root); stack the accessibility launcher above it. */
 button.a11yw-launcher { bottom: 84px !important; }
+@media (max-width: 767px) {
+  html.av-chat-open button.a11yw-launcher { display: none !important; }
+}
