@@ -17,7 +17,7 @@ import { getCanonicalUrl } from "../../shared/canonicalUrl";
 import { getIndexingPath, getRobotsPolicy } from "../../shared/publicIndexingPolicy";
 import { getPublicConditionBySlug } from "../../shared/publicConditionRegistry";
 import { getPublicPageResponse, type PublicPageResponse } from "../publicPageResponse";
-import { renderPageBody } from "./ssr";
+import { applySsrHead, renderPageBody } from "./ssr";
 import { STORY_STUDIO_SHARE } from "../../shared/storyStudioMetadata";
 import { getFaithGuideMetadata } from "../../shared/faithHub";
 const CANONICAL_ORIGIN = "https://abilityvillage.com";
@@ -344,8 +344,9 @@ export function serveStatic(app: Express) {
       let page = injectRouteCanonical(template, req.originalUrl, getHubShareMetadataHostname(req), response);
       // Indexable 200 pages get their real body server-rendered (SEO/AI crawlers).
       const indexable = response.status === 200 && !(response.robots ?? "").includes("noindex") && !getRobotsPolicy(req.originalUrl);
-      const body = indexable ? await renderPageBody(req.originalUrl) : null;
-      if (body) page = page.replace('<div id="root"></div>', `<div id="root">${body}</div>`);
+      const rendered = indexable ? await renderPageBody(req.originalUrl) : null;
+      const body = rendered?.html ?? null;
+      if (rendered) page = applySsrHead(page.replace('<div id="root"></div>', `<div id="root">${rendered.html}</div>`), rendered.head);
       res.status(response.status).set({
         "Content-Type": "text/html",
         // Rendered public pages are cached at the edge briefly; private shells are not.

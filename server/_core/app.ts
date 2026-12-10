@@ -18,6 +18,7 @@ import { registerPetitionFlyerDownload } from "../petitionFlyerDownload";
 import { registerBrandAuthorizationRoutes } from "../brandAuthorizationHttp";
 import { registerCronRoutes } from "./cron";
 import { registerGeocodeRoute } from "./geocode";
+import { registerLlmsRoutes } from "../llms";
 import { registerMigrationCron, registerMigrationRoutes, registerMigrationRunner } from "./migrate";
 
 /**
@@ -42,6 +43,7 @@ export function createApp(options: { serveClient?: boolean } = {}): Express {
   registerCmsRedirects(app);
   registerPasswordAuthRoutes(app);
   registerSitemapRoute(app);
+  registerLlmsRoutes(app);
   registerOutrankWebhook(app);
   registerFundraisingProviderWebhook(app);
   registerPetitionFlyerDownload(app);

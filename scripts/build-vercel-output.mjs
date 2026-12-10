@@ -48,7 +48,7 @@ await build({
   external: ["vite", "../../vite.config", "playwright-core", "@axe-core/playwright", "esbuild", "typescript", "vitest", "lightningcss", "fsevents"],
   alias: { "@shared": path.join(root, "shared") },
   // Stable per-build id (system env vars aren't exposed to prebuilt functions).
-  define: { "process.env.AV_BUILD_ID": JSON.stringify((process.env.VERCEL_GIT_COMMIT_SHA || "").slice(0, 12) || `b${Date.now()}`) },
+  define: { "process.env.AV_BUILD_DATE": JSON.stringify(new Date().toISOString()), "process.env.AV_BUILD_ID": JSON.stringify((process.env.VERCEL_GIT_COMMIT_SHA || "").slice(0, 12) || `b${Date.now()}`) },
   banner: {
     js: [
       "import { createRequire as __cr } from 'node:module';",

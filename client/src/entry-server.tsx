@@ -2,6 +2,7 @@
 // the browser runs, for one URL, so crawlers and AI agents receive the real
 // page body (headings, text, links) instead of an empty shell.
 import "./ssrShims";
+import { AsyncLocalStorage } from "node:async_hooks";
 import { PassThrough } from "node:stream";
 import { prerenderToNodeStream } from "react-dom/static";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -11,7 +12,20 @@ import { Router } from "wouter";
 import App from "./App";
 import { trpc } from "@/lib/trpc";
 
-export async function render(url: string): Promise<string> {
+export type SsrHead = Record<string, unknown> & { title?: string; description?: string; canonical?: string; schemas?: object[] };
+const headStore = new AsyncLocalStorage<{ head: SsrHead | null }>();
+// SEO components call this during render; the last (innermost page) wins.
+(globalThis as { __avSsrHead?: (head: SsrHead) => void }).__avSsrHead = head => {
+  const store = headStore.getStore();
+  if (store) store.head = head;
+};
+
+export async function render(url: string): Promise<{ html: string; head: SsrHead | null }> {
+  const store = { head: null as SsrHead | null };
+  return headStore.run(store, async () => ({ html: await renderBody(url), head: store.head }));
+}
+
+async function renderBody(url: string): Promise<string> {
   const parsed = new URL(url, "https://abilityvillage.com");
   // Data queries don't run during server rendering (no effects); pages show
   // their static content and fill in live data after hydration.

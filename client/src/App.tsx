@@ -13,6 +13,10 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import { GeoProvider } from "./contexts/GeoContext";
 import { BookmarksProvider } from "./contexts/BookmarksContext";
 const ConditionDetailPage = lazy(() => import("./pages/ConditionDetail"));
+const PrivacyPage = lazy(() => import("./pages/LegalPages").then(m => ({ default: m.PrivacyPage })));
+const TermsPage = lazy(() => import("./pages/LegalPages").then(m => ({ default: m.TermsPage })));
+const AccessibilityPage = lazy(() => import("./pages/LegalPages").then(m => ({ default: m.AccessibilityPage })));
+const EditorialStandardsPage = lazy(() => import("./pages/LegalPages").then(m => ({ default: m.EditorialStandardsPage })));
 const LoginPage = lazy(() => import("./pages/AuthPages").then(m => ({ default: m.LoginPage })));
 const SignupPage = lazy(() => import("./pages/AuthPages").then(m => ({ default: m.SignupPage })));
 const ForgotPasswordPage = lazy(() => import("./pages/AuthPages").then(m => ({ default: m.ForgotPasswordPage })));
@@ -527,6 +531,10 @@ function Router() {
       <Route path="/signup/confirm" component={MemberSignupConfirm} />
       <Route path="/signup" component={SignupPage} />
       <Route path="/login" component={LoginPage} />
+      <Route path="/privacy" component={PrivacyPage} />
+      <Route path="/terms" component={TermsPage} />
+      <Route path="/accessibility" component={AccessibilityPage} />
+      <Route path="/editorial-standards" component={EditorialStandardsPage} />
       <Route path="/forgot" component={ForgotPasswordPage} />
       <Route path="/reset" component={ResetPasswordPage} />
       <Route path="/tools/care-information-sheet" component={CareInformationSheet} />

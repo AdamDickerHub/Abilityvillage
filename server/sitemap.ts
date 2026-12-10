@@ -16,7 +16,7 @@ const cache = new Map<string, SitemapCache>();
 
 // Canonical indexable information, hub, guide, and discovery landing pages. Private account,
 // editor, submission, checkout, preview, and tool-state routes are intentionally excluded.
-const staticPages = [
+export const staticPages = [
   { url: "/", priority: "1.0", changefreq: "weekly" as const },
   { url: "/conditions", priority: "0.9", changefreq: "weekly" as const },
   { url: "/directory", priority: "0.9", changefreq: "daily" as const },
@@ -147,7 +147,7 @@ function urlset(entries: SitemapEntry[]) {
 }
 
 function sitemapIndex() {
-  const body = sections.map(section => `  <sitemap>\n    <loc>${SITE_URL}${section.path}</loc>\n  </sitemap>`).join("\n");
+  const body = sections.map(section => `  <sitemap>\n    <loc>${SITE_URL}${section.path}</loc>\n    <lastmod>${RELEASE_DATE}</lastmod>\n  </sitemap>`).join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</sitemapindex>`;
 }
 
@@ -176,12 +176,15 @@ async function cachedXml(key: string, build: () => Promise<string>) {
   return xml;
 }
 
+// Static pages and conditions change with releases; use the build date.
+const RELEASE_DATE = (process.env.AV_BUILD_DATE || new Date().toISOString()).slice(0, 10);
+
 async function buildPagesSitemap() {
-  return urlset(staticPages.map(page => ({ loc: `${SITE_URL}${page.url}`, priority: page.priority, changefreq: page.changefreq })));
+  return urlset(staticPages.map(page => ({ loc: `${SITE_URL}${page.url}`, lastmod: RELEASE_DATE, priority: page.priority, changefreq: page.changefreq })));
 }
 
 async function buildConditionsSitemap() {
-  return urlset(PUBLIC_CONDITION_SITEMAP_SLUGS.map(slug => ({ loc: `${SITE_URL}/conditions/${encodeURIComponent(slug)}`, priority: "0.8", changefreq: "monthly" as const })));
+  return urlset(PUBLIC_CONDITION_SITEMAP_SLUGS.map(slug => ({ loc: `${SITE_URL}/conditions/${encodeURIComponent(slug)}`, lastmod: RELEASE_DATE, priority: "0.8", changefreq: "monthly" as const })));
 }
 
 async function buildBlogSitemap() {
@@ -220,7 +223,7 @@ const DIRECTORY_SITEMAP_PAGES = {
 };
 
 function buildDirectorySitemapFor(key: keyof typeof DIRECTORY_SITEMAP_PAGES) {
-  return async () => urlset(DIRECTORY_SITEMAP_PAGES[key].map(page => ({ loc: `${SITE_URL}${page.url}`, priority: page.priority, changefreq: page.changefreq })));
+  return async () => urlset(DIRECTORY_SITEMAP_PAGES[key].map(page => ({ loc: `${SITE_URL}${page.url}`, lastmod: RELEASE_DATE, priority: page.priority, changefreq: page.changefreq })));
 }
 
 function sendXml(res: Response, xml: string) {
@@ -264,11 +267,23 @@ export function registerSitemapRoute(app: Express): void {
     res.setHeader("Content-Type", "text/plain; charset=utf-8");
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.setHeader("Cache-Control", "public, max-age=300, s-maxage=3600");
+    const privatePaths = ["/admin", "/account", "/editors", "/cms-preview", "/my-listing", "/api/"];
+    const block = privatePaths.map(path => `Disallow: ${path}`).join("\n");
+    // Search and AI assistants are welcome on every public page.
+    const aiBots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "CCBot"];
     res.send(`User-agent: *
 Allow: /
+${block}
+
+${aiBots.map(bot => `User-agent: ${bot}`).join("\n")}
+Allow: /
+${block}
 
 # Canonical AbilityVillage XML sitemap index
 Sitemap: ${SITE_URL}/sitemap.xml
+
+# Summary for AI assistants
+# ${SITE_URL}/llms.txt
 `);
   });
 }

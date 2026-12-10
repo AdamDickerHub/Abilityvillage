@@ -30,14 +30,40 @@ const DEFAULT_DESC = "Find verified professionals, organizations, and resources 
 const DEFAULT_IMAGE = "https://abilityvillage.com/manus-storage/ability-village-link-preview_aa85d366.jpg";
 const SITE_URL = CANONICAL_SITE_ORIGIN;
 
+// Search results show about 60 title and 155 description characters.
+function cutAtWord(text: string, max: number) {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  const space = cut.lastIndexOf(" ");
+  return `${(space > max * 0.6 ? cut.slice(0, space) : cut).replace(/[\s,;:–—-]+$/, "")}…`;
+}
+
+export function fitTitle(title: string, suffix = "Ability Village") {
+  if (title.length <= 60) return title;
+  // Drop a trailing "| Ability Village…" brand tail first; Google shows the site name anyway.
+  const bare = title.replace(/\s*[|·–—]\s*Ability Village.*$/i, "").replace(new RegExp(`\\s*[|·–—-]\\s*${suffix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`), "");
+  return cutAtWord(bare, 60);
+}
+
+export function fitDescription(description: string) {
+  if (description.length <= 155) return description;
+  const sentences = description.match(/[^.!?]+[.!?]+/g) ?? [];
+  let out = "";
+  for (const sentence of sentences) {
+    if ((out + sentence).trim().length > 155) break;
+    out += sentence;
+  }
+  return out.trim().length >= 70 ? out.trim() : cutAtWord(description, 155);
+}
+
 export default function SEO({ title, titleSuffix = "Ability Village", description, image, imageAlt, imageWidth = 1200, imageHeight = 630, url, type = "website", keywords, breadcrumbs, jsonLd, preserveExistingJsonLd = false, noindex = false, followLinks }: SEOProps) {
   const requestUrl = typeof window === "undefined" ? undefined : window.location.href;
   const fullUrl = getCanonicalUrl(url, requestUrl);
   const resolvedMetadataPath = new URL(fullUrl).pathname;
   const pageTitles = getHubPageTitles(resolvedMetadataPath);
   const hubWebsite = getHubWebsiteContentForRoot(resolvedMetadataPath);
-  const fullTitle = pageTitles?.seoTitle ?? (title ? `${title} | ${titleSuffix}` : DEFAULT_TITLE);
-  const fullDesc = description ?? DEFAULT_DESC;
+  const fullTitle = fitTitle(pageTitles?.seoTitle ?? (title ? `${title} | ${titleSuffix}` : DEFAULT_TITLE), titleSuffix);
+  const fullDesc = fitDescription(description ?? DEFAULT_DESC);
   const fullImage = hubWebsite?.image ?? image ?? DEFAULT_IMAGE;
   const fullImageAlt = hubWebsite?.imageAlt ?? imageAlt ?? `${fullTitle} preview`;
   const effectiveImageWidth = hubWebsite ? (hubWebsite.imageWidth ?? 1440) : imageWidth;
@@ -49,6 +75,36 @@ export default function SEO({ title, titleSuffix = "Ability Village", descriptio
     : `${window.location.pathname}${window.location.search}`;
   const pageRobots = `${noindex ? "noindex" : "index"}, ${(followLinks ?? !noindex) ? "follow" : "nofollow"}`;
   const robotsPolicy = getRobotsPolicy(requestPath) ?? pageRobots;
+
+  const schemas: object[] = [];
+  // BreadcrumbList
+  if (breadcrumbs && breadcrumbs.length > 0) {
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL },
+        ...breadcrumbs.map((crumb, i) => ({
+          "@type": "ListItem",
+          "position": i + 2,
+          "name": crumb.name,
+          "item": crumb.url.startsWith("http") ? crumb.url : `${SITE_URL}${crumb.url}`,
+        })),
+      ],
+    });
+  }
+
+  // Additional custom JSON-LD
+  if (jsonLd) {
+    if (Array.isArray(jsonLd)) schemas.push(...jsonLd);
+    else schemas.push(jsonLd);
+  }
+
+
+  // Server rendering: hand the page's head data to the renderer (see
+  // client/src/entry-server.tsx) so crawlers get the real title and schema.
+  const ssrHeadSink = typeof window === "undefined" ? (globalThis as { __avSsrHead?: (head: Record<string, unknown>) => void }).__avSsrHead : undefined;
+  if (ssrHeadSink) ssrHeadSink({ title: fullTitle, description: fullDesc, canonical: fullUrl, image: fullImage, imageAlt: fullImageAlt, imageWidth: effectiveImageWidth, imageHeight: effectiveImageHeight, type, siteName: fullSiteName, robots: robotsPolicy, keywords, schemas });
 
   useEffect(() => { // eslint-disable-line react-hooks/exhaustive-deps
     // Title
@@ -108,31 +164,6 @@ export default function SEO({ title, titleSuffix = "Ability Village", descriptio
 
     // Remove any previously injected JSON-LD scripts from this component
     if (!preserveExistingJsonLd) document.querySelectorAll('script[data-av-jsonld]').forEach(el => el.remove());
-
-    const schemas: object[] = [];
-
-    // BreadcrumbList
-    if (breadcrumbs && breadcrumbs.length > 0) {
-      schemas.push({
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL },
-          ...breadcrumbs.map((crumb, i) => ({
-            "@type": "ListItem",
-            "position": i + 2,
-            "name": crumb.name,
-            "item": crumb.url.startsWith("http") ? crumb.url : `${SITE_URL}${crumb.url}`,
-          })),
-        ],
-      });
-    }
-
-    // Additional custom JSON-LD
-    if (jsonLd) {
-      if (Array.isArray(jsonLd)) schemas.push(...jsonLd);
-      else schemas.push(jsonLd);
-    }
 
     // Inject all schemas
     schemas.forEach(schema => {

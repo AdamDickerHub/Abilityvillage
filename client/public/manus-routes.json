@@ -226,6 +226,18 @@
       "path": "/login"
     },
     {
+      "path": "/privacy"
+    },
+    {
+      "path": "/terms"
+    },
+    {
+      "path": "/accessibility"
+    },
+    {
+      "path": "/editorial-standards"
+    },
+    {
       "path": "/forgot"
     },
     {
