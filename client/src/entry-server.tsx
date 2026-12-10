@@ -35,9 +35,19 @@ export async function render(url: string, options: RenderOptions = {}): Promise<
     const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: 60_000 } } });
     const trpcClient = trpc.createClient({ links: [httpLink({ url: "https://abilityvillage.com/api/trpc", transformer: superjson, fetch: options.fetch ?? (() => Promise.reject(new Error("no ssr fetch"))) })] });
     let html = await renderBody(url, queryClient, trpcClient);
-    const pending = queryClient.getQueryCache().getAll().filter(query => query.state.status === "pending" && query.options.queryFn);
-    if (pending.length && options.fetch) {
-      const deadline = new Promise(resolve => setTimeout(resolve, 3000));
+    // Skip queries the page turned off for the server (enabled: false), e.g. slow or account-only reads.
+    const isEnabled = (query: ReturnType<QueryClient["getQueryCache"]>["getAll"] extends () => Array<infer Q> ? Q : never) => {
+      const enabled = (query.options as { enabled?: unknown }).enabled;
+      return typeof enabled === "function" ? enabled(query) !== false : enabled !== false;
+    };
+    // Fetch the page's data, re-render, and repeat once more for data that depends on the first
+    // (e.g. an article's related posts), all within one 3-second budget.
+    const budgetEnds = Date.now() + 3000;
+    for (let pass = 0; pass < 2 && options.fetch; pass++) {
+      const pending = queryClient.getQueryCache().getAll().filter(query => query.state.status === "pending" && query.options.queryFn && isEnabled(query));
+      const remaining = budgetEnds - Date.now();
+      if (!pending.length || remaining <= 50) break;
+      const deadline = new Promise(resolve => setTimeout(resolve, remaining));
       await Promise.race([Promise.allSettled(pending.map(query => queryClient.prefetchQuery({ queryKey: query.queryKey, queryFn: query.options.queryFn as never }))), deadline]);
       store.head = null;
       html = await renderBody(url, queryClient, trpcClient);
@@ -66,7 +76,7 @@ export async function render(url: string, options: RenderOptions = {}): Promise<
     const state = dehydrate(queryClient, { shouldDehydrateQuery: query => query.state.status === "success" });
     // superjson keeps Dates and other types intact for the browser.
     // A query still loading after the deadline, or one that failed, means the HTML may not show the real page.
-    const complete = !queryClient.getQueryCache().getAll().some(query => (query.state.status === "pending" && Boolean(query.options.queryFn)) || query.state.status === "error");
+    const complete = !queryClient.getQueryCache().getAll().some(query => (query.state.status === "pending" && Boolean(query.options.queryFn) && isEnabled(query)) || query.state.status === "error");
     return { html, head: store.head, state: state.queries.length ? superjson.stringify(state) : null, complete };
   });
 }
