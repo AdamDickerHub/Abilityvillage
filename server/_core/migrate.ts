@@ -421,7 +421,15 @@ export function registerMigrationCron(app: Express) {
         const key = (process.env.AV_BUILD_ID || process.env.VERCEL_DEPLOYMENT_ID || "local").slice(0, 64);
         if (state.status_logged !== key) {
           const status = await runStep("status", "0");
-          await report("rowcounts", { status: status.status, error: status.body.error, tables: status.body.tables, mismatched: status.body.mismatched, totals: (status.body.all ?? []).map((r: any) => `${r.table}=${r.source}/${r.target}`).join(" "), filesOffset: state.files_offset });
+          let ai: string;
+          try {
+            const { invokeLLM } = await import("./llm");
+            const out = await invokeLLM({ messages: [{ role: "user", content: "Reply with the single word: ok" }], maxTokens: 20 });
+            ai = `ok: ${String(out.choices?.[0]?.message?.content ?? "").slice(0, 40)}`;
+          } catch (error) {
+            ai = `error: ${error instanceof Error ? error.message.slice(0, 300) : "unknown"}`;
+          }
+          await report("rowcounts", { ai, status: status.status, error: status.body.error, tables: status.body.tables, mismatched: status.body.mismatched, totals: (status.body.all ?? []).map((r: any) => `${r.table}=${r.source}/${r.target}`).join(" "), filesOffset: state.files_offset });
           await setState("status_logged", key);
           return res.json({ phase: "report" });
         }

@@ -212,18 +212,40 @@ const normalizeToolChoice = (
   return toolChoice;
 };
 
-// Gemini through its OpenAI-compatible endpoint (replaces Manus Forge).
+// Provider (replaces Manus Forge), chosen by environment:
+//  1. GEMINI_API_KEY set  -> Gemini's OpenAI-compatible endpoint directly.
+//  2. on Vercel otherwise -> Vercel AI Gateway, authenticated with the
+//     per-request Vercel OIDC token (no key to store). Model google/<model>.
+//  3. local/dev           -> Gemini endpoint; a network proxy may add the key.
 const GEMINI_OPENAI_BASE = "https://generativelanguage.googleapis.com/v1beta/openai";
+const GATEWAY_BASE = "https://ai-gateway.vercel.sh/v1";
 export const DEFAULT_LLM_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+const DEFAULT_MAX_TOKENS = 4096;
 
-const resolveApiUrl = () => `${GEMINI_OPENAI_BASE}/chat/completions`;
+let oidcToken: string | null = null;
+/** Called by middleware with the x-vercel-oidc-token request header. */
+export function rememberVercelOidcToken(token: string | undefined) {
+  if (token) oidcToken = token;
+}
 
-// In Claude's build container a network proxy injects the key; on Vercel the
-// GEMINI_API_KEY environment variable supplies it.
-const geminiAuthHeaders = (): Record<string, string> =>
-  process.env.GEMINI_API_KEY ? { authorization: `Bearer ${process.env.GEMINI_API_KEY}` } : {};
+type Provider = { url: string; headers: Record<string, string>; model: (m: string) => string };
 
-export const isLlmConfigured = () => Boolean(process.env.GEMINI_API_KEY) || !process.env.VERCEL;
+function provider(): Provider | null {
+  if (process.env.GEMINI_API_KEY) {
+    return { url: `${GEMINI_OPENAI_BASE}/chat/completions`, headers: { authorization: `Bearer ${process.env.GEMINI_API_KEY}` }, model: m => m };
+  }
+  const gatewayToken = process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN || oidcToken;
+  if (gatewayToken) {
+    return { url: `${GATEWAY_BASE}/chat/completions`, headers: { authorization: `Bearer ${gatewayToken}` }, model: m => (m.includes("/") ? m : `google/${m}`) };
+  }
+  if (!process.env.VERCEL) return { url: `${GEMINI_OPENAI_BASE}/chat/completions`, headers: {}, model: m => m };
+  return null;
+}
+
+export const isLlmConfigured = () => provider() !== null;
+
+const resolveApiUrl = () => provider()!.url;
+const geminiAuthHeaders = (): Record<string, string> => provider()?.headers ?? {};
 
 const assertApiKey = () => {
   if (!isLlmConfigured()) {
@@ -372,7 +394,7 @@ export async function invokeLLM(params: InvokeParams): Promise<InvokeResult> {
   };
 
   // Manus-era model ids (e.g. gpt-*/claude-*) are not served by Gemini.
-  payload.model = model && model.startsWith("gemini") ? model : DEFAULT_LLM_MODEL;
+  payload.model = provider()!.model(model && model.startsWith("gemini") ? model : DEFAULT_LLM_MODEL);
 
   if (tools && tools.length > 0) {
     payload.tools = tools;
@@ -387,9 +409,7 @@ export async function invokeLLM(params: InvokeParams): Promise<InvokeResult> {
   }
 
   const resolvedMaxTokens = max_tokens ?? maxTokens;
-  if (typeof resolvedMaxTokens === "number") {
-    payload.max_tokens = resolvedMaxTokens;
-  }
+  payload.max_tokens = typeof resolvedMaxTokens === "number" ? Math.min(resolvedMaxTokens, 8192) : DEFAULT_MAX_TOKENS;
 
   // Manus-specific `thinking` / `reasoning` options are not part of the
   // Gemini OpenAI-compatible API and are ignored.
@@ -441,7 +461,7 @@ export type ModelsResponse = {
 export async function listLLMModels(): Promise<ModelsResponse> {
   assertApiKey();
 
-  const response = await fetchWithBackoff(`${GEMINI_OPENAI_BASE}/models`, {
+  const response = await fetchWithBackoff(resolveApiUrl().replace(/chat\/completions$/, "models"), {
     headers: geminiAuthHeaders(),
   });
 

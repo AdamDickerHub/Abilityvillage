@@ -4,6 +4,7 @@ import { registerPasswordAuthRoutes } from "./passwordAuth";
 import { registerStorageProxy } from "./storageProxy";
 import { appRouter } from "../routers";
 import { createContext } from "./context";
+import { rememberVercelOidcToken } from "./llm";
 import { serveStatic } from "./vite";
 import { registerSitemapRoute } from "../sitemap";
 import { publishBlogPostHandler } from "../scheduledBlogPublish";
@@ -27,6 +28,11 @@ export function createApp(options: { serveClient?: boolean } = {}): Express {
   const app = express();
   app.disable("x-powered-by");
   app.set("trust proxy", true);
+  // Vercel passes a short-lived OIDC token per request; AI Gateway uses it.
+  app.use((req, _res, next) => {
+    rememberVercelOidcToken(req.headers["x-vercel-oidc-token"] as string | undefined);
+    next();
+  });
   // Stripe signature verification requires the raw request body and therefore
   // must be registered before the global JSON parser.
   registerSponsorshipStripeWebhook(app);
