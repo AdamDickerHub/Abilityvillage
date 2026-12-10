@@ -1343,7 +1343,8 @@ export default function DirectoryPage() {
   }), [professionalGroup, searchQuery, conditionFilter, conditionSearchTerms, additionalConditions, conditionMatch, activeRegion, geoCountry, dbStateFilter, cityFilter, serviceFilter, resourceTopicFilter, professionFilter, insuranceFilter, languageFilter, ageGroupFilter, visitTypeFilter, availabilityFilter, telehealthFilter, adaAccessibleFilter, publishedSedationOnly, veteranBranchFilter, veteranEraFilter, veteranBenefitFilter, activeCategory, activeListingType, dbSortBy, isAuthenticated, userLocation, strictRadiusOnly, radiusKm]);
   const { data: filterCounts, isFetching: filterCountsFetching, isError: filterCountsError, refetch: retryFilterCounts } = trpc.directory.getFilterCounts.useQuery(
     filterCountInput,
-    { staleTime: 30_000, keepPreviousData: true, enabled: !useNyDentalWorkbook } as any,
+    // Counts are slow to compute and only help people filtering, so the server render skips them.
+    { staleTime: 30_000, keepPreviousData: true, enabled: !useNyDentalWorkbook && typeof window !== "undefined" } as any,
   );
   const visibleConditionFilterOptions = useMemo(() => {
     if (!filterCounts) return conditionFilter ? [conditionFilter] : [];
