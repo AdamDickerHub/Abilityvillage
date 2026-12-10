@@ -299,8 +299,11 @@ function resourceTopicPredicate(value: DirectoryResourceTopic) {
 
 // Non-medical helpers, recognised from the listing's own category or specialties.
 const SUPPORT_PROFESSION_PATTERN = "(advoca|attorney|lawyer|legal|coach|consultant|educator|tutor|teacher|special educat|reading specialist|financial|planner|housing|support group|mentor|navigator|case manag|life skills)";
+// Clinical wording wins: a therapist or physician who also coaches stays with medical professionals.
+const CLINICAL_PROFESSION_PATTERN = "(therap|physician|nurs|medicine|medical|pediatric|psychiatr|psycholog|dentist|dental|audiolog|speech|neurolog|surgeon|clinic|m\\.d\\.|cota|otr)";
 function supportProfessionalPredicate() {
-  return sql`(LOWER(COALESCE(category, '')) REGEXP ${SUPPORT_PROFESSION_PATTERN} OR LOWER(COALESCE(specialties, '')) REGEXP ${SUPPORT_PROFESSION_PATTERN})`;
+  return sql`((LOWER(COALESCE(category, '')) REGEXP ${SUPPORT_PROFESSION_PATTERN} OR LOWER(COALESCE(specialties, '')) REGEXP ${SUPPORT_PROFESSION_PATTERN})
+    AND NOT (LOWER(COALESCE(category, '')) REGEXP ${CLINICAL_PROFESSION_PATTERN} OR LOWER(COALESCE(specialties, '')) REGEXP ${CLINICAL_PROFESSION_PATTERN} OR LOWER(COALESCE(name, '')) REGEXP ${CLINICAL_PROFESSION_PATTERN}))`;
 }
 function professionalGroupPredicate(group: "medical" | "support") {
   return group === "support" ? supportProfessionalPredicate() : sql`NOT ${supportProfessionalPredicate()}`;
