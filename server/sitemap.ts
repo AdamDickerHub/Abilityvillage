@@ -311,11 +311,11 @@ async function indexableListingCount(): Promise<number> {
 
 async function buildListingsSitemap(chunk: number) {
   const db = await requireSitemapDb();
-  const rows = rawRows(await db.execute(sql`SELECT id, name FROM directory_listings
+  const rows = rawRows(await db.execute(sql`SELECT id, name, createdAt AS last_modified FROM directory_listings
     WHERE ${PUBLIC_LISTING_WHERE} AND ${LISTING_PAGE_INDEXABLE}
     ORDER BY id ASC LIMIT ${LISTINGS_PER_SITEMAP} OFFSET ${(chunk - 1) * LISTINGS_PER_SITEMAP}`));
   if (rows.length === 0) throw new Error(`listing sitemap ${chunk} is empty`);
-  return urlset(rows.map(row => ({ loc: `${SITE_URL}${listingPath({ id: Number(row.id), name: String(row.name ?? "") })}`, priority: "0.5", changefreq: "monthly" as const })));
+  return urlset(rows.map(row => ({ loc: `${SITE_URL}${listingPath({ id: Number(row.id), name: String(row.name ?? "") })}`, lastmod: toLastMod(row.last_modified), priority: "0.5", changefreq: "monthly" as const })));
 }
 
 async function buildBrowseSitemap() {

@@ -367,11 +367,11 @@ export const ADDITIONAL_HUBS: readonly AdditionalHubContent[] = [
     ],
     "resources": [
       {
-        "title": "Healthy eating, nutrition, and diet",
-        "url": "https://www.nia.nih.gov/health/healthy-eating-nutrition-and-diet",
-        "publisher": "National Institute on Aging, National Institutes of Health",
-        "scope": "United States; general public information with an older-adult focus",
-        "description": "General information about food choices, variety across food groups, meal planning, sample menus, shopping lists, food labels, and common barriers to healthy eating.",
+        "title": "Nutrition (MedlinePlus)",
+        "url": "https://medlineplus.gov/nutrition.html",
+        "publisher": "MedlinePlus, U.S. National Library of Medicine, National Institutes of Health",
+        "scope": "United States; general public information for all ages",
+        "description": "Plain-language information about healthy eating, food groups, meal planning, food labels, special diets and links to trusted nutrition resources.",
         "costNote": "No-charge online information. Any local food, professional, or delivery services mentioned or found separately may have their own costs; not stated here.",
         "connection": "U.S. government agency",
         "reviewedAt": "2026-11-16"
