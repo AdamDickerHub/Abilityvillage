@@ -87,8 +87,6 @@ await writeFile(
     ],
     crons: [
       { path: "/api/cron/daily", schedule: "17 9 * * *" },
-      // Temporary: drives the one-time Manus -> TiDB/Blob copy; remove after the switch.
-      { path: "/api/cron/migrate", schedule: "* * * * *" },
     ],
   }, null, 2),
 );
