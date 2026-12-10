@@ -3,7 +3,7 @@
  * Design: Grounded Warmth — Playfair Display headlines, DM Sans body
  */
 import { Link, useParams } from "wouter";
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import DOMPurify from "dompurify";
 import { marked } from "marked";
 import { trpc } from "@/lib/trpc";
@@ -31,7 +31,7 @@ import {
 import { listings, type Listing } from "@/data/listings";
 import SEO from "@/components/SEO";
 import ProtectedDownloadButton from "@/components/ProtectedDownloadButton";
-import { CANONICAL_SITE_ORIGIN, getCanonicalUrl } from "@shared/canonicalUrl";
+import { CANONICAL_SITE_ORIGIN } from "@shared/canonicalUrl";
 
 // Map blog categories → listing condition/category keywords for matching
 const CATEGORY_TO_KEYWORDS: Record<string, string[]> = {
@@ -116,75 +116,29 @@ export default function BlogPost() {
   );
   const isOutrankPost = post?.author?.trim().toLowerCase() === "outrank";
 
-  // SEO meta tag injection
-  useEffect(() => {
-    if (!post) return;
-    const siteUrl = CANONICAL_SITE_ORIGIN;
-    const postUrl = getCanonicalUrl(`/blog/${post.slug}`, window.location.href);
-    const description = post.excerpt ?? post.content.slice(0, 160).replace(/[#*`]/g, "");
-    const image = post.coverImage ?? `${siteUrl}/og-default.jpg`;
-
-    // Title
-    document.title = `${post.title} | Ability Village`;
-
-    const setMeta = (selector: string, attr: string, value: string) => {
-      let el = document.querySelector(selector) as HTMLMetaElement | null;
-      if (!el) {
-        el = document.createElement("meta");
-        const attribute = /\[(name|property)="([^"]+)"\]/.exec(selector);
-        if (!attribute) return;
-        el.setAttribute(attribute[1], attribute[2]);
-        document.head.appendChild(el);
-      }
-      el.setAttribute(attr, value);
-    };
-
-    setMeta('meta[name="description"]', 'content', description);
-    setMeta('meta[property="og:title"]', 'content', post.title);
-    setMeta('meta[property="og:description"]', 'content', description);
-    setMeta('meta[property="og:url"]', 'content', postUrl);
-    setMeta('meta[property="og:image"]', 'content', image);
-    setMeta('meta[property="og:type"]', 'content', 'article');
-    setMeta('meta[name="twitter:card"]', 'content', 'summary_large_image');
-    setMeta('meta[name="twitter:title"]', 'content', post.title);
-    setMeta('meta[name="twitter:description"]', 'content', description);
-    setMeta('meta[name="twitter:image"]', 'content', image);
-
-    // Canonical link
-    const canonicals = document.querySelectorAll<HTMLLinkElement>('link[rel="canonical"]');
-    let canonical = canonicals.item(0);
-    canonicals.forEach(el => { if (el !== canonical) el.remove(); });
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.rel = 'canonical';
-      document.head.appendChild(canonical);
-    }
-    canonical.href = postUrl;
-
-    // JSON-LD structured data
-    const existingLd = document.getElementById('blog-post-ld');
-    if (existingLd) existingLd.remove();
-    const ld = document.createElement('script');
-    ld.id = 'blog-post-ld';
-    ld.type = 'application/ld+json';
-    ld.textContent = JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'Article',
-      headline: post.title,
+  // Head tags via the shared SEO component, so the server render includes them.
+  const postSeo = post ? (() => {
+    const description = post.excerpt ?? post.content.slice(0, 300).replace(/[#*`>\[\]]/g, "").replace(/\s+/g, " ").trim();
+    const image = post.coverImage ? (post.coverImage.startsWith("http") ? post.coverImage : `${CANONICAL_SITE_ORIGIN}${post.coverImage}`) : undefined;
+    const url = `/blog/${post.slug}`;
+    return {
       description,
       image,
-      author: { '@type': 'Organization', name: post.author ?? 'Ability Village' },
-      publisher: { '@type': 'Organization', name: 'Ability Village', url: siteUrl },
-      datePublished: post.publishedAt ? new Date(post.publishedAt).toISOString() : undefined,
-      url: postUrl,
-    });
-    document.head.appendChild(ld);
-
-    return () => {
-      document.title = 'Ability Village';
-      document.getElementById('blog-post-ld')?.remove();
+      url,
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline: post.title,
+        description,
+        ...(image ? { image } : {}),
+        author: { "@type": "Organization", name: post.author && post.author.trim().toLowerCase() !== "outrank" ? post.author : "Ability Village" },
+        publisher: { "@type": "Organization", name: "Ability Village", url: CANONICAL_SITE_ORIGIN, logo: { "@type": "ImageObject", url: `${CANONICAL_SITE_ORIGIN}/favicon.svg` } },
+        datePublished: post.publishedAt ? new Date(post.publishedAt).toISOString() : undefined,
+        dateModified: post.updatedAt ? new Date(post.updatedAt).toISOString() : undefined,
+        mainEntityOfPage: `${CANONICAL_SITE_ORIGIN}${url}`,
+      },
     };
-  }, [post]);
+  })() : null;
 
   const handleShare = async () => {
     if (navigator.share && post) {
@@ -215,6 +169,7 @@ export default function BlogPost() {
   };
 
   return (<div className="min-h-screen flex flex-col" style={{ backgroundColor: "oklch(0.98 0.02 80)" }}>
+      {post && postSeo && <SEO title={post.title} description={postSeo.description} url={postSeo.url} image={postSeo.image} type="article" breadcrumbs={[{ name: "Blog", url: "/blog" }, { name: post.title, url: postSeo.url }]} jsonLd={postSeo.jsonLd} />}
       <Header />
       <main className="flex-1 pt-[88px]">
 

@@ -230,7 +230,28 @@ export default function EventDetail() {
 
   return (
     <div className="min-h-screen flex flex-col bg-gray-50">
-      <SEO title={event.title} description={event.description?.slice(0, 160) || "Event details, registration, and community resources on Ability Village."} url={`/events/${event.id}`} />
+      <SEO
+        title={event.title}
+        description={event.description?.slice(0, 300) || "Event details, registration, and community resources on Ability Village."}
+        url={`/events/${event.id}`}
+        breadcrumbs={[{ name: "Events", url: "/events" }, { name: event.title, url: `/events/${event.id}` }]}
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "Event",
+          name: event.title,
+          description: event.description?.slice(0, 500) || undefined,
+          startDate: event.dateStart || undefined,
+          endDate: event.dateEnd || event.dateStart || undefined,
+          eventAttendanceMode: event.isHybrid ? "https://schema.org/MixedEventAttendanceMode" : event.isVirtual ? "https://schema.org/OnlineEventAttendanceMode" : "https://schema.org/OfflineEventAttendanceMode",
+          eventStatus: "https://schema.org/EventScheduled",
+          location: event.isVirtual && !event.isHybrid
+            ? { "@type": "VirtualLocation", url: event.website || `https://abilityvillage.com/events/${event.id}` }
+            : { "@type": "Place", name: event.location || [event.city, event.state, event.country].filter(Boolean).join(", ") || "To be announced", address: { "@type": "PostalAddress", addressLocality: event.city || undefined, addressRegion: event.state || undefined, addressCountry: event.country || undefined } },
+          ...(event.organizer ? { organizer: { "@type": "Organization", name: event.organizer, ...(event.website ? { url: event.website } : {}) } } : {}),
+          ...(event.isFree ? { isAccessibleForFree: true } : {}),
+          url: `https://abilityvillage.com/events/${event.id}`,
+        }}
+      />
       <Header />
 
       <main className="flex-1 pt-[88px]">
