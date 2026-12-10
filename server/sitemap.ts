@@ -6,6 +6,9 @@ import { getRobotsPolicy } from "@shared/publicIndexingPolicy";
 import { COMMUNITY_HUB_REGISTRY } from "@shared/communityHubs";
 import { VETERANS_ACADEMY_MODULES, VETERANS_ACADEMY_PATH, academyModuleHref } from "@shared/veteransAcademy";
 import { PUBLIC_CONDITION_SITEMAP_SLUGS } from "@shared/publicConditionRegistry";
+import { DIRECTORY_BROWSE_PAGES, MIN_BROWSE_LISTINGS, MIN_BROWSE_STATE_LISTINGS, browsePath, listingPath } from "@shared/directoryPages";
+import { PUBLIC_LISTING_WHERE, LISTING_PAGE_INDEXABLE } from "./directoryPublic";
+import { countBrowsePageByState } from "./routers/directory";
 import { SELF_ADVOCACY_CHAPTERS, SELF_ADVOCACY_LEARNING_ROOT, selfAdvocacyChapterHref } from "@shared/selfAdvocacyLearning";
 
 const SITE_URL = "https://abilityvillage.com";
@@ -116,7 +119,10 @@ const sections = [
   { path: "/sitemap-directory-professionals.xml", key: "professionals" },
   { path: "/sitemap-directory-organizations.xml", key: "organizations" },
   { path: "/sitemap-podcasts.xml", key: "podcasts" },
+  { path: "/sitemap-directory-browse.xml", key: "browse" },
 ] as const;
+
+const LISTINGS_PER_SITEMAP = 5000;
 
 function xmlEscape(value: string) {
   return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&apos;");
@@ -149,8 +155,9 @@ function urlset(entries: SitemapEntry[]) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>`;
 }
 
-function sitemapIndex() {
-  const body = sections.map(section => `  <sitemap>\n    <loc>${SITE_URL}${section.path}</loc>\n    <lastmod>${RELEASE_DATE}</lastmod>\n  </sitemap>`).join("\n");
+function sitemapIndex(listingChunks = 0) {
+  const paths = [...sections.map(section => section.path), ...Array.from({ length: listingChunks }, (_, index) => `/sitemap-directory-listings-${index + 1}.xml`)];
+  const body = paths.map(path => `  <sitemap>\n    <loc>${SITE_URL}${path}</loc>\n    <lastmod>${RELEASE_DATE}</lastmod>\n  </sitemap>`).join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</sitemapindex>`;
 }
 
@@ -247,9 +254,8 @@ async function buildPodcastsSitemap() {
   ]);
 }
 
-// The directory has no per-listing pages (filters canonicalize to /directory),
-// so these sections list the real indexable directory landing pages instead of
-// staying empty. Every URL here is a literal client route returning 200.
+// Directory hub pages. Individual listings and profession/state pages have their
+// own sitemaps (sitemap-directory-listings-N.xml, sitemap-directory-browse.xml).
 const DIRECTORY_SITEMAP_PAGES = {
   professionals: [
     { url: "/professionals", priority: "0.8", changefreq: "weekly" as const },
@@ -275,7 +281,7 @@ function sendXml(res: Response, xml: string) {
   res.send(xml);
 }
 
-function sitemapHandler(key: (typeof sections)[number]["key"], builder: () => Promise<string>) {
+function sitemapHandler(key: string, builder: () => Promise<string>) {
   return async (_req: Request, res: Response) => {
     try {
       sendXml(res, await cachedXml(key, builder));
@@ -292,8 +298,55 @@ function sitemapHandler(key: (typeof sections)[number]["key"], builder: () => Pr
   };
 }
 
+let listingCountCache: { expiresAt: number; count: number } | null = null;
+
+async function indexableListingCount(): Promise<number> {
+  if (listingCountCache && listingCountCache.expiresAt > Date.now()) return listingCountCache.count;
+  const db = await requireSitemapDb();
+  const rows = rawRows(await db.execute(sql`SELECT COUNT(*) AS total FROM directory_listings WHERE ${PUBLIC_LISTING_WHERE} AND ${LISTING_PAGE_INDEXABLE}`));
+  const count = Number(rows[0]?.total ?? 0);
+  listingCountCache = { expiresAt: Date.now() + CACHE_TTL_MS, count };
+  return count;
+}
+
+async function buildListingsSitemap(chunk: number) {
+  const db = await requireSitemapDb();
+  const rows = rawRows(await db.execute(sql`SELECT id, name FROM directory_listings
+    WHERE ${PUBLIC_LISTING_WHERE} AND ${LISTING_PAGE_INDEXABLE}
+    ORDER BY id ASC LIMIT ${LISTINGS_PER_SITEMAP} OFFSET ${(chunk - 1) * LISTINGS_PER_SITEMAP}`));
+  if (rows.length === 0) throw new Error(`listing sitemap ${chunk} is empty`);
+  return urlset(rows.map(row => ({ loc: `${SITE_URL}${listingPath({ id: Number(row.id), name: String(row.name ?? "") })}`, priority: "0.5", changefreq: "monthly" as const })));
+}
+
+async function buildBrowseSitemap() {
+  const entries: SitemapEntry[] = [];
+  // A few at a time: each is one grouped COUNT over the listings table.
+  for (let index = 0; index < DIRECTORY_BROWSE_PAGES.length; index += 4) {
+    const batch = DIRECTORY_BROWSE_PAGES.slice(index, index + 4);
+    const counts = await Promise.all(batch.map(page => countBrowsePageByState(page.filter)));
+    batch.forEach((page, position) => {
+      const { total, values } = counts[position];
+      if (total < MIN_BROWSE_LISTINGS) return;
+      entries.push({ loc: `${SITE_URL}${browsePath(page.slug)}`, lastmod: RELEASE_DATE, priority: "0.8", changefreq: "weekly" });
+      for (const [key, count] of Object.entries(values)) {
+        if (!key.startsWith("usa:") || count < MIN_BROWSE_STATE_LISTINGS) continue;
+        entries.push({ loc: `${SITE_URL}${browsePath(page.slug, key.slice(4))}`, lastmod: RELEASE_DATE, priority: "0.7", changefreq: "weekly" });
+      }
+    });
+  }
+  return urlset(entries);
+}
+
 export function registerSitemapRoute(app: Express): void {
-  const indexHandler = (_req: Request, res: Response) => sendXml(res, sitemapIndex());
+  const indexHandler = async (_req: Request, res: Response) => {
+    let chunks = 0;
+    try {
+      chunks = Math.ceil((await indexableListingCount()) / LISTINGS_PER_SITEMAP);
+    } catch (error) {
+      console.error("[sitemap] listing count unavailable", error);
+    }
+    sendXml(res, sitemapIndex(chunks));
+  };
   app.get("/sitemap.xml", indexHandler);
   app.get("/sitemap-index.xml", indexHandler);
   app.get("/sitemap-pages.xml", sitemapHandler("pages", buildPagesSitemap));
@@ -303,6 +356,12 @@ export function registerSitemapRoute(app: Express): void {
   app.get("/sitemap-directory-professionals.xml", sitemapHandler("professionals", buildDirectorySitemapFor("professionals")));
   app.get("/sitemap-directory-organizations.xml", sitemapHandler("organizations", buildDirectorySitemapFor("organizations")));
   app.get("/sitemap-podcasts.xml", sitemapHandler("podcasts", buildPodcastsSitemap));
+  app.get("/sitemap-directory-browse.xml", sitemapHandler("browse", buildBrowseSitemap));
+  app.get(/^\/sitemap-directory-listings-(\d{1,3})\.xml$/, (req, res, next) => {
+    const chunk = Number((req.params as Record<string, string>)[0]);
+    if (!Number.isSafeInteger(chunk) || chunk < 1) return next();
+    return sitemapHandler(`listings-${chunk}`, () => buildListingsSitemap(chunk))(req, res);
+  });
 
   app.get("/robots.txt", (_req, res) => {
     res.setHeader("Content-Type", "text/plain; charset=utf-8");

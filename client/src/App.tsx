@@ -34,6 +34,8 @@ const BrandGuidelines = lazy(() => import("./pages/BrandGuidelines"));
 const BrandVerification = lazy(() => import("./pages/BrandVerification"));
 const AdminBrandAuthorizations = lazy(() => import("./pages/AdminBrandAuthorizations"));
 const ContinentDirectory = lazy(() => import("./pages/ContinentDirectory"));
+const ListingDetail = lazy(() => import("./pages/ListingDetail"));
+const DirectoryBrowse = lazy(() => import("./pages/DirectoryBrowse"));
 const DentistryPage = lazy(() => import("./pages/Dentistry"));
 const DentalAccessPetition = lazy(() => import("./pages/DentalAccessPetition"));
 const DentalAccessPetitionEmbed = lazy(() => import("./pages/DentalAccessPetitionEmbed"));
@@ -461,6 +463,9 @@ function Router() {
       <Route path="/directory/central-america" component={ContinentDirectory} />
       <Route path="/directory/caribbean" component={ContinentDirectory} />
       <Route path="/directory" component={DirectoryPage} />
+      <Route path="/directory/listing/:idSlug">{({ idSlug }) => <ListingDetail idSlug={idSlug} />}</Route>
+      <Route path="/directory/:slug/:state">{({ slug, state }) => <DirectoryBrowse slug={slug} state={state} />}</Route>
+      <Route path="/directory/:slug">{({ slug }) => <DirectoryBrowse slug={slug} />}</Route>
       <Route path="/brand/guidelines" component={BrandGuidelines} />
       <Route path="/brand/verify/:id">{({ id }) => <BrandVerification id={id} />}</Route>
       <Route path="/brand" component={BrandResourceCenter} />

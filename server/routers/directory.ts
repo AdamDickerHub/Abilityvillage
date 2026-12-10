@@ -70,12 +70,8 @@ function hasMeaningfulDirectoryRecord(row: any, type: "Professional" | "Organiza
   );
 }
 
-// Ability Village's public Resource Alignment Policy excludes Autism Speaks from
-// directory discovery. Keep any legacy import rows out of public search, direct
-// detail responses, and public counts without destructively purging audit history.
-const publicAutismSpeaksExclusion = sql`LOWER(name) NOT LIKE '%autism speaks%'
-  AND LOWER(COALESCE(website, '')) NOT LIKE '%autismspeaks.org%'
-  AND LOWER(COALESCE(sourceUrl, '')) NOT LIKE '%autismspeaks.org%'`;
+import { LISTING_PAGE_INDEXABLE, PUBLIC_LISTING_WHERE, publicAutismSpeaksExclusion } from "../directoryPublic";
+export { LISTING_PAGE_INDEXABLE, PUBLIC_LISTING_WHERE };
 
 const directorySearchInputSchema = z.object({
   query: z.string().max(200).optional(),
@@ -855,6 +851,62 @@ export const directoryRouter = router({
       });
     }),
 
+  /** Everything a listing's own page needs: public fields, similar listings nearby, and whether it is indexable. */
+  getListingPage: publicProcedure
+    .input(z.object({ id: z.number().int().positive() }))
+    .query(async ({ input }) => {
+      const db = await getDb();
+      if (!db) return null;
+      const result = await db.execute(sql`SELECT id, sourceId, sourceUrl, name, type, category, region, country, state, city,
+          address, phone, website, description, services, conditions, specialties, insurance, languages, rating, reviews,
+          verified, featured, ${LISTING_PAGE_INDEXABLE} AS indexable
+        FROM directory_listings WHERE id = ${input.id} AND ${PUBLIC_LISTING_WHERE} LIMIT 1`) as any;
+      const row = getDirectoryRows(result)[0];
+      const type = row ? normalizeDirectoryType(row.type) : null;
+      if (!row || !hasMeaningfulDirectoryRecord(row, type)) return null;
+      const str = (value: unknown) => (typeof value === "string" && value.trim() ? value.trim() : null);
+      const state = str(row.state);
+      const category = str(row.category);
+      let similar: Array<{ id: number; name: string; category: string | null; city: string | null; state: string | null }> = [];
+      let similarTotal = 0;
+      if (state && category) {
+        const sameScope = sql`${PUBLIC_LISTING_WHERE} AND id <> ${input.id} AND TRIM(state) = ${state} AND TRIM(category) = ${category} AND LOWER(TRIM(type)) = ${String(row.type).trim().toLowerCase()}`;
+        const [similarRows, countRows] = await Promise.all([
+          db.execute(sql`SELECT id, name, category, city, state FROM directory_listings WHERE ${sameScope}
+            ORDER BY (TRIM(COALESCE(city, '')) = ${str(row.city) ?? ""}) DESC, featured DESC, verified DESC, id ASC LIMIT 6`),
+          db.execute(sql`SELECT COUNT(*) AS total FROM directory_listings WHERE ${sameScope}`),
+        ]);
+        similar = getDirectoryRows(similarRows).map((item: any) => ({ id: Number(item.id), name: String(item.name).trim(), category: str(item.category), city: str(item.city), state: str(item.state) }));
+        similarTotal = Number(getDirectoryRows(countRows)[0]?.total ?? 0);
+      }
+      return {
+        id: Number(row.id),
+        name: String(row.name).trim(),
+        type,
+        category,
+        country: str(row.country),
+        state,
+        city: str(row.city),
+        address: str(row.address),
+        phone: str(row.phone),
+        website: str(row.website),
+        sourceUrl: str(row.sourceUrl),
+        description: str(row.description),
+        services: safeParseJson(row.services, []) as string[],
+        conditions: safeParseJson(row.conditions, []) as string[],
+        specialties: safeParseJson(row.specialties, []) as string[],
+        insurance: safeParseJson(row.insurance, []) as string[],
+        languages: safeParseJson(row.languages, []) as string[],
+        rating: row.rating ? parseFloat(row.rating) : null,
+        reviews: Number(row.reviews ?? 0),
+        verified: Boolean(row.verified),
+        featured: Boolean(row.featured),
+        indexable: Number(row.indexable) === 1,
+        similar,
+        similarTotal,
+      };
+    }),
+
   /** Get a single listing by ID */
   getListing: publicProcedure
     .input(z.object({ id: z.number() }))
@@ -1206,3 +1258,12 @@ export const directoryRouter = router({
       return { usa: normalize(usaRow), states, canada: normalize(canadaRow), provinces };
     }),
 });
+
+
+/** Public listing counts per US state for one browse-page filter (used by the sitemap). */
+export async function countBrowsePageByState(filter: Record<string, unknown>) {
+  const db = await getDb();
+  if (!db) throw new Error("database unavailable");
+  const input = directorySearchInputSchema.parse(filter);
+  return getStateFacetCounts(db, input, directoryDistanceExpression(input));
+}

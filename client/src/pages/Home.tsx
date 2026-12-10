@@ -15,16 +15,16 @@ import { HUB_ARCHITECTURE, HUB_GROUPS } from "@shared/hubArchitecture";
 // One grid, ordered by theme (the /hubs page shows the themed groups).
 const ORDERED_HUBS = HUB_GROUPS.flatMap(group => HUB_ARCHITECTURE.filter(hub => hub.groupId === group.id));
 
-// Exact profession values from the directory's own filter list.
+// Crawlable profession pages (each one lists real directory results).
 const DIRECTORY_CHIPS = [
-  { label: "Occupational therapists", href: "/directory?profession=Occupational%20Therapist" },
-  { label: "Physical therapists", href: "/directory?profession=Physical%20Therapist" },
-  { label: "Behavior analysts", href: "/directory?profession=Behavior%20analyst" },
-  { label: "Counselors", href: "/directory?profession=Counselor" },
-  { label: "Pediatricians", href: "/directory?profession=Pediatrician" },
-  { label: "Neurologists", href: "/directory?profession=Neurologist" },
-  { label: "Dentists", href: "/dentistry" },
-  { label: "Organizations", href: "/directory?type=Organization" },
+  { label: "Speech therapists", href: "/directory/speech-therapists" },
+  { label: "Occupational therapy", href: "/directory/occupational-therapy" },
+  { label: "Physical therapy", href: "/directory/physical-therapy" },
+  { label: "Psychologists", href: "/directory/psychologists" },
+  { label: "Mental health", href: "/directory/mental-health" },
+  { label: "Dentists", href: "/directory/dentists" },
+  { label: "Advocates & helpers", href: "/directory/advocates-and-helpers" },
+  { label: "Organizations", href: "/directory/organizations" },
 ] as const;
 
 const POPULAR_CONDITIONS = [

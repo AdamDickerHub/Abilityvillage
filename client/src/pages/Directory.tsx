@@ -5,6 +5,7 @@ import UnetworksCta from "@/components/UnetworksCta";
 import PageLayout from "@/components/PageLayout";
 import { useState, useMemo, lazy, Suspense, useCallback, useEffect, useRef, useId } from "react";
 import { Link, useLocation, useSearch } from "wouter";
+import { DIRECTORY_BROWSE_PAGES, browsePath, listingPath } from "@shared/directoryPages";
 import {
   Search, MapPin, Building2, Globe, Phone,
   ExternalLink, Shield, ChevronRight, Filter, X, Map, List, Loader2, Navigation, Bookmark, PlusCircle, CheckCircle2,
@@ -547,7 +548,7 @@ function ListingCard({ listing, distanceKm, isVerified, showDistancePrompt, dist
                 </span>
               </div>
             <h3 className="font-bold text-gray-900 text-base leading-snug break-words group-hover:text-teal-700 transition-colors">
-              {listing.name}
+              <Link href={listingPath(listing)} onClick={(event: { stopPropagation(): void }) => event.stopPropagation()} className="hover:underline">{listing.name}</Link>
             </h3>
           </div>
         </div>
@@ -682,7 +683,7 @@ function DbDirectoryCard({
         <div className="flex min-w-0 flex-col gap-3">
           <div className="min-w-0 flex-1">
             <p className="text-xs font-bold uppercase tracking-[0.12em] text-teal-700">{listing.workbookEvidence ? listing.workbookEvidence.recordType : `Primary specialty: ${primarySpecialty}`}</p>
-            <h3 className="mt-1 break-words text-base font-bold leading-snug text-slate-950 transition-colors group-hover:text-teal-700">{listing.name}</h3>
+            <h3 className="mt-1 break-words text-base font-bold leading-snug text-slate-950 transition-colors group-hover:text-teal-700"><Link href={listingPath(listing)} onClick={(event: { stopPropagation(): void }) => event.stopPropagation()} className="hover:underline">{listing.name}</Link></h3>
           </div>
           <div className="flex max-w-full flex-wrap items-center gap-1.5" onClick={event => event.stopPropagation()}>
             {showListingType && <span className="rounded-full bg-slate-100 px-2 py-1 text-xs font-bold text-slate-700">{listing.type === "Organization" ? "Organization" : "Individual professional"}</span>}
@@ -2565,6 +2566,15 @@ export default function DirectoryPage() {
             ))}
           </div>
         )}
+
+        <nav aria-labelledby="directory-browse-heading" className="mt-12">
+          <h2 id="directory-browse-heading" className="text-xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>Browse by type of support</h2>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {DIRECTORY_BROWSE_PAGES.map(page => (
+              <li key={page.slug}><Link href={browsePath(page.slug)} className="inline-block rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-700 hover:border-teal-500 hover:text-teal-800">{page.label}</Link></li>
+            ))}
+          </ul>
+        </nav>
 
         {/* Add listing CTA */}
         <div className="mt-12 rounded-2xl p-8 text-center" style={{ backgroundColor: "oklch(0.97 0.01 192)" }}>

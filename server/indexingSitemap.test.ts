@@ -34,6 +34,7 @@ const sectionPaths = [
   "/sitemap-directory-professionals.xml",
   "/sitemap-directory-organizations.xml",
   "/sitemap-podcasts.xml",
+  "/sitemap-directory-browse.xml",
 ];
 const dbSectionPaths = ["/sitemap-blog.xml", "/sitemap-events.xml", "/sitemap-podcasts.xml"];
 const hubRoots = [
@@ -158,14 +159,13 @@ afterEach(() => {
 });
 
 describe("generated indexing sitemaps", () => {
-  it("serves both index routes as healthy XML with exactly seven unique sections, each with a lastmod", async () => {
+  it("serves both index routes as healthy XML with every fixed section (listing chunks need the database), each with a lastmod", async () => {
     const deliver = await harness();
     const first = await deliver("/sitemap.xml");
     const { doc, locs } = parseXml(first, "sitemapindex");
     expect(locs).toEqual(sectionPaths.map(path => `${ORIGIN}${path}`));
     expect(doc.getElementsByTagNameNS(NS, "lastmod").length).toBe(locs.length);
     expect((await deliver("/sitemap-index.xml")).body).toBe(first.body);
-    expect(database.getDb).not.toHaveBeenCalled();
   });
 
   it("nominates every eligible runtime condition once, resolving to the exact detail-page data", async () => {
@@ -306,7 +306,8 @@ describe("generated indexing sitemaps", () => {
   it("keeps all final section URLs unique across the full set and excludes private holds", async () => {
     const deliver = await harness();
     const all: string[] = [];
-    for (const path of sectionPaths) all.push(...parseXml(await deliver(path)).locs);
+    // The browse section counts live listings, which this mocked database does not serve.
+    for (const path of sectionPaths.filter(path => path !== "/sitemap-directory-browse.xml")) all.push(...parseXml(await deliver(path)).locs);
     expect(new Set(all).size).toBe(all.length);
     const privatePaths = [
       "/admin", "/account", "/embed/dental-access-petition", "/veterans/directory-intake",

@@ -78,6 +78,7 @@ export const CLIENT_STATIC_ROUTES = [
   "/signup/confirm",
   "/signup",
   "/login",
+  "/faq",
   "/privacy",
   "/terms",
   "/accessibility",
@@ -367,6 +368,9 @@ export const CLIENT_STATIC_ROUTES = [
 ] as const;
 
 export const CLIENT_DYNAMIC_ROUTES = [
+  "/directory/listing/:idSlug",
+  "/directory/:slug/:state",
+  "/directory/:slug",
   "/brand/verify/:id",
   "/veterans/ai-transition/academy/:moduleId",
   "/podcasts/:slug",

@@ -1,4 +1,6 @@
-import { and, eq, inArray, isNull, lte, or } from "drizzle-orm";
+import { and, eq, inArray, isNull, lte, or, sql } from "drizzle-orm";
+import { DIRECTORY_BROWSE_BY_SLUG, STATE_BY_SLUG, listingIdFromParam } from "../shared/directoryPages";
+import { PUBLIC_LISTING_WHERE } from "./directoryPublic";
 import { blogPosts, cmsPages, events, podcastEpisodes, podcastShows } from "../drizzle/schema";
 import type { BlogPost, CmsPage, Event } from "../drizzle/schema";
 import { getConditionBySlug, type Condition } from "../client/src/data/conditions";
@@ -170,6 +172,15 @@ export function createPublicPageResponseResolver(dependencies: PublicPageRespons
       return guide ? { ...staticPage(), title: guide.title, description: guide.description } : notFound();
     }
 
+    if (route === "/directory/:slug" || route === "/directory/:slug/:state") {
+      const page = DIRECTORY_BROWSE_BY_SLUG.get(parts[1]);
+      const state = route === "/directory/:slug/:state" ? STATE_BY_SLUG.get(parts[2]) : undefined;
+      if (!page || (route === "/directory/:slug/:state" && !state)) return notFound();
+      return { ...staticPage(), title: `${page.label}${state ? ` in ${state.name}` : ""}`, description: page.intro };
+    }
+    const listingId = route === "/directory/listing/:idSlug" ? listingIdFromParam(parts[2]) : undefined;
+    if (route === "/directory/listing/:idSlug" && !listingId) return notFound();
+
     const isEvent = route === "/events/:id";
     const isBlog = route === "/blog/:slug";
     const isPodcast = route === "/podcasts/:slug" || route === "/podcasts/:showSlug/episodes/:episodeSlug";
@@ -178,13 +189,19 @@ export function createPublicPageResponseResolver(dependencies: PublicPageRespons
     const isCms = !route && parts.length === 1 && parts[0].length <= 256 && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(parts[0]);
     if (isEvent && (!/^[1-9]\d*$/.test(slug) || !Number.isSafeInteger(Number(slug)))) return notFound();
     if ((isBlog || isPodcast) && (slug.length > 256 || (parts[3]?.length ?? 0) > 256)) return notFound();
-    if (!isEvent && !isBlog && !isPodcast && !isCms) return route ? staticPage() : notFound();
+    if (!isEvent && !isBlog && !isPodcast && !isCms && !listingId) return route ? staticPage() : notFound();
 
     let timer: ReturnType<typeof setTimeout> | undefined;
     try {
       const read = async (): Promise<PublicPageResponse> => {
         const db = await database();
         if (!db) throw new Error("Public database unavailable");
+        if (listingId) {
+          const result = await db.execute(sql`SELECT name FROM directory_listings WHERE id = ${listingId} AND ${PUBLIC_LISTING_WHERE} LIMIT 1`) as unknown;
+          const rows = Array.isArray(result) && Array.isArray(result[0]) ? result[0] as Array<{ name?: unknown }> : [];
+          if (!rows[0]) return notFound();
+          return { ...staticPage(), title: String(rows[0].name ?? "").trim() };
+        }
         if (isEvent) {
           // Exact public getById statuses; never reuse list(), which writes lazy expiry.
           const [row] = await db.select(eventSelection).from(events)
