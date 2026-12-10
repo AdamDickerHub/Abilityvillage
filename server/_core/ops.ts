@@ -7,6 +7,7 @@ import type { Express, Request, Response } from "express";
 import mysql from "mysql2/promise";
 import { authenticateCronRequest } from "./cron";
 import { mysqlPoolOptions } from "./mysqlConfig";
+import { archivePastEvents } from "../eventsArchive";
 
 async function withDb<T>(url: string | undefined, run: (db: mysql.Connection) => Promise<T>): Promise<T | { error: string }> {
   if (!url) return { error: "not configured" };
@@ -46,19 +47,6 @@ async function directoryReport(db: mysql.Connection) {
   };
 }
 
-async function archivePastEvents(db: mysql.Connection) {
-  const today = new Date().toISOString().slice(0, 10);
-  const past = "LEFT(COALESCE(NULLIF(TRIM(dateEnd), ''), dateStart), 10) < ? AND dateStart <> 'TBA' AND dateStart REGEXP '^[0-9]{4}-[0-9]{2}-[0-9]{2}'";
-  const backup = `events_archive_${today.replace(/-/g, "")}`;
-  await db.query(`CREATE TABLE IF NOT EXISTS \`${backup}\` LIKE events`);
-  const [copied] = await db.query(`INSERT IGNORE INTO \`${backup}\` SELECT * FROM events WHERE ${past}`, [today]) as unknown as [{ affectedRows: number }];
-  const inBackup = Number((await rows(db, `SELECT COUNT(*) n FROM \`${backup}\``))[0].n);
-  const toDelete = Number((await rows(db, `SELECT COUNT(*) n FROM events WHERE ${past}`, [today]))[0].n);
-  if (inBackup < toDelete) return { error: "backup incomplete, nothing deleted", inBackup, toDelete };
-  const [deleted] = await db.query(`DELETE FROM events WHERE ${past}`, [today]) as unknown as [{ affectedRows: number }];
-  const remaining = Number((await rows(db, "SELECT COUNT(*) n FROM events"))[0].n);
-  return { today, backupTable: backup, copied: copied.affectedRows, deleted: deleted.affectedRows, remaining };
-}
 
 
 async function locationGaps(db: mysql.Connection) {
@@ -91,7 +79,7 @@ export function registerOpsRoutes(app: Express) {
         });
       }
       if (req.params.op === "directory-location-gaps") return res.json(await withDb(process.env.DATABASE_URL, locationGaps));
-      if (req.params.op === "events-archive-past") return res.json(await withDb(process.env.DATABASE_URL, archivePastEvents));
+      if (req.params.op === "events-archive-past") return res.json(await withDb(process.env.DATABASE_URL, db => archivePastEvents(db, `events_archive_${new Date().toISOString().slice(0, 10).replace(/-/g, "")}`)));
       return res.status(404).json({ error: "unknown operation" });
     } catch (error) {
       return res.status(500).json({ error: error instanceof Error ? error.message.slice(0, 300) : "failed" });

@@ -1,3 +1,6 @@
+import mysql from "mysql2/promise";
+import { archivePastEvents } from "../eventsArchive";
+import { mysqlPoolOptions } from "./mysqlConfig";
 import type { Express, Request, RequestHandler, Response } from "express";
 import { timingSafeEqual } from "node:crypto";
 import { sql } from "drizzle-orm";
@@ -91,12 +94,24 @@ export function registerCronRoutes(app: Express, handlers: Handlers) {
         results.push({ path: job.path, taskUid: "-", status: `query failed: ${String(error).slice(0, 120)}` });
       }
     }
+    let pastEvents: unknown = null;
+    try {
+      pastEvents = await withConnection(connection => archivePastEvents(connection));
+    } catch (error) {
+      pastEvents = `error: ${String(error).slice(0, 120)}`;
+    }
     let membersSynced: number | string = 0;
     try {
       membersSynced = (await syncMembers((await getAllUsers()).map(memberFromUser))).sent;
     } catch (error) {
       membersSynced = `error: ${String(error).slice(0, 120)}`;
     }
-    res.set("Cache-Control", "no-store").json({ ok: true, ran: results.length, results, membersSynced });
+    res.set("Cache-Control", "no-store").json({ ok: true, ran: results.length, results, pastEvents, membersSynced });
   });
+}
+
+async function withConnection<T>(run: (connection: mysql.Connection) => Promise<T>): Promise<T | null> {
+  if (!process.env.DATABASE_URL) return null;
+  const connection = await mysql.createConnection(mysqlPoolOptions(process.env.DATABASE_URL, {}, { defaultDatabase: true }) as mysql.ConnectionOptions);
+  try { return await run(connection); } finally { await connection.end().catch(() => undefined); }
 }
