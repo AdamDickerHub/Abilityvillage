@@ -17,7 +17,7 @@ import { getCanonicalUrl } from "../../shared/canonicalUrl";
 import { getIndexingPath, getRobotsPolicy } from "../../shared/publicIndexingPolicy";
 import { getPublicConditionBySlug } from "../../shared/publicConditionRegistry";
 import { getPublicPageResponse, type PublicPageResponse } from "../publicPageResponse";
-import { applySsrHead, renderPageBody } from "./ssr";
+import { applySsrHead, injectQueryState, renderPageBody } from "./ssr";
 import { STORY_STUDIO_SHARE } from "../../shared/storyStudioMetadata";
 import { getFaithGuideMetadata } from "../../shared/faithHub";
 const CANONICAL_ORIGIN = "https://abilityvillage.com";
@@ -346,7 +346,7 @@ export function serveStatic(app: Express) {
       const indexable = response.status === 200 && !(response.robots ?? "").includes("noindex") && !getRobotsPolicy(req.originalUrl);
       const rendered = indexable ? await renderPageBody(req.originalUrl) : null;
       const body = rendered?.html ?? null;
-      if (rendered) page = applySsrHead(page.replace('<div id="root"></div>', `<div id="root">${rendered.html}</div>`), rendered.head);
+      if (rendered) page = injectQueryState(applySsrHead(page.replace('<div id="root"></div>', `<div id="root">${rendered.html}</div>`), rendered.head), rendered.state);
       res.status(response.status).set({
         "Content-Type": "text/html",
         // Rendered public pages are cached at the edge briefly; private shells are not.

@@ -1,11 +1,30 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { fetchRequestHandler } from "@trpc/server/adapters/fetch";
+import { appRouter } from "../routers";
+
+// In-process tRPC for server rendering: anonymous context (no cookies, no
+// user), so only public procedures return data. Never reaches the network.
+const ssrFetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+  const request = new Request(typeof input === "string" || input instanceof URL ? input.toString() : input.url, init);
+  return fetchRequestHandler({
+    endpoint: "/api/trpc",
+    req: request,
+    router: appRouter,
+    createContext: () => ({
+      req: { headers: {}, cookies: {}, ip: "127.0.0.1", get: () => undefined, protocol: "https", hostname: "abilityvillage.com" } as never,
+      res: { cookie: () => undefined, clearCookie: () => undefined, setHeader: () => undefined } as never,
+      user: null,
+    }),
+    onError: () => undefined,
+  });
+}) as typeof fetch;
 
 // Loads the Vite SSR bundle (dist/server/entry-server.js) at runtime. The
 // bundle is optional: without it pages are served as the client shell.
 export type SsrHead = Record<string, unknown> & { title?: string; description?: string; canonical?: string; image?: string; imageAlt?: string; type?: string; siteName?: string; schemas?: object[] };
-type Render = (url: string) => Promise<{ html: string; head: SsrHead | null }>;
+type Render = (url: string, options?: { fetch?: typeof fetch }) => Promise<{ html: string; head: SsrHead | null; state?: unknown }>;
 let renderer: Render | null | undefined;
 
 async function load(): Promise<Render | null> {
@@ -26,11 +45,11 @@ async function load(): Promise<Render | null> {
 }
 
 /** Server-renders the page body for a URL, or null when unavailable/failed. */
-export async function renderPageBody(url: string): Promise<{ html: string; head: SsrHead | null } | null> {
+export async function renderPageBody(url: string): Promise<{ html: string; head: SsrHead | null; state?: unknown } | null> {
   const render = await load();
   if (!render) return null;
   try {
-    return await render(url);
+    return await render(url, { fetch: ssrFetch });
   } catch (error) {
     console.error("[ssr] render failed", url.split("?")[0], error instanceof Error ? error.message.slice(0, 200) : error);
     return null;
@@ -63,4 +82,11 @@ export function applySsrHead(page: string, head: SsrHead | null): string {
     out = out.replace("</head>", `    ${scripts}\n  </head>`);
   }
   return out;
+}
+
+/** Embeds server-fetched query data (superjson text) so the browser hydrates with the same content. */
+export function injectQueryState(page: string, state: unknown): string {
+  if (typeof state !== "string" || !state) return page;
+  const literal = JSON.stringify(state).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
+  return page.replace("</body>", `<script>window.__AV_QUERY_STATE__=${literal}</script>\n</body>`);
 }

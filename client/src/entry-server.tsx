@@ -5,7 +5,7 @@ import "./ssrShims";
 import { AsyncLocalStorage } from "node:async_hooks";
 import { PassThrough } from "node:stream";
 import { prerenderToNodeStream } from "react-dom/static";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClient, QueryClientProvider, dehydrate } from "@tanstack/react-query";
 import { httpLink } from "@trpc/client";
 import superjson from "superjson";
 import { Router } from "wouter";
@@ -20,17 +20,34 @@ const headStore = new AsyncLocalStorage<{ head: SsrHead | null }>();
   if (store) store.head = head;
 };
 
-export async function render(url: string): Promise<{ html: string; head: SsrHead | null }> {
+export type RenderOptions = { fetch?: typeof fetch };
+
+/**
+ * Two-pass render: pass 1 finds the data queries the page uses; those are run
+ * in-process (public data only, via options.fetch → the tRPC router) and pass 2
+ * renders with the data. The data is returned so the browser hydrates the same.
+ */
+export async function render(url: string, options: RenderOptions = {}): Promise<{ html: string; head: SsrHead | null; state: unknown }> {
   const store = { head: null as SsrHead | null };
-  return headStore.run(store, async () => ({ html: await renderBody(url), head: store.head }));
+  return headStore.run(store, async () => {
+    const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: 60_000 } } });
+    const trpcClient = trpc.createClient({ links: [httpLink({ url: "https://abilityvillage.com/api/trpc", transformer: superjson, fetch: options.fetch ?? (() => Promise.reject(new Error("no ssr fetch"))) })] });
+    let html = await renderBody(url, queryClient, trpcClient);
+    const pending = queryClient.getQueryCache().getAll().filter(query => query.state.status === "pending" && query.options.queryFn);
+    if (pending.length && options.fetch) {
+      const deadline = new Promise(resolve => setTimeout(resolve, 3000));
+      await Promise.race([Promise.allSettled(pending.map(query => queryClient.prefetchQuery({ queryKey: query.queryKey, queryFn: query.options.queryFn as never }))), deadline]);
+      store.head = null;
+      html = await renderBody(url, queryClient, trpcClient);
+    }
+    const state = dehydrate(queryClient, { shouldDehydrateQuery: query => query.state.status === "success" });
+    // superjson keeps Dates and other types intact for the browser.
+    return { html, head: store.head, state: state.queries.length ? superjson.stringify(state) : null };
+  });
 }
 
-async function renderBody(url: string): Promise<string> {
+async function renderBody(url: string, queryClient: QueryClient, trpcClient: ReturnType<typeof trpc.createClient>): Promise<string> {
   const parsed = new URL(url, "https://abilityvillage.com");
-  // Data queries don't run during server rendering (no effects); pages show
-  // their static content and fill in live data after hydration.
-  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false, enabled: false } } });
-  const trpcClient = trpc.createClient({ links: [httpLink({ url: "http://127.0.0.1:0/api/trpc", transformer: superjson })] });
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 8000);
   try {

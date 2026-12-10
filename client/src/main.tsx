@@ -1,6 +1,6 @@
 import { trpc } from "@/lib/trpc";
 import { COOKIE_NAME, UNAUTHED_ERR_MSG } from '@shared/const';
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClient, QueryClientProvider, hydrate } from "@tanstack/react-query";
 import { httpBatchLink, httpLink, splitLink, TRPCClientError } from "@trpc/client";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import superjson from "superjson";
@@ -11,6 +11,15 @@ import { buildCrashReport, markCrashReported } from "./lib/crashTelemetry";
 import "./index.css";
 
 const queryClient = new QueryClient();
+// Data the server already fetched for this page (see server/_core/ssr.ts).
+const serverQueryState = (window as { __AV_QUERY_STATE__?: unknown }).__AV_QUERY_STATE__;
+if (typeof serverQueryState === "string") {
+  try {
+    hydrate(queryClient, superjson.parse(serverQueryState) as Parameters<typeof hydrate>[1]);
+  } catch {
+    // Fall back to fetching on the client.
+  }
+}
 initializePerformanceMeasurement();
 
 const protectedPathPrefixes = ["/account", "/admin", "/editors", "/cms", "/person-hub"];
