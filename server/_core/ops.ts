@@ -116,6 +116,36 @@ async function filterCoverage(db: mysql.Connection) {
   };
 }
 
+
+/** Adds condition labels (from the specialneeds.help source) to listings by sourceId; originals backed up first. */
+async function applyConditionTags(db: mysql.Connection, tags: Record<string, string[]>) {
+  const backup = "directory_listings_conditions_backup";
+  await db.query(`CREATE TABLE IF NOT EXISTS \`${backup}\` (id INT PRIMARY KEY, conditions TEXT, savedAt DATETIME DEFAULT CURRENT_TIMESTAMP)`);
+  let matched = 0, updated = 0;
+  const perLabel: Record<string, number> = {};
+  for (const [label, ids] of Object.entries(tags)) {
+    if (!label.trim() || !Array.isArray(ids)) continue;
+    perLabel[label] = 0;
+    for (let i = 0; i < ids.length; i += 500) {
+      const batch = ids.slice(i, i + 500).filter(id => /^snh-[po]-[0-9a-f]{8}$/.test(id));
+      if (!batch.length) continue;
+      await db.query(`INSERT IGNORE INTO \`${backup}\` (id, conditions) SELECT id, conditions FROM directory_listings WHERE sourceId IN (?)`, [batch]);
+      const [found] = await db.query("SELECT COUNT(*) n FROM directory_listings WHERE sourceId IN (?)", [batch]) as unknown as [Array<{ n: number }>];
+      matched += Number(found[0].n);
+      const [result] = await db.query(
+        `UPDATE directory_listings SET conditions = CASE
+           WHEN conditions IS NULL OR JSON_VALID(conditions) = 0 OR JSON_TYPE(conditions) <> 'ARRAY' OR JSON_LENGTH(conditions) = 0 THEN JSON_ARRAY(?)
+           ELSE JSON_ARRAY_APPEND(conditions, '$', ?) END
+         WHERE sourceId IN (?) AND (conditions IS NULL OR JSON_VALID(conditions) = 0 OR JSON_CONTAINS(conditions, JSON_QUOTE(?)) = 0)`,
+        [label, label, batch, label],
+      ) as unknown as [{ affectedRows: number }];
+      updated += result.affectedRows;
+      perLabel[label] += result.affectedRows;
+    }
+  }
+  return { matched, updated, perLabel, backupTable: backup };
+}
+
 export function registerOpsRoutes(app: Express) {
   app.post("/api/ops/:op", async (req: Request, res: Response) => {
     if (!authenticateCronRequest(req)) return res.status(401).json({ error: "unauthorized" });
@@ -130,6 +160,7 @@ export function registerOpsRoutes(app: Express) {
       if (req.params.op === "listings-no-zip-report") return res.json(await withDb(process.env.DATABASE_URL, noZipReport));
       if (req.params.op === "listings-delete-no-zip-no-website") return res.json(await withDb(process.env.DATABASE_URL, deleteNoZip));
       if (req.params.op === "directory-filter-coverage") return res.json(await withDb(process.env.DATABASE_URL, filterCoverage));
+      if (req.params.op === "listings-apply-condition-tags") return res.json(await withDb(process.env.DATABASE_URL, db => applyConditionTags(db, (req.body?.tags ?? {}) as Record<string, string[]>)));
       if (req.params.op === "events-archive-past") return res.json(await withDb(process.env.DATABASE_URL, db => archivePastEvents(db, `events_archive_${new Date().toISOString().slice(0, 10).replace(/-/g, "")}`)));
       return res.status(404).json({ error: "unknown operation" });
     } catch (error) {
