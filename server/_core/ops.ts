@@ -16,6 +16,21 @@ async function withDb<T>(url: string | undefined, run: (db: mysql.Connection) =>
 
 const rows = async (db: mysql.Connection, query: string, params: unknown[] = []) => (await db.query(query, params))[0] as Record<string, unknown>[];
 
+
+async function listingBreakdown(db: mysql.Connection) {
+  const cols = new Set((await rows(db, "SELECT column_name AS c FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = 'directory_listings'")).map(r => String(r.c)));
+  const pick = (...names: string[]) => names.find(n => cols.has(n));
+  const group = async (col: string | undefined, limit = 25) => col ? rows(db, `SELECT \`${col}\` AS v, COUNT(*) n FROM directory_listings GROUP BY \`${col}\` ORDER BY n DESC LIMIT ${limit}`) : [];
+  return {
+    columns: [...cols],
+    total: Number((await rows(db, "SELECT COUNT(*) n FROM directory_listings"))[0].n),
+    byType: await group(pick("type")),
+    byState: await group(pick("stateCode", "state", "state_code")),
+    byCountry: await group(pick("country"), 12),
+    bySource: await group(pick("sourceType", "source", "source_type"), 12),
+  };
+}
+
 async function directoryReport(db: mysql.Connection) {
   const tables = await rows(db, "SELECT table_name AS t FROM information_schema.tables WHERE table_schema = DATABASE()");
   const counts: Record<string, number> = {};
@@ -27,13 +42,7 @@ async function directoryReport(db: mysql.Connection) {
   const has = tables.some(({ t }) => String(t) === "directory_listings");
   return {
     tableCounts: counts,
-    listings: has ? {
-      byType: await rows(db, "SELECT type, COUNT(*) n FROM directory_listings GROUP BY type ORDER BY n DESC"),
-      byRegionCountry: await rows(db, "SELECT region, country, COUNT(*) n FROM directory_listings GROUP BY region, country ORDER BY n DESC LIMIT 15"),
-      byState: await rows(db, "SELECT stateCode, COUNT(*) n FROM directory_listings GROUP BY stateCode ORDER BY n DESC LIMIT 25"),
-      bySource: await rows(db, "SELECT sourceType, COUNT(*) n FROM directory_listings GROUP BY sourceType ORDER BY n DESC LIMIT 15"),
-      missingName: Number((await rows(db, "SELECT COUNT(*) n FROM directory_listings WHERE name IS NULL OR TRIM(name) = ''"))[0].n),
-    } : null,
+    listings: has ? await listingBreakdown(db) : null,
   };
 }
 
