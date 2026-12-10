@@ -103,7 +103,7 @@ async function deleteNoZip(db: mysql.Connection) {
 async function filterCoverage(db: mysql.Connection) {
   const pub = "id REGEXP '^[0-9]+$' AND TRIM(COALESCE(name, '')) <> '' AND TRIM(COALESCE(category, '')) <> '' AND TRIM(COALESCE(country, '')) <> '' AND (TRIM(COALESCE(city, '')) <> '' OR TRIM(COALESCE(state, '')) <> '' OR TRIM(COALESCE(address, '')) <> '')";
   const n = async (where: string) => Number((await rows(db, `SELECT COUNT(*) n FROM directory_listings WHERE ${pub} AND ${where}`))[0].n);
-  const noCond = "(conditions IS NULL OR JSON_LENGTH(conditions) = 0 OR TRIM(conditions) IN ('', '[]', '[\\"\\"]'))";
+  const noCond = `(conditions IS NULL OR TRIM(conditions) IN ('', '[]', 'null', '[""]'))`;
   return {
     public: await n("1=1"),
     byType: await rows(db, `SELECT type v, COUNT(*) n FROM directory_listings WHERE ${pub} GROUP BY type`),
