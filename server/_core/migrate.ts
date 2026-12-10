@@ -289,7 +289,13 @@ async function runStep(step: string, offsetParam: string): Promise<StepResult> {
         const tables = await listTables("source");
         const out: Array<{ table: string; source: number; target: number | null }> = [];
         const targetTables = new Set(await listTables("target"));
-        for (const table of tables) out.push({ table, source: await countRows("source", table), target: targetTables.has(table) ? await countRows("target", table) : null });
+        for (let i = 0; i < tables.length; i += 8) {
+          out.push(...(await Promise.all(tables.slice(i, i + 8).map(async table => ({
+            table,
+            source: await countRows("source", table),
+            target: targetTables.has(table) ? await countRows("target", table).catch(() => -1) : null,
+          })))));
+        }
         const mismatched = out.filter(row => row.source !== row.target);
         return ok({ tables: out.length, mismatched, all: out });
       }
@@ -365,6 +371,15 @@ async function diagnostics() {
   return out;
 }
 
+// Reports go to the log and to Resend's test sink (accepted, never delivered),
+// where they can be read back through the Resend API.
+async function report(kind: string, data: Record<string, unknown>) {
+  const text = JSON.stringify({ kind, build: process.env.AV_BUILD_ID, ...data });
+  console.log(`[migration] ${text.slice(0, 20000)}`);
+  const { sendEmail } = await import("./email");
+  await sendEmail({ to: "delivered@resend.dev", subject: `[av-migration] ${kind} ${process.env.AV_BUILD_ID ?? ""}`, text, html: `<pre>${text.replace(/[<&]/g, c => (c === "<" ? "&lt;" : "&amp;"))}</pre>` }).catch(() => false);
+}
+
 // Temporary driver: a per-minute Vercel Cron advances the migration one step
 // at a time by calling the signed runner on this same deployment, and logs a
 // one-line JSON summary (read through the Vercel runtime-logs API).
@@ -406,7 +421,7 @@ export function registerMigrationCron(app: Express) {
         const key = (process.env.AV_BUILD_ID || process.env.VERCEL_DEPLOYMENT_ID || "local").slice(0, 64);
         if (state.status_logged !== key) {
           const status = await runStep("status", "0");
-          console.log(`[migration] ${JSON.stringify({ phase: "report", tables: status.body.tables, mismatched: status.body.mismatched, totals: (status.body.all ?? []).filter((r: any) => r.source > 0).map((r: any) => `${r.table}=${r.source}/${r.target}`).join(" "), filesOffset: state.files_offset }).slice(0, 30000)}`);
+          await report("rowcounts", { status: status.status, error: status.body.error, tables: status.body.tables, mismatched: status.body.mismatched, totals: (status.body.all ?? []).map((r: any) => `${r.table}=${r.source}/${r.target}`).join(" "), filesOffset: state.files_offset });
           await setState("status_logged", key);
           return res.json({ phase: "report" });
         }
@@ -417,7 +432,7 @@ export function registerMigrationCron(app: Express) {
         const { crawlBatch } = await import("./crawlCompare");
         const result = await crawlBatch(t, key, 140_000);
         if (result.done) await setState("crawl_done", key);
-        console.log(`[migration] ${JSON.stringify({ phase: "crawl", deployment: key, ...result }).slice(0, 20000)}`);
+        await report("crawl", { ...result });
         return res.json({ phase: "crawl", checked: result.checked });
       }
       const step = phase === "verify" ? "status" : phase;
