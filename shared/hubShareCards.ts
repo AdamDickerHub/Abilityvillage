@@ -5,18 +5,18 @@ export type HubShareCard = { src: string; alt: string; width: number; height: nu
 
 export const HUB_SHARE_CARDS: Readonly<Record<string, HubShareCard>> = {
   "/communication-accessibility": {
-    src: "/share/communication-accessibility.jpg",
-    alt: "Ollie the Otter with the words: Make communication work for everyone. A free Ability Village guide.",
+    src: "/share/communication-accessibility.jpg?v=2",
+    alt: "Ollie the Otter with the words: Make communication work for everyone. Free plain-language guides from Ability Village.",
     width: 1200, height: 628,
   },
   "/mental-health-trauma": {
-    src: "/share/mental-health-trauma.jpg",
+    src: "/share/mental-health-trauma.jpg?v=2",
     alt: "Ollie the Otter with the words: Support for stress, trauma and burnout. In crisis? Call or text 988 (US).",
     width: 1200, height: 628,
   },
   "/santa-kindness": {
-    src: "/share/santa-kindness.jpg",
-    alt: "Ollie the Otter with the words: Plan an inclusive holiday. Free Ability Village ideas.",
+    src: "/share/santa-kindness.jpg?v=2",
+    alt: "Ollie the Otter with the words: Plan a holiday that includes everyone. Free holiday ideas from Ability Village.",
     width: 1200, height: 628,
   },
 };
