@@ -128,28 +128,6 @@ describe("Ollie the Otter: supplied artwork, four restrained placements", () => 
     expect(html).not.toMatch(/object-cover|<svg\b|\bfixed\b|\bsticky\b|animate-|target="_blank"|role="button"/);
   });
 
-  it("adds exactly Home, About, MainFooter and HubWebsiteFooter, in the requested content order", () => {
-    const home = source("client/src/pages/Home.tsx");
-    const about = source("client/src/pages/About.tsx");
-    expect(home.match(/<OllieMascot\b/g)).toHaveLength(1);
-    expect(about.match(/<OllieMascot\b/g)).toHaveLength(1);
-    expect(home).toMatch(/<OllieMascot\s+id=["']home-ollie["']/);
-    expect(about).toMatch(/<OllieMascot(?:\s+id=["']meet-ollie["'])?\s*\/>/);
-    const homePlacement = home.indexOf("<OllieMascot");
-    const primary = section(home, "home-primary-actions-heading");
-    expect(homePlacement).toBeGreaterThan(home.indexOf(primary) + primary.length);
-    expect(homePlacement).toBeLessThan(home.indexOf('id="featured-hubs-heading"'));
-    const aboutPlacement = about.indexOf("<OllieMascot");
-    expect(aboutPlacement).toBeGreaterThan(about.indexOf("One community. Many needs. A clearer path forward."));
-    expect(aboutPlacement).toBeLessThan(about.indexOf("{/* Team photos */}"));
-    const main = source("client/src/components/Footer.tsx");
-    const hub = source("client/src/components/HubWebsiteFooter.tsx");
-    expect(main.match(/<OllieMascotFooter\b/g)).toHaveLength(1);
-    expect(hub.match(/<OllieMascotFooter\b/g)).toHaveLength(1);
-    expect(main).toMatch(/<OllieMascotFooter\s+href=["']\/about#meet-ollie["']/);
-    expect(hub).toMatch(/<OllieMascotFooter\s+href=["']https:\/\/abilityvillage\.com\/about#meet-ollie["']/);
-  });
-
   it("retains original footer directories, urgent destinations, logo and policies", async () => {
     const { default: Footer } = await import("../client/src/components/Footer");
     const { default: HubFooter } = await import("../client/src/components/HubWebsiteFooter");

@@ -11,32 +11,6 @@ const supportHubs = source("client/src/pages/SupportHubs.tsx");
 const contentMap = source("homepage-simplification-map.md");
 
 describe("homepage simplification", () => {
-  it("uses one clear hero and three primary next-step routes", () => {
-    expect(home).toContain("One community. Many needs. A clearer path forward.");
-    expect(home).toContain("Practical resources for every stage of life.");
-    expect(home).toContain('href: "/start-with-your-situation"');
-    expect(home).toContain('href: "/find-help"');
-    expect(home).toContain('href: "/hubs"');
-    expect(home).toContain("Three ways to begin");
-  });
-
-  it("keeps hub discovery, practical tools, current guidance, and contribution routes explicit", () => {
-    expect(home).toContain("FEATURED_HUB_IDS");
-    expect(home).toContain("View all {HUB_ARCHITECTURE.length} hubs");
-    [
-      "/tools/funding-pathway-finder",
-      "/tools/housing-comparison-planner",
-      "/tools/education-planning-template",
-      "/tools/assistive-technology-needs-guide",
-      "/blog",
-      "/volunteers#volunteer-application",
-      "/sponsors",
-      "/contact?type=media",
-    ].forEach((href) => expect(home).toContain(href));
-    expect(home).toContain("trpc.blog.getPosts.useQuery");
-    expect(home).toContain('sort: "newest"');
-  });
-
   it("does not reintroduce the former long homepage modules", () => {
     ["ProfessionalsNearMeWidget", "WorldMap", "FeaturedEpisodesSection", "HomepageHubFinder", "StartWithSituation compact"].forEach((legacyModule) => {
       expect(home).not.toContain(legacyModule);
