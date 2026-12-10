@@ -663,6 +663,8 @@ function DbDirectoryCard({
   const sourceBackedAddress = hasSourceBackedStreetAddress(listing) ? location : null;
   const recordedWebsite = getRecordedProviderWebsite(listing);
   const hasPreciseDistance = hasSourceBackedStreetAddress(listing) && typeof distanceKm === "number" && Number.isFinite(distanceKm);
+  // Distance from the centre of the listing's ZIP code: shown as approximate.
+  const hasApproximateDistance = !hasPreciseDistance && Boolean((listing as { distanceApproximate?: boolean }).distanceApproximate) && typeof distanceKm === "number" && Number.isFinite(distanceKm);
   const publishedSpecialties = readPublishedSpecialties(listing.specialties).slice(0, 3);
   const primarySpecialty = getPrimarySpecialty(listing);
   const publishedPracticeAffiliation = [listing.practiceAffiliation, listing.practice_affiliation, listing.organizationName, listing.organization_name, listing.organization]
@@ -684,6 +686,7 @@ function DbDirectoryCard({
           </div>
           <div className="flex max-w-full flex-wrap items-center gap-1.5" onClick={event => event.stopPropagation()}>
             {showListingType && <span className="rounded-full bg-slate-100 px-2 py-1 text-xs font-bold text-slate-700">{listing.type === "Organization" ? "Organization" : "Individual professional"}</span>}
+            {hasApproximateDistance && <span className="inline-flex items-center gap-1 rounded-full border border-indigo-100 bg-indigo-50 px-2 py-1 text-xs font-bold text-indigo-700" title="Measured from the centre of the listing's ZIP code"><Navigation className="h-3 w-3" aria-hidden="true" /> about {formatDistance(distanceKm!, distanceUnit)}</span>}
             {hasPreciseDistance && <span className="inline-flex items-center gap-1 rounded-full border border-indigo-100 bg-indigo-50 px-2 py-1 text-xs font-bold text-indigo-700"><Navigation className="h-3 w-3" /> {formatDistance(distanceKm!, distanceUnit)}<button type="button" onClick={onUpdateLocation} className="font-bold underline underline-offset-2 hover:text-indigo-950">Update location</button></span>}
             {listing.verified && <span className="inline-flex items-center gap-1 rounded-full border border-emerald-100 bg-emerald-50 px-2 py-1 text-xs font-bold text-emerald-700"><Shield className="h-3 w-3" /> Verified</span>}
             {sourceBackedAddress && <span title="A numbered address and its public source page are retained for this listing." className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2 py-1 text-xs font-bold text-slate-700"><Shield className="h-3 w-3" /> Source-linked</span>}

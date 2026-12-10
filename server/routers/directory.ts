@@ -309,9 +309,19 @@ function trustedDirectoryCoordinates() {
     AND CAST(lng AS DECIMAL(10,7)) BETWEEN -180 AND 180`;
 }
 
+// Approximate coordinates from the centre of the listing's ZIP code (old specialneeds.help behaviour).
+// Used for distance and closest-first sorting only, never for map pins.
+function zipCentroidCoordinates() {
+  return sql`coordinateSource = 'zip_centroid'
+    AND lat REGEXP '^-?[0-9]+([.][0-9]+)?$'
+    AND lng REGEXP '^-?[0-9]+([.][0-9]+)?$'
+    AND CAST(lat AS DECIMAL(10,7)) BETWEEN -90 AND 90
+    AND CAST(lng AS DECIMAL(10,7)) BETWEEN -180 AND 180`;
+}
+
 function directoryDistanceExpression(input: DirectorySearchInput) {
   if (!Number.isFinite(input.originLat) || !Number.isFinite(input.originLng)) return sql`NULL`;
-  return sql`CASE WHEN ${trustedDirectoryCoordinates()}
+  return sql`CASE WHEN (${trustedDirectoryCoordinates()}) OR (${zipCentroidCoordinates()})
     THEN 6371.0088 * ACOS(LEAST(1, GREATEST(-1,
       COS(RADIANS(${input.originLat!})) * COS(RADIANS(CAST(lat AS DECIMAL(10,7))))
       * COS(RADIANS(CAST(lng AS DECIMAL(10,7))) - RADIANS(${input.originLng!}))
@@ -723,6 +733,7 @@ export const directoryRouter = router({
                    address, phone, website, description, services, conditions, 
                    specialties, insurance, languages, rating, reviews, verified, featured,
                    CASE WHEN ${trustedDirectoryCoordinates()} THEN CAST(lat AS DECIMAL(10,7)) ELSE NULL END AS trustedLat,
+                   CASE WHEN ${zipCentroidCoordinates()} THEN 1 ELSE 0 END AS approximateDistance,
                    CASE WHEN ${trustedDirectoryCoordinates()} THEN CAST(lng AS DECIMAL(10,7)) ELSE NULL END AS trustedLng,
                    ${distanceKmExpression} AS distanceKm
             FROM directory_listings 
@@ -767,6 +778,7 @@ export const directoryRouter = router({
           coordinateSource: row.trustedLat != null && row.trustedLng != null ? "published_street_address_geocode" : null,
           coordinateAddress: row.trustedLat != null && row.trustedLng != null ? row.address : null,
           distanceKm: row.distanceKm != null && Number.isFinite(Number(row.distanceKm)) ? Number(row.distanceKm) : null,
+          distanceApproximate: Number(row.approximateDistance) === 1,
           languages: safeParseJson(row.languages, []),
           rating: row.rating ? parseFloat(row.rating) : null,
           reviews: row.reviews ?? 0,
