@@ -5,6 +5,7 @@ import { HUB_PARTNERSHIP_BY_PAGE } from "../../shared/hubPartnershipProfiles";
 import { getOnePagerAudience } from "../../shared/onePagerAudiences";
 import { getHubPageTitles } from "../../shared/hubTitles";
 import { getHubWebsiteContentForRoot } from "../../shared/hubWebsiteContent";
+import { getHubShareCard } from "../../shared/hubShareCards";
 import { getHubWebsite } from "../../shared/hubWebsite";
 import { getHubShareMetadataHostname } from "../hubShareMetadataHost";
 import { LEGAL_RIGHTS_PATH, LEGAL_RIGHTS_TITLE, LEGAL_RIGHTS_DESCRIPTION } from "../../shared/legalRightsResources";
@@ -185,13 +186,15 @@ function previewForRoute(requestUrl: string): RoutePreview {
   };
   const hubTitles = getHubPageTitles(path);
   const hubWebsite = getHubWebsiteContentForRoot(path);
+  const shareCard = getHubShareCard(path);
   if (hubTitles && hubWebsite) return {
     title: hubTitles.seoTitle,
     description: hubWebsite.description,
-    image: new URL(hubWebsite.image, CANONICAL_ORIGIN).toString(),
-    imageAlt: hubWebsite.imageAlt,
-    imageWidth: hubWebsite.imageWidth ?? (path === "/gardening" ? 936 : 1440),
-    imageHeight: hubWebsite.imageHeight ?? (path === "/gardening" ? 781 : 960),
+    // A hub with an ad series shares that series' 1200x628 card instead of its page artwork.
+    image: new URL(shareCard?.src ?? hubWebsite.image, CANONICAL_ORIGIN).toString(),
+    imageAlt: shareCard?.alt ?? hubWebsite.imageAlt,
+    imageWidth: shareCard?.width ?? hubWebsite.imageWidth ?? (path === "/gardening" ? 936 : 1440),
+    imageHeight: shareCard?.height ?? hubWebsite.imageHeight ?? (path === "/gardening" ? 781 : 960),
     siteName: `Ability Village · ${hubWebsite.name}`,
   };
   if (path === "/admin" || path.startsWith("/admin/") || path === "/editors" || path.startsWith("/editors/")) return PRIVATE_WORKSPACE_PREVIEW;

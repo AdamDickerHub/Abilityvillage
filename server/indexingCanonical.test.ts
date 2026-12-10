@@ -8,6 +8,7 @@ import { getHubPageTitles } from "../shared/hubTitles";
 import { hubWebsiteContent } from "../shared/hubWebsiteContent";
 import { getHubWebsiteSummaryForRoot } from "../shared/hubWebsiteIndex";
 import { SEO_KEYWORD_OVERRIDES } from "../shared/seoKeywordTitles";
+import { getHubShareCard } from "../shared/hubShareCards";
 
 const root = resolve(import.meta.dirname, "..");
 const source = (path: string) => readFileSync(resolve(root, path), "utf8");
@@ -75,7 +76,8 @@ function effectHarness(requestUrl: string) {
       "@shared/publicIndexingPolicy": { getRobotsPolicy },
       "@shared/hubTitles": { getHubPageTitles },
       "@shared/hubWebsiteIndex": { getHubWebsiteSummaryForRoot },
-      "@shared/seoKeywordTitles": { SEO_KEYWORD_OVERRIDES }, ...mocks,
+      "@shared/seoKeywordTitles": { SEO_KEYWORD_OVERRIDES },
+      "@shared/hubShareCards": { getHubShareCard }, ...mocks,
     };
     const require = (name: string) => {
       if (!(name in imports)) throw new Error(`Missing isolated import ${name}`);
@@ -203,9 +205,11 @@ describe("actual shared SEO effects", () => {
     // Keyword overrides win over the hub's own SEO title, and long titles are trimmed for search results.
     const expectedTitle = SEO_KEYWORD_OVERRIDES[hub.rootPath]?.title ?? getHubPageTitles(hub.rootPath)?.seoTitle;
     expect(h.document.title).toBe(h.fitTitle(expectedTitle!));
-    expect(h.meta("og:image")).toBe(`${CANONICAL_SITE_ORIGIN}${hub.image}`);
-    expect(h.meta("og:image:width")).toBe(String(hub.imageWidth ?? 1440));
-    expect(h.meta("og:image:height")).toBe(String(hub.imageHeight ?? 960));
+    // Hubs with an ad series share that series' 1200x628 card instead of their page artwork.
+    const card = getHubShareCard(hub.rootPath);
+    expect(h.meta("og:image")).toBe(`${CANONICAL_SITE_ORIGIN}${card?.src ?? hub.image}`);
+    expect(h.meta("og:image:width")).toBe(String(card?.width ?? hub.imageWidth ?? 1440));
+    expect(h.meta("og:image:height")).toBe(String(card?.height ?? hub.imageHeight ?? 960));
     expect(h.meta("og:site_name")).toBe(`Ability Village · ${hub.name}`);
   });
 

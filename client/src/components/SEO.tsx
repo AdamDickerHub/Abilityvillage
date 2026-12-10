@@ -4,6 +4,7 @@ import { getHubPageTitles } from "@shared/hubTitles";
 import { getHubWebsiteSummaryForRoot as getHubWebsiteContentForRoot } from "@shared/hubWebsiteIndex";
 import { CANONICAL_SITE_ORIGIN, getCanonicalUrl } from "@shared/canonicalUrl";
 import { getRobotsPolicy } from "@shared/publicIndexingPolicy";
+import { getHubShareCard } from "@shared/hubShareCards";
 
 interface SEOProps {
   title?: string;
@@ -85,10 +86,12 @@ export default function SEO({ title, titleSuffix = "Ability Village", descriptio
   const keywordOverride = SEO_KEYWORD_OVERRIDES[resolvedMetadataPath];
   const fullTitle = fitTitle(keywordOverride?.title ?? pageTitles?.seoTitle ?? (title ? `${title} | ${titleSuffix}` : DEFAULT_TITLE), titleSuffix);
   const fullDesc = fitDescription(keywordOverride?.description ?? description ?? DEFAULT_DESC);
-  const fullImage = hubWebsite?.image ?? image ?? DEFAULT_IMAGE;
-  const fullImageAlt = hubWebsite?.imageAlt ?? imageAlt ?? `${fullTitle} preview`;
-  const effectiveImageWidth = hubWebsite ? (hubWebsite.imageWidth ?? 1440) : imageWidth;
-  const effectiveImageHeight = hubWebsite ? (hubWebsite.imageHeight ?? 960) : imageHeight;
+  // A hub with an ad series shares that series' 1200x628 card (shared/hubShareCards.ts).
+  const shareCard = getHubShareCard(resolvedMetadataPath);
+  const fullImage = shareCard?.src ?? hubWebsite?.image ?? image ?? DEFAULT_IMAGE;
+  const fullImageAlt = shareCard?.alt ?? hubWebsite?.imageAlt ?? imageAlt ?? `${fullTitle} preview`;
+  const effectiveImageWidth = shareCard?.width ?? (hubWebsite ? (hubWebsite.imageWidth ?? 1440) : imageWidth);
+  const effectiveImageHeight = shareCard?.height ?? (hubWebsite ? (hubWebsite.imageHeight ?? 960) : imageHeight);
   const fullSiteName = hubWebsite ? `Ability Village · ${hubWebsite.name}` : "Ability Village";
   // Privacy follows the actual workspace URL, never a caller's public canonical.
   const requestPath = typeof window === "undefined"
