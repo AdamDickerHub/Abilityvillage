@@ -1,8 +1,11 @@
 import { chromium } from "playwright-core";
 import { describe, expect, it } from "vitest";
 
+// Needs a running dev server and Chromium: run with `pnpm test:browser`.
+const RUN_BROWSER_TESTS = Boolean(process.env.RUN_BROWSER_TESTS);
+
 describe("Community support homepage hero", () => {
-  it("renders the selected community support hero image and accessible description at desktop and phone widths", async () => {
+  it.skipIf(!RUN_BROWSER_TESTS)("renders the selected community support hero image and accessible description at desktop and phone widths", async () => {
     const browser = await chromium.launch({ executablePath: "/usr/bin/chromium", headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
     const context = await browser.newContext({ baseURL: "http://localhost:3000" });
     const page = await context.newPage();

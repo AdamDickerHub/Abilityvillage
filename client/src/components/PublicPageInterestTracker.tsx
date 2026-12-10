@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useLocation } from "wouter";
-import { HUB_ARCHITECTURE_BY_ROOT } from "@shared/hubArchitecture";
+import { HUB_NAV_BY_ROOT as HUB_ARCHITECTURE_BY_ROOT } from "@shared/hubNavIndex";
 import { trpc } from "@/lib/trpc";
 
 export type PublicPageInterest =

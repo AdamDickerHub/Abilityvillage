@@ -1,6 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import { Accessibility, Baby, BookOpen, Compass, Cpu, HandHeart, HeartPulse, Home, Landmark, Medal, Plane, Scale, Smile, Sprout, Star, UsersRound } from "lucide-react";
-import { ADDITIONAL_HUBS } from "@shared/additionalHubIndex";
+import { ADDITIONAL_HUB_NAMES as ADDITIONAL_HUBS } from "@shared/hubNavIndex";
 import { getHubBadge } from "@shared/hubBadges";
 
 export type HubSupporterArtwork = { src: string; alt: string };

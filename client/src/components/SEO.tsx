@@ -1,7 +1,7 @@
 import { SEO_KEYWORD_OVERRIDES } from "@shared/seoKeywordTitles";
 import { useEffect } from "react";
 import { getHubPageTitles } from "@shared/hubTitles";
-import { getHubWebsiteContentForRoot } from "@shared/hubWebsiteContent";
+import { getHubWebsiteSummaryForRoot as getHubWebsiteContentForRoot } from "@shared/hubWebsiteIndex";
 import { CANONICAL_SITE_ORIGIN, getCanonicalUrl } from "@shared/canonicalUrl";
 import { getRobotsPolicy } from "@shared/publicIndexingPolicy";
 

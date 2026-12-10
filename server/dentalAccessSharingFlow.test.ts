@@ -1,8 +1,11 @@
 import { chromium } from "playwright-core";
 import { describe, expect, it } from "vitest";
 
+// Needs a running dev server and Chromium: run with `pnpm test:browser`.
+const RUN_BROWSER_TESTS = Boolean(process.env.RUN_BROWSER_TESTS);
+
 describe("Dental Access sharing enhancements", () => {
-  it("copies captions, downloads the printable flyer, and preserves aggregate-only activity language on phone", async () => {
+  it.skipIf(!RUN_BROWSER_TESTS)("copies captions, downloads the printable flyer, and preserves aggregate-only activity language on phone", async () => {
     const browser = await chromium.launch({ executablePath: "/usr/bin/chromium", headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
     const context = await browser.newContext({ baseURL: "http://localhost:3000", acceptDownloads: true });
     await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: "http://localhost:3000" });

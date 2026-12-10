@@ -2,6 +2,12 @@ import { describe, expect, it } from "vitest";
 import { chromium } from "playwright-core";
 import { conditions } from "../client/src/data/conditions";
 
+// Needs a running dev server and Chromium: run with `pnpm test:browser`.
+const RUN_BROWSER_TESTS = Boolean(process.env.RUN_BROWSER_TESTS);
+
+// Needs a running dev server and Chromium: run with `pnpm test:browser`.
+const RUN_BROWSER_TESTS = Boolean(process.env.RUN_BROWSER_TESTS);
+
 describe("values-aligned autism resource presentation", () => {
   it("does not retain Autism Speaks in active condition or directory recommendations", () => {
     const autism = conditions.find((condition) => condition.slug === "autism-spectrum-disorder");
@@ -10,7 +16,7 @@ describe("values-aligned autism resource presentation", () => {
     expect(autism?.resources).toContainEqual(expect.objectContaining({ name: "Autistic Self Advocacy Network (ASAN)", url: "https://autisticadvocacy.org/" }));
   });
 
-  it("renders the public policy, footer link, and autism resources without an Autism Speaks recommendation", async () => {
+  it.skipIf(!RUN_BROWSER_TESTS)("renders the public policy, footer link, and autism resources without an Autism Speaks recommendation", async () => {
     const browser = await chromium.launch({ executablePath: "/usr/bin/chromium", headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
     const context = await browser.newContext({ baseURL: "http://localhost:3000" });
     const page = await context.newPage();

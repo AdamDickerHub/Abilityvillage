@@ -1,8 +1,11 @@
 import { chromium } from "playwright-core";
 import { describe, expect, it } from "vitest";
 
+// Needs a running dev server and Chromium: run with `pnpm test:browser`.
+const RUN_BROWSER_TESTS = Boolean(process.env.RUN_BROWSER_TESTS);
+
 describe("Ability Village About mission statement", () => {
-  it("renders the supplied mission statement without clipping at desktop and phone widths", async () => {
+  it.skipIf(!RUN_BROWSER_TESTS)("renders the supplied mission statement without clipping at desktop and phone widths", async () => {
     const browser = await chromium.launch({ executablePath: "/usr/bin/chromium", headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
     const context = await browser.newContext({ baseURL: process.env.TEST_BASE_URL || "http://localhost:3000" });
     const page = await context.newPage();

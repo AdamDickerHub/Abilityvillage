@@ -8,6 +8,11 @@ import {
   PUBLIC_HUB_WEBSITE_KEYS,
   hubWebsiteContent,
 } from "../shared/hubWebsiteContent";
+import { HubWebsiteHeader as LazyHubWebsiteHeader } from "../client/src/components/Header";
+import { HubWebsiteFooter as LazyHubWebsiteFooter } from "../client/src/components/Footer";
+
+// Hub-website header/footer load separately in the app; load them before synchronous rendering.
+beforeAll(() => Promise.all([LazyHubWebsiteHeader.preload(), LazyHubWebsiteFooter.preload()]));
 
 vi.mock("../client/src/components/CountrySelector", () => ({ default: () => null }));
 vi.mock("../client/src/components/SavedResourcesPanel", () => ({ default: () => null }));

@@ -7,6 +7,9 @@ import type { TrpcContext } from "./_core/context";
 import { sdk } from "./_core/sdk";
 import { appRouter } from "./routers";
 
+// Needs a running dev server and Chromium: run with `pnpm test:browser`.
+const RUN_BROWSER_TESTS = Boolean(process.env.RUN_BROWSER_TESTS);
+
 const PHIL_OPEN_ID = "T8GMrLxQSCbYFRL6v7wZRJ";
 const TEST_USER_ID = 8430001;
 
@@ -19,7 +22,7 @@ function adminContext(): TrpcContext {
 }
 
 describe("CMS preview and recurring event enhancements", () => {
-  it("renders an authenticated draft preview with its content and preview/noindex treatment", async () => {
+  it.skipIf(!RUN_BROWSER_TESTS)("renders an authenticated draft preview with its content and preview/noindex treatment", async () => {
     const caller = appRouter.createCaller(adminContext());
     const db = await getDb();
     if (!db) return;

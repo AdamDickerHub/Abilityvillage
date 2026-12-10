@@ -1,7 +1,10 @@
 import { expect, test } from "vitest";
 import { chromium } from "playwright-core";
 
-test("mobile hamburger remains visible and touch-operable after delay, scroll, resize, and repeated open-close cycles", async () => {
+// Needs a running dev server and Chromium: run with `pnpm test:browser`.
+const RUN_BROWSER_TESTS = Boolean(process.env.RUN_BROWSER_TESTS);
+
+test.skipIf(!RUN_BROWSER_TESTS)("mobile hamburger remains visible and touch-operable after delay, scroll, resize, and repeated open-close cycles", async () => {
   const browser = await chromium.launch({ executablePath: "/usr/bin/chromium", headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
   const context = await browser.newContext({ baseURL: "http://localhost:3000", viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const page = await context.newPage();

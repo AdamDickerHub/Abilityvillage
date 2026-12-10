@@ -1,13 +1,8 @@
-import {
-  HUB_ARCHITECTURE_BY_ROOT,
-  HUB_GROUPS,
-  type HubGroupId,
-} from "./hubArchitecture";
-import {
-  PUBLIC_HUB_WEBSITE_KEYS,
-  hubWebsiteContent,
-  type HubWebsiteContentKey,
-} from "./hubWebsiteContent";
+import type { HubGroupId } from "./hubArchitecture";
+import type { HubWebsiteContentKey } from "./hubWebsiteContent";
+// Small generated indexes: the footer is on every page.
+import { HUB_NAV_BY_ROOT as HUB_ARCHITECTURE_BY_ROOT, HUB_NAV_GROUPS as HUB_GROUPS } from "./hubNavIndex";
+import { HUB_WEBSITE_INDEX as hubWebsiteContent, PUBLIC_HUB_WEBSITE_KEYS } from "./hubWebsiteIndex";
 
 export type FooterHub = {
   key: HubWebsiteContentKey;

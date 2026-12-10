@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import HubVisualMark from "@/components/HubVisualMark";
 import { trpc } from "@/lib/trpc";
-import { HUB_ARCHITECTURE, HUB_GROUPS } from "@shared/hubArchitecture";
+import { HUB_NAV as HUB_ARCHITECTURE, HUB_NAV_GROUPS as HUB_GROUPS } from "@shared/hubNavIndex";
 
 /**
  * Home is organised around the three things people come for: the hubs, the directory

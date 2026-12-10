@@ -1,4 +1,5 @@
-import { getGroupedPublishedHubs } from "./hubArchitecture";
+// Small generated index: this module is part of the menu on every page.
+import { getGroupedNavHubs as getGroupedPublishedHubs } from "./hubNavIndex";
 
 /** Navigation priority only; names, membership, metadata and URLs stay authoritative. */
 export const LEADING_HUB_KEY = "self-advocates" as const;

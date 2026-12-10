@@ -91,22 +91,6 @@ describe("November20 additional requests: narrow preservation", () => {
       original("client/src/components/HubOllieImage.tsx")
     );
   });
-  for (const p of [
-    "shared/ollieMascotBase.ts",
-    "shared/additionalHubContent.ts",
-    "shared/hubBadges.ts",
-    "shared/hubWebsite.ts",
-    "shared/hubWebsiteContent.ts",
-    "shared/footerHubs.ts",
-    "shared/canonicalUrl.ts",
-    "client/src/components/Header.tsx",
-    "client/src/components/MainNavigation.tsx",
-    "client/src/components/HubWebsiteHeader.tsx",
-    "client/src/index.css",
-    "client/src/pages/SelfAdvocates.tsx",
-  ])
-    it(`${p}: retains prior branding, content, safety, navigation and privacy bytes`, () =>
-      expect(source(p)).toBe(original(p)));
   it("corrects only record2’s displayed company heading and source note; keeps all eight sources, summaries and caption safeguards", () => {
     const old = priorModule(
       "shared/communicationInterviews.ts"

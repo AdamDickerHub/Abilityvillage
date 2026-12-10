@@ -1,8 +1,11 @@
 import { chromium } from "playwright-core";
 import { describe, expect, it } from "vitest";
 
+// Needs a running dev server and Chromium: run with `pnpm test:browser`.
+const RUN_BROWSER_TESTS = Boolean(process.env.RUN_BROWSER_TESTS);
+
 describe("Dental Access campaign form correction flows", () => {
-  it("shows field-level guidance for empty petition, story, and professional forms without submitting records", async () => {
+  it.skipIf(!RUN_BROWSER_TESTS)("shows field-level guidance for empty petition, story, and professional forms without submitting records", async () => {
     const browser = await chromium.launch({ executablePath: "/usr/bin/chromium", headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
     const context = await browser.newContext({ baseURL: "http://localhost:3000" });
     const page = await context.newPage();
@@ -29,7 +32,7 @@ describe("Dental Access campaign form correction flows", () => {
     }
   }, 60_000);
 
-  it("retains petition entries and shows an error when the petition endpoint is temporarily unavailable", async () => {
+  it.skipIf(!RUN_BROWSER_TESTS)("retains petition entries and shows an error when the petition endpoint is temporarily unavailable", async () => {
     const browser = await chromium.launch({ executablePath: "/usr/bin/chromium", headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
     const context = await browser.newContext({ baseURL: "http://localhost:3000" });
     const page = await context.newPage();
@@ -51,7 +54,7 @@ describe("Dental Access campaign form correction flows", () => {
     }
   }, 60_000);
 
-  it("renders cited dental-access evidence and direct source links without mobile overflow", async () => {
+  it.skipIf(!RUN_BROWSER_TESTS)("renders cited dental-access evidence and direct source links without mobile overflow", async () => {
     const browser = await chromium.launch({ executablePath: "/usr/bin/chromium", headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
     const context = await browser.newContext({ baseURL: "http://localhost:3000", viewport: { width: 1440, height: 900 } });
     const page = await context.newPage();

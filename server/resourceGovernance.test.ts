@@ -2,12 +2,15 @@ import { describe, expect, it } from "vitest";
 import { chromium } from "playwright-core";
 import { FEATURED_RESOURCE_SELECTION_REVIEW } from "../client/src/components/ResourceReviewMeta";
 
+// Needs a running dev server and Chromium: run with `pnpm test:browser`.
+const RUN_BROWSER_TESTS = Boolean(process.env.RUN_BROWSER_TESTS);
+
 describe("resource governance transparency", () => {
   it("uses the current editorial review date rather than an invented historical date", () => {
     expect(FEATURED_RESOURCE_SELECTION_REVIEW).toEqual({ dateTime: "2026-09-15", label: "September 15, 2026" });
   });
 
-  it("renders review dates, private concern intake, editor protection, and sponsorship disclosure", async () => {
+  it.skipIf(!RUN_BROWSER_TESTS)("renders review dates, private concern intake, editor protection, and sponsorship disclosure", async () => {
     const browser = await chromium.launch({ executablePath: "/usr/bin/chromium", headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
     const context = await browser.newContext({ baseURL: "http://localhost:3000" });
     const page = await context.newPage();
@@ -42,7 +45,7 @@ describe("resource governance transparency", () => {
     }
   }, 45_000);
 
-  it("renders the authenticated editor queue and updates a private note through reviewing and resolved states", async () => {
+  it.skipIf(!RUN_BROWSER_TESTS)("renders the authenticated editor queue and updates a private note through reviewing and resolved states", async () => {
     const browser = await chromium.launch({ executablePath: "/usr/bin/chromium", headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
     const context = await browser.newContext({ baseURL: "http://localhost:3000" });
     const page = await context.newPage();

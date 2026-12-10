@@ -2,7 +2,7 @@ import * as React from "react";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Router } from "wouter";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi, beforeAll } from "vitest";
 import Footer from "../client/src/components/Footer";
 import HubWebsiteFooter from "../client/src/components/HubWebsiteFooter";
 import { ABILITY_VILLAGE_LOGO } from "../shared/abilityVillageBrand";
@@ -13,6 +13,11 @@ import {
   hubWebsiteContent,
   type HubWebsiteContentKey,
 } from "../shared/hubWebsiteContent";
+import { HubWebsiteHeader as LazyHubWebsiteHeader } from "../client/src/components/Header";
+import { HubWebsiteFooter as LazyHubWebsiteFooter } from "../client/src/components/Footer";
+
+// Hub-website header/footer load separately in the app; load them before synchronous rendering.
+beforeAll(() => Promise.all([LazyHubWebsiteHeader.preload(), LazyHubWebsiteFooter.preload()]));
 
 vi.mock("../client/src/components/NewsletterSignup", () => ({
   default: () =>

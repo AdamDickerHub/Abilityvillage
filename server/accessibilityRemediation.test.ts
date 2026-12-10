@@ -2,9 +2,12 @@ import { readFileSync } from "node:fs";
 import { chromium } from "playwright-core";
 import { expect, test } from "vitest";
 
+// Needs a running dev server and Chromium: run with `pnpm test:browser`.
+const RUN_BROWSER_TESTS = Boolean(process.env.RUN_BROWSER_TESTS);
+
 const read = (relativePath: string) => readFileSync(new URL(`../${relativePath}`, import.meta.url), "utf8");
 
-test("accessibility remediation keeps a clear dialog exit, readable text tokens, and direct crisis access", async () => {
+test.skipIf(!RUN_BROWSER_TESTS)("accessibility remediation keeps a clear dialog exit, readable text tokens, and direct crisis access", async () => {
   const assistant = read("client/src/components/AISearchAssistant.tsx");
   const launcher = read("client/src/components/FloatingAskAI.tsx");
   const styles = read("client/src/index.css");

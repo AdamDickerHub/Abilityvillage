@@ -1,16 +1,19 @@
+import { Suspense } from "react";
+import { lazyWithPreload } from "@/lib/lazyWithPreload";
 import { Link, useLocation } from "wouter";
 import { ArrowRight, ChevronDown, Heart, LifeBuoy, Mail } from "lucide-react";
 import NewsletterSignup from "./NewsletterSignup";
 import { getHubWebsite } from "@shared/hubWebsite";
 import {
-  getHubWebsiteContentForPath,
-  hubWebsiteContent,
-} from "@shared/hubWebsiteContent";
-import HubWebsiteFooter from "./HubWebsiteFooter";
-import { type HubWebsiteKey } from "./HubWebsiteHeader";
+  getHubWebsiteSummaryForPath as getHubWebsiteContentForPath,
+  HUB_WEBSITE_INDEX as hubWebsiteContent,
+} from "@shared/hubWebsiteIndex";
+import type { HubWebsiteKey } from "./HubWebsiteHeader";
+// Hub-website footer (with its hub content) loads only on hub pages.
+export const HubWebsiteFooter = lazyWithPreload(() => import("./HubWebsiteFooter"));
 import AbilityVillageLogo from "./AbilityVillageLogo";
 import FooterHubDirectory from "./FooterHubDirectory";
-import { OllieMascotFooter } from "./OllieMascot";
+import { OllieMascotFooter } from "./OllieMascotFooter";
 
 const linkClass =
   "rounded-sm text-base leading-6 text-slate-300 transition-colors hover:text-white hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900";
@@ -75,7 +78,7 @@ export default function Footer({
       : getHubWebsite(window.location.hostname)?.key) ??
     getHubWebsiteContentForPath(location)?.key;
   return websiteKey && hubWebsiteContent[websiteKey] ? (
-    <HubWebsiteFooter websiteKey={websiteKey} />
+    <Suspense fallback={null}><HubWebsiteFooter websiteKey={websiteKey} /></Suspense>
   ) : (
     <MainFooter />
   );

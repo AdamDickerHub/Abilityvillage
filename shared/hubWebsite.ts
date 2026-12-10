@@ -1,4 +1,6 @@
-import { hubWebsiteContent, type HubWebsiteContentKey } from "./hubWebsiteContent";
+import type { HubWebsiteContentKey } from "./hubWebsiteContent";
+// The small generated index, not the full hub content: this file is used on every page.
+import { HUB_WEBSITE_INDEX as hubWebsiteContent } from "./hubWebsiteIndex";
 
 export type HubWebsite = {
   key: HubWebsiteContentKey;
@@ -31,7 +33,7 @@ export const HUB_SUBDOMAIN_PREFIXES = {
 
 const hubWebsites: readonly HubWebsite[] = Object.entries(HUB_SUBDOMAIN_PREFIXES).map(
   ([key, prefix]) => {
-    const content = hubWebsiteContent[key];
+    const content = hubWebsiteContent[key as HubWebsiteContentKey];
     return {
       key: content.key,
       rootPath: content.rootPath,
@@ -51,4 +53,10 @@ export function getHubWebsite(hostname: string): HubWebsite | null {
 /** Use each hub's approved destination; unpublished content falls back to shared crisis support. */
 export function getHubWebsiteCrisisHref(key: HubWebsite["key"]): string {
   return hubWebsiteContent[key]?.crisisHref ?? "/crisis-support";
+}
+
+/** Home link for a hub website: "/" on its own alias domain, else the hub's main-site root. */
+export function getHubWebsiteHomeHref(websiteKey: HubWebsiteContentKey) {
+  const hostWebsite = typeof window === "undefined" ? null : getHubWebsite(window.location.hostname);
+  return hostWebsite?.key === websiteKey ? "/" : (hubWebsiteContent[websiteKey]?.rootPath ?? "/hubs");
 }

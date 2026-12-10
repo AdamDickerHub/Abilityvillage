@@ -17,15 +17,8 @@ import {
 export { hubWebsiteContent };
 export type HubWebsiteKey = HubWebsiteContentKey;
 
-export function getHubWebsiteHomeHref(websiteKey: HubWebsiteKey) {
-  const hostWebsite =
-    typeof window === "undefined"
-      ? null
-      : getHubWebsite(window.location.hostname);
-  return hostWebsite?.key === websiteKey
-    ? "/"
-    : (hubWebsiteContent[websiteKey]?.rootPath ?? "/hubs");
-}
+import { getHubWebsiteHomeHref } from "@shared/hubWebsite";
+export { getHubWebsiteHomeHref };
 
 export default function HubWebsiteHeader({
   websiteKey,

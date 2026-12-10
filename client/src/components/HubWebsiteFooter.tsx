@@ -6,7 +6,7 @@ import { hubWebsiteContent } from "@shared/hubWebsiteContent";
 import { getHubWebsiteCrisisHref } from "@shared/hubWebsite";
 import AbilityVillageLogo from "./AbilityVillageLogo";
 import FooterHubDirectory from "./FooterHubDirectory";
-import { OllieMascotFooter } from "./OllieMascot";
+import { OllieMascotFooter } from "./OllieMascotFooter";
 import { getHubOllie } from "@shared/hubOllies";
 
 const mainSiteLinks = [

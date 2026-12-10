@@ -1,6 +1,7 @@
 import { Link } from "wouter";
 import { FOOTER_TOPIC_GROUPS } from "@shared/footerHubs";
-import { getHubWebsiteHomeHref, type HubWebsiteKey } from "./HubWebsiteHeader";
+import type { HubWebsiteKey } from "./HubWebsiteHeader";
+import { getHubWebsiteHomeHref } from "@shared/hubWebsite";
 
 type FooterHubDirectoryProps = {
   websiteKey?: HubWebsiteKey;

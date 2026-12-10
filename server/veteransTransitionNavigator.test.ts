@@ -7,6 +7,9 @@ import { CIVILIAN_GUIDE_PATHWAYS, VETERANS_CIVILIAN_GUIDES } from "../client/src
 import { FAMILY_REINTEGRATION_PATHWAYS, VETERANS_FAMILY_REINTEGRATION_GUIDES } from "../client/src/data/veteransFamilyReintegrationGuides";
 import { VETERANS_EXTENDED_SUPPORT_GUIDES, VETERANS_EXTENDED_SUPPORT_PATHWAYS } from "../client/src/data/veteransExtendedSupportGuides";
 
+// Needs a running dev server and Chromium: run with `pnpm test:browser`.
+const RUN_BROWSER_TESTS = Boolean(process.env.RUN_BROWSER_TESTS);
+
 describe("Veterans transition and state benefits navigator", () => {
   it("keeps every supplied transition guide and a complete source-linked 50-state navigator", () => {
     expect(VETERANS_TRANSITION_GUIDES.map((guide) => guide.slug)).toEqual([
@@ -87,7 +90,7 @@ describe("Veterans transition and state benefits navigator", () => {
     expect(VETERANS_EXTENDED_SUPPORT_GUIDES.filter((guide) => guide.slug === "sexual-domestic-abuse-rebuilding-safety")).toHaveLength(1);
   });
 
-  it("renders the hub pathway, source-boundary language, and selected state links", async () => {
+  it.skipIf(!RUN_BROWSER_TESTS)("renders the hub pathway, source-boundary language, and selected state links", async () => {
     const browser = await chromium.launch({ executablePath: "/usr/bin/chromium", headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
     const context = await browser.newContext({ baseURL: "http://localhost:3000" });
     const page = await context.newPage();
