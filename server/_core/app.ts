@@ -24,6 +24,8 @@ import { registerLlmsRoutes } from "../llms";
  * Builds the full Express app without listening. Used by the Vercel Function
  * (api entry) and by the local `pnpm dev` / `pnpm start` server.
  */
+const EDGE_CACHEABLE_PROCEDURES = new Set(["directory.search", "directory.getFilterCounts", "directory.getCoverageReport"]);
+
 export function createApp(options: { serveClient?: boolean } = {}): Express {
   const app = express();
   app.disable("x-powered-by");
@@ -59,6 +61,23 @@ export function createApp(options: { serveClient?: boolean } = {}): Express {
     "/api/scheduled/foster-care-source-review": fosterCareSourceReviewHandler,
   });
 
+  // Shared directory data is the same for every visitor: let the edge cache it, so a
+  // cold function never makes a visitor wait on the full facet aggregation. Calls
+  // carrying free text or a visitor's location are never cached.
+  app.use("/api/trpc", (req, res, next) => {
+    if (req.method !== "GET") return next();
+    const paths = decodeURIComponent(req.path.replace(/^\//, "")).split(",");
+    if (!paths.length || !paths.every(path => EDGE_CACHEABLE_PROCEDURES.has(path))) return next();
+    const input = typeof req.query.input === "string" ? req.query.input : "";
+    if (/"query"\s*:\s*"[^"]|"origin(?:Lat|Lng)"\s*:\s*-?\d/.test(input)) return next();
+    const writeHead = res.writeHead.bind(res) as (...args: unknown[]) => typeof res;
+    (res as unknown as { writeHead: (...args: unknown[]) => typeof res }).writeHead = (...args: unknown[]) => {
+      const status = typeof args[0] === "number" ? args[0] : res.statusCode;
+      if (status === 200 && !res.getHeader("set-cookie")) res.setHeader("Cache-Control", "public, max-age=0, s-maxage=900, stale-while-revalidate=86400");
+      return writeHead(...args);
+    };
+    next();
+  });
   app.use(
     "/api/trpc",
     createExpressMiddleware({
