@@ -12,10 +12,8 @@ import { HUB_ARCHITECTURE, HUB_GROUPS } from "@shared/hubArchitecture";
  * and the condition guides. Each guide lives in its own hub; home only points to them.
  */
 
-const HUBS_BY_GROUP = HUB_GROUPS.map(group => ({
-  ...group,
-  hubs: HUB_ARCHITECTURE.filter(hub => hub.groupId === group.id),
-})).filter(group => group.hubs.length > 0);
+// One grid, ordered by theme (the /hubs page shows the themed groups).
+const ORDERED_HUBS = HUB_GROUPS.flatMap(group => HUB_ARCHITECTURE.filter(hub => hub.groupId === group.id));
 
 // Exact profession values from the directory's own filter list.
 const DIRECTORY_CHIPS = [
@@ -126,26 +124,19 @@ export default function Home() {
                 All {HUB_ARCHITECTURE.length} hubs
               </Link>
             </div>
-            <div className="mt-5 space-y-6">
-              {HUBS_BY_GROUP.map(group => (
-                <div key={group.id}>
-                  <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-slate-600">{group.title}</h3>
-                  <ul className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-                    {group.hubs.map(hub => (
-                      <li key={hub.id}>
-                        <Link href={hub.rootPath} className="group flex h-full items-start gap-3 rounded-xl border border-slate-200 bg-white p-3 transition hover:border-teal-400 hover:bg-teal-50/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700">
-                          <HubVisualMark hubId={hub.id} size="sm" className="mt-0.5 shrink-0" />
-                          <span className="min-w-0">
-                            <span className="block text-sm font-bold leading-snug text-slate-950 group-hover:text-teal-900">{hub.title}</span>
-                            <span className="mt-0.5 hidden text-xs leading-5 text-slate-600 sm:line-clamp-1">{hub.description}</span>
-                          </span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+            <ul className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+              {ORDERED_HUBS.map(hub => (
+                <li key={hub.id}>
+                  <Link href={hub.rootPath} className="group flex h-full items-start gap-3 rounded-xl border border-slate-200 bg-white p-3 transition hover:border-teal-400 hover:bg-teal-50/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700">
+                    <HubVisualMark hubId={hub.id} size="sm" className="mt-0.5 shrink-0" />
+                    <span className="min-w-0">
+                      <span className="block text-sm font-bold leading-snug text-slate-950 group-hover:text-teal-900">{hub.title}</span>
+                      <span className="mt-0.5 hidden text-xs leading-5 text-slate-600 sm:line-clamp-1">{hub.description}</span>
+                    </span>
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
 
