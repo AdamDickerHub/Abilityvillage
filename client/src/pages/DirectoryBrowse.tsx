@@ -6,7 +6,7 @@ import SEO from "@/components/SEO";
 import NotFound from "@/pages/NotFound";
 import { trpc } from "@/lib/trpc";
 import {
-  DIRECTORY_BROWSE_BY_SLUG, DIRECTORY_BROWSE_PAGES, MIN_BROWSE_STATE_LISTINGS, STATE_BY_SLUG, browsePath, listingPath, resolveUsState,
+  DIRECTORY_BROWSE_BY_SLUG, DIRECTORY_BROWSE_PAGES, MIN_BROWSE_STATE_LISTINGS, STATE_BY_SLUG, browsePath, displayName, listingPath, resolveUsState,
 } from "@shared/directoryPages";
 
 const PAGE_SIZE = 24;
@@ -72,7 +72,7 @@ export default function DirectoryBrowse({ slug, state: stateParam }: { slug: str
           "@type": "ListItem",
           position: (pageNumber - 1) * PAGE_SIZE + index + 1,
           url: `${SITE}${listingPath(listing)}`,
-          name: listing.name,
+          name: displayName(listing.name),
         })),
       },
     } : {}),
@@ -81,7 +81,7 @@ export default function DirectoryBrowse({ slug, state: stateParam }: { slug: str
   return (
     <div className="min-h-screen bg-stone-50">
       <Header />
-      <SEO title={title} description={description} url={url} breadcrumbs={breadcrumbs} jsonLd={jsonLd} noindex={results.isFetched && total === 0} />
+      <SEO title={title} description={description} url={url} breadcrumbs={breadcrumbs} jsonLd={jsonLd} noindex={pageNumber > 1 || (results.isFetched && total === 0)} followLinks />
       <main className="pt-28 pb-16">
         <section className="bg-teal-950 py-12 text-white">
           <div className="container max-w-6xl">
@@ -105,7 +105,7 @@ export default function DirectoryBrowse({ slug, state: stateParam }: { slug: str
                 <li key={listing.id} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                   <p className="text-xs font-semibold uppercase tracking-wider text-teal-700">{listing.category}</p>
                   <h2 className="mt-1 text-lg font-semibold leading-snug text-slate-900">
-                    <Link href={listingPath(listing)} className="hover:text-teal-800 hover:underline">{listing.name}</Link>
+                    <Link href={listingPath(listing)} className="hover:text-teal-800 hover:underline">{displayName(listing.name)}</Link>
                   </h2>
                   {(listing.city || listing.state) && <p className="mt-2 flex items-center gap-1.5 text-sm text-slate-600"><MapPin className="h-4 w-4 shrink-0 text-teal-700" aria-hidden />{[listing.city, listing.state].filter(Boolean).join(", ")}</p>}
                   {listing.phone && <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-600"><Phone className="h-4 w-4 shrink-0 text-teal-700" aria-hidden />{listing.phone}</p>}

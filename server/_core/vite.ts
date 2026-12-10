@@ -350,7 +350,8 @@ export function serveStatic(app: Express) {
       res.status(response.status).set({
         "Content-Type": "text/html",
         // Rendered public pages are cached at the edge briefly; private shells are not.
-        "Cache-Control": body ? "public, max-age=0, s-maxage=600, stale-while-revalidate=86400" : "no-cache",
+        // A render whose data was still loading is cached for a moment only, so a slow read is not kept for long.
+        "Cache-Control": body ? (rendered?.complete === false ? "public, max-age=0, s-maxage=30" : "public, max-age=0, s-maxage=600, stale-while-revalidate=86400") : "no-cache",
       });
       if (response.status === 503) res.set({ "Retry-After": "300", "Cache-Control": "no-store" });
       if (response.robots) res.set("X-Robots-Tag", response.robots);

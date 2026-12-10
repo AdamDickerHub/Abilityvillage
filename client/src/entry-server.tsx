@@ -29,7 +29,7 @@ export type RenderOptions = { fetch?: typeof fetch };
  * in-process (public data only, via options.fetch → the tRPC router) and pass 2
  * renders with the data. The data is returned so the browser hydrates the same.
  */
-export async function render(url: string, options: RenderOptions = {}): Promise<{ html: string; head: SsrHead | null; state: unknown }> {
+export async function render(url: string, options: RenderOptions = {}): Promise<{ html: string; head: SsrHead | null; state: unknown; complete: boolean }> {
   const store = { head: null as SsrHead | null };
   return headStore.run(store, async () => {
     const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: 60_000 } } });
@@ -65,7 +65,9 @@ export async function render(url: string, options: RenderOptions = {}): Promise<
     }
     const state = dehydrate(queryClient, { shouldDehydrateQuery: query => query.state.status === "success" });
     // superjson keeps Dates and other types intact for the browser.
-    return { html, head: store.head, state: state.queries.length ? superjson.stringify(state) : null };
+    // A query still loading after the deadline means the HTML shows a loading state.
+    const complete = !queryClient.getQueryCache().getAll().some(query => query.state.status === "pending" && Boolean(query.options.queryFn));
+    return { html, head: store.head, state: state.queries.length ? superjson.stringify(state) : null, complete };
   });
 }
 

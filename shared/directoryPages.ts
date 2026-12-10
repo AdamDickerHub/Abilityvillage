@@ -116,3 +116,16 @@ export const MIN_BROWSE_LISTINGS = 5;
 export const MIN_BROWSE_STATE_LISTINGS = 3;
 
 export const browsePath = (slug: string, state?: string | null) => `/directory/${slug}${state ? `/${stateSlug(state)}` : ""}`;
+
+const NAME_KEEP_UPPER = /^[A-Z]$|^(?:[A-Z]{1,2}\.)+(?:-(?:[A-Z]{1,2}\.)+)*$|^(?:MD|DO|DDS|DMD|PHD|PSYD|LCSW|LMSW|LPC|LMHC|LMFT|NP|PA|RN|OT|OTR|OTR\/L|PT|DPT|SLP|CCC|BCBA|ABA|LLC|INC|PC|PLLC|PLLC\.|USA|NY|NYC|II|III|IV)$/;
+
+/** "EDWARD BARRINGTON, D.C." → "Edward Barrington, D.C." (only for names written entirely in capitals). */
+export function displayName(name: string): string {
+  const trimmed = name.trim();
+  if (!/[A-Z]/.test(trimmed) || trimmed !== trimmed.toUpperCase()) return trimmed;
+  return trimmed.split(/(\s+)/).map(word => {
+    const bare = word.replace(/[,;]+$/, "");
+    if (!bare.trim() || NAME_KEEP_UPPER.test(bare) || NAME_KEEP_UPPER.test(bare.replace(/-/g, ""))) return word;
+    return word.toLowerCase().replace(/(^|[-'’(])([a-z])/g, (_, lead, letter) => lead + letter.toUpperCase()).replace(/^Mc([a-z])/, (_, letter) => `Mc${letter.toUpperCase()}`);
+  }).join("");
+}

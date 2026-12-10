@@ -45,7 +45,7 @@ async function load(): Promise<Render | null> {
 }
 
 /** Server-renders the page body for a URL, or null when unavailable/failed. */
-export async function renderPageBody(url: string): Promise<{ html: string; head: SsrHead | null; state?: unknown } | null> {
+export async function renderPageBody(url: string): Promise<{ html: string; head: SsrHead | null; state?: unknown; complete?: boolean } | null> {
   const render = await load();
   if (!render) return null;
   try {
@@ -77,8 +77,9 @@ export function applySsrHead(page: string, head: SsrHead | null): string {
   out = setMeta(out, "property", "og:site_name", head.siteName);
   out = setMeta(out, "name", "twitter:title", head.title);
   out = setMeta(out, "name", "twitter:description", head.description);
-  // A republished blog article names its original as canonical; honour that, on this site only.
-  if (typeof head.canonical === "string" && /^https:\/\/abilityvillage\.com\/blog\/[^/?#]+$/.test(head.canonical)) {
+  // Honour a page's own canonical, on this site only, where it names a more exact URL than the request:
+  // a republished blog article's original, a listing's id-and-name URL, a browse page's ?page=N.
+  if (typeof head.canonical === "string" && /^https:\/\/abilityvillage\.com\/(?:blog\/[^/?#]+|directory\/listing\/\d+-[a-z0-9-]+|directory\/[a-z0-9-]+(?:\/[a-z0-9-]+)?\?page=\d+)$/.test(head.canonical)) {
     const href = esc(head.canonical);
     out = out.replace(/<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${href}" />`);
     out = setMeta(out, "property", "og:url", head.canonical);

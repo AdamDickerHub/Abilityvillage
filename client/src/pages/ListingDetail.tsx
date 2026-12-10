@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import NotFound from "@/pages/NotFound";
 import { trpc } from "@/lib/trpc";
-import { DIRECTORY_BROWSE_PAGES, browsePath, listingIdFromParam, listingPath, resolveUsState } from "@shared/directoryPages";
+import { DIRECTORY_BROWSE_PAGES, browsePath, displayName, listingIdFromParam, listingPath, resolveUsState } from "@shared/directoryPages";
 
 const SITE = "https://abilityvillage.com";
 
@@ -55,9 +55,11 @@ export default function ListingDetail({ idSlug }: { idSlug: string }) {
   const browse = browsePageFor({ type: listing.type, category: listing.category, specialties });
   const stateBrowseHref = browse ? browsePath(browse.slug, usState?.name) : null;
 
-  const title = `${listing.name}${place ? ` – ${listing.category ?? "Disability support"} in ${place}` : ""}`;
+  const name = displayName(listing.name);
+  const shortPlace = [listing.city, usState?.code ?? listing.state].filter(Boolean).join(", ");
+  const title = `${name}${shortPlace ? `, ${shortPlace}` : ""}`;
   const descriptionParts = [
-    `${listing.name} is ${/^[aeiou]/i.test(kind) ? "an" : "a"} ${kind.toLowerCase()}${place ? ` in ${place}` : ""}.`,
+    `${name} is ${/^[aeiou]/i.test(kind) ? "an" : "a"} ${kind.toLowerCase()}${place ? ` in ${place}` : ""}.`,
     conditions.length ? `Supports ${conditions.slice(0, 3).join(", ")}.` : "",
     insurance.length ? `Accepts ${insurance.slice(0, 3).join(", ")}.` : "",
     "Contact details and similar disability support nearby on Ability Village.",
@@ -94,7 +96,7 @@ export default function ListingDetail({ idSlug }: { idSlug: string }) {
     { name: "Directory", url: "/directory" },
     ...(browse ? [{ name: browse.label, url: browsePath(browse.slug) }] : []),
     ...(browse && usState ? [{ name: usState.name, url: browsePath(browse.slug, usState.name) }] : []),
-    { name: listing.name, url: canonical },
+    { name, url: canonical },
   ];
 
   const Section = ({ heading, items, hrefFor }: { heading: string; items: string[]; hrefFor?: (item: string) => string }) => items.length === 0 ? null : (
@@ -124,7 +126,7 @@ export default function ListingDetail({ idSlug }: { idSlug: string }) {
           <article className="mt-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
             <p className="text-sm font-semibold uppercase tracking-wider text-teal-700">{isOrg ? "Organization" : listing.category ?? "Professional"}</p>
             <h1 className="mt-2 flex flex-wrap items-center gap-2 text-3xl font-bold text-slate-900 sm:text-4xl" style={{ fontFamily: "'Playfair Display', serif" }}>
-              {listing.name}
+              {name}
               {listing.verified && <BadgeCheck className="h-6 w-6 text-teal-600" aria-label="Verified listing" />}
             </h1>
             {place && <p className="mt-2 flex items-center gap-1.5 text-slate-600"><MapPin className="h-4 w-4 shrink-0 text-teal-700" aria-hidden />{place}</p>}
@@ -135,7 +137,7 @@ export default function ListingDetail({ idSlug }: { idSlug: string }) {
               {website && <div className="sm:col-span-2"><dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">Website</dt><dd className="mt-1"><a href={website} target="_blank" rel="noopener nofollow" className="inline-flex items-center gap-1.5 break-all font-medium text-teal-800 hover:underline"><Globe className="h-4 w-4 shrink-0" aria-hidden />{website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}<ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden /></a></dd></div>}
             </dl>
 
-            {listing.description && <section className="mt-8"><h2 className="text-lg font-semibold text-slate-900">About {listing.name}</h2><p className="mt-2 whitespace-pre-line leading-relaxed text-slate-700">{listing.description}</p></section>}
+            {listing.description && <section className="mt-8"><h2 className="text-lg font-semibold text-slate-900">About {name}</h2><p className="mt-2 whitespace-pre-line leading-relaxed text-slate-700">{listing.description}</p></section>}
             <Section heading="Specialties" items={specialties} />
             <Section heading="Conditions supported" items={conditions} hrefFor={item => `/directory?condition=${encodeURIComponent(item)}`} />
             <Section heading="Services" items={services} />
@@ -157,7 +159,7 @@ export default function ListingDetail({ idSlug }: { idSlug: string }) {
                 {listing.similar.map(item => (
                   <li key={item.id}>
                     <Link href={listingPath(item)} className="block rounded-xl border border-slate-200 bg-white p-4 transition hover:border-teal-400 hover:shadow-sm">
-                      <span className="font-semibold text-slate-900">{item.name}</span>
+                      <span className="font-semibold text-slate-900">{displayName(item.name)}</span>
                       <span className="mt-1 block text-sm text-slate-500">{[item.category, [item.city, item.state].filter(Boolean).join(", ")].filter(Boolean).join(" · ")}</span>
                     </Link>
                   </li>
