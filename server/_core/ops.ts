@@ -99,6 +99,23 @@ async function deleteNoZip(db: mysql.Connection) {
   return { backupTable: backup, copied: copied.affectedRows, deleted: deleted.affectedRows, remaining: Number((await rows(db, "SELECT COUNT(*) n FROM directory_listings"))[0].n) };
 }
 
+
+async function filterCoverage(db: mysql.Connection) {
+  const pub = "id REGEXP '^[0-9]+$' AND TRIM(COALESCE(name, '')) <> '' AND TRIM(COALESCE(category, '')) <> '' AND TRIM(COALESCE(country, '')) <> '' AND (TRIM(COALESCE(city, '')) <> '' OR TRIM(COALESCE(state, '')) <> '' OR TRIM(COALESCE(address, '')) <> '')";
+  const n = async (where: string) => Number((await rows(db, `SELECT COUNT(*) n FROM directory_listings WHERE ${pub} AND ${where}`))[0].n);
+  const noCond = "(conditions IS NULL OR JSON_LENGTH(conditions) = 0 OR TRIM(conditions) IN ('', '[]', '[\\"\\"]'))";
+  return {
+    public: await n("1=1"),
+    byType: await rows(db, `SELECT type v, COUNT(*) n FROM directory_listings WHERE ${pub} GROUP BY type`),
+    noConditions: await n(noCond),
+    noConditionsByType: await rows(db, `SELECT type v, COUNT(*) n FROM directory_listings WHERE ${pub} AND ${noCond} GROUP BY type`),
+    usNoState: await n("country IN ('United States','USA','US') AND TRIM(COALESCE(state, '')) = ''"),
+    noCity: await n("TRIM(COALESCE(city, '')) = ''"),
+    sampleNoConditions: await rows(db, `SELECT id, name, type, category, LEFT(description, 90) description FROM directory_listings WHERE ${pub} AND ${noCond} ORDER BY RAND() LIMIT 6`),
+    conditionsSample: await rows(db, `SELECT conditions FROM directory_listings WHERE ${pub} AND NOT ${noCond} ORDER BY RAND() LIMIT 5`),
+  };
+}
+
 export function registerOpsRoutes(app: Express) {
   app.post("/api/ops/:op", async (req: Request, res: Response) => {
     if (!authenticateCronRequest(req)) return res.status(401).json({ error: "unauthorized" });
@@ -112,6 +129,7 @@ export function registerOpsRoutes(app: Express) {
       if (req.params.op === "directory-location-gaps") return res.json(await withDb(process.env.DATABASE_URL, locationGaps));
       if (req.params.op === "listings-no-zip-report") return res.json(await withDb(process.env.DATABASE_URL, noZipReport));
       if (req.params.op === "listings-delete-no-zip-no-website") return res.json(await withDb(process.env.DATABASE_URL, deleteNoZip));
+      if (req.params.op === "directory-filter-coverage") return res.json(await withDb(process.env.DATABASE_URL, filterCoverage));
       if (req.params.op === "events-archive-past") return res.json(await withDb(process.env.DATABASE_URL, db => archivePastEvents(db, `events_archive_${new Date().toISOString().slice(0, 10).replace(/-/g, "")}`)));
       return res.status(404).json({ error: "unknown operation" });
     } catch (error) {
