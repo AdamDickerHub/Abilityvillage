@@ -321,3 +321,8 @@ html[data-hub-menus="stacked"] h2.scroll-mt-32 { scroll-margin-top: 200px; }
 :where(input, textarea)::placeholder {
   opacity: 1;
 }
+
+/* U-Suite kit panel is the last thing on the page: keep its links clear of the floating help and accessibility buttons. */
+@media (max-width: 767px) {
+  #usuite-kit { padding-bottom: 88px; }
+}
