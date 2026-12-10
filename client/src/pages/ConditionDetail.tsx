@@ -16,12 +16,12 @@ import {
 import { conditions, CATEGORY_LABELS, type Condition } from "@/data/conditions";
 import { getConditionHub } from "@/data/conditionsExtended";
 import { REGION_LABELS } from "@/data/listingMeta";
-import { useStaticListings } from "@/data/useStaticListings";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Breadcrumb from "@/components/Breadcrumb";
 import RecentlyViewed from "@/components/RecentlyViewed";
 import { trpc } from "@/lib/trpc";
+import type { Listing } from "@/data/listingTypes";
 import { MissingPublicPage } from "@/components/PublicPageStatus";
 import { getRobotsPolicy } from "@shared/publicIndexingPolicy";
 import { trackRecentlyViewed } from "@/lib/recentlyViewed";
@@ -158,7 +158,6 @@ export default function ConditionDetailPage() {
     });
   };
 
-  const staticListings = useStaticListings();
   // Fetch claim-verified listing IDs so the badge appears on approved-claim listings
   const { data: claimVerifiedIds } = trpc.profile.getVerifiedListingIds.useQuery();
   const claimVerifiedSet = useMemo(() => new Set(claimVerifiedIds ?? []), [claimVerifiedIds]);
@@ -180,15 +179,6 @@ export default function ConditionDetailPage() {
   const categoryLabel = CATEGORY_LABELS[condition.category];
 
   // Smart listing matching
-  const conditionKeywords = [
-    ...slug.split("-").filter(w => w.length > 3),
-    ...condition.name.toLowerCase().split(" ").filter(w => w.length > 3),
-    ...(condition.alsoKnownAs ?? []).map(a => a.toLowerCase()),
-  ];
-  const relatedListings = staticListings.filter(l => {
-    const lText = (l.name + " " + l.description + " " + (l.conditions ?? []).join(" ") + " " + l.category).toLowerCase();
-    return conditionKeywords.some(kw => lText.includes(kw));
-  }).sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (b.verified ? 1 : 0) - (a.verified ? 1 : 0));
   // Support listings come from the full directory database (the static copy is a small subset).
   const dbSupport = trpc.directory.search.useQuery({ condition: condition.name, limit: 8 }, { staleTime: 5 * 60_000 });
   const dbSupportListings = useMemo(
@@ -196,11 +186,11 @@ export default function ConditionDetailPage() {
       ...result, id: String(result.id), verified: false, featured: false,
       city: result.city ?? "", state: result.state ?? "", description: result.description ?? "",
       services: result.services ?? [], conditions: result.conditions ?? [],
-    })) as unknown as typeof relatedListings,
+    })) as unknown as Listing[],
     [dbSupport.data],
   );
-  const featuredListings = dbSupportListings.length ? dbSupportListings : relatedListings.slice(0, 6);
-  const supportTotal = dbSupport.data?.total ?? relatedListings.length;
+  const featuredListings = dbSupportListings;
+  const supportTotal = dbSupport.data?.total ?? 0;
 
   // Sibling conditions (same category)
   const siblingConditions = conditions

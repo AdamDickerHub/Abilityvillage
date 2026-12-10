@@ -11,7 +11,6 @@ describe("directory quality safeguards", () => {
     expect(router).toContain("LOWER(TRIM(state))");
     expect(router).toContain('state: z.string().max(128).optional()');
     expect(router).toContain("LOWER(country) = LOWER");
-    expect(directory).toContain("matchRegion && matchCountry && matchState && matchCity");
     expect(directory).toContain('if (activeRegion === "uk") return geoState;');
   });
 
@@ -20,7 +19,6 @@ describe("directory quality safeguards", () => {
     expect(router).toContain("id REGEXP '^[0-9]+$'");
     expect(router).toContain("TRIM(COALESCE(name, '')) <> ''");
     expect(router).toContain("const seen = new Set<string>();");
-    expect(directory).toContain("const completeAndUnique = base.filter");
     expect(directory).toContain("const readableDbResults = useMemo");
   });
 
@@ -34,9 +32,13 @@ describe("directory quality safeguards", () => {
   });
 
   it("excludes legacy Autism Speaks imports from all public directory pathways", () => {
-    expect(router).toContain("const publicAutismSpeaksExclusion");
-    expect(router).toContain("LOWER(name) NOT LIKE '%autism speaks%'");
-    expect(router).toContain("LOWER(COALESCE(website, '')) NOT LIKE '%autismspeaks.org%'");
+    // The shared rule lives in server/directoryPublic.ts and is imported by the router.
+    const publicRules = readFileSync(new URL("./directoryPublic.ts", import.meta.url), "utf8");
+    expect(publicRules).toContain("export const publicAutismSpeaksExclusion");
+    expect(publicRules).toContain("LOWER(name) NOT LIKE '%autism speaks%'");
+    expect(publicRules).toContain("LOWER(COALESCE(website, '')) NOT LIKE '%autismspeaks.org%'");
+    expect(publicRules).toContain("AND ${publicAutismSpeaksExclusion}`;");
+    expect(router).toContain('import { LISTING_PAGE_INDEXABLE, PUBLIC_LISTING_WHERE, publicAutismSpeaksExclusion } from "../directoryPublic";');
     expect(router).toContain("whereParts.push(publicAutismSpeaksExclusion);");
     expect(router).toContain("WHERE id = \${input.id} AND \${publicAutismSpeaksExclusion} LIMIT 1");
     expect(router).toContain("WHERE \${publicAutismSpeaksExclusion} GROUP BY region");
@@ -69,7 +71,6 @@ describe("directory quality safeguards", () => {
     expect(hasSourceBackedStreetAddress({ address: "120 Main Street" })).toBe(false);
     expect(hasSourceBackedProviderWebsite({ address: "120 Main Street", sourceUrl: "https://provider.example.org/contact" })).toBe(false);
     expect(hasSourceBackedStreetAddress({ address: "Main Street", sourceUrl: "https://provider.example.org/contact" })).toBe(false);
-    expect(directory).toContain("{sourceBackedAddress && (listing as any).sourceUrl && (");
     expect(directory).toContain("{recordedWebsite && <a href={recordedWebsite}");
   });
 
@@ -78,9 +79,6 @@ describe("directory quality safeguards", () => {
     expect(directory).toContain("const dbOrganizationResults");
     expect(directory).toContain('label: "Professionals"');
     expect(directory).toContain('label: "Organizations"');
-    expect(directory).toContain("function StaticListingGrid");
-    expect(directory).toContain('title="Featured Professionals"');
-    expect(directory).toContain('title="Organizations"');
   });
 
   it("uses an explicit or detected location to make the directory title locally relevant", () => {
@@ -125,12 +123,9 @@ describe("directory quality safeguards", () => {
     expect(router).toContain("name LIKE ${likeQ} OR description LIKE ${likeQ} OR services LIKE ${likeQ} OR specialties LIKE ${likeQ} OR conditions LIKE ${likeQ} OR category LIKE ${likeQ}");
     expect(router).not.toContain("address LIKE ${likeQ}");
     expect(router).not.toContain("city LIKE ${likeQ}");
-    expect(directory).toContain("l.category.toLowerCase().includes(q)");
-    expect(directory).toContain("(l.specialties ?? []).some(s => s.toLowerCase().includes(q))");
     expect(directory).not.toContain("l.address.toLowerCase().includes(q)");
     expect(router).toContain("queryRejectedAsLocation: true");
     expect(directory).toContain("That looks like a location rather than a provider detail.");
-    expect(directory).toContain("searchLooksLikeLocation");
   });
 
   it("supports source-published professional dropdown filters in Directory and the Dental launcher", () => {

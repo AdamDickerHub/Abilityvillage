@@ -28,7 +28,8 @@ import {
   ShieldCheck,
   UserRound,
 } from "lucide-react";
-import type { Listing } from "@/data/listings";
+import type { Listing } from "@/data/listingTypes";
+import { listingPath } from "@shared/directoryPages";
 import SEO from "@/components/SEO";
 import ProtectedDownloadButton from "@/components/ProtectedDownloadButton";
 import { CANONICAL_SITE_ORIGIN } from "@shared/canonicalUrl";
@@ -47,35 +48,6 @@ const CATEGORY_TO_KEYWORDS: Record<string, string[]> = {
   foster_care: ["foster", "family", "child", "social worker"],
 };
 
-function getRelatedPractices(listings: Listing[], post: { category: string; tags?: string | null; title: string }, count = 3): Listing[] {
-  const keywords = [
-    ...(CATEGORY_TO_KEYWORDS[post.category] ?? []),
-    ...(post.tags ? post.tags.split(",").map(t => t.trim().toLowerCase()) : []),
-    ...post.title.toLowerCase().split(/\s+/).filter(w => w.length > 4),
-  ].map(k => k.toLowerCase());
-
-  const scored = listings.map(l => {
-    const haystack = [
-      l.name,
-      l.category,
-      l.description,
-      ...(l.conditions ?? []),
-      ...(l.services ?? []),
-    ].join(" ").toLowerCase();
-    const score = keywords.reduce((acc, kw) => acc + (haystack.includes(kw) ? 1 : 0), 0);
-    return { listing: l, score };
-  });
-
-  return scored
-    .filter(s => s.score > 0)
-    .sort((a, b) => {
-      // Featured first, then by score
-      if (b.listing.featured !== a.listing.featured) return b.listing.featured ? 1 : -1;
-      return b.score - a.score;
-    })
-    .slice(0, count)
-    .map(s => s.listing);
-}
 
 const CATEGORY_COLORS: Record<string, string> = {
   advocacy: "oklch(0.48 0.12 192)",
@@ -492,21 +464,14 @@ export default function BlogPost() {
 
 // -- RELATED PRACTICES COMPONENT ----------------------------------------------
 function RelatedPractices({ post }: { post: { category: string; tags?: string | null; title: string } }) {
-  // The full static directory (~1 MB) loads after the article, in the browser only.
-  const [listings, setListings] = useState<Listing[] | null>(null);
-  useEffect(() => {
-    let active = true;
-    void import("@/data/listings").then(module => { if (active) setListings(module.listings); }).catch(() => undefined);
-    return () => { active = false; };
-  }, []);
-  if (!listings) return null;
-  const practices = getRelatedPractices(listings, post, 3);
-
-  // Fallback: show top 3 featured listings when no specific matches are found
+  // Related listings come from the directory database, searched by the article's topic (browser only).
+  const inBrowser = typeof window !== "undefined";
+  const topic = (CATEGORY_TO_KEYWORDS[post.category] ?? [])[0] ?? post.tags?.split(",")[0]?.trim() ?? "";
+  const related = trpc.directory.search.useQuery({ query: topic || undefined, limit: 3, offset: 0, type: "all" }, { enabled: inBrowser && topic.length >= 2, staleTime: 10 * 60_000 });
+  const fallback = trpc.directory.search.useQuery({ limit: 3, offset: 0, type: "Organization" }, { enabled: inBrowser && (topic.length < 2 || (related.isFetched && !related.data?.results?.length)), staleTime: 10 * 60_000 });
+  const practices = (related.data?.results ?? []) as Listing[];
   const isFallback = practices.length === 0;
-  const displayListings = isFallback
-    ? listings.filter(l => l.featured).slice(0, 3)
-    : practices;
+  const displayListings = isFallback ? ((fallback.data?.results ?? []) as Listing[]) : practices;
 
   if (displayListings.length === 0) return null;
 
@@ -542,9 +507,7 @@ function RelatedPractices({ post }: { post: { category: string; tags?: string | 
           {displayListings.map(listing => (
             <a
               key={listing.id}
-              href={listing.website}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={listingPath(listing)}
               className="group bg-white rounded-2xl p-5 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 flex flex-col gap-3"
             >
               {/* Top row: icon + verified badge */}

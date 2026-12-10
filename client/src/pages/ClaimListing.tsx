@@ -2,15 +2,14 @@
    3-step flow: (1) Find your listing, (2) Verify your identity, (3) Submit proof
    Design: Grounded Warmth — Playfair Display + DM Sans, teal/orange palette
 */
-import { useState, useRef } from "react";
-import { Link, useSearch } from "wouter";
+import { useEffect, useState, useRef } from "react";
+import { Link, useRoute, useSearch } from "wouter";
 import {
   Search, CheckCircle2, Shield, Upload, ChevronRight,
   ChevronLeft, Building2, Phone, Globe, FileText,
   BadgeCheck, AlertCircle, Loader2, X, ExternalLink
 } from "lucide-react";
 import { trpc } from "@/lib/trpc";
-import { listings } from "@/data/listings";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { toast } from "sonner";
@@ -44,21 +43,30 @@ const PROOF_TYPE_LABELS: Record<ProofType, { label: string; placeholder: string;
   },
 };
 
+type ClaimableListing = { id: string; name: string; type: string; city: string; state: string; country: string; category: string; website: string | null; verified: boolean };
+
+const toClaimable = (row: { id: number | string; name: string; type?: string | null; city?: string | null; state?: string | null; country?: string | null; category?: string | null; website?: string | null; verified?: boolean }): ClaimableListing => ({
+  id: String(row.id), name: row.name, type: row.type ?? "Listing", city: row.city ?? "", state: row.state ?? "", country: row.country ?? "", category: row.category ?? "", website: row.website ?? null, verified: Boolean(row.verified),
+});
+
 export default function ClaimListingPage() {
   const searchStr = useSearch();
   const params = new URLSearchParams(searchStr);
-  const preselectedId = params.get("id") ?? "";
+  // Directory cards link to /claim-listing/<id>; older links use ?id=<id>.
+  const [, routeParams] = useRoute("/claim-listing/:id");
+  const preselectedId = routeParams?.id ?? params.get("id") ?? "";
+  const numericId = /^\d{1,10}$/.test(preselectedId) ? Number(preselectedId) : null;
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const [step, setStep] = useState<Step>(preselectedId ? 2 : 1);
+  const [step, setStep] = useState<Step>(numericId ? 2 : 1);
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedListing, setSelectedListing] = useState(() => {
-    if (preselectedId) {
-      return listings.find(l => l.id === preselectedId) ?? null;
-    }
-    return null;
-  });
+  const [selectedListing, setSelectedListing] = useState<ClaimableListing | null>(null);
+  const preselected = trpc.directory.getListingPage.useQuery({ id: numericId ?? 0 }, { enabled: numericId !== null });
+  useEffect(() => {
+    if (preselected.data && !selectedListing) setSelectedListing(toClaimable(preselected.data));
+    if (preselected.isFetched && !preselected.data && step === 2 && !selectedListing) setStep(1);
+  }, [preselected.data, preselected.isFetched]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Step 2 — identity
   const [name, setName] = useState("");
@@ -80,14 +88,10 @@ export default function ClaimListingPage() {
   const uploadProof = trpc.claim.uploadProof.useMutation();
   const submitClaim = trpc.claim.submit.useMutation();
 
-  // Search results
-  const searchResults = searchQuery.trim().length >= 2
-    ? listings.filter(l =>
-        l.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        l.city.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        l.category.toLowerCase().includes(searchQuery.toLowerCase())
-      ).slice(0, 10)
-    : [];
+  // Search results come from the full directory database.
+  const trimmedQuery = searchQuery.trim();
+  const searchQueryResult = trpc.directory.search.useQuery({ query: trimmedQuery, limit: 10, offset: 0, type: "all" }, { enabled: trimmedQuery.length >= 2 });
+  const searchResults: ClaimableListing[] = trimmedQuery.length >= 2 ? (searchQueryResult.data?.results ?? []).map(toClaimable) : [];
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];

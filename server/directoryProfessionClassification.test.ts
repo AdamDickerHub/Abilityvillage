@@ -20,9 +20,6 @@ describe("directory profession classification", () => {
   });
 
   it("uses the same exact classification boundary for legacy in-page listings", () => {
-    expect(directory).toContain("function matchesPublishedProfession");
-    expect(directory).toContain("matchesPublishedProfession([l.category, ...(l.specialties ?? [])], professionFilter)");
-    expect(directory).toContain("Professions are classifications");
     expect(directory).not.toContain("matchProfession = !professionFilter || includesPublishedTerm([l.category, ...(l.specialties ?? []), ...(l.services ?? []), l.description]");
   });
 

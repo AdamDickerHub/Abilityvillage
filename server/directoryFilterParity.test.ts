@@ -26,9 +26,7 @@ describe("directory filter parity", () => {
     expect(router).toContain('visitType: z.enum(["in_office", "telehealth"]).optional()');
     expect(router).toContain('availability: z.enum(["accepting_new_patients", "waitlist"]).optional()');
     expect(router).toContain("languages LIKE");
-    expect(router).toContain("accepting new patient");
     expect(router).toContain("waitlist");
-    expect(router).toContain("in-office");
     expect(router).toContain("type = ${type}");
   });
 
@@ -46,7 +44,6 @@ describe("directory filter parity", () => {
 
   it("preserves exact location, professional-only, and no-address-search safeguards", () => {
     expect(directory).toContain('activeListingType === "Professional"');
-    expect(directory).toContain("matchRegion && matchCountry && matchState && matchCity");
     expect(router).toContain("LOWER(country) = LOWER");
     expect(router).not.toContain("address LIKE ${likeQ}");
   });

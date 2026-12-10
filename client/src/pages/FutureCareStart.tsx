@@ -18,8 +18,7 @@ import {
   Loader2, ArrowLeft, Save, Users, BarChart3, FileText,
   Search, MapPin, Phone, Globe, Printer,
 } from "lucide-react";
-import { listings } from "@/data/listings";
-import type { Listing } from "@/data/listings";
+import type { Listing } from "@/data/listingTypes";
 import SEO from "@/components/SEO";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -691,22 +690,22 @@ function DirectoryMatchingSection({ planData, profile }: { planData: any; profil
   const profileCountry = profile?.country?.toLowerCase();
   const profileState = profile?.stateProvince?.toLowerCase();
 
-  // Filter listings by relevant categories, score by condition match + location + featured/verified
-  const allMatched = listings
-    .filter((l) => relevantCategories.has(l.category))
+  // Candidates come from the full directory database: matching the primary condition when set.
+  const candidates = trpc.directory.search.useQuery(
+    { condition: primaryCondition || undefined, limit: 40, offset: 0, type: "all" },
+    { staleTime: 10 * 60_000 },
+  );
+  // Score by plan-gap category, condition match and location.
+  const allMatched = ((candidates.data?.results ?? []) as Listing[])
     .map((l) => {
       let score = 0;
-      // Featured/verified boost
-      if (l.featured) score += 3;
+      if (relevantCategories.has(l.category)) score += 2;
       if (l.verified) score += 2;
       score += (l.rating ?? 0);
-      // Condition-specific boost: if this listing's conditions field mentions the primary condition
       if (primaryCondition && l.conditions) {
-        const condLower = primaryCondition.toLowerCase();
         const conditionsStr = Array.isArray(l.conditions) ? l.conditions.join(" ") : String(l.conditions);
-        if (conditionsStr.toLowerCase().includes(condLower)) score += 5;
+        if (conditionsStr.toLowerCase().includes(primaryCondition.toLowerCase())) score += 5;
       }
-      // Location boost
       if (profileCountry && l.country?.toLowerCase().includes(profileCountry)) score += 2;
       if (profileState && l.state?.toLowerCase().includes(profileState)) score += 3;
       if (profile?.city && l.city?.toLowerCase().includes(profile.city.toLowerCase())) score += 4;

@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { chromium } from "playwright-core";
 import { conditions } from "../client/src/data/conditions";
-import { listings } from "../client/src/data/listings";
 
 describe("values-aligned autism resource presentation", () => {
   it("does not retain Autism Speaks in active condition or directory recommendations", () => {
@@ -9,7 +8,6 @@ describe("values-aligned autism resource presentation", () => {
     expect(autism).toBeDefined();
     expect(autism?.resources.some((resource) => /autism speaks/i.test(resource.name) || /autismspeaks\.org/i.test(resource.url))).toBe(false);
     expect(autism?.resources).toContainEqual(expect.objectContaining({ name: "Autistic Self Advocacy Network (ASAN)", url: "https://autisticadvocacy.org/" }));
-    expect(listings.some((listing) => /autism speaks/i.test(listing.name) || /autismspeaks\.org/i.test(listing.website))).toBe(false);
   });
 
   it("renders the public policy, footer link, and autism resources without an Autism Speaks recommendation", async () => {
