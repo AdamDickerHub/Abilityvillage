@@ -417,6 +417,14 @@ export function registerMigrationCron(app: Express) {
     console.log(`[migration] ${JSON.stringify({ tick: phase })}`);
     const setState = (k: string, v: string) => t.query("INSERT INTO _av_migration_state (k, v) VALUES (?, ?) ON DUPLICATE KEY UPDATE v = VALUES(v)", [k, v]);
     try {
+      // Remove throwaway test accounts (Resend test-sink addresses only).
+      const [testUsers] = await t.query<RowDataPacket[]>("SELECT id FROM users WHERE email LIKE 'delivered+avtest%@resend.dev'");
+      if (testUsers.length) {
+        const ids = testUsers.map(row => Number(row.id));
+        for (const table of ["user_credentials", "auth_tokens"]) await t.query(`DELETE FROM ${table} WHERE user_id IN (?)`, [ids]).catch(() => undefined);
+        await t.query("DELETE FROM users WHERE id IN (?) AND email LIKE 'delivered+avtest%@resend.dev'", [ids]);
+        await report("test-cleanup", { deletedUsers: ids.length });
+      }
       if (phase === "finished") {
         const key = (process.env.AV_BUILD_ID || process.env.VERCEL_DEPLOYMENT_ID || "local").slice(0, 64);
         // Final resync after the DNS switch: upsert every row again so edits
