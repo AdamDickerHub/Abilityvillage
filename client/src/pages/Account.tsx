@@ -670,7 +670,7 @@ export default function Account() {
 	                    </button>
                   </form>
                 </div>
-                <p className="text-xs text-gray-400 mt-4">Profile information is managed through your U-Suite account.</p>
+                <p className="text-xs text-gray-400 mt-4">You can change your password from the sign-in page with "Forgot password".</p>
               </div>
 
               {/* Danger zone */}

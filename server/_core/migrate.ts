@@ -1,7 +1,7 @@
 import type { Express, Request, Response } from "express";
 import { createPool, type Pool, type RowDataPacket } from "mysql2/promise";
 import { isCronAuthorized } from "./cron";
-import { mysqlPoolOptions } from "./mysqlConfig";
+import { DEFAULT_DATABASE, mysqlPoolOptions, needsDefaultDatabase } from "./mysqlConfig";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { storagePutExact, storageExists } from "../storage";
 import CODE_STORAGE_KEYS from "./storageKeys.generated.json";
@@ -18,7 +18,8 @@ function pool(kind: "source" | "target"): Pool {
   const url = kind === "source" ? process.env.MANUS_DATABASE_URL : process.env.DATABASE_URL;
   if (!url) throw new Error(`${kind === "source" ? "MANUS_DATABASE_URL" : "DATABASE_URL"} is not set`);
   const opts = { connectionLimit: 4, dateStrings: true, supportBigNumbers: true, bigNumberStrings: true };
-  if (kind === "source") return (source ??= createPool(mysqlPoolOptions(url, opts)));
+  // The source is read as-is; never redirect it to another schema.
+  if (kind === "source") return (source ??= createPool(mysqlPoolOptions(url, opts, { defaultDatabase: false })));
   return (target ??= createPool(mysqlPoolOptions(url, opts)));
 }
 
@@ -323,6 +324,31 @@ export function registerMigrationRunner(app: Express) {
   });
 }
 
+async function ensureTargetDatabase() {
+  const url = process.env.DATABASE_URL ?? "";
+  if (!needsDefaultDatabase(url)) return;
+  const bootstrap = createPool(mysqlPoolOptions(url, { connectionLimit: 1 }, { defaultDatabase: false }));
+  try {
+    await bootstrap.query(`CREATE DATABASE IF NOT EXISTS ${ident(DEFAULT_DATABASE)}`);
+  } finally {
+    await bootstrap.end().catch(() => undefined);
+  }
+}
+
+async function diagnostics() {
+  const out: Record<string, unknown> = {};
+  for (const kind of ["source", "target"] as const) {
+    try {
+      const [rows] = await pool(kind).query<RowDataPacket[]>("SELECT DATABASE() AS db, CURRENT_USER() AS who");
+      const [grants] = await pool(kind).query<RowDataPacket[]>("SHOW GRANTS");
+      out[kind] = { db: rows[0]?.db ?? null, user: String(rows[0]?.who ?? "").replace(/^[^.]+\./, "*."), grants: grants.map(g => String(Object.values(g)[0]).slice(0, 160)) };
+    } catch (error) {
+      out[kind] = { error: error instanceof Error ? error.message.slice(0, 200) : "error" };
+    }
+  }
+  return out;
+}
+
 // Temporary driver: a per-minute Vercel Cron advances the migration one step
 // at a time by calling the signed runner on this same deployment, and logs a
 // one-line JSON summary (read through the Vercel runtime-logs API).
@@ -331,9 +357,21 @@ export function registerMigrationCron(app: Express) {
     res.set("Cache-Control", "no-store");
     if (!isCronAuthorized(req)) return res.status(401).json({ error: "unauthorized" });
     if (!process.env.MANUS_DATABASE_URL) return res.json({ skipped: "no MANUS_DATABASE_URL" });
+    try {
+      await ensureTargetDatabase();
+    } catch (error) {
+      console.log(`[migration] ${JSON.stringify({ phase: "setup", error: error instanceof Error ? error.message.slice(0, 300) : "error", diagnostics: await diagnostics() })}`);
+      return res.status(500).json({ error: "setup failed" });
+    }
     const t = pool("target");
-    await t.query("CREATE TABLE IF NOT EXISTS _av_migration_state (k VARCHAR(32) PRIMARY KEY, v VARCHAR(255) NOT NULL)");
-    const [rows] = await t.query<RowDataPacket[]>("SELECT k, v FROM _av_migration_state");
+    let rows: RowDataPacket[];
+    try {
+      await t.query("CREATE TABLE IF NOT EXISTS _av_migration_state (k VARCHAR(32) PRIMARY KEY, v VARCHAR(255) NOT NULL)");
+      [rows] = await t.query<RowDataPacket[]>("SELECT k, v FROM _av_migration_state");
+    } catch (error) {
+      console.log(`[migration] ${JSON.stringify({ phase: "state", error: error instanceof Error ? error.message.slice(0, 300) : "error", diagnostics: await diagnostics() })}`);
+      return res.status(500).json({ error: "state table failed" });
+    }
     const state = Object.fromEntries(rows.map(row => [String(row.k), String(row.v)]));
     const phase = state.phase ?? "ping";
     if (phase === "finished") return res.json({ phase });

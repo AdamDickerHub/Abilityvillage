@@ -1,6 +1,6 @@
 import express, { type Express } from "express";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
-import { registerSsoRoutes } from "./sso";
+import { registerPasswordAuthRoutes } from "./passwordAuth";
 import { registerStorageProxy } from "./storageProxy";
 import { appRouter } from "../routers";
 import { createContext } from "./context";
@@ -34,7 +34,7 @@ export function createApp(options: { serveClient?: boolean } = {}): Express {
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
   registerStorageProxy(app);
   registerCmsRedirects(app);
-  registerSsoRoutes(app);
+  registerPasswordAuthRoutes(app);
   registerSitemapRoute(app);
   registerOutrankWebhook(app);
   registerFundraisingProviderWebhook(app);
