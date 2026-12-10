@@ -3,7 +3,7 @@ import { sql } from "drizzle-orm";
 import { createBlogPost, getBlogPostByTitleAdmin, getDb } from "./db";
 import { invokeLLM } from "./_core/llm";
 import { notifyOwner } from "./_core/notification";
-import { sdk } from "./_core/sdk";
+import { authenticateCronRequest } from "./_core/cron";
 
 type WriterRow = { id: number; enabled: number | boolean };
 
@@ -188,8 +188,8 @@ async function generateArticle(recipe: EditorialRecipe): Promise<GeneratedArticl
 
 export async function automatedBlogWriterHandler(req: Request, res: Response) {
   try {
-    const user = await sdk.authenticateRequest(req);
-    if (!user.isCron || !user.taskUid) return res.status(403).json({ error: "cron-only endpoint" });
+    const user = authenticateCronRequest(req);
+    if (!user?.isCron || !user.taskUid) return res.status(403).json({ error: "cron-only endpoint" });
     const db = await getDb();
     if (!db) return res.status(500).json({ error: "Database unavailable", timestamp: new Date().toISOString() });
     const [writerRows] = await db.execute(sql`SELECT id, enabled FROM automated_blog_writers WHERE schedule_cron_task_uid=${user.taskUid} LIMIT 1`) as unknown as [WriterRow[], unknown];

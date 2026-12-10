@@ -86,87 +86,22 @@ declare global {
   }
 }
 
-const API_KEY = import.meta.env.VITE_FRONTEND_FORGE_API_KEY;
-const FORGE_BASE_URL =
-  import.meta.env.VITE_FRONTEND_FORGE_API_URL ||
-  "https://forge.butterfly-effect.dev";
-const MAPS_PROXY_URL = `${FORGE_BASE_URL}/v1/maps/proxy`;
-
 let mapsLoadPromise: Promise<void> | null = null;
 
+/**
+ * Loads the map library. Google Maps (through the Manus proxy) was replaced by
+ * Leaflet + OpenStreetMap; a small shim exposes the Google Maps API subset the
+ * site uses on window.google.maps, so callers are unchanged.
+ */
 export function loadMapScript(): Promise<void> {
-  if (
-    window.google?.maps?.Map &&
-    window.google.maps.marker?.AdvancedMarkerElement &&
-    window.google.maps.Geocoder
-  )
-    return Promise.resolve();
+  if (window.google?.maps?.Map) return Promise.resolve();
   if (mapsLoadPromise) return mapsLoadPromise;
-
-  mapsLoadPromise = new Promise((resolve, reject) => {
-    const script = document.createElement("script");
-    let settled = false;
-    const finish = (error?: Error) => {
-      if (settled) return;
-      settled = true;
-      clearTimeout(timeout);
-      script.onload = null;
-      script.onerror = null;
-      script.remove();
-      if (error) reject(error);
-      else resolve();
-    };
-    const timeout = setTimeout(
-      () =>
-        finish(
-          new Error(
-            "The map service timed out. Retry or use the directory list."
-          )
-        ),
-      20_000
-    );
-    const authWindow = window as Window & { gm_authFailure?: () => void };
-    const previousAuthFailure = authWindow.gm_authFailure;
-    authWindow.gm_authFailure = () => {
-      const error = new Error(
-        "The map service could not authenticate. You can still use the directory list."
-      );
-      finish(error);
-      window.dispatchEvent(
-        new CustomEvent("abilityhub:map-error", { detail: error })
-      );
-      previousAuthFailure?.();
-    };
-    script.src = `${MAPS_PROXY_URL}/maps/api/js?key=${API_KEY}&v=weekly&libraries=marker,places,geocoding,geometry`;
-    script.async = true;
-    script.crossOrigin = "anonymous";
-    script.onload = () => {
-      if (
-        !window.google?.maps?.Map ||
-        !window.google.maps.marker?.AdvancedMarkerElement ||
-        !window.google.maps.Geocoder
-      ) {
-        finish(
-          new Error(
-            "The map service did not initialize. Retry or use the directory list."
-          )
-        );
-        return;
-      }
-      finish();
-    };
-    script.onerror = () => {
-      finish(
-        new Error(
-          "The map service could not be loaded. Check your connection and retry, or use the directory list."
-        )
-      );
-    };
-    document.head.appendChild(script);
-  });
-  void mapsLoadPromise.catch(() => {
-    mapsLoadPromise = null;
-  });
+  mapsLoadPromise = import("@/lib/leafletGoogleShim")
+    .then(({ installGoogleMapsShim }) => installGoogleMapsShim())
+    .catch(() => {
+      mapsLoadPromise = null;
+      throw new Error("The map could not be loaded. Check your connection and retry, or use the directory list.");
+    });
   return mapsLoadPromise;
 }
 
@@ -218,11 +153,6 @@ export function MapView({
         map.current = new window.google!.maps.Map(mapContainer.current, {
           zoom: optionsRef.current.initialZoom,
           center: optionsRef.current.initialCenter,
-          mapTypeControl: true,
-          fullscreenControl: true,
-          zoomControl: true,
-          streetViewControl: true,
-          mapId: "DEMO_MAP_ID",
         });
         ready(map.current);
         setLoading(false);

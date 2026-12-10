@@ -203,11 +203,24 @@ async function buildPodcastsSitemap() {
   return urlset(rows.filter(hasPublicSlug).map(row => ({ loc: `${SITE_URL}/podcasts/${encodeURIComponent(String(row.slug))}`, lastmod: toLastMod(row.last_modified), priority: "0.7", changefreq: "weekly" as const })));
 }
 
-async function buildDirectorySitemap() {
-  // Intentionally empty, independent of database availability: filter URLs are
-  // visitor state canonicalized to /directory, nominated once in the pages map.
-  // Preserve both section endpoints and do not redirect or remove filtering.
-  return urlset([]);
+// The directory has no per-listing pages (filters canonicalize to /directory),
+// so these sections list the real indexable directory landing pages instead of
+// staying empty. Every URL here is a literal client route returning 200.
+const DIRECTORY_SITEMAP_PAGES = {
+  professionals: [
+    { url: "/professionals", priority: "0.8", changefreq: "weekly" as const },
+    { url: "/directory", priority: "0.9", changefreq: "daily" as const },
+  ],
+  organizations: [
+    ...["africa", "south-america", "middle-east", "asia-pacific", "central-america", "caribbean"].map(region => ({
+      url: `/directory/${region}`, priority: "0.7", changefreq: "weekly" as const,
+    })),
+    { url: "/support-groups", priority: "0.8", changefreq: "weekly" as const },
+  ],
+};
+
+function buildDirectorySitemapFor(key: keyof typeof DIRECTORY_SITEMAP_PAGES) {
+  return async () => urlset(DIRECTORY_SITEMAP_PAGES[key].map(page => ({ loc: `${SITE_URL}${page.url}`, priority: page.priority, changefreq: page.changefreq })));
 }
 
 function sendXml(res: Response, xml: string) {
@@ -243,8 +256,8 @@ export function registerSitemapRoute(app: Express): void {
   app.get("/sitemap-conditions.xml", sitemapHandler("conditions", buildConditionsSitemap));
   app.get("/sitemap-blog.xml", sitemapHandler("blog", buildBlogSitemap));
   app.get("/sitemap-events.xml", sitemapHandler("events", buildEventsSitemap));
-  app.get("/sitemap-directory-professionals.xml", sitemapHandler("professionals", buildDirectorySitemap));
-  app.get("/sitemap-directory-organizations.xml", sitemapHandler("organizations", buildDirectorySitemap));
+  app.get("/sitemap-directory-professionals.xml", sitemapHandler("professionals", buildDirectorySitemapFor("professionals")));
+  app.get("/sitemap-directory-organizations.xml", sitemapHandler("organizations", buildDirectorySitemapFor("organizations")));
   app.get("/sitemap-podcasts.xml", sitemapHandler("podcasts", buildPodcastsSitemap));
 
   app.get("/robots.txt", (_req, res) => {

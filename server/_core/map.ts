@@ -1,97 +1,107 @@
 /**
- * Google Maps API Integration for Manus WebDev Templates
- * 
- * Main function: makeRequest<T>(endpoint, params) - Makes authenticated requests to Google Maps APIs
- * All credentials are automatically injected. Array parameters use | as separator.
- * 
- * See API examples below the type definitions for usage patterns.
+ * Geocoding for Ability Village (replaces the Manus Forge Google Maps proxy).
+ *
+ * makeRequest keeps the Google Geocoding API response shape so existing
+ * callers and tests are unchanged:
+ *  - `components: "postal_code:NNNNN|country:US"` resolves offline from the
+ *    bundled US ZIP centroid table (`zipcodes` package, no network call).
+ *  - `address: "..."` resolves through OpenStreetMap Nominatim.
+ * Other Google Maps endpoints are not available and throw.
  */
+import zipcodes from "zipcodes";
 
-import { ENV } from "./env";
+const NOMINATIM = "https://nominatim.openstreetmap.org/search";
+const USER_AGENT = "AbilityVillage/1.0 (+https://abilityvillage.com/contact)";
 
-// ============================================================================
-// Configuration
-// ============================================================================
+type Component = { long_name: string; short_name: string; types: string[] };
 
-type MapsConfig = {
-  baseUrl: string;
-  apiKey: string;
-};
+function viewport(lat: number, lng: number, delta = 0.05) {
+  return { northeast: { lat: lat + delta, lng: lng + delta }, southwest: { lat: lat - delta, lng: lng - delta } };
+}
 
-function getMapsConfig(): MapsConfig {
-  const baseUrl = ENV.forgeApiUrl;
-  const apiKey = ENV.forgeApiKey;
-
-  if (!baseUrl || !apiKey) {
-    throw new Error(
-      "Google Maps proxy credentials missing: set BUILT_IN_FORGE_API_URL and BUILT_IN_FORGE_API_KEY"
-    );
+function zipResult(postalCode: string): GeocodingResult {
+  const hit = zipcodes.lookup(postalCode);
+  if (!hit || !Number.isFinite(hit.latitude) || !Number.isFinite(hit.longitude) || hit.country !== "US") {
+    return { results: [], status: "ZERO_RESULTS" };
   }
-
+  const components: Component[] = [
+    { long_name: hit.zip, short_name: hit.zip, types: ["postal_code"] },
+    { long_name: hit.city, short_name: hit.city, types: ["locality", "political"] },
+    { long_name: hit.state, short_name: hit.state, types: ["administrative_area_level_1", "political"] },
+    { long_name: "United States", short_name: "US", types: ["country", "political"] },
+  ];
   return {
-    baseUrl: baseUrl.replace(/\/+$/, ""),
-    apiKey,
+    status: "OK",
+    results: [{
+      address_components: components,
+      formatted_address: `${hit.city}, ${hit.state} ${hit.zip}, USA`,
+      geometry: { location: { lat: hit.latitude, lng: hit.longitude }, location_type: "APPROXIMATE", viewport: viewport(hit.latitude, hit.longitude) },
+      place_id: `zip:${hit.zip}`,
+      types: ["postal_code"],
+    }],
   };
 }
 
-// ============================================================================
-// Core Request Handler
-// ============================================================================
+type NominatimHit = {
+  lat: string; lon: string; display_name: string; place_id: number; type?: string;
+  address?: Record<string, string>;
+};
 
-interface RequestOptions {
-  method?: "GET" | "POST";
-  body?: Record<string, unknown>;
+async function addressResult(address: string): Promise<GeocodingResult> {
+  const url = new URL(NOMINATIM);
+  url.searchParams.set("q", address);
+  url.searchParams.set("format", "jsonv2");
+  url.searchParams.set("addressdetails", "1");
+  url.searchParams.set("limit", "1");
+  const response = await fetch(url, { headers: { "User-Agent": USER_AGENT, "Accept-Language": "en" }, signal: AbortSignal.timeout(8000) });
+  if (!response.ok) throw new Error(`Geocoding failed (${response.status})`);
+  const hits = (await response.json()) as NominatimHit[];
+  if (!hits.length) return { results: [], status: "ZERO_RESULTS" };
+  const hit = hits[0];
+  const lat = Number(hit.lat);
+  const lng = Number(hit.lon);
+  const a = hit.address ?? {};
+  const components: Component[] = [];
+  const push = (value: string | undefined, short: string | undefined, types: string[]) => { if (value) components.push({ long_name: value, short_name: short ?? value, types }); };
+  push(a.house_number, undefined, ["street_number"]);
+  push(a.road, undefined, ["route"]);
+  push(a.city ?? a.town ?? a.village ?? a.hamlet, undefined, ["locality", "political"]);
+  const iso = a["ISO3166-2-lvl4"]?.split("-")[1];
+  push(a.state, iso, ["administrative_area_level_1", "political"]);
+  push(a.postcode, undefined, ["postal_code"]);
+  push(a.country, a.country_code?.toUpperCase(), ["country", "political"]);
+  return {
+    status: "OK",
+    results: [{
+      address_components: components,
+      formatted_address: hit.display_name,
+      geometry: { location: { lat, lng }, location_type: a.house_number ? "ROOFTOP" : "APPROXIMATE", viewport: viewport(lat, lng, 0.01) },
+      place_id: `osm:${hit.place_id}`,
+      types: [hit.type ?? "geocode"],
+    }],
+  };
 }
 
-/**
- * Make authenticated requests to Google Maps APIs
- * 
- * @param endpoint - The API endpoint (e.g., "/maps/api/geocode/json")
- * @param params - Query parameters for the request
- * @param options - Additional request options
- * @returns The API response
- */
 export async function makeRequest<T = unknown>(
   endpoint: string,
   params: Record<string, unknown> = {},
-  options: RequestOptions = {}
+  _options: { method?: "GET" | "POST"; body?: Record<string, unknown> } = {}
 ): Promise<T> {
-  const { baseUrl, apiKey } = getMapsConfig();
-
-  // Construct full URL: baseUrl + /v1/maps/proxy + endpoint
-  const url = new URL(`${baseUrl}/v1/maps/proxy${endpoint}`);
-
-  // Add API key as query parameter (standard Google Maps API authentication)
-  url.searchParams.append("key", apiKey);
-
-  // Add other query parameters
-  Object.entries(params).forEach(([key, value]) => {
-    if (value !== undefined && value !== null) {
-      url.searchParams.append(key, String(value));
-    }
-  });
-
-  const response = await fetch(url.toString(), {
-    method: options.method || "GET",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: options.body ? JSON.stringify(options.body) : undefined,
-  });
-
-  if (!response.ok) {
-    const errorText = await response.text();
-    throw new Error(
-      `Google Maps API request failed (${response.status} ${response.statusText}): ${errorText}`
-    );
+  if (endpoint !== "/maps/api/geocode/json") {
+    throw new Error(`Maps endpoint ${endpoint} is not available`);
   }
-
-  return (await response.json()) as T;
+  const components = typeof params.components === "string" ? params.components : "";
+  const zip = /postal_code:(\d{5})/.exec(components)?.[1];
+  if (zip && /country:US/i.test(components)) return zipResult(zip) as T;
+  if (typeof params.address === "string" && params.address.trim()) return (await addressResult(params.address.trim())) as T;
+  return { results: [], status: "INVALID_REQUEST" } as T;
 }
 
-// ============================================================================
-// Type Definitions
-// ============================================================================
+/** Address geocoding used by the browser (/api/geocode), Google-shaped. */
+export async function geocodeForBrowser(address: string): Promise<GeocodingResult> {
+  const zip = /^\s*(\d{5})(?:-\d{4})?\s*(?:,\s*(?:US|USA|United States)\s*)?$/i.exec(address)?.[1];
+  return zip ? zipResult(zip) : addressResult(address);
+}
 
 export type TravelMode = "driving" | "walking" | "bicycling" | "transit";
 export type MapType = "roadmap" | "satellite" | "terrain" | "hybrid";
@@ -230,90 +240,3 @@ export type RoadsResult = {
     placeId: string;
   }>;
 };
-
-// ============================================================================
-// Google Maps API Reference
-// ============================================================================
-
-/**
- * GEOCODING - Convert between addresses and coordinates
- * Endpoint: /maps/api/geocode/json
- * Input: { address: string } OR { latlng: string }  // latlng: "37.42,-122.08"
- * Output: GeocodingResult  // results[0].geometry.location, results[0].formatted_address
- */
-
-/**
- * DIRECTIONS - Get navigation routes between locations
- * Endpoint: /maps/api/directions/json
- * Input: { origin: string, destination: string, mode?: TravelMode, waypoints?: string, alternatives?: boolean }
- * Output: DirectionsResult  // routes[0].legs[0].distance, duration, steps
- */
-
-/**
- * DISTANCE MATRIX - Calculate travel times/distances for multiple origin-destination pairs
- * Endpoint: /maps/api/distancematrix/json
- * Input: { origins: string, destinations: string, mode?: TravelMode, units?: "metric"|"imperial" }  // origins: "NYC|Boston"
- * Output: DistanceMatrixResult  // rows[0].elements[1] = first origin to second destination
- */
-
-/**
- * PLACE SEARCH - Find businesses/POIs by text query
- * Endpoint: /maps/api/place/textsearch/json
- * Input: { query: string, location?: string, radius?: number, type?: string }  // location: "40.7,-74.0"
- * Output: PlacesSearchResult  // results[].name, rating, geometry.location, place_id
- */
-
-/**
- * NEARBY SEARCH - Find places near a specific location
- * Endpoint: /maps/api/place/nearbysearch/json
- * Input: { location: string, radius: number, type?: string, keyword?: string }  // location: "40.7,-74.0"
- * Output: PlacesSearchResult
- */
-
-/**
- * PLACE DETAILS - Get comprehensive information about a specific place
- * Endpoint: /maps/api/place/details/json
- * Input: { place_id: string, fields?: string }  // fields: "name,rating,opening_hours,website"
- * Output: PlaceDetailsResult  // result.name, rating, opening_hours, etc.
- */
-
-/**
- * ELEVATION - Get altitude data for geographic points
- * Endpoint: /maps/api/elevation/json
- * Input: { locations?: string, path?: string, samples?: number }  // locations: "39.73,-104.98|36.45,-116.86"
- * Output: ElevationResult  // results[].elevation (meters)
- */
-
-/**
- * TIME ZONE - Get timezone information for a location
- * Endpoint: /maps/api/timezone/json
- * Input: { location: string, timestamp: number }  // timestamp: Math.floor(Date.now()/1000)
- * Output: TimeZoneResult  // timeZoneId, timeZoneName
- */
-
-/**
- * ROADS - Snap GPS traces to roads, find nearest roads, get speed limits
- * - /v1/snapToRoads: Input: { path: string, interpolate?: boolean }  // path: "lat,lng|lat,lng"
- * - /v1/nearestRoads: Input: { points: string }  // points: "lat,lng|lat,lng"
- * - /v1/speedLimits: Input: { path: string, units?: SpeedUnit }
- * Output: RoadsResult
- */
-
-/**
- * PLACE AUTOCOMPLETE - Real-time place suggestions as user types
- * Endpoint: /maps/api/place/autocomplete/json
- * Input: { input: string, location?: string, radius?: number }
- * Output: { predictions: Array<{ description: string, place_id: string }> }
- */
-
-/**
- * STATIC MAPS - Generate map images as URLs (for emails, reports, <img> tags)
- * Endpoint: /maps/api/staticmap
- * Input: URL params - center: string, zoom: number, size: string, markers?: string, maptype?: MapType
- * Output: Image URL (not JSON) - use directly in <img src={url} />
- * Note: Construct URL manually with getMapsConfig() for auth
- */
-
-
-
-

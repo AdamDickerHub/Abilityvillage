@@ -1,4 +1,4 @@
-import { eq, desc, asc, and, count } from "drizzle-orm";
+import { eq, desc, asc, and, count, sql } from "drizzle-orm";
 import { drizzle, type MySql2Database } from "drizzle-orm/mysql2";
 import { createPool, type Pool } from "mysql2/promise";
 import {
@@ -167,7 +167,12 @@ export async function getUserByOpenId(openId: string) {
 export async function getUserByEmail(email: string) {
   const db = await getDb();
   if (!db) return undefined;
-  const result = await db.select().from(users).where(eq(users.email, email)).limit(1);
+  // Case-insensitive on every collation (TiDB defaults to utf8mb4_bin). When
+  // several rows share an email, prefer the highest role, then the oldest.
+  const result = await db.select().from(users)
+    .where(sql`LOWER(${users.email}) = ${email.trim().toLowerCase()}`)
+    .orderBy(sql`FIELD(${users.role}, 'admin', 'editor', 'author', 'user')`, asc(users.id))
+    .limit(1);
   return result.length > 0 ? result[0] : undefined;
 }
 

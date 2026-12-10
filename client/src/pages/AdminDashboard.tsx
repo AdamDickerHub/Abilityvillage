@@ -1255,8 +1255,8 @@ export default function AdminDashboard() {
               </div>
               <div className="rounded-2xl border border-teal-100 bg-teal-50 p-5">
                 <h3 className="font-semibold text-gray-900 mb-2 flex items-center gap-2"><BarChart2 className="h-4 w-4 text-teal-600" /> Detailed Analytics</h3>
-                <p className="text-sm text-gray-600 mb-3">For detailed page views, session data, and traffic sources, use the Manus Dashboard analytics panel.</p>
-                <a href="https://manus.im" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-teal-700 hover:underline">Open Manus Dashboard <ChevronRight className="h-4 w-4" /></a>
+                <p className="text-sm text-gray-600 mb-3">For detailed page views, session data, and traffic sources, use Google Analytics.</p>
+                <a href="https://analytics.google.com/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-teal-700 hover:underline">Open Google Analytics <ChevronRight className="h-4 w-4" /></a>
               </div>
               <FirstMonthPerformanceReview />
               <GuidedStartConversionSummary />

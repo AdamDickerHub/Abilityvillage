@@ -212,14 +212,19 @@ const normalizeToolChoice = (
   return toolChoice;
 };
 
-const resolveApiUrl = () =>
-  ENV.forgeApiUrl && ENV.forgeApiUrl.trim().length > 0
-    ? `${ENV.forgeApiUrl.replace(/\/$/, "")}/v1/chat/completions`
-    : "https://forge.manus.im/v1/chat/completions";
+// Gemini through its OpenAI-compatible endpoint (replaces Manus Forge).
+const GEMINI_OPENAI_BASE = "https://generativelanguage.googleapis.com/v1beta/openai";
+export const DEFAULT_LLM_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+
+const resolveApiUrl = () => `${GEMINI_OPENAI_BASE}/chat/completions`;
+
+// In Claude's build container a network proxy injects the key; on Vercel the
+// GEMINI_API_KEY environment variable supplies it.
+const geminiAuthHeader = () => `Bearer ${process.env.GEMINI_API_KEY || "proxy-injected"}`;
 
 const assertApiKey = () => {
-  if (!ENV.forgeApiKey) {
-    throw new Error("OPENAI_API_KEY is not configured");
+  if (!process.env.GEMINI_API_KEY && process.env.VERCEL) {
+    throw new Error("GEMINI_API_KEY is not configured");
   }
 };
 
@@ -362,9 +367,8 @@ export async function invokeLLM(params: InvokeParams): Promise<InvokeResult> {
     messages: messages.map(normalizeMessage),
   };
 
-  if (model) {
-    payload.model = model;
-  }
+  // Manus-era model ids (e.g. gpt-*/claude-*) are not served by Gemini.
+  payload.model = model && model.startsWith("gemini") ? model : DEFAULT_LLM_MODEL;
 
   if (tools && tools.length > 0) {
     payload.tools = tools;
@@ -383,12 +387,10 @@ export async function invokeLLM(params: InvokeParams): Promise<InvokeResult> {
     payload.max_tokens = resolvedMaxTokens;
   }
 
-  if (thinking) {
-    payload.thinking = thinking;
-  }
-  if (reasoning) {
-    payload.reasoning = reasoning;
-  }
+  // Manus-specific `thinking` / `reasoning` options are not part of the
+  // Gemini OpenAI-compatible API and are ignored.
+  void thinking;
+  void reasoning;
 
   const normalizedResponseFormat = normalizeResponseFormat({
     responseFormat,
@@ -405,7 +407,7 @@ export async function invokeLLM(params: InvokeParams): Promise<InvokeResult> {
     method: "POST",
     headers: {
       "content-type": "application/json",
-      authorization: `Bearer ${ENV.forgeApiKey}`,
+      authorization: geminiAuthHeader(),
     },
     body: JSON.stringify(payload),
   });
@@ -435,12 +437,8 @@ export type ModelsResponse = {
 export async function listLLMModels(): Promise<ModelsResponse> {
   assertApiKey();
 
-  const url = ENV.forgeApiUrl && ENV.forgeApiUrl.trim().length > 0
-    ? `${ENV.forgeApiUrl.replace(/\/$/, "")}/v1/models`
-    : "https://forge.manus.im/v1/models";
-
-  const response = await fetchWithBackoff(url, {
-    headers: { authorization: `Bearer ${ENV.forgeApiKey}` },
+  const response = await fetchWithBackoff(`${GEMINI_OPENAI_BASE}/models`, {
+    headers: { authorization: geminiAuthHeader() },
   });
 
   if (!response.ok) {

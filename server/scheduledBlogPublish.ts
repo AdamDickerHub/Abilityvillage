@@ -9,7 +9,7 @@
  *   { title, slug, excerpt, content, category, tags, author, readingTime, country }
  */
 import { Request, Response } from "express";
-import { sdk } from "./_core/sdk";
+import { authenticateCronRequest } from "./_core/cron";
 import { createBlogPost, getBlogPostBySlugAdmin, getBlogPostByTitleAdmin } from "./db";
 
 const VALID_CATEGORIES = [
@@ -31,8 +31,8 @@ function slugify(text: string): string {
 export async function publishBlogPostHandler(req: Request, res: Response) {
   try {
     // Authenticate — must be a cron caller
-    const user = await sdk.authenticateRequest(req);
-    if (!user.isCron) {
+    const user = authenticateCronRequest(req);
+    if (!user?.isCron) {
       return res.status(403).json({ error: "cron-only endpoint" });
     }
 

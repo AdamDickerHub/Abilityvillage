@@ -1,10 +1,6 @@
 import express, { type Express } from "express";
 import fs from "fs";
-import { type Server } from "http";
-import { nanoid } from "nanoid";
 import path from "path";
-import { createServer as createViteServer } from "vite";
-import viteConfig from "../../vite.config";
 import { HUB_PARTNERSHIP_BY_PAGE } from "../../shared/hubPartnershipProfiles";
 import { getOnePagerAudience } from "../../shared/onePagerAudiences";
 import { getHubPageTitles } from "../../shared/hubTitles";
@@ -317,49 +313,16 @@ export function injectRouteCanonical(template: string, requestUrl: string, hostn
     );
 }
 
-export async function setupVite(app: Express, server: Server) {
-  const serverOptions = {
-    middlewareMode: true,
-    hmr: { server },
-    allowedHosts: true as const,
-  };
+let cachedTemplate: string | null = null;
 
-  const vite = await createViteServer({
-    ...viteConfig,
-    configFile: false,
-    server: serverOptions,
-    appType: "custom",
-  });
-
-  app.use(vite.middlewares);
-  app.use("*", async (req, res, next) => {
-    const url = req.originalUrl;
-
-    try {
-      const clientTemplate = path.resolve(
-        import.meta.dirname,
-        "../..",
-        "client",
-        "index.html"
-      );
-
-      // always reload the index.html file from disk incase it changes
-      let template = await fs.promises.readFile(clientTemplate, "utf-8");
-      template = template.replace(
-        `src="/src/main.tsx"`,
-        `src="/src/main.tsx?v=${nanoid()}"`
-      );
-      const response = await getPublicPageResponse(url);
-      const page = await vite.transformIndexHtml(url, injectRouteCanonical(template, url, getHubShareMetadataHostname(req), response));
-      res.status(response.status).set({ "Content-Type": "text/html", "Cache-Control": "no-cache" });
-      if (response.status === 503) res.set({ "Retry-After": "300", "Cache-Control": "no-store" });
-      if (response.robots) res.set("X-Robots-Tag", response.robots);
-      res.end(page);
-    } catch (e) {
-      vite.ssrFixStacktrace(e as Error);
-      next(e);
-    }
-  });
+function resolveTemplatePath(distPath: string) {
+  const candidates = [
+    process.env.APP_TEMPLATE_PATH,
+    path.resolve(import.meta.dirname, "template", "index.html"),
+    path.resolve(distPath, "index.html"),
+    path.resolve(process.cwd(), "dist", "public", "index.html"),
+  ].filter((value): value is string => Boolean(value));
+  return candidates.find(candidate => fs.existsSync(candidate)) ?? candidates[candidates.length - 1];
 }
 
 export function serveStatic(app: Express) {
@@ -367,18 +330,15 @@ export function serveStatic(app: Express) {
     process.env.NODE_ENV === "development"
       ? path.resolve(import.meta.dirname, "../..", "dist", "public")
       : path.resolve(import.meta.dirname, "public");
-  if (!fs.existsSync(distPath)) {
-    console.error(
-      `Could not find the build directory: ${distPath}, make sure to build the client first`
-    );
-  }
-
-  app.use(express.static(distPath, { index: false }));
+  // On Vercel the CDN serves dist/public before the function is reached; this
+  // only matters for `pnpm start` on a plain Node host.
+  if (fs.existsSync(distPath)) app.use(express.static(distPath, { index: false }));
+  const templatePath = resolveTemplatePath(distPath);
 
   // fall through to index.html if the file doesn't exist
   app.use("*", async (req, res, next) => {
     try {
-      const template = await fs.promises.readFile(path.resolve(distPath, "index.html"), "utf-8");
+      const template = cachedTemplate ?? (cachedTemplate = await fs.promises.readFile(templatePath, "utf-8"));
       const response = await getPublicPageResponse(req.originalUrl);
       const page = injectRouteCanonical(template, req.originalUrl, getHubShareMetadataHostname(req), response);
       res.status(response.status).set({ "Content-Type": "text/html", "Cache-Control": "no-cache" });

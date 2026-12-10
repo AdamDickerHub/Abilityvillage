@@ -7,7 +7,7 @@ import type { Request, Response } from "express";
 import { sql } from "drizzle-orm";
 import { fosterCareSourceReviewRuns } from "../drizzle/schema";
 import { getDb } from "./db";
-import { sdk } from "./_core/sdk";
+import { authenticateCronRequest } from "./_core/cron";
 import { notifyOwner } from "./_core/notification";
 
 type Monitor = { id: number; source_url: string; source_name: string; expected_statistic: string };
@@ -28,8 +28,8 @@ function summarizeSource(body: string, expectedStatistic: string) {
 
 export async function fosterCareSourceReviewHandler(req: Request, res: Response) {
   try {
-    const user = await sdk.authenticateRequest(req);
-    if (!user.isCron || !user.taskUid) return res.status(403).json({ error: "cron-only endpoint" });
+    const user = authenticateCronRequest(req);
+    if (!user?.isCron || !user.taskUid) return res.status(403).json({ error: "cron-only endpoint" });
 
     const db = await getDb();
     if (!db) return res.status(500).json({ error: "Database unavailable", timestamp: new Date().toISOString() });

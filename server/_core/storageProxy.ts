@@ -1,48 +1,21 @@
 import type { Express } from "express";
-import { ENV } from "./env";
+import { blobUrlForKey } from "../storage";
 
+// Historical Manus file links (/manus-storage/<key>) now redirect to the same
+// key in Vercel Blob. Every old URL in pages, emails and the database keeps working.
 export function registerStorageProxy(app: Express) {
-  app.get("/manus-storage/*", async (req, res) => {
+  app.get("/manus-storage/*", (req, res) => {
     const key = (req.params as Record<string, string>)[0];
-    if (!key) {
+    if (!key || key.includes("..")) {
       res.status(400).send("Missing storage key");
       return;
     }
-
-    if (!ENV.forgeApiUrl || !ENV.forgeApiKey) {
+    const url = blobUrlForKey(key);
+    if (!url) {
       res.status(500).send("Storage proxy not configured");
       return;
     }
-
-    try {
-      const forgeUrl = new URL(
-        "v1/storage/presign/get",
-        ENV.forgeApiUrl.replace(/\/+$/, "") + "/",
-      );
-      forgeUrl.searchParams.set("path", key);
-
-      const forgeResp = await fetch(forgeUrl, {
-        headers: { Authorization: `Bearer ${ENV.forgeApiKey}` },
-      });
-
-      if (!forgeResp.ok) {
-        const body = await forgeResp.text().catch(() => "");
-        console.error(`[StorageProxy] forge error: ${forgeResp.status} ${body}`);
-        res.status(502).send("Storage backend error");
-        return;
-      }
-
-      const { url } = (await forgeResp.json()) as { url: string };
-      if (!url) {
-        res.status(502).send("Empty signed URL from backend");
-        return;
-      }
-
-      res.set("Cache-Control", "no-store");
-      res.redirect(307, url);
-    } catch (err) {
-      console.error("[StorageProxy] failed:", err);
-      res.status(502).send("Storage proxy error");
-    }
+    res.set("Cache-Control", "public, max-age=3600");
+    res.redirect(307, url);
   });
 }

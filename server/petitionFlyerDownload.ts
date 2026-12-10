@@ -1,28 +1,15 @@
 import type { Express } from "express";
-import { ENV } from "./_core/env";
+import { blobUrlForKey } from "./storage";
 
 const FLYER_STORAGE_KEY = "main_1e63c116.pdf";
 const FLYER_FILENAME = "ability-village-dental-access-petition-flyer.pdf";
 
 export function registerPetitionFlyerDownload(app: Express) {
   app.get("/api/downloads/dental-access-petition-flyer", async (_req, res) => {
-    if (!ENV.forgeApiUrl || !ENV.forgeApiKey) {
-      res.status(500).send("Flyer download is temporarily unavailable.");
-      return;
-    }
-
     try {
-      const forgeUrl = new URL("v1/storage/presign/get", `${ENV.forgeApiUrl.replace(/\/+$/, "")}/`);
-      forgeUrl.searchParams.set("path", FLYER_STORAGE_KEY);
-      const signedUrlResponse = await fetch(forgeUrl, { headers: { Authorization: `Bearer ${ENV.forgeApiKey}` } });
-      if (!signedUrlResponse.ok) {
-        res.status(502).send("Flyer download is temporarily unavailable.");
-        return;
-      }
-
-      const { url } = await signedUrlResponse.json() as { url?: string };
+      const url = blobUrlForKey(FLYER_STORAGE_KEY);
       if (!url) {
-        res.status(502).send("Flyer download is temporarily unavailable.");
+        res.status(500).send("Flyer download is temporarily unavailable.");
         return;
       }
 

@@ -28,7 +28,7 @@ import {
   speechAttempts,
   type SpeechAudioRecording,
 } from "../../drizzle/schema";
-import { storagePut } from "../storage";
+import { storageGetSignedUrl, storagePut } from "../storage";
 import { transcribeAudio } from "../_core/voiceTranscription";
 import { invokeLLM } from "../_core/llm";
 import { isNull } from "drizzle-orm";
@@ -674,13 +674,8 @@ async function processAudioRecording(
 
   let transcribedText: string;
   try {
-    // Build the full URL for Whisper (audioUrl is a relative /manus-storage/ path)
-    const baseUrl = process.env.BUILT_IN_FORGE_API_URL?.replace(/\/+$/, "") ?? "";
-    // Get a presigned URL for the stored audio
-    const presignResp = await fetch(`${baseUrl}/v1/storage/presign/get?path=${encodeURIComponent(audioUrl.replace("/manus-storage/", ""))}`, {
-      headers: { Authorization: `Bearer ${process.env.BUILT_IN_FORGE_API_KEY}` },
-    });
-    const { url: presignedUrl } = await presignResp.json() as { url: string };
+    // audioUrl is a relative /manus-storage/ path; resolve it to the Blob URL.
+    const presignedUrl = await storageGetSignedUrl(audioUrl.replace("/manus-storage/", ""));
 
     const result = await transcribeAudio({
       audioUrl: presignedUrl,

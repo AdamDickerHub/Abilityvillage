@@ -157,7 +157,7 @@ export default function MyListing() {
               className="px-8 py-4 rounded-xl text-white font-semibold text-sm transition-all duration-200 hover:-translate-y-0.5 shadow-md"
               style={{ backgroundColor: "oklch(0.48 0.12 192)" }}
             >
-              Sign In with Manus
+              Sign In
             </button>
           </div>
         </main>
