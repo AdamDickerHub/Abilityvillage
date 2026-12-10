@@ -235,6 +235,12 @@ export function registerOpsRoutes(app: Express) {
         return rows.map(row => `${row.Key_name}:${row.Column_name}`);
       }));
       if (req.params.op === "listings-import-static") return res.json(await withDb(process.env.DATABASE_URL, db => importStaticListings(db, (req.body?.listings ?? []) as StaticListing[], Boolean(req.body?.dryRun))));
+      if (req.params.op === "hub-traffic") return res.json(await withDb(process.env.DATABASE_URL, async db => {
+        // Read-only: hub root page views from the aggregate daily counter (no visitor data).
+        const [last30] = await db.query("SELECT hub_id, SUM(view_count) AS views FROM public_page_view_daily WHERE page_surface = 'hub_root' AND metric_date >= DATE_FORMAT(NOW() - INTERVAL 30 DAY, '%Y-%m-%d') GROUP BY hub_id ORDER BY views DESC LIMIT 15");
+        const [allTime] = await db.query("SELECT hub_id, SUM(view_count) AS views, MIN(metric_date) AS since FROM public_page_view_daily WHERE page_surface = 'hub_root' GROUP BY hub_id ORDER BY views DESC LIMIT 15");
+        return { last30, allTime };
+      }));
       if (req.params.op === "table-counts") return res.json({ current: await withDb(process.env.DATABASE_URL, allTableCounts), manus: await withDb(process.env.MANUS_DATABASE_URL, allTableCounts) });
       if (req.params.op === "listings-zip-centroids-reset") return res.json(await withDb(process.env.DATABASE_URL, async db => { const [r] = await db.query("UPDATE directory_listings SET coordinateSource = NULL WHERE coordinateSource = 'zip_unresolved'") as unknown as [{ affectedRows: number }]; return { reset: r.affectedRows }; }));
       if (req.params.op === "listings-zip-centroids") return res.json(await withDb(process.env.DATABASE_URL, db => zipCentroidBatch(db)));
