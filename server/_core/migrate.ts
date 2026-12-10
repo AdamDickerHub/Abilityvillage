@@ -231,7 +231,7 @@ const ok = (body: Record<string, any>): StepResult => ({ status: 200, body });
 async function runStep(step: string, offsetParam: string): Promise<StepResult> {
   const req = { query: { offset: offsetParam } };
   const started = Date.now();
-    const budgetMs = 240_000;
+    const budgetMs = 150_000;
     const safe = (error: unknown) => (error instanceof Error ? error.message.replace(/mysql:\/\/\S+/g, "mysql://***").slice(0, 300) : "error");
   try {
       if (step === "ping") {
@@ -269,14 +269,16 @@ async function runStep(step: string, offsetParam: string): Promise<StepResult> {
           let copied = 0;
           try {
             while (!state.done && Date.now() - started < budgetMs) {
-              const n = await copyPage(table, state.offset, 2000);
+              const n = await copyPage(table, state.offset, 500);
               copied += n;
-              state = { offset: state.offset + n, done: n < 2000 };
+              state = { offset: state.offset + n, done: n < 500 };
               await pool("target").query("INSERT INTO _av_migration_progress (tbl, next_offset, done) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE next_offset = VALUES(next_offset), done = VALUES(done)", [table, state.offset, state.done]);
             }
             log.push({ table, copied, done: state.done });
+            console.log(`[migration] ${JSON.stringify({ phase: "copy-table", table, copied, offset: state.offset, done: state.done, ms: Date.now() - started })}`);
           } catch (error) {
             log.push({ table, copied, done: false, error: safe(error) });
+            console.log(`[migration] ${JSON.stringify({ phase: "copy-table", table, error: safe(error) })}`);
           }
           if (Date.now() - started >= budgetMs) break;
         }
