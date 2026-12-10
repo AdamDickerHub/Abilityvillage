@@ -638,7 +638,12 @@ export function prepareRichArticleContent(content: string, articleTitle: string)
       })
     : serverSanitize(rendered);
 
-  if (typeof window === "undefined") return { html: safeHtml, headings: [] };
+  if (typeof window === "undefined") {
+    // Server render: drop a leading H1 that repeats the article title (the page has its own H1).
+    const withoutDuplicateH1 = safeHtml.replace(/^\s*<h1[^>]*>([\s\S]*?)<\/h1>/i, (match, inner: string) =>
+      inner.replace(/<[^>]+>/g, "").trim().toLowerCase() === articleTitle.trim().toLowerCase() ? "" : match.replace(/<(\/?)h1/gi, "<$1h2"));
+    return { html: withoutDuplicateH1.replace(/<(\/?)h1(\s|>)/gi, "<$1h2$2"), headings: [] };
+  }
 
   const parsed = new DOMParser().parseFromString(safeHtml, "text/html");
   const initialHeading = parsed.body.querySelector("h1");
