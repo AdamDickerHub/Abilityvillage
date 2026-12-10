@@ -6,7 +6,7 @@
 //   functions/api.func Express app (every non-file request), page template inside
 //   config.json        filesystem first, then the function; Vercel Cron jobs
 import { build } from "esbuild";
-import { cp, mkdir, rm, writeFile, copyFile, readFile } from "node:fs/promises";
+import { cp, mkdir, rm, writeFile, copyFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 
@@ -27,8 +27,6 @@ await rm(path.join(out, "static", "index.html"), { force: true });
 await rm(path.join(out, "static", "robots.txt"), { force: true });
 await copyFile(path.join(dist, "index.html"), path.join(fn, "template", "index.html"));
 
-const tsconfig = JSON.parse(await readFile(path.join(root, "tsconfig.json"), "utf8"));
-void tsconfig;
 
 await build({
   entryPoints: [path.join(root, "server", "_core", "vercel.ts")],
@@ -81,6 +79,8 @@ await writeFile(
     ],
     crons: [
       { path: "/api/cron/daily", schedule: "17 9 * * *" },
+      // Temporary: drives the one-time Manus -> TiDB/Blob copy; remove after the switch.
+      { path: "/api/cron/migrate", schedule: "* * * * *" },
     ],
   }, null, 2),
 );

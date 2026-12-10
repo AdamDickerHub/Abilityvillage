@@ -322,3 +322,49 @@ export function registerMigrationRunner(app: Express) {
     }
   });
 }
+
+// Temporary driver: a per-minute Vercel Cron advances the migration one step
+// at a time by calling the signed runner on this same deployment, and logs a
+// one-line JSON summary (read through the Vercel runtime-logs API).
+export function registerMigrationCron(app: Express) {
+  app.get("/api/cron/migrate", async (req: Request, res: Response) => {
+    res.set("Cache-Control", "no-store");
+    if (!isCronAuthorized(req)) return res.status(401).json({ error: "unauthorized" });
+    if (!process.env.MANUS_DATABASE_URL) return res.json({ skipped: "no MANUS_DATABASE_URL" });
+    const t = pool("target");
+    await t.query("CREATE TABLE IF NOT EXISTS _av_migration_state (k VARCHAR(32) PRIMARY KEY, v VARCHAR(255) NOT NULL)");
+    const [rows] = await t.query<RowDataPacket[]>("SELECT k, v FROM _av_migration_state");
+    const state = Object.fromEntries(rows.map(row => [String(row.k), String(row.v)]));
+    const phase = state.phase ?? "ping";
+    if (phase === "finished") return res.json({ phase });
+    const [locked] = await t.query<RowDataPacket[]>("SELECT GET_LOCK('av_migration', 0) AS got");
+    if (Number(locked[0]?.got) !== 1) return res.json({ phase, skipped: "busy" });
+    const setState = (k: string, v: string) => t.query("INSERT INTO _av_migration_state (k, v) VALUES (?, ?) ON DUPLICATE KEY UPDATE v = VALUES(v)", [k, v]);
+    try {
+      const step = phase === "verify" ? "status" : phase;
+      const ts = String(Math.floor(Date.now() / 1000));
+      const sig = createHmac("sha256", process.env.CRON_SECRET ?? "").update(`${step}:${ts}`).digest("hex");
+      const origin = `${req.protocol}://${req.get("host")}`;
+      const offset = phase === "files" ? `&offset=${encodeURIComponent(state.files_offset ?? "0")}` : "";
+      const response = await fetch(`${origin}/api/admin/migrate/run?step=${step}&ts=${ts}&sig=${sig}${offset}`, { signal: AbortSignal.timeout(285_000) });
+      const result = (await response.json()) as Record<string, any>;
+      let next = phase;
+      if (response.ok) {
+        if (phase === "ping" && result.source?.ok && result.target?.ok) next = "schema";
+        else if (phase === "schema" && !(result.failed?.length)) next = "copy";
+        else if (phase === "copy" && result.tablesDone === result.tablesTotal) next = "verify";
+        else if (phase === "verify") next = "files";
+        else if (phase === "files") {
+          await setState("files_offset", String(result.nextOffset ?? 0));
+          if (result.done) next = "finished";
+        }
+      }
+      await setState("phase", next);
+      const summary = phase === "verify" ? { tables: result.tables, mismatched: result.mismatched, totals: (result.all ?? []).filter((r: any) => r.source > 0).map((r: any) => `${r.table}=${r.source}/${r.target}`).join(" ") } : result;
+      console.log(`[migration] ${JSON.stringify({ phase, next, status: response.status, summary }).slice(0, 15000)}`);
+      return res.json({ phase, next });
+    } finally {
+      await t.query("SELECT RELEASE_LOCK('av_migration')").catch(() => undefined);
+    }
+  });
+}

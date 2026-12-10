@@ -17,7 +17,7 @@ import { registerPetitionFlyerDownload } from "../petitionFlyerDownload";
 import { registerBrandAuthorizationRoutes } from "../brandAuthorizationHttp";
 import { registerCronRoutes } from "./cron";
 import { registerGeocodeRoute } from "./geocode";
-import { registerMigrationRoutes, registerMigrationRunner } from "./migrate";
+import { registerMigrationCron, registerMigrationRoutes, registerMigrationRunner } from "./migrate";
 
 /**
  * Builds the full Express app without listening. Used by the Vercel Function
@@ -43,6 +43,7 @@ export function createApp(options: { serveClient?: boolean } = {}): Express {
   registerGeocodeRoute(app);
   registerMigrationRoutes(app);
   registerMigrationRunner(app);
+  registerMigrationCron(app);
   // Scheduled endpoints: POST (manual/legacy) and GET (Vercel Cron), both
   // registered BEFORE tRPC to avoid fallthrough.
   app.post("/api/scheduled/publish-blog-post", publishBlogPostHandler);
