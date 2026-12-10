@@ -122,7 +122,9 @@ describe("shared missing and temporary public views", () => {
     const html = render(MissingPublicPage);
     missing(html);
     expect(html).not.toContain('data-url="/404"');
-    expect(html).toContain('href="/resources"');
+    expect(html).toContain('href="/directory"');
+    expect(html).toContain('href="/crisis-support"');
+    expect(html).toContain("Stay on this page");
     missing(render(NotFound));
   });
   it("has retry without noindex or removed-page messaging on temporary failures", () => {

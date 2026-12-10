@@ -1,8 +1,9 @@
 import { Link } from "wouter";
-import { AlertCircle, ArrowLeft, RefreshCw } from "lucide-react";
+import { AlertCircle, ArrowLeft, ArrowRight, BookOpen, LifeBuoy, RefreshCw, Search } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
+import HomeRedirectCountdown from "@/components/HomeRedirectCountdown";
 
 export type PublicPageState = "loading" | "ready" | "missing" | "temporary";
 
@@ -44,14 +45,17 @@ type PublicPageStatusProps = {
   backLabel?: string;
 };
 
-/** Full public layout and explicit noindex. Does not redirect or set HTTP status. */
+
+/**
+ * Full public layout and explicit noindex. The server still answers 404; in the
+ * browser the visitor is sent home after a visible countdown they can cancel.
+ */
 export function MissingPublicPage({
   title = "Page not found",
-  description = "The page you requested does not exist, is no longer available, or is not published. Please check the link or explore our resources.",
+  description = "The page you asked for doesn't exist or has moved. We'll take you to the home page in a few seconds.",
   url,
-  backHref = "/resources",
-  backLabel = "Explore resources",
 }: PublicPageStatusProps) {
+  const linkClass = "inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 font-semibold text-slate-800 hover:border-teal-500 hover:text-teal-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700";
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900" data-public-page-state="missing">
       <SEO title={title} description={description} url={url} noindex />
@@ -62,10 +66,18 @@ export function MissingPublicPage({
           <p className="mt-5 text-sm font-bold uppercase tracking-widest text-teal-700">404 · Not found</p>
           <h1 id="public-page-status-title" className="mt-3 font-serif text-3xl font-bold md:text-4xl">{title}</h1>
           <p className="mt-4 max-w-xl leading-relaxed text-slate-600">{description}</p>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <Link href={backHref} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-teal-700 px-5 py-3 font-semibold text-white hover:bg-teal-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"><ArrowLeft className="h-4 w-4" aria-hidden="true" />{backLabel}</Link>
-            <Link href="/" className="inline-flex min-h-11 items-center px-3 py-3 font-semibold text-teal-800 underline-offset-4 hover:underline">Return home</Link>
+
+          <Link href="/crisis-support" className="mt-6 flex items-center gap-3 rounded-xl border-2 border-red-200 bg-red-50 px-4 py-3 font-semibold text-red-900 hover:border-red-400">
+            <LifeBuoy className="h-5 w-5 shrink-0" aria-hidden="true" /> Need help now? Crisis support
+          </Link>
+
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href="/" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-teal-700 px-5 py-3 font-semibold text-white hover:bg-teal-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700">Go to the home page now <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
+            <Link href="/directory" className={linkClass}><Search className="h-4 w-4" aria-hidden="true" />Directory</Link>
+            <Link href="/conditions" className={linkClass}><BookOpen className="h-4 w-4" aria-hidden="true" />Conditions</Link>
           </div>
+
+          <HomeRedirectCountdown />
         </section>
       </main>
       <Footer />
