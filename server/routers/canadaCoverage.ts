@@ -1,3 +1,4 @@
+import { firecrawlSearch } from "../firecrawl";
 import { TRPCError } from "@trpc/server";
 import { sql } from "drizzle-orm";
 import { z } from "zod";
@@ -37,17 +38,7 @@ function domainFromUrl(value: string): string | null {
 }
 
 async function searchOfficialSource(query: string, limit: number): Promise<FirecrawlResult[]> {
-  const apiKey = process.env.FIRECRAWL_API_KEY;
-  if (!apiKey) return [];
-  const response = await fetch("https://api.firecrawl.dev/v1/search", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ query, limit }),
-    signal: AbortSignal.timeout(15_000),
-  });
-  if (!response.ok) return [];
-  const body = await response.json() as { success?: boolean; data?: FirecrawlResult[] };
-  return body.success && Array.isArray(body.data) ? body.data : [];
+  return firecrawlSearch(query, { limit }) as Promise<FirecrawlResult[]>;
 }
 
 export const canadaCoverageRouter = router({

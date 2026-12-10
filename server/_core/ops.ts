@@ -1,3 +1,4 @@
+import { firecrawlSearch } from "../firecrawl";
 /**
  * Fixed maintenance operations, callable only with the cron secret. No free-form SQL.
  *   POST /api/ops/directory-report      row counts per table (both databases) and listing breakdowns
@@ -211,7 +212,7 @@ export function registerOpsRoutes(app: Express) {
       if (req.params.op === "listings-apply-condition-tags") return res.json(await withDb(process.env.DATABASE_URL, db => applyConditionTags(db, (req.body?.tags ?? {}) as Record<string, string[]>)));
       if (req.params.op === "integrations-check") {
         // Status codes only; never returns key values.
-        const firecrawl = process.env.FIRECRAWL_API_KEY ? await fetch("https://api.firecrawl.dev/v1/search", { method: "POST", headers: { Authorization: `Bearer ${process.env.FIRECRAWL_API_KEY}`, "Content-Type": "application/json" }, body: JSON.stringify({ query: "epilepsy research news", limit: 2 }), signal: AbortSignal.timeout(20000) }).then(async r => ({ status: r.status, body: r.ok ? `results:${((await r.json()) as { data?: unknown[] }).data?.length ?? 0}` : (await r.text()).slice(0, 200) })).catch(e => ({ status: 0, body: String(e).slice(0, 120) })) : "not set";
+        const firecrawl = process.env.FIRECRAWL_API_KEY ? await firecrawlSearch("epilepsy research news", { limit: 3, sources: ["news", "web"], timeoutMs: 20_000 }).then(results => ({ results: results.length, sample: results[0]?.title ?? null })).catch(e => ({ error: String(e).slice(0, 120) })) : "not set";
         const stripe = process.env.STRIPE_SECRET_KEY ? { mode: process.env.STRIPE_SECRET_KEY.startsWith("sk_live") || process.env.STRIPE_SECRET_KEY.startsWith("rk_live") ? "live" : "test", status: await fetch("https://api.stripe.com/v1/balance", { headers: { Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}` } }).then(r => r.status).catch(() => 0) } : "not set";
         const gemini = process.env.GEMINI_API_KEY ? await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=1", { headers: { "x-goog-api-key": process.env.GEMINI_API_KEY } }).then(r => r.status).catch(() => 0) : "not set";
         return res.json({ firecrawl, stripe, gemini });

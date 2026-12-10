@@ -1,3 +1,4 @@
+import { firecrawlSearch } from "../firecrawl";
 import { z } from "zod";
 import { router, publicProcedure } from "../_core/trpc";
 import { TRPCError } from "@trpc/server";
@@ -10,26 +11,7 @@ interface FirecrawlResult {
 }
 
 async function searchFirecrawl(query: string, limit = 5): Promise<FirecrawlResult[]> {
-  const apiKey = process.env.FIRECRAWL_API_KEY;
-  if (!apiKey) return [];
-
-  const res = await fetch("https://api.firecrawl.dev/v1/search", {
-    method: "POST",
-    headers: {
-      "Authorization": `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ query, limit }),
-    signal: AbortSignal.timeout(12000),
-  });
-
-  if (!res.ok) {
-    console.warn(`[conditionNews] Firecrawl search failed: HTTP ${res.status} ${(await res.text().catch(() => "")).slice(0, 160)}`);
-    return [];
-  }
-
-  const data = await res.json() as { success: boolean; data?: FirecrawlResult[] };
-  return data.success && Array.isArray(data.data) ? data.data : [];
+  return firecrawlSearch(query, { limit, sources: ["news", "web"], timeoutMs: 12_000 });
 }
 
 // Trusted news domains for disability/health news
