@@ -9,6 +9,7 @@ import {
   outrankDeliveryReceipts,
 } from "../drizzle/schema";
 import { ENV } from './_core/env';
+import { mysqlPoolOptions } from './_core/mysqlConfig';
 
 type Database = MySql2Database<Record<string, never>> & { $client: Pool };
 
@@ -19,7 +20,7 @@ let _reconnectPromise: Promise<Database | null> | null = null;
 function createDatabaseClient(): Database | null {
   if (!process.env.DATABASE_URL) return null;
   try {
-    _pool = createPool(process.env.DATABASE_URL);
+    _pool = createPool(mysqlPoolOptions(process.env.DATABASE_URL, { connectionLimit: 5, enableKeepAlive: true }));
     _db = drizzle({ client: _pool }) as Database;
   } catch (error) {
     console.warn("[Database] Failed to connect:", error);

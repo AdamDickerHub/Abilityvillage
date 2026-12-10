@@ -1,7 +1,10 @@
 import type { Express, Request, Response } from "express";
 import { createPool, type Pool, type RowDataPacket } from "mysql2/promise";
 import { isCronAuthorized } from "./cron";
+import { mysqlPoolOptions } from "./mysqlConfig";
+import { createHmac, timingSafeEqual } from "node:crypto";
 import { storagePutExact, storageExists } from "../storage";
+import CODE_STORAGE_KEYS from "./storageKeys.generated.json";
 
 // One-time Manus -> Vercel migration endpoints. They run inside Vercel (the
 // only place that can reach both databases and Blob) and are locked behind
@@ -14,8 +17,9 @@ let target: Pool | null = null;
 function pool(kind: "source" | "target"): Pool {
   const url = kind === "source" ? process.env.MANUS_DATABASE_URL : process.env.DATABASE_URL;
   if (!url) throw new Error(`${kind === "source" ? "MANUS_DATABASE_URL" : "DATABASE_URL"} is not set`);
-  if (kind === "source") return (source ??= createPool({ uri: url, connectionLimit: 4, dateStrings: true, supportBigNumbers: true, bigNumberStrings: true }));
-  return (target ??= createPool({ uri: url, connectionLimit: 4, dateStrings: true, supportBigNumbers: true, bigNumberStrings: true, multipleStatements: false }));
+  const opts = { connectionLimit: 4, dateStrings: true, supportBigNumbers: true, bigNumberStrings: true };
+  if (kind === "source") return (source ??= createPool(mysqlPoolOptions(url, opts)));
+  return (target ??= createPool(mysqlPoolOptions(url, opts)));
 }
 
 const ident = (name: string) => {
@@ -160,4 +164,161 @@ export function registerMigrationRoutes(app: Express) {
     }));
     res.json({ results });
   }));
+}
+
+// GET runner for tools that can only issue plain GETs (Vercel's deployment
+// fetch). Auth: sig = HMAC-SHA256(CRON_SECRET, "<step>:<ts>"), valid 10 min.
+// The secret itself never appears in a URL. Progress lives in the target DB so
+// repeated calls continue where the last one stopped.
+function signatureOk(step: string, ts: string, sig: string) {
+  const secret = process.env.CRON_SECRET;
+  const time = Number(ts);
+  if (!secret || !Number.isFinite(time) || Math.abs(Date.now() / 1000 - time) > 600 || !/^[0-9a-f]{64}$/.test(sig)) return false;
+  const expected = createHmac("sha256", secret).update(`${step}:${ts}`).digest();
+  return timingSafeEqual(expected, Buffer.from(sig, "hex"));
+}
+
+async function ensureProgressTable() {
+  await pool("target").query("CREATE TABLE IF NOT EXISTS _av_migration_progress (tbl VARCHAR(64) PRIMARY KEY, next_offset BIGINT NOT NULL DEFAULT 0, done BOOLEAN NOT NULL DEFAULT FALSE, updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP)");
+}
+
+async function copyPage(table: string, offset: number, limit: number) {
+  const keys = await orderColumns(table);
+  const order = keys.length ? `ORDER BY ${keys.map(ident).join(", ")}` : "";
+  const [rows] = await pool("source").query<RowDataPacket[]>(`SELECT * FROM ${ident(table)} ${order} LIMIT ? OFFSET ?`, [limit, offset]);
+  if (rows.length) {
+    const columns = Object.keys(rows[0]);
+    const placeholders = `(${columns.map(() => "?").join(", ")})`;
+    for (let i = 0; i < rows.length; i += 200) {
+      const chunk = rows.slice(i, i + 200);
+      await pool("target").query(
+        `INSERT IGNORE INTO ${ident(table)} (${columns.map(ident).join(", ")}) VALUES ${chunk.map(() => placeholders).join(", ")}`,
+        chunk.flatMap(row => columns.map(column => toSqlValue(row[column])))
+      );
+    }
+  }
+  return rows.length;
+}
+
+async function dbStorageKeys(): Promise<string[]> {
+  const [columns] = await pool("target").query<RowDataPacket[]>(
+    "SELECT TABLE_NAME, COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND DATA_TYPE IN ('varchar','text','mediumtext','longtext','json','tinytext') AND TABLE_NAME NOT LIKE '\\_av\\_%'"
+  );
+  const keys = new Set<string>();
+  for (const column of columns) {
+    const [rows] = await pool("target").query<RowDataPacket[]>(
+      `SELECT ${ident(String(column.COLUMN_NAME))} AS v FROM ${ident(String(column.TABLE_NAME))} WHERE ${ident(String(column.COLUMN_NAME))} LIKE '%/manus-storage/%'`
+    );
+    for (const row of rows) {
+      const text = typeof row.v === "string" ? row.v : JSON.stringify(row.v);
+      for (const match of Array.from(text.matchAll(STORAGE_KEY_RE))) {
+        try { keys.add(decodeURIComponent(match[1])); } catch { keys.add(match[1]); }
+      }
+    }
+  }
+  return Array.from(keys);
+}
+
+export function registerMigrationRunner(app: Express) {
+  app.get("/api/admin/migrate/run", async (req: Request, res: Response) => {
+    res.set("Cache-Control", "no-store");
+    const step = String(req.query.step ?? "");
+    if (!signatureOk(step, String(req.query.ts ?? ""), String(req.query.sig ?? ""))) return res.status(401).json({ error: "unauthorized" });
+    const started = Date.now();
+    const budgetMs = 240_000;
+    const safe = (error: unknown) => (error instanceof Error ? error.message.replace(/mysql:\/\/\S+/g, "mysql://***").slice(0, 300) : "error");
+    try {
+      if (step === "ping") {
+        const out: Record<string, unknown> = {};
+        for (const kind of ["source", "target"] as const) {
+          try {
+            const [rows] = await pool(kind).query<RowDataPacket[]>("SELECT VERSION() AS v");
+            out[kind] = { ok: true, version: String(rows[0]?.v ?? ""), tables: (await listTables(kind)).length };
+          } catch (error) {
+            out[kind] = { ok: false, error: safe(error), code: (error as { code?: string })?.code };
+          }
+        }
+        return res.json(out);
+      }
+      if (step === "schema") {
+        const tables = await listTables("source");
+        const failed: Array<{ table: string; error: string }> = [];
+        let created = 0;
+        for (const table of tables) {
+          const [rows] = await pool("source").query<RowDataPacket[]>(`SHOW CREATE TABLE ${ident(table)}`);
+          const ddl = String(rows[0]?.["Create Table"] ?? "").replace(/^CREATE TABLE /, "CREATE TABLE IF NOT EXISTS ");
+          try { await pool("target").query(ddl); created++; } catch (error) { failed.push({ table, error: safe(error) }); }
+        }
+        return res.json({ tables: tables.length, created, failed });
+      }
+      if (step === "copy") {
+        await ensureProgressTable();
+        const tables = await listTables("source");
+        const [progressRows] = await pool("target").query<RowDataPacket[]>("SELECT tbl, next_offset, done FROM _av_migration_progress");
+        const progress = new Map(progressRows.map(row => [String(row.tbl), { offset: Number(row.next_offset), done: Boolean(row.done) }]));
+        const log: Array<{ table: string; copied: number; done: boolean; error?: string }> = [];
+        for (const table of tables) {
+          let state = progress.get(table) ?? { offset: 0, done: false };
+          if (state.done) continue;
+          let copied = 0;
+          try {
+            while (!state.done && Date.now() - started < budgetMs) {
+              const n = await copyPage(table, state.offset, 2000);
+              copied += n;
+              state = { offset: state.offset + n, done: n < 2000 };
+              await pool("target").query("INSERT INTO _av_migration_progress (tbl, next_offset, done) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE next_offset = VALUES(next_offset), done = VALUES(done)", [table, state.offset, state.done]);
+            }
+            log.push({ table, copied, done: state.done });
+          } catch (error) {
+            log.push({ table, copied, done: false, error: safe(error) });
+          }
+          if (Date.now() - started >= budgetMs) break;
+        }
+        const [doneRows] = await pool("target").query<RowDataPacket[]>("SELECT COUNT(*) AS n FROM _av_migration_progress WHERE done = TRUE");
+        return res.json({ tablesDone: Number(doneRows[0]?.n ?? 0), tablesTotal: tables.length, thisRun: log });
+      }
+      if (step === "status") {
+        const tables = await listTables("source");
+        const out: Array<{ table: string; source: number; target: number | null }> = [];
+        const targetTables = new Set(await listTables("target"));
+        for (const table of tables) out.push({ table, source: await countRows("source", table), target: targetTables.has(table) ? await countRows("target", table) : null });
+        const mismatched = out.filter(row => row.source !== row.target);
+        return res.json({ tables: out.length, mismatched, all: out });
+      }
+      if (step === "files") {
+        const keys = Array.from(new Set([...(CODE_STORAGE_KEYS as string[]), ...(await dbStorageKeys())])).filter(key => key && !key.includes(".."));
+        const offset = Math.max(0, Number(req.query.offset ?? 0));
+        const results: Record<string, number> = {};
+        const failures: Array<{ key: string; status: string }> = [];
+        let index = offset;
+        while (index < keys.length && Date.now() - started < budgetMs) {
+          const batch = keys.slice(index, index + 8);
+          await Promise.all(batch.map(async key => {
+            let status: string;
+            try {
+              if (await storageExists(key)) status = "exists";
+              else {
+                const response = await fetch(`https://abilityvillage.com/manus-storage/${key.split("/").map(encodeURIComponent).join("/")}`, { redirect: "follow", signal: AbortSignal.timeout(90_000) });
+                if (!response.ok) status = `source ${response.status}`;
+                else {
+                  await storagePutExact(key, Buffer.from(await response.arrayBuffer()), response.headers.get("content-type") ?? "application/octet-stream");
+                  status = "copied";
+                }
+              }
+            } catch (error) {
+              status = `error: ${safe(error).slice(0, 100)}`;
+            }
+            const bucket = status.startsWith("source") || status.startsWith("error") ? "failed" : status;
+            results[bucket] = (results[bucket] ?? 0) + 1;
+            if (bucket === "failed") failures.push({ key, status });
+          }));
+          index += batch.length;
+        }
+        return res.json({ total: keys.length, nextOffset: index, done: index >= keys.length, results, failures: failures.slice(0, 50) });
+      }
+      return res.status(400).json({ error: "unknown step" });
+    } catch (error) {
+      return res.status(500).json({ error: safe(error), code: (error as { code?: string })?.code });
+    }
+  });
 }
