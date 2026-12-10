@@ -718,7 +718,7 @@ function DbDirectoryCard({
 }
 
 function DirectoryCoverageReport() {
-  const { data, isLoading } = trpc.directory.getCoverageReport.useQuery(undefined, { staleTime: 5 * 60_000 });
+  const { data, isLoading } = trpc.directory.getCoverageReport.useQuery(undefined, { staleTime: 5 * 60_000, enabled: typeof window !== "undefined" });
   const regions = data?.regions ?? [];
   return (
     <details className="mb-6 rounded-2xl border border-slate-200 bg-white shadow-sm">
@@ -775,8 +775,10 @@ export default function DirectoryPage() {
   const { region: selectedRegion, country: detectedCountry, state: detectedState, city: detectedCity, isDetecting } = useGeo();
   const { isAuthenticated } = useAuth();
   const trpcUtils = trpc.useUtils();
-  const accountLocationQuery = trpc.accountLocation.get.useQuery(undefined, { enabled: isAuthenticated });
-  const savedSearchesQuery = trpc.savedDirectorySearches.getAll.useQuery(undefined, { enabled: isAuthenticated });
+  // Account-only and decorative reads run in the browser only, so the server render spends its time on the listings.
+  const inBrowser = typeof window !== "undefined";
+  const accountLocationQuery = trpc.accountLocation.get.useQuery(undefined, { enabled: isAuthenticated && inBrowser });
+  const savedSearchesQuery = trpc.savedDirectorySearches.getAll.useQuery(undefined, { enabled: isAuthenticated && inBrowser });
   const params = useMemo(() => new URLSearchParams(search), [search]);
   const urlRegion = params.get("region") as RegionKey | null;
   const urlQuery = params.get("q") ?? "";
@@ -1236,7 +1238,7 @@ export default function DirectoryPage() {
   }, [filtered, userLocation, staticDistanceVersion]);
 
   // Fetch claim-verified listing IDs from the DB (approved claims)
-  const { data: claimVerifiedIds } = trpc.profile.getVerifiedListingIds.useQuery();
+  const { data: claimVerifiedIds } = trpc.profile.getVerifiedListingIds.useQuery(undefined, { enabled: typeof window !== "undefined" });
   const claimVerifiedSet = useMemo(() => new Set(claimVerifiedIds ?? []), [claimVerifiedIds]);
 
   // Reset pagination when filters change
