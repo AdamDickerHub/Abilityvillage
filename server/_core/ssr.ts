@@ -77,6 +77,12 @@ export function applySsrHead(page: string, head: SsrHead | null): string {
   out = setMeta(out, "property", "og:site_name", head.siteName);
   out = setMeta(out, "name", "twitter:title", head.title);
   out = setMeta(out, "name", "twitter:description", head.description);
+  // A republished blog article names its original as canonical; honour that, on this site only.
+  if (typeof head.canonical === "string" && /^https:\/\/abilityvillage\.com\/blog\/[^/?#]+$/.test(head.canonical)) {
+    const href = esc(head.canonical);
+    out = out.replace(/<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${href}" />`);
+    out = setMeta(out, "property", "og:url", head.canonical);
+  }
   if (Array.isArray(head.schemas) && head.schemas.length) {
     const scripts = head.schemas.map(schema => `<script type="application/ld+json" data-av-jsonld="true">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script>`).join("\n    ");
     out = out.replace("</head>", `    ${scripts}\n  </head>`);
