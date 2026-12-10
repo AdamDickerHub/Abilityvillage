@@ -1,6 +1,7 @@
 /* Ability Village Directory Page — Real listings sourced via Firecrawl
    Design: Grounded Warmth — Playfair Display + DM Sans, teal/orange palette
 */
+import UnetworksCta from "@/components/UnetworksCta";
 import PageLayout from "@/components/PageLayout";
 import { useState, useMemo, lazy, Suspense, useCallback, useEffect, useRef, useId } from "react";
 import { Link, useLocation, useSearch } from "wouter";
@@ -2508,6 +2509,7 @@ export default function DirectoryPage() {
             <PlusCircle className="h-4 w-4" /> Submit Your Organization
           </button>
         </div>
+        <UnetworksCta className="mt-6 text-left" />
       </div>
 
       {/* Submit Organization Modal */}

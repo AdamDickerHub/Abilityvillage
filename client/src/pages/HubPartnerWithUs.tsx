@@ -1,3 +1,4 @@
+import UnetworksCta from "@/components/UnetworksCta";
 import { Link, useLocation } from "wouter";
 import {
   AlertTriangle,
@@ -183,6 +184,8 @@ export default function HubPartnerWithUs() {
               {profile.sources.map((source) => <a key={source.href} href={source.href} target="_blank" rel="noreferrer" className="rounded-xl bg-white px-4 py-3 text-sm font-bold text-indigo-800 shadow-sm ring-1 ring-indigo-100 transition-colors hover:bg-indigo-100">{source.label} <span aria-hidden="true">↗</span></a>)}
             </div>
           </section>
+
+          <UnetworksCta className="mt-10" />
         </article>
       </PageLayout>
     </>
