@@ -188,7 +188,7 @@ async function ensureProgressTable() {
   await pool("target").query("CREATE TABLE IF NOT EXISTS _av_migration_progress (tbl VARCHAR(64) PRIMARY KEY, next_offset BIGINT NOT NULL DEFAULT 0, done BOOLEAN NOT NULL DEFAULT FALSE, updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP)");
 }
 
-async function copyPage(table: string, offset: number, limit: number) {
+async function copyPage(table: string, offset: number, limit: number, verb: "INSERT IGNORE" | "REPLACE" = "INSERT IGNORE") {
   const keys = await orderColumns(table);
   const order = keys.length ? `ORDER BY ${keys.map(ident).join(", ")}` : "";
   const [rows] = await pool("source").query<RowDataPacket[]>(`SELECT * FROM ${ident(table)} ${order} LIMIT ? OFFSET ?`, [limit, offset]);
@@ -198,7 +198,7 @@ async function copyPage(table: string, offset: number, limit: number) {
     for (let i = 0; i < rows.length; i += 200) {
       const chunk = rows.slice(i, i + 200);
       await pool("target").query(
-        `INSERT IGNORE INTO ${ident(table)} (${columns.map(ident).join(", ")}) VALUES ${chunk.map(() => placeholders).join(", ")}`,
+        `${verb} INTO ${ident(table)} (${columns.map(ident).join(", ")}) VALUES ${chunk.map(() => placeholders).join(", ")}`,
         chunk.flatMap(row => columns.map(column => toSqlValue(row[column])))
       );
     }
@@ -419,6 +419,34 @@ export function registerMigrationCron(app: Express) {
     try {
       if (phase === "finished") {
         const key = (process.env.AV_BUILD_ID || process.env.VERCEL_DEPLOYMENT_ID || "local").slice(0, 64);
+        // Final resync after the DNS switch: upsert every row again so edits
+        // made on Manus since the first copy are kept. Bump RESYNC_TOKEN to run.
+        const RESYNC_TOKEN = "after-switch-1";
+        if (process.env.MIGRATION_RESYNC === "1" && state.resync_done !== RESYNC_TOKEN) {
+          await t.query("CREATE TABLE IF NOT EXISTS _av_resync_progress (tbl VARCHAR(64) PRIMARY KEY, next_offset BIGINT NOT NULL DEFAULT 0, done BOOLEAN NOT NULL DEFAULT FALSE)");
+          const [prog] = await t.query<RowDataPacket[]>("SELECT tbl, next_offset, done FROM _av_resync_progress");
+          const progress = new Map(prog.map(r => [String(r.tbl), { offset: Number(r.next_offset), done: Boolean(r.done) }]));
+          const tables = (await listTables("source")).filter(name => !name.startsWith("_av_"));
+          const begun = Date.now();
+          for (const table of tables) {
+            let st = progress.get(table) ?? { offset: 0, done: false };
+            while (!st.done && Date.now() - begun < 150_000) {
+              const n = await copyPage(table, st.offset, 500, "REPLACE");
+              st = { offset: st.offset + n, done: n < 500 };
+              await t.query("INSERT INTO _av_resync_progress (tbl, next_offset, done) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE next_offset = VALUES(next_offset), done = VALUES(done)", [table, st.offset, st.done]);
+            }
+            if (Date.now() - begun >= 150_000) break;
+          }
+          const [left] = await t.query<RowDataPacket[]>("SELECT COUNT(*) AS n FROM _av_resync_progress WHERE done = TRUE");
+          const finished = Number(left[0]?.n ?? 0) >= tables.length;
+          if (finished) {
+            await setState("resync_done", RESYNC_TOKEN);
+            await setState("status_logged", "");
+            const files = await runStep("files", "0");
+            await report("resync", { tables: tables.length, files: { total: files.body.total, results: files.body.results, failures: files.body.failures } });
+          }
+          return res.json({ phase: "resync", finished });
+        }
         if (state.status_logged !== key) {
           const status = await runStep("status", "0");
           let ai: string;
