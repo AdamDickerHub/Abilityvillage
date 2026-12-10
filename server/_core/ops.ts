@@ -209,6 +209,13 @@ export function registerOpsRoutes(app: Express) {
       if (req.params.op === "listings-delete-no-zip-no-website") return res.json(await withDb(process.env.DATABASE_URL, deleteNoZip));
       if (req.params.op === "directory-filter-coverage") return res.json(await withDb(process.env.DATABASE_URL, filterCoverage));
       if (req.params.op === "listings-apply-condition-tags") return res.json(await withDb(process.env.DATABASE_URL, db => applyConditionTags(db, (req.body?.tags ?? {}) as Record<string, string[]>)));
+      if (req.params.op === "integrations-check") {
+        // Status codes only; never returns key values.
+        const firecrawl = process.env.FIRECRAWL_API_KEY ? await fetch("https://api.firecrawl.dev/v1/search", { method: "POST", headers: { Authorization: `Bearer ${process.env.FIRECRAWL_API_KEY}`, "Content-Type": "application/json" }, body: JSON.stringify({ query: "epilepsy research news", limit: 2 }), signal: AbortSignal.timeout(20000) }).then(async r => ({ status: r.status, body: r.ok ? `results:${((await r.json()) as { data?: unknown[] }).data?.length ?? 0}` : (await r.text()).slice(0, 200) })).catch(e => ({ status: 0, body: String(e).slice(0, 120) })) : "not set";
+        const stripe = process.env.STRIPE_SECRET_KEY ? { mode: process.env.STRIPE_SECRET_KEY.startsWith("sk_live") || process.env.STRIPE_SECRET_KEY.startsWith("rk_live") ? "live" : "test", status: await fetch("https://api.stripe.com/v1/balance", { headers: { Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}` } }).then(r => r.status).catch(() => 0) } : "not set";
+        const gemini = process.env.GEMINI_API_KEY ? await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=1", { headers: { "x-goog-api-key": process.env.GEMINI_API_KEY } }).then(r => r.status).catch(() => 0) : "not set";
+        return res.json({ firecrawl, stripe, gemini });
+      }
       if (req.params.op === "table-counts") return res.json({ current: await withDb(process.env.DATABASE_URL, allTableCounts), manus: await withDb(process.env.MANUS_DATABASE_URL, allTableCounts) });
       if (req.params.op === "listings-zip-centroids-reset") return res.json(await withDb(process.env.DATABASE_URL, async db => { const [r] = await db.query("UPDATE directory_listings SET coordinateSource = NULL WHERE coordinateSource = 'zip_unresolved'") as unknown as [{ affectedRows: number }]; return { reset: r.affectedRows }; }));
       if (req.params.op === "listings-zip-centroids") return res.json(await withDb(process.env.DATABASE_URL, db => zipCentroidBatch(db)));
