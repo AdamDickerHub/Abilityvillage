@@ -262,76 +262,45 @@ export default function ConditionsPage() {
         )}
 
         {/* Condition Cards — grouped by category */}
-        <div className="space-y-12">
+        <div className="space-y-10">
           {Object.entries(groupedByCategory).map(([cat, catConditions]) => {
             const category = cat as Condition["category"];
             const meta = CATEGORY_META[category];
 
-            const byLetter = catConditions.reduce<Record<string, Condition[]>>((acc, c) => {
-              const letter = c.name[0].toUpperCase();
-              if (!acc[letter]) acc[letter] = [];
-              acc[letter].push(c);
-              return acc;
-            }, {});
+            const sorted = [...catConditions].sort((x, y) => x.name.localeCompare(y.name));
 
             return (
               <section key={cat} id={cat} className="scroll-mt-24">
-                <div className="flex items-center gap-4 mb-6">
+                <div className="flex items-center gap-4 mb-4 border-b border-gray-100 pb-3">
                   <div className="w-10 h-10 rounded-xl flex items-center justify-center text-white flex-shrink-0" style={{ backgroundColor: meta.color }}>
                     {meta.icon}
                   </div>
                   <div className="flex-1">
                     <h2 className="text-xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>
                       {CATEGORY_LABELS[category]}
-                      <span className="ml-2 text-sm font-normal text-gray-400">({catConditions.length} conditions)</span>
+                      <span className="ml-2 text-sm font-normal text-gray-600">({catConditions.length} conditions)</span>
                     </h2>
-                    <p className="text-sm text-gray-500">{meta.description}</p>
+                    <p className="text-sm text-gray-600">{meta.description}</p>
                   </div>
                 </div>
 
-                {Object.entries(byLetter).sort(([a], [b]) => a.localeCompare(b)).map(([letter, letterConditions]) => (
-                  <div key={letter} id={`letter-${letter}`} className="mb-6">
-                    <div className="flex items-center gap-3 mb-3">
-                      <div className="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold text-white flex-shrink-0" style={{ backgroundColor: meta.color }}>
-                        {letter}
-                      </div>
-                      <div className="flex-1 h-px bg-gray-100" />
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                      {letterConditions.map(condition => (
-                        <Link key={condition.slug} href={`/conditions/${condition.slug}`} className="group flex flex-col bg-white rounded-xl border border-gray-100 p-4 hover:shadow-md hover:border-gray-200 transition-all">
-                          <div className="flex items-start justify-between gap-2 mb-2">
-                            <h3 className="font-bold text-gray-900 text-sm leading-tight group-hover:text-gray-700 transition-colors">
-                              {condition.name}
-                            </h3>
-                            <ChevronRight className="h-4 w-4 text-gray-300 group-hover:text-gray-500 flex-shrink-0 mt-0.5 transition-colors" />
-                          </div>
+                {/* A compact alphabetical index: name and other names; details live on each condition page. */}
+                <ul className="grid grid-cols-1 gap-x-6 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
+                  {sorted.map(condition => (
+                    <li key={condition.slug}>
+                      <Link href={`/conditions/${condition.slug}`} className="group flex items-start gap-3 rounded-lg px-3 py-2.5 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700">
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: meta.color }} aria-hidden="true" />
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-sm font-bold leading-snug text-gray-900 group-hover:underline">{condition.name}</span>
                           {condition.alsoKnownAs && condition.alsoKnownAs.length > 0 && (
-                            <p className="text-xs text-gray-400 mb-2 truncate">{condition.alsoKnownAs.slice(0, 2).join(" · ")}</p>
+                            <span className="block truncate text-xs text-gray-600">{condition.alsoKnownAs.slice(0, 2).join(" · ")}</span>
                           )}
-                          <p className="text-xs text-gray-600 leading-relaxed line-clamp-2 flex-1 mb-3">
-                            {condition.overview.slice(0, 120)}…
-                          </p>
-                          <div className="flex items-center justify-between gap-2 mt-auto pt-2 border-t border-gray-50">
-                            <span className="text-xs text-gray-400 truncate flex-1">{condition.prevalence}</span>
-                            {condition.icdCode && (
-                              <span className="text-xs font-mono font-semibold px-1.5 py-0.5 rounded flex-shrink-0" style={{ backgroundColor: meta.bg, color: meta.color }}>
-                                {condition.icdCode}
-                              </span>
-                            )}
-                          </div>
-                          <div className="flex flex-wrap gap-1 mt-2">
-                            {condition.symptoms.slice(0, 2).map(s => (
-                              <span key={s} className="text-xs px-2 py-0.5 rounded-full truncate max-w-[140px]" style={{ backgroundColor: meta.bg, color: meta.color }}>
-                                {s.length > 28 ? s.slice(0, 28) + "…" : s}
-                              </span>
-                            ))}
-                          </div>
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                ))}
+                        </span>
+                        <ChevronRight className="mt-0.5 h-4 w-4 shrink-0 text-gray-400 group-hover:text-gray-600" aria-hidden="true" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </section>
             );
           })}
