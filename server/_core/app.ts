@@ -25,7 +25,10 @@ import { registerLlmsRoutes } from "../llms";
  * Builds the full Express app without listening. Used by the Vercel Function
  * (api entry) and by the local `pnpm dev` / `pnpm start` server.
  */
-const EDGE_CACHEABLE_PROCEDURES = new Set(["directory.search", "directory.getFilterCounts", "directory.getCoverageReport"]);
+const EDGE_CACHEABLE_PROCEDURES = new Set([
+  "directory.search", "directory.getFilterCounts", "directory.getCoverageReport",
+  "blog.getPosts", "blog.getPost", "events.list", "events.getById",
+]);
 
 export function createApp(options: { serveClient?: boolean } = {}): Express {
   const app = express();
@@ -63,7 +66,7 @@ export function createApp(options: { serveClient?: boolean } = {}): Express {
     "/api/scheduled/foster-care-source-review": fosterCareSourceReviewHandler,
   });
 
-  // Shared directory data is the same for every visitor: let the edge cache it, so a
+  // Shared public data is the same for every visitor: let the edge cache it, so a
   // cold function never makes a visitor wait on the full facet aggregation. Calls
   // carrying free text or a visitor's location are never cached.
   app.use("/api/trpc", (req, res, next) => {
