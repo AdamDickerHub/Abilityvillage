@@ -105,7 +105,7 @@ export default function Home() {
               </button>
             </form>
             <div className="mt-4 flex flex-wrap gap-3">
-              <Link href="/directory" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-teal-600 px-4 text-sm font-bold text-white hover:bg-teal-500">
+              <Link href="/directory" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-teal-700 px-4 text-sm font-bold text-white hover:bg-teal-800">
                 <MapPin className="h-4 w-4" aria-hidden="true" /> Find support near you
               </Link>
               <Link href="/conditions" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/40 px-4 text-sm font-bold text-white hover:bg-white/10">
